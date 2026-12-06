@@ -7231,6 +7231,14 @@ public struct StarlinkGraph:Decodable,Sendable{
     let viewerId:String,authorId:String,storyId:String,canEdit:Bool,nodes:[StarlinkNode],edges:[StarlinkEdge],hasMore:Bool
     var candidateCursor:String?=nil
     var nextCandidatesCursor:String?=nil
+    var displayForMs:Int64?=nil
+    func visitorView()->StarlinkGraph {
+        guard !canEdit else{return self}
+        let ids=Set(nodes.filter{$0.id==storyId||linked(storyId,$0.id)}.map(\.id))
+        return StarlinkGraph(viewerId:viewerId,authorId:authorId,storyId:storyId,canEdit:false,
+            nodes:nodes.filter{ids.contains($0.id)},edges:edges.filter{ids.contains($0.lowId)&&ids.contains($0.highId)},
+            hasMore:false,displayForMs:displayForMs)
+    }
     func linked(_ a:String,_ b:String)->Bool{
         edges.contains{($0.lowId==a && $0.highId==b)||($0.lowId==b && $0.highId==a)}
     }
@@ -7242,6 +7250,7 @@ public struct StarlinkGraph:Decodable,Sendable{
             edges.count<=36 && Set(edges).count==edges.count &&
             edges.allSatisfy{$0.lowId<$0.highId && ids.contains($0.lowId) && ids.contains($0.highId)} &&
             ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3} &&
+            (displayForMs.map{(0...22_000).contains($0)} ?? true) &&
             (candidateCursor.map{canEdit && (3...150).contains($0.utf8.count)} ?? true) &&
             (nextCandidatesCursor.map{canEdit && hasMore && nodes.count==24 && $0 != candidateCursor && (3...150).contains($0.utf8.count)} ?? true)
     }

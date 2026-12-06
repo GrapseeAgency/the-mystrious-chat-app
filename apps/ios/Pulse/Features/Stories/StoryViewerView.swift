@@ -855,6 +855,7 @@ private struct StarlinkSheet:View {
     let onOpen:(String,WireStoryItem?)->Void
     @Environment(\.scenePhase) private var phase
     @State private var graph:StarlinkGraph?
+    @State private var graphDeadline:ContinuousClock.Instant?
     @State private var error:String?
     @State private var actionError:String?
     @State private var retry=0
@@ -872,6 +873,15 @@ private struct StarlinkSheet:View {
             gatewayAPI.authToken?.isEmpty == false
     }
     private var current:Bool{ownsSession && phase == .active}
+    private var freshGraph:StarlinkGraph?{
+        guard current,let deadline=graphDeadline,deadline>ContinuousClock().now else{return nil}
+        return graph
+    }
+    private func adopt(_ graph:StarlinkGraph?,started:ContinuousClock.Instant) {
+        let deadline=started.advanced(by:.milliseconds(graph?.displayForMs ?? 22_000))
+        self.graph=deadline>ContinuousClock().now ? graph?.visitorView() : nil
+        graphDeadline=self.graph==nil ? nil : deadline
+    }
     var body:some View{
         NavigationStack{
             ScrollView{
@@ -888,7 +898,7 @@ private struct StarlinkSheet:View {
                     }else if let error{
                         Text(error).foregroundStyle(.secondary)
                         Button("Retry"){retry+=1}
-                    }else if let g=graph,g.candidateCursor==candidateCursor{
+                    }else if let g=freshGraph,g.candidateCursor==candidateCursor{
                         Text(g.canEdit ? "Connect your active stories into a constellation. Up to three links per story." : "The author’s active story constellation.")
                             .font(.subheadline).foregroundStyle(.secondary)
                         let destinations=Set(g.nodes.filter { $0.id != target.id && (available.contains($0.id) || g.linked(target.id,$0.id)) }.map(\.id))
@@ -896,12 +906,13 @@ private struct StarlinkSheet:View {
                         if g.hasMore{Text("Showing the selected story, linked stories, and a limited page of active stories.").font(.caption).foregroundStyle(.secondary)}
                         if let next=g.nextCandidatesCursor{
                             Button("Older active stories"){
-                                guard current else{return}
+                                guard freshGraph?.nextCandidatesCursor==next else{return}
                                 graph=nil;error=nil;actionError=nil;candidateCursor=next
                             }.disabled(busy)
                         }
                         if g.nodes.count==1{
-                            Text(candidateCursor==nil ? "Post another story to begin a constellation." : "No older active stories on this page.").font(.subheadline)
+                            Text(candidateCursor==nil ? (g.canEdit ? "Post another story to begin a constellation." :
+                                "No linked stories are currently visible.") : "No older active stories on this page.").font(.subheadline)
                         }
                         ForEach(Array(g.nodes.enumerated()),id:\.element.id){index,node in
                             let active=node.id==target.id,connected=g.linked(target.id,node.id)
@@ -913,7 +924,7 @@ private struct StarlinkSheet:View {
                                 Spacer()
                                 if !active && destinations.contains(node.id){Button("Open"){open(node.id)}.buttonStyle(.bordered).disabled(busy)}
                                 if !active && g.canEdit{Button(connected ? "Unlink":"Link"){
-                                    if current && graph?.linked(target.id,node.id)==connected {
+                                    if current && freshGraph?.linked(target.id,node.id)==connected {
                                         graphGeneration = UUID(); intent=Intent(id:node.id,expected:connected)
                                     }
                                 }.buttonStyle(.borderedProminent).disabled(busy)}
@@ -937,6 +948,12 @@ private struct StarlinkSheet:View {
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
             }
         }
+        .task(id:graphDeadline) {
+            guard let deadline=graphDeadline else{return}
+            do{try await ContinuousClock().sleep(until:deadline,tolerance:.zero)}catch{return}
+            guard !Task.isCancelled,graphDeadline==deadline else{return}
+            graph=nil;graphDeadline=nil;retryOpen=nil
+        }
         .task(id:intent){await save()}
         .task(id:opening){await openReviewedLink()}
         .onChange(of: ownsSession) { _, owns in
@@ -950,7 +967,7 @@ private struct StarlinkSheet:View {
         }
     }
     private func open(_ id:String){
-        guard let graph,current,!busy,id != target.id,graph.nodes.contains(where:{$0.id==id}) else{return}
+        guard let graph=freshGraph,current,!busy,id != target.id,graph.nodes.contains(where:{$0.id==id}) else{return}
         actionError=nil;retryOpen=nil
         if graph.linked(target.id,id){opening=id}
         else if available.contains(id){onOpen(id,nil)}
@@ -971,9 +988,10 @@ private struct StarlinkSheet:View {
         guard current else{return}
         let api=gatewayAPI,requested=candidateCursor,fence=graphGeneration
         do{
+            let started=ContinuousClock().now
             let result=try await api.starlinkGraph(storyId:target.id,candidateCursor:requested)
             guard current,requested==candidateCursor,fence==graphGeneration else{return}
-            graph=result.flatMap{$0.authorId==target.author ? $0:nil}
+            adopt(result.flatMap{$0.authorId==target.author ? $0:nil},started:started)
             error=graph==nil ? "Starlink is unavailable for this story.":nil
         }catch{
             if current && requested==candidateCursor && fence==graphGeneration{graph=nil;self.error="Could not load Starlink."}
@@ -982,13 +1000,15 @@ private struct StarlinkSheet:View {
     private func save() async{
         guard ownsSession,let pending=intent else{return}
         defer{if ownsSession{intent=nil}}
-        guard current else{return}
+        guard current,let shown=freshGraph,shown.canEdit,shown.nodes.contains(where:{$0.id==pending.id}),
+              shown.linked(target.id,pending.id)==pending.expected else{return}
         let api=gatewayAPI
         actionError=nil
         do{
+            let started=ContinuousClock().now
             let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,expected:pending.expected)
             guard current else{return}
-            if result.authorId==target.author{candidateCursor=nil;graph=result;error=nil}
+            if result.authorId==target.author{candidateCursor=nil;adopt(result,started:started);error=nil}
             else{graph=nil;error="Story changed."}
         }catch{if current{actionError="Link not confirmed. Refresh and try again."}}
     }

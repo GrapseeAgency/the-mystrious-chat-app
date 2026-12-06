@@ -47,6 +47,7 @@ fun StoryConstellationSheet(
     val signed = remember(account, ownerFence) { account.boundStoryComposer() }
     fun signedCurrent() = signed?.attachmentSessionKey() == ownerFence && isOwner()
     var graph by remember(storyId,ownerFence){mutableStateOf<StarlinkGraph?>(null)}
+    var graphDeadline by remember(storyId,ownerFence){mutableLongStateOf(0L)}
     var error by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var actionError by remember(storyId,ownerFence){mutableStateOf<String?>(null)}
     var busy by remember(storyId,ownerFence){mutableStateOf(false)}
@@ -58,16 +59,30 @@ fun StoryConstellationSheet(
     val opened by rememberUpdatedState(onOpen)
     val scope=rememberCoroutineScope()
     fun current() = signedCurrent() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    fun monotonic()=android.os.SystemClock.elapsedRealtime()
+    fun freshGraph()=graph?.takeIf{current()&&graphDeadline>monotonic()}
+    fun adopt(next:StarlinkGraph?,started:Long) {
+        val deadline=started+(next?.displayForMs?:22_000L)
+        graph=next?.takeIf{deadline>monotonic()}?.visitorView()
+        graphDeadline=if(graph==null)0L else deadline
+    }
+    LaunchedEffect(graphDeadline){
+        val deadline=graphDeadline
+        if(deadline==0L)return@LaunchedEffect
+        delay((deadline-monotonic()).coerceAtLeast(0L))
+        if(graphDeadline==deadline){graph=null;graphDeadline=0L;retryOpen=null}
+    }
     suspend fun refresh(){
         if(!current())return
         val requested=candidateCursor
         val fence = graphGeneration
+        val started=monotonic()
         val response=(signed ?: return).starlinkGraph(storyId,requested)
         currentCoroutineContext().ensureActive()
         if(!current()||requested!=candidateCursor||fence!=graphGeneration)return
         response.fold(onSuccess={g->
-            graph=g?.takeIf{it.authorId==authorId}
-            error=if(graph==null)"Starlink is unavailable for this story." else null
+            adopt(g?.takeIf{it.authorId==authorId},started)
+            error=if(graph==null)"Starlink needs a fresh confirmation." else null
         },onFailure={graph=null;error=it.message?:"Could not load Starlink."})
     }
     LaunchedEffect(storyId, ownerFence, busy, retry, lifecycle,candidateCursor) {
@@ -100,25 +115,27 @@ fun StoryConstellationSheet(
         }finally{if(opening==id)opening=null}
     }
     fun open(id:String){
-        val reviewed=graph ?: return
+        val reviewed=freshGraph() ?: return
         if(!current()||busy||opening!=null||id==storyId||reviewed.nodes.none{it.id==id})return
         actionError=null;retryOpen=null
         if(reviewed.linked(storyId,id))opening=id
         else if(id in available)opened(id,null)
     }
     fun change(target:String,linked:Boolean,expected:Boolean){
-        val reviewed=graph?:return
+        val reviewed=freshGraph()?:return
         if(busy||opening!=null||!current()||!reviewed.canEdit||reviewed.nodes.none{it.id==target}||
             target==storyId||reviewed.linked(storyId,target)!=expected)return
         busy=true;graphGeneration++;actionError=null
         scope.launch{
             try{
-                if (!current()) return@launch
+                val shown=freshGraph() ?: return@launch
+                if(!shown.canEdit||shown.nodes.none{it.id==target}||shown.linked(storyId,target)!=expected)return@launch
+                val started=monotonic()
                 val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected)
                 currentCoroutineContext().ensureActive()
                 if(!current())return@launch
                 result.fold(onSuccess={next->
-                    if(next.authorId==authorId){candidateCursor=null;graph=next;error=null}
+                    if(next.authorId==authorId){candidateCursor=null;adopt(next,started);error=null}
                     else{graph=null;error="Story changed."}
                 },onFailure={actionError=it.message?:"Link not confirmed. Refresh and retry."})
             }finally{busy=false}
@@ -133,7 +150,7 @@ fun StoryConstellationSheet(
             if(candidateCursor!=null&&current())TextButton(enabled=!busy&&opening==null,onClick={
                 graph=null;error=null;actionError=null;candidateCursor=null
             }){Text("Most recent stories")}
-            val g=graph.takeIf{current()&&phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)&&it?.candidateCursor==candidateCursor}
+            val g=freshGraph().takeIf{current()&&phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)&&it?.candidateCursor==candidateCursor}
             if (!signedCurrent()) Text("Close Starlink and reopen it from the original signed-in story.")
             else if(!current()||!phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))Text("Starlink refreshes when you return.")
             else if(error!=null){Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry")}}
@@ -145,10 +162,10 @@ fun StoryConstellationSheet(
                 if(g.hasMore)Text("Showing the selected story, linked stories, and a limited page of active stories.",style=MaterialTheme.typography.bodySmall)
                 g.nextCandidatesCursor?.let{next->
                     TextButton(enabled=!busy&&opening==null,onClick={
-                        if(current()){graph=null;error=null;actionError=null;candidateCursor=next}
+                        if(freshGraph()?.nextCandidatesCursor==next){graph=null;error=null;actionError=null;candidateCursor=next}
                     }){Text("Older active stories")}
                 }
-                if(g.nodes.size==1)Text(if(candidateCursor==null)"Post another story to begin a constellation." else "No older active stories on this page.")
+                if(g.nodes.size==1)Text(if(candidateCursor==null)(if(g.canEdit)"Post another story to begin a constellation." else "No linked stories are currently visible.") else "No older active stories on this page.")
                 g.nodes.forEachIndexed{index,node->
                     val active=node.id==storyId
                     val linked=g.linked(storyId,node.id)

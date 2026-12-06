@@ -54,7 +54,7 @@ func parseStarlinkCursor(raw string)(starlinkCursor,error){
  }
  page.id=id;page.at=time.UnixMicro(us).UTC();return page,nil
 }
-func readGraph(ctx context.Context,tx *sql.Tx,owner,root,receiptTarget string,page starlinkCursor)(graphSnapshot,error){
+func readGraph(ctx context.Context,tx *sql.Tx,owner,root,receiptTarget string,page starlinkCursor,native bool)(graphSnapshot,error){
  g:=graphSnapshot{Nodes:[]node{},Edges:[]edge{}}
  err:=tx.QueryRowContext(ctx,"SELECT s.author_id FROM stories s WHERE s.id=$2 AND "+storyAllowed,owner,root).Scan(&g.Author)
  if errors.Is(err,sql.ErrNoRows){return g,fail(404,"Story unavailable.")};if err!=nil{return g,err}
@@ -68,9 +68,10 @@ func readGraph(ctx context.Context,tx *sql.Tx,owner,root,receiptTarget string,pa
  SELECT s.id,s.caption,s.background,s.expires_at,s.created_at,s.media_type
  FROM stories s LEFT JOIN neighbors n ON n.id=s.id
  WHERE s.author_id=$2 AND `+storyAllowed+`
+  AND (NOT $7 OR $1=$2 OR s.id=$3 OR n.id IS NOT NULL)
   AND ($5='' OR s.id=$3 OR n.id IS NOT NULL OR s.created_at<$6 OR (s.created_at=$6 AND s.id>$5))
  ORDER BY (s.id=$3) DESC,(n.id IS NOT NULL) DESC,(s.id=$4) DESC,s.created_at DESC,s.id LIMIT 25`,
-  owner,g.Author,root,receiptTarget,page.id,page.at)
+  owner,g.Author,root,receiptTarget,page.id,page.at,native)
  if err!=nil{return g,err}
  for rows.Next(){var n node;if err=rows.Scan(&n.ID,&n.Caption,&n.Background,&n.ExpiresAt,&n.CreatedAt,&n.MediaType);err!=nil{rows.Close();return g,err};g.Nodes=append(g.Nodes,n)}
  err=rows.Err();rows.Close();if err!=nil{return g,err}
@@ -85,12 +86,15 @@ func readGraph(ctx context.Context,tx *sql.Tx,owner,root,receiptTarget string,pa
 func graphPayload(g graphSnapshot,owner,root string,native bool)map[string]any{
  if !native{return map[string]any{"ownerId":owner,"rootId":root,"authorId":g.Author,"editable":owner==g.Author,"nodes":g.Nodes,"edges":g.Edges,"hasMore":g.HasMore}}
  nodes:=[]map[string]any{}
+ observedAt:=time.Now()
+ displayForMs:=int64(22_000)
  for _,n:=range g.Nodes{
+  displayForMs=min(displayForMs,max(int64(0),n.ExpiresAt.Sub(observedAt).Milliseconds()))
   label:=strings.TrimSpace(n.Caption);for utf8.RuneCountInString(label)>40{_,size:=utf8.DecodeLastRuneInString(label);label=label[:len(label)-size]}
   if label==""{label="Story";if n.MediaType!=nil{if strings.HasPrefix(*n.MediaType,"image/"){label="Photo story"}else{label="Video story"}}}
   nodes=append(nodes,map[string]any{"id":n.ID,"label":label,"createdAt":n.CreatedAt})
  }
- return map[string]any{"viewerId":owner,"authorId":g.Author,"storyId":root,"canEdit":owner==g.Author,"nodes":nodes,"edges":g.Edges,"hasMore":g.HasMore}
+ return map[string]any{"viewerId":owner,"authorId":g.Author,"storyId":root,"canEdit":owner==g.Author,"nodes":nodes,"edges":g.Edges,"hasMore":g.HasMore,"displayForMs":displayForMs}
 }
 func (s *server) storyLinks(w http.ResponseWriter,r *http.Request)error{return s.graphRead(w,r,false)}
 func (s *server) nativeStoryLinks(w http.ResponseWriter,r *http.Request)error{return s.graphRead(w,r,true)}
@@ -102,7 +106,7 @@ func (s *server) graphRead(w http.ResponseWriter,r *http.Request,native bool)err
  if native{
   page,err=parseStarlinkCursor(r.URL.Query().Get("candidateCursor"));if err!=nil{return err}
  }else{page.at=time.Unix(0,0).UTC()}
- g,err:=readGraph(ctx,tx,owner,root,"",page);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ g,err:=readGraph(ctx,tx,owner,root,"",page,native);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  payload:=graphPayload(g,owner,root,native)
  if native&&g.Author==owner{
   if page.raw!=""{payload["candidateCursor"]=page.raw}
@@ -144,6 +148,6 @@ func (s *server) graphChange(w http.ResponseWriter,r *http.Request,native bool)e
  var payload any=map[string]any{"ownerId":owner,"rootId":root,"targetId":b.TargetID,"linked":*b.Linked}
  // Keep the changed endpoint in this bounded receipt, even if removing
  // its link removes its normal priority in the graph.
- if native{g,e:=readGraph(ctx,tx,owner,root,b.TargetID,starlinkCursor{at:time.Unix(0,0).UTC()});if e!=nil{return e};payload=graphPayload(g,owner,root,true)}
+ if native{g,e:=readGraph(ctx,tx,owner,root,b.TargetID,starlinkCursor{at:time.Unix(0,0).UTC()},true);if e!=nil{return e};payload=graphPayload(g,owner,root,true)}
  if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","no-store");respond(w,200,payload);return nil
 }
