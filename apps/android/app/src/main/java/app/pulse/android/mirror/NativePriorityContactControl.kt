@@ -114,7 +114,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                         try {
                             if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                             val started = priorityElapsed()
-                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision).getOrThrow()
+                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision, state.priorityOperationVersion==1).getOrThrow()
                             if (owns() && ticket == generation) adopt(accepted, started)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
@@ -196,17 +196,22 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         fun apply(entry:NativePriorityListEntry){
             val enabled=adding
             val connectionRevision=entry.connectionRevision ?: return
-            if(!active()||busy||freshPage()?.entries?.contains(entry)!=true)return
+            val shown=freshPage() ?: return
+            if(!active()||busy||!shown.entries.contains(entry))return
+            val modern=shown.priorityOperationVersion==1
             pageRequest++;busy=true;error=null;reviewed=null;page=null;pageDeadline=0L
             val ticket=visibility
             scope.launch{
                 try{
                     if(!active()||visibility!=ticket)return@launch
-                    val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision)
+                    val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision,modern)
                     currentCoroutineContext().ensureActive()
                     if(active()&&visibility==ticket){
-                        if(result.isSuccess)fetch(null,ticket)
-                        else error="The change wasn’t confirmed. Refresh before trying again."
+                        fetch(null,ticket)
+                        if(result.isFailure&&active()&&visibility==ticket) {
+                            error=if(freshPage()!=null) "The change wasn’t confirmed. Review the current list."
+                                else "The change wasn’t confirmed. Refresh before trying again."
+                        }
                     }
                 }finally{busy=false}
             }

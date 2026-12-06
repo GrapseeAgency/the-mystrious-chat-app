@@ -3555,15 +3555,29 @@ class PulseApi(
         get("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
         }
-    suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): PulseResult<app.pulse.protocol.NativePriorityContact> =
-        patch("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer),
-            jsonOf("userId" to owner, "enabled" to enabled, "expectedRevision" to revision, "expectedConnectionRevision" to connectionRevision)) {
+    suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long,
+        connectionRevision: Long, reviewedOperation: Boolean, mayReadReceipt: () -> Boolean): PulseResult<app.pulse.protocol.NativePriorityContact> {
+        val operation = if (reviewedOperation) java.util.UUID.randomUUID().toString() else null
+        val result = patch("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer), buildJsonObject {
+            put("userId",owner);put("enabled",enabled);put("expectedRevision",revision)
+            put("expectedConnectionRevision",connectionRevision)
+            operation?.let { put("operationId",it) }
+        }) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it)
                 .confirmed(owner, peer).also { state ->
                     require(state.enabled == enabled && state.eligible && state.connectionRevision == connectionRevision &&
                         state.revision >= revision && state.revision - revision <= 1)
+                    if (operation != null) require(state.confirmsOperation(operation,revision,connectionRevision,enabled))
                 }
         }
+        if (operation == null || result is PulseResult.Success) return result
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!mayReadReceipt()) return result
+        val current = nativePriorityContact(owner,peer)
+        if (current is PulseResult.Success && current.value.confirmsOperation(operation,revision,connectionRevision,enabled))
+            return current
+        return result
+    }
     suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =
         get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject)) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, subject)

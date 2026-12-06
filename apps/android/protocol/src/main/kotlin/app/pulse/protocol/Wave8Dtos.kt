@@ -927,10 +927,12 @@ data class NativePriorityListEntry(val peerId:String,val name:String,val usernam
 data class NativePriorityList(
     val priorityVersion:Int,val userId:String,val after:String,
     val entries:List<NativePriorityListEntry>,val next:String?=null,val available:Boolean=false,
+    val priorityOperationVersion:Int?=null,
 ) {
     fun confirmed(owner:String, cursor:String?, expectedAvailable:Boolean=false):NativePriorityList {
         val id=Regex("[A-Za-z0-9_-]{1,128}")
         require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30&&available==expectedAvailable)
+        require(priorityOperationVersion==null||priorityOperationVersion==1)
         require(entries.map{it.peerId}.toSet().size==entries.size)
         require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&
             (if (available) it.revision>=0 && (it.connectionRevision ?: 0)>0
@@ -941,15 +943,29 @@ data class NativePriorityList(
 }
 
 @Serializable
+data class NativePriorityOperation(val operationId:String,val reviewedRevision:Long,val revision:Long,
+    val connectionRevision:Long,val enabled:Boolean) {
+    fun valid()=isGlobalSendId(operationId)&&reviewedRevision>=0&&revision>=reviewedRevision&&
+        revision-reviewedRevision<=1&&connectionRevision>0
+}
+
+@Serializable
 data class NativePriorityContact(
     val priorityVersion: Int, val userId: String, val peerId: String, val revision: Long,
     val eligible: Boolean, val enabled: Boolean, val connectionRevision:Long?=null,
+    val priorityOperationVersion:Int?=null,val operation:NativePriorityOperation?=null,
 ) {
     fun confirmed(owner: String, peer: String): NativePriorityContact {
         require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
             (connectionRevision == null || eligible && connectionRevision > 0))
+        require(priorityOperationVersion==null||priorityOperationVersion==1)
+        require(operation?.let{priorityOperationVersion==1&&eligible&&it.valid()&&it.enabled==enabled&&
+            it.revision==revision&&it.connectionRevision==connectionRevision}!=false)
         return this
     }
+    fun confirmsOperation(id:String,reviewed:Long,connection:Long,desired:Boolean):Boolean =
+        operation?.let{priorityOperationVersion==1&&it.operationId==id&&it.reviewedRevision==reviewed&&
+            it.connectionRevision==connection&&it.enabled==desired}==true
 }
 
 @Serializable

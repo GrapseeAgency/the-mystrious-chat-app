@@ -10751,8 +10751,12 @@ class PulseRepositoryImpl constructor(
             override suspend fun nativePriorityContact(peer: String) =
                 signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContact(owner, peer) })
 
-            override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long) =
-                signedGatewayResult(inSignedGateway(binding) { it.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision) })
+            override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean) =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision, reviewedOperation) {
+                        signedGatewayCurrent(binding)
+                    }
+                })
         }
     }
 
@@ -10762,8 +10766,8 @@ class PulseRepositoryImpl constructor(
     override suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         boundPriorityContacts()?.nativePriorityContact(peer) ?: priorityScopeUnavailable()
 
-    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): Result<app.pulse.protocol.NativePriorityContact> =
-        boundPriorityContacts()?.setNativePriorityContact(peer, enabled, revision, connectionRevision) ?: priorityScopeUnavailable()
+    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean): Result<app.pulse.protocol.NativePriorityContact> =
+        boundPriorityContacts()?.setNativePriorityContact(peer, enabled, revision, connectionRevision, reviewedOperation) ?: priorityScopeUnavailable()
 
     private fun <T> priorityScopeUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen Priority Contacts on the original signed-in gateway."))

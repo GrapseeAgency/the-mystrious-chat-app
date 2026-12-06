@@ -3,6 +3,25 @@ import SwiftUI
 private let priorityReviewLifetime:Duration = .seconds(22)
 
 @MainActor
+private func writeReviewedPriority(_ api:PulseAPIClient, peer:String, enabled:Bool, revision:Int,
+    connection:Int, modern:Bool, owns:()->Bool) async throws -> NativePriorityContactReceipt {
+    let operation=modern ? UUID().uuidString.lowercased() : nil
+    guard owns() else{throw CancellationError()}
+    do {
+        return try await api.setNativePriorityContact(peer:peer,enabled:enabled,revision:revision,
+            connectionRevision:connection,operation:operation)
+    }catch is CancellationError{throw CancellationError()}
+    catch {
+        guard let operation,owns() else{throw error}
+        let fresh=try? await api.nativePriorityContact(peer:peer)
+        if owns(),let fresh,fresh.confirmsOperation(operation,reviewed:revision,connection:connection,desired:enabled) {
+            return fresh
+        }
+        throw error
+    }
+}
+
+@MainActor
 struct NativePriorityContactControl: View {
     @ObservedObject var session: PulseSession
     let peer: String
@@ -80,7 +99,10 @@ struct NativePriorityContactControl: View {
             do {
                 guard owns(api,epoch),scenePhase == .active else{return}
                 let started=ContinuousClock().now
-                let accepted = try await api.setNativePriorityContact(peer: peer, enabled: enabled, revision: state.revision, connectionRevision: connectionRevision)
+                let accepted=try await writeReviewedPriority(api,peer:peer,enabled:enabled,revision:state.revision,
+                    connection:connectionRevision,modern:state.priorityOperationVersion==1) {
+                    owns(api,epoch) && generation==ticket
+                }
                 if owns(api, epoch) && generation == ticket { adopt(accepted,started:started) }
             } catch {
                 guard owns(api, epoch), generation == ticket else { return }
@@ -265,18 +287,29 @@ struct NativePriorityContactsPanel:View{
         let enabled=adding
         let ticket=visibility
         guard let api=pageAPI,let epoch=pageEpoch,!busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
-              freshPage()?.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision})==true else{return}
+              let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision}) else{return}
         pageRequest=UUID();page=nil;pageDeadline=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false}
+        var confirmed=false
         do{
-            _=try await api.setNativePriorityContact(peer:entry.peerId,enabled:enabled,revision:entry.revision,connectionRevision:connectionRevision)
-        }catch{
-            if current(api,epoch,ticket){self.error="The change wasn’t confirmed. Refresh before trying again."}
-            return
-        }
+            _=try await writeReviewedPriority(api,peer:entry.peerId,enabled:enabled,revision:entry.revision,
+                connection:connectionRevision,modern:shown.priorityOperationVersion==1) {
+                current(api,epoch,ticket)
+            }
+            confirmed=true
+        }catch is CancellationError{return}
+        catch{}
         guard current(api,epoch,ticket) else{return}
-        do{try await fetch(nil,api:api,epoch:epoch,ticket:ticket)}catch{
-            if current(api,epoch,ticket){self.error="Couldn’t refresh priority contacts."}
+        do{
+            try await fetch(nil,api:api,epoch:epoch,ticket:ticket)
+            if !confirmed,current(api,epoch,ticket){
+                error=freshPage() != nil ? "The change wasn’t confirmed. Review the current list." :
+                    "The change wasn’t confirmed. Refresh before trying again."
+            }
+        }catch{
+            if current(api,epoch,ticket){
+                error=confirmed ? "Couldn’t refresh priority contacts." : "The change wasn’t confirmed. Refresh before trying again."
+            }
         }
     }
 }

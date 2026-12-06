@@ -1408,7 +1408,7 @@ interface PulseRepository {
 
     suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
-    suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long): Result<app.pulse.protocol.NativePriorityContact> =
+    suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean = false): Result<app.pulse.protocol.NativePriorityContact> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
     suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))

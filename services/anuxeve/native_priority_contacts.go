@@ -36,8 +36,10 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
  Scan(&enabled,&revision,&boundRevision)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
  enabled=enabled&&eligible&&boundRevision==relation.Revision
+ operation,err:=readPriorityOperation(ctx,tx,owner,peer,eligible,enabled,revision,relation.Revision)
+ if err!=nil{return err}
  if write{
-  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`;Connection *int64 `json:"expectedConnectionRevision"`}
+  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`;Connection *int64 `json:"expectedConnectionRevision"`; Operation string `json:"operationId,omitempty"`}
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Owner!=owner{return fail(403,"Account mismatch.")}
   if b.Enabled==nil||b.Expected==nil||*b.Expected<0{return fail(400,"Choose a priority state and its current revision.")}
@@ -46,9 +48,21 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   if b.Connection!=nil&&(!eligible||*b.Connection<=0||*b.Connection!=relation.Revision){
    return fail(409,"The connection changed. Refresh and review before updating priority.")
   }
-  // A response for the current state or the immediately preceding reviewed
-  // revision is safe for a lost acknowledgement. An older draft is not.
-  if *b.Expected!=revision && (*b.Enabled!=enabled || revision<=0 || *b.Expected!=revision-1) {
+  if b.Operation!="" {
+   if !priorityOperationID.MatchString(b.Operation)||b.Connection==nil {
+    return fail(400,"Choose a reviewed connection and an operation identity.")
+   }
+   if operation!=nil&&operation.Operation==b.Operation {
+    if operation.Expected!=*b.Expected||operation.Enabled!=*b.Enabled||operation.ConnectionRevision!=*b.Connection {
+     return fail(409,"This priority operation has different instructions.")
+    }
+    if err=tx.Commit();err!=nil{return err}
+    respond(w,200,nativePriorityContactReceipt(owner,peer,revision,relation.Revision,eligible,enabled,operation))
+    return nil
+   }
+   if *b.Expected!=revision{return fail(409,"The priority setting changed. Refresh and review.")}
+  }else if *b.Expected!=revision && (*b.Enabled!=enabled || revision<=0 || *b.Expected!=revision-1) {
+   // Legacy clients never receive an exact operation acknowledgement.
    return fail(409,"The priority setting changed. Refresh and retry.")
   }
   var stamped bool
@@ -73,13 +87,23 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
    }
    if _,err=tx.ExecContext(ctx,write,owner,peer,enabled,revision,relation.Revision);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+   operation=nil
+  }
+  if b.Operation!="" {
+   operation=&priorityOperationReceipt{Operation:b.Operation,Expected:*b.Expected,Revision:revision,ConnectionRevision:*b.Connection,Enabled:enabled}
+   if err=writePriorityOperation(ctx,tx,owner,peer,*operation);err!=nil{return err}
   }
  }
  if err=tx.Commit();err!=nil{return err}
- out:=map[string]any{"priorityVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
- if eligible{out["connectionRevision"]=relation.Revision}
- respond(w,200,out)
+ respond(w,200,nativePriorityContactReceipt(owner,peer,revision,relation.Revision,eligible,enabled,operation))
  return nil
+}
+
+func nativePriorityContactReceipt(owner,peer string,revision,connection int64,eligible,enabled bool,operation *priorityOperationReceipt)map[string]any{
+ out:=map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
+ if eligible{out["connectionRevision"]=connection}
+ if operation!=nil{out["operation"]=operation}
+ return out
 }
 
 type nativePriorityListEntry struct {
@@ -139,6 +163,6 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  var next any
  if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"priorityVersion":1,"userId":owner,"after":after,"entries":entries,"next":next,"available":available})
+ respond(w,200,map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"userId":owner,"after":after,"entries":entries,"next":next,"available":available})
  return nil
 }
