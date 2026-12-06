@@ -37,7 +37,7 @@ struct AnuxeveExplosiveReveal: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             if reading {
-                Text(content).textSelection(.enabled)
+                Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
                 action("Scatter letters") { open() }
             } else if !opened {
                 action("Open explosive message") { open() }
@@ -50,11 +50,14 @@ struct AnuxeveExplosiveReveal: View {
                 let gathered = gatheredByPage[pageIndex] ?? []
                 let order = orderByPage.indices.contains(pageIndex) ? orderByPage[pageIndex] : []
                 let available = order.filter { !gathered.contains($0) }
+                Text("EXPLOSIVE LETTERS")
+                    .font(.caption2.weight(.semibold)).tracking(1.9)
+                    .accessibilityAddTraits(.isHeader)
                 Text(available.isEmpty ? "Letters gathered" : flightStart == nil || reduced
                     ? "Drag letters to the tray or tap to gather them" : "Letters in flight")
                     .font(.caption)
                 if available.isEmpty {
-                    Text(String(page)).textSelection(.enabled)
+                    Text(String(page)).font(.body).lineSpacing(3).textSelection(.enabled)
                 } else {
                     TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
                                             paused: flightStart == nil || reduced || !active)) { _ in
@@ -153,10 +156,13 @@ private struct ExplosiveLetterField: View {
             let tileWidth = space.size.width / CGFloat(columns)
             let tray = CGRect(x: 0, y: trayTop, width: space.size.width, height: trayHeight)
             ZStack(alignment: .topLeading) {
+                ExplosiveLetterStage(fraction: fraction, gentle: gentle)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.primary.opacity(0.055))
                     .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(0.28)))
-                    .overlay(Text("Gather letters here").font(.caption2))
+                    .overlay(Text("COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3))
                     .frame(width: tray.width, height: tray.height)
                     .position(x: tray.midX, y: tray.midY)
                     .allowsHitTesting(false)
@@ -165,12 +171,14 @@ private struct ExplosiveLetterField: View {
                         let x = CGFloat(destination % columns) * tileWidth
                         let y = CGFloat(destination / columns) * rowHeight
                         let pose = Self.pose(index: index, fraction: fraction)
+                        let flare = CGFloat(sin(.pi * fraction) * (gentle ? 0.32 : 1))
                         let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
                         let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
                             + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         ExplosiveLetter(letter: String(page[index]), tileWidth: tileWidth, tileHeight: rowHeight,
-                            ready: active && fraction >= 1, tray: tray, gather: { gather(index) })
-                            .rotationEffect(.degrees(Double(pose.z) * 35 * (gentle ? 0.4 : 1)))
+                            ready: active && fraction >= 1, tray: tray, flare: flare, gather: { gather(index) })
+                            .scaleEffect(1 + 0.10 * flare)
+                            .rotationEffect(.degrees(Double(pose.z) * 62 * (gentle ? 0.32 : 1)))
                             .position(
                                 x: tileWidth / 2 + min(max(x + dx, 0), max(0, space.size.width - tileWidth)),
                                 y: rowHeight / 2 + min(max(y + dy, 0), max(0, tray.maxY - rowHeight))
@@ -203,18 +211,21 @@ private struct ExplosiveLetter: View {
     let tileHeight: CGFloat
     let ready: Bool
     let tray: CGRect
+    let flare: CGFloat
     let gather: () -> Void
     @GestureState private var drag: CGSize = .zero
 
     var body: some View {
         Button(action: gather) {
             Text(letter)
-                .font(.subheadline.weight(.semibold))
+                .font(.system(.subheadline, design: .serif, weight: .medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
                 .frame(minWidth: min(34, tileWidth), minHeight: 32)
-                .background(RoundedRectangle(cornerRadius: 8).fill(.primary.opacity(0.085)))
-                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.18)))
+                .background(RoundedRectangle(cornerRadius: 8).fill(
+                    LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
+                                   startPoint: .top, endPoint: .bottom)))
+                .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.26 + 0.18 * Double(flare))))
                 .frame(width: tileWidth, height: tileHeight)
                 .contentShape(Rectangle())
         }
@@ -227,5 +238,39 @@ private struct ExplosiveLetter: View {
                 if ready { state = value.translation }
             }
             .onEnded { if ready && tray.contains($0.location) { gather() } })
+    }
+}
+
+/// Editable, local vector artwork. The curves are engraved guides, not particles or emoji.
+private struct ExplosiveLetterStage: View {
+    let fraction: Double
+    let gentle: Bool
+
+    var body: some View {
+        Canvas { context, size in
+            let w = size.width, h = size.height
+            guard w > 0, h > 0 else { return }
+            let phase = min(1, max(0, fraction))
+            let flare = sin(.pi * phase) * (gentle ? 0.3 : 1)
+            let x = w * CGFloat(0.22 + 0.56 * phase)
+            let gold = Color(red: 0.867, green: 0.690, blue: 0.443)
+            let panel = Path(roundedRect: CGRect(origin: .zero, size: size), cornerRadius: 12)
+            context.fill(panel, with: .radialGradient(
+                Gradient(colors: [gold.opacity(0.1 + 0.1 * flare), .primary.opacity(0.055), .clear]),
+                center: CGPoint(x: x, y: h * 0.35), startRadius: 0, endRadius: max(w, h) * 0.83))
+            for i in 0..<3 {
+                let y = h * (0.24 + CGFloat(i) * 0.16)
+                var arc = Path()
+                arc.move(to: CGPoint(x: w * 0.07, y: y + h * 0.12))
+                arc.addCurve(to: CGPoint(x: w * 0.93, y: y - h * 0.08),
+                             control1: CGPoint(x: w * 0.29, y: y - h * 0.19),
+                             control2: CGPoint(x: w * 0.71, y: y + h * 0.17))
+                context.stroke(arc, with: .color(.primary.opacity(0.075 + 0.055 * flare)), lineWidth: 0.7)
+            }
+            if flare > 0.001 {
+                context.fill(Path(ellipseIn: CGRect(x: x - 1.65, y: h * 0.32 - 1.65, width: 3.3, height: 3.3)),
+                             with: .color(gold.opacity(0.55 * flare)))
+            }
+        }
     }
 }

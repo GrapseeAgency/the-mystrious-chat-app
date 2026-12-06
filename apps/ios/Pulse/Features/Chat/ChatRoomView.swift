@@ -7792,16 +7792,19 @@ extension PulseWallpaper {
 struct PulseEmojiBurstBubble: View {
     let content: String
     @Environment(\.accessibilityReduceMotion) private var systemMotionReduced
+    @Environment(\.pulseAnimationIntensity) private var reactionIntensity
+    @Environment(\.scenePhase) private var reactionPhase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appMotionReduced = false
     @State private var playing = false
     @State private var started = false
 
-    private var reduced: Bool { systemMotionReduced || appMotionReduced }
+    private var reduced: Bool { systemMotionReduced || appMotionReduced || reactionIntensity == .still }
 
     var body: some View {
         Group {
             if let reaction = PulseReactionObject(rawValue: content) {
-                if reduced {
+                VStack(spacing: 4) {
+                if reduced || reactionPhase != .active {
                     poster(reaction).frame(width: 120, height: 120)
                         .accessibilityLabel(reaction.rawValue + " reaction")
                 } else {
@@ -7819,17 +7822,22 @@ struct PulseEmojiBurstBubble: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(reaction.rawValue + " reaction")
-                    .accessibilityHint("Plays the object breaking apart")
+                    .accessibilityHint("Plays the reaction")
+                }
+                Text(reaction.rawValue.uppercased())
+                    .font(.caption2.weight(.semibold)).tracking(1.6)
+                    .accessibilityHidden(true)
                 }
             } else {
                 Text("Reaction object")
             }
         }
-        .onChange(of: reduced) { _, _ in
-            playing = false
-            started = false
-        }
+        .onChange(of: reduced) { _, _ in resetPlayback() }
+        .onChange(of: reactionPhase) { _, phase in if phase != .active { resetPlayback() } }
+        .onDisappear { resetPlayback() }
     }
+
+    private func resetPlayback() { playing = false; started = false }
 
     @ViewBuilder private func poster(_ reaction: PulseReactionObject) -> some View {
         if let image = reaction.poster { Image(uiImage: image).resizable().scaledToFit() }
@@ -7845,14 +7853,27 @@ struct AnuxeveInteractiveMessage: View {
     let mine: Bool
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @AppStorage(MagicGestureDeviceSettings.shake) private var showShake = true
     @AppStorage(MagicGestureDeviceSettings.blow) private var showBlow = true
     @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw="standard"
     private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
     @State private var revealed = false
+    @State private var opening = false
+    @State private var aperture: Double = 0
+    private var reduced: Bool { systemReduced || appReduced || intensity == .still }
+
     private func reveal() {
-        guard revealPhase == .active else { return }
-        revealed = true
+        guard revealPhase == .active, !opening, !revealed else { return }
+        if reduced { revealed = true } else { opening = true }
+    }
+
+    private func resetReveal() {
+        revealed = false
+        opening = false
+        aperture = 0
     }
 
     var body: some View {
@@ -7860,41 +7881,96 @@ struct AnuxeveInteractiveMessage: View {
             VStack(alignment: .leading, spacing: 8) {
                 if !revealed || revealPhase != .active {
                     Button(action: reveal) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Label("Magic reveal", systemImage: "wand.and.stars").font(.subheadline.weight(.semibold))
-                            // The covered state never mounts real content, even behind a blur.
-                            VStack(alignment: .leading, spacing: 5) {
-                                Capsule().fill(.primary.opacity(0.36)).frame(width: 104, height: 5)
-                                Capsule().fill(.primary.opacity(0.27)).frame(width: 66, height: 5)
+                        HStack(spacing: 12) {
+                            MagicApertureMark(progress: aperture)
+                                .frame(width: 37, height: 37)
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
+                                Text(opening ? "Opening…" : showSwipe ? "Swipe or tap · visual cover" : "Tap to read · visual cover")
+                                    .font(.caption)
                             }
-                            .blur(radius: 3)
-                            .padding(.vertical, 6)
-                            .accessibilityHidden(true)
-                            Text(showSwipe ? "Swipe or tap · visual only" : "Tap to reveal · visual only").font(.caption)
-                        }.frame(maxWidth: .infinity, minHeight: 44, alignment: .leading).padding(8)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(.primary.opacity(0.045)))
+                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.25)))
+                        .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                     .accessibilityLabel("Reveal Magic message")
                     .accessibilityHint("Tap to read the message.")
-                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active, sensitivity: sensitivity, reveal: reveal)
-                    .disabled(revealPhase != .active)
-                    Group {
-                        if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
-                        if showBlow { AnuxeveBlowReveal(reveal: reveal) }
+                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity, reveal: reveal)
+                    .disabled(revealPhase != .active || opening)
+                    if !opening && revealPhase == .active {
+                        Group {
+                            if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
+                            if showBlow { AnuxeveBlowReveal(reveal: reveal) }
+                        }
+                        .id(content)
                     }
-                    .id(content)
                 } else {
                     Text(content).textSelection(.enabled)
-                    Button { revealed = false } label: {
+                    Button(action: resetReveal) {
                         Text("Cover again").font(.caption).frame(minHeight: 44).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
             }
-            .onChange(of: revealPhase) { _, phase in if phase != .active { revealed = false } }
-            .onChange(of: content) { _, _ in revealed = false }
-            .onDisappear { revealed = false }
+            .task(id: opening) {
+                guard opening, revealPhase == .active else { return }
+                let duration = intensity == .gentle ? 0.22 : 0.38
+                withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
+                do { try await Task.sleep(for: .seconds(duration)) } catch { return }
+                guard !Task.isCancelled, opening, revealPhase == .active else { return }
+                revealed = true; opening = false
+            }
+            .onChange(of: reduced) { _, value in
+                if value, opening, revealPhase == .active { revealed = true; opening = false }
+            }
+            .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
+            .onChange(of: content) { _, _ in resetReveal() }
+            .onDisappear { resetReveal() }
         } else {
             AnuxeveExplosiveReveal(content: content, mine: mine)
                 .id(content) // An edit replaces the previous letter order and gesture state.
+        }
+    }
+}
+
+
+/// A local, authored lens mark. No message content enters the covered artwork.
+private struct MagicApertureMark: View, Animatable {
+    var progress: Double
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            let radius = min(size.width, size.height) * 0.44
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            let amount = min(1, max(0, progress))
+            let gold = Color(red: 0.79, green: 0.59, blue: 0.38)
+            func point(_ angle: Double, _ ring: Double) -> CGPoint {
+                CGPoint(x: center.x + CGFloat(cos(angle) * ring) * radius,
+                        y: center.y + CGFloat(sin(angle) * ring) * radius)
+            }
+            func circle(_ scale: Double) -> Path {
+                let r = radius * CGFloat(scale)
+                return Path(ellipseIn: CGRect(x: center.x-r, y: center.y-r, width: 2*r, height: 2*r))
+            }
+            context.fill(circle(1.1), with: .color(.primary.opacity(0.07)))
+            context.stroke(circle(1), with: .color(.primary.opacity(0.38)), lineWidth: 1)
+            for blade in 0..<6 {
+                let angle = Double(blade) * .pi / 3 + 0.54 * amount
+                var shape = Path()
+                shape.move(to: point(angle - 0.45, 0.91))
+                shape.addLine(to: point(angle + 0.48, 0.91))
+                shape.addLine(to: point(angle + 0.74, 0.28 + 0.51 * amount))
+                shape.closeSubpath()
+                context.fill(shape, with: .color(blade.isMultiple(of: 2) ? gold.opacity(0.78) : .primary.opacity(0.51)))
+            }
+            context.stroke(circle(0.18 + 0.38 * amount), with: .color(gold.opacity(0.46 * amount)), lineWidth: 1)
         }
     }
 }

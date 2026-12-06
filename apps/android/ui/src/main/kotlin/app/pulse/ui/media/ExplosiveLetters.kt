@@ -3,6 +3,7 @@ package app.pulse.ui.media
 import android.os.Build
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.LocalPulseGentleMotion
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -33,13 +35,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
@@ -47,6 +54,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.text.BreakIterator
 import java.util.Locale
+import kotlin.math.sin
 
 private const val EXPLOSIVE_PAGE_LENGTH = 12
 
@@ -160,7 +168,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         when {
             reading -> {
-                Text(content, color = color, fontSize = 15.sp, lineHeight = 20.sp)
+                SelectionContainer { Text(content, color = color, fontSize = 15.sp, lineHeight = 22.sp) }
                 ExplosiveAction("Scatter letters", color) { open() }
             }
             !opened -> {
@@ -168,6 +176,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                 ExplosiveAction("Read without animation", color) { reading = true }
             }
             else -> {
+                Text("EXPLOSIVE LETTERS", color = color, fontSize = 10.sp, letterSpacing = 1.9.sp,
+                    fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
                         assembled -> "Letters gathered"
@@ -176,7 +186,9 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     }, color = color, fontSize = 12.sp,
                 )
                 if (assembled) {
-                    Text(page.joinToString(""), color = color, fontSize = 15.sp)
+                    SelectionContainer {
+                        Text(page.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
+                    }
                 } else {
                     val renderedPage = pageIndex
                     val renderedPass = pass
@@ -188,7 +200,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     }
                     Text(page.mapIndexed { index, letter ->
                         if (index in gathered || letter.all { it.isWhitespace() }) letter else "·"
-                    }.joinToString(""), color = color, fontSize = 15.sp)
+                    }.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
                 }
                 if (pages.size > 1) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -226,11 +238,13 @@ private fun ExplosiveLetterField(
     val trayBottomPx = with(density) { (trayTop + 48.dp).toPx() }
     val fieldWidthPx = widthPx * columns
     Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
+        ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
         Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
             .border(1.dp, color.copy(alpha = .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
-            Text("Gather letters here", color = color.copy(alpha = .82f), fontSize = 11.sp)
+            Text("COLLECT LETTERS", color = color.copy(alpha = .9f), fontSize = 10.sp,
+                letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
         }
         for ((destination, index) in order.withIndex()) if (index !in gathered) {
             androidx.compose.runtime.key(index) {
@@ -238,7 +252,8 @@ private fun ExplosiveLetterField(
                 val x = destination % columns
                 val y = destination / columns
                 val pose = authoredPose(index, playback)
-                val accentMotion = if (gentle) .4f else 1f
+                val accentMotion = if (gentle) .32f else 1f
+                val flight = sin(Math.PI * playback.coerceIn(0f, 1f)).toFloat() * accentMotion
                 val bowSize = minOf(widthPx, cellPx) * accentMotion
                 val dx = (source % columns - x) * widthPx * (1f - pose.progress)
                 val dy = (source / columns - y) * cellPx * (1f - pose.progress) + pose.bow * bowSize
@@ -259,19 +274,51 @@ private fun ExplosiveLetterField(
                     .graphicsLayer {
                         translationX = (dx + drag.x).coerceIn(-x * widthPx, fieldWidthPx - (x + 1) * widthPx)
                         translationY = (dy + drag.y).coerceIn(-y * cellPx, trayBottomPx - (y + 1) * cellPx)
-                        rotationZ = pose.tilt * 35f * accentMotion
+                        rotationZ = pose.tilt * 62f * accentMotion
+                        scaleX = 1f + .10f * flight
+                        scaleY = 1f + .10f * flight
                     }.then(dragModifier)
                     .clickable(enabled = ready, role = Role.Button) { gather(index) }
                     .semantics { contentDescription = "Gather ${page[index]}" },
                     contentAlignment = Alignment.Center) {
                     Box(Modifier.padding(2.dp).widthIn(min = 34.dp).heightIn(min = 32.dp)
-                        .background(color.copy(alpha = .085f), RoundedCornerShape(8.dp))
-                        .border(1.dp, color.copy(alpha = .18f), RoundedCornerShape(8.dp))
+                        .background(Brush.verticalGradient(listOf(color.copy(alpha = .15f + .08f * flight),
+                            color.copy(alpha = .05f))), RoundedCornerShape(8.dp))
+                        .border(1.dp, color.copy(alpha = .26f + .18f * flight), RoundedCornerShape(8.dp))
                         .padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                        Text(page[index], color = color, fontSize = 16.sp)
+                        Text(page[index], color = color, fontSize = 18.sp, fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Medium, maxLines = 1)
                     }
                 }
             }
+        }
+    }
+}
+
+/** An original letterpress stage: a wide wash, three engraved arcs, and a short traveling highlight. */
+@Composable
+private fun ExplosiveStage(ink: Color, fraction: Float, gentle: Boolean, modifier: Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        if (w <= 0f || h <= 0f) return@Canvas
+        val x = w * (.22f + .56f * fraction.coerceIn(0f, 1f))
+        val flare = sin(Math.PI * fraction.coerceIn(0f, 1f)).toFloat() * if (gentle) .3f else 1f
+        val warm = Color(0xFFDDB071)
+        drawRoundRect(
+            brush = Brush.radialGradient(listOf(warm.copy(alpha = .10f + .10f * flare),
+                ink.copy(alpha = .055f), Color.Transparent), Offset(x, h * .35f), maxOf(w, h) * .83f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(12.dp.toPx()),
+        )
+        repeat(3) { i ->
+            val y = h * (.24f + i * .16f)
+            drawPath(Path().apply {
+                moveTo(w * .07f, y + h * .12f)
+                cubicTo(w * .29f, y - h * .19f, w * .71f, y + h * .17f, w * .93f, y - h * .08f)
+            }, ink.copy(alpha = .075f + .055f * flare), style = Stroke((.7.dp).toPx()))
+        }
+        if (flare > .001f) {
+            drawCircle(warm.copy(alpha = .55f * flare), (1.65.dp).toPx(), Offset(x, h * .32f))
         }
     }
 }

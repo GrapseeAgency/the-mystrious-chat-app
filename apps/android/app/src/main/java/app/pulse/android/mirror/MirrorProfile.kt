@@ -876,7 +876,10 @@ private fun anuxeveLabel(state: String, kind: String?) = when (state) {
 
 @Composable
 private fun AnuxeveActionRows(state: String, kind: String?, busy: Boolean, onAction: (String) -> Unit) {
-    Text(anuxeveLabel(state, kind), color = MirrorArt.TextSoft, fontSize = 12.sp)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ConnectionSignalMark(kind, state, MirrorArt.TextSoft, Modifier.size(16.dp))
+        Text(anuxeveLabel(state, kind), color = MirrorArt.TextSoft, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+    }
     anuxeveActions(state, kind).forEach { (action,label) ->
         androidx.compose.material3.OutlinedButton(onClick = { onAction(action) }, enabled = !busy,
             modifier = Modifier.fillMaxWidth()) { Text(label, color = MirrorArt.Text) }
@@ -1008,7 +1011,9 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     ) {
         ConnectionRecoveryControls(bound,peer,current()&&resumed()&&pending==null,recoveryRevision){retry++}
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MirrorLucideIcon(if (state == "connected") "LCheck" else "LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
+            ConnectionSignalMark(value?.signalKind, state, BotanicalChrome.accent,
+                scene = "$owner:$peer:$epoch", motion = readError == null &&
+                    lifecycle == androidx.lifecycle.Lifecycle.State.RESUMED)
             Text(if (state == null || state == "none") "Connect" else anuxeveLabel(state, value?.signalKind),
                 color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
@@ -1032,7 +1037,12 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                             contentColor = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.accent),
                         ),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text(if (pending == action) "Saving…" else label) }
+                    ) {
+                        ConnectionSignalMark(if (action == "accept") value.signalKind else action,
+                            null, androidx.compose.material3.LocalContentColor.current, Modifier.size(17.dp))
+                        Spacer(Modifier.width(7.dp))
+                        Text(if (pending == action) "Saving…" else label, fontWeight = FontWeight.SemiBold)
+                    }
                 } else {
                     androidx.compose.material3.TextButton(
                         onClick = { if (action == "remove") removeRevision = value.revision else submit(action, value.revision) },

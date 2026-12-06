@@ -1,6 +1,16 @@
 package app.pulse.feature.stories
 
 import android.graphics.Paint
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import app.pulse.ui.LocalPulseReducedMotion
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -145,7 +155,10 @@ fun StoryConstellationSheet(
     ModalBottomSheet(onDismissRequest=onClose){
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(20.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-                Text("Starlink",style=MaterialTheme.typography.headlineSmall,modifier=Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    Text("Story constellation", style=MaterialTheme.typography.labelMedium, color=MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Starlink",style=MaterialTheme.typography.headlineMedium)
+                }
                 TextButton(onClick=onClose){Text("Close")}
             }
             if(candidateCursor!=null&&current())TextButton(enabled=!busy&&opening==null,onClick={
@@ -159,7 +172,7 @@ fun StoryConstellationSheet(
             else{
                 Text(if(g.canEdit)"Connect your active stories into a constellation. Up to three links per story." else "The author’s active story constellation.")
                 val destinations=g.nodes.filter{it.id!=storyId && (it.id in available || g.linked(storyId,it.id))}.map{it.id}.toSet()
-                StarlinkCanvas(g, available = destinations, enabled = !busy && opening==null, onOpen = { open(it) })
+                StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening==null, onOpen = { open(it) })
                 if(g.hasMore)Text("Showing the selected story, linked stories, and a limited page of active stories.",style=MaterialTheme.typography.bodySmall)
                 g.nextCandidatesCursor?.let{next->
                     TextButton(enabled=!busy&&opening==null,onClick={
@@ -172,8 +185,9 @@ fun StoryConstellationSheet(
                     val linked=g.linked(storyId,node.id)
                     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(4.dp)){
                         Column(Modifier.weight(1f)){
-                            Text("${index+1}. ${node.label}",maxLines=2,style=MaterialTheme.typography.bodyMedium)
-                            Text(if(active)"Current story" else if(linked)"Linked" else "Unlinked",style=MaterialTheme.typography.bodySmall)
+                            Text("${index+1}. ${node.label}",style=MaterialTheme.typography.titleSmall)
+                            Text(if(active)"Current story" else if(linked)"Linked" else "Unlinked",
+                                style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if(!active && node.id in destinations)TextButton(
                             onClick={open(node.id)},
@@ -198,55 +212,116 @@ fun StoryConstellationSheet(
 
 private fun starPositions(graph: StarlinkGraph, size: Size): Map<String, Offset> {
     val center = Offset(size.width / 2, size.height / 2)
-    val nodeCount = graph.nodes.size
-    if (nodeCount <= 1) return graph.nodes.associate { it.id to center }
-    val ringRadius = minOf(size.width, size.height) * .39f
-    val outerCount = if (nodeCount <= 12) nodeCount else minOf(16, (nodeCount * 2 + 2) / 3)
-    return graph.nodes.mapIndexed { index, node ->
-        val outer = index < outerCount
-        val count = if (outer) outerCount else nodeCount - outerCount
-        val slot = if (outer) index.toDouble() else index - outerCount + .5
-        val angle = 2.0 * Math.PI * slot / count - Math.PI / 2
-        val r = if (outer) ringRadius else ringRadius * .53f
-        node.id to Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r)
-    }.toMap()
+    val satellites = graph.nodes.filterNot { it.id == graph.storyId }
+    val outerCount = if (satellites.size <= 10) satellites.size else minOf(14, (satellites.size * 2 + 2) / 3)
+    val radius = minOf(size.width, size.height) * .38f
+    return buildMap {
+        put(graph.storyId, center)
+        satellites.forEachIndexed { index, node ->
+            val outer = index < outerCount
+            val count = if (outer) outerCount else satellites.size - outerCount
+            val slot = if (outer) index.toDouble() else index - outerCount + .5
+            val angle = 2 * Math.PI * slot / count - Math.PI / 2
+            val r = radius * if (outer) 1f else .57f
+            put(node.id, Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
+        }
+    }
+}
+
+private fun revealPhase(frame: Float, start: Float, span: Float): Float {
+    val t = ((frame - start) / span).coerceIn(0f, 1f)
+    return t * t * (3 - 2 * t)
+}
+
+private fun starFacet(center: Offset, radius: Float) = Path().apply {
+    val x = center.x
+    val y = center.y
+    val waist = radius * .26f
+    moveTo(x, y - radius)
+    quadraticBezierTo(x + waist, y - waist, x + radius, y)
+    quadraticBezierTo(x + waist, y + waist, x, y + radius)
+    quadraticBezierTo(x - waist, y + waist, x - radius, y)
+    quadraticBezierTo(x - waist, y - waist, x, y - radius)
+    close()
 }
 
 @Composable
-private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, enabled: Boolean, onOpen: (String) -> Unit) {
+private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: String?, enabled: Boolean, onOpen: (String) -> Unit) {
     val openStory by rememberUpdatedState(onOpen)
+    val reduced = LocalPulseReducedMotion.current
+    val topology = g.nodes.map { it.id } to g.edges.toSet()
+    val time = remember(g.storyId, topology) { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(time, reduced) {
+        if (reduced) time.snapTo(1f) else if (time.value < 1f) time.animateTo(1f, tween(860, easing = LinearEasing))
+    }
+    val numeral = remember {
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.rgb(247, 232, 199)
+            textAlign = Paint.Align.CENTER
+            isFakeBoldText = true
+        }
+    }
     Canvas(
-        Modifier.fillMaxWidth().height(230.dp)
+        Modifier.fillMaxWidth().height(248.dp).clip(RoundedCornerShape(20.dp))
             .semantics { contentDescription = "Constellation of ${g.nodes.size} stories. Accessible story actions are listed below." }
-            .pointerInput(g, available, enabled) {
+            .pointerInput(g.storyId, topology, available, enabled) {
                 if (!enabled || available.isEmpty()) return@pointerInput
                 detectTapGestures { hit ->
                     val nodes = starPositions(g, Size(size.width.toFloat(), size.height.toFloat()))
                     val nearest = nodes.minByOrNull { (_, center) -> (center - hit).getDistanceSquared() }
                     val touchRadius = 24.dp.toPx()
-                    // Choose among all drawn stars first: tapping an unavailable
-                    // star must not open a different nearby story.
-                    if (nearest != null && nearest.key != g.storyId && nearest.key in available &&
-                        (nearest.value - hit).getDistanceSquared() <= touchRadius * touchRadius) {
+                    if (nearest != null && nearest.key in available &&
+                        (nearest.value - hit).getDistanceSquared() <= touchRadius * touchRadius &&
+                        time.value >= .55f) {
                         openStory(nearest.key)
                     }
                 }
             },
-    ){
-        drawRect(Color(0xFF111D2C))
-        val positions = starPositions(g, size)
-        g.edges.forEach{edge->
-            val a=positions[edge.lowId];val b=positions[edge.highId]
-            if(a!=null&&b!=null)drawLine(Color(0xFFCAA66D),a,b,strokeWidth=1.5.dp.toPx())
+    ) {
+        val t = time.value
+        val center = Offset(size.width * .5f, size.height * .5f)
+        val orbit = minOf(size.width, size.height) * .38f
+        val brass = Color(0xFFE3B77E)
+        drawRect(Brush.radialGradient(listOf(Color(0xFF273047), Color(0xFF121A2A), Color(0xFF0B101C)),
+            center = center, radius = maxOf(size.width, size.height) * .67f))
+        for (scale in listOf(.57f, 1f)) {
+            drawCircle(Color(0xFF91A9C6).copy(alpha = .18f), orbit * scale, center, style = Stroke(.75.dp.toPx()))
         }
-        g.nodes.forEachIndexed{index,node->
-            val p=positions.getValue(node.id)
-            val r=if(node.id==g.storyId)13.dp.toPx() else 10.dp.toPx()
-            drawCircle(Color(0x44F4DDA8),r*1.35f,p)
-            drawCircle(if(node.id==g.storyId)Color(0xFFF4DDA8) else Color(0xFF7897B7),r,p)
-            drawIntoCanvas{canvas->
-                val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply{color=android.graphics.Color.rgb(17,29,44);textSize=10.dp.toPx();textAlign=Paint.Align.CENTER;isFakeBoldText=true}
-                canvas.nativeCanvas.drawText((index+1).toString(),p.x,p.y-(paint.ascent()+paint.descent())/2,paint)
+        val positions = starPositions(g, size)
+        g.edges.sortedWith(compareBy({ it.lowId }, { it.highId })).forEachIndexed { i, edge ->
+            val startsAtAnchor = edge.highId == g.storyId
+            val a = positions[if (startsAtAnchor) edge.highId else edge.lowId]
+            val b = positions[if (startsAtAnchor) edge.lowId else edge.highId]
+            if (a == null || b == null) return@forEachIndexed
+            val draw = revealPhase(t, .20f + .11f * i / maxOf(1, g.edges.size - 1), .55f)
+            if (draw <= 0f) return@forEachIndexed
+            val end = a + (b - a) * draw
+            drawLine(brass.copy(alpha = .16f * draw), a, end, 4.dp.toPx(), StrokeCap.Round)
+            drawLine(Brush.linearGradient(listOf(brass, Color(0xFFCFDFF6)), a, b), a, end, 1.1.dp.toPx(),
+                StrokeCap.Round, alpha = draw * .9f)
+        }
+        g.nodes.forEachIndexed { i, node ->
+            val p = positions.getValue(node.id)
+            val anchor = node.id == g.storyId
+            val linked = g.linked(g.storyId, node.id)
+            val light = when {
+                anchor || linked -> brass
+                node.id in available -> Color(0xFFBED6F1)
+                else -> Color(0xFF859AB2)
+            }
+            val reveal = revealPhase(t, if (anchor) 0f else .36f, if (anchor) .4f else .40f)
+            if (reveal <= 0f) return@forEachIndexed
+            val r = if (anchor) 11.dp.toPx() else 7.dp.toPx()
+            if (anchor || pending == node.id) {
+                drawCircle(light.copy(alpha = .56f * reveal), r * 1.73f, p, style = Stroke(.85.dp.toPx()))
+            }
+            drawCircle(light.copy(alpha = .11f * reveal), r * 1.48f, p)
+            drawPath(starFacet(p, r * (.65f + .35f * reveal)), light.copy(alpha = reveal))
+            drawCircle(Color(0xFFFDF4DE).copy(alpha = reveal), 1.5.dp.toPx(), p)
+            drawIntoCanvas { canvas ->
+                numeral.textSize = 11.dp.toPx()
+                numeral.alpha = (255 * reveal).toInt()
+                canvas.nativeCanvas.drawText((i + 1).toString(), p.x, p.y + r + 12.dp.toPx(), numeral)
             }
         }
     }

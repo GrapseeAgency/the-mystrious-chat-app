@@ -12,10 +12,13 @@ import android.util.LruCache
 import android.view.View
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -30,9 +33,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.ui.LocalPulseReducedMotion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -73,21 +80,32 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
     }
     val context = LocalContext.current
     val reduced = LocalPulseReducedMotion.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var playing by remember(id, reaction, reduced) { mutableStateOf(false) }
     var started by remember(id, reaction, reduced) { mutableStateOf(false) }
-    val atlas by produceState<Bitmap?>(null, reaction, playing, reduced) {
+    DisposableEffect(lifecycle, id, reaction, reduced) {
+        val observer = LifecycleEventObserver { _, _ ->
+            active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+            if (!active) { playing = false; started = false }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    val atlas by produceState<Bitmap?>(null, reaction, playing, reduced, active) {
         value = null
-        if (playing && !reduced) {
+        if (playing && !reduced && active) {
             value = withContext(Dispatchers.IO) { loadReactionBitmap(context, reaction, true) }
             if (value == null) playing = false
         }
     }
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
     Box(Modifier.size(120.dp).clickable(
-        enabled = !reduced, role = Role.Button, onClickLabel = "Play ${reaction.title} reaction"
+        enabled = !reduced && active, role = Role.Button, onClickLabel = "Play ${reaction.title} reaction"
     ) { if (!playing) playing = true }.semantics { contentDescription = reaction.title + " reaction" },
         contentAlignment = Alignment.Center) {
-        if (!started || !playing || reduced) ReactionObjectPoster(reaction, Modifier.matchParentSize())
-        if (playing && !reduced) atlas?.let {
+        if (!started || !playing || reduced || !active) ReactionObjectPoster(reaction, Modifier.matchParentSize())
+        if (playing && !reduced && active) atlas?.let {
             val begin by rememberUpdatedState { started = true }
             val finish by rememberUpdatedState { started = false; playing = false }
             AndroidView(
@@ -97,6 +115,9 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
                 update = {},
             )
         }
+    }
+        Text(reaction.title.uppercase(java.util.Locale.ROOT), color = ink, fontSize = 10.sp,
+            letterSpacing = 1.6.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

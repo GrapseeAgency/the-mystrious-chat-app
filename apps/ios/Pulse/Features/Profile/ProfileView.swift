@@ -1301,7 +1301,11 @@ private struct AnuxeveActions: View {
     let run: (String)->Void
     var body: some View {
         VStack(alignment:.leading,spacing:6) {
-            Text(anuxeveStateLabel(state, kind: kind)).font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 6) {
+                ConnectionSignalMark(signal: kind, state: state, tint: .secondary)
+                    .frame(width: 16, height: 16)
+                Text(anuxeveStateLabel(state, kind: kind)).font(.caption.weight(.medium)).foregroundStyle(.secondary)
+            }
             ForEach(anuxeveActions(state, kind: kind).map { $0.0 },id:\.self) { action in
                 Button(anuxeveActions(state, kind: kind).first { $0.0 == action }?.1 ?? action) { run(action) }.buttonStyle(.bordered).disabled(busy)
                     .frame(minHeight:44)
@@ -1339,11 +1343,15 @@ struct AnuxevePeerPanel: View {
             ConnectionRecoveryPanel(api:api,peer:peer,visible:owns(api,epoch,stamp)&&pending==nil,
                 revision:connectionRecoveryRevision,owns:{owns(api,epoch,stamp)},onReload:{retry+=1})
                 .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
-            Label(pair.map { $0.state == "none" ? "Connect" : anuxeveStateLabel($0.state, kind: $0.signalKind) } ?? "Connect",
-                  systemImage: pair?.state == "connected" ? "checkmark.circle.fill" : "sparkle")
-                .font(.headline)
-                .foregroundStyle(PulseTheme.titleOnPanel)
-                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                ConnectionSignalMark(signal: pair?.signalKind, state: pair?.state, tint: accent, motion: readError == nil)
+                    .frame(width: 22, height: 22)
+                    .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
+                Text(pair.map { $0.state == "none" ? "Connect" : anuxeveStateLabel($0.state, kind: $0.signalKind) } ?? "Connect")
+                    .font(.headline)
+                    .foregroundStyle(PulseTheme.titleOnPanel)
+                    .accessibilityAddTraits(.isHeader)
+            }
             Text(detail).font(.subheadline).foregroundStyle(PulseTheme.textSecondary)
             if let pair {
                 let choices = anuxeveActions(pair.state, kind: pair.signalKind, supportsFlare: pair.supportsFlare == true)
@@ -1351,7 +1359,13 @@ struct AnuxevePeerPanel: View {
                 ForEach(ordered.map { $0.0 }, id: \.self) { action in
                     let label = pending?.action == action ? "Saving…" : choices.first { $0.0 == action }?.1 ?? action
                     if action == "spark" || action == "flare" || action == "accept" {
-                        Button(label) { submit(action, pair.revision) }
+                        Button { submit(action, pair.revision) } label: {
+                            HStack(spacing: 7) {
+                                ConnectionSignalMark(signal: action == "accept" ? pair.signalKind : action, state: nil, tint: .white)
+                                    .frame(width: 17, height: 17)
+                                Text(label).fontWeight(.semibold)
+                            }
+                        }
                             .buttonStyle(.borderedProminent).tint(accent)
                             .disabled(pending != nil || readError != nil)
                             .frame(minHeight: 44)

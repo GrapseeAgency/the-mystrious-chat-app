@@ -899,10 +899,15 @@ private struct StarlinkSheet:View {
                         Text(error).foregroundStyle(.secondary)
                         Button("Retry"){retry+=1}
                     }else if let g=freshGraph,g.candidateCursor==candidateCursor{
-                        Text(g.canEdit ? "Connect your active stories into a constellation. Up to three links per story." : "The author’s active story constellation.")
-                            .font(.subheadline).foregroundStyle(.secondary)
+                        VStack(alignment: .leading, spacing: 7) {
+                            Text("Story constellation").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                            Text(g.canEdit ? "Connect your stories" : "Stories in orbit")
+                                .font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
+                            Text(g.canEdit ? "Up to three links per active story." : "This map shows the author’s visible links.")
+                                .font(.subheadline).foregroundStyle(.secondary)
+                        }
                         let destinations=Set(g.nodes.filter { $0.id != target.id && (available.contains($0.id) || g.linked(target.id,$0.id)) }.map(\.id))
-                        StarlinkCanvas(graph:g, openable: busy ? [] : destinations, onSelect:open)
+                        StarlinkCanvas(graph:g, openable: busy ? [] : destinations, pending:opening, onSelect:open)
                         if g.hasMore{Text("Showing the selected story, linked stories, and a limited page of active stories.").font(.caption).foregroundStyle(.secondary)}
                         if let next=g.nextCandidatesCursor{
                             Button("Older active stories"){
@@ -1014,53 +1019,156 @@ private struct StarlinkSheet:View {
         }catch{if current{actionError="Link not confirmed. Refresh and try again."}}
     }
 }
-private struct StarlinkCanvas:View {
-    let graph:StarlinkGraph
+private struct StarlinkCanvas: View {
+    let graph: StarlinkGraph
     let openable: Set<String>
-    let onSelect:(String)->Void
-    private func position(_ index:Int,_ size:CGSize)->CGPoint{
-        let n = graph.nodes.count
-        if n <= 1 { return CGPoint(x: size.width / 2, y: size.height / 2) }
-        let outerCount = n <= 12 ? n : min(16, (n * 2 + 2) / 3)
-        let outer = index < outerCount
-        let count = outer ? outerCount : n - outerCount
-        let slot = outer ? Double(index) : Double(index - outerCount) + 0.5
-        let angle = 2 * Double.pi * slot / Double(count) - Double.pi / 2
-        let radius = min(size.width,size.height) * 0.39 * (outer ? 1 : 0.53)
-        return CGPoint(x:size.width/2+CGFloat(cos(angle))*radius,y:size.height/2+CGFloat(sin(angle))*radius)
+    let pending: String?
+    let onSelect: (String) -> Void
+    @Environment(\.accessibilityReduceMotion) private var systemReducedMotion
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReducedMotion = false
+    @State private var drawn: Topology?
+    @State private var progress: Double = 0
+
+    private struct Topology: Equatable {
+        let anchor: String
+        let nodes: [String]
+        let edges: Set<StarlinkEdge>
     }
-    var body:some View{
-        GeometryReader{geo in
-            ZStack{
-                RoundedRectangle(cornerRadius:16).fill(Color(red:0.067,green:0.114,blue:0.173))
-                Canvas{context,size in
-                    let points=Dictionary(uniqueKeysWithValues:graph.nodes.enumerated().map{($0.element.id,position($0.offset,size))})
-                    for edge in graph.edges{
-                        if let a=points[edge.lowId],let b=points[edge.highId]{
-                            var path=Path();path.move(to:a);path.addLine(to:b)
-                            context.stroke(path,with:.color(Color(red:0.79,green:0.65,blue:0.43)),lineWidth:1.4)
-                        }
+    private struct Run: Equatable {
+        let topology: Topology
+        let still: Bool
+    }
+    private var topology: Topology {
+        Topology(anchor: graph.storyId, nodes: graph.nodes.map(\.id), edges: Set(graph.edges))
+    }
+    private var still: Bool { systemReducedMotion || appReducedMotion || intensity == .still }
+    private var revealed: Double { still ? 1 : (drawn == topology ? progress : 0) }
+
+    private func points(_ size: CGSize) -> [String: CGPoint] {
+        let center = CGPoint(x: size.width / 2, y: size.height / 2)
+        let satellites = graph.nodes.filter { $0.id != graph.storyId }
+        let outerCount = satellites.count <= 10 ? satellites.count : min(14, (satellites.count * 2 + 2) / 3)
+        let radius = min(size.width, size.height) * 0.38
+        var positions = [graph.storyId: center]
+        for (index, node) in satellites.enumerated() {
+            let outer = index < outerCount
+            let count = outer ? outerCount : satellites.count - outerCount
+            let slot = outer ? Double(index) : Double(index - outerCount) + 0.5
+            let angle = 2 * Double.pi * slot / Double(count) - Double.pi / 2
+            let r = radius * (outer ? 1 : 0.57)
+            positions[node.id] = CGPoint(x: center.x + CGFloat(cos(angle)) * r, y: center.y + CGFloat(sin(angle)) * r)
+        }
+        return positions
+    }
+
+    private func phase(_ time: Double, _ start: Double, _ span: Double) -> Double {
+        let t = min(1, max(0, (time - start) / span))
+        return t * t * (3 - 2 * t)
+    }
+    private func circle(_ center: CGPoint, _ radius: CGFloat) -> Path {
+        Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2))
+    }
+    private func facet(_ p: CGPoint, _ radius: CGFloat) -> Path {
+        let waist = radius * 0.26
+        var gem = Path()
+        gem.move(to: CGPoint(x: p.x, y: p.y - radius))
+        gem.addQuadCurve(to: CGPoint(x: p.x + radius, y: p.y), control: CGPoint(x: p.x + waist, y: p.y - waist))
+        gem.addQuadCurve(to: CGPoint(x: p.x, y: p.y + radius), control: CGPoint(x: p.x + waist, y: p.y + waist))
+        gem.addQuadCurve(to: CGPoint(x: p.x - radius, y: p.y), control: CGPoint(x: p.x - waist, y: p.y + waist))
+        gem.addQuadCurve(to: CGPoint(x: p.x, y: p.y - radius), control: CGPoint(x: p.x - waist, y: p.y - waist))
+        gem.closeSubpath()
+        return gem
+    }
+
+    var body: some View {
+        let topology = topology
+        let time = revealed
+        GeometryReader { geo in
+            Canvas { context, size in
+                let center = CGPoint(x: size.width / 2, y: size.height / 2)
+                let orbit = min(size.width, size.height) * 0.38
+                let brass = Color(red: 0.89, green: 0.72, blue: 0.49)
+                let glacial = Color(red: 0.81, green: 0.87, blue: 0.96)
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(
+                    Gradient(colors: [Color(red: 0.15, green: 0.19, blue: 0.28),
+                                      Color(red: 0.07, green: 0.10, blue: 0.16),
+                                      Color(red: 0.04, green: 0.06, blue: 0.11)]),
+                    center: center, startRadius: 0, endRadius: max(size.width, size.height) * 0.67))
+                for scale in [CGFloat(0.57), CGFloat(1)] {
+                    context.stroke(circle(center, orbit * scale), with: .color(glacial.opacity(0.18)), lineWidth: 0.75)
+                }
+                let positions = points(size)
+                let edges = graph.edges.sorted { a, b in
+                    a.lowId == b.lowId ? a.highId < b.highId : a.lowId < b.lowId
+                }
+                for (i, edge) in edges.enumerated() {
+                    let startsAtAnchor = edge.highId == graph.storyId
+                    guard let a = positions[startsAtAnchor ? edge.highId : edge.lowId],
+                          let b = positions[startsAtAnchor ? edge.lowId : edge.highId] else { continue }
+                    let draw = phase(time, 0.20 + 0.11 * Double(i) / Double(max(1, edges.count - 1)), 0.55)
+                    guard draw > 0 else { continue }
+                    let end = CGPoint(x: a.x + (b.x - a.x) * CGFloat(draw), y: a.y + (b.y - a.y) * CGFloat(draw))
+                    var path = Path()
+                    path.move(to: a)
+                    path.addLine(to: end)
+                    context.stroke(path, with: .color(brass.opacity(0.16 * draw)),
+                                   style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    context.stroke(path, with: .linearGradient(
+                        Gradient(colors: [brass.opacity(0.9 * draw), glacial.opacity(0.9 * draw)]),
+                        startPoint: a, endPoint: b), style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+                }
+                for (i, node) in graph.nodes.enumerated() {
+                    guard let p = positions[node.id] else { continue }
+                    let anchor = node.id == graph.storyId
+                    let linked = graph.linked(graph.storyId, node.id)
+                    let light = anchor || linked ? brass : openable.contains(node.id) ? glacial : Color(red: 0.52, green: 0.60, blue: 0.70)
+                    let reveal = phase(time, anchor ? 0 : 0.36, 0.40)
+                    guard reveal > 0 else { continue }
+                    let radius: CGFloat = anchor ? 11 : 7
+                    if anchor || pending == node.id {
+                        context.stroke(circle(p, radius * 1.73), with: .color(light.opacity(0.56 * reveal)), lineWidth: 0.85)
                     }
-                }.accessibilityHidden(true)
-                ForEach(Array(graph.nodes.enumerated()),id:\.element.id){i,node in
-                    let active=node.id==graph.storyId
-                    Button{onSelect(node.id)}label:{
-                        ZStack{
-                            Circle().fill(Color(red:0.95,green:0.86,blue:0.66).opacity(0.18)).frame(width:active ? 36:29,height:active ? 36:29)
-                            Circle().fill(active ? Color(red:0.95,green:0.86,blue:0.66):Color(red:0.47,green:0.59,blue:0.72)).frame(width:active ? 26:22,height:active ? 26:22)
-                            Text("\(i+1)").font(.system(size:10,weight:.bold)).foregroundStyle(Color.black.opacity(0.85))
-                        }
-                    }.buttonStyle(.plain)
-                        .disabled(!openable.contains(node.id))
-                        .position(position(i,geo.size))
-                        .accessibilityLabel("Story \(i+1), \(node.label)")
-                        .accessibilityValue(active ? "Current story" : openable.contains(node.id) ? "Openable" : "Not in this feed")
+                    context.fill(circle(p, radius * 1.48), with: .color(light.opacity(0.11 * reveal)))
+                    context.fill(facet(p, radius * CGFloat(0.65 + 0.35 * reveal)), with: .color(light.opacity(reveal)))
+                    context.fill(circle(p, 1.5), with: .color(Color(red: 0.99, green: 0.96, blue: 0.87).opacity(reveal)))
+                    context.draw(Text(String(i + 1)).font(.system(size: 11, weight: .semibold, design: .monospaced))
+                        .foregroundColor(Color(red: 0.97, green: 0.91, blue: 0.78).opacity(reveal)),
+                        at: CGPoint(x: p.x, y: p.y + radius + 9))
                 }
             }
-        }.frame(height:240)
+            .contentShape(Rectangle())
+            .gesture(SpatialTapGesture().onEnded { tap in
+                let distance: (CGPoint) -> CGFloat = { point in
+                    let dx = tap.location.x - point.x, dy = tap.location.y - point.y
+                    return dx * dx + dy * dy
+                }
+                // Include unavailable stars when finding the nearest glyph.
+                guard time >= 0.55, let nearest = points(geo.size).min(by: { distance($0.value) < distance($1.value) }),
+                      distance(nearest.value) <= 24 * 24, openable.contains(nearest.key) else { return }
+                onSelect(nearest.key)
+            })
+        }
+        .frame(height: 248)
+        .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityLabel("Constellation of \(graph.nodes.count) stories. Accessible story actions are listed below.")
+        .task(id: Run(topology: topology, still: still)) {
+            if drawn != topology { progress = 0; drawn = topology }
+            if still { progress = 1 }
+            guard progress < 1 else { return }
+            let clock = ContinuousClock()
+            let start = clock.now
+            let duration = 0.86
+            while !Task.isCancelled {
+                let components = start.duration(to: clock.now).components
+                let elapsed = Double(components.seconds) + Double(components.attoseconds) / 1e18
+                progress = min(1, elapsed / duration)
+                if progress >= 1 { return }
+                do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+            }
+        }
     }
 }
-
 
 /// One viewer-wide latch. Headphone loss immediately silences both owned
 /// tracks, and the video stays silent across subsequent stories in that viewer.
