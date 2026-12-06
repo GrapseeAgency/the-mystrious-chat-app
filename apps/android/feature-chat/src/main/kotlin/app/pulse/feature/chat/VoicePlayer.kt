@@ -37,6 +37,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -87,6 +94,8 @@ class VoicePlayer @Inject constructor(
     private var foreground: (() -> Boolean)? = null
     private var mediaCopy: ChatDocumentCopy? = null
     private var watch: Job? = null
+    private var authorityWatch: Job? = null
+    private var reviewedRowLive = false
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
     private var focusListener: AudioManager.OnAudioFocusChangeListener? = null
     private var receiverActive = false
@@ -101,7 +110,36 @@ class VoicePlayer @Inject constructor(
         return Source(message, bound, bound?.attachmentSessionKey())
     }
 
-    private fun authorized() = source?.available() == true && foreground?.invoke() == true
+    private fun presentationCurrent() = source?.available() == true && foreground?.invoke() == true
+    private fun authorized() = presentationCurrent() && reviewedRowLive
+
+    private fun observeVoiceAuthority(target: Source): kotlinx.coroutines.flow.Flow<Boolean> {
+        val api = target.api ?: return flowOf(false)
+        val reviewed = target.message
+        val room = reviewed.conversationId
+        val row = api.observeMessage(room, reviewed.id)
+        val rootId = reviewed.threadRootId
+        val thread = if (rootId == null) flowOf(true) else combine(
+            api.observeMessage(room, rootId), api.observeThreadAccessDenied(rootId)
+        ) { root, denied -> !denied && app.pulse.domain.sync.threadRootAvailable(root, room, rootId) }
+        val roomAccess = flow {
+            // A push can open a valid room before the first local inbox
+            // snapshot; a confirmed room disappearing is different.
+            var previouslyPresent = false
+            api.observeConversations().collect { rows ->
+                val present = rows.any { it.id == room }
+                if (present) previouslyPresent = true
+                emit(present || !previouslyPresent)
+            }
+        }.distinctUntilChanged()
+        return combine(row, thread, roomAccess) { current, threadAllowed, roomAllowed ->
+            target.available() && threadAllowed && roomAllowed && current != null &&
+                current.id == reviewed.id && current.conversationId == room && current.threadRootId == reviewed.threadRootId &&
+                current.kind == Message.Kind.VOICE && current.audioPath == reviewed.audioPath &&
+                current.expiresAtEpochMs == reviewed.expiresAtEpochMs && !current.isDeleted && !current.viewOnce &&
+                current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false
+        }.distinctUntilChanged()
+    }
     private val audioToken = UUID.randomUUID().toString()
     private val _notices = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val notices = _notices.asSharedFlow()
@@ -148,12 +186,33 @@ class VoicePlayer @Inject constructor(
         watch = scope.launch {
             while (ticket == generation && isActive) {
                 delay(150)
-                if (!authorized()) { release(); break }
+                if (!presentationCurrent()) { release(); break }
+            }
+        }
+        val initialAuthority = MutableStateFlow<Boolean?>(null)
+        authorityWatch = scope.launch {
+            try {
+                observeVoiceAuthority(presentation).collect { allowed ->
+                    if (ticket != generation || !isActive) return@collect
+                    val initial = initialAuthority.value == null
+                    reviewedRowLive = allowed
+                    initialAuthority.value = allowed
+                    if (!allowed) {
+                        release()
+                        if (initial) _notices.tryEmit("This voice note is no longer available.")
+                    }
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (ticket == generation) release()
             }
         }
         loading = scope.launch {
             var copy: ChatDocumentCopy? = null
             try {
+                val allowed = initialAuthority.filterNotNull().first()
+                if (!allowed || ticket != generation || !authorized()) return@launch
                 val fetched = api.openChatAudio(message).getOrThrow()
                 copy = fetched
                 if (!isActive || ticket != generation || !authorized()) return@launch
@@ -312,6 +371,8 @@ class VoicePlayer @Inject constructor(
         player = null
         giveUpAudio()
         watch?.cancel(); watch = null
+        authorityWatch?.cancel(); authorityWatch = null
+        reviewedRowLive = false
         if (receiverActive) {
             receiverActive = false
             runCatching { context.unregisterReceiver(routeLoss) }

@@ -416,12 +416,16 @@ final class PrivateChatVoicePlayback: ObservableObject {
         let id: String
         let path: String
         let expiry: String?
+        let parent: String?
+        let accountStore: ObjectIdentifier
     }
 
     @Published private(set) var state: VoicePlaybackManager.PlaybackState?
     @Published private(set) var loadingId: String?
     private let player = VoicePlaybackManager()
     private var stateObservation: AnyCancellable?
+    private var visibilityObservation: AnyCancellable?
+    private var inboxObservation: AnyCancellable?
     private var task: Task<Void, Never>?
     private var watchdog: Task<Void, Never>?
     private var envelopeTask: Task<Void, Never>?
@@ -445,19 +449,24 @@ final class PrivateChatVoicePlayback: ObservableObject {
         guard session.ready, session.isForeground, message.kind == "audio", message.deletedAt == nil,
               message.viewOnce != true, !message.id.hasPrefix("local_"),
               message.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true,
-              let audioPath = message.audioPath,
+              let audioPath = message.audioPath, let store = session.store,
               let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
                                                    viewer: session.viewer?.id, subject: message.conversationId)
         else { return nil }
-        return Source(scope: scope, id: message.id, path: audioPath, expiry: message.expiresAt)
+        return Source(scope: scope, id: message.id, path: audioPath, expiry: message.expiresAt,
+                      parent: message.parentId, accountStore: ObjectIdentifier(store))
     }
 
     private func stillOwns(_ value: Source, message: WireChatMessage, session: PulseSession, checkRow: Bool = true) -> Bool {
         guard active == value, Self.source(message, session) == value else { return false }
-        if checkRow, let current = try? session.store?.message(id: value.id) {
-            guard Self.source(current, session) == value else { return false }
+        if let root = value.parent, session.threadAccessDenied(rootId: root) { return false }
+        guard checkRow else { return true }
+        guard let store = session.store, (try? store.isDmRetired(value.scope.subject)) == false,
+              let current = try? store.message(id: value.id), Self.source(current, session) == value else { return false }
+        if let root = value.parent {
+            guard let parent = try? store.message(id: root),
+                  PulseRemediationLogic.threadRootAvailable(parent, roomId: value.scope.subject, rootId: root) else { return false }
         }
-        if let root = message.parentId, session.threadAccessDenied(rootId: root) { return false }
         return true
     }
 
@@ -476,9 +485,22 @@ final class PrivateChatVoicePlayback: ObservableObject {
 
         stop()
         active = presented
+        guard stillOwns(presented, message: message, session: session) else {
+            stop()
+            session.toasts.show("This voice note is no longer available.")
+            return
+        }
         let proof = ticket
         let client = session.api
         loadingId = presented.id
+        visibilityObservation = session.messageVisibilityClock.sink { [weak self, weak session] _ in
+            guard let self, let session, self.ticket == proof else { return }
+            if !self.stillOwns(presented, message: message, session: session) { self.stop() }
+        }
+        inboxObservation = session.inboxSnapshots.sink { [weak self] rooms in
+            guard let self, self.ticket == proof else { return }
+            if !rooms.contains(where: { $0.id == presented.scope.subject }) { self.stop() }
+        }
         watchdog = Task { [weak self, weak session] in
             var step = 0
             while !Task.isCancelled, let session, self?.ticket == proof {
@@ -542,6 +564,8 @@ final class PrivateChatVoicePlayback: ObservableObject {
         task?.cancel(); task = nil
         watchdog?.cancel(); watchdog = nil
         envelopeTask?.cancel(); envelopeTask = nil
+        visibilityObservation?.cancel(); visibilityObservation = nil
+        inboxObservation?.cancel(); inboxObservation = nil
         player.stop()
         let held = lease; lease = nil; held?.finish()
         if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
