@@ -11418,6 +11418,10 @@ class PulseRepositoryImpl constructor(
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveMembership(owner, subject) })
             override suspend fun nativeVideoQualityLeaseMillis() =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeVideoQualityLeaseMillis(owner) })
+            override suspend fun nativeLegacyInvitation() =
+                signedGatewayResult(inSignedGateway(scope) { it.nativeLegacyInvitation(owner) })
+            override suspend fun decideNativeLegacyInvitation(state: app.pulse.protocol.NativeLegacyInvitation, action: String, nonce: String) =
+                signedGatewayResult(inSignedGateway(scope) { it.decideNativeLegacyInvitation(owner, state, action, nonce) })
             override suspend fun nativeCommunityPreview() =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeCommunityPreview(owner) })
             override suspend fun saveNativeCommunityPreview(state: app.pulse.protocol.NativeFeaturePreview, enabled: Boolean) =

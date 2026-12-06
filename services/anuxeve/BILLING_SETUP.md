@@ -124,3 +124,20 @@ cohort. Lease expiry, tier loss, opt-out and operator stop withdraw preview
 data from the native surfaces; the existing room and block rules still apply.
 This does not enable notifications. Do not move an established stable feature
 into a paid preview without a product decision and coordinated rollout.
+
+### Invitation-only Legacy membership
+
+Legacy is never offered as a paid SKU. After the approved schema rollout, the
+operator may provision one pending `native_legacy_invitations` row for an
+approved account, with a fresh cryptographic 32-character identifier, an
+internal authorization reference, and a bounded expiry. Mark an expired
+pending invitation revoked before replacing it. Do not provision invitations
+or enable claims on the store-review service.
+
+Only enable `ANUXEVE_LEGACY_INVITATIONS_ON=1` after the approved operator is
+ready. Native Account settings only show the signed-in account's pending
+invitation. Acceptance creates the lifetime invitation-backed grant in the
+same transaction, once; it does not cancel a prior subscription. Declining
+does not create a grant. To rescind an accepted Legacy grant, revoke the
+matching invitation-backed grant as well as its invitation in one
+authorized operator transaction; replay never reactivates it.

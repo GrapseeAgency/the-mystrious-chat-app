@@ -200,3 +200,22 @@ data class NativeFeaturePreview(
         return this
     }
 }
+
+@Serializable
+data class NativeLegacyInvitation(val id: String, val revision: Long, val displayForMillis: Long) {
+    fun valid() = communityKey.matches(id) && revision in 1L until Long.MAX_VALUE && displayForMillis in 1L..25_000L
+}
+
+@Serializable
+data class NativeLegacyInvitationView(val version: Int, val ownerId: String, val invitation: NativeLegacyInvitation?) {
+    fun confirmed(owner: String): NativeLegacyInvitationView {
+        require(version == 1 && ownerId == owner && invitation?.valid() != false)
+        return this
+    }
+}
+
+@Serializable
+data class NativeLegacyInvitationReceipt(
+    val version: Int, val ownerId: String, val invitationId: String, val action: String,
+    val nonce: String, val revision: Long,
+)

@@ -191,6 +191,7 @@ struct SettingsView: View {
                 NativeStoreMembershipPanel(session: session).id(session.sessionGeneration)
                 NativePaidChatAppearancePanel(session: session).id(session.sessionGeneration)
                 NativeCommunityPreviewPanel(session: session).id(session.sessionGeneration)
+                NativeLegacyInvitationPanel(session: session).id(session.sessionGeneration)
                 NativeCommunitiesEntry(session: session).id(session.sessionGeneration)
                 AnuxeveSecurityPanel(session: session).id(session.sessionGeneration)
             }
@@ -3413,5 +3414,112 @@ private struct NativeCommunityPreviewPanel: View {
         pending = nil
         review = makeReview(result, began: start, api: selection.api, epoch: selection.epoch)
         if result == nil { notice = "Choice not confirmed. Refresh previews before trying again." }
+    }
+}
+
+@MainActor
+private struct NativeLegacyInvitationPanel: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var phase
+    @State private var offer: Offer?
+    @State private var choice: Choice?
+    @State private var pending: Choice?
+    @State private var lastChoice: Choice?
+    @State private var notice: String?
+    @State private var refresh = 0
+
+    private struct Offer: Identifiable {
+        let id = UUID()
+        let value: NativeLegacyInvitation
+        let deadline: ContinuousClock.Instant
+        let api: PulseAPIClient
+        let epoch: UUID
+    }
+    private struct Choice: Identifiable {
+        let id = UUID()
+        let offer: Offer
+        let action: String
+        let nonce: UUID
+    }
+
+    private var current: Offer? {
+        guard let offer, owns(offer.api, offer.epoch), ContinuousClock().now < offer.deadline else { return nil }
+        return offer
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if current != nil || notice != nil || pending != nil { Text("Legacy invitation").font(.subheadline.weight(.semibold)) }
+            if let current {
+                Text("You’ve been invited to Legacy, a lifetime tier with no purchase.").font(.caption)
+                HStack {
+                    Button("Accept Legacy") { choose(current, action: "accept") }.buttonStyle(.borderedProminent)
+                    Button("Decline") { choose(current, action: "decline") }.buttonStyle(.bordered)
+                }.disabled(pending != nil)
+            }
+            if pending != nil { ProgressView("Saving decision…") }
+            if let notice {
+                Text(notice).font(.caption).foregroundStyle(.secondary)
+                Button("Refresh invitation") { self.notice = nil; refresh += 1 }.disabled(pending != nil)
+            }
+        }
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL):\(phase):\(refresh):\(pending != nil)") {
+            let api = session.api, epoch = session.sessionGeneration
+            while owns(api, epoch), pending == nil {
+                let began = ContinuousClock().now
+                let value = try? await api.nativeLegacyInvitation()
+                guard owns(api, epoch), pending == nil else { return }
+                offer = value.map { Offer(value: $0, deadline: began.advanced(by: .milliseconds($0.displayForMillis)), api: api, epoch: epoch) }
+                do { try await Task.sleep(for: .seconds(offer == nil ? 60 : 12)) } catch { return }
+            }
+        }
+        .task(id: offer?.id) {
+            guard let offer else { return }
+            do { try await ContinuousClock().sleep(until: offer.deadline) } catch { return }
+            if offer.id == self.offer?.id { self.offer = nil; choice = nil }
+        }
+        .task(id: pending?.id) { if let pending { await apply(pending) } }
+        .confirmationDialog(choice?.action == "decline" ? "Decline this invitation?" : "Accept Legacy membership?",
+            isPresented: Binding(get: { choice != nil }, set: { if !$0 { choice = nil } }),
+            titleVisibility: .visible, presenting: choice) { selected in
+                Button(selected.action=="accept" ? "Accept Legacy" : "Decline invitation") { pending = selected; choice = nil }
+                Button("Cancel", role: .cancel) { choice = nil }
+            } message: { selected in
+                Text(selected.action=="accept" ?
+                     "Legacy has no charge. Accepting won’t cancel any existing store subscription." :
+                     "This invitation can’t be accepted after you decline it.")
+            }
+        .onChange(of: phase) { _, value in if value != .active { offer = nil; choice = nil; pending = nil } }
+    }
+
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
+        !Task.isCancelled && phase == .active && session.sessionGeneration == epoch &&
+            session.viewer?.id == api.userId && api.authToken?.isEmpty == false &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken
+    }
+
+    private func choose(_ offer: Offer, action: String) {
+        let same = lastChoice.flatMap {
+            $0.offer.value.id == offer.value.id && $0.offer.value.revision == offer.value.revision && $0.action == action ? $0 : nil
+        }
+        choice = Choice(offer: offer, action: action, nonce: same?.nonce ?? UUID())
+    }
+
+    private func apply(_ selection: Choice) async {
+        guard let current, current.value.id == selection.offer.value.id,
+              current.value.revision == selection.offer.value.revision else {
+            pending = nil; notice = "The invitation changed. Refresh before deciding."; return
+        }
+        lastChoice = selection; notice = nil
+        do {
+            try await current.api.decideNativeLegacyInvitation(current.value, action: selection.action, nonce: selection.nonce)
+            guard owns(current.api, current.epoch), pending?.id == selection.id else { return }
+            pending = nil; offer = nil; lastChoice = nil
+            notice = selection.action=="accept" ? "Legacy membership confirmed." : "Invitation declined."
+        } catch {
+            guard owns(current.api, current.epoch), pending?.id == selection.id else { return }
+            pending = nil; offer = nil
+            notice = "Decision not confirmed. Refresh Account and check your membership before retrying."
+        }
     }
 }

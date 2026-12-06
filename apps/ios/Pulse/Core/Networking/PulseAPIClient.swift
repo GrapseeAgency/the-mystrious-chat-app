@@ -2670,6 +2670,36 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
+    func nativeLegacyInvitation() async throws -> NativeLegacyInvitation? {
+        struct ViewReceipt: Decodable {
+            let version: Int
+            let ownerId: String
+            let invitation: NativeLegacyInvitation?
+        }
+        let r:ViewReceipt = try await signedFreshRead("/api/anuxeve/legacy-invitation")
+        guard r.version==1, r.ownerId==userId, r.invitation?.valid != false else {
+            throw Failure(kind:.validation,message:"Legacy invitation was not confirmed.")
+        }
+        return r.invitation
+    }
+
+    func decideNativeLegacyInvitation(_ invitation: NativeLegacyInvitation, action: String, nonce: UUID) async throws {
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId, invitationId, action, nonce: String
+            let revision: Int64
+        }
+        let operation=nonce.uuidString.lowercased()
+        let bytes=try await patchRaw("/api/anuxeve/legacy-invitation", body: [
+            "invitation":invitation.id,"revision":invitation.revision,"action":action,"nonce":operation
+        ], rejectsRedirects:true)
+        let r=try decoder.decode(Receipt.self,from:bytes)
+        guard r.version==1,r.ownerId==userId,r.invitationId==invitation.id,r.action==action,
+              r.nonce==operation,r.revision==invitation.revision+1 else {
+            throw Failure(kind:.validation,message:"Legacy invitation decision was not confirmed.")
+        }
+    }
+
     func nativeCommunityPreview() async throws -> NativeFeaturePreview {
         let r:NativeFeaturePreview = try await signedFreshRead("/api/anuxeve/feature-previews/community-mentions")
         guard r.confirms(userId) else { throw Failure(kind:.validation,message:"Feature preview not confirmed.") }
@@ -8490,6 +8520,15 @@ public struct AnuxeveSecurityReceipt:Decodable,Sendable{
     var review:String?=nil
     var reviewVersion:Int?=nil
     var revokedFromReview:String?=nil
+}
+
+struct NativeLegacyInvitation: Decodable, Sendable, Equatable {
+    let id: String
+    let revision, displayForMillis: Int64
+    var valid: Bool {
+        id.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil &&
+            (1..<Int64.max).contains(revision) && (1...25_000).contains(displayForMillis)
+    }
 }
 
 struct NativeFeaturePreview: Decodable, Sendable {

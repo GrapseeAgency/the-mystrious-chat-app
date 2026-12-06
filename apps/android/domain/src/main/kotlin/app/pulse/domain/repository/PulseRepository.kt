@@ -1529,6 +1529,10 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun nativeVideoQualityLeaseMillis(): Result<Long> =
         Result.failure(IllegalStateException("Call video quality unavailable."))
+    suspend fun nativeLegacyInvitation(): Result<app.pulse.protocol.NativeLegacyInvitationView> =
+        Result.failure(IllegalStateException("Legacy invitation unavailable."))
+    suspend fun decideNativeLegacyInvitation(state: app.pulse.protocol.NativeLegacyInvitation, action: String, nonce: String): Result<Unit> =
+        Result.failure(IllegalStateException("Legacy invitation unavailable."))
     suspend fun nativeCommunityPreview(): Result<app.pulse.protocol.NativeFeaturePreview> =
         Result.failure(IllegalStateException("Feature previews unavailable."))
     suspend fun saveNativeCommunityPreview(state: app.pulse.protocol.NativeFeaturePreview, enabled: Boolean): Result<app.pulse.protocol.NativeFeaturePreview> =

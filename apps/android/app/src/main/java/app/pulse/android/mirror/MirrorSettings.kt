@@ -1139,6 +1139,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
     NativePlayMembershipPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
     NativePaidChatAppearancePanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
     NativeCommunityPreviewPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
+    NativeLegacyInvitationPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
     NativeCommunitiesEntry(repository, viewerId, Modifier.padding(horizontal = 12.dp))
     AnuxeveSecurityPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
     SettingsGroup("Profile") {

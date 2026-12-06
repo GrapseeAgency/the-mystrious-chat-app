@@ -232,3 +232,91 @@ internal fun NativeCommunityPreviewPanel(repository: PulseRepository, viewer: St
             }, dismissButton = { TextButton(onClick = { decision = null }) { Text("Cancel") } })
     }
 }
+
+private data class LegacyInviteOffer(val invitation: app.pulse.protocol.NativeLegacyInvitation, val deadline: Long)
+private data class LegacyInviteChoice(val invitation: app.pulse.protocol.NativeLegacyInvitation, val action: String, val nonce: String)
+
+@Composable
+internal fun NativeLegacyInvitationPanel(repository: PulseRepository, viewer: String, modifier: Modifier = Modifier) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, viewer, epoch) { repository.boundMembership() } ?: return
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val foreground = phase.isAtLeast(Lifecycle.State.RESUMED)
+    val scope = rememberCoroutineScope()
+    var offer by remember(bound, foreground) { mutableStateOf<LegacyInviteOffer?>(null) }
+    var choice by remember(bound, foreground) { mutableStateOf<LegacyInviteChoice?>(null) }
+    var lastChoice by remember(bound) { mutableStateOf<LegacyInviteChoice?>(null) }
+    var busy by remember(bound) { mutableStateOf(false) }
+    var notice by remember(bound) { mutableStateOf<String?>(null) }
+    var refresh by remember(bound) { mutableStateOf(0) }
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch &&
+        bound.viewerId == viewer && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(bound, foreground, busy, refresh) {
+        if (!foreground || busy) return@LaunchedEffect
+        while (current()) {
+            val began = SystemClock.elapsedRealtime()
+            val value = withTimeoutOrNull(4_000) { bound.nativeLegacyInvitation().getOrNull() }
+            if (!current()) return@LaunchedEffect
+            offer = value?.invitation?.let { LegacyInviteOffer(it, began + it.displayForMillis) }
+            delay(if (offer == null) 60_000 else 12_000)
+        }
+    }
+    LaunchedEffect(offer?.deadline) {
+        val due = offer?.deadline ?: return@LaunchedEffect
+        delay((due - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+        if (offer?.deadline == due) { offer = null; choice = null }
+    }
+    if (!current()) return
+    val reviewed = offer?.takeIf { it.deadline > SystemClock.elapsedRealtime() }
+    if (reviewed == null && notice == null && !busy) return
+    Column(modifier.fillMaxWidth().profileSeasonalPanel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Legacy invitation", style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
+        if (reviewed != null) {
+            Text("You’ve been invited to Legacy, a lifetime tier with no purchase.", color = BotanicalChrome.text)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("accept" to "Accept Legacy", "decline" to "Decline").forEach { (operation, label) ->
+                    OutlinedButton(enabled = !busy, onClick = {
+                        val prior = lastChoice?.takeIf {
+                            it.invitation.id == reviewed.invitation.id && it.invitation.revision == reviewed.invitation.revision &&
+                                it.action == operation
+                        }
+                        choice = prior ?: LegacyInviteChoice(reviewed.invitation, operation, java.util.UUID.randomUUID().toString())
+                    }) { Text(label) }
+                }
+            }
+        }
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        notice?.let {
+            Text(it, color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
+            TextButton(enabled = !busy, onClick = { notice = null; refresh++ }) { Text("Refresh invitation") }
+        }
+    }
+    val requested = choice ?: return
+    val accept = requested.action == "accept"
+    AlertDialog(onDismissRequest = { choice = null },
+        title = { Text(if (accept) "Accept Legacy membership?" else "Decline this invitation?") },
+        text = { Text(if (accept) "Legacy has no charge. Accepting won’t cancel any existing store subscription."
+            else "This invitation can’t be accepted after you decline it.") },
+        confirmButton = {
+            val fresh = reviewed?.invitation?.let { it.id == requested.invitation.id && it.revision == requested.invitation.revision } == true
+            TextButton(enabled = !busy && fresh, onClick = {
+                choice = null
+                if (!current() || !fresh || SystemClock.elapsedRealtime() >= (offer?.deadline ?: 0)) return@TextButton
+                busy = true; notice = null; lastChoice = requested
+                scope.launch {
+                    try {
+                        val accepted = withTimeoutOrNull(6_000) {
+                            bound.decideNativeLegacyInvitation(requested.invitation, requested.action, requested.nonce)
+                        }?.isSuccess == true
+                        if (current()) {
+                            offer = null
+                            notice = if (!accepted) "Decision not confirmed. Refresh Account and check your membership before retrying."
+                                else if (accept) "Legacy membership confirmed." else "Invitation declined."
+                            if (accepted) lastChoice = null
+                        }
+                    } finally { busy = false }
+                }
+            }) { Text(if (accept) "Accept Legacy" else "Decline invitation") }
+        }, dismissButton = { TextButton(onClick = { choice = null }) { Text("Cancel") } })
+}

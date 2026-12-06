@@ -3977,6 +3977,21 @@ class PulseApi(
         post("/api/anuxeve/support/receipt",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId)
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
+    suspend fun nativeLegacyInvitation(owner: String): PulseResult<app.pulse.protocol.NativeLegacyInvitationView> =
+        get("/api/anuxeve/legacy-invitation", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeLegacyInvitationView.serializer(), it).confirmed(owner)
+        }
+
+    suspend fun decideNativeLegacyInvitation(owner: String, state: app.pulse.protocol.NativeLegacyInvitation,
+                                             action: String, nonce: String): PulseResult<Unit> =
+        patch("/api/anuxeve/legacy-invitation", buildJsonObject {
+            put("invitation", state.id); put("revision", state.revision); put("action", action); put("nonce", nonce)
+        }) {
+            val r = PulseJson.decodeFromString(app.pulse.protocol.NativeLegacyInvitationReceipt.serializer(), it)
+            requireReadContract(r.version == 1 && r.ownerId == owner && r.invitationId == state.id &&
+                r.action == action && r.nonce == nonce && r.revision == state.revision + 1)
+        }
+
     suspend fun nativeCommunityPreview(owner: String): PulseResult<app.pulse.protocol.NativeFeaturePreview> =
         get("/api/anuxeve/feature-previews/community-mentions", fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeFeaturePreview.serializer(), it).confirmed(owner)

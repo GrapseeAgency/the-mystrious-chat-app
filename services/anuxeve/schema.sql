@@ -232,6 +232,20 @@ CREATE TABLE IF NOT EXISTS membership_grants(
  OR (kind='community' AND source='community-review'))
 );
 CREATE INDEX IF NOT EXISTS membership_grants_owner_idx ON membership_grants(account_id,kind);
+CREATE TABLE IF NOT EXISTS native_legacy_invitations(
+ id text PRIMARY KEY CHECK(id ~ '^[a-f0-9]{32}$'),
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ authorized_by text NOT NULL CHECK(char_length(authorized_by) BETWEEN 1 AND 128),
+ state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','accepted','declined','revoked')),
+ issued_at timestamptz NOT NULL DEFAULT now(), expires_at timestamptz NOT NULL,
+ decided_at timestamptz, decision_nonce text,
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
+ CHECK(expires_at > issued_at AND expires_at <= issued_at + interval '90 days'),
+ CHECK((state='pending' AND decided_at IS NULL AND decision_nonce IS NULL) OR
+       (state IN ('accepted','declined') AND decided_at IS NOT NULL AND decision_nonce IS NOT NULL) OR state='revoked')
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_pending_native_legacy_invitation
+ ON native_legacy_invitations(account_id) WHERE state='pending';
 
 -- Private store evidence. No device or app-facing query returns a provider
 -- reference, raw store token, receipt, or original subscription identifier.
