@@ -3429,14 +3429,16 @@ final class ChatsViewModel: ObservableObject {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
         let client = session.api
         guard let store = session.store, inboxScopeCurrent(client, session: session, epoch: epoch, store: store) else { return }
-        let sharedRequest = store.beginConversationSnapshot()
         if force || summaries.isEmpty { phase = phase == .loaded ? phase : .loading }
         do {
-            let fresh = try await client.conversations()
-            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+            guard let rows = try await session.refreshCanonicalInbox(client: client, epoch: epoch, store: store,
+                                                                      reuseRecent: !force),
+                  inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }
-            guard try session.commitInboxSnapshot(fresh, request: sharedRequest, client: client, epoch: epoch, store: store) else { return }
             _ = inboxSnapshotFence.accept(request)
+            // A reused canonical page has already been published; a newly
+            // mounted consumer may not have received that earlier event.
+            if !hasLoadedSummary { applyCanonicalInbox(rows, session: session) }
             entranceOn = false
         } catch {
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
@@ -3450,13 +3452,12 @@ final class ChatsViewModel: ObservableObject {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
         let client = session.api
         guard let store = session.store, inboxScopeCurrent(client, session: session, epoch: epoch, store: store) else { return }
-        let sharedRequest = store.beginConversationSnapshot()
         do {
-            let fresh = try await client.conversations()
-            guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
+            guard let rows = try await session.refreshCanonicalInbox(client: client, epoch: epoch, store: store),
+                  inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }
-            guard try session.commitInboxSnapshot(fresh, request: sharedRequest, client: client, epoch: epoch, store: store) else { return }
             _ = inboxSnapshotFence.accept(request)
+            if !hasLoadedSummary { applyCanonicalInbox(rows, session: session) }
         } catch {
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }

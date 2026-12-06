@@ -743,6 +743,7 @@ public final class PulseStore: Sendable {
     // conversation cache
     func beginConversationSnapshot() -> UInt64 { inboxSnapshotCommits.begin() }
     func invalidateConversationSnapshots() { inboxSnapshotCommits.invalidate() }
+    func ownsCommittedConversationSnapshot(_ request: UInt64) -> Bool { inboxSnapshotCommits.ownsCommit(request) }
 
     /// A late but valid reply may not replace newer confirmed rows. Return
     /// the actual stored IDs so the caller cannot display a retired room
@@ -3049,6 +3050,11 @@ private final class InboxSnapshotCommitOrder: @unchecked Sendable {
         lock.lock(); defer { lock.unlock() }
         issued &+= 1
         barrier = issued
+    }
+
+    func ownsCommit(_ request: UInt64) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return request == accepted && request > barrier
     }
 
     func commit(_ request: UInt64, write: () throws -> Set<String>) rethrows -> Set<String>? {

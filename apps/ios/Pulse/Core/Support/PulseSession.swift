@@ -303,13 +303,81 @@ public final class PulseSession: ObservableObject {
     let inboxSnapshots = PassthroughSubject<[WireConversationSummary], Never>()
 
     @discardableResult
+    private struct CanonicalInboxPage {
+        let request: UInt64, receivedAt: TimeInterval
+        let rooms: [WireConversationSummary]
+    }
+    private var canonicalInboxPage: CanonicalInboxPage?
+    private var canonicalInboxFlight: Task<CanonicalInboxPage?, Error>?
+    private var canonicalInboxTicket = UUID()
+
+    private func cancelCanonicalInboxRefresh() {
+        canonicalInboxTicket = UUID()
+        canonicalInboxFlight?.cancel()
+        canonicalInboxFlight = nil
+        canonicalInboxPage = nil
+    }
+
+    /// Every mounted consumer and the foreground repair lane share one
+    /// signed, durable inbox projection. A caller leaving its view does not
+    /// cancel useful work for the still-active session.
+    func refreshCanonicalInbox(client: PulseAPIClient, epoch: UUID, store: PulseStore,
+                               reuseRecent: Bool = true) async throws -> [WireConversationSummary]? {
+        func eligible() -> Bool {
+            !Task.isCancelled && ready && isForeground &&
+                ownsSignedRoomRead(client, generation: epoch, store: store)
+        }
+        guard eligible() else { return nil }
+        func committedRows(_ page: CanonicalInboxPage?) -> [WireConversationSummary]? {
+            guard eligible(), let page, store.ownsCommittedConversationSnapshot(page.request) else { return nil }
+            return page.rooms
+        }
+        if let flight = canonicalInboxFlight { return committedRows(try await flight.value) }
+        if reuseRecent, let page = canonicalInboxPage,
+           ProcessInfo.processInfo.systemUptime - page.receivedAt < 1,
+           store.ownsCommittedConversationSnapshot(page.request) { return page.rooms }
+        let ticket = UUID()
+        canonicalInboxTicket = ticket
+        let flight = Task<CanonicalInboxPage?, Error> { @MainActor in
+            defer { if canonicalInboxTicket == ticket { canonicalInboxFlight = nil } }
+            for _ in 0..<2 {
+                guard canonicalInboxTicket == ticket, eligible() else { return nil }
+                let request = store.beginConversationSnapshot()
+                let rows: [WireConversationSummary]
+                do { rows = try await client.conversations() }
+                catch {
+                    if eligible(), (error as? PulseAPIClient.Failure)?.status == 401 { recheckCredentialAfterRefusal() }
+                    throw error
+                }
+                guard canonicalInboxTicket == ticket, eligible() else { return nil }
+                guard let accepted = try store.commitConversationSnapshot(rows.map { $0.toDomain() }, request: request) else {
+                    // A racing local mutation won. Only a new signed snapshot
+                    // can cross its durable store barrier.
+                    continue
+                }
+                let canonical = rows.filter { accepted.contains($0.id) }
+                let page = CanonicalInboxPage(request: request, receivedAt: ProcessInfo.processInfo.systemUptime,
+                                              rooms: canonical)
+                canonicalInboxPage = page
+                publishInboxSnapshot(canonical, client: client, epoch: epoch, store: store)
+                return page
+            }
+            return nil
+        }
+        canonicalInboxFlight = flight
+        return committedRows(try await flight.value)
+    }
+
+    // Explicit forward review has its own controls and cancellation scope,
+    // but participates in the same durable commit order as the shared lane.
     func commitInboxSnapshot(_ rooms: [WireConversationSummary], request: UInt64,
                              client: PulseAPIClient, epoch: UUID, store: PulseStore) throws -> Bool {
         guard ready, !Task.isCancelled, ownsSignedRoomRead(client, generation: epoch, store: store),
-              let accepted = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else {
-            return false
-        }
-        publishInboxSnapshot(rooms.filter { accepted.contains($0.id) }, client: client, epoch: epoch, store: store)
+              let accepted = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else { return false }
+        let canonical = rooms.filter { accepted.contains($0.id) }
+        canonicalInboxPage = CanonicalInboxPage(request: request, receivedAt: ProcessInfo.processInfo.systemUptime,
+                                                rooms: canonical)
+        publishInboxSnapshot(canonical, client: client, epoch: epoch, store: store)
         return true
     }
 
@@ -1059,6 +1127,7 @@ public final class PulseSession: ObservableObject {
         isForeground = active
         if changed { nativeRoomRelay?.foregroundChanged(active) }
         if !active {
+            cancelCanonicalInboxRefresh()
             stopCallAlertReconciliation()
             profileActivityAudio = nil; lastForegroundInteraction = nil
             sparkBadgeExpiry?.cancel();sparkBadgeExpiry=nil;incomingSparkCount=0
@@ -1761,6 +1830,7 @@ public final class PulseSession: ObservableObject {
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
         socket?.disconnect()
+        cancelCanonicalInboxRefresh()
         credentialRecheck?.cancel(); credentialRecheck = nil
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil
@@ -1823,6 +1893,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        cancelCanonicalInboxRefresh()
         credentialRecheck?.cancel(); credentialRecheck = nil; credentialRecheckAfter = 0
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
@@ -2272,6 +2343,14 @@ public final class PulseSession: ObservableObject {
                         if invalidateInbox { accountStore?.invalidateConversationSnapshots() }
                         do {
                             let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
+                            guard allowed(), let accountStore else { return }
+                            var inboxComplete = false
+                            var inboxRetry = 0
+                            do {
+                                inboxComplete = try await refreshCanonicalInbox(client: client, epoch: epoch, store: accountStore) != nil
+                            } catch {
+                                inboxRetry = (error as? PulseAPIClient.Failure)?.retryAfter ?? 0
+                            }
                             guard allowed() else { return }
                             let recovery: RoomRecovery
                             if let room, room == activeRoomId { recovery = await revalidateRoomHeadless(room) }
@@ -2289,10 +2368,10 @@ public final class PulseSession: ObservableObject {
                             let settled = ProcessInfo.processInfo.systemUptime
                             let retry: TimeInterval
                             if moreRetirements || recovery == .continuation { retry = 2 }
-                            else if recovery == .deferred { retry = 5 }
+                            else if recovery == .deferred || !inboxComplete { retry = 5 }
                             else { retry = 30 }
-                            nextFull = settled + retry
-                            nextHintRepair = settled + min(retry, 10)
+                            nextFull = settled + max(retry, Double(inboxRetry))
+                            nextHintRepair = settled + max(min(retry, 10), Double(inboxRetry))
                         } catch {
                             guard allowed() else { return }
                             if (error as? PulseAPIClient.Failure)?.status == 401 {
@@ -2680,8 +2759,8 @@ public final class PulseSession: ObservableObject {
             return await PulsePushNotifications.refreshUnreadBadge(using: client, store: store, isCurrent: {
                 self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                     self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
-            }, onSnapshot: { rooms in
-                self.publishInboxSnapshot(rooms, client: client, epoch: epoch, store: store)
+            }, loadCanonical: {
+                try await self.refreshCanonicalInbox(client: client, epoch: epoch, store: store)
             })
         }
         engine.onEvent = { [weak self] event in
@@ -2981,8 +3060,8 @@ public final class PulseSession: ObservableObject {
                 let result = await PulsePushNotifications.refreshUnreadBadgeState(using: client, store: store, isCurrent: {
                     self.ready && self.isForeground && self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                         self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
-                }, failures: failures + 1, onSnapshot: { rooms in
-                    self.publishInboxSnapshot(rooms, client: client, epoch: epoch, store: store)
+                }, failures: failures + 1, loadCanonical: {
+                    try await self.refreshCanonicalInbox(client: client, epoch: epoch, store: store)
                 })
                 guard !Task.isCancelled, self.ready, self.isForeground,
                       self.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }

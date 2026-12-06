@@ -320,7 +320,6 @@ final class MirrorViewModel: ObservableObject {
         let requestID = UUID(); inboxRequestID = requestID
         refreshRevision &+= 1
         let revision = refreshRevision
-        let sharedRequest = store.beginConversationSnapshot()
         Task { @MainActor in
             @MainActor func ownsScope() -> Bool {
                 !Task.isCancelled && self.badgeSession === session && self.statsSession == statsEpoch &&
@@ -328,14 +327,12 @@ final class MirrorViewModel: ObservableObject {
             }
             // rows - real summaries, same mapping the web home uses;
             // R64 web parity: the main list EXCLUDES archived chats
-            let page = try? await client.conversations()
+            let page = try? await session.refreshCanonicalInbox(client: client, epoch: statsEpoch, store: store)
             guard inboxRequestID == requestID else { return }
             inboxRequestID = nil
             let trailing = inboxRefreshQueued; inboxRefreshQueued = false
             guard ownsScope() else { return }
-            if let page, revision == refreshRevision {
-                _ = try? session.commitInboxSnapshot(page, request: sharedRequest, client: client, epoch: statsEpoch, store: store)
-            }
+            if let page, revision == refreshRevision { acceptCanonicalInbox(page, viewerId: client.userId) }
             if trailing { refresh(); return }
             guard ownsScope(), revision == refreshRevision else { return }
             // profile row (tolerant subset), stats, coins

@@ -55,8 +55,10 @@ public enum PulsePushNotifications {
 
     @MainActor
     static func refreshUnreadBadge(using client: PulseAPIClient, store: PulseStore, isCurrent: () -> Bool,
+                                   loadCanonical: (() async throws -> [WireConversationSummary]?)? = nil,
                                    onSnapshot: ([WireConversationSummary]) -> Void = { _ in }) async -> Bool {
-        await refreshUnreadBadgeState(using: client, store: store, isCurrent: isCurrent, onSnapshot: onSnapshot).complete
+        await refreshUnreadBadgeState(using: client, store: store, isCurrent: isCurrent,
+                                      loadCanonical: loadCanonical, onSnapshot: onSnapshot).complete
     }
 
     /// Live reconciliation retains retry/backoff information; OS-granted cold
@@ -64,22 +66,30 @@ public enum PulsePushNotifications {
     @MainActor
     static func refreshUnreadBadgeState(using client: PulseAPIClient, store: PulseStore, isCurrent: () -> Bool,
                                         failures: Int = 1,
+                                        loadCanonical: (() async throws -> [WireConversationSummary]?)? = nil,
                                         onSnapshot: ([WireConversationSummary]) -> Void = { _ in }) async -> PulseMessageAlertReconciliation {
         let incomplete = PulseMessageAlertReconciliation(complete: false, retryDelay: nil)
         do {
             guard !Task.isCancelled, isCurrent() else { return incomplete }
             let ticket = snapshotFence.reserve()
-            let request = store.beginConversationSnapshot()
-            let rooms = try await client.conversations()
-            guard !Task.isCancelled, isCurrent(), snapshotFence.owns(ticket),
-                  let stored = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else {
-                return incomplete
+            let visibleRooms: [WireConversationSummary]
+            if let loadCanonical {
+                guard let rows = try await loadCanonical() else { return incomplete }
+                visibleRooms = rows
+            } else {
+                // OS-granted cold delivery has no foreground session to join.
+                let request = store.beginConversationSnapshot()
+                let rooms = try await client.conversations()
+                guard !Task.isCancelled, isCurrent(), snapshotFence.owns(ticket),
+                      let stored = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else {
+                    return incomplete
+                }
+                visibleRooms = rooms.filter { stored.contains($0.id) }
             }
-            let visibleRooms = rooms.filter { stored.contains($0.id) }
+            guard !Task.isCancelled, isCurrent(), snapshotFence.owns(ticket) else { return incomplete }
             let count = visibleRooms.filter { !$0.isArchived && $0.isSelf != true }
                 .reduce(0) { $0 + $1.removingExpiredSummary().badgeUnreadCount }
             setUnreadBadge(count)
-            // Publish confirmed inbox truth even if later alert proofs fail.
             onSnapshot(visibleRooms)
             await badgeTask?.value
             let alerts = await reconcileDeliveredMessages(using: client, isCurrent: isCurrent, failures: failures)
