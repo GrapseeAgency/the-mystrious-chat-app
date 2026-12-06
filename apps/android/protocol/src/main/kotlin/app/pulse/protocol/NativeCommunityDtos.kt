@@ -18,8 +18,9 @@ data class NativeCommunity(
 }
 
 @Serializable
-data class NativeLegacyLounge(val id: String, val name: String, val joined: Boolean) {
-    fun valid() = communityKey.matches(id) && name.isNotBlank() && name.codePointCount(0, name.length) <= 60
+data class NativeLegacyLounge(val id: String, val name: String, val joined: Boolean, val reviewForMillis: Long? = null) {
+    fun valid() = communityKey.matches(id) && name.isNotBlank() && name.codePointCount(0, name.length) <= 60 &&
+        (reviewForMillis == null || reviewForMillis in 1L..25_000L)
 }
 
 @Serializable

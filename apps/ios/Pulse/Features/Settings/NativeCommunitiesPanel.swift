@@ -25,7 +25,11 @@ struct NativeCommunity: Decodable, Sendable, Identifiable, Equatable {
 struct NativeLegacyLounge: Decodable, Sendable {
     let id, name: String
     let joined: Bool
-    var valid: Bool { validNativeCommunityID(id) && (1...60).contains(name.unicodeScalars.count) }
+    let reviewForMillis: Int?
+    var valid: Bool {
+        validNativeCommunityID(id) && (1...60).contains(name.unicodeScalars.count) &&
+            (reviewForMillis.map { (1...25_000).contains($0) } ?? true)
+    }
 }
 
 struct NativeCommunityIndex: Decodable, Sendable {
@@ -357,9 +361,10 @@ private struct NativeCommunityBrowser: View {
     }
 
     private func acceptLounge(_ value: NativeLegacyLounge?, began: TimeInterval) {
-        lounge = value
-        loungeUntil = value == nil ? 0 : began + 30
-        if value?.joined == true || loungeJoin?.room != value?.id { loungeJoin = nil }
+        let deadline = value.map { began + Double($0.reviewForMillis ?? 12_000) / 1_000 } ?? 0
+        lounge = deadline > ProcessInfo.processInfo.systemUptime ? value : nil
+        loungeUntil = lounge == nil ? 0 : deadline
+        if lounge?.joined == true || loungeJoin?.room != lounge?.id { loungeJoin = nil }
     }
 
     private func enter(_ offer: NativeLegacyLounge) {
@@ -788,7 +793,7 @@ private struct NativeCommunityRoom: View {
                 if let review, review.community.revision != value.community.revision {
                     decision = nil; roster = nil; candidatePage = nil; candidateRows = []; searchRevision += 1
                 }
-                let fallback = value.community.premium && value.canParticipate ? 12_000 : 30_000
+                let fallback = (value.community.premium || value.community.legacyOnly == true) && value.canParticipate ? 12_000 : 30_000
                 reviewUntil = began + Double(value.reviewForMillis ?? fallback) / 1_000
                 guard ProcessInfo.processInfo.systemUptime < reviewUntil else {
                     clearPresentation()

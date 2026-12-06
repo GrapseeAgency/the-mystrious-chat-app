@@ -51,6 +51,14 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 			return err
 		}
 		eligible = deadline.After(time.Now())
+	} else if entry.LegacyOnly {
+		deadline, err = legacyLoungeAccessUntil(ctx, tx, owner, entry)
+		if err != nil {
+			return err
+		}
+		if !deadline.After(time.Now()) {
+			return fail(http.StatusNotFound, "Community unavailable.")
+		}
 	}
 	mentions := false
 	reports := false
@@ -74,9 +82,12 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 		return err
 	}
 	reviewMillis := int64(30000)
-	if entry.Premium && eligible {
+	if (entry.Premium || entry.LegacyOnly) && eligible {
 		reviewMillis = min(reviewMillis, time.Until(deadline).Milliseconds())
 		if reviewMillis <= 0 {
+			if entry.LegacyOnly {
+				return fail(http.StatusNotFound, "Community unavailable.")
+			}
 			eligible, mentions, reports, role = false, false, false, ""
 			reviewMillis = 30000 // management-only response, no participation grant
 		}

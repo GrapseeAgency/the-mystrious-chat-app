@@ -18,3 +18,9 @@ the request, clear private room state when the window closes, and refresh
 through the signed gateway. The server still checks membership for every
 read or action. Expiry does not remove the community or its ownership;
 owners can refresh to a management-only view when access expires.
+
+Legacy Lounge availability and in-room access use the earlier of the
+viewer’s and curator’s current Legacy invitation-grant deadlines. A paid
+Pro or Elite grant cannot substitute for either. The bounded review keeps
+existing block and exclusion checks, and both native apps stop showing
+the entry or private room view once the confirmed window closes.

@@ -83,8 +83,9 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
         if (!alive() || mode != null) return@LaunchedEffect
         if (fetched != null) {
             adopt(fetched, merge = false)
-            lounge = fetched.legacyLounge
-            loungeUntil = if (lounge != null) started + 30_000 else 0
+            loungeUntil = fetched.legacyLounge?.let { started + (it.reviewForMillis ?: 12_000L) } ?: 0L
+            lounge = fetched.legacyLounge?.takeIf { SystemClock.elapsedRealtime() < loungeUntil }
+            if (lounge == null) loungeUntil = 0
             if (lounge?.joined == true || loungeJoin?.first != lounge?.id) loungeJoin = null
         } else {
             rows = emptyList(); lounge = null; loungeUntil = 0
@@ -100,8 +101,9 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
         val began = SystemClock.elapsedRealtime()
         val fresh = withTimeoutOrNull(6_000) { repo.nativeCommunityIndex("").getOrNull() }?.legacyLounge
         if (alive() && mode == null && loungeUntil == deadline) {
-            lounge = fresh
-            loungeUntil = if (fresh != null) began + 30_000 else 0
+            loungeUntil = fresh?.let { began + (it.reviewForMillis ?: 12_000L) } ?: 0L
+            lounge = fresh?.takeIf { SystemClock.elapsedRealtime() < loungeUntil }
+            if (lounge == null) loungeUntil = 0
         }
     }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -277,7 +279,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                 break
             }
             val old = review
-            val fallback = if (incoming.community.premium && incoming.canParticipate) 12_000L else 30_000L
+            val fallback = if ((incoming.community.premium || incoming.community.legacyOnly) && incoming.canParticipate) 12_000L else 30_000L
             expires = checkedAt + (incoming.reviewForMillis ?: fallback)
             if (SystemClock.elapsedRealtime() >= expires) {
                 clearView()
