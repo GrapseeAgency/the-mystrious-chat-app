@@ -40,6 +40,9 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  urls,_:=turnConfig();if len(urls)==0{return fail(503,"Call infrastructure not configured.")}
+ nonceValues:=r.URL.Query()["receiptNonce"]
+ nonce:=r.URL.Query().Get("receiptNonce")
+ if len(nonceValues)>1||(len(nonceValues)==1&&(!clientIDRE.MatchString(nonce)||len(nonce)>64)){return fail(400,"Invalid call receipt nonce.")}
  var b nativeCallEnvelope;if err=decode(w,r,&b);err!=nil{return err};p:=b.Payload
  if p.From!=owner||p.To==owner||p.To==""||!clientIDRE.MatchString(p.CallID)||len(p.CallID)>64||nativeGroupID(p.RoomID)||nativeNotebookID(p.RoomID)||!oneOf(p.Kind,"voice","video"){return fail(400,"Invalid direct-call scope.")}
  if !oneOf(b.Event,"call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"){return fail(400,"Unsupported signal.")}
@@ -57,6 +60,14 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  clean:=nativeCallPayload{CallID:p.CallID,RoomID:p.RoomID,From:owner,To:p.To,Kind:p.Kind}
  switch b.Event{case "call:offer","call:answer":clean.SDP=p.SDP;case "call:ice":clean.Candidate=p.Candidate;clean.Mid=p.Mid;clean.Line=p.Line;case "call:cancel","call:reject":clean.Reason=p.Reason;case "call:hangup":clean.Duration=p.Duration}
  raw,err:=json.Marshal(clean);if err!=nil{return err};digest:=s.digest("native-call-v1",b.Event,string(raw));token:=hashToken(bearer(r))
+ accepted:=func(){
+  receipt:=map[string]any{"ownerId":owner,"callId":p.CallID,"event":b.Event,"accepted":true}
+  if nonce!=""{
+   receipt["receiptVersion"]=1;receipt["receiptNonce"]=nonce
+   receipt["conversationId"]=p.RoomID;receipt["recipientId"]=p.To;receipt["kind"]=p.Kind
+  }
+  respond(w,http.StatusOK,receipt)
+ }
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,p.RoomID,false);err!=nil{return err}
  var peer,presence string
@@ -84,7 +95,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  var replay bool
  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM native_call_signals WHERE call_id=$1 AND sender_id=$2 AND digest=$3)",p.CallID,owner,digest).Scan(&replay);err!=nil{return err}
  if replay{
-  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"callId":p.CallID,"event":b.Event,"accepted":true});return nil
+  if err=tx.Commit();err!=nil{return err};accepted();return nil
  }
  if state!="ringing"&&state!="active"{return fail(410,"Call ended.")}
  switch b.Event{
@@ -111,7 +122,7 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
  raw,err=json.Marshal(clean);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO native_call_signals(call_id,sender_id,recipient_id,event,digest,payload) VALUES($1,$2,$3,$4,$5,$6::jsonb)",p.CallID,owner,peer,b.Event,digest,string(raw));err!=nil{return err}
  if b.Event=="call:offer"{if err=s.queueNativeDirectRingPush(ctx,tx,p.CallID);err!=nil{return err}}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"callId":p.CallID,"event":b.Event,"accepted":true});return nil
+ if err=tx.Commit();err!=nil{return err};accepted();return nil
 }
 
 // Call feed uses an ordered per-recipient journal. All writes for a direct

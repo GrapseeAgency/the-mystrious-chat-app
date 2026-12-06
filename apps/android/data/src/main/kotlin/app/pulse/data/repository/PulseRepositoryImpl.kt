@@ -695,15 +695,15 @@ class PulseRepositoryImpl constructor(
     @Volatile private var goLiveMode=false
     private val directCallReady=MutableStateFlow(false)
     @Volatile private var directCallBinding: SignedGatewayBinding? = null
-    private data class LocalDirectCallLease(val epoch: String, val callId: String, val freshUntil: Long)
+    private data class LocalDirectCallLease(val epoch: String, val callId: String, val ownsMedia: Boolean, val freshUntil: Long)
     @Volatile private var localDirectCallLease: LocalDirectCallLease? = null
     private val localDirectCallId = Regex("[A-Za-z0-9_-]{16,64}")
 
     @Synchronized
-    override fun updateLocalDirectCallLease(owner: String, callId: String?) {
+    override fun updateLocalDirectCallLease(owner: String, callId: String?, ownsMedia: Boolean) {
         if (viewerId != owner || !goLiveMode) return
         localDirectCallLease = callId?.takeIf(localDirectCallId::matches)?.let {
-            LocalDirectCallLease(attachmentSession, it, android.os.SystemClock.elapsedRealtime() + 4_000L)
+            LocalDirectCallLease(attachmentSession, it, ownsMedia, android.os.SystemClock.elapsedRealtime() + 4_000L)
         }
     }
     private val groupCallReady=MutableStateFlow(false)
@@ -1098,7 +1098,7 @@ class PulseRepositoryImpl constructor(
                     }
                 }
                 if(goCallIceJson==null){delay(5_000);continue}
-                val retained = localDirectCallLease?.takeIf { it.epoch == epoch &&
+                val retained = localDirectCallLease?.takeIf { it.epoch == epoch && it.ownsMedia &&
                     android.os.SystemClock.elapsedRealtime() < it.freshUntil }?.callId
                 when(val response=inSignedGateway(binding) { it.anuxeveCallFeed(owner, cursor, retained) }){
                     is PulseResult.Success -> {
@@ -8934,7 +8934,16 @@ class PulseRepositoryImpl constructor(
                 requireSignedRoomRead(binding)
                 check(signal.from == owner && goLiveMode && directCallReady.value &&
                     directCallBinding?.let(::signedGatewayCurrent) == true) {"Call signaling unavailable"}
-                when(val result=inSignedGateway(binding) { it.anuxeveCallSend(owner, signal) }){
+                val ending = signal.event in setOf("call:reject", "call:cancel", "call:hangup")
+                fun retryAllowed(): Boolean {
+                    if (!signedGatewayCurrent(binding) || !goLiveMode) return false
+                    if (ending) return true // reviewed exact call termination, no new media
+                    val lease = localDirectCallLease
+                    return foregroundProcess() && lease != null && lease.epoch == binding.account.epoch &&
+                        lease.callId == signal.callId &&
+                        android.os.SystemClock.elapsedRealtime() < lease.freshUntil
+                }
+                when(val result=inSignedGateway(binding) { it.anuxeveCallSend(owner, signal, ::retryAllowed) }){
                     is PulseResult.Success -> {
                         requireSignedRoomRead(binding)
                         if(signal.event in setOf("call:answer","call:reject","call:cancel","call:hangup"))

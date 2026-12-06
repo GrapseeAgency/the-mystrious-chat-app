@@ -444,6 +444,14 @@ public final class PulseCallEngine: ObservableObject {
     public var activeCallConversationId: String? { machine.call?.conversationId }
     var activeCallId: String? { machine.call?.callId }
 
+    func ownsNativeCallCommand(_ id: String) -> Bool {
+        guard machine.call?.callId == id else { return false }
+        switch machine.state {
+        case .outgoingRinging, .incomingRinging, .connecting, .connected: return true
+        case .idle, .ended: return false
+        }
+    }
+
     var retainedNativeMediaCallId: String? {
         switch machine.state {
         case .connecting, .connected: return machine.call?.callId

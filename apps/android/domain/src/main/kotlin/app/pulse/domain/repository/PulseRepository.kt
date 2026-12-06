@@ -1246,8 +1246,8 @@ interface PulseRepository {
     /** Emit one call:* signaling payload (offer/answer/ice/reject/cancel/hangup). */
     suspend fun emitCall(signal: CallSignalOut)
 
-    /** A local media engine's short, account-owned lease; null stops renewal. */
-    fun updateLocalDirectCallLease(owner: String, callId: String?) {}
+    /** Short ownership proof from the local call engine; only media states renew presence. */
+    fun updateLocalDirectCallLease(owner: String, callId: String?, ownsMedia: Boolean) {}
 
     // R8 Task 3-c - group calls (mesh WebRTC)
 

@@ -415,7 +415,8 @@ class CallEngine @Inject constructor(
         val local = machine.snapshot.value
         callOwner?.let { owner ->
             val ownsMedia = local.state == CallState.CONNECTING || local.state == CallState.CONNECTED
-            bound.updateLocalDirectCallLease(owner, local.callId.takeIf { ownsMedia })
+            val ownsCall = local.state != CallState.ENDED && local.state != CallState.IDLE
+            bound.updateLocalDirectCallLease(owner, local.callId.takeIf { ownsCall }, ownsMedia)
         }
         for (effect in effects) {
             Log.d(TAG, "effect $effect")

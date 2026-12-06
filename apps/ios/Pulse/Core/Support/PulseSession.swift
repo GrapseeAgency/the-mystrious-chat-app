@@ -2598,7 +2598,12 @@ public final class PulseSession: ObservableObject {
             guard !Task.isCancelled, self.nativeCallSendEpoch == sendEpoch, self.nativeCallReady, self.goLiveMode,
                   self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
             do{
-                try await client.anuxeveCallSend(event:event,payload:payload)
+                let ending = ["call:reject", "call:cancel", "call:hangup"].contains(event)
+                try await client.anuxeveCallSend(event: event, payload: payload, retryWhile: { [weak self] in
+                    guard let self, !Task.isCancelled, self.nativeCallSendEpoch == sendEpoch,
+                          self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return false }
+                    return ending || (self.isForeground && self.callEngine?.ownsNativeCallCommand(callId) == true)
+                })
                 if self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),self.nativeCallSendEpoch==sendEpoch,
                    ["call:answer","call:reject","call:cancel","call:hangup"].contains(event){
                     self.reconcileCallAlerts()

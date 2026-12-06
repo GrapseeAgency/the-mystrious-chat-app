@@ -234,12 +234,36 @@ public struct PulseAPIClient: Sendable {
         }
         return page
     }
-    func anuxeveCallSend(event:String,payload:[String:Any])async throws{
+    func anuxeveCallSend(event: String, payload: [String: Any],
+                         retryWhile: (@MainActor () -> Bool)? = nil) async throws {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await postRaw("/api/v2/native-calls/signals", body: ["event":event,"payload":payload], rejectsRedirects: true)
-        let r=try JSONDecoder().decode(AnuxeveNativeCallAck.self,from:data)
-        guard r.ownerId==userId,r.event==event,r.callId==payload["callId"] as? String,r.accepted else{
-            throw Failure(kind:.validation,message:"Call signal not acknowledged.")
+        let nonce = UUID().uuidString
+        let path = "/api/v2/native-calls/signals?receiptNonce=" + q(nonce)
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["event": event, "payload": payload])
+        func submit() async throws {
+            let raw = try await send(request, timeoutCap: 3, rejectsRedirects: true)
+            let ack = try decoder.decode(AnuxeveNativeCallAck.self, from: raw)
+            guard ack.ownerId == userId, ack.event == event, ack.callId == payload["callId"] as? String,
+                  ack.accepted, ack.confirmedScope(nonce: nonce, payload: payload) else {
+                throw Failure(kind: .validation, message: "Call signal not acknowledged.")
+            }
+        }
+        do {
+            try await submit()
+        } catch {
+            let failure = error as? Failure
+            let transportError = (error as? URLError).map {
+                [URLError.Code.timedOut, .networkConnectionLost, .notConnectedToInternet, .cannotConnectToHost,
+                 .cannotFindHost, .dnsLookupFailed].contains($0.code)
+            } ?? false
+            let ambiguous = transportError || failure?.kind == .network || [408, 502, 504].contains(failure?.status ?? 0)
+            guard ambiguous, !Task.isCancelled, let retryWhile, await retryWhile() else { throw error }
+            try await Task.sleep(nanoseconds: UInt64.random(in: 180_000_000..<340_000_000))
+            guard !Task.isCancelled, await retryWhile() else { throw error }
+            try await submit()
         }
     }
     /// Account-bound invalidations only. All state comes from the normal
@@ -7399,6 +7423,14 @@ struct AnuxeveNativeCallConfig:Decodable,Sendable{
 }
 struct AnuxeveNativeCallAck:Decodable{
     let ownerId:String,callId:String,event:String,accepted:Bool
+    let receiptVersion: Int?, receiptNonce: String?, conversationId: String?, recipientId: String?, kind: String?
+
+    func confirmedScope(nonce: String, payload: [String: Any]) -> Bool {
+        if receiptVersion == nil, receiptNonce == nil, conversationId == nil, recipientId == nil, kind == nil { return true }
+        guard let room = payload["conversationId"] as? String, let peer = payload["to"] as? String,
+              let mode = payload["kind"] as? String else { return false }
+        return receiptVersion == 1 && receiptNonce == nonce && conversationId == room && recipientId == peer && kind == mode
+    }
 }
 struct AnuxeveNativeCallPayload:Decodable,Sendable{
     let callId:String,conversationId:String,from:String,to:String,kind:String

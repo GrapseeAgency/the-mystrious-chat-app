@@ -486,15 +486,40 @@ class PulseApi(
                 page.confirmed(owner, after)
             }
         }
-    suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> = signedCallAttempt(owner) {
-        post("/api/v2/native-calls/signals",buildJsonObject{
-            put("event",s.event);put("payload",buildJsonObject{
-                put("callId",s.callId);put("conversationId",s.conversationId);put("from",s.from);put("to",s.to);put("kind",s.kind.wire)
-                s.sdp?.let{put("sdp",it)};s.candidate?.let{put("candidate",it)};s.sdpMid?.let{put("sdpMid",it)}
-                s.sdpMLineIndex?.let{put("sdpMLineIndex",it)};s.reason?.let{put("reason",it)};s.durationSec?.let{put("durationSec",it)}
+    suspend fun anuxeveCallSend(
+        owner: String, signal: app.pulse.domain.model.CallSignalOut, retryAllowed: () -> Boolean,
+    ): PulseResult<Unit> = signedCallAttempt(owner) {
+        val nonce = java.util.UUID.randomUUID().toString()
+        val path = "/api/v2/native-calls/signals?receiptNonce=" + anuxeveQuery(nonce)
+        val body = buildJsonObject {
+            put("event", signal.event)
+            put("payload", buildJsonObject {
+                put("callId", signal.callId); put("conversationId", signal.conversationId)
+                put("from", signal.from); put("to", signal.to); put("kind", signal.kind.wire)
+                signal.sdp?.let { put("sdp", it) }; signal.candidate?.let { put("candidate", it) }
+                signal.sdpMid?.let { put("sdpMid", it) }; signal.sdpMLineIndex?.let { put("sdpMLineIndex", it) }
+                signal.reason?.let { put("reason", it) }; signal.durationSec?.let { put("durationSec", it) }
             })
-        }, notifyAuthFailure = false){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["callId"]==JsonPrimitive(s.callId)&&r["event"]==JsonPrimitive(s.event)&&r["accepted"]==JsonPrimitive(true))}
+        }
+        suspend fun submit(): PulseResult<Unit> = post(path, body, timeoutMillis = 3_000,
+            notifyAuthFailure = false) { raw ->
+            val ack = PulseJson.parseToJsonElement(raw).jsonObject
+            val validBase = ack["ownerId"] == JsonPrimitive(owner) && ack["callId"] == JsonPrimitive(signal.callId) &&
+                ack["event"] == JsonPrimitive(signal.event) && ack["accepted"] == JsonPrimitive(true)
+            val markers = listOf("receiptVersion", "receiptNonce", "conversationId", "recipientId", "kind")
+            val validScope = markers.none(ack::containsKey) || (ack["receiptVersion"] == JsonPrimitive(1) &&
+                ack["receiptNonce"] == JsonPrimitive(nonce) && ack["conversationId"] == JsonPrimitive(signal.conversationId) &&
+                ack["recipientId"] == JsonPrimitive(signal.to) && ack["kind"] == JsonPrimitive(signal.kind.wire))
+            if (!validBase || !validScope) throw kotlinx.serialization.SerializationException("Call receipt did not match.")
+        }
+        val first = submit()
+        val ambiguous = first is PulseResult.Failure && (first.kind == PulseResult.Failure.Kind.NETWORK ||
+            first.status in setOf(408, 502, 504))
+        if (!ambiguous || !retryAllowed()) return@signedCallAttempt first
+        kotlinx.coroutines.delay(180L + kotlin.random.Random.nextLong(160L))
+        if (!retryAllowed()) first else submit()
     }
+
     /**
      * Subscribe with an immutable credential and origin. Stream frames are only
      * invalidations; the caller always re-reads an authenticated snapshot.
