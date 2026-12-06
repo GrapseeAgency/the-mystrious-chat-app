@@ -1201,6 +1201,83 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
+    fun openReviewedPin(reviewed: Message) {
+        val stamp = reviewed.pinnedAt ?: return
+        val signed = repo.boundRoomQuotes(conversationId) ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
+        if (reviewed.conversationId != conversationId || reviewed.isDeleted || reviewed.viewOnce ||
+            reviewed.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return
+        cancelHistory()
+        _threadJump.value = null
+        val ticket = historyRevision
+        var expectedTopic = _activeTopicId.value
+        historyJob = viewModelScope.launch {
+            fun current(): Boolean = historyRevision == ticket && _activeTopicId.value == expectedTopic &&
+                signed.attachmentSessionKey() == epoch
+            fun matches(row: Message?): Boolean = row != null && row.id == reviewed.id &&
+                row.conversationId == conversationId && row.topicId == reviewed.topicId &&
+                row.threadRootId == reviewed.threadRootId && row.pinnedAt == stamp &&
+                !row.isDeleted && !row.viewOnce && row.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } != true
+            try {
+                val cached = signed.observeMessage(conversationId, reviewed.id).first()
+                if (!current()) return@launch
+                if (!matches(cached)) {
+                    notify("The pin changed. Refresh the pinned messages.", isError = true)
+                    loadPins()
+                    return@launch
+                }
+                val window = signed.focusedRoomQuote(conversationId, reviewed.id)
+                if (!current()) return@launch
+                if (window.threadId != reviewed.threadRootId ||
+                    !matches(window.messages.singleOrNull { it.id == reviewed.id })) {
+                    notify("The pin changed. Refresh the pinned messages.", isError = true)
+                    loadPins()
+                    return@launch
+                }
+                val rootId = window.threadId
+                if (rootId != null) {
+                    val thread = signed.threadWindow(conversationId, rootId, anchorId = reviewed.id)
+                    if (!current()) return@launch
+                    val root = thread.parent
+                    if (thread.cachedOnly || root?.topicId != reviewed.topicId ||
+                        !app.pulse.domain.sync.threadRootAvailable(root, conversationId, rootId) ||
+                        !matches(thread.messages.singleOrNull { it.id == reviewed.id })) {
+                        notify("This pinned reply is no longer available.", isError = true)
+                        return@launch
+                    }
+                    _threadJump.value = ThreadJumpRequest(rootId, reviewed.id, ticket)
+                    return@launch
+                }
+
+                val confirmed = signed.observeMessage(conversationId, reviewed.id).first()
+                if (!current()) return@launch
+                if (!matches(confirmed)) {
+                    notify("The pin changed. Refresh the pinned messages.", isError = true)
+                    return@launch
+                }
+                val destination = if (expectedTopic == null) null else reviewed.topicId
+                if (destination != expectedTopic) {
+                    expectedTopic = destination
+                    _activeTopicId.value = destination
+                    historyCursor = null
+                    _state.value = _state.value.copy(hasMore = true)
+                    if (_state.value.searchOpen) setSearchOpen(false)
+                }
+                val targetVisible = kotlinx.coroutines.withTimeoutOrNull(3_000) {
+                    messages.first { rows -> rows.any { matches(it) } }
+                } != null
+                if (current()) {
+                    if (targetVisible) flash(reviewed.id)
+                    else notify("This pinned message could not be displayed.", isError = true)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (current()) notify("Couldn’t open this pin. Refresh and try again.", isError = true)
+            }
+        }
+    }
+
     // A jump owns its paging task. UI recompositions must not restart it.
     fun jumpTo(messageId: String) {
         if (messageId.isBlank()) return

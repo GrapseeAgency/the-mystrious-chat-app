@@ -941,7 +941,7 @@ fun ChatRoomScreen(
         state.pins.lastOrNull()?.let { newestPin ->
             PinnedBanner(
                 pin = newestPin,
-                onJump = { viewModel.jumpTo(newestPin.id) },
+                onJump = { viewModel.openReviewedPin(newestPin) },
                 onOpenAll = { pinsOpen = true },
             )
         }
@@ -2525,7 +2525,7 @@ fun ChatRoomScreen(
             secure = screenPrivacyOn,
             onJump = { pin ->
                 pinsOpen = false
-                viewModel.jumpTo(pin.id)
+                viewModel.openReviewedPin(pin)
             },
             onDismiss = { pinsOpen = false },
         )

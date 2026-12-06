@@ -1720,7 +1720,7 @@ private struct RoomContent: View {
     private var pinnedBanner: some View {
         if let newest = viewModel.pins.last {
             Button {
-                viewModel.jumpTo(newest.id)
+                viewModel.openReviewedPin(newest, session: session)
                 PulseHaptics.tap()
             } label: {
                 HStack(spacing: 8) {
@@ -1765,13 +1765,13 @@ private struct RoomContent: View {
             List(viewModel.pins, id: \.id) { pin in
                 Button {
                     pinsOpen = false
-                    viewModel.jumpTo(pin.id)
+                    viewModel.openReviewedPin(pin, session: session)
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(pin.displayAuthorName)
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
-                        Text(pin.interactionPreview ?? (pin.content.isEmpty ? "Media message" : pin.content))
+                        Text(WireConversationSummary.preview(of: pin))
                             .font(.subheadline)
                             .foregroundStyle(.primary)
                             .lineLimit(2)
@@ -5319,6 +5319,83 @@ final class RoomViewModel: ObservableObject {
 
     func replyCount(for message: WireChatMessage) -> Int {
         replyCounts[message.id] ?? 0
+    }
+
+    func openReviewedPin(_ reviewed: WireChatMessage, session: PulseSession) {
+        guard session.isForeground, let pin = reviewed.pinnedAt, reviewed.conversationId == conversationId,
+              PulseRemediationLogic.isVisiblePreview(reviewed),
+              let scope = ReviewedRoomMediaScope(session: session, room: conversationId, visit: readVisitID,
+                                                topic: activeTopicId, requireVisible: false),
+              let store = scope.currentStore(session),
+              let original = try? store.message(id: reviewed.id), original.pinnedAt == pin else {
+            session.toasts.show("Review the current pin before opening it.")
+            return
+        }
+        cancelHistory()
+        jumpThreadRoot = nil; jumpThreadReplyId = nil
+        let client = session.api, ticket = historyGeneration
+        historyTask = Task { [weak self] in
+            guard let self else { return }
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && session.isForeground && self.historyGeneration == ticket &&
+                    self.activeTopicId == scope.topic && scope.currentStore(session, requireVisible: true) === store &&
+                    (try? store.isDmRetired(scope.room)) == false
+            }
+            @MainActor func matches(_ row: WireChatMessage) -> Bool {
+                row.id == reviewed.id && row.conversationId == scope.room && row.topicId == reviewed.topicId &&
+                    row.parentId == reviewed.parentId && row.pinnedAt == pin && PulseRemediationLogic.isVisiblePreview(row)
+            }
+            do {
+                let revision = session.messageRevision, snapshot = store.beginMessageSnapshot()
+                let window = try await client.messageWindow(conversationId: scope.room, anchorId: reviewed.id)
+                guard current() else { return }
+                guard window.threadId == reviewed.parentId, let target = window.messages.first(where: { matches($0) }) else {
+                    session.toasts.show("The pin changed. Refresh the pinned messages.")
+                    return
+                }
+                if let parentId = window.threadId {
+                    let thread = try await session.validatedThreadWindow(rootId: parentId, roomId: scope.room, anchorId: reviewed.id)
+                    guard current() else { return }
+                    guard let root = thread.parent, root.topicId == reviewed.topicId,
+                          PulseRemediationLogic.threadRootAvailable(root, roomId: scope.room, rootId: parentId),
+                          thread.messages.contains(where: { matches($0) }) else {
+                        session.toasts.show("This pinned reply is no longer available.")
+                        return
+                    }
+                    self.jumpThreadReplyId = reviewed.id
+                    self.jumpThreadRoot = root
+                    return
+                }
+                if session.acceptsSyncMessage(target.id, startedAt: revision) {
+                    _ = try store.mergeMessages([target], snapshotRequest: snapshot)
+                }
+                guard current() else { return }
+                guard let confirmed = try store.message(id: reviewed.id), matches(confirmed) else {
+                    session.toasts.show("The pin changed. Refresh the pinned messages.")
+                    return
+                }
+                // General already includes this row. From a different topic,
+                // deliberately switch to the confirmed target's exact topic.
+                let destination = scope.topic == nil ? nil : confirmed.topicId
+                if destination != self.activeTopicId {
+                    self.riverReloadTask?.cancel()
+                    self.activeTopicId = destination
+                    self.historyWindow.record(cursor: nil, hasMore: false)
+                    self.captureTopicAnchor(destination)
+                    self.resetMissedScope()
+                    let cached = (try? store.messages(conversationId: scope.room)) ?? []
+                    self.messages = PulseTimelineMerge.merge([], incoming: cached, topicId: destination)
+                    self.riverReloadTask = Task { [weak self] in
+                        guard let self else { return }
+                        await self.reloadRiver(session: session)
+                    }
+                }
+                self.messages = PulseTimelineMerge.merge(self.messages, incoming: [confirmed], topicId: destination)
+                self.scrollAndFlash(confirmed.id)
+            } catch {
+                if current() { session.toasts.show("Couldn’t open this pin. Refresh and try again.") }
+            }
+        }
     }
 
     func jumpTo(_ messageId: String) {
