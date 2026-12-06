@@ -121,6 +121,31 @@ internal suspend fun playCanonicalProfileAudio(
     }
 }
 
+internal suspend fun playRenewableProfileAudio(
+    output:ProfileAudioOutput,audio:app.pulse.protocol.AuthorizedProfileAudio,account:PulseRepository,
+    activitySession:String?=null,owns:()->Boolean,onProgress:((Float)->Unit)?=null,onAccessLost:()->Unit,
+)=kotlinx.coroutines.coroutineScope {
+    val deadline=java.util.concurrent.atomic.AtomicLong(audio.deadlineElapsedMs)
+    fun allows()=owns()&&deadline.get()>SystemClock.elapsedRealtime()
+    val renewal=launch {
+        while(allows()){
+            val before=deadline.get()
+            delay(maxOf(50L,(before-SystemClock.elapsedRealtime())/2))
+            if(!allows())break
+            val renewed=account.renewProfileAudio(audio).getOrNull()
+            val now=SystemClock.elapsedRealtime()
+            if(renewed==null||before<=now||renewed<=now){
+                deadline.set(0L);break
+            }
+            deadline.set(renewed)
+        }
+    }
+    try{
+        playCanonicalProfileAudio(output,audio.bytes,activitySession,::allows,onProgress)
+        if(owns()&&deadline.get()<=SystemClock.elapsedRealtime())onAccessLost()
+    }finally{renewal.cancel()}
+}
+
 /** One already-staged draft; no recording or credential is stored in this receipt. */
 internal data class PendingProfileAudioSave(val path: String, val key: String, val revision: Long, val visibility: String) {
     fun confirmed(owner: String, route: String, actualPath: String?, actualRevision: Long?, actualVisibility: String?): Boolean {
@@ -209,9 +234,15 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         playback = scope.launch {
             try {
                 withProfileAudioOutput(context){output->
-                    val bytes=local ?: bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
-                    if(owns() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-                        (clip==null || receipt?.clip==clip))playCanonicalProfileAudio(output, bytes, owns = ::owns)
+                    fun authorized()=owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                        (clip==null||receipt?.clip==clip)
+                    if(local!=null){
+                        if(authorized())playCanonicalProfileAudio(output,local,owns=::authorized)
+                    }else{
+                        val downloaded=bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
+                        if(authorized())playRenewableProfileAudio(output,downloaded,bound,owns=::authorized,
+                            onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
+                    }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (owns()) error = "This recording couldn’t be played." }

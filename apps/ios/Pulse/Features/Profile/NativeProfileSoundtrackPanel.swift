@@ -328,9 +328,15 @@ struct NativeProfileSoundtrackPanel: View {
                 else{lease.finish()}
             }
             do {
-                let bytes = try await api.profileSoundtrackBytes(subject: subject, clip: clip)
-                guard current(epoch, api), scenePhase == .active, playbackLease === lease, lease.active, receipt?.clip == clip else { return }
-                let audio = try AVAudioPlayer(data: bytes)
+                let downloaded=try await api.profileSoundtrackBytes(subject:subject,clip:clip)
+                func stillOwns()->Bool {
+                    current(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active&&receipt?.clip==clip
+                }
+                guard stillOwns() else{return}
+                let access=RenewableProfileAudioAccess(audio:downloaded,api:api,owns:stillOwns)
+                defer{access.finish()}
+                guard access.allowsPlayback else{return}
+                let audio=try AVAudioPlayer(data:downloaded.bytes)
                 audio.volume = 0.65
                 guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play() else {
                     throw CocoaError(.fileReadUnknown)
@@ -339,6 +345,11 @@ struct NativeProfileSoundtrackPanel: View {
                 session.beginProfileActivityAudio(lease.id,generation:epoch)
                 while current(epoch, api: api), scenePhase == .active, playbackLease === lease,
                       lease.active, receipt?.clip == clip, audio.isPlaying {
+                    if !access.allowsPlayback{
+                        audio.volume=0;audio.stop()
+                        self.error="Playback stopped because access couldn’t be confirmed."
+                        break
+                    }
                     headerAudio?.publish(id: lease.id, scope: scope, title: "Custom profile audio",
                                          fraction: audio.currentTime / audio.duration)
                     try await Task.sleep(for: .milliseconds(120))

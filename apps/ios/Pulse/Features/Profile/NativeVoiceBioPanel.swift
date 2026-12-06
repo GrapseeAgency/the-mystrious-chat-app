@@ -31,6 +31,35 @@ struct PendingProfileAudioSave {
 
 /// User-controlled recording and playback. Voice intros are never autoplayed.
 @MainActor
+final class RenewableProfileAudioAccess {
+    private let clock=ContinuousClock()
+    private var deadline:ContinuousClock.Instant
+    private var invalid=false
+    private var renewal:Task<Void,Never>?
+
+    var allowsPlayback:Bool{!invalid&&deadline>clock.now}
+
+    init(audio:AuthorizedProfileAudio,api:PulseAPIClient,owns:@escaping @MainActor ()->Bool){
+        deadline=audio.deadline
+        renewal=Task{[weak self] in
+            while !Task.isCancelled,owns(){
+                guard let self,self.allowsPlayback else{return}
+                let before=self.deadline
+                do{
+                    try await self.clock.sleep(until:before.advanced(by:.milliseconds(-3000)),tolerance:.zero)
+                    guard !Task.isCancelled,owns(),self.allowsPlayback else{return}
+                    let fresh=try await api.renewProfileAudio(audio)
+                    guard !Task.isCancelled,owns(),before>self.clock.now,fresh>self.clock.now else{return}
+                    self.deadline=fresh
+                }catch is CancellationError{return}
+                catch{self.invalid=true;return}
+            }
+        }
+    }
+    func finish(){renewal?.cancel();renewal=nil}
+}
+
+@MainActor
 struct NativeVoiceBioPanel: View {
     @ObservedObject var session: PulseSession
     let subject: String
@@ -302,17 +331,32 @@ struct NativeVoiceBioPanel: View {
                 else{lease.finish()}
             }
             do {
-                let data: Data
-                if let local { data = local }
-                else if let clip { data = try await api.nativeVoiceBioBytes(subject: subject, clip: clip) }
-                else { throw CocoaError(.coderInvalidValue) }
-                guard owns(epoch, api), scenePhase == .active, playbackLease === lease,lease.active,
-                      clip == nil || receipt?.clip == clip, playing else { return }
-                let audio = try AVAudioPlayer(data: data)
+                let data:Data
+                let access:RenewableProfileAudioAccess?
+                func stillOwns()->Bool {
+                    owns(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active&&
+                        (clip==nil||receipt?.clip==clip)&&playing
+                }
+                if let local{data=local;access=nil}
+                else if let clip {
+                    let downloaded=try await api.nativeVoiceBioBytes(subject:subject,clip:clip)
+                    guard stillOwns() else{return}
+                    data=downloaded.bytes;access=RenewableProfileAudioAccess(audio:downloaded,api:api,owns:stillOwns)
+                }else{throw CocoaError(.coderInvalidValue)}
+                defer{access?.finish()}
+                guard stillOwns(),access?.allowsPlayback != false else{return}
+                let audio=try AVAudioPlayer(data:data)
                 guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play()
                 else { throw CocoaError(.fileReadUnknown) }
                 player = audio
-                try await Task.sleep(nanoseconds: UInt64((audio.duration + 0.25) * 1_000_000_000))
+                while stillOwns(),audio.isPlaying {
+                    if access?.allowsPlayback==false{
+                        audio.volume=0;audio.stop()
+                        self.error="Playback stopped because access couldn’t be confirmed."
+                        break
+                    }
+                    try await Task.sleep(for:.milliseconds(100))
+                }
             } catch is CancellationError {} catch {
                 if owns(epoch, api) { self.error = "This recording couldn’t be played." }
             }

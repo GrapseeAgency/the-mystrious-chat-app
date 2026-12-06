@@ -2,6 +2,13 @@ import Foundation
 import CoreFoundation
 import CryptoKit
 
+struct AuthorizedProfileAudio:Sendable {
+    let bytes:Data
+    let subject:String,kind:String,path:String,digest:String
+    let deadline:ContinuousClock.Instant
+}
+
+
 /// REAL URLSession REST client - the exact routes the web app calls,
 /// identified by `userId` (web parity), failures mapped to the same kinds
 /// as Android's PulseResult.
@@ -2356,7 +2363,7 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
-    func nativeVoiceBioBytes(subject: String, clip: NativeVoiceBioReceipt.Clip) async throws -> Data {
+    func nativeVoiceBioBytes(subject:String,clip:NativeVoiceBioReceipt.Clip) async throws -> AuthorizedProfileAudio {
         guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
               clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
         return try await boundedProfileWav(subject:subject,kind:"voice-bio",path:clip.path)
@@ -2400,12 +2407,12 @@ public struct PulseAPIClient: Sendable {
         return receipt
     }
 
-    func profileSoundtrackBytes(subject: String, clip: ProfileSoundtrackReceipt.Clip) async throws -> Data {
+    func profileSoundtrackBytes(subject:String,clip:ProfileSoundtrackReceipt.Clip) async throws -> AuthorizedProfileAudio {
         guard clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
         return try await boundedProfileWav(subject:subject,kind:"profile-soundtrack",path:clip.path)
     }
 
-    private func boundedProfileWav(subject:String,kind:String,path:String) async throws -> Data {
+    private func boundedProfileWav(subject:String,kind:String,path:String) async throws -> AuthorizedProfileAudio {
         guard let token=authToken,!token.isEmpty,!userId.isEmpty else{throw CocoaError(.coderInvalidValue)}
         let address=url(path)
         var request=URLRequest(url:address,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:15)
@@ -2423,20 +2430,36 @@ public struct PulseAPIClient: Sendable {
         try Task.checkCancellation()
         guard audio.count>=16044 else{throw CocoaError(.fileReadCorruptFile)}
         let digest=SHA256.hash(data:audio).map{String(format:"%02x",$0)}.joined()
+        let draft=AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:ContinuousClock().now)
+        let deadline=try await renewProfileAudio(draft)
+        return AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:deadline)
+    }
+
+    func renewProfileAudio(_ audio:AuthorizedProfileAudio) async throws -> ContinuousClock.Instant {
+        let asset=audio.path.split(separator:"/").last.map(String.init) ?? ""
+        let safeID="^[A-Za-z0-9_-]{1,128}$"
+        guard ["voice-bio","profile-soundtrack"].contains(audio.kind),
+              audio.subject.range(of:safeID,options:.regularExpression) != nil,
+              asset.range(of:safeID,options:.regularExpression) != nil,
+              audio.path=="/api/uploads/\(audio.kind)/\(audio.subject)/\(asset)" else{throw CocoaError(.coderInvalidValue)}
         struct UseProof:Decodable {
             let version:Int
             let viewerId:String,subjectId:String,assetId:String,kind:String
             let bytes:Int
             let sha256:String
+            let validForMs:Int64
         }
-        let proof:UseProof=try await signedFreshRead(path+"?audioProof=1")
+        let clock=ContinuousClock()
+        let started=clock.now
+        let proof:UseProof=try await signedFreshRead(audio.path+"?audioProof=1")
         try Task.checkCancellation()
-        guard proof.version==1,proof.viewerId==userId,proof.subjectId==subject,
-              proof.assetId==path.split(separator:"/").last.map(String.init),proof.kind==kind,
-              proof.bytes==audio.count,proof.sha256==digest else{
+        guard (1...6000).contains(proof.validForMs) else{throw CocoaError(.fileReadUnknown)}
+        let deadline=started.advanced(by:.milliseconds(proof.validForMs))
+        guard deadline>clock.now,proof.version==1,proof.viewerId==userId,proof.subjectId==audio.subject,
+              proof.assetId==asset,proof.kind==audio.kind,proof.bytes==audio.bytes.count,proof.sha256==audio.digest else{
             throw Failure(kind:.validation,message:"Profile audio access couldn’t be confirmed.")
         }
-        return audio
+        return deadline
     }
 
     private func priorityRead<T: Decodable>(_ path: String, as type: T.Type) async throws -> T {

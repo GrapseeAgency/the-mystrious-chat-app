@@ -10993,6 +10993,8 @@ class PulseRepositoryImpl constructor(
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
+            override suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
+                signedGatewayResult(inSignedGateway(scope){it.renewProfileAudio(scope.account.owner,audio){signedGatewayCurrent(scope)}})
         }
     }
 
@@ -11019,6 +11021,9 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
         boundProfileAudio()?.profileSoundtrackBytes(subject, clip) ?: profileAudioUnavailable()
+
+    override suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
+        boundProfileAudio()?.renewProfileAudio(audio) ?: profileAudioUnavailable()
 
     override fun boundProfileWorld(): PulseRepository? {
         val scope = captureSignedGateway() ?: return null

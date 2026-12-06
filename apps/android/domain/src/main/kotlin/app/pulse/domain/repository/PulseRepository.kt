@@ -1427,7 +1427,7 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long): Result<app.pulse.protocol.NativeVoiceBio> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
-    suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): Result<ByteArray> =
+    suspend fun nativeVoiceBioBytes(subject:String,clip:app.pulse.protocol.NativeVoiceBioClip):Result<app.pulse.protocol.AuthorizedProfileAudio> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
         Result.success(null)
@@ -1436,8 +1436,10 @@ interface PulseRepository {
 
     suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long): Result<app.pulse.protocol.ProfileSoundtrack> =
         Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
-    suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip): Result<ByteArray> =
+    suspend fun profileSoundtrackBytes(subject:String,clip:app.pulse.protocol.ProfileSoundtrackClip):Result<app.pulse.protocol.AuthorizedProfileAudio> =
         Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
+    suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
+        Result.failure(UnsupportedOperationException("Profile audio unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
     suspend fun anuxeveSupport(ticketId:String?=null,cursor:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))

@@ -3688,19 +3688,19 @@ class PulseApi(
         }
 
     suspend fun profileSoundtrackBytes(viewer:String,subject:String,clip:app.pulse.protocol.ProfileSoundtrackClip,
-        mayRead:()->Boolean):PulseResult<ByteArray> =
+        mayRead:()->Boolean):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> =
         if(clip.validFor(subject))boundedProfileWav(viewer,subject,"profile-soundtrack",clip.path,mayRead)
         else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Soundtrack address could not be verified.")
 
     suspend fun nativeVoiceBioBytes(viewer:String,subject:String,clip:app.pulse.protocol.NativeVoiceBioClip,
-        mayRead:()->Boolean):PulseResult<ByteArray> {
+        mayRead:()->Boolean):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> {
         if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || !clip.validFor(subject)) {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio address could not be verified.")
         }
         return boundedProfileWav(viewer,subject,"voice-bio",clip.path,mayRead)
     }
 
-    private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean):PulseResult<ByteArray> {
+    private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> {
         val limit = 480_044
         if (gateway().isBlank()) return offlineFailure
         val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile audio access couldn’t be confirmed.")
@@ -3735,17 +3735,33 @@ class PulseApi(
             if(!mayRead())return unavailable
             val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
                 .joinToString(""){"%02x".format(it.toInt() and 0xff)}
-            val proof=get(path+"?audioProof=1",fresh=true){
-                PulseJson.decodeFromString(app.pulse.protocol.ProfileAudioUseProof.serializer(),it)
+            val audio=app.pulse.protocol.AuthorizedProfileAudio(bytes,subject,kind,path,digest,0L)
+            when(val fresh=renewProfileAudio(viewer,audio,mayRead)){
+                is PulseResult.Success -> PulseResult.Success(audio.copy(deadlineElapsedMs=fresh.value))
+                is PulseResult.Failure -> fresh
             }
-            if(!mayRead())return unavailable
-            if(proof is PulseResult.Success&&proof.value.confirms(viewer,subject,path.substringAfterLast('/'),kind,bytes.size,digest))
-                PulseResult.Success(bytes) else unavailable
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {
             PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, error.message)
         }
+    }
+
+    suspend fun renewProfileAudio(viewer:String,audio:app.pulse.protocol.AuthorizedProfileAudio,
+        mayRead:()->Boolean):PulseResult<Long> {
+        val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile audio access couldn’t be confirmed.")
+        if(!audio.validPath()||!mayRead())return unavailable
+        val started=android.os.SystemClock.elapsedRealtime()
+        val proof=get(audio.path+"?audioProof=1",fresh=true){
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileAudioUseProof.serializer(),it)
+        }
+        if(!mayRead()||proof !is PulseResult.Success)return unavailable
+        val receipt=proof.value
+        val cap=receipt.validForMs ?: return unavailable
+        val deadline=started+cap
+        return if(cap in 1L..6_000L&&deadline>android.os.SystemClock.elapsedRealtime()&&
+            receipt.confirms(viewer,audio.subject,audio.path.substringAfterLast('/'),audio.kind,audio.bytes.size,audio.digest))
+            PulseResult.Success(deadline) else unavailable
     }
 
     suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =

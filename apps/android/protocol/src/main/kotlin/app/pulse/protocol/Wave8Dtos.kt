@@ -1069,9 +1069,16 @@ enum class PriorityRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
 
 @Serializable
 data class ProfileAudioUseProof(val version:Int,val viewerId:String,val subjectId:String,val assetId:String,
-    val kind:String,val bytes:Int,val sha256:String) {
+    val kind:String,val bytes:Int,val sha256:String,val validForMs:Long?=null) {
     fun confirms(viewer:String,subject:String,asset:String,expectedKind:String,size:Int,digest:String)=
         version==1&&viewerId==viewer&&subjectId==subject&&assetId==asset&&kind==expectedKind&&bytes==size&&sha256==digest
+}
+
+data class AuthorizedProfileAudio(val bytes:ByteArray,val subject:String,val kind:String,val path:String,
+    val digest:String,val deadlineElapsedMs:Long) {
+    fun validPath()=kind in setOf("voice-bio","profile-soundtrack")&&subject.matches(Regex("[A-Za-z0-9_-]{1,128}"))&&
+        path.startsWith("/api/uploads/$kind/$subject/")&&path.substringAfterLast('/').matches(Regex("[A-Za-z0-9_-]{1,128}"))&&
+        path=="/api/uploads/$kind/$subject/${path.substringAfterLast('/')}"
 }
 
 @Serializable

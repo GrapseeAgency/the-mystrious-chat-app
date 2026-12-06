@@ -234,14 +234,15 @@ internal fun NativeProfileSoundtrackPanel(
                 playback = scope.launch {
                     try {
                         withProfileAudioOutput(context){output->
-                            val bytes=bound.profileSoundtrackBytes(subject,clip).getOrThrow()
+                            val downloaded=bound.profileSoundtrackBytes(subject,clip).getOrThrow()
                             if(foreground() && receipt?.clip==clip){
                                 fun authorized() = foreground() && receipt?.clip == clip
                                 try {
-                                    playCanonicalProfileAudio(output, bytes, activitySession = epoch, owns = ::authorized) { progress ->
-                                        playing = true
-                                        headerAudio?.publish(output, "Custom profile audio", progress, ::authorized)
-                                    }
+                                    playRenewableProfileAudio(output,downloaded,bound,activitySession=epoch,owns=::authorized,
+                                        onProgress={progress->
+                                            playing=true
+                                            headerAudio?.publish(output,"Custom profile audio",progress,::authorized)
+                                        },onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
                                 } finally { headerAudio?.clear(output) }
                             }
                         }

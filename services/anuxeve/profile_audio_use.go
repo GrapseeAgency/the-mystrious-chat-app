@@ -16,7 +16,7 @@ func respondProfileAudio(w http.ResponseWriter,r *http.Request,viewer,subject,as
 	if r.URL.Query().Get("audioProof")=="1"{
 		sum:=sha256.Sum256(wav)
 		respond(w,http.StatusOK,map[string]any{"version":1,"viewerId":viewer,"subjectId":subject,"assetId":asset,
-			"kind":kind,"bytes":len(wav),"sha256":hex.EncodeToString(sum[:])})
+			"kind":kind,"bytes":len(wav),"sha256":hex.EncodeToString(sum[:]),"validForMs":6000})
 		return
 	}
 	w.Header().Set("Content-Type","audio/wav")
