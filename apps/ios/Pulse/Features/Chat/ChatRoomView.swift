@@ -3940,17 +3940,7 @@ struct BubbleView: View {
         HStack(spacing: 6) {
             Image(systemName: "waveform")
                 .foregroundStyle(mine ? Color.white : PulseTheme.emberGlowTop)
-            // Deterministic waveform bars from the message id (native mirror
-            // of the web voice bubble, no emoji chrome).
-            HStack(spacing: 2) {
-                ForEach(0..<14, id: \.self) { index in
-                    let seed = abs(message.id.hashValue)
-                    let height = CGFloat(5 + (seed * (index + 7)) % 15)
-                    Capsule()
-                        .fill(mine ? Color.white.opacity(0.85) : PulseTheme.emberGlowTop.opacity(0.7))
-                        .frame(width: 2.5, height: height)
-                }
-            }
+            Text("Voice note").font(.caption.weight(.medium))
             let duration = PulseFormat.duration(message.durationMs)
             if !duration.isEmpty {
                 Text(duration)

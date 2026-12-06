@@ -4588,26 +4588,11 @@ internal fun TombstoneBubble(modifier: Modifier = Modifier) {
     }
 }
 
-/** Static waveform fallback - deterministic bars + duration (pre-Wave 2 look). */
+/** There is no measured envelope on a voice row without playback. */
 @Composable
 private fun VoiceBubbleStatic(message: Message, contentColor: Color) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(PulseIcons.Waveform, contentDescription = "Voice message", tint = contentColor, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-            // D31 - the exact web voiceBars LCG (same bars as web/iOS per id).
-            val bars = remember(message.id) { PulseMedia.voiceBubbleBars(message.id, count = 16) }
-            bars.forEach { v ->
-                val h = (4 + (v - 28) / 72f * 14f).dp
-                Box(
-                    Modifier
-                        .width(3.dp)
-                        .size(width = 3.dp, height = h)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(contentColor.copy(alpha = 0.85f)),
-                )
-            }
-        }
         Spacer(Modifier.width(8.dp))
         val seconds = (message.durationMs ?: 0) / 1000
         Text(
@@ -4619,8 +4604,8 @@ private fun VoiceBubbleStatic(message: Message, contentColor: Color) {
 }
 
 /**
- * Native waveform placeholder - deterministic bars from the message id, now
- * interactive (Wave 2): play/pause circle, 26 bars recolored by playback
+ * Voice playback shows the authorized media's 26 measured envelope windows
+ * when available, otherwise a determinate track: play/pause, playback
  * progress, current/total time and the 1x→1.5x→2x speed chip (persisted pref,
  * chip hidden below API 23 where setPlaybackParams doesn't exist). The
  * transcript strip renders under the bubble row - text when present, a
@@ -4679,22 +4664,18 @@ private fun VoiceBubble(
                 }
             }
             Spacer(Modifier.width(8.dp))
-            // 26 deterministic bars - full color up to the playhead, dim after.
-            // D31 - the exact web voiceBars LCG: identical bars on web/iOS for
-            // the same message id (the wire carries NO waveform; all three
-            // surfaces derive it from the id deterministically).
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                val bars = remember(message.id) { PulseMedia.voiceBubbleBars(message.id) }
-                bars.forEachIndexed { i, v ->
-                    val h = (4 + (v - 28) / 72f * 14f).dp
-                    val lit = durationMs > 0 && (i + 1) / 26f <= fraction
-                    Box(
-                        Modifier
-                            .width(3.dp)
-                            .size(width = 3.dp, height = h)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(contentColor.copy(alpha = if (lit) 1f else 0.4f)),
-                    )
+            val bars = active?.waveform
+            if (bars != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    bars.forEachIndexed { i, level ->
+                        val lit = (i + 1f) / bars.size <= fraction
+                        Box(Modifier.width(3.dp).height((3 + level * 16f).dp).clip(RoundedCornerShape(2.dp))
+                            .background(contentColor.copy(alpha = if (lit) 1f else 0.4f)))
+                    }
+                }
+            } else {
+                Box(Modifier.width(96.dp).height(3.dp).clip(CircleShape).background(contentColor.copy(alpha = 0.28f))) {
+                    Box(Modifier.fillMaxWidth(fraction).height(3.dp).background(contentColor))
                 }
             }
             Spacer(Modifier.width(8.dp))

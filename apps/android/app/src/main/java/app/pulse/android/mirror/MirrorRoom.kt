@@ -6452,15 +6452,7 @@ internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
         lifecycle.lifecycle.addObserver(observer)
         onDispose { lifecycle.lifecycle.removeObserver(observer); vm.player.releaseIfActive(presentation) }
     }
-    // deterministic bars (web voiceBars hash LCG)
-    val bars = remember(message.id) {
-        var h = MirrorArt.hashString(message.id).toLong()
-        List(22) {
-            h = java.lang.Long.remainderUnsigned(h * 1103515245L + 12345L, 2147483648L)
-            val v = (h / 2147483648.0)
-            0.28f + (v.toFloat() * 0.72f)
-        }
-    }
+    val bars = active?.waveform
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -6489,20 +6481,21 @@ internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
                 }
             }
         }
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
-            modifier = Modifier.height(26.dp),
-        ) {
-            bars.forEachIndexed { index, bar ->
-                val played = (index + 1).toDouble() / bars.size <= progress
-                Box(
-                    Modifier
-                        .width(3.dp)
-                        .height((10.dp.value * bar).dp.coerceAtLeast(4.dp))
-                        .clip(CircleShape)
-                        .background(if (played) controlInk else if (mine) MirrorArt.InkFaint else BotanicalChrome.muted.copy(alpha = 0.48f)),
-                )
+        if (bars != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.height(26.dp),
+            ) {
+                bars.forEachIndexed { index, bar ->
+                    val played = (index + 1).toDouble() / bars.size <= progress
+                    Box(Modifier.width(2.dp).height((3 + bar * 16f).dp).clip(CircleShape)
+                        .background(if (played) controlInk else if (mine) MirrorArt.InkFaint else BotanicalChrome.muted.copy(alpha = 0.48f)))
+                }
+            }
+        } else {
+            Box(Modifier.width(92.dp).height(3.dp).clip(CircleShape).background(controlInk.copy(alpha = 0.28f))) {
+                Box(Modifier.fillMaxWidth(progress.toFloat()).height(3.dp).background(controlInk))
             }
         }
         val seconds = if (active != null) positionMs / 1000L else durationMs?.div(1000L)

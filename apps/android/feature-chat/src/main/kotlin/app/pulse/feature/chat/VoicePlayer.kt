@@ -13,7 +13,14 @@ import android.content.IntentFilter
 import androidx.core.content.ContextCompat
 import app.pulse.domain.repository.ChatDocumentCopy
 import android.media.MediaPlayer
+import android.media.MediaCodec
+import android.media.MediaExtractor
+import android.media.MediaFormat
+import android.media.AudioFormat
 import android.os.Build
+import android.os.SystemClock
+import java.nio.ByteOrder
+import kotlin.math.sqrt
 import app.pulse.domain.model.Message
 import app.pulse.domain.repository.PulsePrefsStore
 import app.pulse.domain.repository.PulseRepository
@@ -25,6 +32,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -59,12 +67,14 @@ class VoicePlayer @Inject constructor(
         val loading: Boolean,
         val positionMs: Long,
         val durationMs: Long,
+        val waveform: List<Float>? = null,
     )
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var player: MediaPlayer? = null
     private var ticker: Job? = null
     private var loading: Job? = null
+    private var envelope: Job? = null
     private var generation = 0L
     class Source internal constructor(
         internal val message: Message, internal val api: PulseRepository?, internal val epoch: String?,
@@ -213,8 +223,15 @@ class VoicePlayer @Inject constructor(
                     if (!audioOnly || duration !in 1..600_000) { failPlayback(); return@setOnPreparedListener }
                     if (runCatching { applyRate(rate.value); mp.start() }.isFailure) failPlayback()
                     else {
-                        _playback.value = Playback(messageId, true, false, 0, mp.duration.toLong())
+                        _playback.value = Playback(messageId, true, false, 0, duration.toLong())
                         startTicker()
+                        envelope?.cancel()
+                        envelope = scope.launch {
+                            val measured = measureVoiceEnvelope(localPath, duration.toLong())
+                            if (measured == null || !isActive || !current() || !authorized()) return@launch
+                            val snapshot = _playback.value?.takeIf { it.messageId == messageId } ?: return@launch
+                            _playback.value = snapshot.copy(waveform = measured)
+                        }
                     }
                 }
             }
@@ -284,6 +301,8 @@ class VoicePlayer @Inject constructor(
         generation++
         loading?.cancel()
         loading = null
+        envelope?.cancel()
+        envelope = null
         ticker?.cancel()
         ticker = null
         player?.let { mp ->
@@ -300,5 +319,121 @@ class VoicePlayer @Inject constructor(
         mediaCopy?.discard(); mediaCopy = null
         source = null; foreground = null
         _playback.value = null
+    }
+}
+
+
+/**
+ * Optional 26-window RMS envelope decoded only from the original private
+ * playback copy. No playback to an audio sink, permission, extra request,
+ * unbounded decode or persisted waveform. Render plain progress if no
+ * complete envelope can be produced within a bounded worker time.
+ */
+private suspend fun measureVoiceEnvelope(path: String, durationMs: Long): List<Float>? = withContext(Dispatchers.IO) {
+    if (durationMs !in 1L..600_000L) return@withContext null
+    val extractor = MediaExtractor()
+    var releaseCodec: MediaCodec? = null
+    try {
+        val worker = currentCoroutineContext()
+        val deadline = SystemClock.elapsedRealtime() + 2_500
+        if (!worker.isActive) return@withContext null
+        extractor.setDataSource(path)
+        if (extractor.trackCount !in 1..8) return@withContext null
+        val audioTracks = (0 until extractor.trackCount).mapNotNull { index ->
+            val format = extractor.getTrackFormat(index)
+            val mime = format.getString(MediaFormat.KEY_MIME) ?: return@mapNotNull null
+            if (mime.startsWith("audio/")) Triple(index, format, mime) else null
+        }
+        val (index, format, mime) = audioTracks.singleOrNull() ?: return@withContext null
+        extractor.selectTrack(index)
+        val codec = MediaCodec.createDecoderByType(mime)
+        releaseCodec = codec
+        codec.configure(format, null, null, 0)
+        codec.start()
+        val bins = 26
+        val energy = DoubleArray(bins)
+        val seen = IntArray(bins)
+        val durationUs = durationMs * 1_000
+        var inputEnded = false
+        var outputEnded = false
+        var sampleRate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+        var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+        var pcm = AudioFormat.ENCODING_PCM_16BIT
+        val info = MediaCodec.BufferInfo()
+        while (!outputEnded && worker.isActive && SystemClock.elapsedRealtime() < deadline) {
+            if (!inputEnded) {
+                val inputIndex = codec.dequeueInputBuffer(2_000)
+                if (inputIndex >= 0) {
+                    val input = codec.getInputBuffer(inputIndex) ?: return@withContext null
+                    input.clear()
+                    val size = extractor.readSampleData(input, 0)
+                    if (size < 0) {
+                        codec.queueInputBuffer(inputIndex, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM)
+                        inputEnded = true
+                    } else {
+                        codec.queueInputBuffer(inputIndex, 0, size, extractor.sampleTime.coerceAtLeast(0), 0)
+                        extractor.advance()
+                    }
+                }
+            }
+            when (val output = codec.dequeueOutputBuffer(info, 2_000)) {
+                MediaCodec.INFO_OUTPUT_FORMAT_CHANGED -> {
+                    val pcmFormat = codec.outputFormat
+                    sampleRate = pcmFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                    channels = pcmFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                    pcm = if (pcmFormat.containsKey(MediaFormat.KEY_PCM_ENCODING)) pcmFormat.getInteger(MediaFormat.KEY_PCM_ENCODING)
+                        else AudioFormat.ENCODING_PCM_16BIT
+                }
+                else -> if (output >= 0) {
+                    try {
+                        if (info.size > 0 && (info.flags and MediaCodec.BUFFER_FLAG_CODEC_CONFIG) == 0) {
+                            if (sampleRate !in 8_000..96_000 || channels !in 1..8) return@withContext null
+                            val bytes = when (pcm) {
+                                AudioFormat.ENCODING_PCM_16BIT -> 2
+                                AudioFormat.ENCODING_PCM_FLOAT -> 4
+                                else -> return@withContext null
+                            }
+                            val buffer = codec.getOutputBuffer(output)?.duplicate()?.order(ByteOrder.nativeOrder())
+                                ?: return@withContext null
+                            if (info.offset < 0 || info.size > buffer.limit() - info.offset) return@withContext null
+                            val stride = maxOf(1, sampleRate / 1_400)
+                            val frames = info.size / (channels * bytes)
+                            if (frames > sampleRate * 2) return@withContext null
+                            for (frame in 0 until frames step stride) {
+                                val at = info.presentationTimeUs.coerceIn(0, durationUs) + frame * 1_000_000L / sampleRate
+                                val bin = ((at.coerceAtMost(durationUs - 1) * bins) / durationUs).toInt()
+                                for (channel in 0 until channels) {
+                                    val offset = info.offset + (frame * channels + channel) * bytes
+                                    val raw = if (bytes == 2) buffer.getShort(offset) / 32768.0
+                                        else buffer.getFloat(offset).toDouble()
+                                    if (raw.isFinite()) {
+                                        val sample = raw.coerceIn(-1.0, 1.0)
+                                        energy[bin] += sample * sample
+                                        seen[bin]++
+                                    }
+                                }
+                            }
+                        }
+                        outputEnded = (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0
+                    } finally {
+                        codec.releaseOutputBuffer(output, false)
+                    }
+                }
+            }
+        }
+        if (!outputEnded || !worker.isActive || seen.any { it == 0 }) return@withContext null
+        val levels = energy.indices.map { sqrt(energy[it] / seen[it]) }
+        val normalizer = maxOf(0.06, levels.maxOrNull() ?: 0.0)
+        levels.map { (it / normalizer).coerceIn(0.0, 1.0).toFloat() }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    } finally {
+        releaseCodec?.let { codec ->
+            runCatching { codec.stop() }
+            runCatching { codec.release() }
+        }
+        runCatching { extractor.release() }
     }
 }

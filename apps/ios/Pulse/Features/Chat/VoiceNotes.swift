@@ -11,7 +11,7 @@ import Combine
 ///     voice-<uuid>.m4a (44.1 kHz mono, metering on for the live waveform,
 ///     kind "audio" so /transcribe works - the web bug this mirrors is
 ///     sending kind text).
-///   • `VoiceWaveform` - the exact web `voiceBars` LCG for the bubbles.
+///   • Bounded measurement from an authorized playback copy, or plain progress.
 ///   • `VoicePlaybackManager` - ONE active AVAudioPlayer keyed by messageId,
 ///     100 ms Timer recomputing progress (no CADisplayLink), persisted rate
 ///     chip 1x → 1.5x → 2x (UserDefaults "pulse.voiceRate").
@@ -73,6 +73,52 @@ enum VoiceWaveform {
         return bars
     }
 }
+
+/// Optional envelope of the already authorized local playback copy. Nothing
+/// is fetched or derived before play, retained after dismissal, or uploaded.
+private enum LocalVoiceEnvelope {
+    nonisolated static func measure(_ url: URL) -> [Float]? {
+        guard !Task.isCancelled,
+              let file = try? AVAudioFile(forReading: url, commonFormat: .pcmFormatFloat32, interleaved: false) else { return nil }
+        let format = file.processingFormat
+        let rate = format.sampleRate
+        let frames = file.length
+        guard rate.isFinite, (8_000...96_000).contains(rate), (1...8).contains(Int(format.channelCount)),
+              frames > 0, Double(frames) <= rate * 600.25,
+              let window = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4_096) else { return nil }
+        let channels = Int(format.channelCount), count = 26
+        let sampleStride = max(1, Int(rate / 1_400))
+        let limit = ProcessInfo.processInfo.systemUptime + 2.5
+        var energy = Array(repeating: Double(0), count: count)
+        var samples = Array(repeating: 0, count: count)
+        var offset: AVAudioFramePosition = 0
+        do {
+            while offset < frames {
+                guard !Task.isCancelled, ProcessInfo.processInfo.systemUptime < limit else { return nil }
+                try file.read(into: window, frameCount: AVAudioFrameCount(min(Int64(window.frameCapacity), frames - offset)))
+                let read = Int(window.frameLength)
+                guard read > 0, let channelsData = window.floatChannelData else { return nil }
+                for index in stride(from: 0, to: read, by: sampleStride) {
+                    let position = offset + Int64(index)
+                    let bin = min(count - 1, Int(position * Int64(count) / frames))
+                    for channel in 0..<channels {
+                        let value = Double(channelsData[channel][index])
+                        guard value.isFinite else { continue }
+                        let sample = min(1, max(-1, value))
+                        energy[bin] += sample * sample
+                        samples[bin] += 1
+                    }
+                }
+                offset += Int64(read)
+            }
+        } catch { return nil }
+        guard !Task.isCancelled, samples.allSatisfy({ $0 > 0 }) else { return nil }
+        let rms = zip(energy, samples).map { sqrt($0.0 / Double($0.1)) }
+        let normalizer = max(0.06, rms.max() ?? 0)
+        return rms.map { Float(min(1, $0 / normalizer)) }
+    }
+}
+
 
 enum VoiceRecorderError: LocalizedError {
     case startFailed
@@ -223,6 +269,7 @@ final class VoicePlaybackManager: ObservableObject {
         let progress: Double
         let playing: Bool
         let rate: Float
+        var waveform: [Float]? = nil
     }
 
     static let rateKey = "pulse.voiceRate"
@@ -271,11 +318,17 @@ final class VoicePlaybackManager: ObservableObject {
         return true
     }
 
+    func setWaveform(_ waveform: [Float], for messageId: String) {
+        guard waveform.count == 26, var current = state, current.messageId == messageId else { return }
+        current.waveform = waveform
+        state = current
+    }
+
     func pause() {
         stopTicker()
         player?.pause()
         if let state {
-            self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: false, rate: state.rate)
+            self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: false, rate: state.rate, waveform: state.waveform)
         }
     }
 
@@ -283,7 +336,7 @@ final class VoicePlaybackManager: ObservableObject {
     func resume() -> Bool {
         guard let player, let state else { return false }
         let started = player.play()
-        self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: started, rate: state.rate)
+        self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: started, rate: state.rate, waveform: state.waveform)
         if started { startTicker() } else { stopTicker() }
         return started
     }
@@ -292,7 +345,7 @@ final class VoicePlaybackManager: ObservableObject {
     func setRate(_ rate: Float) {
         player?.rate = rate
         if let state {
-            self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: state.playing, rate: rate)
+            self.state = PlaybackState(messageId: state.messageId, progress: state.progress, playing: state.playing, rate: rate, waveform: state.waveform)
         }
     }
 
@@ -302,7 +355,7 @@ final class VoicePlaybackManager: ObservableObject {
         guard let player, let activeId else { return false }
         player.currentTime = 0
         let started = player.play()
-        state = PlaybackState(messageId: activeId, progress: 0, playing: started, rate: state?.rate ?? Self.defaultRate)
+        state = PlaybackState(messageId: activeId, progress: 0, playing: started, rate: state?.rate ?? Self.defaultRate, waveform: state?.waveform)
         if started { startTicker() } else { stopTicker() }
         return started
     }
@@ -341,10 +394,10 @@ final class VoicePlaybackManager: ObservableObject {
         let progress = min(1, max(0, player.currentTime / duration))
         let playing = player.isPlaying
         if !playing && progress >= 0.999 {
-            state = PlaybackState(messageId: activeId, progress: 1, playing: false, rate: state?.rate ?? Self.defaultRate)
+            state = PlaybackState(messageId: activeId, progress: 1, playing: false, rate: state?.rate ?? Self.defaultRate, waveform: state?.waveform)
             stopTicker()
         } else {
-            state = PlaybackState(messageId: activeId, progress: progress, playing: playing, rate: state?.rate ?? Self.defaultRate)
+            state = PlaybackState(messageId: activeId, progress: progress, playing: playing, rate: state?.rate ?? Self.defaultRate, waveform: state?.waveform)
             if !playing { stopTicker() }
         }
     }
@@ -371,6 +424,7 @@ final class PrivateChatVoicePlayback: ObservableObject {
     private var stateObservation: AnyCancellable?
     private var task: Task<Void, Never>?
     private var watchdog: Task<Void, Never>?
+    private var envelopeTask: Task<Void, Never>?
     private var ticket = UUID()
     private var active: Source?
     private var copy: URL?
@@ -448,10 +502,26 @@ final class PrivateChatVoicePlayback: ObservableObject {
                 guard claim() else { stop(); session.toasts.show("Audio is in use."); return }
                 copy = fetched
                 pending = nil
-                if !player.start(messageId: message.id, localURL: fetched, rate: rate, maximumDuration: 600.25) { fail(session) }
+                if player.start(messageId: message.id, localURL: fetched, rate: rate, maximumDuration: 600.25) {
+                    resolveEnvelope(fetched, proof: proof, presented: presented, message: message, session: session)
+                } else { fail(session) }
             } catch {
                 if let self, let session, self.ticket == proof, !Task.isCancelled { self.fail(session) }
             }
+        }
+    }
+
+    private func resolveEnvelope(_ file: URL, proof: UUID, presented: Source,
+                                 message: WireChatMessage, session: PulseSession) {
+        envelopeTask?.cancel()
+        envelopeTask = Task { [weak self, weak session] in
+            let worker = Task.detached(priority: .utility) { LocalVoiceEnvelope.measure(file) }
+            let measured = await withTaskCancellationHandler(operation: { await worker.value }, onCancel: { worker.cancel() })
+            guard let self, ticket == proof else { return }
+            envelopeTask = nil
+            guard !Task.isCancelled, let session, let measured, copy == file,
+                  stillOwns(presented, message: message, session: session) else { return }
+            player.setWaveform(measured, for: message.id)
         }
     }
 
@@ -471,6 +541,7 @@ final class PrivateChatVoicePlayback: ObservableObject {
         ticket = UUID()
         task?.cancel(); task = nil
         watchdog?.cancel(); watchdog = nil
+        envelopeTask?.cancel(); envelopeTask = nil
         player.stop()
         let held = lease; lease = nil; held?.finish()
         if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
@@ -483,7 +554,7 @@ final class PrivateChatVoicePlayback: ObservableObject {
     }
 
     deinit {
-        task?.cancel(); watchdog?.cancel()
+        task?.cancel(); watchdog?.cancel(); envelopeTask?.cancel()
         if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
         if let lease { Task { @MainActor in lease.finish() } }
     }
@@ -526,8 +597,8 @@ struct SignedChatVoice: View {
     }
 }
 
-/// The interactive voice bubble (room surface) - play/pause, deterministic
-/// 26-bar waveform recolored by progress, duration, global rate chip, and
+/// Interactive voice playback displays a measured local envelope or honest
+/// progress, with duration, the global rate chip, and
 /// the transcript strip (italic under a hairline, or the Transcribe pill -
 /// spec §1 row 15, never on optimistic rows).
 struct VoiceBubble: View {
@@ -548,20 +619,14 @@ struct VoiceBubble: View {
     private var controlFill: Color { playbackInk.opacity(mine ? 0.18 : 0.12) }
 
     private var isPlaying: Bool { playback?.playing == true }
-    private var progress: Double { playback?.progress ?? 0 }
+    private var progress: Double {
+        guard let value = playback?.progress, value.isFinite else { return 0 }
+        return min(1, max(0, value))
+    }
 
-    // Deterministic web-parity bars (D31 - same algorithm as the web bubble,
-    // chat-room.tsx:6232; per-process hashValue would change every launch).
-    // The arithmetic is spelled out in typed locals - the inline version made
-    // the Swift type-checker time out (CI r2, "unable to type-check in
-    // reasonable time").
-    private var bars: [CGFloat] {
-        let raw: [Int] = VoiceWaveform.bars(for: message.id)
-        let scaled: [CGFloat] = raw.map { (value: Int) -> CGFloat in
-            let offset: Double = (Double(value) - 28.0) / 72.0
-            return CGFloat(5.0 + offset * 15.0)
-        }
-        return scaled
+    private var bars: [CGFloat]? {
+        guard let waveform = playback?.waveform, waveform.count == 26 else { return nil }
+        return waveform.map { CGFloat(3 + min(1, max(0, $0)) * 17) }
     }
 
     private var rateLabel: String {
@@ -612,16 +677,23 @@ struct VoiceBubble: View {
                 .accessibilityLabel("Playback speed")
                 .accessibilityValue(rateLabel)
             }
-            HStack(spacing: 2) {
-                ForEach(0..<26, id: \.self) { index in
-                    Capsule()
-                        .fill(barColor(played: Double(index + 1) / 26.0 <= progress))
-                        .frame(maxWidth: .infinity)
-                        .frame(height: bars[index])
+            Group {
+                if let bars {
+                    HStack(spacing: 2) {
+                        ForEach(bars.indices, id: \.self) { index in
+                            Capsule()
+                                .fill(barColor(played: Double(index + 1) / Double(bars.count) <= progress))
+                                .frame(maxWidth: .infinity)
+                                .frame(height: bars[index])
+                        }
+                    }
+                } else {
+                    ProgressView(value: progress).tint(playbackInk)
                 }
             }
             .frame(maxWidth: 168, minHeight: 20)
-            .accessibilityHidden(true)
+            .accessibilityLabel("Playback position")
+            .accessibilityValue("\(Int(progress * 100)) percent")
             transcriptStrip
         }
     }
