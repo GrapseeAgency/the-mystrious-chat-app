@@ -30,6 +30,19 @@ func loadDiscoveryBoost(ctx context.Context, tx *sql.Tx, owner string) (discover
 	return state, err
 }
 
+// The caller holds the same account lock used by boost admission.
+func retireDiscoveryBoost(ctx context.Context, tx *sql.Tx, owner string, wasIneligible bool) error {
+ var installed bool
+ if err:=tx.QueryRowContext(ctx,"SELECT to_regclass('native_discovery_boosts') IS NOT NULL").Scan(&installed);err!=nil{return err}
+ if !installed{return nil}
+ _,err:=tx.ExecContext(ctx,`UPDATE native_discovery_boosts AS boost
+  SET active_until=NULL, revision=revision+1, client_id=NULL, desired=NULL
+  WHERE boost.account_id=$1 AND active_until>clock_timestamp() AND ($2 OR EXISTS(
+   SELECT 1 FROM accounts a WHERE a.id=$1 AND (a.discovery<>'global' OR a.private_account)
+  ))`,owner,wasIneligible)
+ return err
+}
+
 func (s *server) nativeDiscoveryBoost(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.actor(r)
 	if err != nil { return err }

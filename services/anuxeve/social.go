@@ -57,6 +57,9 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
    OR (worldwide_region IS NOT NULL AND (discovery<>'global' OR $6<>'global' OR private_account OR $4)) THEN 1 ELSE 0 END,
   revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING `+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Profile changed. Refresh and retry.")};if err!=nil{return err}
+ if old.Private||old.Discovery!="global"||p.Private||p.Discovery!="global"{
+  if err=retireDiscoveryBoost(ctx,tx,id,old.Private||old.Discovery!="global");err!=nil{return err}
+ }
  fields:=[]string{};if old.Private!=p.Private{fields=append(fields,"privateAccount")};if old.Presence!=p.Presence{fields=append(fields,"presenceMode")}
  if err=stampWebSettings(ctx,tx,id,fields);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil

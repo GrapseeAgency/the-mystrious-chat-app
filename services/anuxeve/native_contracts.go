@@ -77,8 +77,9 @@ func (s *server) discoverySave(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var private bool
+ var currentMode string
  var currentRevision int64
- if err=tx.QueryRowContext(ctx,"SELECT private_account,discovery_revision FROM accounts WHERE id=$1",owner).Scan(&private,&currentRevision);err!=nil{return err}
+ if err=tx.QueryRowContext(ctx,"SELECT private_account,discovery,discovery_revision FROM accounts WHERE id=$1",owner).Scan(&private,&currentMode,&currentRevision);err!=nil{return err}
  if private&&p.Visibility!="off"{return fail(403,"Turn off private account before enabling discovery.")}
  operationReady,priorOperation,err:=currentNativeProfileSave(ctx,tx,owner,owner,nativeDiscoverySaveKey,currentRevision)
  if err!=nil{return err}
@@ -93,6 +94,9 @@ func (s *server) discoverySave(w http.ResponseWriter,r *http.Request)error{
   WHERE id=$1 AND discovery_revision=$4 RETURNING discovery,region,discovery_revision,worldwide_region`,
    owner,p.Visibility,p.Region,p.Revision,changeWorldwide,worldwideRegion))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Discovery changed. Refresh and retry.")};if err!=nil{return err}
+ if private||currentMode!="global"||next.Visibility!="global"{
+  if err=retireDiscoveryBoost(ctx,tx,owner,private||currentMode!="global");err!=nil{return err}
+ }
  var operation *nativeProfileSaveOperation
  if input.Operation!=""{
   operation=&nativeProfileSaveOperation{Operation:input.Operation,ReviewedRevision:p.Revision,Revision:next.Revision}

@@ -148,6 +148,9 @@ func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error
     region=CASE WHEN $2 OR private_account THEN NULL ELSE region END,
     worldwide_region=CASE WHEN $2 OR private_account OR discovery<>'global' THEN NULL ELSE worldwide_region END,
     revision=revision+1 WHERE id=$1`,owner,private,p["presenceMode"],p["storyViewReceipts"]);err!=nil{return err}
+   if touched["privateAccount"]{
+    if err=retireDiscoveryBoost(ctx,tx,owner,false);err!=nil{return err}
+   }
    if touched["storyViewReceipts"]{if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,1) ON CONFLICT(owner_id) DO UPDATE SET revision=circle_revisions.revision+1",owner);err!=nil{return err}}
   }
   if touched["lastSeenVisible"]&&!p["lastSeenVisible"].(bool){
