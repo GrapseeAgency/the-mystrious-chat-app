@@ -226,10 +226,90 @@ def direct_pair_plan(db, links, snapshot_hash, map_hash):
     return {"version": 1, "snapshot_sha256": snapshot_hash, "owner_map_sha256": map_hash, "pairs": pairs}
 
 
-def write_private_pair_plan(path, document):
+def stable_history_key(domain, namespace, legacy_id):
+    return hashlib.sha256(b"\x00".join(
+        part.encode("ascii") for part in (domain, namespace, legacy_id)
+    )).hexdigest()
+
+
+def direct_message_plan(db, links, pair_plan, namespace):
+    """A narrow identifier rehearsal; never emit message text or timestamps."""
+    needed = {
+        "Conversation": {"ttlSeconds"},
+        "Message": {"viaAutomation", "anonAlias", "payload", "linkUrl", "editedAt", "fileName",
+                    "fileSize", "durationMs", "pinnedAt", "pinnedBy", "viewedAt", "viewedBy",
+                    "transcript", "transcribedAt", "transcribedById"},
+    }
+    for table, extras in needed.items():
+        present = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
+        if not extras.issubset(present):
+            raise ManifestError("message_plan_source_schema_incomplete")
+    allowed_pairs = {
+        (entry["low_account_id"], entry["high_account_id"])
+        for entry in pair_plan["pairs"] if not entry["source_blocked"]
+    }
+    total = db.execute("""
+        SELECT COUNT(*) FROM Message m JOIN Conversation c ON c.id=m.conversationId
+        WHERE c.isGroup=0 AND c.isSelf=0 AND c.appKey IS NULL
+    """).fetchone()[0]
+    rows = db.execute("""
+        WITH pairs AS (
+            SELECT c.id, min(p.userId) AS first_member, max(p.userId) AS second_member
+            FROM Conversation c JOIN ConversationParticipant p ON p.conversationId=c.id
+            WHERE c.isGroup=0 AND c.isSelf=0 AND c.appKey IS NULL AND c.ttlSeconds=0
+            GROUP BY c.id HAVING count(*)=2
+        )
+        SELECT p.id,m.id,m.senderId,p.first_member,p.second_member
+        FROM pairs p JOIN Message m ON m.conversationId=p.id
+        WHERE m.kind='text' AND typeof(m.content)='text' AND length(m.content) BETWEEN 1 AND 8000
+          AND instr(m.content,char(0))=0
+          AND m.deletedAt IS NULL AND m.expiresAt IS NULL AND m.editedAt IS NULL
+          AND m.anon=0 AND m.anonAlias IS NULL AND m.viewOnce=0 AND m.viaAutomation=0
+          AND m.parentId IS NULL AND m.topicId IS NULL AND m.replyToId IS NULL
+          AND m.imagePath IS NULL AND m.audioPath IS NULL AND m.filePath IS NULL
+          AND m.fileName IS NULL AND m.fileSize IS NULL AND m.durationMs IS NULL
+          AND m.payload IS NULL AND m.linkUrl IS NULL
+          AND m.pinnedAt IS NULL AND m.pinnedBy IS NULL AND m.viewedAt IS NULL AND m.viewedBy IS NULL
+          AND m.transcript IS NULL AND m.transcribedAt IS NULL AND m.transcribedById IS NULL
+          AND NOT EXISTS(SELECT 1 FROM Message child WHERE child.parentId=m.id)
+          AND NOT EXISTS(SELECT 1 FROM Message quote WHERE quote.replyToId=m.id)
+    """)
+    candidates, rooms, ids, clients = [], {}, set(), set()
+    for source_room, source_message, author, first, second in rows:
+        if author not in (first, second):
+            raise ManifestError("message_plan_author_outside_room")
+        pair = tuple(sorted((links[first], links[second])))
+        if pair not in allowed_pairs:
+            continue
+        if not all(isinstance(x, str) and SOURCE_ACCOUNT_ID.fullmatch(x) for x in (source_room, source_message)):
+            raise ManifestError("message_plan_invalid_source_identity")
+        room = stable_history_key("anuxeve-history-room-v1", namespace, source_room)[:32]
+        message = stable_history_key("anuxeve-history-message-v1", namespace, source_message)[:32]
+        client = "migrated_" + stable_history_key("anuxeve-history-send-v1", namespace, source_message)
+        if rooms.setdefault(room, source_room) != source_room or message in ids or client in clients:
+            raise ManifestError("message_plan_candidate_identity_collision")
+        ids.add(message)
+        clients.add(client)
+        candidates.append({
+            "low_account_id": pair[0], "high_account_id": pair[1], "room_id": room,
+            "message_id": message, "sender_id": links[author], "client_id": client,
+        })
+        if len(candidates) > 100_000:
+            raise ManifestError("message_plan_scope_too_large")
+    if not candidates:
+        raise ManifestError("message_plan_no_candidates")
+    candidates.sort(key=lambda row: row["message_id"])
+    return {
+        "version": 1, "snapshot_sha256": pair_plan["snapshot_sha256"],
+        "owner_map_sha256": pair_plan["owner_map_sha256"], "source_namespace": namespace,
+        "messages": candidates,
+    }, total - len(candidates)
+
+
+def write_private_history_scope(path, document, label):
     raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
     if len(raw) > MAX_MAP_BYTES:
-        raise ManifestError("pair_plan_scope_too_large")
+        raise ManifestError(label + "_scope_too_large")
     # Explicit, new private artifact only. Never overwrite a snapshot or
     # follow a symlink in place of the requested output file.
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -238,12 +318,12 @@ def write_private_pair_plan(path, document):
         try:
             parent_info = os.fstat(parent_fd)
             if parent_info.st_uid != os.geteuid() or stat.S_IMODE(parent_info.st_mode) & 0o077:
-                raise ManifestError("pair_plan_output_directory_not_private")
+                raise ManifestError(label + "_output_directory_not_private")
             fd = os.open(path.name, flags, 0o600, dir_fd=parent_fd)
         finally:
             os.close(parent_fd)
     except OSError:
-        raise ManifestError("pair_plan_output_unavailable") from None
+        raise ManifestError(label + "_output_unavailable") from None
     try:
         with os.fdopen(fd, "wb") as output:
             output.write(raw)
@@ -252,12 +332,8 @@ def write_private_pair_plan(path, document):
     except OSError:
         # Leave a failed partial file for operator disposal; don't unlink a
         # path that might have been concurrently replaced outside this tool.
-        raise ManifestError("pair_plan_output_incomplete") from None
-    return {
-        "pair_count": len(document["pairs"]),
-        "pair_plan_sha256": hashlib.sha256(raw).hexdigest(),
-        "authorizes_import": False,
-    }
+        raise ManifestError(label + "_output_incomplete") from None
+    return hashlib.sha256(raw).hexdigest()
 
 
 # Only persistent chat attachments enter this path. A backup must not be
@@ -392,7 +468,8 @@ def has_sidecars(path):
     return any(Path(str(path) + suffix).exists() for suffix in ("-wal", "-shm", "-journal"))
 
 
-def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None):
+def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None,
+            message_plan_path=None, source_namespace=None):
     signature = identity(path)
     if not path.is_file() or has_sidecars(path):
         raise ValueError("Supply a standalone SQLite backup with no journal or WAL sidecars.")
@@ -412,6 +489,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     map_report = None
     media_report = None
     pair_document = None
+    message_document = None
+    excluded_messages = None
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
@@ -432,13 +511,15 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             checks = {name: db.execute(sql).fetchone()[0] for name, sql in CHECKS.items()}
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
-                if pair_plan_path is None:
+                if pair_plan_path is None and message_plan_path is None:
                     map_report = inspect_account_map(db, account_map, snapshot_hash)
                 else:
                     links, map_digest = read_account_map(account_map, snapshot_hash, return_digest=True)
                     map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
                     if not orphan_rows and map_report.get("coverage_complete"):
                         pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
+                        if message_plan_path is not None:
+                            message_document, excluded_messages = direct_message_plan(db, links, pair_document, source_namespace)
             if media_manifest is not None:
                 media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
     finally:
@@ -447,10 +528,25 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         raise ValueError("SQLite snapshot changed while being inspected; use a fresh standalone backup.")
     if pair_plan_path is not None and pair_document is None:
         raise ManifestError("pair_plan_source_checks_incomplete")
-    pair_report = write_private_pair_plan(pair_plan_path, pair_document) if pair_document is not None else None
+    if message_plan_path is not None and message_document is None:
+        raise ManifestError("message_plan_source_checks_incomplete")
+    pair_report = None
+    message_report = None
+    if pair_plan_path is not None:
+        pair_report = {"pair_count": len(pair_document["pairs"]),
+                       "pair_plan_sha256": write_private_history_scope(pair_plan_path, pair_document, "pair_plan"),
+                       "authorizes_import": False}
+    if message_plan_path is not None:
+        message_report = {
+            "message_count": len(message_document["messages"]),
+            "ordinary_direct_messages_not_in_scope": excluded_messages,
+            "message_plan_sha256": write_private_history_scope(message_plan_path, message_document, "message_plan"),
+            "authorizes_import": False,
+        }
     return {
         "snapshot_sha256": snapshot_hash,
         **({"direct_pair_plan": pair_report} if pair_report is not None else {}),
+        **({"direct_message_plan": message_report} if message_report is not None else {}),
         **({"account_map": map_report} if account_map is not None else {}),
         **({"media_backup": media_report} if media_manifest is not None else {}),
         "legacy_tables_seen": len(tables),
@@ -475,14 +571,23 @@ def main():
     parser.add_argument("--account-map", type=Path, help="private ownership mapping for this exact snapshot")
     parser.add_argument("--media-manifest", type=Path, help="private manifest of missing persistent chat attachments")
     parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
-    parser.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
+    scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID-only scope for plain DMs")
+    parser.add_argument("--source-namespace", help="stable reviewed 32-hex identifier for this legacy installation")
     args = parser.parse_args()
-    if args.write_direct_pair_plan is not None and args.account_map is None:
-        parser.error("--write-direct-pair-plan needs --account-map")
+    if (args.write_direct_pair_plan is not None or args.write_direct_message_plan is not None) and args.account_map is None:
+        parser.error("a direct migration scope needs --account-map")
+    if args.write_direct_message_plan is not None:
+        if args.source_namespace is None or TARGET_ACCOUNT_ID.fullmatch(args.source_namespace) is None:
+            parser.error("--write-direct-message-plan needs a reviewed --source-namespace")
+    elif args.source_namespace is not None:
+        parser.error("--source-namespace applies only to --write-direct-message-plan")
     if (args.media_manifest is None) != (args.media_directory is None):
         parser.error("--media-manifest and --media-directory must be used together")
     try:
-        result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory, args.write_direct_pair_plan)
+        result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory,
+                         args.write_direct_pair_plan, args.write_direct_message_plan, args.source_namespace)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2

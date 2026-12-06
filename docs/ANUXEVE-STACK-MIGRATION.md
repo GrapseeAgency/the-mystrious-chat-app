@@ -159,3 +159,30 @@ retirement history. Counts by reason can overlap. Nothing merges an
 existing room, restores a retired room, or manufactures Spark consent.
 A clean pair report does not cover message-level conflicts, other room
 families, cutover approval, or verification of account ownership.
+
+### Reconcile deterministic message IDs (read only)
+
+For the narrow plain-text DM rehearsal, use the SQLite inspector with
+`--account-map … --write-direct-message-plan … --source-namespace …`.
+Choose one reviewed 32-character lowercase hexadecimal installation
+namespace and keep it unchanged across backups of that installation. The
+output goes only to a new file in the private directory. It contains
+destination pairs, sender IDs, and deterministic room, message and
+send-operation keys, not legacy IDs, timestamps or message text. The
+same legacy identity under the same namespace yields the same key on
+every run; changing the namespace is not a conflict resolution strategy.
+
+The source scope excludes blocked pairs and anything requiring a combined
+migration policy: application rooms, groups, self rooms, ephemeral or
+deleted content, attachments, edited or special messages, and messages
+in reply/thread relationships. Ordinary direct messages not selected are
+counted separately. This is not a complete chat-content import plan.
+
+Give the reviewed plan bytes on stdin to `history-message-preflight`. Use
+the same destination, backup and owner-map settings as above, and supply
+`ANUXEVE_HISTORY_SOURCE_NAMESPACE` and the exact reviewed
+`ANUXEVE_HISTORY_MESSAGE_PLAN_SHA256`. The command rechecks pair access
+and looks for proposed room, message, and send-key collisions inside one
+read-only target snapshot. Existing keys are conflicts, not proof that
+a previous import was correct. It never merges, overwrites, or imports
+anything. No keys, identities or contents are printed.
