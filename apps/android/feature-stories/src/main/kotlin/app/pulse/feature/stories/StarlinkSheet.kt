@@ -69,6 +69,18 @@ fun StoryConstellationSheet(
     val opened by rememberUpdatedState(onOpen)
     val scope=rememberCoroutineScope()
     fun current() = signedCurrent() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    var foregroundStamp by remember(lifecycle, storyId, ownerFence) { mutableLongStateOf(0L) }
+    androidx.compose.runtime.DisposableEffect(lifecycle, storyId, ownerFence) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foregroundStamp++
+                graphGeneration++
+                opening=null;retryOpen=null;graph=null;graphDeadline=0L;error=null;actionError=null
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
     fun monotonic()=android.os.SystemClock.elapsedRealtime()
     fun freshGraph()=graph?.takeIf{current()&&graphDeadline>monotonic()}
     fun adopt(next:StarlinkGraph?,started:Long) {
@@ -110,7 +122,7 @@ fun StoryConstellationSheet(
             error=if(graph==null)"Starlink needs a fresh confirmation." else null
         },onFailure={graph=null;error=it.message?:"Could not load Starlink."})
     }
-    LaunchedEffect(storyId, ownerFence, busy, retry, lifecycle,candidateCursor) {
+    LaunchedEffect(storyId, ownerFence, busy, retry, lifecycle,candidateCursor,foregroundStamp) {
         if(busy)return@LaunchedEffect
         lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
             try { while(current()){refresh();delay(15000)} }
@@ -121,24 +133,20 @@ fun StoryConstellationSheet(
             }
         }
     }
-    LaunchedEffect(phase){
-        if(!phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)){
-            opening=null;retryOpen=null;graph=null;error=null;actionError=null
-        }
-    }
-    LaunchedEffect(storyId,authorId,ownerFence,phase,opening){
+    LaunchedEffect(storyId,authorId,ownerFence,phase,opening,foregroundStamp){
         val id=opening ?: return@LaunchedEffect
-        if(!current())return@LaunchedEffect
+        val stamp=foregroundStamp
         try{
+            if(!current())return@LaunchedEffect
             val result=(signed ?: return@LaunchedEffect).openLinkedStory(storyId,id,authorId)
             currentCoroutineContext().ensureActive()
-            if(!current()||opening!=id)return@LaunchedEffect
+            if(!current()||opening!=id||stamp!=foregroundStamp)return@LaunchedEffect
             result.fold(onSuccess={
                 val latest=freshGraph()
                 if(latest!=null && latest.linked(storyId,id) && latest.nodes.any{node->node.id==id}) opened(id,it)
                 else refreshAfterOpenFailure(id)
             },onFailure={refreshAfterOpenFailure(id)})
-        }finally{if(opening==id)opening=null}
+        }finally{if(stamp==foregroundStamp&&opening==id)opening=null}
     }
     fun open(id:String){
         val reviewed=freshGraph() ?: return
@@ -153,15 +161,18 @@ fun StoryConstellationSheet(
             target==storyId||reviewed.linked(storyId,target)!=expected||
             (linked && reviewed.nodes.count{reviewed.linked(storyId,it.id)}>=3))return
         busy=true;graphGeneration++;actionError=null
+        val stamp=foregroundStamp
+        fun ownsEdit()=current()&&foregroundStamp==stamp
         scope.launch{
             try{
+                if(!ownsEdit())return@launch
                 val shown=freshGraph() ?: return@launch
                 if(!shown.canEdit||shown.editRevision!=reviewed.editRevision||shown.nodes.none{it.id==target}||
                     shown.linked(storyId,target)!=expected)return@launch
                 val started=monotonic()
-                val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected,reviewed.editRevision){current()}
+                val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected,reviewed.editRevision){ownsEdit()}
                 currentCoroutineContext().ensureActive()
-                if(!current())return@launch
+                if(!ownsEdit())return@launch
                 result.fold(onSuccess={next->
                     if(next.authorId==authorId){candidateCursor=null;adopt(next,started);error=null}
                     else{graph=null;error="Story changed."}

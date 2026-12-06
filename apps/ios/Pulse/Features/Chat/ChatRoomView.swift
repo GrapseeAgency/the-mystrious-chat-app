@@ -8044,20 +8044,21 @@ struct AnuxeveInteractiveMessage: View {
     private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
     @State private var revealSource: String?
     @State private var revealed = false
-    @State private var opening = false
+    @State private var openingRequest: UUID?
+    private var opening: Bool { openingRequest != nil }
     @State private var aperture: Double = 0
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
 
     private func reveal() {
         guard revealPhase == .active, !opening, !revealed else { return }
         revealSource = content
-        if reduced { revealed = true } else { opening = true }
+        if reduced { revealed = true } else { openingRequest = UUID() }
     }
 
     private func resetReveal() {
         revealSource = nil
         revealed = false
-        opening = false
+        openingRequest = nil
         aperture = 0
     }
 
@@ -8101,16 +8102,16 @@ struct AnuxeveInteractiveMessage: View {
                     }.buttonStyle(.plain)
                 }
             }
-            .task(id: opening) {
-                guard opening, let source = revealSource, source == content, revealPhase == .active else { return }
+            .task(id: openingRequest) {
+                guard let request = openingRequest, let source = revealSource, source == content, revealPhase == .active else { return }
                 let duration = intensity == .gentle ? 0.16 : 0.235
                 withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
                 do { try await Task.sleep(for: .seconds(duration)) } catch { return }
-                guard !Task.isCancelled, opening, revealSource == source, revealPhase == .active else { return }
-                revealed = true; opening = false
+                guard !Task.isCancelled, openingRequest == request, revealSource == source, source == content, revealPhase == .active else { return }
+                revealed = true; openingRequest = nil
             }
             .onChange(of: reduced) { _, value in
-                if value, opening, revealSource == content, revealPhase == .active { revealed = true; opening = false }
+                if value, opening, revealSource == content, revealPhase == .active { revealed = true; openingRequest = nil }
             }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
             .onChange(of: content) { _, _ in resetReveal() }

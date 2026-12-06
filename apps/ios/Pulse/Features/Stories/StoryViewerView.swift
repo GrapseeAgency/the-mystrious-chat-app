@@ -975,6 +975,7 @@ private struct StarlinkSheet:View {
     @State private var actionError:String?
     @State private var retry=0
     @State private var graphGeneration = UUID()
+    @State private var foregroundStamp = UUID()
     @State private var candidateCursor:String?
     private struct Intent:Equatable{let id:String;let expected:Bool;let revision:String?}
     @State private var intent:Intent?
@@ -987,7 +988,7 @@ private struct StarlinkSheet:View {
             session.viewer?.id == gatewayAPI.userId && session.api.authToken == gatewayAPI.authToken &&
             gatewayAPI.authToken?.isEmpty == false
     }
-    private var current:Bool{ownsSession && phase == .active}
+    private var current:Bool{ownsSession && phase == .active && session.isForeground}
     private var freshGraph:StarlinkGraph?{
         guard current,let deadline=graphDeadline,deadline>ContinuousClock().now else{return nil}
         return graph
@@ -1077,7 +1078,7 @@ private struct StarlinkSheet:View {
             .navigationTitle("Starlink").navigationBarTitleDisplayMode(.inline)
             .toolbar{ToolbarItem(placement:.cancellationAction){Button("Close",action:onClose)}}
         }
-        .task(id:"\(retry):\(intent != nil):\(phase):\(candidateCursor ?? "")"){
+        .task(id:"\(retry):\(intent != nil):\(phase):\(session.isForeground):\(foregroundStamp):\(candidateCursor ?? "")"){
             guard current,intent==nil else{return}
             while current{
                 await refresh()
@@ -1098,9 +1099,12 @@ private struct StarlinkSheet:View {
                 retryOpen = nil; error = nil; actionError = nil
             }
         }
-        .onChange(of:phase){_,fresh in
-            if fresh != .active { opening=nil;retryOpen=nil;graph=nil;error=nil;actionError=nil }
-        }
+        .onChange(of:phase){_,fresh in if fresh != .active { retirePresentation() } }
+        .onChange(of:session.isForeground){_,foreground in if !foreground { retirePresentation() } }
+    }
+    private func retirePresentation(){
+        foregroundStamp=UUID();graphGeneration=UUID()
+        opening=nil;retryOpen=nil;graph=nil;graphDeadline=nil;error=nil;actionError=nil
     }
     private func open(_ id:String){
         guard let graph=freshGraph,current,!busy,id != target.id,graph.nodes.contains(where:{$0.id==id}) else{return}
@@ -1109,17 +1113,19 @@ private struct StarlinkSheet:View {
         else if available.contains(id){onOpen(id,nil)}
     }
     private func openReviewedLink() async{
-        guard current,let id=opening else{return}
-        defer{if ownsSession,opening==id{opening=nil}}
+        guard let id=opening else{return}
+        let stamp=foregroundStamp
+        defer{if ownsSession,foregroundStamp==stamp,opening==id{opening=nil}}
+        guard current else{return}
         let api=gatewayAPI
         do{
             let item=try await api.openLinkedStory(root:target.id,target:id,author:target.author)
-            guard current,opening==id else{return}
+            guard current,foregroundStamp==stamp,opening==id else{return}
             if let latest=freshGraph, latest.linked(target.id,id),latest.nodes.contains(where:{$0.id==id}){
                 onOpen(id,item)
             }else{refreshAfterOpenFailure(id)}
         }catch{
-            if current,opening==id{refreshAfterOpenFailure(id)}
+            if current,foregroundStamp==stamp,opening==id{refreshAfterOpenFailure(id)}
         }
     }
     private func refresh() async{
@@ -1137,7 +1143,9 @@ private struct StarlinkSheet:View {
     }
     private func save() async{
         guard ownsSession,let pending=intent else{return}
-        defer{if ownsSession{intent=nil}}
+        let stamp=foregroundStamp
+        func ownsEdit()->Bool{current&&foregroundStamp==stamp&&intent==pending}
+        defer{if ownsSession,intent==pending{intent=nil}}
         guard current,let shown=freshGraph,shown.canEdit,shown.nodes.contains(where:{$0.id==pending.id}),
               shown.linked(target.id,pending.id)==pending.expected,shown.editRevision==pending.revision else{return}
         let api=gatewayAPI
@@ -1145,12 +1153,12 @@ private struct StarlinkSheet:View {
         do{
             let started=ContinuousClock().now
             let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,
-                expected:pending.expected,reviewed:pending.revision){current&&intent==pending}
-            guard current else{return}
+                expected:pending.expected,reviewed:pending.revision){ownsEdit()}
+            guard ownsEdit() else{return}
             if result.authorId==target.author{candidateCursor=nil;adopt(result,started:started);error=nil}
             else{graph=nil;error="Story changed."}
         }catch{
-            if current {
+            if ownsEdit() {
                 graphGeneration=UUID();graph=nil;graphDeadline=nil
                 actionError="Link change wasn’t confirmed. Review the refreshed constellation."
                 retry+=1

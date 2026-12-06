@@ -43,35 +43,39 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var revealed by remember(id, content, lifecycle) { mutableStateOf(false) }
-    var opening by remember(id, content, lifecycle) { mutableStateOf(false) }
+    var openingRequest by remember(id, content, lifecycle) { mutableStateOf<Any?>(null) }
+    val opening = openingRequest != null
     val aperture = remember(id, content, lifecycle) { Animatable(0f) }
     val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { revealed = false; opening = false }
+            if (!active) { revealed = false; openingRequest = null }
         }
         lifecycle.addObserver(observer)
         onDispose {
             lifecycle.removeObserver(observer)
             revealed = false
-            opening = false
+            openingRequest = null
         }
     }
-    LaunchedEffect(opening, active, reduced, gentle) {
-        if (!opening || !active) {
+    LaunchedEffect(id, content, lifecycle, openingRequest, active, reduced, gentle) {
+        val request = openingRequest
+        if (request == null || !active) {
             aperture.snapTo(0f)
             return@LaunchedEffect
         }
         if (!reduced) aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
-        if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) revealed = true
-        opening = false
+        if (openingRequest === request && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            revealed = true
+            openingRequest = null
+        }
     }
     val gestures by MagicGestureDeviceSettings.observe()
     val reveal: () -> Unit = {
-        if (!opening && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-            if (reduced) revealed = true else opening = true
+        if (openingRequest == null && !revealed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            if (reduced) revealed = true else openingRequest = Any()
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
