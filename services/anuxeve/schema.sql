@@ -2032,3 +2032,15 @@ CREATE TABLE IF NOT EXISTS native_password_change_receipts (
  PRIMARY KEY(owner_id,session_hash,operation_id)
 );
 COMMIT;
+
+-- A single profile track link, separate from internally hosted soundtrack media.
+CREATE TABLE IF NOT EXISTS native_profile_track_links (
+ account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ provider text NOT NULL,
+ content_id text NOT NULL,
+ visibility text NOT NULL CHECK (visibility IN ('private','connections')),
+ revision bigint NOT NULL CHECK (revision >= 0),
+ CHECK ((provider='' AND content_id='' AND visibility='private') OR
+        (provider='spotify' AND content_id ~ '^[A-Za-z0-9]{22}$') OR
+        (provider='youtube' AND content_id ~ '^[A-Za-z0-9_-]{11}$'))
+);

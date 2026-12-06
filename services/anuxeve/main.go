@@ -570,6 +570,8 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/voice-bio/{subject}",s.nativeVoiceBio)
  route(m,"PATCH /api/anuxeve/voice-bio/{subject}",s.nativeVoiceBio)
  route(m,"GET /api/uploads/voice-bio/{subject}/{asset}",s.nativeVoiceBioRead)
+ route(m,"GET /api/anuxeve/profile-track/{subject}",s.nativeProfileTrack)
+ route(m,"PATCH /api/anuxeve/profile-track/{subject}",s.nativeProfileTrack)
  route(m,"GET /api/anuxeve/profile-soundtrack/{subject}",s.nativeProfileSoundtrack)
  route(m,"POST /api/anuxeve/profile-audio/observe-expiry",s.observeProfileAudioExpiry)
  route(m,"PATCH /api/anuxeve/profile-soundtrack/{subject}",s.nativeProfileSoundtrack)

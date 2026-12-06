@@ -2394,6 +2394,34 @@ public struct PulseAPIClient: Sendable {
         return try await boundedProfileWav(subject:subject,kind:"voice-bio",path:clip.path)
     }
 
+    func profileTrack(subject: String) async throws -> ProfileTrackReceipt? {
+        do {
+            let receipt: ProfileTrackReceipt = try await signedFreshRead("/api/anuxeve/profile-track/\(q(subject))")
+            guard receipt.confirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
+            return receipt
+        } catch let failure as Failure where failure.status == 404 { return nil }
+    }
+
+    func saveProfileTrack(url: String, shared: Bool, revision: Int64) async throws -> ProfileTrackReceipt {
+        guard authToken?.isEmpty == false, !userId.isEmpty, (0..<(Int64(1) << 62)).contains(revision) else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        let operation = UUID().uuidString.lowercased()
+        let removing = url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let visibility = shared && !removing ? "connections" : "private"
+        let data = try await patchRaw("/api/anuxeve/profile-track/\(q(userId))", body: [
+            "userId": userId, "url": url, "visibility": visibility,
+            "expectedRevision": revision, "operationId": operation
+        ], rejectsRedirects: true)
+        let receipt = try decoder.decode(ProfileTrackReceipt.self, from: data)
+        guard receipt.confirmed(viewer: userId, subject: userId), receipt.operationId == operation,
+              let state = receipt.settings, (revision...(revision + 1)).contains(state.revision),
+              state.visibility == visibility, (receipt.track == nil) == removing else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        return receipt
+    }
+
     func profileSoundtrack(subject: String) async throws -> ProfileSoundtrackReceipt? {
         do {
             let receipt: ProfileSoundtrackReceipt = try await signedFreshRead("/api/anuxeve/profile-soundtrack/\(q(subject))")
@@ -8772,6 +8800,44 @@ private func validProfileAudioSharing(_ version:Int?,_ asset:String?,_ op:Profil
           asset.map({$0.range(of:"^[a-f0-9]{32}$",options:.regularExpression) != nil}) ?? true else{return false}
     return op.map{AnuxeveGlobalSendReceipt.validId($0.operationId)&&$0.assetId==asset&&$0.reviewedRevision>=0&&
         $0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1&&$0.revision==revision&&$0.visibility==visibility} ?? true
+}
+
+struct ProfileTrackReceipt: Decodable, Sendable {
+    struct Track: Decodable, Equatable, Sendable {
+        let provider: String
+        let id: String
+        var serviceName: String { provider == "spotify" ? "Spotify" : "YouTube" }
+        var url: URL? {
+            if provider == "spotify", id.range(of: #"^[A-Za-z0-9]{22}$"#, options: .regularExpression) != nil {
+                return URL(string: "https://open.spotify.com/track/\(id)")
+            }
+            if provider == "youtube", id.range(of: #"^[A-Za-z0-9_-]{11}$"#, options: .regularExpression) != nil {
+                return URL(string: "https://www.youtube.com/watch?v=\(id)")
+            }
+            return nil
+        }
+    }
+
+    struct Settings: Decodable, Equatable, Sendable {
+        let visibility: String
+        let revision: Int64
+    }
+
+    let trackVersion: Int
+    let viewerId: String
+    let subjectId: String
+    let track: Track?
+    let settings: Settings?
+    let operationId: String?
+
+    func confirmed(viewer: String, subject: String) -> Bool {
+        guard trackVersion == 1, viewerId == viewer, subjectId == subject,
+              track == nil || track?.url != nil else { return false }
+        if viewer != subject { return settings == nil && track != nil }
+        guard let settings else { return false }
+        return (0..<(Int64(1) << 62)).contains(settings.revision) &&
+            (settings.visibility == "private" || (settings.visibility == "connections" && track != nil))
+    }
 }
 
 struct ProfileSoundtrackReceipt: Decodable, Sendable {

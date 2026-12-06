@@ -250,6 +250,7 @@ internal fun NativeProfileSoundtrackPanel(
                 if(foreground()&&bound.clearProfileAudioPublication("profile-soundtrack",choice).isSuccess)recovery=null
             }
         }
+    NativeProfileTrackPanel(repository, viewer, subject)
     val loaded = receipt ?: return
     val clip = loaded.clip
     val settings = loaded.settings

@@ -1482,6 +1482,11 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun nativeVoiceBioBytes(subject:String,clip:app.pulse.protocol.NativeVoiceBioClip):Result<app.pulse.protocol.AuthorizedProfileAudio> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
+    suspend fun profileTrack(subject: String): Result<app.pulse.protocol.ProfileTrackReceipt?> =
+        Result.failure(UnsupportedOperationException("Profile tracks unavailable"))
+    suspend fun saveProfileTrack(url: String, shared: Boolean, revision: Long): Result<app.pulse.protocol.ProfileTrackReceipt> =
+        Result.failure(UnsupportedOperationException("Profile tracks unavailable"))
+
     suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
         Result.success(null)
     suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long,reviewedAsset:String?=null,owns:()->Boolean={true}):Result<app.pulse.protocol.ProfileSoundtrack> =

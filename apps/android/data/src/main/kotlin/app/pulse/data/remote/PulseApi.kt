@@ -3784,6 +3784,29 @@ class PulseApi(
         return if(current is PulseResult.Success&&current.value.settings?.sharingOperation?.confirms(operation,reviewedAsset,revision,visibility)==true)
             current else result
     }
+    suspend fun profileTrack(owner: String, subject: String): PulseResult<app.pulse.protocol.ProfileTrackReceipt> =
+        get("/api/anuxeve/profile-track/" + anuxeveQuery(subject), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileTrackReceipt.serializer(), it).confirmed(owner, subject)
+        }
+
+    suspend fun saveProfileTrack(owner: String, trackUrl: String, shared: Boolean, revision: Long): PulseResult<app.pulse.protocol.ProfileTrackReceipt> {
+        val operation = java.util.UUID.randomUUID().toString()
+        val visibility = if (shared && trackUrl.isNotBlank()) "connections" else "private"
+        return patch("/api/anuxeve/profile-track/" + anuxeveQuery(owner), buildJsonObject {
+            put("userId", owner)
+            put("url", trackUrl)
+            put("visibility", visibility)
+            put("expectedRevision", revision)
+            put("operationId", operation)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.ProfileTrackReceipt.serializer(), it).confirmed(owner, owner).also { receipt ->
+                val state = requireNotNull(receipt.settings)
+                require(receipt.operationId == operation && state.revision in revision..(revision + 1))
+                require((receipt.track == null) == trackUrl.isBlank() && state.visibility == visibility)
+            }
+        }
+    }
+
     suspend fun profileSoundtrack(owner: String, subject: String): PulseResult<app.pulse.protocol.ProfileSoundtrack> =
         get("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(subject),fresh=true) {
             PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(), it).confirmed(owner, subject)

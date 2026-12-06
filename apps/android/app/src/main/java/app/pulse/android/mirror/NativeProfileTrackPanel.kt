@@ -1,0 +1,173 @@
+package app.pulse.android.mirror
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.ProfileTrackReceipt
+import kotlinx.coroutines.*
+import java.util.UUID
+
+@Composable
+internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String, subject: String) {
+    val epoch = repository.attachmentSessionKey() ?: return
+    val bound = remember(repository, epoch, subject, viewer) { repository.boundProfileAudio() } ?: return
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
+    val own = viewer == subject
+    fun active() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch &&
+        bound.viewerId == viewer
+
+    var receipt by remember(bound, subject) { mutableStateOf<ProfileTrackReceipt?>(null) }
+    var reviewed by remember(bound, subject) { mutableStateOf<ProfileTrackReceipt.Settings?>(null) }
+    var draft by remember(bound, subject) { mutableStateOf("") }
+    var shared by remember(bound, subject) { mutableStateOf(false) }
+    var error by remember(bound, subject) { mutableStateOf<String?>(null) }
+    var action by remember(bound, subject) { mutableStateOf<Job?>(null) }
+    var activeProfile by remember(bound, subject) { mutableStateOf(false) }
+    var fence by remember(bound, subject) { mutableStateOf(UUID.randomUUID()) }
+
+    LaunchedEffect(bound, subject, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            try {
+                while (active()) {
+                    if (action == null) {
+                        val requestFence = fence
+                        val value = bound.profileTrack(subject).getOrNull()
+                        ensureActive()
+                        if (active() && action == null && fence == requestFence) {
+                            if (value?.settings?.revision != reviewed?.revision) reviewed = null
+                            receipt = value
+                            activeProfile = true
+                        }
+                    }
+                    delay(15_000)
+                }
+            } finally {
+                fence = UUID.randomUUID()
+                activeProfile = false
+                receipt = null
+                reviewed = null
+                error = null
+                draft = ""
+                shared = false
+                action?.cancel()
+            }
+        }
+    }
+    DisposableEffect(bound, subject) { onDispose { action?.cancel() } }
+
+    fun save(remove: Boolean) {
+        val review = reviewed ?: return
+        val submitted = if (remove) "" else draft.trim()
+        if ((!remove && submitted.isEmpty()) || !active() || !own || action != null) return
+        val publish = shared && !remove
+        fence = UUID.randomUUID()
+        action = scope.launch {
+            try {
+                error = null
+                val result = bound.saveProfileTrack(submitted, publish, review.revision)
+                ensureActive()
+                if (!active()) return@launch
+                val saved = result.getOrNull()
+                if (saved != null) {
+                    receipt = saved
+                    reviewed = null
+                } else {
+                    val refreshed = bound.profileTrack(subject).getOrNull()
+                    ensureActive()
+                    if (!active()) return@launch
+                    receipt = refreshed
+                    error = result.exceptionOrNull()?.message ?: "The change wasn’t confirmed."
+                    if (receipt?.settings?.revision != review.revision) reviewed = null
+                }
+            } finally {
+                if (action === currentCoroutineContext()[Job]) action = null
+            }
+        }
+    }
+
+    if (!activeProfile || !active()) return
+    val visible = receipt ?: return
+    val track = visible.track
+    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("Profile track", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+        if (track != null) {
+            TextButton(enabled = action == null, onClick = {
+                if (!active() || action != null) return@TextButton
+                fence = UUID.randomUUID()
+                action = scope.launch {
+                    try {
+                        error = null
+                        val fresh = bound.profileTrack(subject).getOrNull()
+                        ensureActive()
+                        if (!active()) return@launch
+                        receipt = fresh
+                        val destination = fresh?.track?.takeIf { it == track }?.url
+                        if (destination != null) {
+                            try { uriHandler.openUri(destination) }
+                            catch (_: IllegalArgumentException) { error = "Couldn’t open ${track.serviceName}." }
+                        } else error = "This track is no longer available."
+                    } finally {
+                        if (action === currentCoroutineContext()[Job]) action = null
+                    }
+                }
+            }) { Text("Open in ${track.serviceName} ↗") }
+        }
+        visible.settings?.let { state ->
+            Row {
+                TextButton(enabled = action == null, onClick = {
+                    if (!active()) return@TextButton
+                    draft = track?.url.orEmpty()
+                    shared = state.visibility == "connections"
+                    error = null
+                    reviewed = state
+                }) { Text(if (track == null) "Add a track" else "Edit track") }
+                if (track != null) Text(
+                    if (state.visibility == "connections") "Connections" else "Only me",
+                    Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium,
+                    color = BotanicalChrome.text
+                )
+            }
+        }
+        error?.let { if (reviewed == null) Text(it, color = MaterialTheme.colorScheme.error) }
+    }
+    if (reviewed != null) AlertDialog(
+        onDismissRequest = { if (action == null) reviewed = null },
+        title = { Text("Pin a profile track") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Paste a Spotify track or YouTube link. It opens in that service and never plays automatically.")
+                OutlinedTextField(
+                    value = draft, onValueChange = { draft = it.take(2048); shared = false; error = null },
+                    enabled = action == null, label = { Text("Track link") }, singleLine = true
+                )
+                TextButton(enabled = action == null && draft.isNotBlank(), onClick = { shared = !shared }) {
+                    Text(if (shared) "Audience: Connections" else "Audience: Only me")
+                }
+                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (track != null) TextButton(enabled = action == null, onClick = { save(remove = true) }) { Text("Remove track") }
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = action == null && draft.isNotBlank(), onClick = { save(remove = false) }) { Text("Save") }
+        },
+        dismissButton = { TextButton(enabled = action == null, onClick = { reviewed = null }) { Text("Cancel") } }
+    )
+}

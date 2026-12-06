@@ -11199,6 +11199,12 @@ class PulseRepositoryImpl constructor(
             override suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
                 anuxevePreview(inSignedGateway(scope) { it.nativeVoiceBio(owner, subject) })
 
+            override suspend fun profileTrack(subject: String): Result<app.pulse.protocol.ProfileTrackReceipt?> =
+                anuxevePreview(inSignedGateway(scope) { it.profileTrack(owner, subject) })
+
+            override suspend fun saveProfileTrack(url: String, shared: Boolean, revision: Long) =
+                profileAudioResult(inSignedGateway(scope) { it.saveProfileTrack(owner, url, shared, revision) })
+
             override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
                 anuxevePreview(inSignedGateway(scope) { it.profileSoundtrack(owner, subject) })
 
@@ -11265,6 +11271,12 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
         boundProfileAudio()?.nativeVoiceBioBytes(subject, clip) ?: profileAudioUnavailable()
+
+    override suspend fun profileTrack(subject: String): Result<app.pulse.protocol.ProfileTrackReceipt?> =
+        boundProfileAudio()?.profileTrack(subject) ?: profileAudioUnavailable()
+
+    override suspend fun saveProfileTrack(url: String, shared: Boolean, revision: Long) =
+        boundProfileAudio()?.saveProfileTrack(url, shared, revision) ?: profileAudioUnavailable()
 
     override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
         boundProfileAudio()?.profileSoundtrack(subject) ?: profileAudioUnavailable()

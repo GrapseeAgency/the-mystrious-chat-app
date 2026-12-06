@@ -83,6 +83,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+            NativeProfileTrackPanel(session: session, subject: subject)
                 if own,hasCurrentReview,let recovery{
                     ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
                         let api=session.api
@@ -412,5 +413,182 @@ struct NativeProfileSoundtrackPanel: View {
         receipt=nil;reviewedScope=nil;candidate=nil;uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
+    }
+}
+
+@MainActor
+private struct NativeProfileTrackPanel: View {
+    @ObservedObject var session: PulseSession
+    let subject: String
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.openURL) private var openURL
+    @State private var receipt: ProfileTrackReceipt?
+    @State private var reviewed: ProfileTrackReceipt.Settings?
+    @State private var receiptScope: PulseProfileSignedScope?
+    @State private var draft = ""
+    @State private var shared = false
+    @State private var error: String?
+    @State private var action: Task<Void, Never>?
+    @State private var fence = UUID()
+    @State private var presentationGeneration = UUID()
+
+    private var signed: PulseProfileSignedScope? {
+        PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: subject)
+    }
+
+    private func active(_ scope: PulseProfileSignedScope) -> Bool {
+        !Task.isCancelled && phase == .active && signed == scope
+    }
+
+    var body: some View {
+        Group {
+            if phase == .active, let scope = signed, receiptScope == scope, let receipt {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Profile track").font(.headline)
+                    if let track = receipt.track {
+                        Button { open(track, scope: scope) } label: {
+                            Label("Open in \(track.serviceName)", systemImage: "arrow.up.right.square")
+                        }
+                        .disabled(action != nil)
+                    }
+                    if let settings = receipt.settings {
+                        Button(receipt.track == nil ? "Add a track" : "Edit track") {
+                            draft = receipt.track?.url?.absoluteString ?? ""
+                            shared = settings.visibility == "connections"
+                            error = nil
+                            reviewed = settings
+                        }
+                        .disabled(action != nil)
+                        if receipt.track != nil {
+                            Text(settings.visibility == "connections" ? "Connections" : "Only me")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                    if reviewed == nil, let error { Text(error).font(.caption).foregroundStyle(.red) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .sheet(isPresented: Binding(get: { reviewed != nil }, set: { if !$0 { reviewed = nil } })) {
+                    editor(scope)
+                }
+            }
+        }
+        .task(id: "\(presentationGeneration):\(phase)") {
+            guard let scope = signed, active(scope) else { return }
+            let api = session.api
+            while active(scope) {
+                let reviewedFence = fence
+                if action == nil {
+                    let fresh = try? await api.profileTrack(subject: subject)
+                    guard active(scope) else { return }
+                    if action == nil, fence == reviewedFence {
+                        if fresh?.settings?.revision != reviewed?.revision { reviewed = nil }
+                        receipt = fresh
+                        receiptScope = scope
+                    }
+                }
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
+        }
+        .onChange(of: signed) { _, _ in reset(); presentationGeneration = UUID() }
+        .onChange(of: phase) { _, next in if next != .active { reset() } }
+        .onDisappear { reset() }
+    }
+
+    private func editor(_ scope: PulseProfileSignedScope) -> some View {
+        NavigationStack {
+            Form {
+                Section("Track") {
+                    TextField("Spotify or YouTube link", text: Binding(get: { draft }, set: {
+                        draft = String($0.prefix(2048))
+                        shared = false
+                        error = nil
+                    }))
+                    .keyboardType(.URL)
+                    .textContentType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    Toggle("Share with connections", isOn: $shared)
+                    Text("Only you can see it unless you share it. The track opens in its own service and never plays automatically.")
+                        .font(.footnote)
+                    if let error { Text(error).foregroundStyle(.red) }
+                }
+                if receipt?.track != nil {
+                    Button("Remove track", role: .destructive) { save(scope, remove: true) }
+                }
+            }
+            .disabled(action != nil)
+            .navigationTitle("Pin a track")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { reviewed = nil }.disabled(action != nil)
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { save(scope, remove: false) }
+                        .disabled(action != nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
+        .interactiveDismissDisabled(action != nil)
+    }
+
+    private func open(_ track: ProfileTrackReceipt.Track, scope: PulseProfileSignedScope) {
+        guard active(scope), action == nil else { return }
+        let api = session.api
+        let operation = UUID()
+        fence = operation
+        error = nil
+        action = Task { @MainActor in
+            defer { if fence == operation { action = nil } }
+            let fresh = try? await api.profileTrack(subject: subject)
+            guard active(scope), fence == operation else { return }
+            receipt = fresh
+            guard fresh?.track == track, let url = track.url else {
+                error = "This track is no longer available."
+                return
+            }
+            openURL(url) { accepted in
+                if !accepted, active(scope), fence == operation { error = "Couldn’t open \(track.serviceName)." }
+            }
+        }
+    }
+
+    private func save(_ scope: PulseProfileSignedScope, remove: Bool) {
+        guard active(scope), let review = reviewed, action == nil, session.viewer?.id == subject else { return }
+        let api = session.api
+        let submitted = remove ? "" : draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard remove || !submitted.isEmpty else { return }
+        let publish = shared && !remove
+        let operation = UUID()
+        fence = operation
+        error = nil
+        action = Task { @MainActor in
+            defer { if fence == operation { action = nil } }
+            do {
+                let saved = try await api.saveProfileTrack(url: submitted, shared: publish, revision: review.revision)
+                guard active(scope), fence == operation else { return }
+                receipt = saved
+                reviewed = nil
+            } catch is CancellationError { return }
+            catch let failure {
+                let fresh = try? await api.profileTrack(subject: subject)
+                guard active(scope), fence == operation else { return }
+                receipt = fresh
+                error = (failure as? PulseAPIClient.Failure)?.message ?? "The change wasn’t confirmed."
+                if fresh?.settings?.revision != review.revision { reviewed = nil }
+            }
+        }
+    }
+
+    private func reset() {
+        fence = UUID()
+        action?.cancel()
+        action = nil
+        receipt = nil
+        receiptScope = nil
+        reviewed = nil
+        draft = ""
+        shared = false
+        error = nil
     }
 }

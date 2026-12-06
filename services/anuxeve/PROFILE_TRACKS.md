@@ -1,0 +1,23 @@
+# Profile track links
+
+Android and iOS show one optional Spotify track or YouTube video beside
+native profile audio. The owner adds, replaces or removes a link, and chooses
+Only me or Connections. Editing a link resets the draft audience to Only me;
+sharing the replacement is a separate, explicit choice. A revision prevents
+a stale editor from restoring a removed link or sharing a newer one.
+
+The gateway stores only the provider and content ID. It does not fetch the
+submitted URL, collect listening history, embed either player, proxy audio,
+or require a provider login. Signed connections have to pass the same audience
+and block checks as native profile audio. The apps recheck the exact track when
+the user taps Open, then hand off a fixed HTTPS address to the operating system.
+Local profile audio and the Now Playing display are independent.
+
+Availability depends on the provider and listener's region. A valid link does
+not prove the track still exists. Whether future provider streaming or catalog
+search can be offered has to be assessed separately under the provider's terms.
+
+Rollout: upgrade the API and apply the authorized additive
+`native_profile_track_links` schema. Gateways without this table return 404, so
+the new panel is absent until configured. This does not change paid checkout,
+media permissions, or existing soundtrack storage.

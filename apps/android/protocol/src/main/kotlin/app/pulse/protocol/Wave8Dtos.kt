@@ -1289,3 +1289,38 @@ data class NativePaidChatTheme(
         return this
     }
 }
+
+@kotlinx.serialization.Serializable
+data class ProfileTrackLink(val provider: String, val id: String) {
+    val url: String? get() = when {
+        provider == "spotify" && id.matches(Regex("[A-Za-z0-9]{22}")) -> "https://open.spotify.com/track/$id"
+        provider == "youtube" && id.matches(Regex("[A-Za-z0-9_-]{11}")) -> "https://www.youtube.com/watch?v=$id"
+        else -> null
+    }
+    val serviceName: String get() = if (provider == "spotify") "Spotify" else "YouTube"
+}
+
+@kotlinx.serialization.Serializable
+data class ProfileTrackReceipt(
+    val trackVersion: Int,
+    val viewerId: String,
+    val subjectId: String,
+    val track: ProfileTrackLink? = null,
+    val settings: Settings? = null,
+    val operationId: String? = null
+) {
+    @kotlinx.serialization.Serializable
+    data class Settings(val visibility: String, val revision: Long)
+
+    fun confirmed(viewer: String, subject: String): ProfileTrackReceipt = apply {
+        require(trackVersion == 1 && viewerId == viewer && subjectId == subject)
+        require(track == null || track.url != null)
+        if (viewer == subject) {
+            val state = requireNotNull(settings)
+            require(state.revision in 0 until (1L shl 62) && state.visibility in setOf("private", "connections"))
+            require(track != null || state.visibility == "private")
+        } else {
+            require(settings == null && track != null)
+        }
+    }
+}
