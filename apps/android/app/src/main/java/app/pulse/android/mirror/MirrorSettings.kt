@@ -2948,6 +2948,8 @@ private fun AboutSection() {
         )
     }
 
+    app.pulse.android.AnuxeveLegalLinks(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+
     SettingsGroup("Build") {
         SettingsStaticRow(
             glyph = "LInfo",

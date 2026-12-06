@@ -297,6 +297,7 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             "credentials","profile"->TextButton(onClick={go(if(step=="profile")"credentials" else "identity")},enabled=!busy){Text("Back")}
             else->TextButton(onClick={go("login")},enabled=!busy){Text("Back to sign in")}
         }
+        AnuxeveLegalLinks(activeOrigin())
         if(waiting)Text("Wait briefly before requesting another code.",style=MaterialTheme.typography.bodySmall)
     }
 }

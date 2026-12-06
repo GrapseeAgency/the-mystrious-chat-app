@@ -1110,6 +1110,7 @@ struct AnuxeveProtectedOnboarding: View {
                     default:Button("Back to sign in"){go(.login)}
                     }
                 }.buttonStyle(.borderless).disabled(work != nil)
+                AnuxeveLegalLinks(gateway: PulseEndpoints.gatewayBase)
                 if recoveryWaiting && (step == .reset || step == .resetVerify){
                     Text("Wait briefly before requesting another code.").font(.caption).foregroundStyle(.secondary)
                 }

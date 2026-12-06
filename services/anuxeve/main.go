@@ -32,6 +32,7 @@ type server struct {
  mail *http.Client
  push *nativePushProviders
  billing *nativeStoreBilling
+ legal *nativeLegalRelease
  kdf chan struct{}
  uploads chan struct{}
  streams chan struct{}
@@ -269,6 +270,8 @@ func route(m *http.ServeMux,pattern string,h endpoint){
 }
 func (s *server) routes() http.Handler{
  m:=http.NewServeMux()
+ route(m,"GET /legal",s.nativeLegalPage)
+ route(m,"GET /legal/{document}",s.nativeLegalPage)
  route(m,"GET /api/health",s.health)
  route(m,"GET /api/v2/events",s.events)
  route(m,"GET /api/v2/native-live",s.nativeLive)
@@ -630,6 +633,9 @@ func main(){
  billingCancel()
  if billingErr!=nil{log.Print("Native store billing unavailable until its operator configuration and schema are ready")}
  s.billing=billing
+ legal,legalErr:=loadNativeLegalRelease(os.Getenv("ANUXEVE_APPROVED_POLICY_FILE"),time.Now())
+ if legalErr!=nil{log.Print("Approved Terms & Policies are unavailable")}
+ s.legal=legal
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()

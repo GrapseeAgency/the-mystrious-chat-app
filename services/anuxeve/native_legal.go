@@ -1,0 +1,195 @@
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"html/template"
+	"io"
+	"net/http"
+	"os"
+	"regexp"
+	"strings"
+	"time"
+	"unicode"
+	"unicode/utf8"
+)
+
+type nativeLegalDocument struct {
+	Body   string `json:"body"`
+	Digest string `json:"sha256"`
+}
+
+type nativeLegalRelease struct {
+	State         string                         `json:"state"`
+	Revision      string                         `json:"revision"`
+	EffectiveDate string                         `json:"effectiveDate"`
+	ApprovalRef   string                         `json:"approvalRef"`
+	Documents     map[string]nativeLegalDocument `json:"documents"`
+}
+
+var nativeLegalRevision = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
+
+var nativeLegalTitles = map[string]string{
+	"terms": "Terms of Use", "privacy": "Privacy Policy",
+	"community": "Community Guidelines", "subscriptions": "Subscription Terms",
+}
+
+var nativeLegalOrder = []string{"terms", "privacy", "community", "subscriptions"}
+
+func nativeLegalExactObject(raw []byte, expected ...string) (map[string]json.RawMessage, bool) {
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	first, err := decoder.Token()
+	if err != nil || first != json.Delim('{') {
+		return nil, false
+	}
+	fields := make(map[string]json.RawMessage)
+	for decoder.More() {
+		token, err := decoder.Token()
+		key, isString := token.(string)
+		if err != nil || !isString || fields[key] != nil {
+			return nil, false
+		}
+		var value json.RawMessage
+		if decoder.Decode(&value) != nil {
+			return nil, false
+		}
+		fields[key] = value
+	}
+	last, err := decoder.Token()
+	if err != nil || last != json.Delim('}') || decoder.Decode(new(any)) != io.EOF {
+		return nil, false
+	}
+	if len(expected) > 0 {
+		if len(fields) != len(expected) {
+			return nil, false
+		}
+		for _, key := range expected {
+			if fields[key] == nil {
+				return nil, false
+			}
+		}
+	}
+	return fields, true
+}
+
+func loadNativeLegalRelease(path string, now time.Time) (*nativeLegalRelease, error) {
+	if path == "" {
+		return nil, nil
+	}
+	const limit = 512 << 10
+	bad := errors.New("approved policy release is unavailable or invalid")
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() || info.Size() > limit || info.Size() == 0 {
+		return nil, bad
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, bad
+	}
+	defer f.Close()
+	current, err := f.Stat()
+	if err != nil || !current.Mode().IsRegular() || !os.SameFile(info, current) {
+		return nil, bad
+	}
+	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
+	final, statErr := f.Stat()
+	if err != nil || statErr != nil || len(raw) > limit || !utf8.Valid(raw) ||
+		final.Size() != current.Size() || !final.ModTime().Equal(current.ModTime()) {
+		return nil, bad
+	}
+	root, ok := nativeLegalExactObject(raw, "state", "revision", "effectiveDate", "approvalRef", "documents")
+	if !ok {
+		return nil, bad
+	}
+	documents, ok := nativeLegalExactObject(root["documents"])
+	if !ok || len(documents) < 2 || len(documents) > len(nativeLegalTitles) {
+		return nil, bad
+	}
+	for _, rawDoc := range documents {
+		if _, ok := nativeLegalExactObject(rawDoc, "body", "sha256"); !ok {
+			return nil, bad
+		}
+	}
+	var release nativeLegalRelease
+	if json.Unmarshal(raw, &release) != nil || release.State != "approved" ||
+		!nativeLegalRevision.MatchString(release.Revision) || !nativeLegalRevision.MatchString(release.ApprovalRef) {
+		return nil, bad
+	}
+	date, err := time.Parse(time.DateOnly, release.EffectiveDate)
+	if err != nil || date.After(now.UTC()) || date.Year() < 2000 {
+		return nil, bad
+	}
+	if _, ok := release.Documents["terms"]; !ok {
+		return nil, bad
+	}
+	if _, ok := release.Documents["privacy"]; !ok {
+		return nil, bad
+	}
+	for id, doc := range release.Documents {
+		if _, ok := nativeLegalTitles[id]; !ok || len(doc.Body) > 96<<10 ||
+			strings.TrimSpace(doc.Body) == "" || strings.ContainsRune(doc.Body, unicode.ReplacementChar) ||
+			strings.IndexFunc(doc.Body, func(r rune) bool {
+				return unicode.IsControl(r) && r != '\n' && r != '\r' && r != '\t'
+			}) >= 0 {
+			return nil, bad
+		}
+		digest := sha256.Sum256([]byte(doc.Body))
+		if hex.EncodeToString(digest[:]) != doc.Digest {
+			return nil, bad
+		}
+	}
+	return &release, nil
+}
+
+type nativeLegalPage struct {
+	Title, Revision, EffectiveDate, Body string
+	Available                            bool
+	Links                                []nativeLegalLink
+}
+type nativeLegalLink struct{ Path, Title string }
+
+var nativeLegalTemplate = template.Must(template.New("legal").Parse(`<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.Title}} · Anuxeve</title>
+<style>body{font:1rem/1.6 system-ui,sans-serif;margin:2rem auto;max-width:44rem;padding:0 1.2rem}article{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.5rem 0}a{color:inherit}h1{line-height:1.2}:root{color-scheme:light dark}</style>
+<main><h1>{{.Title}}</h1>
+{{if .Available}}<p>Revision {{.Revision}} · Effective {{.EffectiveDate}}</p>
+{{if .Body}}<article>{{.Body}}</article><p><a href="../legal">Terms &amp; Policies</a></p>{{else}}<ul>{{range .Links}}<li><a href="{{.Path}}">{{.Title}}</a></li>{{end}}</ul>{{end}}
+{{else}}<p>No approved document is available at this address.</p>{{end}}</main></html>`))
+
+func (s *server) nativeLegalPage(w http.ResponseWriter, r *http.Request) error {
+	// Public documents do not use cookies, credentials, identifiers or a database.
+	page := nativeLegalPage{Title: "Terms & Policies"}
+	status := http.StatusNotFound
+	if release := s.legal; release != nil {
+		page.Revision, page.EffectiveDate = release.Revision, release.EffectiveDate
+		if id := r.PathValue("document"); id != "" {
+			if doc, ok := release.Documents[id]; ok {
+				page.Title, page.Body, page.Available = nativeLegalTitles[id], doc.Body, true
+			}
+		} else {
+			page.Available = true
+			for _, id := range nativeLegalOrder {
+				if _, ok := release.Documents[id]; ok {
+					page.Links = append(page.Links, nativeLegalLink{"legal/" + id, nativeLegalTitles[id]})
+				}
+			}
+		}
+	}
+	if page.Available {
+		status = http.StatusOK
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Referrer-Policy", "no-referrer")
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+	w.WriteHeader(status)
+	if r.Method != http.MethodHead {
+		_ = nativeLegalTemplate.Execute(w, page)
+	}
+	return nil
+}

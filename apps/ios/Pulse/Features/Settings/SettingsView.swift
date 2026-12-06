@@ -1462,6 +1462,7 @@ struct SettingsView: View {
             .padding(.vertical, 2)
             .accessibilityElement(children: .combine)
 
+            AnuxeveLegalLinks(gateway: session.api.baseURL.absoluteString)
             settingsRow(icon: "number", label: "Version", value: "\(version) (\(build))")
             settingsRow(icon: "ship", label: "Platform", value: "iOS · native Swift")
             settingsRow(icon: "gearshape.2", label: "Bundle", value: "app.pulse.chat")
