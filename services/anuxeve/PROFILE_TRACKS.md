@@ -34,3 +34,10 @@ the profile leaves the foreground, and never applies to automatic starts.
 Audio remains tied to the profile, route, app lifecycle and renewed access
 lease just like one-pass playback. Now Playing progress resets per pass.
 This does not loop external links or uploaded WAV clips.
+
+In the owner editor, Hear draft renders the selected first-party ambient track
+with the draft atmosphere and local-time setting, quietly and once. This
+audition is local: no publication, playback activity signal, Now Playing
+header, or external provider connection. Changing the draft, losing its
+reviewed revision, closing the editor, starting a save, or losing audio output
+stops it. Visitor playback still requires its server access lease.

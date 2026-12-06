@@ -75,6 +75,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  val context=LocalContext.current
  var receipt by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldReceipt?>(null)}
  var draft by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldSettings?>(null)}
+ var audition by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldSettings?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var playbackError by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var busy by remember(bound,subject,epoch){mutableStateOf(false)}
@@ -108,7 +109,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
     readFence++
-    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null;loopSelected=false
+    playing=null;audition=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null;loopSelected=false
     onScene?.invoke("classic");onAtmosphere?.invoke("natural")
    }
   }
@@ -127,7 +128,10 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     currentCoroutineContext().ensureActive()
     if(!current()||readFence!=fence||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
     val fresh=response.getOrNull()
-    if(fresh?.music!=playing||fresh?.adaptiveMusic!=receipt?.adaptiveMusic||
+    val local=audition
+    if(local!=null){
+     if(draft!=local||fresh?.settings?.let{local.forSaveAgainst(it)}!=local){playing=null;audition=null}
+    }else if(fresh?.music!=playing||fresh?.adaptiveMusic!=receipt?.adaptiveMusic||
        (fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
     receipt=fresh
     if(response.isFailure)error=response.exceptionOrNull()?.message
@@ -146,37 +150,45 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    awaitCancellation()
   }
  }
- LaunchedEffect(playing,bound,epoch,lifecycle){
+ LaunchedEffect(draft,audition){
+  if(audition!=null&&draft!=audition){playing=null;audition=null}
+ }
+ LaunchedEffect(playing,audition,bound,epoch,lifecycle){
   playbackProgress=null;audibleTrack=null
   val selected=playing?:return@LaunchedEffect
-  if(!current()||receipt?.music!=selected||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+  val preview=audition
+  fun ownsDraft()=preview!=null&&own&&draft==preview&&audition==preview&&
+      receipt?.settings?.let{preview.forSaveAgainst(it)}==preview&&preview.music==selected&&!busy
+  if(!current()||(if(preview==null)receipt?.music!=selected else !ownsDraft())||
+     !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
   val manager=context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-  if(manager==null){playing=null;if(!softPlayback)playbackError="Audio is not available.";return@LaunchedEffect}
+  if(manager==null){playing=null;audition=null;if(!softPlayback)playbackError="Audio is not available.";return@LaunchedEffect}
   val soft=softPlayback
-  val repeats=if(!soft&&loopSelected)manualAmbientRepeats else 0
+  val repeats=if(preview==null&&!soft&&loopSelected)manualAmbientRepeats else 0
   if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
   val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
-  catch(cancelled:CancellationException){if(playing==selected)playing=null;throw cancelled}
-  catch(failure:Exception){playing=null;if(!soft)playbackError="Audio is in use.";return@LaunchedEffect}
+  catch(cancelled:CancellationException){if(playing==selected&&audition==preview){playing=null;audition=null};throw cancelled}
+  catch(failure:Exception){playing=null;audition=null;if(!soft)playbackError="Audio is in use.";return@LaunchedEffect}
   val listener=AudioManager.OnAudioFocusChangeListener{change->if(change<0)lease.interrupt()}
   var audio:AudioTrack?=null
   var focusGranted=false
   var renewal:Job?=null
   try{
-   val atmosphere=receipt?.sceneAtmosphere?:"natural"
-   val adaptive=receipt?.adaptiveMusic==true
+   val atmosphere=if(preview!=null)preview.scene?.atmosphere?:"natural" else receipt?.sceneAtmosphere?:"natural"
+   val adaptive=if(preview!=null)preview.adaptiveMusic==true else receipt?.adaptiveMusic==true
    val track=localProfileTrack(selected,adaptive)
    val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere,currentCoroutineContext())}
    currentCoroutineContext().ensureActive()
-   fun reviewed()=current()&&playing==selected&&receipt?.music==selected&&
-     receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
-     softPlayback==soft&&(!soft||(autoplay&&ownsAutoplay()))&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+   fun reviewed()=current()&&playing==selected&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+     (if(preview!=null)ownsDraft() else audition==null&&receipt?.music==selected&&
+       receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
+       softPlayback==soft&&(!soft||(autoplay&&ownsAutoplay())))
    if(!reviewed())return@LaunchedEffect
    suspend fun proof()=bound.renewAmbientProfileMusic(subject,selected,adaptive,atmosphere).getOrNull()
-   var grant=proof()
+   var grant=if(preview==null)proof() else null
    currentCoroutineContext().ensureActive()
    if(!reviewed())return@LaunchedEffect
-   if(grant==null||grant<=SystemClock.elapsedRealtime()){
+   if(preview==null&&(grant==null||grant<=SystemClock.elapsedRealtime())){
     if(!soft)playbackError="Couldn’t confirm access to profile music."
     playing=null;return@LaunchedEffect
    }
@@ -190,11 +202,11 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    audio=player
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
    if(repeats>0)check(player.setLoopPoints(0,samples.size,repeats)==AudioTrack.SUCCESS)
-   if(soft)player.setVolume(.27f)
-   fun authorized()=reviewed()&&(grant?:0L)>SystemClock.elapsedRealtime()
+   if(soft||preview!=null)player.setVolume(.27f)
+   fun authorized()=reviewed()&&(preview!=null||(grant?:0L)>SystemClock.elapsedRealtime())
    if(!authorized())return@LaunchedEffect
-   lease.start(player,epoch)
-   renewal=launch {
+   lease.start(player,epoch.takeIf{preview==null})
+   if(preview==null)renewal=launch {
     while(authorized()&&lease.playing){
      val prior=grant?:return@launch
      delay((prior-SystemClock.elapsedRealtime()-3_000).coerceAtLeast(0))
@@ -210,8 +222,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     }
    }
    val title=trackNames.getValue(track)+(if(repeats>0)" · Loop" else "")
-   audibleTrack=track;playbackProgress=0f
-   headerAudio?.publish(lease,title,0f,::authorized)
+   playbackProgress=0f
+   if(preview==null){audibleTrack=track;headerAudio?.publish(lease,title,0f,::authorized)}
    val limit=samples.size*(repeats+1)
    val deadline=SystemClock.elapsedRealtime()+15_000L*(repeats+1)+1_000
    while(authorized()&&lease.playing&&SystemClock.elapsedRealtime()<deadline){
@@ -219,11 +231,11 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     if(frames<0||frames>=limit)break
     val fraction=(frames%samples.size).toFloat()/samples.size
     playbackProgress=fraction
-    headerAudio?.publish(lease,title,fraction,::authorized)
+    if(preview==null)headerAudio?.publish(lease,title,fraction,::authorized)
     delay(120)
    }
    if(playing==selected){
-    if(!soft&&reviewed()&&(grant?:0L)<=SystemClock.elapsedRealtime())playbackError="Profile music stopped because access couldn’t be confirmed."
+    if(preview==null&&!soft&&reviewed()&&(grant?:0L)<=SystemClock.elapsedRealtime())playbackError="Profile music stopped because access couldn’t be confirmed."
     playing=null
    }
   }catch(cancelled:CancellationException){throw cancelled}
@@ -238,7 +250,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     @Suppress("DEPRECATION")
     runCatching { manager.abandonAudioFocus(listener) }
    }
-   if(playing==selected)playing=null
+   if(playing==selected&&audition==preview)playing=null
+   if(preview!=null&&audition==preview)audition=null
   }
  }
  LaunchedEffect(receipt?.scene,receipt?.sceneAtmosphere,bound,epoch){if(current()){
@@ -266,11 +279,11 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   }
   if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
   if(loaded.music!="none"){
-   val preparing=playing==loaded.music&&audibleTrack==null
-   val buttonTitle=if(preparing)"Cancel" else if(playing==loaded.music)"Stop" else "Play"
+   val preparing=audition==null&&playing==loaded.music&&audibleTrack==null
+   val buttonTitle=if(preparing)"Cancel" else if(audition==null&&playing==loaded.music)"Stop" else "Play"
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
-    OutlinedButton(onClick={
+    OutlinedButton(enabled=audition==null,onClick={
      autoStarted=true;softPlayback=false;playbackError=null
      playing=if(playing==loaded.music)null else loaded.music
     },modifier=Modifier.semantics{
@@ -298,7 +311,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    loaded.sceneAtmosphere?.takeIf{it!="natural"}?.let{atmosphere->
     Text("Sound shaped by "+atmosphere.replaceFirstChar{it.uppercase()}+" atmosphere.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    }
-   playbackProgress?.takeIf{headerAudio==null}?.let{fraction->
+   playbackProgress?.takeIf{headerAudio==null&&audition==null}?.let{fraction->
     Text("Now playing · "+audibleTrack?.let(trackNames::get).orEmpty(),color=BotanicalChrome.muted)
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }
@@ -323,6 +336,21 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    if(d!=null){
     Text("Original ambient tracks",color=BotanicalChrome.muted)
     WorldChoices(trackNames.keys.toList(),d.music,!busy,{trackNames[it].orEmpty()}){draft=d.copy(music=it)}
+    if(d.music!="none"){
+     TextButton(enabled=!busy&&(audition!=null||(playing==null&&d.forSaveAgainst(settings)==d)),onClick={
+      if(!current()||draft!=d||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@TextButton
+      if(audition!=null){playing=null;audition=null;return@TextButton}
+      playbackError=null;softPlayback=false;audition=d;playing=d.music
+     }){Text(if(audition==null)"Hear draft · 15 seconds" else "Stop draft preview")}
+     Text("Only you can hear this. Nothing changes until you save.",
+      color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+     if(audition!=null){
+      val fraction=playbackProgress
+      if(fraction==null)Text("Preparing draft…",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+      else LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
+     }
+     if(audition==null&&loaded.music=="none")playbackError?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+    }
     if(settings.adaptiveMusic!=null){
      Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
       Text("Adapt music to local time",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
@@ -369,7 +397,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     Button(onClick={
      if(!current()||busy||save==null||receipt?.settings?.revision!=save.revision||
         !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@Button
-     readFence++;busy=true;error=null;playing=null
+     readFence++;busy=true;error=null;playing=null;audition=null
      scope.launch{
       try{
        if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
