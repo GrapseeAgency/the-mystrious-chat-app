@@ -7407,14 +7407,18 @@ struct AnuxeveRoomPresence:Decodable,Sendable{
     }
 }
 
-struct AnuxeveLiveTyper:Decodable,Sendable,Equatable{let roomId:String,userId:String,name:String}
+struct AnuxeveLiveTyper: Decodable, Sendable, Equatable {
+    let roomId: String, userId: String, name: String
+    let visibleForMillis: Int?
+}
 struct AnuxeveLiveSnapshot:Decodable,Sendable{
  let ownerId:String,version:Int,fingerprint:String,onlineIds:[String],typers:[AnuxeveLiveTyper]
  func confirmed(_ owner:String)->Bool{
   ownerId==owner && version==1 && fingerprint.range(of:"^[a-f0-9]{64}$",options:.regularExpression) != nil &&
   onlineIds.count<=500 && Set(onlineIds).count==onlineIds.count && onlineIds.allSatisfy{!$0.isEmpty && $0 != owner} &&
   typers.count<=200 && Set(typers.map{$0.roomId+"|"+$0.userId}).count==typers.count &&
-  typers.allSatisfy{!$0.roomId.isEmpty && !$0.userId.isEmpty && $0.userId != owner}
+  typers.allSatisfy { !$0.roomId.isEmpty && !$0.userId.isEmpty && $0.userId != owner &&
+      ($0.visibleForMillis.map { (0...4_000).contains($0) } ?? true) }
  }
 }
 

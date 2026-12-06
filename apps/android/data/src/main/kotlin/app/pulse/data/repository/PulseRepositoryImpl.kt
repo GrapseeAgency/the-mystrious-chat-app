@@ -872,6 +872,7 @@ class PulseRepositoryImpl constructor(
                         }
                     }
                 }
+                val liveRequestedAt = android.os.SystemClock.elapsedRealtime()
                 val result = inSignedGateway(binding) { it.anuxeveLive(owner) }
                 if(!current())return
                 if(!foregroundProcess())continue
@@ -930,9 +931,19 @@ class PulseRepositoryImpl constructor(
                     }
                 }
                 if(!current())return
-                oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
-                snapshot.typers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,true))}
-                oldTypers=snapshot.typers
+                val shownAt = android.os.SystemClock.elapsedRealtime()
+                val liveTypers = snapshot.typers.mapNotNull { typer ->
+                    val deadline = liveRequestedAt + (typer.visibleForMillis ?: 1_500)
+                    if (deadline > shownAt) typer to deadline else null
+                }
+                val liveKeys = liveTypers.map { (it, _) -> it.roomId to it.userId }.toSet()
+                oldTypers.filter { (it.roomId to it.userId) !in liveKeys }.forEach {
+                    eventsBus.tryEmit(PulseEvent.Typing(it.roomId, it.userId, it.name, false))
+                }
+                for ((typer, deadline) in liveTypers) {
+                    eventsBus.tryEmit(PulseEvent.Typing(typer.roomId, typer.userId, typer.name, true, deadline))
+                }
+                oldTypers = liveTypers.map { it.first }
                 if (reconnected) {
                     readStateRevisions.reconnected()
                     scheduleSettingsRetry()

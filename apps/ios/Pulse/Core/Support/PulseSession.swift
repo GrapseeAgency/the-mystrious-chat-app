@@ -24,8 +24,9 @@ public final class PulseSession: ObservableObject {
     public struct Typer: Equatable {
         public let userId: String
         public let userName: String
-        let expiresAt: Date
+        let expiresAtUptime: TimeInterval
     }
+    private var typerExpiryTask: Task<Void, Never>?
 
     // Identity + transport
     @Published public private(set) var viewer: PulseViewer?
@@ -1127,6 +1128,8 @@ public final class PulseSession: ObservableObject {
         isForeground = active
         if changed { nativeRoomRelay?.foregroundChanged(active) }
         if !active {
+            typerExpiryTask?.cancel(); typerExpiryTask = nil
+            typers.removeAll()
             cancelCanonicalInboxRefresh()
             stopCallAlertReconciliation()
             profileActivityAudio = nil; lastForegroundInteraction = nil
@@ -1893,6 +1896,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        typerExpiryTask?.cancel(); typerExpiryTask = nil
         cancelCanonicalInboxRefresh()
         credentialRecheck?.cancel(); credentialRecheck = nil; credentialRecheckAfter = 0
         stopNativeRefreshStream()
@@ -2278,13 +2282,13 @@ public final class PulseSession: ObservableObject {
                 }
             }
             do{
+                let requestedAt = ProcessInfo.processInfo.systemUptime
                 let live=try await client.anuxeveLive()
                 guard current(),isForeground else{continue}
                 let reconnected = !connected
                 connected=true;failures=0;onlineUserIds=Set(live.onlineIds)
                 rooms.chatConnection(true)
-                typers=[:]
-                for t in live.typers{registerTyping(conversationId:t.roomId,userId:t.userId,userName:t.name,isTyping:true)}
+                applyLiveTyping(live.typers, requestedAt: requestedAt)
                 let now=ProcessInfo.processInfo.systemUptime
                 let profileAudio=profileActivityAudio?.generation == epoch
                 let canRenew=profileAudio || lastForegroundInteraction.map{now-$0<75} == true
@@ -3162,8 +3166,9 @@ public final class PulseSession: ObservableObject {
     }
 
     public func typers(in conversationId: String, excluding userId: String?) -> [Typer] {
-        guard let all = typers[conversationId] else { return [] }
-        return all.filter { $0.userId != userId }
+        guard connected, isForeground, let all = typers[conversationId] else { return [] }
+        let now = ProcessInfo.processInfo.systemUptime
+        return all.filter { $0.userId != userId && $0.expiresAtUptime > now }
     }
 
     // inbound
@@ -3391,26 +3396,53 @@ public final class PulseSession: ObservableObject {
         }
     }
 
+    private func applyLiveTyping(_ live: [AnuxeveLiveTyper], requestedAt: TimeInterval) {
+        let now = ProcessInfo.processInfo.systemUptime
+        var next: [String: [Typer]] = [:]
+        for item in live {
+            let deadline = requestedAt + Double(item.visibleForMillis ?? 1_500) / 1_000
+            if deadline > now {
+                next[item.roomId, default: []].append(Typer(userId: item.userId, userName: item.name,
+                                                             expiresAtUptime: deadline))
+            }
+        }
+        if typers != next { typers = next }
+        scheduleTyperExpiry()
+    }
+
     private func registerTyping(conversationId: String, userId: String, userName: String, isTyping: Bool) {
-        guard connected, !conversationId.isEmpty, !userId.isEmpty, userId != viewer?.id else { return }
+        guard connected, isForeground, !conversationId.isEmpty, !userId.isEmpty, userId != viewer?.id else { return }
         var bucket = typers[conversationId] ?? []
         bucket.removeAll { $0.userId == userId }
         if isTyping {
-            bucket.append(Typer(userId: userId, userName: userName, expiresAt: Date().addingTimeInterval(4)))
+            bucket.append(Typer(userId: userId, userName: userName, expiresAtUptime: ProcessInfo.processInfo.systemUptime + 4))
         }
-        if bucket.isEmpty {
-            typers[conversationId] = nil
-        } else {
-            typers[conversationId] = bucket
+        typers[conversationId] = bucket.isEmpty ? nil : bucket
+        scheduleTyperExpiry()
+    }
+
+    private func scheduleTyperExpiry() {
+        typerExpiryTask?.cancel()
+        typerExpiryTask = nil
+        guard let next = typers.values.lazy.flatMap({ $0 }).map(\.expiresAtUptime).min() else { return }
+        let epoch = generation
+        let wait = max(0.001, next - ProcessInfo.processInfo.systemUptime)
+        typerExpiryTask = Task { @MainActor [weak self] in
+            do { try await Task.sleep(nanoseconds: UInt64(wait * 1_000_000_000)) }
+            catch { return }
+            guard let self, !Task.isCancelled, self.generation == epoch else { return }
+            self.typerExpiryTask = nil
+            self.pruneTypers()
+            self.scheduleTyperExpiry()
         }
     }
 
     private func pruneTypers() {
-        let now = Date()
+        let now = ProcessInfo.processInfo.systemUptime
         var changed = false
         var next = typers
         for (key, bucket) in next {
-            let alive = bucket.filter { $0.expiresAt > now }
+            let alive = bucket.filter { $0.expiresAtUptime > now }
             if alive.count != bucket.count {
                 changed = true
                 if alive.isEmpty { next[key] = nil } else { next[key] = alive }

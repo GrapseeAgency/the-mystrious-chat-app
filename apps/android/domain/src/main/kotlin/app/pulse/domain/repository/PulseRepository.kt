@@ -124,6 +124,8 @@ sealed interface PulseEvent {
         val userId: String,
         val userName: String,
         val isTyping: Boolean,
+        /** Monotonic deadline anchored to the signed snapshot request, not its arrival. */
+        val untilElapsed: Long? = null,
     ) : PulseEvent
 
     data class ComposerSaveFailed(val conversationId: String, val messageId: String, val reason: String) : PulseEvent

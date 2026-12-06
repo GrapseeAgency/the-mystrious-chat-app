@@ -617,6 +617,12 @@ class ChatRoomViewModel @Inject constructor(
             repo.observeConnected().collect { connected ->
                 _state.value = _state.value.copy(connected = connected)
                 if (connected) scheduleRead()
+                else {
+                    typingExpiry.values.forEach { it.cancel() }
+                    typingExpiry.clear()
+                    typingPeers.clear()
+                    _state.value = _state.value.copy(partnerTypingName = null)
+                }
             }
         }
         viewModelScope.launch {
@@ -636,10 +642,12 @@ class ChatRoomViewModel @Inject constructor(
                 when (event) {
                     is PulseEvent.Typing -> if (event.conversationId == conversationId && event.userId != repo.viewerId) {
                         typingExpiry.remove(event.userId)?.cancel()
-                        if (event.isTyping) {
+                        val now = android.os.SystemClock.elapsedRealtime()
+                        val remaining = (event.untilElapsed ?: (now + 4_000)) - now
+                        if (event.isTyping && remaining > 0) {
                             typingPeers[event.userId] = event.userName.ifBlank { "Someone" }
                             typingExpiry[event.userId] = viewModelScope.launch {
-                                delay(4_000)
+                                delay(remaining)
                                 typingPeers.remove(event.userId)
                                 typingExpiry.remove(event.userId)
                                 _state.value = _state.value.copy(partnerTypingName = typingPeers.values.lastOrNull())

@@ -144,37 +144,46 @@ class ChatsViewModel @Inject constructor(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
 
     private var typingExpiryJob: Job? = null
+    private val typingPeers = mutableMapOf<Pair<String, String>, TypingState>()
     private var pollJob: Job? = null
     private var chromeLoadedFor: String? = null
+
+    private fun publishTyping() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        typingPeers.entries.removeAll { it.value.until <= now }
+        _typing.value = typingPeers.entries.groupBy { it.key.first }.mapValues { (_, peers) ->
+            peers.maxByOrNull { it.value.until }!!.value
+        }
+        typingExpiryJob?.cancel()
+        typingExpiryJob = typingPeers.values.minOfOrNull { it.until }?.let { until ->
+            viewModelScope.launch {
+                delay((until - now).coerceAtLeast(1L))
+                typingExpiryJob = null
+                publishTyping()
+            }
+        }
+    }
 
     init {
         viewModelScope.launch {
             repo.events().collect { event ->
-                when (event) {
-                    is PulseEvent.Typing -> {
-                        if (event.conversationId.isNotEmpty() && event.userId != repo.viewerId) {
-                            if (event.isTyping) {
-                                _typing.value = _typing.value + (
-                                    event.conversationId to TypingState(
-                                        event.userName.ifBlank { "Someone" },
-                                        System.currentTimeMillis() + 4_000,
-                                    )
-                                    )
-                            } else {
-                                _typing.value = _typing.value - event.conversationId
-                            }
-                        }
-                    }
-                    else -> Unit
+                if (event is PulseEvent.Typing && event.conversationId.isNotEmpty() && event.userId != repo.viewerId) {
+                    val key = event.conversationId to event.userId
+                    val now = android.os.SystemClock.elapsedRealtime()
+                    val deadline = event.untilElapsed ?: (now + 4_000L)
+                    if (event.isTyping && deadline > now) {
+                        typingPeers[key] = TypingState(event.userName.ifBlank { "Someone" }, deadline)
+                    } else typingPeers.remove(key)
+                    publishTyping()
                 }
             }
         }
-        typingExpiryJob = viewModelScope.launch {
-            while (true) {
-                delay(1_000)
-                val now = System.currentTimeMillis()
-                val stale = _typing.value.filterValues { it.until < now }.keys
-                if (stale.isNotEmpty()) _typing.value = _typing.value - stale.toSet()
+        viewModelScope.launch {
+            repo.observeConnected().collect { connected ->
+                if (!connected && typingPeers.isNotEmpty()) {
+                    typingPeers.clear()
+                    publishTyping()
+                }
             }
         }
     }

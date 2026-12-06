@@ -369,26 +369,24 @@ internal fun MirrorRoot(
             launch {
                 repository.events().collect { event ->
                     if (event is PulseEvent.Typing && event.userId != viewerId) {
-                        typers = if (event.isTyping) {
-                            typers
-                                .filter { it.userId != event.userId || it.conversationId != event.conversationId }
-                                .plus(MirrorTyper(event.conversationId, event.userId, event.userName, System.currentTimeMillis() + 4_000L))
-                        } else {
-                            typers.filter { !(it.userId == event.userId && it.conversationId == event.conversationId) }
-                        }
+                        val now = android.os.SystemClock.elapsedRealtime()
+                        val deadline = event.untilElapsed ?: (now + 4_000L)
+                        val others = typers.filter { it.userId != event.userId || it.conversationId != event.conversationId }
+                        typers = if (event.isTyping && deadline > now) {
+                            others + MirrorTyper(event.conversationId, event.userId, event.userName, deadline)
+                        } else others
                     }
                     // The repository already coalesces inbox refreshes. Do not
                     // block ephemeral typing events on a second network request.
                 }
             }
-            // Expire stale typers on a 1s beat (web ~4s auto-expiry parity).
-            while (true) {
-                delay(1_000)
-                val now = System.currentTimeMillis()
-                val stale = typers.any { it.expiresAt <= now }
-                if (stale) typers = typers.filter { it.expiresAt > now }
-            }
         }
+    }
+    LaunchedEffect(typers) {
+        val nearest = typers.minOfOrNull { it.expiresAt } ?: return@LaunchedEffect
+        delay((nearest - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(1L))
+        val now = android.os.SystemClock.elapsedRealtime()
+        typers = typers.filter { it.expiresAt > now }
     }
 
     // Refresh rhythm: conversations + stories + folders + mentions on mount and every 5s.

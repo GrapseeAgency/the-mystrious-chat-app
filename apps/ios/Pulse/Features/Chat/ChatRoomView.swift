@@ -4314,11 +4314,7 @@ struct PulseBubbleBody: View {
 final class RoomViewModel: ObservableObject {
     enum Phase: Equatable { case idle, loading, loaded, failed(String) }
 
-    struct Typer: Equatable {
-        let userId: String
-        let userName: String
-        let expiresAt: Date
-    }
+    typealias Typer = PulseSession.Typer
 
     /// Wave 1 attach flow - a staged photo/document awaiting upload + send.
     struct StagedMedia: Equatable {
@@ -5036,13 +5032,6 @@ final class RoomViewModel: ObservableObject {
                     guard memberWatermarks[userId] != nil,
                           let at = lastReadAt.flatMap({ PulseFormat.date($0) }), at.timeIntervalSince1970 > 0 else { return }
                     applyKnownReadStamp(userId: userId, at: at)
-                case .typing(let convId, let userId, let userName, let isTyping):
-                    guard convId == self.conversationId, userId != session.viewer?.id else { return }
-                    var bucket = typers.filter { $0.userId != userId }
-                    if isTyping {
-                        bucket.append(Typer(userId: userId, userName: userName, expiresAt: Date().addingTimeInterval(4)))
-                    }
-                    typers = bucket
                 case .messageEnvelope(_, let convId, let raw):
                     // Wave 2 - message:viewed / poll:voted / link:preview carry
                     // the AUTHORITATIVE row (spec §0): upsert whole → the
@@ -5110,15 +5099,15 @@ final class RoomViewModel: ObservableObject {
             }
             .store(in: &cancellables)
 
-        // Typer expiry sweep - keeps the dots honest without server stop events.
-        Timer.publish(every: 1.2, on: .main, in: .common)
-            .autoconnect()
+        // Standard and Mirror consume the same signed, expiring typer projection.
+        let typingRoom = conversationId
+        session.$typers
+            .map { $0[typingRoom] ?? [] }
+            .removeDuplicates()
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                guard let self else { return }
-                let now = Date()
-                let alive = typers.filter { $0.expiresAt > now }
-                if alive.count != typers.count { typers = alive }
+            .sink { [weak self, weak session] _ in
+                guard let self, let session, session.sessionGeneration == self.readSessionGeneration else { return }
+                self.typers = session.typers(in: typingRoom, excluding: session.viewer?.id)
             }
             .store(in: &cancellables)
     }
