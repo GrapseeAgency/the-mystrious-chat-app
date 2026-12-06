@@ -337,6 +337,9 @@ interface PulseRepository {
 
     /** Bind reviewed account-security operations to the session whose credentials were reviewed. */
     fun boundAccountSecurity(): PulseRepository? = null
+    suspend fun revokeCurrentSignIn(): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Remote sign-out unavailable"))
+
 
     /** Pin owner membership, quota, analytics and profile verification to the same signed-in server. */
     fun boundMembership(): PulseRepository? = null

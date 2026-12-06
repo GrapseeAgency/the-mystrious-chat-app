@@ -310,11 +310,12 @@ object PulsePush {
      * still deliver until the next successful register rebinds it - logged,
      * never faked as success.
      */
-    fun signOut(repository: PulseRepository) {
+    fun signOut(repository: PulseRepository, unregisterRemote: Boolean = true) {
         val stored = token
         token = null
         lastRegistration = null
         publishStatus(viewerBound = false)
+        if (!unregisterRemote) return
         if (!armed || stored.isNullOrBlank()) {
             Log.i(
                 TAG,

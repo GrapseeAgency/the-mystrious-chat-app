@@ -10583,6 +10583,14 @@ class PulseRepositoryImpl constructor(
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override val viewerId get() = owner
             override fun boundAccountSecurity(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun revokeCurrentSignIn(): Result<Unit> {
+                if (!signedGatewayCurrent(binding)) return Result.failure(IllegalStateException("Original sign-in ended."))
+                // The captured credential can legitimately retire during this
+                // request. Return its exact receipt to the caller, which checks
+                // the original viewer/gateway/token before touching the device.
+                return signedGatewayResult(api.withBoundGateway(binding.account.gateway, binding.credential,
+                    { signedGatewayCurrent(binding) }) { it.revokeCurrentSignIn(owner) })
+            }
             override suspend fun anuxeveSignIns(cursor: String?) =
                 signedGatewayResult(inSignedGateway(binding) { it.anuxeveSignIns(owner, cursor) })
             override suspend fun revokeReviewedSignIn(session: app.pulse.protocol.AnuxeveSignIn):

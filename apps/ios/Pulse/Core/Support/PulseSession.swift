@@ -169,6 +169,8 @@ public final class PulseSession: ObservableObject {
     /// or join:error). The token is already cleared + re-login surfaced by
     /// `noteAuthFailure`; the tick lets deep surfaces react if they must.
     @Published public private(set) var authRejectedTick = 0
+    @Published public private(set) var localSignOutNotice: String?
+    private var signingOutCurrent = false
     /// Wave 8 - the conversation currently owning the screen (ChatRoomView
     /// writes it). The incoming-attention gate uses it as the "you are
     /// reading this room" check - no ping for the room in front of you.
@@ -1744,6 +1746,31 @@ public final class PulseSession: ObservableObject {
         authRejectedTick += 1
     }
 
+    /// Explicit sign-out tries the reviewed server credential before
+    /// dropping the local vault. An offline sign-out never leaves its
+    /// bearer in a recovery journal and never implies the server confirmed.
+    @discardableResult
+    func signOutCurrent(using prefs: PulsePrefs) async -> Bool {
+        guard !signingOutCurrent, let owner = prefs.viewer?.id else { return false }
+        let source = api, epoch = generation
+        let hadCredential = source.userId == owner && source.authToken?.isEmpty == false
+        signingOutCurrent = true
+        defer { signingOutCurrent = false }
+        var confirmed = false
+        if hadCredential {
+            do { try await source.revokeCurrentSignIn(); confirmed = true }
+            catch { confirmed = false }
+        }
+        guard !Task.isCancelled, generation == epoch, prefs.viewer?.id == owner,
+              api.baseURL == source.baseURL && api.userId == source.userId && api.authToken == source.authToken else { return false }
+        stop()
+        prefs.setViewer(nil)
+        localSignOutNotice = hadCredential && !confirmed
+            ? "Signed out on this device. Server sign-out couldn't be confirmed."
+            : nil
+        return true
+    }
+
     /// R1-W2B D23 - identity teardown for "Forget this viewer": the viewer
     /// deliberately signed out of this device. Drops the socket, releases
     /// the viewer-bound live models (rebuilt by the next `start(as:)`) and
@@ -1859,6 +1886,7 @@ public final class PulseSession: ObservableObject {
 
     // lifecycle
     public func start(as viewer: PulseViewer) {
+        localSignOutNotice = nil
         stop()
         prefs?.refreshSettingsOwner()
         self.viewer = viewer

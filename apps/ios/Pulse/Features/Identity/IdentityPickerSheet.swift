@@ -146,17 +146,13 @@ struct IdentityPickerSheet: View {
         .interactiveDismissDisabled(mode == .onboarding)
     }
 
-    /// R1-W2B D23 - the forget flow: session teardown first (socket drop,
-    /// live models released, token-less client rebound), then setViewer(nil)
-    /// which wipes the UserDefaults viewer, the Keychain mirror AND the
-    /// identity-bound session token (PulsePrefs.setViewer nil branch).
-    /// RootView flips back to the onboarding screen on the published change.
     private func forget() {
         PulseHaptics.tap()
-        session.stop()
-        prefs.setViewer(nil)
-        onPicked()
-        if mode == .switcher { dismiss() }
+        Task {
+            guard await session.signOutCurrent(using: prefs) else { return }
+            onPicked()
+            if mode == .switcher { dismiss() }
+        }
     }
 
     private func pick(_ user: WireUser) {

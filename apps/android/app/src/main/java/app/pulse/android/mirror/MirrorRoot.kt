@@ -748,7 +748,7 @@ internal fun MirrorRoot(
                             MirrorProfile(
                                 viewerId = viewerId.orEmpty(),
                                 repository = profileRepository,
-                                onSignOut = { session.forgetViewer() },
+                                onSignOut = session::signOutCurrent,
                                 onOpenHub = { tab = MirrorTab.Hub },
                                 onOpenSettings = { settingsOpen = true },
                                 onOpenSaved = { profileSavedOpen = true },

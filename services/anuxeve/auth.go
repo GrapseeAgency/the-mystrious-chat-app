@@ -239,13 +239,28 @@ func (s *server) session(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"user":u,"sessionProofVersion":1,"ownerId":u.ID});return nil
 }
 func (s *server) logout(w http.ResponseWriter,r *http.Request)error{
- token:=bearer(r);if token==""{return fail(401,"Sign in.")};ctx:=r.Context()
- // Logout is idempotent, including after a lost acknowledgement; wake
- // active streams from the same commit, without publishing a credential ID.
- if _,err:=s.db.ExecContext(ctx,`WITH revoked AS (
-   UPDATE sessions SET revoked_at=clock_timestamp() WHERE token_hash=$1 AND revoked_at IS NULL RETURNING account_id
-  ) INSERT INTO account_events(account_id) SELECT DISTINCT account_id FROM revoked`,hashToken(token));err!=nil{return err}
- respond(w,200,map[string]bool{"ok":true});return nil
+ privateNativeMessageResponse(w)
+ token:=bearer(r);if token==""{return fail(401,"Sign in.")}
+ ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err}
+ defer tx.Rollback()
+ // Even a retried response captures only the credential on this request.
+ // Never need another account credential to finish an explicit sign-out.
+ hash:=hashToken(token)
+ var owner string;var revoked *time.Time
+ err=tx.QueryRowContext(ctx,"SELECT account_id,revoked_at FROM sessions WHERE token_hash=$1 FOR UPDATE",hash).Scan(&owner,&revoked)
+ if errors.Is(err,sql.ErrNoRows){
+  if err=tx.Commit();err!=nil{return err}
+  respond(w,http.StatusOK,map[string]any{"ok":true,"logoutVersion":1,"state":"unavailable"})
+  return nil
+ }
+ if err!=nil{return err}
+ if revoked==nil{
+  if _,err=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=clock_timestamp() WHERE token_hash=$1 AND account_id=$2",hash,owner);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+ }
+ if err=tx.Commit();err!=nil{return err}
+ respond(w,http.StatusOK,map[string]any{"ok":true,"logoutVersion":1,"ownerId":owner,"state":"revoked"})
+ return nil
 }
 func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.securityAction(w,r,false,"")}
 func (s *server) revokeOthers(w http.ResponseWriter,r *http.Request)error{

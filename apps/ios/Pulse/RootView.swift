@@ -666,7 +666,7 @@ struct RootView: View {
                 onPicked: { didBootstrap = true },
             )
             .safeAreaInset(edge: .top, spacing: 0) {
-                if let notice = session.startupError {
+                if let notice = session.startupError ?? session.localSignOutNotice {
                     Label(notice, systemImage: "exclamationmark.circle")
                         .font(.footnote)
                         .foregroundStyle(PulseTheme.titleOnPanel)

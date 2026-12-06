@@ -1763,9 +1763,9 @@ private struct MirrorProfileIdentity: View {
         .confirmationDialog("Sign out of this account?", isPresented: $signOutArmed, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) {
                 PulseHaptics.tap()
-                mirrorAudit = false
-                session.stop()
-                prefs.setViewer(nil)
+                Task {
+                    if await session.signOutCurrent(using: prefs) { mirrorAudit = false }
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: {

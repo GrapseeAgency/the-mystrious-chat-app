@@ -3500,6 +3500,16 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
+    suspend fun revokeCurrentSignIn(owner: String): PulseResult<Unit> =
+        deleteAt("/api/anuxeve/auth/session") {
+            val receipt = PulseJson.parseToJsonElement(it).jsonObject
+            require(receipt["ok"] == JsonPrimitive(true) && receipt["logoutVersion"] == JsonPrimitive(1) &&
+                ((receipt["state"] == JsonPrimitive("revoked") && receipt["ownerId"] == JsonPrimitive(owner)) ||
+                    (receipt["state"] == JsonPrimitive("unavailable") && "ownerId" !in receipt))) {
+                "Server sign-out did not match the original credential."
+            }
+        }
+
     suspend fun anuxeveSignIns(owner: String, cursor: String?): PulseResult<app.pulse.protocol.AnuxeveSignIns> =
         get("/api/anuxeve/auth/security/sessions" + (cursor?.let { "?cursor=" + anuxeveQuery(it) }.orEmpty()), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSignIns.serializer(), it).confirmed(owner, cursor)

@@ -70,6 +70,7 @@ class SessionViewModel @Inject constructor(
     }
 
     private val _sessionNotice = MutableStateFlow<String?>(null)
+    private var signingOut = false
 
     /** One-shot honest notice when the session token was rejected (401 / join:error). */
     val sessionNotice: StateFlow<String?> = _sessionNotice.asStateFlow()
@@ -117,7 +118,7 @@ class SessionViewModel @Inject constructor(
                 if (invalid) {
                     repo.stop()
                     OutboxWorker.cancel(appContext)
-                    _sessionNotice.value = "Session expired. Pending messages are kept; sign in again to synchronize."
+                    if (!signingOut) _sessionNotice.value = "Session expired. Pending messages are kept; sign in again to synchronize."
                 }
             }
         }
@@ -191,19 +192,41 @@ class SessionViewModel @Inject constructor(
         }
     }
 
-    fun forgetViewer() {
-        repo.stop()
-        OutboxWorker.cancel(appContext)
+    /** Explicit sign-out: try the exact server credential before clearing this
+     * device. No bearer is kept around as an offline retirement job. */
+    fun signOutCurrent() = retireViewer(tryRemote = true)
+
+    /** A confirmed-invalid credential needs only local cleanup. */
+    fun forgetViewer() = retireViewer(tryRemote = false)
+
+    private fun retireViewer(tryRemote: Boolean) {
+        if (signingOut) return
+        val owner = viewerId.value ?: return
+        val gateway = PulseEndpoints.gatewayHttpUrl.trimEnd('/')
+        val token = sessionTokenStore.cached
+        val reviewed = if (tryRemote) repo.boundAccountSecurity() else null
+        signingOut = true
         viewModelScope.launch {
-            // Task 5-d - BEFORE the identity is cleared: DELETE /api/push/register
-            // { token } with the stored FCM token (token-only body, no userId
-            // needed), fire-and-forget - sign-out never blocks or fails on it.
-            // PulsePush also clears its stored token so a stale one is not
-            // re-registered after a re-login before a fresh token arrives.
-            runCatching { PulsePush.signOut(repo) }
-            runCatching { repo.clearSessionToken() }
-            prefs.setViewer(null, null)
-            secureSessionStore.delete()
+            try {
+                val confirmed = if (reviewed != null && reviewed.viewerId == owner && !token.isNullOrBlank())
+                    kotlinx.coroutines.withTimeoutOrNull(2_500L) { reviewed.revokeCurrentSignIn().isSuccess } == true
+                else false
+                if (prefs.viewerId.first() != owner || PulseEndpoints.gatewayHttpUrl.trimEnd('/') != gateway ||
+                    sessionTokenStore.cached != token) return@launch
+                repo.stop()
+                OutboxWorker.cancel(appContext)
+                if (!sessionTokenStore.forgetIdentity(owner, token)) return@launch
+                // The signed logout unbinds server push. A failed/offline
+                // logout must not use an unscoped retry with a mutable gateway.
+                PulsePush.signOut(repo, unregisterRemote = false)
+                _sessionNotice.value = if (tryRemote && !confirmed && !token.isNullOrBlank())
+                    "Signed out on this device. Server sign-out wasn't confirmed." else null
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                _sessionNotice.value = "Sign-out could not clear this device's saved sign-in. Please retry."
+            } finally {
+                signingOut = false
+            }
         }
     }
 

@@ -664,13 +664,9 @@ struct ProfileView: View {
         }
     }
 
-    /// Sign out, mirroring the IdentityPickerSheet forget flow: session
-    /// teardown first, then setViewer(nil) which wipes the stored viewer +
-    /// identity-bound token; RootView flips to onboarding.
     private func signOut() {
         PulseHaptics.tap()
-        session.stop()
-        prefs.setViewer(nil)
+        Task { await session.signOutCurrent(using: prefs) }
     }
 
     @State private var statsReadId = UUID()

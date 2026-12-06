@@ -41,6 +41,8 @@ interface SessionTokenPersistence {
     suspend fun read(): String?
     suspend fun write(value: String)
     suspend fun clear()
+    /** Atomically forget only this displayed identity and its credential. */
+    suspend fun clearIdentity(expectedOwner: String): Boolean = false
 }
 
 /**
@@ -113,6 +115,13 @@ class SessionTokenStore @Inject constructor(
         _invalidated.value = false
     }
 
+    suspend fun forgetIdentity(expectedOwner: String, expectedToken: String?): Boolean = credentialMutex.withLock {
+        if (cached != expectedToken || !persistence.clearIdentity(expectedOwner)) return@withLock false
+        cached = null
+        _invalidated.value = false
+        true
+    }
+
     /**
      * The gateway answered 401 (or the relay refused our join): the stored
      * token is invalid or has been rotated. Retain it and raise the invalidated
@@ -148,6 +157,10 @@ class DataStoreSessionTokenPersistence @Inject constructor(
 
     private object Keys {
         val TOKEN = stringPreferencesKey("session.token.enc")
+        val VAULT = stringPreferencesKey("session.vault")
+        val VIEWER_ID = stringPreferencesKey("viewer.id")
+        val VIEWER_NAME = stringPreferencesKey("viewer.name")
+        val VIEWER_COLOR = stringPreferencesKey("viewer.color")
     }
 
     override suspend fun read(): String? = context.pulsePrefs.data.first()[Keys.TOKEN]
@@ -158,6 +171,20 @@ class DataStoreSessionTokenPersistence @Inject constructor(
 
     override suspend fun clear() {
         context.pulsePrefs.edit { it.remove(Keys.TOKEN) }
+    }
+
+    override suspend fun clearIdentity(expectedOwner: String): Boolean {
+        var removed = false
+        context.pulsePrefs.edit { prefs ->
+            if (expectedOwner.isBlank() || prefs[Keys.VIEWER_ID] != expectedOwner) return@edit
+            prefs.remove(Keys.TOKEN)
+            prefs.remove(Keys.VAULT)
+            prefs.remove(Keys.VIEWER_ID)
+            prefs.remove(Keys.VIEWER_NAME)
+            prefs.remove(Keys.VIEWER_COLOR)
+            removed = true
+        }
+        return removed
     }
 }
 

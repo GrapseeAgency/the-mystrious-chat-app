@@ -1191,7 +1191,7 @@ internal fun MirrorSignOutDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
             Text("Sign out of this account?", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(6.dp))
             Text(
-                "You'll return to the welcome screen. Nothing is deleted - you can always create or join back in later.",
+                "You'll sign out on this device and return to the welcome screen. We'll also confirm server sign-out when connected. Your chats aren't deleted.",
                 color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 13.sp,
                 lineHeight = 18.sp,

@@ -2336,6 +2336,26 @@ public struct PulseAPIClient: Sendable {
         guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
         return q
     }
+    /// End only the captured credential. No request is queued after local sign-out.
+    func revokeCurrentSignIn() async throws {
+        struct Receipt: Decodable { let ok: Bool; let logoutVersion: Int; let ownerId: String?; let state: String }
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind:.auth,message:"No active sign-in.")
+        }
+        var request = URLRequest(url: url("/api/anuxeve/auth/session"), cachePolicy: .reloadIgnoringLocalCacheData,
+                                 timeoutInterval: 2.4)
+        request.httpMethod = "DELETE"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let bytes = try await send(request, timeoutCap: 2.4, rejectsRedirects: true)
+        try Task.checkCancellation()
+        let proof = try decoder.decode(Receipt.self, from: bytes)
+        guard proof.ok, proof.logoutVersion == 1,
+              (proof.state == "revoked" && proof.ownerId == userId) ||
+                (proof.state == "unavailable" && proof.ownerId == nil) else {
+            throw Failure(kind:.validation,message:"Server sign-out did not match the original credential.")
+        }
+    }
+
     func anuxeveSignIns(cursor: String?) async throws -> AnuxeveSignIns {
         let invalid = Failure(kind: .validation, message: "Sign-ins did not match the signed request.")
         guard !userId.isEmpty, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
