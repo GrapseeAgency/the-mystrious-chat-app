@@ -1541,6 +1541,16 @@ interface PulseRepository {
      */
     suspend fun setConvTheme(conversationId: String, theme: ConvTheme?)
 
+    suspend fun refreshConvTheme(conversationId: String): Result<app.pulse.domain.model.ConvThemeReview> =
+        Result.failure(IllegalStateException("Chat theme could not be confirmed."))
+
+    suspend fun setReviewedConvTheme(conversationId: String, value: ConvTheme?,
+        reviewed: app.pulse.domain.model.ConvThemeReview): Result<app.pulse.domain.model.ConvThemeReview> =
+        Result.failure(IllegalStateException("Review the current chat theme first."))
+
+    suspend fun retryReviewedConvTheme(reviewed: app.pulse.domain.model.ConvThemeReview): Result<app.pulse.domain.model.ConvThemeReview> =
+        Result.failure(IllegalStateException("No unconfirmed change for this chat."))
+
     /** POST /api/games - carrier message `kind=game` is upserted locally. */
     suspend fun createGame(conversationId: String, opponentId: String?): Result<GameMatchCreateResultDto>
 

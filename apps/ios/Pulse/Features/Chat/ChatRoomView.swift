@@ -1216,7 +1216,7 @@ private struct RoomContent: View {
     private var chatBodyStyled7: some View {
         chatBodyStyled6
         .sheet(isPresented: $themeOpen) {
-            ConvThemeSheet(conversationId: conversation.id, prefs: prefs)
+            ConvThemeSheet(conversationId: conversation.id, session: session, prefs: prefs)
         }
         .sheet(isPresented: $phrasesOpen) {
             QuickPhrasesSheet(session: session) {
@@ -7243,17 +7243,27 @@ final class RoomViewModel: ObservableObject {
 // parity). Wallpaper swatches reuse the exact global token set + the same
 // wash previews; optional accent tint chips layer over the wallpaper;
 // "Reset to default" removes the override entirely. Writes go through the
-// settings PATCH funnel (prefs blob key chat.convThemes) - the same server
-// path the web picker uses, so both surfaces converge.
+// signed single-room update; the account settings snapshot carries the
+// resulting personal choice to the room and the owner's other devices.
 // ─────────────────────────────────────────────────────────────
+@MainActor
 struct ConvThemeSheet: View {
     let conversationId: String
+    @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
+    @State private var reviewed: PulseRoomThemeState?
+    @State private var reviewedScope: ThemeScope?
+    @State private var hasUnconfirmed = false
+    @State private var requestId = UUID()
+    @State private var job: Task<Void, Never>?
+    @State private var busy = true
+    @State private var issue: String?
 
     @Environment(\.dismiss) private var dismiss
 
     private var override: WireConvTheme? {
-        prefs.convThemes[conversationId]
+        if let reviewed { return reviewed.theme }
+        return nil
     }
 
     /// The EFFECTIVE wallpaper (override ?? global) - the selected swatch
@@ -7269,6 +7279,18 @@ struct ConvThemeSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    if busy { ProgressView("Confirming chat theme…").font(.footnote) }
+                    if hasUnconfirmed {
+                        Text("An earlier change is still unconfirmed.").font(.footnote)
+                        Button("Confirm earlier change") {
+                            if let reviewed { run(.retry(reviewed)) }
+                        }
+                        .disabled(busy || reviewed == nil)
+                    }
+                    if let issue {
+                        Text(issue).font(.footnote).foregroundStyle(PulseTheme.amber600)
+                        Button("Refresh current choice", action: refresh).disabled(busy)
+                    }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("WALLPAPER")
                             .font(.caption2.weight(.bold))
@@ -7278,9 +7300,9 @@ struct ConvThemeSheet: View {
                                 swatch(token)
                             }
                         }
-                        Text(override == nil
+                        Text(reviewed == nil ? "Current chat theme unavailable" : (override == nil
                             ? "Following Appearance default · \(prefs.wallpaper.rawValue)"
-                            : "Custom for this chat only")
+                            : "Custom for this chat only"))
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
@@ -7302,7 +7324,7 @@ struct ConvThemeSheet: View {
                     if override != nil {
                         Button {
                             PulseHaptics.tap()
-                            prefs.clearConvTheme(conversationId: conversationId)
+                            apply(nil)
                         } label: {
                             Label("Reset to default", systemImage: "arrow.counterclockwise")
                                 .font(.subheadline.weight(.semibold))
@@ -7311,6 +7333,7 @@ struct ConvThemeSheet: View {
                                 .background(RoundedRectangle(cornerRadius: 14).fill(Color.red.opacity(0.08)))
                         }
                         .buttonStyle(PulseButtonStyle())
+                        .disabled(!canChange)
                     }
                 }
                 .padding(16)
@@ -7326,6 +7349,98 @@ struct ConvThemeSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
+        .task(id: "\(session.sessionGeneration)-\(conversationId)") { refresh() }
+        .onDisappear { requestId = UUID(); job?.cancel(); job = nil; reviewed = nil; reviewedScope = nil }
+    }
+
+    private struct ThemeScope: Equatable {
+        let apiOrigin: URL
+        let owner: String
+        let token: String?
+        let epoch: UUID
+    }
+    private var canChange: Bool { !busy && !hasUnconfirmed && reviewed != nil }
+
+    private func refresh() { run(.read) }
+
+    private func apply(_ value: WireConvTheme?) {
+        guard canChange, let reviewed, value != reviewed.theme else { return }
+        run(.write(value, reviewed))
+    }
+
+    private enum Operation { case read, write(WireConvTheme?, PulseRoomThemeState), retry(PulseRoomThemeState) }
+
+    private func run(_ operation: Operation) {
+        job?.cancel()
+        let api = session.api, epoch = session.sessionGeneration, store = session.store
+        let scope = ThemeScope(apiOrigin: api.baseURL, owner: api.userId, token: api.authToken, epoch: epoch)
+        let ticket = UUID()
+        requestId = ticket
+        if case .read = operation { reviewed = nil; reviewedScope = nil }
+        busy = true; issue = nil
+        job = Task { @MainActor in
+            func owns() -> Bool {
+                !Task.isCancelled && requestId == ticket && session.ownsSignedRoomRead(api, generation: epoch, store: store)
+            }
+            defer { if requestId == ticket { job = nil; busy = false } }
+            guard owns() else { return }
+            var submittedIntent: PulseRoomThemeIntent?
+            do {
+                let state: PulseRoomThemeState
+                switch operation {
+                case .read:
+                    state = try await api.roomTheme(conversationId)
+                    guard owns() else { return }
+                    hasUnconfirmed = try prefs.pendingRoomTheme(conversationId, api: api) != nil
+                case let .write(value, basis):
+                    guard reviewedScope == scope, basis.ownerId == api.userId, basis.roomId == conversationId else {
+                        issue = "Reopen the chat theme in its original session."; reviewed = nil; return
+                    }
+                    if try prefs.pendingRoomTheme(conversationId, api: api) != nil {
+                        hasUnconfirmed = true; issue = "Confirm the earlier change before choosing another."; return
+                    }
+                    let intent = PulseRoomThemeIntent(clientId: UUID().uuidString, expectedRevision: basis.revision,
+                        reviewed: basis.theme, desired: value)
+                    try prefs.storeRoomThemeIntent(intent, room: conversationId, api: api)
+                    submittedIntent = intent
+                    hasUnconfirmed = true
+                    let result = try await api.setRoomTheme(conversationId, intent: intent)
+                    guard owns() else { return }
+                    state = result.0
+                    try prefs.finishRoomThemeIntent(intent, room: conversationId, api: api)
+                    hasUnconfirmed = try prefs.pendingRoomTheme(conversationId, api: api) != nil
+                    if result.superseded { issue = "A newer chat theme is already active." }
+                case let .retry(basis):
+                    guard reviewedScope == scope, basis.ownerId == api.userId, basis.roomId == conversationId else {
+                        issue = "Reopen the chat theme in its original session."; reviewed = nil; return
+                    }
+                    guard let intent = try prefs.pendingRoomTheme(conversationId, api: api) else {
+                        hasUnconfirmed = false; return
+                    }
+                    submittedIntent = intent
+                    let result = try await api.setRoomTheme(conversationId, intent: intent)
+                    guard owns() else { return }
+                    state = result.0
+                    try prefs.finishRoomThemeIntent(intent, room: conversationId, api: api)
+                    hasUnconfirmed = try prefs.pendingRoomTheme(conversationId, api: api) != nil
+                    if result.superseded { issue = "A newer chat theme is already active." }
+                }
+                try prefs.adoptConfirmedRoomTheme(state, api: api)
+                reviewed = state; reviewedScope = scope
+            } catch {
+                guard owns() else { return }
+                issue = ChatsViewModel.describe(error)
+                if let failure = error as? PulseAPIClient.Failure, [400, 409].contains(failure.status ?? 0) {
+                    switch operation {
+                    case .read: break
+                    case .write, .retry:
+                        if let submittedIntent { try? prefs.finishRoomThemeIntent(submittedIntent, room: conversationId, api: api) }
+                        hasUnconfirmed = (try? prefs.pendingRoomTheme(conversationId, api: api)) != nil
+                        reviewed = nil; reviewedScope = nil
+                    }
+                }
+            }
+        }
     }
 
     /// Wallpaper swatch - the room's own wash preview (light + dark aware of
@@ -7335,7 +7450,7 @@ struct ConvThemeSheet: View {
         let isOverride = override?.wallpaper == token.rawValue
         return Button {
             PulseHaptics.tap()
-            prefs.setConvTheme(conversationId: conversationId, wallpaper: token, tint: nil)
+            apply(WireConvTheme(wallpaper: token.rawValue, tint: override?.tint))
         } label: {
             VStack(spacing: 5) {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
@@ -7363,6 +7478,7 @@ struct ConvThemeSheet: View {
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(token.rawValue.capitalized) wallpaper")
+        .disabled(!canChange)
     }
 
     private func tintChip(_ tint: String) -> some View {
@@ -7371,9 +7487,9 @@ struct ConvThemeSheet: View {
             PulseHaptics.tap()
             if selected {
                 // Tapping the active tint clears it (web patch.tint:null).
-                prefs.setConvTheme(conversationId: conversationId, wallpaper: nil, tint: nil)
+                apply(WireConvTheme(wallpaper: effectiveWallpaper.rawValue))
             } else {
-                prefs.setConvTheme(conversationId: conversationId, wallpaper: nil, tint: tint)
+                apply(WireConvTheme(wallpaper: effectiveWallpaper.rawValue, tint: tint))
             }
         } label: {
             Circle()
@@ -7385,6 +7501,7 @@ struct ConvThemeSheet: View {
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(tint.capitalized) tint")
+        .disabled(!canChange)
     }
 }
 

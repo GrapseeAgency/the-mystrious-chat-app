@@ -1592,6 +1592,57 @@ public struct PulseAPIClient: Sendable {
         return stats
     }
 
+    private func validatedRoomTheme(_ state: PulseRoomThemeState, room: String) throws -> PulseRoomThemeState {
+        guard state.version == 1, state.ownerId == userId, state.roomId == room,
+              state.revision >= 0, state.settingsRevision >= state.revision else {
+            throw Failure(kind: .validation, message: "Chat theme did not match this room.")
+        }
+        if let value = state.theme {
+            guard let wallpaper = value.wallpaper, PulseWallpaper(rawValue: wallpaper) != nil,
+                  value.tint.map({ ["emerald", "rose", "amber", "violet", "teal"].contains($0) }) ?? true else {
+                throw Failure(kind: .validation, message: "The current chat theme could not be confirmed.")
+            }
+        }
+        return state
+    }
+
+    func roomTheme(_ room: String) async throws -> PulseRoomThemeState {
+        let state: PulseRoomThemeState = try await signedFreshRead("/api/conversations/\(q(room))/theme")
+        return try validatedRoomTheme(state, room: room)
+    }
+
+    func setRoomTheme(_ room: String, intent: PulseRoomThemeIntent) async throws -> (PulseRoomThemeState, superseded: Bool) {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        func encode(_ value: WireConvTheme?) -> Any {
+            guard let value, let wallpaper = value.wallpaper else { return NSNull() }
+            var result = ["wallpaper": wallpaper]
+            if let tint = value.tint { result["tint"] = tint }
+            return result
+        }
+        let data = try await patchRaw("/api/conversations/\(q(room))/theme", body: [
+            "clientId": intent.clientId, "expectedRevision": intent.expectedRevision,
+            "reviewedTheme": encode(intent.reviewed), "theme": encode(intent.desired)
+        ], rejectsRedirects: true)
+        struct Result: Decodable {
+            let clientId: String
+            let expectedRevision: Int64
+            let appliedRevision: Int64
+            let requestedTheme: WireConvTheme?
+            let replayed: Bool
+        }
+        let receipt = try decoder.decode(Result.self, from: data)
+        let state = try validatedRoomTheme(decoder.decode(PulseRoomThemeState.self, from: data), room: room)
+        let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        guard raw?["theme"] != nil, raw?["requestedTheme"] != nil,
+              receipt.clientId == intent.clientId, receipt.expectedRevision == intent.expectedRevision,
+              receipt.appliedRevision > intent.expectedRevision, receipt.requestedTheme == intent.desired,
+              state.revision >= receipt.appliedRevision,
+              state.revision == receipt.appliedRevision ? state.theme == intent.desired : receipt.replayed else {
+            throw Failure(kind: .validation, message: "Chat theme update was not confirmed.")
+        }
+        return (state, state.revision != receipt.appliedRevision)
+    }
+
     public func anuxevePair(_ peer: String) async throws -> AnuxevePair? {
         do {
             let pair: AnuxevePair = try await signedFreshRead("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))")

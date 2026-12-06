@@ -415,9 +415,8 @@ public final class PulsePrefs: ObservableObject {
         hapticsOn = Self.bool(defaults, Self.hapticsOnKey, default: true)
         // R14 5-b - the local master ding gate (web soundOn default true).
         soundOn = Self.bool(defaults, Self.soundOnKey, default: true)
-        // R1-W2B F-FX-05 - cached theme map (tolerant: bad JSON → empty map;
-        // the server blob overwrites it on the next successful sync).
-        convThemes = Self.readConvThemes(defaults)
+        // Restore only an owner/gateway-scoped snapshot, never a global legacy map.
+        convThemes = [:]
         // R2-B R42 - cached personal-veil map (tolerant: bad JSON → empty).
         screenPrivacy = Self.readScreenPrivacy(defaults)
         // R2-D - design language (tolerant: junk/legacy → glass, web parity).
@@ -632,40 +631,50 @@ public final class PulsePrefs: ObservableObject {
 
     // R1-W2B F-FX-05 - per-conversation theme setters
 
-    /// Web setConvTheme parity (conv-theme.ts:195-215): merges the patch into
-    /// the conversation's entry - a fresh entry seeds from the CURRENT global
-    /// wallpaper so tint-only rooms stay deterministic. Optimistic local
-    /// write + full-map PATCH through the settings funnel.
-    public func setConvTheme(conversationId: String, wallpaper: PulseWallpaper?, tint: String?) {
+    private func roomThemeIntentKey(_ room: String, api: PulseAPIClient) throws -> String {
         refreshSettingsOwner()
-        var map = convThemes ?? [:]
-        var entry = map[conversationId] ?? WireConvTheme(wallpaper: self.wallpaper.rawValue, tint: nil)
-        if let wallpaper { entry.wallpaper = wallpaper.rawValue }
-        if let tint {
-            entry.tint = Self.convTints.contains(tint) ? tint : nil
-        } else if wallpaper == nil {
-            entry.tint = nil // explicit nil tint clears (web patch.tint:null)
+        guard let owner = Self.settingsOwnerKey(for: api.userId, gateway: api.baseURL),
+              owner == loadedSettingsOwner, owner == settingsOwnerKey,
+              room.range(of: #"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"#, options: .regularExpression) != nil else {
+            throw CancellationError()
         }
-        map[conversationId] = entry
-        storeConvThemes(map)
-        patch { $0.convThemes = map }
+        return "pulse.roomTheme.intent.v1.\(owner).\(room)"
     }
 
-    /// Web clearConvTheme parity - the room falls back to the global default.
-    public func clearConvTheme(conversationId: String) {
-        refreshSettingsOwner()
-        var map = convThemes ?? [:]
-        guard map[conversationId] != nil else { return }
-        map[conversationId] = nil
-        storeConvThemes(map)
-        patch { $0.convThemes = map }
+    func pendingRoomTheme(_ room: String, api: PulseAPIClient) throws -> PulseRoomThemeIntent? {
+        let key = try roomThemeIntentKey(room, api: api)
+        guard let data = defaults.data(forKey: key) else { return nil }
+        return try JSONDecoder().decode(PulseRoomThemeIntent.self, from: data)
     }
 
-    private func storeConvThemes(_ map: [String: WireConvTheme]) {
+    func storeRoomThemeIntent(_ intent: PulseRoomThemeIntent, room: String, api: PulseAPIClient) throws {
+        let key = try roomThemeIntentKey(room, api: api)
+        let data = try JSONEncoder().encode(intent)
+        defaults.set(data, forKey: key)
+        guard defaults.data(forKey: key) == data else {
+            throw PulseAPIClient.Failure(kind: .server, message: "Chat theme could not be saved for a safe retry.")
+        }
+    }
+
+    func finishRoomThemeIntent(_ intent: PulseRoomThemeIntent, room: String, api: PulseAPIClient) throws {
+        let key = try roomThemeIntentKey(room, api: api)
+        if try pendingRoomTheme(room, api: api) == intent { defaults.removeObject(forKey: key) }
+    }
+
+    func adoptConfirmedRoomTheme(_ state: PulseRoomThemeState, api: PulseAPIClient) throws {
+        _ = try roomThemeIntentKey(state.roomId, api: api)
+        guard state.ownerId == api.userId, (settingsRevision ?? -1) <= state.settingsRevision else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "A newer settings state is available. Refresh to review it.")
+        }
+        var map = convThemes
+        map[state.roomId] = state.theme
+        // This is a local projection limit, not an instruction to erase another chat's setting.
+        if map.count > 48, let extra = map.keys.filter({ $0 != state.roomId }).sorted().first { map[extra] = nil }
         convThemes = map
-        if let data = try? JSONEncoder().encode(map) {
-            defaults.set(data, forKey: Self.convThemesKey)
-        }
+        settingsRevision = state.settingsRevision
+        settingsReadTicket = UUID()
+        localPreferenceRevision &+= 1
+        persistSettingsSnapshot()
     }
 
     // R2-B R42 - personal screen-security veil
@@ -1069,12 +1078,7 @@ public final class PulsePrefs: ObservableObject {
         Self.applyHapticGate(enabled: hapticsOn, quietNow: isQuietHoursNow)
         // R1-W2B F-FX-05 - the server's theme map wins when present (same
         // shallow-merge contract as every other blob field).
-        if let serverThemes = server.convThemes {
-            convThemes = serverThemes
-            if let data = try? JSONEncoder().encode(serverThemes) {
-                defaults.set(data, forKey: Self.convThemesKey)
-            }
-        }
+        if let serverThemes = server.convThemes { convThemes = serverThemes }
         persistSettingsSnapshot()
     }
 
@@ -1122,7 +1126,10 @@ public final class PulsePrefs: ObservableObject {
         if let data = defaults.data(forKey: "pulse.settings.values.v1." + owner),
            let snapshot = try? JSONDecoder().decode(WirePulsePrefs.self, from: data) { applyServer(snapshot) }
         refreshScreenPrivacy(owner: owner)
-        do { applyServer(try settingsJournal.pendingTicket(owner: owner).patch) }
+        do {
+            if try settingsJournal.parkLegacyRoomTheme(owner: owner) { convThemes = [:] }
+            applyServer(try settingsJournal.pendingTicket(owner: owner).patch)
+        }
         catch {
             // An unreadable journal may contain a privacy refusal. Never let a
             // cached opt-in outrank that unknown pending intent.
@@ -1141,7 +1148,8 @@ public final class PulsePrefs: ObservableObject {
     }
     func currentSettingsPatch(_ ticket: PulseSettingsTicket) throws -> WirePulsePrefs {
         guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner else { throw CancellationError() }
-        return try settingsJournal.current(ticket)
+        let active = try settingsJournal.current(ticket)
+        return active.selectingSettings(active.settingsKeys.subtracting(["chat.convThemes"]))
     }
     func currentSettingsPatch(_ ticket: PulseSettingsTicket, api: PulseAPIClient) throws -> WirePulsePrefs {
         // The prefs scope can change before the session has rebuilt its client.
@@ -1187,6 +1195,7 @@ public final class PulsePrefs: ObservableObject {
         refreshSettingsOwner()
         guard let owner = settingsOwnerKey else { return }
         do {
+            if try settingsJournal.parkLegacyRoomTheme(owner: owner) { convThemes = [:] }
             let ticket = try settingsJournal.pendingTicket(owner: owner)
             guard !ticket.fields.isEmpty else { return }
             patchRemote?(ticket)
@@ -1232,10 +1241,7 @@ public final class PulsePrefs: ObservableObject {
     }
 
     /// Cached conv-theme map; anything unreadable degrades to an empty map.
-    private static func readConvThemes(_ defaults: UserDefaults) -> [String: WireConvTheme] {
-        guard let data = defaults.data(forKey: convThemesKey) else { return [:] }
-        return (try? JSONDecoder().decode([String: WireConvTheme].self, from: data)) ?? [:]
-    }
+
 
     /// Cached personal-veil map; anything unreadable degrades to an empty map.
     private static func readScreenPrivacy(_ defaults: UserDefaults) -> [String: Bool] {

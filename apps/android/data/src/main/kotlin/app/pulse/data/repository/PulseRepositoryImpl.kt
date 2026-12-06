@@ -1163,8 +1163,10 @@ class PulseRepositoryImpl constructor(
     private suspend fun fetchSettings() {
         val binding = captureSignedGateway() ?: return
         val readSequence = settingsReadSequence.incrementAndGet()
-        val readTicket = prefsLocalStore.settingsReadTicket()
         fun ownsRead() = signedGatewayCurrent(binding) && settingsReadSequence.get() == readSequence
+        if (!ownsRead()) return
+        prefsLocalStore.parkLegacyRoomTheme(binding.account.owner, binding.account.gateway, ::ownsRead)
+        val readTicket = prefsLocalStore.settingsReadTicket()
         if (!ownsRead()) return
         val response = inSignedGateway(binding) { it.settings(binding.account.owner, fresh = true) }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
@@ -1186,16 +1188,92 @@ class PulseRepositoryImpl constructor(
     override val convThemes: Flow<Map<String, ConvTheme>> = prefsLocalStore.convThemes
 
     override suspend fun setConvTheme(conversationId: String, theme: ConvTheme?) {
-        // Section 13 item 4 - the theme change rides the SAME staged settings
-        // write as every other pref (`chat.convThemes` inside the server blob,
-        // web parity): stageSettings merges the new map into the local blob
-        // BEFORE any network attempt (local-first optimistic - the room
-        // re-renders immediately), and a failed send keeps the durable pending
-        // intent for the automatic retry policy instead of dropping it.
-        val patch = prefsLocalStore.convThemePatch(conversationId, theme)
-        if (patch.settingsFields().isEmpty()) return // junk conversation id - nothing to stage
-        submitSettings(patch)
-            .onFailure { Log.w(TAG, "Conv theme write kept as a pending settings intent", it) }
+        throw IllegalStateException("Review the current chat theme first.")
+    }
+
+    private val reviewedThemeWrites = Mutex()
+
+    private fun roomThemeReviewScope(binding: SignedGatewayBinding): String {
+        val identity = binding.account
+        val input = "${identity.epoch.length}:${identity.epoch}${identity.gateway.length}:${identity.gateway}${identity.owner.length}:${identity.owner}${binding.credential}"
+        return java.security.MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    private suspend fun acceptRoomTheme(binding: SignedGatewayBinding, room: String, state: PulseApi.ConfirmedRoomTheme):
+        app.pulse.domain.model.ConvThemeReview {
+        requireSignedRoomRead(binding)
+        prefsLocalStore.adoptConfirmedRoomTheme(room, state.value, state.settingsRevision) { signedGatewayCurrent(binding) }
+        requireSignedRoomRead(binding)
+        return app.pulse.domain.model.ConvThemeReview(room, state.value, state.revision, roomThemeReviewScope(binding))
+    }
+
+    override suspend fun refreshConvTheme(conversationId: String): Result<app.pulse.domain.model.ConvThemeReview> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to review this chat theme."))
+        return reviewedThemeWrites.withLock {
+            val result = inSignedGateway(binding) { it.confirmedRoomTheme(binding.account.owner, conversationId) }
+            requireSignedRoomRead(binding)
+            signedGatewayResult(result).map {
+                val accepted = acceptRoomTheme(binding, conversationId, it)
+                val pending = prefsLocalStore.pendingRoomTheme(binding.account.owner, binding.account.gateway, conversationId)
+                requireSignedRoomRead(binding)
+                accepted.copy(unconfirmed = pending != null)
+            }
+        }
+    }
+
+    override suspend fun setReviewedConvTheme(conversationId: String, value: ConvTheme?,
+        reviewed: app.pulse.domain.model.ConvThemeReview): Result<app.pulse.domain.model.ConvThemeReview> =
+        sendReviewedConvTheme(conversationId, value, reviewed, retry = false)
+
+    override suspend fun retryReviewedConvTheme(reviewed: app.pulse.domain.model.ConvThemeReview): Result<app.pulse.domain.model.ConvThemeReview> =
+        sendReviewedConvTheme(reviewed.roomId, null, reviewed, retry = true)
+
+    private suspend fun sendReviewedConvTheme(conversationId: String, value: ConvTheme?,
+        reviewed: app.pulse.domain.model.ConvThemeReview, retry: Boolean): Result<app.pulse.domain.model.ConvThemeReview> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to change this chat theme."))
+        if (reviewed.roomId != conversationId || reviewed.signedScope != roomThemeReviewScope(binding)) {
+            return Result.failure(IllegalStateException("Reopen the chat theme in its original session."))
+        }
+        if (value != null && (value.wallpaper !in ConvTheme.WALLPAPERS || (value.tint != null && value.tint !in ConvTheme.TINTS))) {
+            return Result.failure(IllegalArgumentException("Unsupported chat theme."))
+        }
+        return reviewedThemeWrites.withLock {
+            requireSignedRoomRead(binding)
+            val owner = binding.account.owner
+            val origin = binding.account.gateway
+            val pending = prefsLocalStore.pendingRoomTheme(owner, origin, conversationId)
+            val intent = if (retry) pending
+                ?: return@withLock Result.failure(IllegalStateException("No unconfirmed change for this chat."))
+            else if (pending != null) {
+                if (pending.desired != value || pending.reviewed != reviewed.value || pending.expected != reviewed.revision) {
+                    return@withLock Result.failure(IllegalStateException("Confirm the earlier chat theme change before choosing another."))
+                }
+                pending
+            } else PulsePrefsLocalStore.RoomThemeIntent(java.util.UUID.randomUUID().toString(),
+                reviewed.revision, reviewed.value, value)
+            prefsLocalStore.storeRoomThemeIntent(owner, origin, conversationId, intent) { signedGatewayCurrent(binding) }
+            val reply = inSignedGateway(binding) {
+                it.updateReviewedRoomTheme(owner, conversationId, intent.clientId, intent.expected, intent.reviewed, intent.desired)
+            }
+            requireSignedRoomRead(binding)
+            when (reply) {
+                is PulseResult.Success -> {
+                    val state = acceptRoomTheme(binding, conversationId, reply.value)
+                    prefsLocalStore.storeRoomThemeIntent(owner, origin, conversationId, null) { signedGatewayCurrent(binding) }
+                    if (reply.value.superseded) Result.failure(IllegalStateException("A newer chat theme is already active."))
+                    else Result.success(state)
+                }
+                is PulseResult.Failure -> {
+                    if (reply.status in setOf(400, 409)) {
+                        prefsLocalStore.storeRoomThemeIntent(owner, origin, conversationId, null) { signedGatewayCurrent(binding) }
+                        val latest = inSignedGateway(binding) { it.confirmedRoomTheme(owner, conversationId) }
+                        if (latest is PulseResult.Success) acceptRoomTheme(binding, conversationId, latest.value)
+                    }
+                    Result.failure(apiExceptionOf(reply))
+                }
+            }
+        }
     }
 
     private val settingsWrites = SettingsWriteQueue(scope)
@@ -1283,6 +1361,7 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun submitSettings(patch: WirePulsePrefs?, binding: SignedGatewayBinding? = captureSignedGateway()): Result<Unit> {
         val id = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
+        if (patch?.convThemes != null) return Result.failure(IllegalStateException("Review the current chat theme first."))
         val epoch = attachmentSession
         fun owns() = viewerId == id && attachmentSession == epoch
         fun ownsSigned() = owns() && binding != null && binding.account.owner == id && signedGatewayCurrent(binding)
@@ -1293,6 +1372,9 @@ class PulseRepositoryImpl constructor(
             prepare = {
                 if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                 try {
+                    if (binding != null && ownsSigned()) {
+                        prefsLocalStore.parkLegacyRoomTheme(id, binding.account.gateway, ::ownsSigned)
+                    }
                     if (patch == null) prefsLocalStore.pendingSettingsTicket()
                     else prefsLocalStore.stageSettings(patch, if (patch.privateAccount != null) ::ownsSigned else ::owns)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
@@ -1301,7 +1383,8 @@ class PulseRepositoryImpl constructor(
             },
             send = { ticket ->
                 if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
-                val sent = prefsLocalStore.currentSettingsPatch(ticket)
+                val active = prefsLocalStore.currentSettingsPatch(ticket)
+                val sent = active.selectSettingsFields(active.settingsFields().keys - "chat.convThemes")
                 if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
                 if (sent.settingsFields().isEmpty()) Result.success(Unit) // superseded before dispatch
                 else {

@@ -65,7 +65,7 @@ func loadSettings(ctx context.Context,tx *sql.Tx,owner string)(settingsSnapshot,
  p,err:=readChatPrefs(ctx,tx,owner);if err!=nil{return s,err}
  s.Preferences["privateAccount"]=private;s.Preferences["presenceMode"]=presence;s.Preferences["storyViewReceipts"]=receipts
  s.Preferences["readReceipts"]=p.ReadReceipts;s.Preferences["typingVisible"]=p.TypingVisible;s.Preferences["reducedMotion"]=p.ReducedMotion
- rows,err:=tx.QueryContext(ctx,"SELECT field,intent_at,revision,writer FROM native_settings_stamps WHERE account_id=$1",owner)
+ rows,err:=tx.QueryContext(ctx,"SELECT field,intent_at,revision,writer FROM native_settings_stamps WHERE account_id=$1 AND field NOT LIKE 'chat.convThemes:%'",owner)
  if err!=nil{return s,err};defer rows.Close()
  for rows.Next(){var k string;var stamp settingsStamp;if err=rows.Scan(&k,&stamp.IntentAt,&stamp.Rev,&stamp.Writer);err!=nil{return s,err};s.FieldStamps[k]=stamp}
  return s,rows.Err()
@@ -122,7 +122,15 @@ func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error
  }
  old,err:=loadSettings(ctx,tx,owner);if err!=nil{return err}
  applied,superseded:=[]string{},[]string{}
- for _,k:=range keys{if stamp,ok:=old.FieldStamps[k];ok&&stamp.IntentAt.After(times[k]){superseded=append(superseded,k);continue};old.Preferences[k]=b.Preferences[k];applied=append(applied,k)}
+ for _,k:=range keys{
+  if stamp,ok:=old.FieldStamps[k];ok&&stamp.IntentAt.After(times[k]){superseded=append(superseded,k);continue}
+  value:=b.Preferences[k]
+  if k==nativeRoomThemeKey{
+   value,err=keepReviewedNativeRoomThemes(ctx,tx,owner,old.Preferences[k],value)
+   if err!=nil{return err}
+  }
+  old.Preferences[k]=value;applied=append(applied,k)
+ }
  if len(applied)>0{
   rev,e:=nextSettingsRevision(ctx,tx,owner);if e!=nil{return e}
   writer:=b.ClientID;if writer==""{writer="legacy"}

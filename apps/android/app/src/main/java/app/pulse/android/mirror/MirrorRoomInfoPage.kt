@@ -607,7 +607,22 @@ internal fun MirrorRoomInfoPage(
     // row/UI state
     var ttlOpen by remember { mutableStateOf(false) }
     var slowOpen by remember { mutableStateOf(false) }
-    var themeOpen by remember { mutableStateOf(false) }
+    var themeOpen by remember(conversationId) { mutableStateOf(false) }
+    var themeBusy by remember(conversationId) { mutableStateOf(false) }
+    var themeBasis by remember(conversationId) { mutableStateOf<app.pulse.domain.model.ConvThemeReview?>(null) }
+    var themeError by remember(conversationId) { mutableStateOf<String?>(null) }
+    var themeReviewAttempt by remember(conversationId) { mutableStateOf(0) }
+    suspend fun themeAction(block: suspend () -> Result<app.pulse.domain.model.ConvThemeReview>): Result<app.pulse.domain.model.ConvThemeReview> = try { block() }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (failure: Exception) { Result.failure(failure) }
+    LaunchedEffect(themeOpen, conversationId, themeReviewAttempt) {
+        if (!themeOpen) { themeBasis = null; return@LaunchedEffect }
+        themeBasis = null; themeBusy = true; themeError = null
+        val result = themeAction { repository.refreshConvTheme(conversationId) }
+        themeBasis = result.getOrNull()
+        themeError = result.exceptionOrNull()?.message
+        themeBusy = false
+    }
     var addOpen by remember { mutableStateOf(false) }
     var safetyOpen by remember { mutableStateOf(false) }
     var createOpen by remember { mutableStateOf(false) }
@@ -896,11 +911,27 @@ internal fun MirrorRoomInfoPage(
         }
     }
 
-    fun commitTheme(theme: ConvTheme?) {
+    fun recoverTheme() {
+        val reviewed = themeBasis ?: return
+        if (themeBusy) return
+        themeBusy = true; themeError = null
         scope.launch {
-            withContext(Dispatchers.IO) {
-                runCatching { repository.setConvTheme(conversationId, theme) }
-            }
+            val result = themeAction { repository.retryReviewedConvTheme(reviewed) }
+            themeBasis = result.getOrNull() ?: themeAction { repository.refreshConvTheme(conversationId) }.getOrNull() ?: reviewed
+            themeError = result.exceptionOrNull()?.message
+            themeBusy = false
+        }
+    }
+    fun commitTheme(theme: ConvTheme?) {
+        val reviewed = themeBasis ?: return
+        if (themeBusy || reviewed.unconfirmed || theme == reviewed.value) return
+        themeBusy = true; themeError = null
+        scope.launch {
+            val result = themeAction { repository.setReviewedConvTheme(conversationId, theme, reviewed) }
+            themeBasis = result.getOrNull() ?: themeAction { repository.refreshConvTheme(conversationId) }.getOrNull()
+                ?: reviewed.copy(unconfirmed = true)
+            themeError = result.exceptionOrNull()?.message
+            themeBusy = false
         }
     }
 
@@ -1714,12 +1745,25 @@ internal fun MirrorRoomInfoPage(
                                     InfoGlassChip(
                                         text = if (themeOpen) "Close" else "Customize",
                                         amber = true,
-                                    ) { themeOpen = !themeOpen }
+                                    ) { if (!themeBusy) themeOpen = !themeOpen }
                                 }
                                 if (themeOpen) {
+                                    if (themeBusy) Text("Confirming chat theme…", color = BotanicalChrome.text, fontSize = 12.sp)
+                                    if (themeBasis?.unconfirmed == true) {
+                                        androidx.compose.material3.TextButton(enabled = !themeBusy, onClick = ::recoverTheme) {
+                                            Text("Confirm earlier change")
+                                        }
+                                    }
+                                    themeError?.let { message ->
+                                        Text(message, color = BotanicalChrome.text, fontSize = 12.sp)
+                                        androidx.compose.material3.TextButton(enabled = !themeBusy, onClick = { themeReviewAttempt++ }) {
+                                            Text("Refresh current choice")
+                                        }
+                                    }
                                     InfoThemePicker(
-                                        override = themeOverride,
+                                        override = themeBasis?.value,
                                         globalWallpaper = globalWallpaper,
+                                        enabled = themeBasis?.unconfirmed == false && !themeBusy,
                                         onCommit = ::commitTheme,
                                     )
                                 }
@@ -2271,6 +2315,7 @@ private fun InfoStreakRow(meta: GroupMeta?) {
 private fun InfoThemePicker(
     override: ConvTheme?,
     globalWallpaper: String?,
+    enabled: Boolean,
     onCommit: (ConvTheme?) -> Unit,
 ) {
     val effectiveWallpaper = override?.wallpaper ?: (globalWallpaper ?: "dusk")
@@ -2290,7 +2335,7 @@ private fun InfoThemePicker(
                         Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(12.dp))
-                            .clickable(onClick = { onCommit(ConvTheme(wallpaper = token, tint = override?.tint)) })
+                            .clickable(enabled = enabled, onClick = { onCommit(ConvTheme(wallpaper = token, tint = override?.tint)) })
                             .padding(4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -2371,13 +2416,8 @@ private fun InfoThemePicker(
                             if (noneSelected) MirrorArt.Accent2 else MirrorArt.Hairline,
                             CircleShape,
                         )
-                        .clickable {
-                            onCommit(
-                                ConvTheme(
-                                    wallpaper = override?.wallpaper ?: (globalWallpaper ?: "dusk"),
-                                    tint = null,
-                                ),
-                            )
+                        .clickable(enabled = enabled) {
+                            onCommit(override?.copy(tint = null))
                         },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -2395,7 +2435,7 @@ private fun InfoThemePicker(
                                 if (selected) MirrorArt.Accent2 else MirrorArt.Hairline,
                                 CircleShape,
                             )
-                            .clickable {
+                            .clickable(enabled = enabled) {
                                 onCommit(
                                     ConvTheme(
                                         wallpaper = override?.wallpaper ?: (globalWallpaper ?: "dusk"),
@@ -2423,7 +2463,7 @@ private fun InfoThemePicker(
                     .clip(CircleShape)
                     .background(MirrorArt.White7)
                     .border(1.dp, MirrorArt.Hairline, CircleShape)
-                    .clickable(onClick = { onCommit(null) })
+                    .clickable(enabled = enabled, onClick = { onCommit(null) })
                     .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),

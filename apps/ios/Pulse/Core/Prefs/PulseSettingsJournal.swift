@@ -86,6 +86,30 @@ final class PulseSettingsJournal {
         if pending.isEmpty { defaults.removeObject(forKey: key(owner)) }
         else { defaults.set(try JSONEncoder().encode(pending), forKey: key(owner)) }
     }
+    // Old clients could not prove which chat a full-map intent replaced.
+    // Keep its original bytes locally without resending it as a scoped change.
+    @discardableResult
+    func parkLegacyRoomTheme(owner: String) throws -> Bool {
+        var pending = try read(owner)
+        guard let legacy = pending.removeValue(forKey: "chat.convThemes") else { return false }
+        let archiveKey = "pulse.settings.legacyRoomTheme.v1." + owner
+        if defaults.data(forKey: archiveKey) == nil {
+            let bytes = try JSONEncoder().encode(legacy)
+            defaults.set(bytes, forKey: archiveKey)
+            guard defaults.data(forKey: archiveKey) == bytes else {
+                throw PulseAPIClient.Failure(kind: .server, message: "The previous chat themes could not be kept locally.")
+            }
+        }
+        if let oldId = legacy.clientId {
+            let nextId = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+            for (field, entry) in pending where entry.clientId == oldId {
+                pending[field] = Entry(id: entry.id, patch: entry.patch, clientId: nextId, stagedAt: entry.stagedAt)
+            }
+        }
+        try write(pending, owner: owner)
+        return true
+    }
+
     func hasPending(owner: String) throws -> Bool { try !read(owner).isEmpty }
     func stage(_ patch: WirePulsePrefs, owner: String) throws -> PulseSettingsTicket {
         var pending = try read(owner)

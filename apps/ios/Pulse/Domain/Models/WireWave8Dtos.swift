@@ -36,6 +36,34 @@ public struct WireConvTheme: Codable, Equatable, Sendable {
     }
 }
 
+struct PulseRoomThemeState: Decodable, Sendable {
+    let version: Int
+    let ownerId: String
+    let roomId: String
+    let revision: Int64
+    let settingsRevision: Int64
+    let theme: WireConvTheme?
+
+    private enum CodingKeys: String, CodingKey { case version, ownerId, roomId, revision, settingsRevision, theme }
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        version = try values.decode(Int.self, forKey: .version)
+        ownerId = try values.decode(String.self, forKey: .ownerId)
+        roomId = try values.decode(String.self, forKey: .roomId)
+        revision = try values.decode(Int64.self, forKey: .revision)
+        settingsRevision = try values.decode(Int64.self, forKey: .settingsRevision)
+        if try values.decodeNil(forKey: .theme) { theme = nil }
+        else { theme = try values.decode(WireConvTheme.self, forKey: .theme) }
+    }
+}
+
+struct PulseRoomThemeIntent: Codable, Equatable, Sendable {
+    let clientId: String
+    let expectedRevision: Int64
+    let reviewed: WireConvTheme?
+    let desired: WireConvTheme?
+}
+
 // MARK: - PulsePrefs (settings blob)
 
 /// Device-side mirror of repo-root src/lib/prefs-defaults.ts PulsePrefs.

@@ -405,6 +405,8 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"DELETE /api/conversations/{room}/members/{peer}",s.nativeGroupMembers)
  route(m,"GET /api/conversations/{room}",s.nativeRoom)
+ route(m,"GET /api/conversations/{room}/theme",s.nativeRoomTheme)
+ route(m,"PATCH /api/conversations/{room}/theme",s.nativeRoomTheme)
  route(m,"POST /api/conversations/{room}/invite",s.nativeGroupInviteManage)
  route(m,"DELETE /api/conversations/{room}/invite",s.nativeGroupInviteManage)
  route(m,"GET /api/invite/{code}",s.nativeGroupInviteOpen)

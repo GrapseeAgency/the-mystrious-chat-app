@@ -368,9 +368,12 @@ class GroupInfoViewModel @Inject constructor(
         .map { it.wallpaper ?: "none" }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "none")
 
-    fun applyConvTheme(theme: ConvTheme?) {
-        viewModelScope.launch { repo.setConvTheme(conversationId, theme) }
-    }
+    suspend fun reviewConvTheme() = repo.refreshConvTheme(conversationId)
+
+    suspend fun applyReviewedConvTheme(next: ConvTheme?, reviewed: app.pulse.domain.model.ConvThemeReview) =
+        repo.setReviewedConvTheme(conversationId, next, reviewed)
+
+    suspend fun retryConvTheme(reviewed: app.pulse.domain.model.ConvThemeReview) = repo.retryReviewedConvTheme(reviewed)
 
     /**
      * R2-C item 1 - the room-info mute row (web room-info-page.tsx:858-901
@@ -1399,15 +1402,11 @@ fun GroupInfoScreen(
     // room header mounts; every tap commits through the prefs store).
     if (themeOpen) {
         ConvThemeSheet(
-            current = convThemes[viewModel.conversationId],
             globalWallpaper = globalWallpaper,
-            onPickWallpaper = { id -> viewModel.applyConvTheme(ConvTheme(wallpaper = id, tint = convThemes[viewModel.conversationId]?.tint)) },
-            onPickTint = { tint ->
-                viewModel.applyConvTheme(
-                    tint?.let { t -> ConvTheme(wallpaper = convThemes[viewModel.conversationId]?.wallpaper ?: globalWallpaper, tint = t) },
-                )
-            },
-            onReset = { viewModel.applyConvTheme(null) },
+            roomId = viewModel.conversationId,
+            review = viewModel::reviewConvTheme,
+            commit = viewModel::applyReviewedConvTheme,
+            retry = viewModel::retryConvTheme,
             onDismiss = { themeOpen = false },
         )
     }

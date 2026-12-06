@@ -2146,11 +2146,11 @@ fun ChatRoomScreen(
     // R1-W2F F-FX-05 - per-conversation theme picker (wallpaper + tint).
     if (themeOpen) {
         ConvThemeSheet(
-            current = roomTheme,
             globalWallpaper = prefs.wallpaper ?: "none",
-            onPickWallpaper = { wallpaper -> viewModel.applyConvTheme(wallpaper, roomTheme?.tint) },
-            onPickTint = { tint -> viewModel.applyConvTheme(roomTheme?.wallpaper ?: (prefs.wallpaper ?: "none"), tint) },
-            onReset = { viewModel.clearConvTheme() },
+            roomId = conversationId,
+            review = viewModel::reviewConvTheme,
+            commit = viewModel::applyReviewedConvTheme,
+            retry = viewModel::retryConvTheme,
             onDismiss = { themeOpen = false },
         )
     }
@@ -2910,20 +2910,64 @@ private fun wallpaperLabel(token: String): String =
  * R1-W2F F-FX-05 - per-conversation theme picker (web ConvThemePicker
  * parity, iMessage-style): the SAME wallpaper swatches the Wave-8 Appearance
  * picker renders (PulseWallpaper.TOKENS) + optional tint chips + "Reset to
- * default". Every tap commits through the prefs store (`chat.convThemes`,
- * LRU-capped at 48); the sheet stays open for live previewing like the web.
+ * default". Every tap confirms just the reviewed room; the sheet stays open so
+ * another device's newer choice can be reviewed without overwriting other chats.
  */
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 internal fun ConvThemeSheet(
-    current: ConvTheme?,
     globalWallpaper: String,
-    onPickWallpaper: (String) -> Unit,
-    onPickTint: (String?) -> Unit,
-    onReset: () -> Unit,
+    roomId: String,
+    review: suspend () -> Result<app.pulse.domain.model.ConvThemeReview>,
+    commit: suspend (ConvTheme?, app.pulse.domain.model.ConvThemeReview) -> Result<app.pulse.domain.model.ConvThemeReview>,
+    retry: suspend (app.pulse.domain.model.ConvThemeReview) -> Result<app.pulse.domain.model.ConvThemeReview>,
     onDismiss: () -> Unit,
 ) {
+    val scope = rememberCoroutineScope()
+    var busy by remember(roomId) { mutableStateOf(true) }
+    var basis by remember(roomId) { mutableStateOf<app.pulse.domain.model.ConvThemeReview?>(null) }
+    val current = basis?.value
     val effectiveWallpaper = current?.wallpaper ?: globalWallpaper
+    var error by remember(roomId) { mutableStateOf<String?>(null) }
+    var reviewAttempt by remember(roomId) { mutableStateOf(0) }
+    suspend fun action(block: suspend () -> Result<app.pulse.domain.model.ConvThemeReview>): Result<app.pulse.domain.model.ConvThemeReview> = try { block() }
+        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (failure: Exception) { Result.failure(failure) }
+    LaunchedEffect(roomId, reviewAttempt) {
+        busy = true; basis = null; error = null
+        val result = action(review)
+        basis = result.getOrNull()
+        error = result.exceptionOrNull()?.message
+        busy = false
+    }
+    val enabled = basis?.unconfirmed == false && !busy
+    fun recover() {
+        val original = basis ?: return
+        if (busy) return
+        busy = true; error = null
+        scope.launch {
+            val outcome = action { retry(original) }
+            if (outcome.isSuccess) basis = outcome.getOrNull()
+            else {
+                basis = action(review).getOrNull() ?: original
+                error = outcome.exceptionOrNull()?.message
+            }
+            busy = false
+        }
+    }
+    fun apply(next: ConvTheme?) {
+        if (!enabled || next == current) return
+        val reviewed = basis ?: return
+        busy = true; error = null
+        scope.launch {
+            val result = action { commit(next, reviewed) }
+            result.getOrNull()?.let { basis = it } ?: run {
+                basis = action(review).getOrNull() ?: reviewed.copy(unconfirmed = true)
+            }
+            error = result.exceptionOrNull()?.message
+            busy = false
+        }
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2932,7 +2976,9 @@ internal fun ConvThemeSheet(
                 Text("Chat theme", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
             Text(
-                if (current == null) {
+                if (basis == null) {
+                    "Current chat theme unavailable"
+                } else if (current == null) {
                     "Following the Appearance default · ${wallpaperLabel(globalWallpaper)}"
                 } else {
                     "Custom for this chat only"
@@ -2941,6 +2987,15 @@ internal fun ConvThemeSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 2.dp),
             )
+            if (busy) Text("Confirming chat theme…", fontSize = 12.sp)
+            if (basis?.unconfirmed == true) {
+                Text("An earlier change is still unconfirmed.", fontSize = 12.sp)
+                TextButton(onClick = ::recover, enabled = !busy) { Text("Confirm earlier change") }
+            }
+            error?.let { message ->
+                Text(message, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                TextButton(onClick = { reviewAttempt++ }, enabled = !busy) { Text("Refresh current choice") }
+            }
             Spacer(Modifier.height(14.dp))
             Text(
                 "WALLPAPER",
@@ -2957,7 +3012,7 @@ internal fun ConvThemeSheet(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable { onPickWallpaper(id) }
+                            .clickable(enabled = enabled) { apply(ConvTheme(id, current?.tint)) }
                             .padding(2.dp),
                     ) {
                         Box(
@@ -3006,7 +3061,7 @@ internal fun ConvThemeSheet(
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
                         .then(if (noTint) Modifier.border(2.dp, PulsePalette.Emerald, CircleShape) else Modifier)
-                        .clickable { onPickTint(null) },
+                        .clickable(enabled = enabled) { apply(current?.copy(tint = null)) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(PulseIcons.X, contentDescription = "No tint", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
@@ -3019,7 +3074,7 @@ internal fun ConvThemeSheet(
                             .clip(CircleShape)
                             .background(convTintSwatch(tint))
                             .then(if (selected) Modifier.border(2.dp, PulsePalette.Emerald, CircleShape) else Modifier)
-                            .clickable { onPickTint(tint) },
+                            .clickable(enabled = enabled) { apply(ConvTheme(effectiveWallpaper, tint)) },
                         contentAlignment = Alignment.Center,
                     ) {
                         if (selected) {
@@ -3035,7 +3090,7 @@ internal fun ConvThemeSheet(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-                        .clickable(onClick = onReset)
+                        .clickable(enabled = enabled, onClick = { apply(null) })
                         .padding(vertical = 11.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,

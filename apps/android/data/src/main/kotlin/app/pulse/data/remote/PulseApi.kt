@@ -2784,6 +2784,64 @@ class PulseApi(
             }
         }
 
+    data class ConfirmedRoomTheme(val value: app.pulse.domain.model.ConvTheme?, val revision: Long,
+                                  val settingsRevision: Long, val superseded: Boolean = false)
+
+    private fun roomThemeJson(value: app.pulse.domain.model.ConvTheme?): JsonElement = value?.let {
+        buildJsonObject {
+            put("wallpaper", it.wallpaper)
+            it.tint?.let { tint -> put("tint", tint) }
+        }
+    } ?: JsonNull
+
+    private fun decodeRoomThemeValue(value: JsonElement): app.pulse.domain.model.ConvTheme? {
+        if (value == JsonNull) return null
+        val theme = value as? JsonObject ?: error("Invalid chat theme.")
+        val wallpaper = (theme["wallpaper"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        val tint = (theme["tint"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        require(wallpaper != null && wallpaper in app.pulse.domain.model.ConvTheme.WALLPAPERS &&
+            theme.keys.all { it == "wallpaper" || it == "tint" } &&
+            (!theme.containsKey("tint") || (tint != null && tint in app.pulse.domain.model.ConvTheme.TINTS)))
+        return app.pulse.domain.model.ConvTheme(wallpaper, tint)
+    }
+
+    private fun decodeConfirmedRoomTheme(raw: String, owner: String, room: String, operation: String? = null,
+        expected: Long? = null, desired: app.pulse.domain.model.ConvTheme? = null): ConfirmedRoomTheme {
+        val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Chat theme missing.")
+        require(root["version"] == JsonPrimitive(1) && root["ownerId"] == JsonPrimitive(owner) &&
+            root["roomId"] == JsonPrimitive(room)) { "Chat theme did not match this room." }
+        fun number(key: String): Long = (root[key] as? JsonPrimitive)?.takeUnless { it.isString }
+            ?.content?.toLongOrNull() ?: error("Missing chat theme revision.")
+        val revision = number("revision")
+        val settingsRevision = number("settingsRevision")
+        val value = decodeRoomThemeValue(requireNotNull(root["theme"]))
+        require(revision >= 0 && settingsRevision >= revision)
+        if (operation == null) return ConfirmedRoomTheme(value, revision, settingsRevision)
+        val applied = number("appliedRevision")
+        val replayState = root["replayed"]
+        require(replayState == JsonPrimitive(true) || replayState == JsonPrimitive(false))
+        val replayed = replayState == JsonPrimitive(true)
+        require(root["clientId"] == JsonPrimitive(operation) && expected == number("expectedRevision") &&
+            expected != null && applied > expected && revision >= applied &&
+            decodeRoomThemeValue(requireNotNull(root["requestedTheme"])) == desired &&
+            (if (revision == applied) value == desired else replayed)) { "Chat theme update was not confirmed." }
+        return ConfirmedRoomTheme(value, revision, settingsRevision, revision != applied)
+    }
+
+    suspend fun confirmedRoomTheme(owner: String, room: String): PulseResult<ConfirmedRoomTheme> =
+        get("/api/conversations/" + roomReadPath(room) + "/theme", fresh = true) {
+            decodeConfirmedRoomTheme(it, owner, room)
+        }
+
+    suspend fun updateReviewedRoomTheme(owner: String, room: String, operation: String, expected: Long,
+        reviewed: app.pulse.domain.model.ConvTheme?, desired: app.pulse.domain.model.ConvTheme?): PulseResult<ConfirmedRoomTheme> =
+        patch("/api/conversations/" + roomReadPath(room) + "/theme", buildJsonObject {
+            put("clientId", operation)
+            put("expectedRevision", expected)
+            put("reviewedTheme", roomThemeJson(reviewed))
+            put("theme", roomThemeJson(desired))
+        }) { decodeConfirmedRoomTheme(it, owner, room, operation, expected, desired) }
+
     private fun anuxeveQuery(value: String) = java.net.URLEncoder.encode(value, "UTF-8")
     private fun anuxevePairPath(owner: String, peer: String) =
         "/api/anuxeve/connections/" + anuxeveQuery(peer) + "?ownerId=" + anuxeveQuery(owner)

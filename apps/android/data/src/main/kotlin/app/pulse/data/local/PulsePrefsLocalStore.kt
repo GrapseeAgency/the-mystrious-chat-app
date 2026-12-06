@@ -1,6 +1,7 @@
 package app.pulse.data.local
 
 import android.content.Context
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import app.pulse.domain.model.ConvTheme
@@ -241,52 +242,72 @@ class PulsePrefsLocalStore internal constructor(
 
     // R1-W2F - per-conversation themes (`chat.convThemes`)
 
-    /**
-     * Live `chat.convThemes` map, sanitized like the web
-     * sanitizeConvThemeMap: unknown wallpaper tokens / tints / junk keys are
-     * dropped, the [ConvTheme.MAX_MAP_ENTRIES] budget caps the payload.
-     * JSON object key order IS the LRU order (touched entry last).
-     *
-     * Section 13 item 4: the canonical copy now lives INSIDE the staged
-     * settings blob (the web's prefs blob shape); the pre-Section-13
-     * standalone `chat.convThemes` DataStore key stays as a read fallback so
-     * an upgrade keeps already-stored themes until the next staged write
-     * migrates the whole map into the blob.
-     */
+    /** Current account's confirmed map; an originless legacy map is never restored. */
     val convThemes: Flow<Map<String, ConvTheme>> = storage.observeResilient(initial = emptyMap<String, ConvTheme>()) { p ->
         val blobThemes = PulseWave8Logic.localPrefs(p[Keys.PREFS]).convThemes
-        sanitizeConvThemes(blobThemes) ?: sanitizeConvThemes(p[Keys.CONV_THEMES])
+        sanitizeConvThemes(blobThemes).orEmpty()
     }
 
-    /**
-     * Section 13 item 4 - the settings patch that stages ONE conversation's
-     * theme change. Computes the next LRU map from the current merged state
-     * (blob first, legacy key fallback) and returns it as a carried
-     * `chat.convThemes` field, ready for [stageSettings] + the durable
-     * settings write. Whole-map granularity matches the web's prefs-blob
-     * write; two near-simultaneous theme stages converge through the server's
-     * last-write-wins receipt instead of merging.
-     */
-    internal suspend fun convThemePatch(conversationId: String, theme: ConvTheme?): WirePulsePrefs {
-        if (!CONV_ID_OK.matches(conversationId)) return WirePulsePrefs()
-        val next = LinkedHashMap(convThemes.first())
-        next.remove(conversationId)
-        if (theme != null && theme.wallpaper in ConvTheme.WALLPAPERS) {
-            next[conversationId] = theme
-        }
-        while (next.size > ConvTheme.MAX_MAP_ENTRIES) {
-            val eldest = next.keys.firstOrNull() ?: break
-            next.remove(eldest)
-        }
-        return WirePulsePrefs(convThemes = encodeConvThemesObject(next))
+    internal data class RoomThemeIntent(val clientId: String, val expected: Long, val reviewed: ConvTheme?, val desired: ConvTheme?)
+
+    private fun roomThemeIntentKey(owner: String, gateway: String, room: String): Preferences.Key<String> {
+        val identity = "${gateway.length}:$gateway${owner.length}:$owner$room"
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(identity.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+        return stringPreferencesKey("chat.room-theme.intent.v1.$digest")
     }
 
-    /** Web sanitizeConvThemeMap parity - never throws, never stores junk. */
-    private fun sanitizeConvThemes(raw: String?): Map<String, ConvTheme> {
-        if (raw.isNullOrBlank()) return emptyMap()
-        val obj = runCatching { PulseJson.parseToJsonElement(raw) as? JsonObject }.getOrNull()
-            ?: return emptyMap()
-        return sanitizeConvThemes(obj) ?: emptyMap()
+    internal suspend fun pendingRoomTheme(owner: String, gateway: String, room: String): RoomThemeIntent? {
+        val raw = storage.data.first()[roomThemeIntentKey(owner, gateway, room)] ?: return null
+        val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Pending chat theme could not be read.")
+        val id = (root["clientId"] as? JsonPrimitive)?.content
+        val rev = (root["expected"] as? JsonPrimitive)?.content?.toLongOrNull()
+        require(id != null && id.matches(Regex("[a-zA-Z0-9_-]{16,128}")) && rev != null && rev >= 0)
+        val entries = root["values"] as? JsonObject ?: error("Missing reviewed chat theme.")
+        val known = sanitizeConvThemes(entries) ?: error("Invalid reviewed chat theme.")
+        require(known.size == entries.size && known.keys.all { it == "reviewed" || it == "desired" })
+        return RoomThemeIntent(id, rev, known["reviewed"], known["desired"])
+    }
+
+    internal suspend fun storeRoomThemeIntent(owner: String, gateway: String, room: String, intent: RoomThemeIntent?, owns: () -> Boolean) {
+        val key = roomThemeIntentKey(owner, gateway, room)
+        storage.edit { prefs ->
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Chat theme session ended")
+            if (intent == null) prefs.remove(key)
+            else {
+                val values = mutableMapOf<String, ConvTheme>()
+                intent.reviewed?.let { values["reviewed"] = it }
+                intent.desired?.let { values["desired"] = it }
+                prefs[key] = buildJsonObject {
+                    put("clientId", JsonPrimitive(intent.clientId))
+                    put("expected", JsonPrimitive(intent.expected))
+                    put("values", encodeConvThemesObject(values))
+                }.toString()
+            }
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Chat theme session ended")
+        }
+    }
+
+    internal suspend fun adoptConfirmedRoomTheme(room: String, value: ConvTheme?, revision: Long, owns: () -> Boolean) {
+        require(CONV_ID_OK.matches(room))
+        var adopted = false
+        storage.edit { p ->
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Chat theme session ended")
+            val prior = p[settingsServerRevisionKey]?.toLongOrNull()
+            if (prior != null && prior > revision) return@edit
+            val current = PulseWave8Logic.localPrefs(p[Keys.PREFS])
+            val map = LinkedHashMap(sanitizeConvThemes(current.convThemes).orEmpty())
+            map.remove(room)
+            if (value != null) map[room] = value
+            while (map.size > ConvTheme.MAX_MAP_ENTRIES) map.remove(map.keys.first())
+            p[Keys.PREFS] = PulseJson.encodeToString(WirePulsePrefs.serializer(),
+                PulseWave8Logic.mergePatch(current, WirePulsePrefs(convThemes = encodeConvThemesObject(map))))
+            p[settingsServerRevisionKey] = revision.toString()
+            p[settingsRevisionKey] = java.util.UUID.randomUUID().toString()
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Chat theme session ended")
+            adopted = true
+        }
+        check(adopted) { "A newer settings state is available. Refresh to review it." }
     }
 
     /** Object overload - null = the blob carried no theme map (not an empty one). */
@@ -331,6 +352,30 @@ class PulsePrefsLocalStore internal constructor(
     private val settingsEnvelopeKey = stringPreferencesKey("settings.intent.envelope.v1")
     /** Section 13 - the server's monotonic settings revision (last observed receipt). */
     private val settingsServerRevisionKey = stringPreferencesKey("settings.server.revision.v1")
+
+    /** Archived locally only: a previous full-map choice cannot safely be replayed or adopted as a reviewed room edit. */
+    internal suspend fun parkLegacyRoomTheme(owner: String, gateway: String, owns: () -> Boolean) {
+        val legacy = "chat.convThemes"
+        storage.edit { p ->
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
+            val pending = pendingFields(p)
+            val token = pending[legacy] ?: return@edit
+            val prefs = PulseWave8Logic.localPrefs(p[Keys.PREFS])
+            val archive = roomThemeIntentKey(owner, gateway, "!legacy-aggregate")
+            if (p[archive] == null) {
+                p[archive] = buildJsonObject {
+                    put("token", JsonPrimitive(token))
+                    put("map", prefs.convThemes ?: JsonObject(emptyMap()))
+                }.toString()
+            }
+            p[Keys.PREFS] = PulseJson.encodeToString(WirePulsePrefs.serializer(), prefs.copy(convThemes = null))
+            storePending(p, pending - legacy)
+            storeStamps(p, fieldStamps(p) - legacy)
+            p.remove(settingsEnvelopeKey)
+            p[settingsRevisionKey] = java.util.UUID.randomUUID().toString()
+            if (!owns()) throw kotlinx.coroutines.CancellationException("Settings session ended")
+        }
+    }
 
     internal data class SettingsReadTicket(val revision: String?)
     internal suspend fun settingsReadTicket() = SettingsReadTicket(storage.data.first()[settingsRevisionKey])

@@ -2336,19 +2336,12 @@ class ChatRoomViewModel @Inject constructor(
     val effectiveWallpaper: String
         get() = convTheme?.wallpaper ?: prefs.value.wallpaper ?: "none"
 
-    /** Live-apply one swatch tap (web ConvThemePicker commit parity, local prefs). */
-    fun applyConvTheme(wallpaper: String, tint: String?) {
-        if (wallpaper !in ConvTheme.WALLPAPERS) return
-        if (tint != null && tint !in ConvTheme.TINTS) return
-        viewModelScope.launch {
-            runCatching { repo.setConvTheme(conversationId, ConvTheme(wallpaper = wallpaper, tint = tint)) }
-        }
-    }
+    suspend fun reviewConvTheme() = repo.refreshConvTheme(conversationId)
 
-    /** Drop the override - the room falls back to the global default. */
-    fun clearConvTheme() {
-        viewModelScope.launch { runCatching { repo.setConvTheme(conversationId, null) } }
-    }
+    suspend fun applyReviewedConvTheme(next: ConvTheme?, reviewed: app.pulse.domain.model.ConvThemeReview) =
+        repo.setReviewedConvTheme(conversationId, next, reviewed)
+
+    suspend fun retryConvTheme(reviewed: app.pulse.domain.model.ConvThemeReview) = repo.retryReviewedConvTheme(reviewed)
 
     // ── R1-W2A - D34 verified badge (quiet header state, NO sheet) ────
 

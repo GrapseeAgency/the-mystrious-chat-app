@@ -698,6 +698,9 @@ data class LocationPayload(
  * key `chat.convThemes` as { conversationId: { wallpaper, tint? } } - the web
  * JSON shape, byte-identical.
  */
+data class ConvThemeReview(val roomId: String, val value: ConvTheme?, val revision: Long,
+                           val signedScope: String, val unconfirmed: Boolean = false)
+
 data class ConvTheme(
     val wallpaper: String,
     val tint: String? = null,

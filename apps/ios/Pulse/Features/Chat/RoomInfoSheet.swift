@@ -275,7 +275,7 @@ struct RoomInfoSheet: View {
         .listStyle(.insetGrouped)
         .disabled(busy)
         .sheet(isPresented: $themeOpen) {
-            ConvThemeSheet(conversationId: conversation.id, prefs: prefs)
+            ConvThemeSheet(conversationId: conversation.id, session: session, prefs: prefs)
         }
         .sheet(isPresented: $safetyOpen) {
             SafetySheetView(session: session, peer: partner)
