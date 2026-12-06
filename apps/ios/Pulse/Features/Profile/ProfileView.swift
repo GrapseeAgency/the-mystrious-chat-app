@@ -424,7 +424,7 @@ struct ProfileView: View {
                     .font(.system(size: profileNameSize, weight: .bold))
                     .foregroundStyle(.white)
                     .lineLimit(1)
-                PulseVerifiedMark(badge: verifiedProfile)
+                ProfileVerifiedNameMark(badge: verifiedProfile)
             }
             handleLine
             if let owner = session.viewer?.id {

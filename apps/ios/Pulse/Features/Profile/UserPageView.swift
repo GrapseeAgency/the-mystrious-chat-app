@@ -196,7 +196,7 @@ struct UserPageView: View {
                     .font(.system(size: profileNameSize, weight: .bold))
                     .foregroundStyle(PulseTheme.titleOnWash)
                     .multilineTextAlignment(.center)
-                PulseVerifiedMark(badge: verifiedProfile)
+                ProfileVerifiedNameMark(badge: verifiedProfile)
             }
             .modifier(ProfileVerificationFeed(session: session, subject: user.id, update: { verifiedProfile = $0 }))
             if let handle = user.username {

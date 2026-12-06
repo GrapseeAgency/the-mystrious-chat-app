@@ -1655,7 +1655,7 @@ private struct MirrorProfileIdentity: View {
             HStack(spacing: 6) {
                 Text(model.profile?.name ?? session.viewer?.name ?? "")
                     .font(.system(size: 22, weight: .bold)).foregroundColor(MirrorArt.text)
-                PulseVerifiedMark(badge: verifiedProfile)
+                ProfileVerifiedNameMark(badge: verifiedProfile)
             }
             .padding(.top, 8)
             .modifier(ProfileVerificationFeed(session: session, subject: session.viewer?.id, update: { verifiedProfile = $0 }))

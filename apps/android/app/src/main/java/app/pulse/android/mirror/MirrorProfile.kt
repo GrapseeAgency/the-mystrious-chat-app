@@ -385,7 +385,7 @@ internal fun MirrorProfile(
                                 modifier = Modifier.weight(1f, fill = false),
                             )
                             Spacer(Modifier.width(6.dp))
-                            MirrorVerifiedMark(profileVerification)
+                            ProfileVerifiedNameMark(profileVerification)
                         }
 
                         Spacer(Modifier.height(10.dp))

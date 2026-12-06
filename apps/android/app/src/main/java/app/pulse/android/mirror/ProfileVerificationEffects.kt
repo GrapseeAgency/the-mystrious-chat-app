@@ -3,16 +3,22 @@ package app.pulse.android.mirror
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -75,6 +81,51 @@ internal fun ProfileVerificationRim(badge: VerificationBadge?, modifier: Modifie
             val rim = if (kind == "community") color else Color(0xFFF6EAFF)
             drawArc(rim.copy(alpha = energy * .91f), -90 + 360 * sweep.value, 25f, false,
                 topLeft = center - Offset(r, r), size = Size(2 * r, 2 * r), style = Stroke(2.1.dp.toPx()))
+        }
+    }
+}
+
+/** A single glint for this viewed standard assertion; chat uses the plain mark. */
+@Composable
+internal fun ProfileVerifiedNameMark(badge: VerificationBadge?) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val reduced = app.pulse.ui.LocalPulseReducedMotion.current
+    val expiry = badge?.takeIf { it.kind == "standard" }?.validUntilEpochMs
+    val enabled = !reduced && phase == Lifecycle.State.RESUMED && expiry != null
+    var playedExpiry by remember { mutableStateOf<Long?>(null) }
+    val light = remember(expiry, enabled) { Animatable(0f) }
+    LaunchedEffect(expiry, enabled) {
+        if (!enabled || expiry == null || playedExpiry == expiry) return@LaunchedEffect
+        // Do not start decoration that would outlive the actual badge.
+        if (expiry - System.currentTimeMillis() < 750L) return@LaunchedEffect
+        playedExpiry = expiry
+        light.animateTo(1f, tween(160))
+        light.animateTo(0f, tween(480))
+    }
+    Box {
+        MirrorVerifiedMark(badge)
+        if (enabled && expiry != null) {
+            Canvas(Modifier.align(Alignment.TopEnd).offset(x = 2.dp, y = (-2).dp).size(5.dp)) {
+                val alpha = light.value * .8f
+                if (alpha <= 0f || expiry <= System.currentTimeMillis()) return@Canvas
+                val r = size.minDimension * .5f
+                val k = r * .24f
+                val x = size.width / 2
+                val y = size.height / 2
+                val glint = Path().apply {
+                    moveTo(x, y - r)
+                    lineTo(x + k, y - k)
+                    lineTo(x + r, y)
+                    lineTo(x + k, y + k)
+                    lineTo(x, y + r)
+                    lineTo(x - k, y + k)
+                    lineTo(x - r, y)
+                    lineTo(x - k, y - k)
+                    close()
+                }
+                drawPath(glint, Color(0xFFB9DEFF), alpha = alpha)
+            }
         }
     }
 }

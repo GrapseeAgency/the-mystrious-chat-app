@@ -394,7 +394,7 @@ internal fun MirrorUserPage(
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.widthIn(max = 260.dp),
                             )
-                            MirrorVerifiedMark(profileVerification)
+                            ProfileVerifiedNameMark(profileVerification)
                         }
                         Spacer(Modifier.height(8.dp))
                         // handle chip - tap to copy (web copyHandle)
