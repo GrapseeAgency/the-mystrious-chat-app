@@ -10390,16 +10390,21 @@ class PulseRepositoryImpl constructor(
             result
         }
 
-    override suspend fun pendingConnectionRecovery(peer:String?):Result<app.pulse.protocol.ConnectionRecoveryIntent?> = try {
+    override suspend fun pendingConnectionRecovery(peer:String?,afterPeer:String?):Result<app.pulse.protocol.ConnectionRecoveryIntent?> = try {
         val binding=checkNotNull(captureSignedGateway())
         val pending=if(peer!=null)withConnectionRecovery(binding,peer){it.pending()} else
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
                 val dir=connectionRecoveryDirectory(binding)
+                val after=afterPeer?.let(::connectionRecoveryDigest)
                 val next=dir.listFiles().orEmpty().asSequence()
-                    .filter{it.isFile&&it.name.matches(Regex("[a-f0-9]{64}[.]json"))}
-                    .sortedBy{it.name}.mapNotNull{file->ConnectionRecoveryJournal(file).pending()?.takeIf {
-                        file.name==connectionRecoveryDigest(it.peer)+".json"
-                    }}.firstOrNull()
+                    .filter{it.isFile&&it.name.matches(Regex("[a-f0-9]{64}[.]json"))&&it.nameWithoutExtension!=after}
+                    .sortedWith(compareBy<java.io.File>{after!=null&&it.nameWithoutExtension<after}.thenBy{it.name})
+                    .mapNotNull{file->
+                        try{ConnectionRecoveryJournal(file).pending()?.takeIf{file.name==connectionRecoveryDigest(it.peer)+".json"}}
+                        catch(_:java.io.IOException){null}
+                        catch(_:IllegalStateException){null}
+                        catch(_:kotlinx.serialization.SerializationException){null}
+                    }.firstOrNull()
                 check(signedGatewayCurrent(binding));next
             }
         Result.success(pending)

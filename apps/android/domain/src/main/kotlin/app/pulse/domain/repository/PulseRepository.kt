@@ -1350,7 +1350,7 @@ interface PulseRepository {
 
     // Anuxeve preview is absent (null) on servers with the flag disabled.
     suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> = Result.success(null)
-    suspend fun pendingConnectionRecovery(peer:String?=null):Result<app.pulse.protocol.ConnectionRecoveryIntent?> =
+    suspend fun pendingConnectionRecovery(peer:String?=null,afterPeer:String?=null):Result<app.pulse.protocol.ConnectionRecoveryIntent?> =
         Result.failure(UnsupportedOperationException("Connection recovery unavailable"))
     suspend fun resolveConnectionRecovery(intent:app.pulse.protocol.ConnectionRecoveryIntent,retry:Boolean,cancel:Boolean,owns:()->Boolean):
         Result<app.pulse.protocol.ConnectionRecoveryOutcome> =

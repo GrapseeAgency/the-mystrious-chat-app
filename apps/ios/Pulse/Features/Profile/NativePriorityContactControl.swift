@@ -427,6 +427,9 @@ struct ConnectionRecoveryPanel:View {
     let revision:UUID
     let owns:()->Bool
     let onReload:()->Void
+    var onOpenProfile:((String)->Void)?=nil
+    @State private var verifiedPeer:String?
+    @State private var nextChoice:ConnectionRecoveryIntent?
     @State private var pending:ConnectionRecoveryIntent?
     @State private var message:String?
     private struct Work:Equatable {
@@ -443,11 +446,23 @@ struct ConnectionRecoveryPanel:View {
                 if let message{Text(message).font(.caption).foregroundStyle(.secondary)}
                 if let pending{
                     Button("Check earlier change"){work=Work(choice:pending,retry:false,cancel:false)}
-                    if pending.cancelRequested==true{
-                        Button("Retry cancellation"){work=Work(choice:pending,retry:true,cancel:false)}
+                    if peer != nil{
+                        if pending.cancelRequested==true{
+                            Button("Retry cancellation"){work=Work(choice:pending,retry:true,cancel:false)}
+                        }else{
+                            Button("Retry same choice"){work=Work(choice:pending,retry:true,cancel:false)}
+                            Button("Cancel pending change"){work=Work(choice:pending,retry:false,cancel:true)}
+                        }
                     }else{
-                        Button("Retry same choice"){work=Work(choice:pending,retry:true,cancel:false)}
-                        Button("Cancel pending change"){work=Work(choice:pending,retry:false,cancel:true)}
+                        if let onOpenProfile,verifiedPeer==pending.peer{
+                            Button("Review on their profile"){if owns(){onOpenProfile(pending.peer)}}
+                        }
+                        if let nextChoice {
+                            Button("Next pending change"){
+                                self.pending=nextChoice;verifiedPeer=nil;message=nil
+                                work=Work(choice:nextChoice,retry:false,cancel:false)
+                            }
+                        }
                     }
                 }
             }.disabled(work != nil)
@@ -465,13 +480,17 @@ struct ConnectionRecoveryPanel:View {
     private func refreshJournal() {
         guard owns() else{return}
         do{
-            pending=try journal.pending(peer:peer)
+            let previous=pending
+            if let previous,let stillPending=try journal.pending(peer:previous.peer){pending=stillPending}
+            else{pending=try journal.pending(peer:peer)}
+            if peer==nil{nextChoice=try pending.flatMap{try journal.pending(afterPeer:$0.peer)}}else{nextChoice=nil}
         }catch{
             pending=nil;message="Couldn’t recover the earlier connection request."
         }
     }
     private func resolve(_ request:Work) async {
         guard owns() else{return}
+        verifiedPeer=nil
         do{
             guard try journal.pending(peer:request.choice.peer)==request.choice else{refreshJournal();return}
             var intent=request.choice
@@ -495,7 +514,7 @@ struct ConnectionRecoveryPanel:View {
             }else if intent.superseded(value){
                 try journal.remove(intent);message="The connection changed. Review its current state."
                 onReload()
-            }else{message="The earlier change hasn’t been confirmed."}
+            }else{verifiedPeer=intent.peer;message="The earlier change hasn’t been confirmed."}
         }catch is CancellationError{return}
         catch{if owns(){message="Couldn’t check the earlier change."}}
         refreshJournal()

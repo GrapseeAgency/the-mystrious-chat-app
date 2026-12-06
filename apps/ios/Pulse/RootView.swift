@@ -1349,7 +1349,8 @@ struct AnuxeveNotificationsView:View{
     @State private var actionError:String?
     @State private var errorPeer:String?
     @State private var confirmed:String?
-    @State private var selectedProfile:AnuxeveConnection?
+    private struct ProfileDestination:Identifiable {let peerId:String;var id:String{peerId}}
+    @State private var selectedProfile:ProfileDestination?
     @State private var profileRoom:WireConversationSummary?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -1386,7 +1387,7 @@ struct AnuxeveNotificationsView:View{
                     let api=session.api,store=session.store
                     ConnectionRecoveryPanel(api:api,peer:nil,visible:owns(reviewed)&&intent==nil,revision:connectionRecoveryRevision,
                         owns:{owns(reviewed)&&session.ownsSignedRoomRead(api,generation:reviewed.epoch,store:store)},
-                        onReload:{retry+=1})
+                        onReload:{retry+=1},onOpenProfile:{if owns(reviewed){selectedProfile=ProfileDestination(peerId:$0)}})
                         .id(reviewed)
                 }
                 Picker("Request direction", selection: Binding(
@@ -1424,7 +1425,7 @@ struct AnuxeveNotificationsView:View{
                     VStack(alignment:.leading,spacing:8){
                         Button {
                             if let scope,owns(scope),visibleSparks?.connections.contains(where:{$0.peerId==entry.peerId})==true {
-                                selectedProfile=entry
+                                selectedProfile=ProfileDestination(peerId:entry.peerId)
                             }
                         } label: {
                             Label(entry.name, systemImage: "person.crop.circle")

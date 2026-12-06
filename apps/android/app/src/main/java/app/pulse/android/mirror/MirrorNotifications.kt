@@ -27,22 +27,32 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.takeWhile
 
 @Composable
-internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,active:Boolean,revision:Long,onResolved:()->Unit){
+internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,active:Boolean,revision:Long,onOpenProfile:((String)->Unit)?=null,onResolved:()->Unit){
     var pending by remember(bound,peer){mutableStateOf<app.pulse.protocol.ConnectionRecoveryIntent?>(null)}
     var message by remember(bound,peer){mutableStateOf<String?>(null)}
     var working by remember(bound,peer){mutableStateOf(false)}
+    var verifiedPeer by remember(bound,peer){mutableStateOf<String?>(null)}
+    var nextChoice by remember(bound,peer){mutableStateOf<app.pulse.protocol.ConnectionRecoveryIntent?>(null)}
     val scope=rememberCoroutineScope()
     val canWork by rememberUpdatedState(active)
     val notify by rememberUpdatedState(onResolved)
     suspend fun load(){
         val result=bound.pendingConnectionRecovery(peer)
         currentCoroutineContext().ensureActive()
-        if(canWork){pending=result.getOrNull();if(result.isFailure)message="Couldn’t recover the earlier request."}
+        val hasSelection=pending
+        if(canWork){
+            pending=result.getOrNull()?.takeIf{hasSelection==null||it.peer==hasSelection.peer}
+                ?:hasSelection?.let{bound.pendingConnectionRecovery(it.peer).getOrNull()}
+                ?:result.getOrNull()
+            if(result.isFailure)message="Couldn’t recover the earlier request."
+            nextChoice=if(peer==null)pending?.let{bound.pendingConnectionRecovery(afterPeer=it.peer).getOrNull()} else null
+        }
     }
     suspend fun resolve(choice:app.pulse.protocol.ConnectionRecoveryIntent,retry:Boolean,cancel:Boolean){
         val result=bound.resolveConnectionRecovery(choice,retry,cancel){canWork}.getOrNull()
         currentCoroutineContext().ensureActive()
         if(!canWork)return
+        verifiedPeer=if(result==app.pulse.protocol.ConnectionRecoveryOutcome.PENDING)choice.peer else null
         message=when(result){
             app.pulse.protocol.ConnectionRecoveryOutcome.APPLIED -> if(choice.cancelRequested||cancel)
                 "The connection change had already been applied." else "Earlier connection change confirmed."
@@ -55,7 +65,7 @@ internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,activ
         load()
     }
     LaunchedEffect(bound,peer,active,revision){
-        if(!active){pending=null;message=null;working=false;return@LaunchedEffect}
+        if(!active){pending=null;message=null;verifiedPeer=null;nextChoice=null;working=false;return@LaunchedEffect}
         working=true
         try{load();pending?.let{resolve(it,false,false)}}finally{working=false}
     }
@@ -69,10 +79,24 @@ internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,activ
         message?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
         pending?.let{choice->
             TextButton(onClick={request(false,false)},enabled=!working){Text("Check earlier change")}
-            if(choice.cancelRequested){TextButton(onClick={request(true,false)},enabled=!working){Text("Retry cancellation")}}
-            else{
-                TextButton(onClick={request(true,false)},enabled=!working){Text("Retry same choice")}
-                TextButton(onClick={request(false,true)},enabled=!working){Text("Cancel pending change")}
+            if(peer!=null){
+                if(choice.cancelRequested){TextButton(onClick={request(true,false)},enabled=!working){Text("Retry cancellation")}}
+                else{
+                    TextButton(onClick={request(true,false)},enabled=!working){Text("Retry same choice")}
+                    TextButton(onClick={request(false,true)},enabled=!working){Text("Cancel pending change")}
+                }
+            }else{
+                if(onOpenProfile!=null&&verifiedPeer==choice.peer){
+                    TextButton(onClick={if(canWork)onOpenProfile(choice.peer)},enabled=!working){Text("Review on their profile")}
+                }
+                nextChoice?.let{next->
+                    TextButton(onClick={
+                        if(canWork&&!working){
+                            pending=next;verifiedPeer=null;message=null;working=true
+                            scope.launch{try{resolve(next,false,false)}finally{working=false}}
+                        }
+                    },enabled=!working){Text("Next pending change")}
+                }
             }
         }
     }
@@ -130,7 +154,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         item {
             Text("Spark and Flare requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
             ConnectionRecoveryControls(bound,null,current()&&lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED&&!busy,
-                recoveryRevision){retry++}
+                recoveryRevision,onOpenProfile){retry++}
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
                     FilterChip(

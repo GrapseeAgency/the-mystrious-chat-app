@@ -244,15 +244,20 @@ struct PulseConnectionRecoveryJournal {
         let dir=try directory()
         return (dir,dir.appendingPathComponent(digest(peer)+".json"))
     }
-    func pending(peer:String?=nil) throws -> ConnectionRecoveryIntent? {
+    func pending(peer:String?=nil,afterPeer:String?=nil) throws -> ConnectionRecoveryIntent? {
         if let peer{return try read(location(peer).1)}
         let dir=try directory()
         let files:[URL]
         do{files=try FileManager.default.contentsOfDirectory(at:dir,includingPropertiesForKeys:nil,options:[.skipsHiddenFiles])}
         catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile{return nil}
-        for file in files.sorted(by:{$0.lastPathComponent<$1.lastPathComponent})
-            where file.lastPathComponent.range(of:"^[a-f0-9]{64}[.]json$",options:.regularExpression) != nil {
-            if let intent=try read(file),file.lastPathComponent==digest(intent.peer)+".json"{return intent}
+        let after=afterPeer.map{digest($0)+".json"}
+        let sorted=files.filter{$0.lastPathComponent != after}.sorted{
+            let left=$0.lastPathComponent,right=$1.lastPathComponent
+            if let after,(left<after) != (right<after){return left>=after}
+            return left<right
+        }
+        for file in sorted where file.lastPathComponent.range(of:"^[a-f0-9]{64}[.]json$",options:.regularExpression) != nil {
+            if let intent=try? read(file),file.lastPathComponent==digest(intent.peer)+".json"{return intent}
         }
         return nil
     }
