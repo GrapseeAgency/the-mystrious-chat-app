@@ -44,10 +44,14 @@ struct StoryComposerView: View {
         let gateway:URL
         var uploadedPath:String?
     }
+    private var hasPendingStickerPlacement: Bool {
+        cs.mode == .photo && photoSticker != .none && placementDraft != placement
+    }
+
     private var canPostDraft:Bool{
         guard !cs.uploading,!cs.posting,cs.caption.utf16.count<=StoryComposerState.captionMax else{return false}
         switch cs.mode{
-        case .photo:return draftPhoto != nil
+        case .photo:return draftPhoto != nil && !hasPendingStickerPlacement
         case .video:return draftVideo != nil
         case .text:return cs.canPost
         }
@@ -171,6 +175,9 @@ struct StoryComposerView: View {
                         captionRow.disabled(cs.posting)
                         soundtrackEditor
                         if cs.mode == .video {
+                            if draftVideo != nil {
+                                Text("Video preview is muted. Preview the soundtrack separately.").font(.caption)
+                            }
                             Picker("Video filter", selection: Binding(get: { videoFilter }, set: { value in
                                 if videoFilter != value {
                                     videoFilter = value
@@ -205,8 +212,11 @@ struct StoryComposerView: View {
                                     HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
                                     HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
                                     HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
-                                    HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(placementDraft==placement)}
-                                    if placementDraft != placement{Text("Apply to update the published photo.").font(.caption)}
+                                    HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(!hasPendingStickerPlacement)}
+                                    if hasPendingStickerPlacement {
+                                        Text("Apply or undo your placement changes before posting.").font(.caption)
+                                        Button("Undo changes") { placementDraft = placement }.buttonStyle(.bordered)
+                                    }
                                 }.disabled(cs.posting||cs.uploading)
                             }
                         }
@@ -361,7 +371,7 @@ struct StoryComposerView: View {
                 .background(Capsule().fill(canPostDraft ? editorAccent : editorPill))
                 .foregroundStyle(canPostDraft ? editorAccentInk : .white)
             }
-            .disabled(!canPostDraft || !audienceReady || !soundtrackChoices.contains(music) || scenePhase != .active)
+            .disabled(!canPostDraft || !audienceReady || !soundtrackChoices.contains(music) || scenePhase != .active || pickerPresent)
             .accessibilityLabel("Post status")
         }
     }
@@ -371,23 +381,22 @@ struct StoryComposerView: View {
     private var modePills: some View {
         HStack(spacing: 0) {
             modePill("Text", systemImage: "textformat", active: cs.mode == .text) {
+                guard !cs.posting, cs.mode != .text else { return }
                 cancelImageImport()
                 cs = cs.withMode(.text)
             }
             modePill("Photo", systemImage: "photo", active: cs.mode == .photo) {
+                guard !cs.posting, cs.mode != .photo else { return }
                 cancelImageImport()
                 cs = cs.withMode(.photo)
-                // Replacing a photo must not require deleting the confirmed one first.
-                // Capture the picker launch owner, not whichever account receives its callback.
-                pickerOwner = draftScope
-                pickerPresent = true
+                if draftPhoto == nil { openMediaPicker() }
             }
             if canPickVideo {
                 modePill("Video", systemImage: "film", active: cs.mode == .video) {
+                    guard !cs.posting, cs.mode != .video else { return }
                     cancelImageImport()
                     cs = cs.withMode(.video)
-                    pickerOwner = draftScope
-                    pickerPresent = true
+                    if draftVideo == nil { openMediaPicker() }
                 }
             }
         }
@@ -408,6 +417,13 @@ struct StoryComposerView: View {
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    private func openMediaPicker() {
+        guard let scope = draftScope, !cs.uploading, !cs.posting, !pickerPresent else { return }
+        soundtrackPreviewAudio.silence()
+        pickerOwner = scope
+        pickerPresent = true
     }
 
     // stage
@@ -435,7 +451,7 @@ struct StoryComposerView: View {
         case .photo:
             ZStack {
                 RoundedRectangle(cornerRadius: 22).fill(Color.white.opacity(0.08))
-                if cs.uploading {
+                if cs.uploading && localPreview == nil {
                     VStack(spacing: 10) {
                         ProgressView().tint(.white.opacity(0.7))
                         Text("Preparing photo…")
@@ -454,22 +470,28 @@ struct StoryComposerView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if draftPhoto != nil {
-                    Button {
-                        PulseHaptics.tap()
-                        cancelImageImport()
-                        cs = cs.withImage(nil)
-                        localPreview = nil;draftPhoto=nil
-                        originalPhoto = nil; photoFilter = .original; photoSticker = .none; placement=StoryStickerPlacement();placementDraft=placement
-                    } label: {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 34, height: 34)
-                            .background(Circle().fill(Color.black.opacity(0.55)))
-                    }
-                    .padding(10)
-                    .accessibilityLabel("Change photo")
+                if !cs.uploading && !cs.posting {
+                    HStack {
+                        if draftPhoto != nil {
+                            Button("Remove photo", role: .destructive) {
+                                cancelImageImport()
+                                cs = cs.withImage(nil)
+                                localPreview = nil; draftPhoto = nil; originalPhoto = nil
+                                photoFilter = .original; photoSticker = .none
+                                placement = StoryStickerPlacement(); placementDraft = placement
+                            }.buttonStyle(.bordered)
+                        }
+                        Button(draftPhoto == nil ? "Choose photo" : "Replace photo") { openMediaPicker() }
+                            .buttonStyle(.borderedProminent)
+                    }.padding(10)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if localPreview != nil && cs.uploading {
+                    ProgressView().tint(.white).padding(10)
+                        .background(Circle().fill(Color.black.opacity(0.55)))
+                        .padding(8)
+                        .accessibilityLabel("Preparing photo")
                 }
             }
         case .video:
@@ -487,9 +509,7 @@ struct StoryComposerView: View {
                             Button("Play video preview") { showingVideoPreview = true }.buttonStyle(.borderedProminent)
                         }
                         Button(draftVideo == nil ? "Choose video" : "Replace video") {
-                            soundtrackPreviewAudio.silence()
-                            pickerOwner = draftScope
-                            pickerPresent = true
+                            openMediaPicker()
                         }
                         .buttonStyle(.bordered)
                     }
@@ -611,7 +631,7 @@ struct StoryComposerView: View {
     }
 
     private func post() {
-        guard canPostDraft,audienceReady,soundtrackChoices.contains(music),scenePhase == .active, let scope = draftScope else{return}
+        guard canPostDraft,audienceReady,soundtrackChoices.contains(music),scenePhase == .active,!pickerPresent, let scope = draftScope else{return}
         let reviewed=storyAudience
         let submitted=cs
         let selectedPhoto=submitted.mode == .photo ? draftPhoto : nil
@@ -717,7 +737,7 @@ struct StoryComposerView: View {
     /// All sticker and filter changes update the local draft only.
     private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil,requested:StoryStickerPlacement?=nil){
         let chosen=sticker ?? photoSticker,transform=requested ?? placement
-        guard let original=originalPhoto,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
+        guard let original=originalPhoto,cs.mode == .photo,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
         guard let scope = draftScope else { return }
         cs=cs.withUploading(true)
@@ -727,8 +747,10 @@ struct StoryComposerView: View {
                 try Task.checkCancellation()
                 guard draftScope == scope,cs.mode == .photo else{return false}
                 try prepareLocalPhoto(rendered)
-                photoFilter=next;photoSticker=chosen;placement=transform;placementDraft=transform
+                photoFilter=next;photoSticker=chosen;placement=transform
+                if requested != nil || chosen == .none { placementDraft = transform }
                 cs=cs.withUploading(false)
+                cs.error=nil
                 cueEditorialGate()
                 return true
             }catch{

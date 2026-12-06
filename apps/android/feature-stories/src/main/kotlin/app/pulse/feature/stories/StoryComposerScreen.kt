@@ -215,13 +215,17 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         }
     }
     val previewAudio = rememberStoryAudioPrivacy()
-    val canPostDraft=when(cs.mode){
-        ComposerState.Mode.PHOTO -> draftPhoto!=null&&!cs.uploading&&!cs.posting
-        ComposerState.Mode.VIDEO -> draftVideo!=null&&!cs.uploading&&!cs.posting
-        ComposerState.Mode.TEXT -> cs.canPost
-    }
+    fun hasPendingStickerPlacement() =
+        cs.mode == ComposerState.Mode.PHOTO && photoSticker != PhotoSticker.NONE && placementDraft != placement
+    fun canPostDraft(): Boolean =
+        !cs.uploading && !cs.posting && cs.caption.length <= ComposerState.CAPTION_MAX && when (cs.mode) {
+            ComposerState.Mode.PHOTO -> draftPhoto != null && !hasPendingStickerPlacement()
+            ComposerState.Mode.VIDEO -> draftVideo != null
+            ComposerState.Mode.TEXT -> cs.canPost
+        }
     val session = remember { storiesVm.boundComposerSession() }
-    fun mayPreviewMusic() = session != null && storiesVm.acceptsComposer(session) && !cs.uploading && !cs.posting
+    fun mayPreviewMusic() = session != null && storiesVm.acceptsComposer(session) &&
+        lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && !cs.uploading && !cs.posting
     val audience = rememberStoryAudiencePrompt(session?.owner) {
         session?.let { storiesVm.storyAudience(it) } ?: Result.failure(IllegalStateException("Sign in first."))
     }
@@ -259,7 +263,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.VIDEO && session != null && canPickVideo) {
+        if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.VIDEO && session != null && canPickVideo && storiesVm.acceptsComposer(session)) {
             previewAudio.stopPreview()
             photoJob?.cancel()
             cs = cs.withUploading(true)
@@ -282,22 +286,25 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         }
     }
 
-    fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker,requested:StickerPlacement=placement){
+    fun applyFilter(next:PhotoFilter,sticker:PhotoSticker=photoSticker,requested:StickerPlacement?=null){
         val original=originalPhoto ?: return
-        if(session==null||cs.posting||cs.uploading||(next==photoFilter&&sticker==photoSticker&&requested==placement))return
+        val renderedPlacement = requested ?: placement
+        if(session==null||!storiesVm.acceptsComposer(session)||cs.mode!=ComposerState.Mode.PHOTO||cs.posting||cs.uploading||
+            (next==photoFilter&&sticker==photoSticker&&renderedPlacement==placement))return
         previewAudio.stopPreview()
         photoJob?.cancel()
         cs=cs.withUploading(true)
         photoJob=scope.launch {
             try{
-                val rendered=renderStoryFilter(original,next,sticker,requested)
+                val rendered=renderStoryFilter(original,next,sticker,renderedPlacement)
                 currentCoroutineContext().ensureActive()
                 if(!storiesVm.acceptsComposer(session)||cs.mode!=ComposerState.Mode.PHOTO||originalPhoto!=original)return@launch
                 draftPhoto=StoryPhotoDraft.prepare(rendered,draftPhoto)
                 photoFilter=next
                 photoSticker=sticker
-                placement=requested;placementDraft=requested
-                cs=cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO).withUploading(false)
+                placement = renderedPlacement
+                if (requested != null || sticker == PhotoSticker.NONE) placementDraft = renderedPlacement
+                cs=cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO,error=null).withUploading(false)
                 editCue++
             }catch(cancelled:CancellationException){throw cancelled}
             catch(failure:Exception){
@@ -307,7 +314,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun post() {
-        if(!canPostDraft||session==null||!storiesVm.acceptsComposer(session)||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
+        if(!canPostDraft()||session==null||!storiesVm.acceptsComposer(session)||!audience.canPost||music !in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)||!lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))return
         val reviewed = audience.reviewed
         val submitted = cs
         val selectedPhoto=draftPhoto.takeIf{submitted.mode==ComposerState.Mode.PHOTO}
@@ -381,7 +388,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 )
                 Button(
                     onClick = { post() },
-                    enabled = canPostDraft && session != null && storiesVm.acceptsComposer(session) && audience.canPost && soundtrackAvailable,
+                    enabled = canPostDraft() && session != null && storiesVm.acceptsComposer(session) && audience.canPost && soundtrackAvailable,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {
@@ -410,27 +417,27 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         .padding(4.dp),
                 ) {
                     ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT) {
-                        if (!cs.posting) {
+                        if (!cs.posting && cs.mode != ComposerState.Mode.TEXT) {
                             previewAudio.stopPreview()
                             photoJob?.cancel()
                             cs = cs.withUploading(false).withMode(ComposerState.Mode.TEXT)
                         }
                     }
                     ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
-                        if (!cs.posting) {
+                        if (!cs.posting && cs.mode != ComposerState.Mode.PHOTO) {
                             previewAudio.stopPreview()
                             photoJob?.cancel()
                             cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
-                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                            if (draftPhoto == null) photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         }
                     }
                     if (canPickVideo) {
                         ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
-                            if (!cs.posting) {
+                            if (!cs.posting && cs.mode != ComposerState.Mode.VIDEO) {
                                 previewAudio.stopPreview()
                                 photoJob?.cancel()
                                 cs = cs.withUploading(false).withMode(ComposerState.Mode.VIDEO)
-                                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                                if (draftVideo == null) videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
                             }
                         }
                     }
@@ -491,7 +498,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     ) {
                         val preview = draftPhoto?.preview
                         when {
-                            cs.uploading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            cs.uploading && preview == null -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 CircularProgressIndicator(color = Color.White.copy(alpha = 0.7f))
                                 Spacer(Modifier.height(10.dp))
                                 Text("Preparing photo…", color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
@@ -509,6 +516,21 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                             )
                         }
                         StoryEditorialGate(gate, canAnimate, gentle, Modifier.matchParentSize())
+                        if (preview != null && cs.uploading) {
+                            CircularProgressIndicator(Modifier.align(Alignment.TopEnd).padding(12.dp).size(24.dp), strokeWidth = 2.dp)
+                        }
+                        if (!cs.uploading && !cs.posting) {
+                            androidx.compose.material3.FilledTonalButton(
+                                onClick = {
+                                    if (!cs.uploading && !cs.posting && cs.mode == ComposerState.Mode.PHOTO &&
+                                        session != null && storiesVm.acceptsComposer(session)) {
+                                        previewAudio.stopPreview()
+                                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                    }
+                                },
+                                modifier = Modifier.align(Alignment.BottomCenter).padding(10.dp),
+                            ) { Text(if (preview == null) "Choose photo" else "Replace photo") }
+                        }
                     }
                     ComposerState.Mode.VIDEO -> Box(
                         Modifier.fillMaxWidth().height(stageHeight).clip(RoundedCornerShape(22.dp)).background(Zinc800),
@@ -563,9 +585,12 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                             Text("Size");androidx.compose.material3.Slider(value=placementDraft.size,onValueChange={placementDraft=placementDraft.copy(size=it)},valueRange=.04f.. .18f,enabled=enabled)
                             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                                 androidx.compose.material3.OutlinedButton(onClick={placementDraft=StickerPlacement()},enabled=enabled,modifier=Modifier.weight(1f)){Text("Reset")}
-                                androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&placementDraft!=placement,modifier=Modifier.weight(1f)){Text("Apply")}
+                                androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&hasPendingStickerPlacement(),modifier=Modifier.weight(1f)){Text("Apply")}
                             }
-                            if(placementDraft!=placement)Text("Apply to update the published photo.")
+                            if (hasPendingStickerPlacement()) {
+                                Text("Apply or undo your placement changes before posting.")
+                                androidx.compose.material3.TextButton(onClick = { placementDraft = placement }, enabled = enabled) { Text("Undo changes") }
+                            }
                         }
                     }
                 }
@@ -582,6 +607,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     }
                 }
                 if (cs.mode == ComposerState.Mode.VIDEO) {
+                    if (draftVideo != null) Text("Video preview is muted. Preview the soundtrack separately.", style = MaterialTheme.typography.bodySmall)
                     VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { if (videoFilter != it) { videoFilter = it; editCue++ } })
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
                         listOf("none", "star", "heart", "moon").forEach { sticker ->
