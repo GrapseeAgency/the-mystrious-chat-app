@@ -12,6 +12,8 @@ type nativeAccountContentBatch struct {
 	MessagesRedacted int
 	ThreadsRetained  int
 	MessagesRemain   bool
+	ArchiveRemoved   int64
+	ArchiveRemains   bool
 }
 
 // The row lock on the root fences new replies via anuxeve_guard_thread_reply.
@@ -168,6 +170,10 @@ func (s *server) eraseNativeAccountContentBatch(ctx context.Context, owner, oper
 	}
 	if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM messages
  WHERE sender_id=$1 AND native_account_erased_at IS NULL)`, owner).Scan(&out.MessagesRemain); err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	out.ArchiveRemoved, out.ArchiveRemains, err = drainNativeGroupArchiveForErasure(ctx, tx, owner)
+	if err != nil {
 		return nativeAccountContentBatch{}, err
 	}
 	if err = tx.Commit(); err != nil {

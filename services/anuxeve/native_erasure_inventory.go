@@ -96,6 +96,7 @@ var nativeErasureInventoryCategories = [...]string{
 	"collaborative_room_content",
 	"account_support_or_moderation_records",
 	"billing_or_membership_evidence",
+	"archived_group_text_or_audience",
 }
 
 // The query only returns presence bits. It never returns content, IDs,
@@ -177,6 +178,8 @@ const nativeErasureInventorySQL = `SELECT
   OR EXISTS(SELECT 1 FROM native_store_review_memberships WHERE account_id=$1)
   OR EXISTS(SELECT 1 FROM membership_grants WHERE account_id=$1)
  ),
+ (EXISTS(SELECT 1 FROM native_group_archive_text WHERE sender_id=$1)
+  OR EXISTS(SELECT 1 FROM native_group_archive_audience WHERE account_id=$1)),
  EXISTS(SELECT 1 FROM messages WHERE sender_id=$1 AND native_retained_thread_operation IS NOT NULL)`
 
 func inspectNativeErasureInventory(ctx context.Context, db *sql.DB, scope nativeErasureInventoryInput) nativeErasureInventory {

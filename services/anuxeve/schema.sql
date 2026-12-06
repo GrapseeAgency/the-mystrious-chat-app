@@ -2496,6 +2496,26 @@ COMMIT;
 -- The archive remains separate from normal chat, attachments, search, push,
 -- receipts and exports. It has no automatic population or activation.
 BEGIN;
+CREATE INDEX IF NOT EXISTS native_group_archive_audience_account_idx
+ ON native_group_archive_audience(account_id,room_id);
+
+CREATE OR REPLACE FUNCTION anuxeve_fence_group_archive_owner() RETURNS trigger LANGUAGE plpgsql AS $archive_owner$
+DECLARE owner_key text;
+BEGIN
+ IF TG_TABLE_NAME='native_group_archive_audience' THEN
+  owner_key:=NEW.account_id;
+ ELSE
+  owner_key:=NEW.sender_id;
+ END IF;
+ PERFORM 1 FROM accounts WHERE id=owner_key FOR UPDATE;
+ IF NOT FOUND OR anuxeve_account_erasure_in_progress(owner_key) THEN
+  RAISE EXCEPTION 'archive owner unavailable';
+ END IF;
+ RETURN NEW;
+END $archive_owner$;
+DROP TRIGGER IF EXISTS anuxeve_fence_group_archive_owner ON native_group_archive_audience;
+CREATE TRIGGER anuxeve_fence_group_archive_owner BEFORE INSERT ON native_group_archive_audience
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_group_archive_owner();
 CREATE TABLE IF NOT EXISTS native_group_archive_text (
  room_id text NOT NULL,
  source_order integer NOT NULL CHECK(source_order BETWEEN 1 AND 100000),
@@ -2525,4 +2545,7 @@ END $archive_text$;
 DROP TRIGGER IF EXISTS anuxeve_guard_group_archive_text ON native_group_archive_text;
 CREATE TRIGGER anuxeve_guard_group_archive_text BEFORE INSERT OR UPDATE ON native_group_archive_text
  FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_group_archive_text();
+DROP TRIGGER IF EXISTS anuxeve_fence_group_archive_owner ON native_group_archive_text;
+CREATE TRIGGER anuxeve_fence_group_archive_owner BEFORE INSERT ON native_group_archive_text
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_group_archive_owner();
 COMMIT;

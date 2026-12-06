@@ -183,7 +183,8 @@ func (s *server) performNativeErasurePhase(ctx context.Context, scope nativeEras
 		return nativeErasureDrained, err
 	case nativeErasureChat:
 		out, err := s.eraseNativeAccountContentBatch(ctx, scope.owner, scope.operation)
-		return nativeErasurePhaseOutcome(out.MessagesRemain, out.MessagesRedacted > 0 || out.AvatarRemoved), err
+		return nativeErasurePhaseOutcome(out.MessagesRemain || out.ArchiveRemains,
+			out.MessagesRedacted > 0 || out.AvatarRemoved || out.ArchiveRemoved > 0), err
 	case nativeErasurePublic:
 		out, err := s.eraseNativePublicContentBatch(ctx, scope.owner, scope.operation)
 		return nativeErasurePhaseOutcome(out.PublicPostsRemain || out.StoriesRemain,

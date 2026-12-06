@@ -301,7 +301,10 @@ these schema guards are missing. A separate, empty text store and an unregistere
 this guard. The handler requires a current session and matching reviewed
 admission, pages by preserved source order, and omits expired text and text
 authored by an account in deletion processing. It does not send push, add
-read receipts, or join live search/export. Retention expiry hides rows; the
-deletion lifecycle still needs a purge/reconciliation policy before activation.
-There is no importer or registered serving route; ordinary messaging is
-unaffected.
+read receipts, or join live search/export. Retention expiry hides rows. An unregistered,
+owner-scoped purge can remove expired rows in bounded batches under the same
+account lock as report intake. The reviewed account-erasure flow also counts
+and clears the owner's archive text and audience entries without touching
+other authors' text. Moderation holds defer removal and prevent a drained
+checkpoint. There is no automatic purge, importer, registered serving route,
+or live retention rollout.
