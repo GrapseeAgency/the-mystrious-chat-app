@@ -469,7 +469,9 @@ func (s *server) nativeDeleteStory(w http.ResponseWriter,r *http.Request)error{
  return nil
 }
 func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
+ if !nativeCursorID.MatchString(id){return fail(400,"Invalid Story identity.")}
  var b struct{RequesterID string `json:"requesterId"`};if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  author,err:=authorizeStoryView(ctx,tx,r,owner,id);if err!=nil{return err}

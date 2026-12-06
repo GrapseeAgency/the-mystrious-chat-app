@@ -127,7 +127,7 @@ func recordSharedStoryView(ctx context.Context, tx *sql.Tx, storyID, viewer, aut
   return false, err
  }
  if !share || viewer == author {
-  return share, nil
+  return false, nil
  }
  _, err := tx.ExecContext(ctx, "INSERT INTO story_views(story_id,viewer_id) VALUES($1,$2) ON CONFLICT DO NOTHING", storyID, viewer)
  return share, err

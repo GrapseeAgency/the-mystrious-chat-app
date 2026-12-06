@@ -487,8 +487,17 @@ class PulseRepositoryImpl constructor(
                     if ((body["_gateway"] as? kotlinx.serialization.json.JsonPrimitive)?.content != scope.gateway ||
                         pushRegistrationScope() != scope) continue
                     if (intent.kind == "story-view") {
+                        val stamp = body["expiresAtEpochMs"] as? JsonPrimitive ?: continue
+                        val expires = stamp.takeUnless { it.isString }?.longOrNull ?: continue
+                        if (expires <= System.currentTimeMillis()) {
+                            section8Journal.confirm(owner, intent.clientId)
+                            continue
+                        }
+                        if (expires - System.currentTimeMillis() > STORY_TTL_MS + 300_000L) continue
                         inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
-                            it.markStoryViewed(intent.targetId, owner)
+                            if (expires <= System.currentTimeMillis()) {
+                                PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story expired.")
+                            } else it.markStoryViewed(intent.targetId, owner)
                         }
                     } else {
                         inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
@@ -600,6 +609,13 @@ class PulseRepositoryImpl constructor(
             if (intent.kind.startsWith("story-") && pushRegistrationScope() != publicationScope) return
             when (receipt) {
                 is PulseResult.Success -> {
+                    if (intent.kind == "story-view") {
+                        val view = receipt.value as? app.pulse.protocol.StoryViewAckDto ?: continue
+                        val gateway = publicationScope?.gateway ?: continue
+                        try { storySnapshots.viewed(storySnapshotKey(owner, gateway), intent.targetId, view.viewCount) }
+                        catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                        catch (_: Exception) { continue }
+                    }
                     // A replayed delete is complete only after local purge.
                     if (intent.kind == "story-delete") {
                         val gateway = publicationScope?.gateway ?: continue
@@ -610,6 +626,12 @@ class PulseRepositoryImpl constructor(
                 }
                 is PulseResult.Failure -> if (intent.kind == "story-delete") {
                     // Neither a proxy refusal nor a missing/malformed acknowledgement authorizes a local purge.
+                    continue
+                } else if (intent.kind == "story-view") {
+                    if (receipt.kind in setOf(PulseResult.Failure.Kind.NOT_FOUND, PulseResult.Failure.Kind.FORBIDDEN)) {
+                        section8Journal.confirm(owner, intent.clientId)
+                    }
+                    // An unconfirmed acknowledgement is not a confirmed mark.
                     continue
                 } else if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
                     val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).jsonObject
@@ -7437,8 +7459,8 @@ class PulseRepositoryImpl constructor(
             override suspend fun deleteStory(storyId: String): Result<Unit> =
                 deleteBoundStory(binding, storyId)
 
-            override suspend fun markStoryViewed(storyId: String): Result<Int> =
-                markBoundStoryViewed(binding, storyId)
+            override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
+                markBoundStoryViewed(binding, storyId, expiresAtEpochMs)
 
             override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> =
                 createStoryWithMusic(caption, background, imagePath, "none")
@@ -7578,37 +7600,44 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun markStoryViewed(storyId: String): Result<Int> =
-        boundStoryComposer()?.markStoryViewed(storyId) ?: storyScopeUnavailable()
+        Result.failure(IllegalStateException("The displayed Story expiry was not confirmed."))
 
-    private suspend fun markBoundStoryViewed(scope: SignedGatewayBinding, storyId: String): Result<Int> {
+    override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
+        boundStoryComposer()?.markDisplayedStoryViewed(storyId, expiresAtEpochMs) ?: storyScopeUnavailable()
+
+    private suspend fun markBoundStoryViewed(scope: SignedGatewayBinding, storyId: String, expiresAtEpochMs: Long): Result<Int> {
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
+        val now = System.currentTimeMillis()
+        if (expiresAtEpochMs <= now || expiresAtEpochMs - now > STORY_TTL_MS + 300_000L)
+            return Result.failure(IllegalStateException("The displayed Story is not current."))
         val owner = scope.account.owner
         // Section 9 item 9: the view mark is journaled BEFORE the wire and the
         // row leaves ONLY on a confirmed ack (or a permanent refusal - the
         // story expired/vanished), so dismissal and process death replay the
         // same idempotent mark later instead of losing the seen-state.
         val intent = try {
-            section8Journal.enqueue(owner, "story-view", storyId, kotlinx.serialization.json.buildJsonObject {
-                put("_gateway", kotlinx.serialization.json.JsonPrimitive(scope.account.gateway))
+            section8Journal.enqueueOrReuseStoryView(owner, storyId, kotlinx.serialization.json.buildJsonObject {
+                put("_gateway", scope.account.gateway)
+                put("expiresAtEpochMs", expiresAtEpochMs)
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) { null }
+        catch (error: Exception) { return Result.failure(IllegalStateException("Could not save the Story view receipt.", error)) }
         val receipt = inSignedGateway(scope) {
-            it.markStoryViewed(storyId, owner)
+            if (expiresAtEpochMs <= System.currentTimeMillis()) {
+                PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story expired.")
+            } else it.markStoryViewed(storyId, owner)
         }
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         val result = when (receipt) {
             is PulseResult.Success -> Result.success(receipt.value.viewCount)
             is PulseResult.Failure -> Result.failure(apiExceptionOf(receipt))
         }
-        if (intent != null) {
-            if (result.isSuccess) {
-                section8Journal.confirm(owner, intent.clientId)
-            } else {
-                val kind = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.kind
-                if (kind in setOf("NOT_FOUND", "FORBIDDEN", "VALIDATION")) section8Journal.confirm(owner, intent.clientId)
-            }
+        if (result.isSuccess || expiresAtEpochMs <= System.currentTimeMillis()) {
+            section8Journal.confirm(owner, intent.clientId)
+        } else {
+            val kind = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.kind
+            if (kind in setOf("NOT_FOUND", "FORBIDDEN")) section8Journal.confirm(owner, intent.clientId)
         }
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         result.getOrNull()?.let { count ->
@@ -7699,7 +7728,6 @@ class PulseRepositoryImpl constructor(
             return if (signedGatewayCurrent(binding)) Result.success(Unit) else storyScopeUnavailable()
         }
         val failure = receipt as PulseResult.Failure
-        if (failure.kind == PulseResult.Failure.Kind.FORBIDDEN) section8Journal.confirm(owner, intent.clientId)
         return Result.failure(apiExceptionOf(failure))
     }
 

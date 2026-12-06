@@ -3457,16 +3457,17 @@ public struct PulseAPIClient: Sendable {
     /// POST /api/stories/{id}/view { requesterId } - idempotent view mark
     /// (owner short-circuits server-side without recording a self-view).
     public func markStoryViewed(id: String) async throws -> WireStoryViewCount {
+        let invalid = Failure(kind: .validation, message: "Story view did not match its signed request.")
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to confirm this Story view.")
+        }
+        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil else { throw invalid }
         let data = try await postRaw("/api/stories/\(q(id))/view", body: ["requesterId": userId], rejectsRedirects: true)
+        try Task.checkCancellation()
         let result = try decoder.decode(WireStoryViewCount.self, from: data)
-        guard let count = result.viewCount, count >= 0 else {
-            throw Failure(kind: .server, message: "The gateway did not confirm the story view.")
-        }
-        if result.viewReceiptVersion != nil || result.viewerId != nil || result.storyId != nil {
-            guard result.viewReceiptVersion==1,result.viewerId==userId,result.storyId==id else {
-                throw Failure(kind:.server,message:"Story view did not match the request.")
-            }
-        }
+        guard let count = result.viewCount, count >= 0,
+              result.viewReceiptVersion == 1, result.viewerId == userId, result.storyId == id,
+              let owner = result.owner, let visible = result.receiptVisible, !owner || !visible else { throw invalid }
         return result
     }
 

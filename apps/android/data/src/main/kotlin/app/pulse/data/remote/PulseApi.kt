@@ -2168,22 +2168,25 @@ class PulseApi(
             }
         }
 
-    /** POST /api/stories/{id}/view { requesterId } → { viewCount, owner? } (idempotent; owner short-circuits). */
-    suspend fun markStoryViewed(storyId: String, requesterId: String): PulseResult<StoryViewAckDto> =
-        post(
-            "/api/stories/$storyId/view",
-            jsonOf("requesterId" to requesterId),
-        ) {
-            val raw = PulseJson.parseToJsonElement(it).jsonObject["viewCount"] as? kotlinx.serialization.json.JsonPrimitive
-            if (raw == null || raw.isString || raw.content.toIntOrNull()?.let { count -> count >= 0 } != true)
-                throw kotlinx.serialization.SerializationException("View acknowledgement missing")
-            PulseJson.decodeFromString(StoryViewAckDto.serializer(),it).also{receipt->
-                if(receipt.viewReceiptVersion!=null||receipt.viewerId!=null||receipt.storyId!=null){
-                    if(receipt.viewReceiptVersion!=1||receipt.viewerId!=requesterId||receipt.storyId!=storyId)
-                        throw kotlinx.serialization.SerializationException("Story view did not match the request")
-                }
+    /** POST only an actual displayed Story; the signed reply must name that exact operation. */
+    suspend fun markStoryViewed(storyId: String, requesterId: String): PulseResult<StoryViewAckDto> {
+        if (!Regex("[a-zA-Z0-9_-]{1,128}").matches(storyId) || requesterId.isBlank())
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story view could not be confirmed.")
+        return post("/api/stories/$storyId/view", jsonOf("requesterId" to requesterId)) {
+            val body = PulseJson.parseToJsonElement(it).jsonObject
+            val count = (body["viewCount"] as? JsonPrimitive)?.content?.toIntOrNull()
+            val visible = body["receiptVisible"]
+            val owner = body["owner"]
+            require(count != null && count >= 0 && body["viewCount"] == JsonPrimitive(count) &&
+                body["viewReceiptVersion"] == JsonPrimitive(1) && body["viewerId"] == JsonPrimitive(requesterId) &&
+                body["storyId"] == JsonPrimitive(storyId) && (visible == JsonPrimitive(true) || visible == JsonPrimitive(false)) &&
+                (owner == JsonPrimitive(true) || owner == JsonPrimitive(false)) &&
+                (owner != JsonPrimitive(true) || visible == JsonPrimitive(false))) {
+                "Story view did not match the signed request."
             }
+            PulseJson.decodeFromJsonElement(StoryViewAckDto.serializer(), body)
         }
+    }
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only (403 otherwise), oldest first. */
     suspend fun storyViewers(storyId: String, requesterId: String): PulseResult<StoryViewersDto> =

@@ -205,6 +205,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         if (blocked || !access.currentNow()) return@LaunchedEffect
         val selected=state.current?.story ?: return@LaunchedEffect
         if(selected.id!=mark.storyId)return@LaunchedEffect
+        val displayedExpiry=selected.expiresAtIso?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
+            ?: return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if (video && videoReadyId != mark.storyId) return@LaunchedEffect
         if (!video && !requiresStoryPhoto(selected) && !textReady) return@LaunchedEffect
@@ -215,7 +217,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             if(!access.currentNow()||!storiesVm.acceptsComposer(targetSession)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 viewersOpen||constellationTarget!=null||confirmDelete||deleting||deleteError!=null||
                 (selected.expiresAtEpochMs>0 && selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val result = storiesVm.markViewed(mark.storyId, targetSession)
+            val result = storiesVm.markViewed(mark.storyId, displayedExpiry, targetSession)
             currentCoroutineContext().ensureActive()
             if (!access.currentNow()) return@repeatOnLifecycle
             result.fold(onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },

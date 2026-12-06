@@ -224,9 +224,9 @@ class StoriesViewModel @Inject constructor(
     // viewer actions
 
     /** Calls remain in the viewer's coroutine; only acknowledged actions change shared state. */
-    suspend fun markViewed(storyId: String, session: ComposerSession): Result<Int> {
+    suspend fun markViewed(storyId: String, expiresAtEpochMs: Long, session: ComposerSession): Result<Int> {
         requireComposer(session)
-        val result = session.account.markStoryViewed(storyId)
+        val result = session.account.markDisplayedStoryViewed(storyId, expiresAtEpochMs)
         requireComposer(session)
         result.onSuccess { count ->
             refreshGeneration++; refreshJob?.cancel()

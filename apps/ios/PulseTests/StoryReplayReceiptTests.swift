@@ -120,13 +120,18 @@ final class StoryReplayReceiptTests: XCTestCase {
     // Section 9 item 3 - receipt privacy on the wire.
 
     func testViewAckDecodesReceiptVisibility() async throws {
-        Stub.responses["/api/stories/s-1/view"] = (200, ["viewCount": 0, "receiptVisible": false])
-        let hidden = try await api().markStoryViewed(id: "s-1")
+        Stub.responses["/api/stories/s-1/view"] = (200, [
+            "viewCount": 0, "receiptVisible": false, "owner": false,
+            "viewReceiptVersion": 1, "viewerId": "me", "storyId": "s-1",
+        ])
+        let hidden = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1")
         XCTAssertEqual(hidden.viewCount, 0)
         XCTAssertEqual(hidden.receiptVisible, false)
         Stub.responses["/api/stories/s-1/view"] = (200, ["viewCount": 1])
-        let legacy = try await api().markStoryViewed(id: "s-1")
-        XCTAssertNil(legacy.receiptVisible, "legacy acks carry no receipt flag")
+        do {
+            _ = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1")
+            XCTFail("an unscoped count is not a confirmed view")
+        } catch { /* expected */ }
     }
 
     // Section 9 item 2 - the page merge restores the tray contract.

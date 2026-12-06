@@ -20,26 +20,31 @@ final class StoryFeedTests: XCTestCase {
         config.protocolClasses = [StoryFeedProtocol.self]
         config.httpAdditionalHeaders = ["X-Body": body, "X-Status": String(status)]
         let session = URLSession(configuration: config)
-        return (PulseAPIClient(baseURL: URL(string: "https://story-feed.test")!, userId: "owner", session: session), session)
+        return (PulseAPIClient(baseURL: URL(string: "https://story-feed.test")!, userId: "owner", authToken: "fixture-session", session: session), session)
     }
     func testFeedRequiresAnExplicitUniqueIdentitySnapshot() async throws {
-        for body in ["{}", #"{"groups":null}"#, #"{"groups":[{}]}"#,
-                     #"{"groups":[{"user":{"id":"u","name":"User"}}]}"#,
-                     #"{"groups":[{"user":{"id":"u","name":"User"},"stories":[{"id":"a"},{"id":"a"}]}]}"#] {
+        let scope = #""scope":{"version":1,"ownerId":"owner","requestCursor":"","limit":60,"includeVideo":true},"hasMore":false"#
+        for body in ["{}", #"{"groups":[]}"#, "{\(scope),\"groups\":null}",
+                     "{\(scope),\"groups\":[{}]}",
+                     "{\(scope),\"groups\":[{\"user\":{\"id\":\"u\",\"name\":\"User\"},\"mine\":false}]}",
+                     "{\(scope),\"groups\":[{\"user\":{\"id\":\"u\",\"name\":\"User\"},\"mine\":false,\"stories\":[{\"id\":\"a\"},{\"id\":\"a\"}]}]}"] {
             let (api, session) = client(body); defer { session.invalidateAndCancel() }
             do { _ = try await api.storySnapshot(); XCTFail("Accepted malformed feed: \(body)") } catch { }
         }
-        for body in [#"{"groups":[]}"#, #"{"groups":[{"user":{"id":"u","name":"User"},"stories":[{"id":"a"}]}]}"#] {
+        for body in ["{\(scope),\"groups\":[]}",
+                     "{\(scope),\"groups\":[{\"user\":{\"id\":\"u\",\"name\":\"User\"},\"mine\":false,\"stories\":[{\"id\":\"a\"}]}]}"] {
             let (api, session) = client(body); defer { session.invalidateAndCancel() }
             let page = try await api.storySnapshot(); XCTAssertNotNil(page.groups)
         }
     }
     func testViewMarkRequiresARealNonnegativeCount() async throws {
-        for body in ["{}", #"{"viewCount":null}"#, #"{"viewCount":-1}"#, #"{"viewCount":"1"}"#, #"{"viewCount":true}"#] {
+        let scope = #""viewReceiptVersion":1,"viewerId":"owner","storyId":"a","owner":false,"receiptVisible":false"#
+        for body in ["{}", #"{"viewCount":0}"#, "{\(scope),\"viewCount\":null}", "{\(scope),\"viewCount\":-1}",
+                     "{\(scope),\"viewCount\":\"1\"}", "{\(scope),\"viewCount\":true}"] {
             let (api, session) = client(body); defer { session.invalidateAndCancel() }
             do { _ = try await api.markStoryViewed(id: "a"); XCTFail("Accepted malformed receipt: \(body)") } catch { }
         }
-        let (api, session) = client(#"{"viewCount":0}"#); defer { session.invalidateAndCancel() }
+        let (api, session) = client("{\(scope),\"viewCount\":0}"); defer { session.invalidateAndCancel() }
         let receipt = try await api.markStoryViewed(id: "a"); XCTAssertEqual(receipt.viewCount, 0)
     }
     func testFeedPreservesAccessFailureInsteadOfReturningNil() async {

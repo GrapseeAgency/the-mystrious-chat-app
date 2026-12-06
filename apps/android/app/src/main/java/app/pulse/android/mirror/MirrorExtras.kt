@@ -595,6 +595,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     LaunchedEffect(machine,state.pendingMark,canPlay,lifecycle,videoReadyId,photoReady,photoVisible,textReady,story?.imagePath) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         val selected=story ?: return@LaunchedEffect
+        val displayedExpiry=selected.expiresAtIso?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
+            ?: return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if(!canPlay||selected.id!=mark.storyId||(video && videoReadyId!=mark.storyId)||
             (needsPhoto&&(!photoVisible||!photoReady))||(!video&&!needsPhoto&&!textReady))return@LaunchedEffect
@@ -603,7 +605,7 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
             val markAccount = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: return@repeatOnLifecycle
-            val result = markAccount.markStoryViewed(mark.storyId)
+            val result = markAccount.markDisplayedStoryViewed(mark.storyId, displayedExpiry)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!access.currentNow() || !ownsVideo()) return@repeatOnLifecycle
             result.fold(

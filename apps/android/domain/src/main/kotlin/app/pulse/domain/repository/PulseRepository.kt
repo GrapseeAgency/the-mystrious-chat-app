@@ -572,6 +572,9 @@ interface PulseRepository {
 
     /** POST /api/stories/{id}/view {requesterId} → fresh viewCount (idempotent; owner short-circuits). */
     suspend fun markStoryViewed(storyId: String): Result<Int>
+    /** The durable mark must carry the expiry of the exact displayed Story. */
+    suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
+        Result.failure(UnsupportedOperationException("The displayed Story was not confirmed."))
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only viewers list, oldest first (403 otherwise). */
     suspend fun storyViewers(storyId: String): Result<List<StoryViewer>>

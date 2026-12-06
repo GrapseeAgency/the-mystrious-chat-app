@@ -137,7 +137,7 @@ public final class StoriesSessionModel: ObservableObject {
                     guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
                 } catch let failure as PulseAPIClient.Failure
-                      where failure.kind == .notFound || failure.kind == .forbidden || failure.kind == .validation {
+                      where failure.kind == .notFound || failure.kind == .forbidden {
                     guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId) // story gone: retire honestly
                 } catch { break }

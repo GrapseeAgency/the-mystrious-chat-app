@@ -672,9 +672,15 @@ struct StoryViewerView: View {
         guard let expiresAt=visible.story.expiresAt else{return}
         let gateway=api.baseURL.absoluteString
         let payload=["_gateway":gateway,"expiresAt":expiresAt]
-        let intent=journal.pending(owner:api.userId).first{
+        let intent:PulseSection8Journal.Intent
+        if let existing=journal.pending(owner:api.userId).first(where:{
             $0.kind=="story-view" && $0.targetId==mark.storyId && $0.payload==payload
-        } ?? journal.enqueue(owner:api.userId,kind:"story-view",targetId:mark.storyId,payload:payload)
+        }){intent=existing}else{
+            intent=journal.enqueue(owner:api.userId,kind:"story-view",targetId:mark.storyId,payload:payload)
+            guard !journal.lastWriteFailed else { machine.viewMarkFailed(storyId:mark.storyId); return }
+        }
+        guard !Task.isCancelled,presentationCurrent,machine.state.current?.id==mark.storyId,
+              PulseFormat.date(expiresAt).map({$0>Date()}) == true else { return }
         do {
             let receipt = try await api.markStoryViewed(id: mark.storyId)
             // The API call guarantees a non-negative viewCount before returning.
@@ -684,7 +690,7 @@ struct StoryViewerView: View {
             stories.markViewedLocally(storyId: mark.storyId, viewCount: count)
             machine.viewMarkOk(storyId: mark.storyId, viewCount: count)
         } catch let failure as PulseAPIClient.Failure
-              where failure.kind == .notFound || failure.kind == .forbidden || failure.kind == .validation {
+              where failure.kind == .notFound || failure.kind == .forbidden {
             guard !Task.isCancelled, ownsPresentation else { return }
             // The story expired/vanished: retire the tombstone honestly.
             journal.confirm(owner: api.userId, clientId: intent.clientId)
