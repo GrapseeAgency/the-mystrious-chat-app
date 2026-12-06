@@ -402,7 +402,21 @@ data class AnuxevePasswordChangeReceipt(
 
 @Serializable
 data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDiscoveryPreference,
-    val canShareWorldwideRegion:Boolean=false,val worldwideRegionInput:String?=null,val resultProofVersion:Int?=null)
+    val canShareWorldwideRegion:Boolean=false,val worldwideRegionInput:String?=null,val resultProofVersion:Int?=null,
+    val saveOperationVersion:Int?=null,val saveOperation:AnuxeveProfileSaveOperation?=null){
+    fun confirmed(owner:String):AnuxeveDiscoverySettings{
+        require(owner==ownerId&&(saveOperationVersion==null||saveOperationVersion==1))
+        preference.confirmed()
+        require(saveOperation==null||saveOperationVersion==1&&saveOperation.confirmsRevision(preference.revision))
+        return this
+    }
+    fun confirmsSave(prior:AnuxeveDiscoveryPreference,operation:String?,isReadback:Boolean)=
+        prior.revision in 0L until Long.MAX_VALUE&&preference.revision==prior.revision+1&&preference.visibility==prior.visibility&&
+        (prior.worldwideRegion==null||(prior.worldwideRegion.isBlank())==(preference.worldwideRegion==null))&&
+        (isReadback||prior.worldwideRegion==null||worldwideRegionInput==prior.worldwideRegion)&&
+        (operation==null&& !isReadback || operation!=null&&saveOperationVersion==1&&
+          saveOperation==AnuxeveProfileSaveOperation(operation,prior.revision,preference.revision))
+}
 @Serializable
 data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:String?,val color:String,val avatar:String?,val about:String)
 @Serializable

@@ -56,6 +56,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var regionInput by remember(bound,epoch){mutableStateOf("")}
     var regionQuery by remember(bound,epoch){mutableStateOf<String?>(null)}
     var supportsRegionFilter by remember(bound,epoch){mutableStateOf(false)}
+    var supportsSaveProof by remember(bound,epoch){mutableStateOf(false)}
     var requiresProof by remember(bound,epoch){mutableStateOf(false)}
     var after by remember(bound,epoch){mutableStateOf("")}
     var page by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPage?>(null)}
@@ -78,9 +79,10 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(!current())return
         result.fold(onSuccess={confirmed=it?.preference;supportsRegionFilter=it?.canShareWorldwideRegion==true
+                supportsSaveProof=it?.saveOperationVersion==1
                 unavailable=it==null
                 requiresProof=requiresProof||it?.resultProofVersion==1;error=null},
-            onFailure={confirmed=null;supportsRegionFilter=false;page=null;unavailable=false;error="Couldn’t load discovery settings."})
+            onFailure={confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;page=null;unavailable=false;error="Couldn’t load discovery settings."})
     }
     LaunchedEffect(bound, epoch, retry) { if (confirmed == null || retry > 0) { error=null;unavailable=false;load() } }
     val saved=confirmed
@@ -223,9 +225,11 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                         try{
                             val submitted=if(supportsRegionFilter&&pref.visibility=="global")
                                 pref.copy(worldwideRegion=pref.worldwideRegion.orEmpty().trim()) else pref
-                            val result=bound.anuxeveDiscoverySave(submitted)
+                            val result=bound.anuxeveDiscoverySave(submitted,supportsSaveProof){
+                                current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&confirmed?.revision==submitted.revision
+                            }
                             if(!current())return@launch
-                            result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;page=null;after="";query="";input="";
+                            result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;supportsSaveProof=it.saveOperationVersion==1;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;page=null;after="";query="";input="";
                                 regionInput="";regionQuery=null},onFailure={saveError="Privacy change not confirmed. Review your settings before retrying.";load()})
                         }finally{busy=false}
                     }

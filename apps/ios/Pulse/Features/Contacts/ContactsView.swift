@@ -657,6 +657,7 @@ struct AnuxeveExplorePanel: View {
     @State private var regionInput=""
     @State private var regionQuery:String?
     @State private var supportsRegionFilter=false
+    @State private var supportsSaveProof=false
     @State private var requiresProof=false
     @State private var after=""
     @State private var retry=0
@@ -851,7 +852,7 @@ struct AnuxeveExplorePanel: View {
     }
     private func resetExplore() {
         reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
-        error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false
+        error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false;supportsSaveProof=false
         profileTap=nil;profileError=nil;profileErrorQuery=nil
         query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
@@ -863,7 +864,7 @@ struct AnuxeveExplorePanel: View {
         do{
             let r=try await client.anuxeveDiscoverySettings()
             guard current(gen,client) else{return}
-            confirmed=r?.preference;supportsRegionFilter=r?.canShareWorldwideRegion==true
+            confirmed=r?.preference;supportsRegionFilter=r?.canShareWorldwideRegion==true;supportsSaveProof=r?.saveOperationVersion==1
             error=nil;unsupported=r==nil;reviewedScope=scope
             requiresProof=requiresProof || r?.resultProofVersion==1
         }catch{
@@ -954,9 +955,12 @@ struct AnuxeveExplorePanel: View {
             if supportsRegionFilter,pref.visibility=="global" {
                 submitted.worldwideRegion=(pref.worldwideRegion ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
             }
-            let r=try await client.anuxeveDiscoverySave(submitted)
-            guard current(gen,client) else{return}
-            confirmed=r.preference;supportsRegionFilter=r.canShareWorldwideRegion==true;requiresProof=requiresProof || r.resultProofVersion==1
+            let r=try await client.anuxeveDiscoverySave(submitted,reviewedOperation:supportsSaveProof){
+                current(gen,client)&&scenePhase == .active&&currentSettings&&saveIntent==pref
+            }
+            guard current(gen,client),scenePhase == .active,saveIntent==pref else{return}
+            confirmed=r.preference;supportsRegionFilter=r.canShareWorldwideRegion==true;supportsSaveProof=r.saveOperationVersion==1
+            requiresProof=requiresProof || r.resultProofVersion==1
             draft=nil;error=nil;page=nil;query="";input="";after="";regionInput="";regionQuery=nil
         }catch{
             if current(gen,client){

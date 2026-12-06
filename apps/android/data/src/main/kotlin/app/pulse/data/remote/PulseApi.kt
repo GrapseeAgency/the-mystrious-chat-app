@@ -3949,20 +3949,28 @@ class PulseApi(
     }
 
     suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
-        get("/api/anuxeve/discovery"){
-            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->require(r.ownerId==owner);r.preference.confirmed() }
+        get("/api/anuxeve/discovery",fresh=true){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).confirmed(owner)
         }
-    suspend fun anuxeveDiscoverySave(owner:String,pref:app.pulse.protocol.AnuxeveDiscoveryPreference):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
-        post("/api/anuxeve/discovery",buildJsonObject{
+    suspend fun anuxeveDiscoverySave(owner:String,pref:app.pulse.protocol.AnuxeveDiscoveryPreference,reviewedOperation:Boolean,
+        owns:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings>{
+        val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Discovery privacy wasn’t confirmed.")
+        if(!owns())return unavailable
+        val operation=if(reviewedOperation)java.util.UUID.randomUUID().toString() else null
+        val written=post("/api/anuxeve/discovery",buildJsonObject{
+            operation?.let{put("operationId",it)}
             put("visibility",pref.visibility);put("region",pref.region ?: "");put("revision",pref.revision)
             pref.worldwideRegion?.let { put("worldwideRegion",it) }
         }){
-            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).also { r->
-                require(r.ownerId==owner && r.preference.revision==pref.revision+1 && r.preference.visibility==pref.visibility &&
-                    (pref.worldwideRegion==null || r.worldwideRegionInput==pref.worldwideRegion) &&
-                    (pref.worldwideRegion?.isBlank()!=true || r.preference.worldwideRegion==null));r.preference.confirmed()
-            }
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoverySettings.serializer(),it).confirmed(owner)
+                .also{require(it.confirmsSave(pref,operation,isReadback=false))}
         }
+        if(!owns())return unavailable
+        if(written is PulseResult.Success||operation==null)return written
+        val observed=anuxeveDiscoverySettings(owner)
+        if(!owns())return unavailable
+        return if(observed is PulseResult.Success&&observed.value.confirmsSave(pref,operation,isReadback=true))observed else written
+    }
     suspend fun nativeActivity(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveActivityPresence> =
         get("/api/anuxeve/activity/"+anuxeveQuery(subject)){raw->
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveActivityPresence.serializer(),raw).confirmed(owner,subject)

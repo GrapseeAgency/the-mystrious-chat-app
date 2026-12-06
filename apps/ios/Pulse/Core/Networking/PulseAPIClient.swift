@@ -2848,23 +2848,32 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
-            let result:AnuxeveDiscoverySettings=try await get("/api/anuxeve/discovery", rejectsRedirects: true)
-            guard result.ownerId==userId,result.preference.valid else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
+            let result:AnuxeveDiscoverySettings=try await signedFreshRead("/api/anuxeve/discovery")
+            guard result.confirmed(owner:userId) else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    public func anuxeveDiscoverySave(_ pref:AnuxeveDiscoveryPreference) async throws -> AnuxeveDiscoverySettings{
-        guard (0..<Int.max).contains(pref.revision) else {
+    public func anuxeveDiscoverySave(_ pref:AnuxeveDiscoveryPreference,reviewedOperation:Bool=false,owns:()->Bool={true}) async throws -> AnuxeveDiscoverySettings{
+        guard owns(),(0..<Int.max).contains(pref.revision) else {
             throw Failure(kind: .validation, message: "Review discovery settings before saving.")
         }
+        let operation=reviewedOperation ? UUID().uuidString.lowercased() : nil
         var body: [String: Any] = ["visibility":pref.visibility,"region":pref.region ?? "","revision":pref.revision]
+        if let operation{body["operationId"]=operation}
         if let region=pref.worldwideRegion { body["worldwideRegion"]=region }
-        let data=try await postRaw("/api/anuxeve/discovery",body:body,rejectsRedirects:true)
-        let result=try decoder.decode(AnuxeveDiscoverySettings.self,from:data)
-        guard result.ownerId==userId,result.preference.valid,result.preference.revision==pref.revision+1,result.preference.visibility==pref.visibility,
-              pref.worldwideRegion==nil || result.worldwideRegionInput==pref.worldwideRegion,
-              pref.worldwideRegion?.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty != true || result.preference.worldwideRegion==nil else{throw Failure(kind:.validation,message:"Discovery settings not confirmed.")}
-        return result
+        do{
+            let data=try await postRaw("/api/anuxeve/discovery",body:body,rejectsRedirects:true)
+            let result=try decoder.decode(AnuxeveDiscoverySettings.self,from:data)
+            guard owns(),result.confirmed(owner:userId),result.confirmsSave(pref,operation:operation,isReadback:false)
+            else{throw Failure(kind:.validation,message:"Discovery privacy wasn’t confirmed.")}
+            return result
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let receipt=try? await anuxeveDiscoverySettings()
+            if owns(),let receipt,receipt.confirmsSave(pref,operation:operation,isReadback:true){return receipt}
+            throw error
+        }
     }
     func nativeActivity(subject:String) async throws -> NativeActivityPresence {
         let receipt:NativeActivityPresence=try await get("/api/anuxeve/activity/\(q(subject))")
@@ -7410,6 +7419,23 @@ public struct AnuxeveDiscoverySettings:Decodable,Sendable {
     var canShareWorldwideRegion:Bool?=nil
     var worldwideRegionInput:String?=nil
     var resultProofVersion:Int?=nil
+    let saveOperationVersion:Int?
+    let saveOperation:AnuxeveProfileSaveOperation?
+    func confirmed(owner:String)->Bool{
+        ownerId==owner && preference.valid && (saveOperationVersion==nil || saveOperationVersion==1) &&
+        (saveOperation==nil || saveOperationVersion==1 && saveOperation?.valid==true && saveOperation?.revision==preference.revision)
+    }
+    func confirmsSave(_ prior:AnuxeveDiscoveryPreference,operation:String?,isReadback:Bool)->Bool{
+        guard prior.revision>=0,prior.revision<Int.max,preference.revision==prior.revision+1,
+              preference.visibility==prior.visibility else{return false}
+        if let raw=prior.worldwideRegion{
+            guard raw.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty == (preference.worldwideRegion==nil),
+                  isReadback || worldwideRegionInput==raw else{return false}
+        }
+        guard let operation else{return !isReadback}
+        return saveOperationVersion==1 && saveOperation?.operationId==operation &&
+            saveOperation?.reviewedRevision==prior.revision && saveOperation?.revision==preference.revision
+    }
 }
 public struct AnuxeveDiscoveryPerson:Decodable,Sendable,Identifiable {
     public let id:String

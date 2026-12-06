@@ -11340,8 +11340,10 @@ class PulseRepositoryImpl constructor(
             override suspend fun anuxeveDiscoverySettings(): Result<app.pulse.protocol.AnuxeveDiscoverySettings?> =
                 anuxevePreview(inSignedGateway(binding) { it.anuxeveDiscoverySettings(owner) })
 
-            override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference) =
-                signedGatewayResult(inSignedGateway(binding) { it.anuxeveDiscoverySave(owner, pref) })
+            override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference,reviewedOperation:Boolean,owns:()->Boolean) =
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.anuxeveDiscoverySave(owner,pref,reviewedOperation){owns()&&signedGatewayCurrent(binding)}
+                })
 
             override suspend fun discoveryBoost(): Result<app.pulse.protocol.DiscoveryBoostReceipt?> =
                 anuxevePreview(inSignedGateway(binding) { it.discoveryBoost(owner) })
@@ -11357,8 +11359,8 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveDiscoverySettings(): Result<app.pulse.protocol.AnuxeveDiscoverySettings?> =
         boundExplore()?.anuxeveDiscoverySettings() ?: exploreScopeUnavailable()
 
-    override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference) =
-        boundExplore()?.anuxeveDiscoverySave(pref) ?: exploreScopeUnavailable()
+    override suspend fun anuxeveDiscoverySave(pref: app.pulse.protocol.AnuxeveDiscoveryPreference,reviewedOperation:Boolean,owns:()->Boolean) =
+        boundExplore()?.anuxeveDiscoverySave(pref,reviewedOperation,owns) ?: exploreScopeUnavailable()
 
     override suspend fun nativeActivity(subject:String) =
         ownedAccountRequest(typedFailure=true){owner->api.nativeActivity(owner,subject)}
