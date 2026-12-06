@@ -72,6 +72,16 @@ func observeProfileAudioPublication(api:PulseAPIClient,lane:String,path:String?,
     }catch{return .init(message:"Couldn’t read the earlier audio save.")}
 }
 
+struct AdaptiveProfileAudioActions<Content:View>:View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ViewBuilder var content:()->Content
+    var body:some View {
+        let layout=textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8)) :
+            AnyLayout(HStackLayout(alignment:.center,spacing:8))
+        layout { content() }
+    }
+}
+
 @MainActor
 struct ProfileAudioPublicationNotice:View {
     let status:ProfileAudioPublicationObservation
@@ -201,9 +211,13 @@ struct NativeVoiceBioPanel: View {
                     }
                     .disabled(recorder != nil || (action != nil && !intro))
                 }
-                if let settings = receipt.settings, own {
+                if let settings=receipt.settings,own {
+                    if settings.hasRecording {
+                        Text(settings.visibility=="connections" ? "Saved intro: connections can listen." : "Saved intro: only you can listen.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     if settings.canRecord {
-                        Picker("Who can hear it", selection: $visibility) {
+                        Picker(candidate==nil ? "Voice bio audience":"Audience for this draft",selection:$visibility) {
                             Text("Only me").tag("private")
                             Text("Connections").tag("connections")
                         }
@@ -224,14 +238,14 @@ struct NativeVoiceBioPanel: View {
                                 Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
-                            HStack {
-                                Button("Publish recording") { save(settings, remove: false, keep: false) }
+                            AdaptiveProfileAudioActions {
+                                Button(visibility=="connections" ? "Publish to connections":"Save private intro") { save(settings, remove: false, keep: false) }
                                     .buttonStyle(.borderedProminent).disabled(stale)
                                 Button("Discard", role: .destructive) { candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil }
                             }
                             .disabled(action != nil)
                         } else if settings.hasRecording && settings.visibility != visibility {
-                            Button("Save visibility") { save(settings, remove: false, keep: true) }.disabled(action != nil)
+                            Button(visibility=="connections" ? "Share saved intro with connections":"Make saved intro private") { save(settings, remove: false, keep: true) }.disabled(action != nil)
                         }
                         Text("Up to 15 seconds. Recording starts only when you tap Record intro.")
                             .font(.caption).foregroundStyle(.secondary)

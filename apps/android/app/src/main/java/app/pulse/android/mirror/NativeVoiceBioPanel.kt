@@ -203,6 +203,7 @@ internal fun AudioPublicationNotice(observation:ProfileAudioPublicationObservati
 }
 
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, subject: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
@@ -421,8 +422,14 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 Text(if(!intro)"Play intro" else if(audible)"Stop intro" else "Cancel loading intro")
             }
         }
+        if(own&&settings?.hasRecording==true){
+            Text(if(settings.visibility=="connections")"Saved intro: connections can listen." else "Saved intro: only you can listen.",
+                style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
+        }
         if (own && settings?.canRecord == true) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(if(candidate!=null)"Audience for this draft" else "Voice bio audience",
+                style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
+            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 FilterChip(visibility == "private", { visibility = "private" }, { Text("Only me") }, enabled = mutation == null, colors = profileBotanicalChipColors())
                 FilterChip(visibility == "connections", { visibility = "connections" }, { Text("Connections") }, enabled = mutation == null, colors = profileBotanicalChipColors())
             }
@@ -440,13 +447,15 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 val stale = candidateRevision != settings.revision
                 if (stale) Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.",
                     color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { save(settings, false, false) }, enabled = mutation == null && !stale) { Text("Publish") }
+                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    Button(onClick={save(settings,false,false)},enabled=mutation==null&&!stale){
+                        Text(if(visibility=="connections")"Publish to connections" else "Save private intro")
+                    }
                     TextButton(onClick = { if(playbackSource==VoiceBioPlayback.DRAFT)cancelPlayback(); candidate=null; uploadKey = null; candidateRevision = null; pendingSave = null },
                         enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
                 }
             } else if (settings.hasRecording && settings.visibility != visibility) {
-                TextButton(onClick = { save(settings, false, true) }, enabled = mutation == null) { Text("Save visibility") }
+                TextButton(onClick = { save(settings, false, true) }, enabled = mutation == null) { Text(if(visibility=="connections")"Share saved intro with connections" else "Make saved intro private") }
             }
             Text("Up to 15 seconds.", color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
         }

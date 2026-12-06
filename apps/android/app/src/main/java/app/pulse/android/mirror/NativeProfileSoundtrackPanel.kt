@@ -285,6 +285,9 @@ internal fun NativeProfileSoundtrackPanel(
             }) { Text(if (playing) "Stop audio" else if (playback != null) "Cancel loading" else "Play custom audio") }
         }
         if (own && settings != null) {
+            if(settings.hasRecording)Text(
+                if(settings.visibility=="connections")"Saved audio: connections can listen." else "Saved audio: only you can listen.",
+                style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)
             if (settings.canUpload) {
                 Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.",
                     style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)

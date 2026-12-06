@@ -99,7 +99,11 @@ struct NativeProfileSoundtrackPanel: View {
                         if playback != nil { stopPlayback() } else { play(clip) }
                     }.disabled(action != nil || previewing)
                 }
-                if own, let settings = receipt.settings {
+                if own,let settings=receipt.settings {
+                    if settings.hasRecording {
+                        Text(settings.visibility=="connections" ? "Saved audio: connections can listen." : "Saved audio: only you can listen.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     if settings.canUpload {
                         Text("Choose a mono or stereo 16-bit PCM WAV, 0.5–15 seconds. It’s prepared on this device. Upload only audio you have permission to share.")
                             .font(.caption).foregroundStyle(.secondary)
@@ -107,7 +111,7 @@ struct NativeProfileSoundtrackPanel: View {
                             pickerScope = audioScope
                             pickerOpen = true
                         }.disabled(action != nil)
-                        Picker("Who can hear it", selection: $visibility) {
+                        Picker(candidate==nil ? "Profile audio audience":"Audience for this draft",selection:$visibility) {
                             Text("Only me").tag("private")
                             Text("Connections").tag("connections")
                         }.disabled(action != nil)
@@ -116,7 +120,7 @@ struct NativeProfileSoundtrackPanel: View {
                                 if previewing { stopPlayback() }
                                 else if let candidate { audition(candidate) }
                             }.disabled(action != nil || (playback != nil && !previewing))
-                            HStack {
+                            AdaptiveProfileAudioActions {
                                 Button(visibility == "connections" ? "Publish to connections" : "Save private audio") {
                                     save(settings)
                                 }.buttonStyle(.borderedProminent)
