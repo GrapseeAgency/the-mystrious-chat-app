@@ -3687,22 +3687,26 @@ class PulseApi(
             }
         }
 
-    suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip): PulseResult<ByteArray> =
-        if (clip.validFor(subject)) boundedProfileWav(clip.path)
+    suspend fun profileSoundtrackBytes(viewer:String,subject:String,clip:app.pulse.protocol.ProfileSoundtrackClip,
+        mayRead:()->Boolean):PulseResult<ByteArray> =
+        if(clip.validFor(subject))boundedProfileWav(viewer,subject,"profile-soundtrack",clip.path,mayRead)
         else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Soundtrack address could not be verified.")
 
-    suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip): PulseResult<ByteArray> {
+    suspend fun nativeVoiceBioBytes(viewer:String,subject:String,clip:app.pulse.protocol.NativeVoiceBioClip,
+        mayRead:()->Boolean):PulseResult<ByteArray> {
         if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || !clip.validFor(subject)) {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio address could not be verified.")
         }
-        return boundedProfileWav(clip.path)
+        return boundedProfileWav(viewer,subject,"voice-bio",clip.path,mayRead)
     }
 
-    private suspend fun boundedProfileWav(path: String): PulseResult<ByteArray> {
+    private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean):PulseResult<ByteArray> {
         val limit = 480_044
         if (gateway().isBlank()) return offlineFailure
+        val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile audio access couldn’t be confirmed.")
+        if(!mayRead())return unavailable
         return try {
-            http.prepareGet(url(path)) { authHeader(); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
+            val loaded:PulseResult<ByteArray> = http.prepareGet(url(path)) { authHeader(); header(HttpHeaders.CacheControl,"no-cache, no-store"); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
                 if (!res.status.isSuccess()) {
                     return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
                 }
@@ -3723,6 +3727,20 @@ class PulseApi(
                 if (sink.size() < 16_044) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Profile audio is incomplete.")
                 else PulseResult.Success(sink.toByteArray())
             }
+            val bytes=when(loaded){
+                is PulseResult.Success->loaded.value
+                is PulseResult.Failure->return loaded
+            }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if(!mayRead())return unavailable
+            val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                .joinToString(""){"%02x".format(it.toInt() and 0xff)}
+            val proof=get(path+"?audioProof=1",fresh=true){
+                PulseJson.decodeFromString(app.pulse.protocol.ProfileAudioUseProof.serializer(),it)
+            }
+            if(!mayRead())return unavailable
+            if(proof is PulseResult.Success&&proof.value.confirms(viewer,subject,path.substringAfterLast('/'),kind,bytes.size,digest))
+                PulseResult.Success(bytes) else unavailable
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (error: Exception) {

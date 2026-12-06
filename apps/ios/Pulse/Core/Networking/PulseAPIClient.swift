@@ -2359,7 +2359,7 @@ public struct PulseAPIClient: Sendable {
     func nativeVoiceBioBytes(subject: String, clip: NativeVoiceBioReceipt.Clip) async throws -> Data {
         guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
               clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
-        return try await boundedProfileWav(path: clip.path)
+        return try await boundedProfileWav(subject:subject,kind:"voice-bio",path:clip.path)
     }
 
     func profileSoundtrack(subject: String) async throws -> ProfileSoundtrackReceipt? {
@@ -2402,14 +2402,16 @@ public struct PulseAPIClient: Sendable {
 
     func profileSoundtrackBytes(subject: String, clip: ProfileSoundtrackReceipt.Clip) async throws -> Data {
         guard clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
-        return try await boundedProfileWav(path: clip.path)
+        return try await boundedProfileWav(subject:subject,kind:"profile-soundtrack",path:clip.path)
     }
 
-    private func boundedProfileWav(path: String) async throws -> Data {
-        guard let token = authToken, !token.isEmpty else { throw CocoaError(.coderInvalidValue) }
-        let address = url(path)
-        let request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
-        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
+    private func boundedProfileWav(subject:String,kind:String,path:String) async throws -> Data {
+        guard let token=authToken,!token.isEmpty,!userId.isEmpty else{throw CocoaError(.coderInvalidValue)}
+        let address=url(path)
+        var request=URLRequest(url:address,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:15)
+        request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        let (bytes,response)=try await Self.protectedStoryMediaSession.bytes(
+            for:Self.authorized(request,token:token),delegate:SignedGatewayNoRedirect())
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
               http.mimeType == "audio/wav", http.expectedContentLength <= 480044 else { throw CocoaError(.fileReadUnknown) }
         var audio = Data()
@@ -2419,7 +2421,21 @@ public struct PulseAPIClient: Sendable {
             if (audio.count & 0x3fff) == 0 { try Task.checkCancellation() }
         }
         try Task.checkCancellation()
-        guard audio.count >= 16044 else { throw CocoaError(.fileReadCorruptFile) }
+        guard audio.count>=16044 else{throw CocoaError(.fileReadCorruptFile)}
+        let digest=SHA256.hash(data:audio).map{String(format:"%02x",$0)}.joined()
+        struct UseProof:Decodable {
+            let version:Int
+            let viewerId:String,subjectId:String,assetId:String,kind:String
+            let bytes:Int
+            let sha256:String
+        }
+        let proof:UseProof=try await signedFreshRead(path+"?audioProof=1")
+        try Task.checkCancellation()
+        guard proof.version==1,proof.viewerId==userId,proof.subjectId==subject,
+              proof.assetId==path.split(separator:"/").last.map(String.init),proof.kind==kind,
+              proof.bytes==audio.count,proof.sha256==digest else{
+            throw Failure(kind:.validation,message:"Profile audio access couldn’t be confirmed.")
+        }
         return audio
     }
 

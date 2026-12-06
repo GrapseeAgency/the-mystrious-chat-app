@@ -10983,7 +10983,7 @@ class PulseRepositoryImpl constructor(
                 profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
 
             override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
-                signedGatewayResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(subject, clip) })
+                signedGatewayResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
 
             override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
                 signedGatewayResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
@@ -10992,7 +10992,7 @@ class PulseRepositoryImpl constructor(
                 profileAudioResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
-                signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(subject, clip) })
+                signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
         }
     }
 

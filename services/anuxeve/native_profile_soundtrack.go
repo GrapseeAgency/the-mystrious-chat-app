@@ -204,11 +204,6 @@ func (s *server) nativeProfileSoundtrackRead(w http.ResponseWriter, r *http.Requ
 	var wav []byte
 	if err = tx.QueryRowContext(ctx, "SELECT payload FROM native_profile_soundtracks WHERE account_id=$1 AND asset_id=$2", subject, asset).Scan(&wav); err != nil { return err }
 	if err = tx.Commit(); err != nil { return err }
-	w.Header().Set("Content-Type", "audio/wav")
-	w.Header().Set("Cache-Control", "private, no-store")
-	w.Header().Set("Vary", "Authorization")
-	w.Header().Set("X-Content-Type-Options", "nosniff")
-	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
-	_, _ = w.Write(wav)
+	respondProfileAudio(w,r,viewer,subject,asset,"profile-soundtrack",wav)
 	return nil
 }

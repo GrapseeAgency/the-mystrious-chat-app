@@ -1068,6 +1068,13 @@ data class PriorityRecoveryIntent(val peer:String,val enabled:Boolean,val revisi
 enum class PriorityRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
 
 @Serializable
+data class ProfileAudioUseProof(val version:Int,val viewerId:String,val subjectId:String,val assetId:String,
+    val kind:String,val bytes:Int,val sha256:String) {
+    fun confirms(viewer:String,subject:String,asset:String,expectedKind:String,size:Int,digest:String)=
+        version==1&&viewerId==viewer&&subjectId==subject&&assetId==asset&&kind==expectedKind&&bytes==size&&sha256==digest
+}
+
+@Serializable
 data class ProfileSoundtrackClip(val path: String, val durationMs: Int) {
     fun validFor(subject: String): Boolean {
         val prefix = "/api/uploads/profile-soundtrack/$subject/"

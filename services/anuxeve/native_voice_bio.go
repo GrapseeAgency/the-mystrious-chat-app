@@ -198,12 +198,6 @@ func(s *server) nativeVoiceBioRead(w http.ResponseWriter,r *http.Request)error{
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Voice bio unavailable.")}
  if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Content-Type","audio/wav")
- w.Header().Set("Cache-Control","private, no-store")
- w.Header().Set("Vary","Authorization")
- w.Header().Set("X-Content-Type-Options","nosniff")
- w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
- w.WriteHeader(200)
- _,_=w.Write(payload)
+ respondProfileAudio(w,r,owner,subject,asset,"voice-bio",payload)
  return nil
 }
