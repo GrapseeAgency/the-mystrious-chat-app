@@ -3495,10 +3495,29 @@ public struct PulseAPIClient: Sendable {
         guard let poll = reviewed.poll, poll.id == reviewed.id, !reviewed.id.hasPrefix("local_") else {
             throw Failure(kind: .validation, message: "Poll unavailable.")
         }
-        var body: [String: Any] = ["userId":userId, "review":["roomId":reviewed.conversationId,"messageId":reviewed.id]]
+        let review: [String: Any] = ["version": 1, "roomId": reviewed.conversationId, "messageId": reviewed.id,
+            "parentId": reviewed.parentId.map { $0 as Any } ?? NSNull(),
+            "topicId": reviewed.topicId.map { $0 as Any } ?? NSNull()]
+        var body: [String: Any] = ["userId": userId, "review": review]
         if let option { body["optionId"] = option }
         let action = option == nil ? "close" : "vote"
         let raw = try await postRaw("/api/polls/\(q(poll.id))/\(action)", body: body, rejectsRedirects: true)
+        struct Scope: Decodable {
+            let version: Int
+            let ownerId, roomId, messageId, action: String
+            let parentId, topicId, optionId: String?
+            let messageRevision: Int64
+        }
+        struct Envelope: Decodable { let pollScope: Scope }
+        let proof = try decoder.decode(Envelope.self, from: raw).pollScope
+        let envelope = try JSONSerialization.jsonObject(with: raw) as? [String: Any]
+        let shape = envelope?["pollScope"] as? [String: Any]
+        guard shape?["parentId"] != nil, shape?["topicId"] != nil, shape?["optionId"] != nil,
+              proof.version == 1, proof.ownerId == userId, proof.roomId == reviewed.conversationId,
+              proof.messageId == reviewed.id, proof.parentId == reviewed.parentId, proof.topicId == reviewed.topicId,
+              proof.action == action, proof.optionId == option, proof.messageRevision >= 0 else {
+            throw Failure(kind: .validation, message: "The updated poll did not match this thread or topic.")
+        }
         return try WireMessageEnvelope.extract(from: raw)
     }
 

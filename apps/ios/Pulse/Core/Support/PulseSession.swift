@@ -880,14 +880,23 @@ public final class PulseSession: ObservableObject {
         }
         guard scopeCurrent(), !reviewed.id.hasPrefix("local_"), canAct(reviewed),
               let before = try store.message(id: reviewed.id), canAct(before) else { throw unavailable }
-        if let parent = reviewed.parentId, threadAccessDenied(rootId: parent) { throw unavailable }
+        if let parent = reviewed.parentId {
+            guard !threadAccessDenied(rootId: parent),
+                  let root = try store.message(id: parent),
+                  PulseRemediationLogic.threadRootAvailable(root, roomId: room, rootId: parent) else { throw unavailable }
+        }
         let ticket = UUID(), client = api, revision = messageRevision
         pollActions[poll.id] = ticket
         defer { if pollActions[poll.id] == ticket { pollActions.removeValue(forKey: poll.id) } }
         let incoming = try await client.mutateReviewedPoll(reviewed, option: optionId)
         try Task.checkCancellation()
-        guard scopeCurrent(), let current = try store.message(id: reviewed.id), matches(current) else { throw CancellationError() }
-        if let parent = reviewed.parentId, threadAccessDenied(rootId: parent) { throw CancellationError() }
+        guard scopeCurrent(), ownsSignedRoomRead(client, generation: presentation.epoch, store: store),
+              let current = try store.message(id: reviewed.id), matches(current) else { throw CancellationError() }
+        if let parent = reviewed.parentId {
+            guard !threadAccessDenied(rootId: parent),
+                  let root = try store.message(id: parent),
+                  PulseRemediationLogic.threadRootAvailable(root, roomId: room, rootId: parent) else { throw CancellationError() }
+        }
         guard matches(incoming),
               optionId.map({ incoming.poll?.pickFor(viewer.id) == $0 }) ??
                 (incoming.poll?.closed == true && incoming.senderId == viewer.id) else {

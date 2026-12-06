@@ -7488,14 +7488,21 @@ class PulseRepositoryImpl constructor(
             poll.options.size !in 2..6 || poll.options.map { it.id }.toSet().size != poll.options.size) {
             return Result.failure(IllegalStateException("Refresh this poll before updating it."))
         }
+        suspend fun liveThread(): Boolean {
+            val root = reviewed.threadRootId ?: return true
+            return !threadIsDenied(root) && app.pulse.domain.sync.threadRootAvailable(
+                messageDao.byId(root)?.toDomain(), reviewed.conversationId, root)
+        }
         if (!pollActions.add(poll.id)) return Result.failure(IllegalStateException("This poll is still updating."))
         try {
+            check(liveThread()) { "This thread is no longer available." }
             kotlin.coroutines.coroutineContext.ensureActive()
             val cached = messageDao.byId(reviewed.id)?.toDomain()
             check(cached != null && eligible(cached)) { "This poll changed. Refresh before updating it." }
             val watermark = messageEventClock.get()
             val response = inSignedGateway(scope) {
-                it.mutateReviewedPoll(reviewed.conversationId, reviewed.id, poll.id, owner, option)
+                it.mutateReviewedPoll(reviewed.conversationId, reviewed.id, poll.id, owner, option,
+                    reviewed.threadRootId, reviewed.topicId)
             }
             check(signedGatewayCurrent(scope)) { "The original signed-in gateway changed." }
             val incoming = when (response) {
@@ -7511,7 +7518,7 @@ class PulseRepositoryImpl constructor(
                     kotlin.coroutines.coroutineContext.ensureActive()
                     check(signedGatewayCurrent(scope)) { "The original signed-in gateway changed." }
                     val current = checkNotNull(messageDao.byId(reviewed.id)?.toDomain()) { "This poll is no longer available." }
-                    check(live(current) && sameReview(current)) { "This poll is no longer available." }
+                    check(liveThread() && live(current) && sameReview(current)) { "This poll is no longer available." }
                     val newer = (messageEventRevisions[reviewed.id] ?: 0L) > watermark
                     val accepted = when {
                         !newer && current.poll?.closed != true -> incoming

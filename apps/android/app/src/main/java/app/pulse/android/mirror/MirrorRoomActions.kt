@@ -709,6 +709,46 @@ internal fun MirrorThreadSheet(
         }
     }
     LaunchedEffect(flashId) { if (flashId != null) { delay(1_700); flashId = null } }
+    val pollEpoch = threadRepository.attachmentSessionKey()
+    val boundPolls = remember(threadRepository, root.id, pollEpoch) { threadRepository.boundPolls() }
+    val threadLifecycle by revealLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val pollingAllowed = available && validated && connected && threadWindow?.cachedOnly == false &&
+        readingEnabled && viewOnceGrant == null && discardConfirm == null && pollEpoch != null &&
+        threadLifecycle.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val stillVisible = androidx.compose.runtime.rememberUpdatedState(pollingAllowed)
+    var pollJob by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var closingPoll by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<Message?>(null) }
+    LaunchedEffect(pollingAllowed, pollEpoch) {
+        if (!pollingAllowed) { pollJob?.cancel(); closingPoll = null }
+    }
+    fun updateThreadPoll(candidate: Message, option: String?) {
+        val bound = boundPolls ?: return
+        val review = (if (candidate.id == root.id) currentRoot else replies.firstOrNull { it.id == candidate.id })
+            ?.takeIf { !it.isDeleted && it.poll?.closed == false && it.poll?.id == candidate.poll?.id &&
+                it.conversationId == root.conversationId && (it.id == root.id || it.threadRootId == root.id) } ?: return
+        if (!stillVisible.value || pollJob?.isActive == true || bound.attachmentSessionKey() != pollEpoch) return
+        pollJob = scope.launch {
+            try {
+                if (!stillVisible.value || bound.attachmentSessionKey() != pollEpoch) return@launch
+                bound.mutateReviewedPoll(review, option).getOrThrow()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (stillVisible.value && bound.attachmentSessionKey() == pollEpoch) {
+                    error = failure.message ?: "Poll update not confirmed."
+                    pageTick++
+                }
+            } finally { pollJob = null }
+        }
+    }
+    closingPoll?.takeIf { pollingAllowed }?.let { poll ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { closingPoll = null },
+            title = { Text("End this poll?") },
+            text = { Text("No one will be able to vote after it closes.") },
+            confirmButton = { TextButton(onClick = { closingPoll = null; updateThreadPoll(poll, null) }) { Text("End poll") } },
+            dismissButton = { TextButton(onClick = { closingPoll = null }) { Text("Cancel") } },
+        )
+    }
     discardConfirm?.let { clientId ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { discardConfirm = null },
@@ -756,7 +796,10 @@ internal fun MirrorThreadSheet(
                 }
                 LazyColumn(state = listState, modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp)) {
                     item(key = "thread-parent") {
-                        currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, onViewOnce = { openViewOnce(parent) }) }
+                        currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(parent) },
+                                onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(parent, option) } else null,
+                                onPollClose = if (pollingAllowed && pollJob == null && parent.authorId == viewerId)
+                                    { closingPoll = parent } else null) }
                     }
                     replies.forEach { reply ->
                         if (reply.id == firstUnreadMessageId) item(key = "thread-unread-divider") {
@@ -766,7 +809,10 @@ internal fun MirrorThreadSheet(
                         item(key = reply.id) {
                         Box(Modifier.fillMaxWidth().then(if (flashId == reply.id)
                             Modifier.border(1.dp, MirrorArt.Accent, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier)) {
-                            MirrorThreadTextBubble(reply, reply.authorId == viewerId, onViewOnce = { openViewOnce(reply) })
+                            MirrorThreadTextBubble(reply, reply.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(reply) },
+                                onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(reply, option) } else null,
+                                onPollClose = if (pollingAllowed && pollJob == null && reply.authorId == viewerId)
+                                    { closingPoll = reply } else null)
                         }
                     }
                     }
@@ -851,7 +897,8 @@ internal fun MirrorThreadSheet(
 }
 
 @Composable
-private fun MirrorThreadTextBubble(message: Message, mine: Boolean, onViewOnce: () -> Unit) {
+private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: String, onViewOnce: () -> Unit,
+                                   onPollVote: ((String) -> Unit)?, onPollClose: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
         Column(Modifier.widthIn(max = 250.dp)
@@ -864,7 +911,10 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, onViewOnce: 
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false)
             val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
-            if (effect == EmojiBurstStyle.Wire) {
+            val poll = message.poll
+            if (!message.isDeleted && poll != null) {
+                MirrorPollBubble(poll, mine, viewerId, onVote = onPollVote, onClose = onPollClose)
+            } else if (effect == EmojiBurstStyle.Wire) {
                 AnuxeveEmojiBurst(message.id, message.body, ink)
             } else if (effect in setOf("explosive", "magic")) {
                 AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
@@ -1189,7 +1239,7 @@ internal fun MirrorPollBubble(
     poll: PollInfo,
     mine: Boolean,
     viewerId: String,
-    onVote: (optionId: String) -> Unit,
+    onVote: ((optionId: String) -> Unit)?,
     onClose: (() -> Unit)? = null,
 ) {
     val sum = poll.options.sumOf { it.voteCount }.coerceAtLeast(0)
@@ -1216,7 +1266,7 @@ internal fun MirrorPollBubble(
                                 else -> if (mine) Color(0x0D000000) else Color(0x0FFFFFFF)
                             },
                         )
-                        .mirrorPressClick(enabled = !poll.closed && ownPick == null, onClick = { onVote(option.id) })
+                        .mirrorPressClick(enabled = !poll.closed && ownPick == null && onVote != null, onClick = { onVote?.invoke(option.id) })
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

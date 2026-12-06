@@ -93,7 +93,9 @@ struct PollCard: View {
     private var footerText: String {
         if closed { return "Voting closed" }
         if totalVotes == 0 { return "No votes yet" }
-        return "\(totalVotes) vote\(totalVotes == 1 ? "" : "s") · tap an option to vote"
+        let total = "\(totalVotes) vote\(totalVotes == 1 ? "" : "s")"
+        if picked != nil { return total + " · Your vote is saved" }
+        return onVote == nil ? total : total + " · Tap an option to vote"
     }
 
     private func optionRow(_ option: WirePollOption) -> some View {

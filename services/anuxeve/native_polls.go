@@ -106,6 +106,7 @@ func(s *server) nativeVotePoll(w http.ResponseWriter,r *http.Request)error{retur
 func(s *server) nativeClosePoll(w http.ResponseWriter,r *http.Request)error{return s.nativePollMutation(w,r,true)}
 
 func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing bool)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  id:=r.PathValue("poll")
  var input struct{
@@ -114,6 +115,9 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
   Review *struct{
    Room string `json:"roomId"`
    Message string `json:"messageId"`
+   Version *int `json:"version,omitempty"`
+   Parent *string `json:"parentId,omitempty"`
+   Topic *string `json:"topicId,omitempty"`
   } `json:"review,omitempty"`
  }
  if err=decode(w,r,&input);err!=nil{return err}
@@ -121,7 +125,10 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
  if !nativeHistoryID(id)||(!closing&&(input.Option==nil||!nativeHistoryID(*input.Option)))||(closing&&input.Option!=nil){
   return fail(http.StatusBadRequest,"Invalid poll action.")
  }
- if input.Review!=nil&&(!nativeHistoryID(input.Review.Room)||input.Review.Message!=id){return fail(http.StatusBadRequest,"Invalid reviewed poll.")}
+ if input.Review!=nil&&(!nativeHistoryID(input.Review.Room)||input.Review.Message!=id||
+  (input.Review.Version!=nil&&*input.Review.Version!=1)||
+  (input.Review.Parent!=nil&&!nativeHistoryID(*input.Review.Parent))||
+  (input.Review.Topic!=nil&&!nativeHistoryID(*input.Review.Topic))){return fail(http.StatusBadRequest,"Invalid reviewed poll.")}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string
  err=tx.QueryRowContext(ctx,"SELECT r.id FROM native_message_polls p JOIN messages m ON m.id=p.message_id JOIN rooms r ON r.id=m.room_id WHERE p.message_id=$1 AND "+nativeRoomVisible("$2"),id,owner).Scan(&room)
@@ -134,6 +141,16 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
  if errors.Is(err,sql.ErrNoRows){return fail(http.StatusNotFound,"Poll unavailable.")}
  if err!=nil{return err}
  if msg.DeletedAt!=nil||(msg.ExpiresAt!=nil&&!msg.ExpiresAt.After(time.Now())){return fail(http.StatusGone,"Poll no longer available.")}
+ var parent,topic *string
+ if err=tx.QueryRowContext(ctx,`SELECT m.native_parent_id,t.id FROM messages m
+  LEFT JOIN native_group_topics t ON t.id=m.native_topic_id AND t.room_id=m.room_id AND t.retired_at IS NULL
+  WHERE m.id=$1 AND m.room_id=$2`,id,room).Scan(&parent,&topic);err!=nil{return err}
+ exact:=input.Review!=nil&&input.Review.Version!=nil
+ if exact&&(!sameNullablePollID(parent,input.Review.Parent)||!sameNullablePollID(topic,input.Review.Topic)){
+  return fail(http.StatusNotFound,"Poll unavailable in this thread or topic.")
+ }
+ var root message
+ if parent!=nil{if root,err=availableThreadRoot(ctx,tx,room,*parent);err!=nil{return err}}
  var write sql.Result
  if closing{
   if msg.SenderID!=owner{return fail(http.StatusForbidden,"Only the poll creator can close it.")}
@@ -141,30 +158,44 @@ func(s *server) nativePollMutation(w http.ResponseWriter,r *http.Request,closing
  }else{
   var closed,belongs bool
   if err=tx.QueryRowContext(ctx,"SELECT p.closed_at IS NOT NULL,EXISTS(SELECT 1 FROM native_poll_options o WHERE o.message_id=p.message_id AND o.id=$2) FROM native_message_polls p WHERE p.message_id=$1",id,*input.Option).Scan(&closed,&belongs);err!=nil{return err}
-  if closed{return fail(http.StatusBadRequest,"This poll has ended; votes are frozen.")}
   if !belongs{return fail(http.StatusBadRequest,"That option does not belong to this poll.")}
-  if input.Review!=nil {
+  if input.Review!=nil || closed {
    var voted string
    e:=tx.QueryRowContext(ctx,"SELECT option_id FROM native_poll_votes WHERE message_id=$1 AND account_id=$2",id,owner).Scan(&voted)
    if e!=nil&&!errors.Is(e,sql.ErrNoRows){return e}
-   // A second device may have cast the first vote after this card was read.
-   // The reviewed native action cannot silently replace that earlier ballot.
-   if e==nil&&voted!=*input.Option{return fail(http.StatusConflict,"You already voted. Refresh this poll.")}
+   // A delayed retry can confirm the same committed ballot even if the poll
+   // closed meanwhile. It can never change the final tally.
+   if closed&&(e!=nil||voted!=*input.Option){return fail(http.StatusConflict,"This poll has ended; votes are frozen.")}
+   if input.Review!=nil&&e==nil&&voted!=*input.Option{return fail(http.StatusConflict,"You already voted. Refresh this poll.")}
   }
-  write,err=tx.ExecContext(ctx,`INSERT INTO native_poll_votes(message_id,account_id,option_id)
-   VALUES($1,$2,$3) ON CONFLICT(message_id,account_id) DO UPDATE SET option_id=EXCLUDED.option_id
-   WHERE native_poll_votes.option_id IS DISTINCT FROM EXCLUDED.option_id`,id,owner,*input.Option)
+  if !closed{
+   write,err=tx.ExecContext(ctx,`INSERT INTO native_poll_votes(message_id,account_id,option_id)
+    VALUES($1,$2,$3) ON CONFLICT(message_id,account_id) DO UPDATE SET option_id=EXCLUDED.option_id
+    WHERE native_poll_votes.option_id IS DISTINCT FROM EXCLUDED.option_id`,id,owner,*input.Option)
+  }
  }
  if err!=nil{return err}
- changed,err:=write.RowsAffected();if err!=nil{return err}
- if changed!=0{
-  if _,err=tx.ExecContext(ctx,"UPDATE messages SET revision=revision+1 WHERE id=$1",id);err!=nil{return err}
+ if write!=nil{
+  changed,e:=write.RowsAffected();if e!=nil{return e}
+  if changed!=0{
+   if err=tx.QueryRowContext(ctx,"UPDATE messages SET revision=revision+1 WHERE id=$1 RETURNING revision",id).Scan(&msg.Revision);err!=nil{return err}
+  }
  }
  wire,err:=nativeMessage(ctx,tx,room,owner,msg);if err!=nil{return err}
  if msg.ExpiresAt!=nil&&!msg.ExpiresAt.After(time.Now()){return fail(http.StatusGone,"Poll no longer available.")}
+ if parent!=nil&&!nativeThreadRootAlive(root,time.Now()){return threadGone()}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
- w.Header().Set("Vary","Authorization")
- respond(w,http.StatusOK,map[string]any{"message":wire})
+ out:=map[string]any{"message":wire}
+ if exact{
+  action:="vote";if closing{action="close"}
+  out["pollScope"]=map[string]any{"version":1,"ownerId":owner,"roomId":room,"messageId":id,
+   "parentId":parent,"topicId":topic,"action":action,"optionId":input.Option,"messageRevision":msg.Revision}
+ }
+ respond(w,http.StatusOK,out)
  return nil
+}
+
+func sameNullablePollID(a,b *string)bool{
+ if a==nil||b==nil{return a==b}
+ return *a==*b
 }

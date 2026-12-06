@@ -2182,12 +2182,31 @@ class PulseApi(
             jsonOf("userId" to userId, "optionId" to optionId),
         ) { messageOf(it) }
 
-    suspend fun mutateReviewedPoll(room: String, message: String, poll: String, user: String, option: String?): PulseResult<ChatMessageDto> =
-        post("/api/polls/${anuxeveQuery(poll)}/" + (if (option == null) "close" else "vote"), buildJsonObject {
+    suspend fun mutateReviewedPoll(room: String, message: String, poll: String, user: String, option: String?,
+        parent: String? = null, topic: String? = null): PulseResult<ChatMessageDto> {
+        val action = if (option == null) "close" else "vote"
+        return post("/api/polls/${anuxeveQuery(poll)}/$action", buildJsonObject {
             put("userId", user)
-            put("review", buildJsonObject { put("roomId", room); put("messageId", message) })
+            put("review", buildJsonObject {
+                put("version", 1); put("roomId", room); put("messageId", message)
+                put("parentId", parent?.let { JsonPrimitive(it) } ?: JsonNull)
+                put("topicId", topic?.let { JsonPrimitive(it) } ?: JsonNull)
+            })
             option?.let { put("optionId", it) }
-        }) { messageOf(it) }
+        }) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Missing updated poll.")
+            val proof = root["pollScope"] as? JsonObject
+            require(proof != null && proof["version"] == JsonPrimitive(1) && proof["ownerId"] == JsonPrimitive(user) &&
+                proof["roomId"] == JsonPrimitive(room) && proof["messageId"] == JsonPrimitive(message) &&
+                proof["parentId"] == (parent?.let { JsonPrimitive(it) } ?: JsonNull) &&
+                proof["topicId"] == (topic?.let { JsonPrimitive(it) } ?: JsonNull) &&
+                proof["action"] == JsonPrimitive(action) && proof["optionId"] == (option?.let { JsonPrimitive(it) } ?: JsonNull) &&
+                ((proof["messageRevision"] as? JsonPrimitive)?.takeUnless { it.isString }?.content?.toLongOrNull() ?: -1L) >= 0L) {
+                "The updated poll did not match this thread or topic."
+            }
+            messageOf(raw)
+        }
+    }
 
     /** POST /api/polls/{id}/close {userId} → { message } (creator-only; freezes the tally). */
     suspend fun closePoll(pollId: String, userId: String): PulseResult<ChatMessageDto> =

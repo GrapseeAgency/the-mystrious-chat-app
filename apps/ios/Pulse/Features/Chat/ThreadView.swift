@@ -62,6 +62,9 @@ struct ThreadView: View {
     @State private var lightbox: MediaLightboxTarget?
     @State private var lightboxMessageId: String?
     @State private var viewOnceTask: Task<Void, Never>?
+    @State private var pollTask: Task<Void, Never>?
+    @State private var pollTicket: UUID?
+    @State private var closePollCandidate: WireChatMessage?
     @State private var composerFocused = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -205,7 +208,11 @@ struct ThreadView: View {
         .onChange(of: session.readStateRevision(conversation.id)) { _, _ in requestScopeRefresh() }
         .onChange(of: session.connected) { _, connected in if connected { requestScopeRefresh() } }
         .onChange(of: session.isForeground) { _, foreground in
-            if foreground { requestScopeRefresh() } else { scopeRefresh.cancel() }
+            if foreground { requestScopeRefresh() }
+            else {
+                scopeRefresh.cancel()
+                pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
+            }
         }
         .onReceive(session.messageVisibilityClock) { now in
             scopeUnread = scopeSnapshot?.unread(at: now)
@@ -245,8 +252,20 @@ struct ThreadView: View {
                 discardReply = nil
             }
         } message: { Text("This removes the saved outgoing reply from this device. It does not erase your current draft.") }
+        .alert("End this poll?", isPresented: Binding(
+            get: { closePollCandidate != nil },
+            set: { if !$0 { closePollCandidate = nil } }
+        )) {
+            Button("Cancel", role: .cancel) { closePollCandidate = nil }
+            Button("End poll", role: .destructive) {
+                let candidate = closePollCandidate
+                closePollCandidate = nil
+                if let candidate { updatePoll(candidate, option: nil) }
+            }
+        } message: { Text("No one will be able to vote after it closes.") }
         .onDisappear {
             scopeVisible = false
+            pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()
             windowRefresh.cancel()
             if let readOwner { session.endReadSurface(readOwner) }
@@ -321,6 +340,8 @@ struct ThreadView: View {
                     bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
                     onOpenImage: { openThreadPhoto($0) },
                     viewerId: viewerId,
+                    onPollVote: canUpdatePoll(parentMessage) ? { updatePoll(parentMessage, option: $0) } : nil,
+                    onPollClose: canUpdatePoll(parentMessage) && parentMessage.senderId == viewerId ? { closePollCandidate = parentMessage } : nil,
                     onViewOnceOpen: { message in revealViewOnce(message) },
                     // R3-A item 7 - thread bubbles format + mention-chip too.
                     memberNames: conversation.members.map(\.name),
@@ -373,6 +394,8 @@ struct ThreadView: View {
                         bubbleRadius: session.prefs?.bubbleRadius ?? .lg,
                         onOpenImage: { openThreadPhoto($0) },
                         viewerId: viewerId,
+                        onPollVote: canUpdatePoll(reply) ? { updatePoll(reply, option: $0) } : nil,
+                        onPollClose: canUpdatePoll(reply) && reply.senderId == viewerId ? { closePollCandidate = reply } : nil,
                         onViewOnceOpen: { message in revealViewOnce(message) },
                         // R3-A item 7 - thread bubbles format + mention-chip too.
                         memberNames: conversation.members.map(\.name),
@@ -387,6 +410,48 @@ struct ThreadView: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(
                         highlightedReplyId == reply.id ? PulseTheme.color(named: "orange") : Color.clear, lineWidth: 2))
                 }
+            }
+        }
+    }
+
+    private func visiblePoll(_ message: WireChatMessage) -> WireChatMessage? {
+        guard scopeVisible, confirmationScope != nil, !rootUnavailable, message.conversationId == conversation.id,
+              PulseRemediationLogic.threadRootAvailable(parent ?? root, roomId: conversation.id, rootId: root.id) else { return nil }
+        let current = message.id == root.id ? parent : replies.first(where: { $0.id == message.id })
+        guard let current, current.id == root.id || current.parentId == root.id,
+              current.deletedAt == nil, PulseRemediationLogic.isAlive(current.expiresAt),
+              let poll = current.poll, poll.id == message.poll?.id else { return nil }
+        return current
+    }
+
+    private func canUpdatePoll(_ message: WireChatMessage) -> Bool {
+        pollTask == nil && visiblePoll(message)?.poll?.closed == false
+    }
+
+    private func updatePoll(_ message: WireChatMessage, option: String?) {
+        guard pollTask == nil, let reviewed = visiblePoll(message), reviewed.poll?.closed == false else { return }
+        let epoch = session.sessionGeneration, api = session.api, store = session.store
+        guard let presentation = PulseProfileSignedScope(epoch, api, viewer: session.viewer?.id, subject: conversation.id) else { return }
+        let ticket = UUID()
+        pollTicket = ticket
+        pollTask = Task {
+            defer { if pollTicket == ticket { pollTask = nil; pollTicket = nil } }
+            guard !Task.isCancelled, pollTicket == ticket, visiblePoll(reviewed) != nil,
+                  session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+            do {
+                let confirmed = try await session.updatePoll(reviewed, optionId: option, presentation: presentation)
+                guard !Task.isCancelled, pollTicket == ticket, visiblePoll(reviewed) != nil,
+                      session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+                if confirmed.id == root.id { parent = confirmed }
+                else if confirmed.parentId == root.id { appendReply(confirmed) }
+                if option == nil { session.toasts.show("Voting closed. Results are final.") }
+            } catch is CancellationError {
+                return
+            } catch {
+                guard !Task.isCancelled, pollTicket == ticket, visiblePoll(reviewed) != nil,
+                      session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+                errorText = ChatsViewModel.describe(error)
+                windowRefresh.request { await load() }
             }
         }
     }

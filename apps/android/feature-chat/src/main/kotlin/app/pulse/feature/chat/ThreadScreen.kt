@@ -38,6 +38,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -118,6 +119,8 @@ class ThreadViewModel @Inject constructor(
     private val gifPlaybackRepository = repository.boundChatGif()
     private val documentRepository = repository.boundChatDocuments()
     private var documentJob: kotlinx.coroutines.Job? = null
+    private val pollRepository = repository.boundPolls()
+    private var pollJob: kotlinx.coroutines.Job? = null
 
     val conversationId: String = savedStateHandle.get<String>("conversationId").orEmpty()
     val rootId: String = savedStateHandle.get<String>("rootId").orEmpty()
@@ -132,6 +135,7 @@ class ThreadViewModel @Inject constructor(
         val connected: Boolean? = null,
         val notice: RoomNotice? = null,
         val downloadingFileId: String? = null,
+        val updatingPollId: String? = null,
         val openedFile: FileReady? = null,
         val loadedReplyIds: Set<String>? = null,
         val window: app.pulse.domain.sync.MessageWindow? = null,
@@ -376,6 +380,42 @@ class ThreadViewModel @Inject constructor(
         if (_state.value.notice != null) _state.value = _state.value.copy(notice = null)
     }
 
+    private fun currentPoll(message: Message): Message? {
+        if (_state.value.unavailable || message.conversationId != conversationId ||
+            !threadRootAvailable(parent.value, conversationId, rootId)) return null
+        val row = if (message.id == rootId) parent.value else replies.value.firstOrNull { it.id == message.id }
+        return row?.takeIf { !it.isDeleted && it.poll?.id == message.poll?.id && it.poll?.closed == false &&
+            (it.id == rootId || it.threadRootId == rootId) &&
+            (it.expiresAtEpochMs?.let { until -> until > System.currentTimeMillis() } ?: true) }
+    }
+
+    fun updatePoll(message: Message, option: String?) {
+        val bound = pollRepository ?: return
+        val epoch = bound.attachmentSessionKey() ?: return
+        val reviewed = currentPoll(message) ?: return
+        if (pollJob?.isActive == true || reviewed.poll?.id != reviewed.id) return
+        _state.value = _state.value.copy(updatingPollId = reviewed.id)
+        pollJob = viewModelScope.launch {
+            try {
+                if (bound.attachmentSessionKey() != epoch || currentPoll(reviewed) == null) return@launch
+                bound.mutateReviewedPoll(reviewed, option).getOrThrow()
+                if (bound.attachmentSessionKey() == epoch && option == null && parent.value != null) {
+                    notify("Voting closed. Results are final.")
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (bound.attachmentSessionKey() == epoch && parent.value != null) {
+                    notify(failure.message ?: "Poll update not confirmed.", isError = true)
+                    reloadThread()
+                }
+            } finally {
+                _state.value = _state.value.copy(updatingPollId = null)
+            }
+        }
+    }
+
+    fun cancelPollUpdate() { pollJob?.cancel() }
+
     // file download + open/share (same hand-off as the room)
 
     suspend fun downloadGif(path:String):ByteArray {
@@ -518,6 +558,27 @@ fun ThreadScreen(
     val confirmationScope = if(readingEnabled && !state.unavailable && lightboxTarget==null &&
         discardConfirm==null && motionFocused && motionPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
         viewerId!=null && parent!=null) "$viewerId|${parent.id}" else null
+    val pollAllowed = readingEnabled && !state.unavailable && lightboxTarget == null && discardConfirm == null &&
+        motionPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && viewerId != null && parent != null
+    var closePollCandidate by remember(viewModel.rootId) { mutableStateOf<Message?>(null) }
+    LaunchedEffect(pollAllowed) {
+        if (!pollAllowed) {
+            closePollCandidate = null
+            viewModel.cancelPollUpdate()
+        }
+    }
+    closePollCandidate?.takeIf { pollAllowed }?.let { target ->
+        AlertDialog(
+            onDismissRequest = { closePollCandidate = null },
+            title = { Text("End this poll?") },
+            text = { Text("No one will be able to vote after it closes.") },
+            confirmButton = { TextButton(onClick = {
+                closePollCandidate = null
+                if (pollAllowed) viewModel.updatePoll(target, null)
+            }) { Text("End poll") } },
+            dismissButton = { TextButton(onClick = { closePollCandidate = null }) { Text("Cancel") } },
+        )
+    }
     var openingViewOnce by remember(viewModel.rootId) { mutableStateOf(false) }
     fun openViewOnce(target: Message) {
         if (openingViewOnce || lightboxTarget != null) return
@@ -624,7 +685,7 @@ fun ThreadScreen(
             if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) viewModel.cancelDocumentOpen()
         }
         documentLifecycle.addObserver(observer)
-        onDispose { documentLifecycle.removeObserver(observer); viewModel.cancelDocumentOpen() }
+        onDispose { documentLifecycle.removeObserver(observer); viewModel.cancelDocumentOpen(); viewModel.cancelPollUpdate() }
     }
     LaunchedEffect(state.openedFile) {
         val file = state.openedFile ?: return@LaunchedEffect
@@ -734,6 +795,10 @@ fun ThreadScreen(
                                 onTranscribe = viewModel::transcribeVoice,
                                 onOpenImage = { lightboxTarget = root },
                                 onOpenFile = { viewModel.openFile(root, share = false) },
+                                onPollVote = if (pollAllowed && state.updatingPollId == null)
+                                    { option -> viewModel.updatePoll(root, option) } else null,
+                                onPollClose = if (pollAllowed && state.updatingPollId == null && root.authorId == viewerId)
+                                    { closePollCandidate = root } else null,
                             )
                         }
                     }
@@ -760,6 +825,10 @@ fun ThreadScreen(
                             onTranscribe = viewModel::transcribeVoice,
                             onOpenImage = { lightboxTarget = reply },
                             onOpenFile = { viewModel.openFile(reply, share = false) },
+                                onPollVote = if (pollAllowed && state.updatingPollId == null)
+                                    { option -> viewModel.updatePoll(reply, option) } else null,
+                                onPollClose = if (pollAllowed && state.updatingPollId == null && reply.authorId == viewerId)
+                                    { closePollCandidate = reply } else null,
                         )
                     }
                 }
@@ -897,6 +966,8 @@ private fun ThreadContentBubble(
     onTranscribe: (String) -> Unit,
     onOpenImage: () -> Unit,
     onOpenFile: () -> Unit,
+    onPollVote: ((String) -> Unit)? = null,
+    onPollClose: (() -> Unit)? = null,
 ) {
     val mine = message.authorId == viewerId
     val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,message.isDeleted,confirmationScope)
@@ -915,8 +986,8 @@ private fun ThreadContentBubble(
             message = message,
             viewerId = viewerId,
             mine = mine,
-            onVote = null, // threads render polls read-only; votes live in the river
-            onClose = null,
+            onVote = onPollVote?.let { callback -> { _, option -> callback(option) } },
+            onClose = onPollClose?.let { callback -> { _ -> callback() } },
         )
         burned -> BurnedPhotoBubble()
         gated -> ViewOnceGateBubble(
