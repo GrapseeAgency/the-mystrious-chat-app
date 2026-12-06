@@ -8071,13 +8071,16 @@ struct RoomPeerPresenceLabel: View {
     @ObservedObject var session: PulseSession
     let room: String
     let peer: String
+    var maximumLines = 1
+    @Environment(\.pulseRaisedContrast) private var stronger
     @Environment(\.scenePhase) private var phase
     @State private var text: String?
 
     var body: some View {
         Group {
             if phase == .active, let text {
-                Text(text).font(.caption2).foregroundStyle(PulseTheme.textSecondary).lineLimit(1)
+                Text(text).font(.caption2).foregroundStyle(stronger ? PulseContrast.ink(PulseTheme.textSecondary) : PulseTheme.textSecondary)
+                    .lineLimit(maximumLines).fixedSize(horizontal: false, vertical: true)
             }
         }
         .task(id: "\(session.sessionGeneration)|\(room)|\(peer)|\(phase)") {

@@ -2386,30 +2386,32 @@ internal fun MirrorRoom(
                 .imePadding(),
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
-            Column(Modifier.background(BotanicalChrome.roomHeader)) {
-                Row(
+            val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
+            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader)) {
+                MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 56.dp)
                         .padding(horizontal = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // Back: size-11 ghost, ChevronLeft size-6, text-soft
                     Box(
                         Modifier
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(24.dp), description = "Back to chats")
+                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(24.dp), description = "Back to chats")
                     }
                     // ONE tap target: 40dp avatar + title + subtitle - room info
                     Row(
                         Modifier
-                            .weight(1f)
-                            .clip(CircleShape)
-                            .clickable(onClick = onRoomInfo)
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable(role = androidx.compose.ui.semantics.Role.Button,
+                                onClickLabel = "Open chat info", onClick = onRoomInfo)
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -2428,18 +2430,17 @@ internal fun MirrorRoom(
                             photo = avatarPath,
                         )
                         Column(Modifier.weight(1f)) {
-                            // web: title row carries the "Channel" broadcast pill
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            // Keep the channel badge from taking the title’s line width.
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
                                     headerName,
-                                    color = MirrorArt.Text,
+                                    color = BotanicalChrome.text,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     letterSpacing = (-0.2).sp,
                                     lineHeight = 19.sp,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f, fill = false),
                                 )
                                 if (isGroup && isBroadcast) {
                                     Row(
@@ -2452,8 +2453,8 @@ internal fun MirrorRoom(
                                         MirrorLucideIcon("LRadio", tint = MirrorArt.Accent2, modifier = Modifier.size(10.dp))
                                         Text(
                                             "Channel",
-                                            color = MirrorArt.Accent2,
-                                            fontSize = 9.sp,
+                                            color = if (strongHeader) BotanicalChrome.text else MirrorArt.Accent2,
+                                            fontSize = 10.sp,
                                             fontWeight = FontWeight.Bold,
                                         )
                                     }
@@ -2463,23 +2464,27 @@ internal fun MirrorRoom(
                             Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(5.dp)){
                                 if(typing)app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
                                 Text(if(typing)typerLabel else subtitle,
-                                    color=if(typing)BotanicalChrome.accent else BotanicalChrome.muted,
-                                    fontSize=11.sp,lineHeight=13.sp,maxLines=1,overflow=TextOverflow.Ellipsis,
+                                    color=if(typing && !strongHeader)BotanicalChrome.accent else BotanicalChrome.muted,
+                                    fontSize=11.sp,lineHeight=14.sp,maxLines=2,overflow=TextOverflow.Ellipsis,
                                     fontStyle=if(typing)FontStyle.Italic else FontStyle.Normal)
                             }
                         }
                     }
-                    if (!isNotebook) {
-                        MirrorRoomHeaderIcon("LVideo", "Video call") { onCall(true) }
-                        MirrorRoomHeaderIcon("LPhone", "Voice call") { onCall(false) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (!isNotebook) {
+                            MirrorRoomHeaderIcon("LVideo", "Video call") { onCall(true) }
+                            MirrorRoomHeaderIcon("LPhone", "Voice call") { onCall(false) }
+                        }
+                        MirrorRoomHeaderIcon("LKebab", if (menuOpen) "Close chat options" else "Chat options") {
+                            menuOpen = !menuOpen
+                        }
                     }
-                    MirrorRoomHeaderIcon("LKebab", "Room menu") { menuOpen = !menuOpen }
                 }
                 Box(
                     Modifier
                         .fillMaxWidth()
                         .height(1.dp)
-                        .background(MirrorArt.Hairline),
+                        .background(if (strongHeader) BotanicalChrome.border else MirrorArt.Hairline),
                 )
             }
 
@@ -4585,16 +4590,46 @@ private fun MirrorComposerLayout(modifier: Modifier = Modifier, content: @Compos
     }
 }
 
+/** Keep the same identity and action nodes when the call controls need their own row. */
+@Composable
+private fun MirrorChatHeaderLayout(modifier: Modifier, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier) { children, limits ->
+        val width = if (limits.hasBoundedWidth) limits.maxWidth else limits.constrainWidth(360.dp.roundToPx())
+        val gap = 4.dp.roundToPx()
+        val back = children[0].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
+        val actions = children[2].measure(Constraints(maxWidth = width, maxHeight = limits.maxHeight))
+        val inline = (width - back.width - actions.width - 2 * gap).coerceAtLeast(0)
+        val stacked = inline < (152f * fontScale.coerceAtLeast(1f)).dp.roundToPx()
+        val identityWidth = if (stacked) (width - back.width - gap).coerceAtLeast(0) else inline
+        val remainingHeight = if (stacked && limits.hasBoundedHeight) {
+            (limits.maxHeight - actions.height - gap).coerceAtLeast(0)
+        } else limits.maxHeight
+        val identity = children[1].measure(
+            Constraints(minWidth = identityWidth, maxWidth = identityWidth, maxHeight = remainingHeight)
+        )
+        val primaryHeight = maxOf(back.height, identity.height)
+        val naturalHeight = if (stacked) primaryHeight + gap + actions.height else maxOf(primaryHeight, actions.height)
+        val height = limits.constrainHeight(naturalHeight)
+        layout(width, height) {
+            val upper = if (stacked) primaryHeight else height
+            back.placeRelative(0, (upper - back.height).coerceAtLeast(0) / 2)
+            identity.placeRelative((back.width + gap).coerceAtMost(width), (upper - identity.height).coerceAtLeast(0) / 2)
+            actions.placeRelative(width - actions.width, if (stacked) (height - actions.height).coerceAtLeast(0)
+                else (height - actions.height).coerceAtLeast(0) / 2)
+        }
+    }
+}
+
 @Composable
 private fun MirrorRoomHeaderIcon(glyph: String, description: String, onClick: () -> Unit = {}) {
     Box(
         Modifier
-            .size(44.dp)
+            .size(48.dp)
             .clip(CircleShape)
-            .clickable(onClick = onClick),
+            .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(glyph, tint = MirrorArt.TextSoft, modifier = Modifier.size(20.dp), description = description)
+        MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(20.dp), description = description)
     }
 }
 

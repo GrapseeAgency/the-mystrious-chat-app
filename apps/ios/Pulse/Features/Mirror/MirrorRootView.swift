@@ -2241,6 +2241,53 @@ private struct MirrorComposerLayout: Layout {
     }
 }
 
+/// Reflows the call actions without duplicating the signed presence view.
+private struct MirrorChatHeaderLayout: Layout {
+    let minimumIdentityWidth: CGFloat
+    private let gap: CGFloat = 4
+
+    private struct HeaderParts {
+        let back: CGSize
+        let identity: CGSize
+        let actions: CGSize
+        let stacked: Bool
+        var primaryHeight: CGFloat { max(back.height, identity.height) }
+    }
+
+    private func measure(_ parts: Subviews, width: CGFloat) -> HeaderParts {
+        let back = parts[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let actions = parts[2].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let inline = max(0, width - back.width - actions.width - 2 * gap)
+        let stacked = inline < minimumIdentityWidth
+        let available = stacked ? max(0, width - back.width - gap) : inline
+        let text = parts[1].sizeThatFits(ProposedViewSize(width: available, height: nil))
+        return HeaderParts(back: back, identity: CGSize(width: available, height: text.height), actions: actions, stacked: stacked)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 3 else { return .zero }
+        let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 360
+        guard width > 0 else { return .zero }
+        let parts = measure(subviews, width: width)
+        let height = parts.stacked ? parts.primaryHeight + gap + parts.actions.height : max(parts.primaryHeight, parts.actions.height)
+        return CGSize(width: width, height: max(56, height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 3, bounds.width > 0 else { return }
+        let parts = measure(subviews, width: bounds.width)
+        let upper = parts.stacked ? parts.primaryHeight : bounds.height
+        func place(_ index: Int, size: CGSize, x: CGFloat, y: CGFloat) {
+            subviews[index].place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + y),
+                                 anchor: .topLeading, proposal: ProposedViewSize(width: size.width, height: size.height))
+        }
+        place(0, size: parts.back, x: 0, y: (upper - parts.back.height) / 2)
+        place(1, size: parts.identity, x: min(parts.back.width + gap, bounds.width), y: (upper - parts.identity.height) / 2)
+        place(2, size: parts.actions, x: max(0, bounds.width - parts.actions.width),
+              y: parts.stacked ? bounds.height - parts.actions.height : (bounds.height - parts.actions.height) / 2)
+    }
+}
+
 struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
@@ -2250,8 +2297,8 @@ struct MirrorRoomView: View {
     @State private var visibleReadIDs: Set<String> = []
     @State private var didInitialScroll = false
     @State private var readRevision = 0
-    @Environment(\.dynamicTypeSize) private var composerTextSize
-    @Environment(\.pulseRaisedContrast) private var composerHighContrast
+    @Environment(\.dynamicTypeSize) private var roomTextSize
+    @Environment(\.pulseRaisedContrast) private var roomHighContrast
     @Environment(\.scenePhase) private var scenePhase
     // Section 15 reduced-motion: the tray's spring dismissals gate through it.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -2406,43 +2453,53 @@ struct MirrorRoomView: View {
         return memberRows.first{$0.id != viewer}
     }
 
-    var body: some View {
+    private var roomHeader: some View {
         VStack(spacing: 0) {
-            if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
-                localAttachmentReview(staged)
-            }
-            // header: bg #0d0906/70, hairline bottom, back / 40 avatar / title+subtitle / 3 icons
-            VStack(spacing: 0) {
-                HStack(spacing: 2) {
-                    Button(action: onBack) {
-                        Image(systemName: "chevron.left").font(.system(size: 20)).foregroundColor(MirrorArt.textSoft)
-                            .frame(width: 44, height: 44)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Back to chats")
-                    if let peer=headerPeer {
-                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40,personID:peer.id).accessibilityHidden(true)
-                    }else{
-                        MirrorAvatarTile(name:row.title,color:row.color,isGroup:row.isGroup,id:row.id,online:false,
-                            showPresence:false,size:40,corner:20,groupPhoto: row.groupPhoto,
-                            avatarPath: row.avatarPath, avatarSubject: row.avatarSubject).accessibilityHidden(true)
-                    }
-                    VStack(alignment:.leading,spacing:1){
-                        Text(headerPeer.map{PulseDMIdentity.firstName($0.name,fallback:row.title)} ?? row.title)
-                            .font(.headline).foregroundColor(MirrorArt.text).lineLimit(1)
-                        if session.connected && scenePhase == .active,
-                           let typer=session.typers(in:row.id,excluding:session.viewer?.id).first {
-                            HStack(spacing:4) {
-                                TypingDotsView()
-                                Text(typer.userName+" is typing").font(.system(size:11)).foregroundColor(MirrorArt.accent2).lineLimit(1)
+            MirrorChatHeaderLayout(minimumIdentityWidth: roomTextSize >= .xxxLarge ? 220 : 152) {
+                Button(action: onBack) {
+                    Image(systemName: "chevron.left").font(.system(size: 20))
+                        .foregroundColor(roomHighContrast ? .white : MirrorArt.textSoft)
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Back to chats")
+                Button {
+                    menuOpen = false
+                    activeSheet = .info
+                } label: {
+                    HStack(spacing: 8) {
+                        if let peer=headerPeer {
+                            RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40,personID:peer.id).accessibilityHidden(true)
+                        }else{
+                            MirrorAvatarTile(name:row.title,color:row.color,isGroup:row.isGroup,id:row.id,online:false,
+                                showPresence:false,size:40,corner:20,groupPhoto: row.groupPhoto,
+                                avatarPath: row.avatarPath, avatarSubject: row.avatarSubject).accessibilityHidden(true)
+                        }
+                        VStack(alignment:.leading,spacing:1){
+                            Text(headerPeer.map{PulseDMIdentity.firstName($0.name,fallback:row.title)} ?? row.title)
+                                .font(.headline).foregroundColor(roomHighContrast ? .white : MirrorArt.text)
+                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                            if session.connected && scenePhase == .active,
+                               let typer=session.typers(in:row.id,excluding:session.viewer?.id).first {
+                                HStack(spacing:4) {
+                                    TypingDotsView().accessibilityHidden(true)
+                                    Text(typer.userName+" is typing").font(.caption2)
+                                        .foregroundColor(roomHighContrast ? .white : MirrorArt.accent2).lineLimit(2)
+                                }
+                            } else if row.isGroup {
+                                Text(row.subtitle).font(.caption2)
+                                    .foregroundColor(roomHighContrast ? .white.opacity(0.88) : MirrorArt.dim).lineLimit(2)
+                            } else if let peer=headerPeer {
+                                RoomPeerPresenceLabel(session:session,room:row.id,peer:peer.id,maximumLines:2)
                             }
-                        } else if row.isGroup {
-                            Text(row.subtitle).font(.system(size: 11)).foregroundColor(MirrorArt.dim).lineLimit(1)
-                        } else if let peer=headerPeer {
-                            RoomPeerPresenceLabel(session:session,room:row.id,peer:peer.id)
                         }
                     }
-                    Spacer(minLength: 6)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens chat info")
+                HStack(spacing: 2) {
                     // R106 - the header dials are LIVE (web parity: DMs dial
                     // the 1:1 engine, groups dial the mesh engine; the engines
                     // own every gate - idle checks, exclusion, offline,
@@ -2451,30 +2508,40 @@ struct MirrorRoomView: View {
                     Button {
                         dialRoom(kind: .video)
                     } label: {
-                        Image(systemName: "video").font(.system(size: 18)).foregroundColor(MirrorArt.textSoft).frame(width: 44, height: 44)
+                        Image(systemName: "video").font(.system(size: 18)).foregroundColor(roomHighContrast ? .white : MirrorArt.textSoft).frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(row.isGroup ? "Start group video call in \(row.title)" : "Start video call")
                     Button {
                         dialRoom(kind: .voice)
                     } label: {
-                        Image(systemName: "phone").font(.system(size: 18)).foregroundColor(MirrorArt.textSoft).frame(width: 44, height: 44)
+                        Image(systemName: "phone").font(.system(size: 18)).foregroundColor(roomHighContrast ? .white : MirrorArt.textSoft).frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(row.isGroup ? "Start group voice call in \(row.title)" : "Start voice call")
                     Button {
                         menuOpen = true
                     } label: {
-                        Image(systemName: "ellipsis").font(.system(size: 18)).foregroundColor(MirrorArt.textSoft)
-                            .frame(width: 44, height: 44)
+                        Image(systemName: "ellipsis").font(.system(size: 18)).foregroundColor(roomHighContrast ? .white : MirrorArt.textSoft)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Chat options")
                 }
-                .padding(.horizontal, 6).frame(minHeight: 56)
-                Rectangle().fill(MirrorArt.hairline).frame(height: 1)
             }
-            .background(MirrorArt.bg.opacity(0.7))
+            .padding(.horizontal, 6)
+            Rectangle().fill(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline)
+                .frame(height: 1).accessibilityHidden(true)
+        }
+        .background(roomHighContrast ? MirrorArt.bg : MirrorArt.bg.opacity(0.7))
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
+                localAttachmentReview(staged)
+            }
+            roomHeader
 
             if row.isGroup {
                 TopicBar(topics: mirrorTopics, activeTopicId: selectedTopicId,
@@ -2664,9 +2731,9 @@ struct MirrorRoomView: View {
             } else {
                 HStack(alignment: .bottom, spacing: 8) {
                     let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
-                    let foreground = composerHighContrast ? Color.white : MirrorArt.text
-                    let secondary = composerHighContrast ? Color.white.opacity(0.88) : MirrorArt.dim
-                    MirrorComposerLayout(largeText: composerTextSize >= .xxxLarge) {
+                    let foreground = roomHighContrast ? Color.white : MirrorArt.text
+                    let secondary = roomHighContrast ? Color.white.opacity(0.88) : MirrorArt.dim
+                    MirrorComposerLayout(largeText: roomTextSize >= .xxxLarge) {
                         // paperclip: toggles the tray - the active state wears
                         // white/10 + the text tint (web paperclip language)
                         Button {
@@ -2694,13 +2761,13 @@ struct MirrorRoomView: View {
                     }
                     .padding(.horizontal, 4).padding(.vertical, 6)
                     .frame(minHeight: 48)
-                    .background(composerHighContrast ? Color(red: 0.16, green: 0.12, blue: 0.10) : MirrorArt.glass7)
+                    .background(roomHighContrast ? Color(red: 0.16, green: 0.12, blue: 0.10) : MirrorArt.glass7)
                     // web focus hairline: ring-2 inset ring-accent/45 over the WHOLE pill
                     .overlay(
-                        shape.strokeBorder(MirrorArt.accent.opacity(composerHighContrast ? 0.9 : 0.45), lineWidth: 2)
+                        shape.strokeBorder(MirrorArt.accent.opacity(roomHighContrast ? 0.9 : 0.45), lineWidth: 2)
                             .opacity(composerFocused ? 1 : 0).allowsHitTesting(false)
                     )
-                    .overlay(shape.strokeBorder(composerHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
+                    .overlay(shape.strokeBorder(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
                                                 lineWidth: 1).allowsHitTesting(false))
                     .clipShape(shape)
 
