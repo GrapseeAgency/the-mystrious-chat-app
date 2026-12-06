@@ -77,12 +77,12 @@ internal class GoRoomRelay(
         if (press != null || event == "voice:leave" || event == "stage:leave" || event == "stage:end") {
             active?.takeIf { it.room == room }?.gate = 0
         }
-        val stage = if (event == "stage:approve" || event == "stage:mute") {
+        val stage = if (event in setOf("stage:approve", "stage:mute", "stage:end")) {
             val seat = active
             val proof = (fields["moderationProof"] as? kotlinx.serialization.json.JsonPrimitive)?.content
             if (seat == null || seat.room != room || seat.instance == null ||
                 proof == null || !app.pulse.protocol.validStageModerationProof(proof)) {
-                deliver(PulseEvent.StageModerationUnconfirmed(room))
+                deliver(PulseEvent.StageModerationUnconfirmed(room, ending = event == "stage:end"))
                 return
             }
             ReviewedStageIntent(seat, System.nanoTime())
@@ -158,7 +158,7 @@ internal class GoRoomRelay(
                         if (!available() && work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true") continue
                         if (work.stage != null && (work.stage.seat !== seat ||
                                 System.nanoTime() - work.stage.acceptedAt > 4_000_000_000L)) {
-                            deliver(PulseEvent.StageModerationUnconfirmed(work.room))
+                            deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end"))
                             continue
                         }
                         if (joining) {
@@ -183,7 +183,7 @@ internal class GoRoomRelay(
                                 } else if ((!hadInstance || reader?.isActive != true) && available()) startReader(seat)
                             }
                             is PulseResult.Failure -> {
-                                if (work.stage != null) deliver(PulseEvent.StageModerationUnconfirmed(work.room))
+                                if (work.stage != null) deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end"))
                                 if (work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true" &&
                                     work.press == latestPress.get()) deliver(PulseEvent.VoiceTransmitDenied(seat.room))
                                 if (!hadInstance || response.status in setOf(401, 404, 410)) {

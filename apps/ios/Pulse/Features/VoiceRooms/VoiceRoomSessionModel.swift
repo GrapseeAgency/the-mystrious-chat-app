@@ -32,6 +32,8 @@ public final class VoiceRoomSessionModel: ObservableObject {
     // published state (three pure machines + UI bits)
     @Published public private(set) var voice = VoiceRoomModel()
     @Published public private(set) var stage: StageModel
+    @Published public private(set) var stageEndPending = false
+    private var stageEndWait: Task<Void, Never>?
     @Published public private(set) var space: SpaceModel
     @Published public private(set) var captions: [Caption] = []
     /// The open surface (nil = closed; the pill shows while joined).
@@ -195,7 +197,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
             guard conversationId == stage.conversationId else { return }
             if let state = Self.decode(WireStageState.self, from: raw) {
                 let previouslyAllowed = stage.canSpeak
+                let previousHost = stage.state?.host
                 stage.apply(state: state)
+                if previousHost?.id != state.host?.id || previousHost?.moderationProof != state.host?.moderationProof {
+                    clearStageEnd()
+                }
                 if previouslyAllowed && !stage.canSpeak {
                     invalidateAudioAttempt()
                     requestingMicrophone = false
@@ -331,7 +337,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     public func setPtt(on: Bool) {
         guard voice.status == .joined else { return }
         if on {
-            guard canTransmit, !voice.transmitting else { return }
+            guard canTransmit, !voice.transmitting, !stageEndPending else { return }
             liveRoomIssue = nil
             voice.transmitting = true
             engine.setGate(transmitting: true, muted: voice.micMuted)
@@ -616,6 +622,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
 
     public func leaveStage() {
         guard stage.joined, let conversationId = stage.conversationId else { return }
+        clearStageEnd()
         emitRoom(.stageLeave, VoiceRoomWire.stageLeave(conversationId: conversationId))
         let seatConversationId = conversationId
         revokeStageMicrophone()
@@ -656,11 +663,35 @@ public final class VoiceRoomSessionModel: ObservableObject {
         emitRoom(approve ? .stageApprove : .stageMute, payload)
     }
 
-    /// ST-5 - the host fires this on the SECOND tap of the two-tap confirm
-    /// (the 2600 ms reset window lives in StageEndConfirm).
-    public func endStage() {
-        guard stage.canEnd, let conversationId = stage.conversationId else { return }
-        emitRoom(.stageEnd, VoiceRoomWire.stageEnd(conversationId: conversationId, byUserId: viewerId))
+    /// The second tap requests an end. Feed confirmation owns teardown.
+    public func endStage(reviewedHost: WireStagePerson) {
+        guard ownsSession, stage.canEnd, !stageEndPending, let conversationId = stage.conversationId,
+              let current = stage.state?.host, current.id == reviewedHost.id,
+              current.moderationProof == reviewedHost.moderationProof else { return }
+        revokeStageMicrophone()
+        stageEndPending = true
+        stageEndWait = Task { [weak self] in
+            do { try await Task.sleep(nanoseconds: 8_000_000_000) } catch { return }
+            guard let self, self.ownsSession, self.stage.conversationId == conversationId,
+                  self.stageEndPending else { return }
+            self.stageChangeUnconfirmed(room: conversationId, ending: true)
+        }
+        var payload = VoiceRoomWire.stageEnd(conversationId: conversationId, byUserId: viewerId)
+        if let proof = reviewedHost.moderationProof { payload["moderationProof"] = proof }
+        emitRoom(.stageEnd, payload)
+    }
+
+    func stageChangeUnconfirmed(room: String, ending: Bool) {
+        guard ownsSession, stage.conversationId == room, stage.isHost else { return }
+        if ending { clearStageEnd() }
+        session.toasts.show(ending ? "Ending wasn't confirmed. Review the current stage."
+            : "Stage change not confirmed. Review the current roster before trying again.")
+    }
+
+    private func clearStageEnd() {
+        stageEndWait?.cancel()
+        stageEndWait = nil
+        stageEndPending = false
     }
 
     /// ST-7 - the host seat is empty: claim it with an asHost re-join.
@@ -695,6 +726,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
     }
 
     private func finishStageTeardown(toast: String) {
+        clearStageEnd()
         let seatConversationId = stage.conversationId
         revokeStageMicrophone()
         stage.applyEnded()

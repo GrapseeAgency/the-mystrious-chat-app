@@ -62,7 +62,9 @@ class VoiceRoomsViewModel @Inject constructor(
     fun approveHand(target: app.pulse.protocol.StagePersonDto) = engine.approveHand(target)
     fun demote(target: app.pulse.protocol.StagePersonDto) = engine.demote(target)
 
-    /** Two-tap end confirm - true when the second tap FIRED the end. */
+    val endingStage = engine.endingStage
+
+    /** Two-tap end confirm - true when the second tap requested the end. */
     fun endStage(): Boolean = engine.endStage()
     fun isEndConfirmArmed(): Boolean = engine.isEndConfirmArmed()
     fun disarmEndConfirm() = engine.disarmEndConfirm()

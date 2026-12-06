@@ -9299,9 +9299,14 @@ class PulseRepositoryImpl constructor(
         else socket.emitStageMute(conversationId, byUserId, target.id)
     }
 
-    override suspend fun emitStageEnd(conversationId: String, byUserId: String) {
+    override suspend fun emitStageEnd(conversationId: String, byUserId: String) =
+        emitReviewedStageEnd(conversationId, byUserId, null)
+
+    override suspend fun emitReviewedStageEnd(conversationId: String, byUserId: String, proof: String?) {
         if (byUserId != viewerId) return
-        if (!dispatchGoRoom(conversationId, "stage:end")) socket.emitStageEnd(conversationId, byUserId)
+        if (!dispatchGoRoom(conversationId, "stage:end", buildJsonObject {
+                proof?.takeIf { app.pulse.protocol.validStageModerationProof(it) }?.let { put("moderationProof", it) }
+            })) socket.emitStageEnd(conversationId, byUserId)
     }
 
     override suspend fun emitStageLeave(conversationId: String) {

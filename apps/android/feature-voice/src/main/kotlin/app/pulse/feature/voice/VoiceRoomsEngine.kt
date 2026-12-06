@@ -64,6 +64,9 @@ class VoiceRoomsEngine @Inject constructor(
     private val audio = VoiceRoomAudioEngine(context)
     private val seats = RoomSeatOwnership()
     private val _audioIssue = MutableStateFlow<String?>(null)
+    private val _endingStage = MutableStateFlow(false)
+    val endingStage = _endingStage.asStateFlow()
+    private var stageEndWait: Job? = null
     val audioIssue = _audioIssue.asStateFlow()
     private val _microphoneEnabled = MutableStateFlow(false)
     val microphoneEnabled = _microphoneEnabled.asStateFlow()
@@ -153,7 +156,9 @@ class VoiceRoomsEngine @Inject constructor(
                     }
                     is PulseEvent.StageModerationUnconfirmed -> if (stageMachine.state.value.conversationId == event.conversationId &&
                         stageMachine.state.value.isHost) {
-                        _audioIssue.value = "Stage change not confirmed. Review the current roster before trying again."
+                        if (event.ending) clearStageEnd()
+                        _audioIssue.value = if (event.ending) "Ending wasn't confirmed. Review the current stage."
+                            else "Stage change not confirmed. Review the current roster before trying again."
                     }
                     is PulseEvent.LiveRoomUnavailable -> {
                         val cid = event.conversationId
@@ -403,6 +408,7 @@ class VoiceRoomsEngine @Inject constructor(
     }
 
     fun leaveAll() {
+        clearStageEnd()
         val stage = stageMachine.state.value
         if (stage.joined) leaveStage(stage.conversationId)
         leaveVoice()
@@ -475,6 +481,7 @@ class VoiceRoomsEngine @Inject constructor(
     fun cancelPtt() { ptt.cancel(); stopTransmit(emit = true) }
     fun togglePtt() { if (voiceMachine.state.value.transmitting) cancelPtt() else setTransmitting(true) }
     private fun mayTransmit(): Boolean = ownsAccount() && seats.mayTransmit && _connected.value &&
+        !_endingStage.value &&
         !voiceMachine.state.value.micMuted && _surface.value?.kind != RoomKind.SPACE &&
         _surface.value?.conversationId == seats.roomId
 
@@ -573,24 +580,47 @@ class VoiceRoomsEngine @Inject constructor(
         }
     }
 
-    /**
-     * Two-tap End confirm (ST-5). Returns true when the second tap fired -
-     * the caller then closes the surface (stage:ended arrives for everyone).
-     */
+    private fun clearStageEnd() {
+        stageEndWait?.cancel()
+        stageEndWait = null
+        _endingStage.value = false
+        stageMachine.disarmEndConfirm()
+    }
+
+    /** The second tap requests an end. Only an authenticated ended event closes the surface. */
     fun endStage(): Boolean {
-        val s = stageMachine.state.value
-        if (!s.isHost) return false
-        if (stageMachine.armEndConfirm()) {
-            val cid = s.conversationId
-            val byId = identity.id
-            val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration
-            scope.launch {
-                if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
-                runCatching { api.emitStageEnd(cid, byId) }
+        val reviewed = stageMachine.state.value
+        if (!reviewed.isHost || _endingStage.value) return false
+        if (!stageMachine.armEndConfirm()) return false
+        val cid = reviewed.conversationId
+        val byId = identity.id
+        val proof = reviewed.host?.moderationProof
+        cancelPtt()
+        val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration
+        _audioIssue.value = null
+        _endingStage.value = true
+        stageEndWait = scope.launch {
+            val current = stageMachine.state.value
+            if (!ownsStage(api, epoch, ticket, cid) || !current.isHost || current.host?.moderationProof != proof) {
+                _endingStage.value = false
+                return@launch
             }
-            return true
+            try {
+                api.emitReviewedStageEnd(cid, byId, proof)
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (ownsStage(api, epoch, ticket, cid)) _audioIssue.value = "Ending wasn't confirmed. Review the current stage."
+                _endingStage.value = false
+                return@launch
+            }
+            delay(8_000)
+            if (ownsStage(api, epoch, ticket, cid) && _endingStage.value) {
+                _audioIssue.value = "Ending wasn't confirmed. Check the current stage before trying again."
+            }
+            _endingStage.value = false
         }
-        return false
+        return true
     }
 
     fun isEndConfirmArmed(): Boolean = stageMachine.isEndConfirmArmed()
@@ -601,6 +631,7 @@ class VoiceRoomsEngine @Inject constructor(
 
     private fun exitStage(conversationId: String, ended: Boolean) {
         if (!seats.stageJoined || seats.roomId != conversationId) return
+        clearStageEnd()
         cancelPtt()
         val api = sessionRepo
         if (!ended) scope.launch { runCatching { api.emitStageLeave(conversationId) } }

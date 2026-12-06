@@ -80,6 +80,7 @@ class StageRoomStateMachine(
     private var lastStageResyncMs = 0L
 
     private var endArmedAtMs = 0L
+    private var endArmedHost: StagePersonDto? = null
 
     fun dispatchJoinRequested(conversationId: String) {
         _state.value = State(status = Status.JOINING, conversationId = conversationId, connected = _state.value.connected)
@@ -128,6 +129,9 @@ class StageRoomStateMachine(
             speakingIds = current.speakingIds.filterTo(mutableSetOf()) { id -> room.speakers.any { it.id == id } },
             error = null,
         )
+        if (next.host?.id != current.host?.id || next.host?.moderationProof != current.host?.moderationProof) {
+            disarmEndConfirm()
+        }
         _state.value = next
 
         // Missing-me resync (ST-8): rate-limited 2500ms.
@@ -158,7 +162,7 @@ class StageRoomStateMachine(
 
     fun leave() {
         _state.value = State(connected = _state.value.connected)
-        endArmedAtMs = 0
+        disarmEndConfirm()
         lastVoiceResyncMs = 0
         lastStageResyncMs = 0
     }
@@ -195,22 +199,30 @@ class StageRoomStateMachine(
      */
     fun armEndConfirm(nowMs: Long = clock()): Boolean {
         val current = _state.value
+        val host = current.host ?: return false
         if (!current.isHost) return false
-        return if (endArmedAtMs != 0L && nowMs - endArmedAtMs <= END_CONFIRM_MS) {
-            endArmedAtMs = 0
+        return if (isEndConfirmArmed(nowMs)) {
+            disarmEndConfirm()
             true
         } else {
             endArmedAtMs = nowMs
+            endArmedHost = host
             false
         }
     }
 
-    /** UI mirror of the armed confirm (stale arms expire after 2600ms). */
-    fun isEndConfirmArmed(nowMs: Long = clock()): Boolean =
-        endArmedAtMs != 0L && nowMs - endArmedAtMs <= END_CONFIRM_MS
+    fun isEndConfirmArmed(nowMs: Long = clock()): Boolean {
+        val current = _state.value
+        val currentHost = current.host ?: return false
+        val reviewed = endArmedHost ?: return false
+        return current.isHost && currentHost.id == reviewed.id &&
+            currentHost.moderationProof == reviewed.moderationProof &&
+            endArmedAtMs != 0L && nowMs - endArmedAtMs <= END_CONFIRM_MS
+    }
 
     fun disarmEndConfirm() {
         endArmedAtMs = 0
+        endArmedHost = null
     }
 
     companion object {

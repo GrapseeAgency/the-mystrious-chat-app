@@ -16,7 +16,9 @@ Rejoining fetches a fresh roster rather than playing missed audio.
 
 Only the current host receives review tokens for raised hands and current
 speakers. Approve, dismiss, and demote must carry the token from the visible
-row. Rejoining, changing a hand, or changing a role retires that review;
+row. Ending the stage also requires the host's current review; the apps keep
+the stage open until the feed confirms it ended. Rejoining, changing a hand,
+or changing a role retires the corresponding review;
 rejecting a stale review does not disconnect the stage or change any role.
 Native Stage moderation requires a client and gateway that both support
 review tokens. Older native versions can still join and listen; do not

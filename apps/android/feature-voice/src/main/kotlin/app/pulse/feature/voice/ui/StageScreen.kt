@@ -307,10 +307,11 @@ private fun StageControls(
     onClose: () -> Unit,
 ) {
     val microphoneEnabled by vm.microphoneEnabled.collectAsStateWithLifecycle()
-    MicrophonePermissionButton(vm, conversationId, state.canTransmit)
+    val endingStage by vm.endingStage.collectAsStateWithLifecycle()
+    MicrophonePermissionButton(vm, conversationId, state.canTransmit && !endingStage)
     // Two-tap End confirm with the 2600ms reset (ST-5) - armed state mirrors
     // the machine's window and self-expires.
-    var endArmed by remember { mutableStateOf(false) }
+    var endArmed by remember(conversationId, state.host?.id, state.host?.moderationProof) { mutableStateOf(false) }
     LaunchedEffect(endArmed) {
         if (endArmed) {
             delay(VoiceRoomsEngine.STAGE_END_CONFIRM_MS)
@@ -327,7 +328,7 @@ private fun StageControls(
                         .size(72.dp)
                         .clip(CircleShape)
                         .background(PulsePalette.EmeraldDeep)
-                        .then(Modifier.pttHoldGesture(microphoneEnabled && state.connected, vm::pttDown, vm::pttUp, vm::cancelPtt))
+                        .then(Modifier.pttHoldGesture(microphoneEnabled && state.connected && !endingStage, vm::pttDown, vm::pttUp, vm::cancelPtt))
                         .semantics {
                             contentDescription = "Push to talk on stage"
                             stateDescription = "Stage microphone"
@@ -363,13 +364,10 @@ private fun StageControls(
         if (state.isHost) {
             Button(
                 onClick = {
-                    if (vm.endStage()) {
-                        endArmed = false
-                        onClose() // the host's own surface closes; others get stage:ended
-                    } else {
-                        endArmed = true
-                    }
+                    if (vm.endStage()) endArmed = false
+                    else endArmed = vm.isEndConfirmArmed()
                 },
+                enabled = !endingStage && state.connected,
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = if (endArmed) PulsePalette.Rose else MaterialTheme.colorScheme.surfaceVariant,
                     contentColor = if (endArmed) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -380,7 +378,7 @@ private fun StageControls(
                         contentDescription = if (endArmed) "Tap again to end the stage" else "End the stage for everyone"
                         stateDescription = if (endArmed) "Confirm required" else "First tap"
                     },
-            ) { Text(if (endArmed) "Tap again to end" else "End stage") }
+            ) { Text(if (endingStage) "Ending…" else if (endArmed) "Tap again to end" else "End stage") }
         } else {
             OutlinedButton(
                 onClick = {

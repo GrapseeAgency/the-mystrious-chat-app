@@ -139,7 +139,7 @@ final class PulseGoRoomRelay {
     private let connection: (Bool) -> Void
     private let emit: (PulseSocketClient.Signal) -> Void
     private let transmitDenied: (String) -> Void
-    private let moderationUnconfirmed: (String) -> Void
+    private let moderationUnconfirmed: (String, Bool) -> Void
     private let roomUnavailable: (String) -> Void
     private var active: Seat?
     private var controls: [Intent] = []
@@ -153,7 +153,7 @@ final class PulseGoRoomRelay {
     init(client: PulseAPIClient, current: @escaping () -> Bool, foreground: @escaping () -> Bool,
          connection: @escaping (Bool) -> Void, emit: @escaping (PulseSocketClient.Signal) -> Void,
          transmitDenied: @escaping (String) -> Void, roomUnavailable: @escaping (String) -> Void,
-         moderationUnconfirmed: @escaping (String) -> Void) {
+         moderationUnconfirmed: @escaping (String, Bool) -> Void) {
         self.client = client
         self.current = current
         self.foreground = foreground
@@ -184,7 +184,7 @@ final class PulseGoRoomRelay {
             lastPress = UUID()
             controls.removeAll {
                 ($0.event == "voice:ptt" && $0.fields["on"] as? Bool == true) ||
-                $0.event == "stage:approve" || $0.event == "stage:mute"
+                $0.event == "stage:approve" || $0.event == "stage:mute" || $0.event == "stage:end"
             }
             audio.removeAll()
             reader?.cancel(); reader = nil
@@ -242,16 +242,22 @@ final class PulseGoRoomRelay {
         case "stage:approve", "stage:mute":
             guard let target = raw["targetUserId"] as? String, validIdentity(target),
                   let proof = raw["moderationProof"] as? String, validStageReview(proof) else {
-                if canUse { moderationUnconfirmed(room) }
+                if canUse { moderationUnconfirmed(room, false) }
                 return
             }
             fields["target"] = target
+            fields["moderationProof"] = proof
+        case "stage:end":
+            guard let proof = raw["moderationProof"] as? String, validStageReview(proof) else {
+                if canUse { moderationUnconfirmed(room, true) }
+                return
+            }
             fields["moderationProof"] = proof
         case "space:move":
             guard let x = raw["x"] as? Double, let y = raw["y"] as? Double, x.isFinite, y.isFinite else { return }
             fields = ["x": min(1, max(0, x)), "y": min(1, max(0, y))]
             controls.removeAll { $0.room == room && $0.event == event }
-        case "voice:join", "space:join", "voice:leave", "stage:leave", "space:leave", "stage:end": break
+        case "voice:join", "space:join", "voice:leave", "stage:leave", "space:leave": break
         default: return
         }
         guard canUse || event.hasSuffix(":leave") || event == "voice:ptt" else { return }
@@ -267,9 +273,9 @@ final class PulseGoRoomRelay {
             if controls.count >= 32 { return }
         }
         var intent = Intent(room: room, event: event, fields: fields, press: press)
-        if event == "stage:approve" || event == "stage:mute" {
+        if event == "stage:approve" || event == "stage:mute" || event == "stage:end" {
             guard let seat = active, seat.room == room, seat.instance != nil else {
-                moderationUnconfirmed(room)
+                moderationUnconfirmed(room, event == "stage:end")
                 return
             }
             intent.reviewedSeat = seat
@@ -313,7 +319,7 @@ final class PulseGoRoomRelay {
         guard let seat = active, seat.room == work.room else { return }
         if let reviewed = work.reviewedSeat, let at = work.reviewedAt,
            reviewed !== seat || ProcessInfo.processInfo.systemUptime - at > 4 {
-            moderationUnconfirmed(work.room)
+            moderationUnconfirmed(work.room, work.event == "stage:end")
             return
         }
         if joins { seat.wanted[kind] = work.fields }
@@ -338,8 +344,8 @@ final class PulseGoRoomRelay {
         } catch {
             guard !Task.isCancelled, current(), !stopped, active === seat else { return }
             let status = (error as? PulseAPIClient.Failure)?.status
-            if canUse && (work.event == "stage:approve" || work.event == "stage:mute") {
-                moderationUnconfirmed(work.room)
+            if canUse && (work.event == "stage:approve" || work.event == "stage:mute" || work.event == "stage:end") {
+                moderationUnconfirmed(work.room, work.event == "stage:end")
             }
             if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press == lastPress {
                 transmitDenied(work.room)

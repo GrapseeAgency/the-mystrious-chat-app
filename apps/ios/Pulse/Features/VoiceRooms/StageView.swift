@@ -14,6 +14,7 @@ struct StageView: View {
 
     @State private var endConfirm = StageEndConfirm()
     @State private var endResetTask: Task<Void, Never>?
+    @State private var endReviewedHost: WireStagePerson?
 
     var body: some View {
         ScrollView {
@@ -46,6 +47,11 @@ struct StageView: View {
             if !model.stage.joined {
                 model.joinStage(conversationId: conversationId)
             }
+        }
+        .onChange(of: model.stage.state?.host) { _, _ in
+            endResetTask?.cancel()
+            endConfirm.reset()
+            endReviewedHost = nil
         }
         .onDisappear {
             // ST-7 - close = leave (reopen lands as a plain listener).
@@ -371,22 +377,28 @@ struct StageView: View {
     /// ST-5 - two-tap End with a 2600 ms reset (pure StageEndConfirm).
     private var endStageButton: some View {
         Button {
-            let nowMs = Date().timeIntervalSince1970 * 1000
-            if endConfirm.tap(nowMs: nowMs) {
+            guard let current = model.stage.state?.host else { return }
+            if endReviewedHost != current { endConfirm.reset() }
+            let nowMs = ProcessInfo.processInfo.systemUptime * 1000
+            if endConfirm.tap(nowMs: nowMs), let reviewed = endReviewedHost {
                 endResetTask?.cancel()
+                endReviewedHost = nil
                 PulseHaptics.warning()
-                model.endStage()
+                model.endStage(reviewedHost: reviewed)
             } else {
+                endReviewedHost = current
                 PulseHaptics.tap()
                 endResetTask?.cancel()
                 endResetTask = Task {
                     try? await Task.sleep(nanoseconds: UInt64(StageEndConfirm.resetMs * 1_000_000))
                     guard !Task.isCancelled else { return }
                     endConfirm.reset()
+                    endReviewedHost = nil
                 }
             }
         } label: {
-            Label(endConfirm.armed ? "Tap again to end" : "End stage", systemImage: "xmark.octagon.fill")
+            Label(model.stageEndPending ? "Ending…" : endConfirm.armed ? "Tap again to end" : "End stage",
+                  systemImage: "xmark.octagon.fill")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(endConfirm.armed ? .white : PulseTheme.rose500)
                 .frame(maxWidth: .infinity)
@@ -394,7 +406,8 @@ struct StageView: View {
                 .background(Capsule().fill(endConfirm.armed ? AnyShapeStyle(PulseTheme.rose500) : AnyShapeStyle(PulseTheme.chipFill)))
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("End stage")
+        .disabled(model.stageEndPending || !model.stage.isHost)
+        .accessibilityLabel(model.stageEndPending ? "Waiting for the stage to end" : "End stage")
         .accessibilityHint(endConfirm.armed ? "Tap again within 3 seconds to confirm" : "Requires two taps")
     }
 

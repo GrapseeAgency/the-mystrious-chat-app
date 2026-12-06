@@ -2215,9 +2215,8 @@ public final class PulseSession: ObservableObject {
            emit: { [weak self] event in self?.handle(event) },
            transmitDenied: { [weak self] room in self?.voiceRooms?.rejectNativeTransmit(room: room) },
            roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) },
-           moderationUnconfirmed: { [weak self] room in
-               guard let self, self.voiceRooms?.stage.conversationId == room, self.voiceRooms?.stage.isHost == true else { return }
-               self.toasts.show("Stage change not confirmed. Review the current roster before trying again.")
+           moderationUnconfirmed: { [weak self] room, ending in
+               self?.voiceRooms?.stageChangeUnconfirmed(room: room, ending: ending)
            })
         nativeRoomRelay = rooms
         defer {

@@ -221,7 +221,7 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
  case "stage:join":
   if p.stageEnded{return "",false,fail(410,"The stage ended.")}
   if !p.stage{p.stage=true;p.speaker=false;p.talking=false;p.gate=0;p.voiceGeneration++;p.stageRevision++}
-  if r.host==""&&(!r.hadHost||c.Host){r.host=owner;r.hadHost=true;p.hand=time.Time{}}
+  if r.host==""&&(!r.hadHost||c.Host){r.host=owner;r.hadHost=true;p.hand=time.Time{};p.stageRevision++}
  case "stage:leave":
   if !p.stage {changed=false} else {p.voiceGeneration++;p.stageRevision++}
   if r.host==owner{r.host=""}
@@ -242,7 +242,8 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
   if c.Event=="stage:mute"{target.talking=false;target.gate=0;target.talkAt=time.Time{}}
   target.speaker=c.Event=="stage:approve";target.hand=time.Time{};target.stageRevision++
  case "stage:end":
-  if r.host!=owner||!p.stage{return "",false,fail(403,"Current stage host required.")}
+  if r.host!=owner||!p.stage||p.stageEnded{return "",false,fail(403,"Current stage host required.")}
+  if c.ModerationProof!=p.stageReview(){return "",false,fail(409,"Review the current stage before ending it.")}
   for _,peer:=range r.seats{if peer.stage{
    peer.stageEnded=true;peer.talking,peer.speaker,peer.gate=false,false,0
    peer.hand=time.Time{};peer.stageRevision++
@@ -409,7 +410,7 @@ func (h *nativeRoomRelay) feedProjection(p *nativeRelaySeat,after uint64,fromNow
    if peer.talking&&r.canSpeak(peer){talking=append(talking,peer.owner)}
   }
   if p.stage&&!p.stageEnded&&peer.stage&&!peer.stageEnded{
-   if r.host==p.owner&&peer!=p&&(peer.speaker||!peer.hand.IsZero()){
+   if r.host==p.owner&&(peer==p||peer.speaker||!peer.hand.IsZero()){
     identity.ModerationProof=peer.stageReview()
    }
    switch{
