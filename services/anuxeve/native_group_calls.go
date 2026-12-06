@@ -419,15 +419,24 @@ func (s *server) nativeGroupCallFeed(w http.ResponseWriter, r *http.Request) err
 	if err != nil {
 		return err
 	}
+	retire := func(reason, message string) error {
+		if err := tx.Commit(); err != nil {
+			return err
+		}
+		respond(w, http.StatusGone, map[string]any{"error": message, "code": "group_call_admission_retired",
+			"retirement": map[string]any{"version": 1, "ownerId": owner, "conversationId": room,
+				"callId": call, "joinAttemptId": attempt, "requestedAfter": after, "reason": reason}})
+		return nil
+	}
 	if state.ID != call {
-		return fail(410, "Group call ended.")
+		return retire("call_ended", "Group call ended.")
 	}
 	ok, err := renewNativeGroupCall(ctx, tx, call, owner, hashToken(bearer(r)), attempt)
 	if err != nil {
 		return err
 	}
 	if !ok {
-		return fail(410, "Group call admission ended.")
+		return retire("admission_ended", "Group call admission ended.")
 	}
 	rows, err := tx.QueryContext(ctx, `SELECT sig.seq,sig.event,sig.payload FROM native_group_call_signals sig
  JOIN native_group_calls c ON c.id=sig.call_id JOIN rooms r ON r.id=c.room_id
@@ -464,6 +473,6 @@ func (s *server) nativeGroupCallFeed(w http.ResponseWriter, r *http.Request) err
 		return err
 	}
 	respond(w, 200, map[string]any{"ownerId": owner, "version": 1, "joinAttemptId": attempt,
-		"state": state, "signals": events, "nextCursor": next, "hasMore": more})
+		"state": state, "signals": events, "requestedAfter": after, "nextCursor": next, "hasMore": more})
 	return nil
 }

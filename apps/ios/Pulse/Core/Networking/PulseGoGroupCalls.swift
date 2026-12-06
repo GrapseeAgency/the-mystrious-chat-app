@@ -71,6 +71,18 @@ struct GoGroupFeed: Decodable {
     let signals: [Signal]
     let nextCursor: Int64
     let hasMore: Bool
+    let requestedAfter: Int64?
+}
+
+struct GoGroupAdmissionRetirement: Decodable, Equatable, Sendable {
+    let version: Int
+    let ownerId: String, conversationId: String, callId: String, joinAttemptId: String, reason: String
+    let requestedAfter: Int64
+
+    func confirms(owner: String, room: String, call: String, attempt: String, after: Int64) -> Bool {
+        version == 1 && ownerId == owner && conversationId == room && callId == call &&
+            joinAttemptId == attempt && requestedAfter == after && ["call_ended", "admission_ended"].contains(reason)
+    }
 }
 
 struct GoGroupRing: Decodable {
@@ -106,6 +118,7 @@ final class PulseGoGroupCalls {
     private let available: () -> Bool
     private let emit: (String, [String: Any]) -> Void
     private let disconnected: () -> Void
+    private let credentialRetired: (Error) async -> Bool
     private var admission: Admission?
     private var loop: Task<Void, Never>?
     private var tail: Task<Void, Never>?
@@ -116,12 +129,14 @@ final class PulseGoGroupCalls {
     private(set) var ready = false
 
     init(client: PulseAPIClient, current: @escaping () -> Bool, available: @escaping () -> Bool,
-         emit: @escaping (String, [String: Any]) -> Void, disconnected: @escaping () -> Void) {
+         emit: @escaping (String, [String: Any]) -> Void, disconnected: @escaping () -> Void,
+         credentialRetired: @escaping (Error) async -> Bool) {
         self.client = client
         self.current = current
         self.available = available
         self.emit = emit
         self.disconnected = disconnected
+        self.credentialRetired = credentialRetired
     }
 
     var isReady: Bool { ready && current() && available() }
@@ -231,6 +246,9 @@ final class PulseGoGroupCalls {
                 }
             } catch {
                 guard self.serial == batch, self.current(), self.admission?.attempt == attempt else { return }
+                if await self.credentialRetired(error) { return }
+                guard !Task.isCancelled, self.serial == batch, self.current(),
+                      self.admission?.attempt == attempt else { return }
                 // A peer can leave during negotiation. Wait for the roster
                 // feed to remove them rather than disconnecting everyone.
                 if event != "gcall:join", let error = error as? PulseAPIClient.Failure, error.status == 410 { return }
@@ -243,35 +261,66 @@ final class PulseGoGroupCalls {
     private func poll() async {
         var failures = 0
         var nextRingRead: TimeInterval = 0
+        var ringRead: Task<Void, Never>?
+        var lastRingProof: TimeInterval?
+        var ringFailures = 0
+        defer { ringRead?.cancel() }
         while current(), !Task.isCancelled {
             guard available() else {
+                ringRead?.cancel()
                 reset()
+                lastRingProof = nil
+                ringFailures = 0
                 nextRingRead = 0
                 try? await Task.sleep(nanoseconds: 1_000_000_000)
                 continue
             }
             do {
                 let now = ProcessInfo.processInfo.systemUptime
-                if now >= nextRingRead {
-                    nextRingRead = now + 2
-                    do {
-                        let page = try await client.goGroupRings()
-                        guard current(), available(), !Task.isCancelled else { continue }
-                        ready = true
-                        updateRings(page.rings, confirmsAbsence: page.confirmsAbsence)
-                    } catch {
-                        guard current(), available(), !Task.isCancelled else { continue }
-                        let failure = error as? PulseAPIClient.Failure
-                        if admission == nil || failure?.status == 401 { throw error }
-                        nextRingRead = now + TimeInterval(max(2, failure?.retryAfter ?? 0))
-                        // A failed rings lookup is not negative proof for an admitted call.
+                if ringRead == nil, now >= nextRingRead {
+                    ringRead = Task { @MainActor in
+                        defer { ringRead = nil }
+                        do {
+                            let page = try await client.goGroupRings()
+                            guard current(), available(), !Task.isCancelled else { return }
+                            let confirmedAt = ProcessInfo.processInfo.systemUptime
+                            lastRingProof = confirmedAt
+                            nextRingRead = confirmedAt + 2
+                            ringFailures = 0
+                            ready = true
+                            updateRings(page.rings, confirmsAbsence: page.confirmsAbsence)
+                        } catch {
+                            guard current(), available(), !Task.isCancelled else { return }
+                            if await credentialRetired(error) { return }
+                            guard current(), available(), !Task.isCancelled else { return }
+                            ringFailures = min(4, ringFailures + 1)
+                            let retry = (error as? PulseAPIClient.Failure)?.retryAfter ?? 0
+                            nextRingRead = ProcessInfo.processInfo.systemUptime + Double(max(1 << ringFailures, retry))
+                        }
                     }
                 }
+                updateRings([], confirmsAbsence: false)
+                if admission == nil, ready, now - (lastRingProof ?? 0) >= 8 { reset() }
                 var backlog = false
                 if let a = admission, let prior = a.state {
-                    let page = try await client.goGroupFeed(room: a.room, call: prior.callId, attempt: a.attempt, after: a.cursor)
+                    let page: GoGroupFeed
+                    do {
+                        page = try await client.goGroupFeed(room: a.room, call: prior.callId, attempt: a.attempt, after: a.cursor)
+                    } catch let failure as PulseAPIClient.Failure {
+                        guard current(), available(), !Task.isCancelled else { continue }
+                        guard let ended = failure.groupCallRetirement, failure.status == 410,
+                              ended.confirms(owner: client.userId, room: a.room, call: prior.callId,
+                                             attempt: a.attempt, after: a.cursor) else { throw failure }
+                        if admission?.attempt == a.attempt {
+                            admission = nil
+                            emit("gcall:admission-ended", ["conversationId": a.room, "callId": prior.callId,
+                                 "joinAttemptId": a.attempt, "reason": ended.reason])
+                        }
+                        continue
+                    }
                     guard current(), available(), !Task.isCancelled else { continue }
                     if admission?.attempt == a.attempt {
+                        ready = true
                         admission?.state = page.state
                         admission?.cursor = page.nextCursor
                         admission?.confirmedAt = ProcessInfo.processInfo.systemUptime
@@ -286,14 +335,14 @@ final class PulseGoGroupCalls {
                 try await Task.sleep(nanoseconds: backlog ? 70_000_000 : (admission == nil ? 1_000_000_000 : 650_000_000))
             } catch {
                 guard current(), !Task.isCancelled else { return }
+                if await credentialRetired(error) { return }
+                guard current(), !Task.isCancelled else { return }
                 let failure = error as? PulseAPIClient.Failure
-                let terminal = [401, 403, 404, 410].contains(failure?.status ?? 0)
                 let retry = failure?.retryAfter ?? 0
-                let held = !terminal && admission.map {
+                let held = admission.map {
                     $0.confirmedAt > 0 && ProcessInfo.processInfo.systemUptime - $0.confirmedAt + TimeInterval(max(2, retry)) <= 12
                 } == true
                 if !held { reset() }
-                nextRingRead = 0
                 failures = min(failures + 1, 4)
                 let delay = held ? min(1 << failures, 2) : (1 << failures)
                 let seconds = max(delay, retry)

@@ -733,6 +733,13 @@ public final class PulseGroupCallEngine: ObservableObject {
                 pendingIce[peerId, default: []].append(ice)
             }
 
+        case "gcall:admission-ended":
+            if let joinAttemptId, raw["joinAttemptId"] as? String == joinAttemptId, matchesJoinedCall(raw) {
+                teardownMedia()
+                uiState = .ended
+                summary = raw["reason"] as? String == "call_ended" ? "Call ended" : "This device is no longer in the call"
+            }
+
         case "gcall:ended":
             // An admission reply is not a call-wide termination, even if an
             // old and current attempt reference the same observed call ID.

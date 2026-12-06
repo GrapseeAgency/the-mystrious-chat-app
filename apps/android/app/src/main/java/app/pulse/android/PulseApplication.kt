@@ -235,7 +235,7 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
                             requestNativeCallAlertRefresh()
                     app.pulse.domain.repository.PulseEvent.NativeCallAlertsChanged -> requestNativeCallAlertRefresh()
                     is app.pulse.domain.repository.PulseEvent.GroupCallSignal ->
-                        if(event.signal.event in setOf("gcall:ended","gcall:state"))
+                        if(event.signal.event in setOf("gcall:ended","gcall:state","gcall:admission-ended"))
                             requestNativeCallAlertRefresh()
                     else->Unit
                 }

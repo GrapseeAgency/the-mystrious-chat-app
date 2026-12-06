@@ -2344,9 +2344,13 @@ public final class PulseSession: ObservableObject {
             self?.isForeground == true && media?.nativeIceServers != nil
         }, emit: { [weak self, weak groupEngine] in
             groupEngine?.handleGroupCallSignal(event: $0, raw: $1)
-            if ["gcall:ended","gcall:state"].contains($0){self?.reconcileCallAlerts()}
+            if ["gcall:ended","gcall:state","gcall:admission-ended"].contains($0){self?.reconcileCallAlerts()}
         }, disconnected: { [weak groupEngine] in
             groupEngine?.handleSocketDisconnected()
+        }, credentialRetired: { [weak self, weak groupStore] error in
+            guard let self, let groupStore else { return false }
+            return await self.confirmNativeCallCredentialRetired(error: error, client: client, epoch: epoch,
+                                                                 accountStore: groupStore)
         })
         engine.$state.receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.restartReadAttention()
@@ -2419,7 +2423,7 @@ public final class PulseSession: ObservableObject {
         if wasReady{callEngine?.handleSocketDisconnected()}
     }
 
-    private func confirmDirectCallCredentialRetired(
+    private func confirmNativeCallCredentialRetired(
         error: Error, client: PulseAPIClient, epoch: UUID, accountStore: PulseStore?
     ) async -> Bool {
         guard (error as? PulseAPIClient.Failure)?.status == 401, !Task.isCancelled,
@@ -2508,7 +2512,7 @@ public final class PulseSession: ObservableObject {
                 try await Task.sleep(nanoseconds:page.signals.count==100 ? 100_000_000 : (latest.isEmpty ? 2_000_000_000 : 750_000_000))
             }catch{
                 guard current() else{return}
-                if await confirmDirectCallCredentialRetired(error: error, client: client, epoch: epoch,
+                if await confirmNativeCallCredentialRetired(error: error, client: client, epoch: epoch,
                                                             accountStore: accountStore) { return }
                 guard current() else { return }
                 let wait = max(min(30, 1 << min(failures + 1, 5)), (error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
@@ -2548,7 +2552,7 @@ public final class PulseSession: ObservableObject {
                 }
             }catch{
                 guard self.ownsSignedRoomRead(client, generation: epoch, store: accountStore), self.nativeCallSendEpoch == sendEpoch else { return }
-                if await self.confirmDirectCallCredentialRetired(error: error, client: client, epoch: epoch,
+                if await self.confirmNativeCallCredentialRetired(error: error, client: client, epoch: epoch,
                                                                  accountStore: accountStore) { return }
                 guard !Task.isCancelled, self.nativeCallSendEpoch == sendEpoch,
                       self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }

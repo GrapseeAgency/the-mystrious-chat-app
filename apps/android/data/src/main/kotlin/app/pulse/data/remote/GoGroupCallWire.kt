@@ -69,11 +69,12 @@ internal data class GoGroupEvent(val seq: Long, val event: String, val payload: 
 internal data class GoGroupFeed(
     val ownerId: String, val version: Int, val joinAttemptId: String, val state: GoGroupState,
     val signals: List<GoGroupEvent>, val nextCursor: Long, val hasMore: Boolean,
+    val requestedAfter: Long? = null,
 ) {
     fun verify(owner: String, room: String, call: String, attempt: String, after: Long) = apply {
         state.verify(room)
         if (ownerId != owner || version != 1 || joinAttemptId != attempt || state.callId != call ||
-            state.members.none { it.id == owner && it.participantVersion == attempt } ||
+            (requestedAfter != null && requestedAfter != after) || state.members.none { it.id == owner && it.participantVersion == attempt } ||
             signals.size > 64 || (hasMore && signals.size != 64)) {
             throw SerializationException("Group call feed identity was not confirmed")
         }

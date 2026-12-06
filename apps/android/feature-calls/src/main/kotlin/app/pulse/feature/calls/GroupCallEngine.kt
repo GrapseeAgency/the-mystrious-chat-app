@@ -602,6 +602,16 @@ class GroupCallEngine @Inject constructor(
             GroupCallEvents.ANSWER -> handleAnswer(s)
             GroupCallEvents.ICE -> handleIce(s)
 
+            "gcall:admission-ended" -> {
+                if (matchesGroupCall(s, joinedConvId, currentCallId) &&
+                    matchesPendingGroupAttempt(s, joinedConvId, joinAttemptId)) {
+                    teardownMedia()
+                    phase = UiPhase.ENDED
+                    _snapshot.value = _snapshot.value.copy(phase = phase, summary =
+                        if (s.reason == "call_ended") "Call ended" else "This device is no longer in the call")
+                }
+            }
+
             GroupCallEvents.ENDED -> {
                 // Admission replies must never fall through to call-wide end
                 // handling: a newer attempt may target the very same call ID.

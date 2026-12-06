@@ -8,6 +8,15 @@ data class ReadRetirement(val version: Int, val userId: String, val conversation
             userId == owner && conversationId == room && messageId == message && readIntent == intent
 }
 
+data class GroupCallAdmissionRetirement(
+    val ownerId: String, val conversationId: String, val callId: String,
+    val joinAttemptId: String, val requestedAfter: Long, val reason: String,
+) {
+    fun confirms(owner: String, room: String, call: String, attempt: String, after: Long): Boolean =
+        ownerId == owner && conversationId == room && callId == call && joinAttemptId == attempt &&
+            requestedAfter == after && reason in setOf("call_ended", "admission_ended")
+}
+
 data class DeleteItemRefusal(val ownerId:String,val roomId:String,val messageId:String,val reason:String)
 fun PulseResult.Failure.confirmedDeleteItemRefusal(owner:String,room:String,id:String):String? {
     val proof=deletionRefusal ?: return null
@@ -86,6 +95,7 @@ sealed interface PulseResult<out T> {
         val storyUploadExpiry: StoryUploadExpiry? = null,
         val deletionRefusal: DeleteItemRefusal? = null,
         val profileAudioExpiry: ProfileAudioExpiry? = null,
+        val groupCallRetirement: GroupCallAdmissionRetirement? = null,
     ) : PulseResult<Nothing> {
         fun retiresRead(owner: String, room: String, message: String, intent: String): Boolean =
             status in setOf(403, 404, 410) && readRetirement?.matches(owner, room, message, intent) == true

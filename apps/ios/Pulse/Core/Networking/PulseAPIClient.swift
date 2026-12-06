@@ -66,6 +66,7 @@ public struct PulseAPIClient: Sendable {
         public var receiptClientId: String?
         public var readRetirement: ReadRetirement?
         var credentialProofVersion: Int? = nil
+        var groupCallRetirement: GoGroupAdmissionRetirement? = nil
         var storyUploadExpiry: StoryUploadExpiry? = nil
         var profileAudioExpiry: ProfileAudioExpiry? = nil
 
@@ -4292,7 +4293,7 @@ public struct PulseAPIClient: Sendable {
             "?callId=\(q(call))&joinAttemptId=\(q(attempt))&after=\(after)")
         let state = result.state
         guard result.ownerId == userId, result.version == 1, result.joinAttemptId == attempt,
-              state.confirmed(room: room), state.callId == call,
+              result.requestedAfter == nil || result.requestedAfter == after, state.confirmed(room: room), state.callId == call,
               state.members.contains(where: { $0.id == userId && $0.participantVersion == attempt }),
               result.signals.count <= 64, !result.hasMore || result.signals.count == 64 else {
             throw Failure(kind: .validation, message: "Group call feed identity was not confirmed.")
@@ -6647,6 +6648,10 @@ public struct PulseAPIClient: Sendable {
                 .compactMap { $0 }.max()
             var failure = Failure(kind: kind, message: message, code: code, suggestion: suggestion, status: http.statusCode, retryAfter: retryAfter, receiptClientId: receiptClientId,
                 readRetirement: (try? decoder.decode(ReadRetirementEnvelope.self, from: data))?.readRetirement)
+            if code == "group_call_admission_retired", http.statusCode == 410 {
+                struct AdmissionRefusal: Decodable { let retirement: GoGroupAdmissionRetirement }
+                failure.groupCallRetirement = (try? decoder.decode(AdmissionRefusal.self, from: data))?.retirement
+            }
             if code == "credential_unavailable", http.statusCode == 401 {
                 struct Rejection: Decodable { let sessionProofVersion: Int }
                 failure.credentialProofVersion = (try? decoder.decode(Rejection.self, from: data))?.sessionProofVersion

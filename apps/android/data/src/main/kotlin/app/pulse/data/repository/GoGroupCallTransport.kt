@@ -10,7 +10,12 @@ import app.pulse.domain.model.GroupCallSignalData
 import app.pulse.domain.model.GroupCallSignalOut
 import app.pulse.domain.sync.messageExpiryEpochMs
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import app.pulse.data.remote.GoGroupRings
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.buildJsonObject
@@ -124,43 +129,68 @@ internal class GoGroupCallTransport(
             }
             val ack = response.valueOrThrow()
             if (signal.event != "gcall:join") return@withLock null
-            check(lastConfirmed && available()) { "Group call transport became unavailable." }
+            check(available()) { "Group call transport became unavailable." }
             val state = checkNotNull(ack.state)
             check(state.kind == kind && (signal.expectedCallId == null || signal.expectedCallId == state.callId))
             admission = Admission(signal.conversationId, attempt, kind, signal.expectedCallId, state)
+            lastConfirmed = true
+            ready(true)
             admission
         }
         if (roster != null && admission?.attempt == roster.attempt) emit(roster.state.asSignal())
     }
 
     suspend fun run() {
+        val worker = CoroutineScope(currentCoroutineContext())
         var nextRings = 0L
+        var ringRead: Deferred<PulseResult<GoGroupRings>>? = null
+        var lastRingProof: Long? = null
+        var ringFailures = 0
         var failures = 0
         try {
             while (current()) {
                 if (!available()) {
+                    ringRead?.cancel()
+                    if (ringRead?.isCompleted == true) ringRead = null
                     clear()
+                    lastRingProof = null
                     nextRings = 0L
+                    ringFailures = 0
                     delay(1_000)
                     continue
                 }
                 try {
                     val now = SystemClock.elapsedRealtime()
-                    if (now >= nextRings) {
-                        nextRings = now + 2_000
-                        val ringsReply = client.goGroupRings(owner)
-                        checkCurrent()
-                        if (!available()) continue
-                        if (ringsReply is PulseResult.Success) {
-                            lastConfirmed = true
-                            ready(true)
-                            updateRings(ringsReply.value.rings, ringsReply.value.confirmsAbsence)
-                        } else if (ringsReply is PulseResult.Failure) {
-                            // Incoming-rings availability does not decide whether
-                            // an already-admitted call still has a valid feed.
-                            if (admission == null || ringsReply.status == 401) ringsReply.valueOrThrow()
-                            nextRings = now + maxOf(2_000L, (ringsReply.retryAfter ?: 0) * 1_000L)
+                    val completed = ringRead?.takeIf { it.isCompleted }
+                    if (completed != null) {
+                        ringRead = null
+                        if (!completed.isCancelled) {
+                            val ringsReply = completed.await()
+                            checkCurrent()
+                            if (!available()) continue
+                            when (ringsReply) {
+                                is PulseResult.Success -> {
+                                    ringFailures = 0
+                                    nextRings = now + 2_000
+                                    lastRingProof = now
+                                    lastConfirmed = true
+                                    ready(true)
+                                    updateRings(ringsReply.value.rings, ringsReply.value.confirmsAbsence)
+                                }
+                                is PulseResult.Failure -> {
+                                    ringFailures = (ringFailures + 1).coerceAtMost(4)
+                                    nextRings = now + maxOf(1_000L shl ringFailures,
+                                        (ringsReply.retryAfter ?: 0) * 1_000L)
+                                }
+                            }
                         }
+                    }
+                    // A slow discovery read never delays renewing an admission.
+                    if (ringRead == null && now >= nextRings) ringRead = worker.async { client.goGroupRings(owner) }
+                    updateRings(emptyList(), confirmsAbsence = false)
+                    if (admission == null && lastConfirmed && now - (lastRingProof ?: 0L) >= 8_000L) {
+                        lastConfirmed = false
+                        ready(false)
                     }
                     val a = admission
                     var backlog = false
@@ -169,6 +199,19 @@ internal class GoGroupCallTransport(
                         checkCurrent()
                         if (!available()) continue
                         if (admission?.attempt == a.attempt) {
+                            val ended = (response as? PulseResult.Failure)?.groupCallRetirement
+                                ?.takeIf { it.confirms(owner, a.room, a.state.callId, a.attempt, a.cursor) }
+                            if (ended != null) {
+                                val matched = write.withLock {
+                                    if (admission?.attempt != a.attempt) false else {
+                                        admission = null
+                                        true
+                                    }
+                                }
+                                if (matched) emit(GroupCallSignalData("gcall:admission-ended", callId = a.state.callId,
+                                    conversationId = a.room, joinAttemptId = a.attempt, reason = ended.reason))
+                                continue
+                            }
                             val page = response.valueOrThrow()
                             val accepted = write.withLock {
                                 if (admission?.attempt != a.attempt) false else {
@@ -177,6 +220,8 @@ internal class GoGroupCallTransport(
                                 }
                             }
                             if (accepted && admission?.attempt == a.attempt) {
+                                lastConfirmed = true
+                                ready(true)
                                 if (a.state != page.state) emit(page.state.asSignal())
                                 for (signal in page.signals) {
                                     if (admission?.attempt != a.attempt) break
@@ -195,16 +240,15 @@ internal class GoGroupCallTransport(
                     val failure = e as? GroupTransportError
                     val elapsed = admission?.let { SystemClock.elapsedRealtime() - it.confirmedAt }
                     val retryMs = (failure?.retrySeconds ?: 0) * 1_000L
-                    val held = elapsed != null && elapsed + maxOf(2_000L, retryMs) <= 12_000L &&
-                        failure?.status !in setOf(401, 403, 404, 410)
+                    val held = elapsed != null && elapsed + maxOf(2_000L, retryMs) <= 12_000L
                     if (!held) clear()
-                    nextRings = 0L
                     failures = (failures + 1).coerceAtMost(4)
                     val backoff = if (held) (1_000L shl failures).coerceAtMost(2_000L) else (1_000L shl failures)
                     delay(maxOf(backoff, retryMs))
                 }
             }
         } finally {
+            ringRead?.cancel()
             if (current()) ready(false)
         }
     }
@@ -239,9 +283,9 @@ internal class GoGroupCallTransport(
         }
     }
 
-    private class GroupTransportError(message: String?, val retrySeconds: Int?, val status: Int?) : IllegalStateException(message)
+    private class GroupTransportError(message: String?, val retrySeconds: Int?) : IllegalStateException(message)
     private fun <T> PulseResult<T>.valueOrThrow(): T = when (this) {
         is PulseResult.Success -> value
-        is PulseResult.Failure -> throw GroupTransportError(message, retryAfter, status)
+        is PulseResult.Failure -> throw GroupTransportError(message, retryAfter)
     }
 }

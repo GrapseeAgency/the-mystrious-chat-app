@@ -325,6 +325,7 @@ class PulseApi(
         var storyUploadExpiry: app.pulse.core.result.StoryUploadExpiry? = null
         var profileAudioExpiry: app.pulse.core.result.ProfileAudioExpiry? = null
         var readRetirement: app.pulse.core.result.ReadRetirement? = null
+        var groupCallRetirement: app.pulse.core.result.GroupCallAdmissionRetirement? = null
         try {
             val json = PulseJson.parseToJsonElement(body)
             if (json is JsonObject) {
@@ -370,6 +371,21 @@ class PulseApi(
                 (json["code"] as? kotlinx.serialization.json.JsonPrimitive)?.let {
                     if (it.isString) code = it.content
                 }
+                if (status == 410 && code == "group_call_admission_retired") {
+                    val proof = json["retirement"] as? JsonObject
+                    val scope = listOf("ownerId", "conversationId", "callId", "joinAttemptId", "reason")
+                    if (proof != null && proof["version"] == JsonPrimitive(1) && scope.all {
+                        (proof[it] as? JsonPrimitive)?.isString == true
+                    }) {
+                        val after = (proof["requestedAfter"] as? JsonPrimitive)?.takeUnless { it.isString }?.content?.toLongOrNull()
+                        if (after != null && after >= 0L) {
+                            val fields = scope.map { (proof[it] as JsonPrimitive).content }
+                            groupCallRetirement = app.pulse.core.result.GroupCallAdmissionRetirement(
+                                fields[0], fields[1], fields[2], fields[3], after, fields[4],
+                            )
+                        }
+                    }
+                }
                 (json["suggestion"] as? kotlinx.serialization.json.JsonPrimitive)?.let {
                     if (it.isString) suggestion = it.content
                 }
@@ -391,7 +407,7 @@ class PulseApi(
         if (status == 401 && notifyAuthFailure) onAuthInvalid(message)
         retryAfter = listOfNotNull(retryAfter?.takeIf { it > 0 }, retryAfterSeconds(retryHeader, serverDate)).maxOrNull()
         val base = PulseResult.fromHttp(status, message)
-        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal, profileAudioExpiry=profileAudioExpiry)
+        return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal, profileAudioExpiry=profileAudioExpiry, groupCallRetirement=groupCallRetirement)
     }
 
     // Only an explicit service marker selects the new transport. An
@@ -2768,34 +2784,39 @@ class PulseApi(
     private fun goGroupPath(room: String, action: String) =
         "/api/v2/native-group-calls/${anuxeveQuery(room)}/$action"
 
-    internal suspend fun goGroupState(owner: String, room: String): PulseResult<GoGroupState> =
-        get(goGroupPath(room, "state"), fresh = true) { raw ->
+    internal suspend fun goGroupState(owner: String, room: String): PulseResult<GoGroupState> = signedCallAttempt(owner) {
+        get(goGroupPath(room, "state"), fresh = true, notifyAuthFailure = false) { raw ->
             val result = PulseJson.decodeFromString(GoGroupStateReceipt.serializer(), raw)
             if (result.ownerId != owner || result.version != 1) {
                 throw kotlinx.serialization.SerializationException("Group call state owner was not confirmed")
             }
             result.state.verify(room)
         }
+    }
 
-    internal suspend fun goGroupRings(owner: String): PulseResult<GoGroupRings> =
-        get("/api/v2/native-group-calls/rings", fresh = true) {
+    internal suspend fun goGroupRings(owner: String): PulseResult<GoGroupRings> = signedCallAttempt(owner) {
+        get("/api/v2/native-group-calls/rings", fresh = true, notifyAuthFailure = false) {
             PulseJson.decodeFromString(GoGroupRings.serializer(), it).verify(owner)
         }
+    }
 
-    internal suspend fun goGroupFeed(owner: String, room: String, call: String, attempt: String, after: Long): PulseResult<GoGroupFeed> =
-        get(goGroupPath(room, "feed") + "?callId=${anuxeveQuery(call)}&joinAttemptId=${anuxeveQuery(attempt)}&after=$after", fresh = true) {
+    internal suspend fun goGroupFeed(owner: String, room: String, call: String, attempt: String, after: Long): PulseResult<GoGroupFeed> = signedCallAttempt(owner) {
+        get(goGroupPath(room, "feed") + "?callId=${anuxeveQuery(call)}&joinAttemptId=${anuxeveQuery(attempt)}&after=$after", fresh = true, notifyAuthFailure = false) {
             PulseJson.decodeFromString(GoGroupFeed.serializer(), it).verify(owner, room, call, attempt, after)
         }
+    }
 
-    internal suspend fun goGroupSend(owner: String, room: String, call: String, attempt: String, event: String, body: JsonObject): PulseResult<GoGroupAck> =
-        post(goGroupPath(room, "signals"), body) {
+    internal suspend fun goGroupSend(owner: String, room: String, call: String, attempt: String, event: String, body: JsonObject): PulseResult<GoGroupAck> = signedCallAttempt(owner) {
+        post(goGroupPath(room, "signals"), body, notifyAuthFailure = false) {
             PulseJson.decodeFromString(GoGroupAck.serializer(), it).verify(owner, room, call, attempt, event)
         }
+    }
 
-    internal suspend fun goGroupRing(owner: String, room: String, call: String, attempt: String): PulseResult<GoGroupAck> =
-        post(goGroupPath(room, "ring"), buildJsonObject { put("callId", call); put("joinAttemptId", attempt) }) {
+    internal suspend fun goGroupRing(owner: String, room: String, call: String, attempt: String): PulseResult<GoGroupAck> = signedCallAttempt(owner) {
+        post(goGroupPath(room, "ring"), buildJsonObject { put("callId", call); put("joinAttemptId", attempt) }, notifyAuthFailure = false) {
             PulseJson.decodeFromString(GoGroupAck.serializer(), it).verify(owner, room, call, attempt, null)
         }
+    }
 
     /**
      * GET /api/group-call-state?conversationId= - probe for an ONGOING group
