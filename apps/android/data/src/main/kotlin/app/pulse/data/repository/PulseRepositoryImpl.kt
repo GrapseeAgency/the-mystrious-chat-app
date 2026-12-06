@@ -803,7 +803,9 @@ class PulseRepositoryImpl constructor(
         var fingerprint:String?=null
         var nextFull=0L
         var nextHintRepair=0L
-        var streamHint=false
+        var repairPending = true
+        var repair: kotlinx.coroutines.Deferred<Long>? = null
+        var lastRepairRoom: String? = null
         var nextHeartbeat=0L
         var activityRevision=0L
         var publishedProfileAudio=false
@@ -821,7 +823,11 @@ class PulseRepositoryImpl constructor(
                     stream?.cancel()
                     stream = null
                     hints.tryReceive()
-                    streamHint=false
+                    repair?.cancel()
+                    if (repair?.isCompleted == true) repair = null
+                    repairPending = true
+                    nextFull = 0L
+                    nextHintRepair = 0L
                     heartbeat?.cancel()
                     heartbeat = null
                     nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L;heartbeatFailures=0
@@ -927,59 +933,85 @@ class PulseRepositoryImpl constructor(
                         }
                     }
                 }
-                if(reconnected || snapshot.fingerprint!=fingerprint || now>=nextFull ||
-                    (streamHint && now>=nextHintRepair)){
-                    // Drain the trigger, not hints arriving during suspended reads.
-                    val changed = reconnected || snapshot.fingerprint != fingerprint || streamHint
-                    streamHint = false
-                    if (changed) inboxRefreshVersion.incrementAndGet()
-                    try{
-                        // Retirement proof precedes inbox/history merging. Never
-                        // infer deletion from a missing inbox item or failed GET.
-                        val moreRetirements = reconcileDmReceiptPage(owner, epoch, binding)
-                        requireSignedRoomRead(binding)
-                        val inbox=refreshConversations()
-                        var roomsOK=true
-                        var moreMessages=false
-                        for(room in observedLiveRooms.keys.toList().sorted().take(12)){
-                            requireSignedRoomRead(binding)
-                            if (!dmRetired(room)) {
-                                if (refreshMessagesWindow(room, limit = 200, pageBudget = 6,
-                                        onContinuation = { moreMessages = true }).isFailure) roomsOK = false
-                                requireSignedRoomRead(binding)
-                                if (room.startsWith("g_") && !dmRetired(room) && refreshTopics(room).isFailure) roomsOK = false
-                            }
-                        }
-                        requireSignedRoomRead(binding)
-                        fetchSettings()
-                        eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                if (reconnected || snapshot.fingerprint != fingerprint) repairPending = true
+                fingerprint = snapshot.fingerprint
+                val completedRepair = repair?.takeIf { it.isCompleted }
+                if (completedRepair != null) {
+                    repair = null
+                    if (!completedRepair.isCancelled) {
+                        val retryIn = completedRepair.await()
                         val settledAt = android.os.SystemClock.elapsedRealtime()
-                        // Track the observed hint even if repair is partial; the
-                        // retry deadline then avoids hammering a failing room.
-                        fingerprint = snapshot.fingerprint
-                        nextFull = settledAt + when {
-                            !roomsOK || inbox.isFailure -> 5_000L
-                            moreRetirements || moreMessages -> 2_000L
-                            else -> 30_000L
+                        nextFull = settledAt + retryIn
+                        nextHintRepair = settledAt + minOf(retryIn, 10_000L)
+                    } else {
+                        repairPending = true
+                    }
+                }
+                if (repair == null && (now >= nextFull || (repairPending && now >= nextHintRepair))) {
+                    val invalidateInbox = repairPending
+                    repairPending = false
+                    val ordered = observedLiveRooms.keys.toList().sorted()
+                    val start = lastRepairRoom?.let { after -> ordered.indexOfFirst { it > after } }
+                        ?.takeIf { it >= 0 } ?: 0
+                    val batch = ordered.drop(start).take(12)
+                    val moreRooms = start + batch.size < ordered.size
+                    lastRepairRoom = if (moreRooms) batch.lastOrNull() else null
+                    repair = worker.async {
+                        fun eligible() = current() && foregroundProcess()
+                        suspend fun requireRepair() {
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            if (!eligible()) throw kotlinx.coroutines.CancellationException("Foreground repair ended")
                         }
-                        nextHintRepair = settledAt + 10_000L
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        fingerprint = snapshot.fingerprint
-                        nextFull = android.os.SystemClock.elapsedRealtime() + 5_000L
-                        Log.w(TAG, "Go reconciliation deferred", e)
+                        try {
+                            requireRepair()
+                            // Invalidate at the repair boundary, not for every
+                            // live signal while this signed inbox read is running.
+                            if (invalidateInbox) inboxRefreshVersion.incrementAndGet()
+                            val moreRetirements = reconcileDmReceiptPage(owner, epoch, binding, ::eligible)
+                            requireRepair()
+                            val inbox = refreshBoundConversations(binding, ::eligible)
+                            var roomsOK = true
+                            var moreMessages = false
+                            for (room in batch) {
+                                requireRepair()
+                                if ((observedLiveRooms[room] ?: 0) > 0 && !dmRetired(room)) {
+                                    if (refreshMessagesWindow(room, limit = 200, pageBudget = 2,
+                                            onContinuation = { moreMessages = true },
+                                            allowed = ::eligible).isFailure) {
+                                        roomsOK = false
+                                    }
+                                    requireRepair()
+                                    if ((observedLiveRooms[room] ?: 0) > 0 && room.startsWith("g_") && !dmRetired(room) &&
+                                        refreshBoundTopics(room, binding, ::eligible).isFailure) roomsOK = false
+                                }
+                            }
+                            requireRepair()
+                            fetchSettings(::eligible)
+                            requireRepair()
+                            eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+                            when {
+                                !roomsOK || inbox.isFailure -> 5_000L
+                                moreRetirements || moreMessages || moreRooms -> 2_000L
+                                else -> 30_000L
+                            }
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (error: Exception) {
+                            Log.w(TAG, "Go reconciliation deferred", error)
+                            5_000L
+                        }
                     }
                 }
                 // Preserve the periodic presence/typing read and cap wakeups
                 // from bursty invalidations. A lost hint only delays the next read.
                 delay(500)
-                if (kotlinx.coroutines.withTimeoutOrNull(1_500) { hints.receive() } != null) streamHint = true
+                if (kotlinx.coroutines.withTimeoutOrNull(1_500) { hints.receive() } != null) repairPending = true
             }
         } finally {
             stream?.cancel()
             reconnectFlush?.cancel()
             heartbeat?.cancel()
+            repair?.cancel()
             hints.cancel()
             if (current() || (viewerId == owner && attachmentSession == epoch && sessionTokenStore.invalidated.value)) {
                 connectedFlow.value = false
@@ -1236,10 +1268,10 @@ class PulseRepositoryImpl constructor(
      * no-op (offline-first: the local blob stays authoritative).
      */
     private val settingsReadSequence = java.util.concurrent.atomic.AtomicLong()
-    private suspend fun fetchSettings() {
+    private suspend fun fetchSettings(allowed: () -> Boolean = { true }) {
         val binding = captureSignedGateway() ?: return
         val readSequence = settingsReadSequence.incrementAndGet()
-        fun ownsRead() = signedGatewayCurrent(binding) && settingsReadSequence.get() == readSequence
+        fun ownsRead() = allowed() && signedGatewayCurrent(binding) && settingsReadSequence.get() == readSequence
         if (!ownsRead()) return
         prefsLocalStore.parkLegacyRoomTheme(binding.account.owner, binding.account.gateway, ::ownsRead)
         val readTicket = prefsLocalStore.settingsReadTicket()
@@ -2397,9 +2429,15 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun refreshConversations(): Result<Unit> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to refresh the inbox."))
+        return refreshBoundConversations(binding)
+    }
+
+    private suspend fun refreshBoundConversations(
+        binding: SignedGatewayBinding, allowed: () -> Boolean = { true },
+    ): Result<Unit> {
         val version = inboxRefreshVersion.get()
         val request = inboxRequestSequence.incrementAndGet()
-        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to refresh the inbox."))
         val owner = binding.account.owner
         val epoch = binding.account.epoch
         return when (val r = inSignedGateway(binding) { it.conversations(owner) }) {
@@ -2408,13 +2446,13 @@ class PulseRepositoryImpl constructor(
                     inboxSnapshotMutex.withLock {
                         val accepted = database.withTransaction {
                             requireConversationOwner(owner, epoch)
-                            if (!signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
+                            if (!allowed() || !signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             if (request < inboxCommittedRequest) return@withTransaction false
                             val rows = r.value.conversations.filterNot{dmRetired(it.id)}.map { ConversationEntity.from(it.toDomain(owner)) }
                             conversationDao.clearAllConversations()
                             conversationDao.upsertAll(rows)
                             requireConversationOwner(owner, epoch)
-                            if (!signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
+                            if (!allowed() || !signedGatewayCurrent(binding) || version != inboxRefreshVersion.get()) throw SupersededConversationSnapshot()
                             true
                         }
                         // Record only a committed transaction. A failed write or
@@ -2428,7 +2466,7 @@ class PulseRepositoryImpl constructor(
                     return Result.failure(IllegalStateException("Inbox changed while refreshing. Retry to reconcile."))
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (signedGatewayCurrent(binding)) Result.success(Unit)
+                if (allowed() && signedGatewayCurrent(binding)) Result.success(Unit)
                 else Result.failure(IllegalStateException("The original inbox gateway changed."))
             }
             is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
@@ -2459,6 +2497,7 @@ class PulseRepositoryImpl constructor(
         topicId: String? = null,
         pageBudget: Int = Int.MAX_VALUE,
         onContinuation: () -> Unit = {},
+        allowed: () -> Boolean = { true },
     ): Result<Unit> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
         val owner = binding.account.owner
@@ -2466,8 +2505,8 @@ class PulseRepositoryImpl constructor(
         val go = goLiveMode
         fun requireScope() {
             requireSignedRoomRead(binding)
-            if (goLiveMode != go) {
-                throw kotlinx.coroutines.CancellationException("Recovery gateway changed")
+            if (goLiveMode != go || !allowed()) {
+                throw kotlinx.coroutines.CancellationException("Recovery gateway or foreground scope changed")
             }
         }
         return messageRefreshLocks.getOrPut(conversationId) { Mutex() }.withLock {
@@ -8649,11 +8688,14 @@ class PulseRepositoryImpl constructor(
         return refreshBoundTopics(conversationId, binding)
     }
 
-    private suspend fun refreshBoundTopics(room: String, binding: SignedGatewayBinding): Result<Unit> {
+    private suspend fun refreshBoundTopics(
+        room: String, binding: SignedGatewayBinding, allowed: () -> Boolean = { true },
+    ): Result<Unit> {
         val clock = topicClock(room)
         val ticket = clock.incrementAndGet()
         fun requireSnapshot() {
             requireSignedRoomRead(binding)
+            if (!allowed()) throw kotlinx.coroutines.CancellationException("Topic recovery scope changed")
             if (clock.get() != ticket) throw SupersededTopicSnapshot()
         }
         return try {
@@ -10137,6 +10179,7 @@ class PulseRepositoryImpl constructor(
     private val retirementSweepMutex = Mutex()
     private suspend fun reconcileDmReceiptPage(
         owner: String, epoch: String, binding: SignedGatewayBinding? = captureSignedGateway(),
+        allowed: () -> Boolean = { true },
     ): Boolean = retirementSweepMutex.withLock {
         if (binding == null || binding.account.owner != owner || binding.account.epoch != epoch) return@withLock false
         val gateway = binding.account.gateway
@@ -10144,6 +10187,7 @@ class PulseRepositoryImpl constructor(
         val key = "retirement-receipts:v1|" + recoveryKey(owner, gateway, go, "")
         fun currentGateway(): Boolean {
             requireSignedRoomRead(binding)
+            if (!allowed()) throw kotlinx.coroutines.CancellationException("Retirement recovery scope changed")
             return goLiveMode == go
         }
         try {

@@ -2097,11 +2097,15 @@ public final class PulseSession: ObservableObject {
         var activityRevision:Int64=0
         var publishedProfileAudio=false
         var nextHintRepair: TimeInterval = 0
+        var repair: Task<Void, Never>?
+        var repairPending = true
+        var repairedRoom: String?
         var failures=0
         var heartbeat: Task<Void, Never>?
         var heartbeatFailures = 0
         defer {
             heartbeat?.cancel()
+            repair?.cancel()
             if ownsSignedRoomRead(client, generation: epoch, store: accountStore) { stopNativeRefreshStream() }
         }
         while current() && goLiveMode{
@@ -2109,6 +2113,9 @@ public final class PulseSession: ObservableObject {
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
                 rooms.chatConnection(false)
                 heartbeat?.cancel(); heartbeat = nil
+                repair?.cancel()
+                repairPending = true
+                nextFull = 0; nextHintRepair = 0
                 nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0;heartbeatFailures=0
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
             }
@@ -2193,49 +2200,69 @@ public final class PulseSession: ObservableObject {
                     readGate.restartDwell(now:now);readFailureCount=0;scheduleVisibleRead(after:PulseReadReceiptGate.dwell)
                     flushPendingSettings();flushPendingProfilePatches();requestSavedSync();flushOutbox()
                 }
-                if reconnected || live.fingerprint != fingerprint || now >= nextFull ||
-                    (nativeRefreshPending && now >= nextHintRepair) {
-                    let changed = reconnected || live.fingerprint != fingerprint || nativeRefreshPending
-                    nativeRefreshPending = false
-                    if changed { accountStore?.invalidateConversationSnapshots() }
-                    do {
-                        let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
-                        guard current(),isForeground else{continue}
-                        // Repair the durable cache before triggering mounted inbox feeds.
-                        let recovery: RoomRecovery
-                        if let room = activeRoomId { recovery = await revalidateRoomHeadless(room) }
-                        else { recovery = .complete }
-                        guard current(),isForeground else{continue}
-                        await prefs?.syncFromServer(api: client, isCurrent: { [weak self] in
-                            self?.ownsSignedRoomRead(client, generation: epoch, store: accountStore) == true
-                        })
-                        guard current(),isForeground else{continue}
-                        realtimeRefreshTick += 1
-                        noteInboxChanged(invalidateSnapshots: false)
-                        refreshOwnProfile()
-                        signals.send(.privateFeedsChanged(userId: owner))
-                        let settledAt = ProcessInfo.processInfo.systemUptime
-                        fingerprint = live.fingerprint
-                        nextHintRepair = settledAt + 10
-                        if moreRetirements || recovery == .continuation { nextFull = settledAt + 2 }
-                        else if recovery == .deferred { nextFull = settledAt + 5 }
-                        else { nextFull = settledAt + 30 }
-                    } catch {
-                        guard current(), isForeground else { continue }
-                        if (error as? PulseAPIClient.Failure)?.kind == .auth { throw error }
-                        // A confirmed live session is not disconnected just
-                        // because one repair failed. Do not mark it as repaired.
-                        fingerprint = live.fingerprint
-                        let settledAt = ProcessInfo.processInfo.systemUptime
-                        nextFull = settledAt + 5
-                        nextHintRepair = settledAt + 5
+                if reconnected || live.fingerprint != fingerprint || nativeRefreshPending ||
+                    activeRoomId != repairedRoom {
+                    repairPending = true
+                }
+                nativeRefreshPending = false
+                fingerprint = live.fingerprint
+                if repair == nil, now >= nextFull || (repairPending && now >= nextHintRepair) {
+                    let invalidateInbox = repairPending
+                    repairPending = false
+                    let room = activeRoomId
+                    repairedRoom = room
+                    repair = Task { @MainActor in
+                        defer { repair = nil }
+                        func allowed() -> Bool {
+                            current() && isForeground && goLiveMode
+                        }
+                        guard allowed() else { return }
+                        if invalidateInbox { accountStore?.invalidateConversationSnapshots() }
+                        do {
+                            let moreRetirements = try await reconcileRetirementPage(owner: owner, epoch: epoch, client: client)
+                            guard allowed() else { return }
+                            let recovery: RoomRecovery
+                            if let room, room == activeRoomId { recovery = await revalidateRoomHeadless(room) }
+                            else { recovery = .complete }
+                            guard allowed() else { return }
+                            await prefs?.syncFromServer(api: client, isCurrent: { [weak self] in
+                                !Task.isCancelled && self?.isForeground == true &&
+                                    self?.ownsSignedRoomRead(client, generation: epoch, store: accountStore) == true
+                            })
+                            guard allowed() else { return }
+                            realtimeRefreshTick += 1
+                            noteInboxChanged(invalidateSnapshots: false)
+                            refreshOwnProfile()
+                            signals.send(.privateFeedsChanged(userId: owner))
+                            let settled = ProcessInfo.processInfo.systemUptime
+                            let retry: TimeInterval
+                            if moreRetirements || recovery == .continuation { retry = 2 }
+                            else if recovery == .deferred { retry = 5 }
+                            else { retry = 30 }
+                            nextFull = settled + retry
+                            nextHintRepair = settled + min(retry, 10)
+                        } catch {
+                            guard allowed() else { return }
+                            if (error as? PulseAPIClient.Failure)?.status == 401 {
+                                do { try await client.confirmAnuxeveSession() }
+                                catch PulseAPIClient.SignedSessionProofError.credentialRetired {
+                                    guard allowed() else { return }
+                                    noteAuthFailure("Sign in again.")
+                                    return
+                                } catch { /* A repair refusal alone does not prove retirement. */ }
+                            }
+                            guard allowed() else { return }
+                            let retry = max(5, (error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
+                            nextFull = ProcessInfo.processInfo.systemUptime + Double(retry)
+                            nextHintRepair = nextFull
+                        }
                     }
                 }
                 // Bound burst-driven snapshot reads while preserving the
                 // existing foreground presence/typing and reconnect cadence.
                 for _ in 0..<4 {
                     try await Task.sleep(nanoseconds: 500_000_000)
-                    if !isForeground || (nativeRefreshPending &&
+                    if !isForeground || (repair == nil && nativeRefreshPending &&
                         ProcessInfo.processInfo.systemUptime >= nextHintRepair) { break }
                 }
             }catch{
