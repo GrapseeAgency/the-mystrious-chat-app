@@ -881,7 +881,7 @@ private struct RoomContent: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     searchOpen.toggle()
-                    if !searchOpen { searchQuery = "" }
+                    if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
                 } label: {
                     Image(systemName: searchOpen ? "xmark.circle.fill" : "magnifyingglass")
                 }
@@ -1645,14 +1645,14 @@ private struct RoomContent: View {
         .accessibilityLabel("Mention suggestions")
     }
 
-    // ── room search (server q= + local window filter, jump on tap) ──
+    // ── room-scoped signed search and exact result navigation ──
     private var roomSearchPanel: some View {
         let seasonal = PulseTheme.activeUiTheme.seasonalAppearance != nil
         return VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : Color.secondary)
-                TextField("Search this chat", text: $searchQuery)
+                TextField(viewModel.activeTopicId == nil ? "Search this chat" : "Search this topic", text: $searchQuery)
                     .textFieldStyle(.plain)
                     .tint(PulseTheme.emberGlowTop)
                     .autocorrectionDisabled()
@@ -1672,15 +1672,15 @@ private struct RoomContent: View {
             if !viewModel.searchResults.isEmpty {
                 List(viewModel.searchResults, id: \.id) { hit in
                     Button {
+                        guard viewModel.openRoomSearchHit(hit, session: session) else { return }
                         searchOpen = false
                         searchQuery = ""
-                        viewModel.jumpTo(hit.id)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(hit.displayAuthorName)
+                            Text(hit.searchSenderName)
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(PulseTheme.emberGlowTop)
-                            HighlightedSnippet(content: hit.interactionPreview ?? hit.content, query: searchQuery)
+                            HighlightedSnippet(content: hit.content.flatMap { $0.isEmpty ? nil : $0 } ?? hit.fileName ?? "Attachment", query: searchQuery)
                                 .lineLimit(2)
                         }
                     }
@@ -1690,7 +1690,26 @@ private struct RoomContent: View {
                 .scrollContentBackground(seasonal ? .hidden : .automatic)
                 .frame(maxHeight: 220)
             }
+            if let error = viewModel.roomSearchError {
+                HStack {
+                    Text(error).font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Retry") { viewModel.retryRoomSearch(searchQuery, session: session) }.disabled(viewModel.searching)
+                }.padding(12)
+            } else if viewModel.roomSearchNext != nil {
+                Button(viewModel.searching ? "Loading…" : "More results") { viewModel.loadMoreRoomSearch(session: session) }
+                    .disabled(viewModel.searching).padding(8)
+            } else if viewModel.roomSearchConfirmed && !viewModel.searching && viewModel.searchResults.isEmpty {
+                Text("No matches found.").font(.caption).foregroundStyle(.secondary).padding(12)
+            }
         }
+        .onChange(of: viewModel.activeTopicId) { _, _ in viewModel.searchInRoom(searchQuery, session: session) }
+        .onReceive(session.inboxSnapshots) { rooms in
+            if !rooms.contains(where: { $0.id == conversation.id }) {
+                viewModel.cancelRoomSearch(); searchQuery = ""; searchOpen = false
+            }
+        }
+        .onDisappear { viewModel.cancelRoomSearch() }
         .transition(.move(edge: .top).combined(with: .opacity))
     }
 
@@ -4532,8 +4551,11 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var jumpThreadRoot: WireChatMessage?
     private(set) var jumpThreadReplyId: String?
     func consumeThreadJump() { jumpThreadRoot = nil; jumpThreadReplyId = nil }
-    @Published private(set) var searchResults: [WireChatMessage] = []
+    @Published private(set) var searchResults: [WireSearchMessage] = []
     @Published private(set) var searching = false
+    @Published private(set) var roomSearchNext: String?
+    @Published private(set) var roomSearchError: String?
+    @Published private(set) var roomSearchConfirmed = false
     @Published var editingTarget: WireChatMessage?
     @Published var staged: StagedMedia?
     @Published var caption = "" {
@@ -5219,12 +5241,7 @@ final class RoomViewModel: ObservableObject {
             $0.pinnedAt != nil && PulseRemediationLogic.isVisiblePreview($0)
         }
         if nextPins != pins { pins = nextPins }
-        let nextSearch = searchResults.map { current[$0.id] ?? $0 }.filter {
-            PulseRemediationLogic.isVisiblePreview($0) &&
-                $0.content.localizedCaseInsensitiveContains(activeSearchQuery)
-        }
-
-        if nextSearch != searchResults { searchResults = nextSearch }
+        pruneRoomSearch()
         let expired = messages.filter { !PulseRemediationLogic.isAlive($0.expiresAt) }
         if !expired.isEmpty {
             let alive = messages.filter { PulseRemediationLogic.isAlive($0.expiresAt) }
@@ -5607,55 +5624,152 @@ final class RoomViewModel: ObservableObject {
         return true
     }
 
-    // ── room search (server q= + local window filter) ───────
-
+    // ── signed room search: a result page is not a timeline mutation ──
     private var searchTask: Task<Void, Never>?
-    private var activeSearchQuery = ""
+    private var activeSearchQuery = Data()
+    private var roomSearchScope: ReviewedRoomMediaScope?
+    private var searchTicket = UUID()
+    private var consumedSearchCursors = Set<String>()
+    private var searchResultRevisions: [String: UInt64] = [:]
+
+    func cancelRoomSearch() {
+        searchTask?.cancel(); searchTask = nil; searchTicket = UUID()
+        activeSearchQuery = Data(); roomSearchScope = nil
+        searchResults = []; consumedSearchCursors = []; searchResultRevisions = [:]
+        roomSearchNext = nil; roomSearchError = nil; searching = false; roomSearchConfirmed = false
+    }
+
+    private func pruneRoomSearch() {
+        guard !searchResults.isEmpty, let session else { return }
+        guard let scope = roomSearchScope, scope.currentStore(session, requireVisible: true) != nil,
+              scope.topic == activeTopicId else { cancelRoomSearch(); return }
+        let visible = searchResults.filter { hit in
+            guard let revision = searchResultRevisions[hit.id] else { return false }
+            return hit.isVisibleSearchHit() && session.acceptsSyncMessage(hit.id, startedAt: revision)
+        }
+        if visible != searchResults { searchResults = visible }
+    }
 
     func searchInRoom(_ query: String, session: PulseSession) {
-        searchTask?.cancel()
-        let trimmed = query.trimmingCharacters(in: .whitespaces)
-        activeSearchQuery = trimmed
-        let epoch = session.sessionGeneration, client = session.api, store = session.store
-        guard trimmed.count >= 2 else {
-            searchResults = []
-            searching = false
+        cancelRoomSearch()
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        guard trimmed.utf16.count <= 64 else { roomSearchError = "Use 64 characters or fewer."; return }
+        guard let scope = ReviewedRoomMediaScope(session: session, room: conversationId, visit: readVisitID, topic: activeTopicId) else {
+            roomSearchError = "Reopen search from this chat."
             return
         }
-        searching = true
+        activeSearchQuery = Data(trimmed.utf8); roomSearchScope = scope
+        requestRoomSearch(trimmed, scope: scope, cursor: nil, session: session)
+    }
+
+    func retryRoomSearch(_ query: String, session: PulseSession) {
+        if roomSearchNext != nil { loadMoreRoomSearch(session: session) }
+        else { searchInRoom(query, session: session) }
+    }
+
+    func loadMoreRoomSearch(session: PulseSession) {
+        guard !searching, let cursor = roomSearchNext, let scope = roomSearchScope,
+              let query = String(data: activeSearchQuery, encoding: .utf8) else { return }
+        requestRoomSearch(query, scope: scope, cursor: cursor, session: session)
+    }
+
+    private func requestRoomSearch(_ query: String, scope: ReviewedRoomMediaScope, cursor: String?, session: PulseSession) {
+        guard let store = scope.currentStore(session, requireVisible: true), scope.topic == activeTopicId else { return }
+        let ticket = UUID(), client = session.api
+        searchTicket = ticket; searching = true; roomSearchError = nil
         searchTask = Task { [weak self] in
-            // 220 ms debounce - the room-search rhythm (web room-search-page;
-            // the GLOBAL chats search keeps its own 250 ms).
-            try? await Task.sleep(nanoseconds: 220_000_000)
-            guard let self, !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
-            let watermark = session.messageRevision
-            let snapshotRequest = store?.beginMessageSnapshot()
-            var hits: [WireChatMessage] = []
-            if let page = try? await client.messages(conversationId: self.conversationId, limit: 100, before: nil, query: trimmed) {
-                hits = page.messages
+            guard let self else { return }
+            defer { if self.searchTicket == ticket { self.searching = false; self.searchTask = nil } }
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && self.searchTicket == ticket && self.activeSearchQuery == Data(query.utf8) &&
+                    self.activeTopicId == scope.topic && scope.currentStore(session, requireVisible: true) === store
             }
-            guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.activeSearchQuery == trimmed else { return }
-            // Refresh existing window rows before it is used to reconcile
-            // detached search selections on the visibility clock.
-            let eligible = hits.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
-            let accepted = (try? store?.mergeMessages(eligible, snapshotRequest: snapshotRequest)) ?? []
-            let byId = Dictionary(accepted.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-            self.messages = self.messages.map { byId[$0.id] ?? $0 }
-            // Merge the live loaded window (covers rows newer than the
-            // server's scan window and the offline case).
-            let local = self.messages.filter { $0.content.lowercased().contains(trimmed.lowercased()) }
-            var seenIds = Set<String>()
-            var merged: [WireChatMessage] = []
-            let current = (try? store?.currentMessageSnapshot(hits + local)) ?? local
-            for row in current {
-                guard row.deletedAt == nil, PulseRemediationLogic.isAlive(row.expiresAt),
-                      row.content.localizedCaseInsensitiveContains(trimmed) else { continue }
-                if seenIds.insert(row.id).inserted { merged.append(row) }
+            do {
+                if cursor == nil { try await Task.sleep(nanoseconds: 260_000_000) }
+                guard current() else { return }
+                let watermark = session.messageRevision
+                let page = try await client.searchMessages(query, cursor: cursor, room: scope.room, topic: scope.topic)
+                guard current() else { return }
+                let hits = page.messages ?? []
+                let prior = Set(self.searchResultRevisions.keys)
+                let last = self.searchResults.last.flatMap { hit in hit.createdAt.map { PulseHistoryCursor(createdAt: $0, id: hit.id) } }
+                let first = hits.first.flatMap { hit in hit.createdAt.map { PulseHistoryCursor(createdAt: $0, id: hit.id) } }
+                guard !hits.contains(where: { prior.contains($0.id) }),
+                      page.nextCursor.map({ !self.consumedSearchCursors.contains($0) }) ?? true,
+                      last == nil || first == nil || first!.precedes(last!) else {
+                    self.roomSearchError = "Search returned a repeated page."
+                    return
+                }
+                if let cursor { self.consumedSearchCursors.insert(cursor) }
+                for hit in hits { self.searchResultRevisions[hit.id] = watermark }
+                self.searchResults.append(contentsOf: hits.filter {
+                    $0.isVisibleSearchHit() && session.acceptsSyncMessage($0.id, startedAt: watermark)
+                })
+                self.roomSearchNext = page.nextCursor
+                self.roomSearchConfirmed = true
+            } catch {
+                if current() { self.roomSearchError = "Couldn’t confirm this search." }
             }
-            merged.sort { (PulseFormat.date($0.createdAt) ?? .distantPast) < (PulseFormat.date($1.createdAt) ?? .distantPast) }
-            self.searchResults = Array(merged.prefix(30))
-            self.searching = false
         }
+    }
+
+    @discardableResult
+    func openRoomSearchHit(_ hit: WireSearchMessage, session: PulseSession) -> Bool {
+        guard let scope = roomSearchScope, let store = scope.currentStore(session, requireVisible: true),
+              scope.topic == activeTopicId, searchResults.contains(hit), hit.conversationId == scope.room,
+              (try? store.isDmRetired(scope.room)) == false,
+              hit.isVisibleSearchHit(), let revision = searchResultRevisions[hit.id],
+              session.acceptsSyncMessage(hit.id, startedAt: revision) else { return false }
+        cancelRoomSearch(); cancelHistory()
+        jumpThreadRoot = nil; jumpThreadReplyId = nil
+        let ticket = historyGeneration, client = session.api
+        historyTask = Task { [weak self] in
+            guard let self else { return }
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && self.historyGeneration == ticket && self.activeTopicId == scope.topic &&
+                    scope.currentStore(session, requireVisible: true) === store
+            }
+            @MainActor func matches(_ target: WireChatMessage) -> Bool {
+                target.id == hit.id && target.conversationId == scope.room && target.topicId == hit.topicId &&
+                    target.parentId == hit.parentId && PulseRemediationLogic.isVisiblePreview(target) &&
+                    target.interactionPreview == nil
+            }
+            do {
+                let watermark = session.messageRevision, snapshot = store.beginMessageSnapshot()
+                let page = try await client.messageWindow(conversationId: scope.room, anchorId: hit.id)
+                guard current() else { return }
+                guard page.threadId == hit.parentId, let raw = page.messages.first(where: { matches($0) }) else {
+                    session.toasts.show("This message is no longer available.")
+                    return
+                }
+                if let parent = page.threadId {
+                    let thread = try await session.validatedThreadWindow(rootId: parent, roomId: scope.room, anchorId: hit.id)
+                    guard current() else { return }
+                    guard let root = thread.parent, root.topicId == hit.topicId,
+                          thread.messages.contains(where: { matches($0) }),
+                          PulseRemediationLogic.threadRootAvailable(root, roomId: scope.room, rootId: parent) else {
+                        session.toasts.show("This reply is no longer available.")
+                        return
+                    }
+                    self.jumpThreadReplyId = hit.id; self.jumpThreadRoot = root
+                } else {
+                    if session.acceptsSyncMessage(raw.id, startedAt: watermark) {
+                        _ = try store.mergeMessages([raw], snapshotRequest: snapshot)
+                    }
+                    guard current() else { return }
+                    guard let live = try store.message(id: hit.id), matches(live) else {
+                        session.toasts.show("This message is no longer available.")
+                        return
+                    }
+                    self.messages = PulseTimelineMerge.merge(self.messages, incoming: [live], topicId: scope.topic)
+                    self.scrollAndFlash(live.id)
+                }
+            } catch {
+                if current() { session.toasts.show("Couldn’t open this search result.") }
+            }
+        }
+        return true
     }
 
     func retry(session: PulseSession) async {
@@ -5676,7 +5790,7 @@ final class RoomViewModel: ObservableObject {
         }
         messages = project(river)
         pins = project(pins)
-        searchResults = project(searchResults)
+        pruneRoomSearch()
     }
 
     func draftChanged(session: PulseSession) {
