@@ -321,6 +321,29 @@ data class AnuxeveDiscoveryPreference(val visibility:String,val region:String?,v
     }
 }
 @Serializable
+data class AnuxevePasswordChangeReceipt(
+    val passwordChangeVersion: Int,
+    val ownerId: String,
+    val operationId: String? = null,
+    val state: String,
+    val changedAt: String? = null,
+    val revokedOtherSessions: Long? = null,
+) {
+    fun confirmed(owner: String, operation: String?): AnuxevePasswordChangeReceipt {
+        require(passwordChangeVersion == 1 && ownerId == owner && operationId == operation)
+        when (state) {
+            "available" -> require(operation == null && changedAt == null && revokedOtherSessions == null)
+            "unavailable" -> require(changedAt == null && revokedOtherSessions == null)
+            "unconfirmed" -> require(operation != null && changedAt == null && revokedOtherSessions == null)
+            "changed" -> require(operation != null && changedAt != null &&
+                (revokedOtherSessions ?: -1) >= 0 && runCatching { java.time.Instant.parse(changedAt) }.isSuccess)
+            else -> error("Password change status was not confirmed.")
+        }
+        return this
+    }
+}
+
+@Serializable
 data class AnuxeveDiscoverySettings(val ownerId:String,val preference:AnuxeveDiscoveryPreference,
     val canShareWorldwideRegion:Boolean=false,val worldwideRegionInput:String?=null,val resultProofVersion:Int?=null)
 @Serializable

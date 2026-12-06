@@ -324,6 +324,8 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/anuxeve/auth/session",s.logout)
  route(m,"GET /api/anuxeve/auth/security",s.security)
  route(m,"POST /api/anuxeve/auth/security",s.revokeOthers)
+ route(m,"GET /api/anuxeve/auth/security/password",s.nativeObservePasswordChange)
+ route(m,"POST /api/anuxeve/auth/security/password",s.nativeChangePassword)
  route(m,"GET /api/anuxeve/auth/security/sessions",s.nativeAccountSessions)
  route(m,"POST /api/anuxeve/auth/security/sessions/revoke",s.nativeAccountRevokeSession)
  route(m,"POST /api/anuxeve/auth/security/sessions/observe",s.nativeAccountObserveSession)

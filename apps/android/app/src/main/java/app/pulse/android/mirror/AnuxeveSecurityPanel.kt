@@ -13,6 +13,10 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +56,7 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
     var confirming by remember(bound, epoch) { mutableStateOf<AnuxeveSecurityReceipt?>(null) }
     var notice by remember(bound, epoch) { mutableStateOf<String?>(null) }
     var foregroundStamp by remember(bound, epoch) { mutableStateOf(0L) }
+    var pendingPasswordChange by remember(bound, epoch) { mutableStateOf<String?>(null) }
     fun current() = epoch != null && bound.attachmentSessionKey() == epoch && bound.viewerId == owner
     fun active() = current() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
@@ -121,6 +126,8 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
         ReviewedSignIns(bound, epoch, data?.review, current = ::active, onChanged = { scope.launch { request() } })
+        NativePasswordChangePanel(bound, epoch, pendingPasswordChange, { pendingPasswordChange = it },
+            current = ::active, onChanged = { scope.launch { request() } })
     }
     confirming?.let { snapshot ->
         AlertDialog(
@@ -140,6 +147,120 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
     }
 }
 
+
+@Composable
+private fun NativePasswordChangePanel(
+    account: PulseRepository, epoch: String?, pending: String?, setPending: (String?) -> Unit,
+    current: () -> Boolean, onChanged: () -> Unit,
+) {
+    val jobs = rememberCoroutineScope()
+    var available by remember(account, epoch) { mutableStateOf<Boolean?>(null) }
+    var loading by remember(account, epoch) { mutableStateOf(false) }
+    var open by remember(account, epoch) { mutableStateOf(false) }
+    var request by remember(account, epoch) { mutableStateOf(0) }
+    var currentPassword by remember(account, epoch) { mutableStateOf("") }
+    var nextPassword by remember(account, epoch) { mutableStateOf("") }
+    var repeatedPassword by remember(account, epoch) { mutableStateOf("") }
+    var notice by remember(account, epoch) { mutableStateOf<String?>(null) }
+    fun clearFields() { currentPassword = ""; nextPassword = ""; repeatedPassword = "" }
+    fun confirmChanged(result: app.pulse.protocol.AnuxevePasswordChangeReceipt) {
+        setPending(null)
+        open = false
+        val count = result.revokedOtherSessions ?: 0L
+        notice = if (count > 0) "Password changed. Other sign-ins were revoked."
+            else "Password changed. This sign-in stays active."
+        onChanged()
+    }
+
+    LaunchedEffect(account, epoch, request) {
+        if (!current()) return@LaunchedEffect
+        available = account.anuxevePasswordChangeState().getOrNull()?.state == "available"
+    }
+
+    Text("Password", style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
+    if (available == null) Text("Checking password options…", color = BotanicalChrome.muted)
+    if (available == false) {
+        Text("Password changes are unavailable on this gateway.", color = BotanicalChrome.muted)
+        TextButton(onClick = { available = null; request++ }) { Text("Refresh password options") }
+    }
+    if (available == true && pending != null) {
+        Text("This password change may have reached the server.", color = BotanicalChrome.muted)
+        TextButton(onClick = {
+            if (!current() || loading) return@TextButton
+            loading = true
+            jobs.launch {
+                try {
+                    val proof = account.anuxevePasswordChangeState(pending).getOrNull()
+                    currentCoroutineContext().ensureActive()
+                    if (current()) {
+                        if (proof?.state == "changed") confirmChanged(proof)
+                        else notice = "Not confirmed yet. Nothing was resent."
+                    }
+                } finally { loading = false }
+            }
+        }, enabled = !loading) { Text("Check password change") }
+        TextButton(onClick = {
+            if (current()) { setPending(null); notice = null; clearFields() }
+        }, enabled = !loading) { Text("Stop checking") }
+    } else if (available == true && !open) {
+        OutlinedButton(onClick = { if (current()) { open = true; notice = null } }, enabled = !loading,
+            modifier = Modifier.fillMaxWidth()) { Text("Change password") }
+    } else if (available == true) {
+        Text("Changing your password signs out your other sessions. This sign-in stays active.",
+            color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
+        val fields = listOf("Current password" to currentPassword, "New password" to nextPassword,
+            "Confirm new password" to repeatedPassword)
+        fields.forEachIndexed { index, field ->
+            OutlinedTextField(field.second, onValueChange = {
+                if (it.length <= 256) when (index) {
+                    0 -> currentPassword = it
+                    1 -> nextPassword = it
+                    else -> repeatedPassword = it
+                }
+            }, label = { Text(field.first) }, modifier = Modifier.fillMaxWidth(),
+                singleLine = true, visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), enabled = !loading)
+        }
+        Text("Use at least 15 characters.", color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
+        val canSubmit = currentPassword.isNotEmpty() && nextPassword != currentPassword &&
+            nextPassword == repeatedPassword && Character.codePointCount(nextPassword, 0, nextPassword.length) >= 15 &&
+            nextPassword.toByteArray(Charsets.UTF_8).size <= 256
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton(onClick = { clearFields(); open = false }, enabled = !loading) { Text("Cancel") }
+            TextButton(onClick = {
+                if (!current() || !canSubmit || loading) return@TextButton
+                val old = currentPassword
+                val replacement = nextPassword
+                val operation = java.util.UUID.randomUUID().toString()
+                clearFields()
+                setPending(operation)
+                notice = null
+                loading = true
+                jobs.launch {
+                    try {
+                        val result = account.anuxeveChangePassword(old, replacement, operation)
+                        currentCoroutineContext().ensureActive()
+                        if (!current()) return@launch
+                        val accepted = result.getOrNull()
+                        if (accepted?.state == "changed") confirmChanged(accepted)
+                        else {
+                            val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
+                            if ((refusal?.status ?: 0) in setOf(400, 401, 403, 404, 429)) {
+                                setPending(null)
+                                notice = when (refusal?.status) {
+                                    403 -> "The current password wasn’t accepted."
+                                    429 -> "Too many attempts. Try again later."
+                                    else -> "Password change was refused."
+                                }
+                            } else notice = "Password change not confirmed. Check its status before starting another."
+                        }
+                    } finally { loading = false }
+                }
+            }, enabled = canSubmit && !loading) { Text("Change password and sign out others") }
+        }
+    }
+    notice?.let { Text(it, color = BotanicalChrome.muted) }
+}
 
 /** The old bulk action remains separate. No row can grant authority to revoke
  * any other credential or the credential reviewing this page. */

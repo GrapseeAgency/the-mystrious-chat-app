@@ -2449,6 +2449,36 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func anuxevePasswordChangeState(operation: String? = nil) async throws -> AnuxevePasswordChangeReceipt {
+        let query = operation.map { "?operationId=" + q($0) } ?? ""
+        let receipt: AnuxevePasswordChangeReceipt = try await signedFreshRead("/api/anuxeve/auth/security/password" + query)
+        guard receipt.confirms(owner: userId, operation: operation) else {
+            throw Failure(kind: .validation, message: "Password change status was not confirmed.")
+        }
+        return receipt
+    }
+
+    func anuxeveChangePassword(current: String, next: String, operation: String) async throws -> AnuxevePasswordChangeReceipt {
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
+        do {
+            let body = ["currentPassword": current, "newPassword": next, "operationId": operation]
+            let raw = try await postRaw("/api/anuxeve/auth/security/password", body: body, timeoutCap: 15, rejectsRedirects: true)
+            let receipt = try decoder.decode(AnuxevePasswordChangeReceipt.self, from: raw)
+            guard receipt.state == "changed", receipt.confirms(owner: userId, operation: operation) else {
+                throw Failure(kind: .validation, message: "Password change was not confirmed.")
+            }
+            return receipt
+        } catch {
+            try Task.checkCancellation()
+            let status = (error as? Failure)?.status ?? 0
+            if ![400, 401, 403, 404, 429].contains(status),
+               let observed = try? await anuxevePasswordChangeState(operation: operation), observed.state == "changed" {
+                return observed
+            }
+            throw error
+        }
+    }
+
     public func anuxeveSecurity(revoke:Bool,review:String?=nil) async throws -> AnuxeveSecurityReceipt{
         let receipt:AnuxeveSecurityReceipt
         if revoke {
@@ -7308,6 +7338,25 @@ struct AnuxeveSignIn: Decodable, Equatable, Identifiable, Sendable {
         if platform == "android" { return "Android sign-in" }
         if platform == "ios" { return "iOS sign-in" }
         return "Other sign-in"
+    }
+}
+
+struct AnuxevePasswordChangeReceipt: Decodable, Sendable {
+    let passwordChangeVersion: Int
+    let ownerId: String, state: String
+    let operationId: String?, changedAt: String?
+    let revokedOtherSessions: Int?
+
+    func confirms(owner: String, operation: String?) -> Bool {
+        guard passwordChangeVersion == 1, ownerId == owner, operationId == operation else { return false }
+        switch state {
+        case "available": return operation == nil && changedAt == nil && revokedOtherSessions == nil
+        case "unavailable": return changedAt == nil && revokedOtherSessions == nil
+        case "unconfirmed": return operation != nil && changedAt == nil && revokedOtherSessions == nil
+        case "changed":
+            return operation != nil && changedAt.flatMap({ PulseFormat.date($0) }) != nil && (revokedOtherSessions ?? -1) >= 0
+        default: return false
+        }
     }
 }
 

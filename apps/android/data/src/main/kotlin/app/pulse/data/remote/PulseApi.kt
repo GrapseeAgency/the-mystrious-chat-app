@@ -3642,6 +3642,26 @@ class PulseApi(
         }
     }
 
+    private val passwordChangePath get() = "/api/anuxeve/auth/security/password"
+
+    internal suspend fun anuxevePasswordChangeState(owner: String, operation: String?):
+        PulseResult<app.pulse.protocol.AnuxevePasswordChangeReceipt> =
+        get(passwordChangePath + (operation?.let { "?operationId=" + anuxeveQuery(it) } ?: ""), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxevePasswordChangeReceipt.serializer(), it)
+                .confirmed(owner, operation)
+        }
+
+    internal suspend fun anuxeveChangePassword(owner: String, current: String, next: String, operation: String):
+        PulseResult<app.pulse.protocol.AnuxevePasswordChangeReceipt> =
+        post(passwordChangePath, buildJsonObject {
+            put("currentPassword", current); put("newPassword", next); put("operationId", operation)
+        }, timeoutMillis = 15_000) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxevePasswordChangeReceipt.serializer(), it)
+                .confirmed(owner, operation).also { receipt ->
+                    require(receipt.state == "changed") { "Password change was not confirmed." }
+                }
+        }
+
     suspend fun anuxeveSecurity(owner:String,revoke:Boolean,review:String?=null):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val approved=if(revoke)review?.takeIf{it.matches(Regex("^[0-9a-f]{64}$"))} else null
         if(revoke&&approved==null)return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Refresh the session review first.")

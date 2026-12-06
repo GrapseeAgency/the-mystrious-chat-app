@@ -1858,3 +1858,15 @@ BEGIN;
 ALTER TABLE sessions ADD COLUMN IF NOT EXISTS reported_platform text
  CHECK(reported_platform IN ('android','ios'));
 COMMIT;
+
+BEGIN;
+-- Opaque credential-bound receipts only; no copy of old/new passwords or hash.
+CREATE TABLE IF NOT EXISTS native_password_change_receipts (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ session_hash text NOT NULL REFERENCES sessions(token_hash) ON DELETE CASCADE,
+ operation_id text NOT NULL,
+ changed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ revoked_other_sessions bigint NOT NULL CHECK(revoked_other_sessions>=0),
+ PRIMARY KEY(owner_id,session_hash,operation_id)
+);
+COMMIT;

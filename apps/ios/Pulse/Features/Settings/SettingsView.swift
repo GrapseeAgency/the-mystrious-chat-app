@@ -1989,6 +1989,134 @@ private struct AnuxeveReviewedSignIns: View {
 }
 
 @MainActor
+private struct NativePasswordChangePanel: View {
+    @ObservedObject var session: PulseSession
+    let onChanged: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var available: Bool?
+    @State private var exposure = UUID()
+    @State private var open = false
+    @State private var currentPassword = ""
+    @State private var nextPassword = ""
+    @State private var repeatedPassword = ""
+    @State private var operation: String?
+    @State private var notice: String?
+    @State private var pendingTask: Task<Void, Never>?
+    @State private var pendingTicket: UUID?
+
+    private var canSubmit: Bool {
+        !currentPassword.isEmpty && nextPassword != currentPassword && nextPassword == repeatedPassword &&
+            nextPassword.unicodeScalars.count >= 15 && nextPassword.utf8.count <= 256
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Password").font(.subheadline.weight(.semibold))
+            if available == nil { ProgressView("Checking password options…") }
+            if available == false {
+                Text("Password changes are unavailable on this gateway.").font(.caption)
+                Button("Refresh password options") { available = nil; exposure = UUID() }
+            }
+            if available == true {
+                if let operation {
+                    Text("This password change may have reached the server.").font(.caption)
+                    Button("Check password change") { observe(operation) }.disabled(pendingTask != nil)
+                    Button("Stop checking", role: .cancel) {
+                        self.operation = nil; notice = nil; clearFields()
+                    }.disabled(pendingTask != nil)
+                } else if !open {
+                    Button("Change password") { open = true; notice = nil }
+                } else {
+                    Text("Changing your password signs out your other sessions. This sign-in stays active.").font(.caption)
+                    SecureField("Current password", text: $currentPassword).textContentType(.password)
+                    SecureField("New password", text: $nextPassword).textContentType(.newPassword)
+                    SecureField("Confirm new password", text: $repeatedPassword).textContentType(.newPassword)
+                    Text("Use at least 15 characters.").font(.caption).foregroundStyle(.secondary)
+                    Button("Change password and sign out others") { change() }.disabled(!canSubmit || pendingTask != nil)
+                    Button("Cancel", role: .cancel) { clearFields(); open = false }.disabled(pendingTask != nil)
+                }
+            }
+            if pendingTask != nil { ProgressView() }
+            if let notice { Text(notice).font(.caption) }
+        }
+        .task(id: "\(session.sessionGeneration):\(phase):\(exposure)") {
+            guard phase == .active, let store = session.store else { return }
+            let client = session.api, epoch = session.sessionGeneration
+            guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            let receipt = try? await client.anuxevePasswordChangeState()
+            guard !Task.isCancelled, phase == .active, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            available = receipt?.state == "available"
+        }
+        .onChange(of: phase) { _, next in
+            if next != .active { clearFields(); open = false }
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in
+            reset(); available = nil; exposure = UUID()
+        }
+        .onDisappear { reset() }
+    }
+
+    private func clearFields() { currentPassword = ""; nextPassword = ""; repeatedPassword = "" }
+
+    private func reset() {
+        clearFields(); open = false; operation = nil; notice = nil
+        pendingTicket = nil; pendingTask?.cancel(); pendingTask = nil
+    }
+
+    private func finish(_ receipt: AnuxevePasswordChangeReceipt) {
+        operation = nil; open = false
+        notice = (receipt.revokedOtherSessions ?? 0) > 0
+            ? "Password changed. Other sign-ins were revoked."
+            : "Password changed. This sign-in stays active."
+        onChanged()
+    }
+
+    private func change() {
+        guard phase == .active, canSubmit, pendingTask == nil, operation == nil, let store = session.store else { return }
+        let client = session.api, epoch = session.sessionGeneration
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        let old = currentPassword, next = nextPassword, id = UUID().uuidString, ticket = UUID()
+        clearFields(); operation = id; notice = nil; pendingTicket = ticket
+        pendingTask = Task { @MainActor in
+            defer { if pendingTicket == ticket { pendingTask = nil; pendingTicket = nil } }
+            func active() -> Bool {
+                !Task.isCancelled && pendingTicket == ticket &&
+                    session.ownsSignedRoomRead(client, generation: epoch, store: store)
+            }
+            guard active(), phase == .active else { return }
+            do {
+                let receipt = try await client.anuxeveChangePassword(current: old, next: next, operation: id)
+                if active() { finish(receipt) }
+            } catch {
+                guard active() else { return }
+                let status = (error as? PulseAPIClient.Failure)?.status ?? 0
+                if [400, 401, 403, 404, 429].contains(status) {
+                    operation = nil
+                    notice = status == 403 ? "The current password wasn’t accepted." :
+                        status == 429 ? "Too many attempts. Try again later." : "Password change was refused."
+                } else {
+                    notice = "Password change not confirmed. Check its status before starting another."
+                }
+            }
+        }
+    }
+
+    private func observe(_ id: String) {
+        guard phase == .active, pendingTask == nil, operation == id, let store = session.store else { return }
+        let client = session.api, epoch = session.sessionGeneration, ticket = UUID()
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        pendingTicket = ticket
+        pendingTask = Task { @MainActor in
+            defer { if pendingTicket == ticket { pendingTask = nil; pendingTicket = nil } }
+            let result = try? await client.anuxevePasswordChangeState(operation: id)
+            guard !Task.isCancelled, pendingTicket == ticket,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            if let result, result.state == "changed" { finish(result) }
+            else { notice = "Not confirmed yet. Nothing was resent." }
+        }
+    }
+}
+
 private struct AnuxeveSecurityPanel: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var phase
@@ -2032,6 +2160,7 @@ private struct AnuxeveSecurityPanel: View {
             }
             if let notice { Text(notice).font(.caption) }
             AnuxeveReviewedSignIns(session:session,bulkReview:currentData?.review) { request() }
+            NativePasswordChangePanel(session: session) { request() }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .modifier(PulseBotanicalPanelChrome())

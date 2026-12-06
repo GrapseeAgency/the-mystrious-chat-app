@@ -10810,6 +10810,18 @@ class PulseRepositoryImpl constructor(
                 return if (observed is PulseResult.Success && observed.value.state in setOf("revoked", "expired"))
                     Result.success(observed.value) else signedGatewayResult(attempt)
             }
+            override suspend fun anuxevePasswordChangeState(operation: String?) =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxevePasswordChangeState(owner, operation) })
+            override suspend fun anuxeveChangePassword(current: String, next: String, operation: String):
+                Result<app.pulse.protocol.AnuxevePasswordChangeReceipt> {
+                if (!foregroundProcess()) return Result.failure(IllegalStateException("Reopen Account Security first."))
+                val attempt = inSignedGateway(binding) { it.anuxeveChangePassword(owner, current, next, operation) }
+                if (attempt is PulseResult.Failure && attempt.status !in setOf(400, 401, 403, 404, 429)) {
+                    val observed = inSignedGateway(binding) { it.anuxevePasswordChangeState(owner, operation) }
+                    if (observed is PulseResult.Success && observed.value.state == "changed") return Result.success(observed.value)
+                }
+                return signedGatewayResult(attempt)
+            }
             override suspend fun anuxeveSecurity(revoke: Boolean, review: String?) =
                 signedGatewayResult(inSignedGateway(binding) { it.anuxeveSecurity(owner, revoke, review) })
         }
