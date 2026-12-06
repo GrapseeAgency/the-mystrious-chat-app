@@ -212,7 +212,9 @@ func (s *server) resetVerify(w http.ResponseWriter,r *http.Request)error{
  updated,err:=tx.ExecContext(ctx,"UPDATE accounts SET password_hash=$1 WHERE id=$2 AND email=$3",hash,id,email)
  if err!=nil{return err}
  if n,e:=updated.RowsAffected();e!=nil{return e}else if n!=1{return fail(400,"Invalid or expired code.")}
- if _,err=tx.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE account_id=$1 AND revoked_at IS NULL",id);err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,`WITH revoked AS (
+   UPDATE sessions SET revoked_at=clock_timestamp() WHERE account_id=$1 AND revoked_at IS NULL RETURNING account_id
+  ) INSERT INTO account_events(account_id) SELECT DISTINCT account_id FROM revoked`,id);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM auth_challenges WHERE email=$1",email);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
@@ -224,18 +226,25 @@ func (s *server) actor(r *http.Request)(string,error){
  if errors.Is(err,sql.ErrNoRows){return "",fail(401,"Sign in again.")};return id,err
 }
 func (s *server) session(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  token:=bearer(r);if token==""{return fail(401,"Sign in.")}
  // Match the active session and its account in the same database statement.
  u,err:=scanUser(s.db.QueryRowContext(r.Context(),"SELECT "+userColumns+` FROM accounts a
   JOIN sessions s ON s.account_id=a.id
   WHERE s.token_hash=$1 AND s.revoked_at IS NULL AND s.expires_at>now()`,hashToken(token)))
- if errors.Is(err,sql.ErrNoRows){return fail(401,"Sign in again.")};if err!=nil{return err}
- respond(w,200,map[string]any{"user":u});return nil
+ if errors.Is(err,sql.ErrNoRows){
+  respond(w,http.StatusUnauthorized,map[string]any{"error":"Sign in again.","code":"credential_unavailable","sessionProofVersion":1})
+  return nil
+ };if err!=nil{return err}
+ respond(w,200,map[string]any{"user":u,"sessionProofVersion":1,"ownerId":u.ID});return nil
 }
 func (s *server) logout(w http.ResponseWriter,r *http.Request)error{
  token:=bearer(r);if token==""{return fail(401,"Sign in.")};ctx:=r.Context()
- // Logout is idempotent, including after a lost acknowledgement.
- if _,err:=s.db.ExecContext(ctx,"UPDATE sessions SET revoked_at=now() WHERE token_hash=$1 AND revoked_at IS NULL",hashToken(token));err!=nil{return err}
+ // Logout is idempotent, including after a lost acknowledgement; wake
+ // active streams from the same commit, without publishing a credential ID.
+ if _,err:=s.db.ExecContext(ctx,`WITH revoked AS (
+   UPDATE sessions SET revoked_at=clock_timestamp() WHERE token_hash=$1 AND revoked_at IS NULL RETURNING account_id
+  ) INSERT INTO account_events(account_id) SELECT DISTINCT account_id FROM revoked`,hashToken(token));err!=nil{return err}
  respond(w,200,map[string]bool{"ok":true});return nil
 }
 func (s *server) security(w http.ResponseWriter,r *http.Request)error{return s.securityAction(w,r,false,"")}
@@ -287,6 +296,7 @@ func (s *server) securityAction(w http.ResponseWriter,r *http.Request,revoke boo
   // A simultaneous sign-out can remove a credential after the review
   // query. Roll back the batch rather than acknowledge a different set.
   if revoked!=other{return fail(409,"Other sessions changed. Refresh and review before revoking.")}
+  if revoked>0{if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",id);err!=nil{return err}}
   other,review,_,err=s.securityReview(ctx,tx,id,hash);if err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err}

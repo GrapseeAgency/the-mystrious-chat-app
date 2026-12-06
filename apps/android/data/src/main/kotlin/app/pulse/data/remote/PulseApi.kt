@@ -453,6 +453,7 @@ class PulseApi(
         val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return false
         if (origin.isBlank()) return false
         var confirmed = false
+        var verifyRetirement = false
         try {
             http.prepareGet("$origin/api/v2/events") {
                 header(HttpHeaders.Authorization, "Bearer $token")
@@ -462,6 +463,10 @@ class PulseApi(
                     socketTimeoutMillis = 9_000
                 }
             }.execute { response ->
+                if (response.status.value == 401) {
+                    verifyRetirement = true
+                    return@execute
+                }
                 if (response.status.value != 200 ||
                     !response.headers[HttpHeaders.ContentType]?.substringBefore(';').orEmpty()
                         .trim().equals("text/event-stream", ignoreCase = true)
@@ -500,9 +505,7 @@ class PulseApi(
                                     bearerToken() != token || recoveryGateway() != origin
                                 ) return@execute
                                 if (kind == "closed") {
-                                    // Let the normal snapshot authorization path decide
-                                    // whether the current session actually needs sign-in.
-                                    onRefresh()
+                                    verifyRetirement = true
                                     return@execute
                                 }
                                 // Skip the initial hint of each bounded connection:
@@ -527,7 +530,37 @@ class PulseApi(
         } catch (_: Exception) {
             // Polling remains intact for older gateways and network/proxy failures.
         }
+        if (verifyRetirement && bearerToken() == token && recoveryGateway() == origin) {
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            // A closed stream is a hint. Recheck the identical credential on
+            // the bound fresh session route; proxy 401s alone prove nothing.
+            if (confirmAnuxeveSession(owner, origin, token)) onRefresh()
+        }
         return confirmed
+    }
+
+    private suspend fun confirmAnuxeveSession(owner: String, origin: String, token: String): Boolean {
+        return try {
+            val reply = http.get("$origin/api/anuxeve/auth/session") {
+                header(HttpHeaders.Authorization, "Bearer $token")
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
+            }
+            if (reply.status.value !in setOf(200, 401)) return false
+            val raw = PulseJson.parseToJsonElement(reply.bodyAsText()).jsonObject
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (bearerToken() != token || recoveryGateway() != origin || raw["sessionProofVersion"] != JsonPrimitive(1)) return false
+            if (reply.status.value == 401) {
+                if (raw["code"] == JsonPrimitive("credential_unavailable")) onAuthInvalid("Sign in again.")
+                false
+            } else {
+                val viewer = raw["user"] as? JsonObject
+                raw["ownerId"] == JsonPrimitive(owner) && viewer?.get("id") == JsonPrimitive(owner)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            false
+        }
     }
 
     suspend fun anuxeveRoomPresence(owner:String,room:String):PulseResult<app.pulse.protocol.AnuxeveRoomPresence> =

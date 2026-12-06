@@ -230,7 +230,8 @@ public struct PulseAPIClient: Sendable {
     }
     /// Account-bound invalidations only. All state comes from the normal
     /// authenticated snapshot, even when the stream requests a refresh.
-    func anuxeveRefreshStream(onRefresh: @MainActor @Sendable () -> Void) async -> Bool {
+    func anuxeveRefreshStream(onRefresh: @MainActor @Sendable () -> Void,
+                              onRetirementHint: @MainActor @Sendable () async -> Void) async -> Bool {
         struct Frame: Decodable { let ownerId: String; let kind: String }
         guard let token = authToken, !token.isEmpty, !userId.isEmpty else { return false }
         let address = url("/api/v2/events")
@@ -238,10 +239,12 @@ public struct PulseAPIClient: Sendable {
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
         let started = ProcessInfo.processInfo.systemUptime
         var confirmed = false
+        var verifyRetirement = false
         do {
             let (body, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
-            guard let http = response as? HTTPURLResponse, http.url == address,
-                  http.statusCode == 200, http.mimeType == "text/event-stream" else { return false }
+            guard let http = response as? HTTPURLResponse, http.url == address else { return false }
+            if http.statusCode == 401 { await onRetirementHint(); return false }
+            guard http.statusCode == 200, http.mimeType == "text/event-stream" else { return false }
             var line = Data()
             var received = 0
             var event: String?
@@ -271,7 +274,7 @@ public struct PulseAPIClient: Sendable {
                     guard frame.ownerId == userId, frame.kind == kind else { return false }
                     try Task.checkCancellation()
                     if kind == "closed" {
-                        await onRefresh()
+                        verifyRetirement = true
                         break
                     }
                     // A connection welcome doesn't demand a second full sync.
@@ -290,7 +293,18 @@ public struct PulseAPIClient: Sendable {
         } catch {
             // Polling stays available when a gateway cannot stream.
         }
+        if verifyRetirement, !Task.isCancelled { await onRetirementHint() }
         return confirmed
+    }
+
+    /// A typed signed session read is authoritative; the stream frame is not.
+    func confirmAnuxeveSession() async throws {
+        struct Identity: Decodable { let id: String }
+        struct Proof: Decodable { let sessionProofVersion: Int; let ownerId: String; let user: Identity }
+        let proof: Proof = try await signedFreshRead("/api/anuxeve/auth/session")
+        guard proof.sessionProofVersion == 1, proof.ownerId == userId, proof.user.id == userId else {
+            throw Failure(kind: .validation, message: "Sign-in proof did not match the original session.")
+        }
     }
 
     func anuxeveRoomPresence(room:String) async throws -> AnuxeveRoomPresence {

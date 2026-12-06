@@ -2075,11 +2075,27 @@ public final class PulseSession: ObservableObject {
                         guard self?.ownsSignedRoomRead(client, generation: epoch, store: accountStore) == true,
                               self?.isForeground == true else { return }
                         let started = ProcessInfo.processInfo.systemUptime
-                        let confirmed = await client.anuxeveRefreshStream { [weak self] in
+                        let confirmed = await client.anuxeveRefreshStream(onRefresh: { [weak self] in
                             guard let self, !Task.isCancelled, isForeground,
                                   ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                             nativeRefreshPending = true
-                        }
+                        }, onRetirementHint: { [weak self] in
+                            guard let self, !Task.isCancelled, isForeground,
+                                  ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                            do {
+                                try await client.confirmAnuxeveSession()
+                                guard !Task.isCancelled, isForeground,
+                                      ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                                nativeRefreshPending = true
+                            } catch let failure as PulseAPIClient.Failure
+                                  where failure.status == 401 && failure.code == "credential_unavailable" {
+                                guard !Task.isCancelled, isForeground,
+                                      ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                                noteAuthFailure(failure.message)
+                            } catch {
+                                // An uncertain transport cannot retire a sign-in.
+                            }
+                        })
                         let stable = confirmed && ProcessInfo.processInfo.systemUptime - started >= 12
                         if stable { retry = 1_000_000_000 }
                         let jitter = UInt64.random(in: 250_000_000...750_000_000)
