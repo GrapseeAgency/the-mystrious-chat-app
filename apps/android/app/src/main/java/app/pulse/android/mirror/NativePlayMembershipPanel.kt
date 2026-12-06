@@ -58,7 +58,13 @@ internal fun NativePlayMembershipPanel(repository: PulseRepository, owner: Strin
             val reviewed = catalog
             when {
                 reviewed?.available == true -> PlayMembershipCheckout(binding, reviewed, epoch)
-                reviewed != null -> Text("Purchases aren’t configured for Google Play.", style = MaterialTheme.typography.bodySmall)
+                reviewed != null -> {
+                    Text("Membership is unavailable for this sign-in.", style = MaterialTheme.typography.bodySmall)
+                    TextButton(enabled = phase.isAtLeast(Lifecycle.State.RESUMED), onClick = {
+                        catalog = null
+                        retry++
+                    }) { Text("Reload Google Play membership") }
+                }
                 failed -> TextButton(onClick = { retry++ }) { Text("Reload Google Play membership") }
                 else -> Text("Checking membership options…", style = MaterialTheme.typography.bodySmall)
             }

@@ -1323,6 +1323,40 @@ data class ProfileTrackLink(val provider: String, val id: String) {
         else -> null
     }
     val serviceName: String get() = if (provider == "spotify") "Spotify" else "YouTube"
+
+    companion object {
+        fun normalize(input: String): ProfileTrackLink? = runCatching {
+            val raw = input.trim()
+            if (raw.isEmpty() || raw.toByteArray(Charsets.UTF_8).size > 2048) return null
+            val uri = java.net.URI(raw)
+            val host = uri.host?.lowercase(java.util.Locale.ROOT) ?: return null
+            if (uri.scheme != "https" || uri.isOpaque || uri.rawUserInfo != null || uri.port != -1 ||
+                !uri.rawAuthority.equals(uri.host, ignoreCase = true) || uri.rawPath != uri.path) return null
+            val path = uri.path.orEmpty()
+            val parts = path.removePrefix("/").split("/")
+            val params = uri.rawQuery.orEmpty().split("&").filter { it.isNotEmpty() }.map {
+                val pair = it.split("=", limit = 2)
+                java.net.URLDecoder.decode(pair[0], "UTF-8") to
+                    java.net.URLDecoder.decode(pair.getOrElse(1) { "" }, "UTF-8")
+            }
+            val result = when (host) {
+                "open.spotify.com" -> {
+                    val track = if (parts.size == 3 && parts[0].matches(Regex("intl-[a-z]{2}(?:-[A-Za-z]{2})?")))
+                        parts.drop(1) else parts
+                    if (track.size != 2 || track[0] != "track") return null
+                    ProfileTrackLink("spotify", track[1])
+                }
+                "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com" -> {
+                    val id = params.filter { it.first == "v" }.singleOrNull()?.second ?: return null
+                    if (path != "/watch") return null
+                    ProfileTrackLink("youtube", id)
+                }
+                "youtu.be" -> ProfileTrackLink("youtube", parts.singleOrNull() ?: return null)
+                else -> return null
+            }
+            result.takeIf { it.url != null }
+        }.getOrNull()
+    }
 }
 
 @kotlinx.serialization.Serializable

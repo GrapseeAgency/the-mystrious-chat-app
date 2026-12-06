@@ -2408,15 +2408,19 @@ public struct PulseAPIClient: Sendable {
         }
         let operation = UUID().uuidString.lowercased()
         let removing = url.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        let visibility = shared && !removing ? "connections" : "private"
+        let expected = removing ? nil : ProfileTrackReceipt.Track.normalize(url)
+        guard removing || expected != nil else {
+            throw Failure(kind: .validation, message: "Use a Spotify track or YouTube video HTTPS link.")
+        }
+        let visibility = shared && expected != nil ? "connections" : "private"
         let data = try await patchRaw("/api/anuxeve/profile-track/\(q(userId))", body: [
-            "userId": userId, "url": url, "visibility": visibility,
+            "userId": userId, "url": expected?.url?.absoluteString ?? "", "visibility": visibility,
             "expectedRevision": revision, "operationId": operation
         ], rejectsRedirects: true)
         let receipt = try decoder.decode(ProfileTrackReceipt.self, from: data)
         guard receipt.confirmed(viewer: userId, subject: userId), receipt.operationId == operation,
               let state = receipt.settings, (revision...(revision + 1)).contains(state.revision),
-              state.visibility == visibility, (receipt.track == nil) == removing else {
+              state.visibility == visibility, receipt.track == expected else {
             throw CocoaError(.coderInvalidValue)
         }
         return receipt
@@ -8853,6 +8857,35 @@ struct ProfileTrackReceipt: Decodable, Sendable {
         let provider: String
         let id: String
         var serviceName: String { provider == "spotify" ? "Spotify" : "YouTube" }
+
+        static func normalize(_ input: String) -> Track? {
+            let raw = input.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !raw.isEmpty, raw.utf8.count <= 2048, let parts = URLComponents(string: raw),
+                  parts.scheme == "https", let host = parts.host?.lowercased(),
+                  parts.percentEncodedHost?.lowercased() == host, parts.port == nil,
+                  parts.user == nil, parts.password == nil, parts.percentEncodedPath == parts.path else { return nil }
+            let path = parts.path
+            let segments = String(path.dropFirst()).components(separatedBy: "/")
+            let candidate: Track
+            switch host {
+            case "open.spotify.com":
+                let localized = segments.count == 3 &&
+                    segments[0].range(of: #"^intl-[a-z]{2}(?:-[A-Za-z]{2})?$"#, options: .regularExpression) != nil
+                let track = localized ? Array(segments.dropFirst()) : segments
+                guard track.count == 2, track[0] == "track" else { return nil }
+                candidate = Track(provider: "spotify", id: track[1])
+            case "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com":
+                let ids = parts.queryItems?.filter { $0.name == "v" } ?? []
+                guard path == "/watch", ids.count == 1, let id = ids.first?.value else { return nil }
+                candidate = Track(provider: "youtube", id: id)
+            case "youtu.be":
+                guard segments.count == 1 else { return nil }
+                candidate = Track(provider: "youtube", id: segments[0])
+            default: return nil
+            }
+            return candidate.url == nil ? nil : candidate
+        }
+
         var url: URL? {
             if provider == "spotify", id.range(of: #"^[A-Za-z0-9]{22}$"#, options: .regularExpression) != nil {
                 return URL(string: "https://open.spotify.com/track/\(id)")

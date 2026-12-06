@@ -10,11 +10,13 @@ struct NativeStoreMembershipPanel: View {
     @State private var ticket: UUID?
     @State private var status: String?
     @State private var loadError = false
+    @State private var unavailable = false
     @State private var reload = 0
     @State private var managing = false
     @State private var foreignMembership = false
 
     private struct Review {
+        let generation = UUID()
         let scope: PulseProfileSignedScope
         let epoch: UUID
         let client: PulseAPIClient
@@ -62,8 +64,10 @@ struct NativeStoreMembershipPanel: View {
                     .disabled(ticket != nil || scene != .active || foreignMembership)
                     .accessibilityLabel("\(product.displayName), \(product.displayPrice), \(period(product))")
                 }
-                if reviewed.products.isEmpty {
-                    Text("No plans are available from the App Store for this account.").font(.footnote).foregroundStyle(.secondary)
+                if reviewed.products.isEmpty && reviewed.policy != nil {
+                    Text("Plan prices couldn’t be confirmed. Restore remains available.").font(.footnote).foregroundStyle(.secondary)
+                    Button("Reload plan prices") { reload += 1 }
+                        .font(.footnote).disabled(ticket != nil || scene != .active)
                 }
                 if foreignMembership {
                     Text("This App Store account has a membership linked to a different Anuxeve sign-in.")
@@ -80,8 +84,11 @@ struct NativeStoreMembershipPanel: View {
                 .disabled(ticket != nil || scene != .active)
                 Text("Price, renewal details, and cancellation options are shown by the App Store.")
                     .font(.caption).foregroundStyle(.secondary)
-            } else if loadError {
+            } else if loadError || unavailable {
+                Text(unavailable ? "Membership is unavailable for this sign-in." : "Couldn’t confirm App Store membership options.")
+                    .font(.footnote).foregroundStyle(.secondary)
                 Button("Reload App Store membership") { reload += 1 }
+                    .disabled(scene != .active)
             } else {
                 Text("Purchases are unavailable until the App Store catalog is confirmed.")
                     .font(.footnote).foregroundStyle(.secondary)
@@ -93,7 +100,7 @@ struct NativeStoreMembershipPanel: View {
         .modifier(PulseBotanicalPanelChrome())
         .manageSubscriptionsSheet(isPresented: $managing)
         .task(id: "\(session.sessionGeneration):\(session.authRejectedTick):\(session.ready):\(reload)") { await reviewCatalog() }
-        .task(id: reviewed?.scope.owner) {
+        .task(id: reviewed?.generation) {
             guard let reviewed, reviewed.scope == scope else { return }
             for await value in StoreKit.Transaction.updates {
                 guard !Task.isCancelled, reviewed.scope == scope else { return }
@@ -123,13 +130,18 @@ struct NativeStoreMembershipPanel: View {
         let client = session.api, epoch = session.sessionGeneration
         guard let original = scope, let application = Bundle.main.bundleIdentifier,
               session.ready, !Task.isCancelled, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
-        reviewed = nil; loadError = false
+        reviewed = nil; loadError = false; unavailable = false
         do {
             let result = try await client.nativeAppleStoreCatalog(application: application, forRestore: true)
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
-            guard result.available, let token = UUID(uuidString: result.accountBinding) else { return }
+            guard result.available, let token = UUID(uuidString: result.accountBinding) else {
+                unavailable = true
+                return
+            }
             let tiers = Dictionary(uniqueKeysWithValues: result.offers.map { ($0.productId, $0.tier) })
-            let listed = try await Product.products(for: tiers.keys)
+            // Provider price/catalog lookup is not needed to restore a
+            // transaction that the signed gateway can verify.
+            let listed = (try? await Product.products(for: tiers.keys)) ?? []
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
             let products = listed.filter { $0.type == .autoRenewable && tiers[$0.id] != nil }.sorted {
                 let left = tiers[$0.id] ?? "", right = tiers[$1.id] ?? ""
@@ -138,7 +150,7 @@ struct NativeStoreMembershipPanel: View {
                 return $0.id < $1.id
             }
             let groups = Set(products.compactMap { $0.subscription?.subscriptionGroupID })
-            guard groups.count <= 1 else { loadError = true; return }
+            let checkoutProducts = groups.count <= 1 ? products : []
             let storefront = result.environment ?? "production"
             let environment: AppStore.Environment = storefront == "review" ? .sandbox : .production
             var foreign = false
@@ -152,7 +164,7 @@ struct NativeStoreMembershipPanel: View {
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
             foreignMembership = foreign
             reviewed = Review(scope: original, epoch: epoch, client: client, token: token,
-                              storefront: storefront, products: products, tiers: tiers, application: application,
+                              storefront: storefront, products: checkoutProducts, tiers: tiers, application: application,
                               policy: result.checkoutReady ? result.checkoutPolicyVersion : nil)
         } catch {
             if !Task.isCancelled, scope == original { loadError = true }

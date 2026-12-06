@@ -3795,10 +3795,14 @@ class PulseApi(
 
     suspend fun saveProfileTrack(owner: String, trackUrl: String, shared: Boolean, revision: Long): PulseResult<app.pulse.protocol.ProfileTrackReceipt> {
         val operation = java.util.UUID.randomUUID().toString()
-        val visibility = if (shared && trackUrl.isNotBlank()) "connections" else "private"
+        val expected = if (trackUrl.isBlank()) null else (
+            app.pulse.protocol.ProfileTrackLink.normalize(trackUrl)
+                ?: return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Use a Spotify track or YouTube video HTTPS link.")
+        )
+        val visibility = if (shared && expected != null) "connections" else "private"
         return patch("/api/anuxeve/profile-track/" + anuxeveQuery(owner), buildJsonObject {
             put("userId", owner)
-            put("url", trackUrl)
+            put("url", expected?.url.orEmpty())
             put("visibility", visibility)
             put("expectedRevision", revision)
             put("operationId", operation)
@@ -3806,7 +3810,7 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.ProfileTrackReceipt.serializer(), it).confirmed(owner, owner).also { receipt ->
                 val state = requireNotNull(receipt.settings)
                 require(receipt.operationId == operation && state.revision in revision..(revision + 1))
-                require((receipt.track == null) == trackUrl.isBlank() && state.visibility == visibility)
+                require(receipt.track == expected && state.visibility == visibility)
             }
         }
     }
