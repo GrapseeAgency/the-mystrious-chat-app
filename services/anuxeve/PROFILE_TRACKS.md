@@ -24,3 +24,13 @@ Rollout: upgrade the API and apply the authorized additive
 `native_profile_track_links` schema. Gateways without this table return 404, so
 the new panel is absent until configured. This does not change paid checkout,
 media permissions, or existing soundtrack storage.
+
+## In-app ambient playback
+
+For the original profile ambient tracks, Play once runs a single 15-second
+pass. The listener can explicitly choose Loop before playback for at most
+eight passes (two minutes). The loop choice is not shared, is cleared when
+the profile leaves the foreground, and never applies to automatic starts.
+Audio remains tied to the profile, route, app lifecycle and renewed access
+lease just like one-pass playback. Now Playing progress resets per pass.
+This does not loop external links or uploaded WAV clips.

@@ -2106,6 +2106,8 @@ struct AnuxeveWorldPanel:View{
  @State private var loadedAutoplayKey:String?
  @State private var autoStarted=false
  @State private var softPlayback=false
+ @State private var loopSelected=false
+ private static let manualAmbientRepeats=7
  @State private var error:String?
  @State private var playbackError:String?
  @State private var saveNotice:String?
@@ -2155,6 +2157,15 @@ struct AnuxeveWorldPanel:View{
        ambientPlaybackButton(r.music,preparing:preparing,playingTrack:playingTrack)
       }
      }.frame(maxWidth:.infinity,alignment:.leading)
+     Toggle(isOn: Binding(get: { loopSelected }, set: { value in
+      guard hasCurrentReview, playing == nil, intent == nil else { return }
+      loopSelected=value;autoStarted=true
+     })) {
+      Text(loopSelected ? "Loop · up to 2 minutes" : "Play once · 15 seconds")
+       .font(.caption).foregroundStyle(.secondary)
+     }
+     .accessibilityLabel("Loop profile music when I press Play")
+     .disabled(playing != nil || intent != nil)
      if preparing && !softPlayback {
       Text("Preparing profile music…").font(.caption).foregroundStyle(.secondary)
      }
@@ -2292,6 +2303,7 @@ struct AnuxeveWorldPanel:View{
    guard hasCurrentReview, let scope=presentationScope, let selected=playing,receipt?.music==selected,scenePhase == .active else{player?.stop();player=nil;return}
    let epoch=session.sessionGeneration,api=session.api
    let soft=softPlayback
+   let repeats=(!soft && loopSelected) ? Self.manualAmbientRepeats : 0
    let audioSession=AVAudioSession.sharedInstance()
    if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { playing=nil;return }
    guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;if !soft{playbackError="Audio is in use."};return}
@@ -2332,6 +2344,7 @@ struct AnuxeveWorldPanel:View{
     if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { return }
     let audio=try AVAudioPlayer(data:data)
     audio.volume=soft ? 0.27 : 0.7
+    audio.numberOfLoops=repeats
     guard access.allowsPlayback else{return}
     guard audio.play() else{throw CocoaError(.fileReadUnknown)}
     player=audio;audibleTrack=track
@@ -2340,16 +2353,19 @@ struct AnuxeveWorldPanel:View{
      audio.stop()
      if player === audio { player=nil;playbackProgress=nil;audibleTrack=nil }
     }
-    while reviewed(),access.allowsPlayback,audio.isPlaying {
+    let clock=ContinuousClock()
+    let playbackDeadline=clock.now.advanced(by:.seconds(15*(repeats+1)+1))
+    let title=track.capitalized+(repeats>0 ? " · Loop" : "")
+    while reviewed(),access.allowsPlayback,audio.isPlaying,clock.now<playbackDeadline {
      let fraction=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
      playbackProgress=fraction
-     headerAudio?.publish(id:lease.id,scope:scope,title:track.capitalized,fraction:fraction)
+     headerAudio?.publish(id:lease.id,scope:scope,title:title,fraction:fraction)
      do{try await Task.sleep(nanoseconds:120_000_000)}catch{return}
     }
     if reviewed() && !soft && !access.allowsPlayback{
      self.playbackError="Profile music stopped because access couldn’t be confirmed."
     }
-   }catch{if owns(epoch,api),audioLease === lease,!soft{self.playbackError="Could not play the preview."}}
+   }catch{if owns(epoch,api),audioLease === lease,!soft{self.playbackError=repeats>0 ? "Couldn’t start the loop. Try Play once." : "Could not play the preview."}}
   }
   .modifier(PulseProfileOutputProtection(stop:stopAmbient))
   .onChange(of:scenePhase){_,phase in
@@ -2371,7 +2387,7 @@ struct AnuxeveWorldPanel:View{
    .accessibilityLabel(preparing ? "Cancel preparing profile music" : (playingTrack ? "Stop profile music" : "Play profile music"))
  }
  private func resetPresentation(){
-  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil;saveNotice=nil
+  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil;saveNotice=nil;loopSelected=false
   stopAmbient();onScene?("classic");onAtmosphere?("natural")
  }
  private func stopAmbient(){

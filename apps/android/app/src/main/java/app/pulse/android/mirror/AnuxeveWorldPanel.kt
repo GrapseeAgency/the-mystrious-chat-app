@@ -30,6 +30,7 @@ import kotlinx.coroutines.*
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.*
 
+private const val manualAmbientRepeats = 7
 private val trackNames=mapOf("none" to "No music","dawn" to "Dawn","tide" to "Tide","starlight" to "Starlight")
 private fun localProfileTrack(selected:String,adaptive:Boolean):String {
  if(!adaptive)return selected
@@ -84,6 +85,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var audibleTrack by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var autoStarted by remember(bound,subject,epoch){mutableStateOf(false)}
  var softPlayback by remember(bound,subject,epoch){mutableStateOf(false)}
+ var loopSelected by remember(bound,subject,epoch){mutableStateOf(false)}
  val audioPrefs=remember(context){context.getSharedPreferences("anuxeve-profile-audio", Context.MODE_PRIVATE)}
  val autoplayOrigin=repository.pushRegistrationScope()?.takeIf{it.owner==viewer&&it.epoch==epoch}?.gateway
  val autoplayKey=remember(viewer,autoplayOrigin){
@@ -106,7 +108,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
     readFence++
-    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null
+    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null;loopSelected=false
     onScene?.invoke("classic");onAtmosphere?.invoke("natural")
    }
   }
@@ -151,6 +153,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val manager=context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
   if(manager==null){playing=null;if(!softPlayback)playbackError="Audio is not available.";return@LaunchedEffect}
   val soft=softPlayback
+  val repeats=if(!soft&&loopSelected)manualAmbientRepeats else 0
   if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
   val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
   catch(cancelled:CancellationException){if(playing==selected)playing=null;throw cancelled}
@@ -186,6 +189,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    val player=AudioTrack(AudioManager.STREAM_MUSIC,24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,samples.size*2,AudioTrack.MODE_STATIC)
    audio=player
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
+   if(repeats>0)check(player.setLoopPoints(0,samples.size,repeats)==AudioTrack.SUCCESS)
    if(soft)player.setVolume(.27f)
    fun authorized()=reviewed()&&(grant?:0L)>SystemClock.elapsedRealtime()
    if(!authorized())return@LaunchedEffect
@@ -205,13 +209,15 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
      grant=fresh
     }
    }
-   val title=trackNames.getValue(track)
+   val title=trackNames.getValue(track)+(if(repeats>0)" · Loop" else "")
    audibleTrack=track;playbackProgress=0f
    headerAudio?.publish(lease,title,0f,::authorized)
-   val deadline=SystemClock.elapsedRealtime()+16_000
-   while(authorized()&&lease.playing&&player.playbackHeadPosition<samples.size&&
-         SystemClock.elapsedRealtime()<deadline){
-    val fraction=(player.playbackHeadPosition.toFloat()/samples.size).coerceIn(0f,1f)
+   val limit=samples.size*(repeats+1)
+   val deadline=SystemClock.elapsedRealtime()+15_000L*(repeats+1)+1_000
+   while(authorized()&&lease.playing&&SystemClock.elapsedRealtime()<deadline){
+    val frames=player.playbackHeadPosition
+    if(frames<0||frames>=limit)break
+    val fraction=(frames%samples.size).toFloat()/samples.size
     playbackProgress=fraction
     headerAudio?.publish(lease,title,fraction,::authorized)
     delay(120)
@@ -221,7 +227,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     playing=null
    }
   }catch(cancelled:CancellationException){throw cancelled}
-  catch(failure:Exception){playing=null;if(!soft)playbackError="Could not play the preview."}
+  catch(failure:Exception){playing=null;if(!soft)playbackError=if(repeats>0)"Couldn’t start the loop. Try Play once." else "Could not play the preview."}
   finally{
    renewal?.cancel()
    playbackProgress=null;audibleTrack=null
@@ -274,6 +280,17 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
       else->"Play profile music"
      }
     }){Text(buttonTitle)}
+   }
+   Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
+    Text(if(loopSelected)"Loop · up to 2 minutes" else "Play once · 15 seconds",
+     modifier=Modifier.weight(1f),color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    Switch(checked=loopSelected,enabled=playing==null&&!busy,
+     modifier=Modifier.semantics{contentDescription="Loop profile music when I press Play"},
+     onCheckedChange={enabled->
+      if(current()&&playing==null&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+       loopSelected=enabled;autoStarted=true
+      }
+     })
    }
    if(preparing&&!softPlayback)Text("Preparing profile music…",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    if(loaded.adaptiveMusic)Text("Track changes with the time on this device.",color=BotanicalChrome.muted,
