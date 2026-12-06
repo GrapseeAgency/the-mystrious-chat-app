@@ -179,6 +179,8 @@ func (s *server) login(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var current string;if err=tx.QueryRowContext(ctx,"SELECT password_hash FROM accounts WHERE id=$1 FOR UPDATE",id).Scan(&current);err!=nil{return err}
  if current!=hash{return fail(401,"Email or password incorrect.")}
+ // Like credential revocation, this adjudicates under the account lock.
+ if processing,e:=nativeAccountProcessing(ctx,tx,id);e!=nil{return e}else if processing{return fail(401,"Email or password incorrect.")}
  u,err:=scanUser(tx.QueryRowContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
  token,err:=mint(ctx,tx,id,nativeReportedPlatform(r));if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
@@ -222,6 +224,9 @@ func (s *server) resetVerify(w http.ResponseWriter,r *http.Request)error{
  var id string
  err=tx.QueryRowContext(ctx,"SELECT id FROM accounts WHERE email=$1 AND ($2='' OR id=$2) FOR UPDATE",hintedEmail,binding.Owner).Scan(&id)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
+ if id!=""{
+  if processing,e:=nativeAccountProcessing(ctx,tx,id);e!=nil{return e}else if processing{return fail(400,"Invalid or expired code.")}
+ }
  email,payload,err:=s.consume(ctx,tx,"reset",b);if err!=nil{return err}
  confirmed,err:=resetDeliveryBinding(payload)
  if err!=nil||confirmed!=binding||id==""||email!=hintedEmail||(binding.Owner!=""&&binding.Owner!=id){

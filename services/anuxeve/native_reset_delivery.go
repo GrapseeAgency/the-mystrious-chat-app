@@ -105,6 +105,10 @@ func (s *server) deliverClaimedReset(ctx context.Context,job resetDeliveryJob) {
 	   AND c.attempts<5 AND c.expires_at>now()+interval '20 seconds'
 	   AND c.payload->>'resetDelivery'=$4 AND c.payload->>'ownerId'=$2)`,
 	   job.id,job.owner,job.email,resetDeliveryClaimed).Scan(&stillCurrent);err!=nil||!stillCurrent{return}
+	// A job claimed just before account isolation must not restart recovery.
+	// If mail was already handed to the provider, reset verification still
+	// rejects the old challenge under the same account lock.
+	if processing,err:=nativeAccountProcessing(ctx,s.db,job.owner);err!=nil||processing{return}
 	remaining:=int(time.Until(job.expires)/time.Second)
 	if remaining<=20{return}
 	if remaining>600{remaining=600}

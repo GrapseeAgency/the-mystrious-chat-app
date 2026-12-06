@@ -141,8 +141,14 @@ Do not approve retention for live use until the remaining attachment types
 have matching access contracts and the authorization, lifecycle, and rollout
 conditions are satisfied. No account or room is removed by this primitive.
 
-Full erasure still needs a lifecycle coordinator to fence new sign-ins,
-in-flight writes and deferred sends; a thread-preserving strategy for
-authored roots with other people's replies; coverage for public and community
-messages and their moderation evidence, shared references, backups, and
-other personal data; and an approved retention and completion process.
+The private isolation primitive requires separate processing review. It
+revokes sessions, cancels queued sends, clears pending password resets,
+and marks processing in a single account-locked transaction. Sign-in,
+password reset and scheduled delivery check the phase; PostgreSQL also
+rejects new live sessions, pending schedules and authored message inserts
+in that phase. A request by itself does not restrict sign-in or sending.
+
+Full erasure still needs the authorized coordinator that invokes this
+primitive, fencing for remaining in-flight/background mutations, coverage
+for public and community messages and moderation records, derivative copies
+and backups, and an approved retention and completion process.

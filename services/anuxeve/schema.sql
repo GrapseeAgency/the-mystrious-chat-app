@@ -2060,6 +2060,7 @@ BEGIN;
 -- Intake cannot set this state. No public route or service worker starts
 -- processing until the full account lifecycle has an approved coordinator.
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_started_at timestamptz;
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_reviewed_at timestamptz;
 -- This approval is per request and cannot be set by intake or a client.
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS thread_preservation_reviewed_at timestamptz;
 
@@ -2135,4 +2136,79 @@ END $retain$;
 DROP TRIGGER IF EXISTS anuxeve_retained_thread_guard ON messages;
 CREATE TRIGGER anuxeve_retained_thread_guard BEFORE INSERT OR UPDATE ON messages
  FOR EACH ROW EXECUTE FUNCTION anuxeve_validate_retained_thread();
+
+CREATE OR REPLACE FUNCTION anuxeve_account_erasure_in_progress(account text) RETURNS boolean
+ LANGUAGE sql STABLE AS $phase$
+ SELECT EXISTS(SELECT 1 FROM native_account_deletion_requests
+  WHERE owner_id=account AND processing_started_at IS NOT NULL);
+$phase$;
+
+-- Intake may only create a pending request. An ops-reviewed transition
+-- can start once, retaining its exact owner, operation and approval.
+CREATE OR REPLACE FUNCTION anuxeve_guard_erasure_phase() RETURNS trigger LANGUAGE plpgsql AS $phase$
+BEGIN
+ IF TG_OP='INSERT' THEN
+  IF NEW.processing_started_at IS NOT NULL THEN
+   RAISE EXCEPTION 'Erasure must begin from a reviewed request' USING ERRCODE='PDE01';
+  END IF;
+  RETURN NEW;
+ END IF;
+ IF OLD.processing_started_at IS NOT NULL AND
+   (NEW.processing_started_at IS DISTINCT FROM OLD.processing_started_at OR
+    NEW.owner_id IS DISTINCT FROM OLD.owner_id OR NEW.operation_id IS DISTINCT FROM OLD.operation_id OR
+    NEW.processing_reviewed_at IS DISTINCT FROM OLD.processing_reviewed_at) THEN
+  RAISE EXCEPTION 'Erasure processing scope is immutable' USING ERRCODE='PDE01';
+ END IF;
+ IF NEW.processing_started_at IS NOT NULL AND
+   (NEW.processing_reviewed_at IS NULL OR NEW.processing_reviewed_at>NEW.processing_started_at OR
+    NEW.processing_started_at>clock_timestamp() OR
+    NEW.owner_id IS DISTINCT FROM OLD.owner_id OR NEW.operation_id IS DISTINCT FROM OLD.operation_id) THEN
+  RAISE EXCEPTION 'Erasure processing is not authorized' USING ERRCODE='PDE01';
+ END IF;
+ IF OLD.processing_started_at IS NULL AND NEW.processing_started_at IS NOT NULL THEN
+  -- Version the lock target as well as locking it: a writer using an
+  -- older repeatable-read snapshot must retry, not rely on stale approval.
+  UPDATE accounts SET revision=revision+1 WHERE id=NEW.owner_id;
+  IF NOT FOUND OR EXISTS (SELECT 1 FROM sessions WHERE account_id=NEW.owner_id
+    AND revoked_at IS NULL AND expires_at>clock_timestamp())
+   OR EXISTS (SELECT 1 FROM native_scheduled_messages WHERE owner_id=NEW.owner_id
+    AND sent_at IS NULL AND cancelled_at IS NULL) THEN
+   RAISE EXCEPTION 'Erasure requires a quiet account' USING ERRCODE='PDE01';
+  END IF;
+ END IF;
+ RETURN NEW;
+END $phase$;
+DROP TRIGGER IF EXISTS anuxeve_erasure_phase_guard ON native_account_deletion_requests;
+CREATE TRIGGER anuxeve_erasure_phase_guard BEFORE INSERT OR UPDATE ON native_account_deletion_requests
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_erasure_phase();
+
+CREATE OR REPLACE FUNCTION anuxeve_fence_erasing_owner() RETURNS trigger LANGUAGE plpgsql AS $fence$
+DECLARE author text;
+BEGIN
+ IF TG_TABLE_NAME='sessions' THEN
+  IF NEW.revoked_at IS NOT NULL OR NEW.expires_at<=clock_timestamp() THEN RETURN NEW; END IF;
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME='native_scheduled_messages' THEN
+  IF NEW.cancelled_at IS NOT NULL OR NEW.sent_at IS NOT NULL THEN RETURN NEW; END IF;
+  author:=NEW.owner_id;
+ ELSE
+  author:=NEW.sender_id;
+ END IF;
+ -- Share the same account whose exclusive lock is held throughout
+ -- isolation, even if a different caller bypasses Go.
+ PERFORM 1 FROM accounts WHERE id=author FOR SHARE;
+ IF anuxeve_account_erasure_in_progress(author) THEN
+  RAISE EXCEPTION 'Account unavailable' USING ERRCODE='PDE01';
+ END IF;
+ RETURN NEW;
+END $fence$;
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_session ON sessions;
+CREATE TRIGGER anuxeve_fence_erasing_session BEFORE INSERT OR UPDATE OF account_id,revoked_at,expires_at ON sessions
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_schedule ON native_scheduled_messages;
+CREATE TRIGGER anuxeve_fence_erasing_schedule BEFORE INSERT OR UPDATE OF owner_id,cancelled_at,sent_at ON native_scheduled_messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_message ON messages;
+CREATE TRIGGER anuxeve_fence_erasing_message BEFORE INSERT ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
 COMMIT;

@@ -55,6 +55,9 @@ func(s *server) deliverNativeSchedule(ctx context.Context,id,room,owner string)e
   return tx.Commit()
  }
  if roomErr!=nil{return reject("conversation-unavailable",false)}
+ // The owner is locked by lockScheduledRoom. A stale due-list item
+ // cannot deliver after the erasure boundary has committed.
+ if processing,e:=nativeAccountProcessing(ctx,tx,owner);e!=nil{return e}else if processing{return reject("account-unavailable",false)}
  current,err:=composerMembership(ctx,tx,room,owner)
  if err!=nil{return err}
  if !current.Equal(joined){return reject("membership-changed",false)}
