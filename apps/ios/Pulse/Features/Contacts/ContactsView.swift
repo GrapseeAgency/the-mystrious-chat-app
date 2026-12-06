@@ -783,6 +783,10 @@ struct AnuxeveExplorePanel: View {
                                         }.buttonStyle(.borderless).disabled(profileTap != nil)
                                     }
                                 }
+                                if page.proof?.relevanceRanks?.contains(where: { $0 == 1 || $0 == 2 }) == true {
+                                    Text("Exact matches come first. Membership can change the order of partial matches.")
+                                        .font(.caption).foregroundStyle(.secondary)
+                                }
                                 if page.people.isEmpty && featured.isEmpty{
                                     Text(!after.isEmpty ? "No more people on this page." :
                                         (!query.isEmpty || regionQuery != nil ? "No people match these filters." : "No people are available in this view yet.")).font(.caption)

@@ -309,6 +309,10 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                         }
                     }
                 }
+                if (result.proof?.relevanceRanks?.any { it == 1 || it == 2 } == true) {
+                    Text("Exact matches come first. Membership can change the order of partial matches.",
+                        style = MaterialTheme.typography.bodySmall)
+                }
                 if(result.people.isEmpty() && featured.isEmpty()){
                     Text(if(after.isNotEmpty()) "No more people on this page."
                         else if(query.isNotEmpty()||regionQuery!=null) "No people match these filters."

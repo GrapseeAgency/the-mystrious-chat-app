@@ -4193,9 +4193,11 @@ class PulseApi(
         }
     suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> {
         val started = android.os.SystemClock.elapsedRealtime()
+        val ranked = proofRevision != null && scope == "global" && query.isNotBlank() && !query.trimStart().startsWith("@")
         return get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
             (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")+
-            (proofRevision?.let { "&expectedDiscoveryRevision=$it&cursorVersion=2" } ?: ""), fresh = true) {
+            (proofRevision?.let { "&expectedDiscoveryRevision=$it&cursorVersion=2" } ?: "") +
+            (if (ranked) "&rankPaid=1" else ""), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).let { r->
                 val proof=r.proof
                 require(proofRevision==null||proof!=null)
@@ -4216,8 +4218,15 @@ class PulseApi(
                 require(featured.size<=6 && featured.distinct().size==featured.size &&
                     featured.all{p->p.isNotBlank() && p!=owner} &&
                     (featured.isEmpty() || (scope=="global" && after.isEmpty() && query.isBlank() && inRegion==null)))
+                val ranks = proof?.relevanceRanks
+                val validOrder = if (ranks == null) ids == ids.sorted() else {
+                    ranked && cursorVersion == 2 && ranks.size == ids.size && ranks.all { it in 0..3 } &&
+                        (1 until ids.size).all { i ->
+                            ranks[i - 1] < ranks[i] || (ranks[i - 1] == ranks[i] && ids[i - 1] < ids[i])
+                        }
+                }
                 require(r.ownerId==owner && r.scope==scope && r.regionQuery==inRegion && ids.size<=30 && ids.distinct().size==ids.size &&
-                    ids.all{ id->id.isNotBlank() && id!=owner} && ids==ids.sorted() && validContinuation)
+                    ids.all{ id->id.isNotBlank() && id!=owner} && validOrder && validContinuation)
                 val durations = r.spotlightDisplayForMs
                 if (durations != null) {
                     require(durations.keys == featured.toSet() && durations.values.all { n -> n in 1L..20_000L })

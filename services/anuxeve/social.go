@@ -67,7 +67,11 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
 type discoveryCursor struct {
  After string `json:"a"`
  Until int64 `json:"u"`
+ Rank *int `json:"r,omitempty"`
 }
+
+type discoveryRankScanner struct{ row scanner; rank *int }
+func (r discoveryRankScanner) Scan(args ...any) error { return r.row.Scan(append(args,r.rank)...) }
 
 type discoveryCard struct {
  ID string `json:"id"`
@@ -99,6 +103,7 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  limit:=128;if version=="2"{limit=512}
  handlesOnly:=strings.HasPrefix(rawQuery,"@")
  q:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
+ ranked:=version=="2"&&params.Get("rankPaid")=="1"&&scope=="global"&&q!=""&&!handlesOnly
  rawRegion:=r.URL.Query().Get("inRegion");filterRegion:=normalizeDiscoveryRegion(rawRegion)
  rawRevision:=r.URL.Query().Get("expectedDiscoveryRevision")
  expectedRevision:=int64(-1)
@@ -117,10 +122,13 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  if expectedRevision>=0&&(expectedRevision!=revision||mode!=scope){return fail(409,"Discovery settings changed. Refresh before continuing.")}
  if private||mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
  scanAfter:=after
+ scanRank:=-1
  // Bind the keyset to the exact signed account, query, broad region and
  // reviewed discovery setting. Neither the bearer nor its hash is returned.
  signCursor:=func(body string)string{
-  return s.digest("native-discovery-page-v2",id,hashToken(bearer(r)),scope,requestedQuery,filterRegion,
+  namespace:="native-discovery-page-v2"
+  if ranked{namespace="native-discovery-paid-search-page-v1"}
+  return s.digest(namespace,id,hashToken(bearer(r)),scope,requestedQuery,filterRegion,
    strconv.FormatInt(revision,10),body)
  }
  if version=="2"&&after!=""{
@@ -133,28 +141,48 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
   raw,decodeErr:=base64.RawURLEncoding.DecodeString(parts[1]);if decodeErr!=nil{return bad()}
   var cursor discoveryCursor
   if json.Unmarshal(raw,&cursor)!=nil||cursor.After==""||len(cursor.After)>128||cursor.Until<=time.Now().Unix(){return bad()}
+  if ranked{
+   if cursor.Rank==nil||*cursor.Rank<0||*cursor.Rank>3{return bad()}
+   scanRank=*cursor.Rank
+  }else if cursor.Rank!=nil{return bad()}
   scanAfter=cursor.After
  }
- rows,err:=tx.QueryContext(ctx,"SELECT "+userColumns+` FROM accounts a
-  WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
+ legacy:=`EXISTS(SELECT 1 FROM membership_grants g WHERE g.account_id=a.id AND g.kind='legacy' AND g.issued_at<=now()
+  AND (g.expires_at IS NULL OR g.expires_at>now()) AND (g.revoked_at IS NULL OR g.revoked_at>now()))`
+ elite:=`EXISTS(SELECT 1 FROM membership_grants g WHERE g.account_id=a.id AND g.kind='elite' AND g.issued_at<=now()
+  AND g.expires_at>now() AND (g.revoked_at IS NULL OR g.revoked_at>now()))`
+ if ranked&&inStoreReviewContext(ctx){
+  if err=requireStoreReviewDatabase(ctx,tx);err!=nil{return err}
+  elite=`EXISTS(SELECT 1 FROM native_store_review_memberships g WHERE g.account_id=a.id AND g.tier='elite' AND g.expires_at>now())`
+ }
+ // Relevance and consent come before paid placement. Exact names/handles
+ // never move behind paid partial matches; an explicit @ lookup is unchanged.
+ rows,err:=tx.QueryContext(ctx,`WITH matches AS (
+  SELECT a.*,CASE WHEN NOT $8 THEN 3 WHEN username=$5 OR lower(name)=$5 THEN 0
+   WHEN `+legacy+` THEN 1 WHEN `+elite+` THEN 2 ELSE 3 END AS relevance
+  FROM accounts a WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
    AND ($6='' OR ($2='global' AND worldwide_region=$6))
-   AND id COLLATE "C">$4 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
+   AND (($7 AND $5<>'' AND strpos(username,$5)=1)
     OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))
-  ORDER BY id COLLATE "C" LIMIT 31`,id,scope,region,scanAfter,q,filterRegion,handlesOnly)
- if err!=nil{return err};defer rows.Close();people:=[]user{}
- for rows.Next(){u,e:=scanUser(rows);if e!=nil{return e};people=append(people,u)}
+ ) SELECT `+userColumns+`,relevance FROM matches
+ WHERE (NOT $8 AND id COLLATE "C">$4) OR ($8 AND (relevance>$9 OR (relevance=$9 AND id COLLATE "C">$4)))
+ ORDER BY relevance,id COLLATE "C" LIMIT 31`,id,scope,region,scanAfter,q,filterRegion,handlesOnly,ranked,scanRank)
+ if err!=nil{return err};defer rows.Close();people:=[]user{};ranks:=[]int{}
+ for rows.Next(){var rank int;u,e:=scanUser(discoveryRankScanner{rows,&rank});if e!=nil{return e};people=append(people,u);ranks=append(ranks,rank)}
  if err=rows.Err();err!=nil{return err}
  if err=rows.Close();err!=nil{return err}
  var next *string
  if len(people)>30{
   key:=people[29].ID
   if version=="2"{
-   raw,e:=json.Marshal(discoveryCursor{After:key,Until:time.Now().Add(10*time.Minute).Unix()});if e!=nil{return e}
+   var rank *int
+   if ranked{rank=&ranks[29]}
+   raw,e:=json.Marshal(discoveryCursor{After:key,Until:time.Now().Add(10*time.Minute).Unix(),Rank:rank});if e!=nil{return e}
    body:=base64.RawURLEncoding.EncodeToString(raw)
    key="d2."+body+"."+signCursor(body)
   }
-  next=&key;people=people[:30]
+  next=&key;people=people[:30];ranks=ranks[:30]
  }
  var liveSpotlights []discoverySpotlight
  if scope=="global"&&after==""&&q==""&&!handlesOnly&&filterRegion==""{
@@ -175,6 +203,7 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision,"displayForMs":20_000}
  if version=="2"{
   proof["cursorVersion"]=2
+  if ranked{proof["relevanceRanks"]=ranks}
   respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":discoveryCards(people),"nextCursor":next,
    "regionQuery":appliedRegion,"spotlights":discoveryCards(spotlights),"spotlightDisplayForMs":displayFor,"proof":proof})
  }else{
