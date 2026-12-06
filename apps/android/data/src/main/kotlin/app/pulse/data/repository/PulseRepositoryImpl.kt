@@ -2836,7 +2836,7 @@ class PulseRepositoryImpl constructor(
                 else Result.failure(OnboardingError.of(r))
         }
 
-    override fun boundProfileRooms(): PulseRepository? {
+    override fun boundProfilePresentation(): PulseRepository? {
         val binding=captureSignedGateway() ?: return null
         val owner=binding.account.owner
         val epoch=binding.account.epoch
@@ -2849,7 +2849,36 @@ class PulseRepositoryImpl constructor(
         }
         return object:PulseRepository by this@PulseRepositoryImpl{
             override fun attachmentSessionKey():String?=epoch.takeIf{signedGatewayCurrent(binding)}
-            override fun boundProfileRooms():PulseRepository?=this.takeIf{signedGatewayCurrent(binding)}
+            override fun boundProfilePresentation():PulseRepository?=this.takeIf{signedGatewayCurrent(binding)}
+            override suspend fun userProfile(userId:String):Result<UserProfile>{
+                if(!active())return Result.failure(unavailable())
+                val response=inSignedGateway(binding){it.fullUser(userId,owner)}
+                return if(active())signedGatewayResult(response).map{it.toUserProfile()} else Result.failure(unavailable())
+            }
+            override suspend fun blockSnapshot(userId:String):Result<Pair<Boolean,String?>>{
+                if(!active())return Result.failure(unavailable())
+                val response=inSignedGateway(binding){it.blockState(userId,owner)}
+                return if(active())signedGatewayResult(response).map{state->
+                    state.blocked to state.blockedAt?.takeIf{state.blocked&&runCatching{java.time.Instant.parse(it)}.isSuccess}
+                } else Result.failure(unavailable())
+            }
+            override suspend fun block(userId:String):Result<Unit>{
+                if(!active())return Result.failure(unavailable())
+                return section8Intent("block",userId,binding=binding){api,actor,receipt->
+                    api.blockUser(userId,actor,receipt.clientId,java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
+                }.mapCatching{check(it.blocked){"The block changed elsewhere. Review it again."}}
+            }
+            override suspend fun unblockReviewed(userId:String,blockedAt:String):Result<Unit>{
+                if(!active())return Result.failure(unavailable())
+                return signedGatewayResult(inSignedGateway(binding){it.unblockReviewed(userId,owner,blockedAt)}).map{Unit}
+            }
+            override suspend fun report(userId:String,reason:String,details:String?):Result<Unit>{
+                if(!active())return Result.failure(unavailable())
+                return section8Intent("report",userId,payload=buildJsonObject{
+                    put("reason",reason)
+                    if(details!=null)put("details",details)
+                },binding=binding){api,actor,receipt->api.reportUser(userId,actor,reason,details,receipt.clientId)}.map{Unit}
+            }
             override suspend fun profileRooms(peer:String):Result<List<Conversation>>{
                 if(!active()||peer.isBlank()||peer==owner)return Result.failure(unavailable())
                 val result=refreshBoundConversations(binding,::active)
@@ -7654,9 +7683,10 @@ class PulseRepositoryImpl constructor(
         kind: String,
         targetId: String,
         payload: kotlinx.serialization.json.JsonObject = kotlinx.serialization.json.buildJsonObject { },
+        binding: SignedGatewayBinding? = captureSignedGateway(),
         send: suspend (bound: PulseApi, owner: String, receipt: app.pulse.data.repository.Section8Intent) -> PulseResult<T>,
     ): Result<T> {
-        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in session"))
+        if(binding==null||!signedGatewayCurrent(binding))return Result.failure(IllegalStateException("No current signed-in session"))
         val viewer = binding.account.owner
         val boundPayload = JsonObject(payload + ("_gateway" to JsonPrimitive(binding.account.gateway)))
         val receipt = database.withTransaction {

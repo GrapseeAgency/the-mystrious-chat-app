@@ -725,7 +725,7 @@ final class UserPageModel: ObservableObject {
     /// Block/unblock with the honest toasts - the pair state refetches
     /// afterwards (server truth, no optimistic lies).
     func toggleBlock() async {
-        guard let session, configuredEpoch == session.sessionGeneration, !blockBusy else { return }
+        guard let session,session.isForeground,isConfigured(epoch:session.sessionGeneration,target:userId),!blockBusy else{return}
         let api = session.api, epoch = session.sessionGeneration, target = userId, wasBlocked = blocked
         let store = session.store
         let gateway = PulseWalletOperations.gatewayKey(api.baseURL)
@@ -736,8 +736,8 @@ final class UserPageModel: ObservableObject {
         let journal = PulseSection8Journal.shared
         var attempted: PulseSection8Journal.Intent?
         func current() -> Bool {
-            !Task.isCancelled && session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
-                userId == target && blockRevision == ticket
+            !Task.isCancelled && session.isForeground && session.ownsSignedRoomRead(api, generation: epoch, store: store) &&
+                isConfigured(epoch:epoch,target:target) && blockRevision==ticket
         }
         defer { if configuredEpoch == epoch, userId == target, blockRevision == ticket { blockBusy = false } }
         do {
@@ -752,6 +752,7 @@ final class UserPageModel: ObservableObject {
                 }
                 return
             }
+            guard current() else{return}
             if wasBlocked {
                 guard let reviewedBlockedAt else { return }
                 try await api.unblockReviewed(userId: target, blockedAt: reviewedBlockedAt)

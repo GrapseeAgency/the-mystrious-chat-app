@@ -95,6 +95,12 @@ internal fun MirrorUserPage(
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsState()
     val actionScope = androidx.compose.runtime.rememberCoroutineScope()
+    val presentedUser by rememberUpdatedState(userId)
+    val dismissProfile by rememberUpdatedState(onDismiss)
+    val reviewedProfile=remember(repository,viewerId,userId,ownerEpoch){repository.boundProfilePresentation()}
+    fun ownsProfile()=presentedUser==userId&&ownerEpoch!=null&&reviewedProfile!=null&&reviewedProfile.attachmentSessionKey()==ownerEpoch&&
+        repository.attachmentSessionKey()==ownerEpoch&&reviewedProfile.viewerId==viewerId
+    fun foregroundProfile()=ownsProfile()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     var blockKnown by remember(repository, userId, ownerEpoch) { mutableStateOf(false) }
     var profile by remember(repository, userId, ownerEpoch) { mutableStateOf<UserProfile?>(null) }
     var worldScene by remember(repository, userId, ownerEpoch) { mutableStateOf("classic") }
@@ -126,22 +132,22 @@ internal fun MirrorUserPage(
             delay(30_000)
         }
     }
-    LaunchedEffect(repository, userId, ownerEpoch, loadRetry,lifecycle) {
-        val epoch = ownerEpoch ?: return@LaunchedEffect
-        val owned = repository.boundToCurrentAccount()
+    LaunchedEffect(reviewedProfile, userId, ownerEpoch, loadRetry,lifecycle) {
+        val owned = reviewedProfile ?: return@LaunchedEffect
+        if(!ownsProfile())return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
             presenceFresh=false
             try{
                 loadFailed = false
                 val user = owned.userProfile(userId).getOrNull()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
+                if (!foregroundProfile()) return@repeatOnLifecycle
                 profile = user?.takeIf { it.id==userId && !blocked }; loadFailed = profile == null
                 blockBusy = true
                 try {
                     val result = owned.blockSnapshot(userId)
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
+                    if (!foregroundProfile()) return@repeatOnLifecycle
                     result.onSuccess {
                         blocked = it.first
                         reviewedBlockedAt = it.second
@@ -155,24 +161,25 @@ internal fun MirrorUserPage(
                         }
                     }
                 } finally {
-                    if (repository.attachmentSessionKey() == epoch) blockBusy = false
+                    if (ownsProfile()) blockBusy = false
                 }
                 presenceFresh=profile!=null
-                while (repository.attachmentSessionKey()==epoch) {
+                while (foregroundProfile()) {
                     delay(15_000)
                     if (blockBusy) continue
-                    if (blocked) {
-                        val state = owned.blockSnapshot(userId).getOrNull()
+                    if(userId!=viewerId){
+                        val state=owned.blockSnapshot(userId).getOrNull()
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                        if (repository.attachmentSessionKey() != epoch) return@repeatOnLifecycle
-                        if (blockBusy || state == null) continue
-                        reviewedBlockedAt = state.second
-                        if (state.first) continue
-                        blocked = false
+                        if(!foregroundProfile())return@repeatOnLifecycle
+                        if(blockBusy)continue
+                        if(state==null){blockKnown=false;reviewedBlockedAt=null;continue}
+                        blockKnown=true;reviewedBlockedAt=state.second;blocked=state.first
+                        if(blocked){profile=null;loadFailed=true;presenceFresh=false;continue}
                     }
                     val fresh=owned.userProfile(userId).getOrNull()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    if(repository.attachmentSessionKey()!=epoch) return@repeatOnLifecycle
+                    if(!foregroundProfile())return@repeatOnLifecycle
+                    if(blockBusy)continue
                     profile = fresh?.takeIf { it.id==userId && !blocked }
                     loadFailed = profile == null
                     presenceFresh=profile!=null
@@ -183,16 +190,16 @@ internal fun MirrorUserPage(
 
     fun changeBlock(desired: Boolean?) {
         if (blockBusy) return
-        val epoch = ownerEpoch ?: return
-        if (repository.attachmentSessionKey() != epoch) return
-        val owned = repository.boundToCurrentAccount()
+        val owned=reviewedProfile ?: return
+        if(!foregroundProfile())return
         blockBusy = true; blockArmed = false
         actionScope.launch {
             try {
+                if(!foregroundProfile())return@launch
                 val timestamp = reviewedBlockedAt
                 val confirmed = if (desired == null || desired == false && timestamp == null) {
                     val snapshot = owned.blockSnapshot(userId).getOrThrow()
-                    if (repository.attachmentSessionKey() != epoch) return@launch
+                    if (!foregroundProfile()) return@launch
                     reviewedBlockedAt = snapshot.second
                     if (desired == false && snapshot.first) {
                         throw IllegalStateException("The block was refreshed. Review it before unblocking.")
@@ -204,14 +211,14 @@ internal fun MirrorUserPage(
                     desired
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (repository.attachmentSessionKey() != epoch) return@launch
+                if (!foregroundProfile()) return@launch
                 blocked = confirmed; blockKnown = true
                 if (confirmed) {
                     profile = null
                     loadFailed = true
                 } else if (desired == false) {
                     val fresh = owned.userProfile(userId).getOrNull()
-                    if (repository.attachmentSessionKey() == epoch && !blocked) {
+                    if (foregroundProfile() && !blocked) {
                         profile = fresh?.takeIf{it.id==userId}
                         loadFailed = profile == null
                         presenceFresh=profile!=null
@@ -220,23 +227,26 @@ internal fun MirrorUserPage(
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                if (repository.attachmentSessionKey() == epoch) android.widget.Toast.makeText(context,
+                if (ownsProfile()) android.widget.Toast.makeText(context,
                     "Block status was not confirmed. Please retry.", android.widget.Toast.LENGTH_LONG).show()
             } finally {
-                if (repository.attachmentSessionKey() == epoch) blockBusy = false
+                if (ownsProfile()) blockBusy = false
             }
         }
     }
 
-    val user = profile
-    val presentedUser by rememberUpdatedState(userId)
-    val roomBinder=remember(repository,viewerId,userId,ownerEpoch){repository.boundProfileRooms()}
+    LaunchedEffect(reviewedProfile,ownerEpoch,userId){
+        if(reviewedProfile==null)return@LaunchedEffect
+        while(ownsProfile())delay(250L)
+        if(presentedUser==userId)dismissProfile()
+    }
+    LaunchedEffect(phase){if(phase != Lifecycle.State.RESUMED)blockArmed=false}
+    val user = profile.takeIf{ownsProfile()}
+    val roomBinder=reviewedProfile
     var profileRooms by remember(roomBinder,userId){mutableStateOf<List<Conversation>?>(null)}
     var roomDeadline by remember(roomBinder,userId){mutableStateOf(0L)}
     var roomError by remember(roomBinder,userId){mutableStateOf<String?>(null)}
-    fun canUseRooms()=presentedUser==userId&&viewerId!=userId&&profile?.id==userId&&blockKnown&&!blocked&&!blockBusy&&roomBinder!=null&&
-        ownerEpoch!=null&&roomBinder.attachmentSessionKey()==ownerEpoch&&repository.attachmentSessionKey()==ownerEpoch&&
-        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    fun canUseRooms()=foregroundProfile()&&viewerId!=userId&&profile?.id==userId&&blockKnown&&!blocked&&!blockBusy
     LaunchedEffect(roomBinder,user?.id,blockKnown,blocked,blockBusy,phase){
         val owned=roomBinder ?: return@LaunchedEffect
         if(!canUseRooms()){profileRooms=null;roomDeadline=0L;roomError=null;return@LaunchedEffect}
@@ -722,24 +732,24 @@ internal fun MirrorUserPage(
                                                 .background(if (canSubmitReport) accent else BotanicalChrome.field)
                                                 .clickable(enabled = canSubmitReport) {
                                                     val chosen = reportReason ?: return@clickable
-                                                    val epoch = ownerEpoch ?: return@clickable
-                                                    if (repository.attachmentSessionKey() != epoch) return@clickable
-                                                    val owned = repository.boundToCurrentAccount()
+                                                    val owned=reviewedProfile ?: return@clickable
+                                                    if(!foregroundProfile())return@clickable
                                                     val details = reportDetails
                                                     reportBusy = true
                                                     actionScope.launch {
                                                         try {
+                                                            if(!foregroundProfile())return@launch
                                                             owned.report(userId, chosen, details).getOrThrow()
                                                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                                            if (repository.attachmentSessionKey() != epoch) return@launch
+                                                            if(!foregroundProfile())return@launch
                                                             reportDone = true; reportOpen = true
                                                         } catch (cancelled: kotlinx.coroutines.CancellationException) {
                                                             throw cancelled
                                                         } catch (error: Exception) {
-                                                            if (repository.attachmentSessionKey() == epoch) android.widget.Toast.makeText(context,
+                                                            if(foregroundProfile())android.widget.Toast.makeText(context,
                                                                 "Report was not confirmed. Please retry.", android.widget.Toast.LENGTH_LONG).show()
                                                         } finally {
-                                                            if (repository.attachmentSessionKey() == epoch) reportBusy = false
+                                                            if(ownsProfile())reportBusy=false
                                                         }
                                                     }
                                                 }
