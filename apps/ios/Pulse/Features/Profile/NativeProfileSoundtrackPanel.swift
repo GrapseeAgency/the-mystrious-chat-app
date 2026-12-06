@@ -9,13 +9,23 @@ final class ProfileHeaderAudio: ObservableObject {
         let scope: PulseProfileSignedScope
         let title: String
         let fraction: Double
+        let isAudible: @MainActor () -> Bool
+        let stop: @MainActor () -> Void
     }
 
     @Published private(set) var playing: Playing?
 
-    func publish(id: UUID, scope: PulseProfileSignedScope, title: String, fraction: Double) {
-        guard fraction.isFinite else { return }
-        playing = Playing(id: id, scope: scope, title: title, fraction: min(1, max(0, fraction)))
+    func publish(id: UUID, scope: PulseProfileSignedScope, title: String, fraction: Double,
+                 isAudible: @escaping @MainActor () -> Bool, stop: @escaping @MainActor () -> Void) {
+        guard fraction.isFinite, isAudible() else { return }
+        playing = Playing(id: id, scope: scope, title: title, fraction: min(1, max(0, fraction)),
+                          isAudible: isAudible, stop: stop)
+    }
+
+    func stop(id: UUID, scope: PulseProfileSignedScope) {
+        guard let item = playing, item.id == id, item.scope == scope, item.isAudible() else { return }
+        playing = nil
+        item.stop()
     }
 
     func clear(id: UUID) {
@@ -30,13 +40,17 @@ struct ProfileHeaderAudioBar: View {
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
-        if phase == .active, let scope, let playing = audio.playing, playing.scope == scope {
-            ProgressView(value: playing.fraction) {
-                Text("Now playing · " + playing.title)
+        if phase == .active, let scope, let playing = audio.playing, playing.scope == scope, playing.isAudible() {
+            VStack(alignment: .leading, spacing: 2) {
+                ProgressView(value: playing.fraction) {
+                    Text("Now playing · " + playing.title)
+                        .font(.caption.weight(.semibold))
+                }.tint(PulseTheme.textTertiary)
+                Button("Stop profile audio") { audio.stop(id: playing.id, scope: scope) }
                     .font(.caption.weight(.semibold))
+                    .frame(minHeight: 44)
             }
-            .frame(maxWidth: 220)
-            .tint(PulseTheme.textTertiary)
+            .frame(maxWidth: 220, alignment: .leading)
             .transaction { $0.animation = nil }
         }
     }
@@ -388,7 +402,9 @@ struct NativeProfileSoundtrackPanel: View {
                         break
                     }
                     headerAudio?.publish(id: lease.id, scope: scope, title: "Custom profile audio",
-                                         fraction: audio.currentTime / audio.duration)
+                                         fraction: audio.currentTime / audio.duration,
+                                         isAudible: { stillOwns() && access.allowsPlayback && audio.isPlaying },
+                                         stop: { if playbackLease === lease { stopPlayback() } })
                     try await Task.sleep(for: .milliseconds(120))
                 }
             } catch is CancellationError {} catch {

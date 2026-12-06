@@ -38,6 +38,8 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveProfileExpression
 import app.pulse.protocol.AnuxeveExpressionReceipt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.launch
@@ -82,7 +84,7 @@ internal fun AnuxeveExpressionPanel(
     LaunchedEffect(bound,subject,epoch,retry,busy,lifecycle){
         if(busy)return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            while(current()){refresh();delay(15000)}
+            bound.connectionRefreshes().takeWhile{current()}.collect{refresh();delay(1500)}
         }
     }
     LaunchedEffect(visitorReceipt, bound, subject, epoch){

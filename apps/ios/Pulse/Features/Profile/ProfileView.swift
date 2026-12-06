@@ -1091,6 +1091,7 @@ struct AnuxeveProfileScene: View {
     @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var sceneDate = Date()
     @State private var clockRevision = 0
+    @State private var sceneVisible = false
 
     private enum DayPhase: Equatable {
         case morning, daylight, dusk, night
@@ -1126,11 +1127,11 @@ struct AnuxeveProfileScene: View {
 
 
     private var panning: Bool {
-        interactive && sceneMotion && theme != "classic"
+        interactive && allowsMotion && sceneMotion && theme != "classic"
     }
 
     private var sceneMotion: Bool {
-        intensity != .still && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
+        sceneVisible && intensity != .still && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
     }
 
     private func color(_ hex: UInt32) -> Color {
@@ -1141,7 +1142,7 @@ struct AnuxeveProfileScene: View {
         let settled = pan
         let moving = drag
         let dayPart = DayPhase.at(sceneDate)
-        let clockKey = SceneClockKey(active: scenePhase == .active, revision: clockRevision)
+        let clockKey = SceneClockKey(active: scenePhase == .active && sceneVisible, revision: clockRevision)
         Group {
             let palette: [UInt32] = {
                 switch dayPart {
@@ -1238,6 +1239,15 @@ struct AnuxeveProfileScene: View {
             }
             .clipped()
         }
+        .onGeometryChange(for: Bool.self) { proxy in
+            guard proxy.size.height > 1, proxy.size.width > 1 else { return false }
+            guard let viewport = proxy.bounds(of: .scrollView) else { return true }
+            let visible = proxy.frame(in: .scrollView).intersection(CGRect(origin: .zero, size: viewport.size))
+            return !visible.isNull && visible.height > 1 && visible.width > 1
+        } action: { visible in
+            sceneVisible = visible
+        }
+        .onDisappear { sceneVisible = false }
         .task(id: clockKey) {
             guard clockKey.active else { return }
             while !Task.isCancelled {
@@ -1881,6 +1891,7 @@ struct AnuxeveExpressionPanel:View{
             let epoch=session.sessionGeneration,api=session.api,phase=foregroundEpoch
             guard intent==nil, scenePhase == .active else{return}
             while current(epoch,api) && foregroundEpoch==phase && scenePhase == .active{
+                let tick=session.realtimeRefreshTick
                 do{
                     let r=try await api.anuxeveExpression(subject:subject)
                     guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active,intent==nil else{return}
@@ -1890,7 +1901,7 @@ struct AnuxeveExpressionPanel:View{
                     guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active,intent==nil else{return}
                     retireReceipt();self.error="Profile expression unavailable."
                 }
-                do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+                do{try await session.waitForConnectionRefresh(since:tick)}catch{return}
             }
         }
         .task(id:intent){await save()}
@@ -2174,6 +2185,8 @@ struct AnuxeveWorldPanel:View{
  @State private var playbackError:String?
  @State private var saveNotice:String?
  @State private var retry=0
+ @State private var visitorWorldReview = UUID()
+ @State private var playbackRequest = UUID()
  private var own:Bool{session.viewer?.id==subject}
  private var presentationScope:PulseProfileSignedScope?{
   PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:subject)
@@ -2246,7 +2259,7 @@ struct AnuxeveWorldPanel:View{
        guard hasCurrentReview,let key=autoplayKey,loadedAutoplayKey==key else{return}
        storedAutoplay=enabled
        UserDefaults.standard.set(enabled,forKey:key)
-       if !enabled && softPlayback{playing=nil}
+       if !enabled && softPlayback{stopAmbient()}
       })).font(.caption).disabled(autoplayKey==nil||loadedAutoplayKey != autoplayKey)
      }
     }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
@@ -2261,7 +2274,7 @@ struct AnuxeveWorldPanel:View{
         guard hasCurrentReview, draft==d else { return }
         if audition != nil { stopAmbient();return }
         guard playing==nil, d.forSave(against:settings)==d else{return}
-        playbackError=nil;softPlayback=false;audition=d;playing=d.music
+        playbackError=nil;softPlayback=false;playbackRequest=UUID();audition=d;playing=d.music
        }.disabled(audition==nil && (playing != nil || d.forSave(against:settings) != d))
        Text("Only you can hear this. Nothing changes until you save.").font(.caption).foregroundStyle(.secondary)
        if audition != nil {
@@ -2332,18 +2345,29 @@ struct AnuxeveWorldPanel:View{
    guard !Task.isCancelled,intent==nil,scenePhase == .active, let scope=presentationScope else{return}
    let epoch=session.sessionGeneration,api=session.api
    while owns(epoch,api),presentationScope==scope{
-
+    let tick=session.realtimeRefreshTick
     do{
      let r=try await api.anuxeveWorld(subject:subject)
      guard owns(epoch,api),presentationScope==scope,scenePhase == .active,intent==nil else{return}
      if let local=audition {
       if draft != local || (r?.settings).flatMap({local.forSave(against:$0)}) != local { stopAmbient() }
      }else if r?.music != playing || r?.adaptiveMusic != receipt?.adaptiveMusic ||
-        (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){playing=nil}
+        r?.musicReview != receipt?.musicReview ||
+        (r?.sceneAtmosphere ?? "natural") != (receipt?.sceneAtmosphere ?? "natural"){stopAmbient()}
      reviewedScope=scope;receipt=r;error=nil;onScene?(r?.scene ?? "classic");onAtmosphere?(r?.sceneAtmosphere ?? "natural")
-    }catch{guard owns(epoch,api),presentationScope==scope,scenePhase == .active,intent==nil else{return};reviewedScope=nil;receipt=nil;onScene?("classic");onAtmosphere?("natural");playing=nil;self.error="Profile world unavailable."}
-    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+     if !own && r != nil { visitorWorldReview = UUID() }
+    }catch{
+     guard owns(epoch,api),presentationScope==scope,scenePhase == .active,intent==nil else{return}
+     resetPresentation();self.error="Profile world unavailable."
+    }
+    do{try await session.waitForConnectionRefresh(since:tick)}catch{return}
    }
+  }
+  .task(id:visitorWorldReview){
+   guard !own,hasCurrentReview,receipt != nil,let scope=presentationScope else{return}
+   let reviewed=visitorWorldReview
+   do{try await Task.sleep(for:.seconds(25))}catch{return}
+   if !Task.isCancelled && presentationScope==scope && visitorWorldReview==reviewed{resetPresentation()}
   }
   .task(id:intent?.id){
    guard let d=intent else{return}
@@ -2360,7 +2384,7 @@ struct AnuxeveWorldPanel:View{
     draft=nil;receipt=r;onScene?(r.scene ?? "classic");onAtmosphere?(r.sceneAtmosphere ?? "natural")
    }
    catch{if owns(epoch,api),presentationScope==d.scope,scenePhase == .active,intent?.id==d.id{
-    reviewedScope=nil;receipt=nil
+    reviewedScope=nil;receipt=nil;onScene?("classic");onAtmosphere?("natural")
     saveNotice="Save not confirmed. Review the latest settings before saving again."
    }}
   }
@@ -2374,10 +2398,12 @@ struct AnuxeveWorldPanel:View{
          let track=receipt?.music,track != "none" else{return}
    let audio=AVAudioSession.sharedInstance()
    guard !audio.isOtherAudioPlaying,!audio.secondaryAudioShouldBeSilencedHint else{return}
-   autoStarted=true;softPlayback=true;playing=track
+   autoStarted=true;softPlayback=true;playbackRequest=UUID();playing=track
   }
   .onChange(of:draft){_, next in if let audition, next != audition { stopAmbient() } }
-  .task(id:playing){
+  .task(id:AmbientPlaybackKey(request:playbackRequest,track:playing)){
+   guard !Task.isCancelled else{return}
+   let request=playbackRequest
    playbackProgress=nil;audibleTrack=nil
    let preview=audition
    let ownsDraft: @MainActor () -> Bool = {
@@ -2412,7 +2438,7 @@ struct AnuxeveWorldPanel:View{
     }
     let reviewed: @MainActor () -> Bool = {
      owns(epoch,api) && presentationScope==scope && hasCurrentReview && audioLease === lease && lease.active &&
-     playing==selected && (preview != nil ? ownsDraft() :
+     playbackRequest==request && playing==selected && (preview != nil ? ownsDraft() :
       (audition==nil && receipt?.music==selected && receipt?.musicReview==musicReview && (receipt?.adaptiveMusic == true)==adaptive &&
        (receipt?.sceneAtmosphere ?? "natural")==atmosphere && softPlayback==soft && (!soft || autoplay)))
     }
@@ -2451,7 +2477,11 @@ struct AnuxeveWorldPanel:View{
     while reviewed(),access?.allowsPlayback ?? (preview != nil),audio.isPlaying,clock.now<playbackDeadline {
      let fraction=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
      playbackProgress=fraction
-     if preview==nil { headerAudio?.publish(id:lease.id,scope:scope,title:title,fraction:fraction) }
+     if preview==nil {
+      headerAudio?.publish(id:lease.id,scope:scope,title:title,fraction:fraction,
+       isAudible:{reviewed() && access?.allowsPlayback==true && audio.isPlaying},
+       stop:{if audioLease === lease{stopAmbient()}})
+     }
      do{try await Task.sleep(nanoseconds:120_000_000)}catch{return}
     }
     if reviewed() && !soft && access?.allowsPlayback==false{
@@ -2471,10 +2501,12 @@ struct AnuxeveWorldPanel:View{
   }
   .onDisappear{resetPresentation()}
  }
+ private struct AmbientPlaybackKey: Equatable { let request:UUID; let track:String? }
  private func ambientPlaybackButton(_ music:String,preparing:Bool,playingTrack:Bool)->some View{
   Button(preparing ? "Cancel" : (playingTrack ? "Stop" : "Play")){
+   guard hasCurrentReview,intent==nil,receipt?.music==music,audition==nil else{return}
    autoStarted=true;softPlayback=false;playbackError=nil
-   playing=playing==music ? nil:music
+   if playing==music{stopAmbient()}else{playbackRequest=UUID();playing=music}
   }.buttonStyle(.bordered).disabled(audition != nil)
    .accessibilityLabel(preparing ? "Cancel preparing profile music" : (playingTrack ? "Stop profile music" : "Play profile music"))
  }

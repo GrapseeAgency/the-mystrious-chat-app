@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -124,6 +125,12 @@ internal class ProfileHeaderAudio {
             Text("Now playing · " + shown.title, style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.text)
             LinearProgressIndicator(progress = { shown.progress }, modifier = Modifier.fillMaxWidth(),
                 color = BotanicalChrome.accent, trackColor = BotanicalChrome.field)
+            TextButton(onClick = {
+                if (entry?.output === shown.output && shown.output.playing && shown.stillVisible()) {
+                    clear(shown.output)
+                    shown.output.interrupt()
+                }
+            }) { Text("Stop profile audio", color = BotanicalChrome.accent) }
         }
     }
 }

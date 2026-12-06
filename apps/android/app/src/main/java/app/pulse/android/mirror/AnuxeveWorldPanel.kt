@@ -27,6 +27,8 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveWorldReceipt
 import app.pulse.protocol.AnuxeveWorldSettings
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.takeWhile
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.*
 
@@ -81,9 +83,12 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var busy by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  var readFence by remember(bound,subject,epoch){mutableStateOf(0L)}
+ var visitorReview by remember(bound,subject,epoch){mutableStateOf(0L)}
+ var playbackRequest by remember(bound,subject,epoch){mutableStateOf(0L)}
  var playing by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var playbackProgress by remember(bound,subject,epoch){mutableStateOf<Float?>(null)}
  var audibleTrack by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
+ var activeOutput by remember(bound,subject,epoch){mutableStateOf<ProfileAudioOutput?>(null)}
  var autoStarted by remember(bound,subject,epoch){mutableStateOf(false)}
  var softPlayback by remember(bound,subject,epoch){mutableStateOf(false)}
  var loopSelected by remember(bound,subject,epoch){mutableStateOf(false)}
@@ -103,40 +108,66 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  }==true
  val scope=rememberCoroutineScope()
  val own=viewer==subject
- fun current()=epoch!=null&&bound.attachmentSessionKey()==epoch&&bound.viewerId==viewer
+ fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.attachmentSessionKey()==epoch&&bound.viewerId==viewer
+ val latestScene by rememberUpdatedState(onScene)
+ val latestAtmosphere by rememberUpdatedState(onAtmosphere)
+ fun stopPlayback(){
+  val output=activeOutput
+  activeOutput=null
+  playing=null;audition=null;playbackProgress=null;audibleTrack=null
+  if(output!=null){headerAudio?.clear(output);output.interrupt()}
+ }
+ fun adopt(fresh:AnuxeveWorldReceipt?){
+  receipt=fresh
+  latestScene?.invoke(fresh?.scene?:"classic")
+  latestAtmosphere?.invoke(fresh?.sceneAtmosphere?:"natural")
+ }
  val lifecycle=LocalLifecycleOwner.current.lifecycle
  DisposableEffect(lifecycle,bound,subject,epoch){
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
     readFence++
-    playing=null;audition=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null;loopSelected=false
-    onScene?.invoke("classic");onAtmosphere?.invoke("natural")
+    playbackRequest++
+    stopPlayback();draft=null;playbackError=null;loopSelected=false
+    adopt(null)
    }
   }
   lifecycle.addObserver(observer)
   onDispose{
    lifecycle.removeObserver(observer)
-   onScene?.invoke("classic");onAtmosphere?.invoke("natural")
+   stopPlayback()
+   latestScene?.invoke("classic");latestAtmosphere?.invoke("natural")
   }
  }
  LaunchedEffect(bound,subject,epoch,retry,busy,lifecycle){
   if(busy)return@LaunchedEffect
   lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
-   while(current()){
+   bound.connectionRefreshes().takeWhile{current()}.collect{
     val fence=readFence
     val response=bound.anuxeveWorld(subject)
     currentCoroutineContext().ensureActive()
-    if(!current()||readFence!=fence||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@repeatOnLifecycle
+    if(!current()||readFence!=fence||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@collect
     val fresh=response.getOrNull()
     val local=audition
     if(local!=null){
-     if(draft!=local||fresh?.settings?.let{local.forSaveAgainst(it)}!=local){playing=null;audition=null}
+     if(draft!=local||fresh?.settings?.let{local.forSaveAgainst(it)}!=local)stopPlayback()
     }else if(fresh?.music!=playing||fresh?.adaptiveMusic!=receipt?.adaptiveMusic||
-       (fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))playing=null
-    receipt=fresh
-    if(response.isFailure)error=response.exceptionOrNull()?.message
-    delay(15000)
+       fresh?.musicReview!=receipt?.musicReview ||
+       (fresh?.sceneAtmosphere?:"natural")!=(receipt?.sceneAtmosphere?:"natural"))stopPlayback()
+    adopt(fresh)
+    if (!own && fresh != null) visitorReview++
+    error = response.exceptionOrNull()?.message
+    delay(1500)
    }
+  }
+ }
+ LaunchedEffect(visitorReview,bound,subject,epoch) {
+  if (own || receipt == null) return@LaunchedEffect
+  val reviewed=visitorReview
+  delay(25_000)
+  if (current() && visitorReview==reviewed) {
+   stopPlayback()
+   adopt(null)
   }
  }
  LaunchedEffect(receipt?.music,autoplay,bound,subject,epoch,lifecycle){
@@ -146,14 +177,15 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    if(autoStarted||playing!=null||!current()||!ownsAutoplay())return@repeatOnLifecycle
    val audio=context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
    if(audio.isMusicActive||audio.mode!=AudioManager.MODE_NORMAL)return@repeatOnLifecycle
-   autoStarted=true;softPlayback=true;playing=track
+   autoStarted=true;softPlayback=true;playbackRequest++;playing=track
    awaitCancellation()
   }
  }
  LaunchedEffect(draft,audition){
-  if(audition!=null&&draft!=audition){playing=null;audition=null}
+  if(audition!=null&&draft!=audition)stopPlayback()
  }
- LaunchedEffect(playing,audition,bound,epoch,lifecycle){
+ LaunchedEffect(playing,audition,playbackRequest,bound,epoch,lifecycle){
+  val request=playbackRequest
   playbackProgress=null;audibleTrack=null
   val selected=playing?:return@LaunchedEffect
   val preview=audition
@@ -167,8 +199,9 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val repeats=if(preview==null&&!soft&&loopSelected)manualAmbientRepeats else 0
   if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
   val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
-  catch(cancelled:CancellationException){if(playing==selected&&audition==preview){playing=null;audition=null};throw cancelled}
+  catch(cancelled:CancellationException){if(playbackRequest==request&&playing==selected&&audition==preview){playing=null;audition=null};throw cancelled}
   catch(failure:Exception){playing=null;audition=null;if(!soft)playbackError="Audio is in use.";return@LaunchedEffect}
+  activeOutput=lease
   val listener=AudioManager.OnAudioFocusChangeListener{change->if(change<0)lease.interrupt()}
   var audio:AudioTrack?=null
   var focusGranted=false
@@ -180,7 +213,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    val track=localProfileTrack(selected,adaptive)
    val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere,currentCoroutineContext())}
    currentCoroutineContext().ensureActive()
-   fun reviewed()=current()&&playing==selected&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+   fun reviewed()=current()&&playbackRequest==request&&playing==selected&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
      (if(preview!=null)ownsDraft() else audition==null&&receipt?.music==selected&&
        receipt?.musicReview==musicReview&&receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
        softPlayback==soft&&(!soft||(autoplay&&ownsAutoplay())))
@@ -235,15 +268,20 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     if(preview==null)headerAudio?.publish(lease,title,fraction,::authorized)
     delay(120)
    }
-   if(playing==selected){
+   if(playbackRequest==request&&playing==selected){
     if(preview==null&&!soft&&reviewed()&&(grant?:0L)<=SystemClock.elapsedRealtime())playbackError="Profile music stopped because access couldn’t be confirmed."
     playing=null
    }
   }catch(cancelled:CancellationException){throw cancelled}
-  catch(failure:Exception){playing=null;if(!soft)playbackError=if(repeats>0)"Couldn’t start the loop. Try Play once." else "Could not play the preview."}
+  catch(failure:Exception){if(playbackRequest==request){playing=null;if(!soft)playbackError=if(repeats>0)"Couldn’t start the loop. Try Play once." else "Could not play the preview."}}
   finally{
    renewal?.cancel()
-   playbackProgress=null;audibleTrack=null
+   if(playbackRequest==request){
+    playbackProgress=null;audibleTrack=null
+    if(playing==selected&&audition==preview)playing=null
+    if(preview!=null&&audition==preview)audition=null
+   }
+   if(activeOutput===lease)activeOutput=null
    headerAudio?.clear(lease)
    lease.close()
    audio?.let{runCatching{it.stop()};runCatching{it.release()}}
@@ -251,14 +289,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     @Suppress("DEPRECATION")
     runCatching { manager.abandonAudioFocus(listener) }
    }
-   if(playing==selected&&audition==preview)playing=null
-   if(preview!=null&&audition==preview)audition=null
   }
  }
- LaunchedEffect(receipt?.scene,receipt?.sceneAtmosphere,bound,epoch){if(current()){
-  onScene?.invoke(receipt?.scene?:"classic")
-  onAtmosphere?.invoke(receipt?.sceneAtmosphere?:"natural")
- }}
  if(!current())return
  val loaded=receipt
  if(loaded==null){if(own&&error!=null)TextButton(onClick={retry++}){Text("Profile world unavailable · Retry",color=BotanicalChrome.accent)};return}
@@ -285,8 +317,9 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
     OutlinedButton(enabled=audition==null,onClick={
+     if(!current()||receipt!=loaded||busy||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@OutlinedButton
      autoStarted=true;softPlayback=false;playbackError=null
-     playing=if(playing==loaded.music)null else loaded.music
+     if(playing==loaded.music)stopPlayback() else {playbackRequest++;playing=loaded.music}
     },modifier=Modifier.semantics{
      contentDescription=when(buttonTitle){
       "Cancel"->"Cancel preparing profile music"
@@ -325,7 +358,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
       if(key!=null&&current()&&ownsAutoplay()){
        autoplay=enabled
        audioPrefs.edit().putBoolean(key,enabled).apply()
-       if(!enabled&&softPlayback)playing=null
+       if(!enabled&&softPlayback)stopPlayback()
       }
     })
    }
@@ -340,8 +373,8 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     if(d.music!="none"){
      TextButton(enabled=!busy&&(audition!=null||(playing==null&&d.forSaveAgainst(settings)==d)),onClick={
       if(!current()||draft!=d||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@TextButton
-      if(audition!=null){playing=null;audition=null;return@TextButton}
-      playbackError=null;softPlayback=false;audition=d;playing=d.music
+      if(audition!=null){stopPlayback();return@TextButton}
+      playbackError=null;softPlayback=false;playbackRequest++;audition=d;playing=d.music
      }){Text(if(audition==null)"Hear draft · 15 seconds" else "Stop draft preview")}
      Text("Only you can hear this. Nothing changes until you save.",
       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
@@ -398,21 +431,22 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     Button(onClick={
      if(!current()||busy||save==null||receipt?.settings?.revision!=save.revision||
         !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@Button
-     readFence++;busy=true;error=null;playing=null;audition=null
+     readFence++;val fence=readFence
+     busy=true;error=null;stopPlayback()
      scope.launch{
       try{
-       if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+       if(!current()||fence!=readFence||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
           receipt?.settings?.revision!=save.revision)return@launch
        val result=bound.anuxeveWorldSave(save,loaded.saveOperationVersion==1){
-        current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        current()&&fence==readFence&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
        }
-       currentCoroutineContext().ensureActive();if(!current())return@launch
+       currentCoroutineContext().ensureActive();if(!current()||fence!=readFence)return@launch
        result.fold(onSuccess={
         draft=null
-        if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))receipt=it
+        if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))adopt(it)
        },onFailure={
         if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
-         receipt=null;retry++;error="Save not confirmed. Review the latest settings before saving again."
+         adopt(null);retry++;error="Save not confirmed. Review the latest settings before saving again."
         }
        })
       }finally{busy=false}
