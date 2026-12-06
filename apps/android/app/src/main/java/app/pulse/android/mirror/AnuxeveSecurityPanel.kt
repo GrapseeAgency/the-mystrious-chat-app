@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,6 +33,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.AnuxeveSecurityReceipt
+import app.pulse.protocol.AnuxeveSignIn
+import app.pulse.protocol.AnuxeveSignIns
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -117,6 +120,7 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
             Text("Reviewed revocation is unavailable on this server.", color = BotanicalChrome.muted)
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
+        ReviewedSignIns(bound, epoch, data?.review, current = ::active, onChanged = { scope.launch { request() } })
     }
     confirming?.let { snapshot ->
         AlertDialog(
@@ -135,3 +139,123 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         )
     }
 }
+
+
+/** The old bulk action remains separate. No row can grant authority to revoke
+ * any other credential or the credential reviewing this page. */
+@Composable
+private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bulkReview: String?,
+    current: () -> Boolean, onChanged: () -> Unit) {
+    val jobs = rememberCoroutineScope()
+    var open by remember(account, sessionEpoch) { mutableStateOf(false) }
+    var page by remember(account, sessionEpoch) { mutableStateOf<AnuxeveSignIns?>(null) }
+    var cursor by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
+    var previous by remember(account, sessionEpoch) { mutableStateOf(emptyList<String?>()) }
+    var revision by remember(account, sessionEpoch) { mutableStateOf(0) }
+    var loading by remember(account, sessionEpoch) { mutableStateOf(false) }
+    var revoking by remember(account, sessionEpoch) { mutableStateOf(false) }
+    var selection by remember(account, sessionEpoch) { mutableStateOf<AnuxeveSignIn?>(null) }
+    var notice by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
+    var error by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
+    val ready = !loading && !revoking
+
+    fun firstPage() {
+        cursor = null; previous = emptyList(); page = null; selection = null; revision++
+    }
+
+    LaunchedEffect(account, sessionEpoch, open, cursor, revision, bulkReview, revoking) {
+        if (!open || !current() || revoking) return@LaunchedEffect
+        val requested = cursor
+        loading = true
+        error = null
+        try {
+            val result = account.anuxeveSignIns(requested)
+            currentCoroutineContext().ensureActive()
+            if (!open || !current() || requested != cursor) return@LaunchedEffect
+            page = result.getOrNull()
+            if (page == null) error = "Sign-ins couldn't be confirmed. Refresh to retry."
+            val target = selection
+            if (target != null && page?.sessions?.contains(target) != true) selection = null
+        } finally {
+            loading = false
+        }
+    }
+
+    OutlinedButton(onClick = {
+        open = !open
+        if (!open) { firstPage(); notice = null; error = null }
+    }, enabled = !revoking, modifier = Modifier.fillMaxWidth()) {
+        Text(if (open) "Hide individual sign-ins" else "Review individual sign-ins")
+    }
+    if (open) {
+        if (loading) Text("Loading sign-ins…", color = BotanicalChrome.muted)
+        error?.let {
+            Text(it, color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = { revision++ }, enabled = ready) { Text("Refresh sign-ins") }
+            if (cursor != null) TextButton(onClick = { firstPage() }, enabled = ready) { Text("Back to first page") }
+        }
+        notice?.let { Text(it, color = BotanicalChrome.muted) }
+        page?.let { signed ->
+            if (signed.sessions.none { !it.current } && cursor == null) {
+                Text("No other active sign-ins.", color = BotanicalChrome.muted)
+            }
+            for (slot in signed.sessions) {
+                val title = when {
+                    slot.current -> "Current sign-in"
+                    slot.platform == "android" -> "Android sign-in"
+                    slot.platform == "ios" -> "iOS sign-in"
+                    else -> "Other sign-in"
+                }
+                Text(title, color = BotanicalChrome.text, style = MaterialTheme.typography.titleSmall)
+                Text("Signed in ${signInDate(slot.openedAt)}", color = BotanicalChrome.muted,
+                    style = MaterialTheme.typography.bodySmall)
+                if (!slot.current) {
+                    TextButton(onClick = { selection = slot }, enabled = ready) { Text("Review revocation") }
+                }
+            }
+            if (previous.isNotEmpty() || signed.nextCursor != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (previous.isNotEmpty()) TextButton(onClick = {
+                    selection = null; page = null; cursor = previous.last(); previous = previous.dropLast(1)
+                }, enabled = ready) { Text("Previous") }
+                signed.nextCursor?.let { next ->
+                    TextButton(onClick = {
+                        selection = null; page = null; previous = (previous + listOf(cursor)).takeLast(100); cursor = next
+                    }, enabled = ready) { Text("Next") }
+                }
+            }
+        }
+    }
+    selection?.let { reviewed ->
+        AlertDialog(onDismissRequest = { selection = null },
+            title = { Text("Revoke this sign-in?") },
+            text = { Text("This signs out only the reviewed credential created ${signInDate(reviewed.openedAt)}. Your current sign-in stays active.") },
+            confirmButton = {
+                TextButton(enabled = ready, onClick = {
+                    if (!open || !current() || page?.sessions?.contains(reviewed) != true) { selection = null; return@TextButton }
+                    selection = null; revoking = true; notice = null; error = null
+                    jobs.launch {
+                        try {
+                            if (!current()) return@launch
+                            val result = account.revokeReviewedSignIn(reviewed).getOrNull()
+                            currentCoroutineContext().ensureActive()
+                            if (!current() || !open) return@launch
+                            when (result?.state) {
+                                "revoked" -> { notice = "That sign-in is no longer active."; firstPage(); onChanged() }
+                                "expired" -> { notice = "That sign-in had already expired."; firstPage(); onChanged() }
+                                else -> {
+                                    page = null
+                                    notice = "The sign-out wasn't confirmed. Review its current status before retrying."
+                                }
+                            }
+                        } finally { revoking = false }
+                    }
+                }) { Text("Revoke this sign-in", color = MaterialTheme.colorScheme.error) }
+            },
+            dismissButton = { TextButton(onClick = { selection = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+private fun signInDate(value: String): String =
+    runCatching { java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM)
+        .withZone(java.time.ZoneId.systemDefault()).format(java.time.Instant.parse(value)) }.getOrDefault("at an unavailable time")

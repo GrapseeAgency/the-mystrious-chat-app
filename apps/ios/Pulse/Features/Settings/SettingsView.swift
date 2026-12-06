@@ -1836,6 +1836,155 @@ final class PulseNetworkMonitor: ObservableObject {
 }
 
 @MainActor
+private struct AnuxeveReviewedSignIns: View {
+    @ObservedObject var session: PulseSession
+    let bulkReview: String?
+    let onChanged: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var open = false
+    @State private var page: AnuxeveSignIns?
+    @State private var cursor: String?
+    @State private var previous: [String?] = []
+    @State private var attempt = UUID()
+    @State private var loading = false
+    @State private var revoking = false
+    @State private var picked: AnuxeveSignIn?
+    @State private var alert = false
+    @State private var notice: String?
+    @State private var error: String?
+    @State private var mutation: Task<Void,Never>?
+    @State private var mutationID: UUID?
+
+    private var scope: PulseProfileSignedScope? {
+        guard phase == .active, session.isForeground, session.ready, let owner = session.viewer?.id else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:owner,subject:owner)
+    }
+    private struct PageRequest: Equatable {
+        let open: Bool
+        let scope: PulseProfileSignedScope?
+        let cursor: String?
+        let generation: UUID
+        let bulkReview: String?
+        let revoking: Bool
+    }
+    private var request: PageRequest {
+        PageRequest(open:open,scope:scope,cursor:cursor,generation:attempt,bulkReview:bulkReview,revoking:revoking)
+    }
+    private var ready: Bool { !loading && !revoking }
+
+    var body: some View {
+        VStack(alignment:.leading,spacing:10) {
+            Button(open ? "Hide individual sign-ins" : "Review individual sign-ins") {
+                open.toggle()
+                if !open { firstPage(); notice=nil; error=nil }
+            }.disabled(revoking || scope == nil)
+            if open {
+                if loading{ProgressView("Loading sign-ins…")}
+                if let error {
+                    Text(error).font(.caption).foregroundStyle(.red)
+                    Button("Refresh sign-ins"){attempt=UUID()}.disabled(!ready)
+                    if cursor != nil { Button("Back to first page"){firstPage()}.disabled(!ready) }
+                }
+                if let notice{Text(notice).font(.caption)}
+                if let page {
+                    if cursor==nil && page.sessions.allSatisfy(\.current) {
+                        Text("No other active sign-ins.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    ForEach(page.sessions){signIn in
+                        VStack(alignment:.leading,spacing:3) {
+                            Text(signIn.label).font(.subheadline.weight(.semibold))
+                            Text("Signed in \(signInDate(signIn.openedAt))").font(.caption).foregroundStyle(.secondary)
+                            if !signIn.current {
+                                Button("Review revocation",role:.destructive) {
+                                    picked=signIn;alert=true
+                                }.disabled(!ready)
+                            }
+                        }
+                    }
+                    HStack {
+                        if !previous.isEmpty {
+                            Button("Previous"){
+                                picked=nil;self.page=nil;cursor=previous.removeLast()
+                            }.disabled(!ready)
+                        }
+                        if let next=page.nextCursor {
+                            Button("Next"){
+                                picked=nil;self.page=nil;previous=Array((previous+[cursor]).suffix(100));cursor=next
+                            }.disabled(!ready)
+                        }
+                    }.buttonStyle(.borderless)
+                }
+            }
+        }
+        .confirmationDialog("Revoke this sign-in?",isPresented:$alert,titleVisibility:.visible) {
+            if let picked {
+                Button("Revoke this sign-in",role:.destructive) { revoke(picked) }
+            }
+            Button("Cancel",role:.cancel) { picked=nil }
+        } message: {
+            if let picked {
+                Text("This signs out only the reviewed credential created \(signInDate(picked.openedAt)). Your current sign-in stays active.")
+            }
+        }
+        .task(id:request) { await load(request) }
+        .onChange(of:scope) { _, _ in retire() }
+        .onDisappear { retire() }
+    }
+
+    private func signInDate(_ value:String) -> String {
+        PulseFormat.date(value)?.formatted(date:.abbreviated,time:.shortened) ?? "at an unavailable time"
+    }
+
+    private func firstPage() {
+        page=nil;cursor=nil;previous=[];picked=nil;attempt=UUID()
+    }
+
+    private func retire() {
+        open=false;alert=false;firstPage();notice=nil;error=nil
+        mutation?.cancel();mutation=nil;mutationID=nil;revoking=false;loading=false
+    }
+
+    private func load(_ requested:PageRequest) async {
+        guard requested.open,requested.scope != nil,requested==request,!revoking else{return}
+        let api=session.api
+        loading=true;error=nil
+        defer { if request==requested { loading=false } }
+        do {
+            let received=try await api.anuxeveSignIns(cursor:requested.cursor)
+            guard !Task.isCancelled,request==requested else{return}
+            page=received
+            if let picked,!received.sessions.contains(picked){self.picked=nil;alert=false}
+        }catch {
+            guard !Task.isCancelled,request==requested else{return}
+            page=nil;picked=nil;alert=false
+            error="Sign-ins couldn't be confirmed. Refresh to retry."
+        }
+    }
+
+    private func revoke(_ reviewed:AnuxeveSignIn) {
+        guard let original=scope,open,ready,!reviewed.current,page?.sessions.contains(reviewed)==true else{return}
+        let api=session.api,id=UUID()
+        mutationID=id;revoking=true;alert=false;picked=nil;notice=nil;error=nil
+        mutation=Task {
+            defer { if mutationID==id { mutationID=nil;mutation=nil;revoking=false } }
+            do {
+                let proof=try await api.revokeReviewedSignIn(reviewed)
+                guard !Task.isCancelled,scope==original,open,mutationID==id else{return}
+                if proof.state=="revoked"||proof.state=="expired" {
+                    notice=proof.state=="revoked" ? "That sign-in is no longer active." : "That sign-in had already expired."
+                    firstPage();onChanged()
+                }else{
+                    page=nil;notice="The sign-out wasn't confirmed. Review its current status before retrying."
+                }
+            }catch{
+                guard !Task.isCancelled,scope==original,open,mutationID==id else{return}
+                page=nil;notice="The sign-out wasn't confirmed. Review its current status before retrying."
+            }
+        }
+    }
+}
+
+@MainActor
 private struct AnuxeveSecurityPanel: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var phase
@@ -1878,6 +2027,7 @@ private struct AnuxeveSecurityPanel: View {
                 Text("Reviewed revocation is unavailable on this server.").font(.caption).foregroundStyle(.secondary)
             }
             if let notice { Text(notice).font(.caption) }
+            AnuxeveReviewedSignIns(session:session,bulkReview:currentData?.review) { request() }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .modifier(PulseBotanicalPanelChrome())

@@ -1392,6 +1392,10 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Support recovery unavailable"))
     suspend fun anuxeveAnalytics(days:Int):Result<app.pulse.protocol.AnuxeveAnalyticsReceipt> = Result.failure(UnsupportedOperationException("Analytics unavailable"))
     suspend fun anuxeveUploadQuota():Result<app.pulse.protocol.AnuxeveUploadQuota> = Result.failure(UnsupportedOperationException("Upload allowance unavailable"))
+    suspend fun anuxeveSignIns(cursor: String?): Result<app.pulse.protocol.AnuxeveSignIns> =
+        Result.failure(UnsupportedOperationException("Sign-in review unavailable"))
+    suspend fun revokeReviewedSignIn(session: app.pulse.protocol.AnuxeveSignIn): Result<app.pulse.protocol.AnuxeveSignInDecision> =
+        Result.failure(UnsupportedOperationException("Sign-in revocation unavailable"))
     suspend fun anuxeveSecurity(revoke:Boolean,review:String?=null):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     fun boundProfileExpression(): PulseRepository? = null

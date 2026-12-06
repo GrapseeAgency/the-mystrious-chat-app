@@ -10581,7 +10581,22 @@ class PulseRepositoryImpl constructor(
         val owner = binding.account.owner
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override val viewerId get() = owner
             override fun boundAccountSecurity(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun anuxeveSignIns(cursor: String?) =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveSignIns(owner, cursor) })
+            override suspend fun revokeReviewedSignIn(session: app.pulse.protocol.AnuxeveSignIn):
+                Result<app.pulse.protocol.AnuxeveSignInDecision> {
+                val attempt = inSignedGateway(binding) { it.anuxeveSignInDecision(owner, session, observe = false) }
+                if (attempt is PulseResult.Success ||
+                    (attempt is PulseResult.Failure && attempt.kind in setOf(PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.FORBIDDEN))) {
+                    return signedGatewayResult(attempt)
+                }
+                requireSignedRoomRead(binding)
+                val observed = inSignedGateway(binding) { it.anuxeveSignInDecision(owner, session, observe = true) }
+                return if (observed is PulseResult.Success && observed.value.state in setOf("revoked", "expired"))
+                    Result.success(observed.value) else signedGatewayResult(attempt)
+            }
             override suspend fun anuxeveSecurity(revoke: Boolean, review: String?) =
                 signedGatewayResult(inSignedGateway(binding) { it.anuxeveSecurity(owner, revoke, review) })
         }

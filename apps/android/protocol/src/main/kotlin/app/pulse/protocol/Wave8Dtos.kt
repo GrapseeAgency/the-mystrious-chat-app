@@ -603,6 +603,44 @@ data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,
  }
 }
 
+private val nativeSessionID = Regex("[0-9a-f]{64}")
+private val nativeSessionSeal = Regex("[A-Za-z0-9_-]{1,2048}")
+
+@Serializable
+data class AnuxeveSignIn(val id: String, val openedAt: String, val expiresAt: String, val platform: String? = null,
+    val current: Boolean, val review: String? = null) {
+    fun valid(): Boolean = nativeSessionID.matches(id) && (platform == null || platform in setOf("ios", "android")) &&
+        runCatching { java.time.Instant.parse(expiresAt).isAfter(java.time.Instant.parse(openedAt)) }.getOrDefault(false) &&
+        (if (current) review == null else review?.let(nativeSessionSeal::matches) == true)
+}
+
+@Serializable
+data class AnuxeveSignIns(val sessionPageVersion: Int, val ownerId: String, val requestCursor: String,
+    val sessions: List<AnuxeveSignIn>, val nextCursor: String?, val hasMore: Boolean) {
+    fun confirmed(owner: String, cursor: String?): AnuxeveSignIns {
+        require(sessionPageVersion == 1 && ownerId == owner && requestCursor == cursor.orEmpty() &&
+            sessions.size <= (if (cursor == null) 25 else 24) && sessions.all { it.valid() } &&
+            sessions.map { it.id }.distinct().size == sessions.size &&
+            (if (cursor == null) sessions.firstOrNull()?.current == true && sessions.count { it.current } == 1
+                else sessions.none { it.current }) &&
+            (if (hasMore) nextCursor != cursor && nextCursor?.let(nativeSessionSeal::matches) == true &&
+                sessions.count { !it.current } == 24 else nextCursor == null)) { "Sign-ins did not match the signed request." }
+        return this
+    }
+}
+
+@Serializable
+data class AnuxeveSignInDecision(val sessionDecisionVersion: Int, val ownerId: String, val sessionId: String,
+    val review: String, val action: String, val state: String) {
+    fun confirmed(owner: String, reviewed: AnuxeveSignIn, requestedAction: String): AnuxeveSignInDecision {
+        require(sessionDecisionVersion == 1 && ownerId == owner && sessionId == reviewed.id &&
+            !reviewed.current && reviewed.valid() && review == reviewed.review && action == requestedAction &&
+            state in (if (action == "observe") setOf("active", "expired", "revoked", "notObserved")
+                else setOf("expired", "revoked", "notObserved"))) { "The selected sign-in decision was not confirmed." }
+        return this
+    }
+}
+
 @Serializable
 data class AnuxeveSecurityReceipt(val ownerId:String,val currentSession:Boolean,val otherSessions:Int,val revoked:Int,
  val review:String?=null,val reviewVersion:Int?=null,val revokedFromReview:String?=null){

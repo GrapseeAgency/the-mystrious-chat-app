@@ -3467,6 +3467,22 @@ class PulseApi(
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
+    suspend fun anuxeveSignIns(owner: String, cursor: String?): PulseResult<app.pulse.protocol.AnuxeveSignIns> =
+        get("/api/anuxeve/auth/security/sessions" + (cursor?.let { "?cursor=" + anuxeveQuery(it) }.orEmpty()), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSignIns.serializer(), it).confirmed(owner, cursor)
+        }
+
+    suspend fun anuxeveSignInDecision(owner: String, reviewed: app.pulse.protocol.AnuxeveSignIn, observe: Boolean):
+        PulseResult<app.pulse.protocol.AnuxeveSignInDecision> {
+        val review = reviewed.review
+        if (reviewed.current || !reviewed.valid() || review == null)
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Review this sign-in again.")
+        val action = if (observe) "observe" else "revoke"
+        return post("/api/anuxeve/auth/security/sessions/$action", jsonOf("sessionId" to reviewed.id, "review" to review)) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSignInDecision.serializer(), it).confirmed(owner, reviewed, action)
+        }
+    }
+
     suspend fun anuxeveSecurity(owner:String,revoke:Boolean,review:String?=null):PulseResult<app.pulse.protocol.AnuxeveSecurityReceipt>{
         val approved=if(revoke)review?.takeIf{it.matches(Regex("^[0-9a-f]{64}$"))} else null
         if(revoke&&approved==null)return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Refresh the session review first.")

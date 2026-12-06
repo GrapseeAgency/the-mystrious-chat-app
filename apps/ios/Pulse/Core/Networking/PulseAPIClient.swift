@@ -2322,6 +2322,46 @@ public struct PulseAPIClient: Sendable {
         guard q.ownerId==userId,q.usedBytes>=0,["basic","pro","elite","legacy"].contains(q.tier),PulseFormat.date(q.resetsAt) != nil,(q.tier=="basic" ? q.limitBytes==100000000 && q.remainingBytes==max(0,100000000-q.usedBytes) : q.limitBytes==nil && q.remainingBytes==nil) else{throw Failure(kind:.validation,message:"Upload allowance not confirmed.")}
         return q
     }
+    func anuxeveSignIns(cursor: String?) async throws -> AnuxeveSignIns {
+        let invalid = Failure(kind: .validation, message: "Sign-ins did not match the signed request.")
+        guard !userId.isEmpty, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        if let cursor, !AnuxeveSignIn.validSeal(cursor) { throw invalid }
+        let path = "/api/anuxeve/auth/security/sessions" + (cursor.map { "?cursor=\(q($0))" } ?? "")
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "GET"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        try Task.checkCancellation()
+        let page = try decoder.decode(AnuxeveSignIns.self, from: data)
+        guard page.confirmed(owner: userId, cursor: cursor) else { throw invalid }
+        return page
+    }
+
+    private func anuxeveSignInDecision(_ reviewed: AnuxeveSignIn, action: String) async throws -> AnuxeveSignInDecision {
+        let invalid = Failure(kind: .validation, message: "The selected sign-in decision was not confirmed.")
+        guard !userId.isEmpty, authToken?.isEmpty == false, ["observe", "revoke"].contains(action),
+              !reviewed.current, reviewed.valid, let review = reviewed.review else { throw invalid }
+        let bytes = try await postRaw("/api/anuxeve/auth/security/sessions/\(action)",
+            body: ["sessionId": reviewed.id, "review": review], rejectsRedirects: true)
+        try Task.checkCancellation()
+        let proof = try decoder.decode(AnuxeveSignInDecision.self, from: bytes)
+        guard proof.confirmed(owner: userId, reviewed: reviewed, action: action) else { throw invalid }
+        return proof
+    }
+
+    func revokeReviewedSignIn(_ reviewed: AnuxeveSignIn) async throws -> AnuxeveSignInDecision {
+        do {
+            return try await anuxeveSignInDecision(reviewed, action: "revoke")
+        } catch {
+            try Task.checkCancellation()
+            if let failure = error as? Failure, failure.kind == .auth || failure.kind == .forbidden { throw error }
+            if let observed = try? await anuxeveSignInDecision(reviewed, action: "observe"),
+               ["revoked", "expired"].contains(observed.state) { return observed }
+            try Task.checkCancellation()
+            throw error
+        }
+    }
+
     public func anuxeveSecurity(revoke:Bool,review:String?=nil) async throws -> AnuxeveSecurityReceipt{
         let receipt:AnuxeveSecurityReceipt
         if revoke {
@@ -7107,6 +7147,69 @@ public struct AnuxeveCircles:Decodable,Sendable{
   }
   return page
  }
+}
+
+struct AnuxeveSignIn: Decodable, Equatable, Identifiable, Sendable {
+    let id: String
+    let openedAt: String
+    let expiresAt: String
+    let platform: String?
+    let current: Bool
+    let review: String?
+
+    static func validSeal(_ value: String) -> Bool {
+        value.utf8.count <= 2048 && value.range(of: "^[A-Za-z0-9_-]{1,2048}$", options: .regularExpression) != nil
+    }
+    var valid: Bool {
+        guard id.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil,
+              platform == nil || platform == "ios" || platform == "android",
+              let opened = PulseFormat.date(openedAt), let expiry = PulseFormat.date(expiresAt),
+              expiry > opened else { return false }
+        return current ? review == nil : (review.map(Self.validSeal) == true)
+    }
+    var label: String {
+        if current { return "Current sign-in" }
+        if platform == "android" { return "Android sign-in" }
+        if platform == "ios" { return "iOS sign-in" }
+        return "Other sign-in"
+    }
+}
+
+struct AnuxeveSignIns: Decodable, Sendable {
+    let sessionPageVersion: Int
+    let ownerId: String
+    let requestCursor: String
+    let sessions: [AnuxeveSignIn]
+    let nextCursor: String?
+    let hasMore: Bool
+
+    func confirmed(owner: String, cursor: String?) -> Bool {
+        let currentCount = sessions.filter(\.current).count
+        guard sessionPageVersion == 1, ownerId == owner, requestCursor == (cursor ?? ""),
+              sessions.count <= (cursor == nil ? 25 : 24), sessions.allSatisfy(\.valid),
+              Set(sessions.map(\.id)).count == sessions.count,
+              (cursor == nil ? (sessions.first?.current == true && currentCount == 1) : currentCount == 0) else { return false }
+        if hasMore {
+            guard let nextCursor, nextCursor != cursor, AnuxeveSignIn.validSeal(nextCursor) else { return false }
+            return sessions.count - currentCount == 24
+        }
+        return nextCursor == nil
+    }
+}
+
+struct AnuxeveSignInDecision: Decodable, Sendable {
+    let sessionDecisionVersion: Int
+    let ownerId: String
+    let sessionId: String
+    let review: String
+    let action: String
+    let state: String
+
+    func confirmed(owner: String, reviewed: AnuxeveSignIn, action expected: String) -> Bool {
+        sessionDecisionVersion == 1 && ownerId == owner && sessionId == reviewed.id &&
+            !reviewed.current && reviewed.valid && review == reviewed.review && action == expected &&
+            (action == "observe" ? ["active", "expired", "revoked", "notObserved"] : ["expired", "revoked", "notObserved"]).contains(state)
+    }
 }
 
 public struct AnuxeveSecurityReceipt:Decodable,Sendable{
