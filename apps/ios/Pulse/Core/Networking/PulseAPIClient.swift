@@ -4620,11 +4620,16 @@ public struct PulseAPIClient: Sendable {
         public let pack: String
     }
 
+    public struct PushRegistrationReceipt: Sendable {
+        public let quietPolicyConfirmed: Bool
+        public let messageSoundPolicyConfirmed: Bool
+    }
+
     /// POST /api/push/register { userId, platform: 'ios', token } → { ok, id }.
     /// Upsert keyed by the unique token - re-registrations rebind the user.
     public func registerPushToken(userId: String, platform: String, token: String,
                                    apnsEnvironment: String? = nil, quietHours: PushQuietHours? = nil,
-                                   messageSound: PushMessageSound? = nil) async throws -> Bool {
+                                   messageSound: PushMessageSound? = nil) async throws -> PushRegistrationReceipt {
         struct Registration: Decodable {
             let ok:Bool
             let registrationVersion:Int?
@@ -4663,8 +4668,8 @@ public struct PulseAPIClient: Sendable {
         guard receipt.ok else{throw unavailable}
         let object=try JSONSerialization.jsonObject(with:response) as? [String:Any]
         guard object?["registrationVersion"] != nil || object?["registrationNonce"] != nil else{
-            // Older gateways can acknowledge the registration, but cannot vouch for the exact sound.
-            return false
+            // Older gateways acknowledge the token, not the exact device policy.
+            return .init(quietPolicyConfirmed: false, messageSoundPolicyConfirmed: false)
         }
         guard receipt.registrationVersion==1,receipt.registrationNonce==nonce,receipt.ownerId==userId,
               receipt.platform==platform,receipt.apnsEnvironment==(apnsEnvironment ?? ""),
@@ -4674,7 +4679,7 @@ public struct PulseAPIClient: Sendable {
         if supported{
             guard let messageSound,receipt.appliedMessageSound==messageSound else{throw unavailable}
         }else if receipt.appliedMessageSound != nil{throw unavailable}
-        return supported
+        return .init(quietPolicyConfirmed: true, messageSoundPolicyConfirmed: supported)
     }
 
     /// DELETE /api/push/register { token } → { ok } (idempotent server-side).

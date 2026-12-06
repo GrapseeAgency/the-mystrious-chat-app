@@ -1299,7 +1299,7 @@ interface PulseRepository {
     /** Frozen account/transport context for device policy registration. */
     fun pushRegistrationScope(): app.pulse.domain.push.PushRegistrationScope? = null
     suspend fun registerDevicePush(scope: app.pulse.domain.push.PushRegistrationScope, token: String,
-        quietHours: app.pulse.domain.push.PushQuietHours?): Result<Unit> =
+        quietHours: app.pulse.domain.push.PushQuietHours?): Result<app.pulse.domain.push.PushQuietPolicyReceipt> =
         Result.failure(IllegalStateException("Device policy registration unavailable"))
 
     /** DELETE /api/push/register { token } - unregister (token rotation/sign-out). */

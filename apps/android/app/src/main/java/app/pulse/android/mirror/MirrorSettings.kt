@@ -1659,6 +1659,7 @@ private fun NotificationsSection(
     }
 
     SettingsGroup("Quiet hours") {
+        val push by PulsePushStatus.changes.collectAsState()
         SettingsToggleRow(
             glyph = "LMoonStar",
             title = "Quiet hours",
@@ -1686,6 +1687,11 @@ private fun NotificationsSection(
                 trailing = { SettingsStatusBadge(if (quietNow) "warn" else "info", if (quietNow) "Active now" else "Idle") },
             )
         }
+        SettingsStaticRow(
+            glyph = "LMoonStar",
+            title = "Background push policy",
+            caption = PulsePushStatus.quietPolicyNote(push, quietHoursOn, quietStart, quietEnd),
+        )
     }
 
     val previewSound=soundOn&&prefs.notifSound

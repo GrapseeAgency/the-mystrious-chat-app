@@ -438,13 +438,62 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     private var lastRegisteredToken: String?
     private var lastRegisteredQuietHours: PulseAPIClient.PushQuietHours?
     private var lastRegisteredMessageSound: PulseAPIClient.PushMessageSound?
-    private var lastRegisteredMessageSoundSupported = false
-    @Published private(set) var messageSoundPolicySynced = false
+    private var lastRegistrationReceipt: PulseAPIClient.PushRegistrationReceipt?
+    @Published private var policyReview: PolicyReview = .unconfirmed
+
+    private enum PolicyReview: Equatable {
+        case unconfirmed
+        case tokenOnly
+        case confirmed(PulseAPIClient.PushQuietHours?, sound: Bool)
+    }
+
+    private var hasCurrentPolicyBinding: Bool {
+        guard status == .registered, !registrationPending, PulseEndpoints.isConfigured,
+              let token = deviceTokenHex, let api = apiProvider?(), let credential = api.authToken,
+              !credential.isEmpty else { return false }
+        return lastRegisteredToken == token && lastRegisteredUserId == api.userId &&
+            lastRegisteredOrigin == api.baseURL.absoluteString &&
+            lastRegisteredCredentialDigest == SHA256.hash(data: Data(credential.utf8))
+    }
+
+    var messageSoundPolicySynced: Bool {
+        guard hasCurrentPolicyBinding, lastRegisteredMessageSound == deviceMessageSound(),
+              case .confirmed(_, let sound) = policyReview else { return false }
+        return sound
+    }
+
+    var quietHoursPolicyNote: String {
+        if UserDefaults.standard.bool(forKey: PulsePrefs.quietHoursOnKey), deviceQuietHours() == nil {
+            return "Choose two different times to set a quiet window."
+        }
+        guard hasCurrentPolicyBinding else {
+            return "The server has not confirmed this device’s current quiet-hours setting."
+        }
+        switch policyReview {
+        case .confirmed(let applied, _) where applied == deviceQuietHours():
+            return applied == nil ? "Quiet hours are cleared on the server for this device."
+                : "The server confirmed this quiet window for background pushes."
+        case .tokenOnly:
+            return "The server registered this device but did not confirm its current quiet-hours setting."
+        case .unconfirmed, .confirmed:
+            return "The server has not confirmed this device’s current quiet-hours setting."
+        }
+    }
+
+    private func applyPolicyReview(_ receipt: PulseAPIClient.PushRegistrationReceipt?, quietHours: PulseAPIClient.PushQuietHours?) {
+        if let receipt {
+            policyReview = receipt.quietPolicyConfirmed
+                ? .confirmed(quietHours, sound: receipt.messageSoundPolicyConfirmed) : .tokenOnly
+        } else {
+            policyReview = .unconfirmed
+        }
+    }
     private var lastRegisteredOrigin: String?
     private var lastRegisteredCredentialDigest: SHA256.Digest?
     private var timeZoneObserver: NSObjectProtocol?
     private var registrationPending = false
     private var registrationGeneration = 0
+    private var policyRevision: UInt64 = 0
     private var registrationTask: Task<Void, Never>?
 
     private static let tokenKey = "push.apnsTokenHex"
@@ -493,7 +542,7 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         case .registering:
             return "Registering this device for pushes…"
         case .registered:
-            return "This device receives pushes while the app is closed."
+            return "The server registered this device. iPhone notification settings still apply."
         case .gatewayUnconfigured:
             return "Configure a server in Settings → Connection first."
         case .failed(let message):
@@ -586,11 +635,11 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             status = .failed("The push token arrived empty.")
             return
         }
-        if deviceTokenHex != hex { messageSoundPolicySynced = false }
+        if deviceTokenHex != hex { policyReview = .unconfirmed }
         deviceTokenHex = hex
         UserDefaults.standard.set(hex, forKey: Self.tokenKey)
         status = .tokenCaptured
-        NSLog("Pulse push: device token captured (%@…)", String(hex.prefix(8)))
+        NSLog("Pulse push: device token captured")
         scheduleRegistration()
     }
 
@@ -604,13 +653,14 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     /// gateway override + identity). Triggers a pending registration.
     public func attach(apiProvider: @escaping () -> PulseAPIClient?) {
         self.apiProvider = apiProvider
+        policyReview = .unconfirmed
         scheduleRegistration()
     }
 
     /// A new identity started - the token must re-bind to THIS user.
     public func noteViewerChanged() {
         lastRegisteredUserId = nil
-        messageSoundPolicySynced = false
+        policyReview = .unconfirmed
         scheduleRegistration()
     }
 
@@ -634,8 +684,8 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         lastRegisteredToken = nil
         lastRegisteredQuietHours = nil
         lastRegisteredMessageSound = nil
-        lastRegisteredMessageSoundSupported = false
-        messageSoundPolicySynced = false
+        lastRegistrationReceipt = nil
+        policyReview = .unconfirmed
         lastRegisteredOrigin = nil
         lastRegisteredCredentialDigest = nil
         UserDefaults.standard.removeObject(forKey: Self.tokenKey)
@@ -668,9 +718,10 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     }
 
     func refreshDevicePolicy() {
-        messageSoundPolicySynced = false
-        // Re-submit on a deliberate preference change even if values were
-        // moved back before the previous request settled.
+        policyReview = .unconfirmed
+        // An answer already in flight cannot satisfy a newer deliberate edit.
+        policyRevision &+= 1
+        lastRegistrationReceipt = nil
         lastRegisteredMessageSound = nil
         scheduleRegistration()
     }
@@ -679,6 +730,8 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     // overwrite a newer window submitted by this device.
     private func scheduleRegistration() {
         registrationPending = true
+        // Retire displayed proof if the live binding or local timezone is now different.
+        if lastRegisteredQuietHours != deviceQuietHours() { policyReview = .unconfirmed }
         guard registrationTask == nil else { return }
         let generation = registrationGeneration
         registrationTask = Task { [weak self] in
@@ -696,10 +749,22 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     private func deviceQuietHours() -> PulseAPIClient.PushQuietHours? {
         let defaults = UserDefaults.standard
         guard defaults.bool(forKey: PulsePrefs.quietHoursOnKey) else { return nil }
-        let start = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietStartKey) ?? "22:00")
-        let end = PulseWave8Logic.minutesOf(defaults.string(forKey: PulsePrefs.quietEndKey) ?? "07:00")
-        guard start != end else { return nil }
+        func validMinute(_ value: String) -> Int? {
+            let value = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard value.range(of: #"^(?:[01]?[0-9]|2[0-3]):[0-5][0-9]$"#, options: .regularExpression) != nil
+                else { return nil }
+            return PulseWave8Logic.minutesOf(value)
+        }
+        guard let start = validMinute(defaults.string(forKey: PulsePrefs.quietStartKey) ?? "22:00"),
+              let end = validMinute(defaults.string(forKey: PulsePrefs.quietEndKey) ?? "07:00"),
+              start != end else { return nil }
         return .init(startMinute: start, endMinute: end, timeZone: TimeZone.autoupdatingCurrent.identifier)
+    }
+
+    private func deviceMessageSound() -> PulseAPIClient.PushMessageSound {
+        let defaults = UserDefaults.standard
+        return .init(enabled: defaults.object(forKey: PulsePrefs.soundOnKey) as? Bool ?? true,
+                     pack: (PulseMessageSoundPack(rawValue: defaults.string(forKey: PulsePrefs.messageSoundPackKey) ?? "") ?? .system).rawValue)
     }
 
     private func registerCurrentToken() async {
@@ -717,11 +782,8 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             return
         }
         let quietHours = deviceQuietHours()
-        let defaults = UserDefaults.standard
-        let messageSound = PulseAPIClient.PushMessageSound(
-            enabled: defaults.object(forKey: PulsePrefs.soundOnKey) as? Bool ?? true,
-            pack: (PulseMessageSoundPack(rawValue: defaults.string(forKey: PulsePrefs.messageSoundPackKey) ?? "") ?? .system).rawValue
-        )
+        let messageSound = deviceMessageSound()
+        let requestedRevision = policyRevision
         let origin = api.baseURL.absoluteString
         let credentialDigest = api.authToken.map { SHA256.hash(data: Data($0.utf8)) }
         func stillBound() -> Bool {
@@ -731,13 +793,13 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         if lastRegisteredUserId == userId, lastRegisteredToken == hex, lastRegisteredOrigin == origin,
            lastRegisteredCredentialDigest == credentialDigest,
            lastRegisteredQuietHours == quietHours, lastRegisteredMessageSound == messageSound, status == .registered {
-            messageSoundPolicySynced = lastRegisteredMessageSoundSupported
+            applyPolicyReview(lastRegistrationReceipt, quietHours: quietHours)
             return // already bound with this device policy
         }
         status = .registering
-        messageSoundPolicySynced = false
+        policyReview = .unconfirmed
         do {
-            let soundSupported = try await api.registerPushToken(userId: userId, platform: "ios", token: hex,
+            let receipt = try await api.registerPushToken(userId: userId, platform: "ios", token: hex,
                 apnsEnvironment: Self.declaredApnsEnvironment, quietHours: quietHours, messageSound: messageSound)
             if !stillBound() {
                 // Task 5-d - deactivate() (sign-out) or a re-schedule
@@ -749,16 +811,19 @@ public final class PulsePushRegistrationCenter: ObservableObject {
                 NSLog("Pulse push: register landed after cancellation - server row may exist; local state stays reset")
                 return
             }
+            guard policyRevision == requestedRevision else { return }
             lastRegisteredUserId = userId
             lastRegisteredToken = hex
             lastRegisteredQuietHours = quietHours
             lastRegisteredMessageSound = messageSound
-            lastRegisteredMessageSoundSupported = soundSupported
-            messageSoundPolicySynced = soundSupported && !registrationPending
+            lastRegistrationReceipt = receipt
             lastRegisteredOrigin = origin
             lastRegisteredCredentialDigest = credentialDigest
             status = .registered
-            NSLog("Pulse push: device registered for user %@", userId)
+            if !registrationPending, quietHours == deviceQuietHours(), messageSound == deviceMessageSound() {
+                applyPolicyReview(receipt, quietHours: quietHours)
+            }
+            NSLog("Pulse push: device registration acknowledged")
         } catch {
             if !stillBound() {
                 // Superseded/deactivated mid-flight - no state writes after

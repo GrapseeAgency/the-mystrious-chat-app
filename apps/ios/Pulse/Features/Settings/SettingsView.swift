@@ -749,6 +749,9 @@ struct SettingsView: View {
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             }
 
+            Text(pushCenter.quietHoursPolicyNote)
+                .font(.footnote).foregroundStyle(.secondary)
+                .accessibilityLabel("Background push policy. \(pushCenter.quietHoursPolicyNote)")
             Divider().padding(.vertical, 4)
 
             TimelineView(.periodic(from:.now,by:30)){_ in

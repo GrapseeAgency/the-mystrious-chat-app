@@ -9368,7 +9368,7 @@ class PulseRepositoryImpl constructor(
     override suspend fun registerPushToken(userId:String,token:String):Result<Unit>{
         val scope=pushRegistrationScope()?.takeIf{it.owner==userId}
             ?: return Result.failure(IllegalStateException("Open the original signed-in device to register."))
-        return registerDevicePush(scope,token,null)
+        return registerDevicePush(scope,token,null).map { Unit }
     }
 
     override fun pushRegistrationScope(): app.pulse.domain.push.PushRegistrationScope? {
@@ -9379,14 +9379,14 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun registerDevicePush(scope: app.pulse.domain.push.PushRegistrationScope, token: String,
-        quietHours: app.pulse.domain.push.PushQuietHours?): Result<Unit> {
+        quietHours: app.pulse.domain.push.PushQuietHours?): Result<app.pulse.domain.push.PushQuietPolicyReceipt> {
         val unavailable = IllegalStateException("Device registration context changed")
         if (pushRegistrationScope() != scope) return Result.failure(unavailable)
         val credential = sessionTokenStore.load()?.takeIf { it.isNotBlank() } ?: return Result.failure(unavailable)
         fun current() = pushRegistrationScope() == scope && sessionTokenStore.cached == credential
         return when (val r = api.registerBoundPushToken(scope, token, quietHours, credential, ::current)) {
             is PulseResult.Success -> if (pushRegistrationScope() == scope && sessionTokenStore.cached == credential)
-                Result.success(Unit) else Result.failure(unavailable)
+                Result.success(r.value) else Result.failure(unavailable)
             is PulseResult.Failure -> Result.failure(IllegalStateException("Gateway did not accept device registration (${r.kind})"))
         }
     }

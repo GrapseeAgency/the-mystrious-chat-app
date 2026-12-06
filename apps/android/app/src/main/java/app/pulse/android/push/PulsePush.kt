@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import app.pulse.domain.push.PushQuietHours
+import app.pulse.domain.push.PushQuietPolicyReceipt
 import app.pulse.domain.push.PushRegistrationScope
 
 /**
@@ -110,25 +111,25 @@ object PulsePush {
         fun policy(): PushQuietHours? = if (enabled && start != null && end != null && start != end)
             PushQuietHours(start, end, java.util.TimeZone.getDefault().id) else null
     }
-    private val completeTime = Regex("^(?:[01]?[0-9]|2[0-3]):[0-5][0-9]$")
-    private fun quietMinutes(value: String): Int? = value.trim().takeIf(completeTime::matches)
-        ?.let { app.pulse.protocol.PulseWave8Logic.minutesOf(it) }
     private data class Registration(val scope: PushRegistrationScope, val token: String, val policy: PushQuietHours?)
+    private data class Accepted(val request: Registration, val receipt: PushQuietPolicyReceipt)
     @Volatile private var window: QuietWindow? = null
-    @Volatile private var lastRegistration: Registration? = null
+    @Volatile private var lastRegistration: Accepted? = null
+    @Volatile private var pendingRegistration: Registration? = null
     private val registrations = Mutex()
 
     fun updateQuietWindow(repository: PulseRepository, enabled: Boolean, start: String, end: String) {
-        window = QuietWindow(enabled, quietMinutes(start), quietMinutes(end))
+        window = QuietWindow(enabled, PulsePushStatus.quietMinute(start), PulsePushStatus.quietMinute(end))
         refreshDevicePolicy(repository)
     }
 
     // Foreground, timezone and preference updates never enroll a new device.
     fun refreshDevicePolicy(repository: PulseRepository) {
         if (!armed) return
-        val scope = repository.pushRegistrationScope() ?: return
+        val scope = repository.pushRegistrationScope()
+        publishStatus(viewerBound = scope != null, scope = scope)
         val captured = token ?: return
-        register(repository, scope, captured)
+        if (scope != null) register(repository, scope, captured)
     }
 
     /**
@@ -142,15 +143,19 @@ object PulsePush {
         registrationUnconfirmed: Boolean = false,
     ) {
         val currentToken = token
-        val confirmed = !registrationUnconfirmed && scope != null && currentToken != null &&
-            lastRegistration?.let { it.scope == scope && it.token == currentToken } == true
+        val accepted = lastRegistration?.takeIf { !registrationUnconfirmed && scope != null &&
+            it.request.scope == scope && it.request.token == currentToken }
+        val selected = window?.takeUnless { it.editing }
+        val quietProof = accepted?.takeIf { selected != null && it.request.policy == selected.policy() &&
+            pendingRegistration == null }?.receipt
         PulsePushStatus.publish(
             PulsePushStatus.Snapshot(
                 armed = armed,
                 hasToken = !currentToken.isNullOrBlank(),
                 viewerBound = viewerBound,
                 checkedAtMs = System.currentTimeMillis(),
-                registrationConfirmed = viewerBound && confirmed,
+                registrationConfirmed = viewerBound && accepted != null,
+                quietPolicy = quietProof.takeIf { viewerBound },
                 registrationUnconfirmed = viewerBound && registrationUnconfirmed && scope != null,
             ),
         )
@@ -294,42 +299,12 @@ object PulsePush {
         refreshDevicePolicy(repository)
     }
 
-    /**
-     * Sign-out / identity teardown (Task 5-d - the privacy wire): the
-     * registry row (token → THAT viewer) must die with the identity, or the
-     * device keeps receiving the signed-out account's pushes. Fires
-     * DELETE /api/push/register { token } - token-only body, no identity
-     * needed - FIRE-AND-FORGET on the IO scope: sign-out NEVER blocks on it
-     * and NEVER fails because of it (failures are logged, honestly). The
-     * stored token is cleared SYNCHRONOUSLY first so a stale token cannot be
-     * re-registered after a re-login before a fresh one arrives - the next
-     * [syncRegistration] fetches from Firebase instead.
-     *
-     * Honest residue: DELETE removes OUR registry row only. If the call
-     * fails (offline, server down) the row lingers server-side and FCM may
-     * still deliver until the next successful register rebinds it - logged,
-     * never faked as success.
-     */
-    fun signOut(repository: PulseRepository, unregisterRemote: Boolean = true) {
-        val stored = token
+    /** The signed account logout handles server revocation. Never retry with a replacement session. */
+    fun signOut() {
         token = null
         lastRegistration = null
+        pendingRegistration = null
         publishStatus(viewerBound = false)
-        if (!unregisterRemote) return
-        if (!armed || stored.isNullOrBlank()) {
-            Log.i(
-                TAG,
-                "sign-out: nothing to unregister (armed=$armed, hadToken=${!stored.isNullOrBlank()})",
-            )
-            return
-        }
-        io.launch {
-            runCatching { repository.unregisterPushToken(stored) }
-                .onSuccess { Log.i(TAG, "push token unregistered on sign-out") }
-                .onFailure {
-                    Log.w(TAG, "push unregister failed - server row may linger until the next register", it)
-                }
-        }
     }
 
     /** Best-effort upsert - failures are logged, never surfaced as success. */
@@ -340,26 +315,31 @@ object PulsePush {
                 if (!current()) return@withLock
                 val saved = window?.takeUnless { it.editing } ?: return@withLock
                 val requested = Registration(scope, captured, saved.policy())
-                if (!force && lastRegistration == requested) {
+                if (!force && lastRegistration?.request == requested) {
                     publishStatus(viewerBound = true, scope = scope)
                     return@withLock
                 }
+                pendingRegistration = requested
+                publishStatus(viewerBound = true, scope = scope)
                 val result = try {
                     repository.registerDevicePush(scope, captured, requested.policy)
                 } catch (cancelled: kotlinx.coroutines.CancellationException) {
                     throw cancelled
                 } catch (failed: Exception) {
                     Result.failure(failed)
+                } finally {
+                    if (pendingRegistration == requested) pendingRegistration = null
                 }
                 if (!current()) return@withLock
-                if (result.isSuccess) {
+                val receipt = result.getOrNull()
+                if (receipt != null) {
                     // Remember what the gateway accepted, not the preferences
                     // now on screen. A queued change always sends the newer values.
-                    lastRegistration = requested
+                    lastRegistration = Accepted(requested, receipt)
                 } else {
                     // A failed re-check must not keep advertising an older
                     // confirmation or prevent a real retry for this binding.
-                    if (lastRegistration?.scope == scope) lastRegistration = null
+                    if (lastRegistration?.request?.scope == scope) lastRegistration = null
                     Log.w(TAG, "Push registration deferred until the next sync")
                 }
                 publishStatus(viewerBound = true, scope = scope, registrationUnconfirmed = result.isFailure)

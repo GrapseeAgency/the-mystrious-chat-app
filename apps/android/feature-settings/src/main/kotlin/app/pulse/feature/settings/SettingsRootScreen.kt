@@ -960,6 +960,8 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             )
         }
         HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        Text(app.pulse.domain.push.PulsePushStatus.quietPolicyNote(pushStatus, quietOn, quietStart, quietEnd),
+            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         // R9 - honest device state (web parity: settings-screen.tsx Remote-push
         // toggle row; iOS parity: SettingsView status row). Device state, not a
         // preference - an unarmed build says Off instead of pretending.

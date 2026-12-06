@@ -2973,9 +2973,9 @@ class PulseApi(
         }
 
     /** POST /api/push/register { userId, platform: 'android', token } - upsert the FCM token. */
-    suspend fun registerPushToken(userId: String, token: String,
+    private suspend fun registerPushToken(userId: String, token: String,
         quietHours: app.pulse.domain.push.PushQuietHours? = null, origin: String? = null,
-        credential: String? = null): PulseResult<Unit> {
+        credential: String? = null): PulseResult<app.pulse.domain.push.PushQuietPolicyReceipt> {
         val nonce=java.util.UUID.randomUUID().toString()
         val expectedQuiet=quietHours?.let{window->buildJsonObject{
             put("startMinute",window.startMinute)
@@ -3004,8 +3004,10 @@ class PulseApi(
                     value["quietHours"]==(expectedQuiet ?: JsonNull)&&value["deviceMessageSound"]==JsonPrimitive(false)){
                     "The registration reply did not match this device policy."
                 }
+                app.pulse.domain.push.PushQuietPolicyReceipt.Confirmed(quietHours)
+            } else {
+                app.pulse.domain.push.PushQuietPolicyReceipt.Unconfirmed
             }
-            Unit
         }
     }
 
@@ -3013,7 +3015,7 @@ class PulseApi(
     // a redirect. Probe the same frozen origin without sending a credential.
     internal suspend fun registerBoundPushToken(scope: app.pulse.domain.push.PushRegistrationScope,
         token: String, quietHours: app.pulse.domain.push.PushQuietHours?, credential: String,
-        current: () -> Boolean): PulseResult<Unit> {
+        current: () -> Boolean): PulseResult<app.pulse.domain.push.PushQuietPolicyReceipt> {
         val changed = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Device registration context changed")
         if (!current()) return changed
         val transport = http.config { followRedirects = false }
@@ -3025,8 +3027,10 @@ class PulseApi(
             if (quietHours != null && supported == null) {
                 return PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Gateway policy support is unknown")
             }
-            return fixed.registerPushToken(scope.owner, token, quietHours.takeIf { supported == true },
-                scope.gateway, credential)
+            val sent = quietHours.takeIf { supported == true }
+            val reply = fixed.registerPushToken(scope.owner, token, sent, scope.gateway, credential)
+            return if (sent != quietHours && reply is PulseResult.Success)
+                PulseResult.Success(app.pulse.domain.push.PushQuietPolicyReceipt.Unconfirmed) else reply
         } finally {
             transport.close()
         }

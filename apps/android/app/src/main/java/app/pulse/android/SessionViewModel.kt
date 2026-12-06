@@ -218,7 +218,7 @@ class SessionViewModel @Inject constructor(
                 if (!sessionTokenStore.forgetIdentity(owner, token)) return@launch
                 // The signed logout unbinds server push. A failed/offline
                 // logout must not use an unscoped retry with a mutable gateway.
-                PulsePush.signOut(repo, unregisterRemote = false)
+                PulsePush.signOut()
                 _sessionNotice.value = if (tryRemote && !confirmed && !token.isNullOrBlank())
                     "Signed out on this device. Server sign-out wasn't confirmed." else null
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -246,6 +246,7 @@ class SessionViewModel @Inject constructor(
         _bootstrapped.value = false
         repo.stop()
         OutboxWorker.cancel(appContext)
+        PulsePush.signOut()
         PulseEndpoints.applyBase(value)
         viewModelScope.launch {
             prefs.setServerBase(value)

@@ -30,7 +30,32 @@ object PulsePushStatus {
         val registrationConfirmed: Boolean = false,
         /** The latest matching registration attempt could not be confirmed. */
         val registrationUnconfirmed: Boolean = false,
+        val quietPolicy: PushQuietPolicyReceipt? = null,
     )
+
+    /** Both settings layouts compare the proof with the exact preference currently on screen. */
+    fun quietPolicyNote(status: Snapshot, enabled: Boolean, start: String, end: String): String {
+        val from = quietMinute(start)
+        val until = quietMinute(end)
+        if (enabled && (from == null || until == null || from == until)) {
+            return "Choose two different times to set a quiet window."
+        }
+        val expected = if (enabled && from != null && until != null)
+            PushQuietHours(from, until, java.util.TimeZone.getDefault().id) else null
+        return when {
+            !status.armed -> "Remote push is off. Quiet hours only apply on this device."
+            status.quietPolicy == PushQuietPolicyReceipt.Confirmed(expected) ->
+                if (expected == null) "Quiet hours are cleared on the server for this device."
+                else "The server confirmed this quiet window for background pushes."
+            status.quietPolicy == PushQuietPolicyReceipt.Unconfirmed ->
+                "The server registered this device but did not confirm its current quiet-hours setting."
+            else -> "The server has not confirmed this device’s current quiet-hours setting."
+        }
+    }
+
+    private val time = Regex("^(?:[01]?[0-9]|2[0-3]):[0-5][0-9]$")
+    fun quietMinute(value: String): Int? = value.trim().takeIf(time::matches)
+        ?.let { it.substringBefore(':').toInt() * 60 + it.substringAfter(':').toInt() }
 
     private val current = MutableStateFlow(Snapshot(armed = false, hasToken = false, viewerBound = false))
     val changes = current.asStateFlow()
