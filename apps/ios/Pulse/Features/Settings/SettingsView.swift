@@ -1581,10 +1581,15 @@ struct SettingsView: View {
 
     /// App settings share one glyph role across all nested sections.
     private func emberTileIcon(_ name: String) -> some View {
-        Image(systemName: name)
-            .font(.system(size: 14, weight: .medium))
-            .foregroundStyle(seasonal ? settingsAccent : Color.white.opacity(0.80))
-            .frame(width: 24)
+        let shape = RoundedRectangle(cornerRadius: 9, style: .continuous)
+        let facet = seasonal ? settingsAccent : Color.white.opacity(0.80)
+        return Image(systemName: name)
+            .font(.system(size: 13, weight: .medium))
+            .foregroundStyle(facet)
+            .frame(width: 29, height: 29)
+            .background(shape.fill(LinearGradient(colors: [facet.opacity(0.18), facet.opacity(0.04)],
+                                                  startPoint: .topLeading, endPoint: .bottomTrailing)))
+            .overlay(shape.strokeBorder(facet.opacity(0.27), lineWidth: 1))
             .accessibilityHidden(true)
     }
 
@@ -1734,7 +1739,7 @@ struct SettingsView: View {
                 onChange(newValue)
             }))
             .labelsHidden()
-            .tint(settingsAccent)
+            .toggleStyle(SettingsJewelToggleStyle(accent: settingsAccent))
             .fixedSize()
         }
         .frame(minHeight: 44)
@@ -3618,5 +3623,55 @@ private struct NativeLegacyInvitationPanel: View {
             pending = nil; offer = nil
             notice = "Decision not confirmed. Refresh Account and check your membership before retrying."
         }
+    }
+}
+
+
+// One semantic system toggle over an authored jewel face. A failed or pending
+// write never advances the art unless its existing bound value changes.
+private struct SettingsJewelToggleStyle: ToggleStyle {
+    let accent: Color
+    func makeBody(configuration: Configuration) -> some View {
+        SettingsJewelToggleFace(isOn: configuration.$isOn, accent: accent)
+            .accessibilityRepresentation {
+                Toggle(isOn: configuration.$isOn) { configuration.label }
+                    .toggleStyle(.switch)
+            }
+    }
+}
+
+private struct SettingsJewelToggleFace: View {
+    @Binding var isOn: Bool
+    let accent: Color
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.isEnabled) private var enabled
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+    private var animate: Bool { phase == .active && !systemReduced && !appReduced && intensity != .still }
+
+    var body: some View {
+        Button { isOn.toggle() } label: {
+            ZStack {
+                Capsule().fill(LinearGradient(colors: [accent.opacity(isOn ? 0.38 : 0.06), .primary.opacity(0.12)],
+                                             startPoint: .top, endPoint: .bottom))
+                Capsule().strokeBorder(isOn && enabled ? accent : .primary.opacity(0.38), lineWidth: 1)
+                Circle()
+                    .fill(LinearGradient(colors: [.white.opacity(enabled ? 0.94 : 0.64), .white.opacity(0.60)],
+                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .overlay {
+                        Capsule().fill(accent.opacity(isOn ? 0.82 : 0.22))
+                            .frame(width: 5, height: 2).offset(y: 1.5)
+                    }
+                    .frame(width: 17, height: 17)
+                    .offset(x: isOn ? 10 : -10)
+                    .animation(animate ? .timingCurve(0.2, 0.78, 0.24, 1, duration: intensity == .gentle ? 0.15 : 0.235) : nil,
+                               value: isOn)
+            }
+            .frame(width: 44, height: 24)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }

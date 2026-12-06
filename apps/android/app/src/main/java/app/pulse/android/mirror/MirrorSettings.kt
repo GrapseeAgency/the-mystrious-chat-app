@@ -675,17 +675,21 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
 
 @Composable
 private fun SettingsIconTile(glyph: String, phosphor: Boolean = false) {
+    val facet = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6)
+    val shell = RoundedCornerShape(12.dp)
     Box(
         Modifier
             .size(36.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(BotanicalChrome.control(Color(0x14E5A33C), 0x26F2AAC8, 0x26B7D6C6)),
+            .clip(shell)
+            .background(androidx.compose.ui.graphics.Brush.linearGradient(
+                listOf(facet.copy(alpha = 0.18f), facet.copy(alpha = 0.04f)),))
+            .border(1.dp, facet.copy(alpha = 0.28f), shell),
         contentAlignment = Alignment.Center,
     ) {
         if (phosphor) {
-            MirrorPhosphorIcon(glyph, tint = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(18.dp))
+            MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
         } else {
-            MirrorLucideIcon(glyph, tint = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6), modifier = Modifier.size(18.dp))
+            MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -770,34 +774,11 @@ private fun SettingsToggleRow(
     }
 }
 
-/** Minimal glass switch - 40x22dp track, sliding 18dp knob (web Switch geometry). */
+/** Decorative jewel surface; the row retains the native switch semantics. */
 @Composable
 private fun SettingsSwitch(checked: Boolean, enabled: Boolean) {
-    val accent = BotanicalChrome.accent
-    val track = when {
-        checked && enabled -> accent
-        checked -> accent.copy(alpha = 0.45f)
-        else -> BotanicalChrome.field
-    }
-    Row(
-        Modifier
-            .width(40.dp)
-            .height(22.dp)
-            .clip(CircleShape)
-            .background(track)
-            .border(1.dp, if (checked && enabled) accent else BotanicalChrome.border, CircleShape)
-            .padding(2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (checked) Spacer(Modifier.weight(1f))
-        Box(
-            Modifier
-                .size(18.dp)
-                .clip(CircleShape)
-                .background(if (checked && enabled) app.pulse.ui.pulseInkOnAccent(accent) else BotanicalChrome.text.copy(alpha = if (enabled) 0.88f else 0.52f)),
-        )
-        if (!checked) Spacer(Modifier.weight(1f))
-    }
+    app.pulse.ui.SettingsJewelSwitch(checked, enabled, BotanicalChrome.accent, BotanicalChrome.field,
+        BotanicalChrome.text, BotanicalChrome.border)
 }
 
 @Composable
