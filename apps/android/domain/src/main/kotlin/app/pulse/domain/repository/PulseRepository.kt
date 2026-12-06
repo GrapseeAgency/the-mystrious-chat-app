@@ -1367,7 +1367,9 @@ interface PulseRepository {
     suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
     suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?> = Result.success(null)
-    suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
+    fun boundDmDeletion():PulseRepository? = null
+    suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion,stillReviewed:()->Boolean={false}):Result<app.pulse.protocol.AnuxeveDmDeletion> =
+        Result.failure(UnsupportedOperationException("Open the original signed-in chat to review deletion."))
     data class GlobalChatScope(val owner: String, val session: String, val gateway: String, val credentialFingerprint: String)
     fun globalChatScope(): GlobalChatScope? = null
     suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String,

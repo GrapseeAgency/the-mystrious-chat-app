@@ -15,7 +15,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room:String,onDeleted:()->Unit){
     val epoch=repository.attachmentSessionKey()
-    val bound=remember(repository,owner,epoch){repository.boundToCurrentAccount()}
+    val bound=remember(repository,owner,epoch){repository.boundDmDeletion()} ?: return
     var status by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
     var armed by remember(bound,room){mutableStateOf<AnuxeveDmDeletion?>(null)}
     var error by remember(bound,room){mutableStateOf<String?>(null)}
@@ -36,7 +36,7 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
         while(owns()){
             val result=bound.anuxeveDmDeletion(room)
             currentCoroutineContext().ensureActive()
-            if(!canReview())return@LaunchedEffect
+            if(!canReview()||busy)return@LaunchedEffect
             result.fold(onSuccess={next->
                 error=null
                 status=next
@@ -70,7 +70,9 @@ internal fun AnuxeveDmDeletionPanel(repository:PulseRepository,owner:String,room
                     busy=true;error=null
                     scope.launch{
                         try{
-                            val result=bound.anuxeveDeleteDm(snapshot)
+                            val result=bound.anuxeveDeleteDm(snapshot){
+                                canReview()&&busy&&armed==snapshot&&status==snapshot
+                            }
                             currentCoroutineContext().ensureActive()
                             if(!canReview())return@launch
                             result.fold(onSuccess={status=it;onDeleted()},onFailure={error=it.message;armed=null;status=null})

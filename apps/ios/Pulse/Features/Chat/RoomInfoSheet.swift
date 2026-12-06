@@ -410,7 +410,7 @@ private struct AnuxeveDmDeletionSection: View {
         }
 
         Color.clear.frame(height: 0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-            .task(id: "\(session.sessionGeneration):\(room):\(retry):\(intent != nil):\(scenePhase)") {
+            .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(room):\(retry):\(intent != nil):\(scenePhase)") {
                 guard scenePhase == .active else {
                     armed = nil
                     if intent == nil { receipt = nil }
@@ -419,7 +419,7 @@ private struct AnuxeveDmDeletionSection: View {
                 guard intent == nil, let store = session.store else { return }
                 let epoch = session.sessionGeneration, api = session.api
                 func current() -> Bool {
-                    !Task.isCancelled && scenePhase == .active &&
+                    !Task.isCancelled && scenePhase == .active && intent==nil &&
                         session.ownsSignedRoomRead(api, generation: epoch, store: store)
                 }
                 while current() {
@@ -445,7 +445,8 @@ private struct AnuxeveDmDeletionSection: View {
                 defer {
                     if intent?.id == action.id { intent = nil; armed = nil }
                 }
-                guard owns(action), scenePhase == .active else { return }
+                guard owns(action), scenePhase == .active,armed?.id==action.id,
+                      receipt?.snapshot==action.snapshot else { return }
                 do {
                     let result = try await action.api.anuxeveDeleteDm(action.snapshot)
                     guard owns(action) else { return }
@@ -458,6 +459,9 @@ private struct AnuxeveDmDeletionSection: View {
             }
             .onChange(of: session.sessionGeneration) { _, _ in
                 receipt = nil; armed = nil; intent = nil; error = nil
+            }
+            .onChange(of:session.api.baseURL){_,_ in
+                receipt=nil;armed=nil;intent=nil;error=nil
             }
     }
 

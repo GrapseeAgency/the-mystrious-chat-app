@@ -10647,6 +10647,17 @@ class PulseRepositoryImpl constructor(
         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
         scheduleConversationsRefresh()
     }
+    override fun boundDmDeletion():PulseRepository? {
+        val binding=captureSignedGateway() ?: return null
+        return object:PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey():String?=binding.account.epoch.takeIf{signedGatewayCurrent(binding)}
+            override fun boundDmDeletion():PulseRepository?=this.takeIf{signedGatewayCurrent(binding)}
+            override suspend fun anuxeveDmDeletion(room:String)=readScopedDmDeletion(binding,room)
+            override suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion,stillReviewed:()->Boolean)=
+                retireReviewedDm(binding,snapshot,stillReviewed)
+        }
+    }
+
     override suspend fun anuxeveDmDeletion(room: String): Result<app.pulse.protocol.AnuxeveDmDeletion?> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
         return readScopedDmDeletion(binding, room)
@@ -10666,18 +10677,18 @@ class PulseRepositoryImpl constructor(
         return result
     }
 
-    override suspend fun anuxeveDeleteDm(snapshot: app.pulse.protocol.AnuxeveDmDeletion):
-        Result<app.pulse.protocol.AnuxeveDmDeletion> {
-        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+    private suspend fun retireReviewedDm(binding:SignedGatewayBinding,snapshot:app.pulse.protocol.AnuxeveDmDeletion,
+        stillReviewed:()->Boolean):Result<app.pulse.protocol.AnuxeveDmDeletion> {
         val owner = binding.account.owner
         val epoch = binding.account.epoch
         val room = snapshot.conversationId
         if (snapshot.viewerId != owner || snapshot.state != "active" || snapshot.eligible != true ||
-            room.startsWith("g_") || app.pulse.domain.model.PulseDemo.isDemoConversation(room) || !foregroundProcess()) {
+            room.startsWith("g_") || app.pulse.domain.model.PulseDemo.isDemoConversation(room) ||
+            !signedGatewayCurrent(binding)||!foregroundProcess()||!stillReviewed()) {
             return Result.failure(IllegalStateException("Review deletion in the original direct chat."))
         }
         val response = inSignedGateway(binding) {
-            if (!foregroundProcess()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,
+            if (!foregroundProcess()||!stillReviewed()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,
                 "Review deletion in the original direct chat.")
             else it.anuxeveDeleteDm(owner, snapshot)
         }
