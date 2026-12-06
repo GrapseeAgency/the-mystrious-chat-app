@@ -683,7 +683,7 @@ data class AttachmentDraftEntity(
 
 @Dao
 interface AttachmentDraftDao {
-    @Query("DELETE FROM attachment_draft WHERE conversationId = :room")
+    @Query("DELETE FROM attachment_draft WHERE conversationId = :room OR substr(conversationId, 1, length('thread-attachment:v1|' || :room || '|')) = 'thread-attachment:v1|' || :room || '|'")
     suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT fileKey FROM attachment_draft UNION SELECT uploadKey AS fileKey FROM outbox WHERE uploadKey IS NOT NULL UNION SELECT fileKey FROM attachment_consumption WHERE outcome = 'queued'")
     suspend fun references(): List<String>
@@ -691,6 +691,12 @@ interface AttachmentDraftDao {
     suspend fun get(conversationId: String): AttachmentDraftEntity?
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(draft: AttachmentDraftEntity)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfVacant(draft: AttachmentDraftEntity): Long
+    @Query("SELECT * FROM attachment_draft WHERE substr(conversationId,1,21) = 'thread-attachment:v1|'")
+    suspend fun reviewedThreadRows(): List<AttachmentDraftEntity>
+    @Query("UPDATE attachment_draft SET caption=:caption, revision=:revision WHERE conversationId=:slot AND selectionId=:selectionId AND revision=:expected")
+    suspend fun updateReviewedThreadCaption(slot: String, selectionId: String, caption: String, expected: Long, revision: Long): Int
     @Query("UPDATE attachment_draft SET caption = :caption, viewOnce = :viewOnce, revision = :revision WHERE conversationId = :conversationId AND selectionId = :selectionId AND revision < :revision")
     suspend fun edit(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, revision: Long): Int
     @Query("DELETE FROM attachment_draft WHERE conversationId = :conversationId AND selectionId = :selectionId")
@@ -738,6 +744,12 @@ interface AttachmentConsumptionDao {
     suspend fun deleteForRetiredDm(room:String)
     @Query("SELECT fileKey FROM attachment_consumption")
     suspend fun references(): List<String>
+    @Query("SELECT EXISTS(SELECT 1 FROM attachment_consumption WHERE selectionId=:selectionId)")
+    suspend fun contains(selectionId: String): Boolean
+    @Query("UPDATE attachment_consumption SET outcome='thread-uploaded', consumedAt=:now WHERE selectionId=:selectionId AND outcome='queued'")
+    suspend fun rememberUploadedThreadSelection(selectionId: String, now: Long): Int
+    @Query("DELETE FROM attachment_consumption WHERE outcome IN ('thread-uploaded','thread-discarded') AND consumedAt<:before")
+    suspend fun pruneThreadReceipts(before: Long)
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(receipt: AttachmentConsumptionEntity)
     @Query("DELETE FROM attachment_consumption WHERE selectionId = :selectionId")

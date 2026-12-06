@@ -74,6 +74,10 @@ struct ThreadView: View {
     @State private var attachmentReview: AttachmentReview?
     @State private var attachmentTask: Task<Void, Never>?
     @State private var attachmentCaption = ""
+    @State private var attachmentRevision = 0
+    @State private var attachmentCaptionConflict = false
+    @State private var attachmentRecoveryChecked = false
+    @State private var attachmentParked = false
     @State private var photoPicker = false
     @State private var cameraPicker = false
     @State private var cameraRequestPending = false
@@ -89,7 +93,7 @@ struct ThreadView: View {
     }
 
     private struct AttachmentIntent {
-        let id = UUID()
+        var id = UUID()
         let signed: PulseProfileSignedScope
         let store: ObjectIdentifier
         let roomId: String
@@ -343,8 +347,11 @@ struct ThreadView: View {
             do { try await Task.sleep(nanoseconds: 1_700_000_000) } catch { return }
             highlightedReplyId = nil
         }
+        .task(id: attachmentRecoveryKey) {
+            if attachmentRecoveryKey != nil { await recoverAttachment() }
+        }
         .onChange(of: rootUnavailable) { _, unavailable in
-            if unavailable { clearAttachment() }
+            if unavailable { clearAttachment(); attachmentRecoveryChecked = false }
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             clearAttachment()
@@ -373,7 +380,10 @@ struct ThreadView: View {
             }
         } message: { Text("No one will be able to vote after it closes.") }
         .onDisappear {
-            if !cameraPicker && !photoPicker && !documentPicker { clearAttachment() }
+            if !cameraPicker && !photoPicker && !documentPicker {
+                clearAttachment()
+                if !attachmentParked { attachmentRecoveryChecked = false }
+            }
             scopeVisible = false
             pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()
@@ -940,7 +950,8 @@ struct ThreadView: View {
 
     private func beginAttachment(_ kind: AttachmentKind) {
         guard confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
-              !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending, !showPollComposer, let store = session.store,
+              attachmentRecoveryChecked, !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending,
+              !showPollComposer, let store = session.store,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
               let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
                   subject: conversation.id) else { return }
@@ -1022,6 +1033,56 @@ struct ThreadView: View {
         return AttachmentReview(intent: intent, dataUrl: encoded, byteCount: data.count, durationMs: nil, preview: image, name: name)
     }
 
+    private var attachmentRecoveryKey: String? {
+        guard scopeVisible, session.ready, !rootUnavailable, let parent,
+              PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id) else { return nil }
+        return "\(session.sessionGeneration)|\(conversation.id)|\(root.id)"
+    }
+
+    private func recoverAttachment() async {
+        guard !attachmentRecoveryChecked, !attachmentParked, attachmentIntent == nil,
+              let store = session.store, let original = attachmentRecoveryKey,
+              let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                  viewer: session.viewer?.id, subject: conversation.id) else { return }
+        let room = conversation.id, target = root.id
+        do {
+            let saved = try await Task.detached(priority: .userInitiated) {
+                try store.loadReviewedThreadAttachment(room: room, root: target)
+            }.value
+            try Task.checkCancellation()
+            guard attachmentRecoveryKey == original, let currentStore = session.store, currentStore === store,
+                  signed == PulseProfileSignedScope(session.sessionGeneration, session.api,
+                      viewer: session.viewer?.id, subject: room) else { return }
+            attachmentRecoveryChecked = true
+            guard let saved, let id = UUID(uuidString: saved.selectionId), saved.parentId == target else { return }
+            let kind: AttachmentKind
+            switch saved.kind {
+            case "image": kind = .photo
+            case "file": kind = .document
+            case "audio": kind = .audio
+            default: return
+            }
+            let intent = AttachmentIntent(id: id, signed: signed, store: ObjectIdentifier(store),
+                roomId: room, rootId: target, kind: kind)
+            let photo: UIImage?
+            if kind.photoMedia, let split = saved.dataUrl.firstIndex(of: ","),
+               let jpeg = Data(base64Encoded: String(saved.dataUrl[saved.dataUrl.index(after: split)...])),
+               jpeg.count <= 3_375_000 {
+                photo = UIImage(data: jpeg)
+            } else { photo = nil }
+            attachmentCaptionConflict = false
+            attachmentIntent = intent
+            attachmentCaption = saved.caption
+            attachmentRevision = saved.revision
+            attachmentReview = AttachmentReview(intent: intent, dataUrl: saved.dataUrl,
+                byteCount: saved.fileSize ?? 0, durationMs: saved.durationMs, preview: photo, name: saved.fileName)
+        } catch {
+            if !Task.isCancelled && attachmentRecoveryKey == original && session.connected {
+                errorText = "The saved attachment couldn’t be checked. Reopen the thread to retry."
+            }
+        }
+    }
+
     private func prepareAttachment(_ intent: AttachmentIntent, importSelection: @escaping () async throws -> AttachmentReview) {
         guard ownsAttachment(intent, allowingPickerReturn: true), attachmentTask == nil else { return }
         attachmentTask = Task { @MainActor in
@@ -1029,8 +1090,19 @@ struct ThreadView: View {
             do {
                 let reviewed = try await importSelection()
                 try Task.checkCancellation()
+                guard ownsAttachment(intent, allowingPickerReturn: true), let store = session.store else { return }
+                let staged = PulseStore.StagedAttachmentRow(selectionId: intent.id.uuidString, conversationId: intent.roomId,
+                    kind: intent.kind.wire, dataUrl: reviewed.dataUrl, fileName: reviewed.name,
+                    fileSize: intent.kind == .document ? reviewed.byteCount : nil,
+                    durationMs: reviewed.durationMs, parentId: intent.rootId)
+                let room = intent.roomId, root = intent.rootId
+                try await Task.detached(priority: .userInitiated) {
+                    try store.stageReviewedThreadAttachment(staged, room: room, root: root)
+                }.value
+                try Task.checkCancellation()
                 guard ownsAttachment(intent, allowingPickerReturn: true) else { return }
                 attachmentCaption = ""
+                attachmentRevision = 0
                 attachmentReview = reviewed
                 systemPickerVisit = nil
                 errorText = nil
@@ -1050,6 +1122,8 @@ struct ThreadView: View {
         attachmentIntent = nil
         attachmentReview = nil
         attachmentCaption = ""
+        attachmentRevision = 0
+        attachmentCaptionConflict = false
         photoPicker = false
         cameraPicker = false
         cameraRequestPending = false
@@ -1067,17 +1141,20 @@ struct ThreadView: View {
                         if let image = reviewed.preview {
                             Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 230).accessibilityLabel("Selected photo")
                         } else {
-                            Label(reviewed.name ?? "Selected audio file", systemImage: reviewed.intent.kind == .audio ? "waveform" : "doc")
+                            let fallback = reviewed.intent.kind.photoMedia ? "The saved photo is unavailable." : "Selected audio file"
+                            Label(reviewed.name ?? fallback, systemImage: reviewed.intent.kind == .audio ? "waveform" : "doc")
                             if let duration = reviewed.durationMs {
                                 let seconds = Int((duration / 1000).rounded(.up))
                                 Text(String(format: "%d:%02d", seconds / 60, seconds % 60)).font(.caption).foregroundStyle(.secondary)
                             }
-                            Text(ByteCountFormatter.string(fromByteCount: Int64(reviewed.byteCount), countStyle: .file))
-                                .font(.caption).foregroundStyle(.secondary)
+                            if reviewed.byteCount > 0 {
+                                Text(ByteCountFormatter.string(fromByteCount: Int64(reviewed.byteCount), countStyle: .file))
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                         TextField("Caption (optional)", text: Binding(get: { attachmentCaption }, set: {
-                            attachmentCaption = String($0.prefix(PulseMediaSupport.maxCaptionLength))
-                        }), axis: .vertical).lineLimit(1...4)
+                            editAttachmentCaption($0, in: reviewed)
+                        }), axis: .vertical).lineLimit(1...4).disabled(attachmentCaptionConflict)
                         if let errorText { Text(errorText).font(.caption).foregroundStyle(.secondary) }
                     } else {
                         Text("Return to this thread to review the attachment.")
@@ -1088,19 +1165,54 @@ struct ThreadView: View {
             .navigationTitle("Review attachment")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel", action: clearAttachment) }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Discard", role: .destructive) { discardAttachment(reviewed) }
+                        .disabled(!ownsAttachment(reviewed.intent) || attachmentCaptionConflict)
+                }
+                ToolbarItem(placement: .bottomBar) { Button("Keep draft") { attachmentParked = true; clearAttachment() } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Send") { sendAttachment(reviewed) }
-                        .disabled(!ownsAttachment(reviewed.intent) || !session.isForeground || readScenePhase != .active)
+                        .disabled(!ownsAttachment(reviewed.intent) || !session.isForeground || readScenePhase != .active ||
+                            attachmentCaptionConflict || (reviewed.intent.kind.photoMedia && reviewed.preview == nil))
                 }
             }
         }
         .presentationDetents([.medium, .large])
+        .interactiveDismissDisabled()
+    }
+
+    private func editAttachmentCaption(_ caption: String, in reviewed: AttachmentReview) {
+        let intent = reviewed.intent
+        guard ownsAttachment(intent), !attachmentCaptionConflict, let store = session.store,
+              caption.utf16.count <= PulseMediaSupport.maxCaptionLength else { return }
+        attachmentCaption = caption
+        attachmentRevision += 1
+        do {
+            try store.editReviewedThreadAttachment(room: intent.roomId, root: intent.rootId,
+                selection: intent.id.uuidString, caption: caption, revision: attachmentRevision)
+        } catch {
+            attachmentCaptionConflict = true
+            errorText = "The saved caption changed. Keep and reopen this draft to continue."
+        }
+    }
+
+    private func discardAttachment(_ reviewed: AttachmentReview) {
+        let intent = reviewed.intent
+        guard ownsAttachment(intent), let store = session.store, attachmentReview?.id == intent.id else { return }
+        do {
+            try store.discardReviewedThreadAttachment(room: intent.roomId, root: intent.rootId,
+                selection: intent.id.uuidString, revision: attachmentRevision)
+            clearAttachment()
+            errorText = nil
+        } catch {
+            errorText = "The attachment couldn’t be discarded."
+        }
     }
 
     private func sendAttachment(_ reviewed: AttachmentReview) {
         let intent = reviewed.intent
-        guard session.isForeground, readScenePhase == .active, ownsAttachment(intent),
+        guard session.isForeground, readScenePhase == .active, ownsAttachment(intent), !attachmentCaptionConflict,
+              !intent.kind.photoMedia || reviewed.preview != nil,
               attachmentReview?.id == intent.id, lightbox == nil, discardReply == nil,
               let store = session.store, let viewer = session.viewer else { return }
         let document = intent.kind == .document
@@ -1112,7 +1224,8 @@ struct ThreadView: View {
             let clientId = intent.id.uuidString
             let message = TempMessages.make(conversationId: intent.roomId, viewer: viewer, clientId: clientId,
                 content: caption, parentId: intent.rootId, attachment: envelope)
-            try store.enqueueMessage(message, clientId: clientId, envelope: envelope)
+            try store.enqueueMessage(message, clientId: clientId, envelope: envelope,
+                consumingStaged: clientId, reviewedThreadAttachmentRevision: attachmentRevision)
             clearAttachment()
             errorText = nil
             appendReply(message)
@@ -1133,22 +1246,35 @@ struct ThreadView: View {
                 [0x202d, 0x202e, 0x2066, 0x2067, 0x2068, 0x2069].contains(Int($0.value)) }
     }
 
+    private var attachmentMenu: some View {
+        Menu {
+            Button { beginAttachment(.photo) } label: { Label("Photo", systemImage: "photo") }
+            Button { beginAttachment(.camera) } label: { Label("Camera", systemImage: "camera") }
+            Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
+            Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
+        } label: {
+            if attachmentTask != nil {
+                ProgressView().frame(minWidth: 44, minHeight: 44)
+            } else {
+                Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
+            }
+        }
+        .accessibilityLabel("Attach to thread")
+        .disabled(confirmationScope == nil || !attachmentRecoveryChecked || attachmentTask != nil ||
+            attachmentReview != nil || cameraRequestPending)
+    }
+
     private var composer: some View {
         HStack(alignment: .bottom, spacing: 6) {
-            Menu {
-                Button { beginAttachment(.photo) } label: { Label("Photo", systemImage: "photo") }
-                Button { beginAttachment(.camera) } label: { Label("Camera", systemImage: "camera") }
-                Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
-                Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
-            } label: {
-                if attachmentTask != nil {
-                    ProgressView().frame(minWidth: 44, minHeight: 44)
-                } else {
+            if attachmentParked {
+                Button {
+                    attachmentParked = false
+                    attachmentRecoveryChecked = false
+                    Task { await recoverAttachment() }
+                } label: {
                     Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
-                }
-            }
-            .accessibilityLabel("Attach to thread")
-            .disabled(confirmationScope == nil || attachmentTask != nil || attachmentReview != nil || cameraRequestPending)
+                }.accessibilityLabel("Review saved thread attachment")
+            } else { attachmentMenu }
             Button {
                 guard confirmationScope != nil,
                       let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,

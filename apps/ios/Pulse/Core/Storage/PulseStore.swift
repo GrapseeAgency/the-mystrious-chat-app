@@ -714,6 +714,9 @@ public final class PulseStore: Sendable {
             for table in ["savedMessages","outbox","message","topics","draft","stagedAttachment","attachmentReceipt"]{
                 try db.execute(sql:"DELETE FROM "+table+" WHERE conversationId=?",arguments:[room])
             }
+            let attachmentPrefix = "thread-attachment:v1|\(room)|"
+            try db.execute(sql: "DELETE FROM stagedAttachment WHERE substr(conversationId,1,length(?))=?",
+                           arguments: [attachmentPrefix, attachmentPrefix])
             let draftRows=try String.fetchAll(db,sql:"SELECT conversationId FROM draft")
             for scope in draftRows where (try? PulseThreadDraft.scope(scope).room)==room{
                 try acknowledgeRetiredDraftCheckpoint(db, scope: scope)
@@ -1067,7 +1070,8 @@ public final class PulseStore: Sendable {
     @discardableResult
     func enqueueMessage(_ message: WireChatMessage, clientId: String, envelope: PulseOutboxForward,
                         consumingDraft token: PulseDraftConsumption? = nil, consumingStaged stagedSelectionId: String? = nil,
-                        exactStagedAttachment:Bool = false, forwarding source: WireChatMessage? = nil) throws -> Bool {
+                        exactStagedAttachment:Bool = false, forwarding source: WireChatMessage? = nil,
+                        reviewedThreadAttachmentRevision: Int? = nil) throws -> Bool {
         guard composerOwner == nil || composerOwner == message.senderId else { throw CocoaError(.coderInvalidValue) }
         guard let payload = PulseOutboxForward.encode(envelope) else { throw CocoaError(.coderInvalidValue) }
         if let token, token.storageIdentity != storageIdentity || token.conversationId != message.conversationId || token.parentId != message.parentId || token.parentId != envelope.parentId {
@@ -1076,6 +1080,24 @@ public final class PulseStore: Sendable {
         let commit: (Bool) throws -> Void = { consume in
             try self.dbQueue.write { db in
                 try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
+                var stagedSlot = message.conversationId
+                if let revision = reviewedThreadAttachmentRevision {
+                    guard let root = envelope.parentId, root == message.parentId, let stagedSelectionId, stagedSelectionId == clientId,
+                          let bytes = envelope.uploadDataUrl, envelope.viewOnce != true, envelope.anon != true,
+                          envelope.topicId == nil, envelope.replyToId == nil else { throw CocoaError(.userCancelled) }
+                    stagedSlot = try Self.reviewedThreadSlot(room: message.conversationId, root: root)
+                    try Self.requireReviewableThread(db, room: message.conversationId, root: root)
+                    guard let row = try Row.fetchOne(db, sql: "SELECT \(Self.stagedColumns) FROM stagedAttachment WHERE conversationId=? AND selectionId=? AND createdAt>=?",
+                        arguments: [stagedSlot, stagedSelectionId, Self.threadAttachmentCutoff]),
+                          let staged = Self.stagedRow(row), staged.parentId == root, staged.kind == envelope.kind,
+                          staged.dataUrl == bytes, staged.fileName == envelope.fileName, staged.fileSize == envelope.fileSize,
+                          staged.durationMs == envelope.durationMs, !staged.anon, !staged.viewOnce, staged.replyToId == nil, staged.topicId == nil,
+                          staged.revision == revision,
+                          staged.caption.trimmingCharacters(in: .whitespacesAndNewlines) == message.content
+                    else { throw CocoaError(.userCancelled) }
+                } else if let _ = envelope.parentId, envelope.uploadDataUrl != nil {
+                    throw CocoaError(.userCancelled)
+                }
                 if exactStagedAttachment || envelope.uploadDataUrl?.hasPrefix(AnuxeveGIF.prefix)==true {
                     // A stale review panel or a repeat Send cannot turn a
                     // consumed or changed attachment into a new delivery.
@@ -1133,9 +1155,11 @@ public final class PulseStore: Sendable {
                     // BOTH restorable and re-queued. The receipt records the
                     // consumption durably.
                     try db.execute(sql: "DELETE FROM stagedAttachment WHERE selectionId = ? AND conversationId = ?",
-                        arguments: [stagedSelectionId, message.conversationId])
+                        arguments: [stagedSelectionId, stagedSlot])
+                    if reviewedThreadAttachmentRevision != nil, db.changesCount != 1 { throw CocoaError(.userCancelled) }
                     try db.execute(sql: "INSERT OR REPLACE INTO attachmentReceipt (selectionId, conversationId, outcome, consumedAt) VALUES (?,?,?,?)",
-                        arguments: [clientId, message.conversationId, "queued", Date().timeIntervalSince1970])
+                        arguments: [clientId, message.conversationId,
+                            reviewedThreadAttachmentRevision == nil ? "queued" : "thread-queued", Date().timeIntervalSince1970])
                 }
                 if consume, let token { try self.writeDraftSnapshot(db, room: token.storageKey, text: "") }
             }
@@ -2125,6 +2149,90 @@ public final class PulseStore: Sendable {
             self.topicId = topicId
             self.anon = anon
             self.revision = revision
+        }
+    }
+
+    private static let reviewedThreadPrefix = "thread-attachment:v1|"
+    private static var threadAttachmentCutoff: TimeInterval { Date().addingTimeInterval(-7 * 24 * 3600).timeIntervalSince1970 }
+
+    private static func reviewedThreadSlot(room: String, root: String) throws -> String {
+        let pattern = "^[A-Za-z0-9_-]{1,128}$"
+        guard room.range(of: pattern, options: .regularExpression) == room.startIndex..<room.endIndex,
+              root.range(of: pattern, options: .regularExpression) == root.startIndex..<root.endIndex,
+              !root.hasPrefix("local_")
+        else { throw CocoaError(.coderInvalidValue) }
+        return reviewedThreadPrefix + room + "|" + root
+    }
+
+    private static func requireReviewableThread(_ db: Database, room: String, root: String) throws {
+        if try dmRetired(db, room) { throw ThreadAccessError() }
+        if try threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
+        guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [root]),
+              let message = Self.messageRow(from: row),
+              PulseRemediationLogic.threadRootAvailable(message, roomId: room, rootId: root) else { throw ThreadAccessError() }
+    }
+
+    func stageReviewedThreadAttachment(_ staged: StagedAttachmentRow, room: String, root: String) throws {
+        let slot = try Self.reviewedThreadSlot(room: room, root: root)
+        let limit = staged.kind == "file" ? 14_000_000 : 4_500_128
+        guard staged.parentId == root, staged.conversationId == room, ["image", "file", "audio"].contains(staged.kind),
+              UUID(uuidString: staged.selectionId) != nil, staged.dataUrl.hasPrefix("data:"),
+              staged.dataUrl.utf8.count <= limit, staged.replyToId == nil, staged.topicId == nil,
+              !staged.anon, !staged.viewOnce, staged.revision == 0 else {
+            throw CocoaError(.coderInvalidValue)
+        }
+        try dbQueue.write { db in
+            try Self.requireReviewableThread(db, room: room, root: root)
+            let consumed = try Bool.fetchOne(db, sql: "SELECT EXISTS(SELECT 1 FROM attachmentReceipt WHERE selectionId=? UNION ALL SELECT 1 FROM outbox WHERE clientId=?)",
+                                             arguments: [staged.selectionId, staged.selectionId]) ?? false
+            guard !consumed else { throw CocoaError(.userCancelled) }
+            let prefix = Self.reviewedThreadPrefix
+            try db.execute(sql: "DELETE FROM attachmentReceipt WHERE outcome IN ('thread-queued','thread-discarded') AND consumedAt<?",
+                           arguments: [Self.threadAttachmentCutoff])
+            try db.execute(sql: "DELETE FROM stagedAttachment WHERE substr(conversationId,1,length(?))=? AND createdAt<?",
+                           arguments: [prefix, prefix, Self.threadAttachmentCutoff])
+            let count = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM stagedAttachment WHERE substr(conversationId,1,length(?))=?",
+                                        arguments: [prefix, prefix]) ?? 0
+            guard count < 12 else {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Review or discard one of your saved thread attachments first.")
+            }
+            try db.execute(sql: """
+                INSERT INTO stagedAttachment (\(Self.stagedColumns),createdAt)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(conversationId) DO NOTHING
+                """, arguments: [staged.selectionId, slot, staged.kind, staged.dataUrl, "",
+                    false, staged.fileName, staged.fileSize, staged.durationMs, nil, root, nil, false, 0, Date().timeIntervalSince1970])
+            guard db.changesCount == 1 else { throw CocoaError(.userCancelled) }
+        }
+    }
+
+    func loadReviewedThreadAttachment(room: String, root: String) throws -> StagedAttachmentRow? {
+        let slot = try Self.reviewedThreadSlot(room: room, root: root)
+        return try dbQueue.read { db in
+            try Self.requireReviewableThread(db, room: room, root: root)
+            return try Row.fetchOne(db, sql: "SELECT \(Self.stagedColumns) FROM stagedAttachment WHERE conversationId=? AND parentId=? AND createdAt>=?",
+                                    arguments: [slot, root, Self.threadAttachmentCutoff]).flatMap(Self.stagedRow)
+        }
+    }
+
+    func editReviewedThreadAttachment(room: String, root: String, selection: String, caption: String, revision: Int) throws {
+        let slot = try Self.reviewedThreadSlot(room: room, root: root)
+        guard caption.utf16.count <= 2000, revision > 0 else { throw CocoaError(.coderInvalidValue) }
+        try dbQueue.write { db in
+            try Self.requireReviewableThread(db, room: room, root: root)
+            try db.execute(sql: "UPDATE stagedAttachment SET caption=?,revision=? WHERE conversationId=? AND selectionId=? AND parentId=? AND revision=? AND createdAt>=?",
+                           arguments: [caption, revision, slot, selection, root, revision - 1, Self.threadAttachmentCutoff])
+            guard db.changesCount == 1 else { throw CocoaError(.userCancelled) }
+        }
+    }
+
+    func discardReviewedThreadAttachment(room: String, root: String, selection: String, revision: Int) throws {
+        let slot = try Self.reviewedThreadSlot(room: room, root: root)
+        try dbQueue.write { db in
+            try db.execute(sql: "DELETE FROM stagedAttachment WHERE conversationId=? AND selectionId=? AND parentId=? AND revision=?",
+                           arguments: [slot, selection, root, revision])
+            guard db.changesCount == 1 else { throw CocoaError(.userCancelled) }
+            try db.execute(sql: "INSERT OR IGNORE INTO attachmentReceipt (selectionId,conversationId,outcome,consumedAt) VALUES (?,?,?,?)",
+                           arguments: [selection, room, "thread-discarded", Date().timeIntervalSince1970])
         }
     }
 

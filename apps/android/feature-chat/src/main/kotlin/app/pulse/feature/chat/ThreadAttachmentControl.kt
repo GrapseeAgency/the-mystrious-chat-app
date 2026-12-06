@@ -70,7 +70,11 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     var picker by remember(repository, roomId, rootId) { mutableStateOf<ThreadPick?>(null) }
     var cameraUri by remember(repository, roomId, rootId) { mutableStateOf<Uri?>(null) }
     var review by remember(repository, roomId, rootId) { mutableStateOf<ThreadAttachment?>(null) }
-    var caption by remember(repository, roomId, rootId) { mutableStateOf("") }
+    var recoveryChecked by remember(repository, roomId, rootId) { mutableStateOf(false) }
+    var parked by remember(repository, roomId, rootId) { mutableStateOf(false) }
+    var recoveryTick by remember(repository, roomId, rootId) { mutableStateOf(0) }
+    var captionSave by remember(repository, roomId, rootId) { mutableStateOf<Job?>(null) }
+    var captionConflict by remember(repository, roomId, rootId) { mutableStateOf(false) }
     var job by remember(repository, roomId, rootId) { mutableStateOf<Job?>(null) }
     var committing by remember(repository, roomId, rootId) { mutableStateOf(false) }
     var error by remember(repository, roomId, rootId) { mutableStateOf<String?>(null) }
@@ -85,11 +89,32 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     DisposableEffect(repository, roomId, rootId) {
         onDispose { removeCapture(cameraUri) }
     }
-    LaunchedEffect(valid) {
-        if (!valid) {
-            menu = false; picker = null; review = null; caption = ""; error = null
+    val currentEpoch = repository.attachmentSessionKey()
+    LaunchedEffect(valid, currentEpoch, recoveryTick) {
+        if (!valid || currentEpoch == null) {
+            menu = false; picker = null; review = null; error = null; recoveryChecked = false; parked = false
             removeCapture(cameraUri); cameraUri = null
             job?.cancel()
+        } else {
+            if (parked) return@LaunchedEffect
+            captionSave?.join()
+            captionConflict = false
+            if (review?.selection?.let { !owns(it) } == true) review = null
+            val signed = repository.boundThreadAttachments() ?: return@LaunchedEffect
+            val epoch = signed.attachmentSessionKey() ?: return@LaunchedEffect
+            try {
+                val saved = signed.loadReviewedThreadAttachment(roomId, rootId, epoch).getOrThrow()
+                val pick = saved?.let { ThreadPick(signed, epoch, it, camera = false) }
+                if (pick != null) {
+                    val bitmap = try { photoPreview(pick.draft) } catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { null }
+                    val restored = ThreadAttachment(pick, bitmap)
+                    ensureActive()
+                    if (owns(pick)) review = restored
+                }
+                if (signed.attachmentSessionKey() == epoch) recoveryChecked = true
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { error = "Couldn't reopen the saved attachment. Reopen the thread to retry." }
         }
     }
     fun prepare(uri: Uri?, kind: String, camera: Boolean = false) {
@@ -102,12 +127,8 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
             try {
                 val attachment = if (kind == "image") {
                     val data = ImagePreparation.imageToDataUrl(context, uri, quality).getOrThrow()
-                    val bitmap = withContext(Dispatchers.Default) {
-                        val bytes = Base64.decode(data.substringAfter(','), Base64.DEFAULT)
-                        BitmapFactory.decodeByteArray(bytes, 0, bytes.size,
-                            BitmapFactory.Options().apply { inSampleSize = 2 })
-                    } ?: throw IllegalArgumentException("Could not preview the selected photo.")
-                    ThreadAttachment(pick.copy(draft = pick.draft.copy(dataUrl = data)), bitmap)
+                    val draft = pick.draft.copy(dataUrl = data)
+                    ThreadAttachment(pick.copy(draft = draft), photoPreview(draft))
                 } else if (kind == "audio") {
                     val audio = AnuxeveAudioAttachment.read(context, uri)
                     ThreadAttachment(pick.copy(draft = pick.draft.copy(dataUrl = audio.dataURL,
@@ -120,9 +141,14 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
                         fileName = file.fileName, fileSize = file.sizeBytes)), null)
                 }
                 ensureActive()
-                if (owns(pick)) { caption = ""; review = attachment; error = null }
+                if (!owns(pick)) return@launch
+                pick.repository.stageReviewedThreadAttachment(attachment.selection.draft, pick.epoch).getOrThrow()
+                ensureActive()
+                if (owns(pick)) { review = attachment; error = null }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { if (owns(pick)) error = "Couldn't prepare that attachment. Your reply draft is kept." }
+            catch (failure: Exception) { if (owns(pick)) error =
+                if (failure.message == "Review or discard one of your saved thread attachments first.") failure.message
+                else "Couldn't prepare that attachment. Your reply draft is kept." }
             finally { job = null }
         }.also { if (camera) it.invokeOnCompletion { removeCapture(uri) } }
     }
@@ -160,7 +186,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
 
     fun choose(kind: String, capture: Boolean = false) {
         menu = false
-        if (!canReview || !foreground() || picker != null || review != null || job != null) return
+        if (!canReview || !recoveryChecked || !foreground() || picker != null || review != null || job != null) return
         val signed = repository.boundThreadAttachments() ?: return
         val epoch = signed.attachmentSessionKey() ?: return
         error = null
@@ -176,9 +202,11 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         } catch (_: Exception) { picker = null; error = "The system picker is unavailable." }
     }
     Box {
-        IconButton(enabled = valid && active && picker == null && review == null && job == null, onClick = { menu = true }) {
+        IconButton(enabled = valid && active && recoveryChecked && picker == null && review == null && job == null, onClick = {
+            if (parked) { parked = false; recoveryTick++; recoveryChecked = false } else menu = true
+        }) {
             if (job != null) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-            else Icon(PulseIcons.Paperclip, contentDescription = "Attach to thread")
+            else Icon(PulseIcons.Paperclip, contentDescription = if (parked) "Review saved thread attachment" else "Attach to thread")
         }
         DropdownMenu(expanded = menu && valid && active, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text("Photo") }, onClick = { choose("image") })
@@ -191,41 +219,91 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     if (valid && active && selected != null && owns(selected.selection)) {
         val pick = selected.selection
         AlertDialog(
-            onDismissRequest = { if (!committing) { review = null; error = null } },
+            onDismissRequest = { if (!committing) { parked = true; review = null; error = null } },
             properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
             title = { Text("Send to this thread?") },
             text = {
                 Column {
                     selected.preview?.let { Image(it.asImageBitmap(), "Selected photo", Modifier.heightIn(max = 160.dp)) }
-                        ?: Text(pick.draft.fileName ?: if (pick.draft.kind == "audio") "Selected audio file" else "Selected document")
+                        ?: Text(pick.draft.fileName ?: when (pick.draft.kind) {
+                            "audio" -> "Selected audio file"
+                            "image" -> "The saved photo is unavailable."
+                            else -> "Selected document"
+                        })
                     pick.draft.durationMs?.let { duration ->
                         val seconds = (duration + 999L) / 1000L
                         Text(java.lang.String.format(java.util.Locale.getDefault(), "%d:%02d", seconds / 60L, seconds % 60L))
                     }
-                    OutlinedTextField(value = caption, onValueChange = { if (it.length <= 2000) caption = it },
-                        enabled = !committing, label = { Text("Caption (optional)") }, maxLines = 3)
+                    OutlinedTextField(value = pick.draft.caption, onValueChange = { value ->
+                        val current = review?.takeIf { it.selection.draft.selectionId == pick.draft.selectionId }
+                        if (current != null && owns(pick) && !committing && !captionConflict && value.length <= 2000) {
+                            val draft = current.selection.draft.copy(caption = value, revision = current.selection.draft.revision + 1)
+                            review = current.copy(selection = current.selection.copy(draft = draft))
+                            val previous = captionSave
+                            captionSave = scope.launch {
+                                previous?.join()
+                                if (!owns(pick) || captionConflict) return@launch
+                                val saved = pick.repository.editReviewedThreadAttachment(draft, pick.epoch)
+                                if (saved.isFailure && owns(pick)) {
+                                    captionConflict = true
+                                    error = "The saved caption changed. Close and reopen this draft to continue."
+                                }
+                            }
+                        }
+                    }, enabled = !committing && !captionConflict, label = { Text("Caption (optional)") }, maxLines = 3)
                     error?.let { Text(it) }
                 }
             },
             confirmButton = {
-                TextButton(enabled = !committing, onClick = {
-                    if (committing || !foreground() || !owns(pick)) return@TextButton
+                TextButton(enabled = !committing && !captionConflict && (pick.draft.kind != "image" || selected.preview != null), onClick = {
+                    if (committing || captionConflict || !foreground() || !owns(pick)) return@TextButton
                     committing = true
-                    val draft = pick.draft.copy(caption = caption)
+                    val draft = review?.selection?.draft?.takeIf { it.selectionId == pick.draft.selectionId }
+                        ?: run { committing = false; return@TextButton }
                     job = scope.launch {
                         try {
+                            captionSave?.join()
+                            if (captionConflict) return@launch
                             pick.repository.queuePreparedAttachment(draft, pick.epoch).getOrThrow()
-                            if (owns(pick)) { review = null; caption = ""; error = null }
+                            if (owns(pick)) { review = null; error = null }
                         } catch (cancelled: CancellationException) { throw cancelled }
                         catch (_: Exception) { if (owns(pick)) error = "The attachment wasn’t queued. Your reply draft is kept." }
                         finally { job = null; committing = false }
                     }
                 }) { Text(if (committing) "Saving…" else "Send") }
             },
-            dismissButton = { TextButton(enabled = !committing, onClick = { review = null; error = null }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(enabled = !committing && !captionConflict, onClick = {
+                    if (!owns(pick) || committing || captionConflict) return@TextButton
+                    committing = true
+                    job = scope.launch {
+                        try {
+                            captionSave?.join()
+                            if (captionConflict) return@launch
+                            val latest = review?.selection?.draft?.takeIf { it.selectionId == pick.draft.selectionId } ?: return@launch
+                            pick.repository.discardReviewedThreadAttachment(roomId, rootId, latest.selectionId, latest.revision, pick.epoch).getOrThrow()
+                            if (owns(pick)) { review = null; error = null }
+                        } catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { if (owns(pick)) error = "The attachment couldn’t be discarded." }
+                        finally { job = null; committing = false }
+                    }
+                }) { Text("Discard") }
+            },
         )
     } else if (valid && active && selected == null && error != null) {
         AlertDialog(onDismissRequest = { error = null }, title = { Text("Attachment unavailable") },
             text = { Text(error.orEmpty()) }, confirmButton = { TextButton(onClick = { error = null }) { Text("OK") } })
+    }
+}
+
+private suspend fun photoPreview(draft: AttachmentDraft): Bitmap? {
+    if (draft.kind != "image") return null
+    return withContext(Dispatchers.Default) {
+        val bytes = Base64.decode(draft.dataUrl.substringAfter(','), Base64.DEFAULT)
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        require(bounds.outWidth in 1..4096 && bounds.outHeight in 1..4096)
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = 2 })
+            ?: throw IllegalArgumentException("Could not preview the selected photo.")
     }
 }
