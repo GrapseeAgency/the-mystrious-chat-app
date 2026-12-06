@@ -239,7 +239,15 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
    (c.Event=="stage:mute"&&!target.speaker&&target.hand.IsZero()){
    return "",false,fail(409,"That stage role changed. Review the new roster.")
   }
-  if c.Event=="stage:mute"{target.talking=false;target.gate=0;target.talkAt=time.Time{}}
+  if c.Event=="stage:mute"{
+   if target.speaker{
+    // Retire all undelivered media from this speaker generation even if the
+    // same seat is quickly approved again. The roster rotation also flushes
+    // each native receiver's queued playback for the old generation.
+    target.voiceGeneration++
+   }
+   target.talking=false;target.gate=0;target.talkAt=time.Time{}
+  }
   target.speaker=c.Event=="stage:approve";target.hand=time.Time{};target.stageRevision++
  case "stage:end":
   if r.host!=owner||!p.stage||p.stageEnded{return "",false,fail(403,"Current stage host required.")}

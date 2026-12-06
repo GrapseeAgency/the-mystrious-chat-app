@@ -9,7 +9,8 @@ A native lease identifies one authorized account/session, room and client
 attempt. Playback and board state come from confirmed current participants.
 Speaking requires a separate explicit foreground push-to-talk intent. Stage
 listeners can receive audio but cannot send until approved by the current
-host. Demotion closes a speaker's transmit gate. The receiving roster and
+host. Demotion closes a speaker's transmit gate and retires buffered media
+from that speaker generation, even if the same seat is promoted again. The receiving roster and
 audio frames are scoped to the exact participant incarnation. Expiry,
 authorization failure, network loss and process restart do not re-arm a mic.
 Rejoining fetches a fresh roster rather than playing missed audio.
