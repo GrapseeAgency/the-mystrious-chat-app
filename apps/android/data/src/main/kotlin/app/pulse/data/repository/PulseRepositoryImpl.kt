@@ -1166,6 +1166,10 @@ class PulseRepositoryImpl constructor(
         goRoomRelay=null;roomRelayHealth.value=null
         localDirectCallLease = null
         directCallBinding=null;directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
+        synchronized(foregroundInboxFlightLock) {
+            foregroundInboxFlight?.read?.cancel()
+            foregroundInboxFlight = null
+        }
         scope.coroutineContext.cancelChildren()
         pumpStarted = false
         selfHealJob = null
@@ -2352,6 +2356,13 @@ class PulseRepositoryImpl constructor(
     private val inboxRequestSequence = java.util.concurrent.atomic.AtomicLong()
     private val inboxSnapshotMutex = Mutex()
     private var inboxCommittedRequest = 0L // guarded by inboxSnapshotMutex
+    private val foregroundInboxFlightLock = Any()
+    private data class ForegroundInboxFlight(
+        val signed: SignedGatewayBinding, val read: kotlinx.coroutines.Deferred<Result<Unit>>,
+    )
+    private var foregroundInboxFlight: ForegroundInboxFlight? = null
+
+    private class InboxChangedDuringRead : IllegalStateException("Inbox changed while refreshing. Retry to reconcile.")
 
 
     private class SupersededConversationSnapshot : Exception()
@@ -2458,6 +2469,43 @@ class PulseRepositoryImpl constructor(
     private suspend fun refreshBoundConversations(
         binding: SignedGatewayBinding, allowed: () -> Boolean = { true },
     ): Result<Unit> {
+        fun current() = signedGatewayCurrent(binding)
+        fun foregroundCurrent() = current() && foregroundProcess()
+        if (!allowed() || !current()) return Result.failure(IllegalStateException("The original inbox gateway changed."))
+        // OS-granted cold outbox/badge work has a distinct lifecycle. It uses
+        // the same durable commit order, but never joins foreground-only work.
+        if (!foregroundProcess()) return readInboxSnapshot(binding, allowed)
+        val read = synchronized(foregroundInboxFlightLock) {
+            val existing = foregroundInboxFlight
+            if (existing != null && !existing.read.isCompleted && existing.signed.account == binding.account &&
+                existing.signed.credential == binding.credential) existing.read
+            else {
+                existing?.read?.cancel()
+                scope.async(start = kotlinx.coroutines.CoroutineStart.LAZY) {
+                    val first = readInboxSnapshot(binding, ::foregroundCurrent)
+                    if (first.exceptionOrNull() is InboxChangedDuringRead && foregroundCurrent()) {
+                        readInboxSnapshot(binding, ::foregroundCurrent)
+                    } else first
+                }.also { foregroundInboxFlight = ForegroundInboxFlight(binding, it) }
+            }
+        }
+        return try {
+            val outcome = read.await()
+            if (!allowed() || !foregroundCurrent()) Result.failure(IllegalStateException("Inbox refresh left its signed foreground."))
+            else outcome
+        } finally {
+            if (read.isCompleted) synchronized(foregroundInboxFlightLock) {
+                if (foregroundInboxFlight?.read === read) foregroundInboxFlight = null
+            }
+        }
+    }
+
+    private suspend fun readInboxSnapshot(
+        binding: SignedGatewayBinding, allowed: () -> Boolean,
+    ): Result<Unit> {
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!allowed() || !signedGatewayCurrent(binding))
+            return Result.failure(IllegalStateException("The original inbox gateway changed."))
         val version = inboxRefreshVersion.get()
         val request = inboxRequestSequence.incrementAndGet()
         val owner = binding.account.owner
@@ -2485,11 +2533,13 @@ class PulseRepositoryImpl constructor(
                     // No canonical projection was accepted for this mutation
                     // epoch. Background callers must retain their retry rather
                     // than reporting a converged inbox from a discarded reply.
-                    return Result.failure(IllegalStateException("Inbox changed while refreshing. Retry to reconcile."))
+                    return Result.failure(InboxChangedDuringRead())
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (allowed() && signedGatewayCurrent(binding)) Result.success(Unit)
-                else Result.failure(IllegalStateException("The original inbox gateway changed."))
+                if (!allowed() || !signedGatewayCurrent(binding))
+                    Result.failure(IllegalStateException("The original inbox gateway changed."))
+                else if (version != inboxRefreshVersion.get()) Result.failure(InboxChangedDuringRead())
+                else Result.success(Unit)
             }
             is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
         }
