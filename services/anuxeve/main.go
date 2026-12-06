@@ -600,6 +600,10 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)==2&&os.Args[1]=="history-pair-preflight"{
+  if status:=writeNativeHistoryPairPreflight(os.Stdin,os.Stdout);status!=0{os.Exit(status)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="history-target-preflight"{
   if status:=writeNativeHistoryTargetPreflight(os.Stdin,os.Stdout);status!=0{os.Exit(status)}
   return

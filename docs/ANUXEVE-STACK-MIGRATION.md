@@ -136,3 +136,26 @@ specific snapshot checks only; exit 1 means blockers or an unconfirmed read;
 exit 2 means invalid or unreviewed map input. It cannot verify identity
 ownership, original backup coverage, target record conflicts, or the
 subsequent cutover. It never imports, writes, migrates, or starts the service.
+
+### Reconcile ordinary direct-room pairs (read only)
+
+The SQLite command can also emit a minimal review scope with
+`--account-map … --write-direct-pair-plan …`. Choose a new filename in an
+operator-owned private directory (permissions 0700). It does not overwrite
+existing files. The scope is generated only after SQLite integrity, foreign
+keys, and owner-map coverage pass. It contains canonical mapped pairs,
+a source-block flag, and exact snapshot and owner-map digests. A malformed
+two-party relationship or multiple source rooms for the same exact pair
+stops scope creation. Groups, self rooms and application rooms are excluded;
+the scope contains no legacy room IDs or message payloads.
+
+Review the exact private pair file, then give its bytes on stdin to the
+Go service command `history-pair-preflight`. In addition to the source,
+owner-map and destination settings above, set
+`ANUXEVE_HISTORY_PAIR_PLAN_SHA256` to the digest of the reviewed file.
+In one read-only destination snapshot it counts account blockers, blocks
+from either side, missing current acceptance, already-active rooms and
+retirement history. Counts by reason can overlap. Nothing merges an
+existing room, restores a retired room, or manufactures Spark consent.
+A clean pair report does not cover message-level conflicts, other room
+families, cutover approval, or verification of account ownership.

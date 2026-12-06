@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter
 import hashlib
+from itertools import groupby
 import json
 import os
 import re
@@ -100,7 +101,7 @@ class ManifestError(ValueError):
     """A stable redacted diagnostic, never a JSON exception or row value."""
 
 
-def snapshot_manifest(path, snapshot_hash, collection, prefix):
+def snapshot_manifest(path, snapshot_hash, collection, prefix, return_digest=False):
     if not stat.S_ISREG(path.stat(follow_symlinks=False).st_mode):
         raise ManifestError(prefix + "_not_regular_file")
     signature = identity(path)
@@ -133,11 +134,11 @@ def snapshot_manifest(path, snapshot_hash, collection, prefix):
         raise ManifestError(prefix + "_invalid_format")
     if doc["snapshot_sha256"] != snapshot_hash:
         raise ManifestError(prefix + "_snapshot_digest_mismatch")
-    return doc[collection]
+    return (doc[collection], hashlib.sha256(raw).hexdigest()) if return_digest else doc[collection]
 
 
-def read_account_map(path, snapshot_hash):
-    accounts = snapshot_manifest(path, snapshot_hash, "accounts", "mapping")
+def read_account_map(path, snapshot_hash, return_digest=False):
+    accounts, digest = snapshot_manifest(path, snapshot_hash, "accounts", "mapping", return_digest=True)
     links, targets = {}, set()
     for entry in accounts:
         if not isinstance(entry, dict) or set(entry) != {"legacy_id", "go_account_id"}:
@@ -152,11 +153,11 @@ def read_account_map(path, snapshot_hash):
             raise ManifestError("mapping_duplicate_go_account")
         links[source] = target
         targets.add(target)
-    return links
+    return (links, digest) if return_digest else links
 
 
-def inspect_account_map(db, path, snapshot_hash):
-    links = read_account_map(path, snapshot_hash)
+def inspect_account_map(db, path, snapshot_hash, reviewed_links=None):
+    links = reviewed_links if reviewed_links is not None else read_account_map(path, snapshot_hash)
     legacy_rows = Counter(identity for (identity,) in db.execute("SELECT id FROM User"))
     mapped = {source for source in links if legacy_rows[source] == 1}
     diagnostics = {
@@ -180,6 +181,83 @@ def inspect_account_map(db, path, snapshot_hash):
                    if name not in {"manifest_links", "legacy_accounts_with_link"})
     return {"snapshot_bound": True, "coverage_complete": complete, "verified_account_ownership": False,
             "target_accounts_checked": False, "counts": diagnostics}
+
+
+def direct_pair_plan(db, links, snapshot_hash, map_hash):
+    """Use only current snapshot participants from ordinary direct rooms."""
+    blocked = set()
+    for low, high in db.execute("SELECT blockerId,blockedId FROM UserBlock"):
+        if low not in links or high not in links or low == high:
+            raise ManifestError("pair_plan_invalid_source_block")
+        blocked.add(tuple(sorted((links[low], links[high]))))
+        if len(blocked) > 250_000:
+            raise ManifestError("pair_plan_scope_too_large")
+
+    rows = db.execute("""
+        SELECT c.id,p.userId FROM Conversation c
+        LEFT JOIN ConversationParticipant p ON p.conversationId=c.id
+        WHERE c.isGroup=0 AND c.isSelf=0 AND c.appKey IS NULL
+        ORDER BY c.id COLLATE BINARY,p.userId COLLATE BINARY
+    """)
+    seen, pairs = set(), []
+    for room, members in groupby(rows, key=lambda row: row[0]):
+        if not isinstance(room, str) or SOURCE_ACCOUNT_ID.fullmatch(room) is None:
+            raise ManifestError("pair_plan_invalid_direct_identity")
+        user_ids = []
+        for _, user_id in members:
+            if len(user_ids) >= 2 or user_id not in links:
+                raise ManifestError("pair_plan_unresolved_direct_members")
+            user_ids.append(user_id)
+        if len(user_ids) != 2 or user_ids[0] == user_ids[1]:
+            raise ManifestError("pair_plan_unresolved_direct_members")
+        pair = tuple(sorted(links[user_id] for user_id in user_ids))
+        if pair in seen:
+            raise ManifestError("pair_plan_source_pair_repeated")
+        seen.add(pair)
+        pairs.append({
+            "low_account_id": pair[0], "high_account_id": pair[1], "source_blocked": pair in blocked
+        })
+        if len(pairs) > 250_000:
+            raise ManifestError("pair_plan_scope_too_large")
+
+    if not pairs:
+        raise ManifestError("pair_plan_no_ordinary_direct_rooms")
+    pairs.sort(key=lambda x: (x["low_account_id"], x["high_account_id"]))
+    return {"version": 1, "snapshot_sha256": snapshot_hash, "owner_map_sha256": map_hash, "pairs": pairs}
+
+
+def write_private_pair_plan(path, document):
+    raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
+    if len(raw) > MAX_MAP_BYTES:
+        raise ManifestError("pair_plan_scope_too_large")
+    # Explicit, new private artifact only. Never overwrite a snapshot or
+    # follow a symlink in place of the requested output file.
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+    try:
+        parent_fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            parent_info = os.fstat(parent_fd)
+            if parent_info.st_uid != os.geteuid() or stat.S_IMODE(parent_info.st_mode) & 0o077:
+                raise ManifestError("pair_plan_output_directory_not_private")
+            fd = os.open(path.name, flags, 0o600, dir_fd=parent_fd)
+        finally:
+            os.close(parent_fd)
+    except OSError:
+        raise ManifestError("pair_plan_output_unavailable") from None
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(raw)
+            output.flush()
+            os.fsync(output.fileno())
+    except OSError:
+        # Leave a failed partial file for operator disposal; don't unlink a
+        # path that might have been concurrently replaced outside this tool.
+        raise ManifestError("pair_plan_output_incomplete") from None
+    return {
+        "pair_count": len(document["pairs"]),
+        "pair_plan_sha256": hashlib.sha256(raw).hexdigest(),
+        "authorizes_import": False,
+    }
 
 
 # Only persistent chat attachments enter this path. A backup must not be
@@ -314,7 +392,7 @@ def has_sidecars(path):
     return any(Path(str(path) + suffix).exists() for suffix in ("-wal", "-shm", "-journal"))
 
 
-def inspect(path, account_map=None, media_manifest=None, media_directory=None):
+def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None):
     signature = identity(path)
     if not path.is_file() or has_sidecars(path):
         raise ValueError("Supply a standalone SQLite backup with no journal or WAL sidecars.")
@@ -333,6 +411,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None):
     snapshot_hash = digest.hexdigest()
     map_report = None
     media_report = None
+    pair_document = None
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
@@ -353,15 +432,25 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None):
             checks = {name: db.execute(sql).fetchone()[0] for name, sql in CHECKS.items()}
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
-                map_report = inspect_account_map(db, account_map, snapshot_hash)
+                if pair_plan_path is None:
+                    map_report = inspect_account_map(db, account_map, snapshot_hash)
+                else:
+                    links, map_digest = read_account_map(account_map, snapshot_hash, return_digest=True)
+                    map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
+                    if not orphan_rows and map_report.get("coverage_complete"):
+                        pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
             if media_manifest is not None:
                 media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
     finally:
         db.close()
     if identity(path) != signature or has_sidecars(path):
         raise ValueError("SQLite snapshot changed while being inspected; use a fresh standalone backup.")
+    if pair_plan_path is not None and pair_document is None:
+        raise ManifestError("pair_plan_source_checks_incomplete")
+    pair_report = write_private_pair_plan(pair_plan_path, pair_document) if pair_document is not None else None
     return {
         "snapshot_sha256": snapshot_hash,
+        **({"direct_pair_plan": pair_report} if pair_report is not None else {}),
         **({"account_map": map_report} if account_map is not None else {}),
         **({"media_backup": media_report} if media_manifest is not None else {}),
         "legacy_tables_seen": len(tables),
@@ -386,11 +475,14 @@ def main():
     parser.add_argument("--account-map", type=Path, help="private ownership mapping for this exact snapshot")
     parser.add_argument("--media-manifest", type=Path, help="private manifest of missing persistent chat attachments")
     parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
+    parser.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
     args = parser.parse_args()
+    if args.write_direct_pair_plan is not None and args.account_map is None:
+        parser.error("--write-direct-pair-plan needs --account-map")
     if (args.media_manifest is None) != (args.media_directory is None):
         parser.error("--media-manifest and --media-directory must be used together")
     try:
-        result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory)
+        result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory, args.write_direct_pair_plan)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2
