@@ -10,6 +10,15 @@ import(
  "time"
 )
 
+// Applies only to live native direct calls; terminal receipts remain available.
+const nativeDirectCallSessionsLive = `EXISTS(SELECT 1 FROM sessions caller_session
+ WHERE caller_session.token_hash=c.native_caller_session AND caller_session.account_id=c.caller_id
+ AND caller_session.revoked_at IS NULL AND caller_session.expires_at>now())
+ AND ((c.state='ringing' AND c.native_callee_session IS NULL AND c.offer IS NOT NULL)
+ OR (c.state='active' AND EXISTS(SELECT 1 FROM sessions callee_session
+ WHERE callee_session.token_hash=c.native_callee_session AND callee_session.account_id=c.callee_id
+ AND callee_session.revoked_at IS NULL AND callee_session.expires_at>now())))`
+
 type nativeCallPayload struct{
  CallID string `json:"callId"`
  RoomID string `json:"conversationId"`
@@ -98,6 +107,9 @@ func(s *server) nativeCallSend(w http.ResponseWriter,r *http.Request)error{
   if err=tx.Commit();err!=nil{return err};accepted();return nil
  }
  if state!="ringing"&&state!="active"{return fail(410,"Call ended.")}
+ var admitted bool
+ if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM direct_calls c WHERE c.id=$1 AND "+nativeDirectCallSessionsLive+")",p.CallID).Scan(&admitted);err!=nil{return err}
+ if !admitted{return fail(410,"Call ended.")}
  switch b.Event{
  case "call:offer":
   if caller!=owner||state!="ringing"{return fail(409,"Offer no longer available.")}
@@ -150,18 +162,20 @@ func(s *server) nativeCallFeed(w http.ResponseWriter,r *http.Request)error{
   result,err:=tx.ExecContext(ctx,`UPDATE direct_calls c SET
     caller_seen_at=CASE WHEN c.caller_id=$1 AND c.native_caller_session=$2 THEN now() ELSE c.caller_seen_at END,
     callee_seen_at=CASE WHEN c.callee_id=$1 AND c.native_callee_session=$2 THEN now() ELSE c.callee_seen_at END
-   FROM rooms r WHERE r.id=c.room_id AND `+scope+` AND c.state='active' AND c.expires_at>now()
+   FROM rooms r WHERE r.id=c.room_id AND `+scope+` AND `+nativeDirectCallSessionsLive+` AND c.state='active' AND c.expires_at>now()
    AND ($3 OR c.id=$4)
    AND ((c.caller_id=$1 AND c.native_caller_session=$2) OR (c.callee_id=$1 AND c.native_callee_session=$2))`,owner,token,version=="",retained)
   if err!=nil{return err};n,err:=result.RowsAffected();if err!=nil{return err};renewed=n==1
  }
- rows,err:=tx.QueryContext(ctx,"SELECT c.id,c.room_id,CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END,c.mode FROM direct_calls c JOIN rooms r ON r.id=c.room_id WHERE "+scope+" AND c.state IN ('ringing','active') AND c.expires_at>now() ORDER BY c.created_at DESC,c.id DESC LIMIT 11",owner,token);if err!=nil{return err}
+ rows,err:=tx.QueryContext(ctx,"SELECT c.id,c.room_id,CASE WHEN c.caller_id=$1 THEN c.callee_id ELSE c.caller_id END,c.mode FROM direct_calls c JOIN rooms r ON r.id=c.room_id WHERE "+scope+" AND "+nativeDirectCallSessionsLive+" AND c.state IN ('ringing','active') AND c.expires_at>now() ORDER BY c.created_at DESC,c.id DESC LIMIT 11",owner,token);if err!=nil{return err}
  active:=[]nativeCallPayload{}
  for rows.Next(){p:=nativeCallPayload{To:owner};if err=rows.Scan(&p.CallID,&p.RoomID,&p.From,&p.Kind);err!=nil{rows.Close();return err};active=append(active,p)};err=rows.Err();rows.Close();if err!=nil{return err}
  activeComplete:=len(active)<=10
  if !activeComplete{active=active[:10]}
  rows,err=tx.QueryContext(ctx,`SELECT j.seq,j.event,j.payload FROM native_call_signals j JOIN direct_calls c ON c.id=j.call_id JOIN rooms r ON r.id=c.room_id WHERE j.recipient_id=$1 AND j.seq>$3 AND j.expires_at>now() AND `+scope+`
- AND ((j.event='call:offer' AND c.state='ringing' AND c.expires_at>now()) OR (j.event IN ('call:answer','call:ice') AND c.state IN ('ringing','active') AND c.expires_at>now()) OR j.event IN ('call:reject','call:cancel','call:hangup'))
+ AND ((c.expires_at>now() AND `+nativeDirectCallSessionsLive+`
+   AND ((j.event='call:offer' AND c.state='ringing') OR j.event IN ('call:answer','call:ice')))
+ OR j.event IN ('call:reject','call:cancel','call:hangup'))
  ORDER BY j.seq LIMIT 100`,owner,token,after);if err!=nil{return err}
  events:=[]nativeCallEvent{};next:=after
  for rows.Next(){var v nativeCallEvent;var raw []byte;if err=rows.Scan(&v.Seq,&v.Event,&raw);err!=nil{rows.Close();return err};v.Payload=json.RawMessage(raw);events=append(events,v);next=v.Seq};err=rows.Err();rows.Close();if err!=nil{return err}

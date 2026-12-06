@@ -257,9 +257,10 @@ func (s *server) joinNativeGroupCall(ctx context.Context, tx *sql.Tx, room, owne
 		return empty, err
 	}
 	if !busy {
-		err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM direct_calls
- WHERE (caller_id=$1 OR callee_id=$1) AND expires_at>now() AND state IN ('ringing','active')
- AND (state='ringing' OR (caller_seen_at>now()-interval '90 seconds' AND callee_seen_at>now()-interval '90 seconds')))`, owner).Scan(&busy)
+		err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM direct_calls c
+ WHERE (c.caller_id=$1 OR c.callee_id=$1) AND c.expires_at>now() AND c.state IN ('ringing','active')
+ AND (c.state='ringing' OR (c.caller_seen_at>now()-interval '90 seconds' AND c.callee_seen_at>now()-interval '90 seconds'))
+ AND (c.native_caller_session IS NULL OR (`+nativeDirectCallSessionsLive+`)))`, owner).Scan(&busy)
 		if err != nil {
 			return empty, err
 		}

@@ -38,13 +38,11 @@ func (s *server) nativeCallAlert(w http.ResponseWriter, r *http.Request) error {
 	if kind == "call" {
 		err = tx.QueryRowContext(ctx, `SELECT c.expires_at
  FROM direct_calls c JOIN rooms r ON r.id=c.room_id JOIN accounts viewer ON viewer.id=$1
- JOIN sessions caller ON caller.token_hash=c.native_caller_session AND caller.account_id=c.caller_id
  WHERE c.callee_id=$1 AND c.room_id=$2 AND c.id=$3 AND c.state='ringing' AND c.expires_at>now()
- AND c.offer IS NOT NULL AND (c.native_callee_session IS NULL OR c.native_callee_session=$4)
- AND caller.revoked_at IS NULL AND caller.expires_at>now() AND viewer.presence NOT IN ('dnd','invisible')
+ AND `+nativeDirectCallSessionsLive+` AND viewer.presence NOT IN ('dnd','invisible')
  AND EXISTS(SELECT 1 FROM connections k WHERE k.low_id=r.low_id AND k.high_id=r.high_id AND k.state='accepted')
  AND `+nativeRoomVisible("$1")+` AND NOT EXISTS(
-  SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())`, owner, room, call, hashToken(bearer(r))).Scan(&expires)
+  SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())`, owner, room, call).Scan(&expires)
 	} else {
 		err = tx.QueryRowContext(ctx, `SELECT least(c.ring_until,c.expires_at)
  FROM native_group_calls c JOIN rooms r ON r.id=c.room_id

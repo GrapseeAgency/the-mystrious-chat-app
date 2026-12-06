@@ -58,7 +58,10 @@ func validSDP(value string)bool{
  return len(value)>=16&&len(value)<=16000&&strings.HasPrefix(value,"v=0")&&!strings.ContainsRune(value,0)
 }
 func expireCalls(ctx context.Context,tx *sql.Tx,a,b string)error{
- _,err:=tx.ExecContext(ctx,"UPDATE direct_calls SET state='expired',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN ('ringing','active') AND (expires_at<=now() OR (state='active' AND (caller_seen_at<now()-interval '90 seconds' OR callee_seen_at<now()-interval '90 seconds'))) AND (caller_id IN ($1,$2) OR callee_id IN ($1,$2))",a,b);return err
+ _,err:=tx.ExecContext(ctx,`UPDATE direct_calls c SET state='expired',offer=NULL,answer=NULL,ended_at=now(),revision=revision+1
+ WHERE c.state IN ('ringing','active') AND (c.caller_id IN ($1,$2) OR c.callee_id IN ($1,$2))
+ AND (c.expires_at<=now() OR (c.state='active' AND (c.caller_seen_at<now()-interval '90 seconds' OR c.callee_seen_at<now()-interval '90 seconds'))
+ OR (c.native_caller_session IS NOT NULL AND NOT (`+nativeDirectCallSessionsLive+`)))`,a,b);return err
 }
 func callPublic(c directCall,owner string)directCall{
  // The caller never needs a copy of its own offer; the callee receives
