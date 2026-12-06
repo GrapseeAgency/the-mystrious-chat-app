@@ -127,7 +127,9 @@ SELECT NOT EXISTS (
   WHERE NOT EXISTS (SELECT 1 FROM indexes WHERE indexrelid=to_regclass(required.index_name)
    AND indrelid=to_regclass('native_group_call_history'))),
  NOT EXISTS (SELECT 1 FROM (VALUES
+  ('native_direct_ring_push_outbox','native_direct_ring_push_expiry_idx'),
   ('native_direct_ring_push_outbox','native_direct_ring_push_ready_idx'),
+  ('native_group_ring_push_outbox','native_group_ring_push_expiry_idx'),
   ('native_group_ring_push_outbox','native_group_ring_push_ready_idx')
  ) q(relation_name,index_name) WHERE NOT EXISTS (SELECT 1 FROM indexes
   WHERE indexrelid=to_regclass(q.index_name) AND indrelid=to_regclass(q.relation_name))

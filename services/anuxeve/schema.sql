@@ -1384,6 +1384,7 @@ CREATE TABLE IF NOT EXISTS native_group_ring_push_outbox (
  PRIMARY KEY(call_id,device_id)
 );
 CREATE INDEX IF NOT EXISTS native_group_ring_push_ready_idx ON native_group_ring_push_outbox(next_attempt_at,expires_at);
+CREATE INDEX IF NOT EXISTS native_group_ring_push_expiry_idx ON native_group_ring_push_outbox(expires_at,call_id,device_id);
 CREATE TABLE IF NOT EXISTS native_direct_ring_push_outbox (
  call_id text NOT NULL REFERENCES direct_calls(id) ON DELETE CASCADE,
  device_id text NOT NULL REFERENCES native_push_devices(id) ON DELETE CASCADE,
@@ -1394,6 +1395,7 @@ CREATE TABLE IF NOT EXISTS native_direct_ring_push_outbox (
  PRIMARY KEY(call_id,device_id)
 );
 CREATE INDEX IF NOT EXISTS native_direct_ring_push_ready_idx ON native_direct_ring_push_outbox(next_attempt_at,expires_at);
+CREATE INDEX IF NOT EXISTS native_direct_ring_push_expiry_idx ON native_direct_ring_push_outbox(expires_at,call_id,device_id);
 COMMIT;
 
 BEGIN;

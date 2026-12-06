@@ -29,6 +29,11 @@ unavailable even if the server still reports a live ring.
 
 The native direct-call offer also records a short-lived device alert job in its own queue. Delivery rechecks that the call is still unanswered, both sessions are valid, the Spark remains accepted, the room is not blocked or muted, and quiet hours and presence permit a ring. Legacy calls never enqueue these Go-native alerts.
 
+Expired ring jobs are removed in small, indexed batches independent of provider
+configuration. Cleanup only locks the selected expired rows, skips work locked
+by another gateway or worker, and keeps separate time budgets for direct and
+group queues. It does not delete calls, devices, or their history.
+
 ## Local rollout check
 
 The service's `call-readiness` command reports TURN configuration, call schema,
