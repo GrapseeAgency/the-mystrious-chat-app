@@ -110,6 +110,12 @@ struct SettingsView: View {
     @Environment(\.scenePhase) private var settingsPhase
     @Environment(\.pulseAnimationIntensity) private var settingsIntensity
     @State private var settingsJump: SectionJump?
+    @State private var alertPreview: AlertTraceCue?
+    private struct AlertTraceCue: Equatable {
+        let started: ContinuousClock.Instant
+        let vibration: PulseMessageVibration
+        let sound: PulseMessageSoundPack
+    }
     private struct SectionJump: Equatable {
         let destination: String
         let trigger = UUID()
@@ -825,23 +831,56 @@ struct SettingsView: View {
                 }()
                 VStack(alignment:.leading,spacing:6){
                     Button {
-                        guard !prefs.isQuietHoursNow,prefs.presenceMode != "dnd" else{return}
-                        if prefs.soundOn,prefs.notifSound{PulseMessageAlertFeedback.sound(prefs.messageSoundPack)}
-                        if prefs.hapticsOn,prefs.notifVibrate{PulseMessageAlertFeedback.vibe(prefs.messageVibration)}
+                        guard settingsPhase == .active, session.isForeground, !prefs.isQuietHoursNow,
+                              prefs.presenceMode != "dnd" else { return }
+                        if prefs.soundOn, prefs.notifSound { PulseMessageAlertFeedback.sound(prefs.messageSoundPack) }
+                        if prefs.hapticsOn, prefs.notifVibrate {
+                            PulseMessageAlertFeedback.vibe(prefs.messageVibration)
+                            alertPreview = mayAnimateSection ? AlertTraceCue(started: ContinuousClock().now,
+                                vibration: prefs.messageVibration, sound: prefs.messageSoundPack) : nil
+                        }
                     } label: {
                         Label("Preview alert",systemImage:"play")
                             .font(.system(size:13.5,weight:.semibold))
                             .foregroundStyle(blocked == nil ? PulseTheme.emberGlowTop : PulseTheme.textSecondary)
-                            .frame(maxWidth:.infinity,minHeight:42)
+                            .frame(maxWidth:.infinity,minHeight:44)
                             .background(RoundedRectangle(cornerRadius:12,style:.continuous)
                                 .fill(PulseTheme.emberGlowTop.opacity(blocked == nil ? 0.10 : 0.04)))
                     }
-                    .buttonStyle(.plain).disabled(blocked != nil)
+                    .buttonStyle(.plain).disabled(blocked != nil || settingsPhase != .active || !session.isForeground)
+                    if sound {
+                        Text("Sound: \(prefs.messageSoundPack.label)").font(.caption).foregroundStyle(.secondary)
+                    }
+                    if vibration {
+                        Text("Vibration pattern: \(prefs.messageVibration.label)").font(.caption).foregroundStyle(.secondary)
+                        let cue = alertPreview.flatMap {
+                            blocked == nil && mayAnimateSection && session.isForeground && $0.vibration == prefs.messageVibration &&
+                                $0.sound == prefs.messageSoundPack ? $0.started : nil
+                        }
+                        SettingsAlertVibrationTrace(pattern: prefs.messageVibration, started: cue,
+                            gentle: settingsIntensity == .gentle, ink: settingsAccent)
+                            .frame(height: 22)
+                            .accessibilityHidden(true)
+                    }
                     Text(blocked ?? "Uses the selected sound and vibration. Device notification settings still apply.")
                         .font(.system(size:11.5))
                         .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 }
             }
+            .task(id: alertPreview) {
+                guard let cue = alertPreview else { return }
+                do { try await Task.sleep(for: .milliseconds(320)) } catch { return }
+                if !Task.isCancelled, alertPreview == cue { alertPreview = nil }
+            }
+            .onChange(of: mayAnimateSection) { _, _ in alertPreview = nil }
+            .onChange(of: settingsIntensity) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.messageVibration) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.messageSoundPack) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.notifVibrate) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.hapticsOn) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.quietHoursOn) { _, _ in alertPreview = nil }
+            .onChange(of: prefs.presenceMode) { _, _ in alertPreview = nil }
+            .onDisappear { alertPreview = nil }
 
             // 3-d - REMOTE push (R8-web transport parity): the honest
             // registration state. The rows above are all in-app surfaces;
@@ -3953,6 +3992,45 @@ private struct NativeLegacyInvitationPanel: View {
 
 // One semantic system toggle over an authored jewel face. A failed or pending
 // write never advances the art unless its existing bound value changes.
+/// The rail shows the pattern's scheduled impacts, not a hardware receipt.
+private struct SettingsAlertVibrationTrace: View {
+    let pattern: PulseMessageVibration
+    let started: ContinuousClock.Instant?
+    let gentle: Bool
+    let ink: Color
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: started == nil)) { _ in
+            let length = Duration.milliseconds(320)
+            let elapsed = started.map { min(320, max(0, 320 * ($0.duration(to: ContinuousClock().now) / length))) }
+            Canvas { context, size in
+                let y = size.height / 2
+                let pad: CGFloat = 5
+                let w = max(0, size.width - 2 * pad)
+                func point(_ ms: Double, _ vertical: CGFloat) -> CGPoint {
+                    CGPoint(x: pad + w * CGFloat(ms / 320), y: vertical)
+                }
+                var rule = Path()
+                rule.move(to: point(0, y)); rule.addLine(to: point(320, y))
+                for ms in [0.0, 80, 160, 240, 320] {
+                    rule.move(to: point(ms, y + 3)); rule.addLine(to: point(ms, y + 6))
+                }
+                context.stroke(rule, with: .color(ink.opacity(0.36)), lineWidth: 1)
+                for beat in pattern.previewBeatMilliseconds {
+                    let center = point(beat, y)
+                    let radius: CGFloat = 3
+                    let tile = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: 2 * radius, height: 2 * radius))
+                    context.fill(tile, with: .color(ink.opacity(0.72)))
+                    if let elapsed, elapsed >= beat, elapsed < beat + 65 {
+                        let brightness = gentle ? 0.36 : 0.82 * (1 - (elapsed - beat) / 65)
+                        context.fill(tile, with: .color(.white.opacity(brightness)))
+                    }
+                }
+            }
+        }
+    }
+}
+
 private struct SettingsSectionTrace: View {
     let trigger: UUID?
     let allowed: Bool

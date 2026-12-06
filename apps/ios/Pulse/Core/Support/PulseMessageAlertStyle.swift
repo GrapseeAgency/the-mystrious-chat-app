@@ -21,6 +21,9 @@ enum PulseMessageSoundPack: String, CaseIterable {
 enum PulseMessageVibration: String, CaseIterable {
     case single, double, gentle
 
+    // Single and Gentle use one system impact; Double has two engine transients.
+    var previewBeatMilliseconds: [Double] { self == .double ? [0, 130] : [0] }
+
     var label: String {
         switch self {
         case .single: return "Single"
@@ -71,11 +74,11 @@ enum PulseMessageAlertFeedback {
                 engine = playback
             }
             try playback.start()
-            let beats = [0.0, 0.13].map {
+            let beats = pattern.previewBeatMilliseconds.map {
                 CHHapticEvent(eventType: .hapticTransient, parameters: [
                     CHHapticEventParameter(parameterID: .hapticIntensity, value: 0.57),
                     CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.29)
-                ], relativeTime: $0)
+                ], relativeTime: $0 / 1000)
             }
             let next = try playback.makePlayer(with: CHHapticPattern(events: beats, parameters: []))
             try next.start(atTime: CHHapticTimeImmediate)

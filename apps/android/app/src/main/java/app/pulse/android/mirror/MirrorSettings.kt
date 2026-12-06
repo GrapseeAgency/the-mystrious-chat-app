@@ -1775,6 +1775,21 @@ private fun NotificationsSection(
         else->null
     }
     SettingsGroup("Alert preview") {
+        val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+        val phase by lifecycle.currentStateFlow.collectAsState()
+        val active = phase == androidx.lifecycle.Lifecycle.State.RESUMED
+        val motion = active && !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+        val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+        var preview by remember(style, previewBlocked, previewVibration, motion, gentle) { mutableStateOf(0L) }
+        val cue = remember(style, previewBlocked, previewVibration, motion, gentle) {
+            androidx.compose.animation.core.Animatable(1f)
+        }
+        LaunchedEffect(preview, cue) {
+            if (preview != 0L && previewVibration && motion && previewBlocked == null) {
+                cue.snapTo(0f)
+                cue.animateTo(1f, androidx.compose.animation.core.tween(320, easing = androidx.compose.animation.core.LinearEasing))
+            } else cue.snapTo(1f)
+        }
         Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
             Box(
                 Modifier
@@ -1783,9 +1798,11 @@ private fun NotificationsSection(
                     .clip(RoundedCornerShape(12.dp))
                     .background(if(previewBlocked==null)BotanicalChrome.accent.copy(alpha=0.10f) else BotanicalChrome.field)
                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
-                    .clickable(role=Role.Button,enabled=previewBlocked==null) {
-                        if(prefs.presenceMode!="dnd"&&!isQuietHoursNow(quietHoursOn,quietStart,quietEnd)){
+                    .clickable(role=Role.Button,enabled=previewBlocked==null && active) {
+                        if (lifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED &&
+                            prefs.presenceMode!="dnd"&&!isQuietHoursNow(quietHoursOn,quietStart,quietEnd)){
                             PreviewAlertHook.playPreview(previewSound,previewVibration,style)
+                            preview++
                         }
                     },
                 contentAlignment = Alignment.Center,
@@ -1801,6 +1818,13 @@ private fun NotificationsSection(
                     )
                 }
             }
+            if (previewSound) Text("Sound: ${style.sound.title}", color = settingsSecondaryInk,
+                style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 7.dp))
+            if (previewVibration) {
+                Text("Vibration pattern: ${style.vibration.title}", color = settingsSecondaryInk,
+                    style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 7.dp))
+                AlertVibrationTrace(style.vibration, cue, motion && previewBlocked == null, gentle, BotanicalChrome.accent)
+            }
             Text(
                 previewBlocked ?: "Uses the selected sound and vibration. Device notification settings still apply.",
                 color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
@@ -1808,6 +1832,40 @@ private fun NotificationsSection(
                 lineHeight = 16.sp,
                 modifier = Modifier.padding(top = 6.dp),
             )
+        }
+    }
+}
+
+/** The bars are the actual local vibration waveform, not a playback receipt. */
+@Composable
+private fun AlertVibrationTrace(
+    pattern: MessageVibration, cue: androidx.compose.animation.core.Animatable<Float, *>,
+    animate: Boolean, gentle: Boolean, ink: Color,
+) {
+    val waveform = remember(pattern) { pattern.waveform() }
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(22.dp)) {
+        val y = size.height / 2f
+        val pad = 5.dp.toPx()
+        val width = (size.width - 2 * pad).coerceAtLeast(0f)
+        if (width <= 0f) return@Canvas
+        fun point(ms: Float, vertical: Float = y) =
+            androidx.compose.ui.geometry.Offset(pad + width * (ms / 320f).coerceIn(0f, 1f), vertical)
+        drawLine(ink.copy(alpha = .33f), point(0f), point(320f), 1.dp.toPx())
+        for (ms in listOf(0f, 80f, 160f, 240f, 320f)) {
+            drawLine(ink.copy(alpha = .38f), point(ms, y + 3.dp.toPx()), point(ms, y + 6.dp.toPx()), 1.dp.toPx())
+        }
+        val t = if (animate) cue.value else 1f
+        val elapsed = t * 320f
+        var start = 0f
+        waveform.forEachIndexed { index, duration ->
+            val end = start + duration
+            if (index % 2 == 1 && duration > 0) {
+                drawLine(ink.copy(alpha = .66f), point(start), point(end), 3.dp.toPx(),
+                    androidx.compose.ui.graphics.StrokeCap.Round)
+                if (t in 0f..0.999f && elapsed in start..end) drawLine(Color.White.copy(alpha = .68f),
+                    point(start), point(if (gentle) end else elapsed), 2.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+            }
+            start = end
         }
     }
 }
