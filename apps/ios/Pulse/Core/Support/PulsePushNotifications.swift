@@ -481,6 +481,19 @@ public final class PulsePushRegistrationCenter: ObservableObject {
             lastRegisteredCredentialDigest == SHA256.hash(data: Data(credential.utf8))
     }
 
+    /// A locally displayed native alert must have the same current signed
+    /// account and gateway; a remembered viewer alone is not authority.
+    func permitsNativeAttention(owner: String, origin: String) -> Bool {
+        guard !owner.isEmpty, let api = apiProvider?(), api.userId == owner,
+              PulsePushProvenance.matches(stamped: origin, configured: api.baseURL.absoluteString),
+              let credential = api.authToken, !credential.isEmpty,
+              PulseKeychain.shared.loadViewer()?.id == owner,
+              PulseKeychain.shared.loadSessionToken() == credential else { return false }
+        let binding = RejectedPushBinding(owner: owner, origin: api.baseURL,
+                                          credential: SHA256.hash(data: Data(credential.utf8)))
+        return rejectedBinding != binding
+    }
+
     var messageSoundPolicySynced: Bool {
         guard hasCurrentPolicyBinding, lastRegisteredMessageSound == deviceMessageSound(),
               case .confirmed(_, let sound) = policyReview else { return false }

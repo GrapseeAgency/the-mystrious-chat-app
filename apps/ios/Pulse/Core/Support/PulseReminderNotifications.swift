@@ -154,8 +154,8 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
     /// RootView assigns - receives the deep link parsed from the tapped
     /// notification (reminder taps produce PulseDeepLink.room).
     @MainActor var handlesForegroundMessage: ((String) -> Bool)?
-    @MainActor var handlesForegroundNativeRing: ((PulseNativeCallAlert) -> Bool)?
-    @MainActor var foregroundCanonicalMessage: ((String, String?, Bool) -> UNNotificationPresentationOptions)?
+    @MainActor var foregroundNativeRing: ((PulseNativeCallAlert) -> UNNotificationPresentationOptions)?
+    @MainActor var foregroundCanonicalMessage: ((String, String, String, Bool) -> UNNotificationPresentationOptions)?
 
     @MainActor public var onDeepLink: ((PulseDeepLink) -> Void)?
     @MainActor var onMessageNotificationTap: ((PulseMessageNotificationTap) -> Void)?
@@ -214,7 +214,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     completionHandler([])
                     return
                 }
-                completionHandler(self.handlesForegroundNativeRing?(alert)==true ? [] : [.banner,.list,.sound])
+                completionHandler(self.foregroundNativeRing?(alert) ?? [])
             }
             return
         }
@@ -255,7 +255,7 @@ public final class PulseReminderNotificationDelegate: NSObject, UNUserNotificati
                     let priority = !room.hasPrefix("g_") && info["priorityContact"] as? String == "true" &&
                         (priorityUntil.map { $0 > nowSeconds && $0 <= nowSeconds + 20 } ?? false)
                     let options = self.foregroundCanonicalMessage?(
-                        recipient, room, priority
+                        recipient, stamp, room, priority
                     ) ?? []
                     completionHandler(options)
                     return

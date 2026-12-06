@@ -176,28 +176,26 @@ struct RootView: View {
             PulseReminderNotificationDelegate.shared.handlesForegroundMessage = { [weak session] owner in
                 session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
             }
-            PulseReminderNotificationDelegate.shared.handlesForegroundNativeRing = { [weak session, weak prefs] alert in
-                guard let session,session.viewer?.id==alert.recipient else{return false}
-                if prefs?.isQuietHoursNow==true || prefs?.presenceMode=="dnd"{return true}
-                if alert.kind=="gcall",let ring=session.groupCallEngine?.ring {
-                    return ring.conversationId==alert.roomId && ring.callId==alert.callId
-                }
-                if let call=session.callEngine,alert.kind=="call" {
-                    return call.state == .incomingRinging && call.activeCallId==alert.callId &&
-                        call.activeCallConversationId==alert.roomId
-                }
-                return false
+            PulseReminderNotificationDelegate.shared.foregroundNativeRing = { [weak session, weak prefs] alert in
+                guard let session, let prefs, session.ready, session.viewer?.id == alert.recipient,
+                      !PulseAppLock.shared.needsLock,
+                      PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin),
+                      !prefs.isQuietHoursNow, prefs.presenceMode != "dnd",
+                      !Self.mutedForForegroundAlert(alert.roomId, in: session) else { return [] }
+                if alert.kind == "gcall", let ring = session.groupCallEngine?.ring,
+                   ring.conversationId == alert.roomId, ring.callId == alert.callId { return [] }
+                if alert.kind == "call", let call = session.callEngine,
+                   call.state == .incomingRinging, call.activeCallId == alert.callId,
+                   call.activeCallConversationId == alert.roomId { return [] }
+                return prefs.soundOn && prefs.notifSound ? [.banner, .list, .sound] : [.banner, .list]
             }
             // Go snapshots do not produce socket arrival banners, so APNs
             // owns this foreground alert unless the conversation is visible.
-            PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, room, priority in
-                guard let session, let prefs, session.viewer?.id == owner else { return [] }
+            PulseReminderNotificationDelegate.shared.foregroundCanonicalMessage = { [weak session, weak prefs] owner, origin, room, priority in
+                guard let session, let prefs, session.ready, session.viewer?.id == owner,
+                      PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: owner, origin: origin) else { return [] }
                 if session.isReadingPushConversation(room) || prefs.presenceMode == "dnd" ||
-                    (!priority && prefs.isQuietHoursNow) { return [] }
-                if let room, let cached = try? session.store?.cachedConversation(id: room),
-                   WireConversationSummary(cached: cached).isMutedNow || (cached.wireJson == nil && cached.isMuted) {
-                    return []
-                }
+                    (!priority && prefs.isQuietHoursNow) || Self.mutedForForegroundAlert(room, in: session) { return [] }
                 if prefs.soundOn, prefs.notifSound { return [.banner, .list, .sound] }
                 return [.banner, .list]
             }
@@ -945,6 +943,12 @@ struct RootView: View {
     private var nativeCallAlertTaskKey:String{
         "\(pendingNativeCallAlert?.identity ?? "")|\(session.ready)|\(session.sessionGeneration)|\(appLock.needsLock)|\(scenePhase)|\(session.api.baseURL.absoluteString)"
     }
+    @MainActor
+    private static func mutedForForegroundAlert(_ room: String, in session: PulseSession) -> Bool {
+        guard let cached = try? session.store?.cachedConversation(id: room) else { return false }
+        return WireConversationSummary(cached: cached).isMutedNow || (cached.wireJson == nil && cached.isMuted)
+    }
+
     private func receiveNativeCallAlert(_ alert:PulseNativeCallAlert){
         pendingNativeCallAlert=alert
         nativeAlertNavGeneration=session.roomNavigationGeneration
@@ -956,7 +960,8 @@ struct RootView: View {
         guard session.ready,session.isForeground,scenePhase == .active,!appLock.needsLock else{return}
         pendingNativeCallAlert=nil
         guard nativeAlertNavGeneration==session.roomNavigationGeneration,nativeAlertTab==tab,
-              alert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString) else{return}
+              alert.validFor(owner:session.viewer?.id,gateway:session.api.baseURL.absoluteString),
+              PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin) else{return}
         openLinkedRoom(alert.roomId,callAlert:alert)
     }
 
@@ -987,6 +992,7 @@ struct RootView: View {
                     session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
                     session.roomNavigationGeneration == navigation && tab == originTab && session.ready &&
                     session.viewer?.id == messageTap.owner &&
+                    messageTap.origin.map { PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: messageTap.owner, origin: $0) } == true &&
                     scenePhase == .active && !appLock.needsLock && messageTap.expires > Date()
             }
             func callCurrent(_ alert: PulseNativeCallAlert) -> Bool {
@@ -994,7 +1000,8 @@ struct RootView: View {
                     session.isForeground && scenePhase == .active &&
                     session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) &&
                     session.roomNavigationGeneration == navigation && tab == originTab &&
-                    alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString)
+                    alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString) &&
+                    PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin)
             }
             do {
                 if let callAlert, !callCurrent(callAlert) { return }
