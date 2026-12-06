@@ -132,6 +132,7 @@ object CallRingNotifier {
         notificationId: Int,
         timeoutMillis: Long = 45_000,
         nativeAlert:NativeCallAlert?=null,
+        canPresentNative: () -> Boolean = { true },
     ): Boolean {
         if (timeoutMillis <= 0) return false
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -191,7 +192,7 @@ object CallRingNotifier {
                 val posted=synchronized(lock){
                     val now=System.currentTimeMillis()
                     retired.entries.removeAll{it.value<=now}
-                    if(nativeAlert.expiresMs<=now || retired.containsKey(tag))false else{
+                    if(!canPresentNative() || nativeAlert.expiresMs<=now || retired.containsKey(tag))false else{
                         nm.notify(tag,0,builder.build())
                         true
                     }

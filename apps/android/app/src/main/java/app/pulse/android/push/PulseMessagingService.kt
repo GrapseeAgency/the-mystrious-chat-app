@@ -41,6 +41,7 @@ class PulseMessagingService : FirebaseMessagingService() {
 
     @Inject lateinit var prefs: app.pulse.domain.repository.PulsePrefsStore
     @Inject lateinit var manifestEndpoints:app.pulse.data.remote.ManifestEndpoints
+    @Inject lateinit var signedSession: app.pulse.data.local.SessionTokenStore
 
     @Inject lateinit var repository: app.pulse.domain.repository.PulseRepository
     @Inject lateinit var callEngine:dagger.Lazy<app.pulse.feature.calls.CallEngine>
@@ -77,6 +78,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         )
 
     override fun onMessageReceived(message: RemoteMessage) {
+        val ticket = PulsePush.attentionTicket()
         val data = message.data
         val nativeSource=app.pulse.domain.model.NativeCallAlert.isNativeSource(data["attentionSource"])
         val recipient = data["recipientUserId"]
@@ -123,6 +125,28 @@ class PulseMessagingService : FirebaseMessagingService() {
         } }.getOrNull()
         if (owner.isNullOrBlank() || (recipient != null && recipient != owner)) return
         val conversationId = data["conversationId"]
+        val nativeScope = if (nativeSource || canonicalMessage) {
+            val origin = PushOriginGate.normalize(data["origin"]) ?: return
+            val binding = runCatching { kotlinx.coroutines.runBlocking {
+                kotlinx.coroutines.withTimeoutOrNull(1_200) {
+                    val credential = signedSession.load()?.takeIf { it.isNotBlank() }
+                    if (credential == null) null else credential to prefs.viewerId.first()
+                }
+            } }.getOrNull() ?: return
+            val (credential, storedOwner) = binding
+            if (storedOwner != owner || recipient != storedOwner) return
+            val liveScope = repository.pushRegistrationScope()
+            if (liveScope != null && (liveScope.owner != owner || PushOriginGate.normalize(liveScope.gateway) != origin)) return
+            val current: () -> Boolean = {
+                val endpoint = app.pulse.core.PulseEndpoints
+                PulsePush.isAttentionCurrent(ticket) && !signedSession.invalidated.value &&
+                    signedSession.cached == credential && (repository.viewerId == null || repository.viewerId == owner) &&
+                    (liveScope == null || repository.pushRegistrationScope() == liveScope) &&
+                    (!endpoint.isConfigured || PushOriginGate.normalize(endpoint.gatewayHttpUrl) == origin)
+            }
+            if (!current()) return
+            current
+        } else null
         // Provider TTL cannot erase a tray entry that already rendered; the
         // server's retract push is the recall path. Cancel by the per-message
         // tag identity (same math the message notification posted under).
@@ -142,7 +166,7 @@ class PulseMessagingService : FirebaseMessagingService() {
         val notification = message.notification
         val title = notification?.title ?: data["title"] ?: "Pulse"
         val body = notification?.body ?: data["body"] ?: ""
-        Log.d(TAG, "push received kind=$kind conv=$conversationId")
+        Log.d(TAG, "push received kind=$kind")
 
         when (kind) {
             "gcall", "call" -> {
@@ -170,8 +194,10 @@ class PulseMessagingService : FirebaseMessagingService() {
                 if (alert!=null) {
                     val quiet = runCatching { kotlinx.coroutines.runBlocking {
                         kotlinx.coroutines.withTimeoutOrNull(1_000) {
-                            combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd) { enabled, start, end ->
-                                app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end)
+                            combine(prefs.quietHoursOn, prefs.quietStart, prefs.quietEnd, repository.pulsePrefs) {
+                                    enabled, start, end, accountPrefs ->
+                                accountPrefs.presenceMode == "dnd" ||
+                                    app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(enabled, start, end)
                             }.first()
                         }
                     } }.getOrNull()
@@ -215,6 +241,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     notificationId = CALL_NOTIFICATION_BASE + (conversationId?.hashCode()?.and(0x3FFFFFFF) ?: 0),
                     timeoutMillis = deadline?.let { it - System.currentTimeMillis() } ?: 45_000,
                     nativeAlert=alert,
+                    canPresentNative = { nativeScope?.invoke() == true },
                 )
             }
 
@@ -242,6 +269,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     canonical && data["messageVibration"] == "true",
                     origin = data["origin"],
                     expiresAt = if (canonical) data["expiresAt"]?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) } else null,
+                    canPresentNative = nativeScope,
                 )
             }
             else -> Unit // An unknown control event is not an inbound message.
@@ -254,7 +282,7 @@ class PulseMessagingService : FirebaseMessagingService() {
     private fun showMessageNotification(
         title: String, body: String, conversationId: String?, messageId: String?,
         recipientUserId: String?, priorityUntil: Long?, accountSound: Boolean?, vibrate: Boolean,
-        origin: String?, expiresAt: Long?,
+        origin: String?, expiresAt: Long?, canPresentNative: (() -> Boolean)?,
     ) {
         if (!PulsePush.canPostMessageNotification(this)) return
         // A push can start the process before UI preference collectors run.
@@ -292,7 +320,7 @@ class PulseMessagingService : FirebaseMessagingService() {
             val nowSeconds = now / 1_000L
             val priority = priorityUntil != null && priorityUntil > nowSeconds && priorityUntil <= nowSeconds + 20L
             val muted = cachedMute?.let { it.mutedUntilEpoch > now || (it.mutedUntilEpoch == 0L && it.isMuted) } == true
-            return !muted && (expiresAt == null || expiresAt > now) &&
+            return canPresentNative?.invoke() != false && !muted && (expiresAt == null || expiresAt > now) &&
                 (origin == null || !app.pulse.core.PulseEndpoints.isConfigured || !foreignGateway(origin)) &&
                 (!local.quiet || priority) &&
                 repository.viewerId?.let { it == recipientUserId } != false

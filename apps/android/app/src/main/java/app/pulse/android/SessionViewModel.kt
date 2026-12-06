@@ -260,8 +260,8 @@ class SessionViewModel @Inject constructor(
         repo.stop()
         OutboxWorker.cancel(appContext)
         PulsePush.signOut()
-        if (previousOwner != null) retireDeviceAlerts(previousOwner, previousGateway)
         PulseEndpoints.applyBase(value)
+        if (previousOwner != null) retireDeviceAlerts(previousOwner, previousGateway)
         viewModelScope.launch {
             prefs.setServerBase(value)
             // A new server must never inherit the previous server's token.

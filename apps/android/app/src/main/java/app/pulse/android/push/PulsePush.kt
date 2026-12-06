@@ -42,6 +42,9 @@ import app.pulse.domain.push.PushRegistrationScope
 object PulsePush {
 
     private const val TAG = "PulsePush"
+    private val attentionEpoch = java.util.concurrent.atomic.AtomicLong()
+    internal fun attentionTicket(): Long = attentionEpoch.get()
+    internal fun isAttentionCurrent(ticket: Long): Boolean = attentionEpoch.get() == ticket
 
     /** Notification channel for message pushes (default importance). */
     const val MESSAGES_CHANNEL_ID = "pulse_messages"
@@ -301,6 +304,7 @@ object PulsePush {
 
     /** The signed account logout handles server revocation. Never retry with a replacement session. */
     fun signOut() {
+        attentionEpoch.incrementAndGet()
         token = null
         lastRegistration = null
         pendingRegistration = null
