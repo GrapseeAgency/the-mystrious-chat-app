@@ -71,3 +71,49 @@ struct PulseHistoryWindow {
         return true
     }
 }
+
+
+/// A bounded fresh projection; it does not fetch reply bodies or alter pagination.
+@MainActor
+enum PulseThreadCountPolling {
+    static func recentRoots(_ rows: [WireChatMessage], visible: Set<String> = []) -> [String] {
+        let now = Date()
+        let live = rows.filter {
+            $0.parentId == nil && $0.deletedAt == nil && !$0.id.hasPrefix("local_") &&
+                PulseRemediationLogic.isAlive($0.expiresAt, now: now)
+        }
+        let prioritized = live.filter { visible.contains($0.id) } + Array(live.suffix(36))
+        var unique = Set<String>()
+        return Array(prioritized.map(\.id).filter { unique.insert($0).inserted }.prefix(48))
+    }
+
+    static func run(room: String, roots: [String], session: PulseSession,
+                    current: () -> Bool, publish: ([String: Int]) -> Void) async {
+        guard !roots.isEmpty, let store = session.store else { return }
+        let epoch = session.sessionGeneration, client = session.api
+        func valid() -> Bool {
+            !Task.isCancelled && current() && session.ready && session.isForeground &&
+                session.ownsSignedRoomRead(client, generation: epoch, store: store)
+        }
+        do { try await Task.sleep(nanoseconds: 380_000_000) } catch { return }
+        while valid() {
+            var wait = 8_000
+            let began = ProcessInfo.processInfo.systemUptime
+            do {
+                let fresh = try await client.threadCounts(room: room, roots: roots)
+                guard valid() else { return }
+                let transit = Int((ProcessInfo.processInfo.systemUptime - began) * 1_000)
+                let lifetime = max(0, fresh.validForMs - transit)
+                publish(lifetime < 500 ? [:] : fresh.counts)
+                wait = max(500, lifetime)
+            } catch {
+                guard valid() else { return }
+                publish([:])
+                if let failure = error as? PulseAPIClient.Failure,
+                   [401, 403, 404, 410].contains(failure.status ?? 0) { return }
+            }
+            do { try await Task.sleep(nanoseconds: UInt64(wait) * 1_000_000) } catch { return }
+            if valid() { publish([:]) }
+        }
+    }
+}

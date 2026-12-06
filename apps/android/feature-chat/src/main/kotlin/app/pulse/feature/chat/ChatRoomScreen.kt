@@ -209,7 +209,7 @@ fun ChatRoomScreen(
     val conversation by viewModel.conversation.collectAsStateWithLifecycle()
     val conversations by viewModel.conversations.collectAsStateWithLifecycle()
     val messages by viewModel.messages.collectAsStateWithLifecycle()
-    val replyCounts by viewModel.replyCounts.collectAsStateWithLifecycle()
+    val cachedThreadCounts by viewModel.replyCounts.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val threadJump by viewModel.threadJump.collectAsStateWithLifecycle()
     val topics by viewModel.topics.collectAsStateWithLifecycle()
@@ -267,6 +267,14 @@ fun ChatRoomScreen(
     val listScope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val listState = rememberLazyListState()
+    val countLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val countPhase by countLifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val countRoots = signedThreadRootCandidates(messages, listState)
+    val countFlow = remember(viewModel, conversationId, viewerId, countRoots, countPhase) {
+        if (countPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+            viewModel.observeSignedThreadCounts(countRoots) else kotlinx.coroutines.flow.flowOf(emptyMap())
+    }
+    val signedThreadCounts by countFlow.collectAsStateWithLifecycle(initialValue = emptyMap())
     val snackbar = remember { SnackbarHostState() }
     // R5-B ITEM 1 - emoji appends re-focus the composer through this handle.
     val composerFocus = remember { FocusRequester() }
@@ -1020,7 +1028,7 @@ fun ChatRoomScreen(
                                 partnerLastReadAt = state.partnerLastReadAt,
                                 isLastMine = prefs.readReceipts == true && lastMineId == message.id,
                                 flashing = state.flashMessageId == message.id,
-                                replyCount = replyCounts[message.id] ?: 0,
+                                replyCount = signedThreadCounts[message.id] ?: if ((cachedThreadCounts[message.id] ?: 0) > 0) -1 else 0,
                                 downloading = state.downloadingFileId == message.id,
                                 downloadGif = viewModel::downloadGif,
                                 voicePlayer = viewModel.voicePlayer,
@@ -2535,6 +2543,21 @@ fun ChatRoomScreen(
     // Wave 6 - DM safety-number sheet (12×5 digits, settle-confirmed verify).
     safety?.let { current ->
         SafetyNumberSheetHost(safety = current, onDismiss = viewModel::closeSafety, onVerify = viewModel::verifySafety, onReset = viewModel::unverifySafety)
+    }
+}
+
+/** Prioritize visible thread roots, and warm a bounded newest neighborhood. */
+@Composable
+fun signedThreadRootCandidates(messages: List<Message>, list: androidx.compose.foundation.lazy.LazyListState): List<String> {
+    val eligible = remember(messages) {
+        messages.filter { it.threadRootId == null && !it.isDeleted && !it.id.startsWith("local_") }
+    }
+    val visible by remember(list) {
+        androidx.compose.runtime.derivedStateOf { list.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() }
+    }
+    return remember(eligible, visible) {
+        val priority = eligible.filter { it.id in visible }.map { it.id }
+        (priority + eligible.takeLast(36).map { it.id }).distinct().take(48)
     }
 }
 
@@ -4175,7 +4198,7 @@ private fun MessageRow(
         }
 
         // Thread chip - "N replies ↳" on parents (live counts, tap opens the thread).
-        if (replyCount > 0 && !message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
+        if (replyCount != 0 && !message.id.startsWith(TEMP_MESSAGE_PREFIX)) {
             Surface(
                 shape = RoundedCornerShape(999.dp),
                 color = Color.White.copy(alpha = 0.08f),
@@ -4199,7 +4222,7 @@ private fun MessageRow(
                             .alpha(0.9f),
                     )
                     Text(
-                        "$replyCount ${if (replyCount == 1) "reply" else "replies"}",
+                        if (replyCount < 0) "View replies" else "$replyCount ${if (replyCount == 1) "reply" else "replies"}",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = Color.White.copy(alpha = 0.65f),

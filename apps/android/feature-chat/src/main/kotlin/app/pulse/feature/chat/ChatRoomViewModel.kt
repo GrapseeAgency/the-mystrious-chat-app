@@ -519,6 +519,8 @@ class ChatRoomViewModel @Inject constructor(
     val replyCounts: StateFlow<Map<String, Int>> = repo.observeThreadReplyCounts(conversationId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
+    fun observeSignedThreadCounts(roots: List<String>) = repo.observeSignedThreadCounts(conversationId, roots)
+
     data class ThreadJumpRequest(val rootId: String, val replyId: String, val revision: Long)
     private val _threadJump = MutableStateFlow<ThreadJumpRequest?>(null)
     val threadJump: StateFlow<ThreadJumpRequest?> = _threadJump.asStateFlow()

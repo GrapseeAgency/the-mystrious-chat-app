@@ -1071,6 +1071,10 @@ private struct RoomContent: View {
             // R2-B R38/R42 - server truth for both veil flags on room open.
             await viewModel.loadPrivacyState(session: session)
         }
+        .task(id: "\(session.sessionGeneration)|\(session.activeRoomId ?? "")|\(scenePhase)|\(session.realtimeRefreshTick)|\(viewModel.threadCountRoots.joined(separator: ","))") {
+            guard scenePhase == .active else { return }
+            await viewModel.watchThreadCounts(session: session)
+        }
         .task(id: "\(session.sessionGeneration):\(session.activeRoomId ?? ""):\(scenePhase)") {
             guard scenePhase == .active, conversation.isGroup else { return }
             let proofScope = viewModel.openMaskProofScope(session: session)
@@ -3570,11 +3574,12 @@ struct BubbleView: View {
                 }
 
                 // Wave 1 - "N replies ↳" chip opens the thread sheet.
-                if replyCount > 0 && message.parentId == nil && onOpenThread != nil {
+                if replyCount != 0 && message.parentId == nil && onOpenThread != nil {
                     Button {
                         onOpenThread?(message)
                     } label: {
-                        Label("\(replyCount) \(replyCount == 1 ? "reply" : "replies")", systemImage: "arrow.turn.down.right")
+                        Label(replyCount < 0 ? "View replies" : "\(replyCount) \(replyCount == 1 ? "reply" : "replies")",
+                              systemImage: "arrow.turn.down.right")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
                     }
@@ -4539,7 +4544,10 @@ final class RoomViewModel: ObservableObject {
     var hasMore: Bool { historyWindow.hasMore }
     @Published private(set) var loadingOlder = false
     @Published private(set) var replyCounts: [String: Int] = [:]
+    @Published private(set) var signedReplyCounts: [String: Int] = [:]
+    private var countWatch = UUID()
     private var nextReplyCountExpiry: Date?
+    var threadCountRoots: [String] { PulseThreadCountPolling.recentRoots(messages) }
     @Published private(set) var pins: [WireChatMessage] = []
     @Published private(set) var flashMessageId: String?
     @Published private(set) var jumpRequestRevision: UInt64 = 0
@@ -5318,7 +5326,17 @@ final class RoomViewModel: ObservableObject {
     // ── jump + flash (search hits, quote taps, pinned banner) ──
 
     func replyCount(for message: WireChatMessage) -> Int {
-        replyCounts[message.id] ?? 0
+        // Negative is a local existence hint, not an authoritative number.
+        signedReplyCounts[message.id] ?? ((replyCounts[message.id] ?? 0) > 0 ? -1 : 0)
+    }
+
+    func watchThreadCounts(session: PulseSession) async {
+        let watch = UUID(), roots = threadCountRoots
+        countWatch = watch; signedReplyCounts = [:]
+        defer { if countWatch == watch { signedReplyCounts = [:] } }
+        await PulseThreadCountPolling.run(room: conversationId, roots: roots, session: session,
+            current: { self.countWatch == watch && session.ownsRoomReadVisit(conversationId: self.conversationId, entryID: self.readVisitID) },
+            publish: { self.signedReplyCounts = $0 })
     }
 
     func openReviewedPin(_ reviewed: WireChatMessage, session: PulseSession) {

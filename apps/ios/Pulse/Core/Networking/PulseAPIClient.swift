@@ -390,6 +390,29 @@ public struct PulseAPIClient: Sendable {
         return scope.carriesScope
     }
 
+    func threadCounts(room: String, roots: [String]) async throws -> (counts: [String: Int], validForMs: Int) {
+        struct Item: Decodable { let rootId: String; let available: Bool; let replyCount: Int? }
+        struct Proof: Decodable {
+            let threadCountVersion: Int
+            let ownerId: String
+            let roomId: String
+            let validForMs: Int
+            let items: [Item]
+        }
+        guard authToken?.isEmpty == false, !room.isEmpty, (1...48).contains(roots.count),
+              Set(roots).count == roots.count else {
+            throw Failure(kind: .validation, message: "Choose the current thread roots.")
+        }
+        let data = try await postRaw("/api/v2/rooms/\(q(room))/thread-counts", body: ["rootIds": roots], rejectsRedirects: true)
+        let proof = try decoder.decode(Proof.self, from: data)
+        guard proof.threadCountVersion == 1, proof.ownerId == userId, proof.roomId == room,
+              (0...25_000).contains(proof.validForMs), proof.items.map(\.rootId) == roots,
+              proof.items.allSatisfy({ $0.available ? ($0.replyCount.map { $0 >= 0 } == true) : $0.replyCount == nil }) else {
+            throw Failure(kind: .validation, message: "Thread totals were not confirmed.")
+        }
+        return (Dictionary(uniqueKeysWithValues: proof.items.map { ($0.rootId, $0.replyCount ?? 0) }), proof.validForMs)
+    }
+
     public func messageWindow(conversationId: String, anchorId: String? = nil, threadId: String? = nil,
                               before: WireMessageWindowPosition? = nil, after: WireMessageWindowPosition? = nil,
                               center: WireMessageWindowPosition? = nil, rejectsRedirects: Bool = true) async throws -> WireMessageWindow {

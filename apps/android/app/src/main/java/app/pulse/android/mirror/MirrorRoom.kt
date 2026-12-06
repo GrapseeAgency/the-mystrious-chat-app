@@ -742,6 +742,14 @@ internal fun MirrorRoom(
         }
     }
     val visibleMessages = remember(messages, activeTopicId, timelineNow) { visibleRoomMessages(messages, activeTopicId, timelineNow) }
+    val threadCountPhase by readerLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val threadCountRoots = app.pulse.feature.chat.signedThreadRootCandidates(visibleMessages, listState)
+    val threadCountFlow = remember(repository, groupId, viewerId, mediaSession, threadCountPhase, threadCountRoots) {
+        if (threadCountPhase.isAtLeast(Lifecycle.State.RESUMED)) repository.observeSignedThreadCounts(groupId, threadCountRoots)
+        else kotlinx.coroutines.flow.flowOf(emptyMap())
+    }
+    val signedThreadCounts by threadCountFlow.collectAsStateWithLifecycle(initialValue = emptyMap())
+    val cachedThreadCounts = remember(messages, timelineNow) { app.pulse.domain.sync.cachedThreadReplyCounts(messages, timelineNow) }
     // R77 - the frozen pre-open unread anchor flows in from the scaffold; the
     // divider stays put for the whole visit (web unreadAnchorMs freeze).
     val entries = remember(visibleMessages, unreadAnchorId, viewerId) { buildRoomEntries(visibleMessages, unreadAnchorId, viewerId) }
@@ -2634,6 +2642,12 @@ internal fun MirrorRoom(
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
                                 onOpenPhoto = { ordinaryPhoto = entry.message },
+                                replyCount = signedThreadCounts[entry.message.id]
+                                    ?: if ((cachedThreadCounts[entry.message.id] ?: 0) > 0) -1 else 0,
+                                onOpenThread = if (entry.message.threadRootId == null && !entry.message.isDeleted &&
+                                    !entry.message.hasUnrevealedMask) {
+                                    { threadJumpId = null; threadFor = entry.message }
+                                } else null,
                                 onOpenQuote = if (entry.message.canOpenMirrorQuote()) {
                                     { openReviewedRoomQuote(entry.message) }
                                 } else null,
@@ -4777,6 +4791,8 @@ private fun MirrorBubbleRow(
     onClosePoll: (() -> Unit)? = null,
     onToggleReaction: (String, String) -> Unit,
     onOpenQuote: (() -> Unit)? = null,
+    replyCount: Int = 0,
+    onOpenThread: (() -> Unit)? = null,
     // R74 - swipe-to-reply trigger + the effect-origin registration
     onReply: () -> Unit = {},
     registerRect: (Rect) -> Unit = {},
@@ -4999,6 +5015,13 @@ private fun MirrorBubbleRow(
                                 )
                                 if (!message.anon) MirrorVerifiedMark(verificationBadge)
                             }
+                        }
+                        if (replyCount != 0 && onOpenThread != null) {
+                            Text(if (replyCount < 0) "View replies" else if (replyCount == 1) "1 reply" else "$replyCount replies",
+                                color = if (mine) outgoingInk else inlineAccent, fontSize = 11.sp,
+                                modifier = Modifier.heightIn(min = 34.dp)
+                                    .clickable(role = Role.Button, onClickLabel = "Open thread", onClick = onOpenThread)
+                                    .padding(vertical = 7.dp))
                         }
                         if (message.visibleQuote()?.content != null || message.visibleQuote()?.senderName != null) {
                             MirrorReplyQuote(

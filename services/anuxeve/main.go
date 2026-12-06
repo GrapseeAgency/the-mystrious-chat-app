@@ -437,6 +437,7 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/topics/{topic}",s.nativeRetireTopic)
  route(m,"GET /api/messages/{message}/thread-page",s.nativeThreadPage)
  route(m,"GET /api/conversations/{room}/message-window",s.nativeMessageWindow)
+ route(m,"POST /api/v2/rooms/{room}/thread-counts",s.nativeThreadCounts)
  route(m,"GET /api/conversations/{room}/export-page",s.nativeExportPage)
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
  route(m,"POST /api/conversations/{room}/reviewed-forward",s.nativeReviewedForward)

@@ -2279,6 +2279,8 @@ struct MirrorRoomView: View {
     @State private var quoteOpenTask: Task<Void, Never>?
     @State private var quoteJump: MirrorQuoteJump?
     @State private var threadReplyCounts: [String: Int] = [:]
+    @State private var signedThreadCounts: [String: Int] = [:]
+    @State private var countWatch = UUID()
     @State private var nextThreadCountExpiry: Date?
     @State private var threadReplyObserver: AnyCancellable?
     @State private var threadCountScope: ReviewedRoomMediaScope?
@@ -2479,7 +2481,7 @@ struct MirrorRoomView: View {
                                     onReply: canQuoteInMirror(message) ? { chooseMirrorReply(message) } : nil,
                                     onOpenThread: canOpenMirrorThread(message) ? { openMirrorThread(message) } : nil,
                                     onOpenQuote: { openMirrorQuote($0, in: message) },
-                                    hasThreadReplies: (threadReplyCounts[message.id] ?? 0) > 0,
+                                    hasThreadReplies: (signedThreadCounts[message.id] ?? threadReplyCounts[message.id] ?? 0) > 0,
                                     onRequestDelete: message.senderId==session.viewer?.id && message.deletedAt==nil &&
                                         !message.id.hasPrefix("local_") && !roomOperations.pending.contains("delete-own")
                                         ? {deleteOwnTarget=message.id} : nil,
@@ -2926,6 +2928,16 @@ struct MirrorRoomView: View {
             cancelMirrorQuoteOpen(closePreview: false)
             receiptMembersRefresh.cancel()
             session.hideRoomReadVisit(conversationId: row.id, entryID: readVisitID)
+        }
+        .task(id: "threadCounts|\(session.sessionGeneration)|\(scenePhase)|\(session.realtimeRefreshTick)|\(PulseThreadCountPolling.recentRoots(topicMessages, visible: visibleReadIDs).joined(separator: ","))") {
+            let watch = UUID()
+            countWatch = watch; signedThreadCounts = [:]
+            defer { if countWatch == watch { signedThreadCounts = [:] } }
+            guard scenePhase == .active else { return }
+            let roots = PulseThreadCountPolling.recentRoots(topicMessages, visible: visibleReadIDs)
+            await PulseThreadCountPolling.run(room: row.id, roots: roots, session: session,
+                current: { countWatch == watch && session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) },
+                publish: { signedThreadCounts = $0 })
         }
         .task(id: "members:\(session.readStateRevision(row.id)):\(scenePhase):\(session.isForeground):\(session.ready)") {
             if scenePhase == .active && session.isForeground { scheduleReadMembersRefresh() }

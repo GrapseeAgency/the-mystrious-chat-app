@@ -822,6 +822,9 @@ interface PulseRepository {
     fun observeThreadReplyCounts(conversationId: String): Flow<Map<String, Int>> =
         observeMessages(conversationId).map { app.pulse.domain.sync.cachedThreadReplyCounts(it) }
 
+    fun observeSignedThreadCounts(conversationId: String, roots: List<String>): Flow<Map<String, Int>> =
+        kotlinx.coroutines.flow.flowOf(emptyMap())
+
     fun observeMessage(conversationId: String, messageId: String): Flow<Message?> = kotlinx.coroutines.flow.flowOf(null)
     fun observeThreadWindow(rootId: String, selectedIds: List<String>?): Flow<List<Message>> = kotlinx.coroutines.flow.flowOf(emptyList())
 

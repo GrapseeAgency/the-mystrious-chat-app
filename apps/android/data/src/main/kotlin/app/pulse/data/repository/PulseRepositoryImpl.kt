@@ -2137,6 +2137,44 @@ class PulseRepositoryImpl constructor(
             }
         }.distinctUntilChanged()
 
+    override fun observeSignedThreadCounts(conversationId: String, roots: List<String>): Flow<Map<String, Int>> =
+        kotlinx.coroutines.flow.flow {
+            if (roots.isEmpty() || roots.size > 48 || roots.toSet().size != roots.size) return@flow
+            val binding = captureSignedGateway() ?: return@flow
+            val owner = binding.account.owner
+            kotlinx.coroutines.delay(380)
+            while (signedGatewayCurrent(binding) && !dmRetired(conversationId)) {
+                val began = android.os.SystemClock.elapsedRealtime()
+                val watermark = messageEventClock.get()
+                val response = inSignedGateway(binding) { it.threadCounts(owner, conversationId, roots) }
+                if (!signedGatewayCurrent(binding) || dmRetired(conversationId)) { emit(emptyMap()); return@flow }
+                var wait = 8_000L
+                when (response) {
+                    is PulseResult.Success -> {
+                        val lifetime = (response.value.validForMs - (android.os.SystemClock.elapsedRealtime() - began)).coerceAtLeast(0L)
+                        emit(if (lifetime >= 500 && watermark == messageEventClock.get()) response.value.counts else emptyMap())
+                        wait = lifetime.coerceAtLeast(500L)
+                    }
+                    is PulseResult.Failure -> {
+                        emit(emptyMap())
+                        if (response.status in setOf(401, 403, 404, 410)) return@flow
+                    }
+                }
+                if (watermark == messageEventClock.get()) {
+                    kotlinx.coroutines.withTimeoutOrNull(wait) {
+                        events().first { event -> when (event) {
+                            is PulseEvent.MessageReceived -> event.conversationId == conversationId
+                            is PulseEvent.MessageUpdated -> event.conversationId == conversationId
+                            is PulseEvent.MessageDeleted -> event.conversationId == conversationId
+                            else -> false
+                        } }
+                    }
+                }
+                emit(emptyMap())
+                kotlinx.coroutines.delay(380)
+            }
+        }
+
     override fun observeMessage(conversationId: String, messageId: String): Flow<Message?> =
         messageDao.observeMessage(conversationId, messageId).map { listOfNotNull(it?.toDomain()) }.withMessageExpiry().map { it.firstOrNull() }
 

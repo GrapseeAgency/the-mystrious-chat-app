@@ -656,6 +656,32 @@ class PulseApi(
         return result
     }
 
+    data class ThreadCounts(val counts: Map<String, Int>, val validForMs: Long)
+
+    suspend fun threadCounts(owner: String, room: String, roots: List<String>): PulseResult<ThreadCounts> {
+        require(roots.size in 1..48 && roots.toSet().size == roots.size)
+        return post("/api/v2/rooms/${roomReadPath(room)}/thread-counts", buildJsonObject {
+            put("rootIds", JsonArray(roots.map(::JsonPrimitive)))
+        }) { raw ->
+            val proof = PulseJson.parseToJsonElement(raw).jsonObject
+            val rows = requireNotNull(proof["items"] as? JsonArray).map { it.jsonObject }
+            val ttl = (proof["validForMs"] as? JsonPrimitive)?.content?.toLongOrNull()
+            require(proof["threadCountVersion"] == JsonPrimitive(1) && proof["ownerId"] == JsonPrimitive(owner) &&
+                proof["roomId"] == JsonPrimitive(room) && ttl != null && ttl in 0L..25_000L &&
+                rows.map { (it["rootId"] as? JsonPrimitive)?.content } == roots)
+            val counts = roots.zip(rows).associate { (root, row) ->
+                val value = row["replyCount"] as? JsonPrimitive
+                val count = value?.takeUnless { it.isString }?.content?.toIntOrNull()
+                when (row["available"]) {
+                    JsonPrimitive(true) -> { require(count != null && count >= 0); root to count }
+                    JsonPrimitive(false) -> { require(value == kotlinx.serialization.json.JsonNull); root to 0 }
+                    else -> throw kotlinx.serialization.SerializationException("Thread count state is incomplete.")
+                }
+            }
+            ThreadCounts(counts, ttl)
+        }
+    }
+
     suspend fun messages(
         conversationId: String,
         limit: Int = 200,
