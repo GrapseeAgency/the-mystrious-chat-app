@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"errors"
 	"net/http"
@@ -139,8 +140,7 @@ func (s *server) nativeRequestAccountDeletion(w http.ResponseWriter, r *http.Req
 	if err != nil {
 		return err
 	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO native_account_deletion_requests(owner_id,operation_id)
- VALUES($1,$2) ON CONFLICT(owner_id) DO NOTHING`, owner, input.Operation); err != nil {
+	if err = enqueueDeletionRequest(ctx, tx, owner, input.Operation); err != nil {
 		return err
 	}
 	out := nativeDeletionReceipt{Version: 1, Owner: owner}
@@ -156,4 +156,10 @@ func (s *server) nativeRequestAccountDeletion(w http.ResponseWriter, r *http.Req
 	}
 	respond(w, http.StatusOK, out)
 	return nil
+}
+
+func enqueueDeletionRequest(ctx context.Context, tx *sql.Tx, owner, operation string) error {
+	_, err := tx.ExecContext(ctx, `INSERT INTO native_account_deletion_requests(owner_id,operation_id)
+ VALUES($1,$2) ON CONFLICT(owner_id) DO NOTHING`, owner, operation)
+	return err
 }

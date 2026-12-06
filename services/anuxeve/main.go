@@ -26,6 +26,7 @@ var migrations embed.FS
 
 type server struct {
  accountDeletionIntake bool
+ accountDeletionOrigin string
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
  db *sql.DB
  secret []byte
@@ -272,6 +273,8 @@ func route(m *http.ServeMux,pattern string,h endpoint){
 func (s *server) routes() http.Handler{
  m:=http.NewServeMux()
  route(m,"GET /legal",s.nativeLegalPage)
+ route(m,"GET /legal/account-deletion",s.publicAccountDeletion)
+ route(m,"POST /legal/account-deletion",s.publicAccountDeletion)
  route(m,"GET /legal/{document}",s.nativeLegalPage)
  route(m,"GET /api/health",s.health)
  route(m,"GET /api/v2/events",s.events)
@@ -640,6 +643,7 @@ func main(){
  if legalErr!=nil{log.Print("Approved Terms & Policies are unavailable")}
  s.legal=legal
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"
+ s.accountDeletionOrigin=deletionPublicOrigin(os.Getenv("ANUXEVE_ACCOUNT_DELETION_PUBLIC_ORIGIN"))
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()

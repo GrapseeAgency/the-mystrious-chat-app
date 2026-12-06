@@ -59,13 +59,35 @@ metadata only, not the password or session secret.
 `ANUXEVE_ACCOUNT_DELETION_INTAKE` defaults to off. Keep it off until the
 processing workflow and support ownership are approved. Reading an existing
 receipt stays available when new intake is disabled. The intake table has no
-purge worker, web intake, or store subscription cancellation. A receipt is
+purge worker or store subscription cancellation. A receipt is
 not evidence of erasure. Do not list this flow as a live deletion capability
 or include it as an approved privacy statement while those gaps remain.
 
 Before rollout, agree on shared-message and group ownership treatment;
 statutory holds, billing records and backups; blob and derived-data erasure;
 session, signing, and notification revocation; and completion communication.
-Provide a real external request path with account ownership verification
-that does not reveal whether an address is registered. Publish only the
-approved instructions for the operational flow.
+Use only the approved instructions for the operational flow.
+
+
+### Request access outside the app
+
+The same Go gateway serves a lightweight form at `/legal/account-deletion`.
+The form is disabled unless intake is enabled and
+`ANUXEVE_ACCOUNT_DELETION_PUBLIC_ORIGIN` exactly matches the canonical HTTPS
+origin (lowercase host, no trailing slash, path, query or fragment). Preserve
+the public Host header at the terminating reverse proxy. Route only on the
+approved origin and use HTTPS end to end or a trusted private proxy hop.
+Never log request bodies, credentials, cookies, or form tokens.
+
+This route issues no account sign-in session, sends no email and performs no
+erasure. It uses a short-lived, host-bound secure cookie plus the exact form
+token and origin to verify that the account owner confirmed on the site. It
+applies the same per-email attempt budget as sign-in and a separate aggregate
+limit. Unknown email and wrong password produce the same denial. The password
+and email association are checked again under lock before accepting the
+same private owner-scoped receipt used by Android and iOS.
+
+Link this HTTPS page in store metadata only after authorized deployment, a
+working erasure process, and an approved recovery or support route for users
+who no longer know their sign-in password. The page itself cannot finish
+erasure, cancel store billing, or erase copies someone already received.
