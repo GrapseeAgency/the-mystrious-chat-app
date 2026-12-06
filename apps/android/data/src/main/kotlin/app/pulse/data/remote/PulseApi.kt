@@ -4076,6 +4076,23 @@ class PulseApi(
         }
     }
 
+    private val deletionRequestPath get() = "/api/anuxeve/auth/account-deletion"
+
+    internal suspend fun anuxeveDeletionRequestState(owner: String):
+        PulseResult<app.pulse.protocol.AnuxeveDeletionRequestReceipt> = get(deletionRequestPath, fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDeletionRequestReceipt.serializer(), it).confirmed(owner)
+        }
+
+    internal suspend fun anuxeveRequestDeletion(owner: String, password: String, operation: String):
+        PulseResult<app.pulse.protocol.AnuxeveDeletionRequestReceipt> =
+        post(deletionRequestPath, buildJsonObject {
+            put("currentPassword", password)
+            put("operationId", operation)
+            put("confirmation", "request-account-deletion-v1")
+        }, timeoutMillis = 15_000) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDeletionRequestReceipt.serializer(), it).confirmed(owner, operation)
+        }
+
     private val passwordChangePath get() = "/api/anuxeve/auth/security/password"
 
     internal suspend fun anuxevePasswordChangeState(owner: String, operation: String?):

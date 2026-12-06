@@ -378,6 +378,27 @@ data class AnuxeveDiscoveryPreference(val visibility:String,val region:String?,v
     }
 }
 @Serializable
+data class AnuxeveDeletionRequestReceipt(
+    val deletionRequestVersion: Int,
+    val ownerId: String,
+    val state: String,
+    val operationId: String? = null,
+    val requestedAt: String? = null,
+) {
+    fun confirmed(owner: String, submitted: String? = null): AnuxeveDeletionRequestReceipt {
+        require(deletionRequestVersion == 1 && ownerId == owner)
+        if (submitted != null) require(state == "pending" && submitted == operationId)
+        when (state) {
+            "available", "unavailable" -> require(operationId == null && requestedAt == null)
+            "pending" -> require(operationId?.matches(Regex("[A-Za-z0-9_-]{16,128}")) == true &&
+                requestedAt != null && runCatching { java.time.Instant.parse(requestedAt) }.isSuccess)
+            else -> error("Deletion request status was not confirmed.")
+        }
+        return this
+    }
+}
+
+@Serializable
 data class AnuxevePasswordChangeReceipt(
     val passwordChangeVersion: Int,
     val ownerId: String,

@@ -11523,6 +11523,16 @@ class PulseRepositoryImpl constructor(
                 return if (observed is PulseResult.Success && observed.value.state in setOf("revoked", "expired"))
                     Result.success(observed.value) else signedGatewayResult(attempt)
             }
+            override suspend fun anuxeveDeletionRequestState() =
+                signedGatewayResult(inSignedGateway(binding) { it.anuxeveDeletionRequestState(owner) })
+
+            override suspend fun anuxeveRequestDeletion(password: String, operation: String):
+                Result<app.pulse.protocol.AnuxeveDeletionRequestReceipt> = signedGatewayResult(inSignedGateway(binding) {
+                    if (!foregroundProcess()) PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN,
+                        "Reopen Account Security first.")
+                    else it.anuxeveRequestDeletion(owner, password, operation)
+                })
+
             override suspend fun pendingPasswordChangeOperation(): Result<String?> = runCatching {
                 database.withTransaction {
                     requireSignedRoomRead(binding)

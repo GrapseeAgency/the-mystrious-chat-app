@@ -2011,6 +2011,101 @@ private struct AnuxeveReviewedSignIns: View {
 }
 
 @MainActor
+private struct NativeDeletionRequestPanel: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var phase
+    @State private var receipt: AnuxeveDeletionRequestReceipt?
+    @State private var receiptScope: PulseProfileSignedScope?
+    @State private var password = ""
+    @State private var open = false
+    @State private var notice: String?
+    @State private var work: Task<Void, Never>?
+    @State private var ticket: UUID?
+
+    private var scope: PulseProfileSignedScope? {
+        guard session.ready, let owner = session.viewer?.id else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: owner, subject: owner)
+    }
+
+    var body: some View {
+        let status = scope != nil && receiptScope == scope && phase == .active ? receipt?.state : nil
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Account deletion").font(.subheadline.weight(.semibold))
+            if status == "pending" {
+                Text("Request received. Your account has not been deleted.").font(.caption)
+            } else if status == "available" {
+                if open {
+                    Text("This submits a request. It does not immediately delete your account or cancel a store subscription.").font(.caption)
+                    SecureField("Current password", text: $password).textContentType(.password)
+                    Button("Submit deletion request", role: .destructive) {
+                        guard !password.isEmpty, password.utf8.count <= 256 else { return }
+                        start(password)
+                    }.disabled(password.isEmpty || password.utf8.count > 256 || work != nil)
+                    Button("Cancel", role: .cancel) { open = false; password = "" }
+                } else {
+                    Button("Request account deletion", role: .destructive) { open = true; notice = nil }
+                        .disabled(work != nil)
+                }
+            } else if status == "unavailable" {
+                Text("Deletion requests are unavailable on this gateway.").font(.caption)
+            }
+            if work != nil { ProgressView() }
+            else if !open { Button("Check deletion request status") { start() }.disabled(scope == nil || phase != .active) }
+            if let notice, receiptScope == scope, phase == .active { Text(notice).font(.caption) }
+        }
+        .onAppear { start() }
+        .onChange(of: scope) { _, _ in reset(); start() }
+        .onChange(of: phase) { _, value in
+            reset()
+            if value == .active { start() }
+        }
+        .onDisappear { reset() }
+    }
+
+    private func reset() {
+        work?.cancel()
+        work = nil
+        ticket = nil
+        password = ""
+        open = false
+        receiptScope = nil
+        receipt = nil
+        notice = nil
+    }
+
+    private func start(_ credential: String? = nil) {
+        guard phase == .active, work == nil, let original = scope, let store = session.store else { return }
+        let client = session.api, epoch = session.sessionGeneration, id = UUID()
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        ticket = id
+        password = ""
+        open = false
+        notice = nil
+        work = Task { @MainActor in
+            defer { if ticket == id { ticket = nil; work = nil } }
+            guard !Task.isCancelled, ticket == id, phase == .active, scope == original,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            var result: AnuxeveDeletionRequestReceipt?
+            if let credential {
+                result = try? await client.anuxeveRequestDeletion(password: credential, operation: UUID().uuidString)
+            }
+            if result == nil, !Task.isCancelled, ticket == id, phase == .active, scope == original,
+               session.ownsSignedRoomRead(client, generation: epoch, store: store) {
+                result = try? await client.anuxeveDeletionRequestState()
+            }
+            guard !Task.isCancelled, ticket == id, phase == .active, scope == original,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            receipt = result
+            receiptScope = original
+            if credential != nil && result?.state != "pending" {
+                notice = "Request not confirmed. Check status before trying again."
+            } else if result == nil {
+                notice = "Couldn’t confirm deletion request status."
+            }
+        }
+    }
+}
+
 private struct NativePasswordChangePanel: View {
     @ObservedObject var session: PulseSession
     let onChanged: () -> Void
@@ -2218,6 +2313,7 @@ private struct AnuxeveSecurityPanel: View {
             }
             if let notice { Text(notice).font(.caption) }
             AnuxeveReviewedSignIns(session:session,bulkReview:currentData?.review) { request() }
+            NativeDeletionRequestPanel(session: session)
             NativePasswordChangePanel(session: session) { request() }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

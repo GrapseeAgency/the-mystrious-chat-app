@@ -3081,6 +3081,29 @@ public struct PulseAPIClient: Sendable {
         return "native-password-operation:v1|" + digest
     }
 
+    private var deletionRequestPath: String { "/api/anuxeve/auth/account-deletion" }
+
+    func anuxeveDeletionRequestState() async throws -> AnuxeveDeletionRequestReceipt {
+        let receipt: AnuxeveDeletionRequestReceipt = try await signedFreshRead(deletionRequestPath)
+        guard receipt.confirms(owner: userId) else {
+            throw Failure(kind: .validation, message: "Deletion request status was not confirmed.")
+        }
+        return receipt
+    }
+
+    func anuxeveRequestDeletion(password: String, operation: String) async throws -> AnuxeveDeletionRequestReceipt {
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in again.")
+        }
+        let body = ["currentPassword": password, "operationId": operation, "confirmation": "request-account-deletion-v1"]
+        let raw = try await postRaw(deletionRequestPath, body: body, timeoutCap: 15, rejectsRedirects: true)
+        let receipt = try decoder.decode(AnuxeveDeletionRequestReceipt.self, from: raw)
+        guard receipt.confirms(owner: userId, submitted: operation) else {
+            throw Failure(kind: .validation, message: "Deletion request was not confirmed.")
+        }
+        return receipt
+    }
+
     func anuxevePasswordChangeState(operation: String? = nil) async throws -> AnuxevePasswordChangeReceipt {
         let query = operation.map { "?operationId=" + q($0) } ?? ""
         let receipt: AnuxevePasswordChangeReceipt = try await signedFreshRead("/api/anuxeve/auth/security/password" + query)
@@ -8489,6 +8512,24 @@ struct AnuxeveSignIn: Decodable, Equatable, Identifiable, Sendable {
         if platform == "android" { return "Android sign-in" }
         if platform == "ios" { return "iOS sign-in" }
         return "Other sign-in"
+    }
+}
+
+struct AnuxeveDeletionRequestReceipt: Decodable, Sendable {
+    let deletionRequestVersion: Int
+    let ownerId: String, state: String
+    let operationId: String?, requestedAt: String?
+
+    func confirms(owner: String, submitted: String? = nil) -> Bool {
+        guard deletionRequestVersion == 1, ownerId == owner else { return false }
+        if let submitted, state != "pending" || submitted != operationId { return false }
+        switch state {
+        case "available", "unavailable": return operationId == nil && requestedAt == nil
+        case "pending":
+            return operationId?.range(of: "^[A-Za-z0-9_-]{16,128}$", options: .regularExpression) != nil &&
+                requestedAt.flatMap { PulseFormat.date($0) } != nil
+        default: return false
+        }
     }
 }
 

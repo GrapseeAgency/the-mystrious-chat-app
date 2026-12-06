@@ -1524,6 +1524,10 @@ interface PulseRepository {
     suspend fun revokeReviewedSignIn(session: app.pulse.protocol.AnuxeveSignIn): Result<app.pulse.protocol.AnuxeveSignInDecision> =
         Result.failure(UnsupportedOperationException("Sign-in revocation unavailable"))
     suspend fun anuxeveSecurity(revoke:Boolean,review:String?=null):Result<app.pulse.protocol.AnuxeveSecurityReceipt> = Result.failure(UnsupportedOperationException("Account security unavailable"))
+    suspend fun anuxeveDeletionRequestState(): Result<app.pulse.protocol.AnuxeveDeletionRequestReceipt> =
+        Result.failure(UnsupportedOperationException("Deletion requests unavailable"))
+    suspend fun anuxeveRequestDeletion(password: String, operation: String): Result<app.pulse.protocol.AnuxeveDeletionRequestReceipt> =
+        Result.failure(UnsupportedOperationException("Deletion requests unavailable"))
     suspend fun pendingPasswordChangeOperation(): Result<String?> =
         Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun forgetPasswordChangeObservation(operation: String): Result<Unit> =

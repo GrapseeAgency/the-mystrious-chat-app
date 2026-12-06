@@ -2044,3 +2044,10 @@ CREATE TABLE IF NOT EXISTS native_profile_track_links (
         (provider='spotify' AND content_id ~ '^[A-Za-z0-9]{22}$') OR
         (provider='youtube' AND content_id ~ '^[A-Za-z0-9_-]{11}$'))
 );
+
+-- Intake only. This table does not trigger account erasure.
+CREATE TABLE IF NOT EXISTS native_account_deletion_requests (
+ owner_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ operation_id text NOT NULL CHECK (operation_id ~ '^[A-Za-z0-9_-]{16,128}$'),
+ requested_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);

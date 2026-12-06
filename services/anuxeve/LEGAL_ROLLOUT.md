@@ -45,3 +45,27 @@ not stop provider reconciliation, renewals or claims. An older app asking the
 ordinary catalog receives no offers when the gate is closed, so it may need a
 native update to access restore. Rollout of approved legal text and store
 checkout remains separately controlled by the operator.
+
+## Account-deletion request intake
+
+Android and iOS expose the request and its signed status under Account
+Security. Submission asks for the current password and explicit confirmation
+and is bound to the original authenticated gateway. The server checks the
+password, session, and password version before accepting a receipt. There is
+one pending receipt per owner, across devices and retries. Reopening settings
+checks status without resending. The response contains the owner's request
+metadata only, not the password or session secret.
+
+`ANUXEVE_ACCOUNT_DELETION_INTAKE` defaults to off. Keep it off until the
+processing workflow and support ownership are approved. Reading an existing
+receipt stays available when new intake is disabled. The intake table has no
+purge worker, web intake, or store subscription cancellation. A receipt is
+not evidence of erasure. Do not list this flow as a live deletion capability
+or include it as an approved privacy statement while those gaps remain.
+
+Before rollout, agree on shared-message and group ownership treatment;
+statutory holds, billing records and backups; blob and derived-data erasure;
+session, signing, and notification revocation; and completion communication.
+Provide a real external request path with account ownership verification
+that does not reveal whether an address is registered. Publish only the
+approved instructions for the operational flow.

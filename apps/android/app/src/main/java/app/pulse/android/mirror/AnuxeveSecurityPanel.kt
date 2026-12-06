@@ -126,6 +126,7 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
         ReviewedSignIns(bound, epoch, data?.review, current = ::active, onChanged = { scope.launch { request() } })
+        NativeDeletionRequestPanel(bound, epoch, current = ::active)
         NativePasswordChangePanel(bound, epoch, pendingPasswordChange, { pendingPasswordChange = it },
             current = ::active, onChanged = { scope.launch { request() } })
     }
@@ -402,3 +403,97 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
 private fun signInDate(value: String): String =
     runCatching { java.time.format.DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.MEDIUM)
         .withZone(java.time.ZoneId.systemDefault()).format(java.time.Instant.parse(value)) }.getOrDefault("at an unavailable time")
+
+@Composable
+private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?, current: () -> Boolean) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val jobs = rememberCoroutineScope()
+    var receipt by remember(account, epoch) {
+        mutableStateOf<app.pulse.protocol.AnuxeveDeletionRequestReceipt?>(null)
+    }
+    var open by remember(account, epoch) { mutableStateOf(false) }
+    var password by remember(account, epoch) { mutableStateOf("") }
+    var busy by remember(account, epoch) { mutableStateOf(false) }
+    var failedRead by remember(account, epoch) { mutableStateOf(false) }
+    var notice by remember(account, epoch) { mutableStateOf<String?>(null) }
+
+    suspend fun refresh() {
+        if (!current() || busy) return
+        busy = true
+        failedRead = false
+        notice = null
+        try {
+            val result = account.anuxeveDeletionRequestState().getOrNull()
+            currentCoroutineContext().ensureActive()
+            if (current()) {
+                receipt = result
+                failedRead = result == null
+            }
+        } finally { busy = false }
+    }
+
+    LaunchedEffect(account, epoch) { refresh() }
+    DisposableEffect(lifecycle, account, epoch) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                password = ""
+                open = false
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    Text("Account deletion", color = BotanicalChrome.text, style = MaterialTheme.typography.titleSmall)
+    when (receipt?.state) {
+        "pending" -> Text("Request received. Your account has not been deleted.", color = BotanicalChrome.muted)
+        "available" -> TextButton(onClick = { open = true; notice = null }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+            Text("Request account deletion")
+        }
+        "unavailable" -> Text("Deletion requests are unavailable on this gateway.", color = BotanicalChrome.muted)
+        else -> if (failedRead) Text("Couldn’t confirm deletion request status.", color = BotanicalChrome.muted)
+    }
+    if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    else TextButton(onClick = { jobs.launch { refresh() } }) { Text("Check deletion request status") }
+    notice?.let { Text(it, color = BotanicalChrome.muted) }
+
+    if (open && receipt?.state == "available") AlertDialog(
+        onDismissRequest = { open = false; password = "" },
+        title = { Text("Request account deletion?") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("This submits a request. It does not immediately delete your account or cancel a store subscription.")
+                OutlinedTextField(
+                    value = password, onValueChange = { if (it.length <= 256) password = it },
+                    label = { Text("Current password") }, singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(enabled = password.isNotEmpty() && !busy, onClick = {
+                if (!current() || busy || password.isEmpty()) return@TextButton
+                val credential = password
+                val operation = java.util.UUID.randomUUID().toString()
+                password = ""; open = false; busy = true
+                jobs.launch {
+                    try {
+                        if (!current()) return@launch
+                        val submitted = account.anuxeveRequestDeletion(credential, operation)
+                        currentCoroutineContext().ensureActive()
+                        if (!current()) return@launch
+                        val confirmed = submitted.getOrNull()
+                            ?: account.anuxeveDeletionRequestState().getOrNull()
+                        currentCoroutineContext().ensureActive()
+                        if (!current()) return@launch
+                        receipt = confirmed
+                        failedRead = receipt == null
+                        notice = if (receipt?.state == "pending") null else
+                            "Request not confirmed. Check status before trying again."
+                    } finally { busy = false }
+                }
+            }) { Text("Submit deletion request", color = MaterialTheme.colorScheme.error) }
+        },
+        dismissButton = { TextButton(onClick = { open = false; password = "" }) { Text("Cancel") } },
+    )
+}

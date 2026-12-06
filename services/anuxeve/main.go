@@ -25,6 +25,7 @@ import (
 var migrations embed.FS
 
 type server struct {
+ accountDeletionIntake bool
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
  db *sql.DB
  secret []byte
@@ -334,6 +335,8 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/anuxeve/auth/session",s.logout)
  route(m,"GET /api/anuxeve/auth/security",s.security)
  route(m,"POST /api/anuxeve/auth/security",s.revokeOthers)
+ route(m,"GET /api/anuxeve/auth/account-deletion",s.nativeObserveAccountDeletion)
+ route(m,"POST /api/anuxeve/auth/account-deletion",s.nativeRequestAccountDeletion)
  route(m,"GET /api/anuxeve/auth/security/password",s.nativeObservePasswordChange)
  route(m,"POST /api/anuxeve/auth/security/password",s.nativeChangePassword)
  route(m,"GET /api/anuxeve/auth/security/sessions",s.nativeAccountSessions)
@@ -636,6 +639,7 @@ func main(){
  legal,legalErr:=loadNativeLegalRelease(os.Getenv("ANUXEVE_APPROVED_POLICY_FILE"),time.Now())
  if legalErr!=nil{log.Print("Approved Terms & Policies are unavailable")}
  s.legal=legal
+ s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
