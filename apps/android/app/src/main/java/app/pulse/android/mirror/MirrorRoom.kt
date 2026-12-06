@@ -1155,9 +1155,9 @@ internal fun MirrorRoom(
     var maskVersion by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     var maskProofWake by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     var maskMotionCue by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskSealCue?>(null) }
-    LaunchedEffect(maskMotionCue, foreground, windowFocused) {
+    LaunchedEffect(maskMotionCue, foreground, windowFocused, maskOpen) {
         val cue = maskMotionCue ?: return@LaunchedEffect
-        if (foreground.isAtLeast(Lifecycle.State.RESUMED) && windowFocused) {
+        if (foreground.isAtLeast(Lifecycle.State.RESUMED) && (windowFocused || maskOpen)) {
             kotlinx.coroutines.delay((cue.expiresAt - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0))
         }
         if (maskMotionCue == cue) maskMotionCue = null
@@ -1166,6 +1166,11 @@ internal fun MirrorRoom(
         repository.viewerId == viewerId && repository.attachmentSessionKey() == mediaSession &&
         maskRepository.attachmentSessionKey() == mediaSession
     fun currentMask() = maskSessions?.firstOrNull { !it.ended }?.selection
+    fun drawableMaskCue(): MaskSealCue? = maskMotionCue?.takeIf {
+        foreground.isAtLeast(Lifecycle.State.RESUMED) && ownsMaskContext() &&
+            !maskBusy && !maskUnconfirmed && (if (it.sealed) currentMask() != null && maskTransportAvailable &&
+                maskAudienceEligible && !isBroadcast else currentMask() == null)
+    }
     fun maskHoldsComposer(): Boolean = (maskCandidate && !maskJournalReady) || maskBusy || maskUnconfirmed || maskStart != null || currentMask() != null
     val maskRoomAccess by remember(maskRepository, groupId, viewerId, maskTransportAvailable) {
         if (maskTransportAvailable) {
@@ -1795,7 +1800,7 @@ internal fun MirrorRoom(
                     activeAfter == started.selection.presentation.id && activeBefore != activeAfter
                 val retired = !reveal && ending != null && activeBefore == ending.selection.presentation.id && activeAfter == null
                 if ((sealed || retired) && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
-                    readWindow.isWindowFocused) {
+                    (readWindow.isWindowFocused || maskOpen)) {
                     maskMotionCue = MaskSealCue(ticket, sealed, android.os.SystemClock.elapsedRealtime() + 850)
                 }
                 if (reveal) maskProofWake += 1
@@ -2006,7 +2011,14 @@ internal fun MirrorRoom(
     if (maskOpen && maskSessions != null && ownsMaskContext()) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { maskOpen = false },
-            title = { Text("Mask Mode") },
+            title = {
+                val dialogFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
+                val cue = if (dialogFocused) drawableMaskCue() else null
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MaskSealArtwork(currentMask() != null, cue, androidx.compose.material3.MaterialTheme.colorScheme.primary)
+                    Text(if (cue?.sealed == false) "Mask ended" else "Mask Mode")
+                }
+            },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(when {
@@ -2737,11 +2749,7 @@ internal fun MirrorRoom(
             // R73 - composer chips stack (web AnimatePresence bars above the
             // composer): offline pill, slow-mode countdown, scheduled chip, topic
             // filing pill, reply bar, edit bar. One expand/fade for the stack.
-            val maskCue = maskMotionCue?.takeIf {
-                foreground.isAtLeast(Lifecycle.State.RESUMED) && windowFocused && ownsMaskContext() &&
-                    !maskBusy && !maskUnconfirmed && (if (it.sealed) currentMask() != null && maskTransportAvailable &&
-                        maskAudienceEligible && !isBroadcast else currentMask() == null)
-            }
+            val maskCue = if (windowFocused && (!maskOpen || maskSessions == null)) drawableMaskCue() else null
             val chipsVisible = maskCue != null || pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
                 scheduledCount > 0 || activeTopicId != null || replyTo != null ||
                 editing != null || sendError != null || maskSessions != null
@@ -6223,17 +6231,24 @@ private data class MaskSealCue(val revision: Long, val sealed: Boolean, val expi
 private fun MaskSealArtwork(sealed: Boolean, cue: MaskSealCue?, tint: Color) {
     val reduced = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
-    val progress = remember(cue, gentle, reduced) { Animatable(1f) }
+    val duration = if (gentle) 360L else 580L
+    fun fraction(): Float {
+        if (cue == null || reduced) return 1f
+        return ((android.os.SystemClock.elapsedRealtime() - (cue.expiresAt - 850)).toFloat() / duration).coerceIn(0f, 1f)
+    }
+    val progress = remember(cue, gentle, reduced) { Animatable(fraction()) }
     LaunchedEffect(cue, gentle, reduced) {
-        val remaining = (cue?.expiresAt ?: return@LaunchedEffect) - android.os.SystemClock.elapsedRealtime()
-        if (reduced || remaining <= 0) return@LaunchedEffect
-        progress.snapTo(0f)
-        progress.animateTo(1f, tween(minOf(remaining.toInt(), if (gentle) 360 else 580), easing = FastOutSlowInEasing))
+        if (cue == null || reduced) return@LaunchedEffect
+        val elapsed = fraction()
+        progress.snapTo(elapsed)
+        if (elapsed < 1f) progress.animateTo(1f, tween(((1f - elapsed) * duration).toInt().coerceAtLeast(1),
+            easing = androidx.compose.animation.core.LinearEasing))
     }
     androidx.compose.foundation.Canvas(Modifier.size(22.dp, 20.dp)) {
         val u = minOf(size.width / 24f, size.height / 22f)
         fun point(x: Float, y: Float) = center + Offset((x - 12f) * u, (y - 11f) * u)
-        val p = progress.value
+        val remaining = 1f - progress.value
+        val p = 1f - remaining * remaining
         val gap = if (sealed) 1f else 3.2f
         val motion = if (cue == null || gentle || reduced) 0f else (1f - p) * (if (sealed) 2.2f else -2.2f)
         val gloss = if (cue == null || reduced) 0f else 1f - kotlin.math.abs(2f * p - 1f)
