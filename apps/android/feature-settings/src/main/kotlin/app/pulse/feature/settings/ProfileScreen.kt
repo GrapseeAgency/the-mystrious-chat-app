@@ -266,6 +266,8 @@ fun ProfileScreen(
                     name = viewerName ?: "You",
                     colorHex = viewer?.color,
                     size = 96.dp,
+                    avatarPath = viewer?.avatar,
+                    avatarSubject = viewerId,
                 )
                 if (iAmOnline) {
                     Box(
@@ -777,7 +779,8 @@ private fun IdentitySheet(
                             },
                     ) {
                         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            PulseAvatar(name = user.name, colorHex = user.color, size = 40.dp)
+                            PulseAvatar(name = user.name, colorHex = user.color, size = 40.dp,
+                                avatarPath = user.avatar, avatarSubject = user.id)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {

@@ -351,6 +351,7 @@ internal fun MirrorUserPage(
                                     sizeDp = 96,
                                     cornerDp = 48,
                                     photo = user.avatar,
+                                    avatarSubject = user.id,
                                     modifier = Modifier.fillMaxSize(),
                                 )
                                 ProfileAvatarAura(coverStyle, Modifier.fillMaxSize())

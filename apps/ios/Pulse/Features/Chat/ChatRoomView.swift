@@ -49,7 +49,7 @@ struct ChatRoomView: View {
                let peer=conversation.members.first(where:{$0.id != owner}) {
                 ToolbarItem(placement:.principal) {
                     HStack(spacing:6) {
-                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar ?? conversation.photo,size:27)
+                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar ?? conversation.photo,size:27,personID:peer.id)
                             .accessibilityHidden(true)
                         VStack(alignment:.leading,spacing:1){
                             Text(PulseDMIdentity.firstName(peer.name,fallback:roomTitle)).font(.headline).lineLimit(1)

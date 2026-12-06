@@ -800,6 +800,8 @@ fun GroupInfoScreen(
                                 colorHex = partner?.color ?: conversation?.accentColor,
                                 size = 56.dp,
                                 isGroup = false,
+                                avatarPath = partner?.avatar,
+                                avatarSubject = partner?.id,
                             )
                         } else {
                             // R2-A item 9 - the live photo when one is set (web
@@ -1217,7 +1219,8 @@ fun GroupInfoScreen(
                 val isMe = member.id == myId
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        PulseAvatar(name = member.name, colorHex = member.color, size = 38.dp)
+                        PulseAvatar(name = member.name, colorHex = member.color, size = 38.dp,
+                            avatarPath = member.avatar, avatarSubject = member.id)
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -1328,7 +1331,8 @@ fun GroupInfoScreen(
                                 },
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                PulseAvatar(name = user.name, colorHex = user.color, size = 34.dp)
+                                PulseAvatar(name = user.name, colorHex = user.color, size = 34.dp,
+                                    avatarPath = user.avatar, avatarSubject = user.id)
                                 Spacer(Modifier.width(10.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(user.name, fontSize = 14.sp)

@@ -365,6 +365,7 @@ internal fun MirrorProfile(
                                         // R72 - the uploaded avatar photo renders
                                         // (web UserAvatar avatar={me.avatar})
                                         photo = profile?.avatar,
+                                        avatarSubject = profile?.id,
                                     )
                                 }
                             }

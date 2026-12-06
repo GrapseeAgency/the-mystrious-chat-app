@@ -1456,6 +1456,26 @@ class PulseApi(
         }
     }
 
+    internal suspend fun downloadReviewedProfileAvatar(owner: String, subject: String?, path: String): PulseResult<ByteArray> {
+        val file = path.removePrefix("/api/uploads/")
+        val identity = Regex("[A-Za-z0-9_-]{1,128}")
+        val forbidden = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Profile avatar unavailable.")
+        if (!gateway().startsWith("https://", ignoreCase = true) || !identity.matches(owner) ||
+            (subject != null && !identity.matches(subject)) ||
+            !file.matches(Regex("[a-f0-9]{32}[.](jpg|png|webp)"))) return forbidden
+        val type = when (file.substringAfterLast('.')) {
+            "jpg" -> "image/jpeg"
+            "png" -> "image/png"
+            else -> "image/webp"
+        }
+        val route = "/api/anuxeve/profile-avatar/$file" + (subject?.let { "?subject=$it" } ?: "")
+        return downloadStoryBytes(route, setOf(type)) { headers ->
+            val actual = headers["X-Anuxeve-Avatar-Subject"]
+            headers["X-Anuxeve-Avatar-Viewer"] == owner && headers["X-Anuxeve-Avatar-File"] == file &&
+                actual != null && identity.matches(actual) && (subject == null || subject == actual)
+        }
+    }
+
     internal suspend fun claimReviewedViewOnce(owner: String, room: String, id: String,
         parent: String?, sender: String): PulseResult<app.pulse.protocol.ViewOnceReceiptDto> {
         if (!gateway().startsWith("https://", ignoreCase = true) || bearerToken().isNullOrBlank())

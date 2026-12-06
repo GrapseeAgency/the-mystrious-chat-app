@@ -736,6 +736,7 @@ internal fun MirrorEditProfilePage(
                         sizeDp = 84,
                         cornerDp = 42,
                         photo = profile?.avatar,
+                        avatarSubject = profile?.id,
                     )
                     Box(
                         Modifier

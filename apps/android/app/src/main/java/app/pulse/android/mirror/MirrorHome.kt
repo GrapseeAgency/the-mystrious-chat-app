@@ -141,6 +141,8 @@ internal data class ConversationRow(
     val manualUnread: Boolean = false,
     val verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
     val groupPhoto: String? = null,
+    val avatarPath: String? = null,
+    val avatarSubject: String? = null,
 )
 
 private val TIME_FORMAT: DateTimeFormatter =
@@ -173,6 +175,7 @@ internal fun MirrorAvatar(
     modifier: Modifier = Modifier,
     /** Real uploaded photo path (bare filename or "/api/uploads/...") - null = initials. */
     photo: String? = null,
+    avatarSubject: String? = null,
 ) {
     val protectedGroup = isGroup && groupId.startsWith("g_")
     var photoLoaded by remember(photo, groupId) { mutableStateOf(false) }
@@ -195,6 +198,8 @@ internal fun MirrorAvatar(
             }
             if (protectedGroup && !photo.isNullOrBlank()) {
                 app.pulse.feature.chat.ProtectedGroupPhoto(groupId, photo, "$name group photo", Modifier.fillMaxSize())
+            } else if (!isGroup && !photo.isNullOrBlank()) {
+                app.pulse.ui.media.ReviewedProfileAvatarPhoto(photo, avatarSubject, "$name profile photo", Modifier.fillMaxSize())
             } else if (!protectedGroup && !photo.isNullOrBlank()) {
                 AsyncImage(
                     model = mirrorUploadHttp(photo),
@@ -1040,7 +1045,8 @@ private fun MirrorConversationRow(
                 sizeDp = 50,
                 // web: DMs are full circles, groups corner = max(10, size*0.28) = 14
                 cornerDp = if (row.isGroup) 14 else 25,
-                photo = row.groupPhoto,
+                photo = if (row.isGroup) row.groupPhoto else row.avatarPath,
+                avatarSubject = row.avatarSubject,
             )
         Column(Modifier.weight(1f)) {
             // L1 - BASELINE row: name ... streak chip + time (web items-baseline).

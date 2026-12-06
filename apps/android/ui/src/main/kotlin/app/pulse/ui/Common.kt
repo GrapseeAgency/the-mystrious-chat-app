@@ -149,6 +149,8 @@ fun PulseAvatar(
     size: Dp = 48.dp,
     online: Boolean = false,
     isGroup: Boolean = false,
+    avatarPath: String? = null,
+    avatarSubject: String? = null,
 ) {
     Box(modifier = modifier.size(size)) {
         Box(
@@ -164,6 +166,9 @@ fun PulseAvatar(
                 fontSize = (size.value * 0.34f).sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
+            )
+            if (!isGroup) app.pulse.ui.media.ReviewedProfileAvatarPhoto(
+                avatarPath, avatarSubject, null, Modifier.matchParentSize(),
             )
         }
         if (online) {

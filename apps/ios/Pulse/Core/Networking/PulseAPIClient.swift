@@ -3112,6 +3112,29 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func downloadReviewedProfileAvatar(subject: String?, rawAsset: String) async throws -> Data {
+        let file = rawAsset.hasPrefix("/api/uploads/") ? String(rawAsset.dropFirst("/api/uploads/".count)) : rawAsset
+        let identity = #"^[A-Za-z0-9_-]{1,128}$"#
+        guard baseURL.scheme?.lowercased() == "https", let token = authToken, !token.isEmpty,
+              userId.range(of: identity, options: .regularExpression) != nil,
+              subject.map({ $0.range(of: identity, options: .regularExpression) != nil }) ?? true,
+              file.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Profile avatar unavailable.")
+        }
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        guard let address = URL(string: base + "/api/anuxeve/profile-avatar/" + file +
+                                (subject.map { "?subject=" + $0 } ?? "")) else {
+            throw Failure(kind: .validation, message: "Profile avatar unavailable.")
+        }
+        let expected = file.hasSuffix(".png") ? "image/png" : file.hasSuffix(".webp") ? "image/webp" : "image/jpeg"
+        return try await downloadProtectedPhoto(address, token: token) { response in
+            guard let actual = response.value(forHTTPHeaderField: "X-Anuxeve-Avatar-Subject"),
+                  actual.range(of: identity, options: .regularExpression) != nil else { return false }
+            return (subject == nil || subject == actual) && response.value(forHTTPHeaderField: "X-Anuxeve-Avatar-Viewer") == userId &&
+                response.value(forHTTPHeaderField: "X-Anuxeve-Avatar-File") == file && response.mimeType == expected
+        }
+    }
+
     func downloadReviewedRoomPhoto(_ message: WireChatMessage, unmetered: Bool) async throws -> Data {
         let room = message.conversationId, id = message.id
         let route = "/api/v2/rooms/\(room)/attachments/\(id)"

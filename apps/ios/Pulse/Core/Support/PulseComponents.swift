@@ -1,5 +1,87 @@
 import SwiftUI
 import UIKit
+import ImageIO
+
+private struct SignedProfileAvatarSessionKey: EnvironmentKey {
+    static let defaultValue: PulseSession? = nil
+}
+
+extension EnvironmentValues {
+    var signedProfileAvatarSession: PulseSession? {
+        get { self[SignedProfileAvatarSessionKey.self] }
+        set { self[SignedProfileAvatarSessionKey.self] = newValue }
+    }
+}
+
+/// Never adopt avatars obtained from a previous signed client or from a
+/// raw photo URL. A relative managed file refers to its current avatar slot.
+@MainActor
+struct SignedProfileAvatar: View {
+    @ObservedObject var session: PulseSession
+    let subject: String?
+    let asset: String
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var rendered: (key: Visit, image: UIImage)?
+
+    private struct Visit: Equatable {
+        let scope: PulseProfileSignedScope?
+        let storeID: ObjectIdentifier?
+        let subject: String?
+        let asset: String
+        let foreground: Bool
+    }
+
+    private var visit: Visit {
+        Visit(scope: PulseProfileSignedScope(session.sessionGeneration, session.api,
+                  viewer: session.viewer?.id, subject: subject ?? asset),
+              storeID: session.store.map(ObjectIdentifier.init), subject: subject, asset: asset,
+              foreground: scenePhase == .active && session.isForeground)
+    }
+
+    var body: some View {
+        let owned = visit
+        Group {
+            if owned.foreground, owned.scope != nil, let rendered, rendered.key == owned {
+                Image(uiImage: rendered.image).resizable().scaledToFill()
+            }
+        }
+        .task(id: owned) {
+            guard !Task.isCancelled, owned == visit, owned.foreground, owned.scope != nil, owned.storeID != nil else { return }
+            let api = session.api
+            guard let data = try? await api.downloadReviewedProfileAvatar(subject: subject, rawAsset: asset),
+                  !Task.isCancelled, owned == visit else { return }
+            let decoder = Task.detached(priority: .utility) { Self.decode(data) }
+            let image = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
+            guard !Task.isCancelled, owned == visit, let image else { return }
+            rendered = (owned, UIImage(cgImage: image))
+        }
+        .onChange(of: owned) { _, next in if rendered?.key != next { rendered = nil } }
+        .onDisappear { rendered = nil }
+    }
+
+    static func managedFile(_ url: URL, for origin: URL) -> String? {
+        guard url.scheme?.lowercased() == "https", url.host?.lowercased() == origin.host?.lowercased(),
+              url.scheme?.lowercased() == origin.scheme?.lowercased(), (url.port ?? 443) == (origin.port ?? 443),
+              url.query == nil, url.fragment == nil,
+              Array(url.pathComponents.dropLast().suffix(2)) == ["api", "uploads"] else { return nil }
+        return url.lastPathComponent.range(of: #"^[a-f0-9]{32}[.](jpg|png|webp)$"#, options: .regularExpression) == nil
+            ? nil : url.lastPathComponent
+    }
+
+    private nonisolated static func decode(_ data: Data) -> CGImage? {
+        guard !Task.isCancelled,
+              let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let w = props[kCGImagePropertyPixelWidth] as? NSNumber, let h = props[kCGImagePropertyPixelHeight] as? NSNumber,
+              (1...8192).contains(w.intValue), (1...8192).contains(h.intValue),
+              w.intValue * h.intValue <= 25_000_000 else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 512
+        ] as CFDictionary)
+    }
+}
 
 /// Palette avatar - photo when present, else initials over a member-color
 /// gradient, with an emerald presence ring. Web outcome, SwiftUI implementation.
@@ -9,29 +91,25 @@ public struct PulseAvatar: View {
     public var photoURL: URL?
     public var online: Bool
     public var size: CGFloat
+    public var subject: String?
+    @Environment(\.signedProfileAvatarSession) private var avatarSession
 
-    public init(name: String, color: Color, photoURL: URL? = nil, online: Bool = false, size: CGFloat = 52) {
+    public init(name: String, color: Color, photoURL: URL? = nil, online: Bool = false, size: CGFloat = 52,
+                subject: String? = nil) {
         self.name = name
         self.color = color
         self.photoURL = photoURL
         self.online = online
         self.size = size
+        self.subject = subject
     }
 
     public var body: some View {
         ZStack {
-            if let photoURL {
-                // R45 re-audit: avatars ride the authenticated media fetch
-                // (co-member grant server-side), so a peer's avatar revokes
-                // when the last shared room is gone; initials stay the
-                // fallback on any denial.
-                PulseMediaImage(url: photoURL) { image in
-                    Image(uiImage: image).resizable().scaledToFill()
-                } placeholder: {
-                    initialsLayer
-                }
-            } else {
-                initialsLayer
+            initialsLayer
+            if let photoURL, let avatarSession,
+               let file = SignedProfileAvatar.managedFile(photoURL, for: avatarSession.api.baseURL) {
+                SignedProfileAvatar(session: avatarSession, subject: subject, asset: file)
             }
         }
         .frame(width: size, height: size)
@@ -349,7 +427,9 @@ struct RowAvatar: View {
     var avatarShape: AvatarShape = .circle
     var showPresence: Bool = false
     var online: Bool = false
+    var personID: String? = nil
     @Environment(\.signedGroupPhotoSession) private var groupPhotoSession
+    @Environment(\.signedProfileAvatarSession) private var avatarSession
 
     private var gradient: LinearGradient {
         if let groupID {
@@ -374,14 +454,16 @@ struct RowAvatar: View {
                     ProtectedProfileCover(session: groupPhotoSession, subject: groupID, path: photoPath,
                         group: true, transparentPlaceholder: true)
                 }
+            } else if groupID == nil {
+                initialsLayer
+                if let photo, let avatarSession,
+                   let file = SignedProfileAvatar.managedFile(photo, for: avatarSession.api.baseURL) {
+                    SignedProfileAvatar(session: avatarSession, subject: personID, asset: file)
+                }
             } else if let photo {
-                // R45 re-audit: avatars ride the authenticated media fetch
-                // (co-member grant server-side); initials stay the fallback.
                 PulseMediaImage(url: photo) { image in
                     Image(uiImage: image).resizable().scaledToFill()
-                } placeholder: {
-                    initialsLayer
-                }
+                } placeholder: { initialsLayer }
             } else {
                 initialsLayer
             }

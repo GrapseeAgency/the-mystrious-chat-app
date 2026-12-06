@@ -438,17 +438,8 @@ fun ProfileEditScreen(
                     catch (_: Exception) { viewModel.photoPickerFailed(false) }
                 }
             }) {
-                val path = state.avatar
-                if (path != null && path.startsWith("/api/uploads/")) {
-                    AsyncImage(
-                        model = PulseEndpoints.http(path),
-                        contentDescription = "Your avatar",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(84.dp).clip(CircleShape),
-                    )
-                } else {
-                    PulseAvatar(name = state.name.ifBlank { "You" }, colorHex = state.color, size = 84.dp)
-                }
+                PulseAvatar(name = state.name.ifBlank { "You" }, colorHex = state.color, size = 84.dp,
+                    avatarPath = state.avatar, avatarSubject = state.userId)
                 if (state.uploading) {
                     Box(
                         Modifier.size(84.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.4f)),

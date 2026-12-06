@@ -276,12 +276,8 @@ fun UserPageScreen(
                             .background(EmberPalette.CardFill)
                             .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(24.dp)),
                     ) {
-                        AsyncImage(
-                            model = app.pulse.core.PulseEndpoints.http(cover),
-                            contentDescription = "Cover picture of ${profile.name}",
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize(),
-                        )
+                        app.pulse.ui.media.ReviewedProfileCoverPhoto(cover, profile.id,
+                            "Cover picture of ${profile.name}", Modifier.fillMaxSize())
                     }
                     Spacer(Modifier.height(12.dp))
                 }
@@ -437,17 +433,8 @@ fun UserPageScreen(
 
 @Composable
 private fun ProfileAvatarPhoto(profile: UserProfile) {
-    val path = profile.avatar
-    if (path != null && path.startsWith("/api/uploads/")) {
-        AsyncImage(
-            model = PulseEndpoints.http(path),
-            contentDescription = "Avatar of " + profile.name,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.size(84.dp).clip(androidx.compose.foundation.shape.CircleShape),
-        )
-    } else {
-        PulseAvatar(name = profile.name, colorHex = profile.color, size = 84.dp)
-    }
+    PulseAvatar(name = profile.name, colorHex = profile.color, size = 84.dp,
+        avatarPath = profile.avatar, avatarSubject = profile.id)
 }
 
 @Composable

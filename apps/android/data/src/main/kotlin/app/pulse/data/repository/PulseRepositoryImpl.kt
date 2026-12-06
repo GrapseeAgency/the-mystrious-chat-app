@@ -1335,6 +1335,16 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    override fun boundProfileAvatar(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override fun boundProfileAvatar(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun readProfileAvatar(subject: String?, path: String): Result<ByteArray> =
+                signedGatewayResult(inSignedGateway(binding) { it.downloadReviewedProfileAvatar(binding.account.owner, subject, path) })
+        }
+    }
+
     override fun boundPrivateAccount(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {
@@ -10143,6 +10153,7 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
                 id = dto.id,
                 name = dto.name,
                 color = dto.color,
+                avatar = dto.avatar,
                 lastReadAt = PulseTime.epochMs(dto.lastReadAt).takeIf { it > 0 },
                 role = dto.role,
                 readMembershipId = dto.readMembershipId,

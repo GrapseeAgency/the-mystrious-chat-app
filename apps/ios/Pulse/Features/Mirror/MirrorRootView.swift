@@ -153,6 +153,8 @@ final class MirrorViewModel: ObservableObject {
         var draft: String? = nil
         var verificationBadge: WireVerificationBadge? = nil
         var groupPhoto: String? = nil
+        var avatarPath: String? = nil
+        var avatarSubject: String? = nil
     }
 
     private var timer: Timer?
@@ -213,7 +215,9 @@ final class MirrorViewModel: ObservableObject {
             streak: summary.myStreak?.count ?? 0,
             draft: (summary.myDraft ?? "").isEmpty ? nil : summary.myDraft,
             verificationBadge: summary.isGroup ? nil : other?.verificationBadge,
-            groupPhoto: summary.isGroup && summary.id.hasPrefix("g_") ? summary.photo : nil
+            groupPhoto: summary.isGroup && summary.id.hasPrefix("g_") ? summary.photo : nil,
+            avatarPath: summary.isGroup || summary.isSelf == true ? nil : other?.avatar,
+            avatarSubject: summary.isGroup || summary.isSelf == true ? nil : other?.id
         )
     }
 
@@ -1342,7 +1346,9 @@ struct MirrorRowView: View {
     let row: MirrorViewModel.MirrorRow
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            MirrorAvatarTile(name: row.title, color: row.color, isGroup: row.isGroup, id: row.id, online: row.online, showPresence: !row.isGroup, size: 50, corner: row.isGroup ? 14 : 25, groupPhoto: row.groupPhoto)
+            MirrorAvatarTile(name: row.title, color: row.color, isGroup: row.isGroup, id: row.id, online: row.online,
+                showPresence: !row.isGroup, size: 50, corner: row.isGroup ? 14 : 25, groupPhoto: row.groupPhoto,
+                avatarPath: row.avatarPath, avatarSubject: row.avatarSubject)
             VStack(alignment: .leading, spacing: 2) {
                 // L1 - name ... streak chip + time (baseline feel)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -1457,7 +1463,10 @@ struct MirrorAvatarTile: View {
     let size: CGFloat
     let corner: CGFloat
     var groupPhoto: String? = nil
+    var avatarPath: String? = nil
+    var avatarSubject: String? = nil
     @Environment(\.signedGroupPhotoSession) private var groupPhotoSession
+    @Environment(\.signedProfileAvatarSession) private var avatarSession
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -1471,6 +1480,11 @@ struct MirrorAvatarTile: View {
             if isGroup, id.hasPrefix("g_"), let groupPhoto, let groupPhotoSession {
                 ProtectedProfileCover(session: groupPhotoSession, subject: id, path: groupPhoto,
                     group: true, transparentPlaceholder: true)
+                    .frame(width: size, height: size)
+                    .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
+                    .accessibilityHidden(true)
+            } else if !isGroup, let avatarPath, let avatarSession {
+                SignedProfileAvatar(session: avatarSession, subject: avatarSubject, asset: avatarPath)
                     .frame(width: size, height: size)
                     .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
                     .accessibilityHidden(true)
@@ -1785,7 +1799,7 @@ private struct MirrorProfileAvatar: View {
                     PulseAvatar(name: model.profile?.name ?? session.viewer?.name ?? "You",
                         color: PulseTheme.color(named: model.profile?.color ?? session.viewer?.color),
                         photoURL: PulseTheme.photoURL(model.profile?.avatar ?? session.viewer?.avatar),
-                        online: false, size: 85)
+                        online: false, size: 85, subject: model.profile?.id ?? session.viewer?.id)
                 }
                 .overlay { ProfileAvatarAura(style: style) }
                 .overlay { ProfileVerificationRim(badge: verification) }
@@ -2285,10 +2299,11 @@ struct MirrorRoomView: View {
                             .frame(width: 44, height: 44)
                     }
                     if let peer=headerPeer {
-                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40).accessibilityHidden(true)
+                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40,personID:peer.id).accessibilityHidden(true)
                     }else{
                         MirrorAvatarTile(name:row.title,color:row.color,isGroup:row.isGroup,id:row.id,online:false,
-                            showPresence:false,size:40,corner:20,groupPhoto: row.groupPhoto).accessibilityHidden(true)
+                            showPresence:false,size:40,corner:20,groupPhoto: row.groupPhoto,
+                            avatarPath: row.avatarPath, avatarSubject: row.avatarSubject).accessibilityHidden(true)
                     }
                     VStack(alignment:.leading,spacing:1){
                         Text(headerPeer.map{PulseDMIdentity.firstName($0.name,fallback:row.title)} ?? row.title)
@@ -3825,7 +3840,9 @@ struct MirrorBubble: View {
                         if let mask = message.mask {
                             MirrorMaskGlyph(avatar: mask.avatar)
                         } else {
-                            MirrorAvatarTile(name: message.integrationLabel ?? (message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : message.sender?.name ?? "?"), color: message.hasUnrevealedMask ? nil : message.sender?.color, isGroup: false, id: message.senderId, online: false, showPresence: false, size: 24, corner: 12)
+                            MirrorAvatarTile(name: message.integrationLabel ?? (message.hasUnrevealedMask || message.anon == true ? message.displayAuthorName : message.sender?.name ?? "?"), color: message.hasUnrevealedMask ? nil : message.sender?.color, isGroup: false, id: message.senderId, online: false, showPresence: false, size: 24, corner: 12,
+                                avatarPath: (message.hasUnrevealedMask || message.anon == true || message.integrationLabel != nil) ? nil : message.sender?.avatar,
+                                avatarSubject: message.senderId)
                         }
                     }.padding(.trailing, 6).padding(.bottom, 20)
                 } else {

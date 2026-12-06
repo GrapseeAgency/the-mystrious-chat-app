@@ -462,7 +462,7 @@ struct ProfileView: View {
                 color: PulseTheme.color(named: prefs.viewer?.color),
                 photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
                 online: presence.online,
-                size: 96,
+                size: 96, subject: prefs.viewer?.id,
             )
             .overlay { ProfileAvatarAura(style: coverStyle) }
             .overlay(alignment: .bottomTrailing) {

@@ -814,7 +814,7 @@ struct ChatsView: View {
                             startDirectMessage(user)
                         } label: {
                             HStack(spacing: 10) {
-                                RowAvatar(name: user.name, colorName: user.color, photoPath: user.avatar, size: 36, groupID: user.id)
+                                RowAvatar(name: user.name, colorName: user.color, photoPath: user.avatar, size: 36, personID: user.id)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(user.name)
                                         .font(.system(size: 14, weight: .semibold))
@@ -1654,6 +1654,7 @@ private struct ConversationRow: View {
                 avatarShape: row.isGroup ? .squircle : .circle,
                 showPresence: !row.isGroup,
                 online: row.online,
+                personID: row.isGroup ? nil : row.conv.members.first(where: { $0.id != viewerId })?.id,
             )
             if selectMode {
                 SelectCheckmark(selected: selected)
@@ -1979,6 +1980,7 @@ private struct SearchMessageRowView: View {
                         colorName: hit.anon == true ? nil : hit.sender?.color,
                         photoPath: hit.anon == true ? nil : hit.sender?.avatar,
                         size: 40,
+                        personID: hit.anon == true ? nil : hit.sender?.id,
                     )
                     if hit.isGroup == true {
                         Image(systemName: "person.2")
@@ -2362,9 +2364,10 @@ private struct ChatActionSheet: View {
             RowAvatar(
                 name: title,
                 colorName: conversation.members.first(where: { $0.id != viewerId })?.color,
-                photoPath: conversation.photo,
+                photoPath: conversation.isGroup ? conversation.photo : conversation.members.first(where: { $0.id != viewerId })?.avatar,
                 size: 44,
                 groupID: conversation.isGroup ? conversation.id : nil,
+                personID: conversation.isGroup ? nil : conversation.members.first(where: { $0.id != viewerId })?.id,
             )
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)

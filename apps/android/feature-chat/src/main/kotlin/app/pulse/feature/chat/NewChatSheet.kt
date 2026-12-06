@@ -517,7 +517,8 @@ fun NewChatSheet(
                                         .padding(horizontal = 6.dp, vertical = 7.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
-                                    PulseAvatar(name = person.name, colorHex = person.color, size = 40.dp)
+                                    PulseAvatar(name = person.name, colorHex = person.color, size = 40.dp,
+                                        avatarPath = person.avatar, avatarSubject = person.id)
                                     Spacer(Modifier.width(10.dp))
                                     Column(Modifier.weight(1f)) {
                                         Text(

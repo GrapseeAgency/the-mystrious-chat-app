@@ -725,6 +725,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotChatContent(chat: Sp
         sizeDp = 36,
         cornerDp = 36,
         photo = chat.conv.avatar,
+        avatarSubject = chat.conv.otherUserId.takeUnless { chat.isGroup },
     )
     Column(Modifier.weight(1f)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -764,6 +765,7 @@ private fun androidx.compose.foundation.layout.RowScope.SpotPersonContent(user: 
         sizeDp = 36,
         cornerDp = 36,
         photo = user.avatar,
+        avatarSubject = user.id,
     )
     Column(Modifier.weight(1f)) {
         Text(

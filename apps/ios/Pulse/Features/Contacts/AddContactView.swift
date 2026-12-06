@@ -113,7 +113,7 @@ struct AddContactView: View {
             } label: {
                 HStack(spacing: 12) {
                     PulseAvatar(name: person.name, color: PulseTheme.color(named: person.color),
-                        photoURL: PulseTheme.photoURL(person.avatar), online: session.isOnline(person.id), size: 44)
+                        photoURL: PulseTheme.photoURL(person.avatar), online: session.isOnline(person.id), size: 44, subject: person.id)
                     VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 6) {
                             Text(person.name).font(.body.weight(.medium)).foregroundStyle(PulseTheme.titleOnPanel)

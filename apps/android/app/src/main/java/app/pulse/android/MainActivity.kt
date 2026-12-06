@@ -718,7 +718,19 @@ fun PulseRoot(
     // live @handle picker). Wait for prefs hydration to avoid a flash.
     val onboarding = hydrated && viewerId == null
 
+    val avatarLoader = remember(boundAccount, accountEpoch, accountReady, appLocked) {
+        if (!accountReady || appLocked || accountEpoch == null) null
+        else boundAccount.boundProfileAvatar()?.let { signed ->
+            val cover = boundAccount.boundProfileCover()
+            app.pulse.ui.media.SignedAvatarLoader(
+                isCurrent = { signed.attachmentSessionKey() == accountEpoch },
+                read = { subject, asset -> signed.readProfileAvatar(subject, asset).getOrNull() },
+                cover = { subject, asset -> cover?.readProfileCover(subject, asset)?.getOrNull() },
+            )
+        }
+    }
     androidx.compose.runtime.CompositionLocalProvider(
+        app.pulse.ui.media.LocalSignedAvatarLoader provides avatarLoader,
         app.pulse.ui.media.LocalChatPhotoSession provides accountEpoch.takeIf { accountReady && !appLocked },
         app.pulse.feature.chat.LocalChatPhotoRepository provides boundAccount.takeIf { accountReady && !appLocked },
     ) {

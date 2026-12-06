@@ -49,6 +49,7 @@ data class ConversationMember(
     val readMembershipId: String? = null,
     val readIntent: String? = null,
     val verificationBadge: VerificationBadge? = null,
+    val avatar: String? = null,
 )
 
 @Serializable

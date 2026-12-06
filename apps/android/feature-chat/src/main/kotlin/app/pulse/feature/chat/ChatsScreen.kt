@@ -1655,6 +1655,8 @@ private fun ConversationRowItem(
                     size = 48.dp,
                     online = online && !conversation.isGroupish,
                     isGroup = conversation.isGroupish,
+                    avatarPath = conversation.avatar.takeUnless { conversation.isGroupish || conversation.isSelf },
+                    avatarSubject = conversation.otherUserId,
                 )
                 val groupPhoto = conversation.avatar.takeIf { conversation.isGroupish && conversation.id.startsWith("g_") }
                 if (groupPhoto != null) ProtectedGroupPhoto(conversation.id, groupPhoto, "Group photo",

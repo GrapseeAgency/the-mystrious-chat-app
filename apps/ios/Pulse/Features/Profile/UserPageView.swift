@@ -187,7 +187,7 @@ struct UserPageView: View {
                 color: PulseTheme.color(named: user.color),
                 photoURL: PulseTheme.photoURL(user.avatar),
                 online: online,
-                size: 96,
+                size: 96, subject: user.id,
             )
             .overlay { ProfileAvatarAura(style: coverStyle) }
             .overlay { ProfileVerificationRim(badge: verifiedProfile) }

@@ -393,6 +393,11 @@ interface PulseRepository {
     suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
         Result.failure(IllegalStateException("Group photo unavailable"))
     fun boundProfileCover(): PulseRepository? = null
+
+    fun boundProfileAvatar(): PulseRepository? = null
+
+    suspend fun readProfileAvatar(subject: String?, path: String): Result<ByteArray> =
+        Result.failure(IllegalStateException("Profile avatar unavailable."))
     suspend fun readProfileCover(subject: String, path: String): Result<ByteArray> =
         Result.failure(IllegalStateException("Profile cover unavailable"))
     fun boundPrivateAccount(): PulseRepository? = null

@@ -177,7 +177,7 @@ struct NewChatSheet: View {
                     color: PulseTheme.color(named: user.color),
                     photoURL: PulseTheme.photoURL(user.avatar),
                     online: online,
-                    size: 46,
+                    size: 46, subject: user.id,
                 )
                 VStack(alignment: .leading, spacing: 2) {
                     Text(user.name)

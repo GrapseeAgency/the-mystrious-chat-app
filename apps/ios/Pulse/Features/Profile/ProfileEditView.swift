@@ -223,7 +223,7 @@ struct ProfileEditView: View {
                         name: viewer?.name ?? "You",
                         color: PulseTheme.color(named: color),
                         photoURL: PulseTheme.photoURL(viewer?.avatar),
-                        size: 64,
+                        size: 64, subject: viewer?.id,
                     )
                 }
                 PhotosPicker(selection: $photoItem, matching: .images) {

@@ -1781,5 +1781,7 @@ private fun Conversation.toRow(presence: Set<String>, viewerId: String?): Conver
         manualUnread = myManualUnread,
         verificationBadge = other?.verificationBadge?.takeUnless { isGroupish },
         groupPhoto = avatar?.takeIf { isGroupish && id.startsWith("g_") },
+        avatarPath = if (!isGroupish && !isSelf) other?.avatar ?: avatar else null,
+        avatarSubject = other?.id?.takeUnless { isGroupish || isSelf },
     )
 }

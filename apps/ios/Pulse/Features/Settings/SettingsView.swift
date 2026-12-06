@@ -192,7 +192,7 @@ struct SettingsView: View {
                     name: prefs.viewer?.name ?? "You",
                     color: PulseTheme.color(named: prefs.viewer?.color),
                     photoURL: PulseTheme.photoURL(prefs.viewer?.avatar),
-                    size: 52,
+                    size: 52, subject: prefs.viewer?.id,
                 )
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
