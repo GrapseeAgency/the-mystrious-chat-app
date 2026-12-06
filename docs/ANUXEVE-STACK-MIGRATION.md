@@ -85,3 +85,27 @@ original inspection behavior is unchanged when no map is supplied.
 No ownership is inferred, no rows are written, and the report never authorizes
 an import or redirect. Reconcile media and unsupported record families and
 approve an isolated rehearsal separately before considering a production cutover.
+
+### Check missing persistent chat attachments against an offline backup
+
+Supply both `--media-manifest /secure/location/media.json` and
+`--media-directory /secure/location/uploads` on a POSIX operator machine.
+Provide a flat, read-only backup separate from the live media tree. The private
+manifest has exactly three keys: integer `version: 1`, `snapshot_sha256` for
+the same SQLite snapshot, and `files`, a list of records containing the
+original stored basename as `name`, byte count as `size_bytes` and lowercase
+SHA-256 as `sha256`. Include only the files approved to fill missing embedded
+payloads. The manifest is capped at 32 MiB and individual files at 128 MiB.
+
+The report counts files whose size agrees with SQLite metadata and whose bytes
+agree with the manifest. It flags missing, unmatched, changed or ambiguous
+files without printing names, hashes, or records. Directory traversal, symlinks,
+hardlinks, URLs, and nonregular files are not followed. Deleted, expiring,
+view-once and anonymous messages are not candidates; a filename also referenced
+by one of those messages is flagged and not opened. It does not inspect backup
+files for stories, avatars, covers or group photos.
+
+A matching digest ties the file to the supplied manifest, not to a proven
+original or authorized room membership. This does not make attachments
+available to anyone, restore expired data, import media, or authorize a
+production cutover.

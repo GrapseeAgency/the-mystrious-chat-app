@@ -8,6 +8,7 @@ import json
 import os
 import re
 import sqlite3
+import stat
 import sys
 from pathlib import Path
 
@@ -99,42 +100,46 @@ class ManifestError(ValueError):
     """A stable redacted diagnostic, never a JSON exception or row value."""
 
 
-def unique_object(pairs):
-    obj = {}
-    for key, value in pairs:
-        if key in obj:
-            raise ManifestError("mapping_duplicate_json_key")
-        obj[key] = value
-    return obj
-
-
-def read_account_map(path, snapshot_hash):
-    if not path.is_file():
-        raise ManifestError("mapping_not_regular_file")
+def snapshot_manifest(path, snapshot_hash, collection, prefix):
+    if not stat.S_ISREG(path.stat(follow_symlinks=False).st_mode):
+        raise ManifestError(prefix + "_not_regular_file")
     signature = identity(path)
-    with path.open("rb") as manifest:
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+    with os.fdopen(os.open(path, flags), "rb") as manifest:
         fstat = os.fstat(manifest.fileno())
-        if (fstat.st_dev, fstat.st_ino) != signature[:2]:
-            raise ManifestError("mapping_changed_while_reading")
+        if not stat.S_ISREG(fstat.st_mode) or (fstat.st_dev, fstat.st_ino) != signature[:2]:
+            raise ManifestError(prefix + "_changed_while_reading")
         raw = manifest.read(MAX_MAP_BYTES + 1)
     if identity(path) != signature:
-        raise ManifestError("mapping_changed_while_reading")
+        raise ManifestError(prefix + "_changed_while_reading")
     if len(raw) > MAX_MAP_BYTES:
-        raise ManifestError("mapping_too_large")
+        raise ManifestError(prefix + "_too_large")
+
+    def unique_object(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ManifestError(prefix + "_duplicate_json_key")
+            obj[key] = value
+        return obj
+
     try:
         doc = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object)
     except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
-        raise ManifestError("mapping_invalid_json") from None
-
-    if (not isinstance(doc, dict) or set(doc) != {"version", "snapshot_sha256", "accounts"}
+        raise ManifestError(prefix + "_invalid_json") from None
+    if (not isinstance(doc, dict) or set(doc) != {"version", "snapshot_sha256", collection}
         or type(doc["version"]) is not int or doc["version"] != 1
-        or not isinstance(doc["accounts"], list)):
-        raise ManifestError("mapping_invalid_format")
+        or not isinstance(doc[collection], list)):
+        raise ManifestError(prefix + "_invalid_format")
     if doc["snapshot_sha256"] != snapshot_hash:
-        raise ManifestError("mapping_snapshot_digest_mismatch")
+        raise ManifestError(prefix + "_snapshot_digest_mismatch")
+    return doc[collection]
 
+
+def read_account_map(path, snapshot_hash):
+    accounts = snapshot_manifest(path, snapshot_hash, "accounts", "mapping")
     links, targets = {}, set()
-    for entry in doc["accounts"]:
+    for entry in accounts:
         if not isinstance(entry, dict) or set(entry) != {"legacy_id", "go_account_id"}:
             raise ManifestError("mapping_invalid_entry")
         source, target = entry["legacy_id"], entry["go_account_id"]
@@ -177,6 +182,129 @@ def inspect_account_map(db, path, snapshot_hash):
             "target_accounts_checked": False, "counts": diagnostics}
 
 
+# Only persistent chat attachments enter this path. A backup must not be
+# used to surface disappearing, view-once, anonymous or deleted media.
+CHAT_ATTACHMENT_ROWS = """
+WITH all_paths(path,restricted) AS (
+ SELECT imagePath, CASE WHEN deletedAt IS NULL AND expiresAt IS NULL AND viewOnce=0 AND anon=0 THEN 0 ELSE 1 END FROM Message
+ UNION ALL
+ SELECT audioPath, CASE WHEN deletedAt IS NULL AND expiresAt IS NULL AND viewOnce=0 AND anon=0 THEN 0 ELSE 1 END FROM Message
+ UNION ALL
+ SELECT filePath, CASE WHEN deletedAt IS NULL AND expiresAt IS NULL AND viewOnce=0 AND anon=0 THEN 0 ELSE 1 END FROM Message
+), normalized(name,restricted) AS (
+ SELECT CASE
+  WHEN substr(path,1,13)='/api/uploads/' THEN substr(path,14)
+  WHEN substr(path,1,9)='/uploads/' THEN substr(path,10)
+  ELSE path END, restricted
+ FROM all_paths WHERE path IS NOT NULL AND trim(path)<>''
+), persistent(name,conflicts) AS (
+ SELECT name, MAX(restricted) FROM normalized GROUP BY name HAVING MIN(restricted)=0
+)
+SELECT n.name, n.conflicts, COUNT(u.name), MAX(u.size),
+ MAX(CASE WHEN typeof(u.bytes)='blob' AND u.size>0 AND length(u.bytes)=u.size THEN 1 ELSE 0 END)
+FROM persistent n LEFT JOIN UploadedFile u ON u.name=n.name GROUP BY n.name,n.conflicts
+"""
+ATTACHMENT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,190}\.[A-Za-z0-9]{1,12}")
+FILE_DIGEST = re.compile(r"[0-9a-f]{64}")
+MAX_RECOVERY_FILE_BYTES = 128 * 1024 * 1024
+
+
+def read_media_manifest(path, snapshot_hash):
+    files = {}
+    for entry in snapshot_manifest(path, snapshot_hash, "files", "media_manifest"):
+        if not isinstance(entry, dict) or set(entry) != {"name", "size_bytes", "sha256"}:
+            raise ManifestError("media_manifest_invalid_entry")
+        name, size, digest = entry["name"], entry["size_bytes"], entry["sha256"]
+        if (not isinstance(name, str) or ATTACHMENT_NAME.fullmatch(name) is None
+            or ".." in name or type(size) is not int or not 1 <= size <= MAX_RECOVERY_FILE_BYTES
+            or not isinstance(digest, str) or FILE_DIGEST.fullmatch(digest) is None):
+            raise ManifestError("media_manifest_invalid_file_metadata")
+        if name in files:
+            raise ManifestError("media_manifest_duplicate_name")
+        files[name] = (size, digest)
+    return files
+
+
+def stat_signature(record):
+    return record.st_dev, record.st_ino, record.st_size, record.st_mtime_ns, record.st_ctime_ns
+
+
+def verify_backup_file(directory, name, expected_size, expected_digest):
+    try:
+        info = os.stat(name, dir_fd=directory, follow_symlinks=False)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            return "backup_file_not_regular"
+        if info.st_size != expected_size:
+            return "backup_file_size_mismatch"
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+        with os.fdopen(os.open(name, flags, dir_fd=directory), "rb") as stream:
+            first = os.fstat(stream.fileno())
+            if not stat.S_ISREG(first.st_mode) or first.st_nlink != 1 or stat_signature(first) != stat_signature(info):
+                return "backup_file_changed"
+            digest = hashlib.sha256()
+            remaining = expected_size
+            for chunk in iter(lambda: stream.read(min(remaining, 1024 * 1024)), b""):
+                remaining -= len(chunk)
+                digest.update(chunk)
+            if (remaining != 0 or stream.read(1) or stat_signature(os.fstat(stream.fileno())) != stat_signature(first)
+                or stat_signature(os.stat(name, dir_fd=directory, follow_symlinks=False)) != stat_signature(first)):
+                return "backup_file_changed"
+            return "backup_file_manifest_match" if digest.hexdigest() == expected_digest else "backup_file_digest_mismatch"
+    except FileNotFoundError:
+        return "backup_file_missing"
+    except OSError:
+        return "backup_file_unreadable"
+
+
+def inspect_media_backup(db, manifest_path, directory, snapshot_hash):
+    files = read_media_manifest(manifest_path, snapshot_hash)
+    outcomes = Counter({
+        key: 0 for key in (
+            "embedded_payload_size_complete", "backup_file_manifest_match", "unsupported_attachment_reference",
+            "attachment_also_referenced_by_restricted_message",
+            "missing_or_ambiguous_upload_metadata", "missing_manifest_entry", "manifest_size_differs_from_snapshot",
+            "backup_file_missing", "backup_file_not_regular", "backup_file_size_mismatch",
+            "backup_file_digest_mismatch", "backup_file_changed", "backup_file_unreadable",
+            "manifest_entries_not_needed_for_recovery",
+        )
+    })
+    unused = set(files)
+    try:
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    except OSError:
+        raise ManifestError("media_backup_directory_unavailable") from None
+    try:
+        first = stat_signature(os.fstat(fd))
+        for name, conflicts, rows, size, embedded in db.execute(CHAT_ATTACHMENT_ROWS):
+            if conflicts:
+                outcomes["attachment_also_referenced_by_restricted_message"] += 1
+            elif not isinstance(name, str) or ATTACHMENT_NAME.fullmatch(name) is None or ".." in name:
+                outcomes["unsupported_attachment_reference"] += 1
+            elif rows != 1 or type(size) is not int or size < 1:
+                outcomes["missing_or_ambiguous_upload_metadata"] += 1
+            elif embedded:
+                outcomes["embedded_payload_size_complete"] += 1
+            elif name not in files:
+                outcomes["missing_manifest_entry"] += 1
+            else:
+                unused.remove(name)
+                expected_size, digest = files[name]
+                if size != expected_size:
+                    outcomes["manifest_size_differs_from_snapshot"] += 1
+                else:
+                    outcomes[verify_backup_file(fd, name, expected_size, digest)] += 1
+        if (stat_signature(os.fstat(fd)) != first
+            or stat_signature(directory.stat(follow_symlinks=False)) != first):
+            raise ManifestError("media_backup_directory_changed")
+    finally:
+        os.close(fd)
+    outcomes["manifest_entries_not_needed_for_recovery"] = len(unused)
+    complete = all(value == 0 for key, value in outcomes.items()
+                   if key not in {"embedded_payload_size_complete", "backup_file_manifest_match"})
+    return {"snapshot_bound": True, "persistent_chat_reference_coverage_complete": complete,
+            "media_ownership_checked": False, "original_bytes_authenticated": False, "counts": dict(outcomes)}
+
+
 def identity(path):
     stat = path.stat()
     return stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
@@ -186,7 +314,7 @@ def has_sidecars(path):
     return any(Path(str(path) + suffix).exists() for suffix in ("-wal", "-shm", "-journal"))
 
 
-def inspect(path, account_map=None):
+def inspect(path, account_map=None, media_manifest=None, media_directory=None):
     signature = identity(path)
     if not path.is_file() or has_sidecars(path):
         raise ValueError("Supply a standalone SQLite backup with no journal or WAL sidecars.")
@@ -204,6 +332,7 @@ def inspect(path, account_map=None):
         raise ValueError("SQLite snapshot changed while hashing.")
     snapshot_hash = digest.hexdigest()
     map_report = None
+    media_report = None
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
@@ -225,6 +354,8 @@ def inspect(path, account_map=None):
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
                 map_report = inspect_account_map(db, account_map, snapshot_hash)
+            if media_manifest is not None:
+                media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
     finally:
         db.close()
     if identity(path) != signature or has_sidecars(path):
@@ -232,6 +363,7 @@ def inspect(path, account_map=None):
     return {
         "snapshot_sha256": snapshot_hash,
         **({"account_map": map_report} if account_map is not None else {}),
+        **({"media_backup": media_report} if media_manifest is not None else {}),
         "legacy_tables_seen": len(tables),
         "counts": counts,
         "missing_required_columns": differences,
@@ -252,9 +384,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path, help="path to a standalone, read-only SQLite backup")
     parser.add_argument("--account-map", type=Path, help="private ownership mapping for this exact snapshot")
+    parser.add_argument("--media-manifest", type=Path, help="private manifest of missing persistent chat attachments")
+    parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
     args = parser.parse_args()
+    if (args.media_manifest is None) != (args.media_directory is None):
+        parser.error("--media-manifest and --media-directory must be used together")
     try:
-        result = inspect(args.snapshot.resolve(strict=True), args.account_map)
+        result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2
@@ -268,7 +404,9 @@ def main():
     print(json.dumps(result, indent=2, sort_keys=True))
     return int(not result["sqlite_quick_check_passed"] or bool(result["foreign_key_violations"])
                or bool(result["missing_required_columns"])
-               or (args.account_map is not None and not (result["account_map"] or {}).get("coverage_complete")))
+               or (args.account_map is not None and not (result["account_map"] or {}).get("coverage_complete"))
+               or (args.media_manifest is not None and not (result["media_backup"] or {}).get(
+                   "persistent_chat_reference_coverage_complete")))
 
 
 if __name__ == "__main__":
