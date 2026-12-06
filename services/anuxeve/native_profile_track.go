@@ -134,6 +134,10 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	if !available {
 		return fail(404, "Profile tracks are unavailable.")
 	}
+	tier, err := membershipAt(ctx, tx, subject)
+	if err != nil {
+		return err
+	}
 	visibility := "private"
 	var revision int64
 	var current profileTrackLink
@@ -145,6 +149,9 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	if write {
 		if *expected != revision {
 			return fail(409, "Your profile track changed elsewhere. Review the current track before saving.")
+		}
+		if !tier.Premium && desired.valid() && (desired != current || wanted == "connections") {
+			return fail(403, "Adding or sharing a profile track requires Pro, Elite or Legacy.")
 		}
 		if desired != current || wanted != visibility {
 			current, visibility, revision = desired, wanted, revision+1
@@ -164,7 +171,7 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	if current.valid() {
 		track = &current
 	}
-	if !own && (visibility != "connections" || track == nil) {
+	if !own && (!tier.Premium || visibility != "connections" || track == nil) {
 		return fail(404, "Profile track unavailable.")
 	}
 	response := map[string]any{"trackVersion": 1, "viewerId": viewer, "subjectId": subject, "track": track}
@@ -172,7 +179,7 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 		response["operationId"] = operation
 	}
 	if own {
-		response["settings"] = map[string]any{"visibility": visibility, "revision": revision}
+		response["settings"] = map[string]any{"visibility": visibility, "revision": revision, "canLink": tier.Premium}
 	}
 	if err := tx.Commit(); err != nil {
 		return err

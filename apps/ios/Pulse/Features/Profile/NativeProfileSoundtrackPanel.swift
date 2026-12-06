@@ -442,17 +442,17 @@ private struct NativeProfileTrackPanel: View {
 
     var body: some View {
         Group {
-            if phase == .active, let scope = signed, receiptScope == scope, let receipt {
+            if phase == .active, let scope = signed, receiptScope == scope, let receipt, receipt.settings?.canLink != false || receipt.track != nil {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Profile track").font(.headline)
-                    if let track = receipt.track {
+                    if let track = receipt.track, receipt.settings?.canLink != false {
                         Button { open(track, scope: scope) } label: {
                             Label("Open in \(track.serviceName)", systemImage: "arrow.up.right.square")
                         }
                         .disabled(action != nil)
                     }
                     if let settings = receipt.settings {
-                        Button(receipt.track == nil ? "Add a track" : "Edit track") {
+                        Button(receipt.track == nil ? "Add a track" : (settings.canLink ? "Edit track" : "Manage track")) {
                             draft = receipt.track?.url?.absoluteString ?? ""
                             shared = settings.visibility == "connections"
                             error = nil
@@ -460,7 +460,7 @@ private struct NativeProfileTrackPanel: View {
                         }
                         .disabled(action != nil)
                         if receipt.track != nil {
-                            Text(settings.visibility == "connections" ? "Connections" : "Only me")
+                            Text(!settings.canLink ? "Hidden" : (settings.visibility == "connections" ? "Connections" : "Only me"))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
@@ -498,6 +498,7 @@ private struct NativeProfileTrackPanel: View {
         NavigationStack {
             Form {
                 Section("Track") {
+                    if reviewed?.canLink == true {
                     TextField("Spotify or YouTube link", text: Binding(get: { draft }, set: {
                         draft = String($0.prefix(2048))
                         shared = false
@@ -510,6 +511,9 @@ private struct NativeProfileTrackPanel: View {
                     Toggle("Share with connections", isOn: $shared)
                     Text("Only you can see it unless you share it. The track opens in its own service and never plays automatically.")
                         .font(.footnote)
+                    } else {
+                        Text("This track is hidden. You can still remove it.")
+                    }
                     if let error { Text(error).foregroundStyle(.red) }
                 }
                 if receipt?.track != nil {
@@ -525,7 +529,7 @@ private struct NativeProfileTrackPanel: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save(scope, remove: false) }
-                        .disabled(action != nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .disabled(action != nil || reviewed?.canLink != true || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }
@@ -543,7 +547,7 @@ private struct NativeProfileTrackPanel: View {
             let fresh = try? await api.profileTrack(subject: subject)
             guard active(scope), fence == operation else { return }
             receipt = fresh
-            guard fresh?.track == track, let url = track.url else {
+            guard fresh?.track == track, fresh?.settings?.canLink != false, let url = track.url else {
                 error = "This track is no longer available."
                 return
             }

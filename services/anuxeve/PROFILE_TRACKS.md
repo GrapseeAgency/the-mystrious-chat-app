@@ -1,10 +1,13 @@
 # Profile track links
 
 Android and iOS show one optional Spotify track or YouTube video beside
-native profile audio. The owner adds, replaces or removes a link, and chooses
+native profile audio. A current Pro, Elite or Legacy owner can add or replace
+a link, and chooses
 Only me or Connections. Editing a link resets the draft audience to Only me;
 sharing the replacement is a separate, explicit choice. A revision prevents
-a stale editor from restoring a removed link or sharing a newer one.
+a stale editor from restoring a removed link or sharing a newer one. On tier
+loss, the link is no longer visible to connections. The owner can still
+remove it.
 
 The gateway stores only the provider and content ID. It does not fetch the
 submitted URL, collect listening history, embed either player, proxy audio,

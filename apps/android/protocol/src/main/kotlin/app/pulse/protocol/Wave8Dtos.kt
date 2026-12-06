@@ -1310,7 +1310,7 @@ data class ProfileTrackReceipt(
     val operationId: String? = null
 ) {
     @kotlinx.serialization.Serializable
-    data class Settings(val visibility: String, val revision: Long)
+    data class Settings(val visibility: String, val revision: Long, val canLink: Boolean)
 
     fun confirmed(viewer: String, subject: String): ProfileTrackReceipt = apply {
         require(trackVersion == 1 && viewerId == viewer && subjectId == subject)

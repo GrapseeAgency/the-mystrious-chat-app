@@ -106,9 +106,11 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
     if (!activeProfile || !active()) return
     val visible = receipt ?: return
     val track = visible.track
+    val canLink = visible.settings?.canLink != false
+    if (!canLink && track == null) return
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("Profile track", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
-        if (track != null) {
+        if (track != null && canLink) {
             TextButton(enabled = action == null, onClick = {
                 if (!active() || action != null) return@TextButton
                 fence = UUID.randomUUID()
@@ -119,7 +121,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                         ensureActive()
                         if (!active()) return@launch
                         receipt = fresh
-                        val destination = fresh?.track?.takeIf { it == track }?.url
+                        val destination = fresh?.takeIf { it.settings?.canLink != false }?.track?.takeIf { it == track }?.url
                         if (destination != null) {
                             try { uriHandler.openUri(destination) }
                             catch (_: IllegalArgumentException) { error = "Couldn’t open ${track.serviceName}." }
@@ -138,9 +140,9 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                     shared = state.visibility == "connections"
                     error = null
                     reviewed = state
-                }) { Text(if (track == null) "Add a track" else "Edit track") }
+                }) { Text(if (track == null) "Add a track" else if (canLink) "Edit track" else "Manage track") }
                 if (track != null) Text(
-                    if (state.visibility == "connections") "Connections" else "Only me",
+                    if (!canLink) "Hidden" else if (state.visibility == "connections") "Connections" else "Only me",
                     Modifier.padding(top = 14.dp), style = MaterialTheme.typography.labelMedium,
                     color = BotanicalChrome.text
                 )
@@ -153,12 +155,13 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         title = { Text("Pin a profile track") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Paste a Spotify track or YouTube link. It opens in that service and never plays automatically.")
-                OutlinedTextField(
+                if (!canLink) Text("This track is hidden. You can still remove it.")
+                else Text("Paste a Spotify track or YouTube link. It opens in that service and never plays automatically.")
+                if (canLink) OutlinedTextField(
                     value = draft, onValueChange = { draft = it.take(2048); shared = false; error = null },
                     enabled = action == null, label = { Text("Track link") }, singleLine = true
                 )
-                TextButton(enabled = action == null && draft.isNotBlank(), onClick = { shared = !shared }) {
+                if (canLink) TextButton(enabled = action == null && draft.isNotBlank(), onClick = { shared = !shared }) {
                     Text(if (shared) "Audience: Connections" else "Audience: Only me")
                 }
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -166,7 +169,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
             }
         },
         confirmButton = {
-            TextButton(enabled = action == null && draft.isNotBlank(), onClick = { save(remove = false) }) { Text("Save") }
+            if (canLink) TextButton(enabled = action == null && draft.isNotBlank(), onClick = { save(remove = false) }) { Text("Save") }
         },
         dismissButton = { TextButton(enabled = action == null, onClick = { reviewed = null }) { Text("Cancel") } }
     )

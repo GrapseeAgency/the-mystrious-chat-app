@@ -8821,6 +8821,7 @@ struct ProfileTrackReceipt: Decodable, Sendable {
     struct Settings: Decodable, Equatable, Sendable {
         let visibility: String
         let revision: Int64
+        let canLink: Bool
     }
 
     let trackVersion: Int
