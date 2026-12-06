@@ -45,14 +45,9 @@ func (s *server) nativeCallAlert(w http.ResponseWriter, r *http.Request) error {
   SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())`, owner, room, call).Scan(&expires)
 	} else {
 		err = tx.QueryRowContext(ctx, `SELECT least(c.ring_until,c.expires_at)
- FROM native_group_calls c JOIN rooms r ON r.id=c.room_id
- JOIN native_group_call_members g ON g.call_id=c.id AND g.account_id=c.ring_by AND g.attempt_id=c.ring_version
+ FROM native_group_calls c JOIN rooms r ON r.id=c.room_id`+nativeGroupRingHostJoin+`
  JOIN accounts viewer ON viewer.id=$1
- WHERE c.room_id=$2 AND c.id=$3 AND c.ring_by<>$1 AND c.ring_until>now() AND c.expires_at>now() AND viewer.presence<>'dnd'
- AND `+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+" AND "+nativeRoomVisible("$1")+`
- AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())
- AND NOT EXISTS(SELECT 1 FROM native_group_call_members x WHERE x.call_id=c.id AND x.account_id=$1
-  AND x.seen_at>now()-interval '45 seconds' AND EXISTS(SELECT 1 FROM sessions ss WHERE ss.token_hash=x.session_hash AND ss.account_id=$1 AND ss.revoked_at IS NULL AND ss.expires_at>now()))`, owner, room, call).Scan(&expires)
+ WHERE c.room_id=$2 AND c.id=$3 AND `+nativeGroupRingEligible(), owner, room, call).Scan(&expires)
 	}
 	// Absence after a valid session is a scoped "do not surface" verdict.
 	// It does not establish whether this call ever existed or who placed it.

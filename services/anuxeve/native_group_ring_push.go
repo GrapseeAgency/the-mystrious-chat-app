@@ -18,15 +18,14 @@ func (s *server) queueNativeGroupRingPush(ctx context.Context, tx *sql.Tx, call 
 		return nil
 	}
 	_, err := tx.ExecContext(ctx, `INSERT INTO native_group_ring_push_outbox(call_id,device_id,device_revision,expires_at)
- SELECT c.id,d.id,d.revision,c.ring_until FROM native_group_calls c
- JOIN rooms r ON r.id=c.room_id JOIN native_group_members gm ON gm.room_id=r.id AND gm.left_at IS NULL
- JOIN accounts a ON a.id=gm.account_id JOIN native_push_devices d ON d.account_id=a.id
- JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=a.id
- WHERE c.id=$1 AND c.ring_until>now() AND c.ring_by<>a.id AND a.presence<>'dnd'
- AND se.revoked_at IS NULL AND se.expires_at>now()
+ SELECT c.id,d.id,d.revision,least(c.ring_until,c.expires_at) FROM native_group_calls c
+ JOIN rooms r ON r.id=c.room_id`+nativeGroupRingHostJoin+`
+ JOIN native_group_members gm ON gm.room_id=r.id AND gm.left_at IS NULL
+ JOIN accounts viewer ON viewer.id=gm.account_id JOIN native_push_devices d ON d.account_id=viewer.id
+ JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=viewer.id
+ WHERE c.id=$1 AND se.revoked_at IS NULL AND se.expires_at>statement_timestamp()
  AND (($2 AND d.platform='android') OR ($3 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
- AND `+nativeRoomVisible("a.id")+`
- AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=a.id AND m.muted_until>now())
+ AND `+nativeGroupRingEligible()+`
  ON CONFLICT DO NOTHING`, call, s.push.firebase != nil, s.push.apple != nil)
 	return err
 }
@@ -68,23 +67,16 @@ func (s *server) authorizedGroupRingPush(ctx context.Context, job nativeGroupRin
 	// The pending row is only a wakeup. Immediately before sending, check both
 	// admissions, the original ring, room access and the current device lease.
 	err := s.db.QueryRowContext(ctx, `SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
- d.revision,d.updated_at,c.room_id,c.id,c.kind,c.ring_by,c.ring_version,a.id,least(q.expires_at,c.ring_until,c.expires_at),
+ d.revision,d.updated_at,c.room_id,c.id,c.kind,c.ring_by,c.ring_version,viewer.id,least(q.expires_at,c.ring_until,c.expires_at),
  coalesce((p.extras->>'notifSound')::boolean,true),d.quiet_start,d.quiet_end,d.quiet_timezone
  FROM native_group_ring_push_outbox q JOIN native_group_calls c ON c.id=q.call_id
- JOIN rooms r ON r.id=c.room_id
- JOIN native_group_call_members g ON g.call_id=c.id AND g.account_id=c.ring_by AND g.attempt_id=c.ring_version
+ JOIN rooms r ON r.id=c.room_id`+nativeGroupRingHostJoin+`
  JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
- JOIN accounts a ON a.id=d.account_id
- JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=a.id
- LEFT JOIN native_settings p ON p.account_id=a.id
- WHERE q.call_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>now()
- AND c.ring_until>now() AND c.expires_at>now() AND a.id<>c.ring_by AND a.presence<>'dnd'
- AND se.revoked_at IS NULL AND se.expires_at>now() AND `+nativeGroupCallMemberLive+" AND "+
-		nativeRoomVisible("g.account_id")+" AND "+nativeRoomVisible("a.id")+`
- AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=a.id AND m.muted_until>now())
- AND NOT EXISTS(SELECT 1 FROM native_group_call_members x JOIN sessions xs ON xs.token_hash=x.session_hash
-   AND xs.account_id=x.account_id AND xs.revoked_at IS NULL AND xs.expires_at>now()
-   WHERE x.call_id=c.id AND x.account_id=a.id AND x.seen_at>now()-interval '45 seconds')`, job.call, job.device, job.attempt).
+ JOIN accounts viewer ON viewer.id=d.account_id
+ JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=viewer.id
+ LEFT JOIN native_settings p ON p.account_id=viewer.id
+ WHERE q.call_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>statement_timestamp()
+ AND se.revoked_at IS NULL AND se.expires_at>statement_timestamp() AND `+nativeGroupRingEligible(), job.call, job.device, job.attempt).
 		Scan(&n.platform, &n.environment, &digest, &ciphertext, &revision, &n.registrationUpdatedAt, &n.room, &n.callID, &n.callMode, &n.ringBy, &n.ringAttempt,
 			&n.recipient, &n.expiresAt, &n.sound, &start, &end, &zone)
 	if errors.Is(err, sql.ErrNoRows) {

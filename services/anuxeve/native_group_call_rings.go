@@ -7,6 +7,22 @@ import (
 	"time"
 )
 
+// Every ring path binds the same call, host admission, room, and recipient.
+const nativeGroupRingHostJoin = ` JOIN native_group_call_members g
+ ON g.call_id=c.id AND g.account_id=c.ring_by AND g.attempt_id=c.ring_version`
+
+func nativeGroupRingEligible() string {
+	return `c.ring_by<>viewer.id AND c.ring_until>statement_timestamp()
+ AND c.expires_at>statement_timestamp() AND viewer.presence<>'dnd'
+ AND ` + nativeGroupCallMemberLive + " AND " + nativeRoomVisible("g.account_id") +
+		" AND " + nativeRoomVisible("viewer.id") + `
+ AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id
+   AND m.account_id=viewer.id AND m.muted_until>statement_timestamp())
+ AND NOT EXISTS(SELECT 1 FROM native_group_call_members joined
+   WHERE joined.call_id=c.id AND joined.account_id=viewer.id AND ` +
+		nativeGroupCallAdmissionLive("joined") + ")"
+}
+
 func (s *server) nativeGroupCallRing(w http.ResponseWriter, r *http.Request) error {
 	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
@@ -75,11 +91,10 @@ func (s *server) nativeGroupCallRing(w http.ResponseWriter, r *http.Request) err
 	if created {
 		// Contents are fetched through the authorized rings feed, not SSE.
 		if _, err = tx.ExecContext(ctx, `INSERT INTO account_events(account_id)
- SELECT gm.account_id FROM rooms r JOIN native_group_members gm ON gm.room_id=r.id
- JOIN accounts a ON a.id=gm.account_id
- WHERE r.id=$1 AND gm.account_id<>$2 AND gm.left_at IS NULL AND a.presence<>'dnd'
- AND `+nativeRoomVisible("gm.account_id")+`
- AND NOT EXISTS(SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=gm.account_id AND m.muted_until>now())`, room, owner); err != nil {
+ SELECT viewer.id FROM native_group_calls c JOIN rooms r ON r.id=c.room_id`+nativeGroupRingHostJoin+`
+ JOIN native_group_members gm ON gm.room_id=r.id AND gm.left_at IS NULL
+ JOIN accounts viewer ON viewer.id=gm.account_id
+ WHERE c.id=$1 AND `+nativeGroupRingEligible(), b.CallID); err != nil {
 			return err
 		}
 		if err = s.queueNativeGroupRingPush(ctx, tx, b.CallID); err != nil {
@@ -129,16 +144,10 @@ func (s *server) nativeGroupCallRings(w http.ResponseWriter, r *http.Request) er
 		return err
 	}
 
-	rows, err := tx.QueryContext(ctx, `SELECT c.id,r.id,c.kind,r.group_name,c.ring_until,a.id,a.name,a.color,a.avatar_path
- FROM native_group_calls c JOIN rooms r ON r.id=c.room_id
- JOIN native_group_call_members g ON g.call_id=c.id AND g.account_id=c.ring_by AND g.attempt_id=c.ring_version
+	rows, err := tx.QueryContext(ctx, `SELECT c.id,r.id,c.kind,r.group_name,least(c.ring_until,c.expires_at),a.id,a.name,a.color,a.avatar_path
+ FROM native_group_calls c JOIN rooms r ON r.id=c.room_id`+nativeGroupRingHostJoin+`
  JOIN accounts a ON a.id=g.account_id JOIN accounts viewer ON viewer.id=$1
- WHERE c.ring_by<>$1 AND c.ring_until>now() AND c.expires_at>now() AND viewer.presence<>'dnd'
- AND `+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+" AND "+nativeRoomVisible("$1")+`
- AND NOT EXISTS (SELECT 1 FROM native_room_mutes m WHERE m.room_id=r.id AND m.account_id=$1 AND m.muted_until>now())
- AND NOT EXISTS (SELECT 1 FROM native_group_call_members x WHERE x.call_id=c.id AND x.account_id=$1
-  AND x.seen_at>now()-interval '45 seconds' AND EXISTS(SELECT 1 FROM sessions ss WHERE ss.token_hash=x.session_hash AND ss.account_id=$1 AND ss.revoked_at IS NULL AND ss.expires_at>now()))
- ORDER BY c.ring_until DESC,c.id LIMIT 21`, owner)
+ WHERE `+nativeGroupRingEligible()+` ORDER BY c.ring_until DESC,c.id LIMIT 21`, owner)
 	if err != nil {
 		return err
 	}

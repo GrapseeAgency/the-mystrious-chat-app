@@ -12,9 +12,14 @@ import (
 )
 
 const nativeGroupCallLimit = 8
-const nativeGroupCallMemberLive = `g.seen_at > now()-interval '45 seconds'
- AND EXISTS (SELECT 1 FROM sessions se WHERE se.token_hash=g.session_hash
-   AND se.account_id=g.account_id AND se.revoked_at IS NULL AND se.expires_at>now())`
+var nativeGroupCallMemberLive = nativeGroupCallAdmissionLive("g")
+
+// alias is an internal SQL identifier, never derived from a request.
+func nativeGroupCallAdmissionLive(alias string) string {
+	return alias + `.seen_at > statement_timestamp()-interval '45 seconds'
+ AND EXISTS (SELECT 1 FROM sessions se WHERE se.token_hash=` + alias + `.session_hash
+   AND se.account_id=` + alias + `.account_id AND se.revoked_at IS NULL AND se.expires_at>statement_timestamp())`
+}
 
 type nativeGroupCallInput struct {
 	Event          string  `json:"event"`
@@ -334,9 +339,10 @@ func leaveNativeGroupCall(ctx context.Context, tx *sql.Tx, room, owner, token st
 }
 
 func renewNativeGroupCall(ctx context.Context, tx *sql.Tx, call, owner, token, attempt string) (bool, error) {
-	updated, err := tx.ExecContext(ctx, `UPDATE native_group_call_members g SET seen_at=now() FROM native_group_calls c
- WHERE c.id=g.call_id AND c.expires_at>now() AND c.id=$1 AND g.account_id=$2 AND g.session_hash=$3 AND g.attempt_id=$4
- AND g.seen_at>now()-interval '45 seconds'`, call, owner, token, attempt)
+	updated, err := tx.ExecContext(ctx, `UPDATE native_group_call_members g SET seen_at=greatest(g.seen_at,statement_timestamp())
+ FROM native_group_calls c JOIN rooms r ON r.id=c.room_id
+ WHERE c.id=g.call_id AND c.expires_at>statement_timestamp() AND c.id=$1 AND g.account_id=$2 AND g.session_hash=$3 AND g.attempt_id=$4
+ AND `+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id"), call, owner, token, attempt)
 	if err != nil {
 		return false, err
 	}
@@ -345,12 +351,16 @@ func renewNativeGroupCall(ctx context.Context, tx *sql.Tx, call, owner, token, a
 }
 
 func (s *server) relayNativeGroupCall(ctx context.Context, tx *sql.Tx, room, owner, token string, b nativeGroupCallInput) error {
-	var targetAttempt string
-	err := tx.QueryRowContext(ctx, `SELECT peer.attempt_id FROM native_group_calls c
+	// Reuse the exact pair scope at the final insert, not just at initial lookup.
+	pairScope := ` FROM native_group_calls c JOIN rooms r ON r.id=c.room_id
  JOIN native_group_call_members own ON own.call_id=c.id AND own.account_id=$3 AND own.session_hash=$4 AND own.attempt_id=$5
  JOIN native_group_call_members peer ON peer.call_id=c.id AND peer.account_id=$6 AND peer.attempt_id=$8
- WHERE c.room_id=$1 AND c.id=$2 AND c.kind=$7 AND c.expires_at>now()`,
-		room, b.CallID, owner, token, b.Attempt, b.To, b.Kind, b.TargetVersion).Scan(&targetAttempt)
+ WHERE c.room_id=$1 AND c.id=$2 AND c.kind=$7 AND c.expires_at>statement_timestamp()
+ AND `+nativeGroupCallAdmissionLive("own")+" AND "+nativeRoomVisible("own.account_id")+
+		" AND "+nativeGroupCallAdmissionLive("peer")+" AND "+nativeRoomVisible("peer.account_id")
+	scope := []any{room, b.CallID, owner, token, b.Attempt, b.To, b.Kind, b.TargetVersion}
+	var targetAttempt string
+	err := tx.QueryRowContext(ctx, "SELECT peer.attempt_id"+pairScope, scope...).Scan(&targetAttempt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return fail(410, "Group call participant unavailable.")
 	}
@@ -382,10 +392,21 @@ func (s *server) relayNativeGroupCall(ctx context.Context, tx *sql.Tx, room, own
 	if count >= 256 {
 		return fail(429, "Group call signal limit reached.")
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO native_group_call_signals(call_id,sender_id,sender_attempt,recipient_id,recipient_attempt,event,digest,payload,expires_at)
- VALUES($1,$2,$3,$4,$5,$6,$7,$8::jsonb,now()+interval '90 seconds')`,
-		b.CallID, owner, b.Attempt, b.To, targetAttempt, b.Event, digest, string(body))
-	return err
+	result, err := tx.ExecContext(ctx, `INSERT INTO native_group_call_signals(call_id,sender_id,sender_attempt,recipient_id,recipient_attempt,event,digest,payload,expires_at)
+ SELECT c.id,own.account_id,own.attempt_id,peer.account_id,peer.attempt_id,$9,$10,$11::jsonb,
+  least(c.expires_at,statement_timestamp()+interval '90 seconds')`+pairScope,
+		append(scope, b.Event, digest, string(body))...)
+	if err != nil {
+		return err
+	}
+	counted, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if counted != 1 {
+		return fail(410, "Group call participant unavailable.")
+	}
+	return nil
 }
 
 func (s *server) nativeGroupCallFeed(w http.ResponseWriter, r *http.Request) error {
@@ -448,8 +469,13 @@ func (s *server) nativeGroupCallFeed(w http.ResponseWriter, r *http.Request) err
 	rows, err := tx.QueryContext(ctx, `SELECT sig.seq,sig.event,sig.payload FROM native_group_call_signals sig
  JOIN native_group_calls c ON c.id=sig.call_id JOIN rooms r ON r.id=c.room_id
  JOIN native_group_call_members g ON g.call_id=sig.call_id AND g.account_id=sig.sender_id AND g.attempt_id=sig.sender_attempt
- WHERE sig.call_id=$1 AND sig.recipient_id=$2 AND sig.recipient_attempt=$3 AND sig.seq>$4 AND sig.expires_at>now()
- AND `+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+" ORDER BY sig.seq LIMIT 65", call, owner, attempt, after)
+ JOIN native_group_call_members recipient ON recipient.call_id=sig.call_id AND recipient.account_id=$2
+  AND recipient.attempt_id=$3 AND recipient.session_hash=$5
+ WHERE sig.call_id=$1 AND sig.recipient_id=$2 AND sig.recipient_attempt=$3 AND sig.seq>$4
+ AND sig.expires_at>statement_timestamp() AND c.expires_at>statement_timestamp()
+ AND `+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+
+		" AND "+nativeGroupCallAdmissionLive("recipient")+" AND "+nativeRoomVisible("recipient.account_id")+
+		" ORDER BY sig.seq LIMIT 65", call, owner, attempt, after, hashToken(bearer(r)))
 	if err != nil {
 		return err
 	}
