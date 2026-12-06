@@ -32,10 +32,12 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  case "join":
   if suspended{return fail(403,"Global Chat access suspended.")}
   if b.RulesVersion!=globalRules{return fail(409,"Read and accept the current rules.")}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO global_members(account_id,rules_version) VALUES($1,$2) ON CONFLICT(account_id) DO UPDATE SET rules_version=excluded.rules_version,joined_at=now() WHERE global_members.rules_version<>excluded.rules_version",owner,globalRules);err!=nil{return err}
+  if err=applyGlobalMembership(ctx,tx,owner,true);err!=nil{return err}
+  if err=writeGlobalMembershipMarker(ctx,tx,owner,true,"","",nil,false);err!=nil{return err}
   reply["joined"]=true;reply["suspended"]=false;reply["rulesVersion"]=globalRules
  case "leave":
-  if _,err=tx.ExecContext(ctx,"DELETE FROM global_members WHERE account_id=$1",owner);err!=nil{return err}
+  if err=applyGlobalMembership(ctx,tx,owner,false);err!=nil{return err}
+  if err=writeGlobalMembershipMarker(ctx,tx,owner,false,"","",nil,false);err!=nil{return err}
   reply["joined"]=false;reply["suspended"]=suspended;reply["rulesVersion"]=globalRules
  case "send":
   if !joined||suspended{return fail(403,"Join Global Chat to send.")}

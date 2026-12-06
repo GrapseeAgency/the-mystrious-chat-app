@@ -119,6 +119,10 @@ func (s *server) globalRead(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	membership, err := s.readGlobalMembership(ctx, tx, owner, joined, suspended)
+	if err != nil {
+		return err
+	}
 	items := []globalMessage{}
 	var next *string
 	if joined && !suspended {
@@ -157,7 +161,8 @@ func (s *server) globalRead(w http.ResponseWriter, r *http.Request) error {
 		Joined, Suspended, CanRemove bool
 		Next                        *string
 		Messages                    []globalMessage
-	}{joined, suspended, true, next, items})
+		MembershipRevision          string
+	}{joined, suspended, true, next, items, membership.Revision})
 	if err != nil {
 		return err
 	}
@@ -170,6 +175,7 @@ func (s *server) globalRead(w http.ResponseWriter, r *http.Request) error {
 		"viewerId": owner, "joined": joined, "suspended": suspended, "rulesVersion": globalRules,
 		"messages": items, "nextCursor": next, "canRemoveOwnMessages": true,
 		"feedSnapshotVersion": 1, "requestedBefore": before, "snapshotToken": token, "unchanged": unchanged,
+		"membership": membership,
 	})
 	return nil
 }

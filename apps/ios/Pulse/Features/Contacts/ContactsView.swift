@@ -972,14 +972,16 @@ private struct GlobalChatPresentationScope: Hashable {
  let epoch: UUID
  let owner: String
  let gateway: URL
+ let credential: String
 }
 
 @MainActor
 struct AnuxeveGlobalChatPanel:View{
  @ObservedObject var session:PulseSession
  var body: some View {
-  if let owner=session.viewer?.id,session.api.userId==owner,session.api.authToken != nil {
-   let scope=GlobalChatPresentationScope(epoch:session.sessionGeneration,owner:owner,gateway:session.api.baseURL)
+  if let owner=session.viewer?.id,session.api.userId==owner,
+     let credential=session.api.authToken,!credential.isEmpty {
+   let scope=GlobalChatPresentationScope(epoch:session.sessionGeneration,owner:owner,gateway:session.api.baseURL,credential:credential)
    ScopedAnuxeveGlobalChatPanel(session:session,scope:scope).id(scope)
   }
  }
@@ -1004,6 +1006,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var intent:AnuxeveGlobalAction?
  @State private var removeId:String?
  @State private var pendingSend:String?
+ @State private var pendingMembership:GlobalMembershipIntent?
+ @State private var membershipReady=false
+ @State private var membershipError:String?
+ @State private var membershipRetry=0
+ private struct MembershipWork:Equatable {
+  let intent:GlobalMembershipIntent
+  let send:Bool
+  var cancel:Bool=false
+ }
+ @State private var membershipWork:MembershipWork?
  @State private var trackingReady=false
  @State private var trackingError:String?
  @State private var trackingRevision=0
@@ -1014,19 +1026,63 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var recoveryCheck:GlobalSendResolution?
  @State private var cancelReview:String?
  @State private var globalTailVisible=false
- private var busy:Bool{intent != nil || recoveryCheck != nil}
+ private var busy:Bool{intent != nil || recoveryCheck != nil || membershipWork != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
+ private var membershipJournal:PulseGlobalMembershipJournal{.init(owner:scope.owner,gateway:scope.gateway)}
+ private func beginMembership(_ join:Bool) {
+  guard !busy,pendingMembership==nil,membershipReady,let state=freshPage()?.membership,
+        state.joined != join,!join || !state.suspended else{return}
+  let intent=GlobalMembershipIntent(join:join,rulesVersion:state.rulesVersion,
+      reviewedRevision:state.revision,operationId:UUID().uuidString.lowercased())
+  membershipWork=MembershipWork(intent:intent,send:true)
+ }
+ private func reconcileMembership(_ request:MembershipWork?) async {
+  let api=session.api
+  guard let request,opened,owns(api),membershipReady else{return}
+  defer{if sameScope(api),membershipWork==request{membershipWork=nil}}
+  let intent=request.intent
+  guard pendingMembership==nil ? (request.send && !request.cancel) : pendingMembership==intent else{return}
+  membershipError=nil;notice=nil
+  do{
+   if request.send {
+    try membershipJournal.record(intent)
+    pendingMembership=intent
+   }
+   guard opened,owns(api),membershipWork==request else{return}
+   let submitted:GlobalMembershipReceipt?
+   if request.send {
+    do{submitted=try await api.changeGlobalMembership(intent,cancel:request.cancel)}
+    catch is CancellationError{throw CancellationError()}
+    catch{submitted=nil}
+   }else{submitted=nil}
+   guard opened,owns(api),membershipWork==request else{return}
+   let observed:GlobalMembershipReceipt
+   if let submitted { observed=submitted }
+   else { observed=try await api.globalMembership() }
+   guard opened,owns(api),pendingMembership==intent,membershipWork==request else{return}
+   if observed.confirms(owner:scope.owner,intent:intent) {
+    try membershipJournal.remove(intent);pendingMembership=nil
+    if observed.cancelled != true && !intent.join {draft="";sendKey=nil}
+    latest();revision+=1
+    notice=observed.cancelled==true ? "Pending membership change cancelled." :
+        (intent.join ? "Joined Global Chat." : "Left Global Chat.")
+   }else if observed.revision != intent.reviewedRevision {
+    try membershipJournal.remove(intent);pendingMembership=nil;latest();revision+=1
+    membershipError="Membership changed. Review the current choice before trying again."
+   }else{
+    membershipError="Membership change isn’t confirmed. You can check again or retry the same choice."
+   }
+  }catch is CancellationError{return}
+  catch{if opened,owns(api){membershipError="Couldn’t confirm the membership choice. Check again."}}
+ }
  private func freshPage()->AnuxeveGlobalPage? {
   guard opened,owns(session.api),let deadline=pageDeadline,deadline > ContinuousClock().now else{return nil}
   return page
  }
  private func mayDispatch(_ action:AnuxeveGlobalAction)->Bool {
-  if action.action=="leave" { return true }
-  guard let reviewed=freshPage(),!reviewed.suspended else{return false}
-  if action.action=="join" { return !reviewed.joined && reviewed.rulesVersion==action.rulesVersion }
-  guard reviewed.joined else{return false}
+  guard let reviewed=freshPage(),!reviewed.suspended,reviewed.joined else{return false}
   switch action.action {
-  case "send":return true
+  case "send":return membershipReady && pendingMembership==nil
   case "report":return reviewed.messages.contains{$0.id==action.messageId && $0.authorId != scope.owner}
   case "remove":return reviewed.canRemoveOwnMessages==true &&
       reviewed.messages.contains{$0.id==action.messageId && $0.authorId==scope.owner}
@@ -1045,6 +1101,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     if let actionError{Text(actionError).font(.caption).foregroundStyle(.red)}
     if let notice{Text(notice).font(.caption).foregroundStyle(.secondary)}
     if let trackingError{Text(trackingError).font(.caption).foregroundStyle(.red)}
+    if let membershipError{Text(membershipError).font(.caption).foregroundStyle(.red)}
+    if !membershipReady,membershipError != nil {
+     Button("Reload membership recovery"){membershipRetry+=1}.disabled(busy)
+    }
+    if let choice=pendingMembership {
+     Text(choice.join ? "A request to join is being tracked." : "A request to leave is being tracked.").font(.caption)
+     Button("Check membership"){membershipWork=MembershipWork(intent:choice,send:false)}.disabled(busy)
+     Button("Retry same choice"){membershipWork=MembershipWork(intent:choice,send:true)}.disabled(busy)
+     Button("Cancel pending change"){membershipWork=MembershipWork(intent:choice,send:true,cancel:true)}.disabled(busy)
+    }
     if !trackingReady,trackingError != nil{
      Button("Reload recovery"){trackingRevision+=1}.disabled(busy)
     }
@@ -1072,10 +1138,17 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
      if !p.joined{
       Text("Global Chat").font(.headline)
       Text("Your display name, username and messages are visible to joined members. Do not share private information, harass others or post spam. Leaving does not erase published messages.").font(.caption)
-      Button("Accept rules and join"){intent=AnuxeveGlobalAction(action:"join",rulesVersion:p.rulesVersion)}.buttonStyle(.borderedProminent).disabled(p.suspended || busy)
+      if p.membership==nil{Text("This server doesn’t support reviewed membership changes.").font(.caption)}
+      Button("Accept rules and join"){beginMembership(true)}.buttonStyle(.borderedProminent)
+       .disabled(p.suspended || busy || p.membership==nil || !membershipReady || pendingMembership != nil)
       if p.suspended{Text("Your access is suspended.")}
      }else{
-      HStack{Text("Global Chat").font(.headline);Spacer();Button("Leave",role:.destructive){intent=AnuxeveGlobalAction(action:"leave")}.disabled(busy)}
+      HStack{
+       Text("Global Chat").font(.headline);Spacer()
+       Button("Leave",role:.destructive){beginMembership(false)}
+        .disabled(busy || p.membership==nil || !membershipReady || pendingMembership != nil)
+      }
+      if p.membership==nil{Text("This server doesn’t support reviewed membership changes.").font(.caption)}
       ScrollViewReader{proxy in
        ScrollView{
         LazyVStack(alignment:.leading,spacing:10){
@@ -1111,13 +1184,13 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
         let clipped=AnuxeveGlobalText.clip($0)
         if AnuxeveGlobalText.trimmed(clipped) != content {sendKey=nil;actionError=nil}
         draft=clipped
-       }),axis:.vertical).textFieldStyle(.roundedBorder).disabled(busy || !trackingReady || pendingSend != nil)
+       }),axis:.vertical).textFieldStyle(.roundedBorder).disabled(busy || !trackingReady || pendingSend != nil || !membershipReady || pendingMembership != nil)
        Text("\(AnuxeveGlobalText.count(draft)) / \(AnuxeveGlobalText.limit)").font(.caption)
        Button(busy ? "Confirming…" : pendingSend == nil ? "Send" : "Retry same message"){
         let key=sendKey ?? UUID().uuidString.lowercased();sendKey=key
         intent=AnuxeveGlobalAction(action:"send",content:content,clientId:key)
        }.buttonStyle(.borderedProminent)
-        .disabled(busy || !trackingReady || content.isEmpty || (pendingSend != nil && pendingSend != sendKey))
+        .disabled(busy || !trackingReady || !membershipReady || pendingMembership != nil || content.isEmpty || (pendingSend != nil && pendingSend != sendKey))
       }
      }
     }else if pageError==nil{ProgressView()}else{Button("Retry feed"){revision+=1}}
@@ -1139,7 +1212,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .onChange(of:scenePhase){_,phase in
    if phase != .active {
-    page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil
+    page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil;membershipWork=nil
    }
   }
   .task(id:pageDeadline) {
@@ -1149,6 +1222,14 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    guard !Task.isCancelled,pageDeadline==deadline else{return}
    page=nil;pageDeadline=nil;removeId=nil
    if opened,owns(session.api){pageError="Feed access needs a fresh confirmation."}
+  }
+  .task(id:membershipWork){await reconcileMembership(membershipWork)}
+  .task(id:"\(opened):\(membershipRetry):\(scenePhase)"){
+   membershipReady=false;pendingMembership=nil
+   guard opened,owns(session.api) else{return}
+   membershipError=nil
+   do{pendingMembership=try membershipJournal.pending();membershipReady=true}
+   catch{membershipError="Couldn’t load membership recovery."}
   }
   .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
    let api=session.api
@@ -1280,7 +1361,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  private func sameScope(_ api:PulseAPIClient)->Bool{
   session.sessionGeneration==scope.epoch && session.viewer?.id==scope.owner &&
    api.userId==scope.owner && api.baseURL==scope.gateway && session.api.baseURL==scope.gateway &&
-   api.authToken != nil && session.api.authToken==api.authToken
+   api.authToken==scope.credential && session.api.authToken==scope.credential
  }
  private func owns(_ api:PulseAPIClient)->Bool{
   !Task.isCancelled && scenePhase == .active && session.isForeground && sameScope(api)

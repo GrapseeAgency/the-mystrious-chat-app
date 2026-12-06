@@ -3461,6 +3461,22 @@ class PulseApi(
             PulseJson.decodeFromJsonElement(app.pulse.protocol.AnuxeveGlobalPage.serializer(), root).adopting(owner, before, known)
         }
     }
+    suspend fun globalMembership(owner:String):PulseResult<app.pulse.protocol.GlobalMembershipReceipt> =
+        get("/api/anuxeve/global-chat/membership", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.GlobalMembershipReceipt.serializer(),it)
+                .also { receipt -> require(receipt.valid(owner)) }
+        }
+
+    suspend fun changeGlobalMembership(owner:String,intent:app.pulse.protocol.GlobalMembershipIntent,cancel:Boolean):
+        PulseResult<app.pulse.protocol.GlobalMembershipReceipt> =
+        post("/api/anuxeve/global-chat/membership",buildJsonObject {
+            put("userId",owner);put("join",intent.join);put("rulesVersion",intent.rulesVersion);put("cancel",cancel)
+            put("reviewedRevision",intent.reviewedRevision);put("operationId",intent.operationId)
+        }) { raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.GlobalMembershipReceipt.serializer(),raw)
+                .also { require(it.confirms(owner,intent)) }
+        }
+
     suspend fun anuxeveGlobalAction(owner:String,action:app.pulse.protocol.AnuxeveGlobalAction):PulseResult<app.pulse.protocol.AnuxeveGlobalReceipt> =
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}

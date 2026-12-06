@@ -504,7 +504,8 @@ data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:Strin
 }
 @Serializable
 data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null,val canRemoveOwnMessages:Boolean=false,
- val feedSnapshotVersion:Int?=null,val requestedBefore:String?=null,val snapshotToken:String?=null,val unchanged:Boolean?=null){
+ val feedSnapshotVersion:Int?=null,val requestedBefore:String?=null,val snapshotToken:String?=null,val unchanged:Boolean?=null,
+ val membership:GlobalMembershipReceipt?=null){
  fun tokenFor(owner:String,before:String):String? = snapshotToken?.takeIf{
   feedSnapshotVersion==1&&viewerId==owner&&requestedBefore==before&&unchanged==false&&
    it.length==64&&it.all{c->c in '0'..'9'||c in 'a'..'f'}
@@ -518,7 +519,7 @@ data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspende
   if(!same)return confirmed(owner,before)
   require(known!=null&&known.tokenFor(owner,before)==token&&messages.isEmpty()&&
    joined==known.joined&&suspended==known.suspended&&rulesVersion==known.rulesVersion&&
-   nextCursor==known.nextCursor&&canRemoveOwnMessages==known.canRemoveOwnMessages){"Global Chat snapshot was not confirmed."}
+   nextCursor==known.nextCursor&&canRemoveOwnMessages==known.canRemoveOwnMessages&&membership==known.membership){"Global Chat snapshot was not confirmed."}
   return known
  }
  fun removingMessage(id:String):AnuxeveGlobalPage=copy(messages=messages.filterNot{it.id==id},
@@ -529,8 +530,29 @@ data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspende
       nextCursor.matches(Regex("u?[0-9]{1,19}\\.[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"))&&
       nextCursor.endsWith("."+messages.last().id)))
   require((joined&&!suspended)||(messages.isEmpty()&&nextCursor==null))
+  require(membership?.let { it.valid(owner) && it.joined==joined && it.suspended==suspended && it.rulesVersion==rulesVersion } != false)
   return this
  }
+}
+private val membershipRevision = Regex("[a-f0-9]{64}")
+
+@Serializable
+data class GlobalMembershipIntent(val join:Boolean,val rulesVersion:String,val reviewedRevision:String,val operationId:String) {
+ fun valid() = rulesVersion == "global-v1" && membershipRevision.matches(reviewedRevision) && isGlobalSendId(operationId)
+}
+
+@Serializable
+data class GlobalMembershipReceipt(val version:Int,val viewerId:String,val revision:String,val joined:Boolean,
+ val suspended:Boolean,val rulesVersion:String,val operationId:String?=null,val reviewedRevision:String?=null,
+ val requestedJoin:Boolean?=null,val cancelled:Boolean=false) {
+ fun valid(owner:String):Boolean = version==1 && owner.isNotBlank() && viewerId==owner &&
+  rulesVersion=="global-v1" && membershipRevision.matches(revision) &&
+  (if(operationId==null)reviewedRevision==null && requestedJoin==null && !cancelled else isGlobalSendId(operationId) &&
+      reviewedRevision?.let(membershipRevision::matches)==true && reviewedRevision!=revision &&
+      requestedJoin!=null && (cancelled||requestedJoin==joined))
+ fun confirms(owner:String, intent:GlobalMembershipIntent):Boolean =
+  valid(owner) && intent.valid() && requestedJoin==intent.join && rulesVersion==intent.rulesVersion &&
+      operationId==intent.operationId && reviewedRevision==intent.reviewedRevision
 }
 @Serializable
 data class AnuxeveGlobalAction(val action:String,val content:String?=null,val clientId:String?=null,val messageId:String?=null,val reason:String?=null,val rulesVersion:String?=null)

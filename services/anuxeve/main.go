@@ -347,6 +347,8 @@ func (s *server) routes() http.Handler{
  route(m,"PATCH /api/anuxeve/discovery/boost",s.nativeDiscoveryBoost)
  route(m,"GET /api/anuxeve/global-chat",s.globalRead)
  route(m,"POST /api/anuxeve/global-chat",s.globalAction)
+ route(m,"GET /api/anuxeve/global-chat/membership",s.nativeGlobalMembership)
+ route(m,"POST /api/anuxeve/global-chat/membership",s.nativeGlobalMembership)
  route(m,"POST /api/anuxeve/global-chat/action-receipt",s.globalModerationReceipt)
  route(m,"POST /api/anuxeve/global-chat/receipt",s.globalSendReceipt)
  route(m,"POST /api/anuxeve/global-chat/cancel-send",s.globalCancelSend)

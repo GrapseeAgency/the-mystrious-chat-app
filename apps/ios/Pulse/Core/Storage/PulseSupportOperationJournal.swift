@@ -108,3 +108,56 @@ struct PulseGlobalSendJournal {
         try FileManager.default.removeItem(at: location().1)
     }
 }
+
+@MainActor
+struct PulseGlobalMembershipJournal {
+    let owner: String
+    let gateway: URL
+
+    private func location() throws -> (URL, URL) {
+        let root = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                              appropriateFor: nil, create: true)
+        let dir = root.appendingPathComponent("global-membership-recovery-v1", isDirectory: true)
+        let scope = "\(owner.utf8.count):\(owner)\(gateway.absoluteString)"
+        let name = SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
+        return (dir, dir.appendingPathComponent(name + ".json"))
+    }
+
+    func pending() throws -> GlobalMembershipIntent? {
+        let (_, file) = try location()
+        let handle: FileHandle
+        do { handle = try FileHandle(forReadingFrom: file) }
+        catch let error as CocoaError where error.code == .fileReadNoSuchFile || error.code == .fileNoSuchFile { return nil }
+        defer { try? handle.close() }
+        guard let bytes = try handle.read(upToCount: 1025), (1...1024).contains(bytes.count) else {
+            throw CocoaError(.coderReadCorrupt)
+        }
+        let intent = try JSONDecoder().decode(GlobalMembershipIntent.self, from: bytes)
+        guard intent.valid else { throw CocoaError(.coderReadCorrupt) }
+        return intent
+    }
+
+    func record(_ intent: GlobalMembershipIntent) throws {
+        guard intent.valid else { throw CocoaError(.coderInvalidValue) }
+        let existing = try pending()
+        if existing == intent { return }
+        guard existing == nil else { throw CocoaError(.fileWriteFileExists) }
+        var (dir, file) = try location()
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try dir.setResourceValues(values)
+        try JSONEncoder().encode(intent).write(to: file, options: [.atomic, .completeFileProtection])
+        let handle = try FileHandle(forWritingTo: file)
+        defer { try? handle.close() }
+        try handle.synchronize()
+        guard try pending() == intent else { throw CocoaError(.fileWriteUnknown) }
+    }
+
+    func remove(_ intent: GlobalMembershipIntent) throws {
+        guard let existing = try pending() else { return }
+        guard existing == intent else { throw CocoaError(.fileWriteUnknown) }
+        try FileManager.default.removeItem(at: location().1)
+    }
+}

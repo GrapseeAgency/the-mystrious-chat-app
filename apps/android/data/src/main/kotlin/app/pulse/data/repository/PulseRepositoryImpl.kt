@@ -10607,8 +10607,12 @@ class PulseRepositoryImpl constructor(
             }
         }
     }
-    override fun globalChatScope(): PulseRepository.GlobalChatScope? = pushRegistrationScope()?.let {
-        PulseRepository.GlobalChatScope(it.owner, it.epoch, it.gateway)
+    override fun globalChatScope(): PulseRepository.GlobalChatScope? {
+        val scope = pushRegistrationScope() ?: return null
+        val credential = sessionTokenStore.cached?.takeIf { it.isNotBlank() } ?: return null
+        val fingerprint = java.security.MessageDigest.getInstance("SHA-256").digest(credential.encodeToByteArray())
+        return PulseRepository.GlobalChatScope(scope.owner, scope.epoch, scope.gateway,
+            android.util.Base64.encodeToString(fingerprint, android.util.Base64.NO_WRAP))
     }
 
     private suspend fun <T> inGlobalChatScope(
@@ -10635,6 +10639,32 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveGlobalPage(scope: PulseRepository.GlobalChatScope, before: String,
         known: app.pulse.protocol.AnuxeveGlobalPage?): Result<app.pulse.protocol.AnuxeveGlobalPage?> =
         anuxevePreview(inGlobalChatScope(scope) { it.anuxeveGlobalPage(scope.owner, before, known) })
+
+    override suspend fun globalMembership(scope:PulseRepository.GlobalChatScope) =
+        signedGatewayResult(inGlobalChatScope(scope) { it.globalMembership(scope.owner) })
+
+    override suspend fun changeGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent,cancel:Boolean) =
+        signedGatewayResult(inGlobalChatScope(scope) { it.changeGlobalMembership(scope.owner,intent,cancel) })
+
+    private suspend fun <T> withGlobalMembershipJournal(scope:PulseRepository.GlobalChatScope, action:(GlobalMembershipJournal)->T):T =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            check(globalChatScope()==scope) { "Global Chat account changed." }
+            val key = "${scope.owner.length}:${scope.owner}${scope.gateway}"
+            val digest = java.security.MessageDigest.getInstance("SHA-256").digest(key.encodeToByteArray())
+                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+            val result = action(GlobalMembershipJournal(java.io.File(context.noBackupFilesDir, "global-membership/$digest.json")))
+            check(globalChatScope()==scope) { "Global Chat account changed." }
+            result
+        }
+
+    override suspend fun pendingGlobalMembership(scope:PulseRepository.GlobalChatScope) =
+        withGlobalMembershipJournal(scope) { it.pending() }
+
+    override suspend fun recordGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent) =
+        withGlobalMembershipJournal(scope) { it.record(intent) }
+
+    override suspend fun forgetGlobalMembership(scope:PulseRepository.GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent) =
+        withGlobalMembershipJournal(scope) { it.remove(intent) }
 
     override suspend fun anuxeveGlobalAction(scope: PulseRepository.GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction):
         Result<app.pulse.protocol.AnuxeveGlobalReceipt> =

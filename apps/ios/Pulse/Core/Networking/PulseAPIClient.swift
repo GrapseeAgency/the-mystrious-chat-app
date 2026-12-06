@@ -2123,6 +2123,24 @@ public struct PulseAPIClient: Sendable {
             return adopted
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
+    func globalMembership() async throws -> GlobalMembershipReceipt {
+        let receipt: GlobalMembershipReceipt = try await signedFreshRead("/api/anuxeve/global-chat/membership")
+        guard receipt.valid(owner:userId) else { throw Failure(kind:.validation,message:"Membership was not confirmed.") }
+        return receipt
+    }
+
+    func changeGlobalMembership(_ intent:GlobalMembershipIntent,cancel:Bool) async throws -> GlobalMembershipReceipt {
+        guard intent.valid else { throw Failure(kind:.validation,message:"Review the current Global Chat membership.") }
+        let body:[String:Any] = ["userId":userId,"join":intent.join,"rulesVersion":intent.rulesVersion,
+                                 "reviewedRevision":intent.reviewedRevision,"operationId":intent.operationId,"cancel":cancel]
+        let raw=try await postRaw("/api/anuxeve/global-chat/membership",body:body,rejectsRedirects:true)
+        let receipt=try decoder.decode(GlobalMembershipReceipt.self,from:raw)
+        guard receipt.confirms(owner:userId,intent:intent) else {
+            throw Failure(kind:.validation,message:"Membership change was not confirmed.")
+        }
+        return receipt
+    }
+
     public func anuxeveGlobalAction(_ action:AnuxeveGlobalAction) async throws -> AnuxeveGlobalReceipt{
         var body:[String:Any]=["action":action.action]
         if let v=action.content{body["content"]=v};if let v=action.clientId{body["clientId"]=v}
@@ -7315,10 +7333,47 @@ public struct AnuxeveGlobalMessage:Decodable,Sendable,Identifiable{
  let authorId:String,name:String,username:String?,content:String,createdAt:String
  var valid:Bool{id.range(of:"^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$",options:.regularExpression) != nil && !authorId.isEmpty && (1...AnuxeveGlobalText.limit).contains(AnuxeveGlobalText.count(content))}
 }
+private func validGlobalMembershipRevision(_ value:String)->Bool {
+    value.utf8.count==64 && value.utf8.allSatisfy{ (48...57).contains($0) || (97...102).contains($0) }
+}
+struct GlobalMembershipIntent:Codable,Sendable,Equatable {
+    let join:Bool
+    let rulesVersion:String
+    let reviewedRevision:String
+    let operationId:String
+    var valid:Bool {
+        rulesVersion=="global-v1" && validGlobalMembershipRevision(reviewedRevision) &&
+        AnuxeveGlobalSendReceipt.validId(operationId)
+    }
+}
+struct GlobalMembershipReceipt:Decodable,Sendable,Equatable {
+    let version:Int
+    let viewerId:String,revision:String
+    let joined:Bool,suspended:Bool
+    let rulesVersion:String
+    let operationId:String?,reviewedRevision:String?
+    let requestedJoin:Bool?,cancelled:Bool?
+    func valid(owner:String)->Bool {
+        guard version==1,!owner.isEmpty,viewerId==owner,rulesVersion=="global-v1",
+              validGlobalMembershipRevision(revision) else{return false}
+        if let operationId,let reviewedRevision,let requestedJoin {
+            return AnuxeveGlobalSendReceipt.validId(operationId) &&
+                validGlobalMembershipRevision(reviewedRevision) && reviewedRevision != revision &&
+                (cancelled==true || requestedJoin==joined)
+        }
+        return operationId==nil && reviewedRevision==nil && requestedJoin==nil && cancelled != true
+    }
+    func confirms(owner:String,intent:GlobalMembershipIntent)->Bool {
+        valid(owner:owner) && intent.valid && requestedJoin==intent.join && rulesVersion==intent.rulesVersion &&
+        operationId==intent.operationId && reviewedRevision==intent.reviewedRevision
+    }
+}
+
 public struct AnuxeveGlobalPage:Decodable,Sendable{
  let viewerId:String,joined:Bool,suspended:Bool,rulesVersion:String,messages:[AnuxeveGlobalMessage],nextCursor:String?
  let canRemoveOwnMessages:Bool?
  let feedSnapshotVersion:Int?,requestedBefore:String?,snapshotToken:String?,unchanged:Bool?
+ var membership:GlobalMembershipReceipt?=nil
  private static func validSnapshotToken(_ token:String)->Bool{
   token.utf8.count==64&&token.utf8.allSatisfy{(48...57).contains($0)||(97...102).contains($0)}
  }
@@ -7336,20 +7391,22 @@ public struct AnuxeveGlobalPage:Decodable,Sendable{
   if !unchanged{return confirmed(owner:owner,before:before) ? self:nil}
   guard let known,known.tokenFor(owner:owner,before:before)==snapshotToken,messages.isEmpty,
         joined==known.joined,suspended==known.suspended,rulesVersion==known.rulesVersion,
-        nextCursor==known.nextCursor,canRemoveOwnMessages==known.canRemoveOwnMessages else{return nil}
+        nextCursor==known.nextCursor,canRemoveOwnMessages==known.canRemoveOwnMessages,membership==known.membership else{return nil}
   return known
  }
  func removingMessage(_ id:String)->Self{
   Self(viewerId:viewerId,joined:joined,suspended:suspended,rulesVersion:rulesVersion,
        messages:messages.filter{$0.id != id},nextCursor:nextCursor,canRemoveOwnMessages:canRemoveOwnMessages,
-       feedSnapshotVersion:nil,requestedBefore:nil,snapshotToken:nil,unchanged:nil)
+       feedSnapshotVersion:nil,requestedBefore:nil,snapshotToken:nil,unchanged:nil,membership:membership)
  }
  func confirmed(owner:String,before:String="")->Bool{
   viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&
   Set(messages.map(\.id)).count==messages.count && (nextCursor==nil || (messages.count==40 && nextCursor != before &&
        nextCursor?.range(of:#"^u?[0-9]{1,19}\.[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$"#,options:.regularExpression) != nil &&
        nextCursor?.hasSuffix("."+(messages.last?.id ?? ""))==true)) &&
-  ((joined && !suspended) || (messages.isEmpty && nextCursor==nil))
+  ((joined && !suspended) || (messages.isEmpty && nextCursor==nil)) &&
+  (membership.map { $0.valid(owner:owner) && $0.joined==joined &&
+      $0.suspended==suspended && $0.rulesVersion==rulesVersion } ?? true)
  }
 }
 public struct AnuxeveGlobalAction:Equatable,Sendable{

@@ -1363,10 +1363,20 @@ interface PulseRepository {
     suspend fun anuxeveTree(): Result<app.pulse.protocol.AnuxeveTreeDto?> = Result.success(null)
     suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?> = Result.success(null)
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
-    data class GlobalChatScope(val owner: String, val session: String, val gateway: String)
+    data class GlobalChatScope(val owner: String, val session: String, val gateway: String, val credentialFingerprint: String)
     fun globalChatScope(): GlobalChatScope? = null
     suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String,
         known: app.pulse.protocol.AnuxeveGlobalPage? = null): Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
+    suspend fun globalMembership(scope:GlobalChatScope):Result<app.pulse.protocol.GlobalMembershipReceipt> =
+        Result.failure(UnsupportedOperationException("Global Chat membership unavailable"))
+    suspend fun changeGlobalMembership(scope:GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent,cancel:Boolean):
+        Result<app.pulse.protocol.GlobalMembershipReceipt> =
+        Result.failure(UnsupportedOperationException("Global Chat membership unavailable"))
+    suspend fun pendingGlobalMembership(scope:GlobalChatScope):app.pulse.protocol.GlobalMembershipIntent? = null
+    suspend fun recordGlobalMembership(scope:GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent):Unit =
+        throw UnsupportedOperationException("Global Chat membership recovery unavailable")
+    suspend fun forgetGlobalMembership(scope:GlobalChatScope,intent:app.pulse.protocol.GlobalMembershipIntent):Unit =
+        throw UnsupportedOperationException("Global Chat membership recovery unavailable")
     suspend fun anuxeveGlobalAction(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
     suspend fun anuxeveGlobalModerationReceipt(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<Boolean> =
         Result.failure(UnsupportedOperationException("The moderation receipt is unavailable."))
