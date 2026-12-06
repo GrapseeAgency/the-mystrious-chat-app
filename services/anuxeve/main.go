@@ -600,6 +600,10 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)==2&&os.Args[1]=="history-group-archive-rehearsal"{
+  if !writeNativeGroupArchiveRehearsal(os.Stdout){os.Exit(1)}
+  return
+ }
  if len(os.Args)>=2&&os.Args[1]=="history-group-message-preflight"{
   if len(os.Args)!=3{log.Fatal("history-group-message-preflight requires a reviewed private group roster path")}
   if status:=writeNativeHistoryGroupMessagePreflight(os.Stdin,os.Stdout,os.Args[2]);status!=0{os.Exit(status)}

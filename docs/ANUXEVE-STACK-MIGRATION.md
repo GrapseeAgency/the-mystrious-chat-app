@@ -308,3 +308,18 @@ and clears the owner's archive text and audience entries without touching
 other authors' text. Moderation holds defer removal and prevent a drained
 checkpoint. There is no automatic purge, importer, registered serving route,
 or live retention rollout.
+
+### Isolated archive rehearsal
+
+`history-group-archive-rehearsal` takes no backup, roster, or real user
+input. Use an empty, disposable local PostgreSQL database with the matching
+schema already applied and a name beginning `anuxeve_archive_rehearsal_`.
+Set `ANUXEVE_ARCHIVE_REHEARSAL_DATABASE_URL` and
+`ANUXEVE_ARCHIVE_REHEARSAL_DATABASE` explicitly. The command rejects a
+non-loopback address or a database with existing accounts, rooms, messages,
+or archive scopes. It stages synthetic rows, checks original versus later
+admissions, sealed audience/text protection, expiry, and separation from
+live chat, then rolls back and verifies the fixture rows are absent.
+PostgreSQL sequence counters can advance despite rollback; never use a
+shared application database. This command neither imports history nor
+opens an archive to clients.
