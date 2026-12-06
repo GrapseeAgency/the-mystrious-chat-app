@@ -3019,6 +3019,15 @@ private struct RoomTimerSettingsPicker: View {
     @State private var selected: WireConversationSummary?
     @State private var loadError: String?
     @State private var retry = 0
+    @State private var listUntil: TimeInterval = 0
+    @State private var listReview: UUID?
+    @State private var binding: Binding?
+
+    private struct Binding {
+        let epoch: UUID
+        let client: PulseAPIClient
+        let owner: String
+    }
 
     var body: some View {
         NavigationStack {
@@ -3029,7 +3038,10 @@ private struct RoomTimerSettingsPicker: View {
                 } else if let rooms {
                     if rooms.isEmpty { Text("No chats available.").foregroundStyle(.secondary) }
                     ForEach(rooms, id: \.id) { room in
-                        Button(title(for: room)) { selected = room }
+                        Button(title(for: room)) {
+                            guard let binding, owns(binding), ProcessInfo.processInfo.systemUptime < listUntil else { return }
+                            selected = room
+                        }
                     }
                 } else if let loadError {
                     Text(loadError).foregroundStyle(.secondary)
@@ -3043,34 +3055,51 @@ private struct RoomTimerSettingsPicker: View {
             .toolbar {
                 if selected != nil {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Chats") { selected = nil }
+                        Button("Chats") {
+                            rooms = nil; listReview = nil; listUntil = 0; selected = nil
+                        }
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
             }
         }
-        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(retry)") {
-            let epoch = session.sessionGeneration, client = session.api, owner = session.api.userId
-            if !session.isForeground { rooms = nil; selected = nil; return }
-            guard !owner.isEmpty, session.viewer?.id == owner else { dismiss(); return }
-            rooms = nil; loadError = nil
-            func owns() -> Bool {
-                !Task.isCancelled && session.isForeground && session.sessionGeneration == epoch &&
-                session.viewer?.id == owner && session.api.baseURL == client.baseURL && session.api.authToken == client.authToken
-            }
+        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(session.ready):\(retry):\(selected?.id ?? "")") {
+            if !session.isForeground { dismiss(); return }
+            guard session.ready, selected == nil, let store = session.store else { return }
+            let scope = binding ?? Binding(epoch: session.sessionGeneration, client: session.api, owner: session.api.userId)
+            guard owns(scope) else { dismiss(); return }
+            binding = scope; rooms = nil; loadError = nil; listReview = nil; listUntil = 0
             do {
-                let received = try await client.conversations()
-                guard owns() else { return }
+                guard let received = try await session.refreshCanonicalInbox(client: scope.client, epoch: scope.epoch,
+                    store: store, reuseRecent: false), !Task.isCancelled, owns(scope) else {
+                    if !Task.isCancelled, owns(scope) { loadError = "Refresh to review your current chats." }
+                    return
+                }
                 var seen = Set<String>()
                 rooms = received.filter { room in
-                    room.isSelf != true && room.members.contains(where: { $0.id == owner }) && seen.insert(room.id).inserted
+                    room.isSelf != true && room.members.filter { $0.id == scope.owner }.count == 1 &&
+                        seen.insert(room.id).inserted
                 }
+                listUntil = ProcessInfo.processInfo.systemUptime + 30
+                listReview = UUID()
             } catch {
-                guard owns() else { return }
+                guard !Task.isCancelled, owns(scope) else { return }
                 loadError = RoomViewModel.describe(error)
             }
         }
+        .task(id: listReview) {
+            guard let review = listReview else { return }
+            do { try await Task.sleep(nanoseconds: 30_000_000_000) } catch { return }
+            guard !Task.isCancelled, listReview == review else { return }
+            rooms = nil; listReview = nil; listUntil = 0
+            if selected == nil { loadError = "Refresh to review your current chats." }
+        }
         .onChange(of: session.sessionGeneration) { _, _ in dismiss() }
+        .onChange(of: session.authRejectedTick) { _, _ in dismiss() }
+    }
+
+    private func owns(_ scope: Binding) -> Bool {
+        session.ready && session.ownsForegroundSignIn(scope.client, epoch: scope.epoch)
     }
 
     private func title(for room: WireConversationSummary) -> String {

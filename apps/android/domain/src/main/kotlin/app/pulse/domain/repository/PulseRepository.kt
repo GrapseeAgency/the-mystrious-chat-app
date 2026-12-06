@@ -1079,6 +1079,13 @@ interface PulseRepository {
     suspend fun revokeReviewedGroupInvite(conversationId: String, reviewedCode: String): Result<Unit> =
         Result.failure(IllegalStateException("Invite revocation is unavailable."))
 
+    /** Open Settings' timer picker on one original, signed foreground account. */
+    fun boundRoomTimerSettings(): PulseRepository? = null
+    suspend fun roomTimerChoices(): Result<List<Conversation>> =
+        Result.failure(IllegalStateException("Open the timer settings from your signed-in account."))
+    suspend fun roomTimerReview(conversationId: String): Result<app.pulse.domain.model.RoomTimerReview> =
+        Result.failure(IllegalStateException("Open the timer settings from your signed-in account."))
+
     /** PATCH /api/conversations/{id}/disappearing { ttlSeconds } - presets 0/86400/604800/2592000. */
     suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int>
     suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,

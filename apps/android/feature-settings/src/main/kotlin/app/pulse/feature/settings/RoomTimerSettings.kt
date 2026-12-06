@@ -8,30 +8,40 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.RoomTimerReview
 import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import android.os.SystemClock
 
 @Composable
 fun RoomTimerSettingsEntry(repository: PulseRepository, owner: String?) {
     val epoch = repository.attachmentSessionKey()
-    val target = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
-    var open by remember(target, owner, epoch) { mutableStateOf(false) }
-    TextButton(onClick = { open = true }, enabled = owner != null && epoch != null) {
+    var target by remember(repository, owner, epoch) { mutableStateOf<PulseRepository?>(null) }
+    var unavailable by remember(repository, owner, epoch) { mutableStateOf(false) }
+    TextButton(onClick = {
+        target = repository.boundRoomTimerSettings()
+        unavailable = target == null
+    }, enabled = owner != null && epoch != null) {
         Text("Auto-delete timer")
     }
-    if (open && owner != null && epoch != null) {
-        RoomTimerSettingsDialog(target, owner, epoch) { open = false }
+    if (unavailable) Text("Sign in to review chat timers.", style = MaterialTheme.typography.bodySmall)
+    val scoped = target
+    if (scoped != null && owner != null && epoch != null) {
+        RoomTimerSettingsDialog(scoped, owner, epoch) { target = null }
     }
 }
 
 @Composable
 private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, epoch: String, dismiss: () -> Unit) {
-    val conversations by remember(repository) { repository.observeConversations() }
-        .collectAsStateWithLifecycle(initialValue = emptyList())
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    var conversations by remember { mutableStateOf<List<Conversation>?>(null) }
     var room by remember { mutableStateOf<Conversation?>(null) }
     var review by remember { mutableStateOf<RoomTimerReview?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -40,25 +50,57 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
     var listRetry by remember { mutableIntStateOf(0) }
     var listBusy by remember { mutableStateOf(true) }
     var listError by remember { mutableStateOf<String?>(null) }
+    var listUntil by remember { mutableLongStateOf(0L) }
+    var reviewUntil by remember { mutableLongStateOf(0L) }
     val scope = rememberCoroutineScope()
-    fun owns() = repository.viewerId == owner && repository.attachmentSessionKey() == epoch
+    fun owns() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        repository.viewerId == owner && repository.attachmentSessionKey() == epoch
 
-    LaunchedEffect(listRetry) {
+    DisposableEffect(lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) dismiss()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(phase) {
+        while (owns()) delay(500)
+        dismiss()
+    }
+
+    LaunchedEffect(listUntil, room?.id) {
+        if (listUntil == 0L || room != null) return@LaunchedEffect
+        delay((listUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        conversations = null
+        listError = "Refresh to review your current chats."
+    }
+
+    LaunchedEffect(reviewUntil, busy) {
+        if (reviewUntil == 0L || busy) return@LaunchedEffect
+        delay((reviewUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        review = null
+        error = "Refresh to review the current timer."
+    }
+
+    LaunchedEffect(listRetry, phase, room?.id) {
+        if (room != null) return@LaunchedEffect
         if (!owns()) { dismiss(); return@LaunchedEffect }
-        listBusy = true; listError = null
-        val result = repository.refreshConversations()
+        listBusy = true; listError = null; conversations = null; listUntil = 0
+        val result = repository.roomTimerChoices()
         if (!owns()) return@LaunchedEffect
-        result.onFailure { listError = it.message ?: "Couldn't load chats." }
+        result.onSuccess { conversations = it; listUntil = SystemClock.elapsedRealtime() + 30_000L }
+            .onFailure { listError = it.message ?: "Couldn't load chats." }
         listBusy = false
     }
 
     LaunchedEffect(room?.id, retry) {
         val chosen = room ?: return@LaunchedEffect
         if (!owns()) { dismiss(); return@LaunchedEffect }
-        error = null; review = null; busy = true
-        val result = repository.groupMeta(chosen.id)
+        error = null; review = null; busy = true; reviewUntil = 0
+        val result = repository.roomTimerReview(chosen.id)
         if (!owns() || room?.id != chosen.id) return@LaunchedEffect
-        result.onSuccess { review = RoomTimerReview(it.ttlSeconds, it.ttlRevision) }
+        result.onSuccess { review = it; reviewUntil = SystemClock.elapsedRealtime() + 30_000L }
             .onFailure { error = it.message ?: "Couldn't load the timer." }
         busy = false
     }
@@ -68,7 +110,7 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
         text = {
             val chosen = room
             if (chosen == null) {
-                val eligible = conversations.filter { !it.isSelf && it.kind in setOf(Conversation.Kind.DM, Conversation.Kind.GROUP, Conversation.Kind.CHANNEL) }
+                val eligible = conversations.orEmpty()
                 if (eligible.isEmpty()) Column {
                     when {
                         listBusy -> LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -82,7 +124,9 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                     items(eligible, key = { it.id }) { chat ->
                         ListItem(headlineContent = { Text(chat.title) },
                             modifier = Modifier.clickable {
-                                review = null; error = null; busy = true; room = chat
+                                if (owns() && SystemClock.elapsedRealtime() < listUntil) {
+                                    review = null; error = null; busy = true; room = chat
+                                }
                             })
                     }
                 }
@@ -95,15 +139,16 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                     listOf(0 to "Off", 86_400 to "24 hours", 604_800 to "7 days", 2_592_000 to "30 days")
                         .forEach { (seconds, label) ->
                             TextButton(enabled = !busy && reviewed.seconds != seconds, onClick = {
-                                if (!owns() || busy || review != reviewed) return@TextButton
+                                if (!owns() || busy || review != reviewed ||
+                                    SystemClock.elapsedRealtime() >= reviewUntil) return@TextButton
                                 busy = true; error = null
                                 scope.launch {
                                     try {
                                         val result = repository.setDisappearingTtl(chosen.id, seconds, reviewed)
                                         if (!owns() || room?.id != chosen.id) return@launch
-                                        result.onSuccess { review = it }
+                                        result.onSuccess { review = it; reviewUntil = SystemClock.elapsedRealtime() + 30_000L }
                                             .onFailure {
-                                                review = null
+                                                review = null; reviewUntil = 0
                                                 error = it.message ?: "Couldn't confirm the timer change. Reload before trying again."
                                             }
                                     } catch (cancelled: CancellationException) { throw cancelled }
@@ -116,7 +161,10 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
         },
         confirmButton = { TextButton(onClick = dismiss) { Text("Done") } },
         dismissButton = {
-            if (room != null) TextButton(enabled = !busy, onClick = { room = null; review = null; error = null }) {
+            if (room != null) TextButton(enabled = !busy, onClick = {
+                conversations = null; listBusy = true; listUntil = 0
+                room = null; review = null; error = null; reviewUntil = 0
+            }) {
                 Text("Choose another chat")
             }
         },

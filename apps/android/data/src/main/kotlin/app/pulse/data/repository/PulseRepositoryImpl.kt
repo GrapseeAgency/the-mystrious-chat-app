@@ -2419,9 +2419,11 @@ class PulseRepositoryImpl constructor(
     /** Re-read once if a local mutation/relay event retired an in-flight snapshot.
      * Do not turn an old pre-join 404 or pre-leave success into current room truth. */
     private suspend fun <T> readConversationSnapshot(
-        room: String, project: (ConversationSummaryDto, String) -> Result<T>,
+        room: String, original: SignedGatewayBinding? = null,
+        project: (ConversationSummaryDto, String) -> Result<T>,
     ): Result<Pair<T, Conversation>> {
-        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+        val binding = original ?: captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("No signed-in room session"))
         val owner = binding.account.owner
         val epoch = binding.account.epoch
         repeat(2) {
@@ -6344,17 +6346,68 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    override fun boundRoomTimerSettings(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val owner = binding.account.owner
+        fun active() = signedGatewayCurrent(binding) && foregroundProcess()
+        fun stale() = IllegalStateException("Open the timer settings again from the current sign-in.")
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { active() }
+
+            override suspend fun roomTimerChoices(): Result<List<Conversation>> {
+                if (!active()) return Result.failure(stale())
+                val refresh = refreshBoundConversations(binding, ::active)
+                if (refresh.isFailure) return Result.failure(requireNotNull(refresh.exceptionOrNull()))
+                val rows = conversationDao.observeAll().first().map { it.toDomain() }
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!active()) return Result.failure(stale())
+                return Result.success(rows.filter { room ->
+                    !room.isSelf && room.members.count { it.id == owner } == 1 &&
+                        room.kind in setOf(Conversation.Kind.DM, Conversation.Kind.GROUP, Conversation.Kind.CHANNEL)
+                })
+            }
+
+            override suspend fun roomTimerReview(conversationId: String): Result<app.pulse.domain.model.RoomTimerReview> {
+                if (!active()) return Result.failure(stale())
+                return readConversationSnapshot(conversationId, binding) { dto, viewer ->
+                    val seconds = dto.ttlSeconds
+                    val revision = dto.ttlRevision
+                    if (!active() || dto.members.count { it.id == viewer } != 1 || dto.isSelf == true ||
+                        seconds == null || seconds !in listOf(0, 86_400, 604_800, 2_592_000) ||
+                        revision == null || revision < 0 || revision == Long.MAX_VALUE) {
+                        Result.failure(IllegalStateException("A current timer couldn't be confirmed for this chat."))
+                    } else Result.success(app.pulse.domain.model.RoomTimerReview(seconds, revision))
+                }.map { it.first }.let { if (active()) it else Result.failure(stale()) }
+            }
+
+            override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,
+                reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> {
+                if (!active()) return Result.failure(stale())
+                return writeReviewedRoomTimer(binding, conversationId, ttlSeconds, reviewed, ::active)
+            }
+        }
+    }
+
     override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int): Result<Int> =
         Result.failure(IllegalStateException("Review the current disappearing-message timer."))
 
     override suspend fun setDisappearingTtl(conversationId: String, ttlSeconds: Int,
         reviewed: app.pulse.domain.model.RoomTimerReview): Result<app.pulse.domain.model.RoomTimerReview> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to change this timer."))
+        return writeReviewedRoomTimer(binding, conversationId, ttlSeconds, reviewed)
+    }
+
+    private suspend fun writeReviewedRoomTimer(binding: SignedGatewayBinding, conversationId: String, ttlSeconds: Int,
+        reviewed: app.pulse.domain.model.RoomTimerReview, allowed: () -> Boolean = { true }): Result<app.pulse.domain.model.RoomTimerReview> {
         val revision = reviewed.revision
         if (revision == null || revision < 0 || revision == Long.MAX_VALUE) return Result.failure(
             IllegalStateException("Refresh the disappearing-message timer before changing it."))
         return withRoomMutation(conversationId, binding) { owner, epoch ->
-            when (val r = inSignedGateway(binding) { it.setDisappearingTtl(conversationId, owner, ttlSeconds, reviewed) }) {
+            if (!allowed()) return@withRoomMutation Result.failure(IllegalStateException("Reopen the timer settings."))
+            when (val r = inSignedGateway(binding) {
+                if (allowed()) it.setDisappearingTtl(conversationId, owner, ttlSeconds, reviewed)
+                else PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Reopen the timer settings.")
+            }) {
                 is PulseResult.Success -> {
                     cacheConversation(r.value, owner, epoch, binding = binding)
                     Result.success(app.pulse.domain.model.RoomTimerReview(ttlSeconds, r.value.ttlRevision))

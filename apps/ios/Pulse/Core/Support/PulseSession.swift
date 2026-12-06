@@ -170,6 +170,7 @@ public final class PulseSession: ObservableObject {
     /// or join:error). The token is already cleared + re-login surfaced by
     /// `noteAuthFailure`; the tick lets deep surfaces react if they must.
     @Published public private(set) var authRejectedTick = 0
+    private var rejectedAuthGeneration: UUID?
     @Published public private(set) var localSignOutNotice: String?
     private var signingOutCurrent = false
     /// Wave 8 - the conversation currently owning the screen (ChatRoomView
@@ -504,6 +505,16 @@ public final class PulseSession: ObservableObject {
         generation == sessionGeneration && viewer?.id == client.userId &&
             client.authToken?.isEmpty == false && api.authToken == client.authToken &&
             api.baseURL == client.baseURL && self.store === store
+    }
+
+    /// Reuse the exact signed foreground identity for short settings reviews.
+    func ownsForegroundSignIn(_ client: PulseAPIClient, epoch: UUID) -> Bool {
+        guard isForeground, generation == epoch, rejectedAuthGeneration != epoch,
+              !client.userId.isEmpty, viewer?.id == client.userId, api.userId == client.userId,
+              api.baseURL == client.baseURL, let token = client.authToken, !token.isEmpty,
+              api.authToken == token else { return false }
+        return PulseKeychain.shared.loadViewer()?.id == client.userId &&
+            PulseKeychain.shared.loadSessionToken() == token
     }
 
     private var threadValidationFence = PulseThreadValidationFence()
@@ -1878,6 +1889,7 @@ public final class PulseSession: ObservableObject {
     /// activity and clear transient hints, without discarding offline drafts
     /// or falling back to a token-less connection.
     public func noteAuthFailure(_ message: String? = nil) {
+        rejectedAuthGeneration = generation
         retireDeviceAlerts(from: api)
         notificationRefreshTask?.cancel(); notificationRefreshTask = nil
         PulsePushRegistrationCenter.shared.retireRejectedBinding()

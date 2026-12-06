@@ -6793,6 +6793,14 @@ struct NativeDisappearingTimer: View {
     @State private var busy = true
     @State private var action: Task<Void, Never>?
     @State private var ticket = UUID()
+    @State private var proof: Proof?
+
+    private struct Proof {
+        let client: PulseAPIClient
+        let epoch: UUID
+        let deadline: TimeInterval
+        let id = UUID()
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
@@ -6822,21 +6830,27 @@ struct NativeDisappearingTimer: View {
             }
         }
         .padding(.vertical, 8)
-        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(room)") {
+        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(session.authRejectedTick):\(room)") {
             action?.cancel(); action = nil
-            detail = nil
+            detail = nil; proof = nil
             guard session.isForeground else { ticket = UUID(); return }
             await load()
         }
+        .task(id: proof?.id) {
+            guard let proof else { return }
+            do { try await Task.sleep(nanoseconds: 30_000_000_000) } catch { return }
+            guard !Task.isCancelled, self.proof?.id == proof.id, !busy else { return }
+            detail = nil; self.proof = nil
+            loadError = "Refresh to review the current timer."
+        }
         .onDisappear {
-            ticket = UUID(); detail = nil
+            ticket = UUID(); detail = nil; proof = nil
             action?.cancel(); action = nil
         }
     }
 
     private func owns(_ epoch: UUID, _ owner: String, _ client: PulseAPIClient) -> Bool {
-        !Task.isCancelled && session.isForeground && session.sessionGeneration == epoch &&
-        session.viewer?.id == owner && session.api.baseURL == client.baseURL && session.api.authToken == client.authToken
+        !Task.isCancelled && owner == client.userId && session.ownsForegroundSignIn(client, epoch: epoch)
     }
 
     private func startRead() {
@@ -6848,16 +6862,21 @@ struct NativeDisappearingTimer: View {
     private func load(preserving notice: String? = nil) async {
         let read = UUID(), epoch = session.sessionGeneration, client = session.api
         let owner = client.userId
-        guard !owner.isEmpty, owns(epoch, owner, client) else { return }
-        ticket = read; detail = nil; busy = true; loadError = nil
+        guard !owner.isEmpty, owns(epoch, owner, client) else {
+            busy = false; loadError = "Sign in to review this timer."; return
+        }
+        ticket = read; detail = nil; proof = nil; busy = true; loadError = nil
         do {
             let snapshot = try await client.conversationDetail(id: room, userId: owner)
             guard ticket == read, owns(epoch, owner, client) else { return }
-            guard snapshot.id == room, snapshot.members.contains(where: { $0.id == owner }),
-                  let seconds = snapshot.ttlSeconds, GroupInfoView.ttlPresets.contains(where: { $0.seconds == seconds }) else {
+            guard snapshot.id == room, snapshot.isSelf != true,
+                  snapshot.members.filter({ $0.id == owner }).count == 1,
+                  let seconds = snapshot.ttlSeconds, GroupInfoView.ttlPresets.contains(where: { $0.seconds == seconds }),
+                  let revision = snapshot.ttlRevision, revision >= 0, revision < Int64.max else {
                 loadError = "The timer isn't available for this chat."; busy = false; return
             }
             detail = snapshot
+            proof = Proof(client: client, epoch: epoch, deadline: ProcessInfo.processInfo.systemUptime + 30)
             if let notice { session.toasts.show(notice) }
             busy = false
         } catch {
@@ -6867,8 +6886,10 @@ struct NativeDisappearingTimer: View {
     }
 
     private func choose(_ seconds: Int, reviewed: WireConversationSummary) {
-        let epoch = session.sessionGeneration, client = session.api, owner = session.api.userId
-        guard !busy, detail == reviewed, owns(epoch, owner, client) else { return }
+        guard !busy, detail == reviewed, let proof,
+              ProcessInfo.processInfo.systemUptime < proof.deadline else { return }
+        let epoch = proof.epoch, client = proof.client, owner = proof.client.userId
+        guard owns(epoch, owner, client) else { return }
         let write = UUID(); ticket = write; busy = true
         action?.cancel()
         action = Task {
@@ -6876,6 +6897,7 @@ struct NativeDisappearingTimer: View {
                 let accepted = try await client.setDisappearingTtl(room, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
                 guard ticket == write, owns(epoch, owner, client) else { return }
                 detail = accepted; busy = false
+                self.proof = Proof(client: client, epoch: epoch, deadline: ProcessInfo.processInfo.systemUptime + 30)
                 session.noteInboxChanged()
                 onChanged()
             } catch {
