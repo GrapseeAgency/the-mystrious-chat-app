@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+from datetime import datetime
 import hashlib
 from itertools import groupby
 import json
@@ -232,11 +233,35 @@ def stable_history_key(domain, namespace, legacy_id):
     )).hexdigest()
 
 
+LEGACY_MESSAGE_UTC = re.compile(
+    r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"
+    r"(?:\.[0-9]{1,6})?(?:Z|\+00:00)?"
+)
+LEGACY_MESSAGE_EPOCH = datetime(1970, 1, 1)
+
+
+def legacy_message_instant(value):
+    # Prisma SQLite stores DateTime as epoch milliseconds or UTC text
+    # (including SQLite's timezone-less CURRENT_TIMESTAMP default).
+    if type(value) is int and 0 <= value <= 253402300799999:
+        return value * 1000
+    if isinstance(value, str) and LEGACY_MESSAGE_UTC.fullmatch(value):
+        try:
+            stamp = datetime.fromisoformat(value.removesuffix("Z").removesuffix("+00:00"))
+        except ValueError:
+            pass
+        else:
+            delta = stamp - LEGACY_MESSAGE_EPOCH
+            if delta.days >= 0:
+                return (delta.days * 86400 + delta.seconds) * 1000000 + delta.microseconds
+    raise ManifestError("message_plan_invalid_source_timestamp")
+
+
 def direct_message_plan(db, links, pair_plan, namespace):
-    """A narrow identifier rehearsal; never emit message text or timestamps."""
+    """Rehearse IDs and per-room order without emitting text or timestamps."""
     needed = {
         "Conversation": {"ttlSeconds"},
-        "Message": {"viaAutomation", "anonAlias", "payload", "linkUrl", "editedAt", "fileName",
+        "Message": {"createdAt", "viaAutomation", "anonAlias", "payload", "linkUrl", "editedAt", "fileName",
                     "fileSize", "durationMs", "pinnedAt", "pinnedBy", "viewedAt", "viewedBy",
                     "transcript", "transcribedAt", "transcribedById"},
     }
@@ -259,7 +284,7 @@ def direct_message_plan(db, links, pair_plan, namespace):
             WHERE c.isGroup=0 AND c.isSelf=0 AND c.appKey IS NULL AND c.ttlSeconds=0
             GROUP BY c.id HAVING count(*)=2
         )
-        SELECT p.id,m.id,m.senderId,p.first_member,p.second_member
+        SELECT p.id,m.id,m.senderId,p.first_member,p.second_member,m.createdAt
         FROM pairs p JOIN Message m ON m.conversationId=p.id
         WHERE m.kind='text' AND typeof(m.content)='text' AND length(m.content) BETWEEN 1 AND 8000
           AND instr(m.content,char(0))=0
@@ -273,9 +298,12 @@ def direct_message_plan(db, links, pair_plan, namespace):
           AND m.transcript IS NULL AND m.transcribedAt IS NULL AND m.transcribedById IS NULL
           AND NOT EXISTS(SELECT 1 FROM Message child WHERE child.parentId=m.id)
           AND NOT EXISTS(SELECT 1 FROM Message quote WHERE quote.replyToId=m.id)
+        ORDER BY p.id COLLATE BINARY,m.createdAt,m.id COLLATE BINARY
     """)
     candidates, rooms, ids, clients = [], {}, set(), set()
-    for source_room, source_message, author, first, second in rows:
+    source_positions, last_instant = {}, {}
+    timestamp_ties = 0
+    for source_room, source_message, author, first, second, created_at in rows:
         if author not in (first, second):
             raise ManifestError("message_plan_author_outside_room")
         pair = tuple(sorted((links[first], links[second])))
@@ -283,6 +311,15 @@ def direct_message_plan(db, links, pair_plan, namespace):
             continue
         if not all(isinstance(x, str) and SOURCE_ACCOUNT_ID.fullmatch(x) for x in (source_room, source_message)):
             raise ManifestError("message_plan_invalid_source_identity")
+        instant = legacy_message_instant(created_at)
+        previous = last_instant.get(source_room)
+        if previous is not None:
+            if instant < previous:
+                raise ManifestError("message_plan_source_order_disagrees_with_utc")
+            timestamp_ties += int(instant == previous)
+        last_instant[source_room] = instant
+        position = source_positions.get(source_room, 0) + 1
+        source_positions[source_room] = position
         room = stable_history_key("anuxeve-history-room-v1", namespace, source_room)[:32]
         message = stable_history_key("anuxeve-history-message-v1", namespace, source_message)[:32]
         client = "migrated_" + stable_history_key("anuxeve-history-send-v1", namespace, source_message)
@@ -293,6 +330,7 @@ def direct_message_plan(db, links, pair_plan, namespace):
         candidates.append({
             "low_account_id": pair[0], "high_account_id": pair[1], "room_id": room,
             "message_id": message, "sender_id": links[author], "client_id": client,
+            "source_order": position,
         })
         if len(candidates) > 100_000:
             raise ManifestError("message_plan_scope_too_large")
@@ -300,10 +338,10 @@ def direct_message_plan(db, links, pair_plan, namespace):
         raise ManifestError("message_plan_no_candidates")
     candidates.sort(key=lambda row: row["message_id"])
     return {
-        "version": 1, "snapshot_sha256": pair_plan["snapshot_sha256"],
+        "version": 2, "snapshot_sha256": pair_plan["snapshot_sha256"],
         "owner_map_sha256": pair_plan["owner_map_sha256"], "source_namespace": namespace,
         "messages": candidates,
-    }, total - len(candidates)
+    }, total - len(candidates), timestamp_ties
 
 
 def write_private_history_scope(path, document, label):
@@ -491,6 +529,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     pair_document = None
     message_document = None
     excluded_messages = None
+    timestamp_ties = None
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
@@ -519,7 +558,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
                     if not orphan_rows and map_report.get("coverage_complete"):
                         pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
                         if message_plan_path is not None:
-                            message_document, excluded_messages = direct_message_plan(db, links, pair_document, source_namespace)
+                            message_document, excluded_messages, timestamp_ties = direct_message_plan(db, links, pair_document, source_namespace)
             if media_manifest is not None:
                 media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
     finally:
@@ -540,6 +579,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         message_report = {
             "message_count": len(message_document["messages"]),
             "ordinary_direct_messages_not_in_scope": excluded_messages,
+            "same_instant_messages_after_first": timestamp_ties,
             "message_plan_sha256": write_private_history_scope(message_plan_path, message_document, "message_plan"),
             "authorizes_import": False,
         }
@@ -573,7 +613,7 @@ def main():
     parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
-    scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID-only scope for plain DMs")
+    scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
     parser.add_argument("--source-namespace", help="stable reviewed 32-hex identifier for this legacy installation")
     args = parser.parse_args()
     if (args.write_direct_pair_plan is not None or args.write_direct_message_plan is not None) and args.account_map is None:

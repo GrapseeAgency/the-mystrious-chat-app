@@ -168,7 +168,8 @@ Choose one reviewed 32-character lowercase hexadecimal installation
 namespace and keep it unchanged across backups of that installation. The
 output goes only to a new file in the private directory. It contains
 destination pairs, sender IDs, and deterministic room, message and
-send-operation keys, not legacy IDs, timestamps or message text. The
+send-operation keys plus a per-room message position, not legacy IDs, timestamps
+or message text. The
 same legacy identity under the same namespace yields the same key on
 every run; changing the namespace is not a conflict resolution strategy.
 
@@ -177,6 +178,15 @@ migration policy: application rooms, groups, self rooms, ephemeral or
 deleted content, attachments, edited or special messages, and messages
 in reply/thread relationships. Ordinary direct messages not selected are
 counted separately. This is not a complete chat-content import plan.
+
+Version 2 records the order within the eligible messages of each room,
+using the legacy `createdAt, id` sort. It rejects unsupported timestamp
+representations and any ordering that runs backward when converted to
+UTC. The report counts additional messages sharing a timestamp without
+printing timestamps. The destination checker enforces unique, contiguous
+positions per room. It still accepts version 1 for collision checks, but
+reports that no order scope was validated. Neither version applies
+destination timestamps or proves how the final import will handle ties.
 
 Give the reviewed plan bytes on stdin to `history-message-preflight`. Use
 the same destination, backup and owner-map settings as above, and supply

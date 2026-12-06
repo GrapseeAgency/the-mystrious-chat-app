@@ -21,12 +21,13 @@ const historyMessageScopeMax = 100000
 var historyMigratedClientID = regexp.MustCompile(`^migrated_[0-9a-f]{64}$`)
 
 type historyMessageCandidate struct {
-	Low     string `json:"low_account_id"`
-	High    string `json:"high_account_id"`
-	Room    string `json:"room_id"`
-	Message string `json:"message_id"`
-	Sender  string `json:"sender_id"`
-	Client  string `json:"client_id"`
+	Low         string `json:"low_account_id"`
+	High        string `json:"high_account_id"`
+	Room        string `json:"room_id"`
+	Message     string `json:"message_id"`
+	Sender      string `json:"sender_id"`
+	Client      string `json:"client_id"`
+	SourceOrder int    `json:"source_order,omitempty"`
 }
 
 type nativeHistoryMessagePreflight struct {
@@ -34,6 +35,7 @@ type nativeHistoryMessagePreflight struct {
 	Status                    string `json:"status"`
 	Problem                   string `json:"problem,omitempty"`
 	ScopeDigestsMatched       bool   `json:"scopeDigestsMatched"`
+	SourceOrderScopeValidated       bool   `json:"sourceOrderScopeValidated"`
 	TargetDatabaseNameMatched bool   `json:"targetDatabaseNameMatched"`
 	TargetCandidatesChecked   bool   `json:"targetCandidatesChecked"`
 	Candidates                int64  `json:"candidates"`
@@ -68,7 +70,7 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 	}
 	var version int
 	var actualSnapshot, actualOwners, actualNamespace string
-	if json.Unmarshal(doc["version"], &version) != nil || version != 1 ||
+	if json.Unmarshal(doc["version"], &version) != nil || (version != 1 && version != 2) ||
 		json.Unmarshal(doc["snapshot_sha256"], &actualSnapshot) != nil || actualSnapshot != snapshot ||
 		json.Unmarshal(doc["owner_map_sha256"], &actualOwners) != nil || actualOwners != owners ||
 		json.Unmarshal(doc["source_namespace"], &actualNamespace) != nil || actualNamespace != namespace {
@@ -82,8 +84,19 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 	usedClients := make(map[string]bool, len(messages))
 	byRoom := map[string][2]string{}
 	byPair := map[[2]string]string{}
+	roomRows := map[string]int{}
+	maxOrder := map[string]int{}
+	type orderKey struct {
+		room string
+		rank int
+	}
+	seenOrder := map[orderKey]bool{}
+	keys := []string{"low_account_id", "high_account_id", "room_id", "message_id", "sender_id", "client_id"}
+	if version == 2 {
+		keys = append(keys, "source_order")
+	}
 	for _, rawMessage := range messages {
-		row, err := historyMapObject(rawMessage, "low_account_id", "high_account_id", "room_id", "message_id", "sender_id", "client_id")
+		row, err := historyMapObject(rawMessage, keys...)
 		if err != nil {
 			return nil, errors.New("invalid_message_candidate_shape")
 		}
@@ -112,8 +125,26 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 		if existing, ok := byPair[pair]; ok && existing != candidate.Room {
 			return nil, errors.New("message_plan_pair_split")
 		}
+		if version == 2 {
+			if json.Unmarshal(row["source_order"], &candidate.SourceOrder) != nil ||
+				candidate.SourceOrder < 1 || candidate.SourceOrder > len(messages) {
+				return nil, errors.New("invalid_message_source_order")
+			}
+			key := orderKey{candidate.Room, candidate.SourceOrder}
+			if seenOrder[key] {
+				return nil, errors.New("duplicate_message_source_order")
+			}
+			seenOrder[key] = true
+			roomRows[candidate.Room]++
+			maxOrder[candidate.Room] = max(maxOrder[candidate.Room], candidate.SourceOrder)
+		}
 		usedClients[candidate.Client], byRoom[candidate.Room], byPair[pair] = true, pair, candidate.Room
 		result = append(result, candidate)
+	}
+	for room, count := range roomRows {
+		if maxOrder[room] != count {
+			return nil, errors.New("incomplete_message_source_order")
+		}
 	}
 	return result, nil
 }
@@ -219,6 +250,7 @@ func writeNativeHistoryMessagePreflight(input io.Reader, output io.Writer) int {
 		report.Problem, exit = err.Error(), 2
 	} else {
 		report.ScopeDigestsMatched, report.Candidates = true, int64(len(candidates))
+		report.SourceOrderScopeValidated = candidates[0].SourceOrder > 0
 		dsn, name := os.Getenv("ANUXEVE_HISTORY_TARGET_DATABASE_URL"), os.Getenv("ANUXEVE_HISTORY_TARGET_DATABASE")
 		if !explicitHistoryTarget(dsn, name) {
 			report.Problem = "explicit_destination_required"
