@@ -70,3 +70,21 @@ bypassed by a new join. Exclusion reversal is an authorized operator decision,
 separate from membership grants. If the curator loses Legacy status, the Lounge
 stays hidden until an approved Legacy curator is in place. No Lounge membership
 confers platform-wide moderation powers.
+
+### Legacy community team contact
+
+This is a separate thread destination from both general support and Elite
+membership support. After every support API instance is upgraded and the
+authorized schema has been applied, only assign `support_staff.legacy_team_support`
+to approved, already-enabled developers or community-team responders. Being a
+Legacy member or staffing the membership queue does not grant staff access.
+Do not roll back read-capable support instances to a release lacking the
+Legacy team lane check while these threads exist.
+
+Assigned staff can list open requests at
+`GET /api/anuxeve/support?staff=1&lane=legacy-team` and use the normal scoped
+thread operations. The destination is offered only to current Legacy members
+while a responder is assigned. If either condition ends, members retain
+read-only access to their previous threads and can use general support.
+No email, staff identity disclosure, guaranteed response time, or platform
+moderation permission is implied.

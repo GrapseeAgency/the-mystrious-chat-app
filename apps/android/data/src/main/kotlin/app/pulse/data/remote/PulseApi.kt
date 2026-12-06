@@ -3958,6 +3958,7 @@ class PulseApi(
         post("/api/anuxeve/support",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId);put("subject",input.subject);put("category",input.category);put("body",input.body)
             if(input.membershipLane)put("membershipLane",true)
+            if(input.legacyTeamLane)put("legacyTeamLane",true)
             input.closeReview?.let { put("closeReview",it) }
             input.messageReceiptVersion?.let { put("messageReceiptVersion",it) }
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,input.ticketId.ifBlank{null}).also{r->
@@ -3965,7 +3966,7 @@ class PulseApi(
             if(input.action=="close")require(input.ticketId.isNotBlank()&&ticket.state=="closed"&&
                 (input.closeReview==null||(r.closedFromReview==input.closeReview&&r.closeClientId==input.clientId)))
             if(input.action=="create")require(ticket.subject==input.subject&&ticket.category==input.category&&
-                (ticket.membershipLane==true)==input.membershipLane)
+                (ticket.membershipLane==true)==input.membershipLane&&(ticket.legacyTeamLane==true)==input.legacyTeamLane)
             if(input.action!="close"){
                 val accepted=r.acceptedMessageId
                 require(input.messageReceiptVersion==1&&r.messageReceiptVersion==1&&r.messageClientId==input.clientId&&

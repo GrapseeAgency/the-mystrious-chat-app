@@ -2697,6 +2697,7 @@ public struct PulseAPIClient: Sendable {
     public func anuxeveSupportWrite(_ input:AnuxeveSupportWrite) async throws -> AnuxeveSupportReceipt{
         var body:[String:Any]=["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId,"subject":input.subject,"category":input.category,"body":input.body]
         if input.membershipLane{body["membershipLane"]=true}
+        if input.legacyTeamLane{body["legacyTeamLane"]=true}
         if let review=input.closeReview{body["closeReview"]=review}
         if let version=input.messageReceiptVersion{body["messageReceiptVersion"]=version}
         let raw=try await postRaw("/api/anuxeve/support",body:body,rejectsRedirects:true)
@@ -2707,7 +2708,7 @@ public struct PulseAPIClient: Sendable {
                   input.closeReview==nil || (r.closedFromReview==input.closeReview && r.closeClientId==input.clientId)
             else{throw Failure(kind:.validation,message:"Support close not confirmed.")}
         }else{
-            guard input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category&&(ticket.membershipLane==true)==input.membershipLane),
+            guard input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category&&(ticket.membershipLane==true)==input.membershipLane&&(ticket.legacyTeamLane==true)==input.legacyTeamLane),
                   input.messageReceiptVersion==1,r.messageReceiptVersion==1,r.messageClientId==input.clientId,
                   let accepted=r.acceptedMessageId,!accepted.isEmpty,
                   r.messages.contains(where:{$0.id==accepted&&$0.role=="user"&&$0.body==input.body})
@@ -8472,6 +8473,7 @@ public struct AnuxeveSupportTicket:Decodable,Sendable,Identifiable{
  public let priority:Int
  public let closeReview:String?
  public let membershipLane:Bool?
+ public let legacyTeamLane:Bool?
 }
 public struct AnuxeveSupportMessage:Decodable,Sendable,Identifiable{
  public let id:String,role:String,body:String,createdAt:String
@@ -8487,12 +8489,16 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
  public let acceptedMessageId:String?,messageClientId:String?
  public let recoveryVersion:Int?
  public let membershipSupport:Bool?
+ public let legacyTeamSupport:Bool?
+ public let legacyTeamCanReply:Bool?
  func confirmed(owner:String,expected:String?)->Bool{
   ownerId==owner && !staff && tickets.count<=30 && messages.count<=100 && (expected==nil || ticket?.id==expected) &&
   (pageCursor.map{(3...150).contains($0.utf8.count)} ?? true) &&
   (nextCursor.map{(3...150).contains($0.utf8.count) && $0 != pageCursor && !tickets.isEmpty} ?? true) &&
   ((pageCursor==nil && nextCursor==nil) || ticket==nil) &&
-  (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority) && ($0.membershipLane != true || (1...2).contains($0.priority))} &&
+  (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority) && ($0.membershipLane != true || (1...2).contains($0.priority)) &&
+    ($0.legacyTeamLane != true || $0.priority==2 && $0.membershipLane != true)} &&
+  (legacyTeamCanReply==nil || ticket?.legacyTeamLane==true) &&
   messages.allSatisfy{!$0.id.isEmpty && ["user","staff"].contains($0.role) && !$0.body.isEmpty}
  }
 }
@@ -8501,6 +8507,7 @@ public struct AnuxeveSupportWrite:Equatable,Sendable{
  public var closeReview:String?=nil
  public var messageReceiptVersion:Int?=nil
  public var membershipLane=false
+ public var legacyTeamLane=false
 }
 
 struct AnuxeveSupportOperation:Codable,Sendable,Equatable{

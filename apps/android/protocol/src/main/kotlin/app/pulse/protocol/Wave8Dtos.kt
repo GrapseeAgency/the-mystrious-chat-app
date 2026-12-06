@@ -889,15 +889,17 @@ data class AnuxeveAnalyticsReceipt(val ownerId:String,val days:Int,val tier:Stri
 }
 
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:String,val category:String,val state:String,val priority:Int,val updatedAt:String,val closeReview:String?=null,val membershipLane:Boolean?=null)
+data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:String,val category:String,val state:String,val priority:Int,val updatedAt:String,val closeReview:String?=null,val membershipLane:Boolean?=null,val legacyTeamLane:Boolean?=null)
 @kotlinx.serialization.Serializable
 data class AnuxeveSupportMessage(val id:String,val role:String,val body:String,val createdAt:String)
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>,val pageCursor:String?=null,val nextCursor:String?=null,val closedFromReview:String?=null,val closeClientId:String?=null,val messageReceiptVersion:Int?=null,val acceptedMessageId:String?=null,val messageClientId:String?=null,val recoveryVersion:Int?=null,val membershipSupport:Boolean?=null){
+data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>,val pageCursor:String?=null,val nextCursor:String?=null,val closedFromReview:String?=null,val closeClientId:String?=null,val messageReceiptVersion:Int?=null,val acceptedMessageId:String?=null,val messageClientId:String?=null,val recoveryVersion:Int?=null,val membershipSupport:Boolean?=null,val legacyTeamSupport:Boolean?=null,val legacyTeamCanReply:Boolean?=null){
  fun confirmed(owner:String,expectedTicket:String?=null):AnuxeveSupportReceipt{
   require(ownerId==owner&&!staff&&tickets.size<=30&&messages.size<=100)
   require((tickets+listOfNotNull(ticket)).all{it.ownerId==owner&&it.id.isNotBlank()&&it.state in listOf("open","closed")&&it.priority in 0..2&&
-      (it.membershipLane!=true||it.priority in 1..2)})
+      (it.membershipLane!=true||it.priority in 1..2) &&
+      (it.legacyTeamLane!=true||it.priority==2&&it.membershipLane!=true)})
+  require(legacyTeamCanReply==null||ticket?.legacyTeamLane==true)
   require(expectedTicket==null||ticket?.id==expectedTicket)
   require(pageCursor==null||pageCursor.length in 3..150)
   require(nextCursor==null||(nextCursor.length in 3..150&&nextCursor!=pageCursor&&tickets.isNotEmpty()))
@@ -907,7 +909,7 @@ data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val sta
  }
 }
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false,val closeReview:String?=null,val messageReceiptVersion:Int?=null,val membershipLane:Boolean=false)
+data class AnuxeveSupportWrite(val action:String,val ticketId:String="",val clientId:String="",val subject:String="",val category:String="help",val body:String="",val staff:Boolean=false,val closeReview:String?=null,val messageReceiptVersion:Int?=null,val membershipLane:Boolean=false,val legacyTeamLane:Boolean=false)
 
 @kotlinx.serialization.Serializable
 data class AnuxeveSupportOperation(val action:String,val clientId:String,val ticketId:String){

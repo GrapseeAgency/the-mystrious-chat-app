@@ -748,6 +748,11 @@ CREATE TABLE IF NOT EXISTS support_messages(
 );
 ALTER TABLE support_staff ADD COLUMN IF NOT EXISTS membership_support boolean NOT NULL DEFAULT false;
 ALTER TABLE support_tickets ADD COLUMN IF NOT EXISTS membership_lane boolean NOT NULL DEFAULT false;
+ALTER TABLE support_staff ADD COLUMN IF NOT EXISTS legacy_team_support boolean NOT NULL DEFAULT false;
+ALTER TABLE support_tickets ADD COLUMN IF NOT EXISTS legacy_team_lane boolean NOT NULL DEFAULT false
+ CHECK (NOT legacy_team_lane OR (NOT membership_lane AND priority=2));
+CREATE INDEX IF NOT EXISTS support_legacy_team_queue_idx ON support_tickets(updated_at,id)
+ WHERE state='open' AND legacy_team_lane;
 CREATE INDEX IF NOT EXISTS support_membership_queue_idx ON support_tickets(priority DESC,updated_at,id)
  WHERE state='open' AND membership_lane;
 CREATE INDEX IF NOT EXISTS support_owner_idx ON support_tickets(owner_id,updated_at DESC);
