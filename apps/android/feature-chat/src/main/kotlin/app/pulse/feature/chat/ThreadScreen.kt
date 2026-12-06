@@ -962,7 +962,7 @@ fun ThreadScreen(
                 BasicTextField(
                     value = draft,
                     onValueChange = viewModel::changeDraft,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface, lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                     cursorBrush = SolidColor(PulsePalette.Emerald),
                     modifier = Modifier
                         .weight(1f)

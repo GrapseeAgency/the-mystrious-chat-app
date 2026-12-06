@@ -169,6 +169,12 @@ final class PulseComposerTextView: UITextView {
     let placeholder = UILabel()
     var desiredFocus = false
 
+    override func caretRect(for position: UITextPosition) -> CGRect {
+        let rect = super.caretRect(for: position)
+        guard rect.height > 0 else { return rect }
+        return rect.insetBy(dx: 0, dy: -rect.height * 0.125)
+    }
+
     override init(frame: CGRect, textContainer: NSTextContainer?) {
         super.init(frame: frame, textContainer: textContainer)
         placeholder.isUserInteractionEnabled = false

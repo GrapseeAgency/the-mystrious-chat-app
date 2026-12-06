@@ -1878,7 +1878,7 @@ fun ChatRoomScreen(
                                         draft = it
                                         viewModel.onDraftChanged(it)
                                     },
-                                    textStyle = TextStyle(fontSize = 15.sp, color = Color.White),
+                                    textStyle = TextStyle(fontSize = 15.sp, color = Color.White, lineHeight = 25.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                                     cursorBrush = SolidColor(EmberPalette.Amber),
                                     modifier = Modifier
                                         .weight(1f)
@@ -3382,7 +3382,7 @@ private fun StagedMediaCard(
                     value = caption,
                     onValueChange = onCaptionChange,
                     enabled = !staged.sending && !(staged.kind == StagedMedia.Kind.AUDIO && staged.uploading),
-                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 25.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                     modifier = Modifier.weight(1f),
                     decorationBox = { inner ->
