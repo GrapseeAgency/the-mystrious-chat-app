@@ -2439,7 +2439,8 @@ class PulseRepositoryImpl constructor(
                             } else if (received != null || canonical.mask != null) {
                                 continue
                             }
-                            if (!matchesStructuredDelivery(queued.kind, queued.wirePayload, saved, wire.toDomain(), canonical)) continue
+                            if (reviewedForwardSource(queued.wirePayload) != null ||
+                                !matchesStructuredDelivery(queued.kind, queued.wirePayload, saved, wire.toDomain(), canonical)) continue
                             outboxDao.deleteByClientId(clientId)
                             messageDao.deleteById(localId)
                             attachmentConsumptionDao.deleteOutcome(clientId, "queued")
@@ -5313,7 +5314,8 @@ class PulseRepositoryImpl constructor(
                 val plan = ForwardMessagePlan.create(current, targetConversationId, owner, clientId, System.currentTimeMillis())
                 messageDao.upsertAll(listOf(MessageEntity.from(plan.message)))
                 outboxDao.insert(OutboxEntity(conversationId = targetConversationId, clientId = clientId,
-                    content = plan.message.body, kind = plan.kind, createdAt = plan.message.createdAt, wirePayload = plan.message.payload))
+                    content = plan.message.body, kind = plan.kind, createdAt = plan.message.createdAt,
+                    wirePayload = ForwardMessagePlan.encodeReview(expected, plan.message.payload)))
                 requireSignedRoomRead(binding)
                 requireConversationOwner(owner, epoch)
                 kotlin.coroutines.coroutineContext.ensureActive()
@@ -6149,10 +6151,16 @@ class PulseRepositoryImpl constructor(
             withContext(Dispatchers.IO) { runCatching { attachmentFiles().remove(current.uploadKey) } }
         }
         val queued = temp.toDomain()
+        var forwardReview: kotlinx.serialization.json.JsonObject? = null
         val payload = try {
             (entry.wirePayload ?: queued.payload)?.let {
-                PulseJson.parseToJsonElement(it) as? kotlinx.serialization.json.JsonObject
+                val saved = PulseJson.parseToJsonElement(it) as? kotlinx.serialization.json.JsonObject
                     ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved message payload is invalid"))
+                if (saved.containsKey("reviewedForwardSource")) {
+                    forwardReview = saved["reviewedForwardSource"] as? kotlinx.serialization.json.JsonObject
+                        ?: return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "The original forward review is damaged"))
+                    saved["reviewedForwardPayload"]?.let { payload -> payload as kotlinx.serialization.json.JsonObject }
+                } else saved
             }
         } catch (_: Exception) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved message payload is damaged"))
@@ -6177,7 +6185,7 @@ class PulseRepositoryImpl constructor(
             anon = queued.anon.takeIf { it }, payload = payload,
             imagePath = queued.imagePath, audioPath = queued.audioPath, durationMs = queued.durationMs,
             filePath = queued.filePath, fileName = queued.fileName, fileSize = queued.fileSize,
-            viewOnce = queued.viewOnce.takeIf { it },
+            viewOnce = queued.viewOnce.takeIf { it }, forwardReview = forwardReview,
         ) }
         requireSignedRoomRead(binding)
         return when (r) {
@@ -6219,6 +6227,11 @@ class PulseRepositoryImpl constructor(
 
     private fun maskStartHeld(): Result<Message> = Result.failure(OutboxDeliveryException(
         OutboxFailureClass.ROOM_RETRY, "Confirm the pending mask change in this chat before sending."))
+
+    private fun reviewedForwardSource(raw: String?): kotlinx.serialization.json.JsonObject? = raw?.let {
+        runCatching { (PulseJson.parseToJsonElement(it) as? kotlinx.serialization.json.JsonObject)
+            ?.get("reviewedForwardSource") as? kotlinx.serialization.json.JsonObject }.getOrNull()
+    }
 
     private fun matchesStructuredDelivery(
         queuedKind: String?, queuedPayload: String?, local: Message?, received: Message, canonical: Message = received,
@@ -6262,7 +6275,8 @@ class PulseRepositoryImpl constructor(
                 received.body == source.body.trim() && (canonical.isDeleted || sameMedia(canonical))
         }
         fun effect(message: Message?) = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message?.payload)
-        val queued = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(queuedPayload ?: local?.payload)
+        val submittedPayload = if (reviewedForwardSource(queuedPayload) != null) local?.payload else queuedPayload ?: local?.payload
+        val queued = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(submittedPayload)
         if (queued == null && effect(local) == null && effect(received) == null && effect(canonical) == null) return true
         if (queued == null || local == null || effect(local) != queued || received.id != canonical.id ||
             received.id.isBlank() || received.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) return false

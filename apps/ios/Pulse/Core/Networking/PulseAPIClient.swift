@@ -664,6 +664,54 @@ public struct PulseAPIClient: Sendable {
         ).message
     }
 
+    public func sendReviewedForward(conversationId: String, clientId: String, content: String,
+                                    envelope: PulseOutboxForward) async throws -> PulseSendResult {
+        struct Proof: Decodable { let forwardedSourceMessageId: String }
+        struct Wrapper: Decodable { let message: Proof }
+        guard authToken?.isEmpty == false, let source = envelope.reviewedSource, let kind = envelope.kind,
+              envelope.parentId == nil, envelope.topicId == nil, envelope.replyToId == nil,
+              envelope.viewOnce != true, envelope.anon != true, envelope.maskSessionId == nil,
+              envelope.uploadDataUrl == nil else {
+            throw Failure(kind: .validation, message: "The original forward review is unavailable.")
+        }
+        var review: [String: Any] = ["roomId": source.roomId, "messageId": source.messageId, "updatedAt": source.updatedAt]
+        if let parent = source.parentId { review["parentId"] = parent }
+        if let topic = source.topicId { review["topicId"] = topic }
+        var body: [String: Any] = ["senderId": userId, "clientId": clientId, "content": content,
+                                   "kind": kind, "forwardReview": review]
+        if let path = envelope.imagePath { body["imagePath"] = path }
+        if let path = envelope.audioPath { body["audioPath"] = path }
+        if let duration = envelope.durationMs { body["durationMs"] = duration }
+        if let path = envelope.filePath { body["filePath"] = path }
+        if let name = envelope.fileName { body["fileName"] = name }
+        if let size = envelope.fileSize { body["fileSize"] = size }
+        if let raw = envelope.payload {
+            guard let payload = try JSONSerialization.jsonObject(with: Data(raw.utf8)) as? [String: Any] else {
+                throw Failure(kind: .validation, message: "The saved forward is damaged.")
+            }
+            body["payload"] = payload
+        }
+        let path = "/api/conversations/\(q(conversationId))/reviewed-forward"
+        let bytes = try await postRaw(path, body: body, rejectsRedirects: true)
+        let proof = try decoder.decode(Wrapper.self, from: bytes)
+        let receipt = try WireMessageEnvelope.extractSendResult(from: bytes)
+        let message = receipt.message
+        let canonicalMedia = "/api/v2/rooms/\(conversationId)/attachments/\(message.id)"
+        let media = kind == "image" ? message.imagePath : kind == "audio" ? message.audioPath : message.filePath
+        guard proof.message.forwardedSourceMessageId == source.messageId, message.sendClientId == clientId,
+              message.senderId == userId, message.conversationId == conversationId, message.kind == kind,
+              !message.id.isEmpty, !message.id.hasPrefix("local_"), message.parentId == nil, message.topicId == nil,
+              message.deletedAt == nil, message.viewOnce != true, message.mask == nil, message.anon != true,
+              message.content == content.trimmingCharacters(in: .whitespacesAndNewlines),
+              kind != "file" || (message.fileName == envelope.fileName && message.fileSize == envelope.fileSize),
+              kind != "audio" || message.durationMs == envelope.durationMs,
+              !(["image", "audio", "file"].contains(kind)) || media == canonicalMedia ||
+                (kind == "image" && media == canonicalMedia + "?media=gif") else {
+            throw Failure(kind: .server, message: "Forward delivery wasn't confirmed. Retry with the same identity.")
+        }
+        return receipt
+    }
+
     /// R5-A Item 5 - the same POST /api/conversations/{id}/messages wire call,
     /// returning the FULL send response: { message, streak?, xpAwarded }. The
     /// streak sibling rides ONLY when this send changed the streak (route.ts

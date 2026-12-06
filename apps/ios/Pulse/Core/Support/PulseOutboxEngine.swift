@@ -14,6 +14,8 @@ public protocol PulseOutboxSending: Sendable {
     func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String
     func sendMaskedText(conversationId: String, clientId: String, content: String,
                         maskSessionId: String) async throws -> WireChatMessage
+    func sendReviewedForward(conversationId: String, clientId: String, content: String,
+                             envelope: PulseOutboxForward) async throws -> PulseSendResult
     func sendMessage(
         conversationId: String,
         clientId: String,
@@ -53,6 +55,11 @@ public protocol PulseOutboxSending: Sendable {
 }
 
 public extension PulseOutboxSending {
+    func sendReviewedForward(conversationId: String, clientId: String, content: String,
+                             envelope: PulseOutboxForward) async throws -> PulseSendResult {
+        throw PulseAPIClient.Failure(kind: .validation, message: "This gateway cannot confirm a reviewed forward.")
+    }
+
     func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String {
         throw PulseAPIClient.Failure(kind: .validation, message: "This gateway cannot confirm a thread attachment.")
     }
@@ -117,6 +124,14 @@ extension PulseAPIClient: PulseOutboxSending {
 /// with the ORIGINAL stored media paths (no re-upload) and the matching
 /// kind (documents ride kind "file" with their name/size). Encoded as the
 /// outbox row's payloadJson; the engine decodes it on flush.
+public struct PulseReviewedForwardSource: Codable, Equatable, Sendable {
+    let roomId: String
+    let messageId: String
+    let updatedAt: String
+    let parentId: String?
+    let topicId: String?
+}
+
 public struct PulseOutboxForward: Codable, Equatable, Sendable {
     // Old drains must see an unknown kind and refuse, not silently send text.
     public static let maskedTextKind = "masked_text"
@@ -135,6 +150,7 @@ public struct PulseOutboxForward: Codable, Equatable, Sendable {
     public var anon: Bool?
     public var viewOnce: Bool?
     public var uploadDataUrl: String?
+    public var reviewedSource: PulseReviewedForwardSource?
 
     public init(kind: String? = nil, imagePath: String? = nil, audioPath: String? = nil, durationMs: Double? = nil,
                 filePath: String? = nil, fileName: String? = nil, fileSize: Int? = nil,
@@ -514,7 +530,12 @@ public final class PulseOutboxEngine: ObservableObject {
                 guard canWork, !Task.isCancelled else { return false }
                 let projection = store.beginMessageSnapshot()
                 postingMessage = true
-                let receipt = try await sender.sendMessageWithStreak(
+                let receipt: PulseSendResult
+                if let forward, forward.reviewedSource != nil {
+                    receipt = try await sender.sendReviewedForward(conversationId: entry.conversationId,
+                        clientId: entry.clientId, content: entry.content, envelope: forward)
+                } else {
+                    receipt = try await sender.sendMessageWithStreak(
                     conversationId: entry.conversationId,
                     clientId: entry.clientId,
                     content: entry.content,
@@ -537,7 +558,8 @@ public final class PulseOutboxEngine: ObservableObject {
                         return object
                     },
                     anon: forward?.anon
-                )
+                    )
+                }
                 guard canWork, !Task.isCancelled else { return false }
                 let real = try store.resolveDelivery(clientId: entry.clientId, message: receipt.message, projection: projection)
                 _ = refreshPendingCount()

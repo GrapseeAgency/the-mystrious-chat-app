@@ -19,6 +19,17 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
                 live.expiresAtEpochMs == reviewed.expiresAtEpochMs && live.mask == reviewed.mask && live.anon == reviewed.anon &&
                 live.viewOnce == reviewed.viewOnce && !live.isDeleted && !reviewed.isDeleted
 
+        fun encodeReview(source: Message, forwardedPayload: String?): String = buildJsonObject {
+            put("reviewedForwardSource", buildJsonObject {
+                put("roomId", source.conversationId)
+                put("messageId", source.id)
+                put("updatedAt", source.editedAt ?: source.createdAt)
+                source.threadRootId?.let { put("parentId", it) }
+                source.topicId?.let { put("topicId", it) }
+            })
+            forwardedPayload?.let { put("reviewedForwardPayload", PulseJson.parseToJsonElement(it).jsonObject) }
+        }.toString()
+
         fun create(source: Message, target: String, owner: String, clientId: String, now: Long): ForwardMessagePlan {
             require(target.isNotBlank() && owner.isNotBlank() && clientId.isNotBlank()) { "A forward destination and owner are required." }
             require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted &&
@@ -35,8 +46,11 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
             }
             require(source.body.length <= 2000 && (kind != "text" || source.body.isNotBlank())) { "The forwarded text is empty or too long." }
             require(kind != "image" || !source.imagePath.isNullOrBlank()) { "The image is unavailable." }
-            require(kind != "audio" || !source.audioPath.isNullOrBlank()) { "The audio is unavailable." }
-            require(kind != "file" || (!source.filePath.isNullOrBlank() && !source.fileName.isNullOrBlank())) { "The file is unavailable." }
+            require(kind != "audio" || (!source.audioPath.isNullOrBlank() && source.durationMs?.let { it in 1L..600_000L } == true)) {
+                "The audio is unavailable."
+            }
+            require(kind != "file" || (!source.filePath.isNullOrBlank() && !source.fileName.isNullOrBlank() &&
+                source.fileSize?.let { it > 0 } == true)) { "The file is unavailable." }
             val payload = source.payload?.let {
                 require(it.length <= 2048) { "Forward metadata is too large." }
                 PulseJson.parseToJsonElement(it) as? JsonObject ?: throw IllegalArgumentException("Forward metadata is invalid.")

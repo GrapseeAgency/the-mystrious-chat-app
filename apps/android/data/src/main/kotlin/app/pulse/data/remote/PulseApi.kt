@@ -716,9 +716,10 @@ class PulseApi(
         anon: Boolean? = null,
         /** Rich payload blob - sticker {emoji,pack} · location {lat,lng,label} · effects {effect}. */
         payload: JsonObject? = null,
+        forwardReview: JsonObject? = null,
     ): PulseResult<app.pulse.protocol.MessageSendEnvelopeDto> =
         post(
-            "/api/conversations/${roomReadPath(conversationId)}/messages",
+            "/api/conversations/${roomReadPath(conversationId)}/" + if (forwardReview != null) "reviewed-forward" else "messages",
             buildJsonObject {
                 put("senderId", senderId)
                 put("clientId", clientId)
@@ -736,10 +737,32 @@ class PulseApi(
                 if (topicId != null) put("topicId", topicId)
                 if (anon == true) put("anon", true)
                 if (payload != null) put("payload", payload)
+                if (forwardReview != null) put("forwardReview", forwardReview)
             },
         ) { raw ->
             app.pulse.protocol.decodeMessageSend(raw).also { receipt ->
                 val message = requireNotNull(receipt.message)
+                if (forwardReview != null) {
+                    val proof = PulseJson.parseToJsonElement(raw).jsonObject["message"]?.jsonObject
+                    val source = forwardReview["messageId"] as? JsonPrimitive
+                    val route = "/api/v2/rooms/$conversationId/attachments/${message.id}"
+                    val media = when (kind) {
+                        "image" -> message.imagePath
+                        "audio" -> message.audioPath
+                        "file" -> message.filePath
+                        else -> null
+                    }
+                    require(source != null && source.isString && proof?.get("forwardedSourceMessageId") == source &&
+                        message.sendClientId == clientId && message.kind == kind && message.parentId == null &&
+                        message.topicId == null && message.deletedAt == null && message.viewOnce != true && message.mask == null &&
+                        message.content == content.trim() &&
+                        (kind != "file" || (message.fileName == fileName && message.fileSize == fileSize)) &&
+                        (kind != "audio" || message.durationMs?.toLong() == durationMs) &&
+                        (kind !in setOf("image", "audio", "file") || media == route ||
+                            (kind == "image" && media == "$route?media=gif"))) {
+                        "Forward delivery was not confirmed; retry with the same identity"
+                    }
+                }
                 val requestedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(payload?.toString())
                 val confirmedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload.objectPayloadText())
                 if (kind == "poll" || message.kind == "poll" || message.poll != null) {

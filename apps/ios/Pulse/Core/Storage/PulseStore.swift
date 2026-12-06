@@ -858,6 +858,8 @@ public final class PulseStore: Sendable {
                           let local = Self.messageRow(from: localRow), local.conversationId == outbox.conversationId,
                           local.senderId == owner else { continue }
                     let intent = PulseOutboxForward.decode(outbox.payloadJson)
+                    // Only the dedicated receipt can settle a reviewed forward.
+                    if intent?.reviewedSource != nil { continue }
                     if outbox.kind == PulseOutboxForward.maskedTextKind ||
                         intent?.kind == PulseOutboxForward.maskedTextKind || intent?.maskSessionId != nil || local.mask != nil {
                         // A reused operation ID alone never proves masked delivery.

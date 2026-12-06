@@ -439,6 +439,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/message-window",s.nativeMessageWindow)
  route(m,"GET /api/conversations/{room}/export-page",s.nativeExportPage)
  route(m,"POST /api/conversations/{room}/messages",s.nativeSend)
+ route(m,"POST /api/conversations/{room}/reviewed-forward",s.nativeReviewedForward)
  route(m,"POST /api/conversations/{room}/poll",s.nativeCreatePoll)
  route(m,"POST /api/polls/{poll}/vote",s.nativeVotePoll)
  route(m,"POST /api/polls/{poll}/close",s.nativeClosePoll)

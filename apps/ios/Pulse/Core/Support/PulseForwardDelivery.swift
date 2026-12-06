@@ -14,8 +14,11 @@ enum PulseForwardDelivery {
         }
         _ = try PulseTextDelivery.validatedContent(source.content, allowEmpty: source.kind != "text")
         if source.kind == "image", source.imagePath?.isEmpty != false { throw refuse("The image is unavailable.") }
-        if source.kind == "audio", source.audioPath?.isEmpty != false { throw refuse("The audio is unavailable.") }
-        if source.kind == "file", source.filePath?.isEmpty != false || source.fileName?.isEmpty != false { throw refuse("The file is unavailable.") }
+        if source.kind == "audio", source.audioPath?.isEmpty != false || source.durationMs.map({ (1...600_000).contains($0) }) != true {
+            throw refuse("The audio is unavailable.")
+        }
+        if source.kind == "file", source.filePath?.isEmpty != false || source.fileName?.isEmpty != false ||
+            source.fileSize.map({ $0 > 0 }) != true { throw refuse("The file is unavailable.") }
         var payload: [String: Any]?
         if let raw = source.payload {
             guard raw.utf16.count <= 2048, let bytes = raw.data(using: .utf8),
@@ -59,7 +62,9 @@ enum PulseForwardDelivery {
         guard matchesReviewedSource(source, current) else {
             throw PulseAPIClient.Failure(kind: .validation, message: "The original message changed. Open it again before forwarding.")
         }
-        let forward = try envelope(for: current)
+        var forward = try envelope(for: current)
+        forward.reviewedSource = PulseReviewedForwardSource(roomId: source.conversationId, messageId: source.id,
+            updatedAt: source.editedAt ?? source.createdAt, parentId: source.parentId, topicId: source.topicId)
         let id = UUID().uuidString
         var message = TempMessages.make(conversationId: targetId, viewer: viewer, clientId: id,
             content: current.content, parentId: nil, attachment: forward)
