@@ -9,10 +9,13 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import app.pulse.ui.LocalPulseReducedMotion
 import app.pulse.ui.LocalPulseGentleMotion
+import app.pulse.ui.PulseMotionGate
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -146,30 +149,105 @@ private fun Modifier.magicRevealSwipe(
     }
 }
 
-/** Local practice uses the same swipe recognizer as a covered message. */
+private enum class PracticeGesture(val label: String) {
+    TAP("Tap"), SWIPE("Swipe"), SHAKE("Shake"), BLOW("Blow");
+
+    fun enabled(options: MagicGestureDeviceOptions): Boolean = when (this) {
+        TAP -> true
+        SWIPE -> options.swipe
+        SHAKE -> options.shake
+        BLOW -> options.blow
+    }
+}
+
+/** Local practice uses the production cover art and recognizer, never the sensor controls. */
 @Composable
 fun MagicGestureSwipePractice(modifier: Modifier = Modifier) {
     val options by MagicGestureDeviceSettings.observe()
-    var revealed by remember(options.swipe, options.sensitivity) { mutableStateOf(false) }
-    val reveal: () -> Unit = { revealed = true }
-    val accent = androidx.compose.material3.MaterialTheme.colorScheme.onSurface
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val active = phase == Lifecycle.State.RESUMED
+    val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
+    val gentle = LocalPulseGentleMotion.current
+    var method by remember { mutableStateOf(PracticeGesture.TAP) }
+    val current = method.takeIf { it.enabled(options) } ?: PracticeGesture.TAP
+    var opening by remember(lifecycle, active, current, options) { mutableStateOf(false) }
+    var revealed by remember(lifecycle, active, current, options) { mutableStateOf(false) }
+    val aperture = remember(lifecycle, active, current, options) { Animatable(0f) }
+    val ink = androidx.compose.material3.MaterialTheme.colorScheme.onSurface
+    val accent = androidx.compose.material3.MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(12.dp)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Practice on this device. No motion sensor or microphone is used.", fontSize = 12.sp, color = accent)
-        Text(
-            when {
-                revealed -> "Revealed · Tap to reset"
-                options.swipe -> "Practice reveal · Swipe or tap"
-                else -> "Swipe is off · Tap to practice"
-            },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .border(1.dp, accent.copy(alpha = .6f), shape)
-                .clickable(role = Role.Button, onClickLabel = if (revealed) "Reset practice" else "Reveal practice") {
-                    revealed = !revealed
+    LaunchedEffect(current, options) {
+        if (!method.enabled(options)) method = PracticeGesture.TAP
+    }
+    LaunchedEffect(opening, revealed, reduced, gentle, active, aperture) {
+        if (!opening || !active) {
+            if (!revealed) aperture.snapTo(0f)
+            return@LaunchedEffect
+        }
+        if (reduced) aperture.snapTo(1f)
+        else aperture.animateTo(1f, tween(if (gentle) 220 else 380, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
+        if (lifecycle.currentState == Lifecycle.State.RESUMED) revealed = true
+        opening = false
+    }
+    val practice: () -> Unit = {
+        if (lifecycle.currentState == Lifecycle.State.RESUMED && !opening) {
+            if (revealed) revealed = false else opening = true
+        }
+    }
+    val action = when {
+        revealed -> "Reset practice"
+        current == PracticeGesture.SHAKE -> "Simulate shake"
+        current == PracticeGesture.BLOW -> "Simulate blow"
+        else -> "Reveal practice"
+    }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("Practice Magic Gesture", fontWeight = FontWeight.SemiBold, color = ink)
+        Text("Device only. Shake and blow are simulated here; no motion sensor or microphone is used.", fontSize = 12.sp, color = ink)
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            PracticeGesture.entries.chunked(2).forEach { methods ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    methods.forEach { candidate ->
+                        val selected = current == candidate
+                        val enabled = active && candidate.enabled(options)
+                        Box(
+                            Modifier.weight(1f).heightIn(min = 48.dp)
+                                .background(accent.copy(alpha = if (selected) .14f else .04f), shape)
+                                .border(1.dp, accent.copy(alpha = if (selected) .75f else .22f), shape)
+                                .selectable(selected, enabled = enabled, role = Role.RadioButton) { method = candidate }
+                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(if (candidate.enabled(options)) candidate.label else "${candidate.label} · Off",
+                                fontSize = 12.sp, color = ink.copy(alpha = if (enabled) 1f else .66f))
+                        }
+                    }
                 }
-                .magicRevealSwipe("practice", "", options.swipe && !revealed, options.sensitivity, reveal)
-                .padding(12.dp),
-            color = accent,
-        )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                .background(accent.copy(alpha = .07f), shape)
+                .border(1.dp, accent.copy(alpha = .36f), shape)
+                .clickable(enabled = active && !opening, role = Role.Button, onClickLabel = action, onClick = practice)
+                .magicRevealSwipe("practice", "", active && !revealed && !opening && current == PracticeGesture.SWIPE,
+                    options.sensitivity, practice)
+                .padding(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MagicAperture(accent, if (revealed) 1f else aperture.value, Modifier.size(35.dp))
+            Text(
+                when {
+                    revealed -> "Revealed · Tap to reset"
+                    opening -> "Opening…"
+                    current == PracticeGesture.SWIPE -> "Swipe at your chosen strength, or tap to reveal"
+                    current == PracticeGesture.TAP -> "Tap to reveal"
+                    else -> action
+                },
+                color = ink,
+                fontSize = 13.sp,
+            )
+        }
     }
 }

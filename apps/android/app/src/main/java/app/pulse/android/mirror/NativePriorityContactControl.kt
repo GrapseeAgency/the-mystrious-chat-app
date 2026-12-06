@@ -12,7 +12,14 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.Switch
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -167,12 +174,9 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                 color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
             if (error) Text("The priority setting wasn’t confirmed.", color = MaterialTheme.colorScheme.error)
         }
-        Switch(
-            checked = state.enabled,
-            enabled = job == null && !recoveryPending && state.connectionRevision != null,
-            modifier = Modifier.semantics { contentDescription = "Priority contact" },
-            onCheckedChange = { enabled ->
-                val connectionRevision = state.connectionRevision ?: return@Switch
+        val canChange = job == null && !recoveryPending && state.connectionRevision != null
+        val change: (Boolean) -> Unit = change@ { enabled ->
+                val connectionRevision = state.connectionRevision ?: return@change
                 if (owns() && receiptDeadline > priorityElapsed() && receipt == state && enabled != state.enabled && job == null && !recoveryPending &&
                     lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     generation++
@@ -200,8 +204,13 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                         }
                     }
                 }
-            },
-        )
+        }
+        Box(Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp)
+            .toggleable(value = state.enabled, enabled = canChange, role = Role.Switch, onValueChange = change)
+            .semantics { contentDescription = "Priority contact" }, contentAlignment = Alignment.Center) {
+            app.pulse.ui.SettingsJewelSwitch(state.enabled, canChange, BotanicalChrome.accent, BotanicalChrome.field,
+                MirrorArt.Text, BotanicalChrome.control(MirrorArt.Hairline, 0x3EC9A6BF, 0x43AAC8BE))
+        }
     }
 }
 
@@ -217,6 +226,9 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         var searchDraft by remember{mutableStateOf("")}
         var search by remember{mutableStateOf("")}
         var page by remember{mutableStateOf<NativePriorityList?>(null)}
+        var previousCursors by remember { mutableStateOf(emptyList<String>()) }
+        var requestedCursor by remember { mutableStateOf("") }
+        var confirmation by remember { mutableStateOf<String?>(null) }
         var pageDeadline by remember{mutableLongStateOf(0L)}
         var recoveryRevision by remember{mutableLongStateOf(0L)}
         var recoveryPending by remember{mutableStateOf(false)}
@@ -230,7 +242,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             val observer=LifecycleEventObserver{_,event->
                 if(event==Lifecycle.Event.ON_PAUSE||event==Lifecycle.Event.ON_STOP){
                     foreground=false;visibility++;page=null;pageDeadline=0L;reviewed=null;error=null
-                    search="";searchDraft=""
+                    search="";searchDraft="";previousCursors=emptyList();requestedCursor="";confirmation=null
                 }else if(event==Lifecycle.Event.ON_RESUME){foreground=true}
             }
             lifecycle.addObserver(observer)
@@ -263,11 +275,15 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                 result.onSuccess{adoptPage(it,started)}.onFailure{page=null;pageDeadline=0L;error="Couldn’t load priority contacts."}
             }
         }
-        fun load(after:String?){
-            if(!active()||busy)return
+        fun load(after: String?, previous: List<String> = emptyList(), keepConfirmation: Boolean = false) {
+            if (!active() || busy) return
+            val cursor = after.orEmpty()
+            requestedCursor = cursor
+            previousCursors = previous
+            if (!keepConfirmation) confirmation = null
             pageRequest++;busy=true;error=null;page=null;pageDeadline=0L;reviewed=null
             val ticket=visibility
-            scope.launch{try{fetch(after,ticket)}finally{busy=false}}
+            scope.launch { try { fetch(cursor.ifEmpty { null }, ticket) } finally { busy=false } }
         }
         fun submitSearch(value:String){
             if(!active()||busy)return
@@ -283,6 +299,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             if(!active()||busy||recoveryPending||searchDraft.trim()!=search||!shown.entries.contains(entry))return
             val modern=shown.priorityOperationVersion==1
             pageRequest++;busy=true;error=null;reviewed=null;page=null;pageDeadline=0L
+            confirmation=null;requestedCursor="";previousCursors=emptyList()
             val ticket=visibility
             scope.launch{
                 try{
@@ -290,10 +307,16 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                     val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision,modern,shown.priorityRecoveryVersion==1){active()&&visibility==ticket}
                     currentCoroutineContext().ensureActive()
                     if(active()&&visibility==ticket){
+                        val confirmed = result.isSuccess
+                        if (confirmed) confirmation = if (enabled) "Priority contact added." else "Priority contact removed."
                         fetch(null,ticket)
-                        if(result.isFailure&&active()&&visibility==ticket) {
-                            error=if(freshPage()!=null) "The change wasn’t confirmed. Review the current list."
-                                else "The change wasn’t confirmed. Refresh before trying again."
+                        if (active() && visibility == ticket) {
+                            error = when {
+                                !confirmed && freshPage() != null -> "The change wasn’t confirmed. Review the current list."
+                                !confirmed -> "The change wasn’t confirmed. Refresh before trying again."
+                                freshPage() == null -> "Couldn’t reload the list. Refresh contacts."
+                                else -> null
+                            }
                         }
                     }
                 }finally{busy=false;recoveryRevision++}
@@ -332,12 +355,14 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                 color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
             TextButton(enabled=!busy,onClick={
                 expanded=!expanded;visibility++
-                if(!expanded){adding=false;page=null;pageDeadline=0L;error=null;reviewed=null;search="";searchDraft=""}
+                if(!expanded){adding=false;page=null;pageDeadline=0L;error=null;reviewed=null;search="";searchDraft=""
+                    previousCursors=emptyList();requestedCursor="";confirmation=null}
             }){Text(if(expanded)"Hide priority contacts" else "Manage priority contacts")}
             if(expanded&&foreground){
                 PriorityRecovery(bound,active(),null,recoveryRevision,{load(null)},{recoveryPending=it})
                 TextButton(enabled=!busy,onClick={
                     adding=!adding;searchDraft=search;visibility++;page=null;pageDeadline=0L;reviewed=null;error=null
+                    previousCursors=emptyList();requestedCursor="";confirmation=null
                 }){Text(if(adding)"Back to priority contacts" else "Add a priority contact")}
                 val queryChanged=searchDraft.trim()!=search
                 OutlinedTextField(value=searchDraft,onValueChange={value->
@@ -353,6 +378,13 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                 }
                 if(search.isNotEmpty())Text("Results for “$search”",color=MirrorArt.TextSoft,style=MaterialTheme.typography.bodySmall)
                 if(busy)Text("Updating priority contacts…",color=MirrorArt.TextSoft)
+                confirmation?.let { receipt ->
+                    Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+                        MirrorLucideIcon("LCheck", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
+                        Text(receipt, color = MirrorArt.Text, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
                 error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
                 freshPage()?.let{snapshot->
                     if(snapshot.entries.isEmpty())Text(
@@ -364,9 +396,21 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                         val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
                         TextButton(enabled=!busy&&!queryChanged&&!recoveryPending&&entry.connectionRevision!=null,onClick={if(freshPage()?.entries?.contains(entry)==true)reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
                     }
-                    snapshot.next?.let{next->TextButton(enabled=!busy&&!queryChanged,onClick={if(freshPage()?.next==next)load(next)}){Text("Next contacts")}}
+                    snapshot.next?.let { next ->
+                        TextButton(enabled = !busy && !queryChanged, onClick = {
+                            val current = freshPage()
+                            if (current?.next == next) load(next, (previousCursors + current.after).takeLast(32))
+                        }) { Text("Next contacts") }
+                    }
                 }
-                if(!busy)TextButton(onClick={load(null)}){Text("Refresh from start")}
+                previousCursors.lastOrNull()?.let { previous ->
+                    TextButton(enabled = !busy && !queryChanged, onClick = {
+                        load(previous, previousCursors.dropLast(1))
+                    }) { Text("Previous contacts") }
+                }
+                if (!busy && !queryChanged) TextButton(onClick = {
+                    load(requestedCursor, previousCursors, keepConfirmation = true)
+                }) { Text("Refresh contacts") }
             }
         }
         reviewed?.takeIf{freshPage()?.entries?.contains(it)==true}?.let{entry->

@@ -66,8 +66,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -713,7 +715,7 @@ private fun settingsRootRow(def: SettingsSection, hints: Map<SettingsSection, St
 }
 
 @Composable
-private fun SettingsIconTile(glyph: String, phosphor: Boolean = false) {
+private fun SettingsIconTile(glyph: String, phosphor: Boolean = false, connectionSignal: String? = null) {
     val facet = BotanicalChrome.control(SubPageInk.Amber400, 0xFFF2AAC8, 0xFFB7D6C6)
     val shell = RoundedCornerShape(12.dp)
     Box(
@@ -725,7 +727,9 @@ private fun SettingsIconTile(glyph: String, phosphor: Boolean = false) {
             .border(1.dp, facet.copy(alpha = 0.28f), shell),
         contentAlignment = Alignment.Center,
     ) {
-        if (phosphor) {
+        if (connectionSignal != null) {
+            ConnectionSignalMark(connectionSignal, null, facet, Modifier.size(19.dp))
+        } else if (phosphor) {
             MirrorPhosphorIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
         } else {
             MirrorLucideIcon(glyph, tint = facet, modifier = Modifier.size(18.dp))
@@ -783,6 +787,7 @@ private fun SettingsToggleRow(
     description: String,
     checked: Boolean,
     enabled: Boolean = true,
+    connectionSignal: String? = null,
     onCheckedChange: (Boolean) -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -804,7 +809,7 @@ private fun SettingsToggleRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SettingsIconTile(glyph)
+        SettingsIconTile(glyph, connectionSignal = connectionSignal)
         Column(Modifier.weight(1f)) {
             Text(title, color = BotanicalChrome.control(SubPageInk.Zinc50, 0xFFF8EFF6, 0xFFECF5F1), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
             Text(description, color = settingsSecondaryInk, fontSize = 12.sp, lineHeight = 16.sp)
@@ -1640,6 +1645,7 @@ private fun ChatSection(
             SettingsPillPicker(value = magicGestures.sensitivity.wire, options = listOf("light" to "Light", "standard" to "Standard", "firm" to "Firm"),
                 onChange = { MagicGestureDeviceSettings.setSensitivity(gestureContext, MagicGestureSensitivity.from(it)) })
         }
+        app.pulse.ui.media.MagicGestureSwipePractice(Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
         SettingsFooterNote("Tap always works. These controls stay on this device.")
     }
 
@@ -2416,7 +2422,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
     var error by remember(bound, owner, epoch) { mutableStateOf<String?>(null) }
     var unavailable by remember(bound, owner, epoch) { mutableStateOf(false) }
     var busy by remember(bound, owner, epoch) { mutableStateOf(false) }
-    var saving by remember(bound, owner, epoch) { mutableStateOf(false) }
+    var pendingChange by remember(bound, owner, epoch) { mutableStateOf<String?>(null) }
     var retry by remember(bound, owner, epoch) { mutableStateOf(0) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     var foregroundStamp by remember(bound, owner, epoch) { mutableStateOf(0L) }
@@ -2427,7 +2433,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
                 foregroundStamp++
-                receipt = null; error = null; unavailable = false
+                receipt = null; error = null; unavailable = false; pendingChange = null
             }
         }
         ownerLifecycle.addObserver(observer)
@@ -2468,7 +2474,12 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
             saved.matches(preferred, spark, flare, limit)) return
         val stamp = foregroundStamp
         busy = true
-        saving = true
+        pendingChange = when {
+            spark != null -> "Spark requests"
+            flare != null -> "Flare requests"
+            preferred != null -> "Preferred request"
+            else -> "Connection limit"
+        }
         scope.launch {
             try {
                 if (!owns() || !isResumed() || stamp != foregroundStamp) return@launch
@@ -2488,7 +2499,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                 }
             } finally {
                 if (owns()) {
-                    saving = false
+                    pendingChange = null
                     busy = false
                     if (stamp != foregroundStamp) retry++
                 }
@@ -2500,6 +2511,11 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
             Text("Preferred request", color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
             Text("Shown first when you connect from a profile. This is private and does not send anything.", color = BotanicalChrome.muted, fontSize = 12.sp)
+            if (busy) {
+                Text(pendingChange?.let { "$it: waiting for server confirmation." } ?: "Checking preferences…",
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    color = BotanicalChrome.muted, fontSize = 12.sp)
+            }
             receipt?.let { saved ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("spark" to "Spark", "flare" to "Flare").forEach { (kind, label) ->
@@ -2507,6 +2523,7 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                             selected = saved.preferredSignal == kind,
                             enabled = !busy && error == null,
                             colors = profileBotanicalChipColors(),
+                            leadingIcon = { ConnectionSignalMark(kind, null, BotanicalChrome.accent, Modifier.size(17.dp)) },
                             label = { Text(label) },
                             onClick = { save(saved, preferred = kind) },
                         )
@@ -2526,16 +2543,18 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                     Text("Turning a request type off affects new requests only.", color = BotanicalChrome.muted, fontSize = 12.sp)
                 }
                 supported.forEach { (kind, checked) ->
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .toggleable(value = checked, enabled = !busy && error == null, role = Role.Switch) { enabled ->
-                                if (kind == "Spark") save(saved, spark = enabled) else save(saved, flare = enabled)
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text("Allow $kind requests", Modifier.weight(1f), color = BotanicalChrome.text)
-                        androidx.compose.material3.Switch(checked = checked, onCheckedChange = null, enabled = !busy && error == null)
-                    }
+                    val signal = if (kind == "Spark") "spark" else "flare"
+                    SettingsToggleRow(
+                        glyph = if (signal == "spark") "LZap" else "LFlame",
+                        title = "Allow $kind requests",
+                        description = if (checked) "Confirmed: accepts new requests" else "Confirmed: blocks new requests",
+                        checked = checked,
+                        enabled = !busy && error == null,
+                        connectionSignal = signal,
+                        onCheckedChange = { enabled ->
+                            if (signal == "spark") save(saved, spark = enabled) else save(saved, flare = enabled)
+                        },
+                    )
                 }
             }
             receipt?.let { saved ->
@@ -2611,8 +2630,6 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
                     }
                 }
             }
-            if (busy) Text(if (saving) "Waiting for server confirmation…" else "Checking preference…",
-                color = BotanicalChrome.muted, fontSize = 12.sp)
             if (unavailable) Text("Connection preferences are unavailable on this server.", color = BotanicalChrome.muted, fontSize = 12.sp)
             error?.let {
                 Text(it, color = SubPageInk.Rose400, fontSize = 12.sp)

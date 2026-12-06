@@ -701,6 +701,8 @@ struct SettingsView: View {
             settingsChoices("Swipe and shake strength", selection: $magicSensitivity,
                 options: [("light", "Light"), ("standard", "Standard"), ("firm", "Firm")])
             Text("Tap always works. These controls stay on this device.").font(.caption).foregroundStyle(.secondary)
+            SettingsMagicRevealPractice(swipe: swipeReveal, shake: showShakeReveal, blow: showBlowReveal,
+                                        strength: magicSensitivity, accent: settingsAccent)
 
             settingsChoices("Bubble corners", selection: Binding(
                 get: { prefs.bubbleRadius },
@@ -924,7 +926,7 @@ struct SettingsView: View {
 
     private var connectionsCard: some View {
         settingsCard(title: "Connections", icon: "person.2.fill") {
-            ConnectionSignalPreferencesView(session: session).id(session.sessionGeneration)
+            ConnectionSignalPreferencesView(session: session, accent: settingsAccent).id(session.sessionGeneration)
             ConnectionAutoAcceptSettingsView(session: session).id(session.sessionGeneration)
             if let owner = session.viewer?.id {
                 AnuxeveCirclesPanel(session: session, owner: owner).id(session.sessionGeneration)
@@ -1219,7 +1221,8 @@ struct SettingsView: View {
                 options:[("light","Light"),("standard","Standard"),("firm","Firm")])
             Text("Changes swipe and shake strength only. Tap and microphone behavior stay the same.")
                 .font(.caption).foregroundStyle(.secondary)
-            MagicGestureSwipePractice()
+            SettingsMagicRevealPractice(swipe: swipeReveal, shake: showShakeReveal, blow: showBlowReveal,
+                                        strength: magicSensitivity, accent: settingsAccent)
             toggleRow(icon: "accessibility", title: "Reduced motion", description: "Calm the interface - instant transitions, no ambient particles or message effects.", isOn: prefs.reducedMotion) {
                 prefs.setReducedMotion($0)
             }
@@ -2566,7 +2569,9 @@ private struct ConnectionAutoAcceptSettingsView: View {
 @MainActor
 private struct ConnectionSignalPreferencesView: View {
     @ObservedObject var session: PulseSession
+    let accent: Color
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var receipt: AnuxeveConnectionPreferences?
     private struct Change: Equatable {
         var signal: String? = nil
@@ -2592,29 +2597,26 @@ private struct ConnectionSignalPreferencesView: View {
             Text("Shown first when you connect from a profile. This is private and does not send anything.")
                 .font(.caption).foregroundStyle(PulseTheme.textSecondary)
             if let receipt {
-                Picker("Preferred connection request", selection: Binding(
-                    get: { receipt.preferredSignal },
-                    set: { queue(Change(signal: $0), from: receipt) }
-                )) {
-                    Text("Spark").tag("spark")
-                    Text("Flare").tag("flare")
+                let layout = textSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                    : AnyLayout(HStackLayout(spacing: 6))
+                layout {
+                    preferenceChoice("Spark", kind: "spark", receipt: receipt)
+                    preferenceChoice("Flare", kind: "flare", receipt: receipt)
                 }
-                .pickerStyle(.segmented).disabled(loading || pending != nil || error != nil)
-                Text("Incoming requests").font(.subheadline.weight(.semibold))
+                Text("Incoming requests").font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 if receipt.acceptsSpark == nil || receipt.acceptsFlare == nil {
                     Text("Some incoming request settings aren't available on this server.").font(.caption)
                 }
                 if let spark = receipt.acceptsSpark {
-                    Toggle("Allow Spark requests", isOn: Binding(
-                        get: { spark },
-                        set: { queue(Change(spark: $0), from: receipt) }
-                    )).disabled(loading || pending != nil || error != nil)
+                    requestSwitch("Spark", kind: "spark", isOn: spark) {
+                        queue(Change(spark: $0), from: receipt)
+                    }
                 }
                 if let flare = receipt.acceptsFlare {
-                    Toggle("Allow Flare requests", isOn: Binding(
-                        get: { flare },
-                        set: { queue(Change(flare: $0), from: receipt) }
-                    )).disabled(loading || pending != nil || error != nil)
+                    requestSwitch("Flare", kind: "flare", isOn: flare) {
+                        queue(Change(flare: $0), from: receipt)
+                    }
                 }
                 if receipt.acceptsSpark != nil || receipt.acceptsFlare != nil {
                     Text("Turning a request type off affects new requests only.").font(.caption)
@@ -2626,8 +2628,10 @@ private struct ConnectionSignalPreferencesView: View {
                     }.id("\(receipt.ownerId):\(receipt.revision):\(limit)")
                 }
             }
-            if pending != nil { ProgressView("Waiting for server confirmation…") }
-            else if loading { ProgressView("Checking preference…") }
+            if let change = pending?.change {
+                ProgressView(pendingDescription(change))
+                    .font(.caption)
+            } else if loading { ProgressView("Checking preference…") }
             if unavailable { Text("Connection preferences are unavailable on this server.").font(.caption) }
             if let error {
                 Text(error).font(.caption).foregroundStyle(.red)
@@ -2671,6 +2675,65 @@ private struct ConnectionSignalPreferencesView: View {
             }
         }
     }
+    private var editingBlocked: Bool { scenePhase != .active || loading || pending != nil || error != nil }
+
+    private func preferenceChoice(_ title: String, kind: String, receipt: AnuxeveConnectionPreferences) -> some View {
+        let active = receipt.preferredSignal == kind
+        let wait = pending?.change.signal == kind
+        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
+        return Button { queue(Change(signal: kind), from: receipt) } label: {
+            HStack(spacing: 8) {
+                SettingsSignalFacet(flare: kind == "flare", ink: accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.subheadline.weight(active ? .semibold : .regular))
+                    if active {
+                        Text("Confirmed").font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    } else if wait {
+                        Text("Pending").font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            .background(shape.fill(accent.opacity(active ? 0.15 : 0.04)))
+            .overlay(shape.strokeBorder(accent.opacity(active ? 0.60 : 0.18), lineWidth: 1))
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .disabled(editingBlocked)
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
+
+    private func requestSwitch(_ title: String, kind: String, isOn: Bool, change: @escaping (Bool) -> Void) -> some View {
+        HStack(spacing: 8) {
+            SettingsSignalFacet(flare: kind == "flare", ink: accent)
+            Text("Allow \(title) requests")
+                .font(.subheadline)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
+            Spacer(minLength: 4)
+            Toggle(isOn: Binding(get: { isOn }, set: { next in
+                guard !editingBlocked, next != isOn else { return }
+                PulseHaptics.tap()
+                change(next)
+            })) { Text("Allow \(title) requests") }
+                .toggleStyle(SettingsJewelToggleStyle(accent: accent))
+                .labelsHidden()
+                .fixedSize()
+                .accessibilityValue(isOn ? "On, confirmed" : "Off, confirmed")
+                .disabled(editingBlocked)
+        }
+        .frame(minHeight: 44)
+    }
+
+    private func pendingDescription(_ change: Change) -> String {
+        if let signal = change.signal { return "Preferred request: \(signal.capitalized) pending confirmation." }
+        if let spark = change.spark { return "\(spark ? "Allowing" : "Turning off") Spark requests. Waiting for confirmation." }
+        if let flare = change.flare { return "\(flare ? "Allowing" : "Turning off") Flare requests. Waiting for confirmation." }
+        return "Connection limit change pending confirmation."
+    }
+
     private func invalidateForeground() {
         foregroundStamp = UUID(); pending = nil; receipt = nil
         loading = true; unavailable = false; error = nil
@@ -2698,6 +2761,209 @@ private struct ConnectionSignalPreferencesView: View {
         } catch {
             if owns(api, epoch, stamp), pending?.id == reviewed?.id { self.error = "Could not check the preference." }
         }
+    }
+}
+
+private struct SettingsMagicRevealPractice: View {
+    private enum Method: String, CaseIterable, Identifiable {
+        case tap, swipe, shake, blow
+        var id: Self { self }
+        var title: String { rawValue.capitalized }
+        var revealAction: String {
+            switch self {
+            case .tap: "Tap to practice"
+            case .swipe: "Reveal without swiping"
+            case .shake: "Simulate shake"
+            case .blow: "Simulate blow"
+            }
+        }
+    }
+
+    let swipe: Bool
+    let shake: Bool
+    let blow: Bool
+    let strength: String
+    let accent: Color
+    @State private var method: Method = .tap
+    @State private var revealed = false
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+
+    private var sensitivity: MagicGestureSensitivity { MagicGestureSensitivity(rawValue: strength) ?? .standard }
+    private var canAnimate: Bool { !systemReduced && !appReduced && phase == .active && intensity != .still }
+
+    var body: some View {
+        let current = enabled(method) ? method : .tap
+        let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 5))
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Practice Magic Gesture").font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            layout {
+                ForEach(Method.allCases) { option in
+                    let selected = current == option
+                    Button {
+                        guard phase == .active, enabled(option), current != option else { return }
+                        reset()
+                        method = option
+                    } label: {
+                        Text(option.title).font(.subheadline.weight(selected ? .semibold : .regular))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(accent.opacity(selected ? 0.16 : 0.04), in: RoundedRectangle(cornerRadius: 10))
+                            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(accent.opacity(selected ? 0.64 : 0.16)))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!enabled(option) || phase != .active)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            SettingsPracticeEtching(revealed: revealed, gentle: intensity == .gentle || !canAnimate, ink: accent)
+                .frame(height: 62)
+                .accessibilityHidden(true)
+                .magicRevealSwipe(enabled: current == .swipe && !revealed && phase == .active,
+                                  sensitivity: sensitivity, reveal: reveal)
+            Text(revealed ? "Practice sample revealed." : instruction(current))
+                .font(.caption)
+                .foregroundStyle(PulseTheme.textSecondary)
+            Button(revealed ? "Reset practice" : current.revealAction) {
+                if revealed { reset() } else { reveal() }
+            }
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
+            .disabled(phase != .active)
+            Text("This is a local preview. It never enables the microphone or motion sensors and sends nothing.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .onChange(of: phase) { _, next in if next != .active { reset() } }
+        .onChange(of: canAnimate) { _, allowed in if !allowed { reset() } }
+        .onChange(of: swipe) { _, _ in reset() }
+        .onChange(of: shake) { _, _ in reset() }
+        .onChange(of: blow) { _, _ in reset() }
+        .onChange(of: sensitivity) { _, _ in reset() }
+        .onDisappear(perform: reset)
+    }
+
+    private func enabled(_ choice: Method) -> Bool {
+        switch choice {
+        case .tap: true
+        case .swipe: swipe
+        case .shake: shake
+        case .blow: blow
+        }
+    }
+
+    private func instruction(_ choice: Method) -> String {
+        switch choice {
+        case .tap: "Tap below to uncover the practice sample."
+        case .swipe: "Swipe across the cover using your selected strength, or use the button below."
+        case .shake: "Preview what a recognized shake would reveal. No movement is measured here."
+        case .blow: "Preview what a recognized blow would reveal. The microphone stays off."
+        }
+    }
+
+    private func reveal() {
+        guard phase == .active, !revealed else { return }
+        if canAnimate {
+            withAnimation(.timingCurve(0.21, 0.70, 0.30, 1, duration: intensity == .gentle ? 0.32 : 0.51)) { revealed = true }
+        } else { revealed = true }
+    }
+
+    private func reset() {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { revealed = false }
+    }
+}
+
+private struct SettingsPracticeEtching: View {
+    let revealed: Bool
+    let gentle: Bool
+    let ink: Color
+
+    var body: some View {
+        let frame = RoundedRectangle(cornerRadius: 13, style: .continuous)
+        ZStack {
+            frame.fill(Color.black.opacity(0.23))
+            Canvas { context, size in
+                let cx = size.width / 2, cy = size.height / 2
+                var engraving = Path()
+                engraving.move(to: CGPoint(x: cx - 48, y: cy))
+                engraving.addQuadCurve(to: CGPoint(x: cx, y: cy - 10), control: CGPoint(x: cx - 25, y: cy - 10))
+                engraving.addQuadCurve(to: CGPoint(x: cx + 48, y: cy), control: CGPoint(x: cx + 25, y: cy - 10))
+                engraving.addQuadCurve(to: CGPoint(x: cx, y: cy + 10), control: CGPoint(x: cx + 25, y: cy + 10))
+                engraving.addQuadCurve(to: CGPoint(x: cx - 48, y: cy), control: CGPoint(x: cx - 25, y: cy + 10))
+                context.stroke(engraving, with: .color(ink.opacity(0.62)), lineWidth: 0.9)
+                let cut = Path { shape in
+                    shape.move(to: CGPoint(x: cx, y: cy - 15))
+                    shape.addLine(to: CGPoint(x: cx + 12, y: cy))
+                    shape.addLine(to: CGPoint(x: cx, y: cy + 15))
+                    shape.addLine(to: CGPoint(x: cx - 12, y: cy))
+                    shape.closeSubpath()
+                }
+                context.fill(cut, with: .linearGradient(Gradient(colors: [ink.opacity(0.75), ink.opacity(0.23)]),
+                                                       startPoint: CGPoint(x: cx, y: cy - 15),
+                                                       endPoint: CGPoint(x: cx, y: cy + 15)))
+                context.stroke(cut, with: .color(ink.opacity(0.90)), lineWidth: 1)
+            }
+            .opacity(revealed ? 1 : 0)
+            VStack(spacing: 3) {
+                ForEach(0..<5) { row in
+                    let step = CGFloat(row - 2)
+                    Capsule().fill(LinearGradient(colors: [ink.opacity(0.08), ink.opacity(0.50), ink.opacity(0.14)],
+                                                startPoint: .leading, endPoint: .trailing))
+                        .frame(width: 94 - abs(step) * 12, height: 2)
+                        .rotationEffect(.degrees(Double(step) * 7))
+                        .offset(x: revealed && !gentle ? step * 12 : 0,
+                                y: revealed && !gentle ? step * 6 : 0)
+                }
+            }
+            .opacity(revealed ? 0 : 1)
+        }
+        .overlay(frame.strokeBorder(ink.opacity(0.31), lineWidth: 1))
+        .clipShape(frame)
+        .contentShape(frame)
+    }
+}
+
+private struct SettingsSignalFacet: View {
+    let flare: Bool
+    let ink: Color
+
+    var body: some View {
+        Canvas { context, size in
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: center.x + x, y: center.y + y) }
+            let outline = Path { shape in
+                shape.move(to: pt(0, -9))
+                shape.addLine(to: pt(flare ? 8 : 5, -2))
+                shape.addLine(to: pt(flare ? 5 : 4, 5))
+                shape.addLine(to: pt(0, 9))
+                shape.addLine(to: pt(flare ? -5 : -4, 5))
+                shape.addLine(to: pt(flare ? -8 : -5, -2))
+                shape.closeSubpath()
+            }
+            let facet = Path { shape in
+                shape.move(to: pt(0, -9)); shape.addLine(to: pt(2, -1))
+                shape.addLine(to: pt(0, 9)); shape.addLine(to: pt(-2, -1)); shape.closeSubpath()
+            }
+            context.fill(outline, with: .color(ink.opacity(0.16)))
+            context.fill(facet, with: .color(ink.opacity(0.30)))
+            context.stroke(outline, with: .color(ink.opacity(0.82)), lineWidth: 0.85)
+            let crease = Path { shape in
+                shape.move(to: pt(flare ? -8 : -5, -2))
+                shape.addLine(to: pt(0, 1))
+                shape.addLine(to: pt(flare ? 8 : 5, -2))
+            }
+            context.stroke(crease, with: .color(ink.opacity(0.56)), lineWidth: 0.7)
+        }
+        .frame(width: 28, height: 28)
+        .background(ink.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 }
 
@@ -3739,7 +4005,7 @@ private struct SettingsSectionTrace: View {
     }
 }
 
-private struct SettingsJewelToggleStyle: ToggleStyle {
+struct SettingsJewelToggleStyle: ToggleStyle {
     let accent: Color
     func makeBody(configuration: Configuration) -> some View {
         SettingsJewelToggleFace(isOn: configuration.$isOn, accent: accent)
