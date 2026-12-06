@@ -25,7 +25,9 @@ The native direct-call offer also records a short-lived device alert job in its 
 ## Local rollout check
 
 The service's `call-readiness` command reports TURN configuration, call schema,
-the native direct-call cleanup index, and the existing APNs/FCM readiness checks.
+direct and group cleanup indexes, both call-ring queues, and the group call
+history schema and admission trigger. It also includes the existing APNs/FCM
+readiness checks. A partial schema no longer counts as locally ready.
 It reports only Boolean states and stable blocker codes. It inspects schema
 metadata in read-only transactions and does not connect to TURN, send alerts,
 inspect account rows, or alter the database. A local pass is not proof of
