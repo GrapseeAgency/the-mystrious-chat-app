@@ -352,6 +352,7 @@ fun NewChatSheet(
 
             when (mode) {
                 NewChatMode.DIRECT -> OutlinedTextField(
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                     value = search,
                     onValueChange = { search = it },
                     placeholder = { Text("Search people…") },
@@ -361,6 +362,7 @@ fun NewChatSheet(
                 )
                 NewChatMode.GROUP -> Column {
                     OutlinedTextField(
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                         value = groupName,
                         onValueChange = { if (it.length <= GROUP_NAME_MAX) groupName = it },
                         placeholder = { Text("Group of $totalMembers") },
@@ -445,6 +447,7 @@ fun NewChatSheet(
                     Text("The name and description appear in the channel directory. Only subscribers can see posts.",
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     OutlinedTextField(
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                         value = channelName,
                         onValueChange = { if (it.length <= CHANNEL_NAME_MAX) channelName = it },
                         placeholder = { Text("Channel name") },
@@ -452,6 +455,7 @@ fun NewChatSheet(
                         modifier = Modifier.fillMaxWidth(),
                     )
                     OutlinedTextField(
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                         value = channelDescription,
                         onValueChange = { if (it.length <= CHANNEL_DESCRIPTION_MAX) channelDescription = it },
                         placeholder = { Text("Description - what is this channel about? (optional)") },
