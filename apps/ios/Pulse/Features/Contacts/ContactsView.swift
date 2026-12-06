@@ -32,24 +32,7 @@ struct ContactsView: View {
             if next.count != path.count { session.noteRoomNavigationIntent() }
             path = next
         })) {
-            Group {
-                if viewModel.loading && viewModel.users.isEmpty {
-                    ProgressView("Loading contacts…").tint(contactAccent)
-                } else if let error = viewModel.errorText, viewModel.users.isEmpty {
-                    VStack {
-                        ContentUnavailableCompat(
-                            title: "Contacts unavailable",
-                            systemImage: "person.2.slash",
-                            note: error,
-                        )
-                        Button("Retry contacts") { directoryRetry += 1 }
-                            .tint(contactAccent)
-                    }
-                    .modifier(PulseBotanicalPanelChrome())
-                } else {
-                    list
-                }
-            }
+            list
             .background(
                 // PULSE EMBER (EMB-I): sunset ground, subtree pinned dark.
                 PulseSeasonalBackdrop().ignoresSafeArea()
@@ -182,7 +165,19 @@ struct ContactsView: View {
                         path.append(UserRoute(userId:p.id,name:p.name))
                     }).id(session.sessionGeneration)
                 }
-                if isFiltering {
+                if viewModel.loading && viewModel.users.isEmpty {
+                    Section { ProgressView("Loading contacts…").tint(contactAccent) }
+                } else if let error = viewModel.errorText, viewModel.users.isEmpty {
+                    // Contacts, Worldwide discovery, and Global Chat have
+                    // different data sources and must fail independently.
+                    Section {
+                        VStack {
+                            ContentUnavailableCompat(title: "Contacts unavailable", systemImage: "person.2.slash", note: error)
+                            Button("Retry contacts") { directoryRetry += 1 }.tint(contactAccent)
+                        }
+                        .modifier(PulseBotanicalPanelChrome())
+                    }
+                } else if isFiltering {
                     Section {
                         ForEach(filtered) { user in
                             contactRow(user)
@@ -847,6 +842,7 @@ struct AnuxeveExplorePanel: View {
         guard let request else{return}
         let client=session.api
         while current(request.epoch,client) && browseKey==request{
+            var nextReadSeconds = 15
             do{
                 let result=try await client.anuxeveDiscover(scope:request.scope,query:request.text,after:request.after,inRegion:request.region,proofRevision:request.proofRevision)
                 guard current(request.epoch,client),browseKey==request else{return}
@@ -854,14 +850,20 @@ struct AnuxeveExplorePanel: View {
             }catch{
                 guard current(request.epoch,client),browseKey==request else{return}
                 page=nil
-                if let failure=error as? PulseAPIClient.Failure,failure.status==409 {
+                let failure = error as? PulseAPIClient.Failure
+                if failure?.status == 410, failure?.code == "discovery_cursor_unavailable", !request.after.isEmpty {
+                    after = ""
+                    return
+                }
+                if failure?.status == 409 {
                     pageError="Discovery settings changed. Refresh settings before continuing."
                     pageIdentity=request
                     return
                 }
+                nextReadSeconds = max(nextReadSeconds, failure?.retryAfter ?? 0)
                 pageError="Couldn’t load people for this search.";pageIdentity=request
             }
-            do{try await Task.sleep(for:.seconds(15))}catch{return}
+            do{try await Task.sleep(for:.seconds(nextReadSeconds))}catch{return}
         }
     }
     private func save() async{

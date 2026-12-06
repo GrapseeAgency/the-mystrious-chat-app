@@ -91,14 +91,19 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             val result=bound.anuxeveDiscover(request.scope,request.text,request.after,request.region,request.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if(!current()||liveBrowse!=request||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+            val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
+            if (refusal?.status == 410 && refusal.code == "discovery_cursor_unavailable" && request.after.isNotEmpty()) {
+                after = ""
+                return@LaunchedEffect
+            }
             result.fold(onSuccess={page=it;pageError=null},onFailure={
                 page=null
-                pageError=if ((it as? app.pulse.domain.model.PulseApiException)?.status == 409)
-                    "Discovery settings changed. Refresh settings before continuing." else it.message ?: "Discovery unavailable"
+                pageError=if (refusal?.status == 409)
+                    "Discovery settings changed. Refresh settings before continuing." else "Couldn’t load people for this search."
             })
             pageIdentity=request
-            if ((result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.status == 409) break
-            delay(15000)
+            if (refusal?.status == 409) break
+            delay(maxOf(15_000L, (refusal?.retryAfter ?: 0).toLong() * 1_000L))
         }
     }
     val visiblePage=page.takeIf{browse!=null&&pageIdentity==browse}
@@ -186,7 +191,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             }){Text("Search")}
             if(regionQuery!=null) TextButton(onClick={regionInput="";regionQuery=null;after=""}){Text("Clear region filter")}
             if(visibleError!=null){
-                Text("Couldn’t load people for this search.")
+                Text(visibleError)
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     TextButton(onClick={browseRetry++}){Text("Retry people")}
                     TextButton(onClick={after="";retry++;browseRetry++}){Text("Refresh discovery settings")}

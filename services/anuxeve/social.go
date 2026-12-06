@@ -2,11 +2,15 @@ package main
 
 import (
  "context"
+ "crypto/hmac"
  "database/sql"
+ "encoding/base64"
+ "encoding/json"
  "errors"
  "net/http"
  "strconv"
  "strings"
+ "time"
  "unicode/utf8"
 )
 
@@ -50,10 +54,39 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
  if err=stampWebSettings(ctx,tx,id,fields);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err};respond(w,200,p);return nil
 }
+type discoveryCursor struct {
+ After string `json:"a"`
+ Until int64 `json:"u"`
+}
+
+type discoveryCard struct {
+ ID string `json:"id"`
+ Name string `json:"name"`
+ Username string `json:"username"`
+ Color string `json:"color"`
+ Avatar *string `json:"avatar"`
+ About string `json:"about"`
+}
+
+func discoveryCards(rows []user) []discoveryCard {
+ cards:=make([]discoveryCard,0,len(rows))
+ for _,row:=range rows {
+  cards=append(cards,discoveryCard{ID:row.ID,Name:row.Name,Username:row.Username,Color:row.Color,Avatar:row.Avatar})
+ }
+ return cards
+}
+
 func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  id,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  scope:=r.URL.Query().Get("scope");if scope==""{scope="global"}
- after:=r.URL.Query().Get("after");requestedQuery:=r.URL.Query().Get("q");rawQuery:=strings.TrimSpace(requestedQuery)
+ params:=r.URL.Query()
+ after:=params.Get("after");requestedQuery:=params.Get("q");rawQuery:=strings.TrimSpace(requestedQuery)
+ version:=params.Get("cursorVersion")
+ if len(params["cursorVersion"])>1 || len(params["after"])>1 || (version!=""&&version!="2"){
+  return fail(400,"Invalid discovery cursor version.")
+ }
+ limit:=128;if version=="2"{limit=512}
  handlesOnly:=strings.HasPrefix(rawQuery,"@")
  q:=strings.ToLower(strings.TrimSpace(strings.TrimPrefix(rawQuery,"@")))
  rawRegion:=r.URL.Query().Get("inRegion");filterRegion:=normalizeDiscoveryRegion(rawRegion)
@@ -64,7 +97,8 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
   if parseErr!=nil||expected<0{return fail(400,"Invalid discovery revision.")}
   expectedRevision=expected
  }
- if !oneOf(scope,"global","region")||len(after)>128||len(requestedQuery)>512||len(q)>128||
+ if !oneOf(scope,"global","region")||len(after)>limit||len(requestedQuery)>512||len(q)>128||
+   (version=="2"&&expectedRevision<0)||
    (filterRegion!=""&&(scope!="global"||!validRegion(filterRegion))){return fail(400,"Invalid discovery query.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,id);err!=nil{return err}
@@ -72,18 +106,46 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  if err=tx.QueryRowContext(ctx,"SELECT discovery,region,private_account,discovery_revision FROM accounts WHERE id=$1",id).Scan(&mode,&region,&private,&revision);err!=nil{return err}
  if expectedRevision>=0&&(expectedRevision!=revision||mode!=scope){return fail(409,"Discovery settings changed. Refresh before continuing.")}
  if private||mode=="off"||(scope=="region"&&mode!="region"){return fail(403,"Enable the matching discovery setting.")}
+ scanAfter:=after
+ // Bind the keyset to the exact signed account, query, broad region and
+ // reviewed discovery setting. Neither the bearer nor its hash is returned.
+ signCursor:=func(body string)string{
+  return s.digest("native-discovery-page-v2",id,hashToken(bearer(r)),scope,requestedQuery,filterRegion,
+   strconv.FormatInt(revision,10),body)
+ }
+ if version=="2"&&after!=""{
+  bad:=func()error{
+   respond(w,http.StatusGone,map[string]any{"error":"Discovery page expired. Open the first page.","code":"discovery_cursor_unavailable"})
+   return nil
+  }
+  parts:=strings.Split(after,".")
+  if len(parts)!=3||parts[0]!="d2"||!hmac.Equal([]byte(parts[2]),[]byte(signCursor(parts[1]))){return bad()}
+  raw,decodeErr:=base64.RawURLEncoding.DecodeString(parts[1]);if decodeErr!=nil{return bad()}
+  var cursor discoveryCursor
+  if json.Unmarshal(raw,&cursor)!=nil||cursor.After==""||len(cursor.After)>128||cursor.Until<=time.Now().Unix(){return bad()}
+  scanAfter=cursor.After
+ }
  rows,err:=tx.QueryContext(ctx,"SELECT "+userColumns+` FROM accounts a
   WHERE id<>$1 AND NOT private_account AND discovery=$2 AND ($2='global' OR region=$3)
    AND ($6='' OR ($2='global' AND worldwide_region=$6))
    AND id COLLATE "C">$4 AND (($7 AND $5<>'' AND strpos(username,$5)=1)
     OR (NOT $7 AND ($5='' OR strpos(lower(name),$5)>0 OR strpos(username,$5)>0)))
    AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=a.id) OR (b.blocked=$1 AND b.blocker=a.id))
-  ORDER BY id COLLATE "C" LIMIT 31`,id,scope,region,after,q,filterRegion,handlesOnly)
+  ORDER BY id COLLATE "C" LIMIT 31`,id,scope,region,scanAfter,q,filterRegion,handlesOnly)
  if err!=nil{return err};defer rows.Close();people:=[]user{}
  for rows.Next(){u,e:=scanUser(rows);if e!=nil{return e};people=append(people,u)}
  if err=rows.Err();err!=nil{return err}
  if err=rows.Close();err!=nil{return err}
- var next *string;if len(people)>30{v:=people[29].ID;next=&v;people=people[:30]}
+ var next *string
+ if len(people)>30{
+  key:=people[29].ID
+  if version=="2"{
+   raw,e:=json.Marshal(discoveryCursor{After:key,Until:time.Now().Add(10*time.Minute).Unix()});if e!=nil{return e}
+   body:=base64.RawURLEncoding.EncodeToString(raw)
+   key="d2."+body+"."+signCursor(body)
+  }
+  next=&key;people=people[:30]
+ }
  spotlights:=[]user{}
  if scope=="global"&&after==""&&q==""&&!handlesOnly&&filterRegion==""{
   spotlights,err=discoverSpotlights(ctx,tx,id);if err!=nil{return err}
@@ -92,7 +154,15 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  w.Header().Set("Cache-Control","private, no-store")
  var appliedRegion any;if filterRegion!=""{appliedRegion=rawRegion}
  proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision}
- respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next,"regionQuery":appliedRegion,"spotlights":spotlights,"proof":proof});return nil
+ if version=="2"{
+  proof["cursorVersion"]=2
+  respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":discoveryCards(people),"nextCursor":next,
+   "regionQuery":appliedRegion,"spotlights":discoveryCards(spotlights),"proof":proof})
+ }else{
+  respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":people,"nextCursor":next,
+   "regionQuery":appliedRegion,"spotlights":spotlights,"proof":proof})
+ }
+ return nil
 }
 func pair(a,b string)(string,string,error){if a==b||a==""||b==""||len(b)>128{return "","",fail(400,"Choose another account.")};if a>b{return b,a,nil};return a,b,nil}
 func lockAccounts(ctx context.Context,tx *sql.Tx,ids ...string)error{

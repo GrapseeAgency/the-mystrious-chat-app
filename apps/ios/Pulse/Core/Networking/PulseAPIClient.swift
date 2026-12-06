@@ -2564,8 +2564,8 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveDiscover(scope:String,query:String,after:String,inRegion:String?=nil,proofRevision:Int?=nil) async throws -> AnuxeveDiscoveryPage{
         let region = inRegion.map { "&inRegion=" + q($0) } ?? ""
-        let revision = proofRevision.map { "&expectedDiscoveryRevision=\($0)" } ?? ""
-        let page:AnuxeveDiscoveryPage=try await get("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)", rejectsRedirects: true)
+        let revision = proofRevision.map { "&expectedDiscoveryRevision=\($0)&cursorVersion=2" } ?? ""
+        let page: AnuxeveDiscoveryPage = try await signedFreshRead("/api/anuxeve/discovery?scope=\(q(scope))&q=\(q(query))&after=\(q(after))\(region)\(revision)")
         if let proof=page.proof {
             guard proof.version==1,proof.query.utf8.elementsEqual(query.utf8),proof.after.utf8.elementsEqual(after.utf8),
                   proof.revision>=0,proofRevision==nil || proof.revision==proofRevision
@@ -2574,11 +2574,25 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind:.validation,message:"Discovery search was not confirmed.")
         }
         let ids=page.people.map(\.id)
+        let next = page.nextCursor
+        func opaque(_ value: String) -> Bool {
+            value.range(of: #"^d2[.][A-Za-z0-9_-]{8,390}[.][a-f0-9]{64}$"#, options: .regularExpression) != nil
+        }
+        let continuation: Bool
+        switch page.proof?.cursorVersion ?? 1 {
+        case 1:
+            continuation = !after.hasPrefix("d2.") && ids.allSatisfy { $0 > after } &&
+                (next == nil || (ids.count == 30 && next == ids.last))
+        case 2:
+            continuation = (after.isEmpty || opaque(after)) &&
+                (next.map { ids.count == 30 && $0 != after && opaque($0) } ?? true)
+        default: continuation = false
+        }
         let featured=(page.spotlights ?? []).map(\.id)
         guard featured.count<=6,Set(featured).count==featured.count,
               featured.allSatisfy({!$0.isEmpty && $0 != userId}),
               featured.isEmpty || (scope=="global" && after.isEmpty && query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && inRegion==nil),
-              page.ownerId==userId,page.scope==scope,page.regionQuery==inRegion,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId && $0>after}),page.nextCursor==nil || (ids.count==30 && page.nextCursor==ids.last) else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
+              page.ownerId==userId,page.scope==scope,page.regionQuery==inRegion,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId}),continuation else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
         return page
     }
 
@@ -6868,6 +6882,7 @@ public struct AnuxeveDiscoveryPage:Decodable,Sendable{
 }
 struct AnuxeveDiscoveryPageProof:Decodable,Sendable{
     let version:Int,query:String,after:String,revision:Int
+    let cursorVersion:Int?
 }
 
 struct NativeActivityPresence:Decodable,Sendable {

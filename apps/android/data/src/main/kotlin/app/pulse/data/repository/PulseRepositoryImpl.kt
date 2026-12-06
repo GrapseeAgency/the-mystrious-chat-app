@@ -10197,7 +10197,8 @@ class PulseRepositoryImpl constructor(
     private fun <T> anuxevePreview(result: PulseResult<T>): Result<T?> = when (result) {
         is PulseResult.Success -> Result.success(result.value)
         is PulseResult.Failure -> if (result.status == 404) Result.success(null)
-            else Result.failure(IllegalStateException(result.message ?: "Social preview unavailable"))
+            else Result.failure(PulseApiException(result.kind.name, result.message ?: "Social preview unavailable",
+                result.status, result.retryAfter, result.code))
     }
     private suspend fun <T> signedConnectionPreview(request: suspend (PulseApi, String) -> PulseResult<T>): Result<T?> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))

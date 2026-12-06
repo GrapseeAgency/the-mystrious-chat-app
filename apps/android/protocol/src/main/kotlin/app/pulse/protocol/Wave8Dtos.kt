@@ -329,7 +329,7 @@ data class AnuxeveDiscoveryPerson(val id:String,val name:String,val username:Str
 data class AnuxeveDiscoveryPage(val ownerId:String,val scope:String,val people:List<AnuxeveDiscoveryPerson>,val nextCursor:String?,
     val regionQuery:String?=null,val spotlights:List<AnuxeveDiscoveryPerson> = emptyList(),val proof:AnuxeveDiscoveryPageProof?=null)
 @Serializable
-data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:String,val revision:Long)
+data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:String,val revision:Long,val cursorVersion:Int?=null)
 
 
 @Serializable

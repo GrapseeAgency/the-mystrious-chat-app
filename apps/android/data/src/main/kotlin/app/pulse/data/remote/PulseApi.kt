@@ -3722,20 +3722,29 @@ class PulseApi(
     suspend fun anuxeveDiscover(owner:String,scope:String,query:String,after:String,inRegion:String?,proofRevision:Long?):PulseResult<app.pulse.protocol.AnuxeveDiscoveryPage> =
         get("/api/anuxeve/discovery?scope="+anuxeveQuery(scope)+"&q="+anuxeveQuery(query)+"&after="+anuxeveQuery(after)+
             (inRegion?.let { "&inRegion="+anuxeveQuery(it) } ?: "")+
-            (proofRevision?.let { "&expectedDiscoveryRevision="+it } ?: "")){
+            (proofRevision?.let { "&expectedDiscoveryRevision=$it&cursorVersion=2" } ?: ""), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDiscoveryPage.serializer(),it).also { r->
                 val proof=r.proof
                 require(proofRevision==null||proof!=null)
                 if(proof!=null)require(proof.version==1&&proof.query==query&&proof.after==after&&
                     proof.revision>=0&&(proofRevision==null||proof.revision==proofRevision))
                 val ids=r.people.map{p->p.id}
+                val cursorVersion = proof?.cursorVersion ?: 1
+                val opaque = Regex("d2[.][A-Za-z0-9_-]{8,390}[.][a-f0-9]{64}")
+                val next = r.nextCursor
+                val validContinuation = when (cursorVersion) {
+                    1 -> !after.startsWith("d2.") && ids.all { it > after } &&
+                        (next == null || (ids.size == 30 && next == ids.last()))
+                    2 -> (after.isEmpty() || opaque.matches(after)) &&
+                        (next == null || (ids.size == 30 && next != after && opaque.matches(next)))
+                    else -> false
+                }
                 val featured=r.spotlights.map{p->p.id}
                 require(featured.size<=6 && featured.distinct().size==featured.size &&
                     featured.all{p->p.isNotBlank() && p!=owner} &&
                     (featured.isEmpty() || (scope=="global" && after.isEmpty() && query.isBlank() && inRegion==null)))
                 require(r.ownerId==owner && r.scope==scope && r.regionQuery==inRegion && ids.size<=30 && ids.distinct().size==ids.size &&
-                    ids.all{ id->id.isNotBlank() && id!=owner && id>after} && ids==ids.sorted() &&
-                    (r.nextCursor==null || (ids.size==30 && r.nextCursor==ids.last())))
+                    ids.all{ id->id.isNotBlank() && id!=owner} && ids==ids.sorted() && validContinuation)
             }
         }
 
