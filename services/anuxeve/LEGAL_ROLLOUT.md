@@ -124,10 +124,14 @@ The parent is represented as a deleted-message marker with
 write and attachment permissions are unchanged. Retained-thread page
 cursors cannot be reused as ordinary thread cursors. Android and iOS
 discover surviving replies through signed counts and open a fresh, uncached
-view without composer actions. Protected reply objects are labeled separately
-rather than reusing a stale attachment. Do not produce these markers until
-protected reply media has a matching access contract and the database can
-redact a root without cascading through other people's replies.
+view without composer actions. Ordinary photos have a separate opt-in
+read and digest receipt for the exact other-author reply, room, and erased
+root. Both apps use the protected connection and renew permission before
+displaying, without an offline fallback. Generic uploads, root media,
+view-once media, and other attachment lanes are unchanged. Do not produce
+these markers until the remaining reply attachment types have matching access
+contracts and the database can redact a root without cascading through
+other people's replies.
 
 Full erasure still needs a lifecycle coordinator to fence new sign-ins,
 in-flight writes and deferred sends; a thread-preserving strategy for

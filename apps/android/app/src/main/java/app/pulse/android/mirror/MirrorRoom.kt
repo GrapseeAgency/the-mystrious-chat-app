@@ -74,6 +74,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -6596,6 +6597,54 @@ private fun MirrorRetainedReplies(
     var unavailable by remember { mutableStateOf(false) }
     var attempt by remember { mutableStateOf(0) }
     var tick by remember { mutableStateOf(System.currentTimeMillis()) }
+    var selected by remember { mutableStateOf<PulseRepository.RetainedReply?>(null) }
+    var picture by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var pictureUntil by remember { mutableStateOf<Long?>(null) }
+    var photoUnavailable by remember { mutableStateOf(false) }
+    LaunchedEffect(selected) {
+        picture = null
+        pictureUntil = null
+        photoUnavailable = false
+        val reply = selected ?: return@LaunchedEffect
+        val epoch = repository.attachmentSessionKey()
+        try {
+            val photo = kotlinx.coroutines.withTimeout(10_000L) { repository.readRetainedPhoto(roomId, rootId, reply) }
+            val bitmap = kotlinx.coroutines.withContext(Dispatchers.Default) {
+                val options = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                android.graphics.BitmapFactory.decodeByteArray(photo.bytes, 0, photo.bytes.size, options)
+                val w = options.outWidth
+                val h = options.outHeight
+                check(w in 1..8192 && h in 1..8192 && w.toLong() * h <= 32_000_000L)
+                var sample = 1
+                while (maxOf(w, h) / sample > 2048) sample *= 2
+                options.inJustDecodeBounds = false
+                options.inSampleSize = sample
+                checkNotNull(android.graphics.BitmapFactory.decodeByteArray(photo.bytes, 0, photo.bytes.size, options))
+            }
+            var expiry = photo.expiresAtMs
+            while (epoch != null && repository.attachmentSessionKey() == epoch && selected == reply) {
+                val now = System.currentTimeMillis()
+                if (expiry != null && expiry <= now) break
+                pictureUntil = expiry
+                picture = bitmap
+                delay(if (expiry == null) 5_000L else (expiry - now).coerceIn(1L, 5_000L))
+                picture = null
+                expiry = kotlinx.coroutines.withTimeout(6_000L) { repository.confirmRetainedPhoto(roomId, rootId, reply, photo) }
+            }
+            photoUnavailable = true
+        } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
+            photoUnavailable = true
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            photoUnavailable = true
+        } finally {
+            if (selected == reply) {
+                picture = null
+                pictureUntil = null
+            }
+        }
+    }
     LaunchedEffect(attempt) {
         while (true) {
             try {
@@ -6628,12 +6677,31 @@ private fun MirrorRetainedReplies(
                 Text("The original message was deleted. This thread is read-only.")
                 val snapshot = rows
                 when {
+                    selected != null -> {
+                        val image = picture
+                        when {
+                            photoUnavailable -> Text("Photo unavailable. Check your connection and room access.")
+                            image != null && pictureUntil?.let { it > tick } != false -> {
+                                androidx.compose.foundation.Image(
+                                    bitmap = image.asImageBitmap(),
+                                    contentDescription = "Photo from a previous reply",
+                                    modifier = Modifier.heightIn(max = 330.dp),
+                                )
+                            }
+                            else -> androidx.compose.material3.CircularProgressIndicator()
+                        }
+                        androidx.compose.material3.TextButton(onClick = { selected = null; picture = null }) { Text("Back to replies") }
+                    }
                     unavailable -> Text("Replies are unavailable right now.")
                     snapshot == null -> androidx.compose.material3.CircularProgressIndicator()
                     else -> LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val visible = snapshot.filter { it.expiresAtMs?.let { end -> end > tick } != false }
                         if (visible.isEmpty()) item { Text("No replies are available.") }
-                        itemsIndexed(visible, key = { _, reply -> reply.id }) { _, reply -> Text(reply.text) }
+                        itemsIndexed(visible, key = { _, reply -> reply.id }) { _, reply ->
+                            if (reply.photo != null) {
+                                androidx.compose.material3.TextButton(onClick = { selected = reply }) { Text("View protected photo") }
+                            } else Text(reply.text)
+                        }
                     }
                 }
             }

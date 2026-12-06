@@ -1788,11 +1788,11 @@ class PulseApi(
     }
 
     internal suspend fun confirmReviewedRoomPhoto(owner: String, room: String, id: String, parent: String?,
-        reviewed: String, length: Int, digest: String): PulseResult<Long?> {
+        reviewed: String, length: Int, digest: String, retained: Boolean = false): PulseResult<Long?> {
         val identifier = Regex("[A-Za-z0-9_-]{1,128}")
         val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo unavailable.")
         if (!identifier.matches(owner) || !identifier.matches(room) || !identifier.matches(id) ||
-            (parent != null && !identifier.matches(parent)) || length !in 1..10_485_760 ||
+            (parent != null && !identifier.matches(parent)) || (retained && parent == null) || length !in 1..10_485_760 ||
             !Regex("[a-f0-9]{64}").matches(digest) || !gateway().startsWith("https://", ignoreCase = true)) return unavailable
         val route = "/api/v2/rooms/$room/attachments/$id"
         val asset = if (reviewed == route) null else {
@@ -1805,7 +1805,8 @@ class PulseApi(
             "webp" -> "image/webp"
             else -> null
         }
-        return get(route + "/photo-proof" + (asset?.let { "?asset=$it" } ?: ""), fresh = true) { text ->
+        val query = listOfNotNull(asset?.let { "asset=$it" }, parent?.takeIf { retained }?.let { "retainedRoot=$it" })
+        return get(route + "/photo-proof" + query.takeIf { it.isNotEmpty() }?.joinToString("&", prefix = "?").orEmpty(), fresh = true) { text ->
             val proof = requireNotNull(PulseJson.parseToJsonElement(text) as? JsonObject)
             val actualAsset = (proof["asset"] as? JsonPrimitive)?.takeIf { it.isString }?.content
             val media = (proof["mediaType"] as? JsonPrimitive)?.takeIf { it.isString }?.content
@@ -1815,6 +1816,7 @@ class PulseApi(
             requireReadContract(proof["photoProofVersion"] == JsonPrimitive(1) &&
                 proof["viewerId"] == JsonPrimitive(owner) && proof["roomId"] == JsonPrimitive(room) &&
                 proof["messageId"] == JsonPrimitive(id) && proof["threadRootId"] == JsonPrimitive(parent.orEmpty()) &&
+                (!retained || proof["retainedRootId"] == JsonPrimitive(parent.orEmpty())) &&
                 proof["byteLength"] == JsonPrimitive(length) && proof["sha256"] == JsonPrimitive(digest) &&
                 actualAsset != null && (actualAsset.isEmpty() || Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(actualAsset)) &&
                 (asset == null || actualAsset == asset) && media in setOf("image/jpeg", "image/png", "image/webp") &&
@@ -1825,17 +1827,19 @@ class PulseApi(
     }
 
     internal suspend fun downloadReviewedRoomPhoto(context: android.content.Context, room: String, id: String, reviewed: String,
-        unmetered: Boolean, current: () -> Boolean): PulseResult<ByteArray> {
+        unmetered: Boolean, current: () -> Boolean, retainedRoot: String? = null): PulseResult<ByteArray> {
         val idPattern = Regex("[A-Za-z0-9_-]{1,128}")
         val forbidden = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo unavailable.")
         val route = "/api/v2/rooms/$room/attachments/$id"
         if (!current() || !idPattern.matches(room) || !idPattern.matches(id) ||
+            (retainedRoot != null && !idPattern.matches(retainedRoot)) ||
             !gateway().startsWith("https://", ignoreCase = true)) return forbidden
         val asset = if (reviewed == route) null else {
             reviewed.removePrefix("/api/uploads/").takeIf { Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(it) }
                 ?: return forbidden
         }
-        val path = route + "?photo=1" + (asset?.let { "&asset=$it" } ?: "")
+        val path = route + "?photo=1" + (asset?.let { "&asset=$it" } ?: "") +
+            (retainedRoot?.let { "&retainedRoot=$it" } ?: "")
         val types = when (asset?.substringAfterLast('.')) {
             "jpg" -> setOf("image/jpeg")
             "png" -> setOf("image/png")
@@ -1844,7 +1848,8 @@ class PulseApi(
         }
         fun matches(header: (String) -> String?): Boolean =
             header("X-Anuxeve-Photo-Room") == room && header("X-Anuxeve-Photo-Message") == id &&
-                (asset == null || header("X-Anuxeve-Photo-Asset") == asset)
+                (asset == null || header("X-Anuxeve-Photo-Asset") == asset) &&
+                (retainedRoot == null || header("X-Anuxeve-Retained-Root") == retainedRoot)
         if (!unmetered) return downloadStoryBytes(path, types) { headers -> matches { headers[it] } }
 
         // An automatic Wi-Fi-only request never goes through the default

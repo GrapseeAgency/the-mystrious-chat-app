@@ -3,6 +3,8 @@ import UIKit
 import Combine
 import PhotosUI
 import UniformTypeIdentifiers
+import CryptoKit
+import ImageIO
 
 /// Chat room - native rebuild of the web conversation surface. Same outcome:
 /// emerald gradient bubbles for the viewer, material bubbles for others,
@@ -7950,13 +7952,18 @@ private struct RetainedRepliesSheet: View {
     @State private var snapshot: WireThreadPage?
     @State private var unavailable = false
     @State private var retry = 0
+    @State private var selectedPhoto: WireChatMessage?
 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
                 Text("The original message was deleted. This thread is read-only.")
                     .foregroundStyle(.secondary)
-                if scenePhase == .active, session.isForeground, let snapshot {
+                if let selectedPhoto, scenePhase == .active, session.isForeground {
+                    RetainedReplyPhotoView(session: session, message: selectedPhoto, visit: visit)
+                        .id(selectedPhoto.id)
+                    Button("Back to replies") { self.selectedPhoto = nil }
+                } else if scenePhase == .active, session.isForeground, let snapshot {
                     TimelineView(.periodic(from: .now, by: 1)) { time in
                         let rows = PulseRemediationLogic.isAlive(snapshot.parent.expiresAt, now: time.date)
                             ? snapshot.replies.filter { $0.deletedAt == nil && PulseRemediationLogic.isAlive($0.expiresAt, now: time.date) }
@@ -7969,8 +7976,12 @@ private struct RetainedRepliesSheet: View {
                                     ForEach(rows) { row in
                                         let plain = row.kind == "text" && row.payload == nil && row.viewOnce != true &&
                                             row.imagePath == nil && row.audioPath == nil && row.filePath == nil
-                                        Text(verbatim: plain ? row.content : "Message content is unavailable in this view.")
-                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        if row.kind == "image", row.imagePath != nil, row.viewOnce != true {
+                                            Button("View protected photo") { selectedPhoto = row }
+                                        } else {
+                                            Text(verbatim: plain ? row.content : "Message content is unavailable in this view.")
+                                                .frame(maxWidth: .infinity, alignment: .leading)
+                                        }
                                     }
                                 }
                             }
@@ -8019,8 +8030,73 @@ private struct RetainedRepliesSheet: View {
                 }
             }
         }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { snapshot = nil } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { snapshot = nil; selectedPhoto = nil } }
         .onChange(of: session.sessionGeneration) { _, _ in snapshot = nil; dismiss() }
         .onDisappear { snapshot = nil }
+    }
+}
+
+
+/// Photo bytes are held only inside this viewer and require a current digest
+/// receipt for the same reply, retained root, room and signed account.
+private struct RetainedReplyPhotoView: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let visit: UUID
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var image: UIImage?
+    @State private var unavailable = false
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(uiImage: image).resizable().scaledToFit()
+                    .accessibilityLabel("Photo from a previous reply")
+            } else if unavailable {
+                Text("Photo unavailable. Check your connection and room access.")
+            } else {
+                ProgressView("Checking photo…")
+            }
+        }
+        .privacySensitive()
+        .task(id: "\(scenePhase)|\(session.sessionGeneration)") {
+            image = nil; unavailable = false
+            guard let store = session.store, message.parentId != nil else { return }
+            let epoch = session.sessionGeneration, client = session.api
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && scenePhase == .active && session.isForeground &&
+                    session.ownsSignedRoomRead(client, generation: epoch, store: store) &&
+                    session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit) &&
+                    (try? store.isDmRetired(message.conversationId)) == false
+            }
+            guard current() else { return }
+            defer { image = nil }
+            do {
+                let bytes = try await client.downloadReviewedRoomPhoto(message, unmetered: true, retained: true)
+                guard current(), let source = CGImageSourceCreateWithData(bytes as CFData, nil),
+                      let meta = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+                      let w = meta[kCGImagePropertyPixelWidth] as? Int, let h = meta[kCGImagePropertyPixelHeight] as? Int,
+                      (1...8192).contains(w), (1...8192).contains(h), w * h <= 32_000_000,
+                      let thumb = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                          kCGImageSourceCreateThumbnailFromImageAlways: true,
+                          kCGImageSourceCreateThumbnailWithTransform: true,
+                          kCGImageSourceThumbnailMaxPixelSize: 2048
+                      ] as CFDictionary) else { unavailable = true; return }
+                let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+                let decoded = UIImage(cgImage: thumb)
+                while current() {
+                    let deadline = try await client.confirmReviewedRoomPhoto(message, length: bytes.count, digest: digest, retained: true)
+                    guard current() else { return }
+                    let ttl = min(5, deadline?.timeIntervalSinceNow ?? 5)
+                    guard ttl > 0 else { unavailable = true; return }
+                    image = decoded
+                    try await Task.sleep(nanoseconds: UInt64(ttl * 1_000_000_000))
+                    image = nil
+                }
+            } catch {
+                if current() { unavailable = true }
+            }
+        }
+        .onDisappear { image = nil }
     }
 }

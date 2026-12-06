@@ -4243,7 +4243,7 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    func confirmReviewedRoomPhoto(_ message: WireChatMessage, length: Int, digest: String) async throws -> Date? {
+    func confirmReviewedRoomPhoto(_ message: WireChatMessage, length: Int, digest: String, retained: Bool = false) async throws -> Date? {
         let room = message.conversationId, id = message.id, root = message.parentId ?? ""
         let identity = #"^[A-Za-z0-9_-]{1,128}$"#
         let filePattern = #"^[a-f0-9]{32}[.](jpg|png|webp)$"#
@@ -4253,6 +4253,7 @@ public struct PulseAPIClient: Sendable {
               room.range(of: identity, options: .regularExpression) != nil,
               id.range(of: identity, options: .regularExpression) != nil,
               root.isEmpty || root.range(of: identity, options: .regularExpression) != nil,
+              !retained || !root.isEmpty,
               let path = message.imagePath, (1...10_485_760).contains(length),
               digest.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil else { throw unavailable }
         let route = "/api/v2/rooms/\(room)/attachments/\(id)"
@@ -4268,13 +4269,16 @@ public struct PulseAPIClient: Sendable {
         struct Proof: Decodable {
             let photoProofVersion: Int
             let viewerId, roomId, messageId, threadRootId, asset, mediaType, sha256: String
+            let retainedRootId: String?
             let byteLength: Int
             let expiresAt: String?
         }
-        let proof: Proof = try await signedFreshRead(route + "/photo-proof" + (asset.map { "?asset=" + $0 } ?? ""))
+        let query = [asset.map { "asset=" + $0 }, retained ? "retainedRoot=" + root : nil].compactMap { $0 }
+        let proof: Proof = try await signedFreshRead(route + "/photo-proof" + (query.isEmpty ? "" : "?" + query.joined(separator: "&")))
         let expectedType = asset.map { $0.hasSuffix(".png") ? "image/png" : ($0.hasSuffix(".webp") ? "image/webp" : "image/jpeg") }
         guard proof.photoProofVersion == 1, proof.viewerId == userId, proof.roomId == room,
               proof.messageId == id, proof.threadRootId == root, proof.byteLength == length, proof.sha256 == digest,
+              !retained || proof.retainedRootId == root,
               proof.asset.isEmpty || proof.asset.range(of: filePattern, options: .regularExpression) != nil,
               asset == nil || proof.asset == asset, ["image/jpeg", "image/png", "image/webp"].contains(proof.mediaType),
               expectedType == nil || proof.mediaType == expectedType else { throw unavailable }
@@ -4284,11 +4288,13 @@ public struct PulseAPIClient: Sendable {
         return at
     }
 
-    func downloadReviewedRoomPhoto(_ message: WireChatMessage, unmetered: Bool) async throws -> Data {
+    func downloadReviewedRoomPhoto(_ message: WireChatMessage, unmetered: Bool, retained: Bool = false) async throws -> Data {
         let room = message.conversationId, id = message.id
         let route = "/api/v2/rooms/\(room)/attachments/\(id)"
         let validID = #"^[A-Za-z0-9_-]{1,128}$"#
-        guard message.kind == "image", message.viewOnce != true, message.deletedAt == nil,
+        let retainedRoot = retained ? message.parentId : nil
+        guard !retained || retainedRoot?.range(of: validID, options: .regularExpression) != nil,
+              message.kind == "image", message.viewOnce != true, message.deletedAt == nil,
               PulseRemediationLogic.isAlive(message.expiresAt), !id.hasPrefix("local_"),
               let path = message.imagePath, let token = authToken, !token.isEmpty,
               baseURL.scheme?.lowercased() == "https",
@@ -4308,7 +4314,8 @@ public struct PulseAPIClient: Sendable {
             asset = file
         }
         let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
-        guard let address = URL(string: base + route + "?photo=1" + (asset.map { "&asset=" + $0 } ?? "")) else {
+        guard let address = URL(string: base + route + "?photo=1" + (asset.map { "&asset=" + $0 } ?? "") +
+                                (retainedRoot.map { "&retainedRoot=" + $0 } ?? "")) else {
             throw Failure(kind: .validation, message: "Photo unavailable.")
         }
         let expectedType = asset.map { $0.hasSuffix(".png") ? "image/png" : ($0.hasSuffix(".webp") ? "image/webp" : "image/jpeg") }
@@ -4316,6 +4323,7 @@ public struct PulseAPIClient: Sendable {
             response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Room") == room &&
                 response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Message") == id &&
                 (asset == nil || response.value(forHTTPHeaderField: "X-Anuxeve-Photo-Asset") == asset) &&
+                (retainedRoot == nil || response.value(forHTTPHeaderField: "X-Anuxeve-Retained-Root") == retainedRoot) &&
                 (expectedType == nil || response.mimeType == expectedType)
         }
     }

@@ -5378,8 +5378,42 @@ class PulseRepositoryImpl constructor(
             val plain = row.kind == "text" && row.payload == null && row.viewOnce != true &&
                 row.imagePath == null && row.audioPath == null && row.filePath == null
             val deadline = listOfNotNull(rootDeadline, row.expiresAt?.let { java.time.Instant.parse(it).toEpochMilli() }).minOrNull()
-            PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline)
+            val photo = row.imagePath.takeIf { row.kind == "image" && row.viewOnce != true && row.audioPath == null && row.filePath == null }
+            PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline, photo)
         }
+    }
+
+    private suspend fun retainedPhotoReview(binding: SignedGatewayBinding, roomId: String, rootId: String,
+        reply: PulseRepository.RetainedReply, size: Int, digest: String): Long? {
+        val path = checkNotNull(reply.photo)
+        val response = inSignedGateway(binding) {
+            it.confirmReviewedRoomPhoto(binding.account.owner, roomId, reply.id, rootId, path, size, digest, retained = true)
+        }
+        check(signedGatewayCurrent(binding) && foregroundProcess() && !dmRetired(roomId)) { "Photo unavailable." }
+        return signedGatewayResult(response).getOrThrow()
+    }
+
+    override suspend fun readRetainedPhoto(roomId: String, rootId: String, reply: PulseRepository.RetainedReply): PulseRepository.RetainedPhoto {
+        val binding = checkNotNull(captureSignedGateway())
+        val path = checkNotNull(reply.photo)
+        fun current() = signedGatewayCurrent(binding) && foregroundProcess()
+        check(current() && !dmRetired(roomId)) { "Photo unavailable." }
+        val response = inSignedGateway(binding) {
+            // The read-only viewer is foreground-only and never falls back
+            // from the approved unmetered network to a mobile connection.
+            it.downloadReviewedRoomPhoto(context, roomId, reply.id, path, true, ::current, retainedRoot = rootId)
+        }
+        val bytes = signedGatewayResult(response).getOrThrow()
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        val expiry = retainedPhotoReview(binding, roomId, rootId, reply, bytes.size, digest)
+        return PulseRepository.RetainedPhoto(bytes, digest, expiry)
+    }
+
+    override suspend fun confirmRetainedPhoto(roomId: String, rootId: String, reply: PulseRepository.RetainedReply,
+        photo: PulseRepository.RetainedPhoto): Long? {
+        val binding = checkNotNull(captureSignedGateway())
+        check(foregroundProcess() && !dmRetired(roomId)) { "Photo unavailable." }
+        return retainedPhotoReview(binding, roomId, rootId, reply, photo.bytes.size, photo.digest)
     }
 
     override suspend fun loadThread(rootId: String): Pair<Message, List<Message>> {

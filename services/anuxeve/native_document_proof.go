@@ -75,8 +75,9 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	room, message := r.PathValue("room"), r.PathValue("message")
 	query := r.URL.Query()
 	expected := query.Get("asset")
+	retainedRoot, valid := retainedPhotoRoot(r)
 	unavailable := fail(http.StatusNotFound, "Photo unavailable.")
-	if !nativeHistoryID(room) || !nativeHistoryID(message) ||
+	if !valid || !nativeHistoryID(room) || !nativeHistoryID(message) ||
 		len(query["asset"]) > 1 || (query.Has("asset") &&
 		(!nativeMediaRE.MatchString(expected) || !oneOf(path.Ext(expected), ".jpg", ".png", ".webp"))) {
 		return unavailable
@@ -89,6 +90,12 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	defer tx.Rollback()
 	if err := validSession(ctx, tx, r, viewer); err != nil {
 		return err
+	}
+	predicate := nativeLiveOrdinaryAttachment
+	args := []any{room, viewer, message}
+	if retainedRoot != "" {
+		predicate = nativeRetainedPhoto + " AND m.native_parent_id=$4"
+		args = append(args, retainedRoot)
 	}
 	var media, digest, upload, root string
 	var size int64
@@ -106,7 +113,7 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 			AND (r.id !~ '^s_[0-9a-f]{32}$' OR EXISTS(
 				SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id AND n.owner_id=$2
 			))
-			AND `+nativeLiveOrdinaryAttachment, room, viewer, message).Scan(&media, &digest, &size, &upload, &root, &expiry)
+			AND `+predicate, args...).Scan(&media, &digest, &size, &upload, &root, &expiry)
 	if errors.Is(err, sql.ErrNoRows) {
 		return unavailable
 	}
@@ -128,7 +135,7 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	}
 	respond(w, http.StatusOK, map[string]any{
 		"photoProofVersion": 1, "viewerId": viewer, "roomId": room, "messageId": message,
-		"threadRootId": root, "asset": asset, "mediaType": media, "byteLength": size, "sha256": digest, "expiresAt": expiry,
+		"threadRootId": root, "retainedRootId": retainedRoot, "asset": asset, "mediaType": media, "byteLength": size, "sha256": digest, "expiresAt": expiry,
 	})
 	return nil
 }
