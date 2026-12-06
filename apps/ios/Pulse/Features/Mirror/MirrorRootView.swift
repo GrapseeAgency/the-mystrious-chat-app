@@ -2191,6 +2191,54 @@ private enum MirrorBubbleText {
 }
 
 @MainActor
+private final class MirrorRoomPrivacyEvidence: ObservableObject {
+    private struct Receipt {
+        let owner: String
+        let room: String
+        let generation: UUID
+        let shared: Bool
+        let expiresAt: TimeInterval
+    }
+    @Published private var receipt: Receipt?
+
+    func adopt(_ shared: Bool?, owner: String, room: String, generation: UUID) {
+        receipt = shared.map {
+            Receipt(owner: owner, room: room, generation: generation, shared: $0,
+                    expiresAt: ProcessInfo.processInfo.systemUptime + 24)
+        }
+    }
+
+    func invalidate() { receipt = nil }
+
+    func expireIfNeeded() {
+        if let receipt, ProcessInfo.processInfo.systemUptime >= receipt.expiresAt { invalidate() }
+    }
+
+    func shared(owner: String?, room: String, generation: UUID) -> Bool? {
+        guard let receipt, receipt.owner == owner, receipt.room == room, receipt.generation == generation,
+              ProcessInfo.processInfo.systemUptime < receipt.expiresAt else { return nil }
+        return receipt.shared
+    }
+}
+
+private struct MirrorRoomPrivacyShield: View {
+    @ObservedObject var settings: PulsePrefs
+    @ObservedObject var evidence: MirrorRoomPrivacyEvidence
+    let session: PulseSession
+    let room: String
+
+    var body: some View {
+        PulseWindowPrivacyShield(policy: { [weak evidence, weak settings, weak session] in
+            guard let evidence, let settings, let session, settings.viewer?.id == session.viewer?.id,
+                  session.ready else { return true }
+            return PulseScreenSecurityPolicy.requiresProtection(
+                room: evidence.shared(owner: session.viewer?.id, room: room, generation: session.sessionGeneration),
+                personal: settings.screenPrivacy[room])
+        })
+    }
+}
+
+@MainActor
 struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
@@ -2242,6 +2290,7 @@ struct MirrorRoomView: View {
     }
     private var motionRows:[RoomMotionCarrier]{WireChatMessage.roomMotionCarriers(messages,viewer:session.viewer?.id)}
     @State private var receiptMembersRefresh = PulseCoalescedRefresh()
+    @StateObject private var privacyEvidence = MirrorRoomPrivacyEvidence()
     @State private var oneTimeTarget: MediaLightboxTarget?
     @State private var oneTimeMessageID: String?
     @State private var oneTimeRequest: UUID?
@@ -2667,6 +2716,13 @@ struct MirrorRoomView: View {
             }
         }
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
+        .background {
+            if let settings = session.prefs {
+                MirrorRoomPrivacyShield(settings: settings, evidence: privacyEvidence, session: session, room: row.id)
+            } else {
+                PulseWindowPrivacyShield(policy: { true })
+            }
+        }
         .overlay(alignment: .topTrailing) {
             if menuOpen {
                 MirrorRoomKebab(
@@ -2722,7 +2778,12 @@ struct MirrorRoomView: View {
                     draft = text
                     composerFocused = true
                 },
-                onSent: { if generation == session.sessionGeneration { refreshRevision &+= 1 } },
+                onSent: {
+                    if generation == session.sessionGeneration {
+                        if sheet == .info { privacyEvidence.invalidate() }
+                        refreshRevision &+= 1
+                    }
+                },
                 onLeftGroup: {
                     if generation == session.sessionGeneration { activeSheet = nil; onBack() }
                 },
@@ -2877,6 +2938,7 @@ struct MirrorRoomView: View {
                 readRevision &+= 1
             case .conversationUpdated(let id, _):
                 guard id == row.id else { return }
+                privacyEvidence.invalidate()
                 receiptMembersRefresh.cancel()
                 scheduleReadMembersRefresh()
             case .messageRead(let id, let reader, _, let ids, _, let all):
@@ -2935,6 +2997,14 @@ struct MirrorRoomView: View {
             await PulseThreadCountPolling.run(room: row.id, roots: roots, session: session,
                 current: { countWatch == watch && session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) },
                 publish: { signedThreadCounts = $0 })
+        }
+        .task(id: "window-privacy:\(row.id):\(session.sessionGeneration):\(scenePhase):\(session.isForeground)") {
+            guard scenePhase == .active, session.isForeground else { return }
+            while !Task.isCancelled {
+                privacyEvidence.expireIfNeeded()
+                scheduleReadMembersRefresh()
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
         }
         .task(id: "members:\(session.readStateRevision(row.id)):\(scenePhase):\(session.isForeground):\(session.ready)") {
             if scenePhase == .active && session.isForeground { scheduleReadMembersRefresh() }
@@ -3397,19 +3467,30 @@ struct MirrorRoomView: View {
         receiptMembersRefresh.request {
             guard !Task.isCancelled, session.isForeground, session.ownsSignedRoomRead(api, generation: epoch, store: store),
                   session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
+            let privacyRead = session.prefs?.screenPrivacyRead(conversationId: row.id)
             do {
                 let summary = try await api.conversationDetail(id: row.id, userId: viewer)
                 guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store), summary.id == row.id,
                       session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
+                privacyEvidence.adopt(summary.screenPrivacy, owner: viewer, room: row.id, generation: epoch)
+                if let privacyRead, let personal = summary.myScreenPrivacy {
+                    session.prefs?.adoptServerScreenPrivacy(privacyRead, on: personal)
+                }
                 memberNames = summary.members.map { $0.name }
                 memberRows = summary.members
             } catch let failure as PulseAPIClient.Failure {
                 guard !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store),
                       session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID),
                       [403, 404, 410].contains(failure.status ?? 0) else { return }
+                privacyEvidence.invalidate()
                 memberNames = []
                 memberRows = []
-            } catch { /* Keep last known readers through an ordinary outage. */ }
+            } catch {
+                if !Task.isCancelled, session.ownsSignedRoomRead(api, generation: epoch, store: store),
+                   session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) {
+                    privacyEvidence.expireIfNeeded()
+                }
+            }
         }
     }
 
@@ -4994,6 +5075,9 @@ struct MirrorRoomSheetView: View {
                             canAdd: admin, onChanged: onSent, onLeft: onLeftGroup)
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
+                    if let settings = session.prefs {
+                        MirrorScreenSecurityEditor(room: row.id, settings: settings, session: session, onChanged: onSent)
+                    }
                     ForEach(memberRows, id: \.id) { member in
                         HStack {
                             MirrorPanelUserRow(
@@ -6660,6 +6744,85 @@ struct PulseVerifiedMark: View {
     }
 }
 
+
+/// Mirror uses the same personal journal and reviewed shared control as standard chat.
+private struct MirrorScreenSecurityEditor: View {
+    let room: String
+    @ObservedObject var settings: PulsePrefs
+    @ObservedObject var session: PulseSession
+    let onChanged: () -> Void
+    @State private var detail: WireConversationSummary?
+    @State private var error: String?
+    @State private var work: Task<Void, Never>?
+    @State private var ticket = UUID()
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Toggle(isOn: Binding(get: { settings.screenPrivacy[room] ?? true }, set: {
+                settings.setScreenPrivacy(conversationId: room, on: $0)
+            })) {
+                Label("Screen security for you", systemImage: "eye.slash")
+            }
+            ScreenPrivacySyncNotice(prefs: settings, room: room)
+            if let detail, detail.isSelf != true &&
+               (!room.hasPrefix("g_") || detail.members.contains(where: { $0.id == session.viewer?.id && $0.role == "admin" })),
+               let reviewed = detail.screenPrivacy {
+                Toggle(isOn: Binding(get: { self.detail?.screenPrivacy ?? reviewed }, set: { choose($0, reviewed: reviewed) })) {
+                    Label("Screen security for everyone", systemImage: "shield.lefthalf.filled")
+                }.disabled(work != nil)
+            }
+            if let error {
+                Text(error).font(.footnote).foregroundStyle(.secondary)
+                Button("Refresh screen security") { choose(nil, reviewed: nil) }.disabled(work != nil)
+            }
+        }
+        .padding(.vertical, 8)
+        .task(id: "\(session.sessionGeneration):\(room):\(session.isForeground)") {
+            stop()
+            guard session.isForeground else { return }
+            choose(nil, reviewed: nil)
+        }
+        .onDisappear(perform: stop)
+    }
+
+    private func stop() {
+        ticket = UUID(); work?.cancel(); work = nil; detail = nil
+    }
+
+    private func choose(_ wanted: Bool?, reviewed: Bool?) {
+        guard work == nil, let owner = session.viewer?.id else { return }
+        let client = session.api, generation = session.sessionGeneration, store = session.store
+        guard session.isForeground, session.ownsSignedRoomRead(client, generation: generation, store: store) else { return }
+        let request = UUID()
+        ticket = request
+        error = nil
+        work = Task { @MainActor in
+            defer { if ticket == request { work = nil } }
+            do {
+                let privacyRead = settings.screenPrivacyRead(conversationId: room)
+                let next: WireConversationSummary
+                if let wanted, let reviewed {
+                    next = try await client.setReviewedRoomScreenPrivacy(room, expected: reviewed, on: wanted)
+                } else {
+                    next = try await client.conversationDetail(id: room, userId: owner)
+                }
+                guard !Task.isCancelled, request == ticket, session.isForeground,
+                      session.ownsSignedRoomRead(client, generation: generation, store: store) else { return }
+                detail = next
+                if let privacyRead, let personal = next.myScreenPrivacy {
+                    settings.adoptServerScreenPrivacy(privacyRead, on: personal)
+                }
+                if wanted != nil { onChanged() }
+            } catch {
+                guard !Task.isCancelled, request == ticket,
+                      session.ownsSignedRoomRead(client, generation: generation, store: store) else { return }
+                detail = nil
+                if wanted != nil { onChanged() }
+                self.error = "Screen security wasn't confirmed. Refresh before trying again."
+            }
+        }
+    }
+}
 
 /// Participant-controlled timer for the same native service used by standard
 /// chat. A failed or interrupted change never restores a stale picker.

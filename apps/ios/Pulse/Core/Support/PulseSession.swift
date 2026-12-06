@@ -1258,7 +1258,7 @@ public final class PulseSession: ObservableObject {
         guard let view = activeNativeReadView, let window = view.window,
               !window.isHidden, let scene = window.windowScene,
               scene.activationState == .foregroundActive, !nativeInactiveScenes.contains(scene) else { return true }
-        return PulseReadPresentation.hasPresentationAbove(view)
+        return PulseWindowPrivacyShield.isCovering(window) || PulseReadPresentation.hasPresentationAbove(view)
     }
 
     /// Diagnostics only: include the actual selected anchor and scene, rather
@@ -1452,6 +1452,14 @@ public final class PulseSession: ObservableObject {
             }
             AnyCancellable { notificationCenter.removeObserver(observer) }.store(in: &cancellables)
         }
+        let privacyObserver = notificationCenter.addObserver(forName: .pulseWindowPrivacyCoverChanged,
+            object: nil, queue: .main) { [weak self] note in
+            MainActor.assumeIsolated {
+                guard let self, let window = note.object as? UIWindow, self.activeNativeReadView?.window === window else { return }
+                self.refreshNativeReadPresentation()
+            }
+        }
+        AnyCancellable { notificationCenter.removeObserver(privacyObserver) }.store(in: &cancellables)
         for (name, inactive) in [(UIScene.willDeactivateNotification, true),
                                  (UIScene.didActivateNotification, false)] {
             let observer = notificationCenter.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in

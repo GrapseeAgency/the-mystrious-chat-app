@@ -13,6 +13,10 @@ struct ScreenPrivacySyncNotice: View {
     }
 
     var body: some View {
+        Text("Screen security cannot prevent individual screenshots on iOS.")
+            .font(.footnote)
+            .foregroundStyle(secondaryInk)
+            .listRowBackground(rowMaterial)
         if let error = prefs.screenPrivacyReadError {
             Label {
                 Text(error)

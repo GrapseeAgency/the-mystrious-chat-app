@@ -3,20 +3,26 @@ import UIKit
 
 typealias PulseWindowPrivacyPolicy = @MainActor () -> Bool
 
+extension Notification.Name {
+    static let pulseWindowPrivacyCoverChanged = Notification.Name("pulse.windowPrivacyCoverChanged")
+}
+
 /// A room lease protects its entire existing window, not only message rows:
-/// drafts, recap cards and already-presented room sheets must not be left in
-/// the inactive snapshot. This does not prevent user screenshots on iOS.
+/// drafts, recap cards and presented room sheets must not be left in an
+/// inactive snapshot or an active screen recording the system has detected.
+/// A one-off screenshot is not prevented by this cover.
 @MainActor
 final class PulseWindowPrivacyState {
     private(set) weak var window: UIWindow?
     private var owners: [UUID: PulseWindowPrivacyPolicy] = [:]
     private var inactive: Bool
+    private var captured: Bool
     private let cover: PulseWindowPrivacyCoverView
     var isEmpty: Bool { owners.isEmpty }
     var isCovering: Bool { cover.superview != nil }
 
-    init(window: UIWindow, inactive: Bool) {
-        self.window = window; self.inactive = inactive
+    init(window: UIWindow, inactive: Bool, captured: Bool = false) {
+        self.window = window; self.inactive = inactive; self.captured = captured
         cover = PulseWindowPrivacyCoverView()
         cover.backgroundColor = UIColor(PulseTheme.emberChrome)
         cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -37,9 +43,19 @@ final class PulseWindowPrivacyState {
     func update(owner: UUID, policy: @escaping PulseWindowPrivacyPolicy) { owners[owner] = policy; refresh() }
     func remove(owner: UUID) { owners[owner] = nil; refresh() }
     func setInactive(_ value: Bool) { inactive = value; refresh() }
+    func setCaptured(_ value: Bool) { captured = value; refresh() }
     private func refresh() {
         guard let window else { cover.removeFromSuperview(); return }
-        guard inactive, owners.values.contains(where: { $0() }) else { cover.removeFromSuperview(); return }
+        let wasCovering = isCovering
+        defer {
+            if wasCovering != isCovering {
+                NotificationCenter.default.post(name: .pulseWindowPrivacyCoverChanged, object: window)
+            }
+        }
+        guard inactive || captured, owners.values.contains(where: { $0() }) else {
+            cover.removeFromSuperview()
+            return
+        }
         UIView.performWithoutAnimation {
             cover.frame = window.bounds
             if cover.superview !== window { window.addSubview(cover) }
@@ -85,7 +101,8 @@ private final class PulseWindowPrivacyRegistry {
     private var observers: [NSObjectProtocol] = []
     private init() {
         for name in [UIApplication.willResignActiveNotification, UIApplication.didBecomeActiveNotification,
-                     UIScene.willDeactivateNotification, UIScene.didActivateNotification] {
+                     UIScene.willDeactivateNotification, UIScene.didActivateNotification,
+                     UIScreen.capturedDidChangeNotification] {
             observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] note in
                 // UIKit lifecycle notifications arrive on main; do not enqueue a
                 // later Task that might paint only after the snapshot is taken.
@@ -104,7 +121,10 @@ private final class PulseWindowPrivacyRegistry {
     private func received(_ note: Notification) {
         for state in knownStates {
             guard let window = state.window else { continue }
-            if note.name == UIApplication.willResignActiveNotification {
+            if note.name == UIScreen.capturedDidChangeNotification {
+                let screen = window.windowScene?.screen ?? window.screen
+                if let changed = note.object as? UIScreen, changed === screen { state.setCaptured(screen.isCaptured) }
+            } else if note.name == UIApplication.willResignActiveNotification {
                 // Section 13 item 12(c) - app-switcher snapshot timing: this
                 // path is SYNCHRONOUS (notification → setInactive → addSubview
                 // → bringSubviewToFront, no Task/enqueue), so the cover is in
@@ -118,8 +138,10 @@ private final class PulseWindowPrivacyRegistry {
                 // cover from a deactivation the window never saw.
                 let inactive = window.windowScene.map { $0.activationState != .foregroundActive }
                     ?? (UIApplication.shared.applicationState != .active)
+                state.setCaptured((window.windowScene?.screen ?? window.screen).isCaptured)
                 state.setInactive(inactive)
             } else if let scene = note.object as? UIScene, scene === window.windowScene {
+                state.setCaptured((window.windowScene?.screen ?? window.screen).isCaptured)
                 state.setInactive(note.name == UIScene.willDeactivateNotification)
             }
         }
@@ -133,11 +155,16 @@ private final class PulseWindowPrivacyRegistry {
             // of assuming active (fail-closed, the OR-policy keeps covering).
             let inactive = window.windowScene.map { $0.activationState != .foregroundActive }
                 ?? (UIApplication.shared.applicationState != .active)
-            state = PulseWindowPrivacyState(window: window, inactive: inactive)
+            state = PulseWindowPrivacyState(window: window, inactive: inactive,
+                captured: (window.windowScene?.screen ?? window.screen).isCaptured)
             states.setObject(state, forKey: window)
         }
         state.update(owner: owner, policy: policy)
     }
+    func isCovering(_ window: UIWindow) -> Bool {
+        states.object(forKey: window)?.isCovering == true
+    }
+
     func remove(window: UIWindow, owner: UUID) {
         guard let state = states.object(forKey: window) else { return }
         state.remove(owner: owner)
@@ -146,6 +173,9 @@ private final class PulseWindowPrivacyRegistry {
 }
 
 struct PulseWindowPrivacyShield: UIViewRepresentable {
+    @MainActor static func isCovering(_ window: UIWindow) -> Bool {
+        PulseWindowPrivacyRegistry.shared.isCovering(window)
+    }
     let policy: PulseWindowPrivacyPolicy
     final class Anchor: UIView {
         private let owner = UUID()

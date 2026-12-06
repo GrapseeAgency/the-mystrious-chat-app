@@ -574,7 +574,7 @@ private struct RoomContent: View {
                                                           weak liveSession = session, room = conversation.id] in
                 guard let model, let settings, let liveSession,
                       model.readSessionGeneration == liveSession.sessionGeneration else { return true }
-                return PulseScreenSecurityPolicy.requiresProtection(room: model.roomScreenPrivacy,
+                return PulseScreenSecurityPolicy.requiresProtection(room: model.freshRoomScreenPrivacy,
                     personal: settings.screenPrivacy[room])
             }))
             .disabled(departureEpoch != nil)
@@ -1067,9 +1067,12 @@ private struct RoomContent: View {
             // R1-W2B F-MS-29 - the quick-phrase rail seeds on room open.
             viewModel.loadQuickPhrases(session: session)
         }
-        .task {
-            // R2-B R38/R42 - server truth for both veil flags on room open.
-            await viewModel.loadPrivacyState(session: session)
+        .task(id: "room-privacy:\(session.sessionGeneration):\(scenePhase):\(session.isForeground)") {
+            guard scenePhase == .active, session.isForeground else { return }
+            while !Task.isCancelled {
+                viewModel.refreshRoomPrivacyLease(session: session)
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
         }
         .task(id: "\(session.sessionGeneration)|\(session.activeRoomId ?? "")|\(scenePhase)|\(session.realtimeRefreshTick)|\(viewModel.threadCountRoots.joined(separator: ","))") {
             guard scenePhase == .active else { return }
@@ -2142,7 +2145,7 @@ private struct RoomContent: View {
     /// "unfocused" state is scenePhase != .active (app switcher, another
     /// app, lock - web blur/hidden parity).
     private var veilEngaged: Bool {
-        PulseScreenSecurityPolicy.shouldCover(room: viewModel.roomScreenPrivacy,
+        PulseScreenSecurityPolicy.shouldCover(room: viewModel.freshRoomScreenPrivacy,
             personal: session.prefs?.screenPrivacy[conversation.id], active: scenePhase == .active)
     }
 
@@ -4681,6 +4684,14 @@ final class RoomViewModel: ObservableObject {
     /// R38 - the room-wide screen-security switch (server conversation flag;
     /// nil = unknown / older relay → keep the inactive veil).
     @Published var roomScreenPrivacy: Bool?
+    private var roomScreenPrivacyExpiry: TimeInterval = 0
+    var freshRoomScreenPrivacy: Bool? {
+        ProcessInfo.processInfo.systemUptime < roomScreenPrivacyExpiry ? roomScreenPrivacy : nil
+    }
+    func refreshRoomPrivacyLease(session: PulseSession) {
+        if freshRoomScreenPrivacy == nil && roomScreenPrivacy != nil { roomScreenPrivacy = nil }
+        scheduleReceiptMembersRefresh(session: session)
+    }
     /// R47 - DM blocked-pair dead-end (wire detail `dmBlocked`, a UserBlock
     /// in EITHER direction; server 403 stays the enforcement - client is UX
     /// only). False until the room-open detail GET says otherwise.
@@ -5019,6 +5030,8 @@ final class RoomViewModel: ObservableObject {
                 case .conversationUpdated(let convId, _):
                     guard convId == self.conversationId else { return }
                     privacyReads.invalidateReads()
+                    roomScreenPrivacyExpiry = 0
+                    roomScreenPrivacy = nil
                     scheduleReceiptMembersRefresh(session: session)
                 case .messageRead(let convId, let userId, let lastReadAt, let ids, _, let all):
                     guard convId == self.conversationId else { return }
@@ -5617,6 +5630,7 @@ final class RoomViewModel: ObservableObject {
         guard detail.id == conversationId else { return }
         privacyReads.invalidateReads()
         adoptReadMembers(detail)
+        roomScreenPrivacyExpiry = ProcessInfo.processInfo.systemUptime + 24
         roomScreenPrivacy = detail.screenPrivacy
         dmBlocked = !detail.isGroup && detail.dmBlockedNow
     }
@@ -5650,6 +5664,7 @@ final class RoomViewModel: ObservableObject {
         // Positive live stamps merge monotonically; canonical hidden/removed
         // readers must still disappear even while other readers are active.
         adoptReadMembers(detail)
+        roomScreenPrivacyExpiry = ProcessInfo.processInfo.systemUptime + 24
         roomScreenPrivacy = detail.screenPrivacy
         dmBlocked = !detail.isGroup && detail.dmBlockedNow
         return true
@@ -5693,6 +5708,10 @@ final class RoomViewModel: ObservableObject {
         } catch let failure as PulseAPIClient.Failure {
             guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store),
                   [403, 404, 410].contains(failure.status ?? 0) else { return }
+            if privacyReads.accepts(ticket.snapshot) {
+                roomScreenPrivacyExpiry = 0
+                roomScreenPrivacy = nil
+            }
             _ = applyReadMembersRefusal(ticket)
         } catch { /* Offline is not evidence that cached readers were revoked. */ }
     }

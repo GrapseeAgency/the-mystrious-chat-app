@@ -222,7 +222,7 @@ struct RoomInfoSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Label("Screen security", systemImage: "eye.slash")
                             .font(.subheadline.weight(.medium))
-                        Text("Blur messages when Pulse loses focus - just for you")
+                        Text("Hide this chat when the app is inactive or detects recording or mirroring")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
