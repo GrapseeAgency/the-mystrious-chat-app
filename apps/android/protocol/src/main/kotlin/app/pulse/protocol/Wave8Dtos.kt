@@ -472,7 +472,26 @@ data class AnuxeveGlobalMessage(val id:String,val authorId:String,val name:Strin
  fun valid()=id.matches(Regex("[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}"))&&authorId.isNotBlank()&&AnuxeveGlobalText.count(content) in 1..AnuxeveGlobalText.MAX_LENGTH
 }
 @Serializable
-data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null,val canRemoveOwnMessages:Boolean=false){
+data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspended:Boolean,val rulesVersion:String,val messages:List<AnuxeveGlobalMessage>,val nextCursor:String?=null,val canRemoveOwnMessages:Boolean=false,
+ val feedSnapshotVersion:Int?=null,val requestedBefore:String?=null,val snapshotToken:String?=null,val unchanged:Boolean?=null){
+ fun tokenFor(owner:String,before:String):String? = snapshotToken?.takeIf{
+  feedSnapshotVersion==1&&viewerId==owner&&requestedBefore==before&&unchanged==false&&
+   it.length==64&&it.all{c->c in '0'..'9'||c in 'a'..'f'}
+ }
+ fun adopting(owner:String,before:String,known:AnuxeveGlobalPage?):AnuxeveGlobalPage {
+  if(feedSnapshotVersion==null&&requestedBefore==null&&snapshotToken==null&&unchanged==null)return confirmed(owner,before)
+  val token=snapshotToken
+  val same=unchanged
+  require(feedSnapshotVersion==1&&viewerId==owner&&requestedBefore==before&&token!=null&&token.length==64&&
+   token.all{it in '0'..'9'||it in 'a'..'f'}&&same!=null){"Global Chat snapshot was not confirmed."}
+  if(!same)return confirmed(owner,before)
+  require(known!=null&&known.tokenFor(owner,before)==token&&messages.isEmpty()&&
+   joined==known.joined&&suspended==known.suspended&&rulesVersion==known.rulesVersion&&
+   nextCursor==known.nextCursor&&canRemoveOwnMessages==known.canRemoveOwnMessages){"Global Chat snapshot was not confirmed."}
+  return known
+ }
+ fun removingMessage(id:String):AnuxeveGlobalPage=copy(messages=messages.filterNot{it.id==id},
+  feedSnapshotVersion=null,requestedBefore=null,snapshotToken=null,unchanged=null)
  fun confirmed(owner:String,before:String=""):AnuxeveGlobalPage{
   require(viewerId==owner&&rulesVersion=="global-v1"&&messages.size<=40&&messages.all{it.valid()}&&messages.map{it.id}.distinct().size==messages.size)
   require(nextCursor==null||(messages.size==40&&nextCursor!=before&&

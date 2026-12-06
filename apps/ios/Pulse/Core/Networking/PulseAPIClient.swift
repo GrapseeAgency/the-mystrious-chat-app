@@ -1932,11 +1932,29 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
-    public func anuxeveGlobalPage(before:String) async throws -> AnuxeveGlobalPage? {
+    public func anuxeveGlobalPage(before:String,known:AnuxeveGlobalPage?=nil) async throws -> AnuxeveGlobalPage? {
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to read Global Chat.")
+        }
+        let priorToken=known?.tokenFor(owner:userId,before:before)
+        let proof=priorToken.map{"&snapshot="+q($0)} ?? ""
+        var request=URLRequest(url:url("/api/anuxeve/global-chat?before=\(q(before))\(proof)"),cachePolicy:.reloadIgnoringLocalCacheData)
+        request.httpMethod="GET"
+        request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
         do{
-            let page:AnuxeveGlobalPage=try await get("/api/anuxeve/global-chat?before=\(q(before))", rejectsRedirects: true)
-            guard page.confirmed(owner:userId,before:before) else{throw Failure(kind:.validation,message:"Global Chat not confirmed.")}
-            return page
+            let data=try await send(request,rejectsRedirects:true)
+            let page=try decoder.decode(AnuxeveGlobalPage.self,from:data)
+            if page.feedSnapshotVersion==nil {
+                let object=try JSONSerialization.jsonObject(with:data) as? [String:Any]
+                let proofFields: Set<String> = ["feedSnapshotVersion","requestedBefore","snapshotToken","unchanged"]
+                guard let object,proofFields.isDisjoint(with:object.keys) else {
+                    throw Failure(kind:.validation,message:"Global Chat snapshot was not confirmed.")
+                }
+            }
+            guard let adopted=page.adopting(owner:userId,before:before,known:known) else {
+                throw Failure(kind:.validation,message:"Global Chat snapshot was not confirmed.")
+            }
+            return adopted
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveGlobalAction(_ action:AnuxeveGlobalAction) async throws -> AnuxeveGlobalReceipt{
@@ -6801,9 +6819,31 @@ public struct AnuxeveGlobalMessage:Decodable,Sendable,Identifiable{
 public struct AnuxeveGlobalPage:Decodable,Sendable{
  let viewerId:String,joined:Bool,suspended:Bool,rulesVersion:String,messages:[AnuxeveGlobalMessage],nextCursor:String?
  let canRemoveOwnMessages:Bool?
+ let feedSnapshotVersion:Int?,requestedBefore:String?,snapshotToken:String?,unchanged:Bool?
+ private static func validSnapshotToken(_ token:String)->Bool{
+  token.utf8.count==64&&token.utf8.allSatisfy{(48...57).contains($0)||(97...102).contains($0)}
+ }
+ func tokenFor(owner:String,before:String)->String?{
+  guard feedSnapshotVersion==1,viewerId==owner,requestedBefore==before,unchanged==false,
+        let snapshotToken,Self.validSnapshotToken(snapshotToken) else{return nil}
+  return snapshotToken
+ }
+ func adopting(owner:String,before:String,known:Self?)->Self? {
+  if feedSnapshotVersion==nil,requestedBefore==nil,snapshotToken==nil,unchanged==nil {
+   return confirmed(owner:owner,before:before) ? self:nil
+  }
+  guard feedSnapshotVersion==1,viewerId==owner,requestedBefore==before,
+        let snapshotToken,Self.validSnapshotToken(snapshotToken),let unchanged else{return nil}
+  if !unchanged{return confirmed(owner:owner,before:before) ? self:nil}
+  guard let known,known.tokenFor(owner:owner,before:before)==snapshotToken,messages.isEmpty,
+        joined==known.joined,suspended==known.suspended,rulesVersion==known.rulesVersion,
+        nextCursor==known.nextCursor,canRemoveOwnMessages==known.canRemoveOwnMessages else{return nil}
+  return known
+ }
  func removingMessage(_ id:String)->Self{
   Self(viewerId:viewerId,joined:joined,suspended:suspended,rulesVersion:rulesVersion,
-       messages:messages.filter{$0.id != id},nextCursor:nextCursor,canRemoveOwnMessages:canRemoveOwnMessages)
+       messages:messages.filter{$0.id != id},nextCursor:nextCursor,canRemoveOwnMessages:canRemoveOwnMessages,
+       feedSnapshotVersion:nil,requestedBefore:nil,snapshotToken:nil,unchanged:nil)
  }
  func confirmed(owner:String,before:String="")->Bool{
   viewerId==owner && rulesVersion=="global-v1" && messages.count<=40 && messages.allSatisfy(\.valid) &&

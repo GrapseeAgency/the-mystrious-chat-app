@@ -1318,7 +1318,8 @@ interface PulseRepository {
     suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion> = Result.failure(UnsupportedOperationException("Bilateral deletion unavailable"))
     data class GlobalChatScope(val owner: String, val session: String, val gateway: String)
     fun globalChatScope(): GlobalChatScope? = null
-    suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String): Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
+    suspend fun anuxeveGlobalPage(scope: GlobalChatScope, before: String,
+        known: app.pulse.protocol.AnuxeveGlobalPage? = null): Result<app.pulse.protocol.AnuxeveGlobalPage?> = Result.success(null)
     suspend fun anuxeveGlobalAction(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<app.pulse.protocol.AnuxeveGlobalReceipt> = Result.failure(UnsupportedOperationException("Global Chat unavailable"))
     suspend fun anuxeveGlobalModerationReceipt(scope: GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction): Result<Boolean> =
         Result.failure(UnsupportedOperationException("The moderation receipt is unavailable."))

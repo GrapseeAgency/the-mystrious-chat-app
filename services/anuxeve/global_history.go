@@ -1,6 +1,9 @@
 package main
 
 import (
+	"crypto/hmac"
+	"encoding/hex"
+	"encoding/json"
 	"database/sql"
 	"net/http"
 	"strconv"
@@ -80,12 +83,26 @@ func (c globalHistoryCursor) query(owner string) (string, []any) {
 }
 
 func (s *server) globalRead(w http.ResponseWriter, r *http.Request) error {
-	w.Header().Set("Cache-Control", "private, no-store")
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
 	}
-	cursor, err := parseGlobalHistoryCursor(r.URL.Query().Get("before"), time.Now())
+	query := r.URL.Query()
+	if len(query["before"]) > 1 {
+		return fail(400, "Invalid cursor.")
+	}
+	before := query.Get("before")
+	known := query.Get("snapshot")
+	if query.Has("snapshot") {
+		if len(query["snapshot"]) != 1 || len(known) != 64 {
+			return fail(400, "Invalid Global Chat snapshot.")
+		}
+		if _, err := hex.DecodeString(known); err != nil {
+			return fail(400, "Invalid Global Chat snapshot.")
+		}
+	}
+	cursor, err := parseGlobalHistoryCursor(before, time.Now())
 	if err != nil {
 		return err
 	}
@@ -133,9 +150,26 @@ func (s *server) globalRead(w http.ResponseWriter, r *http.Request) error {
 	if err := tx.Commit(); err != nil {
 		return err
 	}
+	// Fingerprint only the newly authorized, filtered projection, not hidden
+	// rows or global counters. Changing membership, blocks, a visible row or
+	// its name/handle, pagination or rules invalidates this viewer's proof.
+	projection, err := json.Marshal(struct {
+		Joined, Suspended, CanRemove bool
+		Next                        *string
+		Messages                    []globalMessage
+	}{joined, suspended, true, next, items})
+	if err != nil {
+		return err
+	}
+	token := s.digest("native-global-feed-snapshot-v1", owner, before, globalRules, string(projection))
+	unchanged := known != "" && hmac.Equal([]byte(token), []byte(known))
+	if unchanged {
+		items = []globalMessage{}
+	}
 	respond(w, http.StatusOK, map[string]any{
 		"viewerId": owner, "joined": joined, "suspended": suspended, "rulesVersion": globalRules,
 		"messages": items, "nextCursor": next, "canRemoveOwnMessages": true,
+		"feedSnapshotVersion": 1, "requestedBefore": before, "snapshotToken": token, "unchanged": unchanged,
 	})
 	return nil
 }

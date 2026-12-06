@@ -10112,9 +10112,9 @@ class PulseRepositoryImpl constructor(
         return if (current()) outcome else unavailable
     }
 
-    override suspend fun anuxeveGlobalPage(scope: PulseRepository.GlobalChatScope, before: String):
-        Result<app.pulse.protocol.AnuxeveGlobalPage?> =
-        anuxevePreview(inGlobalChatScope(scope) { it.anuxeveGlobalPage(scope.owner, before) })
+    override suspend fun anuxeveGlobalPage(scope: PulseRepository.GlobalChatScope, before: String,
+        known: app.pulse.protocol.AnuxeveGlobalPage?): Result<app.pulse.protocol.AnuxeveGlobalPage?> =
+        anuxevePreview(inGlobalChatScope(scope) { it.anuxeveGlobalPage(scope.owner, before, known) })
 
     override suspend fun anuxeveGlobalAction(scope: PulseRepository.GlobalChatScope, action: app.pulse.protocol.AnuxeveGlobalAction):
         Result<app.pulse.protocol.AnuxeveGlobalReceipt> =

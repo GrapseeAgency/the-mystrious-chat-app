@@ -1037,7 +1037,9 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    Text("It will no longer be visible in Global Chat. Existing reports are retained.")
   }
   .onChange(of:scenePhase){_,phase in
-   if phase != .active { intent=nil; recoveryCheck=nil; removeId=nil; stopTracking=nil }
+   if phase != .active {
+    page=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;stopTracking=nil
+   }
   }
   .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
    let api=session.api
@@ -1049,13 +1051,20 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   .task(id:"\(opened):\(before):\(revision):\(busy):\(scenePhase)"){
    let api=session.api,cursor=before
    guard opened,!busy,owns(api) else{return}
+   var failures=0
    while owns(api){
     do{
-     let r=try await api.anuxeveGlobalPage(before:cursor)
-     guard owns(api),!busy,before==cursor else{return}
+     let r=try await api.anuxeveGlobalPage(before:cursor,known:page)
+     guard owns(api),opened,!busy,before==cursor else{return}
      page=r;pageError=r==nil ? "Global Chat is not available.":nil
-    }catch{guard owns(api),!busy,before==cursor else{return};page=nil;pageError="Global Chat unavailable."}
-    do{try await Task.sleep(nanoseconds:5_000_000_000)}catch{return}
+     failures=r==nil ? min(failures+1,3):0
+    }catch{
+     guard owns(api),opened,!busy,before==cursor else{return}
+     page=nil;pageError="Global Chat unavailable.";failures=min(failures+1,3)
+    }
+    if let id=removeId,page?.messages.contains(where:{$0.id==id}) != true {removeId=nil}
+    let seconds=failures>0 ? (5 << (failures-1)) : (page?.joined==true&&page?.suspended==false ? 5:15)
+    do{try await Task.sleep(nanoseconds:UInt64(seconds)*1_000_000_000)}catch{return}
    }
   }
   .task(id:intent){

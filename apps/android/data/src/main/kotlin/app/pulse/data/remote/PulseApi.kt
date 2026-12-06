@@ -3165,8 +3165,17 @@ class PulseApi(
         }
     }
 
-    suspend fun anuxeveGlobalPage(owner:String,before:String):PulseResult<app.pulse.protocol.AnuxeveGlobalPage> =
-        get("/api/anuxeve/global-chat?before="+anuxeveQuery(before)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalPage.serializer(),it).confirmed(owner,before)}
+    suspend fun anuxeveGlobalPage(owner:String,before:String,known:app.pulse.protocol.AnuxeveGlobalPage?):
+        PulseResult<app.pulse.protocol.AnuxeveGlobalPage> {
+        val proof = known?.tokenFor(owner, before)?.let { "&snapshot=" + anuxeveQuery(it) }.orEmpty()
+        return get("/api/anuxeve/global-chat?before=" + anuxeveQuery(before) + proof, fresh = true) {
+            val root = PulseJson.parseToJsonElement(it).jsonObject
+            if (root.keys.any { key -> key in setOf("feedSnapshotVersion", "requestedBefore", "snapshotToken", "unchanged") }) {
+                require(root["feedSnapshotVersion"] == JsonPrimitive(1)) { "Global Chat snapshot was not confirmed." }
+            }
+            PulseJson.decodeFromJsonElement(app.pulse.protocol.AnuxeveGlobalPage.serializer(), root).adopting(owner, before, known)
+        }
+    }
     suspend fun anuxeveGlobalAction(owner:String,action:app.pulse.protocol.AnuxeveGlobalAction):PulseResult<app.pulse.protocol.AnuxeveGlobalReceipt> =
         post("/api/anuxeve/global-chat",buildJsonObject{
             put("action",action.action);action.content?.let{put("content",it)};action.clientId?.let{put("clientId",it)};action.messageId?.let{put("messageId",it)};action.reason?.let{put("reason",it)};action.rulesVersion?.let{put("rulesVersion",it)}

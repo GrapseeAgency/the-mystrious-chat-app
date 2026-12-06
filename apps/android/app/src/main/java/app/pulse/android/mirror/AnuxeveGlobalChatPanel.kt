@@ -52,17 +52,25 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   catch(_:Exception){if(current())trackingError="Couldn’t read public-send recovery. No new message was sent."}
  }
  LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
-  if(!open||busy||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
+  if(!open||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
+   page=null;pageError=null;report=null;remove=null
+   return@LaunchedEffect
+  }
+  if(busy)return@LaunchedEffect
   val cursor=before
+  var failures=0
   while(current()){
-   val r=bound.anuxeveGlobalPage(boundary,cursor)
+   val r=bound.anuxeveGlobalPage(boundary,cursor,page)
    currentCoroutineContext().ensureActive()
-   if(!current()||busy||before!=cursor)return@LaunchedEffect
-   page=r.getOrNull()
-   pageError=r.exceptionOrNull()?.message
-   if(page==null&&pageError==null)pageError="Global Chat is not available."
-   if(page?.joined!=true||page?.suspended==true){report=null;remove=null}
-   delay(5000)
+   if(!current()||!open||!foreground()||busy||before!=cursor)return@LaunchedEffect
+   val refreshed=r.getOrNull()
+   page=refreshed
+   pageError=if(refreshed!=null)null else r.exceptionOrNull()?.message?:"Global Chat is not available."
+   if(refreshed==null||!refreshed.joined||refreshed.suspended){report=null;remove=null}
+   if(report!=null&&refreshed?.messages?.any{it.id==report}!=true)report=null
+   if(remove!=null&&refreshed?.messages?.any{it.id==remove}!=true)remove=null
+   failures=if(refreshed==null)(failures+1).coerceAtMost(3) else 0
+   delay(if(failures>0)5_000L*(1 shl (failures-1)) else if(refreshed!=null&&refreshed.joined&&!refreshed.suspended)5_000L else 15_000L)
   }
  }
  fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null;remove=null}
@@ -119,7 +127,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       "report"->{notice="Report received.";report=null}
       "remove"->{
        val id=action.messageId
-       page=page?.let{it.copy(messages=it.messages.filterNot{message->message.id==id})}
+       if(id!=null)page=page?.removingMessage(id)
        remove=null
        notice="Message removed from Global Chat."
       }
