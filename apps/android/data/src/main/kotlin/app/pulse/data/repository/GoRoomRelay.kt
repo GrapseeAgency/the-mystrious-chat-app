@@ -49,8 +49,10 @@ internal class GoRoomRelay(
         var wanted = linkedMapOf<String, JsonObject>()
         var rejoin = 0
     }
+    private data class ReviewedStageIntent(val seat: Seat, val acceptedAt: Long)
     private sealed interface Work {
-        data class Intent(val room: String, val name: String, val fields: JsonObject, val press: Long? = null) : Work
+        data class Intent(val room: String, val name: String, val fields: JsonObject, val press: Long? = null,
+                          val stage: ReviewedStageIntent? = null) : Work
         data class Recover(val seat: Seat, val status: Int?) : Work
         data class Audio(val seat: Seat, val gate: Long, val event: String, val fields: JsonObject) : Work
     }
@@ -75,7 +77,17 @@ internal class GoRoomRelay(
         if (press != null || event == "voice:leave" || event == "stage:leave" || event == "stage:end") {
             active?.takeIf { it.room == room }?.gate = 0
         }
-        controls.send(Work.Intent(room, event, fields, press))
+        val stage = if (event == "stage:approve" || event == "stage:mute") {
+            val seat = active
+            val proof = (fields["moderationProof"] as? kotlinx.serialization.json.JsonPrimitive)?.content
+            if (seat == null || seat.room != room || seat.instance == null ||
+                proof == null || !app.pulse.protocol.validStageModerationProof(proof)) {
+                deliver(PulseEvent.StageModerationUnconfirmed(room))
+                return
+            }
+            ReviewedStageIntent(seat, System.nanoTime())
+        } else null
+        controls.send(Work.Intent(room, event, fields, press, stage))
     }
 
     suspend fun run(): Unit = coroutineScope {
@@ -144,6 +156,11 @@ internal class GoRoomRelay(
                         if (seat == null) { seat = Seat(work.room); active = seat }
                         if (!available() && !leaving && work.name != "voice:ptt") continue
                         if (!available() && work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true") continue
+                        if (work.stage != null && (work.stage.seat !== seat ||
+                                System.nanoTime() - work.stage.acceptedAt > 4_000_000_000L)) {
+                            deliver(PulseEvent.StageModerationUnconfirmed(work.room))
+                            continue
+                        }
                         if (joining) {
                             seat.wanted[kind] = work.fields
                             if (reader?.isActive != true) seat.rejoin = 0
@@ -166,6 +183,7 @@ internal class GoRoomRelay(
                                 } else if ((!hadInstance || reader?.isActive != true) && available()) startReader(seat)
                             }
                             is PulseResult.Failure -> {
+                                if (work.stage != null) deliver(PulseEvent.StageModerationUnconfirmed(work.room))
                                 if (work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true" &&
                                     work.press == latestPress.get()) deliver(PulseEvent.VoiceTransmitDenied(seat.room))
                                 if (!hadInstance || response.status in setOf(401, 404, 410)) {

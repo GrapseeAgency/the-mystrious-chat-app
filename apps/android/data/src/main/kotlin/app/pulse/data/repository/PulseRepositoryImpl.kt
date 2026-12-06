@@ -9278,16 +9278,25 @@ class PulseRepositoryImpl constructor(
             socket.emitStageHand(conversationId, userId, raised)
     }
 
-    override suspend fun emitStageApprove(conversationId: String, byUserId: String, targetUserId: String) {
-        if (byUserId != viewerId) return
-        if (!dispatchGoRoom(conversationId, "stage:approve", buildJsonObject { put("target", targetUserId) }))
-            socket.emitStageApprove(conversationId, byUserId, targetUserId)
-    }
+    override suspend fun emitStageApprove(conversationId: String, byUserId: String, targetUserId: String) =
+        emitReviewedStageModeration(conversationId, byUserId, app.pulse.protocol.StagePersonDto(id = targetUserId), true)
 
-    override suspend fun emitStageMute(conversationId: String, byUserId: String, targetUserId: String) {
+    override suspend fun emitStageMute(conversationId: String, byUserId: String, targetUserId: String) =
+        emitReviewedStageModeration(conversationId, byUserId, app.pulse.protocol.StagePersonDto(id = targetUserId), false)
+
+    override suspend fun emitReviewedStageModeration(conversationId: String, byUserId: String,
+        target: app.pulse.protocol.StagePersonDto, approve: Boolean) {
         if (byUserId != viewerId) return
-        if (!dispatchGoRoom(conversationId, "stage:mute", buildJsonObject { put("target", targetUserId) }))
-            socket.emitStageMute(conversationId, byUserId, targetUserId)
+        if (goLiveMode) {
+            dispatchGoRoom(conversationId, if (approve) "stage:approve" else "stage:mute", buildJsonObject {
+                put("target", target.id)
+                target.moderationProof?.takeIf { app.pulse.protocol.validStageModerationProof(it) }
+                    ?.let { put("moderationProof", it) }
+            })
+            return
+        }
+        if (approve) socket.emitStageApprove(conversationId, byUserId, target.id)
+        else socket.emitStageMute(conversationId, byUserId, target.id)
     }
 
     override suspend fun emitStageEnd(conversationId: String, byUserId: String) {

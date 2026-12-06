@@ -154,6 +154,7 @@ sealed interface PulseEvent {
     /** A signed room transport did not accept this device's PTT admission. */
     data class VoiceTransmitDenied(val conversationId: String) : PulseEvent
     data class LiveRoomUnavailable(val conversationId: String) : PulseEvent
+    data class StageModerationUnconfirmed(val conversationId: String) : PulseEvent
     /** S→C voice:chunk - one 250ms PCM frame from a peer (never from self). */
     data class VoiceChunk(val payload: VoiceChunkPayload) : PulseEvent
     /** S→C voice:transcript - an ephemeral live caption. */
@@ -1309,6 +1310,11 @@ interface PulseRepository {
     suspend fun emitStageHand(conversationId: String, userId: String, raised: Boolean)
     suspend fun emitStageApprove(conversationId: String, byUserId: String, targetUserId: String)
     suspend fun emitStageMute(conversationId: String, byUserId: String, targetUserId: String)
+    suspend fun emitReviewedStageModeration(conversationId: String, byUserId: String,
+        target: app.pulse.protocol.StagePersonDto, approve: Boolean) {
+        if (approve) emitStageApprove(conversationId, byUserId, target.id)
+        else emitStageMute(conversationId, byUserId, target.id)
+    }
     suspend fun emitStageEnd(conversationId: String, byUserId: String)
     suspend fun emitStageLeave(conversationId: String)
     suspend fun emitSpaceJoin(conversationId: String, user: PulseVoiceUser)

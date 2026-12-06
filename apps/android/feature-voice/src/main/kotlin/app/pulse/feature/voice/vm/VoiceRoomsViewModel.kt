@@ -59,8 +59,8 @@ class VoiceRoomsViewModel @Inject constructor(
     fun joinStage(conversationId: String) = engine.joinStage(conversationId)
     fun claimHost() = engine.claimHost()
     fun raiseHand() = engine.raiseHand()
-    fun approveHand(targetUserId: String) = engine.approveHand(targetUserId)
-    fun demote(targetUserId: String) = engine.demote(targetUserId)
+    fun approveHand(target: app.pulse.protocol.StagePersonDto) = engine.approveHand(target)
+    fun demote(target: app.pulse.protocol.StagePersonDto) = engine.demote(target)
 
     /** Two-tap end confirm - true when the second tap FIRED the end. */
     fun endStage(): Boolean = engine.endStage()

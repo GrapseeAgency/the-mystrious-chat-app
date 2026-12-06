@@ -635,25 +635,25 @@ public final class VoiceRoomSessionModel: ObservableObject {
         emitRoom(.stageHand, VoiceRoomWire.stageHand(conversationId: conversationId, userId: viewerId, raised: raised))
     }
 
-    /// ST-3 - host-only approve (hand → speaker, server truth follows).
-    public func approveHand(userId: String) {
-        guard stage.isHost, let conversationId = stage.conversationId else { return }
-        emitRoom(.stageApprove, VoiceRoomWire.stageApprove(
-            conversationId: conversationId,
-            byUserId: viewerId,
-            targetUserId: userId,
-        ))
+    public func approveHand(_ reviewed: WireStagePerson) {
+        moderateStage(reviewed, approve: true)
     }
 
-    /// ST-4 - host-only mute (speaker → listener; the server ALSO
-    /// force-removes the target's voice seat).
-    public func muteMember(userId: String) {
-        guard stage.isHost, let conversationId = stage.conversationId else { return }
-        emitRoom(.stageMute, VoiceRoomWire.stageMute(
-            conversationId: conversationId,
-            byUserId: viewerId,
-            targetUserId: userId,
-        ))
+    public func muteMember(_ reviewed: WireStagePerson) {
+        moderateStage(reviewed, approve: false)
+    }
+
+    private func moderateStage(_ reviewed: WireStagePerson, approve: Bool) {
+        guard stage.isHost, let conversationId = stage.conversationId, let snapshot = stage.state else { return }
+        let candidates = approve ? snapshot.handList : snapshot.handList + snapshot.speakerList
+        guard candidates.contains(where: {
+            $0.id == reviewed.id && $0.moderationProof == reviewed.moderationProof
+        }) else { return }
+        var payload = approve
+            ? VoiceRoomWire.stageApprove(conversationId: conversationId, byUserId: viewerId, targetUserId: reviewed.id)
+            : VoiceRoomWire.stageMute(conversationId: conversationId, byUserId: viewerId, targetUserId: reviewed.id)
+        if let proof = reviewed.moderationProof { payload["moderationProof"] = proof }
+        emitRoom(approve ? .stageApprove : .stageMute, payload)
     }
 
     /// ST-5 - the host fires this on the SECOND tap of the two-tap confirm

@@ -56,7 +56,7 @@ type nativeRelaySeat struct {
  voice, stage, speaker, space, talking, stageEnded, polling bool
  x,y float64
  seq int64
- control, gate, voiceGeneration uint64
+ control, gate, voiceGeneration, stageRevision uint64
  commandHash string
  budgetAt time.Time
  audioBytes int
@@ -75,6 +75,7 @@ type nativeRelayCommand struct {
  Attempt string `json:"attempt"`
  Instance string `json:"instance,omitempty"`
  Target string `json:"target,omitempty"`
+ ModerationProof string `json:"moderationProof,omitempty"`
  Host bool `json:"asHost,omitempty"`
  On *bool `json:"on,omitempty"`
  Order uint64 `json:"order,omitempty"`
@@ -93,6 +94,7 @@ type nativeRelayIdentity struct {
  Color string `json:"color"`
  JoinedAt int64 `json:"joinedAt"`
  Admission string `json:"admission"`
+ ModerationProof string `json:"moderationProof,omitempty"`
 }
 func (r *nativeRelayRoom) signal(){r.revision++;close(r.notify);r.notify=make(chan struct{})}
 func (h *nativeRoomRelay) retireLocked(p *nativeRelaySeat, now time.Time){
@@ -140,6 +142,9 @@ func (r *nativeRelayRoom) fanout(p *nativeRelaySeat, kind string, payload map[st
  r.cursor++
  r.events=append(r.events,nativeRelayEvent{Cursor:r.cursor,Event:kind,Payload:payload,at:now,owner:p.owner,attempt:relayVoiceEpoch(p),stage:p.stage,receivers:to})
  r.pruneEvents(now);r.signal()
+}
+func (p *nativeRelaySeat) stageReview() string {
+ return p.publicID+":"+strconv.FormatUint(p.stageRevision,10)
 }
 func nativeRelayJoin(event string)bool{return event=="voice:join"||event=="stage:join"||event=="space:join"}
 func relayCoordinate(v *float64)bool{return v!=nil&&!math.IsNaN(*v)&&!math.IsInf(*v,0)&&*v>=0&&*v<=1}
@@ -215,28 +220,32 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
   changed=false
  case "stage:join":
   if p.stageEnded{return "",false,fail(410,"The stage ended.")}
-  if !p.stage{p.stage=true;p.speaker=false;p.talking=false;p.gate=0;p.voiceGeneration++}
+  if !p.stage{p.stage=true;p.speaker=false;p.talking=false;p.gate=0;p.voiceGeneration++;p.stageRevision++}
   if r.host==""&&(!r.hadHost||c.Host){r.host=owner;r.hadHost=true;p.hand=time.Time{}}
  case "stage:leave":
-  if !p.stage {changed=false} else {p.voiceGeneration++}
+  if !p.stage {changed=false} else {p.voiceGeneration++;p.stageRevision++}
   if r.host==owner{r.host=""}
   p.stage,p.speaker,p.talking,p.stageEnded,p.gate=false,false,false,false,0
   p.hand=time.Time{}
  case "stage:hand":
   if !p.stage||p.stageEnded||p.speaker||r.host==owner||c.On==nil{return "",false,fail(403,"Only listeners may raise a hand.")}
-  if *c.On&&p.hand.IsZero(){p.hand=now}
-  if !*c.On{p.hand=time.Time{}}
+  if *c.On&&p.hand.IsZero(){p.hand=now;p.stageRevision++}
+  if !*c.On&&!p.hand.IsZero(){p.hand=time.Time{};p.stageRevision++}
  case "stage:approve","stage:mute":
   target:=r.seats[c.Target]
-  if r.host!=owner||target==nil||target==p||!target.stage||target.stageEnded{return "",false,fail(403,"Current stage host required.")}
-  if c.Event=="stage:approve"&&target.hand.IsZero(){return "",false,fail(409,"That hand is no longer raised.")}
+  if r.host!=owner||!p.stage||p.stageEnded{return "",false,fail(403,"Current stage host required.")}
+  if target==nil||target==p||!target.stage||target.stageEnded||c.ModerationProof!=target.stageReview()||
+   (c.Event=="stage:approve"&&target.hand.IsZero())||
+   (c.Event=="stage:mute"&&!target.speaker&&target.hand.IsZero()){
+   return "",false,fail(409,"That stage role changed. Review the new roster.")
+  }
   if c.Event=="stage:mute"{target.talking=false;target.gate=0;target.talkAt=time.Time{}}
-  target.speaker=c.Event=="stage:approve";target.hand=time.Time{}
+  target.speaker=c.Event=="stage:approve";target.hand=time.Time{};target.stageRevision++
  case "stage:end":
   if r.host!=owner||!p.stage{return "",false,fail(403,"Current stage host required.")}
   for _,peer:=range r.seats{if peer.stage{
    peer.stageEnded=true;peer.talking,peer.speaker,peer.gate=false,false,0
-   peer.hand=time.Time{}
+   peer.hand=time.Time{};peer.stageRevision++
   }}
   r.host="";r.hadHost=false
  case "space:join":
@@ -400,6 +409,9 @@ func (h *nativeRoomRelay) feedProjection(p *nativeRelaySeat,after uint64,fromNow
    if peer.talking&&r.canSpeak(peer){talking=append(talking,peer.owner)}
   }
   if p.stage&&!p.stageEnded&&peer.stage&&!peer.stageEnded{
+   if r.host==p.owner&&peer!=p&&(peer.speaker||!peer.hand.IsZero()){
+    identity.ModerationProof=peer.stageReview()
+   }
    switch{
    case r.host==peer.owner: host=identity
    case peer.speaker: speakers=append(speakers,identity)
@@ -413,7 +425,11 @@ func (h *nativeRoomRelay) feedProjection(p *nativeRelaySeat,after uint64,fromNow
  }
  sort.SliceStable(handsOrdered,func(i,j int)bool{return handsOrdered[i].hand.Before(handsOrdered[j].hand)})
  hands:=make([]nativeRelayIdentity,0,len(handsOrdered))
- for _,hand:=range handsOrdered{hands=append(hands,allowed[hand.owner].nativeRelayIdentity)}
+ for _,hand:=range handsOrdered{
+  identity:=allowed[hand.owner].nativeRelayIdentity
+  if r.host==p.owner&&hand!=p{identity.ModerationProof=hand.stageReview()}
+  hands=append(hands,identity)
+ }
  var stage any
  if p.stage&&!p.stageEnded{
   stage=map[string]any{"conversationId":p.room,"host":host,"speakers":speakers,"listeners":listeners,"hands":hands,"listenerCount":len(listeners)}

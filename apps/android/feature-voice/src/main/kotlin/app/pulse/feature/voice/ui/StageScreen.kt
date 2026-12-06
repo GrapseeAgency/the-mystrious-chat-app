@@ -218,7 +218,7 @@ private fun StageRoster(
                 trailing = if (state.isHost) {
                     {
                         IconButton(
-                            onClick = { vm.demote(speaker.id) },
+                            onClick = { vm.demote(speaker) },
                             modifier = Modifier.size(40.dp).semantics { contentDescription = "Move ${speaker.name} to listeners" },
                         ) {
                             Icon(PulseIcons.MicOff, contentDescription = null, tint = PulsePalette.Rose, modifier = Modifier.size(18.dp))
@@ -256,13 +256,13 @@ private fun StageRoster(
                     {
                         Row {
                             IconButton(
-                                onClick = { vm.approveHand(hand.id) },
+                                onClick = { vm.approveHand(hand) },
                                 modifier = Modifier.size(40.dp).semantics { contentDescription = "Approve ${hand.name} as speaker" },
                             ) {
                                 Icon(PulseIcons.Check, contentDescription = null, tint = PulsePalette.Emerald, modifier = Modifier.size(18.dp))
                             }
                             IconButton(
-                                onClick = { vm.demote(hand.id) },
+                                onClick = { vm.demote(hand) },
                                 modifier = Modifier.size(40.dp).semantics { contentDescription = "Dismiss ${hand.name}'s hand" },
                             ) {
                                 Icon(PulseIcons.X, contentDescription = null, tint = PulsePalette.Rose, modifier = Modifier.size(18.dp))

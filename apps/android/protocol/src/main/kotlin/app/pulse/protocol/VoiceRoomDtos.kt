@@ -164,6 +164,7 @@ data class StagePersonDto(
     val id: String = "",
     val name: String = "",
     val color: String = "",
+    val moderationProof: String? = null,
 )
 
 /** Decoded stage:state - the full stage roster this device renders. */
@@ -199,8 +200,13 @@ private fun stringField(obj: JsonObject, key: String): String? =
 private fun personOf(obj: JsonObject): StagePersonDto? {
     val id = stringField(obj, "id")?.takeIf { it.isNotBlank() } ?: return null
     val name = stringField(obj, "name")?.takeIf { it.isNotBlank() } ?: return null
-    return StagePersonDto(id = id, name = name, color = stringField(obj, "color") ?: "")
+    return StagePersonDto(id = id, name = name, color = stringField(obj, "color") ?: "",
+        moderationProof = stringField(obj, "moderationProof")?.takeIf(::validStageModerationProof))
 }
+
+private val stageModerationToken = Regex("[a-f0-9]{32}:[1-9][0-9]{0,15}")
+
+fun validStageModerationProof(value: String): Boolean = stageModerationToken.matches(value)
 
 private fun peopleOf(element: JsonElement?): List<StagePersonDto> {
     val arr = element as? JsonArray ?: return emptyList()

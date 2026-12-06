@@ -203,11 +203,24 @@ struct StageView: View {
             } else {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 84), spacing: 12)], spacing: 12) {
                     ForEach(speakers) { person in
-                        PeerTile(
-                            name: person.name ?? "Someone",
-                            colorName: person.color,
-                            speaking: model.voice.speakingIds.contains(person.id),
-                        )
+                        VStack(spacing: 4) {
+                            PeerTile(
+                                name: person.name ?? "Someone",
+                                colorName: person.color,
+                                speaking: model.voice.speakingIds.contains(person.id),
+                            )
+                            if model.stage.isHost && person.id != model.stage.state?.host?.id {
+                                Button {
+                                    PulseHaptics.tap()
+                                    model.muteMember(person)
+                                } label: {
+                                    Image(systemName: "mic.slash")
+                                        .frame(minWidth: 44, minHeight: 44)
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("Move \(person.name ?? "speaker") to listeners")
+                            }
+                        }
                     }
                 }
             }
@@ -239,7 +252,7 @@ struct StageView: View {
                     if model.stage.isHost {
                         Button {
                             PulseHaptics.success()
-                            model.approveHand(userId: person.id)
+                            model.approveHand(person)
                         } label: {
                             Label("Approve", systemImage: "checkmark")
                                 .font(.caption.weight(.semibold))
@@ -252,7 +265,7 @@ struct StageView: View {
                         .accessibilityLabel("Approve \(person.name ?? "this person") as speaker")
                         Button {
                             PulseHaptics.warning()
-                            model.muteMember(userId: person.id) // decline = dismiss the hand
+                            model.muteMember(person) // decline = dismiss the hand
                         } label: {
                             Label("Decline", systemImage: "xmark")
                                 .font(.caption.weight(.semibold))

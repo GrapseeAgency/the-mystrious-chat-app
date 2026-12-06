@@ -2214,7 +2214,11 @@ public final class PulseSession: ObservableObject {
            connection: { [weak self] ready in self?.voiceRooms?.handle(.connectionState(ready)) },
            emit: { [weak self] event in self?.handle(event) },
            transmitDenied: { [weak self] room in self?.voiceRooms?.rejectNativeTransmit(room: room) },
-           roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) })
+           roomUnavailable: { [weak self] room in self?.voiceRooms?.nativeRoomUnavailable(room) },
+           moderationUnconfirmed: { [weak self] room in
+               guard let self, self.voiceRooms?.stage.conversationId == room, self.voiceRooms?.stage.isHost == true else { return }
+               self.toasts.show("Stage change not confirmed. Review the current roster before trying again.")
+           })
         nativeRoomRelay = rooms
         defer {
             if nativeRoomRelay === rooms { rooms.stop(); nativeRoomRelay = nil }

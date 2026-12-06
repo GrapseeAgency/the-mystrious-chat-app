@@ -1340,6 +1340,7 @@ public struct WireStagePerson: Codable, Hashable, Sendable, Identifiable {
     public let id: String
     public let name: String?
     public let color: String?
+    public var moderationProof: String? = nil
 }
 
 /// `stage:state` - host (null = seat empty, NO auto-promotion),

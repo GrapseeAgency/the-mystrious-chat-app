@@ -10,8 +10,12 @@ struct GoRoomPage: Sendable, Decodable {
     struct Peer: Sendable, Decodable, Equatable {
         let id, userId, name, username, color, admission: String
         let joinedAt: Int64
+        let moderationProof: String?
         var raw: [String: Any] {
-            ["id": id, "userId": userId, "name": name, "username": username, "color": color, "joinedAt": joinedAt]
+            var values: [String: Any] = ["id": id, "userId": userId, "name": name, "username": username,
+                                         "color": color, "joinedAt": joinedAt]
+            if let moderationProof { values["moderationProof"] = moderationProof }
+            return values
         }
     }
     struct Stage: Sendable, Decodable, Equatable {
@@ -68,7 +72,11 @@ struct GoRoomPage: Sendable, Decodable {
             guard !stageEnded, stage.conversationId == room, all.count <= 20,
                   all.contains(where: { $0.id == owner }), Set(all.map(\.id)).count == all.count,
                   stage.listenerCount == stage.listeners.count, stage.hands.count <= stage.listeners.count,
-                  stage.hands.allSatisfy({ hand in stage.listeners.contains(where: { $0.id == hand.id }) }) else { return false }
+                  stage.hands.allSatisfy({ hand in stage.listeners.contains(where: {
+                      $0.id == hand.id && $0.moderationProof == hand.moderationProof
+                  }) }), (all + stage.hands).allSatisfy({ peer in
+                      peer.moderationProof.map { stage.host?.id == owner && validStageReview($0) } ?? true
+                  }) else { return false }
         }
         var cursor = after
         for event in events {
@@ -93,6 +101,10 @@ private func validIdentity(_ value: String) -> Bool {
     value.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil
 }
 
+private func validStageReview(_ value: String) -> Bool {
+    value.range(of: #"^[a-f0-9]{32}:[1-9][0-9]{0,15}$"#, options: .regularExpression) != nil
+}
+
 @MainActor
 final class PulseGoRoomRelay {
     private final class Seat {
@@ -111,6 +123,8 @@ final class PulseGoRoomRelay {
         let room, event: String
         let fields: [String: Any]
         let press: UUID?
+        var reviewedSeat: Seat? = nil
+        var reviewedAt: TimeInterval? = nil
     }
     private struct Audio {
         let seat: Seat
@@ -125,6 +139,7 @@ final class PulseGoRoomRelay {
     private let connection: (Bool) -> Void
     private let emit: (PulseSocketClient.Signal) -> Void
     private let transmitDenied: (String) -> Void
+    private let moderationUnconfirmed: (String) -> Void
     private let roomUnavailable: (String) -> Void
     private var active: Seat?
     private var controls: [Intent] = []
@@ -137,7 +152,8 @@ final class PulseGoRoomRelay {
 
     init(client: PulseAPIClient, current: @escaping () -> Bool, foreground: @escaping () -> Bool,
          connection: @escaping (Bool) -> Void, emit: @escaping (PulseSocketClient.Signal) -> Void,
-         transmitDenied: @escaping (String) -> Void, roomUnavailable: @escaping (String) -> Void) {
+         transmitDenied: @escaping (String) -> Void, roomUnavailable: @escaping (String) -> Void,
+         moderationUnconfirmed: @escaping (String) -> Void) {
         self.client = client
         self.current = current
         self.foreground = foreground
@@ -145,6 +161,7 @@ final class PulseGoRoomRelay {
         self.emit = emit
         self.transmitDenied = transmitDenied
         self.roomUnavailable = roomUnavailable
+        self.moderationUnconfirmed = moderationUnconfirmed
     }
 
     private var canUse: Bool { !stopped && current() && foreground() }
@@ -165,7 +182,10 @@ final class PulseGoRoomRelay {
         if !isOn {
             active?.gate = 0
             lastPress = UUID()
-            controls.removeAll { $0.event == "voice:ptt" && $0.fields["on"] as? Bool == true }
+            controls.removeAll {
+                ($0.event == "voice:ptt" && $0.fields["on"] as? Bool == true) ||
+                $0.event == "stage:approve" || $0.event == "stage:mute"
+            }
             audio.removeAll()
             reader?.cancel(); reader = nil
             readiness(false)
@@ -220,8 +240,13 @@ final class PulseGoRoomRelay {
             guard let raised = raw["raised"] as? Bool else { return }
             fields["on"] = raised
         case "stage:approve", "stage:mute":
-            guard let target = raw["targetUserId"] as? String, validIdentity(target) else { return }
+            guard let target = raw["targetUserId"] as? String, validIdentity(target),
+                  let proof = raw["moderationProof"] as? String, validStageReview(proof) else {
+                if canUse { moderationUnconfirmed(room) }
+                return
+            }
             fields["target"] = target
+            fields["moderationProof"] = proof
         case "space:move":
             guard let x = raw["x"] as? Double, let y = raw["y"] as? Double, x.isFinite, y.isFinite else { return }
             fields = ["x": min(1, max(0, x)), "y": min(1, max(0, y))]
@@ -241,7 +266,16 @@ final class PulseGoRoomRelay {
             if controls.count >= 28 && !event.hasSuffix(":leave") && event != "voice:ptt" { return }
             if controls.count >= 32 { return }
         }
-        controls.append(Intent(room: room, event: event, fields: fields, press: press))
+        var intent = Intent(room: room, event: event, fields: fields, press: press)
+        if event == "stage:approve" || event == "stage:mute" {
+            guard let seat = active, seat.room == room, seat.instance != nil else {
+                moderationUnconfirmed(room)
+                return
+            }
+            intent.reviewedSeat = seat
+            intent.reviewedAt = ProcessInfo.processInfo.systemUptime
+        }
+        controls.append(intent)
         startWriter()
     }
 
@@ -277,6 +311,11 @@ final class PulseGoRoomRelay {
         guard canUse || leaves || (work.event == "voice:ptt" && work.fields["on"] as? Bool == false) else { return }
         if active == nil, joins { active = Seat(work.room) }
         guard let seat = active, seat.room == work.room else { return }
+        if let reviewed = work.reviewedSeat, let at = work.reviewedAt,
+           reviewed !== seat || ProcessInfo.processInfo.systemUptime - at > 4 {
+            moderationUnconfirmed(work.room)
+            return
+        }
         if joins { seat.wanted[kind] = work.fields }
         if leaves { seat.wanted[kind] = nil }
         if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press != lastPress { return }
@@ -299,6 +338,9 @@ final class PulseGoRoomRelay {
         } catch {
             guard !Task.isCancelled, current(), !stopped, active === seat else { return }
             let status = (error as? PulseAPIClient.Failure)?.status
+            if canUse && (work.event == "stage:approve" || work.event == "stage:mute") {
+                moderationUnconfirmed(work.room)
+            }
             if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press == lastPress {
                 transmitDenied(work.room)
             }

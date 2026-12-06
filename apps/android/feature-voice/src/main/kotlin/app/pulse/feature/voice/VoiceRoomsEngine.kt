@@ -151,6 +151,10 @@ class VoiceRoomsEngine @Inject constructor(
                         cancelPtt()
                         _audioIssue.value = "Talking wasn't confirmed. Release and press again when connected."
                     }
+                    is PulseEvent.StageModerationUnconfirmed -> if (stageMachine.state.value.conversationId == event.conversationId &&
+                        stageMachine.state.value.isHost) {
+                        _audioIssue.value = "Stage change not confirmed. Review the current roster before trying again."
+                    }
                     is PulseEvent.LiveRoomUnavailable -> {
                         val cid = event.conversationId
                         val current = _surface.value
@@ -547,25 +551,25 @@ class VoiceRoomsEngine @Inject constructor(
         }
     }
 
-    /** Host promotes a raised hand into the speaker row (ST-3). */
-    fun approveHand(targetUserId: String) {
-        if (!stageMachine.state.value.isHost) return
-        val cid = stageMachine.state.value.conversationId
-        val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity.id
-        scope.launch {
-            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
-            runCatching { api.emitStageApprove(cid, me, targetUserId) }
-        }
-    }
+    fun approveHand(target: app.pulse.protocol.StagePersonDto) = moderateStage(target, approve = true)
 
-    /** Host-only demote (speaker → listener) or hand dismissal (ST-3/ST-4). */
-    fun demote(targetUserId: String) {
-        if (!stageMachine.state.value.isHost) return
-        val cid = stageMachine.state.value.conversationId
+    fun demote(target: app.pulse.protocol.StagePersonDto) = moderateStage(target, approve = false)
+
+    private fun moderateStage(target: app.pulse.protocol.StagePersonDto, approve: Boolean) {
+        val reviewed = stageMachine.state.value
+        if (!reviewed.isHost) return
+        val cid = reviewed.conversationId
         val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity.id
         scope.launch {
-            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.isHost) return@launch
-            runCatching { api.emitStageMute(cid, me, targetUserId) }
+            val current = stageMachine.state.value
+            if (!ownsStage(api, epoch, ticket, cid) || !current.isHost) return@launch
+            val candidates = if (approve) current.hands else current.hands + current.speakers
+            if (candidates.none { it.id == target.id && it.moderationProof == target.moderationProof }) {
+                _audioIssue.value = "That stage role changed. Review the current roster."
+                return@launch
+            }
+            _audioIssue.value = null
+            runCatching { api.emitReviewedStageModeration(cid, me, target, approve) }
         }
     }
 
