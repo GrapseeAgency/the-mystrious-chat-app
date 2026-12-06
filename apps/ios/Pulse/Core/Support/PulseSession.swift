@@ -2098,14 +2098,18 @@ public final class PulseSession: ObservableObject {
         var publishedProfileAudio=false
         var nextHintRepair: TimeInterval = 0
         var failures=0
+        var heartbeat: Task<Void, Never>?
+        var heartbeatFailures = 0
         defer {
+            heartbeat?.cancel()
             if ownsSignedRoomRead(client, generation: epoch, store: accountStore) { stopNativeRefreshStream() }
         }
         while current() && goLiveMode{
             if !isForeground{
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
                 rooms.chatConnection(false)
-                nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0
+                heartbeat?.cancel(); heartbeat = nil
+                nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0;heartbeatFailures=0
                 do{try await Task.sleep(nanoseconds:2_000_000_000)}catch{return};continue
             }
             if nativeRefreshStream == nil {
@@ -2156,15 +2160,33 @@ public final class PulseSession: ObservableObject {
                 let profileAudio=profileActivityAudio?.generation == epoch
                 let canRenew=profileAudio || lastForegroundInteraction.map{now-$0<75} == true
                 if !canRenew {
-                    // Existing timeout expresses Away, then Offline; keep
-                    // messages/call signaling subscribed independently.
-                    nextHeartbeat=0;publishedProfileAudio=false;activityRevision=0
-                } else if now>=nextHeartbeat || profileAudio != publishedProfileAudio {
-                    let revision=try await client.anuxevePresence(profileAudio:profileAudio,activityRevision:activityRevision)
-                    guard current(),isForeground else{continue}
-                    let newConsent=revision>0 && revision != activityRevision
-                    activityRevision=revision
-                    nextHeartbeat=now+(newConsent ? 2 : 15);publishedProfileAudio=profileAudio
+                    heartbeat?.cancel(); heartbeat = nil
+                    if heartbeatFailures == 0 { nextHeartbeat = 0 }
+                    publishedProfileAudio = false; activityRevision = 0
+                } else if heartbeat == nil && (now >= nextHeartbeat ||
+                            (heartbeatFailures == 0 && profileAudio != publishedProfileAudio)) {
+                    let reviewedRevision = activityRevision
+                    heartbeat = Task { @MainActor in
+                        defer { if !Task.isCancelled { heartbeat = nil } }
+                        do {
+                            let revision = try await client.anuxevePresence(profileAudio: profileAudio,
+                                                                           activityRevision: reviewedRevision)
+                            guard current(), isForeground else { return }
+                            let newConsent = revision > 0 && revision != reviewedRevision
+                            activityRevision = revision
+                            nextHeartbeat = ProcessInfo.processInfo.systemUptime + (newConsent ? 2 : 15)
+                            publishedProfileAudio = profileAudio
+                            heartbeatFailures = 0
+                        } catch {
+                            guard current(), isForeground else { return }
+                            heartbeatFailures = min(heartbeatFailures + 1, 6)
+                            let retryAfter = (error as? PulseAPIClient.Failure)?.retryAfter ?? 0
+                            nextHeartbeat = ProcessInfo.processInfo.systemUptime +
+                                Double(max(min(60, 1 << heartbeatFailures), retryAfter))
+                            // This auxiliary write is not a credential-retirement
+                            // proof and cannot change remote chat readiness.
+                        }
+                    }
                 }
                 guard current(),isForeground else{continue}
                 if reconnected{
@@ -2221,7 +2243,6 @@ public final class PulseSession: ObservableObject {
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
                 rooms.chatConnection(false)
-                nextHeartbeat=0;activityRevision=0
                 if let failure=error as? PulseAPIClient.Failure,failure.kind == .auth{noteAuthFailure(failure.message);return}
                 failures=min(failures+1,5)
                 let delay=max(min(30,1<<failures),(error as? PulseAPIClient.Failure)?.retryAfter ?? 0)

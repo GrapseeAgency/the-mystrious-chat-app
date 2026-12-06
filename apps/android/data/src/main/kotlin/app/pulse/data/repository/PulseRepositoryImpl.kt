@@ -813,6 +813,8 @@ class PulseRepositoryImpl constructor(
         val worker = CoroutineScope(kotlinx.coroutines.currentCoroutineContext())
         var stream: Job? = null
         var reconnectFlush: Job? = null
+        var heartbeat: kotlinx.coroutines.Deferred<Pair<Boolean, PulseResult<Long>>>? = null
+        var heartbeatFailures = 0
         try {
             while(current()){
                 if(!foregroundProcess()){
@@ -820,7 +822,9 @@ class PulseRepositoryImpl constructor(
                     stream = null
                     hints.tryReceive()
                     streamHint=false
-                    nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L
+                    heartbeat?.cancel()
+                    heartbeat = null
+                    nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L;heartbeatFailures=0
                     connectedFlow.value=false;onlineIds.value=emptySet()
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList();fingerprint=null
@@ -851,7 +855,6 @@ class PulseRepositoryImpl constructor(
                 if(!foregroundProcess())continue
                 if(result is PulseResult.Failure){
                     connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
-                    nextHeartbeat=0L;activityRevision=0L
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList()
                     if(result.kind==PulseResult.Failure.Kind.AUTH)return
@@ -863,20 +866,44 @@ class PulseRepositoryImpl constructor(
                 connectedFlow.value=true;onlineIds.value=snapshot.onlineIds.toSet();failures=0
                 val now=android.os.SystemClock.elapsedRealtime()
                 val profileAudio=app.pulse.core.audio.AudioOwnership.shared.isProfileAudioPlaying(epoch)
-                if(!app.pulse.core.presence.AnuxeveForegroundActivity.canRenewPresence(profileAudio)){
-                    // Presence expires naturally; don't stop transport or push
-                    // recovery just because the untouched app is idle.
-                    nextHeartbeat=0L;publishedProfileAudio=false;activityRevision=0L
-                }else if(now>=nextHeartbeat||profileAudio!=publishedProfileAudio){
-                    val heartbeat = inSignedGateway(binding) { it.anuxevePresence(owner, profileAudio, activityRevision) }
-                    if(!current())return
-                    if(!foregroundProcess())continue
-                    if(heartbeat is PulseResult.Success){
-                        val newConsent=heartbeat.value>0L&&heartbeat.value!=activityRevision
-                        activityRevision=heartbeat.value
-                        nextHeartbeat=now+(if(newConsent)2_000L else 15_000L)
-                        publishedProfileAudio=profileAudio
-                    }else activityRevision=0L
+                if (!app.pulse.core.presence.AnuxeveForegroundActivity.canRenewPresence(profileAudio)) {
+                    // Presence expires independently of chat readiness.
+                    heartbeat?.cancel()
+                    heartbeat = null
+                    if (heartbeatFailures == 0) nextHeartbeat = 0L
+                    publishedProfileAudio = false
+                    activityRevision = 0L
+                } else {
+                    val completed = heartbeat?.takeIf { it.isCompleted }
+                    if (completed != null) {
+                        heartbeat = null
+                        val (audioSent, outcome) = completed.await()
+                        if (!current()) return
+                        if (!foregroundProcess()) continue
+                        when (outcome) {
+                            is PulseResult.Success -> {
+                                val newConsent = outcome.value > 0L && outcome.value != activityRevision
+                                activityRevision = outcome.value
+                                nextHeartbeat = now + (if (newConsent) 2_000L else 15_000L)
+                                publishedProfileAudio = audioSent
+                                heartbeatFailures = 0
+                            }
+                            is PulseResult.Failure -> {
+                                heartbeatFailures = (heartbeatFailures + 1).coerceAtMost(6)
+                                val backoff = (1_000L shl heartbeatFailures).coerceAtMost(60_000L)
+                                nextHeartbeat = now + maxOf(backoff, (outcome.retryAfter ?: 0).toLong() * 1_000L)
+                            }
+                        }
+                    }
+                    if (heartbeat == null && (now >= nextHeartbeat ||
+                        (heartbeatFailures == 0 && profileAudio != publishedProfileAudio))) {
+                        val reviewedRevision = activityRevision
+                        heartbeat = worker.async {
+                            profileAudio to inSignedGateway(binding) {
+                                it.anuxevePresence(owner, profileAudio, reviewedRevision)
+                            }
+                        }
+                    }
                 }
                 if(!current())return
                 oldTypers.filter{old->snapshot.typers.none{it.roomId==old.roomId&&it.userId==old.userId}}.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
@@ -950,6 +977,7 @@ class PulseRepositoryImpl constructor(
         } finally {
             stream?.cancel()
             reconnectFlush?.cancel()
+            heartbeat?.cancel()
             hints.cancel()
             if (current() || (viewerId == owner && attachmentSession == epoch && sessionTokenStore.invalidated.value)) {
                 connectedFlow.value = false

@@ -236,6 +236,7 @@ class PulseApi(
         timeoutMillis: Long? = null,
         boundOrigin: String? = null,
         boundCredential: String? = null,
+        notifyAuthFailure: Boolean = true,
         parse: ((String) -> T)? = null,
     ): PulseResult<T> {
         val target = if (boundOrigin == null) {
@@ -260,7 +261,7 @@ class PulseApi(
                 @Suppress("UNCHECKED_CAST")
                 PulseResult.Success((parse?.invoke(text) ?: Unit) as T)
             } else {
-                failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+                failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date], notifyAuthFailure)
             }
         } catch (e: kotlinx.serialization.SerializationException) {
             PulseResult.Failure(PulseResult.Failure.Kind.SERVER, "The gateway acknowledgement could not be decoded; the action may have completed")
@@ -312,7 +313,8 @@ class PulseApi(
      * the onboarding username_taken flow needs the server's suggestion to
      * survive the trip (web parity: createUserRequest in onboarding-screen.tsx).
      */
-    private fun failureOf(status: Int, body: String, retryHeader: String? = null, serverDate: String? = null): PulseResult.Failure {
+    private fun failureOf(status: Int, body: String, retryHeader: String? = null, serverDate: String? = null,
+        notifyAuthFailure: Boolean = true): PulseResult.Failure {
         var message: String? = body.take(300)
         var code: String? = null
         var suggestion: String? = null
@@ -385,7 +387,7 @@ class PulseApi(
         // Wave 8 - a 401 means the presented token is invalid/rotated. The
         // typed Kind.AUTH failure rides back to the caller AND the hook lets
         // the store layer clear the credential + raise the re-login flow.
-        if (status == 401) onAuthInvalid(message)
+        if (status == 401 && notifyAuthFailure) onAuthInvalid(message)
         retryAfter = listOfNotNull(retryAfter?.takeIf { it > 0 }, retryAfterSeconds(retryHeader, serverDate)).maxOrNull()
         val base = PulseResult.fromHttp(status, message)
         return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal, profileAudioExpiry=profileAudioExpiry)
@@ -587,11 +589,13 @@ class PulseApi(
         post("/api/v2/presence", buildJsonObject {
             put("profileAudio", profileAudio)
             if (activityRevision > 0L) put("activityRevision", activityRevision)
-        }) { raw ->
+        }, timeoutMillis = 4_000, notifyAuthFailure = false) { raw ->
             val r = PulseJson.parseToJsonElement(raw).jsonObject
             require(r["ownerId"] == JsonPrimitive(owner) && r["ok"] == JsonPrimitive(true))
             val revision = r["activityRevision"] as? JsonPrimitive
-            revision?.takeUnless { it.isString }?.content?.toLongOrNull()?.takeIf { it > 0L } ?: 0L
+            requireNotNull(revision?.takeUnless { it.isString }?.content?.toLongOrNull()?.takeIf { it >= 0L }) {
+                "Presence acknowledgment is missing its activity revision."
+            }
         }
     suspend fun anuxeveTyping(owner:String,room:String,active:Boolean):PulseResult<Unit> =
         post("/api/v2/rooms/"+anuxeveQuery(room)+"/typing",buildJsonObject{put("active",active)}){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["roomId"]==JsonPrimitive(room))}

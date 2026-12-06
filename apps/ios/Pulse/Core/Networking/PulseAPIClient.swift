@@ -329,13 +329,15 @@ public struct PulseAPIClient: Sendable {
         return r
     }
     func anuxevePresence(profileAudio:Bool,activityRevision:Int64)async throws->Int64{
-        struct Receipt:Decodable{let ownerId:String;let ok:Bool;let activityRevision:Int64?}
+        struct Receipt:Decodable{let ownerId:String;let ok:Bool;let activityRevision:Int64}
         var body:[String:Any]=["profileAudio":profileAudio]
         if activityRevision>0 { body["activityRevision"]=activityRevision }
-        let raw=try await postRaw("/api/v2/presence",body:body, rejectsRedirects: true)
+        let raw=try await postRaw("/api/v2/presence",body:body, timeoutCap: 4, rejectsRedirects: true)
         let r=try decoder.decode(Receipt.self,from:raw)
-        guard r.ownerId==userId,r.ok else{throw Failure(kind:.validation,message:"Presence not confirmed.")}
-        return max(0,r.activityRevision ?? 0)
+        guard r.ownerId == userId, r.ok, r.activityRevision >= 0 else {
+            throw Failure(kind: .validation, message: "Presence not confirmed.")
+        }
+        return r.activityRevision
     }
     func anuxeveTyping(room:String,active:Bool)async throws{
         struct Receipt:Decodable{let ownerId:String,roomId:String;let active:Bool}
