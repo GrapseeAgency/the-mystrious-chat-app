@@ -11,6 +11,7 @@ import Network
 /// uploaded path is persisted before sending so a lost message ACK never reuploads.
 public protocol PulseOutboxSending: Sendable {
     func uploadMedia(dataUrl: String, clientKey: String?) async throws -> String
+    func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String
     func sendMaskedText(conversationId: String, clientId: String, content: String,
                         maskSessionId: String) async throws -> WireChatMessage
     func sendMessage(
@@ -52,6 +53,10 @@ public protocol PulseOutboxSending: Sendable {
 }
 
 public extension PulseOutboxSending {
+    func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String {
+        throw PulseAPIClient.Failure(kind: .validation, message: "This gateway cannot confirm a thread attachment.")
+    }
+
     func sendMaskedText(conversationId: String, clientId: String, content: String,
                         maskSessionId: String) async throws -> WireChatMessage {
         throw PulseAPIClient.Failure(kind: .validation, message: "This gateway cannot deliver masked text.")
@@ -83,7 +88,21 @@ public extension PulseOutboxSending {
     }
 }
 
-extension PulseAPIClient: PulseOutboxSending {}
+extension PulseAPIClient: PulseOutboxSending {
+    // Swift's protocol witness must include exactly the declared parameters.
+    public func uploadMedia(dataUrl: String, clientKey: String?) async throws -> String {
+        try await uploadMedia(dataUrl: dataUrl, clientKey: clientKey, requireReceipt: false)
+    }
+
+    public func uploadThreadAttachment(dataUrl: String, clientKey: String) async throws -> String {
+        let path = try await uploadMedia(dataUrl: dataUrl, clientKey: clientKey, requireReceipt: true)
+        let asset = path.hasPrefix("/api/uploads/") ? String(path.dropFirst("/api/uploads/".count)) : path
+        guard asset.range(of: "^[a-f0-9]{32}[.](jpg|png|webp|pdf|zip|txt|csv)$", options: .regularExpression) != nil else {
+            throw Failure(kind: .server, message: "Thread upload location wasn’t confirmed.")
+        }
+        return path
+    }
+}
 
 /// R1-W2B D28 - the queued forward envelope (F-MS-10 offline column).
 /// Mirrors web forward-sheet.tsx ForwardPayload (L23-33): the copy re-POSTs
@@ -372,10 +391,10 @@ public final class PulseOutboxEngine: ObservableObject {
         pendingCount
     }
 
-    private func requireThreadAccess(_ rootId: String?) throws {
+    private func requireThreadAccess(_ rootId: String?, roomId: String) throws {
         guard let rootId else { return }
         if additionalThreadAccessDenied?(rootId) == true { throw PulseStore.ThreadAccessError() }
-        if try store.threadAccessDenied(rootId: rootId) { throw PulseStore.ThreadAccessError() }
+        if try !store.allowsKnownThreadRootForSend(roomId: roomId, rootId: rootId) { throw PulseStore.ThreadAccessError() }
     }
 
     // flushing
@@ -451,7 +470,7 @@ public final class PulseOutboxEngine: ObservableObject {
                     onEvent?(.delivered(message: real, conversationId: entry.conversationId, clientId: entry.clientId))
                     continue
                 }
-                try requireThreadAccess(forward?.parentId)
+                try requireThreadAccess(forward?.parentId, roomId: entry.conversationId)
                 if let dataUrl = forward?.uploadDataUrl {
                     guard var uploaded = forward, ["image", "file", "audio"].contains(uploaded.kind ?? "") else {
                         throw CocoaError(.coderReadCorrupt)
@@ -459,7 +478,12 @@ public final class PulseOutboxEngine: ObservableObject {
                     // R42 - the outbox clientId is the stable upload receipt
                     // key: a lost upload ack replays the SAME stored file
                     // instead of minting a second orphan copy server-side.
-                    let path = try await sender.uploadMedia(dataUrl: dataUrl, clientKey: entry.clientId)
+                    let path: String
+                    if uploaded.parentId != nil && (uploaded.kind == "image" || uploaded.kind == "file") {
+                        path = try await sender.uploadThreadAttachment(dataUrl: dataUrl, clientKey: entry.clientId)
+                    } else {
+                        path = try await sender.uploadMedia(dataUrl: dataUrl, clientKey: entry.clientId)
+                    }
                     guard canWork, !Task.isCancelled else { return false }
                     guard !path.isEmpty else { throw CocoaError(.coderReadCorrupt) }
                     switch uploaded.kind {
@@ -474,7 +498,7 @@ public final class PulseOutboxEngine: ObservableObject {
                 }
                 // Denial/discard can arrive during upload. Keep its durable receipt, but do not POST.
                 guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
-                try requireThreadAccess(forward?.parentId)
+                try requireThreadAccess(forward?.parentId, roomId: entry.conversationId)
                 if try store.hasPendingMaskStart(room: entry.conversationId) {
                     heldMaskRooms.insert(entry.conversationId)
                     continue

@@ -1111,7 +1111,17 @@ public final class PulseStore: Sendable {
                               PulseRemediationLogic.threadRootAvailable(parentMessage, roomId: current.conversationId, rootId: root) else { throw ThreadAccessError() }
                     }
                 }
-                if let root = envelope.parentId, try Self.threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
+                if let root = envelope.parentId {
+                    if try Self.threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
+                    if envelope.uploadDataUrl != nil {
+                        guard root == message.parentId, envelope.topicId == nil, envelope.replyToId == nil,
+                              envelope.viewOnce != true, envelope.anon != true,
+                              let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [root]),
+                              let currentRoot = Self.messageRow(from: row),
+                              PulseRemediationLogic.threadRootAvailable(currentRoot,
+                                  roomId: message.conversationId, rootId: root) else { throw ThreadAccessError() }
+                    }
+                }
                 try Self.writeMessage(message, db: db)
                 try OutboxRow(id: nil, conversationId: message.conversationId, clientId: clientId,
                     content: message.content, kind: envelope.kind ?? "text", createdAt: PulseOutboxClock.now(),
@@ -1165,6 +1175,27 @@ public final class PulseStore: Sendable {
                 $0.senderId == local.senderId && $0.conversationId == local.conversationId &&
                     $0.confirmsPoll(definition, parent: local.parentId, topic: local.topicId)
             }
+        }
+        if let file = intent, let parent = file.parentId, file.kind == "image" || file.kind == "file" {
+            func media(_ path: String?) -> String? {
+                path.map { $0.hasPrefix("/api/uploads/") ? String($0.dropFirst("/api/uploads/".count)) : $0 }
+            }
+            guard let local, local.parentId == parent, local.kind == file.kind,
+                  received.id == canonical.id, received.sendClientId.map({ "local_" + $0 }) == local.id,
+                  let path = media(file.kind == "image" ? file.imagePath : file.filePath) else { return false }
+            func matchesRoute(_ row: WireChatMessage) -> Bool {
+                !row.id.isEmpty && !row.id.hasPrefix("local_") && row.parentId == parent &&
+                    row.conversationId == local.conversationId && row.senderId == local.senderId
+            }
+            func matchesMedia(_ row: WireChatMessage) -> Bool {
+                row.kind == file.kind && row.viewOnce != true && row.mask == nil && row.anon != true &&
+                    media(file.kind == "image" ? row.imagePath : row.filePath) == path &&
+                    row.fileName == file.fileName && row.fileSize == file.fileSize
+            }
+            return matchesRoute(received) && matchesRoute(canonical) &&
+                received.deletedAt == nil && matchesMedia(received) &&
+                received.content == local.content.trimmingCharacters(in: .whitespacesAndNewlines) &&
+                (canonical.deletedAt != nil || matchesMedia(canonical))
         }
         let queued = WireChatMessage.receiptBoundEffect(intent?.payload ?? local?.payload)
         let localEffect = WireChatMessage.receiptBoundEffect(local?.payload)
@@ -1358,6 +1389,16 @@ public final class PulseStore: Sendable {
             )
         }
         return rows.compactMap(Self.messageRow(from:))
+    }
+
+    /// Missing history is not a denial, but an expired or removed cached root is.
+    func allowsKnownThreadRootForSend(roomId: String, rootId: String) throws -> Bool {
+        try dbQueue.read { db in
+            if try Self.threadIsDenied(db, rootId: rootId) { return false }
+            guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [rootId]) else { return true }
+            guard let root = Self.messageRow(from: row) else { return false }
+            return PulseRemediationLogic.threadRootAvailable(root, roomId: roomId, rootId: rootId)
+        }
     }
 
     /// One cached row by id (jump anchoring: a search hit that lands on a

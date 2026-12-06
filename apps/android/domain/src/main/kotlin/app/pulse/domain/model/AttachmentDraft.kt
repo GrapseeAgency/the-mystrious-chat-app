@@ -18,4 +18,5 @@ data class AttachmentDraft(
     val revision: Long = 0,
     val replyToId: String? = null,
     val anon: Boolean = false,
+    val threadRootId: String? = null,
 )

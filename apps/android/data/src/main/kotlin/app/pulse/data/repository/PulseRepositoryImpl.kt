@@ -3504,10 +3504,45 @@ class PulseRepositoryImpl constructor(
             selectionId = clientId, conversationId = conversationId, kind = "file", dataUrl = dataUrl,
             fileName = fileName, fileSize = fileSize), sessionKey)
 
-    override suspend fun queuePreparedAttachment(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Message> = try {
+    override fun boundThreadAttachments(): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun queuePreparedAttachment(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Message> {
+                requireSignedRoomRead(binding)
+                check(draft.threadRootId != null && sessionKey == binding.account.epoch)
+                return this@PulseRepositoryImpl.queuePreparedAttachment(draft, sessionKey, binding)
+            }
+        }
+    }
+
+    override suspend fun queuePreparedAttachment(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Message> =
+        queuePreparedAttachment(draft, sessionKey, null)
+
+    private suspend fun queuePreparedAttachment(
+        draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String, reviewed: SignedGatewayBinding?,
+    ): Result<Message> = try {
         val clientId = draft.selectionId
         val conversationId = draft.conversationId
         val owner = requireAttachmentSession(sessionKey)
+        val thread = draft.threadRootId
+        val delivery = thread?.let {
+            require(draft.kind in setOf("image", "file") && draft.topicId == null &&
+                draft.replyToId == null && !draft.anon && !draft.viewOnce) { "Choose an ordinary thread attachment." }
+            checkNotNull(reviewed?.takeIf { gateway ->
+                gateway.account.owner == owner && gateway.account.epoch == sessionKey && signedGatewayCurrent(gateway)
+            }) { "Reopen this thread in the original account." }
+        }
+        suspend fun requireReview() {
+            if (thread == null || delivery == null) return
+            requireSignedRoomRead(delivery)
+            check(!threadIsDenied(thread) && app.pulse.domain.sync.threadRootAvailable(
+                messageDao.byId(thread)?.toDomain(), conversationId, thread
+            )) { "The thread is no longer available. The attachment was not queued." }
+            requireSignedRoomRead(delivery)
+        }
+        requireReview()
         val files = attachmentFiles() // Capture the original account's directory before suspending.
         val validated = withContext(Dispatchers.IO) {
             app.pulse.data.local.AttachmentValidation.validated(draft.copy(caption = draft.caption.trim()))
@@ -3515,12 +3550,13 @@ class PulseRepositoryImpl constructor(
         val key = withContext(Dispatchers.IO) { files.put(clientId, validated.dataUrl) }
         val message = database.withTransaction {
             requireAttachmentSession(sessionKey)
+            requireReview()
             val existing = outboxDao.byClientId(clientId)
             val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
             if (existing != null) {
                 check(existing.conversationId == conversationId && existing.kind == validated.kind && existing.content == validated.caption &&
                     echo != null && echo.authorId == owner && echo.conversationId == conversationId &&
-                    echo.topicId == validated.topicId && echo.replyToId == validated.replyToId &&
+                    echo.topicId == validated.topicId && echo.replyToId == validated.replyToId && echo.threadRootId == thread &&
                     echo.viewOnce == validated.viewOnce && echo.toDomain().anon == validated.anon &&
                     echo.fileName == validated.fileName.takeIf { validated.kind == "file" } &&
                     echo.fileSize == validated.fileSize.takeIf { validated.kind == "file" } && echo.durationMs == validated.durationMs &&
@@ -3536,7 +3572,7 @@ class PulseRepositoryImpl constructor(
                 body = validated.caption, createdAt = java.time.Instant.now().toString(),
                 fileName = validated.fileName.takeIf { validated.kind == "file" },
                 fileSize = validated.fileSize.takeIf { validated.kind == "file" }, durationMs = validated.durationMs,
-                topicId = validated.topicId, replyToId = validated.replyToId, viewOnce = validated.viewOnce,
+                topicId = validated.topicId, replyToId = validated.replyToId, viewOnce = validated.viewOnce, threadRootId = thread,
                 anon = validated.anon, anonAlias = if (validated.anon) app.pulse.protocol.IncognitoAlias.aliasFor(owner, conversationId) else null)
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
@@ -3547,6 +3583,7 @@ class PulseRepositoryImpl constructor(
                 outcome = "queued", consumedAt = java.lang.System.currentTimeMillis()))
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             requireAttachmentSession(sessionKey)
+            delivery?.let { requireSignedRoomRead(it) }
             temp
         }
         // Do not touch attachmentDraftDao: an existing room composer draft is unrelated.
@@ -5534,9 +5571,17 @@ class PulseRepositoryImpl constructor(
                 OutboxDeliveryException(OutboxFailureClass.DROP, "Saved mask intent changed. Nothing was sent."))
             return attemptMaskedOutbox(current, temp, owner, binding.account.epoch)
         }
-        if (temp.threadRootId?.let { threadIsDenied(it) } == true) {
+        suspend fun threadCanSend(): Boolean {
+            val root = temp.threadRootId ?: return true
+            if (threadIsDenied(root)) return false
+            // Check locally known removal or expiry, while retaining an offline
+            // operation whose history page has merely been evicted.
+            val currentRoot = messageDao.byId(root)?.toDomain()
+            return currentRoot == null || app.pulse.domain.sync.threadRootAvailable(currentRoot, entry.conversationId, root)
+        }
+        if (!threadCanSend()) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
-                "Thread access was refused. Reopen the thread before retrying this saved reply."))
+                "Thread access is unavailable. Your original reply is kept for recovery."))
         }
         if (current.uploadKey != null) {
             if (current.kind !in setOf("image", "audio", "file")) return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Saved upload kind is invalid"))
@@ -5547,7 +5592,11 @@ class PulseRepositoryImpl constructor(
                 is PulseResult.Success -> {
                     val confirmed = upload.value.filePath?.takeIf { it.isNotBlank() }
                     val proof = upload.value.receipt
-                    if (confirmed == null || proof != null && !confirmedOutboxUpload(proof, bytes, owner, entry.clientId)) {
+                    val reviewedThread = temp.threadRootId != null && current.kind in setOf("image", "file")
+                    val exactThreadAsset = !reviewedThread || confirmed?.removePrefix("/api/uploads/")
+                        ?.matches(Regex("[a-f0-9]{32}[.](jpg|png|webp|pdf|zip|txt|csv)")) == true
+                    if (confirmed == null || (reviewedThread && (proof == null || !exactThreadAsset)) ||
+                        (proof != null && !confirmedOutboxUpload(proof, bytes, owner, entry.clientId))) {
                         return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY,
                             "Upload receipt was not confirmed; original attachment is kept"))
                     }
@@ -5600,9 +5649,9 @@ class PulseRepositoryImpl constructor(
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Message was discarded before sending"))
         }
         // Access can be revoked while an attachment upload/receipt write is suspended.
-        if (temp.threadRootId?.let { threadIsDenied(it) } == true) {
+        if (!threadCanSend()) {
             return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP,
-                "Thread access was refused. The uploaded receipt and saved reply are kept for explicit retry."))
+                "Thread access is unavailable. The uploaded receipt and saved reply are kept for recovery."))
         }
         if (hasPendingMaskStart(owner, entry.conversationId)) return maskStartHeld()
         if (dmRetired(entry.conversationId)) return Result.failure(
@@ -5618,7 +5667,13 @@ class PulseRepositoryImpl constructor(
         ) }
         requireSignedRoomRead(binding)
         return when (r) {
-            is PulseResult.Success -> Result.success(r.value.messageOrThrow())
+            is PulseResult.Success -> {
+                val returned = r.value.message
+                if (queued.threadRootId != null && entry.kind in setOf("image", "file") &&
+                    returned?.sendClientId != entry.clientId) {
+                    Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY, "The thread attachment receipt wasn't confirmed."))
+                } else Result.success(r.value.messageOrThrow())
+            }
             is PulseResult.Failure -> {
                 holdMessageRetries(r, entry.conversationId)
                 val classification = r.outboxFailureClass(messageEndpoint = true)
@@ -5657,6 +5712,20 @@ class PulseRepositoryImpl constructor(
                     (local.threadRootId != null || row.topicId == local.topicId) &&
                     definition.matches(row.id, poll.id, poll.question, poll.options.map { Triple(it.id, it.text, it.position) })
             }
+        }
+        val threadRoot = local?.threadRootId
+        if (local != null && threadRoot != null && (queuedKind in setOf("image", "file") ||
+                local.kind in setOf(Message.Kind.IMAGE, Message.Kind.FILE))) {
+            val source = local
+            val expectedKind = if (queuedKind == "image") Message.Kind.IMAGE else if (queuedKind == "file") Message.Kind.FILE else return false
+            fun media(m: Message): String? = (if (expectedKind == Message.Kind.IMAGE) m.imagePath else m.filePath)?.removePrefix("/api/uploads/")
+            fun sameRoute(m: Message) = m.id.isNotBlank() && !m.id.startsWith("local_") &&
+                m.conversationId == source.conversationId && m.authorId == source.authorId && m.threadRootId == threadRoot
+            fun sameMedia(m: Message) = m.kind == expectedKind && !m.viewOnce && m.mask == null && !m.anon &&
+                media(m) == media(source) && m.fileName == source.fileName && m.fileSize == source.fileSize
+            return source.kind == expectedKind && media(source) != null && received.id == canonical.id &&
+                sameRoute(received) && sameRoute(canonical) && !received.isDeleted && sameMedia(received) &&
+                received.body == source.body.trim() && (canonical.isDeleted || sameMedia(canonical))
         }
         fun effect(message: Message?) = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message?.payload)
         val queued = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(queuedPayload ?: local?.payload)

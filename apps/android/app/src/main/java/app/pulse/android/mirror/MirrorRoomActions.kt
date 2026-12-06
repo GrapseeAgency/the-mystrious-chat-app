@@ -669,6 +669,57 @@ internal fun MirrorThreadSheet(
     val available = !denied && threadRootAvailable(currentRoot, root.conversationId, root.id, now)
     val replies = if (available) cachedReplies.filter { it.conversationId == root.conversationId &&
         it.threadRootId == root.id && (it.expiresAtEpochMs?.let { expiry -> expiry > now } != false) } else emptyList()
+    var photoTarget by remember(threadRepository, root.id) { mutableStateOf<Message?>(null) }
+    var documentJob by remember(threadRepository, root.id) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    val mediaRows = androidx.compose.runtime.rememberUpdatedState(
+        if (available && readingEnabled) listOfNotNull(currentRoot) + replies else emptyList())
+    val mediaLifecycle = revealLifecycle.lifecycle
+    val documentAccount = remember(threadRepository, root.id, threadRepository.attachmentSessionKey()) {
+        threadRepository.boundChatDocuments()
+    }
+    val documentEpoch = documentAccount?.attachmentSessionKey()
+    fun mediaVisible(target: Message): Boolean = mediaRows.value.any { row ->
+        row.id == target.id && row.conversationId == root.conversationId && row.threadRootId == target.threadRootId &&
+            (row.id == root.id || row.threadRootId == root.id) && row.imagePath == target.imagePath && row.filePath == target.filePath &&
+            !row.isDeleted && !row.viewOnce && (row.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+    }
+    fun openThreadDocument(message: Message) {
+        val account = documentAccount ?: return
+        fun owns() = documentEpoch != null && account.attachmentSessionKey() == documentEpoch &&
+            mediaLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && mediaVisible(message)
+        if (!owns() || documentJob?.isActive == true) return
+        documentJob = scope.launch {
+            var copy: app.pulse.domain.repository.ChatDocumentCopy? = null
+            try {
+                val prepared = account.openChatDocument(message).getOrThrow()
+                copy = prepared
+                ensureActive()
+                if (!owns()) return@launch
+                recoveryClipboardContext.startActivity(app.pulse.feature.chat.MediaSupport.buildOpenIntent(
+                    recoveryClipboardContext, prepared.path, prepared.mime))
+                copy = null
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (owns()) error = "Couldn't open that document." }
+            finally { copy?.discard(); documentJob = null }
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(mediaLifecycle, documentAccount, root.id) {
+        val listener = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                documentJob?.cancel()
+                photoTarget = null
+            }
+        }
+        mediaLifecycle.addObserver(listener)
+        onDispose { mediaLifecycle.removeObserver(listener); documentJob?.cancel() }
+    }
+    LaunchedEffect(available, readingEnabled, photoTarget, currentRoot, replies) {
+        if (!available || !readingEnabled) documentJob?.cancel()
+        if (photoTarget?.let { !mediaVisible(it) } == true) photoTarget = null
+    }
+    photoTarget?.takeIf { mediaVisible(it) }?.let {
+        app.pulse.feature.chat.ImageLightbox(message = it, secure = screenPrivacyOn, onDismiss = { photoTarget = null })
+    }
     val viewportReplies = androidx.compose.runtime.rememberUpdatedState(replies)
     LaunchedEffect(threadRepository, root.id, listState) {
         androidx.compose.runtime.snapshotFlow {
@@ -689,7 +740,7 @@ internal fun MirrorThreadSheet(
     }
     app.pulse.feature.chat.ThreadReadReceipts(
         ownerKey = threadRepository,
-        enabled = readingEnabled && available && viewOnceGrant == null && discardConfirm == null,
+        enabled = readingEnabled && available && viewOnceGrant == null && photoTarget == null && discardConfirm == null,
         connected = connected,
         root = currentRoot,
         replies = replies,
@@ -814,6 +865,8 @@ internal fun MirrorThreadSheet(
                 LazyColumn(state = listState, modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp)) {
                     item(key = "thread-parent") {
                         currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(parent) },
+                                mayOpen = mediaVisible(parent), onPhoto = { if (mediaVisible(parent)) photoTarget = parent },
+                                onDocument = { openThreadDocument(parent) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(parent, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && parent.authorId == viewerId)
                                     { closingPoll = parent } else null) }
@@ -827,6 +880,8 @@ internal fun MirrorThreadSheet(
                         Box(Modifier.fillMaxWidth().then(if (flashId == reply.id)
                             Modifier.border(1.dp, MirrorArt.Accent, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier)) {
                             MirrorThreadTextBubble(reply, reply.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(reply) },
+                                mayOpen = mediaVisible(reply), onPhoto = { if (mediaVisible(reply)) photoTarget = reply },
+                                onDocument = { openThreadDocument(reply) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(reply, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && reply.authorId == viewerId)
                                     { closingPoll = reply } else null)
@@ -876,6 +931,9 @@ internal fun MirrorThreadSheet(
                 .border(1.dp, MirrorArt.Hairline, CircleShape)
                 .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp).imePadding(),
                 verticalAlignment = Alignment.CenterVertically) {
+                app.pulse.feature.chat.ThreadAttachmentControl(threadRepository, root.conversationId, root.id,
+                    valid = available, active = readingEnabled && viewOnceGrant == null && photoTarget == null &&
+                        discardConfirm == null && !threadPollComposer)
                 androidx.compose.foundation.text.BasicTextField(
                     value = draft,
                     onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
@@ -915,6 +973,7 @@ internal fun MirrorThreadSheet(
 
 @Composable
 private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: String, onViewOnce: () -> Unit,
+                                   mayOpen: Boolean, onPhoto: () -> Unit, onDocument: () -> Unit,
                                    onPollVote: ((String) -> Unit)?, onPollClose: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
@@ -931,6 +990,22 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             val poll = message.poll
             if (!message.isDeleted && poll != null) {
                 MirrorPollBubble(poll, mine, viewerId, onVote = onPollVote, onClose = onPollClose)
+            } else if (mayOpen && message.kind == Message.Kind.IMAGE && message.imagePath != null &&
+                !message.id.startsWith("local_")) {
+                var failed by remember(message.id, message.imagePath) { mutableStateOf(false) }
+                var attempts by remember(message.id, message.imagePath) { mutableStateOf(0) }
+                if (failed) {
+                    TextButton(onClick = { failed = false; attempts++ }) { Text("Retry photo", color = ink) }
+                } else androidx.compose.runtime.key(attempts) {
+                    app.pulse.feature.chat.ReviewedChatPhoto(message, requireUnmetered = false, onFailure = { failed = true },
+                        label = "Shared photo", contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                        modifier = Modifier.padding(top = 5.dp).size(172.dp, 122.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onPhoto))
+                }
+                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
+            } else if (mayOpen && message.kind == Message.Kind.FILE && message.filePath != null &&
+                !message.id.startsWith("local_")) {
+                TextButton(onClick = onDocument) { Text(message.fileName ?: "Open document", color = ink) }
+                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
             } else if (effect == EmojiBurstStyle.Wire) {
                 AnuxeveEmojiBurst(message.id, message.body, ink)
             } else if (effect in setOf("explosive", "magic")) {

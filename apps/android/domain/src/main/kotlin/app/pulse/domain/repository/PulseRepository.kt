@@ -645,6 +645,9 @@ interface PulseRepository {
     suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, topicId: String?, sessionKey: String): Result<Message> =
         Result.failure(UnsupportedOperationException("Attachment storage unavailable"))
 
+    /** Freeze the signed account, origin and credential before launching a thread attachment picker. */
+    fun boundThreadAttachments(): PulseRepository? = null
+
     /** Queue a frozen prepared attachment without replacing a separate room composer draft. */
     suspend fun queuePreparedAttachment(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Message> =
         Result.failure(UnsupportedOperationException("Prepared attachment storage unavailable"))

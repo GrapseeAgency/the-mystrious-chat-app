@@ -201,6 +201,7 @@ class ThreadViewModel @Inject constructor(
     val unreadCount: StateFlow<Int?> = unreadScopeSnapshot.withReadScopeExpiry()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     private val threadRepository = repo.boundToCurrentAccount()
+    internal val threadAttachmentRepository: PulseRepository get() = threadRepository
     private val unreadRefresh = app.pulse.domain.sync.CoalescedRefresh(viewModelScope) {
         val epoch = threadRepository.attachmentSessionKey()
         val result = threadRepository.readScopeState(conversationId, threadId = rootId)
@@ -925,6 +926,9 @@ fun ThreadScreen(
                 Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.Bottom,
             ) {
+                ThreadAttachmentControl(viewModel.threadAttachmentRepository, viewModel.conversationId, viewModel.rootId,
+                    valid = !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId),
+                    active = readingEnabled && lightboxTarget == null && discardConfirm == null && !threadPollComposer)
                 BasicTextField(
                     value = draft,
                     onValueChange = viewModel::changeDraft,

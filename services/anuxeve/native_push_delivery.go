@@ -8,6 +8,11 @@ import (
  "time"
 )
 
+// A reply cannot alert beyond the lifetime of the thread it opens. The
+// parent join and predicate are identical at enqueue and dispatch.
+const nativePushThreadRootJoin = " LEFT JOIN messages parent ON parent.id=m.native_parent_id AND parent.room_id=m.room_id AND parent.native_parent_id IS NULL "
+const nativePushThreadRootVisible = "(m.native_parent_id IS NULL OR (parent.id IS NOT NULL AND parent.deleted_at IS NULL AND (parent.expires_at IS NULL OR parent.expires_at>clock_timestamp())))"
+
 // The saved message and its delivery requests commit together. No work is
 // enqueued when neither provider is configured, and no replay queues twice.
 // A reveal is an in-app event, never permission to alert about the original
@@ -15,8 +20,9 @@ import (
 func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room string)error{
  if s.push==nil{return nil}
  _,err:=tx.ExecContext(ctx,`INSERT INTO native_push_outbox(message_id,device_id,device_revision,expires_at)
- SELECT m.id,d.id,d.revision,least(m.expires_at,now()+interval '5 minutes')
+ SELECT m.id,d.id,d.revision,least(m.expires_at,parent.expires_at,now()+interval '5 minutes')
  FROM messages m JOIN rooms r ON r.id=m.room_id
+ `+nativePushThreadRootJoin+`
  JOIN LATERAL (
   SELECT r.low_id AS account_id WHERE r.group_name IS NULL
   UNION ALL SELECT r.high_id WHERE r.group_name IS NULL
@@ -26,6 +32,7 @@ func (s *server) queueNativeMessagePush(ctx context.Context,tx *sql.Tx,id,room s
  JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
  JOIN accounts a ON a.id=d.account_id
  WHERE m.id=$1 AND r.id=$2 AND se.revoked_at IS NULL AND se.expires_at>now() AND a.presence<>'dnd'
+ AND `+nativePushThreadRootVisible+`
  AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
  AND (($3 AND d.platform='android') OR ($4 AND d.platform='ios' AND d.apns_environment IS NOT NULL))
  AND `+nativeRoomVisible("d.account_id")+`
@@ -63,7 +70,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
  // Reauthorize after claiming, not from the state at enqueue time. Jobs
  // contain identifiers only. A rebound device never inherits the old job.
  err:=s.db.QueryRowContext(ctx,`SELECT d.platform,coalesce(d.apns_environment,''),d.token_id,d.token_ciphertext,
-  d.revision,d.updated_at,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at),
+  d.revision,d.updated_at,m.room_id,m.id,d.account_id,least(q.expires_at,m.expires_at,parent.expires_at),
   coalesce((p.extras->>'notifSound')::boolean,true) AND
    (d.platform<>'ios' OR coalesce(to_jsonb(d)->>'message_sound_enabled','true')='true'),
   coalesce((p.extras->>'notifVibrate')::boolean,false),
@@ -81,11 +88,13 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
   )
  FROM native_push_outbox q JOIN native_push_devices d ON d.id=q.device_id AND d.revision=q.device_revision
  JOIN messages m ON m.id=q.message_id JOIN rooms r ON r.id=m.room_id
+ `+nativePushThreadRootJoin+`
  JOIN accounts a ON a.id=d.account_id
  JOIN sessions se ON se.token_hash=d.session_hash AND se.account_id=d.account_id
  LEFT JOIN native_settings p ON p.account_id=d.account_id
  WHERE q.message_id=$1 AND q.device_id=$2 AND q.attempts=$3 AND q.expires_at>now()
  AND a.presence<>'dnd' AND se.revoked_at IS NULL AND se.expires_at>now()
+ AND `+nativePushThreadRootVisible+`
  AND NOT EXISTS(SELECT 1 FROM native_mask_messages b WHERE b.message_id=m.id)
  AND `+liveMessage+" AND "+nativeRoomVisible("d.account_id")+`
  AND NOT EXISTS(SELECT 1 FROM native_room_mutes u WHERE u.room_id=r.id AND u.account_id=d.account_id AND u.muted_until>now())
