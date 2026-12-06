@@ -1990,11 +1990,23 @@ public struct PulseAPIClient: Sendable {
     func anuxeveGlobalSendReceipt(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
         let invalid = Failure(kind: .validation, message: "Global Chat receipt not confirmed.")
         guard AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }
-        let data = try await postRaw("/api/anuxeve/global-chat/receipt", body: ["clientId": clientId], rejectsRedirects: true)
+        let data = try await postRaw("/api/anuxeve/global-chat/receipt?resolution=2", body: ["clientId": clientId], rejectsRedirects: true)
         let receipt = try decoder.decode(AnuxeveGlobalSendReceipt.self, from: data)
         guard receipt.confirmed(owner: userId, clientId: clientId) else { throw invalid }
         return receipt
     }
+
+    func cancelAnuxeveGlobalSend(clientId: String) async throws -> AnuxeveGlobalSendReceipt {
+        let invalid = Failure(kind: .validation, message: "Public send cancellation was not confirmed.")
+        guard authToken?.isEmpty == false, AnuxeveGlobalSendReceipt.validId(clientId) else { throw invalid }
+        let data = try await postRaw("/api/anuxeve/global-chat/cancel-send",
+            body: ["clientId": clientId], rejectsRedirects: true)
+        let receipt = try decoder.decode(AnuxeveGlobalSendReceipt.self, from: data)
+        guard receipt.confirmed(owner: userId, clientId: clientId), receipt.state != "notObserved" else { throw invalid }
+        try Task.checkCancellation()
+        return receipt
+    }
+
 
     func trophyShelf(subject: String) async throws -> TrophyShelfState? {
         do {
@@ -6868,7 +6880,7 @@ struct AnuxeveGlobalSendReceipt: Decodable, Sendable {
   guard version == 1, !owner.isEmpty, viewerId == owner, self.clientId == clientId, Self.validId(clientId) else { return false }
   switch state {
   case "published", "removed": return messageId.map(Self.validId) == true
-  case "notObserved": return messageId == nil
+  case "notObserved", "cancelled": return messageId == nil
   default: return false
   }
  }

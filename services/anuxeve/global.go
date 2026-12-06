@@ -24,7 +24,7 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
  var b struct{Action string `json:"action"`;RulesVersion string `json:"rulesVersion,omitempty"`;Content string `json:"content,omitempty"`;ClientID string `json:"clientId,omitempty"`;MessageID string `json:"messageId,omitempty"`;Reason string `json:"reason,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
- tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelReadCommitted});if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  joined,suspended,err:=globalState(ctx,tx,owner);if err!=nil{return err}
  reply:=map[string]any{"viewerId":owner};status:=200
@@ -51,7 +51,11 @@ func (s *server) globalAction(w http.ResponseWriter,r *http.Request)error{
   if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM global_messages WHERE author_id=$1 AND created_at>now()-interval '1 minute'",owner).Scan(&count);err!=nil{return err}
   if count>=8{return fail(429,"Slow down. Try again in a minute.")}
   id,e:=randomUUID();if e!=nil{return e}
-  if _,err=tx.ExecContext(ctx,"INSERT INTO global_messages(id,author_id,client_id,body) VALUES($1,$2,$3,$4)",id,owner,b.ClientID,b.Content);err!=nil{return err}
+  if _,err=tx.ExecContext(ctx,"INSERT INTO global_messages(id,author_id,client_id,body) VALUES($1,$2,$3,$4)",id,owner,b.ClientID,b.Content);err!=nil{
+   var code interface{ SQLState() string }
+   if errors.As(err,&code)&&code.SQLState()=="PGC01"{return fail(410,"This public send was cancelled.")}
+   return err
+  }
   m,err:=scanGlobal(tx.QueryRowContext(ctx,"SELECT "+globalColumns+" FROM global_messages m JOIN accounts a ON a.id=m.author_id WHERE m.id=$1",id));if err!=nil{return err};reply["message"]=m;reply["clientId"]=b.ClientID;status=201
  case "remove":
   if !uuidRE.MatchString(b.MessageID){return fail(400,"Choose a message.")}
@@ -109,16 +113,9 @@ func (s *server) globalSendReceipt(w http.ResponseWriter, r *http.Request) error
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
  if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- out:=map[string]any{"version":1,"viewerId":owner,"clientId":input.ClientID,"state":"notObserved"}
- var message string
- var removed bool
- err=tx.QueryRowContext(ctx,`SELECT id,hidden_at IS NOT NULL FROM global_messages
-   WHERE author_id=$1 AND client_id=$2`, owner,input.ClientID).Scan(&message,&removed)
- if err==nil{
-  out["messageId"]=message
-  if removed{out["state"]="removed"}else{out["state"]="published"}
- }else if !errors.Is(err,sql.ErrNoRows){return err}
+ proof,err:=observeGlobalSend(ctx,tx,owner,input.ClientID,r.URL.Query().Get("resolution")=="2")
+ if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,out)
+ respond(w,http.StatusOK,proof)
  return nil
 }

@@ -337,6 +337,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/anuxeve/global-chat",s.globalAction)
  route(m,"POST /api/anuxeve/global-chat/action-receipt",s.globalModerationReceipt)
  route(m,"POST /api/anuxeve/global-chat/receipt",s.globalSendReceipt)
+ route(m,"POST /api/anuxeve/global-chat/cancel-send",s.globalCancelSend)
  route(m,"GET /api/anuxeve/connections",s.connections)
  route(m,"GET /api/anuxeve/connections/incoming-count",s.incomingConnectionCount)
  route(m,"GET /api/anuxeve/connection-preferences",s.getConnectionPreferences)

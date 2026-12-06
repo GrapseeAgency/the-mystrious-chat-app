@@ -3199,9 +3199,16 @@ class PulseApi(
         }
 
     suspend fun anuxeveGlobalSendReceipt(owner: String, clientId: String): PulseResult<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
-        post("/api/anuxeve/global-chat/receipt", buildJsonObject { put("clientId", clientId) }) {
+        post("/api/anuxeve/global-chat/receipt?resolution=2", buildJsonObject { put("clientId", clientId) }) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalSendReceipt.serializer(), it).confirmed(owner, clientId)
         }
+
+    suspend fun cancelAnuxeveGlobalSend(owner: String, clientId: String): PulseResult<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
+        post("/api/anuxeve/global-chat/cancel-send", buildJsonObject { put("clientId", clientId) }) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveGlobalSendReceipt.serializer(), it).confirmed(owner, clientId)
+                .also { receipt -> require(receipt.state != "notObserved") { "Public send cancellation was not confirmed." } }
+        }
+
     suspend fun trophyShelf(owner: String, subject: String): PulseResult<app.pulse.protocol.TrophyShelfState> =
         get("/api/anuxeve/profile-trophies/" + anuxeveQuery(subject)) {
             PulseJson.decodeFromString(app.pulse.protocol.TrophyShelfState.serializer(), it).confirmed(owner, subject)

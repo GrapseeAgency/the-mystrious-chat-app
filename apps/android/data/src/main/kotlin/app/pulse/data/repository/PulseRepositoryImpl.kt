@@ -10133,6 +10133,10 @@ class PulseRepositoryImpl constructor(
             is PulseResult.Failure -> Result.failure(IllegalStateException(result.message ?: "Global Chat receipt not confirmed"))
         }
 
+    override suspend fun cancelAnuxeveGlobalSend(scope: PulseRepository.GlobalChatScope, clientId: String):
+        Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
+        signedGatewayResult(inGlobalChatScope(scope) { it.cancelAnuxeveGlobalSend(scope.owner, clientId) })
+
     private suspend fun <T> withGlobalSendJournal(scope: PulseRepository.GlobalChatScope, action: (GlobalSendJournal) -> T): T =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             check(globalChatScope() == scope) { "Global Chat account changed." }

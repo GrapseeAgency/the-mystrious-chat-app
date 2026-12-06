@@ -929,8 +929,12 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var trackingReady=false
  @State private var trackingError:String?
  @State private var trackingRevision=0
- @State private var recoveryCheck:String?
- @State private var stopTracking:String?
+ private struct GlobalSendResolution:Equatable {
+  let clientId:String
+  let cancel:Bool
+ }
+ @State private var recoveryCheck:GlobalSendResolution?
+ @State private var cancelReview:String?
  @State private var globalTailVisible=false
  private var busy:Bool{intent != nil || recoveryCheck != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
@@ -951,14 +955,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     }
     if let pendingSend{
      Text("A previous public send is being tracked.").font(.caption)
-     Button("Check previous send"){recoveryCheck=pendingSend}.disabled(busy)
-     Button("Stop tracking"){stopTracking=pendingSend}.disabled(busy)
-      .confirmationDialog("Stop tracking this send?",isPresented:Binding(
-       get:{stopTracking != nil},set:{if !$0{stopTracking=nil}}
+     Button("Check previous send"){recoveryCheck=GlobalSendResolution(clientId:pendingSend,cancel:false)}.disabled(busy)
+     Button("Cancel if not sent"){cancelReview=pendingSend}.disabled(busy)
+      .confirmationDialog("Cancel this public send?",isPresented:Binding(
+       get:{cancelReview != nil},set:{if !$0{cancelReview=nil}}
       ),titleVisibility:.visible){
-       if let key=stopTracking{Button("Stop tracking",role:.destructive){forgetTracking(key)}}
+       if let key=cancelReview{
+        Button("Cancel if not sent",role:.destructive){recoveryCheck=GlobalSendResolution(clientId:key,cancel:true)}
+       }
        Button("Keep tracking",role:.cancel){}
-      }message:{Text("This won’t cancel the earlier request or remove anything already published.")}
+      }message:{Text("If it hasn’t published, this prevents it from being sent. If it already published, the message stays visible.")}
     }
     if !before.isEmpty {
      HStack {
@@ -1038,7 +1044,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .onChange(of:scenePhase){_,phase in
    if phase != .active {
-    page=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;stopTracking=nil
+    page=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil
    }
   }
   .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
@@ -1111,32 +1117,43 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .task(id:recoveryCheck){
    let api=session.api
-   guard let key=recoveryCheck,key==pendingSend,opened,owns(api) else{return}
-   defer{if sameScope(api),recoveryCheck==key{recoveryCheck=nil}}
+   guard let request=recoveryCheck else{return}
+   defer{if sameScope(api),recoveryCheck==request{recoveryCheck=nil}}
+   guard request.clientId==pendingSend,opened,owns(api) else{return}
+   let key=request.clientId
    trackingError=nil;notice=nil
    do{
-    let proof=try await api.anuxeveGlobalSendReceipt(clientId:key)
+    let proof:AnuxeveGlobalSendReceipt
+    if request.cancel{
+     do {proof=try await api.cancelAnuxeveGlobalSend(clientId:key)}
+     catch is CancellationError {throw CancellationError()}
+     catch {
+      guard owns(api),pendingSend==key else{return}
+      // Confirm a lost acknowledgement without repeating the mutation.
+      proof=try await api.anuxeveGlobalSendReceipt(clientId:key)
+     }
+    }else{proof=try await api.anuxeveGlobalSendReceipt(clientId:key)}
     guard owns(api),pendingSend==key else{return}
     if proof.state=="notObserved"{
-     notice="No receipt yet. The earlier send may still complete."
+     if request.cancel{trackingError="Cancellation not confirmed. The earlier send is still tracked."}
+     else{notice="No receipt yet. The earlier send may still complete."}
     }else{
      try journal.remove(key);pendingSend=nil
-     if sendKey==key{draft="";sendKey=nil}
-     notice=proof.state=="removed" ? "The previous message was sent and later removed." : "The previous message was sent."
+     if sendKey==key{if proof.state != "cancelled"{draft=""};sendKey=nil}
+     switch proof.state {
+     case "cancelled":notice="The previous send was cancelled before publishing."
+     case "removed":notice="The previous message was sent and later removed."
+     default:notice="The previous message was already published. It was not removed."
+     }
      revision+=1
     }
-   }catch{if owns(api){trackingError="Couldn’t confirm the previous send. It’s still tracked."}}
+   }catch{if owns(api){
+    trackingError=request.cancel ? "Couldn’t confirm cancellation. The earlier send is still tracked."
+     : "Couldn’t confirm the previous send. It’s still tracked."
+   }}
   }
  }
- private func forgetTracking(_ key:String){
-  guard !busy,owns(session.api),pendingSend==key else{return}
-  stopTracking=nil;trackingError=nil
-  do{
-   try journal.remove(key);pendingSend=nil;sendKey=nil
-   notice="Tracking stopped. This did not cancel the previous send."
-  }catch{trackingError="Couldn’t stop tracking. The previous send is still tracked."}
- }
- private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil;removeId=nil}
+ private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil;removeId=nil;cancelReview=nil}
  private func latest(){newerCursors=[];navigate("")}
  private func older(_ cursor:String){
   guard cursor != before else {return}

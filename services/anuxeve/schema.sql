@@ -172,6 +172,37 @@ CREATE INDEX IF NOT EXISTS global_messages_page_idx ON global_messages(created_a
 CREATE INDEX IF NOT EXISTS global_messages_visible_history_idx ON global_messages(created_at DESC,id COLLATE "C" DESC)
  WHERE hidden_at IS NULL;
 CREATE INDEX IF NOT EXISTS global_messages_rate_idx ON global_messages(author_id,created_at);
+-- Keep a small, content-free decision for each new public-send identity.
+-- A unique reservation also fences an older gateway or concurrently retried
+-- SQL writer; even a stale-snapshot write cannot pass a cancellation.
+CREATE TABLE IF NOT EXISTS global_send_operations(
+ author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ state text NOT NULL CHECK(state IN ('published','cancelled')),
+ settled_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(author_id,client_id),
+ CHECK(state<>'cancelled' OR client_id ~ '^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$')
+);
+CREATE INDEX IF NOT EXISTS global_send_operations_cancel_rate_idx ON global_send_operations(author_id,settled_at)
+ WHERE state='cancelled';
+CREATE OR REPLACE FUNCTION anuxeve_guard_cancelled_global_send() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ PERFORM 1 FROM accounts WHERE id=NEW.author_id FOR UPDATE;
+ INSERT INTO global_send_operations(author_id,client_id,state) VALUES(NEW.author_id,NEW.client_id,'published')
+  ON CONFLICT(author_id,client_id) DO NOTHING;
+ IF NOT FOUND THEN
+  IF EXISTS(SELECT 1 FROM global_send_operations WHERE author_id=NEW.author_id
+      AND client_id=NEW.client_id AND state='cancelled') THEN
+   RAISE EXCEPTION USING ERRCODE='PGC01',MESSAGE='Global Chat send cancelled';
+  END IF;
+  RAISE unique_violation USING MESSAGE='Public send identity already used';
+ END IF;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS anuxeve_guard_cancelled_global_send ON global_messages;
+CREATE TRIGGER anuxeve_guard_cancelled_global_send BEFORE INSERT ON global_messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_cancelled_global_send();
 CREATE TABLE IF NOT EXISTS global_reports(
  message_id text NOT NULL REFERENCES global_messages(id) ON DELETE CASCADE,
  reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

@@ -1325,6 +1325,8 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("The moderation receipt is unavailable."))
     suspend fun anuxeveGlobalSendReceipt(scope: GlobalChatScope, clientId: String): Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
         Result.failure(UnsupportedOperationException("Global Chat recovery unavailable"))
+    suspend fun cancelAnuxeveGlobalSend(scope: GlobalChatScope, clientId: String): Result<app.pulse.protocol.AnuxeveGlobalSendReceipt> =
+        Result.failure(UnsupportedOperationException("Global Chat cancellation unavailable"))
     suspend fun pendingGlobalSend(scope: GlobalChatScope): String? = null
     suspend fun recordGlobalSend(scope: GlobalChatScope, clientId: String) {
         throw UnsupportedOperationException("Global Chat recovery unavailable")

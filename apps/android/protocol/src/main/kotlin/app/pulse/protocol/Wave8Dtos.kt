@@ -515,7 +515,7 @@ data class AnuxeveGlobalSendReceipt(
         require(version == 1 && owner.isNotBlank() && viewerId == owner && clientId == requested && isGlobalSendId(clientId))
         require(when (state) {
             "published", "removed" -> messageId?.let(::isGlobalSendId) == true
-            "notObserved" -> messageId == null
+            "notObserved", "cancelled" -> messageId == null
             else -> false
         })
         return this
