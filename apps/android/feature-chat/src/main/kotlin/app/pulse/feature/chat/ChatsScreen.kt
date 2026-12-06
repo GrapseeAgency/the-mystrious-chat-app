@@ -1061,6 +1061,8 @@ private fun SearchHeader(
                 singleLine = true,
                 textStyle = TextStyle(
                     fontSize = 14.sp,
+                    lineHeight = 25.sp,
+                    lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None),
                     color = if (dark) EmberText else MaterialTheme.colorScheme.onBackground,
                 ),
                 leadingIcon = {
