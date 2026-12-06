@@ -10,11 +10,21 @@ struct RoomMotionAck:Equatable {
     let id:String
     let localAt:Date
 }
-struct RoomMotionCue:Equatable {
-    enum Direction:Equatable {case sent,received}
-    let id:String
-    let direction:Direction
-    let at:Date
+@MainActor final class RoomMotionCue: Equatable {
+    enum Direction: Equatable { case sent, received }
+    let id: String
+    let direction: Direction
+    private let issued = ProcessInfo.processInfo.systemUptime
+    private var claimed = false
+    init(id: String, direction: Direction) { self.id = id; self.direction = direction }
+    nonisolated static func == (lhs: RoomMotionCue, rhs: RoomMotionCue) -> Bool { lhs === rhs }
+    var live: Bool { ProcessInfo.processInfo.systemUptime - issued < 0.68 }
+
+    func claim() -> Bool {
+        guard !claimed, ProcessInfo.processInfo.systemUptime - issued <= 0.19 else { return false }
+        claimed = true
+        return true
+    }
 }
 
 extension WireChatMessage {
@@ -57,30 +67,30 @@ final class RoomDeliveryMotionState:ObservableObject {
         let first=max(before.addingTimeInterval(-1.5),now.addingTimeInterval(-7.5))
         if let newest=rows.dropFirst(index+1).last(where:{
             $0.incoming && $0.at>=previous.at && $0.at>=first && $0.at<=now.addingTimeInterval(1.5)
-        }){emit(newest.id,.received,at:now)}
+        }){emit(newest.id,.received)}
     }
 
     func acknowledge(_ ack:RoomMotionAck,scope current:String?) {
         let now=Date()
         guard let current,current==scope,let opened,ack.localAt>=opened,
               ack.localAt>=now.addingTimeInterval(-12),ack.localAt<=now.addingTimeInterval(1.5) else{return}
-        emit(ack.id,.sent,at:now)
+        emit(ack.id,.sent)
     }
 
     func cue(for id:String,scope current:String?)->RoomMotionCue? {
         guard let current,current==scope else{return nil}
         let cue=sent?.id==id ? sent : (received?.id==id ? received : nil)
-        return cue.flatMap{Date().timeIntervalSince($0.at)<0.5 ? $0:nil}
+        return cue.flatMap { $0.live ? $0 : nil }
     }
 
-    private func emit(_ id:String,_ direction:RoomMotionCue.Direction,at:Date){
+    private func emit(_ id:String,_ direction:RoomMotionCue.Direction){
         guard !played.contains(id) else{return}
         played.append(id)
         if played.count>128{played.removeFirst()}
-        let cue=RoomMotionCue(id:id,direction:direction,at:at)
+        let cue=RoomMotionCue(id:id,direction:direction)
         switch direction{case .sent:sent=cue;case .received:received=cue}
         Task { [weak self] in
-            try? await Task.sleep(nanoseconds:500_000_000)
+            try? await Task.sleep(nanoseconds:680_000_000)
             guard let self else{return}
             if sent==cue{sent=nil}
             if received==cue{received=nil}
@@ -88,26 +98,40 @@ final class RoomDeliveryMotionState:ObservableObject {
     }
 }
 
-struct RoomDeliveryInk:ViewModifier {
-    let cue:RoomMotionCue?
-    @State private var progress=1.0
+@MainActor
+struct RoomDeliveryInk: ViewModifier {
+    let cue: RoomMotionCue?
+    @State private var progress = 1.0
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
-    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced=false
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
 
-    func body(content:Content)->some View {
-        let live=cue != nil && !systemReduced && !appReduced && intensity != .still
-        let remaining=live ? (1-progress)*(intensity == .gentle ? 0.42 : 1) : 0
-        let isSent=cue?.direction == .sent
+    private struct Presentation: Equatable {
+        let cue: RoomMotionCue?
+        let enabled: Bool
+    }
+
+    func body(content: Content) -> some View {
+        let enabled = phase == .active && !systemReduced && !appReduced && intensity != .still
+        let isSent = cue?.direction == .sent
+        let live = enabled && cue != nil
+        let amplitude = live ? (intensity == .gentle ? 0.35 : 1) : 0
+        let settle = (1 - progress) * (1 - progress) * amplitude
+        let rebound = progress < 0.64 ? pow(progress / 0.64, 2) : (1 - progress) / 0.36
+        let lift = min(1, max(0, rebound)) * amplitude
         content
-            .scaleEffect(x:CGFloat(1+(isSent ? 0.035*remaining:0)),y:CGFloat(1-(isSent ? 0.045*remaining:0)))
-            .opacity(1-(isSent ? 0:0.20*remaining))
-            .offset(y:CGFloat(isSent ? 0:6*remaining))
-            .task(id:cue){
-                guard live,let cue,(0...0.5).contains(Date().timeIntervalSince(cue.at))else{progress=1;return}
-                progress=0
-                do{try await Task.sleep(nanoseconds:16_000_000)}catch{progress=1;return}
-                withAnimation(.easeOut(duration:0.30)){progress=1}
+            .scaleEffect(x: CGFloat(isSent ? 1 - 0.038 * settle + 0.01 * lift : 1 - 0.026 * settle),
+                         y: CGFloat(isSent ? 1 - 0.055 * settle + 0.014 * lift : 1 - 0.026 * settle))
+            .opacity(isSent ? 1 : 1 - 0.27 * settle)
+            .offset(y: CGFloat(isSent ? 0 : 8 * settle))
+            .task(id: Presentation(cue: cue, enabled: enabled)) {
+                guard live, cue?.claim() == true else { progress = 1; return }
+                progress = 0
+                do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+                withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: 0.16)) { progress = 0.64 }
+                do { try await Task.sleep(for: .milliseconds(160)) } catch { return }
+                withAnimation(.easeOut(duration: 0.26)) { progress = 1 }
             }
     }
 }

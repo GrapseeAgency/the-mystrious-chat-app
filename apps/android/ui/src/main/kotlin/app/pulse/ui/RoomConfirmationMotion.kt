@@ -17,7 +17,9 @@ fun rememberRoomConfirmationMotion(identity: String, confirmed: Boolean, roomSco
     val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle=LocalPulseGentleMotion.current
     val progress = remember(identity) { Animatable(1f) }
-    val activeScope = roomScope.takeUnless { reduced }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val activeScope = roomScope.takeUnless { reduced || !phase.isAtLeast(Lifecycle.State.RESUMED) }
     var previous by remember(identity) { mutableStateOf(activeScope to confirmed) }
     LaunchedEffect(identity, confirmed, activeScope) {
         val transitioned = activeScope != null && previous.first == activeScope && !previous.second && confirmed

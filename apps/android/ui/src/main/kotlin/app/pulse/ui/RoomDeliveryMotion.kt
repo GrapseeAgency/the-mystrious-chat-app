@@ -19,7 +19,10 @@ import kotlinx.coroutines.flow.collect
 data class RoomMotionRow(val id:String,val createdAtMs:Long,val eligibleIncoming:Boolean)
 data class RoomMotionAck(val message:String,val localCreatedAtMs:Long)
 enum class RoomMotionDirection { SENT, RECEIVED }
-data class RoomMotionCue(val id:String,val direction:RoomMotionDirection,val at:Long)
+class RoomMotionCue(val id:String,val direction:RoomMotionDirection,val at:Long) {
+    private val claimed = java.util.concurrent.atomic.AtomicBoolean(false)
+    internal fun claim() = SystemClock.elapsedRealtime() - at in 0L..190L && claimed.compareAndSet(false, true)
+}
 data class RoomMotionCues(val sent:RoomMotionCue?,val received:RoomMotionCue?) {
     fun forMessage(id:String)=sent?.takeIf{it.id==id} ?: received?.takeIf{it.id==id}
 }
@@ -67,8 +70,8 @@ fun rememberRoomDeliveryMotion(
             if(it.localCreatedAtMs in maxOf(opened,now-12_000)..(now+1500))record(it.message,RoomMotionDirection.SENT)
         }
     }
-    LaunchedEffect(sent){if(sent!=null){delay(500);sent=null}}
-    LaunchedEffect(incoming){if(incoming!=null){delay(500);incoming=null}}
+    LaunchedEffect(sent){if(sent!=null){delay(680);sent=null}}
+    LaunchedEffect(incoming){if(incoming!=null){delay(680);incoming=null}}
     return RoomMotionCues(sent.takeIf{enabled},incoming.takeIf{enabled})
 }
 
@@ -78,17 +81,30 @@ fun Modifier.roomDeliveryInk(cue:RoomMotionCue?):Modifier{
     val density=LocalDensity.current
     val gentle=LocalPulseGentleMotion.current
     LaunchedEffect(cue){
-        if(cue!=null && SystemClock.elapsedRealtime()-cue.at in 0L..500L){
+        if(cue?.claim()==true){
             progress.snapTo(0f)
-            progress.animateTo(1f,tween(320,easing=FastOutSlowInEasing))
+            progress.animateTo(.64f,tween(160,easing=FastOutSlowInEasing))
+            progress.animateTo(1f,tween(260,easing=FastOutSlowInEasing))
         } else progress.snapTo(1f)
     }
     return graphicsLayer{
         if(cue==null)return@graphicsLayer
-        val remaining=(1f-progress.value)*(if(gentle)0.42f else 1f)
+        val amplitude=if(gentle) .35f else 1f
+        val t=progress.value
+        val settle=(1f-t)*(1f-t)*amplitude
+        val rebound=if(t<.64f) (t/.64f)*(t/.64f) else (1f-t)/.36f
+        val lift=rebound.coerceIn(0f,1f)*amplitude
         when(cue.direction){
-            RoomMotionDirection.SENT -> {scaleX=1+0.035f*remaining;scaleY=1-0.045f*remaining}
-            RoomMotionDirection.RECEIVED -> {alpha=1-0.20f*remaining;translationY=with(density){6.dp.toPx()}*remaining}
+            RoomMotionDirection.SENT -> {
+                scaleX=1f-.038f*settle+.01f*lift
+                scaleY=1f-.055f*settle+.014f*lift
+            }
+            RoomMotionDirection.RECEIVED -> {
+                scaleX=1f-.026f*settle
+                scaleY=1f-.026f*settle
+                alpha=1f-.27f*settle
+                translationY=with(density){8.dp.toPx()}*settle
+            }
         }
     }
 }
