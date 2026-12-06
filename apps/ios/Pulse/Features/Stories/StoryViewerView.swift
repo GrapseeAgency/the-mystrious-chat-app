@@ -24,6 +24,12 @@ struct StoryViewerView: View {
     @State private var ownerAPI: PulseAPIClient
     @State private var deleteError: String?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceViewerMotion
+    @Environment(\.pulseAnimationIntensity) private var viewerMotionIntensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var reduceViewerAppMotion = false
+    @State private var exposedStories: Set<String> = []
+    @State private var railStarted: ContinuousClock.Instant?
+    @State private var railStoryID: String?
     @State private var viewersStoryId: String?
     @State private var viewersCursor: String?
     @State private var deleteStoryId: String?
@@ -178,7 +184,25 @@ struct StoryViewerView: View {
 
     private var photoReady:Bool{currentPhoto.map{$0==displayedPhoto} ?? false}
     private var waitingForPhoto:Bool{machine.state.current.map{needsPhoto($0) && !photoReady} ?? false}
-    private var autoPlaybackBlocked:Bool{playbackBlocked||waitingForPhoto}
+    private var waitingForText: Bool {
+        machine.state.current.map { current in
+            current.story.kind != "video" && !needsPhoto(current) && textReadyID != current.id
+        } ?? false
+    }
+    private var autoPlaybackBlocked: Bool { playbackBlocked || waitingForPhoto || waitingForText }
+    private var displayedStoryID: String? {
+        guard !playbackBlocked, let story = machine.state.current else { return nil }
+        if story.story.kind == "video" { return videoReadyID == story.id ? story.id : nil }
+        if needsPhoto(story) { return photoReady ? story.id : nil }
+        return textReadyID == story.id ? story.id : nil
+    }
+    private var railMotion: PulseAnimationIntensity {
+        reduceViewerMotion || reduceViewerAppMotion ? .still : viewerMotionIntensity
+    }
+    private struct RailExposure: Equatable {
+        let story: String?
+        let mode: PulseAnimationIntensity
+    }
     private func resetPhoto(){
         photoAttempt=UUID();displayedPhoto=nil;failedPhoto=nil
     }
@@ -225,6 +249,20 @@ struct StoryViewerView: View {
             } else {
                 ProgressView().tint(.white.opacity(0.6))
             }
+        }
+        .task(id: RailExposure(story: displayedStoryID, mode: railMotion)) {
+            guard !Task.isCancelled else { return }
+            railStarted = nil
+            railStoryID = nil
+            guard let id = displayedStoryID, presentationCurrent,
+                  machine.state.current?.id == id else { return }
+            let isNew = exposedStories.insert(id).inserted
+            guard isNew, railMotion != .still else { return }
+            railStoryID = id
+            let started = ContinuousClock().now
+            railStarted = started
+            do { try await Task.sleep(for: .milliseconds(railMotion == .gentle ? 710 : 550)) } catch { return }
+            if railStarted == started { railStarted = nil; railStoryID = nil }
         }
         .task(id: presentationTaskID) { await renewPresentation() }
         .task(id: presentationGrant) {
@@ -313,6 +351,7 @@ struct StoryViewerView: View {
             stories.startPolling()
         }
         .onDisappear {
+            railStarted = nil; railStoryID = nil
             operations.stop()
             holdTask?.cancel()
             machine.setPlaybackBlocked(true, nowMs: playbackNow)
@@ -369,7 +408,7 @@ struct StoryViewerView: View {
                     Text("Video unavailable").foregroundStyle(.white)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                if !caption.isEmpty {
+                if displayedStoryID == current.id, !caption.isEmpty {
                     Text(caption).foregroundStyle(.white).lineLimit(3)
                         .padding(10).background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
                         .padding(.horizontal, 24).padding(.bottom, 42)
@@ -395,7 +434,7 @@ struct StoryViewerView: View {
                             }placeholder:{
                                 ZStack{Color.black;ProgressView().tint(.white)}
                             }
-                            .accessibilityLabel(caption.isEmpty ? "Story photo" : caption)
+                            .accessibilityLabel(displayedStoryID == current.id && !caption.isEmpty ? caption : "Story photo")
                             .id(key)
                         }else{
                             VStack(spacing:12){
@@ -408,7 +447,7 @@ struct StoryViewerView: View {
                 }
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
 
-                if !caption.isEmpty {
+                if displayedStoryID == current.id, !caption.isEmpty {
                     Text(caption)
                         .font(.system(size: 15, weight: .regular))
                         .lineSpacing(5)
@@ -454,7 +493,7 @@ struct StoryViewerView: View {
     private func header(for current: StoryViewerMachine.FlatStory) -> some View {
         VStack(spacing: 10) {
             bars(for: current)
-            if !autoPlaybackBlocked && current.story.kind != "video" { StoryMusicPreview(track:current.story.music,audioPrivacy:audioPrivacy).id(current.id) }
+            if displayedStoryID == current.id && current.story.kind != "video" { StoryMusicPreview(track:current.story.music,audioPrivacy:audioPrivacy).id(current.id) }
             HStack(spacing: 10) {
                 RowAvatar(name: current.userName, colorName: current.userColor, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
@@ -482,7 +521,7 @@ struct StoryViewerView: View {
                         confirmDelete = false; deleteStoryId = nil; deleteError = nil
                         operations.run(key: "delete", operation: {
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
-                            guard presentationCurrent, machine.state.current?.id == id else { return }
+                            guard presentationCurrent, machine.state.current?.id == id else { return false }
                             let accepted = await stories.deleteStory(id: id, expectedAPI: ownerAPI)
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
                             if accepted, machine.state.linkedOnly?.id == id { machine.leaveOffFeedStory() }
@@ -567,22 +606,33 @@ struct StoryViewerView: View {
         }
     }
 
-    /// Progress bars - CURRENT GROUP only (done / animated / future).
+    @ViewBuilder
     private func bars(for current: StoryViewerMachine.FlatStory) -> some View {
-        let groupStories = machine.state.linkedOnly == nil ? machine.state.flat.filter { $0.groupIndex == current.groupIndex } : [current]
-        return HStack(spacing: 4) {
-            ForEach(groupStories) { item in
-                let fraction: CGFloat = item.storyIndexInGroup < current.storyIndexInGroup
-                    ? 1
-                    : (item.id == current.id ? CGFloat(current.story.kind == "video" ? videoProgress : machine.state.progress) : 0)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color.white.opacity(0.32))
-                        Capsule().fill(Color.white)
-                            .frame(width: max(0, min(geo.size.width, geo.size.width * fraction)))
+        let group = machine.state.linkedOnly == nil ? machine.state.flat.filter { $0.groupIndex == current.groupIndex } : [current]
+        if let index = group.firstIndex(where: { $0.id == current.id }) {
+            let displayed = displayedStoryID == current.id
+            let rail = StoryExposureRailView(
+                count: group.count, current: index,
+                fraction: current.story.kind == "video" ? videoProgress : machine.state.progress,
+                displayed: displayed,
+                started: displayed && railMotion != .still && railStoryID == current.id ? railStarted : nil,
+                gentle: railMotion == .gentle
+            )
+            .frame(height: 5)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Story \(index + 1) of \(group.count)")
+            .accessibilityValue(displayed ? "Showing story" : "Waiting for story")
+            if playbackBlocked { rail }
+            else {
+                rail
+                    .accessibilityAction(named: Text("Previous story")) {
+                        guard !playbackBlocked, machine.state.current?.id == current.id else { return }
+                        machine.tapPrev()
                     }
-                }
-                .frame(height: 3)
+                    .accessibilityAction(named: Text("Next story")) {
+                        guard !playbackBlocked, machine.state.current?.id == current.id else { return }
+                        machine.tapNext()
+                    }
             }
         }
     }
@@ -806,6 +856,71 @@ struct StoryViewerView: View {
 
 /// Installed on a mounted Story stage. Wait for a display tick after the
 /// authorized text, decoded photo or ready video surface enters the hierarchy.
+private struct StoryExposureRailView: View {
+    let count: Int
+    let current: Int
+    let fraction: Double
+    let displayed: Bool
+    let started: ContinuousClock.Instant?
+    let gentle: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: gentle ? 1.0 / 30 : 1.0 / 60, paused: started == nil)) { _ in
+            let duration = Duration.milliseconds(gentle ? 680 : 520)
+            let time = min(max(started.map { $0.duration(to: ContinuousClock().now) / duration } ?? 1, 0), 1)
+            let flare = max(0, sin(time * .pi))
+            let safe = fraction.isFinite ? CGFloat(min(max(fraction, 0), 1)) : 0
+            Canvas { context, size in
+                guard count > 0, size.width > 0 else { return }
+                let gap: CGFloat = count == 1 ? 0 : min(4, size.width / CGFloat(count * 2))
+                let width = (size.width - gap * CGFloat(count - 1)) / CGFloat(count)
+                let height: CGFloat = 3
+                let y = (size.height - height) / 2
+                let brass = Color(red: 247.0 / 255, green: 217.0 / 255, blue: 170.0 / 255)
+                func pill(_ x: CGFloat, _ length: CGFloat, _ color: Color) {
+                    if length > 0 {
+                        context.fill(Path(roundedRect: CGRect(x: x, y: y, width: length, height: height),
+                                          cornerRadius: height / 2), with: .color(color))
+                    }
+                }
+                for index in 0..<count {
+                    let x = CGFloat(index) * (width + gap)
+                    pill(x, width, .white.opacity(0.32))
+                    if index < current { pill(x, width, .white.opacity(0.78)) }
+                    if index == current && displayed {
+                        pill(x, width * safe, brass)
+                        let tick = min(2.5, width / 3)
+                        pill(x + width - tick, tick, brass.opacity(0.78 + flare * 0.22))
+                        if flare > 0.01 && !gentle {
+                            let head = x + width * CGFloat(time)
+                            let radius = min(2.5, width / 4)
+                            let origin = max(x, head - width * 0.24)
+                            let center = size.height / 2
+                            if head - origin > 0.5 {
+                                let from = CGPoint(x: origin, y: center), to = CGPoint(x: head, y: center)
+                                let light = Path { path in path.move(to: from); path.addLine(to: to) }
+                                context.stroke(light, with: .linearGradient(
+                                    Gradient(colors: [.clear, brass.opacity(flare * 0.9)]), startPoint: from, endPoint: to
+                                ), lineWidth: 1)
+                            }
+                            if head - radius >= x && head + radius <= x + width {
+                                let diamond = Path { path in
+                                    path.move(to: CGPoint(x: head - radius, y: center))
+                                    path.addLine(to: CGPoint(x: head, y: center - radius))
+                                    path.addLine(to: CGPoint(x: head + radius, y: center))
+                                    path.addLine(to: CGPoint(x: head, y: center + radius))
+                                    path.closeSubpath()
+                                }
+                                context.fill(diamond, with: .color(.white.opacity(flare)))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 private struct StoryFrameSignal: UIViewRepresentable {
     let shown: () -> Void
     final class FrameView: UIView {

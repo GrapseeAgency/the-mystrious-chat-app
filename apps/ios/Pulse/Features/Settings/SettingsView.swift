@@ -437,10 +437,11 @@ struct SettingsView: View {
             // adaptations (NavDockStyles.swift). Label cards like the
             // design-language grid; live previews not required.
             VStack(alignment: .leading, spacing: 8) {
-                settingsChoices("Navigation icon style", selection: Binding(get: { prefs.dockIconStyle }, set: prefs.setDockIconStyle),
-                    options: PulseDockIconStyle.allCases.map { ($0, $0.label) })
-                Text("Changes tab symbols without changing their destinations. A text-only dock still uses text.")
-                    .font(.footnote).foregroundStyle(.secondary)
+                SettingsDockIconSwatches(
+                    selection: Binding(get: { prefs.dockIconStyle }, set: prefs.setDockIconStyle),
+                    artboard: mirrorAudit,
+                    commandBar: prefs.navStyle == .commandBar
+                )
                 Text("Navigation style")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
@@ -3776,6 +3777,73 @@ private struct SettingsMotionStudyPanel: View {
                 let r = 2.2 * u
                 context.fill(Path(ellipseIn: CGRect(x: point.x-r, y: point.y-r, width: 2*r, height: 2*r)),
                              with: .color(ink))
+            }
+        }
+    }
+}
+
+private struct SettingsDockIconSwatches: View {
+    @Binding var selection: PulseDockIconStyle
+    let artboard: Bool
+    let commandBar: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var caption: String {
+        if artboard { return "Classic and Outline share symbols in the artboard dock." }
+        if commandBar { return "The Command Bar uses text for its tabs. These symbols apply to icon-based docks." }
+        return "Changes tab symbols without changing their destinations."
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Navigation icon style")
+                .font(.subheadline.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
+            Text(caption)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            ForEach(PulseDockIconStyle.allCases, id: \.self) { style in
+                let active = selection == style
+                Button {
+                    if !active { selection = style }
+                } label: {
+                    let layout = typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+                        : AnyLayout(HStackLayout(spacing: 8))
+                    layout {
+                        Text(style.label)
+                            .font(.subheadline.weight(active ? .semibold : .medium))
+                            .foregroundStyle(PulseTheme.titleOnPanel)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        HStack(spacing: 8) {
+                            ForEach(PulseNavDestinations.all) { item in
+                                let spotlight = item.tab == .chats
+                                Image(systemName: artboard
+                                      ? item.artboardSymbol(style)
+                                      : style.symbol(outline: item.icon, filled: item.filled, active: spotlight))
+                                    .font(.system(size: 15, weight: spotlight ? .semibold : .medium))
+                                    .foregroundStyle(spotlight ? PulseTheme.titleOnPanel : PulseTheme.textSecondary)
+                                    .frame(width: 19)
+                            }
+                        }
+                        .accessibilityHidden(true)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .frame(minHeight: 52)
+                    .background(active ? PulseTheme.emberGlowTop.opacity(0.12) : Color.clear,
+                                in: RoundedRectangle(cornerRadius: 14))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 14)
+                            .strokeBorder(active ? PulseTheme.emberGlowTop : PulseTheme.emberQuietRim(fallback: .white.opacity(0.18)),
+                                          lineWidth: 1)
+                            .allowsHitTesting(false)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(style.label)
+                .accessibilityAddTraits(active ? .isSelected : [])
             }
         }
     }

@@ -397,6 +397,81 @@ internal fun profileMoodTint(mood: String?): Color = when (mood) {
     else -> Color.Transparent
 }
 
+private enum class ProfileActivityStamp(val value: String, val sharedLabel: String, val routes: List<FloatArray>) {
+    ANUXEVE("anuxeve", "Using Anuxeve", listOf(floatArrayOf(3f, 12f, 8f, 5f, 12f, 8f, 16f, 5f, 21f, 12f, 16f, 19f, 12f, 16f, 8f, 19f, 3f, 12f), floatArrayOf(8f, 12f, 12f, 8f, 16f, 12f, 12f, 16f, 8f, 12f))),
+    PROFILE_AUDIO("profile-audio", "Listening to profile audio", listOf(floatArrayOf(5f, 15f, 5f, 9f, 6.4f, 6f, 9f, 4.4f, 12f, 4f, 15f, 4.4f, 17.6f, 6f, 19f, 9f, 19f, 15f), floatArrayOf(5f, 16f, 8f, 16f, 8f, 11f, 5f, 11f), floatArrayOf(19f, 16f, 16f, 16f, 16f, 11f, 19f, 11f))),
+    GAME("declared-game", "Playing a game · shared by this person", listOf(floatArrayOf(4f, 10f, 8f, 7f, 16f, 7f, 20f, 10f, 21f, 16f, 18.5f, 18f, 15f, 15f, 9f, 15f, 5.5f, 18f, 3f, 16f, 4f, 10f), floatArrayOf(7f, 11f, 11f, 11f), floatArrayOf(9f, 9f, 9f, 13f), floatArrayOf(15f, 11f, 15.3f, 11f), floatArrayOf(18f, 11f, 18.3f, 11f))),
+    MUSIC("declared-music", "Listening to music · shared by this person", listOf(floatArrayOf(5f, 13f, 5f, 15f), floatArrayOf(8.5f, 9f, 8.5f, 17f), floatArrayOf(12f, 5f, 12f, 19f), floatArrayOf(15.5f, 9f, 15.5f, 17f), floatArrayOf(19f, 13f, 19f, 15f))),
+    ;
+
+    companion object {
+        fun forValue(value: String?) = entries.firstOrNull { it.value == value }
+    }
+}
+
+@Composable
+private fun ProfileActivityBadge(
+    stamp: ProfileActivityStamp, label: String, timer: String? = null, temporary: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    val phase by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val motion = phase == Lifecycle.State.RESUMED && !app.pulse.ui.LocalPulseReducedMotion.current &&
+        !app.pulse.ui.PulseMotionGate.quiet
+    var shown by remember { mutableStateOf<ProfileActivityStamp?>(null) }
+    val glint = remember { Animatable(1f) }
+    LaunchedEffect(stamp, motion, gentle) {
+        val changed = shown != null && shown != stamp
+        shown = stamp
+        if (motion && changed) {
+            glint.snapTo(0f)
+            glint.animateTo(1f, tween(if (gentle) 330 else 540, easing = LinearOutSlowInEasing))
+        } else glint.snapTo(1f)
+    }
+    val ink = MaterialTheme.colorScheme.onSurfaceVariant
+    val accent = MaterialTheme.colorScheme.primary
+    Row(modifier = modifier
+        .clip(RoundedCornerShape(10.dp))
+        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = .50f))
+        .padding(horizontal = 8.dp, vertical = 4.dp)
+        .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Canvas(Modifier.size(22.dp)) {
+            val dimension = size.minDimension
+            val scale = dimension / 24f
+            fun point(x: Float, y: Float) = center + Offset(x - 12f, y - 12f) * scale
+            val border = Path().apply {
+                val first = point(12f, 1f); moveTo(first.x, first.y)
+                for ((x, y) in listOf(22f to 6f, 22f to 18f, 12f to 23f, 2f to 18f, 2f to 6f)) {
+                    val p = point(x, y); lineTo(p.x, p.y)
+                }
+                close()
+            }
+            drawPath(border, accent.copy(alpha = .13f))
+            drawPath(border, ink.copy(alpha = .44f), style = Stroke(.7.dp.toPx()))
+            val progress = if (motion) glint.value else 1f
+            val light = (1f - kotlin.math.abs(progress * 2f - 1f)) * .82f
+            if (light > 0f) drawLine(accent.copy(alpha = light), point(12f, 1f), point(22f, 6f), 1.5.dp.toPx())
+            for (route in stamp.routes) {
+                val line = Path().apply {
+                    val first = point(route[0], route[1]); moveTo(first.x, first.y)
+                    for (i in 2 until route.size step 2) {
+                        val p = point(route[i], route[i+1]); lineTo(p.x, p.y)
+                    }
+                }
+                drawPath(line, ink, style = Stroke(1.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                    join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            }
+        }
+        Column {
+            Text(label, style = MaterialTheme.typography.bodySmall, color = ink)
+            if (temporary) Text(timer?.let { "Expires in $it" } ?: "Temporary",
+                style = MaterialTheme.typography.labelSmall.copy(fontFamily = if (timer != null) FontFamily.Monospace else null),
+                color = ink)
+        }
+    }
+}
+
 @Composable
 internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:String,subject:String,modifier:Modifier=Modifier){
     val epoch=repository.attachmentSessionKey()
@@ -541,13 +616,8 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
     if(!own){
         val deadline=badgeDeadline?:return
         if(!current()||!phase.isAtLeast(Lifecycle.State.RESUMED)||deadline<=android.os.SystemClock.elapsedRealtime())return
-        val label=when(status?.activity){
-            "anuxeve"->"Using Anuxeve";"profile-audio"->"Listening to profile audio"
-            "declared-game"->"Playing a game · shared by this person"
-            "declared-music"->"Listening to music · shared by this person"
-            else->return
-        }
-        Text(label,modifier=modifier,style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+        val stamp = ProfileActivityStamp.forValue(status?.activity) ?: return
+        ProfileActivityBadge(stamp, stamp.sharedLabel, modifier = modifier)
         return
     }
     val state=status
@@ -562,11 +632,13 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
             },style=MaterialTheme.typography.bodySmall)
             if(state.sharing==true)TextButton(onClick={setSharing(false)},enabled=!busy&&phase.isAtLeast(Lifecycle.State.RESUMED)){Text("Turn off sharing")}
             if(state.sharing==true&&state.eligible==true&&state.manualActivityVersion==1&&state.revision!=null){
-                val currentLabel=state.manualActivity.takeIf{state.manualDisplayForSeconds==null||manualSeconds?.let{it>0}==true}
-                currentLabel?.let { kind ->
-                    val remaining=manualSeconds.takeIf{state.manualDisplayForSeconds!=null}
-                    val time=remaining?.let{(it/60).toString()+":"+(it%60).toString().padStart(2,'0')}
-                    Text(label(kind)+(time?.let{" · expires in "+it}?:" · temporary"),style=MaterialTheme.typography.bodySmall)
+                val remaining = manualSeconds.takeIf { state.manualDisplayForSeconds != null }
+                val timerValid = state.manualDisplayForSeconds == null ||
+                    (remaining != null && remaining > 0 && (manualDeadline ?: 0L) > android.os.SystemClock.elapsedRealtime())
+                val currentLabel = state.manualActivity.takeIf { timerValid }
+                ProfileActivityStamp.forValue(currentLabel)?.let { stamp ->
+                    val timer = remaining?.let { (it / 60).toString() + ":" + (it % 60).toString().padStart(2, '0') }
+                    ProfileActivityBadge(stamp, label(currentLabel.orEmpty()), timer, temporary = true)
                 }
                 Text("Choose a temporary activity. Anuxeve won’t look at other apps.",style=MaterialTheme.typography.bodySmall)
                 listOf("declared-game","declared-music").forEach{kind->
@@ -613,39 +685,50 @@ internal fun PremiumProfileHandle(text: String, color: Color, size: androidx.com
 }
 
 @Composable
-internal fun profileStatusMotion(effect: String?, tint: Color, scope: String): Modifier {
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val lifecycleState by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+internal fun profileStatusMotion(effect: String?, tint: Color, scope: String, glyph: String?, text: String?): Modifier {
+    val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val enabled = (effect == "glimmer" || effect == "bloom") &&
         lifecycleState.isAtLeast(Lifecycle.State.RESUMED) &&
         !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
-    val progress = remember(scope) { Animatable(0f) }
-    var played by remember(scope) { mutableStateOf<String?>(null) }
-    LaunchedEffect(scope, effect, enabled) {
-        progress.snapTo(0f)
-        if (effect == "still") played = null
-        if (!enabled || played == effect) return@LaunchedEffect
-        played = effect
-        progress.animateTo(1f, tween(if (effect == "bloom") 900 else 780, easing = LinearEasing))
+    val key = Triple(effect, glyph, text)
+    val progress = remember(scope, key) { Animatable(1f) }
+    var played by remember(scope) { mutableStateOf<Triple<String?, String?, String?>?>(null) }
+    LaunchedEffect(scope, key, enabled, gentle) {
+        val fresh = played != key
+        played = key
+        if (enabled && fresh) {
+            progress.snapTo(0f)
+            progress.animateTo(1f, tween(if (gentle) 500 else if (effect == "bloom") 920 else 760, easing = LinearEasing))
+        } else progress.snapTo(1f)
     }
     return Modifier.drawWithContent {
         drawContent()
-        if (!enabled || played != effect || size.width <= 0f) return@drawWithContent
+        if (!enabled || played != key || size.width <= 0f) return@drawWithContent
         val t = progress.value
         if (t <= 0f || t >= 1f) return@drawWithContent
-        val envelope = kotlin.math.sin(t * kotlin.math.PI).toFloat()
+        val line = minOf(4.dp.toPx(), size.height)
+        val y = size.height - line / 2f
         val bloom = effect == "bloom"
-        val width = size.width * if (bloom) (0.22f + 0.58f * t) else 0.36f
-        val center = size.width * if (bloom) 0.5f else t
-        val left = (center - width / 2f).coerceAtLeast(0f)
-        val right = (center + width / 2f).coerceAtMost(size.width)
-        val ink = tint.copy(alpha = envelope * if (gentle) 0.34f else 0.62f)
-        val height = minOf(1.25.dp.toPx(), size.height)
-        drawRect(
-            brush = Brush.horizontalGradient(listOf(Color.Transparent, ink, Color.Transparent), left, right),
-            topLeft = Offset(left, size.height - height),
-            size = Size(right - left, height),
-        )
+        val amount = (1f - kotlin.math.abs(t * 2f - 1f)).coerceIn(0f, 1f)
+        val ink = tint.copy(alpha = amount * if (gentle) .45f else .82f)
+        val center = if (bloom) size.width * .5f else size.width * (.08f + t * .84f)
+        val reach = minOf(size.width * .42f, (if (bloom) 72.dp else 30.dp).toPx())
+        val path = Path()
+        for (side in listOf(-1f, 1f)) {
+            val end = (center + side * reach * (if (bloom) .26f + .74f * t else 1f)).coerceIn(0f, size.width)
+            val bow = if (gentle) 0f else line * .45f * (if (side < 0) 1f else -1f)
+            path.moveTo(center, y)
+            path.quadraticBezierTo((center + end) / 2f, y + bow, end, y)
+        }
+        drawPath(path, ink, style = Stroke(.8.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        if (!gentle) {
+            val tip = minOf(1.8.dp.toPx(), line / 2f, center, size.width - center)
+            val facet = Path().apply {
+                moveTo(center, y - tip); lineTo(center + tip, y); lineTo(center, y + tip)
+                lineTo(center - tip, y); close()
+            }
+            drawPath(facet, ink)
+        }
     }
 }

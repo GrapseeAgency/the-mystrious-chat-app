@@ -531,7 +531,8 @@ struct ProfileView: View {
                             .lineLimit(1)
                     }
                 }
-                .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: PulseTheme.emberGlowTop))
+                .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: PulseTheme.emberGlowTop,
+                                              glyph: prefs.viewerStatusEmoji, text: prefs.viewerStatusText))
                 .id(session.sessionGeneration)
             }
             let bio = prefs.viewerAbout?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""

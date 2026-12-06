@@ -5,6 +5,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -45,12 +48,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -60,6 +71,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.core.PulseEndpoints
 import app.pulse.ui.EmberPalette
 import app.pulse.ui.PulseIcons
+import app.pulse.ui.LocalPulseReducedMotion
+import app.pulse.ui.LocalPulseGentleMotion
 import app.pulse.ui.PulseAvatar
 import app.pulse.ui.PulsePalette
 import java.time.Instant
@@ -72,6 +85,62 @@ import kotlinx.coroutines.ensureActive
 
 private val StageBlack = EmberPalette.BackdropBase
 private val BarTrack = Color.White.copy(alpha = 0.32f)
+
+@Composable
+private fun StoryExposureRail(
+    count: Int, current: Int, fraction: Float, displayed: Boolean, cue: Animatable<Float, *>,
+    animated: Boolean, gentle: Boolean, canNavigate: Boolean, previous: () -> Boolean, next: () -> Boolean,
+) {
+    if (count == 0 || current !in 0 until count) return
+    val safe = if (fraction.isFinite()) fraction.coerceIn(0f, 1f) else 0f
+    val navigation = if (canNavigate) listOf(
+        CustomAccessibilityAction("Previous story", previous),
+        CustomAccessibilityAction("Next story", next),
+    ) else emptyList()
+    Canvas(Modifier.fillMaxWidth().height(5.dp).semantics {
+        contentDescription = "Story ${current + 1} of $count"
+        stateDescription = if (displayed) "Showing story" else "Waiting for story"
+        customActions = navigation
+    }) {
+        val gap = if (count <= 1) 0f else minOf(4.dp.toPx(), size.width / (count * 2))
+        val width = (size.width - gap * (count - 1)) / count
+        val railHeight = 3.dp.toPx()
+        val y = (size.height - railHeight) / 2
+        val cap = CornerRadius(railHeight / 2)
+        val brass = Color(0xFFF7D9AA)
+        val time = if (displayed && animated) cue.value else 1f
+        val flare = kotlin.math.sin(time * Math.PI).toFloat().coerceAtLeast(0f)
+        repeat(count) { index ->
+            val x = index * (width + gap)
+            val fill = if (index < current) width else if (index == current && displayed) width * safe else 0f
+            drawRoundRect(BarTrack, Offset(x, y), Size(width, railHeight), cap)
+            if (fill > 0f) drawRoundRect(if (index == current) brass else Color.White.copy(alpha = .78f),
+                Offset(x, y), Size(fill, railHeight), cap)
+            if (index == current && displayed) {
+                val xEnd = x + width
+                val tick = (if (gentle) 1f else .96f + flare * .04f) * minOf(2.5.dp.toPx(), width / 3)
+                drawRoundRect(brass.copy(alpha = .78f + flare * .22f), Offset(xEnd - tick, y), Size(tick, railHeight), cap)
+                if (flare > .01f && !gentle) {
+                    val head = x + width * time
+                    val radius = minOf(2.5.dp.toPx(), width / 4)
+                    val origin = maxOf(x, head - width * .24f)
+                    if (head - origin > .5f) drawLine(
+                        Brush.horizontalGradient(listOf(Color.Transparent, brass.copy(alpha = flare * .9f)), origin, head),
+                        Offset(origin, size.height / 2), Offset(head, size.height / 2), strokeWidth = 1.dp.toPx(),
+                    )
+                    if (head - radius >= x && head + radius <= xEnd) {
+                        val center = size.height / 2
+                        val diamond = Path().apply {
+                            moveTo(head - radius, center); lineTo(head, center - radius)
+                            lineTo(head + radius, center); lineTo(head, center + radius); close()
+                        }
+                        drawPath(diamond, Color.White.copy(alpha = flare))
+                    }
+                }
+            }
+        }
+    }
+}
 
 /** {gateway}/api/uploads/{path} - the image-story source (spec §wire). Shared with the composer. */
 internal fun storyImageUrl(imagePath:String,storyId:String?=null):String?{
@@ -168,7 +237,32 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val textReady=storyTextFrameReady(textStory?.id, access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)){
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
-    val autoBlocked=blocked||waitingForPhoto||!access.isCurrent
+    val autoBlocked = blocked || waitingForPhoto || !access.isCurrent || (textStory != null && !textReady)
+    val displayedId = state.current?.story?.takeIf { story ->
+        !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED) && when {
+            story.isVideo || story.kind == "video" -> videoReadyId == story.id
+            requiresStoryPhoto(story) -> photoVisible && photoReady
+            else -> textReady
+        }
+    }?.id
+    val reduced = LocalPulseReducedMotion.current
+    val gentle = LocalPulseGentleMotion.current
+    val exposedStories = remember { mutableSetOf<String>() }
+    val railCue = remember(state.current?.story?.id) { Animatable(1f) }
+    LaunchedEffect(displayedId, railCue, reduced, gentle) {
+        val id = displayedId
+        if (id == null || !access.currentNow() || machine.state.value.current?.story?.id != id) {
+            railCue.snapTo(1f)
+            return@LaunchedEffect
+        }
+        val firstExposure = exposedStories.add(id)
+        if (firstExposure && !reduced) {
+            railCue.snapTo(0f)
+            railCue.animateTo(1f, tween(if (gentle) 680 else 520, easing = LinearEasing))
+        } else {
+            railCue.snapTo(1f)
+        }
+    }
 
     LaunchedEffect(machine, lifecycle, groups, flags.loadedOnce) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -347,7 +441,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                             if (!access.currentNow()) throw CancellationException("Story presentation ended")
                             storiesVm.downloadStoryPhoto(current.story.id, path, playbackSession).getOrThrow()
                         },
-                        caption=current.story.caption,
+                        caption=if (displayedId == current.story.id) current.story.caption else "",
                         onDisplayed={
                             val latest=machine.state.value.current?.story
                             if(access.currentNow()&&latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&
@@ -375,35 +469,25 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     .statusBarsPadding()
                     .padding(horizontal = 10.dp, vertical = 8.dp),
             ) {
-                // Progress bars - CURRENT GROUP only (done/active/future).
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    (if(state.linkedOnly!=null) listOf(current.story) else group?.stories.orEmpty()).forEachIndexed { i, _ ->
-                        val fraction = when {
-                            state.linkedOnly != null -> if (current.story.isVideo) videoProgress else state.progress
-                            i < current.storyIndexInGroup -> 1f
-                            i == current.storyIndexInGroup -> if (current.story.isVideo) videoProgress else state.progress
-                            else -> 0f
-                        }
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .height(3.dp)
-                                .clip(RoundedCornerShape(99.dp))
-                                .background(BarTrack),
-                        ) {
-                            Box(
-                                Modifier
-                                    .fillMaxWidth(fraction)
-                                    .height(3.dp)
-                                    .clip(RoundedCornerShape(99.dp))
-                                    .background(Color.White),
-                            )
-                        }
-                    }
-                }
+                val segmentCount = if (state.linkedOnly != null) 1 else group?.stories.orEmpty().size
+                val activeSegment = if (state.linkedOnly != null) 0 else current.storyIndexInGroup
+                val progress = if (displayedId != current.story.id) 0f
+                    else if (current.story.isVideo || current.story.kind == "video") videoProgress else state.progress
+                StoryExposureRail(segmentCount, activeSegment, progress, displayedId == current.story.id, railCue,
+                    animated = !reduced, gentle = gentle,
+                    canNavigate = !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED),
+                    previous = {
+                        if (!blocked && phase.isAtLeast(Lifecycle.State.RESUMED) && access.currentNow() &&
+                            machine.state.value.current?.story?.id == current.story.id) {
+                            machine.on(StoryViewerInput.TapPrev); true
+                        } else false
+                    },
+                    next = {
+                        if (!blocked && phase.isAtLeast(Lifecycle.State.RESUMED) && access.currentNow() &&
+                            machine.state.value.current?.story?.id == current.story.id) {
+                            machine.on(StoryViewerInput.TapNext); true
+                        } else false
+                    })
                 Spacer(Modifier.height(10.dp))
                 ViewerHeader(
                     name = current.userName,
@@ -444,7 +528,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     },
                     onClose = onClose,
                 )
-                if (!autoBlocked && !current.story.isVideo && current.story.kind!="video") androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music,audioPrivacy=audioPrivacy) }
+                if (displayedId == current.story.id && !current.story.isVideo && current.story.kind!="video") androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music,audioPrivacy=audioPrivacy) }
             }
 
             if (state.paused && !waitingForPhoto) {

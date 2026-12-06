@@ -493,7 +493,7 @@ internal fun MirrorUserPage(
                             val effect = coverStyle?.statusMotion.takeIf { blockKnown && !blocked }
                             Row(
                                 Modifier.padding(top = 12.dp)
-                                    .then(profileStatusMotion(effect, profileAccent, userId))
+                                    .then(profileStatusMotion(effect, profileAccent, userId, user.statusEmoji, user.statusText))
                                     .padding(bottom = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),

@@ -70,8 +70,8 @@ internal fun MirrorDock(
             .border(1.dp,BotanicalChrome.border,CircleShape).padding(4.dp),
         verticalAlignment=Alignment.CenterVertically,
     ){
-        MirrorDockItem(MirrorTab.Chats,"PChats","Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f),iconStyle)
-        MirrorDockItem(MirrorTab.Contacts,"PContacts","Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Chats,"Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Contacts,"Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f),iconStyle)
         Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
             Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.fab)
                 .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
@@ -84,8 +84,23 @@ internal fun MirrorDock(
                 )
             }
         }
-        MirrorDockItem(MirrorTab.Hub,"PBellRinging","Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f),iconStyle)
-        MirrorDockItem(MirrorTab.Profile,"PProfile","Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Hub,"Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f),iconStyle)
+        MirrorDockItem(MirrorTab.Profile,"Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f),iconStyle)
+    }
+}
+
+@Composable
+internal fun MirrorCapsuleNavigationGlyph(tab: MirrorTab, style: DockIconStyle, tint: Color, modifier: Modifier) {
+    if (style == DockIconStyle.CLASSIC) {
+        val glyph = when (tab) {
+            MirrorTab.Chats -> "PChats"
+            MirrorTab.Contacts -> "PContacts"
+            MirrorTab.Hub -> "PBellRinging"
+            MirrorTab.Profile -> "PProfile"
+        }
+        MirrorPhosphorIcon(glyph, tint = tint, modifier = modifier)
+    } else {
+        MirrorNavigationGlyph(tab, style, tint, modifier)
     }
 }
 
@@ -93,7 +108,6 @@ internal fun MirrorDock(
 @Composable
 private fun MirrorDockItem(
     tab: MirrorTab,
-    phosphor: String,
     label: String,
     active: Boolean,
     badge: Int,
@@ -142,11 +156,7 @@ private fun MirrorDockItem(
             Box {
                 val art = Modifier.offset(y = iconLift).size(22.dp)
                     .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
-                if (iconStyle == DockIconStyle.CLASSIC) {
-                    MirrorPhosphorIcon(phosphor, tint = tint, modifier = art)
-                } else {
-                    MirrorNavigationGlyph(tab, iconStyle, tint, art)
-                }
+                MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
                 // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
                 androidx.compose.animation.AnimatedVisibility(
                     visible = badge > 0,

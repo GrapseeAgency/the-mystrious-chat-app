@@ -1987,8 +1987,8 @@ struct MirrorDock: View {
     var body: some View {
         HStack(spacing: 10) {
             HStack(spacing: 0) {
-                MirrorDockItem(icon:"ellipsis.bubble",filled:"ellipsis.bubble.fill",style:iconStyle,label:"Home",active:tab==0,badge:unread){tab=0}
-                MirrorDockItem(icon:"safari",filled:"safari.fill",style:iconStyle,label:"Explore",active:tab==1,badge:0){tab=1}
+                MirrorDockItem(destination: PulseNavDestinations.chats, style:iconStyle,label:"Home",active:tab==0,badge:unread){tab=0}
+                MirrorDockItem(destination: PulseNavDestinations.contacts, style:iconStyle,label:"Explore",active:tab==1,badge:0){tab=1}
                 Button(action:onFab){
                     Image(systemName: "plus").font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(seasonal ? PulseTheme.emberChrome : MirrorArt.text)
@@ -1997,8 +1997,8 @@ struct MirrorDock: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("New chat")
-                MirrorDockItem(icon:"bell",filled:"bell.fill",style:iconStyle,label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
-                MirrorDockItem(icon: "person.crop.circle", filled: "person.crop.circle.fill", style: iconStyle, label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
+                MirrorDockItem(destination: PulseNavDestinations.hub, style:iconStyle,label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
+                MirrorDockItem(destination: PulseNavDestinations.profile, style: iconStyle, label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
             }
             .frame(height: 64)
             .background(MirrorArt.panel)
@@ -2011,8 +2011,7 @@ struct MirrorDock: View {
 }
 
 struct MirrorDockItem: View {
-    let icon: String
-    let filled: String
+    let destination: PulseNavDestination
     let style: PulseDockIconStyle
     let label: String
     let active: Bool
@@ -2024,7 +2023,7 @@ struct MirrorDockItem: View {
         Button(action: action) {
             VStack(spacing: 3) {
                 ZStack(alignment: .topTrailing) {
-                    Image(systemName: style.symbol(outline: icon, filled: filled, active: false))
+                    Image(systemName: destination.artboardSymbol(style))
                         .font(.system(size: 20)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
                     if badge > 0 {
                         Text(badge > 9 ? "9+" : "\(badge)")

@@ -85,15 +85,22 @@ struct PulseNavDestination: Identifiable, Equatable {
 }
 
 enum PulseNavDestinations {
-    static let all: [PulseNavDestination] = [
-        PulseNavDestination(tab: .chats, label: "Home", icon: "bubble.left.and.bubble.right", filled: "bubble.left.and.bubble.right.fill"),
-        PulseNavDestination(tab: .contacts, label: "Explore", icon: "safari", filled: "safari.fill"),
-        PulseNavDestination(tab: .hub, label: "Notifications", icon: "bell", filled: "bell.fill"),
-        PulseNavDestination(tab: .profile, label: "Profile", icon: "person.crop.circle", filled: "person.crop.circle.fill"),
-    ]
+    static let chats = PulseNavDestination(tab: .chats, label: "Home", icon: "bubble.left.and.bubble.right", filled: "bubble.left.and.bubble.right.fill")
+    static let contacts = PulseNavDestination(tab: .contacts, label: "Explore", icon: "safari", filled: "safari.fill")
+    static let hub = PulseNavDestination(tab: .hub, label: "Notifications", icon: "bell", filled: "bell.fill")
+    static let profile = PulseNavDestination(tab: .profile, label: "Profile", icon: "person.crop.circle", filled: "person.crop.circle.fill")
+    static let all = [chats, contacts, hub, profile]
+}
 
-    /// Web NAV_ITEMS[0] - the badge-carrying destination.
-    static let chats = all[0]
+extension PulseNavDestination {
+    /// The artboard's Home glyph differs from the standard dock and its Classic
+    /// variant intentionally stays outlined even when the slot is selected.
+    func artboardSymbol(_ style: PulseDockIconStyle) -> String {
+        if tab == .chats {
+            return style.symbol(outline: "ellipsis.bubble", filled: "ellipsis.bubble.fill", active: false)
+        }
+        return style.symbol(outline: icon, filled: filled, active: false)
+    }
 }
 
 /// Shared dock state + actions - every style is a layout renderer over the

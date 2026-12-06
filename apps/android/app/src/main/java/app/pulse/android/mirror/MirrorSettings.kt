@@ -861,6 +861,46 @@ private fun SettingsPickerBlock(
     }
 }
 
+@Composable
+private fun SettingsDockIconSwatches(
+    selected: app.pulse.ui.DockIconStyle,
+    capsule: Boolean,
+    onSelect: (app.pulse.ui.DockIconStyle) -> Unit,
+) {
+    val sampleTabs = remember { listOf(MirrorTab.Chats, MirrorTab.Contacts, MirrorTab.Hub, MirrorTab.Profile) }
+    val shape = RoundedCornerShape(14.dp)
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        app.pulse.ui.DockIconStyle.entries.forEach { style ->
+            val active = style == selected
+            Row(
+                Modifier.fillMaxWidth().clip(shape)
+                    .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
+                    .border(1.dp, if (active) BotanicalChrome.accent else BotanicalChrome.border, shape)
+                    .selectable(selected = active, role = Role.RadioButton, onClick = { if (!active) onSelect(style) })
+                    .heightIn(min = 52.dp)
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(style.label, modifier = Modifier.weight(1f), color = BotanicalChrome.text, fontSize = 13.sp,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    sampleTabs.forEachIndexed { index, tab ->
+                        val ink = if (index == 0) BotanicalChrome.text else BotanicalChrome.muted
+                        val glyphSize = Modifier.size(16.dp)
+                        if (capsule) MirrorCapsuleNavigationGlyph(tab, style, ink, glyphSize)
+                        else MirrorNavigationGlyph(tab, style, ink, glyphSize)
+                    }
+                }
+            }
+        }
+    }
+    if (!capsule) {
+        Text("Classic and Outline share symbols in this layout.", color = settingsSecondaryInk,
+            fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
 /** The glass-pill segmented picker with the filled active segment. */
 @Composable
 private fun SettingsPillPicker(
@@ -1329,9 +1369,9 @@ private fun AppearanceSection(
 
     SettingsGroup("Icon styles") {
         SettingsPickerBlock("LCircleEllipsis", "Navigation icons", "Change the tab symbols without changing what they open.") {
-            SettingsPillPicker(value = iconStyle.value,
-                options = app.pulse.ui.DockIconStyle.entries.map { it.value to it.label },
-                onChange = { app.pulse.ui.DockIconSettings.choose(iconContext, app.pulse.ui.DockIconStyle.from(it)) })
+            SettingsDockIconSwatches(iconStyle, capsule = navStyle == PulseNavStyle.CAPSULE) {
+                app.pulse.ui.DockIconSettings.choose(iconContext, it)
+            }
         }
     }
     SettingsGroup("Color mode") {

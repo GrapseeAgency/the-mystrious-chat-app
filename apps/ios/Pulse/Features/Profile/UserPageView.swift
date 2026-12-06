@@ -321,7 +321,7 @@ struct UserPageView: View {
                     }
                 }
                 .modifier(ProfileStatusMotion(effect: model.blockKnown && !model.blocked ? coverStyle?.statusMotion : nil,
-                                              tint: profileAccent))
+                                              tint: profileAccent, glyph: user.statusEmoji, text: user.statusText))
                 .id(session.sessionGeneration)
             }
             let bio = user.about?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -824,6 +824,106 @@ final class UserPageModel: ObservableObject {
     }
 }
 
+private enum ProfileActivityStamp: String {
+    case anuxeve
+    case profileAudio = "profile-audio"
+    case game = "declared-game"
+    case music = "declared-music"
+
+    var sharedLabel: String {
+        switch self {
+        case .anuxeve: "Using Anuxeve"
+        case .profileAudio: "Listening to profile audio"
+        case .game: "Playing a game · shared by this person"
+        case .music: "Listening to music · shared by this person"
+        }
+    }
+
+    var routes: [[CGPoint]] {
+        switch self {
+        case .anuxeve: [[CGPoint(x: 3, y: 12), CGPoint(x: 8, y: 5), CGPoint(x: 12, y: 8), CGPoint(x: 16, y: 5), CGPoint(x: 21, y: 12), CGPoint(x: 16, y: 19), CGPoint(x: 12, y: 16), CGPoint(x: 8, y: 19), CGPoint(x: 3, y: 12)], [CGPoint(x: 8, y: 12), CGPoint(x: 12, y: 8), CGPoint(x: 16, y: 12), CGPoint(x: 12, y: 16), CGPoint(x: 8, y: 12)]]
+        case .profileAudio: [[CGPoint(x: 5, y: 15), CGPoint(x: 5, y: 9), CGPoint(x: 6.4, y: 6), CGPoint(x: 9, y: 4.4), CGPoint(x: 12, y: 4), CGPoint(x: 15, y: 4.4), CGPoint(x: 17.6, y: 6), CGPoint(x: 19, y: 9), CGPoint(x: 19, y: 15)], [CGPoint(x: 5, y: 16), CGPoint(x: 8, y: 16), CGPoint(x: 8, y: 11), CGPoint(x: 5, y: 11)], [CGPoint(x: 19, y: 16), CGPoint(x: 16, y: 16), CGPoint(x: 16, y: 11), CGPoint(x: 19, y: 11)]]
+        case .game: [[CGPoint(x: 4, y: 10), CGPoint(x: 8, y: 7), CGPoint(x: 16, y: 7), CGPoint(x: 20, y: 10), CGPoint(x: 21, y: 16), CGPoint(x: 18.5, y: 18), CGPoint(x: 15, y: 15), CGPoint(x: 9, y: 15), CGPoint(x: 5.5, y: 18), CGPoint(x: 3, y: 16), CGPoint(x: 4, y: 10)], [CGPoint(x: 7, y: 11), CGPoint(x: 11, y: 11)], [CGPoint(x: 9, y: 9), CGPoint(x: 9, y: 13)], [CGPoint(x: 15, y: 11), CGPoint(x: 15.3, y: 11)], [CGPoint(x: 18, y: 11), CGPoint(x: 18.3, y: 11)]]
+        case .music: [[CGPoint(x: 5, y: 13), CGPoint(x: 5, y: 15)], [CGPoint(x: 8.5, y: 9), CGPoint(x: 8.5, y: 17)], [CGPoint(x: 12, y: 5), CGPoint(x: 12, y: 19)], [CGPoint(x: 15.5, y: 9), CGPoint(x: 15.5, y: 17)], [CGPoint(x: 19, y: 13), CGPoint(x: 19, y: 15)]]
+        }
+    }
+}
+
+private struct ProfileActivityBadge: View {
+    let stamp: ProfileActivityStamp
+    let label: String
+    var timer: String?
+    var temporary = false
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @State private var shown: ProfileActivityStamp?
+    @State private var edge = 0.0
+
+    private var motion: Bool {
+        phase == .active && intensity != .still && !systemReduced && !PulseMotion.reduceMotion
+    }
+
+    private struct Cue: Equatable {
+        let stamp: ProfileActivityStamp
+        let motion: Bool
+        let gentle: Bool
+    }
+
+    var body: some View {
+        let cue = Cue(stamp: stamp, motion: motion, gentle: intensity == .gentle)
+        HStack(spacing: 6) {
+            Canvas { context, size in
+                let r = min(size.width, size.height) / 24
+                func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                    CGPoint(x: size.width / 2 + (x - 12) * r, y: size.height / 2 + (y - 12) * r)
+                }
+                var border = Path()
+                border.move(to: point(12, 1))
+                for p in [point(22, 6), point(22, 18), point(12, 23), point(2, 18), point(2, 6)] { border.addLine(to: p) }
+                border.closeSubpath()
+                let ink = PulseTheme.textSecondary
+                context.fill(border, with: .color(PulseTheme.emberGlowTop.opacity(0.13)))
+                context.stroke(border, with: .color(ink.opacity(0.44)), lineWidth: 0.7)
+                if motion {
+                    var light = Path()
+                    light.move(to: point(12, 1)); light.addLine(to: point(22, 6))
+                    context.stroke(light, with: .color(PulseTheme.emberGlowTop.opacity(edge)), lineWidth: 1.5)
+                }
+                for route in stamp.routes {
+                    guard let first = route.first else { continue }
+                    var line = Path()
+                    line.move(to: point(first.x, first.y))
+                    for p in route.dropFirst() { line.addLine(to: point(p.x, p.y)) }
+                    context.stroke(line, with: .color(ink), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
+                }
+            }.frame(width: 22, height: 22).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label).font(.footnote)
+                if temporary {
+                    if let timer { Text("Expires in \(timer)").font(.caption2).monospacedDigit() }
+                    else { Text("Temporary").font(.caption2) }
+                }
+            }.foregroundStyle(PulseTheme.textSecondary)
+        }
+        .padding(.horizontal, 8).padding(.vertical, 4)
+        .background(PulseTheme.textSecondary.opacity(0.09), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityElement(children: .combine)
+        .task(id: cue) {
+            guard !Task.isCancelled else { return }
+            let changed = shown != nil && shown != cue.stamp
+            shown = cue.stamp
+            edge = 0
+            guard changed, cue.motion else { return }
+            let rise = cue.gentle ? 100 : 150
+            let fall = cue.gentle ? 230 : 390
+            withAnimation(.easeOut(duration: Double(rise) / 1000)) { edge = 0.82 }
+            do { try await Task.sleep(for: .milliseconds(rise)) } catch { return }
+            if !Task.isCancelled { withAnimation(.easeOut(duration: Double(fall) / 1000)) { edge = 0 } }
+        }
+    }
+}
+
 struct NativeActivityPresencePanel: View {
     @ObservedObject var session: PulseSession
     let subject: String
@@ -862,14 +962,6 @@ struct NativeActivityPresencePanel: View {
     private func manualLabel(_ kind:String)->String{
         kind=="declared-game" ? "Playing a game" : "Listening to music"
     }
-    private func activityLabel(_ kind:String)->String{
-        switch kind{
-        case "declared-game","declared-music": return manualLabel(kind)+" · shared by this person"
-        case "profile-audio": return "Listening to profile audio"
-        default: return "Using Anuxeve"
-        }
-    }
-
     var body: some View {
         Group {
             if session.viewer?.id == subject {
@@ -883,11 +975,12 @@ struct NativeActivityPresencePanel: View {
                                 .font(.footnote)
                             Button("Turn off sharing") { change(false) }.disabled(request != nil || phase != .active)
                             if status.eligible==true,status.manualActivityVersion==1,let revision=status.revision{
-                                if let current=status.manualActivity,
-                                   status.manualDisplayForSeconds==nil || (manualSeconds ?? 0)>0 {
+                                if let current = status.manualActivity, let stamp = ProfileActivityStamp(rawValue: current),
+                                   status.manualDisplayForSeconds == nil ||
+                                   ((manualSeconds ?? 0) > 0 && (manualDeadline.map { $0 > ContinuousClock().now } ?? false)) {
                                     let remaining = status.manualDisplayForSeconds == nil ? nil : manualSeconds
                                     let time = remaining.map { "\($0 / 60):" + String(format: "%02d", $0 % 60) }
-                                    Text(manualLabel(current)+(time.map{" · expires in "+$0} ?? " · temporary")).font(.footnote)
+                                    ProfileActivityBadge(stamp: stamp, label: manualLabel(current), timer: time, temporary: true)
                                     Button("Clear temporary activity") { changeManual("none",reviewed:revision) }
                                         .disabled(request != nil || phase != .active)
                                 }
@@ -917,11 +1010,11 @@ struct NativeActivityPresencePanel: View {
                     if request != nil { ProgressView() }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-            } else if phase == .active, let owner = session.viewer?.id,
+            } else if phase == .active, session.isForeground, let owner = session.viewer?.id,
                       status?.ownerId == owner, status?.subjectId == subject,
-                      let deadline = badgeDeadline, deadline > ContinuousClock().now, let kind = status?.activity {
-                Label(activityLabel(kind), systemImage: "waveform")
-                    .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                      let deadline = badgeDeadline, deadline > ContinuousClock().now, let kind = status?.activity,
+                      let stamp = ProfileActivityStamp(rawValue: kind) {
+                ProfileActivityBadge(stamp: stamp, label: stamp.sharedLabel)
             }
         }
         .task(id: "\(session.sessionGeneration)|\(subject)|\(phase)|\(reload)|\(request != nil)") {

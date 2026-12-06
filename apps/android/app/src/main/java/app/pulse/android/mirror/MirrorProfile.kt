@@ -422,7 +422,7 @@ internal fun MirrorProfile(
                         if (!profile?.statusEmoji.isNullOrBlank() || !profile?.statusText.isNullOrBlank()) {
                             Spacer(Modifier.height(10.dp))
                             Row(Modifier.widthIn(max=380.dp).padding(horizontal=12.dp)
-                                .then(profileStatusMotion(coverStyle?.statusMotion, MirrorArt.Accent, viewerId))
+                                .then(profileStatusMotion(coverStyle?.statusMotion, MirrorArt.Accent, viewerId, profile?.statusEmoji, profile?.statusText))
                                 .padding(bottom = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically) {
                                 mirrorStatusGlyphName(profile?.statusEmoji)?.let { glyph ->
