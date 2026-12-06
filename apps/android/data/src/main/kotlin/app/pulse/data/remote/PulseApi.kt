@@ -395,13 +395,27 @@ class PulseApi(
     // unreachable gateway is unknown, not proof that it is the old relay.
     suspend fun anuxeveGoBackend():Boolean? {
         if(gateway().isBlank())return null
+        val probe = http.config { followRedirects = false }
         return try {
-            val response=http.get(url("/api/health")) { header(HttpHeaders.CacheControl, "no-cache, no-store") }
-            if(response.status.value==404)return false
-            if(!response.status.isSuccess())return null
-            val root=PulseJson.parseToJsonElement(response.bodyAsText()) as? JsonObject ?: return null
-            root["service"]==JsonPrimitive("anuxeve-go")
-        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){null}
+            val response = probe.get(url("/api/health")) {
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
+                timeout { requestTimeoutMillis = 5_000 }
+            }
+            if (!response.status.isSuccess()) return null
+            val root = PulseJson.parseToJsonElement(response.bodyAsText()) as? JsonObject ?: return null
+            if (root["ok"] != JsonPrimitive(true) || root["database"] != JsonPrimitive("up")) return null
+            when (root["service"]) {
+                JsonPrimitive("anuxeve-go") -> true
+                JsonPrimitive("pulse-gateway") -> false
+                else -> null
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        } finally {
+            probe.close()
+        }
     }
     suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> =
         get("/api/v2/calls/config", fresh = true){raw->

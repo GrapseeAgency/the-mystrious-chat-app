@@ -2,7 +2,6 @@ package app.pulse.data.di
 
 import android.content.Context
 import androidx.room.Room
-import app.pulse.core.PulseEndpoints
 import app.pulse.data.local.CallLogDao
 import app.pulse.data.local.ConversationDao
 import app.pulse.data.local.DraftDao
@@ -64,8 +63,6 @@ object DataModule {
     @Provides
     @Singleton
     fun provideSocket(tokenStore: SessionTokenStore): PulseSocketClient = PulseSocketClient(
-        PulseEndpoints.socketUrl,
-        tokenProvider = { tokenStore.cached },
         onAuthInvalid = { reason -> tokenStore.markInvalidAsync(reason) },
     )
     @Provides

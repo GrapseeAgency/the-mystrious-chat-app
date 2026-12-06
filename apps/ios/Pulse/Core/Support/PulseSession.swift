@@ -2034,16 +2034,26 @@ public final class PulseSession: ObservableObject {
         nativeLiveTask=Task{[weak self] in await self?.runNativeTransport(owner:viewer.id,epoch:epoch)}
     }
 
-    private func startLegacyRelay(owner:String,epoch:UUID){
-        guard socket==nil,!goLiveMode,generation==epoch,let socketBase=PulseEndpoints.socketURL else{return}
-        let client=PulseSocketClient(socketURL:socketBase)
-        client.signals={[weak self] signal in
-            Task{@MainActor in
-                guard let self,self.generation==epoch,!self.goLiveMode else{return}
+    private func startLegacyRelay(signed: PulseAPIClient, store: PulseStore?, epoch: UUID) {
+        let base = signed.baseURL
+        guard socket == nil, !goLiveMode, ownsSignedRoomRead(signed, generation: epoch, store: store),
+              base.scheme?.lowercased() == "https", base.host != nil, base.user == nil,
+              base.password == nil, base.query == nil, base.fragment == nil,
+              let token = signed.authToken, !token.isEmpty else { return }
+        let relay = PulseSocketClient(socketURL: base, requiresSignedOrigin: true)
+        relay.mayJoin = { [weak self, weak store] in
+            guard let self, let store else { return false }
+            return !self.goLiveMode && self.ownsSignedRoomRead(signed, generation: epoch, store: store)
+        }
+        relay.signals = { [weak self, weak store] signal in
+            Task { @MainActor in
+                guard let self, let store, !self.goLiveMode,
+                      self.ownsSignedRoomRead(signed, generation: epoch, store: store) else { return }
                 self.handle(signal)
             }
         }
-        socket=client;client.connect(userId:owner,token:api.authToken)
+        socket = relay
+        relay.connect(userId: signed.userId, token: token)
     }
 
     private func runNativeTransport(owner:String,epoch:UUID)async{
@@ -2052,6 +2062,7 @@ public final class PulseSession: ObservableObject {
             !Task.isCancelled && owner == client.userId &&
                 ownsSignedRoomRead(client, generation: epoch, store: accountStore)
         }
+        var discoveryDelay: UInt64 = 1_000_000_000
         while current(){
             let go=await client.anuxeveGoBackend()
             guard current() else{return}
@@ -2060,9 +2071,10 @@ public final class PulseSession: ObservableObject {
                 callEngine?.handleSocketDisconnected();groupCallEngine?.handleSocketDisconnected()
                 socket?.disconnect();socket=nil;connected=false;onlineUserIds=[];typers=[:];break
             }
-            startLegacyRelay(owner:owner,epoch:epoch)
-            if go==false{return}
-            do{try await Task.sleep(nanoseconds:20_000_000_000)}catch{return}
+            if go == false { startLegacyRelay(signed: client, store: accountStore, epoch: epoch) }
+            let retry = socket != nil ? 60_000_000_000 : discoveryDelay + UInt64.random(in: 0..<250_000_000)
+            do { try await Task.sleep(nanoseconds: retry) } catch { return }
+            discoveryDelay = min(discoveryDelay * 2, 20_000_000_000)
         }
         guard current(),goLiveMode else{return}
         nativeCallTask=Task{[weak self] in await self?.runNativeCallTransport(owner:owner,epoch:epoch)}
@@ -2936,8 +2948,8 @@ public final class PulseSession: ObservableObject {
             onlineUserIds = Set(ids)
         case .joinError(let message):
             // Wave 8 - the relay verified our presented join token and
-            // refused it (rotated elsewhere / invalid). Clear + degrade to
-            // token-less so the reconnect lands instead of looping.
+            // refused it (rotated elsewhere / invalid). End the signed
+            // session; this relay never reconnects without a credential.
             noteAuthFailure(message)
             return
         case .connectionState(let isOn):

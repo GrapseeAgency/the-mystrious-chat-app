@@ -1,7 +1,6 @@
 package app.pulse.data.remote
 
 import android.util.Log
-import app.pulse.core.PulseEndpoints
 import app.pulse.protocol.GroupCallAnswerDto
 import app.pulse.protocol.GroupCallEndedPayload
 import app.pulse.protocol.GroupCallEvents
@@ -68,7 +67,7 @@ import org.json.JSONObject
  * as typed Signals.
  *
  * Wave-0 power-up:
- *  - connects DIRECTLY to [socketUrl] (the XTransformPort sandbox hack is gone);
+ *  - connects only through the positively identified, signed legacy gateway;
  *  - engine.io reconnection: on, 800ms → 5s cap;
  *  - `join {userId}` re-emits on EVERY (re)connect with the last joined id;
  *  - [Signal.Connection] surfaces connect/disconnect/connect-error;
@@ -76,12 +75,8 @@ import org.json.JSONObject
  * A blank base keeps realtime off entirely (offline-first, zero reconnect spam).
  */
 class PulseSocketClient(
-    private val socketUrl: String,
-    /** Wave 8 - current session credential; a PRESENT token is verified by the relay. */
-    private val tokenProvider: () -> String? = { null },
-    /** Wave 8 - join:error hook (token invalid/rotated): clear + surface re-login. */
+    /** Published only for a rejection from the current signed relay. */
     private val onAuthInvalid: (String?) -> Unit = {},
-    private val allowEndpointFallback: Boolean = true,
 ) {
     sealed interface Signal {
         /** Relay readiness - true only after joined acknowledgement, false on disconnect/error. */
@@ -185,29 +180,31 @@ class PulseSocketClient(
     @Volatile private var joinedUserId: String? = null
     @Volatile private var joinAcknowledged = false
 
-    /**
-     * Effective relay base - the injected default wins when set, but a live
-     * manifest override (PulseEndpoints.socketUrl retargeted at runtime) is
-     * picked up on every connect without recreating the singleton.
-     */
-    private fun effectiveBase(): String = socketUrl.ifBlank { if (allowEndpointFallback) PulseEndpoints.socketUrl else "" }
+    @Volatile private var activeCredential: (() -> String?)? = null
 
     @Synchronized
-    fun connect(userId: String) {
+    internal fun connect(userId: String, signedGateway: String, currentToken: () -> String?) {
         val sameViewer = joinedUserId == userId
         if (!sameViewer) disconnectSocket()
         joinedUserId = userId
-        val base = effectiveBase()
-        if (base.isBlank()) {
-            Log.i(TAG, "Realtime disabled - no relay base baked; staying offline-first")
+        // The proven legacy service exposes its relay through its own gateway.
+        // Never send an account bearer to an independently configurable relay.
+        val base = runCatching { java.net.URI(signedGateway) }.getOrNull()
+        if (base == null || base.scheme != "https" || base.host == null || base.userInfo != null ||
+            base.rawQuery != null || base.rawFragment != null || currentToken().isNullOrBlank()) {
+            disconnect()
             return
         }
         if (sameViewer && socket?.connected() == true) return
         disconnectSocket() // clean slate - no double handlers across reconnects
+        activeCredential = currentToken
 
         val sock = IO.socket(
             base,
             IO.Options().apply {
+                forceNew = true // Do not share a Manager or factories with another account.
+                callFactory = signedRelayHttp
+                webSocketFactory = signedRelayHttp
                 reconnection = true
                 reconnectionDelay = 800L
                 reconnectionDelayMax = 5_000L
@@ -225,9 +222,13 @@ class PulseSocketClient(
                 joinAcknowledged = false
                 _signals.tryEmit(Signal.Connection(false))
                 joinedUserId?.let { id ->
-                    val payload = JSONObject().put("userId", id)
-                    tokenProvider()?.let { payload.put("token", it) }
-                    sock.emit(SocketEvents.JOIN, payload)
+                    val token = currentToken()?.takeIf { it.isNotBlank() }
+                    if (token == null) {
+                        disconnect()
+                    } else {
+                        val payload = JSONObject().put("userId", id).put("token", token)
+                        sock.emit(SocketEvents.JOIN, payload)
+                    }
                 }
             }
         }
@@ -594,10 +595,16 @@ class PulseSocketClient(
     /** Retired transport callbacks cannot flip the new connection's readiness. */
     @Synchronized
     private fun activeSocketEvent(source: Socket, action: () -> Unit) {
-        if (socket === source) action()
+        if (socket !== source) return
+        if (activeCredential?.invoke().isNullOrBlank()) {
+            disconnect()
+            return
+        }
+        action()
     }
 
     private fun disconnectSocket() {
+        activeCredential = null
         joinAcknowledged = false
         _signals.tryEmit(Signal.Connection(false))
         socket?.let {
@@ -607,9 +614,15 @@ class PulseSocketClient(
         socket = null
     }
 
-    val isJoined: Boolean get() = joinAcknowledged && joinedUserId != null && socket?.connected() == true
+    val isJoined: Boolean get() = joinAcknowledged && joinedUserId != null &&
+        socket?.connected() == true && !activeCredential?.invoke().isNullOrBlank()
 
     private companion object {
         const val TAG = "PulseSocket"
+        val signedRelayHttp = okhttp3.OkHttpClient.Builder()
+            .followRedirects(false)
+            .followSslRedirects(false)
+            .readTimeout(65, java.util.concurrent.TimeUnit.SECONDS)
+            .build()
     }
 }

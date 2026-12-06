@@ -54,7 +54,7 @@ class MarketReplayJournalTest {
             app.pulse.data.remote.PulseApi(http, bearerToken = { null }, gateway = { "https://market-journal.test" }),
             db, db.conversationDao(), db.messageDao(), db.outboxDao(), db.draftDao(), db.topicDao(), db.savedDao(),
             db.callLogDao(), db.storyDao(), db.wave7Dao(), db.attachmentConsumptionDao(), db.recordingJournalDao(),
-            app.pulse.data.remote.PulseSocketClient("", tokenProvider = { null }, allowEndpointFallback = false),
+            app.pulse.data.remote.PulseSocketClient(),
             preferences, tokens, context,
         )
         suspend fun journalRows(): Int = db.wave7Dao().readJournal("section8-intent:v1|$owner|").size

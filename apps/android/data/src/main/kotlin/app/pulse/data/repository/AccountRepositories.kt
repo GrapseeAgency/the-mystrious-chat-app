@@ -82,10 +82,7 @@ class AccountRepositories @Inject constructor(
             // credential to a different origin by reading a mutable global URL.
             if (owner == null) PulseEndpoints.gatewayHttpUrl else origin
         })
-        val socket = PulseSocketClient(
-            if (owner == null || token.isNullOrBlank()) "" else PulseEndpoints.socketUrl,
-            tokenProvider = { token }, onAuthInvalid = invalid, allowEndpointFallback = false,
-        )
+        val socket = PulseSocketClient(onAuthInvalid = invalid)
         val repo = PulseRepositoryImpl(api, db, db.conversationDao(), db.messageDao(), db.outboxDao(),
             db.draftDao(), db.topicDao(), db.savedDao(), db.callLogDao(), db.storyDao(), db.wave7Dao(),
             db.attachmentConsumptionDao(), db.recordingJournalDao(),

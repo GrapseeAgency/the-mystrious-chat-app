@@ -718,7 +718,8 @@ class PulseRepositoryImpl constructor(
     private suspend fun runNativeTransport(owner:String,epoch:String){
         val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch } ?: return
         fun current() = signedGatewayCurrent(binding)
-        var legacyStarted=false
+        var legacySelected = false
+        var discoveryDelay = 1_000L
         while(current()){
             val go = when (val probe = inSignedGateway(binding) { PulseResult.Success(it.anuxeveGoBackend()) }) {
                 is PulseResult.Success -> probe.value
@@ -733,11 +734,25 @@ class PulseRepositoryImpl constructor(
                 }
                 break
             }
-            if(!legacyStarted){
-                synchronized(this@PulseRepositoryImpl){if(!current())return;socket.connect(owner);legacyStarted=true}
+            if (go == false && !legacySelected) {
+                synchronized(this@PulseRepositoryImpl) {
+                    if (!current()) return
+                    socket.connect(owner, binding.account.gateway) {
+                        // This also runs on the relay's callback queue, which
+                        // can race the account graph retiring its API client.
+                        try {
+                            binding.credential.takeIf { !goLiveMode && current() }
+                        } catch (_: kotlinx.coroutines.CancellationException) {
+                            null
+                        }
+                    }
+                    legacySelected = true
+                }
             }
-            if(go==false)return
-            delay(20_000)
+            // A confirmed legacy gateway stays usable during brief probe failures,
+            // and can move to Go without requiring the user to sign out.
+            delay(if (legacySelected) 60_000L else discoveryDelay + kotlin.random.Random.nextLong(250))
+            discoveryDelay = (discoveryDelay * 2).coerceAtMost(20_000L)
         }
         if(!current()||!goLiveMode)return
         scope.launch { runGoCallTransport(owner,epoch) }

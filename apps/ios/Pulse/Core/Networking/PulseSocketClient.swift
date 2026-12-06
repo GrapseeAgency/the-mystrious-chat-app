@@ -66,7 +66,12 @@ public final class PulseSocketClient {
     /// the session drop a rotated token without tearing the client down.
     private var lastToken: String?
 
-    public init(socketURL: URL) {
+    public convenience init(socketURL: URL) {
+        self.init(socketURL: socketURL, requiresSignedOrigin: false)
+    }
+
+    init(socketURL: URL, requiresSignedOrigin: Bool) {
+        self.requiresSignedOrigin = requiresSignedOrigin
         // Reconnect backoff - W0-PLAN parity with Android (800ms → 5s cap;
         // the Swift client is integer-seconds: 1s → exponential 1.5^n with
         // jitter, clamped at 5s). reconnects(true) keeps retrying forever.
@@ -74,18 +79,25 @@ public final class PulseSocketClient {
         // - the edge routes on the query (the /socket.io/ path rule 308s and
         // would break WS upgrades). Mirrors Android PulseSocketClient exactly;
         // a direct relay server ignores the extra query key.
-        manager = SocketManager(
-            socketURL: socketURL,
-            config: [
-                .handleQueue(.main), .log(false), .reconnects(true),
-                .reconnectWait(1), .reconnectWaitMax(5),
-                .connectParams(["XTransformPort": "3003"]),
-            ],
-        )
+        var config: SocketIOClientConfiguration = [
+            .handleQueue(.main), .log(false), .reconnects(true),
+            .reconnectWait(1), .reconnectWaitMax(5),
+            .connectParams(["XTransformPort": "3003"]),
+        ]
+        if requiresSignedOrigin {
+            // Socket.IO 16 applies sessionDelegate to URLSession polling,
+            // not the separate WebSocket engine. Bound credentials use only
+            // the transport on which redirects can be refused.
+            config.insert(.forcePolling(true))
+            config.insert(.sessionDelegate(SignedGatewayNoRedirect()))
+        }
+        manager = SocketManager(socketURL: socketURL, config: config)
         socket = manager.defaultSocket
     }
 
     public var signals: ((Signal) -> Void)?
+    var mayJoin: (() -> Bool)?
+    private let requiresSignedOrigin: Bool
 
     public func connect(userId: String, token: String? = nil) {
         // SDK handlers/state must be accessed only on manager.handleQueue.
@@ -103,9 +115,11 @@ public final class PulseSocketClient {
             // Re-join on the FIRST connect and on every successful reconnect
             // (socket.io fires a fresh .connect for each one). Without the
             // re-emit the server drops us from presence + user rooms.
-            if let payload = self.joinPayload() {
-                self.socket.emit("join", payload)
+            guard let payload = self.joinPayload() else {
+                self.disconnect()
+                return
             }
+            self.socket.emit("join", payload)
             // A transport connection is not a joined user room. Wait for joined.
             self.isJoined = false
             self.signals?(.connectionState(connected: false))
@@ -294,27 +308,27 @@ public final class PulseSocketClient {
         socket.connect()
     }
 
-    /// Wave 8 - the join payload builder: { userId } plus { token } ONLY when
-    /// a session token is present (the relay verifies present tokens and
-    /// refuses invalid ones; absent ones stay accepted). nil when no
-    /// identity was ever joined.
+    /// A session-bound connection must present its original credential on
+    /// every join. Standalone relay clients retain their explicit public API.
     private func joinPayload() -> [String: Any]? {
         guard let lastUserId else { return nil }
-        var payload: [String: Any] = ["userId": lastUserId]
-        if let lastToken, !lastToken.isEmpty {
-            payload["token"] = lastToken
+        if requiresSignedOrigin {
+            guard mayJoin?() == true, let lastToken, !lastToken.isEmpty else { return nil }
+            return ["userId": lastUserId, "token": lastToken]
         }
+        var payload: [String: Any] = ["userId": lastUserId]
+        if let lastToken, !lastToken.isEmpty { payload["token"] = lastToken }
         return payload
     }
 
-    /// Wave 8 - rotation reaction: drop the (now invalid) token so the next
-    /// reconnect joins token-less (accepted) instead of looping join:error.
+    /// Clearing a session-bound token prevents it from joining again.
     public func updateToken(_ token: String?) {
         lastToken = token
     }
 
     public func emitTyping(recipients: [String], conversationId: String, userId: String, userName: String, isTyping: Bool) {
-        guard isJoined, socket.status == .connected, lastUserId == userId, !recipients.isEmpty else { return }
+        guard isJoined, mayJoin?() != false, socket.status == .connected,
+              lastUserId == userId, !recipients.isEmpty else { return }
         socket.emit("typing", [
             "recipients": recipients,
             "conversationId": conversationId,
@@ -333,7 +347,7 @@ public final class PulseSocketClient {
     /// True means handed to the connected transport, NOT a relay/peer acknowledgement.
     @discardableResult
     public func emitCallSignal(event: String, payload: [String: Any]) -> Bool {
-        guard isJoined, socket.status == .connected else { return false }
+        guard isJoined, mayJoin?() != false, socket.status == .connected else { return false }
         socket.emit(event, payload)
         return true
     }

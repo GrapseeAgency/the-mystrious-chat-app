@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 import CryptoKit
 
 /// REAL URLSession REST client - the exact routes the web app calls,
@@ -152,14 +153,21 @@ public struct PulseAPIClient: Sendable {
     // Service detection is intentionally unauthenticated. Credentials
     // are used only on the account-owned API once a Go origin is confirmed.
     func anuxeveGoBackend() async -> Bool? {
-        var request=URLRequest(url:url("/api/health"), cachePolicy:.reloadIgnoringLocalCacheData);request.timeoutInterval=5
-        do{
-            let (data,response)=try await session.data(for:request, delegate:SignedGatewayNoRedirect())
-            guard let http=response as? HTTPURLResponse else{return nil}
-            if http.statusCode==404{return false}
-            guard (200..<300).contains(http.statusCode),let root=try JSONSerialization.jsonObject(with:data) as? [String:Any] else{return nil}
-            return root["service"] as? String=="anuxeve-go"
-        }catch{return nil}
+        var request = URLRequest(url: url("/api/health"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        do {
+            let (data, response) = try await session.data(for: request, delegate: SignedGatewayNoRedirect())
+            guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
+                  let root = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let health = root["ok"] as? NSNumber, CFGetTypeID(health) == CFBooleanGetTypeID(),
+                  health.boolValue, root["database"] as? String == "up",
+                  let service = root["service"] as? String else { return nil }
+            switch service {
+            case "anuxeve-go": return true
+            case "pulse-gateway": return false
+            default: return nil
+            }
+        } catch { return nil }
     }
     private func signedFreshRead<T: Decodable>(_ path: String) async throws -> T {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
@@ -6681,7 +6689,7 @@ public struct PulseAPIClient: Sendable {
 }
 
 
-private final class SignedGatewayNoRedirect: NSObject, URLSessionTaskDelegate {
+final class SignedGatewayNoRedirect: NSObject, URLSessionTaskDelegate {
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
         completionHandler(nil)
