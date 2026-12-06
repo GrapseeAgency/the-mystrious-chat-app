@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -960,10 +961,11 @@ internal fun MirrorThreadSheet(
                     onValueChange = { if (it.text.length <= SendMessageUseCase.MAX_LENGTH) draft = it },
                     textStyle = androidx.compose.ui.text.TextStyle(color = MirrorArt.Text, fontSize = 14.sp),
                     cursorBrush = androidx.compose.ui.graphics.SolidColor(MirrorArt.Accent),
-                    modifier = Modifier.weight(1f), maxLines = 3,
+                    modifier = Modifier.weight(1f).semantics { contentDescription = "Reply" }, maxLines = 3,
                 )
                 if (draft.text.isNotBlank()) {
                     Box(Modifier.size(36.dp).clip(CircleShape).background(MirrorArt.Accent)
+                        .semantics { contentDescription = "Send reply"; role = androidx.compose.ui.semantics.Role.Button }
                         .mirrorPressClick(enabled = !sending && available, onClick = {
                             if (sending || denied || !threadRootAvailable(currentRoot, root.conversationId, root.id)) return@mirrorPressClick
                             val body = draft.text

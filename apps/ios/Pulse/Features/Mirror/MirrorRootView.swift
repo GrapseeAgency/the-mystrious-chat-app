@@ -6793,6 +6793,7 @@ struct NativeDisappearingTimer: View {
     let room: String
     @ObservedObject var session: PulseSession
     var showsTitle = true
+    var reviewBeforeSaving = false
     let onChanged: () -> Void
     @State private var detail: WireConversationSummary?
     @State private var loadError: String?
@@ -6800,6 +6801,13 @@ struct NativeDisappearingTimer: View {
     @State private var action: Task<Void, Never>?
     @State private var ticket = UUID()
     @State private var proof: Proof?
+    @State private var draft: Draft?
+    @State private var savedNote: String?
+
+    private struct Draft {
+        let seconds: Int
+        let proof: UUID
+    }
 
     private struct Proof {
         let client: PulseAPIClient
@@ -6814,51 +6822,78 @@ struct NativeDisappearingTimer: View {
                 Label("Disappearing messages", systemImage: "timer")
                     .font(.subheadline.weight(.semibold))
             }
-            Text("Applies only to new messages.")
+            Text("New messages use the saved timer. Earlier messages keep their original expiration, if any.")
                 .font(.caption).foregroundStyle(.secondary)
-            if let reviewed = detail, let current = reviewed.ttlSeconds {
+            if let reviewed = detail, let current = reviewed.ttlSeconds, let proof,
+               ProcessInfo.processInfo.systemUptime < proof.deadline, owns(proof.epoch, proof.client.userId, proof.client) {
+                if reviewBeforeSaving {
+                    Text("Current timer: \(label(current))").font(.subheadline.weight(.semibold))
+                }
+                let requested = draft?.proof == proof.id ? draft?.seconds : nil
                 ForEach(GroupInfoView.ttlPresets, id: \.seconds) { preset in
                     Button {
-                        choose(preset.seconds, reviewed: reviewed)
+                        if reviewBeforeSaving {
+                            guard !busy, self.proof?.id == proof.id,
+                                  ProcessInfo.processInfo.systemUptime < proof.deadline else { return }
+                            draft = current == preset.seconds ? nil : Draft(seconds: preset.seconds, proof: proof.id)
+                            savedNote = nil
+                        } else { choose(preset.seconds, reviewed: reviewed) }
                     } label: {
                         HStack {
                             Text(preset.label)
                             Spacer()
-                            if current == preset.seconds { Image(systemName: "checkmark") }
+                            if current == preset.seconds && reviewBeforeSaving { Text("Current").font(.caption).foregroundStyle(.secondary) }
+                            if (requested ?? current) == preset.seconds { Image(systemName: "checkmark").accessibilityHidden(true) }
                         }
                     }
-                    .disabled(busy || current == preset.seconds)
-                    .accessibilityAddTraits(current == preset.seconds ? .isSelected : [])
+                    .buttonStyle(.borderless)
+                    .disabled(busy || (!reviewBeforeSaving && current == preset.seconds))
+                    .accessibilityAddTraits((requested ?? current) == preset.seconds ? .isSelected : [])
                 }
+                if let requested, requested != current {
+                    Text(requested == 0 ? "New messages won't have an auto-delete timer." :
+                        "New messages will auto-delete after \(label(requested)).")
+                        .font(.caption).foregroundStyle(.secondary)
+                    Button("Save timer") {
+                        guard draft?.proof == proof.id else { return }
+                        choose(requested, reviewed: reviewed)
+                    }.buttonStyle(.bordered).disabled(busy)
+                }
+                if busy { ProgressView("Saving timer…") }
             } else if busy {
-                ProgressView().accessibilityLabel("Loading disappearing-message timer")
+                ProgressView("Loading disappearing-message timer")
             } else if let loadError {
                 Text(loadError).font(.caption).foregroundStyle(.secondary)
-                Button("Reload timer") { startRead() }
+                Button("Reload timer") { startRead() }.buttonStyle(.borderless)
             }
+            if reviewBeforeSaving, let savedNote { Text(savedNote).font(.caption).foregroundStyle(.secondary) }
         }
         .padding(.vertical, 8)
         .task(id: "\(session.sessionGeneration):\(session.isForeground):\(session.authRejectedTick):\(room)") {
             action?.cancel(); action = nil
-            detail = nil; proof = nil
+            detail = nil; proof = nil; draft = nil; savedNote = nil
             guard session.isForeground else { ticket = UUID(); return }
             await load()
         }
         .task(id: proof?.id) {
             guard let proof else { return }
-            do { try await Task.sleep(nanoseconds: 30_000_000_000) } catch { return }
+            do { try await Task.sleep(for: .seconds(max(0, proof.deadline - ProcessInfo.processInfo.systemUptime))) } catch { return }
             guard !Task.isCancelled, self.proof?.id == proof.id, !busy else { return }
-            detail = nil; self.proof = nil
+            detail = nil; self.proof = nil; draft = nil; savedNote = nil
             loadError = "Refresh to review the current timer."
         }
         .onDisappear {
-            ticket = UUID(); detail = nil; proof = nil
+            ticket = UUID(); detail = nil; proof = nil; draft = nil; savedNote = nil
             action?.cancel(); action = nil
         }
     }
 
     private func owns(_ epoch: UUID, _ owner: String, _ client: PulseAPIClient) -> Bool {
         !Task.isCancelled && owner == client.userId && session.ownsForegroundSignIn(client, epoch: epoch)
+    }
+
+    private func label(_ seconds: Int) -> String {
+        GroupInfoView.ttlPresets.first { $0.seconds == seconds }?.label ?? "Unavailable"
     }
 
     private func startRead() {
@@ -6873,7 +6908,8 @@ struct NativeDisappearingTimer: View {
         guard !owner.isEmpty, owns(epoch, owner, client) else {
             busy = false; loadError = "Sign in to review this timer."; return
         }
-        ticket = read; detail = nil; proof = nil; busy = true; loadError = nil
+        ticket = read; detail = nil; proof = nil; draft = nil; savedNote = nil; busy = true; loadError = nil
+        let deadline = ProcessInfo.processInfo.systemUptime + 30
         do {
             let snapshot = try await client.conversationDetail(id: room, userId: owner)
             guard ticket == read, owns(epoch, owner, client) else { return }
@@ -6883,8 +6919,11 @@ struct NativeDisappearingTimer: View {
                   let revision = snapshot.ttlRevision, revision >= 0, revision < Int64.max else {
                 loadError = "The timer isn't available for this chat."; busy = false; return
             }
+            guard ProcessInfo.processInfo.systemUptime < deadline else {
+                loadError = "Refresh to review the current timer."; busy = false; return
+            }
             detail = snapshot
-            proof = Proof(client: client, epoch: epoch, deadline: ProcessInfo.processInfo.systemUptime + 30)
+            proof = Proof(client: client, epoch: epoch, deadline: deadline)
             if let notice { session.toasts.show(notice) }
             busy = false
         } catch {
@@ -6894,20 +6933,29 @@ struct NativeDisappearingTimer: View {
     }
 
     private func choose(_ seconds: Int, reviewed: WireConversationSummary) {
-        guard !busy, detail == reviewed, let proof,
+        guard !busy, detail == reviewed, reviewed.ttlSeconds != seconds, let proof,
+              (!reviewBeforeSaving || (draft?.seconds == seconds && draft?.proof == proof.id)),
               ProcessInfo.processInfo.systemUptime < proof.deadline else { return }
         let epoch = proof.epoch, client = proof.client, owner = proof.client.userId
         guard owns(epoch, owner, client) else { return }
-        let write = UUID(); ticket = write; busy = true
+        let write = UUID(); ticket = write; busy = true; savedNote = nil
+        let deadline = ProcessInfo.processInfo.systemUptime + 30
         action?.cancel()
         action = Task {
             do {
                 let accepted = try await client.setDisappearingTtl(room, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
                 guard ticket == write, owns(epoch, owner, client) else { return }
-                detail = accepted; busy = false
-                self.proof = Proof(client: client, epoch: epoch, deadline: ProcessInfo.processInfo.systemUptime + 30)
+                draft = nil; busy = false
+                if deadline > ProcessInfo.processInfo.systemUptime {
+                    detail = accepted
+                    self.proof = Proof(client: client, epoch: epoch, deadline: deadline)
+                } else {
+                    detail = nil; self.proof = nil
+                    loadError = "Reload to review the current timer."
+                }
                 session.noteInboxChanged()
-                session.toasts.show(seconds == 0 ? "Disappearing messages off." : "Timer updated for new messages.")
+                if reviewBeforeSaving { savedNote = "Saved: " + label(seconds) }
+                else { session.toasts.show(seconds == 0 ? "Disappearing messages off." : "Timer updated for new messages.") }
                 onChanged()
             } catch {
                 guard ticket == write, owns(epoch, owner, client) else { return }

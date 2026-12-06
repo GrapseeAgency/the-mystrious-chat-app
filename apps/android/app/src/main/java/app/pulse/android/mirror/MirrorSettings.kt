@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.VoiceAccessSettings
 import app.pulse.ui.media.ChatLocationPrivacy
 import app.pulse.domain.notify.MessageAlertStyle
 import app.pulse.domain.notify.MessageSoundPack
@@ -88,7 +89,9 @@ import app.pulse.protocol.PulseNavStyle
 import app.pulse.protocol.WirePulsePrefs
 import app.pulse.android.SessionViewModel
 import app.pulse.ui.PulseUiTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.ensureActive
@@ -2818,18 +2821,60 @@ private fun AccessibilitySection(
     val effectiveReduced = app.pulse.ui.LocalPulseReducedMotion.current
     val sensitivity by MagicGestureDeviceSettings.observe()
     val device=LocalContext.current
-    var voiceSettingsFailed by remember { mutableStateOf(false) }
-    SettingsGroup("Voice controls") {
-        SettingsStaticRow(glyph = "LAccessibility", title = "Voice Access",
-            caption = "Android handles voice commands. Say Show labels or Show numbers, then Tap and the label or number. Anuxeve does not listen for commands.")
-        Text("In a chat, use Message and Send message. In a thread, use Reply and Send reply.",
-            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-        TextButton(onClick = { voiceSettingsFailed = !app.pulse.ui.VoiceAccessSettings.open(device) }) {
-            Text("Open Android accessibility settings")
+    val voiceLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val voicePhase by voiceLifecycle.currentStateFlow.collectAsState()
+    val voiceForeground = voicePhase == androidx.lifecycle.Lifecycle.State.RESUMED
+    var voiceSettingsFailed by remember(device, voiceForeground) { mutableStateOf(false) }
+    var voiceStatus by remember(device, voiceForeground) {
+        mutableStateOf<VoiceAccessSettings.Status?>(null)
+    }
+    LaunchedEffect(device, voiceForeground) {
+        if (voiceForeground) {
+            val status = withContext(Dispatchers.IO) { VoiceAccessSettings.status(device) }
+            if (voiceLifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED) voiceStatus = status
         }
-        Text(if (voiceSettingsFailed) "Open Settings → Accessibility → Voice Access manually."
-            else "Choose Voice Access in Android settings if it’s available.",
-            color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+    }
+    SettingsGroup("Voice controls") {
+        SettingsStaticRow(
+            glyph = "LAccessibility", title = "Android Voice Access",
+            caption = "Android handles spoken commands when Voice Access is listening. Anuxeve does not listen for commands.",
+        )
+        if (voiceForeground) {
+            val status = when (voiceStatus) {
+                VoiceAccessSettings.Status.ENABLED ->
+                    "Enabled in Android. To start listening, use the Voice Access button or notification if offered."
+                VoiceAccessSettings.Status.AVAILABLE ->
+                    "Available but off. In Android Accessibility settings, choose Voice Access and turn it on."
+                VoiceAccessSettings.Status.NOT_LISTED ->
+                    "Voice Access wasn’t listed by Android. Look in Accessibility settings; if it’s missing, get Voice Access by Google from Google Play."
+                VoiceAccessSettings.Status.UNKNOWN ->
+                    "Anuxeve couldn’t check Voice Access. You can check it in Android Accessibility settings."
+                null -> "Checking Android’s Voice Access setting…"
+            }
+            Text(status, color = settingsSecondaryInk, fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite })
+        }
+        TextButton(enabled = voiceForeground, onClick = {
+            if (voiceLifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED) {
+                voiceSettingsFailed = !VoiceAccessSettings.open(device)
+            }
+        }) {
+            Text("Open Android Accessibility settings")
+        }
+        if (voiceSettingsFailed) {
+            Text("Couldn’t open Settings. On your device, open Settings, then Accessibility, then Voice Access.",
+                color = settingsSecondaryInk, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite })
+        }
+        SettingsStaticRow(
+            glyph = "LMessageCircle", title = "Try in a chat",
+            caption = "Say “Show labels” or “Show numbers”, then “Tap” and the label or number. Try “Tap Message”, then “Tap Send message” after composing.",
+        )
+        SettingsStaticRow(
+            glyph = "LMessagesSquare", title = "Try in a thread",
+            caption = "Try “Tap Reply”, then “Tap Send reply” after composing. If labels vary, say “Show numbers” and use the number Android displays.",
+        )
     }
     SettingsGroup("Magic Gesture sensitivity"){
         SettingsPickerBlock(glyph="LAccessibility",title="Swipe and shake strength",

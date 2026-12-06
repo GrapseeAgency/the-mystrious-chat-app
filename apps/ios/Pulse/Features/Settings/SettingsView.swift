@@ -1281,18 +1281,7 @@ struct SettingsView: View {
 
     private var accessibilityCard: some View {
         settingsCard(title: "Accessibility", icon: "accessibility") {
-            DisclosureGroup("Voice controls") {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("On your iPhone, open Settings → Accessibility → Voice Control and turn it on.")
-                    Text("Say “Show names” or “Show numbers,” then “Tap” and the name or number. In a chat, try “Tap Message,” then dictate. Say “Tap Send message” to send.")
-                    Text("In a thread, say “Tap Reply” to focus the reply field and “Tap Send reply” when it’s ready.")
-                    Text("Voice Control belongs to iOS. Anuxeve does not listen for commands or request microphone access for this setting.")
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .padding(.vertical, 6)
-            }
-            .accessibilityHint("Shows how to use iPhone Voice Control")
+            SettingsVoiceControlGuide(accent: settingsAccent)
             settingsChoices("Minimum text size",selection:Binding(
                 get:{prefs.textSizeFloor.rawValue},
                 set:{if let floor=PulseTextSizeFloor(rawValue:$0){prefs.setTextSizeFloor(floor)}}
@@ -2852,6 +2841,120 @@ private struct ConnectionSignalPreferencesView: View {
     }
 }
 
+private struct SettingsVoiceControlGuide: View {
+    let accent: Color
+    @Environment(\.scenePhase) private var phase
+    @State private var expanded = false
+    @State private var practiceOpen = false
+    @State private var draft = ""
+    @State private var completed = false
+    @State private var inputTooLong = false
+    @FocusState private var practiceFocused: Bool
+
+    private let practiceLimit = 80
+    private var canFinish: Bool {
+        phase == .active && !inputTooLong && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $expanded) {
+            VStack(alignment: .leading, spacing: 10) {
+                guide("Set up in iOS",
+                      "Open the iPhone Settings app, then Accessibility → Voice Control. Choose Set Up Voice Control and follow Apple’s setup. Apple’s Voice Control Tutorial is in the same menu.")
+                guide("Find a control by name or number",
+                      "Say “Show names” or “Show numbers,” then “Tap” followed by the control’s name or number. Use the overlay if the name you see on screen is different.")
+                guide("Use it in Anuxeve",
+                      "In a chat, say “Tap Message,” then dictate. With text entered, say “Tap Send message.” In a thread, use “Tap Reply,” then “Tap Send reply” when the reply is ready.")
+                Text("Voice Control is managed by iOS. Anuxeve doesn’t check whether it’s on or request microphone access here.")
+                    .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                if practiceOpen {
+                    practice
+                    Button("Close practice") { clearPractice() }
+                        .buttonStyle(.borderless)
+                        .frame(minHeight: 44)
+                } else {
+                    Button("Open Voice Control practice") {
+                        guard phase == .active else { return }
+                        practiceOpen = true
+                    }
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: 44)
+                }
+            }
+            .padding(.vertical, 8)
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: "waveform").foregroundStyle(accent).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Voice controls").font(.subheadline.weight(.semibold))
+                    Text("Managed by iOS").font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                }
+            }
+            .frame(minHeight: 44, alignment: .leading)
+            .accessibilityElement(children: .combine)
+        }
+        .accessibilityHint("Shows how to set up and practice iPhone Voice Control")
+        .onChange(of: expanded) { _, open in if !open { clearPractice() } }
+        .onChange(of: phase) { _, next in if next != .active { clearPractice() } }
+        .onDisappear(perform: clearPractice)
+    }
+
+    private func guide(_ title: String, _ details: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text(details).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+        }
+    }
+
+    private var practice: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Practice with a short sample").font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
+            Text("Say “Tap Practice text,” enter something like “hello,” then say “Tap Finish practice.” You can also tap. Anuxeve won’t store the sample or send a message.")
+                .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            TextField("Practice text", text: Binding(get: { draft }, set: { value in
+                guard phase == .active, practiceOpen else { return }
+                completed = false
+                inputTooLong = value.utf16.count > practiceLimit
+                if !inputTooLong { draft = value }
+            }))
+            .textFieldStyle(.roundedBorder)
+            .frame(minHeight: 44)
+            .focused($practiceFocused)
+            .accessibilityLabel("Practice text")
+            .accessibilityInputLabels([Text("Practice text")])
+            if inputTooLong {
+                Text("Keep the practice text shorter, then try again.")
+                    .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+            }
+            Button("Finish practice") {
+                guard canFinish, practiceOpen else { return }
+                draft = ""
+                practiceFocused = false
+                completed = true
+            }
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
+            .disabled(!canFinish)
+            if completed {
+                Label("Practice complete. Nothing was sent.", systemImage: "checkmark.circle")
+                    .font(.footnote)
+                    .foregroundStyle(accent)
+            }
+        }
+        .padding(10)
+        .background(accent.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(accent.opacity(0.20)))
+    }
+
+    private func clearPractice() {
+        draft = ""
+        completed = false
+        inputTooLong = false
+        practiceFocused = false
+        practiceOpen = false
+    }
+}
+
 private struct SettingsMagicRevealPractice: View {
     private enum Method: String, CaseIterable, Identifiable {
         case tap, swipe, shake, blow
@@ -3580,6 +3683,7 @@ private struct RoomTimerSettingsPicker: View {
     @ObservedObject var session: PulseSession
     @Environment(\.dismiss) private var dismiss
     @State private var rooms: [WireConversationSummary]?
+    @State private var query = ""
     @State private var selected: WireConversationSummary?
     @State private var loadError: String?
     @State private var retry = 0
@@ -3597,14 +3701,26 @@ private struct RoomTimerSettingsPicker: View {
         NavigationStack {
             List {
                 if let selected {
-                    NativeDisappearingTimer(room: selected.id, session: session) {}
+                    NativeDisappearingTimer(room: selected.id, session: session, reviewBeforeSaving: true) {}
                         .id(selected.id)
                 } else if let rooms {
-                    if rooms.isEmpty { Text("No chats available.").foregroundStyle(.secondary) }
-                    ForEach(rooms, id: \.id) { room in
-                        Button(title(for: room)) {
+                    let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let filtered = needle.isEmpty ? rooms : rooms.filter { title(for: $0).localizedStandardContains(needle) }
+                    if !rooms.isEmpty {
+                        TextField("Search chats", text: Binding(get: { query }, set: { query = String($0.prefix(120)) }))
+                            .autocorrectionDisabled().accessibilityLabel("Search chats")
+                    }
+                    if filtered.isEmpty { Text(rooms.isEmpty ? "No chats available." : "No matching chats.").foregroundStyle(.secondary) }
+                    ForEach(filtered, id: \.id) { room in
+                        Button {
                             guard let binding, owns(binding), ProcessInfo.processInfo.systemUptime < listUntil else { return }
                             selected = room
+                        } label: {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(title(for: room))
+                                Text(room.broadcastMode == true ? "Channel" : room.isGroup ? "Group chat" : "Direct chat")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                     }
                 } else if let loadError {
@@ -3633,18 +3749,22 @@ private struct RoomTimerSettingsPicker: View {
             let scope = binding ?? Binding(epoch: session.sessionGeneration, client: session.api, owner: session.api.userId)
             guard owns(scope) else { dismiss(); return }
             binding = scope; rooms = nil; loadError = nil; listReview = nil; listUntil = 0
+            let deadline = ProcessInfo.processInfo.systemUptime + 30
             do {
                 guard let received = try await session.refreshCanonicalInbox(client: scope.client, epoch: scope.epoch,
                     store: store, reuseRecent: false), !Task.isCancelled, owns(scope) else {
                     if !Task.isCancelled, owns(scope) { loadError = "Refresh to review your current chats." }
                     return
                 }
+                guard ProcessInfo.processInfo.systemUptime < deadline else {
+                    loadError = "Refresh to review your current chats."; return
+                }
                 var seen = Set<String>()
                 rooms = received.filter { room in
                     room.isSelf != true && room.members.filter { $0.id == scope.owner }.count == 1 &&
                         seen.insert(room.id).inserted
                 }
-                listUntil = ProcessInfo.processInfo.systemUptime + 30
+                listUntil = deadline
                 listReview = UUID()
             } catch {
                 guard !Task.isCancelled, owns(scope) else { return }
@@ -3653,7 +3773,8 @@ private struct RoomTimerSettingsPicker: View {
         }
         .task(id: listReview) {
             guard let review = listReview else { return }
-            do { try await Task.sleep(nanoseconds: 30_000_000_000) } catch { return }
+            let remaining = max(0, listUntil - ProcessInfo.processInfo.systemUptime)
+            do { try await Task.sleep(for: .seconds(remaining)) } catch { return }
             guard !Task.isCancelled, listReview == review else { return }
             rooms = nil; listReview = nil; listUntil = 0
             if selected == nil { loadError = "Refresh to review your current chats." }
@@ -3667,7 +3788,9 @@ private struct RoomTimerSettingsPicker: View {
     }
 
     private func title(for room: WireConversationSummary) -> String {
-        room.name ?? room.members.first(where: { $0.id != session.viewer?.id })?.name ?? "Chat"
+        if let title = room.name, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return title }
+        let peer = room.isGroup ? nil : room.members.first(where: { $0.id != session.viewer?.id })?.name
+        return peer ?? "Chat"
     }
 }
 
