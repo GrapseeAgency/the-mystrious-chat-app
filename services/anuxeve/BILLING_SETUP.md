@@ -29,3 +29,22 @@ Both routes are disabled unless explicitly configured. They deduplicate known pu
 Production is the default and never falls back to the sandbox URL. Review is Apple-only: use a separate database, HTTPS gateway, app accounts, operator secrets, and config with Apple notifications off and without a Play section. Set `ANUXEVE_NATIVE_BILLING_MODE=review` only in that deployment. The gateway denies activation unless the independently provisioned review database has a singleton `native_store_installation` row marked `review`. The schema itself does not add the marker; only the database operator may designate an isolated review database. A production configuration refuses to load against a database marked review.
 
 On iOS, the app checks the signed StoreKit app environment before it opens a purchase or restores, then verifies the environment again on the signed transaction. The server checks the live Apple Sandbox response against the review bundle, reviewed product and separate opaque account binding. Review records expire after at most one hour and are stored separately from production grants, without persisting store reference secrets. Only requests passing through the gated review router and the review database marker see those benefits. Production routes, billing workers and provider notices never read or project sandbox entitlements. Review renewal is an explicit StoreKit restore, not an unattended production reconciliation.
+
+### Dedicated membership support
+
+Apply the authorized schema first, and finish upgrading every API instance
+that can read support tickets before assigning this permission. Do not roll
+back support API instances to versions without the lane access check while
+these threads exist; removing the intake option does not remove stored threads.
+Designate approved, already-enrolled support accounts with the separate `support_staff.membership_support` permission.
+The native intake option is absent unless at least one such account is enabled
+and the requester has an active Elite or Legacy tier. General support remains
+independent. Do not assign accounts on the basis of a membership or badge.
+
+The existing authenticated staff interface can continue to use its regular
+queue. The support API also exposes the dedicated open queue via
+`GET /api/anuxeve/support?staff=1&lane=membership`; reading or acting on these
+tickets in staff mode requires the same separate assignment. Keep an assigned
+responder during handoffs. Unassigning the last responder stops new dedicated
+requests; existing owners retain their threads and can use general support if
+needed. The lane does not promise a response time or developer access.

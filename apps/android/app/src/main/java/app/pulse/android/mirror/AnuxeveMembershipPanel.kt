@@ -172,7 +172,7 @@ private fun AnuxeveAnalyticsPanel(repository:PulseRepository,owner:String,epoch:
  }else if(failed)TextButton(onClick={retry++}){Text("Analytics unavailable · Retry",color=BotanicalChrome.accent)}else CircularProgressIndicator(Modifier.size(20.dp),color=BotanicalChrome.accent)
 }
 
-private data class SupportIssueReview(val subject: String, val body: String)
+private data class SupportIssueReview(val subject: String, val body: String, val membership: Boolean)
 
 private data class SupportCloseReview(
  val ticket: String, val version: String, val subject: String,
@@ -260,6 +260,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var requestBody by remember{mutableStateOf("")}
   val replyDrafts=remember{mutableStateMapOf<String,String>()}
   var category by remember{mutableStateOf("help")}
+  var membership by remember{mutableStateOf(false)}
   var unresolved by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
   var draftOperation by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportOperation?>(null)}
   var journalReady by remember{mutableStateOf(false)}
@@ -297,14 +298,15 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    catch(_:Exception){if(current())journalReady=false}
   }
   fun clearSentDraft(reference:app.pulse.protocol.AnuxeveSupportOperation){
-   if(reference.action=="create"){subject="";requestBody=""}
+   if(reference.action=="create"){subject="";requestBody="";membership=false}
    else if(reference.action=="reply"){replyDrafts.remove(reference.ticketId)}
   }
   fun submit(action:String, report:SupportIssueReview?=null){
    if(busy||!current()||!journalReady||unresolved!=null||data?.messageReceiptVersion!=1||data?.recoveryVersion!=1||
       !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   if(action=="create"&&membership&&data?.membershipSupport!=true)return
    if(action=="create"&&category=="issue"){
-    if(report==null||data?.ticket!=null||subject.trim()!=report.subject||requestBody.trim()!=report.body)return
+    if(report==null||data?.ticket!=null||subject.trim()!=report.subject||requestBody.trim()!=report.body||membership!=report.membership)return
    }else if(report!=null)return
    val reference=app.pulse.protocol.AnuxeveSupportOperation(action,java.util.UUID.randomUUID().toString(),
       if(action=="reply")data?.ticket?.id ?: return else "")
@@ -317,7 +319,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    }
    if(outboundBody.isEmpty())return
    val input=app.pulse.protocol.AnuxeveSupportWrite(action=action,ticketId=reference.ticketId,clientId=reference.clientId,
-      subject=if(action=="create")report?.subject ?: subject.trim() else "",category=category,body=outboundBody,messageReceiptVersion=1)
+      subject=if(action=="create")report?.subject ?: subject.trim() else "",category=category,body=outboundBody,messageReceiptVersion=1,
+      membershipLane=action=="create"&&membership)
    busy=true;error=null;readFailed=false
    scope.launch{
     try{
@@ -458,7 +461,9 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      if(page.tickets.isEmpty()){
       Text(if(page.pageCursor==null) "No support requests yet." else "No older requests on this page.",color=BotanicalChrome.muted)
      }
-     page.tickets.forEach{t->TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(t.id)}}){Text(t.subject+" · "+t.state)}}
+     page.tickets.forEach{t->TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(t.id)}}){
+      Text(t.subject+" · "+t.state+(if(t.membershipLane==true)" · Membership support" else ""))
+     }}
      if(page.pageCursor!=null){
       TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Most recent requests")}
      }
@@ -481,18 +486,29 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       Text("You can write a draft now. Reconnect and load support before sending.",
        color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
      }
+     if(data?.membershipSupport==true||membership){
+      Row(verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
+       Text("Membership support team",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
+       Switch(checked=membership,enabled=!busy&&unresolved==null,onCheckedChange={membership=it})
+      }
+      Text(if(data?.membershipSupport==true)"Send this request to the dedicated team in a private thread."
+           else "Membership support is unavailable. Your draft is unchanged. Turn this off to use general support.",
+       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+     }
      listOf("help","issue","account","billing").chunked(2).forEach{pair->Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){pair.forEach{item->FilterChip(selected=category==item,onClick={category=item},label={Text(item.replaceFirstChar{it.uppercase()})},enabled=!busy&&unresolved==null,colors=profileBotanicalChipColors())}}}
      OutlinedTextField(value=subject,onValueChange={if(it.length<=120)subject=it},label={Text("Subject")},enabled=!busy&&unresolved==null,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      OutlinedTextField(value=requestBody,onValueChange={if(it.length<=2000)requestBody=it},label={Text("Details")},enabled=!busy&&unresolved==null,minLines=3,colors=fieldColors,modifier=Modifier.fillMaxWidth())
      Button(enabled=!busy&&unresolved==null&&(category=="issue"||canConfirmMessages)&&
-      phase.isAtLeast(Lifecycle.State.RESUMED)&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
-      if(category=="issue")issueReview=SupportIssueReview(subject.trim(),requestBody.trim()) else submit("create")
+      phase.isAtLeast(Lifecycle.State.RESUMED)&&(!membership||data?.membershipSupport==true)&&subject.isNotBlank()&&requestBody.isNotBlank(),colors=actionColors,onClick={
+      if(category=="issue")issueReview=SupportIssueReview(subject.trim(),requestBody.trim(),membership) else submit("create")
      }){Text(if(category=="issue") "Review issue report" else "Submit request")}
     }
    }else{
     TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
-    Text(ticket.subject,color=BotanicalChrome.text);Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
-    data?.messages?.forEach{m->Text(if(m.role=="staff")"Support team" else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
+    Text(ticket.subject,color=BotanicalChrome.text)
+    if(ticket.membershipLane==true)Text("Membership support",color=BotanicalChrome.accent,style=MaterialTheme.typography.labelMedium)
+    Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
+    data?.messages?.forEach{m->Text(if(m.role=="staff") (if(ticket.membershipLane==true)"Membership support team" else "Support team") else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
     if(subject.isNotBlank()||requestBody.isNotBlank()){
      Text("Your new request draft is kept while you browse.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
     }
@@ -536,13 +552,14 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     title={Text("Review issue report")},
     text={
      Column(Modifier.heightIn(max=280.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
-      Text("This goes to the Anuxeve support team. No logs or screenshots are attached.")
+      Text(if(report.membership)"This goes to the membership support team. No logs or screenshots are attached."
+           else "This goes to the Anuxeve support team. No logs or screenshots are attached.")
       if(!canConfirmMessages)Text("Reconnect and load support before sending.")
       Text(report.subject,style=MaterialTheme.typography.titleSmall)
       Text(report.body,style=MaterialTheme.typography.bodyMedium)
      }
     },
-    confirmButton={TextButton(enabled=!busy&&canConfirmMessages,onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},
+    confirmButton={TextButton(enabled=!busy&&canConfirmMessages&&(!report.membership||data?.membershipSupport==true),onClick={issueReview=null;submit("create",report)}){Text("Send issue report")}},
     dismissButton={TextButton(onClick={issueReview=null}){Text("Keep editing")}},
    )
   }

@@ -2696,6 +2696,7 @@ private struct AnuxeveSupportPanel:View{
  @ObservedObject var session:PulseSession
  @State private var data:AnuxeveSupportReceipt?
  @State private var subject="",requestMessage="",category="help"
+ @State private var membership=false
  @State private var replyDrafts:[String:String]=[:]
  @State private var unresolved:AnuxeveSupportOperation?
  @State private var draftOperation:AnuxeveSupportOperation?
@@ -2712,6 +2713,7 @@ private struct AnuxeveSupportPanel:View{
   let id = UUID()
   let owner:String, gateway:URL, epoch:UUID
   let subject:String, message:String
+  let membership:Bool
  }
  private struct CloseReview{
   let owner:String, gateway:URL, epoch:UUID
@@ -2748,8 +2750,9 @@ private struct AnuxeveSupportPanel:View{
    if let ticket=data?.ticket{
     Button("Back to requests"){Task{await load(nil)}}.disabled(busy)
     Text(ticket.subject).font(.subheadline.weight(.semibold))
+    if ticket.membershipLane==true { Text("Membership support").font(.caption.weight(.semibold)).foregroundStyle(accent) }
     Text(ticket.state.capitalized+" · "+["Standard","Elite priority","Legacy priority"][ticket.priority]).font(.caption)
-    ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? "Support team":"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
+    ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? (ticket.membershipLane==true ? "Membership support team":"Support team"):"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
     if !subject.isEmpty || !requestMessage.isEmpty {
      Text("Your new request draft is kept while you browse.").font(.caption).foregroundStyle(.secondary)
     }
@@ -2781,7 +2784,7 @@ private struct AnuxeveSupportPanel:View{
      if page.tickets.isEmpty{
       Text(page.pageCursor==nil ? "No support requests yet." : "No older requests on this page.").font(.caption).foregroundStyle(.secondary)
      }
-     ForEach(page.tickets){t in Button(t.subject+" · "+t.state){Task{await load(t.id)}}.disabled(busy)}
+     ForEach(page.tickets){t in Button(t.subject+" · "+t.state+(t.membershipLane==true ? " · Membership support":"")){Task{await load(t.id)}}.disabled(busy)}
      if page.pageCursor != nil{
       Button("Most recent requests"){Task{await load(nil)}}.disabled(busy)
      }
@@ -2801,6 +2804,12 @@ private struct AnuxeveSupportPanel:View{
       Text("You can write a draft now. Reconnect and load support before sending.")
        .font(.caption).foregroundStyle(.secondary)
      }
+     if data?.membershipSupport==true || membership {
+      Toggle("Membership support team",isOn:$membership).disabled(busy || unresolved != nil)
+      Text(data?.membershipSupport==true ? "Send this request to the dedicated team in a private thread." :
+           "Membership support is unavailable. Your draft is unchanged. Turn this off to use general support.")
+       .font(.caption).foregroundStyle(.secondary)
+     }
      Picker("Category",selection:$category){ForEach(["help","issue","account","billing"],id:\.self){Text($0.capitalized).tag($0)}}.disabled(busy || unresolved != nil)
      supportField("Subject",field:.subject){TextField("Subject",text:$subject).focused($focused,equals:.subject)}
      supportField("Details",field:.details){TextField("Details",text:$requestMessage,axis:.vertical).lineLimit(3...6).focused($focused,equals:.details)}
@@ -2809,10 +2818,10 @@ private struct AnuxeveSupportPanel:View{
        focused=nil
        issueReview=IssueReview(owner:owner,gateway:session.api.baseURL,epoch:session.sessionGeneration,
                                subject:subject.trimmingCharacters(in:.whitespacesAndNewlines),
-                               message:requestMessage.trimmingCharacters(in:.whitespacesAndNewlines))
+                               message:requestMessage.trimmingCharacters(in:.whitespacesAndNewlines),membership:membership)
       }else{Task{await write("create")}}
      }.buttonStyle(.borderedProminent).tint(accent)
-      .disabled(busy || unresolved != nil || scenePhase != .active || (category != "issue" && !canConfirmMessages) ||
+      .disabled(busy || unresolved != nil || scenePhase != .active || (category != "issue" && !canConfirmMessages) || (membership && data?.membershipSupport != true) ||
                subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty ||
                requestMessage.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty ||
                subject.unicodeScalars.count>120 || requestMessage.unicodeScalars.count>2000)
@@ -2834,7 +2843,8 @@ private struct AnuxeveSupportPanel:View{
    NavigationStack{
     ScrollView{
      VStack(alignment:.leading,spacing:12){
-      Text("This goes to the Anuxeve support team. No logs or screenshots are attached.").font(.footnote)
+      Text(report.membership ? "This goes to the membership support team. No logs or screenshots are attached." :
+           "This goes to the Anuxeve support team. No logs or screenshots are attached.").font(.footnote)
       if !canConfirmMessages {
        Text("Reconnect and load support before sending.").font(.footnote).foregroundStyle(.secondary)
       }
@@ -2847,7 +2857,7 @@ private struct AnuxeveSupportPanel:View{
      ToolbarItem(placement:.cancellationAction){Button("Keep editing"){issueReview=nil}}
      ToolbarItem(placement:.confirmationAction){
       Button("Send"){issueReview=nil;Task{await write("create",report:report)}}
-       .disabled(busy || !canConfirmMessages).accessibilityLabel("Send issue report")
+       .disabled(busy || !canConfirmMessages || (report.membership && data?.membershipSupport != true)).accessibilityLabel("Send issue report")
      }
     }
    }
@@ -2938,16 +2948,17 @@ private struct AnuxeveSupportPanel:View{
   session.ready&&session.sessionGeneration==epoch&&session.viewer?.id==journal.owner&&session.api.baseURL==journal.gateway
  }
  private func clearSentDraft(_ reference:AnuxeveSupportOperation){
-  if reference.action=="create"{subject="";requestMessage=""}
+  if reference.action=="create"{subject="";requestMessage="";membership=false}
   else if reference.action=="reply"{replyDrafts.removeValue(forKey:reference.ticketId)}
  }
  private func write(_ action:String,report:IssueReview?=nil,replyTo:String?=nil)async{
   guard !busy,canConfirmMessages,let journal=recoveryJournal() else{return}
   let epoch=session.sessionGeneration,api=session.api
+  if action=="create",membership,data?.membershipSupport != true{return}
   if action=="create",category=="issue"{
    guard let report,data?.ticket==nil,report.owner==journal.owner,report.gateway==journal.gateway,report.epoch==epoch,
          report.subject==subject.trimmingCharacters(in:.whitespacesAndNewlines),
-         report.message==requestMessage.trimmingCharacters(in:.whitespacesAndNewlines) else{return}
+         report.message==requestMessage.trimmingCharacters(in:.whitespacesAndNewlines),report.membership==membership else{return}
   }else if report != nil{return}
   let outboundBody:String
   if action=="reply"{
@@ -2963,7 +2974,7 @@ private struct AnuxeveSupportPanel:View{
   guard reference.valid else{return}
   let input=AnuxeveSupportWrite(action:action,ticketId:reference.ticketId,clientId:reference.clientId,
    subject:action=="create" ? (report?.subject ?? subject.trimmingCharacters(in:.whitespacesAndNewlines)) : "",category:category,
-   body:outboundBody,messageReceiptVersion:1)
+   body:outboundBody,messageReceiptVersion:1,membershipLane:action=="create" && membership)
   busy=true;error=nil;failedRead=false
   defer{busy=false}
   do{

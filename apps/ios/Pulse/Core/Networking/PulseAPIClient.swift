@@ -2658,15 +2658,16 @@ public struct PulseAPIClient: Sendable {
         }
     }
     public func anuxeveSupport(ticketId:String?=nil,cursor:String?=nil) async throws -> AnuxeveSupportReceipt{
-        let r:AnuxeveSupportReceipt=try await get("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? cursor.map{"?cursor="+q($0)} ?? ""))
+        let r:AnuxeveSupportReceipt=try await signedFreshRead("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? cursor.map{"?cursor="+q($0)} ?? ""))
         guard r.confirmed(owner:userId,expected:ticketId),r.pageCursor==cursor,ticketId != nil || r.ticket == nil else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
         return r
     }
     public func anuxeveSupportWrite(_ input:AnuxeveSupportWrite) async throws -> AnuxeveSupportReceipt{
         var body:[String:Any]=["action":input.action,"ticketId":input.ticketId,"clientId":input.clientId,"subject":input.subject,"category":input.category,"body":input.body]
+        if input.membershipLane{body["membershipLane"]=true}
         if let review=input.closeReview{body["closeReview"]=review}
         if let version=input.messageReceiptVersion{body["messageReceiptVersion"]=version}
-        let raw=try await postRaw("/api/anuxeve/support",body:body)
+        let raw=try await postRaw("/api/anuxeve/support",body:body,rejectsRedirects:true)
         let r=try decoder.decode(AnuxeveSupportReceipt.self,from:raw)
         guard r.confirmed(owner:userId,expected:input.ticketId.isEmpty ? nil:input.ticketId),let ticket=r.ticket else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
         if input.action=="close" {
@@ -2674,7 +2675,7 @@ public struct PulseAPIClient: Sendable {
                   input.closeReview==nil || (r.closedFromReview==input.closeReview && r.closeClientId==input.clientId)
             else{throw Failure(kind:.validation,message:"Support close not confirmed.")}
         }else{
-            guard input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category),
+            guard input.action != "create" || (ticket.subject==input.subject&&ticket.category==input.category&&(ticket.membershipLane==true)==input.membershipLane),
                   input.messageReceiptVersion==1,r.messageReceiptVersion==1,r.messageClientId==input.clientId,
                   let accepted=r.acceptedMessageId,!accepted.isEmpty,
                   r.messages.contains(where:{$0.id==accepted&&$0.role=="user"&&$0.body==input.body})
@@ -8393,6 +8394,7 @@ public struct AnuxeveSupportTicket:Decodable,Sendable,Identifiable{
  public let id:String,ownerId:String,subject:String,category:String,state:String,updatedAt:String
  public let priority:Int
  public let closeReview:String?
+ public let membershipLane:Bool?
 }
 public struct AnuxeveSupportMessage:Decodable,Sendable,Identifiable{
  public let id:String,role:String,body:String,createdAt:String
@@ -8407,12 +8409,13 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
  public let messageReceiptVersion:Int?
  public let acceptedMessageId:String?,messageClientId:String?
  public let recoveryVersion:Int?
+ public let membershipSupport:Bool?
  func confirmed(owner:String,expected:String?)->Bool{
   ownerId==owner && !staff && tickets.count<=30 && messages.count<=100 && (expected==nil || ticket?.id==expected) &&
   (pageCursor.map{(3...150).contains($0.utf8.count)} ?? true) &&
   (nextCursor.map{(3...150).contains($0.utf8.count) && $0 != pageCursor && !tickets.isEmpty} ?? true) &&
   ((pageCursor==nil && nextCursor==nil) || ticket==nil) &&
-  (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority)} &&
+  (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority) && ($0.membershipLane != true || (1...2).contains($0.priority))} &&
   messages.allSatisfy{!$0.id.isEmpty && ["user","staff"].contains($0.role) && !$0.body.isEmpty}
  }
 }
@@ -8420,6 +8423,7 @@ public struct AnuxeveSupportWrite:Equatable,Sendable{
  public var action:String,ticketId:String="",clientId:String="",subject:String="",category:String="help",body:String=""
  public var closeReview:String?=nil
  public var messageReceiptVersion:Int?=nil
+ public var membershipLane=false
 }
 
 struct AnuxeveSupportOperation:Codable,Sendable,Equatable{

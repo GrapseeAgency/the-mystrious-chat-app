@@ -3939,7 +3939,7 @@ class PulseApi(
         return if(observation is PulseResult.Success&&observation.value.confirmsSave(settings,operation))observation else written
     }
     suspend fun anuxeveSupport(owner:String,ticketId:String?,cursor:String?):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
-        get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:cursor?.let{"?cursor="+anuxeveQuery(it)}?:"")){
+        get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:cursor?.let{"?cursor="+anuxeveQuery(it)}?:""), fresh = true){
             val receipt=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,ticketId)
             require(receipt.pageCursor==cursor&&(ticketId!=null||receipt.ticket==null))
             receipt
@@ -3947,13 +3947,15 @@ class PulseApi(
     suspend fun anuxeveSupportWrite(owner:String,input:app.pulse.protocol.AnuxeveSupportWrite):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
         post("/api/anuxeve/support",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId);put("subject",input.subject);put("category",input.category);put("body",input.body)
+            if(input.membershipLane)put("membershipLane",true)
             input.closeReview?.let { put("closeReview",it) }
             input.messageReceiptVersion?.let { put("messageReceiptVersion",it) }
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,input.ticketId.ifBlank{null}).also{r->
             val ticket=requireNotNull(r.ticket)
             if(input.action=="close")require(input.ticketId.isNotBlank()&&ticket.state=="closed"&&
                 (input.closeReview==null||(r.closedFromReview==input.closeReview&&r.closeClientId==input.clientId)))
-            if(input.action=="create")require(ticket.subject==input.subject&&ticket.category==input.category)
+            if(input.action=="create")require(ticket.subject==input.subject&&ticket.category==input.category&&
+                (ticket.membershipLane==true)==input.membershipLane)
             if(input.action!="close"){
                 val accepted=r.acceptedMessageId
                 require(input.messageReceiptVersion==1&&r.messageReceiptVersion==1&&r.messageClientId==input.clientId&&

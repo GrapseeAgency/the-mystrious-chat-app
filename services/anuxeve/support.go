@@ -13,15 +13,31 @@ import(
  "unicode/utf8"
 )
 type supportTicket struct{
- ID string `json:"id"`; OwnerID string `json:"ownerId"`; Subject string `json:"subject"`; Category string `json:"category"`; State string `json:"state"`; Priority int `json:"priority"`; UpdatedAt time.Time `json:"updatedAt"`; CloseReview string `json:"closeReview,omitempty"`
+ ID string `json:"id"`; OwnerID string `json:"ownerId"`; Subject string `json:"subject"`; Category string `json:"category"`; State string `json:"state"`; Priority int `json:"priority"`; UpdatedAt time.Time `json:"updatedAt"`; CloseReview string `json:"closeReview,omitempty"`; MembershipLane bool `json:"membershipLane,omitempty"`
 }
 type supportMessage struct{
  ID string `json:"id"`; Role string `json:"role"`; Body string `json:"body"`; CreatedAt time.Time `json:"createdAt"`
 }
-const supportColumns="id,owner_id,subject,category,state,priority,updated_at"
-func scanSupport(r interface{Scan(...any)error})(supportTicket,error){var t supportTicket;err:=r.Scan(&t.ID,&t.OwnerID,&t.Subject,&t.Category,&t.State,&t.Priority,&t.UpdatedAt);return t,err}
-func supportStaff(ctx context.Context,tx *sql.Tx,actor string)(bool,error){
- var allowed bool;err:=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM support_staff WHERE account_id=$1 AND enabled)",actor).Scan(&allowed);return allowed,err
+const supportLane = "coalesce((to_jsonb(support_tickets)->>'membership_lane')::boolean,false)"
+const supportColumns = "id,owner_id,subject,category,state,priority,updated_at," + supportLane
+const supportTicketScope = "id=$1 AND ((NOT $2 AND owner_id=$3) OR ($2 AND ($4 OR NOT " + supportLane + ")))"
+func scanSupport(r interface{Scan(...any)error})(supportTicket,error){var t supportTicket;err:=r.Scan(&t.ID,&t.OwnerID,&t.Subject,&t.Category,&t.State,&t.Priority,&t.UpdatedAt,&t.MembershipLane);return t,err}
+type supportRole struct{ staff, membership bool }
+func supportStaff(ctx context.Context,tx *sql.Tx,actor string)(supportRole,error){
+ var role supportRole
+ err:=tx.QueryRowContext(ctx,`SELECT enabled,
+  enabled AND coalesce((to_jsonb(support_staff)->>'membership_support')::boolean,false)
+  FROM support_staff WHERE account_id=$1`,actor).Scan(&role.staff,&role.membership)
+ if errors.Is(err,sql.ErrNoRows){err=nil}
+ return role,err
+}
+func membershipSupportAvailable(ctx context.Context,tx *sql.Tx)(bool,error){
+ var ready bool
+ err:=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
+  WHERE attrelid=to_regclass('support_tickets') AND attname='membership_lane' AND NOT attisdropped)
+  AND EXISTS(SELECT 1 FROM support_staff WHERE enabled
+   AND coalesce((to_jsonb(support_staff)->>'membership_support')::boolean,false))`).Scan(&ready)
+ return ready,err
 }
 // Optional optimistic-concurrency revision, not an authorization token.
 // Do not let another ticket, viewer or staff-mode observation confirm it.
@@ -42,18 +58,29 @@ func parseSupportPage(raw string)(supportPage,error){
  page.key=key;page.at=time.UnixMicro(n).UTC();return page,nil
 }
 
-func supportSnapshot(ctx context.Context,tx *sql.Tx,actor string,staff bool,id string,page supportPage)(map[string]any,error){
- allowed,err:=supportStaff(ctx,tx,actor);if err!=nil{return nil,err};if staff&&!allowed{return nil,fail(403,"Support staff access required.")}
- out:=map[string]any{"ownerId":actor,"canStaff":allowed,"staff":staff,"messageReceiptVersion":1,"recoveryVersion":1,"tickets":[]supportTicket{},"ticket":nil,"messages":[]supportMessage{}}
+func supportSnapshot(ctx context.Context,tx *sql.Tx,actor string,staff bool,id string,page supportPage,laneOnly bool)(map[string]any,error){
+ role,err:=supportStaff(ctx,tx,actor);if err!=nil{return nil,err}
+ if staff&&!role.staff||laneOnly&&(!staff||!role.membership){return nil,fail(403,"Support staff access required.")}
+ out:=map[string]any{"ownerId":actor,"canStaff":role.staff,"staff":staff,"messageReceiptVersion":1,"recoveryVersion":1,"tickets":[]supportTicket{},"ticket":nil,"messages":[]supportMessage{}}
+ if !staff&&id==""{
+  m,e:=membershipAt(ctx,tx,actor);if e!=nil{return nil,e}
+  if oneOf(m.Tier,"elite","legacy"){
+   ready,e:=membershipSupportAvailable(ctx,tx);if e!=nil{return nil,e}
+   if ready{out["membershipSupport"]=true}
+  }
+ }
  if id!=""{
-  t,err:=scanSupport(tx.QueryRowContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE id=$1 AND ($2 OR owner_id=$3)",id,staff,actor));if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Ticket unavailable.")};if err!=nil{return nil,err}
+  t,err:=scanSupport(tx.QueryRowContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE "+supportTicketScope,id,staff,actor,role.membership));if errors.Is(err,sql.ErrNoRows){return nil,fail(404,"Ticket unavailable.")};if err!=nil{return nil,err}
   if t.State=="open"{t.CloseReview=supportCloseReview(t,actor,staff)}
   rows,err:=tx.QueryContext(ctx,"SELECT id,author_role,body,created_at FROM support_messages WHERE ticket_id=$1 ORDER BY created_at,id LIMIT 100",id);if err!=nil{return nil,err};defer rows.Close();messages:=[]supportMessage{}
   for rows.Next(){var m supportMessage;if err=rows.Scan(&m.ID,&m.Role,&m.Body,&m.CreatedAt);err!=nil{return nil,err};messages=append(messages,m)};if err=rows.Err();err!=nil{return nil,err};out["ticket"]=t;out["messages"]=messages;return out,nil
  }
  var rows *sql.Rows
- if staff{
-  rows,err=tx.QueryContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE state='open' AND $1<>'' ORDER BY priority DESC,updated_at,id LIMIT 30",actor)
+ if laneOnly{
+  ready,e:=membershipSupportAvailable(ctx,tx);if e!=nil{return nil,e};if !ready{return out,nil}
+  rows,err=tx.QueryContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE state='open' AND membership_lane ORDER BY priority DESC,updated_at,id LIMIT 30")
+ }else if staff{
+  rows,err=tx.QueryContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE state='open' AND ($1 OR NOT "+supportLane+") ORDER BY priority DESC,updated_at,id LIMIT 30",role.membership)
  }else{
   // Preserve the existing mixed sort and the database timestamp's exact resolution.
   rows,err=tx.QueryContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE owner_id=$1 AND ($2='' OR updated_at<$3 OR (updated_at=$3 AND id>$2)) ORDER BY updated_at DESC,id LIMIT $4",actor,page.key,page.at,supportPageSize+1)
@@ -73,36 +100,48 @@ func(s *server) supportRead(w http.ResponseWriter,r *http.Request)error{
  actor,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,actor);err!=nil{return err}
  q:=r.URL.Query();staff,id,raw:=q.Get("staff")=="1",q.Get("ticketId"),q.Get("cursor")
+ lane:=q.Get("lane")
+ if lane!=""&&(!staff||id!=""||lane!="membership"){return fail(400,"Invalid support queue.")}
  if raw!=""&&(staff||id!=""){return fail(400,"Support paging is only available in your request list.")}
  page,err:=parseSupportPage(raw);if err!=nil{return err}
- out,err:=supportSnapshot(ctx,tx,actor,staff,id,page);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,out);return nil
+ out,err:=supportSnapshot(ctx,tx,actor,staff,id,page,lane=="membership");if err!=nil{return err};if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,out);return nil
 }
-type supportInput struct{Action string `json:"action"`; TicketID string `json:"ticketId"`; ClientID string `json:"clientId"`; Subject string `json:"subject"`; Category string `json:"category"`; Body string `json:"body"`; Staff bool `json:"staff"`; CloseReview *string `json:"closeReview"`; MessageReceiptVersion int `json:"messageReceiptVersion"`}
+type supportInput struct{Action string `json:"action"`; TicketID string `json:"ticketId"`; ClientID string `json:"clientId"`; Subject string `json:"subject"`; Category string `json:"category"`; Body string `json:"body"`; Staff bool `json:"staff"`; CloseReview *string `json:"closeReview"`; MessageReceiptVersion int `json:"messageReceiptVersion"`; MembershipLane bool `json:"membershipLane"`}
 func(s *server) supportWrite(w http.ResponseWriter,r *http.Request)error{
  actor,err:=s.actor(r);if err!=nil{return err};var b supportInput;if err=decode(w,r,&b);err!=nil{return err}
  b.Body=strings.TrimSpace(b.Body);b.Subject=strings.TrimSpace(b.Subject)
  if !oneOf(b.Action,"create","reply","close")||b.Action!="close"&&(len(b.ClientID)<16||len(b.ClientID)>128||b.Body==""||utf8.RuneCountInString(b.Body)>2000){return fail(400,"Invalid support request.")}
  if b.CloseReview!=nil&&(b.Action!="close"||len(*b.CloseReview)!=67||len(b.ClientID)<16||len(b.ClientID)>128){return fail(400,"Invalid support close review.")}
+ if b.MembershipLane&&(b.Action!="create"||b.Staff||b.MessageReceiptVersion!=1){return fail(400,"Invalid membership request.")}
  if b.MessageReceiptVersion!=0&&(b.MessageReceiptVersion!=1||b.Action=="close"){return fail(400,"Invalid support receipt version.")}
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{Isolation:sql.LevelSerializable});if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,actor);err!=nil{return err}
  if err=validSession(ctx,tx,r,actor);err!=nil{return err}
- staff,err:=supportStaff(ctx,tx,actor);if err!=nil{return err};if b.Staff&&!staff{return fail(403,"Support staff access required.")}
+ staff,err:=supportStaff(ctx,tx,actor);if err!=nil{return err};if b.Staff&&!staff.staff{return fail(403,"Support staff access required.")}
  id:=b.TicketID;var acceptedMessage string;role:="user";if b.Staff{role="staff"}
  if b.Action=="create"{
   if b.Staff||b.Subject==""||utf8.RuneCountInString(b.Subject)>120||!oneOf(b.Category,"help","issue","account","billing"){return fail(400,"Invalid ticket.")}
   var oldSubject,oldCategory,oldBody string
-  err=tx.QueryRowContext(ctx,"SELECT t.id,t.subject,t.category,m.body,m.id FROM support_tickets t JOIN support_messages m ON m.ticket_id=t.id AND m.author_id=t.owner_id AND m.client_id=t.client_id WHERE t.owner_id=$1 AND t.client_id=$2",actor,b.ClientID).Scan(&id,&oldSubject,&oldCategory,&oldBody,&acceptedMessage)
-  if err==nil{if oldSubject!=b.Subject||oldCategory!=b.Category||oldBody!=b.Body{return fail(409,"Request ID already used.")}}else if errors.Is(err,sql.ErrNoRows){
+  var priorLane bool
+  err=tx.QueryRowContext(ctx,"SELECT t.id,t.subject,t.category,m.body,m.id,coalesce((to_jsonb(t)->>'membership_lane')::boolean,false) FROM support_tickets t JOIN support_messages m ON m.ticket_id=t.id AND m.author_id=t.owner_id AND m.client_id=t.client_id WHERE t.owner_id=$1 AND t.client_id=$2",actor,b.ClientID).Scan(&id,&oldSubject,&oldCategory,&oldBody,&acceptedMessage,&priorLane)
+  if err==nil{if oldSubject!=b.Subject||oldCategory!=b.Category||oldBody!=b.Body||priorLane!=b.MembershipLane{return fail(409,"Request ID already used.")}}else if errors.Is(err,sql.ErrNoRows){
    var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM support_tickets WHERE owner_id=$1 AND (state='open' OR created_at>now()-interval '1 day')",actor).Scan(&n);err!=nil{return err};if n>=10{return fail(429,"Too many recent or open tickets.")}
    m,e:=membershipAt(ctx,tx,actor);if e!=nil{return e};priority:=0;if m.Tier=="elite"{priority=1};if m.Tier=="legacy"{priority=2}
    id,err=randomHex(16);if err!=nil{return err}
-   if _,err=tx.ExecContext(ctx,"INSERT INTO support_tickets(id,owner_id,client_id,subject,category,priority) VALUES($1,$2,$3,$4,$5,$6)",id,actor,b.ClientID,b.Subject,b.Category,priority);err!=nil{return err}
+   if b.MembershipLane{
+    if !oneOf(m.Tier,"elite","legacy"){return fail(403,"Elite membership required.")}
+    ready,e:=membershipSupportAvailable(ctx,tx);if e!=nil{return e}
+    if !ready{return fail(409,"Membership support is unavailable.")}
+    _,err=tx.ExecContext(ctx,"INSERT INTO support_tickets(id,owner_id,client_id,subject,category,priority,membership_lane) VALUES($1,$2,$3,$4,$5,$6,true)",id,actor,b.ClientID,b.Subject,b.Category,priority)
+   }else{
+    _,err=tx.ExecContext(ctx,"INSERT INTO support_tickets(id,owner_id,client_id,subject,category,priority) VALUES($1,$2,$3,$4,$5,$6)",id,actor,b.ClientID,b.Subject,b.Category,priority)
+   }
+   if err!=nil{return err}
    mid,e:=randomHex(16);if e!=nil{return e};if _,err=tx.ExecContext(ctx,"INSERT INTO support_messages(id,ticket_id,author_id,author_role,client_id,body) VALUES($1,$2,$3,'user',$4,$5)",mid,id,actor,b.ClientID,b.Body);err!=nil{return err}
    acceptedMessage=mid
   }else{return err}
  }else{
-  t,e:=scanSupport(tx.QueryRowContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE id=$1 AND ($2 OR owner_id=$3) FOR UPDATE",id,b.Staff,actor));if errors.Is(e,sql.ErrNoRows){return fail(404,"Ticket unavailable.")};if e!=nil{return e}
+  t,e:=scanSupport(tx.QueryRowContext(ctx,"SELECT "+supportColumns+" FROM support_tickets WHERE "+supportTicketScope+" FOR UPDATE",id,b.Staff,actor,staff.membership));if errors.Is(e,sql.ErrNoRows){return fail(404,"Ticket unavailable.")};if e!=nil{return e}
   if b.Action=="close"{
    // Older clients may omit the revision. A reviewed native request never
    // falls back to legacy behavior or treats an unrelated close as its own.
@@ -119,7 +158,7 @@ func(s *server) supportWrite(w http.ResponseWriter,r *http.Request)error{
    }else{return err}
   }
  }
- out,err:=supportSnapshot(ctx,tx,actor,b.Staff,id,supportPage{});if err!=nil{return err}
+ out,err:=supportSnapshot(ctx,tx,actor,b.Staff,id,supportPage{},false);if err!=nil{return err}
  if b.MessageReceiptVersion==1{
   if acceptedMessage==""{return errors.New("missing accepted support message")}
   // Only the actor who supplied this ID receives the receipt; ordinary

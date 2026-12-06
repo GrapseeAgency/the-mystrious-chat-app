@@ -726,6 +726,10 @@ CREATE TABLE IF NOT EXISTS support_messages(
  client_id text NOT NULL,body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 2000),
  created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(ticket_id,author_id,client_id)
 );
+ALTER TABLE support_staff ADD COLUMN IF NOT EXISTS membership_support boolean NOT NULL DEFAULT false;
+ALTER TABLE support_tickets ADD COLUMN IF NOT EXISTS membership_lane boolean NOT NULL DEFAULT false;
+CREATE INDEX IF NOT EXISTS support_membership_queue_idx ON support_tickets(priority DESC,updated_at,id)
+ WHERE state='open' AND membership_lane;
 CREATE INDEX IF NOT EXISTS support_owner_idx ON support_tickets(owner_id,updated_at DESC);
 CREATE INDEX IF NOT EXISTS support_queue_idx ON support_tickets(state,priority DESC,updated_at);
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS retirement_revision bigint NOT NULL DEFAULT 0;
