@@ -46,6 +46,9 @@ struct ThreadView: View {
     @State private var readOwner: PulseReadSurfaces.Owner?
     let readAuthority: PulseReadAuthority
     @Environment(\.scenePhase) private var readScenePhase
+    @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
+    @State private var privacyReadTicket = UUID()
+    @State private var privacyRefresh = PulseCoalescedRefresh()
     @State private var tailScrollRevision = 0
     @State private var cachedCursor: PulseCachedThreadCursor?
     @State private var hasEarlierCachedReplies = false
@@ -295,6 +298,13 @@ struct ThreadView: View {
         .background {
             if let readOwner { PulseReadPresentationAnchor(session: session, owner: readOwner.id) }
         }
+        .background {
+            if let settings = session.prefs {
+                PulseRoomPrivacyBinding(settings: settings, evidence: privacyEvidence, session: session, room: conversation.id)
+            } else {
+                PulseWindowPrivacyShield(policy: { true })
+            }
+        }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .sheet(isPresented: $showPollComposer, onDismiss: { pollComposerScope = nil }) {
@@ -326,7 +336,22 @@ struct ThreadView: View {
                 if !windowLoading { windowRefresh.request { await load() } }
             }
         }
-        .onReceive(session.signals) { handle(signal: $0) }
+        .task(id: "thread-privacy:\(session.sessionGeneration):\(readScenePhase):\(scopeVisible)") {
+            guard scopeVisible, readScenePhase == .active else { return }
+            while !Task.isCancelled {
+                privacyEvidence.expireIfNeeded()
+                await privacyRefresh.request { await refreshThreadPrivacy() }.value
+                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+            }
+        }
+        .onReceive(session.signals) { signal in
+            if case .conversationUpdated(let room, _) = signal, room == conversation.id {
+                privacyReadTicket = UUID()
+                privacyEvidence.invalidate()
+                privacyRefresh.request { await refreshThreadPrivacy() }
+            }
+            handle(signal: signal)
+        }
         .onChange(of: scopeReadRevision) { _, _ in requestScopeRefresh() }
         .onChange(of: session.readStateRevision(conversation.id)) { _, _ in requestScopeRefresh() }
         .onChange(of: session.connected) { _, connected in if connected { requestScopeRefresh() } }
@@ -417,6 +442,7 @@ struct ThreadView: View {
                 if !attachmentParked { attachmentRecoveryChecked = false }
             }
             scopeVisible = false
+            privacyReadTicket = UUID(); privacyRefresh.cancel()
             pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
             scopeRefresh.cancel()
             windowRefresh.cancel()
@@ -825,6 +851,33 @@ struct ThreadView: View {
             if visible.count != replies.count {
                 replies = visible
                 lightbox = nil
+            }
+        }
+    }
+
+    private func refreshThreadPrivacy() async {
+        guard scopeVisible, readScenePhase == .active, session.isForeground,
+              let owner = session.viewer?.id else { return }
+        let client = session.api, epoch = session.sessionGeneration, store = session.store
+        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        let request = UUID()
+        privacyReadTicket = request
+        let privacyRead = session.prefs?.screenPrivacyRead(conversationId: conversation.id)
+        do {
+            let result = try await client.conversationDetail(id: conversation.id, userId: owner)
+            guard !Task.isCancelled, privacyReadTicket == request, scopeVisible, session.isForeground,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            privacyEvidence.adopt(result.screenPrivacy, owner: owner, room: conversation.id, generation: epoch)
+            if let privacyRead, let value = result.myScreenPrivacy {
+                session.prefs?.adoptServerScreenPrivacy(privacyRead, on: value)
+            }
+        } catch {
+            guard !Task.isCancelled, privacyReadTicket == request,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            if let failure = error as? PulseAPIClient.Failure, [403, 404, 410].contains(failure.status ?? 0) {
+                privacyEvidence.invalidate()
+            } else {
+                privacyEvidence.expireIfNeeded()
             }
         }
     }

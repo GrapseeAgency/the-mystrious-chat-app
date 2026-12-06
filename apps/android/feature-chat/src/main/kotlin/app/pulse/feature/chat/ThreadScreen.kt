@@ -168,11 +168,33 @@ class ThreadViewModel @Inject constructor(
     val failedReplies = repo.observeFailedThreadReplies(conversationId, rootId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Section 13 item 11 - the thread's lightbox dialog rides the room's
-     * personal screen-privacy state (the room-level group flag stays covered
-     * by the room surface's own lease; unknown personal state veils). */
     val personalScreenPrivacy = repo.observePersonalScreenPrivacy(conversationId)
         .stateIn(viewModelScope, SharingStarted.Eagerly, app.pulse.domain.model.PersonalScreenPrivacy())
+
+    private val _sharedScreenPrivacy = MutableStateFlow<Boolean?>(null)
+    private val screenPrivacyFence = java.util.concurrent.atomic.AtomicLong()
+    val sharedScreenPrivacy = _sharedScreenPrivacy.asStateFlow()
+
+    suspend fun refreshScreenPrivacy() {
+        val revision = screenPrivacyFence.incrementAndGet()
+        val target = threadRepository
+        val epoch = target.attachmentSessionKey()
+        if (epoch == null || repo.attachmentSessionKey() != epoch) {
+            _sharedScreenPrivacy.value = null
+            return
+        }
+        val response = target.groupMeta(conversationId)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (screenPrivacyFence.get() == revision) {
+            _sharedScreenPrivacy.value = response.getOrNull()?.screenPrivacy
+                ?.takeIf { target.attachmentSessionKey() == epoch && repo.attachmentSessionKey() == epoch }
+        }
+    }
+
+    fun invalidateScreenPrivacy() {
+        screenPrivacyFence.incrementAndGet()
+        _sharedScreenPrivacy.value = null
+    }
 
     private val recoveryActions = mutableSetOf<String>()
 
@@ -266,6 +288,7 @@ class ThreadViewModel @Inject constructor(
                     else -> null
                 }
                 if (changedRoom == conversationId) { refreshUnread(); threadRefresh.request() }
+                if (event is PulseEvent.SettingsChanged) invalidateScreenPrivacy()
                 if (event is PulseEvent.OutboxDropped && event.conversationId == conversationId && event.threadRootId == rootId) {
                     _state.value = _state.value.copy(
                         notice = RoomNotice(event.reason, isError = true),
@@ -525,18 +548,25 @@ fun ThreadScreen(
     val cachedReplies by viewModel.replies.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val failedReplies by viewModel.failedReplies.collectAsStateWithLifecycle()
-    // Section 13 item 11 - the lightbox dialog below leases its own window
-    // with the room's personal screen-privacy state (unknown veils).
     val personalPrivacy by viewModel.personalScreenPrivacy.collectAsStateWithLifecycle()
-    val threadSecure = personalPrivacy.on != false
+    val sharedPrivacy by viewModel.sharedScreenPrivacy.collectAsStateWithLifecycle()
+    val revealLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    val threadPhase by revealLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val threadSecure = personalPrivacy.on != false || sharedPrivacy != false ||
+        !threadPhase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    app.pulse.ui.security.SecureWindowProtection(threadSecure)
     var discardConfirm by remember { mutableStateOf<String?>(null) }
     val revealScope = androidx.compose.runtime.rememberCoroutineScope()
-    val revealLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
     LaunchedEffect(viewModel, revealLifecycle) {
         revealLifecycle.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
             // A foreground return is a catch-up boundary even when relay state
             // stayed true. Queue a trailing load if another load is still busy.
-            while (true) { viewModel.retry(); kotlinx.coroutines.delay(15_000) }
+            viewModel.invalidateScreenPrivacy()
+            while (true) {
+                viewModel.retry()
+                viewModel.refreshScreenPrivacy()
+                kotlinx.coroutines.delay(15_000)
+            }
         }
     }
     val clipboard = LocalClipboardManager.current

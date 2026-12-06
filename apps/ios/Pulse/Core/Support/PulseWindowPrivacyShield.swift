@@ -209,3 +209,51 @@ struct PulseWindowPrivacyShield: UIViewRepresentable {
     func updateUIView(_ view: Anchor, context: Context) { view.policy = policy }
     static func dismantleUIView(_ view: Anchor, coordinator: ()) { view.detach() }
 }
+
+@MainActor
+final class PulseRoomPrivacyEvidence: ObservableObject {
+    private struct Receipt {
+        let owner: String
+        let room: String
+        let generation: UUID
+        let shared: Bool
+        let expiresAt: TimeInterval
+    }
+    @Published private var receipt: Receipt?
+
+    func adopt(_ shared: Bool?, owner: String, room: String, generation: UUID) {
+        receipt = shared.map {
+            Receipt(owner: owner, room: room, generation: generation, shared: $0,
+                    expiresAt: ProcessInfo.processInfo.systemUptime + 24)
+        }
+    }
+
+    func invalidate() { receipt = nil }
+
+    func expireIfNeeded() {
+        if let receipt, ProcessInfo.processInfo.systemUptime >= receipt.expiresAt { invalidate() }
+    }
+
+    func shared(owner: String?, room: String, generation: UUID) -> Bool? {
+        guard let receipt, receipt.owner == owner, receipt.room == room, receipt.generation == generation,
+              ProcessInfo.processInfo.systemUptime < receipt.expiresAt else { return nil }
+        return receipt.shared
+    }
+}
+
+struct PulseRoomPrivacyBinding: View {
+    @ObservedObject var settings: PulsePrefs
+    @ObservedObject var evidence: PulseRoomPrivacyEvidence
+    let session: PulseSession
+    let room: String
+
+    var body: some View {
+        PulseWindowPrivacyShield(policy: { [weak evidence, weak settings, weak session] in
+            guard let evidence, let settings, let session, settings.viewer?.id == session.viewer?.id,
+                  session.ready else { return true }
+            return PulseScreenSecurityPolicy.requiresProtection(
+                room: evidence.shared(owner: session.viewer?.id, room: room, generation: session.sessionGeneration),
+                personal: settings.screenPrivacy[room])
+        })
+    }
+}
