@@ -5250,49 +5250,42 @@ internal fun PollCard(
     }
 }
 
-/**
- * Wave 2 link preview card (spec §1 row 8) - thumbnail (≤120dp, clipped),
- * title, 2-line description, siteName/host + Link glyph; tap opens the URL
- * in the browser (custom tab not required for this wave).
- */
+/** A received preview is metadata, never a request to fetch a remote tracking image. */
 @Composable
 private fun LinkPreviewCard(
     preview: LinkPreviewInfo,
     mine: Boolean,
 ) {
     val context = LocalContext.current
-    val host = remember(preview.url) {
-        runCatching { java.net.URI(preview.url).host }.getOrNull()
+    val destination = remember(preview.url) {
+        val raw = preview.url
+        if (raw.length !in 1..2048 || raw.any { it <= ' ' || it == '\\' || it == '\u007f' }) null
+        else runCatching { java.net.URI(raw) }.getOrNull()?.takeIf {
+            it.scheme?.lowercase(java.util.Locale.ROOT) in setOf("http", "https") &&
+                !it.host.isNullOrBlank() && it.rawUserInfo == null && it.port in -1..65535 && it.port != 0
+        }
     }
+    val host = destination?.host
     Column(
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(if (mine) Color.White.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface.copy(alpha = 0.75f))
-            .clickable {
-                runCatching {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(preview.url))
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    context.startActivity(intent)
+            .clickable(enabled = destination != null, role = Role.Button) {
+                destination?.let { target ->
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(target.toASCIIString())).apply {
+                            addCategory(Intent.CATEGORY_BROWSABLE)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(intent)
+                    }
                 }
             }
             .padding(8.dp),
     ) {
-        preview.imageUrl?.takeIf { it.isNotBlank() }?.let { image ->
-            AsyncImage(
-                model = MediaSupport.anyMediaUrl(image),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 120.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-            )
-            Spacer(Modifier.height(6.dp))
-        }
         Text(
-            preview.title?.takeIf { it.isNotBlank() } ?: preview.url,
+            preview.title?.takeIf { it.isNotBlank() } ?: host ?: "Link",
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
             color = if (mine) Color.White else MaterialTheme.colorScheme.onSurface,
@@ -5318,7 +5311,7 @@ private fun LinkPreviewCard(
             )
             Spacer(Modifier.width(4.dp))
             Text(
-                preview.siteName?.takeIf { it.isNotBlank() } ?: host ?: preview.url,
+                host ?: "Link unavailable",
                 style = MaterialTheme.typography.labelSmall,
                 color = if (mine) Color.White.copy(alpha = 0.65f) else MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

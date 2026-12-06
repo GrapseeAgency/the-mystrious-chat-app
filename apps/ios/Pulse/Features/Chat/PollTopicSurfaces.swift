@@ -506,60 +506,32 @@ struct TopicBar: View {
 
 // link preview card
 
-/// Open-Graph card under the bubble text (suppressed on poll rows). Until
-/// the unfurl envelope lands the row stays plain text - loading/failure
-/// render nothing here by design.
+/// Only text from the signed preview is presented. In particular, receiving
+/// a message must not contact the preview's third-party thumbnail host.
 struct LinkPreviewCard: View {
     let preview: WireLinkPreview
 
-    private var urlString: String? {
-        guard let url = preview.url, !url.isEmpty else { return nil }
-        return url
+    private var destination: URL? {
+        guard let raw = preview.url, (1...2048).contains(raw.utf8.count),
+              raw.unicodeScalars.allSatisfy({ $0.value > 32 && $0.value != 127 && $0.value != 92 }),
+              let components = URLComponents(string: raw),
+              let scheme = components.scheme?.lowercased(), ["http", "https"].contains(scheme),
+              components.user == nil, components.password == nil,
+              components.port.map({ (1...65535).contains($0) }) ?? true,
+              let target = components.url, let host = target.host, !host.isEmpty else { return nil }
+        return target
     }
 
     private var displayTitle: String {
         if let title = preview.title, !title.isEmpty { return title }
-        return urlString ?? "Link"
-    }
-
-    private var host: String {
-        URL(string: urlString ?? "")?.host ?? ""
-    }
-
-    private var footer: String {
-        if let siteName = preview.siteName, !siteName.isEmpty { return siteName }
-        return host.isEmpty ? "Link" : host
-    }
-
-    private var imageURL: URL? {
-        // R45 re-audit: link-preview images are EXTERNAL og:image URLs from
-        // the linked site - they must stay on plain AsyncImage. Routing them
-        // through the authenticated media fetch would leak the session token
-        // to a third-party host (PulseMediaImage pins the token to the
-        // gateway origin for exactly this reason).
-        PulseEndpoints.mediaURL(preview.imageUrl)
+        return destination?.host ?? "Link"
     }
 
     var body: some View {
         Button {
-            if let urlString, let url = URL(string: urlString) {
-                UIApplication.shared.open(url)
-            }
+            if let destination { UIApplication.shared.open(destination) }
         } label: {
             VStack(alignment: .leading, spacing: 5) {
-                if let imageURL {
-                    AsyncImage(url: imageURL) { phase in
-                        if let image = phase.image {
-                            image.resizable().scaledToFill()
-                        } else {
-                            Rectangle().fill(.quaternary)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 120)
-                    .clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                }
                 Text(displayTitle)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
@@ -570,9 +542,10 @@ struct LinkPreviewCard: View {
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
-                Label(footer, systemImage: "link")
+                Label(destination?.host ?? "Link unavailable", systemImage: "link")
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(PulseTheme.emerald)
+                    .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(9)
@@ -580,5 +553,6 @@ struct LinkPreviewCard: View {
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(Color.primary.opacity(0.08), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .disabled(destination == nil)
     }
 }
