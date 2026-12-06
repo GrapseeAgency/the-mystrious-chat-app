@@ -1672,12 +1672,13 @@ class ChatRoomViewModel @Inject constructor(
     // ── Wave 2: view-once consumption (spec §1 rows 6/7) ───────────────
 
     /** Render only after this request receives a one-time grant. */
-    suspend fun consumeViewOnce(message: Message, expectedViewerId: String?): Message? {
+    suspend fun consumeViewOnce(message: Message, expectedViewerId: String?,
+        isPresented: () -> Boolean): app.pulse.domain.repository.ViewedOncePhoto? {
         val bound = repo.boundToCurrentAccount()
         if (expectedViewerId == null || bound.viewerId != expectedViewerId || message.conversationId != conversationId) return null
-        val granted = bound.consumeViewOnce(message.id)
+        val granted = bound.openReviewedViewOnce(message, isPresented)
             .onFailure { notify(it.message ?: "Couldn't open this photo", isError = true) }.getOrNull()
-        return granted.takeIf { bound.viewerId == expectedViewerId && repo.viewerId == expectedViewerId }
+        return granted?.takeIf { it.isCurrent() && bound.viewerId == expectedViewerId && repo.viewerId == expectedViewerId }
     }
 
     // ── Wave 2: polls (spec §1 rows 2/3/4) ─────────────────────────────

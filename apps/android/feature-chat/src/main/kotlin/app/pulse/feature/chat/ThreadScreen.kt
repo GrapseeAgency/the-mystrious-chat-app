@@ -484,11 +484,11 @@ class ThreadViewModel @Inject constructor(
     }
 
     /** Render only after this request receives a one-time grant. */
-    suspend fun consumeViewOnce(message: Message): Message? {
+    suspend fun consumeViewOnce(message: Message, isPresented: () -> Boolean): app.pulse.domain.repository.ViewedOncePhoto? {
         if (message.conversationId != conversationId) return null
-        val granted = repo.consumeViewOnce(message.id)
+        val granted = repo.openReviewedViewOnce(message, isPresented)
             .onFailure { notify(it.message ?: "Couldn't open this photo", isError = true) }.getOrNull()
-        return granted.takeIf { !_state.value.unavailable && threadRootAvailable(parent.value, conversationId, rootId) }
+        return granted?.takeIf { it.isCurrent() && !_state.value.unavailable && threadRootAvailable(parent.value, conversationId, rootId) }
     }
 
     /** Wave 2 transcript pill (thread parity with the room strip). */
@@ -569,6 +569,10 @@ fun ThreadScreen(
 
     val draft = state.draft
     var lightboxTarget by remember { mutableStateOf<Message?>(null) }
+    var oncePhoto by remember { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
+    LaunchedEffect(lightboxTarget?.id) {
+        if (oncePhoto?.message?.id != lightboxTarget?.id) oncePhoto = null
+    }
     val motionPhase by revealLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val motionFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     val confirmationScope = if(readingEnabled && !state.unavailable && lightboxTarget==null &&
@@ -602,13 +606,18 @@ fun ThreadScreen(
         )
     }
     var openingViewOnce by remember(viewModel.rootId) { mutableStateOf(false) }
+    val oncePresentation = rememberViewOncePresentation(viewModel.rootId to viewerId,
+        readingEnabled && parent != null && !state.unavailable && discardConfirm == null)
     fun openViewOnce(target: Message) {
-        if (openingViewOnce || lightboxTarget != null) return
+        val stillPresented = oncePresentation.capture()
+        if (!stillPresented() || openingViewOnce || lightboxTarget != null) return
         openingViewOnce = true
         revealScope.launch {
             try {
-                viewModel.consumeViewOnce(target)?.let {
-                    if (revealLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) lightboxTarget = it
+                viewModel.consumeViewOnce(target, stillPresented)?.let {
+                    if (it.isCurrent() && revealLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                        oncePhoto = it; lightboxTarget = it.message
+                    }
                 }
             } finally { openingViewOnce = false }
         }
@@ -973,7 +982,9 @@ fun ThreadScreen(
     }
 
     lightboxTarget?.let { target ->
-        ImageLightbox(message = target, secure = threadSecure, onDismiss = { lightboxTarget = null })
+        ImageLightbox(message = target, secure = threadSecure, oncePhoto = oncePhoto, onDismiss = {
+            lightboxTarget = null; oncePhoto = null
+        })
     }
 }
 

@@ -1456,6 +1456,55 @@ class PulseApi(
         }
     }
 
+    internal suspend fun claimReviewedViewOnce(owner: String, room: String, id: String,
+        parent: String?, sender: String): PulseResult<app.pulse.protocol.ViewOnceReceiptDto> {
+        if (!gateway().startsWith("https://", ignoreCase = true) || bearerToken().isNullOrBlank())
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "This photo is unavailable.")
+        return post("/api/messages/" + roomReadPath(id) + "/viewed", buildJsonObject {
+            put("userId", owner)
+            put("grantVersion", 2)
+            put("review", buildJsonObject {
+                put("roomId", room); put("messageId", id); put("parentId", parent?.let { JsonPrimitive(it) } ?: JsonNull)
+            })
+        }) { raw ->
+            val envelope = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Missing one-time photo receipt")
+            val proof = envelope["openScope"] as? JsonObject
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.ViewOnceReceiptDto.serializer(), raw)
+            val message = receipt.message
+            require(proof != null && proof["version"] == JsonPrimitive(2) && proof["viewerId"] == JsonPrimitive(owner) &&
+                proof["roomId"] == JsonPrimitive(room) && proof["messageId"] == JsonPrimitive(id) &&
+                proof["parentId"] == (parent?.let { JsonPrimitive(it) } ?: JsonNull) &&
+                (envelope["consumed"] == JsonPrimitive(true) || envelope["consumed"] == JsonPrimitive(false)) &&
+                message.id == id && message.conversationId == room && message.parentId == parent &&
+                message.senderId == sender && message.viewOnce == true && message.imagePath == "/api/messages/$id/view-once") {
+                "The one-time photo did not match this thread"
+            }
+            require(receipt.openURL == null && envelope.containsKey("grantToken") &&
+                if (receipt.consumed) receipt.grantToken?.matches(Regex("[a-f0-9]{48}")) == true &&
+                    !message.viewedAt.isNullOrBlank() && message.viewedBy == JsonPrimitive(owner)
+                else receipt.grantToken == null) { "The one-time grant was not confirmed." }
+            receipt
+        }
+    }
+
+    internal suspend fun downloadReviewedViewOnce(room: String, id: String, parent: String?, grant: String): PulseResult<ByteArray> {
+        val pattern = Regex("[A-Za-z0-9_-]{1,128}")
+        if (!pattern.matches(room) || !pattern.matches(id) || (parent != null && !pattern.matches(parent)) ||
+            !grant.matches(Regex("[a-f0-9]{48}")) ||
+            !gateway().startsWith("https://", ignoreCase = true)) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo unavailable.")
+        }
+        val path = "/api/v2/one-time-photos/$id?reviewed=2&roomId=" + room + (parent?.let { "&parentId=$it" } ?: "")
+        return when (val result = downloadStoryBytes(path, setOf("image/jpeg", "image/png", "image/webp"),
+            oneTimeGrant = grant) { headers ->
+                headers["X-Anuxeve-Once-Version"] == "2" && headers["X-Anuxeve-Once-Room"] == room &&
+                    headers["X-Anuxeve-Once-Message"] == id && headers["X-Anuxeve-Once-Parent"] == parent
+            }) {
+            is PulseResult.Success -> result
+            is PulseResult.Failure -> result.copy(message = "This one-time photo could not be displayed.")
+        }
+    }
+
     internal suspend fun downloadReviewedRoomPhoto(context: android.content.Context, room: String, id: String, reviewed: String,
         unmetered: Boolean, current: () -> Boolean): PulseResult<ByteArray> {
         val idPattern = Regex("[A-Za-z0-9_-]{1,128}")
@@ -1586,13 +1635,14 @@ class PulseApi(
         return downloadStoryBytes(path, setOf("video/mp4"))
     }
 
-    private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>,
+    private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>, oneTimeGrant: String? = null,
         confirms: (io.ktor.http.Headers) -> Boolean = { true }): PulseResult<ByteArray> {
         val limit = 10 * 1024 * 1024
         if (gateway().isBlank()) return offlineFailure
         return try {
             http.prepareGet(url(path)) {
                 authHeader()
+                if (oneTimeGrant != null) header("X-Anuxeve-Once-Grant", oneTimeGrant)
                 header(HttpHeaders.CacheControl, "no-cache, no-store")
                 timeout { requestTimeoutMillis = 30_000 }
             }.execute { res ->

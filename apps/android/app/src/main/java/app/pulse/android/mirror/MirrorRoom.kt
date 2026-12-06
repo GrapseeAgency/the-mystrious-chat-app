@@ -476,7 +476,7 @@ internal fun MirrorRoom(
         }
     }
     var draftValue by composerDraft
-    var viewOnceGrant by remember(groupId, viewerId) { mutableStateOf<Message?>(null) }
+    var viewOnceGrant by remember(groupId, viewerId) { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
     var ordinaryPhoto by remember(groupId, viewerId) { mutableStateOf<Message?>(null) }
     var openingViewOnce by remember(groupId, viewerId) { mutableStateOf(false) }
     val roomActionsLive = remember(groupId) { java.util.concurrent.atomic.AtomicBoolean(true) }
@@ -789,22 +789,25 @@ internal fun MirrorRoom(
         }
     }
     val historyScope = rememberCoroutineScope()
+    val oncePresentation = app.pulse.feature.chat.rememberViewOncePresentation(groupId to viewerId, readingEnabled)
     fun openViewOnce(message: Message) {
-        if (openingViewOnce || viewOnceGrant != null) return
+        val visit = oncePresentation.capture()
+        val stillPresented = { visit() && roomActionsLive.get() }
+        if (!stillPresented() || openingViewOnce || viewOnceGrant != null) return
         openingViewOnce = true
         historyScope.launch {
             try {
-                repository.consumeViewOnce(message.id).onSuccess {
-                    if (roomActionsLive.get() && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) viewOnceGrant = it
+                repository.openReviewedViewOnce(message, stillPresented).onSuccess {
+                    if (it.isCurrent() && roomActionsLive.get() && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) viewOnceGrant = it
                 }.onFailure {
                     if (roomActionsLive.get()) sendError = it.message ?: "Couldn't open this photo"
                 }
             } finally { openingViewOnce = false }
         }
     }
-    LaunchedEffect(messages, viewOnceGrant?.id) {
+    LaunchedEffect(messages, viewOnceGrant?.message?.id) {
         val granted = viewOnceGrant
-        if (granted != null && messages.none { it.id == granted.id && !it.isDeleted }) viewOnceGrant = null
+        if (granted != null && messages.none { it.id == granted.message.id && !it.isDeleted }) viewOnceGrant = null
     }
     LaunchedEffect(messages, ordinaryPhoto?.id) {
         val selected = ordinaryPhoto
@@ -818,7 +821,8 @@ internal fun MirrorRoom(
         // Section 13 item 11 - the lightbox owns a SEPARATE dialog window: it
         // leases FLAG_SECURE with the room's screen-privacy state (view-once
         // media additionally stays SecureOn through the lightbox's own policy).
-        app.pulse.feature.chat.ImageLightbox(message = granted, secure = screenPrivacyOn, onDismiss = { viewOnceGrant = null })
+        app.pulse.feature.chat.ImageLightbox(message = granted.message, secure = screenPrivacyOn, oncePhoto = granted,
+            onDismiss = { viewOnceGrant = null })
     }
     val pollEpoch = repository.attachmentSessionKey()
     val reviewedPolls = remember(repository, groupId, viewerId, pollEpoch) { repository.boundPolls() }

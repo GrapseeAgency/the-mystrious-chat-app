@@ -122,7 +122,11 @@ data class MessageWindowDto(
 
 /** Missing consumed on older gateways must never grant a reveal. */
 @Serializable
-data class ViewOnceReceiptDto(val message: ChatMessageDto, val consumed: Boolean = false, val openURL: String? = null)
+data class ViewOnceReceiptDto(val message: ChatMessageDto, val consumed: Boolean = false,
+                              val openURL: String? = null, val grantToken: String? = null) {
+    // Intentionally omit the credential even if a caller logs this envelope.
+    override fun toString(): String = "ViewOnceReceiptDto(consumed=$consumed)"
+}
 
 /** GET /api/messages/{id}/thread?userId= → { parent, replies } (replies ascending). */
 @Serializable

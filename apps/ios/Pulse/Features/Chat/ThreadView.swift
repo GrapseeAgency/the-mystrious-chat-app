@@ -185,7 +185,7 @@ struct ThreadView: View {
         }
         .fullScreenCover(item: $lightbox) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
-                reviewedPhoto: target.reviewedPhoto, session: session)
+                reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
         }
         .onAppear {
             scopeVisible = true
@@ -476,11 +476,20 @@ struct ThreadView: View {
         guard viewOnceTask == nil, lightbox == nil else { return }
         viewOnceTask = Task {
             defer { viewOnceTask = nil }
-            guard let granted = await session.consumeViewOnce(message), !Task.isCancelled, !rootUnavailable,
-                  let url = PulseMediaOpener.url(for: granted) else { return }
-            lightboxMessageId = granted.id
-            lightbox = MediaLightboxTarget(url: url, caption: granted.content, expiresAt: granted.expiresAt, singleUse: true)
-            if granted.id == root.id { parent = granted } else { appendReply(granted) }
+            let visit = readOwner?.id
+            let granted = await session.consumeViewOnce(message) {
+                scopeVisible && !rootUnavailable && readOwner?.id == visit && visit != nil && lightbox == nil
+            }
+            guard !Task.isCancelled, scopeVisible, !rootUnavailable, readOwner?.id == visit else { return }
+            if let retained = try? session.store?.message(id: message.id), retained.viewedAt != nil,
+               retained.imagePath == message.imagePath {
+                if retained.id == root.id { parent = retained } else { appendReply(retained) }
+            }
+            guard let granted, granted.owns(session) else { return }
+            lightboxMessageId = granted.message.id
+            lightbox = MediaLightboxTarget(url: nil, caption: "One-time photo", expiresAt: granted.message.expiresAt,
+                                          singleUse: true, oncePhoto: granted)
+            if granted.message.id == root.id { parent = granted.message } else { appendReply(granted.message) }
         }
     }
 

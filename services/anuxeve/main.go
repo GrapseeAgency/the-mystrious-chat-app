@@ -422,6 +422,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/messages/{message}/react-state",s.nativeReactState)
  route(m,"POST /api/messages/{message}/viewed",s.nativeViewOnce)
  route(m,"GET /api/uploads/once/{message}/{grant}",s.nativeViewOnceRead)
+ route(m,"GET /api/v2/one-time-photos/{message}",s.nativeReviewedViewOnceRead)
  route(m,"POST /api/messages/{message}/save-state",s.nativeMutateSaved)
  route(m,"POST /api/users/{peer}/saved-state",s.nativeSavedStates)
  route(m,"GET /api/users/{peer}/saved",s.nativeSavedLibrary)

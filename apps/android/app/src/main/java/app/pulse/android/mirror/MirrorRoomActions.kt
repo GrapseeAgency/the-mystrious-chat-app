@@ -572,15 +572,18 @@ internal fun MirrorThreadSheet(
     var flashId by remember(root.id) { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val revealLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current
-    var viewOnceGrant by remember(root.id) { mutableStateOf<Message?>(null) }
+    var viewOnceGrant by remember(root.id) { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
     var openingViewOnce by remember(root.id) { mutableStateOf(false) }
+    val oncePresentation = app.pulse.feature.chat.rememberViewOncePresentation(root.id to viewerId,
+        readingEnabled && !denied && threadRootAvailable(currentRoot, root.conversationId, root.id))
     fun openViewOnce(message: Message) {
-        if (openingViewOnce || viewOnceGrant != null) return
+        val stillPresented = oncePresentation.capture()
+        if (!stillPresented() || openingViewOnce || viewOnceGrant != null) return
         openingViewOnce = true
         scope.launch {
             try {
-                threadRepository.consumeViewOnce(message.id).onSuccess {
-                    if (!denied && threadRootAvailable(currentRoot, root.conversationId, root.id) &&
+                threadRepository.openReviewedViewOnce(message, stillPresented).onSuccess {
+                    if (it.isCurrent() && !denied && threadRootAvailable(currentRoot, root.conversationId, root.id) &&
                         revealLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) viewOnceGrant = it
                 }.onFailure { error = it.message ?: "Couldn't open this photo" }
             } finally { openingViewOnce = false }
@@ -589,10 +592,11 @@ internal fun MirrorThreadSheet(
     viewOnceGrant?.let {
         // Section 13 item 11 - separate dialog window, leased with the room's
         // screen-privacy state (view-once media additionally stays SecureOn).
-        app.pulse.feature.chat.ImageLightbox(message = it, secure = screenPrivacyOn, onDismiss = { viewOnceGrant = null })
+        app.pulse.feature.chat.ImageLightbox(message = it.message, secure = screenPrivacyOn, oncePhoto = it,
+            onDismiss = { viewOnceGrant = null })
     }
-    LaunchedEffect(currentRoot, cachedReplies, denied, viewOnceGrant?.id) {
-        val granted = viewOnceGrant
+    LaunchedEffect(currentRoot, cachedReplies, denied, viewOnceGrant?.message?.id) {
+        val granted = viewOnceGrant?.message
         if (granted != null && (denied || !threadRootAvailable(currentRoot, root.conversationId, root.id) ||
                 (granted.id != root.id && cachedReplies.none { it.id == granted.id && !it.isDeleted }))) viewOnceGrant = null
     }

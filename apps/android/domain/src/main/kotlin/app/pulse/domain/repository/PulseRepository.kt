@@ -1084,6 +1084,10 @@ interface PulseRepository {
     suspend fun consumeViewOnce(messageId: String): Result<Message> =
         Result.failure(IllegalStateException("One-time access is not supported by this gateway."))
 
+    /** Memory-only bytes for the reviewed original photo. Never a transport URL. */
+    suspend fun openReviewedViewOnce(message: Message, isPresented: () -> Boolean): Result<ViewedOncePhoto> =
+        Result.failure(IllegalStateException("This one-time photo is unavailable."))
+
     /** POST /api/conversations/{id}/poll {senderId, question, options[]} → fresh poll row (upserted). */
     suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message>
 
@@ -1683,4 +1687,15 @@ data class ChatDocumentCopy(val path: String, val mime: String) {
         val parent = file.parentFile ?: return
         if (parent.name.startsWith("chatdoc-") || parent.name.startsWith("chataudio-")) { file.delete(); parent.delete() }
     }
+}
+
+
+/** A photo can be shown only by the exact signed presentation that fetched it. */
+class ViewedOncePhoto(
+    val message: Message,
+    val bytes: ByteArray,
+    private val stillOwned: () -> Boolean,
+) {
+    fun isCurrent(): Boolean = stillOwned() && !message.isDeleted &&
+        (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
 }

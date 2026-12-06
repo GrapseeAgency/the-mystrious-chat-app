@@ -2566,7 +2566,7 @@ struct MirrorRoomView: View {
         }
         .fullScreenCover(item: $oneTimeTarget, onDismiss: { oneTimeMessageID = nil }) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
-                reviewedPhoto: target.reviewedPhoto, session: session)
+                reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
         }
         .sheet(item: $activeSheet) { sheet in
             let generation = session.sessionGeneration
@@ -2842,7 +2842,10 @@ struct MirrorRoomView: View {
                   session.isForeground, !UIScreen.main.isCaptured, session.sessionGeneration == epoch,
                   session.api.baseURL == base, session.viewer?.id == viewer,
                   session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
-            let granted = await session.consumeViewOnce(message)
+            let granted = await session.consumeViewOnce(message) {
+                oneTimeRequest == openID && scenePhase == .active &&
+                    session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID)
+            }
             guard !Task.isCancelled, oneTimeRequest == openID, session.sessionGeneration == epoch,
                   session.api.baseURL == base, session.viewer?.id == viewer,
                   session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
@@ -2852,11 +2855,10 @@ struct MirrorRoomView: View {
                 acceptCarrier(retained)
             }
             guard scenePhase == .active, session.isForeground, !UIScreen.main.isCaptured,
-                  let granted, let path = granted.imagePath,
-                  path.hasPrefix("/api/uploads/once/\(message.id)/"),
-                  let url = URL(string: path, relativeTo: base)?.absoluteURL else { return }
+                  let granted, granted.owns(session) else { return }
             oneTimeMessageID = message.id
-            oneTimeTarget = MediaLightboxTarget(url: url, caption: granted.content, expiresAt: granted.expiresAt, singleUse: true)
+            oneTimeTarget = MediaLightboxTarget(url: nil, caption: "One-time photo", expiresAt: granted.message.expiresAt,
+                                               singleUse: true, oncePhoto: granted)
         }
     }
 

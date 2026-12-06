@@ -284,6 +284,27 @@ enum PulsePickedChatPhoto {
 
 /// Identifiable wrappers so `.fullScreenCover(item:)` can drive the media
 /// surfaces (image lightbox, QuickLook document preview) from room state.
+struct PulseViewedOncePhoto {
+    let message: WireChatMessage
+    let bytes: Data
+    let scope: PulseProfileSignedScope
+    let storeIdentity: ObjectIdentifier
+
+    @MainActor func owns(_ session: PulseSession) -> Bool {
+        guard let store = session.store, ObjectIdentifier(store) == storeIdentity,
+              session.isForeground, session.activeRoomId == message.conversationId, !UIScreen.main.isCaptured,
+              scope == PulseProfileSignedScope(session.sessionGeneration, session.api,
+                  viewer: session.viewer?.id, subject: message.conversationId),
+              let row = try? store.message(id: message.id), row.viewedAt != nil, row.deletedAt == nil,
+              row.imagePath == message.imagePath, PulseRemediationLogic.isAlive(row.expiresAt) else { return false }
+        if let rootId = message.parentId {
+            guard !session.threadAccessDenied(rootId: rootId), let root = try? store.message(id: rootId),
+                  PulseRemediationLogic.threadRootAvailable(root, roomId: message.conversationId, rootId: rootId) else { return false }
+        }
+        return true
+    }
+}
+
 struct MediaLightboxTarget: Identifiable {
     let id = UUID()
     let url: URL?
@@ -291,6 +312,7 @@ struct MediaLightboxTarget: Identifiable {
     var expiresAt: String? = nil
     var singleUse = false
     var reviewedPhoto: WireChatMessage? = nil
+    var oncePhoto: PulseViewedOncePhoto? = nil
 }
 
 struct QuickLookTarget: Identifiable {
@@ -436,6 +458,7 @@ struct MediaLightboxView: View {
 
     var singleUse = false
     var reviewedPhoto: WireChatMessage? = nil
+    var oncePhoto: PulseViewedOncePhoto? = nil
     var session: PulseSession? = nil
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.chatPhotoEnvironment) private var photoEnvironment
@@ -456,11 +479,13 @@ struct MediaLightboxView: View {
             Color.black.ignoresSafeArea()
             VStack(spacing: 12) {
                 Spacer(minLength: 0)
-                if url != nil || reviewedPhoto != nil {
+                if url != nil || reviewedPhoto != nil || oncePhoto != nil {
                     ScrollView([.horizontal, .vertical]) {
                         Group {
-                            if singleUse, let url {
-                                if scenePhase == .active && !captureActive { SingleUsePhoto(url: url) }
+                            if singleUse {
+                                if scenePhase == .active && !captureActive, let oncePhoto, let session {
+                                    ReviewedSingleUsePhoto(opening: oncePhoto, session: session)
+                                }
                             } else if let reviewedPhoto, let session {
                                 ChatPhotoDownload(key: reviewedPhoto.conversationId + "|" + reviewedPhoto.id, explicitOpen: true) { load in
                                     ReviewedChatPhoto(session: session, message: reviewedPhoto, load: load) { image in
@@ -576,39 +601,52 @@ struct MediaLightboxView: View {
 }
 
 /// No shared URL/image cache for a granted one-time photo. The bytes live only in this view.
-private struct SingleUsePhoto: View {
-    let url: URL
+@MainActor
+private struct ReviewedSingleUsePhoto: View {
+    let opening: PulseViewedOncePhoto
+    @ObservedObject var session: PulseSession
+    @Environment(\.dismiss) private var dismiss
     @State private var image: UIImage?
-    @State private var failed = false
+    @State private var error = false
+
     var body: some View {
         Group {
-            if let image { Image(uiImage: image).resizable().scaledToFit() }
-            else if failed { Text("Photo couldn't load. One-time access was already consumed.").foregroundStyle(.white) }
+            if let image, opening.owns(session) { Image(uiImage: image).resizable().scaledToFit() }
+            else if error { Text("The photo could not be displayed.").foregroundStyle(.white) }
             else { ProgressView().tint(.white).frame(width: 240, height: 240) }
         }
-        .task(id: url) {
-            let configuration = URLSessionConfiguration.ephemeral
-            configuration.urlCache = nil
-            let client = URLSession(configuration: configuration)
-            defer { client.invalidateAndCancel() }
-            do {
-                // R45 re-audit: the view-once photo is message media - fetch
-                // through the SAME authorized request builder (gateway-only
-                // bearer) so revocation binds here too, while keeping the
-                // ephemeral no-cache client so the one-time bytes never land
-                // in the shared URL cache.
-                var request = PulseMediaFetch.authorizedRequest(for: url)
-                request.cachePolicy = .reloadIgnoringLocalCacheData
-                let (data, response) = try await client.data(for: request)
-                try Task.checkCancellation()
-                guard (response as? HTTPURLResponse)?.statusCode == 200, let decoded = UIImage(data: data) else {
-                    failed = true; return
-                }
-                image = decoded
-            } catch { if !Task.isCancelled { failed = true } }
+        .task(id: opening.message.id) {
+            guard opening.owns(session) else { dismiss(); return }
+            let bytes = opening.bytes
+            let decoder = Task.detached(priority: .userInitiated) { Self.decode(bytes) }
+            let result = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
+            guard !Task.isCancelled, opening.owns(session) else { return }
+            guard let bitmap = result else { error = true; return }
+            image = UIImage(cgImage: bitmap)
+        }
+        .onChange(of: opening.owns(session)) { _, valid in if !valid { image = nil; dismiss() } }
+        .onReceive(session.messageVisibilityClock) { _ in
+            if !opening.owns(session) { image = nil; dismiss() }
         }
         .onDisappear { image = nil }
     }
+
+    private nonisolated static func decode(_ bytes: Data) -> CGImage? {
+        guard !Task.isCancelled,
+              let source = CGImageSourceCreateWithData(bytes as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
+              CGImageSourceGetCount(source) == 1,
+              let sizes = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = sizes[kCGImagePropertyPixelWidth] as? NSNumber,
+              let height = sizes[kCGImagePropertyPixelHeight] as? NSNumber,
+              (1...8192).contains(width.intValue), (1...8192).contains(height.intValue),
+              width.intValue * height.intValue <= 25_000_000 else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 2560
+        ] as CFDictionary)
+    }
+
 }
 
 private final class ChatDocumentNoRedirect: NSObject, URLSessionTaskDelegate {

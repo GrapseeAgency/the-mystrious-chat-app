@@ -7401,55 +7401,77 @@ class PulseRepositoryImpl constructor(
     private val viewOnceActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     override suspend fun markMessageViewed(messageId: String) {
-        consumeViewOnce(messageId).onFailure { Log.w(TAG, "One-time access wasn't granted") }
+        // Bookkeeping without a currently reviewed presentation must not spend a grant.
     }
 
-    override suspend fun consumeViewOnce(messageId: String): Result<Message> {
-        if (!viewOnceActions.add(messageId)) return Result.failure(IllegalStateException("This photo is already opening."))
+    override suspend fun consumeViewOnce(messageId: String): Result<Message> =
+        Result.failure(IllegalStateException("Reopen the original photo before continuing."))
+
+    override suspend fun openReviewedViewOnce(message: Message, isPresented: () -> Boolean):
+        Result<app.pulse.domain.repository.ViewedOncePhoto> {
+        val scope = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Sign in to open this photo."))
+        val owner = scope.account.owner
+        val room = message.conversationId
+        val id = message.id
+        val marker = "/api/messages/$id/view-once"
+        if (!isPresented() || message.imagePath != marker || !app.pulse.domain.sync.canRequestViewOnce(message, owner))
+            return Result.failure(IllegalStateException("This photo is unavailable."))
+        if (!viewOnceActions.add(id)) return Result.failure(IllegalStateException("This photo is already opening."))
+        suspend fun rootLive(): Boolean {
+            val parent = message.threadRootId ?: return true
+            return !threadIsDenied(parent) && app.pulse.domain.sync.threadRootAvailable(
+                messageDao.byId(parent)?.toDomain(), room, parent)
+        }
         try {
-            val owner = viewerId ?: return Result.failure(IllegalStateException("No viewer identity"))
-            val requested = messageDao.byId(messageId)?.toDomain()
-                ?: return Result.failure(IllegalStateException("This photo is unavailable."))
-            if (requested.threadRootId?.let { threadIsDenied(it) } == true) {
-                return Result.failure(IllegalStateException("Reopen this thread to check access before opening the photo."))
-            }
-            if (!app.pulse.domain.sync.canRequestViewOnce(requested, owner)) {
-                return Result.failure(IllegalStateException("This photo is no longer available to open."))
-            }
-            return when (val response = api.markViewed(messageId, owner)) {
-                is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
-                is PulseResult.Success -> {
-                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                    check(viewerId == owner) { "The account changed." }
-                    val returned = response.value.message.toDomain()
-                    check(returned.id == messageId && returned.conversationId == requested.conversationId) { "Unexpected photo acknowledgement." }
-                    val marker = "/api/messages/$messageId/view-once"
-                    check(response.value.openURL == null || returned.imagePath == marker) { "Invalid one-time photo acknowledgement." }
-                    val retained = upsertMessage(returned)
-                    val parentId = retained.threadRootId
-                    val rootLive = parentId == null || (!threadIsDenied(parentId) && app.pulse.domain.sync.threadRootAvailable(
-                        messageDao.byId(parentId)?.toDomain(), retained.conversationId, parentId))
-                    if (rootLive && (response.value.message.viewedBy as? kotlinx.serialization.json.JsonPrimitive)?.content == owner &&
-                        app.pulse.domain.sync.acceptsViewOnceGrant(response.value.consumed, requested, retained, owner)) {
-                        val open = response.value.openURL
-                        val prefix = "/api/uploads/once/$messageId/"
-                        if (open != null) {
-                            check(open.startsWith(prefix) && open.removePrefix(prefix).matches(Regex("[a-f0-9]{48}"))) {
-                                "Invalid one-time photo access."
-                            }
-                            // Only the in-memory lightbox receives a capability.
-                            Result.success(retained.copy(imagePath = open))
-                        } else if (retained.imagePath == marker) {
-                            Result.failure(IllegalStateException("One-time access wasn't granted."))
-                        } else Result.success(retained)
-                    } else Result.failure(IllegalStateException("One-time access wasn't granted. The photo may already have been opened."))
+            requireSignedRoomRead(scope)
+            val current = messageDao.byId(id)?.toDomain()
+            check(current != null && current.conversationId == room && current.authorId == message.authorId &&
+                current.threadRootId == message.threadRootId && current.imagePath == marker &&
+                app.pulse.domain.sync.canRequestViewOnce(current, owner) && rootLive()) { "This photo is unavailable." }
+            val receipt = signedGatewayResult(inSignedGateway(scope) {
+                if (!isPresented()) throw kotlinx.coroutines.CancellationException("Photo presentation ended")
+                it.claimReviewedViewOnce(owner, room, id, message.threadRootId, message.authorId)
+            }).getOrThrow()
+            requireSignedRoomRead(scope)
+            val returned = receipt.message.toDomain()
+            val retained = messageCacheMutex.withLock {
+                database.withTransaction {
+                    requireSignedRoomRead(scope)
+                    val existing = messageDao.byId(id)?.toDomain()
+                    check(existing != null && !existing.isDeleted && existing.conversationId == room &&
+                        existing.threadRootId == message.threadRootId) { "This photo is unavailable." }
+                    check(existing.imagePath == marker && existing.viewOnce && existing.authorId == message.authorId) {
+                        "This photo is unavailable."
+                    }
+                    // The grant acknowledges consumption, not other message fields.
+                    val kept = existing.copy(viewedAt = existing.viewedAt ?: returned.viewedAt)
+                    messageDao.upsertAll(listOf(MessageEntity.from(kept, reactionsJsonOf(kept))))
+                    requireSignedRoomRead(scope)
+                    kept
+                }.also {
+                    messageEventRevisions[id] = messageEventClock.incrementAndGet()
+                    messageCacheChanges.value = messageEventClock.get()
                 }
             }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-            throw cancelled
-        } catch (error: Exception) {
-            return Result.failure(error)
-        } finally { viewOnceActions.remove(messageId) }
+            val grant = requireNotNull(receipt.grantToken) { "One-time access wasn't granted." }
+            check(rootLive() && app.pulse.domain.sync.acceptsViewOnceGrant(receipt.consumed, message, retained, owner) &&
+                (receipt.message.viewedBy as? kotlinx.serialization.json.JsonPrimitive)?.content == owner) { "One-time access wasn't granted." }
+            val bytes = signedGatewayResult(inSignedGateway(scope) {
+                if (!isPresented()) throw kotlinx.coroutines.CancellationException("Photo presentation ended")
+                it.downloadReviewedViewOnce(room, id, message.threadRootId, grant)
+            }).getOrThrow()
+            requireSignedRoomRead(scope)
+            val latest = messageDao.byId(id)?.toDomain()
+            check(rootLive() && latest != null && !latest.isDeleted && latest.viewedAt != null &&
+                latest.imagePath == marker && latest.conversationId == room) { "This photo is unavailable." }
+            if (!isPresented()) throw kotlinx.coroutines.CancellationException("Photo presentation ended")
+            return Result.success(app.pulse.domain.repository.ViewedOncePhoto(retained, bytes) {
+                signedGatewayCurrent(scope) && isPresented()
+            })
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (failure: Exception) { return Result.failure(failure) }
+        finally { viewOnceActions.remove(id) }
     }
 
     override suspend fun createPoll(conversationId: String, question: String, options: List<String>): Result<Message> =

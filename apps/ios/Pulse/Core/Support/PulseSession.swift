@@ -502,56 +502,61 @@ public final class PulseSession: ObservableObject {
 
     private var viewOnceActions: Set<String> = []
 
-    /// A tap is not permission to reveal. Only this request's successful consumption is.
-    public func consumeViewOnce(_ requested: WireChatMessage) async -> WireChatMessage? {
+    /// The capability is used immediately in the original signed client. Only
+    /// the burn marker reaches the cache; no URL leaves this operation.
+    func consumeViewOnce(_ requested: WireChatMessage, isPresented: @MainActor () -> Bool) async -> PulseViewedOncePhoto? {
         guard let viewer, let store, ready, isForeground, activeRoomId == requested.conversationId,
-              PulseViewOnceAccess.canRequest(requested, viewerId: viewer.id),
+              !UIScreen.main.isCaptured, PulseViewOnceAccess.canRequest(requested, viewerId: viewer.id),
+              let cached = try? store.message(id: requested.id), cached.conversationId == requested.conversationId,
+              cached.parentId == requested.parentId, cached.imagePath == requested.imagePath,
+              PulseViewOnceAccess.canRequest(cached, viewerId: viewer.id),
+              let scope = PulseProfileSignedScope(sessionGeneration, api, viewer: viewer.id, subject: requested.conversationId),
               viewOnceActions.insert(requested.id).inserted else { return nil }
-        if let rootId = requested.parentId, threadAccessDenied(rootId: rootId) {
-            viewOnceActions.remove(requested.id)
-            toasts.show("Reopen this thread to check access before opening the photo.")
-            return nil
-        }
-        let epoch = sessionGeneration, client = api
         defer { viewOnceActions.remove(requested.id) }
-        do {
-            let receipt = try await client.markViewed(messageId: requested.id, userId: viewer.id)
-            try Task.checkCancellation()
-            guard sessionGeneration == epoch else { return nil }
-            guard receipt.message.id == requested.id, receipt.message.conversationId == requested.conversationId else {
-                throw PulseAPIClient.Failure(kind: .validation, message: "Unexpected photo acknowledgement.")
+        let epoch = sessionGeneration, client = api
+        func original() -> Bool {
+            !Task.isCancelled && ownsSignedRoomRead(client, generation: epoch, store: store)
+        }
+        func canPresent() -> Bool {
+            guard original(), isPresented(), isForeground, !UIScreen.main.isCaptured, activeRoomId == requested.conversationId,
+                  PulseRemediationLogic.isAlive(requested.expiresAt) else { return false }
+            if let rootId = requested.parentId {
+                guard !threadAccessDenied(rootId: rootId), let root = try? store.message(id: rootId),
+                      PulseRemediationLogic.threadRootAvailable(root, roomId: requested.conversationId, rootId: rootId) else { return false }
             }
-            let marker = "/api/messages/\(requested.id)/view-once"
-            guard receipt.openURL == nil || receipt.message.imagePath == marker else { return nil }
-            let retained = try store.mergeMessageAcknowledgement(receipt.message)
+            return true
+        }
+        guard canPresent() else { return nil }
+        do {
+            let receipt = try await client.claimReviewedViewOnce(requested)
+            // Commit the canonical burn marker even when presentation can no
+            // longer continue, but never into a replacement account/store.
+            guard original(), receipt.message.id == requested.id,
+                  receipt.message.imagePath == "/api/messages/\(requested.id)/view-once" else { return nil }
+            guard var burn = try store.message(id: requested.id), burn.deletedAt == nil,
+                  burn.conversationId == requested.conversationId, burn.parentId == requested.parentId,
+                  burn.imagePath == receipt.message.imagePath else { return nil }
+            if burn.viewedAt == nil {
+                burn.viewedAt = receipt.message.viewedAt
+                burn.viewedBy = receipt.message.viewedBy
+            }
+            let retained = try store.mergeMessageAcknowledgement(burn)
             noteMessageRevision(retained.id)
             messageVisibilityClock.send(Date())
-            let rootLive: Bool
-            if let rootId = retained.parentId, let root = try store.message(id: rootId) {
-                rootLive = !threadAccessDenied(rootId: rootId) && PulseRemediationLogic.threadRootAvailable(root, roomId: retained.conversationId, rootId: rootId)
-            } else { rootLive = retained.parentId == nil }
-            guard rootLive, PulseViewOnceAccess.granted(receipt.consumed, requested: requested, returned: retained, viewerId: viewer.id) else {
-                toasts.show("One-time access wasn't granted. The photo may already have been opened.")
+            guard canPresent(), PulseViewOnceAccess.granted(receipt.consumed, requested: requested,
+                  returned: retained, viewerId: viewer.id), let grant = receipt.grantToken else {
+                if canPresent() { toasts.show("One-time access wasn't granted. The photo may already have been opened.") }
                 return nil
             }
-            guard isForeground, activeRoomId == requested.conversationId else { return nil }
-            var ephemeral = retained
-            if let open = receipt.openURL {
-                let prefix = "/api/uploads/once/\(requested.id)/"
-                guard open.hasPrefix(prefix),
-                      String(open.dropFirst(prefix.count)).range(of: "^[a-f0-9]{48}$", options: .regularExpression) != nil
-                else { return nil }
-                // The database holds only the canonical burn stamp and marker.
-                ephemeral.imagePath = open
-            } else if retained.imagePath == marker {
-                return nil
-            }
-            return ephemeral
+            let bytes = try await client.downloadReviewedViewOnce(requested, grant: grant)
+            guard canPresent(), let latest = try store.message(id: retained.id), latest.deletedAt == nil,
+                  latest.viewedAt != nil, latest.imagePath == retained.imagePath,
+                  PulseRemediationLogic.isAlive(latest.expiresAt) else { return nil }
+            return PulseViewedOncePhoto(message: retained, bytes: bytes, scope: scope, storeIdentity: ObjectIdentifier(store))
         } catch is CancellationError {
             return nil
         } catch {
-            guard sessionGeneration == epoch else { return nil }
-            toasts.show("Couldn't confirm one-time access. The photo wasn't opened here.")
+            if canPresent() { toasts.show("Couldn't open this one-time photo here. It was not retried.") }
             return nil
         }
     }

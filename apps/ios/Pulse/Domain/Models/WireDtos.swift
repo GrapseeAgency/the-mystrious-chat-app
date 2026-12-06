@@ -434,6 +434,7 @@ public struct WireViewOnceReceipt: Codable, Sendable {
     public let message: WireChatMessage
     public let consumed: Bool?
     public var openURL: String? = nil
+    var grantToken: String? = nil
 }
 
 /// GET /api/messages/{id}/thread?userId= - thread-root message + its replies

@@ -3148,11 +3148,12 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    private func downloadProtectedPhoto(_ address: URL, token: String, unmetered: Bool = false,
+    private func downloadProtectedPhoto(_ address: URL, token: String, unmetered: Bool = false, oneTimeGrant: String? = nil,
                                         confirms: (HTTPURLResponse) -> Bool = { _ in true }) async throws -> Data {
         let limit = 10 * 1024 * 1024
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        if let oneTimeGrant { request.setValue(oneTimeGrant, forHTTPHeaderField: "X-Anuxeve-Once-Grant") }
         if unmetered {
             request.allowsExpensiveNetworkAccess = false
             request.allowsConstrainedNetworkAccess = false
@@ -3456,6 +3457,60 @@ public struct PulseAPIClient: Sendable {
     public func markViewed(messageId: String, userId: String) async throws -> WireViewOnceReceipt {
         let data = try await postRaw("/api/messages/\(messageId)/viewed", body: ["userId": userId, "grantVersion": 1])
         return try decoder.decode(WireViewOnceReceipt.self, from: data)
+    }
+
+    func claimReviewedViewOnce(_ reviewed: WireChatMessage) async throws -> WireViewOnceReceipt {
+        let marker = "/api/messages/\(reviewed.id)/view-once"
+        guard baseURL.scheme?.lowercased() == "https", reviewed.viewOnce == true,
+              reviewed.imagePath == marker, authToken?.isEmpty == false,
+              !reviewed.id.hasPrefix("local_") else {
+            throw Failure(kind: .validation, message: "This one-time photo is unavailable.")
+        }
+        let scope: [String: Any] = ["roomId": reviewed.conversationId, "messageId": reviewed.id,
+            "parentId": reviewed.parentId.map { $0 as Any } ?? NSNull()]
+        let raw = try await postRaw("/api/messages/\(q(reviewed.id))/viewed",
+            body: ["userId": userId, "grantVersion": 2, "review": scope], rejectsRedirects: true)
+        let envelope = try JSONSerialization.jsonObject(with: raw) as? [String: Any]
+        let proof = envelope?["openScope"] as? [String: Any]
+        let result = try decoder.decode(WireViewOnceReceipt.self, from: raw)
+        guard let proof, proof["version"] as? Int == 2, proof["viewerId"] as? String == userId,
+              proof["roomId"] as? String == reviewed.conversationId, proof["messageId"] as? String == reviewed.id,
+              (reviewed.parentId == nil ? proof["parentId"] is NSNull : proof["parentId"] as? String == reviewed.parentId),
+              result.message.id == reviewed.id, result.message.conversationId == reviewed.conversationId,
+              result.message.parentId == reviewed.parentId, result.message.imagePath == marker,
+              result.message.senderId == reviewed.senderId, result.message.viewOnce == true,
+              let consumed = result.consumed, result.openURL == nil, envelope?["grantToken"] != nil else {
+            throw Failure(kind: .validation, message: "The one-time photo receipt did not match this thread.")
+        }
+        guard consumed ? (
+            result.grantToken?.range(of: #"^[a-f0-9]{48}$"#, options: .regularExpression) != nil &&
+            result.message.viewedBy == userId && PulseFormat.date(result.message.viewedAt) != nil
+        ) : result.grantToken == nil else {
+            throw Failure(kind: .validation, message: "The one-time grant was not confirmed.")
+        }
+        return result
+    }
+
+    func downloadReviewedViewOnce(_ reviewed: WireChatMessage, grant: String) async throws -> Data {
+        let validID = #"^[A-Za-z0-9_-]{1,128}$"#
+        guard grant.range(of: #"^[a-f0-9]{48}$"#, options: .regularExpression) != nil,
+              reviewed.id.range(of: validID, options: .regularExpression) != nil,
+              reviewed.conversationId.range(of: validID, options: .regularExpression) != nil,
+              reviewed.parentId.map({ $0.range(of: validID, options: .regularExpression) != nil }) ?? true,
+              baseURL.scheme?.lowercased() == "https", let token = authToken, !token.isEmpty else {
+            throw Failure(kind: .validation, message: "The one-time photo address was not confirmed.")
+        }
+        let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
+        let query = "?reviewed=2&roomId=\(reviewed.conversationId)" + (reviewed.parentId.map { "&parentId=" + $0 } ?? "")
+        guard let address = URL(string: base + "/api/v2/one-time-photos/" + reviewed.id + query) else {
+            throw Failure(kind: .validation, message: "The one-time photo address was not confirmed.")
+        }
+        return try await downloadProtectedPhoto(address, token: token, oneTimeGrant: grant) { response in
+            response.value(forHTTPHeaderField: "X-Anuxeve-Once-Version") == "2" &&
+            response.value(forHTTPHeaderField: "X-Anuxeve-Once-Room") == reviewed.conversationId &&
+            response.value(forHTTPHeaderField: "X-Anuxeve-Once-Message") == reviewed.id &&
+            response.value(forHTTPHeaderField: "X-Anuxeve-Once-Parent") == reviewed.parentId
+        }
     }
 
     /// POST /api/conversations/{id}/poll {senderId, question, options} -

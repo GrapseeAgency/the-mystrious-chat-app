@@ -33,6 +33,7 @@ struct ChatRoomView: View {
                     session: session,
                     prefs: prefs,
                     viewModel: viewModel,
+                    readVisitID: readVisitID,
                     onLeft: onLeft,
                 )
             } else {
@@ -362,6 +363,7 @@ private struct RoomContent: View {
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     @ObservedObject var viewModel: RoomViewModel
+    let readVisitID: UUID
     var onLeft: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -1512,7 +1514,7 @@ private struct RoomContent: View {
         chatBodyStyled11
         .fullScreenCover(item: $lightbox) { target in
             MediaLightboxView(url: target.url, caption: target.caption, expiresAt: target.expiresAt, singleUse: target.singleUse,
-                reviewedPhoto: target.reviewedPhoto, session: session)
+                reviewedPhoto: target.reviewedPhoto, oncePhoto: target.oncePhoto, session: session)
         }
         .onReceive(session.messageVisibilityClock) { now in
             guard lightbox != nil, let id = lightboxMessageId else { return }
@@ -1857,9 +1859,19 @@ private struct RoomContent: View {
                                     guard viewOnceTask == nil, lightbox == nil else { return }
                                     viewOnceTask = Task {
                                         defer { viewOnceTask = nil }
-                                        if let granted = await session.consumeViewOnce(message), !Task.isCancelled {
-                                            viewModel.upsert(granted)
-                                            openLightbox(granted, singleUse: true)
+                                        let visit = readVisitID
+                                        let granted = await session.consumeViewOnce(message) {
+                                            session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) &&
+                                                threadRoot == nil && lightbox == nil
+                                        }
+                                        guard !Task.isCancelled,
+                                              session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) else { return }
+                                        if let retained = try? session.store?.message(id: message.id), retained.viewedAt != nil,
+                                           retained.imagePath == message.imagePath { viewModel.upsert(retained) }
+                                        if let granted, granted.owns(session) {
+                                            lightboxMessageId = granted.message.id
+                                            lightbox = MediaLightboxTarget(url: nil, caption: "One-time photo",
+                                                expiresAt: granted.message.expiresAt, singleUse: true, oncePhoto: granted)
                                         }
                                     }
                                 },

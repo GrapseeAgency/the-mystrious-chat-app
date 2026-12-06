@@ -681,10 +681,42 @@ internal fun FileBubble(
  * dialog window holds its own lease (shared refcount registry) while the
  * photo is on screen.
  */
+/** A pause or retired Compose visit ends this lease, even if the view later resumes. */
+class ViewOncePresentation internal constructor(
+    private val lifecycle: androidx.lifecycle.Lifecycle,
+    private val eligible: () -> Boolean,
+) {
+    private val revision = java.util.concurrent.atomic.AtomicLong()
+    internal fun retire() { revision.incrementAndGet() }
+    fun capture(): () -> Boolean {
+        val owned = revision.get()
+        return {
+            revision.get() == owned && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && eligible()
+        }
+    }
+}
+
+@Composable
+fun rememberViewOncePresentation(visit: Any, isEligible: Boolean): ViewOncePresentation {
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val eligible = androidx.compose.runtime.rememberUpdatedState(isEligible)
+    val gate = remember(visit, lifecycle) { ViewOncePresentation(lifecycle) { eligible.value } }
+    LaunchedEffect(gate, isEligible) { if (!isEligible) gate.retire() }
+    androidx.compose.runtime.DisposableEffect(gate, lifecycle) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) gate.retire()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { gate.retire(); lifecycle.removeObserver(observer) }
+    }
+    return gate
+}
+
 @Composable
 fun ImageLightbox(
     message: Message,
     secure: Boolean,
+    oncePhoto: app.pulse.domain.repository.ViewedOncePhoto? = null,
     onDismiss: () -> Unit,
 ) {
     val dismiss = androidx.compose.runtime.rememberUpdatedState(onDismiss)
@@ -695,14 +727,36 @@ fun ImageLightbox(
         app.pulse.ui.PulseUiTheme.BIRCH,
     )
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    val context = androidx.compose.ui.platform.LocalContext.current
     val session = app.pulse.ui.media.LocalChatPhotoSession.current
     val openedSession = remember(message.id) { session }
-    val url = MediaSupport.mediaUrl(message.imagePath)
-    val imageModel = remember(context, url, session) { chatPhotoRequest(context, url) }
+    var onceBitmap by remember(oncePhoto) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    LaunchedEffect(oncePhoto, message.id) {
+        if (!message.viewOnce) return@LaunchedEffect
+        val opening = oncePhoto?.takeIf { it.message.id == message.id && it.isCurrent() }
+        if (opening == null) { dismiss.value(); return@LaunchedEffect }
+        val image = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bytes = opening.bytes
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            if (bounds.outWidth !in 1..8192 || bounds.outHeight !in 1..8192 ||
+                bounds.outWidth.toLong() * bounds.outHeight > 25_000_000L) null else {
+                var stride = 1
+                while (maxOf(bounds.outWidth, bounds.outHeight) / stride > 2560) stride *= 2
+                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size,
+                    android.graphics.BitmapFactory.Options().apply { inSampleSize = stride })
+            }
+        }
+        if (image == null || !opening.isCurrent()) { dismiss.value(); return@LaunchedEffect }
+        onceBitmap = image
+        while (opening.isCurrent() && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+            kotlinx.coroutines.delay(200)
+        onceBitmap = null
+        dismiss.value()
+    }
     androidx.compose.runtime.DisposableEffect(lifecycle, message.id, message.viewOnce) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP) dismiss.value()
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_STOP ||
+                (message.viewOnce && event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE)) dismiss.value()
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -781,30 +835,31 @@ fun ImageLightbox(
                             }
                         }
             if (message.viewOnce) {
-                coil.compose.AsyncImage(model = imageModel, contentDescription = message.body.ifBlank { "Photo" },
-                    contentScale = ContentScale.Fit, modifier = photoModifier)
+                val image = onceBitmap
+                if (oncePhoto?.isCurrent() == true && image != null) {
+                    androidx.compose.foundation.Image(image.asImageBitmap(), "One-time photo",
+                        contentScale = ContentScale.Fit, modifier = photoModifier)
+                }
             } else {
                 app.pulse.ui.media.ChatPhotoDownload(message.id + "|" + message.imagePath, explicitOpen = true) { _, onFailure ->
                     ReviewedChatPhoto(message, false, onFailure, message.body.ifBlank { "Photo" }, ContentScale.Fit, photoModifier)
                 }
             }
-            if (!message.viewOnce) {
-                Box(Modifier.align(Alignment.TopEnd).safeDrawingPadding()) {
-                    IconButton(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .size(48.dp)
-                            .clip(CircleShape)
-                            .background(if (botanical) appearance.pageBaseDark else Color.Black.copy(alpha = 0.70f))
-                            .border(1.dp, if (botanical) appearance.accentDark.copy(alpha = 0.52f) else Color.White.copy(alpha = 0.42f), CircleShape),
-                    ) {
-                        Icon(
-                            PulseIcons.X,
-                            contentDescription = "Close photo",
-                            tint = if (botanical) appearance.accentDark else Color.White,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
+            Box(Modifier.align(Alignment.TopEnd).safeDrawingPadding()) {
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(if (botanical) appearance.pageBaseDark else Color.Black.copy(alpha = 0.70f))
+                        .border(1.dp, if (botanical) appearance.accentDark.copy(alpha = 0.52f) else Color.White.copy(alpha = 0.42f), CircleShape),
+                ) {
+                    Icon(
+                        PulseIcons.X,
+                        contentDescription = "Close photo",
+                        tint = if (botanical) appearance.accentDark else Color.White,
+                        modifier = Modifier.size(18.dp),
+                    )
                 }
             }
             if (message.body.isNotBlank()) {

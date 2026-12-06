@@ -278,6 +278,10 @@ fun ChatRoomScreen(
     var infoTarget by remember { mutableStateOf<Message?>(null) }
     var deleteTarget by remember { mutableStateOf<Message?>(null) }
     var lightboxTarget by remember { mutableStateOf<Message?>(null) }
+    var oncePhoto by remember { mutableStateOf<app.pulse.domain.repository.ViewedOncePhoto?>(null) }
+    LaunchedEffect(lightboxTarget?.id) {
+        if (oncePhoto?.message?.id != lightboxTarget?.id) oncePhoto = null
+    }
     var openingViewOnce by remember(conversationId, viewerId) { mutableStateOf(false) }
     LaunchedEffect(messages, lightboxTarget?.id) {
         val shown = lightboxTarget
@@ -429,13 +433,18 @@ fun ChatRoomScreen(
             viewModel.reconcileResumedRoom()
         }
     }
+    val oncePresentation = rememberViewOncePresentation(conversationId to viewerId,
+        viewerId != null && !privacyHidden && !pipOverlayOpen)
     fun openViewOnce(target: Message) {
-        if (openingViewOnce || lightboxTarget != null) return
+        val stillPresented = oncePresentation.capture()
+        if (!stillPresented() || openingViewOnce || lightboxTarget != null) return
         openingViewOnce = true
         listScope.launch {
             try {
-                viewModel.consumeViewOnce(target, viewerId)?.let {
-                    if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) lightboxTarget = it
+                viewModel.consumeViewOnce(target, viewerId, stillPresented)?.let {
+                    if (it.isCurrent() && lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        oncePhoto = it; lightboxTarget = it.message
+                    }
                 }
             } finally { openingViewOnce = false }
         }
@@ -2443,7 +2452,9 @@ fun ChatRoomScreen(
     }
 
     lightboxTarget?.let { target ->
-        ImageLightbox(message = target, secure = screenPrivacyOn, onDismiss = { lightboxTarget = null })
+        ImageLightbox(message = target, secure = screenPrivacyOn, oncePhoto = oncePhoto, onDismiss = {
+            lightboxTarget = null; oncePhoto = null
+        })
     }
 
     if (pinsOpen) {
