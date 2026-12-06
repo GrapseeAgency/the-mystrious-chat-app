@@ -270,7 +270,9 @@ struct NativeProfileSoundtrackPanel: View {
                 }
                 let next:ProfileSoundtrackReceipt
                 if sharingOnly{
-                    next=try await api.updateProfileSoundtrackVisibility(desired,revision:settings.revision)
+                    next=try await api.updateProfileSoundtrackVisibility(desired,revision:settings.revision,asset:settings.assetId){
+                        current(epoch,api)&&scenePhase == .active
+                    }
                     guard previous==nil || next.clip?.path==previous?.path || next.settings?.canUpload==false else{
                         throw CocoaError(.coderInvalidValue)
                     }

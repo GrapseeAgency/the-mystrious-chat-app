@@ -351,7 +351,9 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     pendingSave=publication
                 }
                 if(!owns()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                val updated = bound.saveNativeVoiceBio(path, keep, chosen, settings.revision).getOrThrow()
+                val updated=bound.saveNativeVoiceBio(path,keep,chosen,settings.revision,settings.assetId?.takeIf{keep}){
+                    owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                }.getOrThrow()
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 if(publication?.confirmed(viewer,"voice-bio",updated.clip?.path,updated.settings?.revision,updated.settings?.visibility)==true){
                     bound.clearProfileAudioPublication("voice-bio",publication)

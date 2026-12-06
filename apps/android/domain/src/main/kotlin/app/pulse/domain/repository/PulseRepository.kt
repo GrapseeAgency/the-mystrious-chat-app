@@ -1425,13 +1425,13 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
-    suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long): Result<app.pulse.protocol.NativeVoiceBio> =
+    suspend fun saveNativeVoiceBio(path:String?,keep:Boolean,visibility:String,revision:Long,reviewedAsset:String?=null,owns:()->Boolean={true}): Result<app.pulse.protocol.NativeVoiceBio> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun nativeVoiceBioBytes(subject:String,clip:app.pulse.protocol.NativeVoiceBioClip):Result<app.pulse.protocol.AuthorizedProfileAudio> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))
     suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
         Result.success(null)
-    suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long):Result<app.pulse.protocol.ProfileSoundtrack> =
+    suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long,reviewedAsset:String?=null,owns:()->Boolean={true}):Result<app.pulse.protocol.ProfileSoundtrack> =
         Result.failure(UnsupportedOperationException("Soundtrack sharing unavailable"))
 
     suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long): Result<app.pulse.protocol.ProfileSoundtrack> =

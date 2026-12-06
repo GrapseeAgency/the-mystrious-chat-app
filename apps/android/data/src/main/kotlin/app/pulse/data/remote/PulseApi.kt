@@ -3639,37 +3639,61 @@ class PulseApi(
         return result
     }
     suspend fun nativeVoiceBio(owner: String, subject: String): PulseResult<app.pulse.protocol.NativeVoiceBio> =
-        get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject)) {
+        get("/api/anuxeve/voice-bio/" + anuxeveQuery(subject),fresh=true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, subject)
         }
-    suspend fun saveNativeVoiceBio(owner: String, path: String?, keep: Boolean, visibility: String, revision: Long): PulseResult<app.pulse.protocol.NativeVoiceBio> =
-        patch("/api/anuxeve/voice-bio/" + anuxeveQuery(owner), buildJsonObject {
+    suspend fun saveNativeVoiceBio(owner: String, path: String?, keep: Boolean, visibility: String, revision:Long,reviewedAsset:String?,mayObserve:()->Boolean):PulseResult<app.pulse.protocol.NativeVoiceBio> {
+        val operation=reviewedAsset?.let{java.util.UUID.randomUUID().toString()}
+        val result=patch("/api/anuxeve/voice-bio/" + anuxeveQuery(owner), buildJsonObject {
             put("userId", owner); put("filePath", path?.let { JsonPrimitive(it) } ?: kotlinx.serialization.json.JsonNull)
-            put("keepCurrent", keep); put("visibility", visibility); put("expectedRevision", revision)
+            put("keepCurrent",keep);put("visibility",visibility);put("expectedRevision",revision)
+            if(reviewedAsset!=null&&operation!=null){put("operationId",operation);put("expectedAssetId",reviewedAsset)}
         }) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeVoiceBio.serializer(), it).confirmed(owner, owner).also { receipt ->
                 val settings = requireNotNull(receipt.settings)
                 require(settings.visibility == visibility && settings.revision in revision..(revision + 1) &&
                     settings.hasRecording == (keep || path != null))
+                if(operation!=null&&reviewedAsset!=null)require(
+                    settings.sharingOperation?.confirms(operation,reviewedAsset,revision,visibility)==true)
                 if (path != null) {
                     val asset = path.removePrefix("/api/uploads/").removeSuffix(".wav")
                     require(receipt.clip?.path == "/api/uploads/voice-bio/$owner/$asset")
                 }
             }
         }
+        if(operation==null||reviewedAsset==null||result is PulseResult.Success)return result
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayObserve())return result
+        val current=nativeVoiceBio(owner,owner)
+        return if(current is PulseResult.Success&&current.value.settings?.sharingOperation?.confirms(operation,reviewedAsset,revision,visibility)==true)
+            current else result
+    }
     suspend fun profileSoundtrack(owner: String, subject: String): PulseResult<app.pulse.protocol.ProfileSoundtrack> =
-        get("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(subject)) {
+        get("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(subject),fresh=true) {
             PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(), it).confirmed(owner, subject)
         }
 
-    suspend fun updateProfileSoundtrackVisibility(owner:String,visibility:String,revision:Long):PulseResult<app.pulse.protocol.ProfileSoundtrack> =
-        patch("/api/anuxeve/profile-soundtrack/"+anuxeveQuery(owner)+"/visibility",
-            jsonOf("userId" to owner,"visibility" to visibility,"expectedRevision" to revision)) {
+    suspend fun updateProfileSoundtrackVisibility(owner:String,visibility:String,revision:Long,reviewedAsset:String?,
+        mayObserve:()->Boolean):PulseResult<app.pulse.protocol.ProfileSoundtrack> {
+        val operation=reviewedAsset?.let{java.util.UUID.randomUUID().toString()}
+        val result=patch("/api/anuxeve/profile-soundtrack/"+anuxeveQuery(owner)+"/visibility",buildJsonObject{
+            put("userId",owner);put("visibility",visibility);put("expectedRevision",revision)
+            if(reviewedAsset!=null&&operation!=null){put("operationId",operation);put("expectedAssetId",reviewedAsset)}
+        }){
             PulseJson.decodeFromString(app.pulse.protocol.ProfileSoundtrack.serializer(),it).confirmed(owner,owner).also{receipt->
                 val settings=requireNotNull(receipt.settings)
                 require(settings.hasRecording&&settings.visibility==visibility&&settings.revision in revision..(revision+1))
+                if(reviewedAsset!=null&&operation!=null)require(
+                    settings.sharingOperation?.confirms(operation,reviewedAsset,revision,visibility)==true)
             }
         }
+        if(operation==null||reviewedAsset==null||result is PulseResult.Success)return result
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayObserve())return result
+        val current=profileSoundtrack(owner,owner)
+        return if(current is PulseResult.Success&&current.value.settings?.sharingOperation?.confirms(operation,reviewedAsset,revision,visibility)==true)
+            current else result
+    }
 
     suspend fun saveProfileSoundtrack(owner: String, path: String?, visibility: String, revision: Long): PulseResult<app.pulse.protocol.ProfileSoundtrack> =
         patch("/api/anuxeve/profile-soundtrack/" + anuxeveQuery(owner), buildJsonObject {

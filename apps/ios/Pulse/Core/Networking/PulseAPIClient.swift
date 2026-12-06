@@ -2371,22 +2371,38 @@ public struct PulseAPIClient: Sendable {
 
     func profileSoundtrack(subject: String) async throws -> ProfileSoundtrackReceipt? {
         do {
-            let receipt: ProfileSoundtrackReceipt = try await get("/api/anuxeve/profile-soundtrack/\(q(subject))", rejectsRedirects: true)
+            let receipt: ProfileSoundtrackReceipt = try await signedFreshRead("/api/anuxeve/profile-soundtrack/\(q(subject))")
             guard receipt.confirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
             return receipt
         } catch let failure as Failure where failure.status == 404 { return nil }
     }
 
-    func updateProfileSoundtrackVisibility(_ visibility:String,revision:Int) async throws -> ProfileSoundtrackReceipt{
-        let data=try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))/visibility",body:[
-            "userId":userId,"visibility":visibility,"expectedRevision":revision
-        ], rejectsRedirects: true)
-        let receipt=try decoder.decode(ProfileSoundtrackReceipt.self,from:data)
-        guard receipt.confirmed(viewer:userId,subject:userId),let settings=receipt.settings,
-              settings.hasRecording,settings.visibility==visibility,(revision...revision+1).contains(settings.revision) else{
-            throw CocoaError(.coderInvalidValue)
+    @MainActor
+    func updateProfileSoundtrackVisibility(_ visibility:String,revision:Int,asset:String?,owns:()->Bool) async throws -> ProfileSoundtrackReceipt {
+        guard owns(),revision>=0,revision<Int.max else{throw CancellationError()}
+        let operation=asset.map{_ in UUID().uuidString.lowercased()}
+        var body:[String:Any]=["userId":userId,"visibility":visibility,"expectedRevision":revision]
+        if let operation,let asset{body["operationId"]=operation;body["expectedAssetId"]=asset}
+        do{
+            let data=try await patchRaw("/api/anuxeve/profile-soundtrack/\(q(userId))/visibility",body:body,rejectsRedirects:true)
+            let receipt=try decoder.decode(ProfileSoundtrackReceipt.self,from:data)
+            guard receipt.confirmed(viewer:userId,subject:userId),let settings=receipt.settings,
+                  settings.hasRecording,settings.visibility==visibility,(revision...revision+1).contains(settings.revision) else{
+                throw CocoaError(.coderInvalidValue)
+            }
+            if let operation,let asset,settings.sharingOperation?.confirms(operation,asset:asset,prior:revision,visibility:visibility) != true{
+                throw CocoaError(.coderInvalidValue)
+            }
+            return receipt
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,let asset,owns() else{throw error}
+            let receipt=try? await profileSoundtrack(subject:userId)
+            if owns(),let receipt,receipt.settings?.sharingOperation?.confirms(operation,asset:asset,prior:revision,visibility:visibility)==true{
+                return receipt
+            }
+            throw error
         }
-        return receipt
     }
 
     func saveProfileSoundtrack(path: String?, visibility: String, revision: Int) async throws -> ProfileSoundtrackReceipt {
@@ -2537,7 +2553,7 @@ public struct PulseAPIClient: Sendable {
 
     func nativeVoiceBio(subject: String) async throws -> NativeVoiceBioReceipt? {
         do {
-            let receipt: NativeVoiceBioReceipt = try await get("/api/anuxeve/voice-bio/\(q(subject))", rejectsRedirects: true)
+            let receipt: NativeVoiceBioReceipt = try await signedFreshRead("/api/anuxeve/voice-bio/\(q(subject))")
             guard receipt.isConfirmed(viewer: userId, subject: subject) else { throw CocoaError(.coderInvalidValue) }
             return receipt
         } catch let failure as Failure where failure.status == 404 {
@@ -2545,25 +2561,39 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    func saveNativeVoiceBio(path: String?, keep: Bool, visibility: String, revision: Int) async throws -> NativeVoiceBioReceipt {
-        let payload: [String: Any] = [
-            "userId": userId, "filePath": path.map { $0 as Any } ?? NSNull(),
-            "keepCurrent": keep, "visibility": visibility, "expectedRevision": revision
-        ]
-        let raw = try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))", body: payload, rejectsRedirects: true)
-        let receipt = try decoder.decode(NativeVoiceBioReceipt.self, from: raw)
-        guard revision < Int.max, receipt.isConfirmed(viewer: userId, subject: userId),
-              let settings = receipt.settings, settings.visibility == visibility,
-              (revision...(revision + 1)).contains(settings.revision),
-              settings.hasRecording == (keep || path != nil) else { throw CocoaError(.coderInvalidValue) }
-        if let path {
-            let filename = path.split(separator: "/").last ?? ""
-            let asset = filename.hasSuffix(".wav") ? String(filename.dropLast(4)) : ""
-            guard receipt.clip?.path == "/api/uploads/voice-bio/\(userId)/\(asset)" else {
+    @MainActor
+    func saveNativeVoiceBio(path:String?,keep:Bool,visibility:String,revision:Int,asset:String?,owns:()->Bool) async throws -> NativeVoiceBioReceipt {
+        guard owns(),revision>=0,revision<Int.max else{throw CancellationError()}
+        let operation=asset.map{_ in UUID().uuidString.lowercased()}
+        var payload:[String:Any]=["userId":userId,"filePath":path.map{$0 as Any} ?? NSNull(),
+            "keepCurrent":keep,"visibility":visibility,"expectedRevision":revision]
+        if let operation,let asset{payload["operationId"]=operation;payload["expectedAssetId"]=asset}
+        do {
+            let raw=try await patchRaw("/api/anuxeve/voice-bio/\(q(userId))",body:payload,rejectsRedirects:true)
+            let receipt=try decoder.decode(NativeVoiceBioReceipt.self,from:raw)
+            guard receipt.isConfirmed(viewer:userId,subject:userId),let settings=receipt.settings,settings.visibility==visibility,
+                  (revision...revision+1).contains(settings.revision),settings.hasRecording==(keep||path != nil) else{
                 throw CocoaError(.coderInvalidValue)
             }
+            if let operation,let asset,settings.sharingOperation?.confirms(operation,asset:asset,prior:revision,visibility:visibility) != true{
+                throw CocoaError(.coderInvalidValue)
+            }
+            if let path{
+                let filename=path.split(separator:"/").last ?? ""
+                guard filename.hasSuffix(".wav"),receipt.clip?.path=="/api/uploads/voice-bio/\(userId)/\(filename.dropLast(4))" else{
+                    throw CocoaError(.coderInvalidValue)
+                }
+            }
+            return receipt
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,let asset,owns() else{throw error}
+            let receipt=try? await nativeVoiceBio(subject:userId)
+            if owns(),let receipt,receipt.settings?.sharingOperation?.confirms(operation,asset:asset,prior:revision,visibility:visibility)==true{
+                return receipt
+            }
+            throw error
         }
-        return receipt
     }
 
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
@@ -8112,6 +8142,22 @@ struct AnuxeveNativeCallFeed:Decodable,Sendable{
 }
 
 
+struct ProfileAudioShareOperation:Decodable,Sendable {
+    let operationId:String,assetId:String,visibility:String
+    let reviewedRevision:Int,revision:Int
+    func confirms(_ id:String,asset:String,prior:Int,visibility:String)->Bool{
+        operationId==id&&assetId==asset&&reviewedRevision==prior&&self.visibility==visibility
+    }
+}
+private func validProfileAudioSharing(_ version:Int?,_ asset:String?,_ op:ProfileAudioShareOperation?,_ revision:Int,
+    _ visibility:String,_ hasRecording:Bool)->Bool {
+    if version==nil{return asset==nil&&op==nil}
+    guard version==1,(asset != nil)==hasRecording,
+          asset.map({$0.range(of:"^[a-f0-9]{32}$",options:.regularExpression) != nil}) ?? true else{return false}
+    return op.map{AnuxeveGlobalSendReceipt.validId($0.operationId)&&$0.assetId==asset&&$0.reviewedRevision>=0&&
+        $0.revision >= $0.reviewedRevision&&$0.revision-$0.reviewedRevision<=1&&$0.revision==revision&&$0.visibility==visibility} ?? true
+}
+
 struct ProfileSoundtrackReceipt: Decodable, Sendable {
     struct Clip: Decodable, Sendable, Equatable {
         let path: String
@@ -8127,7 +8173,10 @@ struct ProfileSoundtrackReceipt: Decodable, Sendable {
         let revision: Int
         let visibility: String
         let canUpload: Bool
-        let hasRecording: Bool
+        let hasRecording:Bool
+        let sharingVersion:Int?
+        let assetId:String?
+        let sharingOperation:ProfileAudioShareOperation?
     }
     let soundtrackVersion: Int
     let viewerId: String
@@ -8140,7 +8189,8 @@ struct ProfileSoundtrackReceipt: Decodable, Sendable {
         if viewer != subject { return settings == nil && clip != nil }
         guard let settings else { return false }
         return settings.revision >= 0 && ["private", "connections"].contains(settings.visibility) &&
-            (clip == nil || (settings.canUpload && settings.hasRecording))
+            (clip == nil || (settings.canUpload && settings.hasRecording)) &&
+            validProfileAudioSharing(settings.sharingVersion,settings.assetId,settings.sharingOperation,settings.revision,settings.visibility,settings.hasRecording)
     }
 }
 
@@ -8159,7 +8209,10 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
         let revision: Int
         let visibility: String
         let canRecord: Bool
-        let hasRecording: Bool
+        let hasRecording:Bool
+        let sharingVersion:Int?
+        let assetId:String?
+        let sharingOperation:ProfileAudioShareOperation?
     }
     let voiceBioVersion: Int
     let viewerId: String
@@ -8172,7 +8225,8 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
         guard let settings else { return false }
         return settings.revision >= 0 && settings.revision < Int.max &&
             ["private", "connections"].contains(settings.visibility) &&
-            ((clip != nil) == (settings.canRecord && settings.hasRecording))
+            ((clip != nil) == (settings.canRecord && settings.hasRecording)) &&
+            validProfileAudioSharing(settings.sharingVersion,settings.assetId,settings.sharingOperation,settings.revision,settings.visibility,settings.hasRecording)
     }
 }
 

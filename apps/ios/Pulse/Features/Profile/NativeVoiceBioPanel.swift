@@ -397,7 +397,10 @@ struct NativeVoiceBioPanel: View {
                         digest:PendingProfileAudioSave.digestOf(recording))
                     try journal.record(publication);pendingSave=publication
                 }
-                let next = try await api.saveNativeVoiceBio(path: path, keep: keep, visibility: chosen, revision: settings.revision)
+                let next=try await api.saveNativeVoiceBio(path:path,keep:keep,visibility:chosen,revision:settings.revision,
+                    asset:keep ? settings.assetId:nil){
+                    owns(epoch,api)&&scenePhase == .active&&actionGeneration==generation
+                }
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
                 if let pendingSave,pendingSave.confirmed(owner:api.userId,route:"voice-bio",actualPath:next.clip?.path,
                     actualRevision:next.settings?.revision,actualVisibility:next.settings?.visibility){

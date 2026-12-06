@@ -176,7 +176,7 @@ internal fun NativeProfileSoundtrackPanel(
                     if (!foreground() || pendingSave?.key != key || receipt?.settings?.revision != settings.revision) return@launch
                 }
                 val saved=if(sharingOnly){
-                    bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision).getOrThrow().also{
+                    bound.updateProfileSoundtrackVisibility(desiredVisibility,settings.revision,settings.assetId){foreground()}.getOrThrow().also{
                         require(existing==null||it.clip?.path==existing.path||it.settings?.canUpload==false)
                     }
                 }else{

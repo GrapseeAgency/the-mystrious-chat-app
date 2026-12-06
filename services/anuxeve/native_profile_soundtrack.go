@@ -37,6 +37,7 @@ func readProfileSoundtrack(ctx context.Context, tx *sql.Tx, subject string) (pro
 }
 
 func (s *server) nativeProfileSoundtrack(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	viewer, err := s.actor(r)
 	if err != nil { return err }
 	subject, ctx := r.PathValue("subject"), r.Context()
@@ -123,8 +124,14 @@ func (s *server) nativeProfileSoundtrack(w http.ResponseWriter, r *http.Request)
 	if !own && (!tier.Premium || state.Asset == nil || state.Visibility != "connections") {
 		return fail(404, "Profile soundtrack unavailable.")
 	}
+	result:=profileSoundtrackReceipt(viewer,subject,state,tier.Premium)
+	if viewer==subject{
+		op,e:=readProfileAudioShareOperation(ctx,tx,viewer,"profile-soundtrack",state.Asset,state.Revision,state.Visibility)
+		if e!=nil{return e}
+		profileAudioSharePayload(result,state.Asset,op)
+	}
 	if err = tx.Commit(); err != nil { return err }
-	respond(w, 200, profileSoundtrackReceipt(viewer, subject, state, tier.Premium))
+	respond(w,200,result)
 	return nil
 }
 
@@ -151,6 +158,8 @@ func (s *server) nativeProfileSoundtrackVisibility(w http.ResponseWriter, r *htt
 		UserID string `json:"userId"`
 		Visibility string `json:"visibility"`
 		Revision *int64 `json:"expectedRevision"`
+		Operation string `json:"operationId,omitempty"`
+		Asset string `json:"expectedAssetId,omitempty"`
 	}
 	if err = decode(w, r, &b); err != nil { return err }
 	if b.UserID != owner { return fail(403, "Account mismatch.") }
@@ -166,20 +175,39 @@ func (s *server) nativeProfileSoundtrackVisibility(w http.ResponseWriter, r *htt
 	state, err := readProfileSoundtrack(ctx, tx, owner)
 	if err != nil { return err }
 	if state.Asset == nil { return fail(404, "No soundtrack to share.") }
-	if state.Revision != *b.Revision { return fail(409, "The soundtrack changed. Refresh before updating its sharing.") }
+	op,err:=readProfileAudioShareOperation(ctx,tx,owner,"profile-soundtrack",state.Asset,state.Revision,state.Visibility)
+	if err!=nil{return err}
+	modern:=b.Operation!=""||b.Asset!=""
+	if modern&&(!connectionOperationID.MatchString(b.Operation)||!profileAudioStageAsset.MatchString(b.Asset)){
+		return fail(400,"Review the exact soundtrack before changing its audience.")
+	}
+	replay:=modern&&op!=nil&&op.Operation==b.Operation
+	if replay&&(op.Reviewed!=*b.Revision||op.Asset!=b.Asset||op.Visibility!=b.Visibility){return fail(409,"This sharing operation changed.")}
+	if !replay&&(state.Revision!=*b.Revision||(modern&&*state.Asset!=b.Asset)){
+		return fail(409,"The soundtrack changed. Review the current audio before updating its audience.")
+	}
 	tier, err := membershipAt(ctx, tx, owner)
 	if err != nil { return err }
-	if b.Visibility == "connections" && !tier.Premium {
+	if !replay && b.Visibility == "connections" && !tier.Premium {
 		return fail(403, "Sharing custom audio requires Pro, Elite or Legacy membership.")
 	}
-	if state.Visibility != b.Visibility {
+	if !replay && state.Visibility != b.Visibility {
+        op=nil
 		state.Revision++
 		state.Visibility = b.Visibility
 		if _, err = tx.ExecContext(ctx, "UPDATE native_profile_soundtracks SET visibility=$2,revision=$3 WHERE account_id=$1", owner, state.Visibility, state.Revision); err != nil { return err }
 		if _, err = tx.ExecContext(ctx, "INSERT INTO account_events(account_id) VALUES($1)", owner); err != nil { return err }
 	}
+	if modern&&!replay{
+		op=&profileAudioShareOperation{Operation:b.Operation,Asset:b.Asset,Reviewed:*b.Revision,Revision:state.Revision,Visibility:state.Visibility}
+		if err=writeProfileAudioShareOperation(ctx,tx,owner,"profile-soundtrack",*op);err!=nil{return err}
+	}
+	result:=profileSoundtrackReceipt(owner,owner,state,tier.Premium)
+	profileAudioSharePayload(result,state.Asset,op)
 	if err = tx.Commit(); err != nil { return err }
-	respond(w, 200, profileSoundtrackReceipt(owner, owner, state, tier.Premium))
+	w.Header().Set("Cache-Control","private, no-store")
+	w.Header().Set("Vary","Authorization")
+	respond(w,200,result)
 	return nil
 }
 

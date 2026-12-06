@@ -990,7 +990,19 @@ data class NativeVoiceBioClip(val path: String, val durationMs: Int) {
     }
 }
 @Serializable
-data class NativeVoiceBioSettings(val revision: Long, val visibility: String, val canRecord: Boolean, val hasRecording: Boolean)
+data class ProfileAudioShareOperation(val operationId:String,val assetId:String,val reviewedRevision:Long,val revision:Long,val visibility:String) {
+    fun confirms(id:String,asset:String,prior:Long,desired:String)=
+        operationId==id&&assetId==asset&&reviewedRevision==prior&&visibility==desired
+}
+private fun validAudioSharing(version:Int?,asset:String?,op:ProfileAudioShareOperation?,revision:Long,visibility:String,hasRecording:Boolean):Boolean {
+    if(version==null)return asset==null&&op==null
+    if(version!=1||(asset!=null)!=hasRecording||(asset!=null&&!asset.matches(Regex("[a-f0-9]{32}"))))return false
+    return op?.let{isGlobalSendId(it.operationId)&&it.assetId==asset&&it.reviewedRevision>=0&&it.revision>=it.reviewedRevision&&
+        it.revision-it.reviewedRevision<=1&&it.revision==revision&&it.visibility==visibility}!=false
+}
+@Serializable
+data class NativeVoiceBioSettings(val revision:Long,val visibility:String,val canRecord:Boolean,val hasRecording:Boolean,
+    val sharingVersion:Int?=null,val assetId:String?=null,val sharingOperation:ProfileAudioShareOperation?=null)
 @Serializable
 data class NativeVoiceBio(
     val voiceBioVersion: Int, val viewerId: String, val subjectId: String,
@@ -1000,7 +1012,8 @@ data class NativeVoiceBio(
         require(voiceBioVersion == 1 && viewerId == owner && subjectId == subject && (clip?.validFor(subject) ?: true))
         require(if (owner == subject) settings != null && settings.revision in 0L until Long.MAX_VALUE &&
             settings.visibility in setOf("private", "connections") &&
-            ((clip != null) == (settings.canRecord && settings.hasRecording)) else settings == null && clip != null)
+            ((clip != null) == (settings.canRecord && settings.hasRecording)) &&
+            validAudioSharing(settings.sharingVersion,settings.assetId,settings.sharingOperation,settings.revision,settings.visibility,settings.hasRecording) else settings == null && clip != null)
         return this
     }
 }
@@ -1113,7 +1126,8 @@ data class ProfileSoundtrackClip(val path: String, val durationMs: Int) {
 }
 
 @Serializable
-data class ProfileSoundtrackSettings(val revision: Long, val visibility: String, val canUpload: Boolean, val hasRecording: Boolean)
+data class ProfileSoundtrackSettings(val revision:Long,val visibility:String,val canUpload:Boolean,val hasRecording:Boolean,
+    val sharingVersion:Int?=null,val assetId:String?=null,val sharingOperation:ProfileAudioShareOperation?=null)
 
 @Serializable
 data class ProfileSoundtrack(
@@ -1125,7 +1139,8 @@ data class ProfileSoundtrack(
             (clip?.validFor(subject) ?: true))
         require(if (viewer != subject) settings == null && clip != null
             else settings != null && settings.revision >= 0 && settings.visibility in setOf("private", "connections") &&
-                (clip == null || (settings.hasRecording && settings.canUpload)))
+                (clip == null || (settings.hasRecording && settings.canUpload)) &&
+                validAudioSharing(settings.sharingVersion,settings.assetId,settings.sharingOperation,settings.revision,settings.visibility,settings.hasRecording))
         return this
     }
 }

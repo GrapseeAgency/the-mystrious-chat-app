@@ -102,6 +102,11 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
  eligible:=oneOf(tier.Tier,"elite","legacy")
  state,err:=readNativeVoiceBioState(ctx,tx,subject)
  if err!=nil{return err}
+ var shareOp *profileAudioShareOperation
+ if owner==subject{
+  shareOp,err=readProfileAudioShareOperation(ctx,tx,owner,"voice-bio",state.ID,state.Revision,state.Visibility)
+  if err!=nil{return err}
+ }
  if write{
   var b struct{
    Owner string `json:"userId"`
@@ -109,6 +114,8 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
    Visibility string `json:"visibility"`
    Expected *int64 `json:"expectedRevision"`
    Keep bool `json:"keepCurrent,omitempty"`
+   Operation string `json:"operationId,omitempty"`
+   Asset string `json:"expectedAssetId,omitempty"`
   }
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Owner!=owner{return fail(403,"Account mismatch.")}
@@ -117,10 +124,19 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
   }
   var file *string
   if json.Unmarshal(b.File,&file)!=nil{return fail(400,"Choose a staged recording or null.")}
+  modern:=b.Operation!=""||b.Asset!=""
+  if modern&&(!b.Keep||!connectionOperationID.MatchString(b.Operation)||!profileAudioStageAsset.MatchString(b.Asset)){
+   return fail(400,"Review the exact voice bio before changing its audience.")
+  }
+  replay:=modern&&shareOp!=nil&&shareOp.Operation==b.Operation
+  if replay&&(shareOp.Reviewed!=*b.Expected||shareOp.Asset!=b.Asset||shareOp.Visibility!=b.Visibility){return fail(409,"This sharing operation changed.")}
+  if modern&&!replay&&(state.ID==nil||*state.ID!=b.Asset||state.Revision!=*b.Expected){
+   return fail(409,"The voice bio changed. Review the current recording.")
+  }
   var id *string
   if b.Keep{
    if file!=nil||state.ID==nil{return fail(400,"There is no current recording to keep.")}
-   if !eligible&&b.Visibility=="connections"{return fail(403,"Voice bio sharing requires Elite or Legacy membership.")}
+   if !replay&&!eligible&&b.Visibility=="connections"{return fail(403,"Voice bio sharing requires Elite or Legacy membership.")}
    id=state.ID
   }else if file!=nil{
    if !eligible{return fail(403,"Voice bios require Elite or Legacy membership.")}
@@ -130,7 +146,8 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
    id=&asset
   }
   same:=state.Visibility==b.Visibility&&(state.ID==nil&&id==nil||state.ID!=nil&&id!=nil&&*state.ID==*id)
-  if !same{
+  if !replay&&!same{
+   shareOp=nil
    if *b.Expected!=state.Revision{return fail(409,"The voice bio changed. Refresh and retry.")}
    if b.Keep{
     // A visibility change never needs the recording itself.
@@ -164,6 +181,10 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
    }
    if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
   }
+  if modern&&!replay{
+   shareOp=&profileAudioShareOperation{Operation:b.Operation,Asset:b.Asset,Reviewed:*b.Expected,Revision:state.Revision,Visibility:state.Visibility}
+   if err=writeProfileAudioShareOperation(ctx,tx,owner,"voice-bio",*shareOp);err!=nil{return err}
+  }
  }
  own:=owner==subject
  if !own&&(!eligible||state.ID==nil||state.Visibility!="connections"){return fail(404,"Voice bio unavailable.")}
@@ -172,7 +193,10 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
   clip=map[string]any{"path":"/api/uploads/voice-bio/"+subject+"/"+*state.ID,"durationMs":*state.DurationMS}
  }
  result:=map[string]any{"voiceBioVersion":1,"viewerId":owner,"subjectId":subject,"clip":clip}
- if own{result["settings"]=map[string]any{"revision":state.Revision,"visibility":state.Visibility,"canRecord":eligible,"hasRecording":state.ID!=nil}}
+ if own{
+  result["settings"]=map[string]any{"revision":state.Revision,"visibility":state.Visibility,"canRecord":eligible,"hasRecording":state.ID!=nil}
+  profileAudioSharePayload(result,state.ID,shareOp)
+ }
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  w.Header().Set("Vary","Authorization")

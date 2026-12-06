@@ -10996,14 +10996,14 @@ class PulseRepositoryImpl constructor(
                 }
             }
 
-            override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
-                profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner, path, keep, visibility, revision) })
+            override suspend fun saveNativeVoiceBio(path:String?,keep:Boolean,visibility:String,revision:Long,reviewedAsset:String?,owns:()->Boolean) =
+                profileAudioResult(inSignedGateway(scope) { it.saveNativeVoiceBio(owner,path,keep,visibility,revision,reviewedAsset){owns()&&signedGatewayCurrent(scope)} })
 
             override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeVoiceBioBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
 
-            override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
-                signedGatewayResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner, visibility, revision) })
+            override suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long,reviewedAsset:String?,owns:()->Boolean) =
+                signedGatewayResult(inSignedGateway(scope) { it.updateProfileSoundtrackVisibility(owner,visibility,revision,reviewedAsset){owns()&&signedGatewayCurrent(scope)} })
 
             override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
                 profileAudioResult(inSignedGateway(scope) { it.saveProfileSoundtrack(owner, path, visibility, revision) })
@@ -11030,8 +11030,8 @@ class PulseRepositoryImpl constructor(
     override suspend fun stageNativeVoiceBio(dataUrl: String, clientKey: String): Result<String> =
         boundProfileAudio()?.stageNativeVoiceBio(dataUrl, clientKey) ?: profileAudioUnavailable()
 
-    override suspend fun saveNativeVoiceBio(path: String?, keep: Boolean, visibility: String, revision: Long) =
-        boundProfileAudio()?.saveNativeVoiceBio(path, keep, visibility, revision) ?: profileAudioUnavailable()
+    override suspend fun saveNativeVoiceBio(path:String?,keep:Boolean,visibility:String,revision:Long,reviewedAsset:String?,owns:()->Boolean) =
+        boundProfileAudio()?.saveNativeVoiceBio(path,keep,visibility,revision,reviewedAsset,owns) ?: profileAudioUnavailable()
 
     override suspend fun nativeVoiceBioBytes(subject: String, clip: app.pulse.protocol.NativeVoiceBioClip) =
         boundProfileAudio()?.nativeVoiceBioBytes(subject, clip) ?: profileAudioUnavailable()
@@ -11039,8 +11039,8 @@ class PulseRepositoryImpl constructor(
     override suspend fun profileSoundtrack(subject: String): Result<app.pulse.protocol.ProfileSoundtrack?> =
         boundProfileAudio()?.profileSoundtrack(subject) ?: profileAudioUnavailable()
 
-    override suspend fun updateProfileSoundtrackVisibility(visibility: String, revision: Long) =
-        boundProfileAudio()?.updateProfileSoundtrackVisibility(visibility, revision) ?: profileAudioUnavailable()
+    override suspend fun updateProfileSoundtrackVisibility(visibility:String,revision:Long,reviewedAsset:String?,owns:()->Boolean) =
+        boundProfileAudio()?.updateProfileSoundtrackVisibility(visibility,revision,reviewedAsset,owns) ?: profileAudioUnavailable()
 
     override suspend fun saveProfileSoundtrack(path: String?, visibility: String, revision: Long) =
         boundProfileAudio()?.saveProfileSoundtrack(path, visibility, revision) ?: profileAudioUnavailable()
