@@ -7341,6 +7341,7 @@ struct GlobalMembershipIntent:Codable,Sendable,Equatable {
     let rulesVersion:String
     let reviewedRevision:String
     let operationId:String
+    var cancelRequested:Bool? = nil
     var valid:Bool {
         rulesVersion=="global-v1" && validGlobalMembershipRevision(reviewedRevision) &&
         AnuxeveGlobalSendReceipt.validId(operationId)

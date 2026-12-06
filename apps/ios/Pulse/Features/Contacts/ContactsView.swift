@@ -1040,8 +1040,9 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   let api=session.api
   guard let request,opened,owns(api),membershipReady else{return}
   defer{if sameScope(api),membershipWork==request{membershipWork=nil}}
-  let intent=request.intent
+  var intent=request.intent
   guard pendingMembership==nil ? (request.send && !request.cancel) : pendingMembership==intent else{return}
+  if request.cancel { intent.cancelRequested=true }
   membershipError=nil;notice=nil
   do{
    if request.send {
@@ -1051,7 +1052,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    guard opened,owns(api),membershipWork==request else{return}
    let submitted:GlobalMembershipReceipt?
    if request.send {
-    do{submitted=try await api.changeGlobalMembership(intent,cancel:request.cancel)}
+    do{submitted=try await api.changeGlobalMembership(intent,cancel:intent.cancelRequested==true)}
     catch is CancellationError{throw CancellationError()}
     catch{submitted=nil}
    }else{submitted=nil}
@@ -1064,13 +1065,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     try membershipJournal.remove(intent);pendingMembership=nil
     if observed.cancelled != true && !intent.join {draft="";sendKey=nil}
     latest();revision+=1
-    notice=observed.cancelled==true ? "Pending membership change cancelled." :
-        (intent.join ? "Joined Global Chat." : "Left Global Chat.")
+    if observed.cancelled==true{notice="Pending membership change cancelled."}
+    else if intent.cancelRequested==true{notice="The membership change had already been applied."}
+    else{notice=intent.join ? "Joined Global Chat." : "Left Global Chat."}
    }else if observed.revision != intent.reviewedRevision {
     try membershipJournal.remove(intent);pendingMembership=nil;latest();revision+=1
     membershipError="Membership changed. Review the current choice before trying again."
    }else{
-    membershipError="Membership change isn’t confirmed. You can check again or retry the same choice."
+    membershipError=intent.cancelRequested==true ?
+        "Cancellation isn’t confirmed. Check again or retry cancellation." :
+        "Membership change isn’t confirmed. Check again or retry the same choice."
    }
   }catch is CancellationError{return}
   catch{if opened,owns(api){membershipError="Couldn’t confirm the membership choice. Check again."}}
@@ -1108,8 +1112,12 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
     if let choice=pendingMembership {
      Text(choice.join ? "A request to join is being tracked." : "A request to leave is being tracked.").font(.caption)
      Button("Check membership"){membershipWork=MembershipWork(intent:choice,send:false)}.disabled(busy)
-     Button("Retry same choice"){membershipWork=MembershipWork(intent:choice,send:true)}.disabled(busy)
-     Button("Cancel pending change"){membershipWork=MembershipWork(intent:choice,send:true,cancel:true)}.disabled(busy)
+     if choice.cancelRequested==true {
+      Button("Retry cancellation"){membershipWork=MembershipWork(intent:choice,send:true)}.disabled(busy)
+     }else{
+      Button("Retry same choice"){membershipWork=MembershipWork(intent:choice,send:true)}.disabled(busy)
+      Button("Cancel pending change"){membershipWork=MembershipWork(intent:choice,send:true,cancel:true)}.disabled(busy)
+     }
     }
     if !trackingReady,trackingError != nil{
      Button("Reload recovery"){trackingRevision+=1}.disabled(busy)

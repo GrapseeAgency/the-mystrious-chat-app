@@ -537,7 +537,8 @@ data class AnuxeveGlobalPage(val viewerId:String,val joined:Boolean,val suspende
 private val membershipRevision = Regex("[a-f0-9]{64}")
 
 @Serializable
-data class GlobalMembershipIntent(val join:Boolean,val rulesVersion:String,val reviewedRevision:String,val operationId:String) {
+data class GlobalMembershipIntent(val join:Boolean,val rulesVersion:String,val reviewedRevision:String,val operationId:String,
+ val cancelRequested:Boolean=false) {
  fun valid() = rulesVersion == "global-v1" && membershipRevision.matches(reviewedRevision) && isGlobalSendId(operationId)
 }
 

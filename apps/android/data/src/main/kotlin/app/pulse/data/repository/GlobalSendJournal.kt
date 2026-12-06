@@ -101,7 +101,9 @@ internal class GlobalMembershipJournal(private val file: File) {
             check(intent.valid())
             val existing = readLocked()
             if (existing == intent) return
-            check(existing == null)
+            // A local decision to cancel is one-way until the server resolves it.
+            check(existing == null || (!existing.cancelRequested && intent.cancelRequested &&
+                existing.copy(cancelRequested = true) == intent))
             val output = atomic.startWrite()
             try {
                 output.write(codec.encodeToString(serializer, intent).encodeToByteArray())

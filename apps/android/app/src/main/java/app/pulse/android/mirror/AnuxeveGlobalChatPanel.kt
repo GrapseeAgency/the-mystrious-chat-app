@@ -117,9 +117,10 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
   newerCursors=newerCursors.dropLast(1)
   navigate(previous)
  }
- fun membershipAction(intent:GlobalMembershipIntent,send:Boolean,cancel:Boolean=false){
+ fun membershipAction(reviewed:GlobalMembershipIntent,send:Boolean,cancel:Boolean=false){
   if(!open||!foreground()||!current()||busy||!membershipReady||
-     (pendingMembership!=null&&pendingMembership!=intent)||((!send||cancel)&&pendingMembership!=intent))return
+     (pendingMembership!=null&&pendingMembership!=reviewed)||((!send||cancel)&&pendingMembership!=reviewed))return
+  val intent=reviewed.copy(cancelRequested=reviewed.cancelRequested||cancel)
   busy=true;actionError=null;membershipError=null;notice=null
   scope.launch {
    try {
@@ -129,7 +130,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
      if(!open||!foreground()||!current())return@launch
      pendingMembership=intent
     }
-    val submitted=if(send)bound.changeGlobalMembership(boundary,intent,cancel).getOrNull() else null
+    val submitted=if(send)bound.changeGlobalMembership(boundary,intent,intent.cancelRequested).getOrNull() else null
     if(!open||!foreground()||!current())return@launch
     val observed=submitted?:bound.globalMembership(boundary).getOrNull()
     currentCoroutineContext().ensureActive()
@@ -143,6 +144,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       latest();revision++
       notice=when{
        observed.cancelled->"Pending membership change cancelled."
+       intent.cancelRequested->"The membership change had already been applied."
        intent.join->"Joined Global Chat."
        else->"Left Global Chat."
       }
@@ -153,7 +155,9 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       pendingMembership=null;latest();revision++
       membershipError="Membership changed. Review the current choice before trying again."
      }
-     else -> membershipError="Membership change isn’t confirmed. You can check again or retry the same choice."
+     else -> membershipError=if(intent.cancelRequested)
+         "Cancellation isn’t confirmed. Check again or retry cancellation."
+       else "Membership change isn’t confirmed. Check again or retry the same choice."
     }
    }catch(cancelled:CancellationException){throw cancelled}
     catch(_:Exception){if(open&&foreground()&&current())membershipError="Couldn’t confirm the membership choice. Check again."}
@@ -279,8 +283,12 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    pendingMembership?.let{choice->
     Text(if(choice.join)"A request to join is being tracked." else "A request to leave is being tracked.")
     TextButton(onClick={membershipAction(choice,send=false)},enabled=!busy){Text("Check membership")}
-    TextButton(onClick={membershipAction(choice,send=true)},enabled=!busy){Text("Retry same choice")}
-    TextButton(onClick={membershipAction(choice,send=true,cancel=true)},enabled=!busy){Text("Cancel pending change")}
+    if(choice.cancelRequested){
+     TextButton(onClick={membershipAction(choice,send=true)},enabled=!busy){Text("Retry cancellation")}
+    }else{
+     TextButton(onClick={membershipAction(choice,send=true)},enabled=!busy){Text("Retry same choice")}
+     TextButton(onClick={membershipAction(choice,send=true,cancel=true)},enabled=!busy){Text("Cancel pending change")}
+    }
    }
    if(!trackingReady&&trackingError!=null)TextButton(onClick={trackingRevision++},enabled=!busy){Text("Reload recovery")}
    pendingSend?.let{key->

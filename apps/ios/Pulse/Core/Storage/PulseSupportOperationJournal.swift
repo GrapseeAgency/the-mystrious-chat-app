@@ -141,7 +141,13 @@ struct PulseGlobalMembershipJournal {
         guard intent.valid else { throw CocoaError(.coderInvalidValue) }
         let existing = try pending()
         if existing == intent { return }
-        guard existing == nil else { throw CocoaError(.fileWriteFileExists) }
+        if var existing {
+            guard existing.cancelRequested != true, intent.cancelRequested == true else {
+                throw CocoaError(.fileWriteFileExists)
+            }
+            existing.cancelRequested = true
+            guard existing == intent else { throw CocoaError(.fileWriteFileExists) }
+        }
         var (dir, file) = try location()
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
