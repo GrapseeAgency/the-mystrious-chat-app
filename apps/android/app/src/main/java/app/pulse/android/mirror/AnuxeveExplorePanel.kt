@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 
 private data class ExploreQuery(val scope:String,val revision:Long,val text:String,val region:String?,val after:String,val retry:Int,val proofRevision:Long?)
+private data class ExploreTap(val query: ExploreQuery, val peer: String, val spotlight: Boolean, val token: UUID = UUID.randomUUID())
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -60,6 +61,9 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var page by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPage?>(null)}
     var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
     var pageIdentity by remember(bound,epoch){mutableStateOf<ExploreQuery?>(null)}
+    var profileTap by remember(bound,epoch){mutableStateOf<ExploreTap?>(null)}
+    var profileError by remember(bound,epoch){mutableStateOf<Pair<ExploreQuery,String>?>(null)}
+    val profileAction by rememberUpdatedState(onProfile)
     val scope=rememberCoroutineScope()
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
         bound.attachmentSessionKey() == epoch && bound.viewerId == owner
@@ -105,6 +109,47 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             if (refusal?.status == 409) break
             delay(maxOf(15_000L, (refusal?.retryAfter ?: 0).toLong() * 1_000L))
         }
+    }
+    LaunchedEffect(bound, epoch, profileTap, browse) {
+        val tap = profileTap ?: return@LaunchedEffect
+        if (liveBrowse != tap.query || !current() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            profileTap = null
+            return@LaunchedEffect
+        }
+        try {
+            val q = tap.query
+            val result = bound.anuxeveDiscover(q.scope, q.text, q.after, q.region, q.proofRevision)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (profileTap != tap || liveBrowse != q || !current() ||
+                !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
+            val latest = result.getOrNull()
+            if (latest != null) {
+                page = latest
+                pageError = null
+                pageIdentity = q
+                val candidates = if (tap.spotlight) latest.spotlights else latest.people
+                if (candidates.any { it.id == tap.peer }) profileAction(tap.peer)
+                else profileError = q to "This profile is no longer in these results."
+            } else {
+                val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
+                if (q.after.isNotEmpty() && refusal?.status == 410 &&
+                    refusal.code == "discovery_cursor_unavailable") after = ""
+                else if ((refusal?.status == 403 || refusal?.status == 409)) {
+                    page = null
+                    pageIdentity = q
+                    pageError = "Discovery settings changed. Refresh settings before continuing."
+                } else profileError = q to "Couldn’t confirm this profile. Try again."
+            }
+        } finally {
+            if (profileTap == tap) profileTap = null
+        }
+    }
+    fun reviewProfile(peer: String, spotlight: Boolean) {
+        val query = liveBrowse ?: return
+        if (profileTap != null || !current() || pageIdentity != query ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        profileError = null
+        profileTap = ExploreTap(query, peer, spotlight)
     }
     val visiblePage=page.takeIf{browse!=null&&pageIdentity==browse}
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
@@ -190,6 +235,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 browseRetry++
             }){Text("Search")}
             if(regionQuery!=null) TextButton(onClick={regionInput="";regionQuery=null;after=""}){Text("Clear region filter")}
+            if (profileTap?.query == browse && browse != null) Text("Confirming profile…")
+            profileError?.takeIf { it.first == browse }?.let { Text(it.second) }
             if(visibleError!=null){
                 Text(visibleError)
                 FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -203,10 +250,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 if(featured.isNotEmpty()){
                     Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
                     result.spotlights.forEach{p->
-                        TextButton(onClick={
-                            if(current()&&liveBrowse!=null&&pageIdentity==liveBrowse&&page===result&&
-                                lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))onProfile(p.id)
-                        },modifier=Modifier.fillMaxWidth()){
+                        TextButton(onClick={ if (page === result) reviewProfile(p.id, spotlight = true) },
+                            enabled = profileTap == null, modifier=Modifier.fillMaxWidth()){
                             Text(p.name+(p.username?.let{" · @$it"}?:""))
                         }
                     }
@@ -220,11 +265,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     }
                 }
                 result.people.filterNot{it.id in featured}.forEach{p->
-                    TextButton(onClick={
-                            if(current()&&liveBrowse!=null&&pageIdentity==liveBrowse&&page===result&&
-                                lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))onProfile(p.id)
-                        },
-                        modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
+                    TextButton(onClick={ if (page === result) reviewProfile(p.id, spotlight = false) },
+                        enabled = profileTap == null, modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
                         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),
                             verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
                             MirrorAvatar(p.name,p.color,false,"",false,false,36,18,photo=p.avatar)

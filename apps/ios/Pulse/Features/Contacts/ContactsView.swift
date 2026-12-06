@@ -619,6 +619,15 @@ struct AnuxeveExplorePanel: View {
         let region:String?
         let proofRevision:Int?
     }
+    private struct ExploreTap: Hashable {
+        let query: ExploreQuery
+        let peer: String
+        let spotlight: Bool
+        let token = UUID()
+    }
+    @State private var profileTap: ExploreTap?
+    @State private var profileError: String?
+    @State private var profileErrorQuery: ExploreQuery?
     @State private var pageIdentity:ExploreQuery?
     @State private var confirmed:AnuxeveDiscoveryPreference?
     @State private var draft:AnuxeveDiscoveryPreference?
@@ -744,6 +753,8 @@ struct AnuxeveExplorePanel: View {
                                 }
                                 if regionQuery != nil { Button("Clear region filter"){regionInput="";regionQuery=nil;after=""} }
                             }.buttonStyle(.borderless)
+                            if let profileTap, profileTap.query == browseKey { ProgressView("Confirming profile…") }
+                            if let profileError, profileErrorQuery == browseKey { Text(profileError).font(.caption) }
                             if browseKey != nil,pageIdentity==browseKey,let pageError{
                                 Text(pageError).font(.caption)
                                 controls{
@@ -758,10 +769,8 @@ struct AnuxeveExplorePanel: View {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
                                     ForEach(featured){p in
                                         Button(p.name+(p.username.map{" · @"+$0} ?? "")){
-                                            if let request, currentSettings, browseKey==request,pageIdentity==request,
-                                               let latest=self.page?.spotlights?.first(where:{$0.id==p.id}) {onProfile(latest)}
-                                        }
-                                            .buttonStyle(.borderless)
+                                            if let request { reviewProfile(p.id, in: request, spotlight: true) }
+                                        }.buttonStyle(.borderless).disabled(profileTap != nil)
                                     }
                                 }
                                 if page.people.isEmpty && featured.isEmpty{
@@ -773,8 +782,7 @@ struct AnuxeveExplorePanel: View {
                                 }
                                 ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
                                     Button{
-                                        if let request,currentSettings,browseKey==request,pageIdentity==request,
-                                           let latest=self.page?.people.first(where:{$0.id==p.id}) {onProfile(latest)}
+                                        if let request { reviewProfile(p.id, in: request, spotlight: false) }
                                     }label:{
                                         HStack{
                                             PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
@@ -783,7 +791,7 @@ struct AnuxeveExplorePanel: View {
                                         }
                                         .frame(minHeight:44)
                                         .contentShape(Rectangle())
-                                    }.buttonStyle(.plain)
+                                    }.buttonStyle(.plain).disabled(profileTap != nil)
                                 }
                                 controls{
                                     if !after.isEmpty{Button("First page"){after=""}}
@@ -799,6 +807,10 @@ struct AnuxeveExplorePanel: View {
             if opened && (!currentSettings || confirmed==nil || retry>0){await load()}
         }
         .task(id:request){await browse(request)}
+        .task(id:profileTap){await confirmProfileTap(profileTap)}
+        .onChange(of: request) { _, latest in
+            if let profileTap, profileTap.query != latest { self.profileTap = nil }
+        }
         .task(id:saveIntent){await save()}
         .onChange(of: exploreScope) { _, _ in
             scopeGeneration = UUID()
@@ -816,6 +828,7 @@ struct AnuxeveExplorePanel: View {
     private func resetExplore() {
         reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
         error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false
+        profileTap=nil;profileError=nil;profileErrorQuery=nil
         query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
     private func load() async{
@@ -866,6 +879,42 @@ struct AnuxeveExplorePanel: View {
             do{try await Task.sleep(for:.seconds(nextReadSeconds))}catch{return}
         }
     }
+    private func reviewProfile(_ peer: String, in query: ExploreQuery, spotlight: Bool) {
+        guard profileTap == nil, browseKey == query, pageIdentity == query else { return }
+        profileError = nil; profileErrorQuery = nil
+        profileTap = ExploreTap(query: query, peer: peer, spotlight: spotlight)
+    }
+
+    private func confirmProfileTap(_ tap: ExploreTap?) async {
+        guard let tap else { return }
+        let query = tap.query, client = session.api
+        defer { if profileTap == tap { profileTap = nil } }
+        func eligible() -> Bool {
+            current(query.epoch, client) && browseKey == query && profileTap == tap
+        }
+        guard eligible() else { return }
+        do {
+            let result = try await client.anuxeveDiscover(scope: query.scope, query: query.text, after: query.after,
+                                                          inRegion: query.region, proofRevision: query.proofRevision)
+            guard eligible() else { return }
+            page = result; pageIdentity = query; pageError = nil
+            let candidates = tap.spotlight ? (result.spotlights ?? []) : result.people
+            if let latest = candidates.first(where: { $0.id == tap.peer }) { onProfile(latest) }
+            else { profileErrorQuery = query; profileError = "This profile is no longer in these results." }
+        } catch {
+            guard eligible() else { return }
+            let refusal = error as? PulseAPIClient.Failure
+            if !query.after.isEmpty, refusal?.status == 410, refusal?.code == "discovery_cursor_unavailable" {
+                after = ""
+            } else if [403, 409].contains(refusal?.status ?? 0) {
+                page = nil; pageIdentity = query
+                pageError = "Discovery settings changed. Refresh settings before continuing."
+            } else {
+                profileErrorQuery = query; profileError = "Couldn’t confirm this profile. Try again."
+            }
+        }
+    }
+
     private func save() async{
         guard let pref=saveIntent,currentSettings,scenePhase == .active,confirmed?.revision==pref.revision else{
             if !Task.isCancelled{saveIntent=nil}
