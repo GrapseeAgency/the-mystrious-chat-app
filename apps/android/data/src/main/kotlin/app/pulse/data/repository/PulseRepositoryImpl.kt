@@ -11105,6 +11105,8 @@ private fun CallLogItemDto.toDomain(): CallLogEntry = CallLogEntry(
     peer = peer?.let { CallPeer(id = it.id, name = it.name, color = it.color, avatar = it.avatar) },
 )
 
+private val quoteSourceIdPattern = Regex("[A-Za-z0-9_-]{1,128}")
+
 internal fun app.pulse.protocol.ReplySnippetDto.privacyBounds(): app.pulse.domain.model.QuoteBounds {
     val raw = expiresAt
     val expiry = (raw as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content
@@ -11112,6 +11114,9 @@ internal fun app.pulse.protocol.ReplySnippetDto.privacyBounds(): app.pulse.domai
     val complete = quoteVersion == 1 && deleted != null && viewOnce != null &&
         (raw == kotlinx.serialization.json.JsonNull || expiry != null)
     return app.pulse.domain.model.QuoteBounds(if (complete) 1 else 0, expiry, deleted == true, viewOnce == true,
+        sourceEditedAtEpochMs = sourceEditedAt?.takeIf { complete && deleted != true }
+            ?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() },
+        sourceRootId = sourceRootId?.takeIf { complete && deleted != true && quoteSourceIdPattern.matches(it) && it != id && !it.startsWith("local_") },
         maskSessionId = maskSessionId?.takeIf { complete && deleted != true && it.matches(Regex("[0-9a-f]{32}")) },
         magicCovered = complete && magicCovered)
 }

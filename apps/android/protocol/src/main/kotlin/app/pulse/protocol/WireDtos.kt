@@ -45,6 +45,8 @@ data class ReplySnippetDto(
     val viewOnce: Boolean? = null,
     val maskSessionId: String? = null,
     val magicCovered: Boolean = false,
+    val sourceRootId: String? = null,
+    val sourceEditedAt: String? = null,
 )
 
 @Serializable

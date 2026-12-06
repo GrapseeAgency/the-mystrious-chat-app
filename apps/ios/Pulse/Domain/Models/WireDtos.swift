@@ -48,8 +48,8 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
     /// R44 section-5 v2 provenance: the source edit stamp this cached body
     /// was last refreshed from (later source edits propagate), and the thread
     /// root the quoted child belonged to (root-only revocation still reaches
-    /// the quote after the child row is uncached). Not on the wire from the
-    /// server - purely cache-side, tolerant when absent (v1 rows).
+    /// the quote after the child row is uncached). Newer signed gateways
+    /// include this proof; legacy cached rows may also learn it locally.
     public let sourceEditedAt: String?
     public let sourceRootId: String?
     public let maskSessionId: String?
@@ -69,8 +69,10 @@ public struct WireReplySnippet: Codable, Hashable, Sendable {
         self.expiresAt = expiresAt
         self.viewOnce = viewOnce
         self.deleted = deleted
-        self.sourceEditedAt = sourceEditedAt
-        self.sourceRootId = sourceRootId
+        self.sourceEditedAt = valid ? sourceEditedAt.flatMap { PulseFormat.date($0) == nil ? nil : $0 } : nil
+        self.sourceRootId = valid ? sourceRootId.flatMap {
+            $0 != id && $0.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil ? $0 : nil
+        } : nil
         self.maskSessionId = valid && deleted != true ? maskSessionId.flatMap {
             $0.range(of: #"^[0-9a-f]{32}$"#, options: .regularExpression) != nil ? $0 : nil
         } : nil

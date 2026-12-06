@@ -34,19 +34,24 @@ func validNativeMedia(m string,b []byte)bool{
  }
 }
 func nativeReply(ctx context.Context,tx *sql.Tx,room,id,viewer string)(any,error){
- var body,name string;var deleted,expires *time.Time;var maskSession *string;var magicCovered bool
+ var body,name string;var deleted,expires,edited *time.Time;var maskSession,rootID *string;var magicCovered,viewOnce bool
  err:=tx.QueryRowContext(ctx,`SELECT CASE
    WHEN m.native_view_once THEN 'View-once photo'
    WHEN m.effect='magic' AND coalesce(m.native_kind,'text')='text' THEN 'Magic message'
    WHEN m.effect='explosive' AND coalesce(m.native_kind,'text')='text' THEN 'Explosive letters'
    ELSE m.body END,
-  coalesce(s.alias,a.name),m.deleted_at,m.expires_at,s.id,
-  m.effect='magic' AND coalesce(m.native_kind,'text')='text'
+  coalesce(s.alias,a.name),m.deleted_at,least(m.expires_at,parent.expires_at),s.id,
+  m.effect='magic' AND coalesce(m.native_kind,'text')='text',
+  m.native_view_once,m.edited_at,m.native_parent_id
   FROM messages m JOIN accounts a ON a.id=m.sender_id
+  LEFT JOIN messages parent ON parent.id=m.native_parent_id AND parent.room_id=m.room_id
   LEFT JOIN native_mask_messages b ON b.message_id=m.id LEFT JOIN native_mask_sessions s ON s.id=b.session_id
   WHERE m.id=$1 AND m.room_id=$2
+    AND (m.native_parent_id IS NULL OR (parent.id IS NOT NULL AND parent.native_parent_id IS NULL AND parent.deleted_at IS NULL))
     AND NOT EXISTS(SELECT 1 FROM blocks b2 WHERE
-       (b2.blocker=$3 AND b2.blocked=m.sender_id) OR (b2.blocked=$3 AND b2.blocker=m.sender_id))`,id,room,viewer).Scan(&body,&name,&deleted,&expires,&maskSession,&magicCovered)
+       (b2.blocker=$3 AND b2.blocked IN (m.sender_id,parent.sender_id)) OR
+       (b2.blocked=$3 AND b2.blocker IN (m.sender_id,parent.sender_id)))`,id,room,viewer).
+   Scan(&body,&name,&deleted,&expires,&maskSession,&magicCovered,&viewOnce,&edited,&rootID)
  if errors.Is(err,sql.ErrNoRows){
   // This exact reply-to pointer already belongs to a readable message. A
   // certified unavailable snippet retracts any cached quote; omission would
@@ -55,9 +60,12 @@ func nativeReply(ctx context.Context,tx *sql.Tx,room,id,viewer string)(any,error
    "quoteVersion":1,"expiresAt":nil,"viewOnce":false},nil
  }
  if err!=nil{return nil,err}
- gone:=deleted!=nil||expires!=nil&&!expires.After(time.Now());if gone{body="Deleted message";name="";maskSession=nil}
+ gone:=deleted!=nil||expires!=nil&&!expires.After(time.Now())
+ if gone{body="";name="";maskSession=nil;rootID=nil;edited=nil}
  runes:=[]rune(body);if len(runes)>160{body=string(runes[:160])}
- return map[string]any{"id":id,"content":body,"senderName":name,"deleted":gone,"quoteVersion":1,"expiresAt":expires,"viewOnce":false,"maskSessionId":maskSession,"magicCovered":magicCovered&&!gone},nil
+ return map[string]any{"id":id,"content":body,"senderName":name,"deleted":gone,"quoteVersion":1,
+  "expiresAt":expires,"viewOnce":viewOnce,"maskSessionId":maskSession,"magicCovered":magicCovered&&!gone,
+  "sourceRootId":rootID,"sourceEditedAt":edited},nil
 }
 type nativeSendInput struct{
  SenderID string `json:"senderId"`;ClientID string `json:"clientId"`;Content string `json:"content"`;Kind string `json:"kind,omitempty"`;Payload map[string]any `json:"payload,omitempty"`;ReplyToID *string `json:"replyToId,omitempty"`;ParentID *string `json:"parentId,omitempty"`;TopicID *string `json:"topicId,omitempty"`;ImagePath *string `json:"imagePath,omitempty"`;AudioPath *string `json:"audioPath,omitempty"`;DurationMS *float64 `json:"durationMs,omitempty"`;FilePath *string `json:"filePath,omitempty"`;FileName *string `json:"fileName,omitempty"`;FileSize *int64 `json:"fileSize,omitempty"`;ViewOnce bool `json:"viewOnce,omitempty"`;Anon bool `json:"anon,omitempty"`;MaskSessionID *string `json:"maskSessionId,omitempty"`; ForwardReview *nativeForwardReview `json:"forwardReview,omitempty"`
@@ -133,7 +141,12 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   }
   if b.TopicID!=nil{if err=requireNativeTopic(ctx,tx,room,*b.TopicID);err!=nil{return err}}
   if err=reserveNativeGroupSend(ctx,tx,room,owner);err!=nil{return err}
-  if b.ReplyToID!=nil{var yes bool;if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM messages m WHERE room_id=$1 AND id=$2 AND "+liveMessage+")",room,*b.ReplyToID).Scan(&yes);err!=nil{return err};if !yes{return fail(409,"Quoted message unavailable.")}}
+  if b.ReplyToID!=nil{
+   if !nativeHistoryID(*b.ReplyToID){return fail(400,"Choose a valid quoted message.")}
+   snippet,e:=nativeReply(ctx,tx,room,*b.ReplyToID,owner);if e!=nil{return e}
+   quote,ok:=snippet.(map[string]any)
+   if !ok||quote["deleted"]!=false{return fail(409,"Quoted message unavailable.")}
+  }
   p,e:=readChatPrefs(ctx,tx,owner);if e!=nil{return e};id,e:=randomHex(16);if e!=nil{return e}
   var filename,kind *string;var size *int64;var bytes []byte;var mediaDigest string
   var forwardMediaID string
