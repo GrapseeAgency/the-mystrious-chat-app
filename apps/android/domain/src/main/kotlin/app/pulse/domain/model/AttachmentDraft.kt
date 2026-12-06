@@ -21,3 +21,6 @@ data class AttachmentDraft(
     val threadRootId: String? = null,
     val threadPreparedAtMs: Long? = null,
 )
+
+/** The original named room destination of a recording, retained across process loss. */
+data class RoomRecordingRoute(val topicId: String?, val replyToId: String?)

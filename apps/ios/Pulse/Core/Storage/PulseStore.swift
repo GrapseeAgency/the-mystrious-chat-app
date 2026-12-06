@@ -2345,7 +2345,30 @@ public final class PulseStore: Sendable {
 
     // MARK: - R42 recording journal (interrupted-recording reconstruction)
 
-    /// One row per in-progress take, written BEFORE AVAudioRecorder starts.
+    private static let roomRecordingProcess = UUID()
+
+    struct RecordedRoomRoute: Codable, Equatable, Sendable {
+        let namespace: String
+        let room: String
+        let process: UUID
+        let topic: String?
+        let reply: String?
+    }
+
+    private static func roomRecordingKey(_ id: String) -> String { "room-recording-route:v1|" + id }
+
+    /// Reject any path other than the exact file allocated by the microphone
+    /// in the app's private temporary directory. Resolve before comparing.
+    static func reviewedRecordingFile(id: String, filePath: String) -> URL? {
+        guard id.hasPrefix("voice-"), UUID(uuidString: String(id.dropFirst(6))) != nil else { return nil }
+        let supplied = URL(fileURLWithPath: filePath)
+        let canonical = supplied.standardizedFileURL.resolvingSymlinksInPath()
+        let temp = FileManager.default.temporaryDirectory.standardizedFileURL.resolvingSymlinksInPath()
+        guard supplied.lastPathComponent == id + ".m4a", canonical.lastPathComponent == supplied.lastPathComponent,
+              canonical.deletingLastPathComponent().path == temp.path else { return nil }
+        return canonical
+    }
+
     public struct RecordingJournalRow: Equatable, Sendable {
         public let id: String
         public let conversationId: String
@@ -2353,12 +2376,27 @@ public final class PulseStore: Sendable {
         public let startedAt: Double
         public let stoppedAt: Double?
         public let cancelledAt: Double?
+        let reviewed: RecordedRoomRoute?
     }
 
-    public func recordingJournalStart(id: String, conversationId: String, filePath: String) throws {
+    public func recordingJournalStart(id: String, conversationId: String, filePath: String,
+                                      reviewedGateway: URL? = nil, topicId: String? = nil, replyToId: String? = nil) throws {
+        let encoded: String?
+        if let gateway = reviewedGateway {
+            guard let composerOwner, Self.reviewedRecordingFile(id: id, filePath: filePath) != nil,
+                  !conversationId.isEmpty, replyToId?.hasPrefix("local_") != true else { throw CocoaError(.coderInvalidValue) }
+            let proof = RecordedRoomRoute(namespace: Self.accountFilename(gateway: gateway.absoluteString, viewerId: composerOwner),
+                room: conversationId, process: Self.roomRecordingProcess, topic: topicId, reply: replyToId)
+            encoded = String(decoding: try JSONEncoder().encode(proof), as: UTF8.self)
+        } else { encoded = nil }
         try dbQueue.write { db in
-            try db.execute(sql: "INSERT OR REPLACE INTO recordingJournal (id, conversationId, filePath, startedAt, stoppedAt, cancelledAt) VALUES (?,?,?,?,NULL,NULL)",
+            if encoded != nil, try Self.dmRetired(db, conversationId) { throw CocoaError(.userCancelled) }
+            try db.execute(sql: "INSERT INTO recordingJournal (id, conversationId, filePath, startedAt, stoppedAt, cancelledAt) VALUES (?,?,?,?,NULL,NULL)",
                 arguments: [id, conversationId, filePath, Date().timeIntervalSince1970])
+            if let encoded {
+                try db.execute(sql: "INSERT INTO wave7Cache (key,json,updatedAt) VALUES (?,?,?)",
+                    arguments: [Self.roomRecordingKey(id), encoded, Int64(Date().timeIntervalSince1970 * 1000)])
+            }
         }
     }
 
@@ -2369,33 +2407,75 @@ public final class PulseStore: Sendable {
         }
     }
 
-    /// The user's discard receipt: a later sweep completes the discard, never
-    /// resurrects the take.
+    /// The user's discard receipt survives process interruption.
     public func recordingJournalCancelled(id: String) throws {
         try dbQueue.write { db in
-            try db.execute(sql: "UPDATE recordingJournal SET cancelledAt = ? WHERE id = ?",
-                arguments: [Date().timeIntervalSince1970, id])
+            try db.execute(sql: "UPDATE recordingJournal SET cancelledAt = ? WHERE id = ?", arguments: [Date().timeIntervalSince1970, id])
         }
     }
 
-    /// The take was durably staged/sent elsewhere; retire its journal row.
+    private static func retireRoomRecording(_ db: Database, id: String) throws {
+        try db.execute(sql: "DELETE FROM recordingJournal WHERE id = ?", arguments: [id])
+        try db.execute(sql: "DELETE FROM wave7Cache WHERE key = ?", arguments: [Self.roomRecordingKey(id)])
+    }
+
     public func recordingJournalConsumed(id: String) throws {
-        try dbQueue.write { db in
-            try db.execute(sql: "DELETE FROM recordingJournal WHERE id = ?", arguments: [id])
-        }
+        try dbQueue.write { db in try Self.retireRoomRecording(db, id: id) }
+    }
+
+    private static let recordingJournalSelect = """
+        SELECT j.id,j.conversationId,j.filePath,j.startedAt,j.stoppedAt,j.cancelledAt,w.json AS route
+        FROM recordingJournal j LEFT JOIN wave7Cache w ON w.key='room-recording-route:v1|' || j.id
+        """
+
+    private static func decodeRecordingJournal(_ row: Row) -> RecordingJournalRow? {
+        guard let id: String = row["id"], let room: String = row["conversationId"],
+              let file: String = row["filePath"], let started: Double = row["startedAt"] else { return nil }
+        let json: String? = row["route"]
+        let proof = json.flatMap { try? JSONDecoder().decode(RecordedRoomRoute.self, from: Data($0.utf8)) }
+        return RecordingJournalRow(id: id, conversationId: room, filePath: file, startedAt: started,
+            stoppedAt: row["stoppedAt"], cancelledAt: row["cancelledAt"], reviewed: proof)
     }
 
     public func recordingJournalRows() throws -> [RecordingJournalRow] {
         try dbQueue.read { db in
-            let rows = try Row.fetchAll(db, sql: "SELECT id, conversationId, filePath, startedAt, stoppedAt, cancelledAt FROM recordingJournal ORDER BY startedAt ASC")
-            return rows.compactMap { row in
-                guard let id: String = row["id"], let conversationId: String = row["conversationId"],
-                      let filePath: String = row["filePath"], let startedAt: Double = row["startedAt"] else { return nil }
-                let stoppedAt: Double? = row["stoppedAt"]
-                let cancelledAt: Double? = row["cancelledAt"]
-                return RecordingJournalRow(id: id, conversationId: conversationId, filePath: filePath,
-                    startedAt: startedAt, stoppedAt: stoppedAt, cancelledAt: cancelledAt)
+            try Row.fetchAll(db, sql: Self.recordingJournalSelect + " ORDER BY j.startedAt ASC").compactMap(Self.decodeRecordingJournal)
+        }
+    }
+
+    static func belongsToRecordingProcess(_ proof: RecordedRoomRoute) -> Bool {
+        proof.process == Self.roomRecordingProcess
+    }
+
+    /// True means the caller can remove its exact temporary file. A different
+    /// existing room selection or a stale journal leaves the original intact.
+    func recoverReviewedRecording(_ row: RecordingJournalRow, gateway: URL, media: PreparedRoomMedia?, retireMissing: Bool = false) throws -> Bool {
+        guard let owner = composerOwner, let proof = row.reviewed,
+              proof.namespace == Self.accountFilename(gateway: gateway.absoluteString, viewerId: owner),
+              proof.room == row.conversationId, proof.process != Self.roomRecordingProcess || row.cancelledAt != nil else { return false }
+        return try dbQueue.write { db in
+            guard let current = try Row.fetchOne(db, sql: Self.recordingJournalSelect + " WHERE j.id=?", arguments: [row.id])
+                .flatMap(Self.decodeRecordingJournal), current == row else { return false }
+            let retired = try Self.dmRetired(db, proof.room)
+            let alreadyConsumed = try Bool.fetchOne(db, sql: """
+                SELECT EXISTS(SELECT 1 FROM attachmentReceipt WHERE selectionId=?
+                UNION ALL SELECT 1 FROM outbox WHERE clientId=?
+                UNION ALL SELECT 1 FROM stagedAttachment WHERE conversationId=? AND selectionId=?)
+                """, arguments: [row.id, row.id, proof.room, row.id]) ?? false
+            if retired || alreadyConsumed || row.cancelledAt != nil || retireMissing {
+                try Self.retireRoomRecording(db, id: row.id)
+                return true
             }
+            guard let media, media.kind == "audio", (1...3_374_900).contains(media.byteCount), let duration = media.durationMs,
+                  duration.isFinite, (600...600_000).contains(duration) else { return false }
+            try db.execute(sql: """
+                INSERT INTO stagedAttachment (\(Self.stagedColumns),createdAt) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(conversationId) DO NOTHING
+                """, arguments: [row.id, proof.room, "audio", media.dataUrl, "", false, "Voice note.m4a", media.byteCount,
+                                 duration, proof.reply, nil, proof.topic, false, 0, Date().timeIntervalSince1970])
+            guard db.changesCount == 1 else { return false }
+            try Self.retireRoomRecording(db, id: row.id)
+            return true
         }
     }
 

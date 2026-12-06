@@ -635,6 +635,7 @@ interface PulseRepository {
 
     /** Original named room, gateway and credential for picker, journal and Send. */
     fun boundRoomAttachments(conversationId: String): PulseRepository? = null
+    fun observeRoomAttachmentSelection(conversationId: String): Flow<String?> = kotlinx.coroutines.flow.flowOf(null)
 
     /** Ephemeral session fence, not a credential; preparation must capture it before suspending. */
     fun attachmentSessionKey(): String? = null
@@ -678,7 +679,8 @@ interface PulseRepository {
     // R42 - durable recording journal (interrupted-recording reconstruction)
 
     /** Journal a take BEFORE the recorder starts; survives abrupt process death. */
-    suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File, sessionKey: String): Result<Unit> =
+    suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File, sessionKey: String,
+        route: app.pulse.domain.model.RoomRecordingRoute? = null): Result<Unit> =
         Result.failure(UnsupportedOperationException("Recording journal unavailable"))
     /** Mark a gracefully stopped take (recoverable in full). */
     suspend fun recordingJournalStopped(id: String, sessionKey: String): Result<Unit> =

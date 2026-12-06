@@ -312,9 +312,12 @@ class MainActivity : FragmentActivity() {
                 java.io.File(cacheDir, "camera").listFiles()?.forEach { f ->
                     if (f.name.startsWith("capture-") && f.lastModified() < cutoff) f.delete()
                 }
+                // A finalized account-owned take can wait for its original
+                // room's occupied attachment slot to become vacant.
+                val voiceCutoff = java.lang.System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000L
                 cacheDir.listFiles()?.forEach { f ->
                     val n = f.name
-                    if ((n.startsWith("voice-") || n.startsWith("voice-note-")) && n.endsWith(".m4a") && f.lastModified() < cutoff) f.delete()
+                    if (n.startsWith("voice-") && n.endsWith(".m4a") && f.lastModified() < voiceCutoff) f.delete()
                 }
             }
         }

@@ -615,9 +615,14 @@ fun ChatRoomScreen(
         }
     }
 
-    DisposableEffect(pickerLive) {
+    DisposableEffect(pickerLive, lifecycleOwner) {
         pickerLive.set(true)
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) viewModel.cancelRecording()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
             pickerLive.set(false)
             captureUri?.let { runCatching { context.contentResolver.delete(it, null, null) } }
             captureUri = null

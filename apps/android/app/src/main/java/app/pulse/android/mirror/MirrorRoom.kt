@@ -1636,6 +1636,7 @@ internal fun MirrorRoom(
     val recorderRef = remember(groupId) { mutableStateOf<MediaRecorder?>(null) }
     var voiceReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
     var permissionReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var voiceStartJob by remember(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     fun ownsVoice(review: MirrorMediaSelection): Boolean =
         roomActionsLive.get() && review.draft.conversationId == groupId &&
             review.originalRepository?.attachmentSessionKey() == review.sessionKey && repository.attachmentSessionKey() == review.sessionKey
@@ -1644,33 +1645,41 @@ internal fun MirrorRoom(
         permissionReview = null
         val original = review?.originalRepository
         if (review == null || original == null || !ownsVoice(review)) return@rememberLauncherForActivityResult
-        if (granted && !anonNext && !maskHoldsComposer()) {
-            if (!readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-                sendError = "Return to this room to record a voice note"
-                return@rememberLauncherForActivityResult
-            }
-            if (voiceBusy || recordFileRef.value != null) {
-                sendError = "Send or discard the current voice note first"
-                return@rememberLauncherForActivityResult
-            }
-            if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
-                sendError = "Leave your live room/call or pause playback before recording"
-                return@rememberLauncherForActivityResult
-            }
-            val epoch = review.sessionKey
-            runCatching {
-                val file = File(context.cacheDir, "voice-note-${System.currentTimeMillis()}.m4a")
-                recordFileRef.value = file
+        if (!granted || anonNext || maskHoldsComposer()) {
+            sendError = "Microphone access or named chat mode is unavailable."
+            return@rememberLauncherForActivityResult
+        }
+        if (voiceStartJob?.isActive == true || voiceBusy || recordFileRef.value != null) return@rememberLauncherForActivityResult
+        val file = File(context.cacheDir, "voice-note-${review.draft.selectionId}.m4a")
+        val epoch = review.sessionKey
+        voiceStartJob = voiceScope.launch {
+            var reserved = false
+            var acquired = false
+            var started = false
+            var pending: MediaRecorder? = null
+            try {
+                original.recordingJournalStart(review.draft.selectionId, groupId, file, epoch,
+                    app.pulse.domain.model.RoomRecordingRoute(review.draft.topicId, review.draft.replyToId)).getOrThrow()
+                reserved = true
+                repeat(12) {
+                    if (!ownsVoice(review) || anonNext || maskHoldsComposer()) return@launch
+                    if (!readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) delay(50)
+                }
+                ensureActive()
+                if (!ownsVoice(review) || anonNext || maskHoldsComposer() ||
+                    !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
+                    sendError = "Leave your call or live room before recording."
+                    return@launch
+                }
+                acquired = true
                 val recorder = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else {
                     @Suppress("DEPRECATION") MediaRecorder()
                 }
-                recorderRef.value = recorder
+                pending = recorder
                 recorder.setAudioSource(MediaRecorder.AudioSource.MIC)
                 recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
                 recorder.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                // R42 parity: 32 kbps mono matches the feature-chat recorder and
-                // keeps a full 10-minute take under the ~3.3 MB voice ceiling
-                // (96 kbps overflowed it at ~4.2 minutes).
                 recorder.setAudioEncodingBitRate(32_000)
                 recorder.setAudioSamplingRate(44_100)
                 recorder.setAudioChannels(1)
@@ -1680,31 +1689,30 @@ internal fun MirrorRoom(
                 recorder.start()
                 recorderRef.value = recorder
                 recordFileRef.value = file
+                voiceReview = review
                 recording = true
                 recordedDurationMs = 0L
-                voiceReview = review
                 recordStartAt = android.os.SystemClock.elapsedRealtime()
                 recordSeconds = 0
-                // R42 - journal the take BEFORE it can be interrupted, so an
-                // abrupt process death reconstructs it (or reports it) instead
-                // of orphaning an anonymous cache file.
-                voiceScope.launch {
-                    if (ownsVoice(review)) original.recordingJournalStart(review.draft.selectionId, groupId, file, epoch)
+                started = true
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (ownsVoice(review)) sendError = "Couldn’t start a private recording. Nothing was sent."
+            } finally {
+                if (!started) {
+                    runCatching { pending?.release() }
+                    if (acquired) app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
+                    file.delete()
+                    if (reserved) kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                        runCatching { original.recordingJournalCancelled(review.draft.selectionId, epoch) }
+                    }
                 }
-            }.onFailure {
-                runCatching { recorderRef.value?.release() }
-                recorderRef.value = null
-                app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
-                recordFileRef.value?.delete()
-                recordFileRef.value = null
-                voiceReview = null
-                sendError = "Microphone unavailable"
             }
-        } else {
-            sendError = "Microphone permission needed for voice notes"
         }
     }
     fun cancelRecording() {
+        voiceStartJob?.cancel()
+        voiceStartJob = null
         runCatching { recorderRef.value?.stop() }
         runCatching { recorderRef.value?.release() }
         recorderRef.value = null
@@ -1796,8 +1804,9 @@ internal fun MirrorRoom(
     }
     DisposableEffect(readerLifecycle, groupId) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE && recording) {
-                if (finishRecording() != null) {
+            if (event == Lifecycle.Event.ON_PAUSE) {
+                voiceStartJob?.cancel()
+                if (recording && finishRecording() != null) {
                     sendError = "Recording stopped in the background. Send or discard it."
                 }
             }
@@ -1978,10 +1987,9 @@ internal fun MirrorRoom(
     // R42 - unsent-selection rehydration: a selection staged by a previous
     // process (photo, document or recovered recording) re-opens its caption
     // sheet instead of dying with the process that picked it.
-    var mediaSelectionRestored by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(false) }
-    LaunchedEffect(repository, groupId, viewerId, mediaSession) {
-        if (mediaSelectionRestored) return@LaunchedEffect
-        mediaSelectionRestored = true
+    val savedAttachmentIds = remember(repository, groupId) { repository.observeRoomAttachmentSelection(groupId) }
+    val savedAttachmentId by savedAttachmentIds.collectAsStateWithLifecycle(initialValue = null)
+    LaunchedEffect(repository, groupId, viewerId, mediaSession, savedAttachmentId) {
         val epoch = mediaSession ?: return@LaunchedEffect
         if (captionFor != null || pendingPhoto != null || pendingDocument != null || pendingCamera != null || pendingGif != null || pendingAudio != null || preparingAttachment || uploadingImage) return@LaunchedEffect
         val original = repository.boundRoomAttachments(groupId) ?: return@LaunchedEffect

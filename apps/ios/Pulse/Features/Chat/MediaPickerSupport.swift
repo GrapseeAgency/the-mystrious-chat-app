@@ -43,9 +43,9 @@ struct ReviewedRoomMediaScope {
         return store
     }
 
-    func stage(_ prepared: PreparedRoomMedia, in store: PulseStore) throws -> PulseStore.StagedAttachmentRow {
+    func stage(_ prepared: PreparedRoomMedia, in store: PulseStore, selectionId: String = UUID().uuidString) throws -> PulseStore.StagedAttachmentRow {
         guard storage == ObjectIdentifier(store) else { throw CocoaError(.userCancelled) }
-        let staged = PulseStore.StagedAttachmentRow(selectionId: UUID().uuidString, conversationId: room,
+        let staged = PulseStore.StagedAttachmentRow(selectionId: selectionId, conversationId: room,
             kind: prepared.kind, dataUrl: prepared.dataUrl, fileName: prepared.name,
             fileSize: prepared.byteCount, durationMs: prepared.durationMs, replyToId: reply, topicId: topic)
         guard try store.stageAttachmentIfVacant(staged) else {

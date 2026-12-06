@@ -2256,7 +2256,6 @@ struct MirrorRoomView: View {
     @State private var armedEffect: String?
     @State private var anonNext = false
     @State private var docPickerOpen = false
-    @State private var pendingAttachment: (dataUrl: String, envelope: PulseOutboxForward, scope: ReviewedRoomMediaScope)?
     @State private var fileReview: (kind: ReviewedRoomMediaKind, scope: ReviewedRoomMediaScope)?
     @State private var photoReview: ReviewedRoomMediaScope?
     @State private var cameraReview: ReviewedRoomMediaScope?
@@ -2273,6 +2272,7 @@ struct MirrorRoomView: View {
     @State private var voiceRecorder: VoiceRecorder?
     // R42 - the durable recording journal row id for the current take.
     @State private var voiceJournalId: String?
+    @State private var voiceJournalStore: PulseStore?
     @State private var recordingStartedAt: Date?
     @State private var recordSeconds = 0
     @State private var recordTimer: Timer?
@@ -2287,11 +2287,6 @@ struct MirrorRoomView: View {
         VStack(spacing: 0) {
             if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
                 localAttachmentReview(staged)
-            }
-            if let pending = pendingAttachment, pending.scope.currentStore(session) != nil {
-                recoveredAttachmentPanel(fileName: pending.envelope.fileName)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
             }
             // header: bg #0d0906/70, hairline bottom, back / 40 avatar / title+subtitle / 3 icons
             VStack(spacing: 0) {
@@ -2644,6 +2639,7 @@ struct MirrorRoomView: View {
             }
         }
         .task(id: "attachment|\(row.id)|\(session.sessionGeneration)|\(session.ready)") { restoreMirrorAttachment() }
+        .onChange(of: session.recordingRecoveryRevision) { _, _ in restoreMirrorAttachment() }
         .onChange(of: localAttachmentCaption) { _, value in
             guard let saved = localAttachment, let store = localAttachmentScope?.currentStore(session) else { return }
             let limited = PulseMediaSupport.limitedCaption(value)
@@ -2687,14 +2683,12 @@ struct MirrorRoomView: View {
             clearOneTimePresentation()
         }
         .onChange(of: session.sessionGeneration) { _, _ in
-            if let pending = pendingAttachment, pending.scope.currentStore(session) == nil { pendingAttachment = nil }
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
             cameraReview = nil; fileReview = nil; photoReview = nil; cameraBytes = nil
             reactionGalleryScope = nil
             if activeSheet == .reactionObjects { activeSheet = nil }
         }
         .onChange(of: session.api.baseURL) { _, _ in
-            if let pending = pendingAttachment, pending.scope.currentStore(session) == nil { pendingAttachment = nil }
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
             restoreMirrorAttachment()
             reactionGalleryScope = nil
@@ -2976,15 +2970,11 @@ struct MirrorRoomView: View {
     // Keep the send affordance while an effect is armed, but require text:
     // the server rejects empty text even when an effect payload is present.
     private var hasSendPayload: Bool {
-        localAttachment != nil || pendingAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
+        localAttachment != nil || !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || armedEffect != nil
     }
 
     private func send() {
         if localAttachment != nil {sendLocalAttachment();return}
-        if let pending = pendingAttachment {
-            if pending.scope.currentStore(session, requireVisible: true) == nil { pendingAttachment = nil }
-            else { sendPendingAttachment(); return }
-        }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
             session.toasts.show("Type a message first; the armed effect is kept.")
@@ -3042,7 +3032,7 @@ struct MirrorRoomView: View {
               scenePhase == .active, session.isForeground, session.ready,
               let viewer = session.viewer, viewer.id == scope.owner, let store = session.store,
               session.sessionGeneration == scope.generation, session.api.baseURL == scope.gateway,
-              !anonNext, !recording, pendingAttachment == nil, localAttachment == nil else {
+              !anonNext, !recording, localAttachment == nil else {
             session.toasts.show("Reaction unavailable in this chat state. Your draft is unchanged.")
             return
         }
@@ -3289,7 +3279,7 @@ struct MirrorRoomView: View {
             },
             MirrorTrayTileSpec(icon: "cube", label: "Reaction objects", help: "Send Prism, Ember, or Drift", tone: MirrorTrayTone.violet) {
                 guard scenePhase == .active, session.ready, let owner = session.viewer?.id,
-                      !anonNext, !recording, pendingAttachment == nil, localAttachment == nil else {
+                      !anonNext, !recording, localAttachment == nil else {
                     session.toasts.show("Finish the current action before choosing a reaction object.")
                     return
                 }
@@ -3298,7 +3288,7 @@ struct MirrorRoomView: View {
                 activeSheet = .reactionObjects
             },
             MirrorTrayTileSpec(icon: "textformat.abc", label: "Explosive letters", help: "Send letters they can gather and read", tone: MirrorTrayTone.violet) {
-                guard !anonNext, !recording, pendingAttachment == nil, localAttachment == nil, session.ready else {
+                guard !anonNext, !recording, localAttachment == nil, session.ready else {
                     session.toasts.show("Finish the current action and turn off Incognito before using Explosive letters.")
                     return
                 }
@@ -3420,76 +3410,9 @@ struct MirrorRoomView: View {
         .padding(.vertical, 4)
     }
 
-    private func recoveredAttachmentPanel(fileName: String?) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label("Attachment kept, not queued", systemImage: "paperclip")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(MirrorArt.text)
-            if let fileName, !fileName.isEmpty {
-                Text(fileName)
-                    .font(.caption)
-                    .foregroundStyle(MirrorArt.textSoft)
-                    .lineLimit(2)
-            }
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) { recoveredAttachmentActions }
-                    .fixedSize(horizontal: true, vertical: false)
-                VStack(alignment: .leading, spacing: 4) { recoveredAttachmentActions }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(PulseBotanicalPanelChrome())
-    }
-
-    @ViewBuilder
-    private var recoveredAttachmentActions: some View {
-        Button { sendPendingAttachment() } label: {
-            Label("Retry", systemImage: "arrow.clockwise")
-                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-        }
-        Button(role: .destructive) { pendingAttachment = nil } label: {
-            Label("Discard", systemImage: "trash")
-                .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-        }
-    }
-
-    private func prepareAttachment(dataUrl: String, envelope: PulseOutboxForward, scope: ReviewedRoomMediaScope) {
-        guard pendingAttachment == nil, scope.currentStore(session, requireVisible: true) != nil else {
-            session.toasts.show("Retry or discard the previous attachment first.")
-            return
-        }
-        pendingAttachment = (dataUrl, envelope, scope)
-        sendPendingAttachment()
-    }
-
-    private func sendPendingAttachment() {
-        guard let pending = pendingAttachment, let viewer = session.viewer, !anonNext,
-              let store = pending.scope.currentStore(session, requireVisible: true) else {
-            session.toasts.show("The account store is not ready. Your attachment is kept.")
-            return
-        }
-        do {
-            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: pending.scope.room,
-                content: "", dataUrl: pending.dataUrl, envelope: pending.envelope)
-            acceptCarrier(message)
-            pendingAttachment = nil
-            // R42 - a durably-enqueued voice take retires its journal row.
-            if pending.envelope.kind == "audio" {
-                retireVoiceJournal(discard: false)
-            }
-            if pending.envelope.anon == true { anonNext = false }
-            session.outbox?.reloadPending()
-            session.flushOutbox()
-        } catch {
-            session.toasts.show((error as? PulseAPIClient.Failure)?.message ?? "Attachment could not be saved. Retry or discard it below.")
-        }
-    }
-
     private func beginMirrorMedia() -> ReviewedRoomMediaScope? {
         restoreMirrorAttachment()
-        guard !anonNext, !recording, pendingAttachment == nil, localAttachment == nil,
+        guard !anonNext, !recording, localAttachment == nil,
               !roomOperations.pending.contains("attachment-import"), !docPickerOpen, !photoPickerOpen, !cameraOpen,
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID) else {
             session.toasts.show(anonNext ? "Turn off Incognito before choosing an attachment." : "Finish the current action before choosing an attachment.")
@@ -3508,7 +3431,7 @@ struct MirrorRoomView: View {
         if let scope = localAttachmentScope, scope.currentStore(session) == nil {
             localAttachment = nil; localAttachmentScope = nil; localAttachmentCaption = ""
         }
-        guard localAttachment == nil, pendingAttachment == nil,
+        guard localAttachment == nil,
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, requireVisible: false),
               let store = scope.currentStore(session), let saved = try? store.loadStagedAttachment(conversationId: row.id),
               ["image", "audio", "file"].contains(saved.kind), saved.parentId == nil else { return }
@@ -3517,13 +3440,13 @@ struct MirrorRoomView: View {
 
     private func prepareMirrorAttachment(_ scope: ReviewedRoomMediaScope,
                                          importMedia: @escaping () async throws -> PreparedRoomMedia) {
-        guard scope.currentStore(session) != nil, localAttachment == nil, pendingAttachment == nil,
+        guard scope.currentStore(session) != nil, localAttachment == nil,
               !recording, !anonNext, !roomOperations.pending.contains("attachment-import") else { return }
         roomOperations.run(key: "attachment-import", operation: {
             do {
                 let prepared = try await importMedia()
                 try Task.checkCancellation()
-                guard let store = scope.currentStore(session), localAttachment == nil, pendingAttachment == nil,
+                guard let store = scope.currentStore(session), localAttachment == nil,
                       !recording, !anonNext else { return false }
                 let saved = try scope.stage(prepared, in: store)
                 localAttachment = saved; localAttachmentScope = scope; localAttachmentCaption = saved.caption
@@ -3659,31 +3582,37 @@ struct MirrorRoomView: View {
                 session.toasts.show("Microphone access is off - enable it in Settings to record voice notes")
                 return false
             }
-            guard !recording, !anonNext, voiceRecorder == nil, pendingAttachment == nil, localAttachment == nil else { return false }
+            guard !recording, !anonNext, voiceRecorder == nil, localAttachment == nil else { return false }
+            guard let store = original.currentStore(session, requireVisible: true) else { return false }
             let recorder = VoiceRecorder()
-            do { try recorder.start() }
-            catch { session.toasts.show("Couldn't start recording"); return false }
-            voiceRecorder = recorder
-            // R42 - journal the take BEFORE it can be interrupted, so an abrupt
-            // process death reconstructs it (or reports it) instead of
-            // orphaning an anonymous temp file.
-            voiceJournalId = UUID().uuidString
-            if let store = session.store {
-                try? store.recordingJournalStart(id: voiceJournalId!, conversationId: row.id,
-                    filePath: recorder.fileURL?.path ?? "")
+            do {
+                try recorder.start { file in
+                    let id = file.deletingPathExtension().lastPathComponent
+                    try store.recordingJournalStart(id: id, conversationId: original.room, filePath: file.path,
+                        reviewedGateway: original.signed.gateway, topicId: original.topic, replyToId: original.reply)
+                    voiceJournalId = id; voiceJournalStore = store
+                }
+            } catch {
+                retireVoiceJournal(discard: true)
+                voiceRecorder = nil; voiceRoomScope = nil
+                session.toasts.show((error as NSError).domain == "PulseAudio" ?
+                    "Leave your call or live room before recording." : "Couldn’t start a private recording. Nothing was sent.")
+                return false
             }
+            voiceRecorder = recorder
             recordingStartedAt = Date(); recordSeconds = 0; recording = true
             recordTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
                 recordSeconds += 1
-                if recordSeconds >= 600 { finishAndSendVoice() }
+                if recordSeconds >= 590 { finishAndSendVoice(autoSend: false) }
             }
             return true
         })
     }
 
-    private func finishAndSendVoice() {
+    private func finishAndSendVoice(autoSend: Bool = true) {
         guard recording, let startedAt = recordingStartedAt else { return }
-        guard !anonNext, let scope = voiceRoomScope, scope.currentStore(session, requireVisible: true) != nil
+        guard !anonNext, let scope = voiceRoomScope, let store = scope.currentStore(session, requireVisible: true),
+              voiceJournalStore === store, let journalId = voiceJournalId
         else { cancelVoiceRecording(); return }
         let elapsedMs = Date().timeIntervalSince(startedAt) * 1000
         let durationMs = min(VoiceMath.maximumSendMs, VoiceMath.roundedDurationMs(fromElapsedMs: elapsedMs))
@@ -3698,18 +3627,19 @@ struct MirrorRoomView: View {
             return
         }
         do {
+            let size = try fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard (1...3_374_900).contains(size) else { throw CocoaError(.fileReadTooLarge) }
             let data = try Data(contentsOf: fileURL)
-            // R42 - the container is finalized: this take is recoverable in
-            // full after an abrupt process death until it is durably staged.
-            if let store = session.store, let journalId = voiceJournalId {
-                try? store.recordingJournalStopped(id: journalId)
-            }
-            prepareAttachment(dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
-                envelope: PulseOutboxForward(kind: "audio", durationMs: durationMs,
-                    replyToId: scope.reply, topicId: scope.topic), scope: scope)
-            // Either SQLite or the visible retry card now owns these bytes.
-            if pendingAttachment != nil || session.store != nil { try? FileManager.default.removeItem(at: fileURL) }
-        } catch { session.toasts.show("Couldn't read the recording. Its source file was not deleted.") }
+            guard data.count == size else { throw CocoaError(.fileReadCorruptFile) }
+            try store.recordingJournalStopped(id: journalId)
+            let prepared = PreparedRoomMedia(kind: "audio", dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
+                byteCount: size, name: "Voice note.m4a", durationMs: durationMs)
+            let saved = try scope.stage(prepared, in: store, selectionId: journalId)
+            localAttachment = saved; localAttachmentScope = scope; localAttachmentCaption = ""
+            retireVoiceJournal(discard: false)
+            try? FileManager.default.removeItem(at: fileURL)
+            if autoSend { sendLocalAttachment() }
+        } catch { session.toasts.show("The recording couldn’t be saved. Its private source is kept.") }
     }
 
     private func cancelVoiceRecording() {
@@ -3725,8 +3655,9 @@ struct MirrorRoomView: View {
     /// cancelled (the sweep completes the delete); a consume deletes it after
     /// the take was durably staged/enqueued.
     private func retireVoiceJournal(discard: Bool) {
-        guard let id = voiceJournalId, let store = session.store else { voiceJournalId = nil; return }
-        voiceJournalId = nil
+        let id = voiceJournalId, store = voiceJournalStore
+        voiceJournalId = nil; voiceJournalStore = nil
+        guard let id, let store else { return }
         if discard { try? store.recordingJournalCancelled(id: id) }
         else { try? store.recordingJournalConsumed(id: id) }
     }

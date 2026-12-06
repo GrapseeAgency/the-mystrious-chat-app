@@ -1573,6 +1573,9 @@ private struct RoomContent: View {
                 return PreparedRoomMedia.photo(jpeg)
             }
         }
+        .onChange(of: session.recordingRecoveryRevision) { _, _ in
+            viewModel.rehydrateStagedAttachment(session: session)
+        }
         .onChange(of: session.activeRoomId) { _, active in
             if active == conversation.id {
                 viewModel.rehydrateStagedAttachment(session: session)
@@ -6557,6 +6560,7 @@ final class RoomViewModel: ObservableObject {
     private var photoImportGeneration = UUID()
     private var stagedMediaScope: ReviewedRoomMediaScope?
     private var voiceMediaScope: ReviewedRoomMediaScope?
+    private var voiceJournalStore: PulseStore?
 
     func acceptsAttachmentSession(_ candidate: PulseSession, conversationId: String) -> Bool {
         session === candidate && candidate.sessionGeneration == readSessionGeneration &&
@@ -6706,10 +6710,6 @@ final class RoomViewModel: ObservableObject {
             upsert(message)
             stagedEditTask?.cancel()
             staged = nil; stagedMediaScope = nil; caption = ""
-            if media.kind == .audio, let journalId = voiceJournalId {
-                voiceJournalId = nil
-                try? store.recordingJournalConsumed(id: journalId)
-            }
             session.outbox?.reloadPending()
             session.flushOutbox()
         } catch { errorText = Self.describe(error) }
@@ -6740,18 +6740,24 @@ final class RoomViewModel: ObservableObject {
                 return
             }
             guard !isRecording, voiceRecorder == nil, staged == nil else { return }
+            guard let store = roomScope.currentStore(session, requireVisible: true) else { return }
             let recorder = VoiceRecorder()
-            do { try recorder.start() }
-            catch { voiceSession = nil; session.toasts.show("Couldn't start recording"); return }
-            voiceRecorder = recorder
-            // R42 - journal the take BEFORE it can be interrupted, so an abrupt
-            // process death reconstructs it (or reports it) instead of
-            // orphaning an anonymous temp file.
-            voiceJournalId = UUID().uuidString
-            if let store = session.store {
-                try? store.recordingJournalStart(id: voiceJournalId!, conversationId: conversationId,
-                    filePath: recorder.fileURL?.path ?? "")
+            do {
+                try recorder.start { file in
+                    let journalId = file.deletingPathExtension().lastPathComponent
+                    try store.recordingJournalStart(id: journalId, conversationId: roomScope.room, filePath: file.path,
+                        reviewedGateway: roomScope.signed.gateway, topicId: roomScope.topic, replyToId: roomScope.reply)
+                    voiceJournalId = journalId
+                    voiceJournalStore = store
+                }
+            } catch {
+                retireVoiceJournal(discard: true)
+                voiceRecorder = nil; voiceMediaScope = nil; voiceSession = nil
+                if (error as NSError).domain == "PulseAudio" { errorText = "Leave your call or live room before recording." }
+                else { errorText = "Couldn’t start a private recording. Nothing was sent." }
+                return
             }
+            voiceRecorder = recorder
             recordingStartedAt = Date(); recordingElapsedMs = 0; recordingAmplitudes = []
             isRecording = true
             startRecordingTicker()
@@ -6784,15 +6790,16 @@ final class RoomViewModel: ObservableObject {
     /// cancelled (the sweep completes the delete); a consume deletes it after
     /// the take was durably staged/enqueued.
     private func retireVoiceJournal(discard: Bool) {
-        guard let id = voiceJournalId, let store = session?.store else { voiceJournalId = nil; return }
-        voiceJournalId = nil
+        let id = voiceJournalId, store = voiceJournalStore
+        voiceJournalId = nil; voiceJournalStore = nil
+        guard let id, let store else { return }
         if discard { try? store.recordingJournalCancelled(id: id) }
         else { try? store.recordingJournalConsumed(id: id) }
     }
 
     /// Stop and stage the recording, then durably enqueue its bytes and metadata.
     /// A failed upload must not delete the only copy of the user's recording.
-    func finishAndSendVoice(session: PulseSession) {
+    func finishAndSendVoice(session: PulseSession, autoSend: Bool = true) {
         guard isRecording, !sendingVoice, let startedAt = recordingStartedAt else { return }
         guard let scope = voiceMediaScope, let originalStore = scope.currentStore(session, requireVisible: true),
               !anonOn, !maskTransmissionHeld, !dmBlocked else { cancelVoiceRecording(); return }
@@ -6809,23 +6816,26 @@ final class RoomViewModel: ObservableObject {
             return
         }
         do {
+            let size = try fileURL.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+            guard (1...3_374_900).contains(size) else { throw CocoaError(.fileReadTooLarge) }
             let data = try Data(contentsOf: fileURL)
+            guard data.count == size else { throw CocoaError(.fileReadCorruptFile) }
             // R42 - the container is finalized: this take is recoverable in
             // full after an abrupt process death until it is durably staged.
-            if let store = session.store, let journalId = voiceJournalId {
-                try? store.recordingJournalStopped(id: journalId)
-            }
+            guard let journalId = voiceJournalId, voiceJournalStore === originalStore else { throw CocoaError(.userCancelled) }
+            try originalStore.recordingJournalStopped(id: journalId)
             // The reviewed route and the finalized bytes survive a process
             // death before the enqueue below runs.
             let prepared = PreparedRoomMedia(kind: "audio", dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
                 byteCount: data.count, name: "Voice note.m4a", durationMs: durationMs)
-            let saved = try scope.stage(prepared, in: originalStore)
+            let saved = try scope.stage(prepared, in: originalStore, selectionId: journalId)
             installRoomAttachment(saved, scope: scope)
+            retireVoiceJournal(discard: false)
             // Only the temporary recorder file is removed; the staged bytes remain
             // on storage failure, or move atomically into the durable outbox.
             try? FileManager.default.removeItem(at: fileURL)
-            sendStaged(session: session)
-        } catch { errorText = "Could not read the recording. The source file was not deleted." }
+            if autoSend { sendStaged(session: session) }
+        } catch { errorText = "Could not save the recording. Its original private file is kept." }
     }
 
     private func teardownRecording() {
@@ -6840,8 +6850,7 @@ final class RoomViewModel: ObservableObject {
 
     /// 100 ms sweep - wall-clock elapsed + LIVE metering (averagePower →
     /// normalized 0…1 into the ring buffer for the waveform bars). At the
-    /// wire cap (server refuses durationMs > 600000) the take auto-sends
-    /// instead of recording a note the gateway would reject (D31).
+    /// wire cap, stop into the saved review rather than sending on a timer.
     private func startRecordingTicker() {
         stopRecordingTicker()
         recordingTicker = Timer.publish(every: 0.1, on: .main, in: .common)
@@ -6859,8 +6868,8 @@ final class RoomViewModel: ObservableObject {
                         self.recordingAmplitudes.removeFirst(self.recordingAmplitudes.count - VoiceMath.liveWaveformBars)
                     }
                 }
-                if elapsed >= VoiceMath.maximumSendMs, let session = self.voiceSession {
-                    self.finishAndSendVoice(session: session)
+                if elapsed >= VoiceMath.maximumSendMs - 10_000, let session = self.voiceSession {
+                    self.finishAndSendVoice(session: session, autoSend: false)
                 }
             }
     }

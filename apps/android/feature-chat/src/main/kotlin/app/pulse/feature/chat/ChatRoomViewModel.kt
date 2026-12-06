@@ -58,6 +58,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -585,7 +586,11 @@ class ChatRoomViewModel @Inject constructor(
             }
         }
 
-        restoreAttachmentDraft()
+        viewModelScope.launch {
+            repo.observeRoomAttachmentSelection(conversationId).collect { id ->
+                if (id != null && _state.value.staged == null) restoreAttachmentDraft()
+            }
+        }
         viewModelScope.launch {
             val local = runCatching { repo.observeDraft(conversationId).firstOrNull() }.getOrNull()
             val seed = local ?: runCatching { repo.observeConversations().first().firstOrNull { it.id == conversationId }?.myDraft }.getOrNull()
@@ -1562,88 +1567,98 @@ class ChatRoomViewModel @Inject constructor(
      * [_recordAmps] for the live waveform and AUTO-SENDS the take when the
      * [PulseMedia.MAX_VOICE_MS] ceiling is reached mid-hold.
      */
+    private var recordingStartJob: Job? = null
+    private var recordingStartTicket = 0L
+
     fun startRecording(review: RoomAttachmentSelection) {
-        if (!ownsRoomAttachmentSelection(review) || _sendingVoice.value) return
-        val attachmentKey = review.session
-        if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
-            notify("Leave your live room/call or pause playback before recording", isError = true)
-            return
-        }
+        if (!ownsRoomAttachmentSelection(review) || _sendingVoice.value || recordingStartJob?.isActive == true) return
+        val key = review.session
+        val ticket = ++recordingStartTicket
         val file = File(context.cacheDir, "voice-${java.util.UUID.randomUUID()}.m4a")
-        val mr = try { MediaRecorder() } catch (_: Exception) {
-            app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
-            notify("Microphone unavailable", isError = true)
-            return
-        }
-        try {
-            mr.setAudioSource(MediaRecorder.AudioSource.MIC)
-            mr.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-            mr.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-            mr.setAudioSamplingRate(44100)
-            mr.setAudioChannels(1)
-            // 10 minutes at 32 kbps is ~2.4 MB, below the gateway media cap.
-            mr.setAudioEncodingBitRate(32_000)
-            mr.setMaxDuration(600_000)
-            // D31 - metering: mr.maxAmplitude reports the raw 0..32767 range
-            // while held (the sandbox platform jar omits setMaxAmplitude -
-            // the ceiling call is a no-op re-scale, dropped honestly).
-            mr.setOutputFile(file.absolutePath)
-            mr.prepare()
-            mr.start()
-        } catch (t: Throwable) {
-            runCatching { mr.release() }
-            app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
-            file.delete()
-            notify("Couldn't start recording - check microphone access", isError = true)
-            return
-        }
-        recorder = mr
-        recordingAttachmentSession = attachmentKey
-        recordingSelection = review
-        recordingJournalRepository = review.receiver
-        recordingJournalSession = attachmentKey
-        recordFile = file
-        recordStartedAtMs = SystemClock.elapsedRealtime()
-        _recordMs.value = 0L
-        _recordAmps.value = emptyList()
-        _recording.value = true
-        // R42 - journal the take BEFORE it can be interrupted: an abrupt
-        // process death reconstructs it (or reports it) instead of orphaning
-        // an anonymous cache file. The journal id reuses the file's uuid so
-        // the sweep stages a recovery under a stable selection id.
-        recordingJournalId = file.nameWithoutExtension
-        viewModelScope.launch {
-            runCatching { review.receiver.recordingJournalStart(recordingJournalId ?: file.nameWithoutExtension, conversationId, file, attachmentKey) }
-        }
-        recordTicker?.cancel()
-        recordTicker = viewModelScope.launch {
-            while (isActive) {
-                delay(100)
-                if (review.receiver.attachmentSessionKey() != attachmentKey || repo.attachmentSessionKey() != attachmentKey) {
-                    cancelRecording()
-                    break
+        val id = file.nameWithoutExtension
+        recordingStartJob = viewModelScope.launch {
+            var reserved = false
+            var acquired = false
+            var started = false
+            var pendingRecorder: MediaRecorder? = null
+            try {
+                review.receiver.recordingJournalStart(id, conversationId, file, key,
+                    app.pulse.domain.model.RoomRecordingRoute(review.topic, review.reply)).getOrThrow()
+                reserved = true
+                ensureActive()
+                if (ticket != recordingStartTicket || !ownsRoomAttachmentSelection(review)) return@launch
+                if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
+                    notify("Leave your call or live room before recording.", isError = true)
+                    return@launch
                 }
-                val elapsed = if (recordStartedAtMs > 0) SystemClock.elapsedRealtime() - recordStartedAtMs else _recordMs.value
-                _recordMs.value = elapsed
-                // Live waveform sample - maxAmplitude is the peak since the
-                // last call, which IS the correct per-tick reading.
-                val mr = recorder
-                if (mr != null) {
-                    val amp = runCatching { PulseMedia.normalizeRecordAmplitude(mr.maxAmplitude) }.getOrDefault(0f)
-                    _recordAmps.value = (_recordAmps.value + amp).takeLast(PulseMedia.RECORD_WAVEFORM_BARS)
+                acquired = true
+                val mr = MediaRecorder().also { pendingRecorder = it }
+                mr.setAudioSource(MediaRecorder.AudioSource.MIC)
+                mr.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                mr.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                mr.setAudioSamplingRate(44100)
+                mr.setAudioChannels(1)
+                mr.setAudioEncodingBitRate(32_000)
+                mr.setMaxDuration(600_000)
+                mr.setOutputFile(file.absolutePath)
+                mr.prepare()
+                mr.start()
+                recorder = mr
+                recordingAttachmentSession = key
+                recordingSelection = review
+                recordingJournalRepository = review.receiver
+                recordingJournalSession = key
+                recordingJournalId = id
+                recordFile = file
+                recordStartedAtMs = SystemClock.elapsedRealtime()
+                _recordMs.value = 0L
+                _recordAmps.value = emptyList()
+                _recording.value = true
+                started = true
+                recordTicker?.cancel()
+                recordTicker = viewModelScope.launch {
+                    while (isActive) {
+                        delay(100)
+                        if (review.receiver.attachmentSessionKey() != key || repo.attachmentSessionKey() != key) {
+                            cancelRecording()
+                            break
+                        }
+                        val elapsed = SystemClock.elapsedRealtime() - recordStartedAtMs
+                        _recordMs.value = elapsed
+                        val amp = runCatching { PulseMedia.normalizeRecordAmplitude(mr.maxAmplitude) }.getOrDefault(0f)
+                        _recordAmps.value = (_recordAmps.value + amp).takeLast(PulseMedia.RECORD_WAVEFORM_BARS)
+                        if (elapsed >= 590_000L) {
+                            stopAndSend(autoSend = false)
+                            break
+                        }
+                    }
                 }
-                // Hold reached the wire cap (server refuses durationMs > 600000):
-                // send what we have instead of recording a take that would 400.
-                if (elapsed >= PulseMedia.MAX_VOICE_MS) {
-                    stopAndSend()
-                    break
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (ticket == recordingStartTicket) notify("Couldn’t start a private recording. Nothing was sent.", isError = true)
+            } finally {
+                if (!started) {
+                    runCatching { pendingRecorder?.release() }
+                    if (acquired) app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
+                    file.delete()
+                    if (reserved) withContext(kotlinx.coroutines.NonCancellable) {
+                        runCatching { review.receiver.recordingJournalCancelled(id, key) }
+                    }
                 }
+                if (recordingStartTicket == ticket) recordingStartJob = null
             }
         }
     }
 
+    private fun cancelRecordingStart() {
+        recordingStartTicket++
+        recordingStartJob?.cancel()
+        recordingStartJob = null
+    }
+
     /** Cancel = stop + release + delete, NO minimum-discard toast on cancel (web parity). */
     fun cancelRecording() {
+        cancelRecordingStart()
         stopRecorderLocked()
         recordFile?.delete()
         recordFile = null
@@ -1676,8 +1691,8 @@ class ChatRoomViewModel @Inject constructor(
      * dataURL → repo.uploadMedia → sendMediaMessage(kind="audio") - kind MUST
      * be "audio" so /transcribe works (spec §1 row 1, web kind-omission bug).
      */
-    fun stopAndSend() {
-        if (!_recording.value) return
+    fun stopAndSend(autoSend: Boolean = true) {
+        if (!_recording.value) { cancelRecordingStart(); return }
         val review = recordingSelection
         if (review == null || review.receiver.attachmentSessionKey() != review.session || _anonNext.value) {
             cancelRecording()
@@ -1715,11 +1730,11 @@ class ChatRoomViewModel @Inject constructor(
         // retry/discard controls as a file. Delete only after durable enqueue.
         val selected = StagedMedia(kind = StagedMedia.Kind.AUDIO, localUri = file.absolutePath,
             fileName = "Voice note.m4a", fileSize = file.length(), mime = "audio/mp4",
-            uploading = true, durationMs = durationMs, intendedTopicId = review.topic, intendedReplyId = review.reply,
+            uploading = true, selectionId = file.nameWithoutExtension, durationMs = durationMs, intendedTopicId = review.topic, intendedReplyId = review.reply,
             sessionKey = attachmentKey, originalRepository = review.receiver)
         attachmentEpoch++
         _state.value = _state.value.copy(staged = selected)
-        prepareAttachment(selected, autoSend = true)
+        prepareAttachment(selected, autoSend = autoSend)
     }
 
     private fun stopRecorderLocked(): Boolean {
@@ -2448,6 +2463,7 @@ class ChatRoomViewModel @Inject constructor(
 
     override fun onCleared() {
         // Recording must never outlive the room - stop + release + delete.
+        cancelRecordingStart()
         stopRecorderLocked()
         recordFile?.delete()
         recordFile = null

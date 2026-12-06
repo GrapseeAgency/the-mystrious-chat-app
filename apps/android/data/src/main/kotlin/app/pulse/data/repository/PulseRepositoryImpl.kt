@@ -3234,6 +3234,9 @@ class PulseRepositoryImpl constructor(
         return owner
     }
 
+    override fun observeRoomAttachmentSelection(conversationId: String): Flow<String?> =
+        database.attachmentDraftDao().observeSelection(conversationId).distinctUntilChanged()
+
     override fun boundRoomAttachments(conversationId: String): PulseRepository? {
         if (!conversationId.matches(Regex("[A-Za-z0-9_-]{1,128}"))) return null
         val binding = captureSignedGateway() ?: return null
@@ -3268,11 +3271,10 @@ class PulseRepositoryImpl constructor(
                 return this@PulseRepositoryImpl.queuePreparedAttachment(draft, sessionKey, binding)
             }
 
-            override suspend fun recordingJournalStart(id: String, conversationId: String,
-                file: java.io.File, sessionKey: String): Result<Unit> {
-                check(conversationId == reviewedRoom)
-                requireRoomAttachmentOwner(sessionKey, binding)
-                return this@PulseRepositoryImpl.recordingJournalStart(id, conversationId, file, sessionKey)
+            override suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File,
+                sessionKey: String, route: app.pulse.domain.model.RoomRecordingRoute?): Result<Unit> {
+                check(conversationId == reviewedRoom && route != null)
+                return this@PulseRepositoryImpl.recordingJournalStart(id, conversationId, file, sessionKey, route, binding)
             }
 
             override suspend fun recordingJournalStopped(id: String, sessionKey: String): Result<Unit> {
@@ -3472,104 +3474,170 @@ class PulseRepositoryImpl constructor(
     override suspend fun queueSharedImage(conversationId: String, clientId: String, dataUrl: String, sessionKey: String): Result<Message> =
         queuePreparedAttachment(app.pulse.domain.model.AttachmentDraft(clientId, conversationId, "image", dataUrl), sessionKey)
 
-    // R42 - durable recording journal: every take is journaled BEFORE the
-    // recorder starts, so an abrupt process death leaves a reconstructible
-    // record instead of an anonymous cache file.
-    override suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File, sessionKey: String): Result<Unit> = try {
-        requireAttachmentSession(sessionKey)
-        recordingJournalDao.upsert(app.pulse.data.local.RecordingJournalEntity(
-            id = id, conversationId = conversationId, filePath = file.absolutePath,
-            ownerKey = sessionKey, startedAt = java.lang.System.currentTimeMillis()))
+    @kotlinx.serialization.Serializable
+    private data class RecordedRoomRoute(
+        val namespace: String, val room: String, val process: String, val topic: String?, val reply: String?,
+    )
+
+    private fun recordedRoomKey(id: String) = "room-recording-route:v1|$id"
+
+    private fun recordingNamespace(owner: String): String {
+        val account = checkNotNull(reminderOwner)
+        check(account.userId == owner)
+        return app.pulse.data.local.AccountStorageKey.namespace(account.origin, owner)
+    }
+
+    private fun exactRoomRecordingFile(id: String, path: String): java.io.File? {
+        if (!id.matches(Regex("[A-Za-z0-9_-]{16,128}"))) return null
+        val supplied = java.io.File(path)
+        if (supplied.name != "$id.m4a" && supplied.name != "voice-note-$id.m4a") return null
+        if (!supplied.name.startsWith("voice-")) return null
+        return supplied.canonicalFile.takeIf { it.parentFile == context.cacheDir.canonicalFile && it.name == supplied.name }
+    }
+
+    override suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File, sessionKey: String,
+        route: app.pulse.domain.model.RoomRecordingRoute?): Result<Unit> =
+        recordingJournalStart(id, conversationId, file, sessionKey, route, null)
+
+    private suspend fun recordingJournalStart(id: String, conversationId: String, file: java.io.File, sessionKey: String,
+        route: app.pulse.domain.model.RoomRecordingRoute?, binding: SignedGatewayBinding?): Result<Unit> = try {
+        val owner = requireRoomAttachmentOwner(sessionKey, binding)
+        val now = System.currentTimeMillis()
+        val proof = route?.let {
+            val idSyntax = Regex("[A-Za-z0-9_-]{1,128}")
+            val topic = it.topicId
+            val reply = it.replyToId
+            check(idSyntax.matches(conversationId) && (topic == null || idSyntax.matches(topic)) &&
+                (reply == null || (idSyntax.matches(reply) && !reply.startsWith("local_"))))
+            checkNotNull(exactRoomRecordingFile(id, file.absolutePath))
+            RecordedRoomRoute(recordingNamespace(owner), conversationId, roomRecordingProcess, it.topicId, it.replyToId)
+        }
+        database.withTransaction {
+            requireRoomAttachmentOwner(sessionKey, binding)
+            check(!dmRetired(conversationId))
+            check(recordingJournalDao.byId(id) == null) { "This recording already has a journal." }
+            recordingJournalDao.upsert(app.pulse.data.local.RecordingJournalEntity(
+                id = id, conversationId = conversationId, filePath = file.absolutePath,
+                ownerKey = proof?.namespace ?: sessionKey, startedAt = now))
+            if (proof != null) wave7Dao.upsert(Wave7CacheEntity(recordedRoomKey(id),
+                PulseJson.encodeToString(RecordedRoomRoute.serializer(), proof), now))
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            requireRoomAttachmentOwner(sessionKey, binding)
+        }
         Result.success(Unit)
-    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
 
     override suspend fun recordingJournalStopped(id: String, sessionKey: String): Result<Unit> = try {
         requireAttachmentSession(sessionKey)
-        recordingJournalDao.markStopped(id, java.lang.System.currentTimeMillis())
+        recordingJournalDao.markStopped(id, System.currentTimeMillis())
         Result.success(Unit)
-    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
 
     override suspend fun recordingJournalCancelled(id: String, sessionKey: String): Result<Unit> = try {
         requireAttachmentSession(sessionKey)
-        // The user's discard is a durable receipt: a later sweep must complete
-        // the discard (file + row), never resurrect the take.
-        recordingJournalDao.markCancelled(id, java.lang.System.currentTimeMillis())
+        recordingJournalDao.markCancelled(id, System.currentTimeMillis())
         Result.success(Unit)
-    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
+
+    private suspend fun removeRoomRecordingJournal(id: String) {
+        recordingJournalDao.delete(id)
+        wave7Dao.delete(recordedRoomKey(id))
+    }
 
     override suspend fun recordingJournalConsumed(id: String, sessionKey: String): Result<Unit> = try {
-        requireAttachmentSession(sessionKey)
-        recordingJournalDao.delete(id)
+        database.withTransaction {
+            requireAttachmentSession(sessionKey)
+            removeRoomRecordingJournal(id)
+            requireAttachmentSession(sessionKey)
+        }
         Result.success(Unit)
-    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+    catch (error: Exception) { Result.failure(error) }
 
-    /**
-     * R42 - interrupted-recording reconstruction at account start.
-     *   • cancelled rows complete their discard (file + row).
-     *   • missing files clear their rows (cache purge beat us).
-     *   • a row whose room already holds a staged draft waits (never overwrites).
-     *   • a readable take (graceful stop, or a finalized container) stages
-     *     back into its room as an audio draft, then consumes the original.
-     *   • an unfinalized hard-killed take (MediaRecorder writes the container
-     *     index only at stop()) is dropped honestly - never silent disk garbage.
-     */
     private suspend fun sweepRecordingJournal() {
-        val sessionKey = attachmentSession ?: return
+        val signed = captureSignedGateway() ?: return
+        val key = signed.account.epoch
+        val namespace = recordingNamespace(signed.account.owner)
+        val files = attachmentFiles()
         for (row in recordingJournalDao.all()) {
-            if (row.ownerKey != sessionKey) continue
-            val file = java.io.File(row.filePath)
             try {
-                if (row.cancelledAt != null) {
-                    withContext(Dispatchers.IO) { runCatching { file.delete() } }
-                    recordingJournalDao.delete(row.id)
-                    continue
-                }
-                if (!file.exists() || file.length() == 0L) {
-                    recordingJournalDao.delete(row.id)
-                    continue
-                }
-                if (database.attachmentDraftDao().get(row.conversationId) != null) {
-                    // A staged selection already occupies the room; retry next
-                    // start rather than overwrite it.
-                    continue
-                }
-                val durationMs = recoveredRecordingDurationMs(row, file)
-                if (durationMs == null) {
-                    withContext(Dispatchers.IO) { runCatching { file.delete() } }
-                    recordingJournalDao.delete(row.id)
-                    Log.i(TAG, "Dropped an unrecoverable interrupted recording (${row.id})")
-                    continue
-                }
-                // Same bounded read + base64 shape as the live voice pipeline.
-                val bytes = withContext(Dispatchers.IO) {
-                    file.inputStream().use { input ->
-                        val bound = 3_374_900
-                        val out = java.io.ByteArrayOutputStream()
-                        val buffer = ByteArray(64 * 1024)
-                        while (true) {
-                            val count = input.read(buffer)
-                            if (count < 0) break
-                            require(out.size() + count <= bound) { "Recording exceeds the supported size limit" }
-                            out.write(buffer, 0, count)
-                        }
-                        out.toByteArray()
+                requireRoomAttachmentOwner(key, signed)
+                val saved = wave7Dao.get(recordedRoomKey(row.id)) ?: continue
+                val route = PulseJson.decodeFromString(RecordedRoomRoute.serializer(), saved.json)
+                // Never guess a room/topic for legacy rows and never adopt a
+                // take that may still be held by this running process.
+                if (row.ownerKey != namespace || route.namespace != namespace || route.room != row.conversationId ||
+                    route.process == roomRecordingProcess && row.cancelledAt == null) continue
+                val file = exactRoomRecordingFile(row.id, row.filePath) ?: continue
+                suspend fun retireIfUnchanged(): Boolean = database.withTransaction {
+                    requireRoomAttachmentOwner(key, signed)
+                    if (recordingJournalDao.byId(row.id) != row || wave7Dao.get(recordedRoomKey(row.id))?.json != saved.json) {
+                        return@withTransaction false
                     }
+                    removeRoomRecordingJournal(row.id)
+                    requireRoomAttachmentOwner(key, signed)
+                    true
                 }
-                val dataUrl = "data:audio/mp4;base64," +
-                    android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
-                saveAttachmentDraft(app.pulse.domain.model.AttachmentDraft(
-                    selectionId = row.id, conversationId = row.conversationId, kind = "audio",
-                    dataUrl = dataUrl, durationMs = durationMs), sessionKey).getOrThrow()
-                withContext(Dispatchers.IO) { runCatching { file.delete() } }
-                recordingJournalDao.delete(row.id)
-                Log.i(TAG, "Recovered an interrupted recording into its room draft (${row.id})")
-            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                throw cancelled
-            } catch (error: Exception) {
-                // A failed recovery keeps the row + file for the next start
-                // (transient IO) unless the file itself is unusable.
-                Log.w(TAG, "Recording recovery deferred (${row.id})", error)
-            }
+                if (row.cancelledAt != null || dmRetired(route.room) ||
+                    attachmentConsumptionDao.contains(row.id) || outboxDao.byClientId(row.id) != null ||
+                    database.attachmentDraftDao().get(route.room)?.selectionId == row.id) {
+                    if (retireIfUnchanged()) withContext(Dispatchers.IO) { file.delete() }
+                    continue
+                }
+                // Another explicit draft wins. Recovery never replaces it.
+                if (database.attachmentDraftDao().get(route.room) != null) continue
+                val prepared = withContext(Dispatchers.IO) {
+                    if (!file.isFile || file.length() !in 1L..3_374_900L) return@withContext null
+                    val retriever = android.media.MediaMetadataRetriever()
+                    val duration = try {
+                        retriever.setDataSource(file.absolutePath)
+                        if (retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) != "yes" ||
+                            retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes") null
+                        else retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+                    } catch (_: Exception) { null } finally { runCatching { retriever.release() } }
+                    if (duration == null || duration !in 600L..600_000L) return@withContext null
+                    val bytes = file.inputStream().use { source ->
+                        val buffer = ByteArray(32 * 1024)
+                        val output = java.io.ByteArrayOutputStream()
+                        while (true) {
+                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            val n = source.read(buffer)
+                            if (n < 0) break
+                            if (n == 0 || n > 3_374_900 - output.size()) return@withContext null
+                            output.write(buffer, 0, n)
+                        }
+                        output.toByteArray()
+                    }
+                    if (bytes.isEmpty()) return@withContext null
+                    val dataUrl = "data:audio/mp4;base64," + android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+                    app.pulse.data.local.AttachmentValidation.validated(app.pulse.domain.model.AttachmentDraft(
+                        selectionId = row.id, conversationId = route.room, kind = "audio", dataUrl = dataUrl,
+                        durationMs = duration, topicId = route.topic, replyToId = route.reply))
+                }
+                if (prepared == null) {
+                    if (retireIfUnchanged()) withContext(Dispatchers.IO) { file.delete() }
+                    continue
+                }
+                val fileKey = withContext(Dispatchers.IO) { files.put(row.id, prepared.dataUrl) }
+                val adopted = database.withTransaction {
+                    requireRoomAttachmentOwner(key, signed)
+                    if (recordingJournalDao.byId(row.id) != row || wave7Dao.get(recordedRoomKey(row.id))?.json != saved.json ||
+                        dmRetired(route.room) || attachmentConsumptionDao.contains(row.id) || outboxDao.byClientId(row.id) != null) {
+                        return@withTransaction false
+                    }
+                    if (database.attachmentDraftDao().insertIfVacant(
+                            app.pulse.data.local.AttachmentDraftEntity.from(prepared, fileKey)) == -1L) return@withTransaction false
+                    removeRoomRecordingJournal(row.id)
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    requireRoomAttachmentOwner(key, signed)
+                    true
+                }
+                if (adopted) withContext(Dispatchers.IO) { file.delete() }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (_: Exception) { Log.w(TAG, "Private recording recovery deferred") }
         }
     }
 
@@ -3615,25 +3683,6 @@ class PulseRepositoryImpl constructor(
                 if (now - file.lastModified() > 24 * 60 * 60 * 1000L) runCatching { file.delete() }
             }
         }
-    }
-
-    /** Prefer the container's own duration index; fall back to the journal's
-     * stopped/started clocks when the index is unreadable but the take is
-     * otherwise finalizable. */
-    private suspend fun recoveredRecordingDurationMs(row: app.pulse.data.local.RecordingJournalEntity, file: java.io.File): Long? {
-        val parsed = withContext(Dispatchers.IO) {
-            try {
-                val retriever = android.media.MediaMetadataRetriever()
-                try {
-                    retriever.setDataSource(file.absolutePath)
-                    retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
-                } finally { runCatching { retriever.release() } }
-            } catch (error: Exception) { null }
-        }
-        val fromJournal = row.stoppedAt?.let { stopped -> (stopped - row.startedAt).coerceAtLeast(0L) }
-        val duration = parsed ?: fromJournal ?: return null
-        if (duration < 600L) return null
-        return duration.coerceAtMost(600_000L)
     }
 
     override suspend fun queueSharedDocument(conversationId: String, clientId: String, dataUrl: String, fileName: String, fileSize: Long, sessionKey: String): Result<Message> =
@@ -10421,6 +10470,7 @@ class PulseRepositoryImpl constructor(
     }
 
     companion object {
+        private val roomRecordingProcess = java.util.UUID.randomUUID().toString()
         private const val TAG = "PulseRepo"
         private const val OFFLINE_BACKOFF_MS = 60_000L
 

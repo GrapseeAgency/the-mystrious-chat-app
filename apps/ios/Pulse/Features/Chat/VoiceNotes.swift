@@ -116,11 +116,13 @@ final class VoiceRecorder {
     /// Configures the session (playAndRecord so the player keeps working),
     /// builds the AAC recorder and starts metering. Throws on TCC/session
     /// failure - the caller toasts honestly.
-    func start() throws { try start(profileClip: false) }
+    func start(beforeCapture: ((URL) throws -> Void)? = nil) throws {
+        try start(profileClip: false, beforeCapture: beforeCapture)
+    }
 
-    func startProfileClip() throws { try start(profileClip: true) }
+    func startProfileClip() throws { try start(profileClip: true, beforeCapture: nil) }
 
-    private func start(profileClip: Bool) throws {
+    private func start(profileClip: Bool, beforeCapture: ((URL) throws -> Void)?) throws {
         guard recorder == nil else { return }
         guard PulseAudioOwnership.shared.acquire(ownershipToken) else {
             throw NSError(domain: "PulseAudio", code: 1, userInfo: [NSLocalizedDescriptionKey: "Leave your call or live room before recording."])
@@ -153,12 +155,11 @@ final class VoiceRecorder {
         let recorder = try AVAudioRecorder(url: url, settings: settings)
         // D31 - metering feeds the live hold-to-record waveform bars.
         recorder.isMeteringEnabled = true
+        try beforeCapture?(url)
         guard (profileClip ? recorder.record(forDuration: 15) : recorder.record()) else {
             throw VoiceRecorderError.startFailed
         }
-        if profileClip {
-            try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
-        }
+        try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
         self.recorder = recorder
         fileURL = url
         started = true

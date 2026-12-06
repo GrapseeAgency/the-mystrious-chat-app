@@ -689,6 +689,8 @@ interface AttachmentDraftDao {
     suspend fun references(): List<String>
     @Query("SELECT * FROM attachment_draft WHERE conversationId = :conversationId")
     suspend fun get(conversationId: String): AttachmentDraftEntity?
+    @Query("SELECT selectionId FROM attachment_draft WHERE conversationId=:conversationId")
+    fun observeSelection(conversationId: String): Flow<String?>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(draft: AttachmentDraftEntity)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
@@ -764,6 +766,8 @@ interface RecordingJournalDao {
     suspend fun cancelForRetiredDm(room:String,now:Long)
     @Query("SELECT * FROM recording_journal ORDER BY startedAt ASC")
     suspend fun all(): List<RecordingJournalEntity>
+    @Query("SELECT * FROM recording_journal WHERE id=:id")
+    suspend fun byId(id: String): RecordingJournalEntity?
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(row: RecordingJournalEntity)
     @Query("UPDATE recording_journal SET stoppedAt = :stoppedAt WHERE id = :id AND cancelledAt IS NULL")
