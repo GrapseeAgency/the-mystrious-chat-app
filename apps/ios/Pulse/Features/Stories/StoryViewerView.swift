@@ -386,10 +386,11 @@ struct StoryViewerView: View {
                                 }
                             }, loadAuthorized: { address in await loadStoryPhoto(key, at: address) }){image in
                                 Image(uiImage:image).resizable().scaledToFit()
-                                    .task(id:key){
-                                        await Task.yield()
-                                        guard !Task.isCancelled,currentPhoto==key,!playbackBlocked,session.sessionGeneration==key.account else{return}
-                                        displayedPhoto=key
+                                    .background {
+                                        StoryFrameSignal {
+                                            guard currentPhoto==key,!playbackBlocked,session.sessionGeneration==key.account else{return}
+                                            displayedPhoto=key
+                                        }.id(key)
                                     }
                             }placeholder:{
                                 ZStack{Color.black;ProgressView().tint(.white)}
@@ -437,7 +438,7 @@ struct StoryViewerView: View {
             }
             .background {
                 if !playbackBlocked {
-                    StoryTextFrameSignal {
+                    StoryFrameSignal {
                         guard !playbackBlocked, machine.state.current?.id == current.id else { return }
                         textReadyID = current.id
                     }.id(current.id)
@@ -803,9 +804,9 @@ struct StoryViewerView: View {
 }
 
 
-/// Installed only in the actual text stage. A display-link callback after a
-/// mounted frame is stronger evidence than selecting a story or receiving its lease.
-private struct StoryTextFrameSignal: UIViewRepresentable {
+/// Installed on a mounted Story stage. Wait for a display tick after the
+/// authorized text, decoded photo or ready video surface enters the hierarchy.
+private struct StoryFrameSignal: UIViewRepresentable {
     let shown: () -> Void
     final class FrameView: UIView {
         var shown: (() -> Void)?
@@ -1122,11 +1123,13 @@ struct StoryVideoStage: View {
     @State private var player: AVPlayer?
     @State private var localFile: URL?
     @State private var unavailable = false
+    @State private var drawablePlayer: AVPlayer?
+    @State private var displayedPlayer: AVPlayer?
     @State private var presentationSize = CGSize.zero
     @Environment(\.scenePhase) private var phase
     @State private var releaseVideoAudio:(()->Void)?
 
-    private var shouldPlay: Bool { player != nil && !paused && !unavailable }
+    private var shouldPlay: Bool { player != nil && !paused && !unavailable && phase == .active }
     private var wantsVideoAudio:Bool { shouldPlay && !muted && phase == .active && audioPrivacy.watching && !audioPrivacy.videoSilenced }
 
     var body: some View {
@@ -1135,7 +1138,29 @@ struct StoryVideoStage: View {
             if unavailable {
                 Text("Video unavailable").foregroundStyle(.white)
             } else if let player {
-                StoryVideoCanvas(player: player).allowsHitTesting(false)
+                StoryVideoCanvas(player: player) { origin, ready in
+                    guard self.player === origin else { return }
+                    if ready { drawablePlayer = origin }
+                    else if drawablePlayer === origin {
+                        drawablePlayer = nil
+                        displayedPlayer = nil
+                    }
+                }
+                .allowsHitTesting(false)
+                .background {
+                    if drawablePlayer === player && !paused && phase == .active {
+                        StoryFrameSignal {
+                            guard self.player === player, drawablePlayer === player, !paused,
+                                  phase == .active else { return }
+                            displayedPlayer = player
+                            let duration = player.currentItem?.duration.seconds ?? 0
+                            let current = player.currentTime().seconds
+                            if duration.isFinite, duration > 0, current.isFinite {
+                                onProgress(min(1, max(0, current / duration)), player.timeControlStatus == .playing)
+                            }
+                        }.id(ObjectIdentifier(player))
+                    }
+                }
                 if presentationSize.width > 0, presentationSize.height > 0, videoSticker != nil {
                     GeometryReader { geometry in
                         let ratio = presentationSize.width / presentationSize.height
@@ -1192,6 +1217,8 @@ struct StoryVideoStage: View {
                 let engine = AVPlayer(playerItem: item)
                 engine.actionAtItemEnd = .pause
                 engine.isMuted = true
+                drawablePlayer = nil
+                displayedPlayer = nil
                 player = engine
             } catch is CancellationError {
                 return
@@ -1224,14 +1251,16 @@ struct StoryVideoStage: View {
                 let duration = engine.currentItem?.duration.seconds ?? 0
                 let current = engine.currentTime().seconds
                 if duration.isFinite && duration > 0 && current.isFinite {
-                    onProgress(min(1, max(0, current / duration)), engine.timeControlStatus == .playing)
+                    onProgress(min(1, max(0, current / duration)),
+                               engine.timeControlStatus == .playing && displayedPlayer === engine && phase == .active)
                 }
                 do { try await Task.sleep(nanoseconds: 100_000_000) } catch { return }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { note in
-            guard !paused, let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
-            onProgress(1, true)
+            guard !paused, phase == .active, let item = note.object as? AVPlayerItem,
+                  item === player?.currentItem else { return }
+            onProgress(1, displayedPlayer != nil && displayedPlayer === player && phase == .active)
             onFinish()
         }
         .onDisappear { cleanUp() }
@@ -1258,6 +1287,8 @@ struct StoryVideoStage: View {
         releaseVideoAudio?();releaseVideoAudio=nil
         player?.pause()
         player?.replaceCurrentItem(with: nil)
+        drawablePlayer = nil
+        displayedPlayer = nil
         player = nil
         if let localFile { try? FileManager.default.removeItem(at: localFile) }
         localFile = nil
@@ -1266,10 +1297,47 @@ struct StoryVideoStage: View {
 
 private struct StoryVideoCanvas: UIViewRepresentable {
     let player: AVPlayer
+    let displayChanged: (AVPlayer, Bool) -> Void
 
     final class Surface: UIView {
         override class var layerClass: AnyClass { AVPlayerLayer.self }
         var videoLayer: AVPlayerLayer { layer as! AVPlayerLayer }
+        private var observation: NSKeyValueObservation?
+        private var report: ((AVPlayer, Bool) -> Void)?
+        private var lastReady: Bool?
+
+        func bind(_ player: AVPlayer, report: @escaping (AVPlayer, Bool) -> Void) {
+            self.report = report
+            if videoLayer.player !== player {
+                observation?.invalidate()
+                lastReady = nil
+                videoLayer.player = player
+                observation = videoLayer.observe(\.isReadyForDisplay, options: [.initial, .new]) { [weak self, weak player] _, _ in
+                    DispatchQueue.main.async { [weak self, weak player] in
+                        guard let self, let player, self.videoLayer.player === player else { return }
+                        self.updateDisplay()
+                    }
+                }
+            }
+        }
+        override func didMoveToWindow() { super.didMoveToWindow(); enqueueDisplayCheck() }
+        override func layoutSubviews() { super.layoutSubviews(); enqueueDisplayCheck() }
+        private func enqueueDisplayCheck() {
+            DispatchQueue.main.async { [weak self] in self?.updateDisplay() }
+        }
+        private func updateDisplay() {
+            guard let player = videoLayer.player else { return }
+            let ready = window != nil && !isHidden && bounds.width > 0 && bounds.height > 0 && videoLayer.isReadyForDisplay
+            guard ready != lastReady else { return }
+            lastReady = ready
+            report?(player, ready)
+        }
+        func clear() {
+            observation?.invalidate()
+            observation = nil
+            report = nil
+            videoLayer.player = nil
+        }
     }
 
     func makeUIView(context: Context) -> Surface {
@@ -1279,11 +1347,11 @@ private struct StoryVideoCanvas: UIViewRepresentable {
     }
 
     func updateUIView(_ view: Surface, context: Context) {
-        view.videoLayer.player = player
+        view.bind(player, report: displayChanged)
     }
 
     static func dismantleUIView(_ view: Surface, coordinator: ()) {
-        view.videoLayer.player = nil
+        view.clear()
     }
 }
 

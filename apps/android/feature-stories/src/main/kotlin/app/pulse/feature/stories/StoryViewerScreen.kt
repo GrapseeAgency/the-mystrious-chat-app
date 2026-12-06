@@ -629,10 +629,12 @@ fun StoryPhotoStage(storyId: String, imagePath: String?, caption: String, owns: 
                 .crossfade(false).build()
         }
     }
-    LaunchedEffect(loaded) {
-        if (loaded) {
-            withFrameNanos {}; currentCoroutineContext().ensureActive()
-            if (ownsCurrent()) display()
+    LaunchedEffect(loaded, failed, request) {
+        if (loaded && !failed && request != null) {
+            withFrameNanos { }
+            withFrameNanos { }
+            currentCoroutineContext().ensureActive()
+            if (ownsCurrent() && loaded && !failed) display()
         }
     }
     Box(Modifier.fillMaxSize().background(StageBlack)) {
@@ -790,19 +792,32 @@ private fun StoryVideoPlayback(
     onProgress: (Float, Boolean) -> Unit,
     onFinish: () -> Unit,
 ) {
-    var local by remember { mutableStateOf<String?>(null) }
-    var view by remember { mutableStateOf<android.widget.VideoView?>(null) }
+    var local by remember(identity) { mutableStateOf<String?>(null) }
+    var view by remember(identity) { mutableStateOf<android.widget.VideoView?>(null) }
     var engine by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
     var texture by remember(identity) { mutableStateOf<FilteredStoryVideoTexture?>(null) }
     val filter = videoFilter?.takeIf { it in setOf("warm", "cool", "mono") }
     var mixing by remember(identity) { mutableStateOf(false) }
     var aspect by remember(identity) { mutableStateOf<Float?>(null) }
-    var prepared by remember { mutableStateOf(false) }
-    var unavailable by remember { mutableStateOf(false) }
+    var prepared by remember(identity) { mutableStateOf(false) }
+    var unavailable by remember(identity) { mutableStateOf(false) }
+    var surfaceFramePlayer by remember(identity) { mutableStateOf<android.media.MediaPlayer?>(null) }
     val finish by androidx.compose.runtime.rememberUpdatedState(onFinish)
     val report by androidx.compose.runtime.rememberUpdatedState(onProgress)
     val pauseNow by androidx.compose.runtime.rememberUpdatedState(paused)
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
+    fun hasFrameForCurrentPlayer(): Boolean =
+        engine != null && surfaceFramePlayer === engine && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    fun framePresented(player: android.media.MediaPlayer) {
+        if (engine !== player || !ownsCurrent() ||
+            !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        surfaceFramePlayer = player
+        if (pauseNow) return
+        val playing = runCatching { player.isPlaying }.getOrDefault(false)
+        val duration = runCatching { player.duration }.getOrDefault(0)
+        val position = runCatching { player.currentPosition }.getOrDefault(0)
+        if (duration > 0) report((position.toFloat() / duration).coerceIn(0f, 1f), playing)
+    }
     val privacy=if(muted)null else audioPrivacy ?: rememberStoryAudioPrivacy()
     var leased by remember(engine,privacy){mutableStateOf(false)}
     val canSound=privacy!=null && privacy.watching && !privacy.videoSilenced && !paused && prepared && !unavailable
@@ -862,7 +877,7 @@ private fun StoryVideoPlayback(
                     val duration = filtered?.durationMs ?: original?.duration ?: 0
                     val position = filtered?.positionMs ?: original?.currentPosition ?: 0
                     val playing = filtered?.isPlayingVideo ?: original?.isPlaying ?: false
-                    if (duration > 0) report((position.toFloat() / duration).coerceIn(0f, 1f), playing)
+                    if (duration > 0) report((position.toFloat() / duration).coerceIn(0f, 1f), playing && hasFrameForCurrentPlayer())
                     delay(100)
                 }
             } finally {
@@ -889,13 +904,17 @@ private fun StoryVideoPlayback(
                     FilteredStoryVideoTexture(context, file, filter, needsAudioFocus=!muted,
                         onPrepared = { media, ratio ->
                             media?.setVolume(0f,0f)
+                            if (engine !== media) surfaceFramePlayer = null
                             engine = media
                             prepared = media != null
                             aspect = ratio
                         },
-                        onFailure = { unavailable = true },
+                        onFrame = ::framePresented,
+                        onFailure = { surfaceFramePlayer = null; unavailable = true },
                         onComplete = {
-                            if (!pauseNow && ownsCurrent()) { report(1f, true); finish() }
+                            if (!pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                                report(1f, hasFrameForCurrentPlayer()); finish()
+                            }
                         }).also { texture = it }
                 },
             )
@@ -909,16 +928,22 @@ private fun StoryVideoPlayback(
                         contentDescription = if (muted) "Video editor preview" else "Video story"
                         setOnPreparedListener { player ->
                             player.setVolume(0f,0f)
+                            if (engine !== player) surfaceFramePlayer = null
                             engine = player
                             if (player.videoWidth > 0 && player.videoHeight > 0) {
                                 aspect = player.videoWidth.toFloat() / player.videoHeight
                             }
                             prepared = true
                         }
-                        setOnErrorListener { _, _, _ -> engine = null; unavailable = true; true }
+                        setOnInfoListener { player, what, _ ->
+                            if (what == android.media.MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START &&
+                                isAttachedToWindow && isShown && width > 0 && height > 0) framePresented(player)
+                            false
+                        }
+                        setOnErrorListener { _, _, _ -> surfaceFramePlayer = null; engine = null; unavailable = true; true }
                         setOnCompletionListener {
-                            if (!pauseNow && ownsCurrent()) {
-                                report(1f, true)
+                            if (!pauseNow && ownsCurrent() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                                report(1f, hasFrameForCurrentPlayer())
                                 finish()
                             }
                         }

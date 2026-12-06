@@ -39,6 +39,7 @@ internal class FilteredStoryVideoTexture(
     filter: String,
     private val needsAudioFocus:Boolean,
     private val onPrepared: (MediaPlayer?, Float?) -> Unit,
+    private val onFrame: (MediaPlayer) -> Unit,
     private val onFailure: () -> Unit,
     private val onComplete: () -> Unit,
 ) : TextureView(context), TextureView.SurfaceTextureListener {
@@ -49,6 +50,7 @@ internal class FilteredStoryVideoTexture(
     private var player: MediaPlayer? = null
     private var surface: Surface? = null
     private var prepared = false
+    private var frameOffered = false
     private var destroyed = false
     private var position = 0
     private var videoWidth = 0
@@ -131,7 +133,13 @@ internal class FilteredStoryVideoTexture(
     }
 
     override fun onSurfaceTextureSizeChanged(texture: SurfaceTexture, width: Int, height: Int) = applyFit()
-    override fun onSurfaceTextureUpdated(texture: SurfaceTexture) = Unit
+    override fun onSurfaceTextureUpdated(texture: SurfaceTexture) {
+        val active = player ?: return
+        if (destroyed || !prepared || frameOffered || this.surfaceTexture !== texture ||
+            !isAttachedToWindow || !isShown || width <= 0 || height <= 0) return
+        frameOffered = true
+        onFrame(active)
+    }
     override fun onSurfaceTextureDestroyed(texture: SurfaceTexture): Boolean {
         releaseVideo(keepPosition = true)
         return true
@@ -161,6 +169,7 @@ internal class FilteredStoryVideoTexture(
         if (keepPosition && prepared) position = runCatching { positionMs }.getOrDefault(0)
         pause()
         prepared = false
+        frameOffered = false
         player?.release()
         player = null
         surface?.release()
