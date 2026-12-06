@@ -33,11 +33,9 @@ import app.pulse.ui.ownDeleteInk
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -2684,10 +2682,6 @@ internal fun MirrorRoom(
                         }
                     }
                 }
-                // R64 - the web typing indicator: 24dp avatar + art-bubble-in pill
-                // whose borderRadius breathes 1.25rem - 0.875rem - 1.25rem (0.72s
-                // loop) around three squash-and-stretch dots. Shows ONLY when
-                // someone else is typing (web chat-room.tsx:4684).
                 if (typers.isNotEmpty()) {
                     item(key = "room-typing-bubble") {
                         Row(
@@ -2707,28 +2701,13 @@ internal fun MirrorRoom(
                                 sizeDp = 24,
                                 cornerDp = 12,
                             )
-                            val breathe = rememberInfiniteTransition(label = "bubbleBreathe")
-                            val radius by breathe.animateFloat(
-                                initialValue = 20f,
-                                targetValue = 20f,
-                                animationSpec = infiniteRepeatable(
-                                    animation = keyframes {
-                                        durationMillis = 720
-                                        20f at 0
-                                        14f at 360
-                                        20f at 720
-                                    },
-                                ),
-                                label = "bubbleRadius",
-                            )
                             Box(
                                 Modifier
-                                    .graphicsLayer { alpha = 1f }
-                                    .clip(RoundedCornerShape(radius.dp))
+                                    .clip(RoundedCornerShape(18.dp))
                                     .background(MirrorArt.BubbleIn)
                                     .padding(horizontal = 12.dp, vertical = 10.dp),
                             ) {
-                                MirrorRoomTypingDots()
+                                app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
                             }
                         }
                     }
@@ -4529,96 +4508,6 @@ private fun MirrorPinnedSheet(
     }
 }
 
-/** Room typing dots: 6dp squash-and-stretch (web TypingDots verbatim). */
-@Composable
-private fun MirrorRoomTypingDots() {
-    Row(
-        modifier = Modifier.padding(vertical = 2.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        for (i in 0..2) {
-            val transition = rememberInfiniteTransition(label = "roomTyper$i")
-            val y by transition.animateFloat(
-                initialValue = 0f,
-                targetValue = 0f,
-                animationSpec = infiniteRepeatable(
-                    animation = keyframes {
-                        durationMillis = 920
-                        0f at 0
-                        -4f at 350
-                        -4f at 550
-                        0f at 800
-                    },
-                    initialStartOffset = StartOffset(i * 140),
-                ),
-                label = "roomTyperY$i",
-            )
-            val scaleY by transition.animateFloat(
-                initialValue = 1f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = keyframes {
-                        durationMillis = 920
-                        1f at 0
-                        1.55f at 350
-                        1.35f at 550
-                        0.7f at 800
-                        1f at 920
-                    },
-                    initialStartOffset = StartOffset(i * 140),
-                ),
-                label = "roomTyperSY$i",
-            )
-            val scaleX by transition.animateFloat(
-                initialValue = 1f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = keyframes {
-                        durationMillis = 920
-                        1f at 0
-                        0.8f at 350
-                        0.9f at 550
-                        1.2f at 800
-                        1f at 920
-                    },
-                    initialStartOffset = StartOffset(i * 140),
-                ),
-                label = "roomTyperSX$i",
-            )
-            val alpha by transition.animateFloat(
-                initialValue = 0.45f,
-                targetValue = 0.45f,
-                animationSpec = infiniteRepeatable(
-                    animation = keyframes {
-                        durationMillis = 920
-                        0.45f at 0
-                        1f at 350
-                        0.95f at 550
-                        0.5f at 800
-                        0.45f at 920
-                    },
-                    initialStartOffset = StartOffset(i * 140),
-                ),
-                label = "roomTyperA$i",
-            )
-            Box(
-                Modifier
-                    .offset(y = y.dp)
-                    .size(6.dp)
-                    .graphicsLayer {
-                        this.scaleY = scaleY
-                        this.scaleX = scaleX
-                        this.alpha = alpha
-                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 1f)
-                    }
-                    .clip(CircleShape)
-                    .background(Color(0xFFA1A1AA)),
-            )
-        }
-    }
-}
-
 internal fun MirrorRoomStamp(iso: String): String =
     runCatching { ROOM_STAMP.format(Instant.parse(iso)) }.getOrDefault("")
 
@@ -5004,7 +4893,7 @@ private fun MirrorBubbleRow(
                     if (message.deletedAt != null) {
                         Text(
                             "This message was deleted",
-                            modifier = Modifier.roomConfirmationInk(tombstoneInk).ownDeleteInk(ownDeleteCue, confirmationScope!=null),
+                            modifier = Modifier.roomConfirmationInk(tombstoneInk, tombstone = true).ownDeleteInk(ownDeleteCue, confirmationScope!=null),
                             color = MirrorArt.Faint,
                             fontSize = 13.sp,
                             lineHeight = 17.sp,
@@ -5271,8 +5160,9 @@ private fun MirrorBubbleRow(
                                     )
                                 }
                             }
-                            interactiveEffect == MirrorMessageEffect.WHISPERLINE.wire && !isGroup -> {
-                                AnuxeveWhisperline(message.body, if (mine) outgoingInk else incomingInk)
+                            interactiveEffect == MirrorMessageEffect.WHISPERLINE.wire && !isGroup &&
+                                !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) -> {
+                                AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk)
                             }
                             interactiveEffect == EmojiBurstStyle.Wire -> {
                                 AnuxeveEmojiBurst(message.id, message.body, if (mine) outgoingInk else incomingInk)

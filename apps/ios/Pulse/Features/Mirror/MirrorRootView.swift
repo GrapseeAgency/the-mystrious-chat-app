@@ -4479,14 +4479,14 @@ struct MirrorBubble: View {
     var gifSession: PulseSession? = nil
     var onPollUpdate: ((WireChatMessage) -> Void)? = nil
 
-    private var receiptStatus: String {
-        if message.id.hasPrefix("local_") { return "Queued" }
-        guard !message.hasUnrevealedMask else { return "Sent" }
+    private var receiptProjection: (label: String, seen: Bool) {
+        if message.id.hasPrefix("local_") { return ("Queued", false) }
+        guard message.deletedAt == nil, !message.hasUnrevealedMask else { return ("Sent", false) }
         let split = PulseRoomParityLogic.receiptSplit(
             members: receiptMembers.map { .init(id: $0.id, lastReadAtIso: $0.lastReadAt, readMembershipId: $0.readMembershipId) },
             viewerId: viewerId, createdAtIso: message.createdAt, readByMembershipIds: message.readByMembershipIds ?? [])
-        guard !split.seenBy.isEmpty else { return "Sent" }
-        return isGroup && !split.deliveredTo.isEmpty ? "Read by \(split.seenBy.count)" : "Seen"
+        guard !split.seenBy.isEmpty else { return ("Sent", false) }
+        return (isGroup && !split.deliveredTo.isEmpty ? "Read by \(split.seenBy.count)" : "Seen", true)
     }
 
     private func attachmentURL(_ path: String) -> URL {
@@ -4668,6 +4668,11 @@ struct MirrorBubble: View {
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
+                        } else if !isGroup, message.kind == "text", !message.id.hasPrefix("local_"),
+                                  !message.hasUnrevealedMask, (message.payload?.utf8.count ?? 0) <= 2048,
+                                  PulseRemediationLogic.effectOfPayload(message.payload) == "whisperline" {
+                            AnuxeveWhisperlineView(content: message.content)
+                                .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
                                   PulseRemediationLogic.effectOfPayload(message.payload) == PulseEmojiBurstStyle.wire {
                             PulseEmojiBurstBubble(content: message.content)
@@ -4685,14 +4690,15 @@ struct MirrorBubble: View {
                         }
                         if mine {
                             // meta row: the read ticks
+                            let receipt = receiptProjection
                             HStack(spacing: 0) {
                                 Spacer(minLength: 0)
-                                Text(receiptStatus).font(.system(size: statusTextSize))
+                                Text(receipt.label).font(.system(size: statusTextSize))
                                     .foregroundColor(raisedContrast ? strongerBubbleInk : nil)
                                     .padding(.trailing, 4)
-                                Image(systemName: message.id.hasPrefix("local_") ? "clock" : (receiptStatus == "Sent" ? "checkmark" : "checkmark.circle.fill"))
+                                Image(systemName: message.id.hasPrefix("local_") ? "clock" : (receipt.seen ? "checkmark.circle.fill" : "checkmark"))
                                     .font(.system(size: 12)).foregroundColor(MirrorArt.onBubbleOut)
-                                    .accessibilityLabel(receiptStatus)
+                                    .accessibilityLabel(receipt.label)
                                 if onRequestDelete != nil || onReply != nil || onOpenThread != nil {
                                     Menu { messageActions } label: {
                                         Image(systemName:"ellipsis").font(.system(size:13,weight:.semibold))
@@ -4702,7 +4708,7 @@ struct MirrorBubble: View {
                                     }.accessibilityLabel("Message actions")
                                 }
                             }
-                            .modifier(RoomConfirmationInk(confirmed:receiptStatus != "Sent" && receiptStatus != "Queued"))
+                            .modifier(RoomConfirmationInk(confirmed: receipt.seen))
                             .padding(.top, 2)
                         }
                     }
@@ -4710,7 +4716,7 @@ struct MirrorBubble: View {
                     .padding(.vertical, message.kind == "image" && message.imagePath != nil ? 4 : 8)
                     .background(mine ? MirrorArt.bubbleOut : MirrorArt.bubbleIn)
                     .clipShape(bubbleShape)
-                    .modifier(RoomConfirmationInk(confirmed:message.deletedAt != nil && !mine))
+                    .modifier(RoomConfirmationInk(confirmed:message.deletedAt != nil && !mine, tombstone: true))
                     .modifier(RoomOwnDeleteInk(id:message.id,tombstone:message.deletedAt != nil && mine))
                     .contextMenu { messageActions }
                 }

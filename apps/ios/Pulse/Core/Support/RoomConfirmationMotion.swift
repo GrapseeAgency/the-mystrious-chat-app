@@ -15,6 +15,7 @@ extension EnvironmentValues {
 /// flourish. The existing placeholder/checkmark remains the source of truth.
 struct RoomConfirmationInk: ViewModifier {
     let confirmed: Bool
+    var tombstone = false
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.roomConfirmationScope) private var roomScope
@@ -32,10 +33,18 @@ struct RoomConfirmationInk: ViewModifier {
     }
 
     func body(content: Content) -> some View {
-        content.phaseAnimator([1.0,0.70,1.0],trigger:pulse) { layer, phase in
-            let value=(observation.scope == nil || !confirmed) ? 1.0 : 1-(1-phase)*(intensity == .gentle ? 0.42:1)
-            layer.opacity(value).scaleEffect(CGFloat(0.92+0.08*value)).offset(y:CGFloat((1-value)*4))
-        } animation: { _ in .easeOut(duration:0.15) }
+        content.phaseAnimator([1.0, 0.0, 0.68, 1.0], trigger: pulse) { layer, phase in
+            let amplitude = (observation.scope == nil || !confirmed) ? 0.0 : (intensity == .gentle ? 0.35 : 1.0)
+            let settle = (1-phase)*(1-phase)*amplitude
+            let returnStroke = sin(.pi*phase)*amplitude
+            let scaleX = tombstone ? 1-0.035*settle : 1-0.13*settle+0.07*returnStroke
+            let scaleY = tombstone ? 1-0.075*settle : scaleX
+            layer.opacity(1-(tombstone ? 0.26 : 0.20)*settle)
+                .scaleEffect(x: CGFloat(scaleX), y: CGFloat(scaleY))
+                .offset(y: CGFloat(tombstone ? 4*settle : -2*returnStroke))
+        } animation: { phase in
+            phase == 0 ? .linear(duration: 0.04) : .easeOut(duration: phase < 1 ? 0.13 : 0.25)
+        }
         .onChange(of:observation){before,after in
             if let scope = after.scope, before.scope == scope, !before.confirmed, after.confirmed {
                 pulse &+= 1
@@ -98,11 +107,16 @@ struct RoomOwnDeleteInk:ViewModifier {
     }
 
     func body(content:Content)->some View{
-        content.phaseAnimator([0.0,1.0,0.0],trigger:pulse){layer,phase in
-            let travel=activeCue == nil ? 0 : phase*(intensity == .gentle ? 0.38:1)
-            layer.opacity(1-0.28*travel).scaleEffect(x:1+0.06*travel,y:1-0.07*travel)
-                .offset(y:4*travel)
-        }animation:{_ in .easeOut(duration:0.18)}
+        content.phaseAnimator([1.0, 0.0, 0.67, 1.0], trigger: pulse) { layer, phase in
+            let amplitude = activeCue == nil ? 0.0 : (intensity == .gentle ? 0.35 : 1.0)
+            let settle = (1-phase)*(1-phase)*amplitude
+            let fold = sin(.pi*phase)*amplitude
+            layer.opacity(1-0.27*settle)
+                .scaleEffect(x: CGFloat(1+0.05*settle-0.025*fold), y: CGFloat(1-0.14*settle+0.015*fold))
+                .offset(y: CGFloat(5*settle))
+        } animation: { phase in
+            phase == 0 ? .linear(duration: 0.04) : .easeOut(duration: phase < 1 ? 0.15 : 0.29)
+        }
         .onChange(of:activeCue,initial:true){_,fresh in
             if fresh?.claim()==true{pulse &+= 1}
         }

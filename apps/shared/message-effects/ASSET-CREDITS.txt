@@ -7,3 +7,9 @@ https://threejs.org/examples/physics_ammo_break.html
 The authored solids, staging and chosen fracture timing are local adaptations.
 No Unicode emoji glyphs, emoji fonts, particle stickers, video overlays, or external
 image/texture downloads are used. The app only loads locally bundled frames.
+
+Nacre Etching — original Anuxeve Whisperline artwork rendered offline with
+Three.js 0.185.1 (MIT, see Three-MIT-License.txt). The studio shader, geometry,
+palette and choreography were authored for Anuxeve; no external artwork,
+texture, font or animation library is bundled. The app consumes the transparent
+atlas and matching still only. Source: tools/artwork/whisperline.

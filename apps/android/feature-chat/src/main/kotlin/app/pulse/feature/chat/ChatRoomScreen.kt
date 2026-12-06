@@ -3986,7 +3986,7 @@ private fun MessageRow(
             val gated = viewOncePhoto && !mine && message.viewedAt == null && !message.isDeleted
             when {
                 // Tombstone - soft-deleted rows render the honest placeholder.
-                message.isDeleted -> TombstoneBubble(Modifier.roomConfirmationInk(tombstoneInk).ownDeleteInk(ownDeleteCue,confirmationScope!=null))
+                message.isDeleted -> TombstoneBubble(Modifier.roomConfirmationInk(tombstoneInk, tombstone = true).ownDeleteInk(ownDeleteCue,confirmationScope!=null))
                 viewOncePhoto && mine && message.imagePath == "/api/messages/${message.id}/view-once" ->
                     Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened")
                 // Wave 7 - red packet carrier (payload {packetId,total,count,note}).

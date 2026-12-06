@@ -136,36 +136,74 @@ public struct PulseAvatar: View {
     }
 }
 
-/// Three nonverbal typing beats; the adjacent label owns accessibility.
+/// Three ink impressions, a short pen-travel beat, then a rest. The label owns accessibility.
 public struct TypingDotsView: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var phase
-    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced=false
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+    @State private var cueStarted = Date()
 
     public init() {}
 
     public var body: some View {
         Group {
             if systemReduced || appReduced || intensity == .still || phase != .active {
-                dots(at:nil)
+                ink(at: 0, amplitude: 0)
             } else {
-                TimelineView(.animation(minimumInterval:1.0/30.0)) { frame in
-                    dots(at:frame.date.timeIntervalSinceReferenceDate)
+                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { frame in
+                    let milliseconds = max(0, frame.date.timeIntervalSince(cueStarted)) * 1_000
+                    ink(at: CGFloat(milliseconds.truncatingRemainder(dividingBy: 1380)),
+                        amplitude: intensity == .gentle ? 0.36 : 1)
                 }
+                .onAppear { cueStarted = Date() }
             }
-        }.accessibilityHidden(true)
+        }.frame(width: 22, height: 11).accessibilityHidden(true)
     }
 
-    private func dots(at time:Double?) -> some View {
-        HStack(spacing:3){
-            ForEach(0..<3,id:\.self){index in
-                let intensity=time.map{(cos(($0/1.16-Double(index)*0.16)*2*Double.pi)+1)/2} ?? 0.8
-                Circle().fill(PulseTheme.emberOnline).frame(width:4,height:4)
-                    .opacity(0.52+intensity*0.48)
-                    .offset(y:time==nil ? 0 : CGFloat(-intensity*(self.intensity == .gentle ? 0.8 : 2)))
+    private func ink(at time: CGFloat, amplitude: CGFloat) -> some View {
+        let color = PulseTheme.emberOnline
+        return Canvas { context, size in
+            let u = size.width / 22
+            let baseline = size.height * 0.56
+            let travel = min(1, max(0, (time - 125) / 600))
+            let trail = 4 * travel * (1 - travel)
+            if amplitude > 0 && trail > 0 {
+                let head = (4.5 + 13 * travel) * u
+                var dash = Path()
+                dash.move(to: CGPoint(x: head - 2.5 * u, y: baseline + 2.1 * u))
+                dash.addLine(to: CGPoint(x: head, y: baseline + 2.1 * u))
+                context.stroke(dash, with: .color(color.opacity(Double(0.55 * amplitude * trail))),
+                               style: StrokeStyle(lineWidth: 0.64 * u, lineCap: .round))
             }
-        }.frame(height:10)
+            for index in 0..<3 {
+                let elapsed = time - CGFloat(index) * 188
+                let lift = amplitude * typingEase(elapsed / 116) * (1 - typingEase((elapsed - 116) / 342))
+                let x = (4.5 + 6.5 * CGFloat(index)) * u
+                let y = baseline - 1.5 * u * lift
+                let w = (1.38 + 0.58 * lift) * u
+                let h = (1.3 + 0.27 * lift) * u
+                var nib = Path()
+                let start = CGPoint(x: x - w, y: y + 0.26 * h)
+                nib.move(to: start)
+                nib.addCurve(to: CGPoint(x: x + 0.68 * w, y: y - h),
+                             control1: CGPoint(x: x - w, y: y - 0.5 * h),
+                             control2: CGPoint(x: x + 0.14 * w, y: y - h))
+                nib.addCurve(to: CGPoint(x: x + 0.1 * w, y: y + h),
+                             control1: CGPoint(x: x + 1.3 * w, y: y - h),
+                             control2: CGPoint(x: x + w, y: y + 0.55 * h))
+                nib.addCurve(to: start,
+                             control1: CGPoint(x: x - 0.5 * w, y: y + 1.24 * h),
+                             control2: CGPoint(x: x - w, y: y + 0.9 * h))
+                nib.closeSubpath()
+                context.fill(nib, with: .color(color.opacity(Double(0.74 + 0.26 * lift))))
+            }
+        }
+    }
+
+    private func typingEase(_ value: CGFloat) -> CGFloat {
+        let t = min(1, max(0, value))
+        return t * t * (3 - 2 * t)
     }
 }
 

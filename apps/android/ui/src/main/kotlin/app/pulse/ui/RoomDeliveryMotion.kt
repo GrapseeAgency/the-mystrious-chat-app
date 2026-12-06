@@ -5,13 +5,19 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collect
@@ -109,35 +115,70 @@ fun Modifier.roomDeliveryInk(cue:RoomMotionCue?):Modifier{
     }
 }
 
-/** Decorations are silent and stopped when this small indicator unmounts. */
+/** Three ink impressions, a short pen-travel beat, then a rest. Presence is owned by the caller. */
 @Composable
-fun RoomTypingBeats(color:androidx.compose.ui.graphics.Color) {
-    val reduced=LocalPulseReducedMotion.current || PulseMotionGate.quiet
-    val gentle=LocalPulseGentleMotion.current
-    androidx.compose.foundation.layout.Row(
-        horizontalArrangement=androidx.compose.foundation.layout.Arrangement.spacedBy(3.dp),
-        modifier=Modifier.height(11.dp),
-        verticalAlignment=androidx.compose.ui.Alignment.CenterVertically,
-    ){
-        if(reduced){
-            repeat(3){TypingDot(color,1f)}
-        }else{
-            val cycle=androidx.compose.animation.core.rememberInfiniteTransition(label="roomTyping")
-            val travel by cycle.animateFloat(0f,1f,androidx.compose.animation.core.infiniteRepeatable(
-                animation=tween(1160,easing=androidx.compose.animation.core.LinearEasing)),label="roomTypingBeat")
-            repeat(3){index->
-                val beat=(kotlin.math.cos((travel-index*0.16)*Math.PI*2)*0.5+0.5).toFloat()
-                TypingDot(color,if(gentle)0.4f*beat else beat)
-            }
-        }
+fun RoomTypingBeats(color: Color) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val still = lifecycleState != Lifecycle.State.RESUMED ||
+        LocalPulseReducedMotion.current || PulseMotionGate.quiet
+    val gentle = LocalPulseGentleMotion.current
+    if (still) {
+        TypingInk(color, 0f) { 0f }
+    } else {
+        val cycle = androidx.compose.animation.core.rememberInfiniteTransition(label = "typingInk")
+        val phase = cycle.animateFloat(
+            initialValue = 0f,
+            targetValue = 1380f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                animation = tween(1380, easing = androidx.compose.animation.core.LinearEasing),
+            ),
+            label = "typingFilm",
+        )
+        TypingInk(color, if (gentle) .36f else 1f) { phase.value }
     }
 }
 
 @Composable
-private fun TypingDot(color:androidx.compose.ui.graphics.Color,beat:Float) {
-    val density=LocalDensity.current
-    androidx.compose.foundation.Canvas(Modifier.size(4.dp).graphicsLayer{
-        alpha=0.55f+beat*0.45f
-        translationY=with(density){(-2).dp.toPx()}*beat
-    }){drawCircle(color)}
+private fun TypingInk(color: Color, amplitude: Float, frame: () -> Float) {
+    val ink = remember { Path() }
+    Canvas(Modifier.size(width = 22.dp, height = 11.dp)) {
+        val u = size.width / 22f
+        val time = frame()
+        val baseline = size.height * .56f
+        val travel = ((time - 125f) / 600f).coerceIn(0f, 1f)
+        val trail = 4f * travel * (1f - travel)
+        if (amplitude > 0f && trail > 0f) {
+            val head = (4.5f + 13f * travel) * u
+            drawLine(
+                color = color,
+                start = Offset(head - 2.5f * u, baseline + 2.1f * u),
+                end = Offset(head, baseline + 2.1f * u),
+                strokeWidth = .64f * u,
+                cap = StrokeCap.Round,
+                alpha = .55f * amplitude * trail,
+            )
+        }
+        repeat(3) { index ->
+            val elapsed = time - index * 188f
+            val lift = amplitude *
+                typingEase(elapsed / 116f) * (1f - typingEase((elapsed - 116f) / 342f))
+            val x = (4.5f + 6.5f * index) * u
+            val y = baseline - 1.5f * u * lift
+            val w = (1.38f + .58f * lift) * u
+            val h = (1.3f + .27f * lift) * u
+            ink.reset()
+            ink.moveTo(x - w, y + .26f * h)
+            ink.cubicTo(x - w, y - .5f * h, x + .14f * w, y - h, x + .68f * w, y - h)
+            ink.cubicTo(x + 1.3f * w, y - h, x + w, y + .55f * h, x + .1f * w, y + h)
+            ink.cubicTo(x - .5f * w, y + 1.24f * h, x - w, y + .9f * h, x - w, y + .26f * h)
+            ink.close()
+            drawPath(ink, color, alpha = .74f + .26f * lift)
+        }
+    }
+}
+
+private fun typingEase(value: Float): Float {
+    val t = value.coerceIn(0f, 1f)
+    return t * t * (3f - 2f * t)
 }

@@ -3614,7 +3614,7 @@ struct BubbleView: View {
                 HStack(alignment: .bottom, spacing: 4) {
                     if mine { Spacer(minLength: 44) }
                     bubble
-                        .modifier(RoomConfirmationInk(confirmed:isDeleted && !mine))
+                        .modifier(RoomConfirmationInk(confirmed:isDeleted && !mine, tombstone: true))
                         .modifier(RoomOwnDeleteInk(id:message.id,tombstone:isDeleted && mine))
                         .offset(x: reservesMagicSwipe ? 0 : swipeX)
                         .heartDoubleTapGesture(heartDoubleTapAction)
@@ -3760,13 +3760,9 @@ struct BubbleView: View {
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
                 let effect = PulseRemediationLogic.effectOfPayload(message.payload)
-                if effect == "whisperline", !groupChat {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Label("Whisperline", systemImage: "bubble.left").font(.caption.weight(.semibold))
-                        Text(message.content).textSelection(.enabled)
-                    }
-                    .padding(8)
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(0.23), lineWidth: 1))
+                if effect == "whisperline", !groupChat, !isPending, !message.hasUnrevealedMask {
+                    AnuxeveWhisperlineView(content: message.content)
+                        .id(message.id + ":" + (message.editedAt ?? ""))
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {

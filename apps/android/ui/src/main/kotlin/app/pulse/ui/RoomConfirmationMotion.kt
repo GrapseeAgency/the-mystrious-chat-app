@@ -10,6 +10,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
+import kotlin.math.sin
 
 /** Only a mounted false→true confirmation animates; a history mount doesn't. */
 @Composable
@@ -26,18 +28,30 @@ fun rememberRoomConfirmationMotion(identity: String, confirmed: Boolean, roomSco
         previous = activeScope to confirmed
         if (transitioned) {
             progress.snapTo(0f)
-            progress.animateTo(1f, tween(300, easing = FastOutSlowInEasing))
+            progress.animateTo(.68f, tween(130, easing = FastOutSlowInEasing))
+            progress.animateTo(1f, tween(250, easing = FastOutSlowInEasing))
         } else progress.snapTo(1f)
     }
     return if (activeScope == null || !confirmed) 1f else if(gentle)1f-0.42f*(1f-progress.value) else progress.value
 }
 
-fun Modifier.roomConfirmationInk(progress: Float): Modifier = graphicsLayer {
-    alpha = 0.65f + progress * 0.35f
-    scaleX = 0.97f + progress * 0.03f
-    scaleY = 0.97f + progress * 0.03f
-    translationY = (1f - progress) * 3f
+fun Modifier.roomConfirmationInk(progress: Float, tombstone: Boolean = false): Modifier = graphicsLayer {
+    val t = progress.coerceIn(0f, 1f)
+    val settle = (1f - t) * (1f - t)
+    val returnStroke = sin(Math.PI * t).toFloat()
+    if (tombstone) {
+        alpha = 1f - .26f * settle
+        scaleX = 1f - .035f * settle
+        scaleY = 1f - .075f * settle
+        translationY = 4.dp.toPx() * settle
+    } else {
+        alpha = 1f - .20f * settle
+        scaleX = 1f - .13f * settle + .07f * returnStroke
+        scaleY = 1f - .13f * settle + .07f * returnStroke
+        translationY = -2.dp.toPx() * returnStroke
+    }
 }
+
 
 
 class OwnDeleteCue(val id:String,val at:Long) {
@@ -89,16 +103,20 @@ fun Modifier.ownDeleteInk(cue:OwnDeleteCue?, active:Boolean):Modifier {
     LaunchedEffect(cue,enabled){
         if(enabled && cue?.claim()==true){
             progress.snapTo(0f)
-            progress.animateTo(1f,tween(420,easing=FastOutSlowInEasing))
+            progress.animateTo(.67f,tween(150,easing=FastOutSlowInEasing))
+            progress.animateTo(1f,tween(290,easing=FastOutSlowInEasing))
         }else progress.snapTo(1f)
     }
     return graphicsLayer{
         if(enabled&&cue!=null){
-            val travel=(1f-progress.value)*(if(gentle)0.38f else 1f)
-            alpha=1f-0.32f*travel
-            scaleX=1f+0.065f*travel
-            scaleY=1f-0.075f*travel
-            translationY=4f*travel
+            val t = progress.value
+            val amplitude = if(gentle) .35f else 1f
+            val settle = (1f-t)*(1f-t)*amplitude
+            val fold = sin(Math.PI*t).toFloat()*amplitude
+            alpha = 1f-.27f*settle
+            scaleX = 1f+.05f*settle-.025f*fold
+            scaleY = 1f-.14f*settle+.015f*fold
+            translationY = 5.dp.toPx()*settle
         }
     }
 }
