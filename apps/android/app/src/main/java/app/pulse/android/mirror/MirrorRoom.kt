@@ -1154,6 +1154,14 @@ internal fun MirrorRoom(
     }
     var maskVersion by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
     var maskProofWake by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf(0L) }
+    var maskMotionCue by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MaskSealCue?>(null) }
+    LaunchedEffect(maskMotionCue, foreground, windowFocused) {
+        val cue = maskMotionCue ?: return@LaunchedEffect
+        if (foreground.isAtLeast(Lifecycle.State.RESUMED) && windowFocused) {
+            kotlinx.coroutines.delay((cue.expiresAt - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0))
+        }
+        if (maskMotionCue == cue) maskMotionCue = null
+    }
     fun ownsMaskContext(): Boolean = maskCandidate && roomActionsLive.get() &&
         repository.viewerId == viewerId && repository.attachmentSessionKey() == mediaSession &&
         maskRepository.attachmentSessionKey() == mediaSession
@@ -1745,17 +1753,20 @@ internal fun MirrorRoom(
             if (pending == null) maskStart = avatar to java.util.UUID.randomUUID().toString()
         } else if ((reveal && (!maskTransportAvailable || isBroadcast)) || ending == null || ending.revealed || (ending !in maskSessions.orEmpty() && ending !in maskArchive?.sessions.orEmpty()) || maskStart != null) return
         val attempt = maskStart
+        val activeBefore = currentMask()?.presentation?.id
         val ticket = ++maskVersion
+        maskMotionCue = null
         maskBusy = true
         maskUnconfirmed = true
         trayOpen = false
         stopTyping()
         historyScope.launch {
             try {
-                if (attempt != null) {
+                val started = if (attempt != null) {
                     maskRepository.startOwnedMask(groupId, attempt.first, attempt.second).getOrThrow()
                 } else if (ending != null) {
                     maskRepository.endOwnedMask(ending.selection, reveal).getOrThrow()
+                    null
                 } else return@launch
                 if (!ownsMaskContext() || ticket != maskVersion) return@launch
                 val latest = maskRepository.ownedMaskSessions(groupId).getOrThrow()
@@ -1778,6 +1789,15 @@ internal fun MirrorRoom(
                 pendingEffect = null
                 anonNext = false
                 sendError = null
+                val activeAfter = currentMask()?.presentation?.id
+                val sealed = started != null && !started.ended && !started.revealed &&
+                    latest.transportAvailable && latest.audienceEligible && !isBroadcast &&
+                    activeAfter == started.selection.presentation.id && activeBefore != activeAfter
+                val retired = !reveal && ending != null && activeBefore == ending.selection.presentation.id && activeAfter == null
+                if ((sealed || retired) && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    readWindow.isWindowFocused) {
+                    maskMotionCue = MaskSealCue(ticket, sealed, android.os.SystemClock.elapsedRealtime() + 850)
+                }
                 if (reveal) maskProofWake += 1
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (failure: Exception) {
@@ -2717,7 +2737,12 @@ internal fun MirrorRoom(
             // R73 - composer chips stack (web AnimatePresence bars above the
             // composer): offline pill, slow-mode countdown, scheduled chip, topic
             // filing pill, reply bar, edit bar. One expand/fade for the stack.
-            val chipsVisible = pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
+            val maskCue = maskMotionCue?.takeIf {
+                foreground.isAtLeast(Lifecycle.State.RESUMED) && windowFocused && ownsMaskContext() &&
+                    !maskBusy && !maskUnconfirmed && (if (it.sealed) currentMask() != null && maskTransportAvailable &&
+                        maskAudienceEligible && !isBroadcast else currentMask() == null)
+            }
+            val chipsVisible = maskCue != null || pendingOutbox > 0 || slowModeSecondsLeft > 0 ||
                 scheduledCount > 0 || activeTopicId != null || replyTo != null ||
                 editing != null || sendError != null || maskSessions != null
             AnimatedVisibility(
@@ -2726,7 +2751,7 @@ internal fun MirrorRoom(
                 exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut(),
             ) {
                 Column(Modifier.padding(horizontal = 12.dp)) {
-                    if (maskSessions != null) {
+                    if (maskSessions != null || maskCue != null) {
                         MirrorComposerBar(
                             glyph = "LVenetianMask",
                             tint = MirrorArt.Accent2,
@@ -2734,9 +2759,11 @@ internal fun MirrorRoom(
                                 maskBusy || maskUnconfirmed || maskStart != null -> "Mask state needs confirmation"
                                 currentMask() != null && (!maskTransportAvailable || isBroadcast || !maskAudienceEligible) -> "End your mask to send under your name"
                                 currentMask() != null -> "Sending as ${currentMask()?.presentation?.alias}"
+                                maskCue?.sealed == false -> "Mask ended without revealing"
                                 else -> "Mask Mode"
                             },
-                            onClick = { maskOpen = true },
+                            onClick = if (maskSessions != null) ({ maskOpen = true }) else null,
+                            leading = { MaskSealArtwork(currentMask() != null, maskCue, MirrorArt.Accent2) },
                         )
                     }
                     if (pendingOutbox > 0) {
@@ -6151,6 +6178,7 @@ private fun MirrorComposerBar(
     text: String,
     onClick: (() -> Unit)? = null,
     onCancel: (() -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     Row(
         Modifier
@@ -6164,7 +6192,8 @@ private fun MirrorComposerBar(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MirrorLucideIcon(glyph, tint = tint, modifier = Modifier.size(14.dp))
+        if (leading != null) leading()
+        else MirrorLucideIcon(glyph, tint = tint, modifier = Modifier.size(14.dp))
         Text(
             text,
             color = MirrorArt.TextSoft,
@@ -6184,6 +6213,41 @@ private fun MirrorComposerBar(
             ) {
                 MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(12.dp))
             }
+        }
+    }
+}
+
+private data class MaskSealCue(val revision: Long, val sealed: Boolean, val expiresAt: Long)
+
+@Composable
+private fun MaskSealArtwork(sealed: Boolean, cue: MaskSealCue?, tint: Color) {
+    val reduced = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val progress = remember(cue, gentle, reduced) { Animatable(1f) }
+    LaunchedEffect(cue, gentle, reduced) {
+        val remaining = (cue?.expiresAt ?: return@LaunchedEffect) - android.os.SystemClock.elapsedRealtime()
+        if (reduced || remaining <= 0) return@LaunchedEffect
+        progress.snapTo(0f)
+        progress.animateTo(1f, tween(minOf(remaining.toInt(), if (gentle) 360 else 580), easing = FastOutSlowInEasing))
+    }
+    androidx.compose.foundation.Canvas(Modifier.size(22.dp, 20.dp)) {
+        val u = minOf(size.width / 24f, size.height / 22f)
+        fun point(x: Float, y: Float) = center + Offset((x - 12f) * u, (y - 11f) * u)
+        val p = progress.value
+        val gap = if (sealed) 1f else 3.2f
+        val motion = if (cue == null || gentle || reduced) 0f else (1f - p) * (if (sealed) 2.2f else -2.2f)
+        val gloss = if (cue == null || reduced) 0f else 1f - kotlin.math.abs(2f * p - 1f)
+        for (side in listOf(-1f, 1f)) {
+            fun q(x: Float, y: Float) = point(12f + side * (x + gap + motion), y)
+            val plate = androidx.compose.ui.graphics.Path().apply {
+                val tip = q(0f, 9f); moveTo(tip.x, tip.y)
+                for (edge in listOf(q(6.3f, 5f), q(7.4f, 11f), q(4.7f, 15.6f), q(.8f, 13.7f))) lineTo(edge.x, edge.y)
+                close()
+            }
+            drawPath(plate, tint.copy(alpha = if (sealed) .29f else .15f))
+            drawPath(plate, tint.copy(alpha = .84f), style = Stroke(.9.dp.toPx()))
+            drawLine(tint, q(2.5f, 10.6f), q(5.3f, 10f), 1.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round)
+            if (gloss > 0f) drawLine(Color.White.copy(alpha = .66f * gloss), q(0f, 9f), q(6.3f, 5f), 1.1.dp.toPx())
         }
     }
 }

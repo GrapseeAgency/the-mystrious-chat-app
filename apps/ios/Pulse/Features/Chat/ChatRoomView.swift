@@ -7,6 +7,65 @@ import CryptoKit
 import ImageIO
 import AVFoundation
 
+fileprivate struct RoomMaskSealCue: Equatable {
+    let sealed: Bool
+    let startedAt: ContinuousClock.Instant
+    let expiresAt: ContinuousClock.Instant
+}
+
+private struct RoomMaskSealArtwork: View {
+    let sealed: Bool
+    let cue: RoomMaskSealCue?
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.accessibilityReduceMotion) private var reduced
+    @State private var suppressed: RoomMaskSealCue?
+
+    private var motion: Bool { phase == .active && intensity != .still && !reduced && !PulseMotion.reduceMotion }
+
+    var body: some View {
+        let live = motion && cue != nil && cue != suppressed
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !live)) { _ in
+            let clock = ContinuousClock()
+            let limit = Duration.milliseconds(intensity == .gentle ? 360 : 580)
+            let t = live ? cue.map { min(1, max(0, $0.startedAt.duration(to: clock.now) / limit)) } ?? 1 : 1
+            let p = 1 - pow(1 - t, 2)
+            Canvas { context, size in
+                let u = min(size.width / 24, size.height / 22)
+                let c = CGPoint(x: size.width / 2, y: size.height / 2)
+                let ink = Color(red: 0.72, green: 0.65, blue: 0.92)
+                let gap: CGFloat = sealed ? 1 : 3.2
+                let slide: CGFloat = intensity == .gentle ? 0 : CGFloat(1 - p) * (sealed ? 2.2 : -2.2)
+                let gloss = 1 - abs(2 * p - 1)
+                for side in [CGFloat(-1), 1] {
+                    func q(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                        CGPoint(x: c.x + side * (x + gap + slide) * u, y: c.y + (y - 11) * u)
+                    }
+                    var plate = Path()
+                    plate.move(to: q(0, 9))
+                    for edge in [q(6.3, 5), q(7.4, 11), q(4.7, 15.6), q(0.8, 13.7)] { plate.addLine(to: edge) }
+                    plate.closeSubpath()
+                    context.fill(plate, with: .color(ink.opacity(sealed ? 0.29 : 0.15)))
+                    context.stroke(plate, with: .color(ink.opacity(0.84)), lineWidth: 0.9)
+                    var slot = Path()
+                    slot.move(to: q(2.5, 10.6)); slot.addLine(to: q(5.3, 10))
+                    context.stroke(slot, with: .color(ink), style: StrokeStyle(lineWidth: 1, lineCap: .round))
+                    if gloss > 0 {
+                        var highlight = Path()
+                        highlight.move(to: q(0, 9)); highlight.addLine(to: q(6.3, 5))
+                        context.stroke(highlight, with: .color(.white.opacity(0.66 * gloss)), lineWidth: 1.1)
+                    }
+                }
+            }
+        }
+        .onChange(of: motion) { _, allowed in if !allowed { suppressed = cue } }
+        .onChange(of: intensity) { _, _ in suppressed = cue }
+        .onChange(of: cue) { _, current in if !motion { suppressed = current } }
+        .onAppear { if !motion { suppressed = cue } }
+        .allowsHitTesting(false)
+    }
+}
+
 /// Chat room - native rebuild of the web conversation surface. Same outcome:
 /// emerald gradient bubbles for the viewer, material bubbles for others,
 /// reply quotes, grouped reaction chips, voice waveform chips, read state,
@@ -2528,18 +2587,29 @@ private struct RoomContent: View {
         return pieces.joined(separator: " ").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    /// Type-check relief: the top bars split out of the composer builder.
     @ViewBuilder
     private var composerTopBars: some View {
-        if viewModel.maskTransmissionHeld {
-            Text(viewModel.activeOwnedMask.map {
-                viewModel.maskTransportAvailable && viewModel.maskAudienceEligible && conversation.broadcastMode != true ?
-                    "Sending as \($0.alias) · Plain text only" :
-                    "Masked sending is unavailable. End your mask to send under your name."
-            } ?? "Resolving your mask · Nothing will send under your name")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+        let mask = viewModel.activeOwnedMask
+        let allowed = viewModel.maskTransportAvailable && viewModel.maskAudienceEligible && conversation.broadcastMode != true
+        let held = viewModel.maskTransmissionHeld
+        let resolving = viewModel.maskNeedsRefresh || viewModel.maskBusy
+        let cue = viewModel.maskSealCue.flatMap {
+            scenePhase == .active && session.isForeground && !resolving &&
+                ($0.sealed ? allowed && mask != nil : mask == nil) && $0.expiresAt > ContinuousClock().now ? $0 : nil
+        }
+        if held || cue != nil {
+            let status = resolving ? "Resolving your mask · Nothing will send under your name" :
+                mask.map { allowed ? "Sending as \($0.alias) · Plain text only"
+                    : "Masked sending is unavailable. End your mask to send under your name." }
+                ?? "Mask ended without revealing"
+            HStack(spacing: 8) {
+                RoomMaskSealArtwork(sealed: mask != nil, cue: cue)
+                    .frame(width: 22, height: 20)
+                    .accessibilityHidden(true)
+                Text(status).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            }
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         // R1-W2B F-MS-29 - the quick-phrase rail sits right above the
         // composer row (web spec row: "rail chips"; tap inserts the line).
@@ -4424,6 +4494,20 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var maskTransportAvailable = false
     @Published private(set) var maskAudienceEligible = false
     @Published private(set) var maskBusy = false
+    @Published fileprivate(set) var maskSealCue: RoomMaskSealCue?
+    private var maskSealExpiry: Task<Void, Never>?
+
+    private func publishMaskSeal(sealed: Bool) {
+        let clock = ContinuousClock()
+        let started = clock.now
+        let cue = RoomMaskSealCue(sealed: sealed, startedAt: started, expiresAt: started.advanced(by: .milliseconds(850)))
+        maskSealExpiry?.cancel()
+        maskSealCue = cue
+        maskSealExpiry = Task { [weak self] in
+            do { try await clock.sleep(until: cue.expiresAt) } catch { return }
+            if !Task.isCancelled, self?.maskSealCue == cue { self?.maskSealCue = nil }
+        }
+    }
     @Published private var maskUnconfirmed = false
     var maskNeedsRefresh: Bool { maskUnconfirmed || pendingMaskStart != nil }
     @Published private(set) var pendingMaskStart: PulsePendingMaskStart?
@@ -6164,6 +6248,9 @@ final class RoomViewModel: ObservableObject {
         }
         let api = session.api, epoch = session.sessionGeneration
         let attempt = pendingMaskStart
+        let activeBefore = activeOwnedMask?.id
+        maskSealExpiry?.cancel()
+        maskSealCue = nil
         maskReadTicket = UUID()
         maskBusy = true
         typingStopTask?.cancel(); typingStopTask = nil; lastTypingSentAt = nil
@@ -6172,10 +6259,11 @@ final class RoomViewModel: ObservableObject {
             guard let self, let session else { return }
             defer { self.maskBusy = false }
             do {
+                let receipt: WireNativeMaskSession
                 if let attempt {
-                    _ = try await api.startNativeMask(conversationId: self.conversationId, avatar: attempt.avatar, clientId: attempt.id)
+                    receipt = try await api.startNativeMask(conversationId: self.conversationId, avatar: attempt.avatar, clientId: attempt.id)
                 } else if let mask {
-                    _ = try await api.endNativeMask(conversationId: self.conversationId, id: mask.id, reveal: reveal)
+                    receipt = try await api.endNativeMask(conversationId: self.conversationId, id: mask.id, reveal: reveal)
                 } else { return }
                 guard !Task.isCancelled, session.sessionGeneration == epoch,
                       self.maskContextCurrent(session, owner: owner) else { return }
@@ -6200,6 +6288,12 @@ final class RoomViewModel: ObservableObject {
                 self.pendingMaskStart = nil
                 self.anonOn = false
                 self.magicGestureArmed = false
+                let activeAfter = self.activeOwnedMask?.id
+                let sealed = attempt != nil && receipt.endedAt == nil && receipt.revealedAt == nil &&
+                    list.transportAvailable && list.audienceEligible && activeAfter == receipt.id && activeBefore != activeAfter
+                let retired = !reveal && mask != nil && activeBefore == receipt.id && activeAfter == nil &&
+                    receipt.endedAt != nil && receipt.revealedAt == nil
+                if session.isForeground && (sealed || retired) { self.publishMaskSeal(sealed: sealed) }
                 if reveal { await self.refreshMaskRevealProofs(session: session) }
             } catch {
                 guard !Task.isCancelled, session.sessionGeneration == epoch,
