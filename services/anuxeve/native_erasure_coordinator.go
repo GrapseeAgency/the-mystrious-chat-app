@@ -12,6 +12,7 @@ const (
 	nativeErasureChat    = "chat"
 	nativeErasurePublic  = "public"
 	nativeErasureProfile = "profile"
+	nativeErasureWorkspace = "workspace"
 
 	nativeErasureDrained  = "phase_drained"
 	nativeErasureProgress = "phase_progress"
@@ -33,9 +34,9 @@ type nativeErasureStepScope struct {
 
 type nativeErasureCursor struct {
 	isolationRecorded, processingStarted         bool
-	chatDrained, publicDrained, profileDrained    bool
-	chatDeferred, publicDeferred, profileDeferred bool
-	publicReviewed, profileReviewed               bool
+	chatDrained, publicDrained, profileDrained, workspaceDrained bool
+	chatDeferred, publicDeferred, profileDeferred, workspaceDeferred bool
+	publicReviewed, profileReviewed, workspaceReviewed bool
 	lastPhase                                    string
 }
 
@@ -43,7 +44,7 @@ func (c nativeErasureCursor) choose(reconsiderDeferred bool) nativeErasureStepRe
 	if !c.isolationRecorded || !c.processingStarted {
 		return nativeErasureStepResult{Phase: nativeErasureIsolate}
 	}
-	if c.chatDrained && c.publicDrained && c.profileDrained {
+	if c.chatDrained && c.publicDrained && c.profileDrained && c.workspaceDrained {
 		return nativeErasureStepResult{State: "retention_review_needed"}
 	}
 
@@ -55,6 +56,7 @@ func (c nativeErasureCursor) choose(reconsiderDeferred bool) nativeErasureStepRe
 		{nativeErasureChat, c.chatDrained, c.chatDeferred, true},
 		{nativeErasurePublic, c.publicDrained, c.publicDeferred, c.publicReviewed},
 		{nativeErasureProfile, c.profileDrained, c.profileDeferred, c.profileReviewed},
+		{nativeErasureWorkspace, c.workspaceDrained, c.workspaceDeferred, c.workspaceReviewed},
 	}
 	start := 0
 	for i, phase := range phases {
@@ -126,10 +128,11 @@ func (s *server) claimNativeErasureStep(ctx context.Context, owner, operation st
 	var cursor nativeErasureCursor
 	err = tx.QueryRowContext(ctx, `SELECT r.processing_started_at IS NOT NULL,
  coalesce(r.publication_cleanup_reviewed_at<=clock_timestamp(),false),
- coalesce(r.profile_cleanup_reviewed_at<=clock_timestamp(),false)
+ coalesce(r.profile_cleanup_reviewed_at<=clock_timestamp(),false),
+ coalesce(r.workspace_cleanup_reviewed_at<=clock_timestamp(),false)
  FROM native_account_deletion_requests r WHERE r.owner_id=$1 AND r.operation_id=$2
  AND r.processing_reviewed_at<=clock_timestamp() FOR UPDATE`, owner, operation).
-		Scan(&cursor.processingStarted, &cursor.publicReviewed, &cursor.profileReviewed)
+		Scan(&cursor.processingStarted, &cursor.publicReviewed, &cursor.profileReviewed, &cursor.workspaceReviewed)
 	if errors.Is(err, sql.ErrNoRows) {
 		return scope, nativeErasureStepResult{State: "processing_review_needed"}, nil
 	}
@@ -142,11 +145,12 @@ func (s *server) claimNativeErasureStep(ctx context.Context, owner, operation st
 	}
 	var leased bool
 	err = tx.QueryRowContext(ctx, `SELECT isolated_at IS NOT NULL, chat_drained_at IS NOT NULL,
- public_drained_at IS NOT NULL, profile_drained_at IS NOT NULL, chat_deferred, public_deferred, profile_deferred,
+ public_drained_at IS NOT NULL, profile_drained_at IS NOT NULL, workspace_drained_at IS NOT NULL,
+ chat_deferred, public_deferred, profile_deferred, workspace_deferred,
  coalesce(last_phase,''), coalesce(claim_expires_at>clock_timestamp(),false)
  FROM native_account_erasure_progress WHERE owner_id=$1 AND operation_id=$2 FOR UPDATE`, owner, operation).
-		Scan(&cursor.isolationRecorded, &cursor.chatDrained, &cursor.publicDrained, &cursor.profileDrained,
-			&cursor.chatDeferred, &cursor.publicDeferred, &cursor.profileDeferred, &cursor.lastPhase, &leased)
+		Scan(&cursor.isolationRecorded, &cursor.chatDrained, &cursor.publicDrained, &cursor.profileDrained, &cursor.workspaceDrained,
+			&cursor.chatDeferred, &cursor.publicDeferred, &cursor.profileDeferred, &cursor.workspaceDeferred, &cursor.lastPhase, &leased)
 	if err != nil {
 		return scope, result, err
 	}
@@ -188,6 +192,9 @@ func (s *server) performNativeErasurePhase(ctx context.Context, scope nativeEras
 		out, err := s.eraseNativeProfileBatch(ctx, scope.owner, scope.operation)
 		return nativeErasurePhaseOutcome(out.ProfileMediaRemain,
 			out.DiscoveryWithdrawn || out.ProfileChanged || out.ImagesCleared > 0), err
+	case nativeErasureWorkspace:
+		out, err := s.eraseNativeWorkspaceBatch(ctx, scope.owner, scope.operation)
+		return nativeErasurePhaseOutcome(out.Remaining, out.RowsCleared > 0), err
 	default:
 		return nativeErasureRetry, errors.New("unknown erasure phase")
 	}
@@ -209,9 +216,11 @@ func (s *server) finishNativeErasureStep(ctx context.Context, scope nativeErasur
  chat_drained_at=CASE WHEN $4='chat' AND $5='phase_drained' THEN coalesce(chat_drained_at,clock_timestamp()) ELSE chat_drained_at END,
  public_drained_at=CASE WHEN $4='public' AND $5='phase_drained' THEN coalesce(public_drained_at,clock_timestamp()) ELSE public_drained_at END,
  profile_drained_at=CASE WHEN $4='profile' AND $5='phase_drained' THEN coalesce(profile_drained_at,clock_timestamp()) ELSE profile_drained_at END,
+ workspace_drained_at=CASE WHEN $4='workspace' AND $5='phase_drained' THEN coalesce(workspace_drained_at,clock_timestamp()) ELSE workspace_drained_at END,
  chat_deferred=CASE WHEN $4='chat' AND $5<>'phase_retry' THEN $5='phase_deferred' ELSE chat_deferred END,
  public_deferred=CASE WHEN $4='public' AND $5<>'phase_retry' THEN $5='phase_deferred' ELSE public_deferred END,
  profile_deferred=CASE WHEN $4='profile' AND $5<>'phase_retry' THEN $5='phase_deferred' ELSE profile_deferred END,
+ workspace_deferred=CASE WHEN $4='workspace' AND $5<>'phase_retry' THEN $5='phase_deferred' ELSE workspace_deferred END,
  last_phase=$4,last_state=$5,last_attempt_at=clock_timestamp(),
  claim_nonce=NULL,claim_phase=NULL,claim_expires_at=NULL
  WHERE owner_id=$1 AND operation_id=$2 AND claim_nonce=$3 AND claim_phase=$4

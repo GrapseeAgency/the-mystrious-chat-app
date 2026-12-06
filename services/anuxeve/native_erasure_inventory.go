@@ -92,7 +92,7 @@ var nativeErasureInventoryCategories = [...]string{
 	"authored_message_objects_or_outbox_copies",
 	"authored_global_messages",
 	"authored_stories_or_owned_unclaimed_uploads",
-	"drafts_or_personal_tasks",
+	"private_workspace_rows_or_receipts",
 	"collaborative_room_content",
 	"account_support_or_moderation_records",
 	"billing_or_membership_evidence",
@@ -153,8 +153,14 @@ const nativeErasureInventorySQL = `SELECT
   OR EXISTS(SELECT 1 FROM native_story_uploads WHERE owner_id=$1 AND message_id IS NULL AND payload IS NOT NULL)
  ),
  (
-  EXISTS(SELECT 1 FROM native_composer_drafts WHERE account_id=$1 AND draft<>'')
+  EXISTS(SELECT 1 FROM native_composer_drafts WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_composer_operations WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_saved_state WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_saved_operations WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_reminders WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_reminder_operations WHERE account_id=$1)
   OR EXISTS(SELECT 1 FROM native_personal_tasks WHERE owner_id=$1)
+  OR EXISTS(SELECT 1 FROM native_personal_task_create_ops WHERE owner_id=$1)
  ),
  (
   EXISTS(SELECT 1 FROM native_whiteboard_strokes WHERE account_id=$1)

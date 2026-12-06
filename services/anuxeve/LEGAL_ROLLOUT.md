@@ -213,8 +213,8 @@ an isolated account. Nothing activates this phase from intake or a worker.
 ### Resumable coordination (not enabled)
 
 The private coordinator advances one bounded step for one reviewed request
-at a time. After isolation it rotates eligible chat, public-content, and
-profile batches, respecting the separate publication and profile reviews.
+at a time. After isolation it rotates eligible chat, public-content,
+profile, and private-workspace batches, respecting their separate reviews.
 It records whether each phase drained, made progress, or left data that
 needs review. One database lease binds the checkpoint to the exact
 operation and phase. If a worker disappears before recording a result, a
@@ -227,3 +227,19 @@ Reaching the local phase boundary means **retention review needed**, not
 deletion complete. This coordinator does not remove the account identity,
 dispose of retained evidence or backups, or issue a completion receipt.
 There is no public route, operator command, or scheduled job invoking it.
+
+
+### Private workspace data (not enabled)
+
+The separate workspace phase requires approval for the already isolated
+request. It clears only the owner's composer drafts, saved-message
+references, personal reminders and Hub tasks, and their owner-scoped
+operation receipts. Batches are capped per category and preserve the
+referenced chat messages, room, shared work, and other users' saves or
+reminders. A moderation hold defers cleanup. The server checks for remaining
+rows in every category before recording that the phase drained.
+
+PostgreSQL blocks new writes to these categories once approved processing
+has begun, while allowing existing reminders to be safely cancelled. This
+does not erase old copies on offline devices or in backups, and it does
+not mark the deletion request complete.

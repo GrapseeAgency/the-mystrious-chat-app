@@ -2063,6 +2063,7 @@ ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_reviewed_at timestamptz;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS publication_cleanup_reviewed_at timestamptz;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS profile_cleanup_reviewed_at timestamptz;
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS workspace_cleanup_reviewed_at timestamptz;
 CREATE INDEX IF NOT EXISTS profile_media_erasure_owner_idx ON profile_media(owner_id,id);
 ALTER TABLE global_messages ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
 ALTER TABLE stories ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
@@ -2229,8 +2230,18 @@ BEGIN
  ELSIF TG_TABLE_NAME='native_activity_sharing' THEN
   IF NOT NEW.sharing THEN RETURN NEW; END IF;
   author:=NEW.account_id;
- ELSIF TG_TABLE_NAME IN ('native_activity_leases','native_activity_manual','native_profile_operations') THEN
+ ELSIF TG_TABLE_NAME='native_reminders' THEN
+  IF TG_OP='UPDATE' THEN
+   IF NEW.account_id=OLD.account_id AND NEW.id=OLD.id AND NEW.room_id=OLD.room_id
+      AND NEW.cancelled_at IS NOT NULL AND NEW.note='' THEN RETURN NEW; END IF;
+  END IF;
   author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME IN ('native_activity_leases','native_activity_manual','native_profile_operations',
+  'native_composer_drafts','native_composer_operations','native_saved_state','native_saved_operations',
+  'native_reminder_operations') THEN
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME IN ('native_personal_tasks','native_personal_task_create_ops') THEN
+  author:=NEW.owner_id;
  ELSE
   author:=NEW.sender_id;
  END IF;
@@ -2342,4 +2353,37 @@ CREATE TABLE IF NOT EXISTS native_account_erasure_progress (
  CHECK(public_drained_at IS NULL OR NOT public_deferred),
  CHECK(profile_drained_at IS NULL OR NOT profile_deferred)
 );
+COMMIT;
+
+
+BEGIN;
+CREATE INDEX IF NOT EXISTS native_composer_erasure_owner_idx ON native_composer_drafts(account_id,room_id,root_id);
+CREATE INDEX IF NOT EXISTS native_reminder_erasure_owner_idx ON native_reminders(account_id,id);
+ALTER TABLE native_account_erasure_progress ADD COLUMN IF NOT EXISTS workspace_drained_at timestamptz;
+ALTER TABLE native_account_erasure_progress ADD COLUMN IF NOT EXISTS workspace_deferred boolean NOT NULL DEFAULT false;
+
+DO $workspace$
+DECLARE target text;
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='native_account_erasure_progress'::regclass
+   AND conname='native_account_erasure_workspace_state') THEN
+  ALTER TABLE native_account_erasure_progress
+   DROP CONSTRAINT IF EXISTS native_account_erasure_progress_claim_phase_check,
+   DROP CONSTRAINT IF EXISTS native_account_erasure_progress_last_phase_check,
+   ADD CONSTRAINT native_account_erasure_progress_claim_phase_check
+    CHECK(claim_phase IN ('isolate','chat','public','profile','workspace')),
+   ADD CONSTRAINT native_account_erasure_progress_last_phase_check
+    CHECK(last_phase IN ('isolate','chat','public','profile','workspace')),
+   ADD CONSTRAINT native_account_erasure_workspace_state
+    CHECK(workspace_drained_at IS NULL OR (isolated_at IS NOT NULL AND NOT workspace_deferred));
+ END IF;
+ FOREACH target IN ARRAY ARRAY[
+   'native_composer_drafts','native_composer_operations','native_saved_state','native_saved_operations',
+   'native_reminders','native_reminder_operations','native_personal_tasks','native_personal_task_create_ops'
+ ] LOOP
+  EXECUTE format('DROP TRIGGER IF EXISTS anuxeve_fence_erasing_workspace ON %I',target);
+  EXECUTE format('CREATE TRIGGER anuxeve_fence_erasing_workspace BEFORE INSERT OR UPDATE ON %I
+   FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner()',target);
+ END LOOP;
+END $workspace$;
 COMMIT;
