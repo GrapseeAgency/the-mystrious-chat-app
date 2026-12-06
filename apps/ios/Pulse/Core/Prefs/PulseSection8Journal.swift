@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// Section 8 items 6/7/8/10 - durable offline intent journal (iOS mirror of
 /// the Android Section8IntentJournal). An intent is persisted BEFORE the
@@ -77,6 +78,30 @@ final class PulseSection8Journal {
             !($0.kind == "block" && $0.targetId == target && $0.payload["_gateway"] == gateway)
         }
         if retained.count != intents.count { write(owner, retained) }
+    }
+
+    func pendingAccountReports(owner: String, gateway: String, target: String) -> [Intent] {
+        read(owner).filter { $0.kind == "report" && $0.targetId == target &&
+            $0.payload["_gateway"] == gateway && $0.payload["evidenceBinding"] != nil }
+    }
+
+    func enqueueOrReuseAccountReport(owner: String, gateway: String, target: String, reason: String, details: String) -> Intent? {
+        guard !owner.isEmpty, !gateway.isEmpty, !target.isEmpty else { return nil }
+        if let data = defaults.data(forKey: key(owner)),
+           (try? JSONDecoder().decode([Intent].self, from: data)) == nil { return nil }
+        func bind(_ id: String) -> String {
+            SHA256.hash(data: Data((id + ":" + details).utf8)).map { String(format: "%02x", $0) }.joined()
+        }
+        if let prior = pendingAccountReports(owner: owner, gateway: gateway, target: target).last(where: {
+            $0.payload["reason"] == reason && $0.payload["evidenceBinding"] == bind($0.clientId)
+        }) { return prior }
+
+        let id = UUID().uuidString.replacingOccurrences(of: "-", with: "")
+        let intent = Intent(kind: "report", clientId: id, intentAtMs: Int64(Date().timeIntervalSince1970 * 1000),
+                            targetId: target, payload: ["_gateway": gateway, "reason": reason, "evidenceBinding": bind(id)])
+        // No report evidence is stored in defaults or replayed automatically.
+        guard write(owner, read(owner) + [intent]), read(owner).contains(where: { $0.clientId == id }) else { return nil }
+        return intent
     }
 
     /// A delayed or malformed receipt must leave the original publication

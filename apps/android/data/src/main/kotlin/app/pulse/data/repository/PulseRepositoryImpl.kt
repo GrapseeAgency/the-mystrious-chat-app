@@ -7467,7 +7467,11 @@ class PulseRepositoryImpl constructor(
             requireSignedRoomRead(binding)
             val pending = if (kind == "block" || kind == "unblock") section8Journal.pending(viewer)
                 .lastOrNull { it.targetId == targetId && it.kind in setOf("block", "unblock") }
-                ?.takeIf { it.kind == kind && it.payload == boundPayload.toString() } else null
+                ?.takeIf { it.kind == kind && it.payload == boundPayload.toString() } else if (kind == "report") {
+                    section8Journal.pending(viewer).lastOrNull {
+                        it.kind == kind && it.targetId == targetId && it.payload == boundPayload.toString()
+                    }
+                } else null
             (pending ?: section8Journal.enqueue(viewer, kind, targetId, boundPayload))
                 .also { requireSignedRoomRead(binding) }
         }

@@ -222,3 +222,53 @@ func (s *server) nativeAccountReportHistory(w http.ResponseWriter, r *http.Reque
 		"reporterId": reporter, "reportedId": target, "reasons": reasons})
 	return nil
 }
+
+// Settles only the caller's exact prior operation; never returns evidence text.
+func (s *server) nativeAccountReportReceipt(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
+	reporter, err := s.actor(r)
+	if err != nil {
+		return err
+	}
+	q := r.URL.Query()
+	target, operation := r.PathValue("peer"), q.Get("clientId")
+	if !nativeCursorID.MatchString(target) || target == reporter ||
+		len(q["userId"]) != 1 || q.Get("userId") != reporter ||
+		len(q["clientId"]) != 1 || !clientIDRE.MatchString(operation) {
+		return fail(http.StatusBadRequest, "Invalid account report receipt scope.")
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = validSession(ctx, tx, r, reporter); err != nil {
+		return err
+	}
+	if err = nativeAccountReportStorage(r, tx); err != nil {
+		return err
+	}
+	var id, reason string
+	var revision int64
+	var at time.Time
+	err = tx.QueryRowContext(ctx, `SELECT a.id,a.reason,o.evidence_rev,o.accepted_at
+ FROM native_account_report_operations o JOIN native_account_reports a
+ ON a.reporter_id=o.reporter_id AND a.id=o.report_id
+ WHERE o.reporter_id=$1 AND o.client_id=$2 AND a.reported_id=$3`, reporter, operation, target).
+		Scan(&id, &reason, &revision, &at)
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	out := map[string]any{"observationVersion": 1, "reporterId": reporter, "reportedId": target,
+		"clientId": operation, "state": "unconfirmed"}
+	if err == nil {
+		out["state"], out["reportId"], out["reason"] = "accepted", id, reason
+		out["evidenceRev"], out["reportedAt"] = revision, nativeStamp(at)
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	respond(w, http.StatusOK, out)
+	return nil
+}

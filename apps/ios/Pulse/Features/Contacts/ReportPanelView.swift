@@ -212,46 +212,76 @@ struct ReportPanelView: View {
     }
 
     private func loadHistory() {
-        guard let epoch = surfaceEpoch, let target = surfaceTarget, owns(epoch, target), !pending else { return }
+        guard let epoch = surfaceEpoch, let target = surfaceTarget, let store = session.store,
+              owns(epoch, target), !pending else { return }
         let api = session.api, ticket = UUID()
         readTicket = ticket; historyTask?.cancel()
         historyTask = Task { @MainActor in
             do {
                 let fresh = try await api.reportHistory(reportedId: target)
-                guard owns(epoch, target), readTicket == ticket else { return }
+                guard owns(epoch, target), readTicket == ticket,
+                      session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
                 history = fresh; historyError = nil
+                let journal = PulseSection8Journal.shared
+                let pendingReports = journal.pendingAccountReports(owner: api.userId,
+                    gateway: api.baseURL.absoluteString, target: target).suffix(4)
+                for report in pendingReports {
+                    guard owns(epoch, target), readTicket == ticket,
+                          session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+                    guard let reason = report.payload["reason"],
+                          (try? await api.confirmAccountReport(target: target, clientId: report.clientId, reason: reason)) == true,
+                          owns(epoch, target), readTicket == ticket,
+                          session.ownsSignedRoomRead(api, generation: epoch, store: store) else { continue }
+                    journal.confirm(owner: api.userId, clientId: report.clientId)
+                }
             } catch {
-                guard owns(epoch, target), readTicket == ticket else { return }
+                guard owns(epoch, target), readTicket == ticket,
+                      session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
                 historyError = "Could not refresh your prior reports. You can still submit a report."
             }
         }
     }
 
     private func submit() {
-        guard let epoch = surfaceEpoch, let target = surfaceTarget, owns(epoch, target),
-              !pending, !reason.isEmpty, details.utf16.count <= Self.detailsMax else { return }
+        guard let epoch = surfaceEpoch, let target = surfaceTarget, let accountStore = session.store,
+              owns(epoch, target), !pending, !reason.isEmpty, details.utf16.count <= Self.detailsMax else { return }
         let api = session.api, chosenReason = reason, content = details, ticket = UUID()
+        guard session.isForeground, session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) else { return }
+        let journal = PulseSection8Journal.shared
+        guard let intent = journal.enqueueOrReuseAccountReport(owner: api.userId, gateway: api.baseURL.absoluteString,
+                                                               target: target, reason: chosenReason, details: content) else {
+            session.toasts.show("The report couldn’t be prepared. Your details are still in this form.")
+            return
+        }
         pending = true; actionTicket = ticket; readTicket = UUID(); historyTask?.cancel()
         submitTask = Task { @MainActor in
             defer { if owns(epoch, target), actionTicket == ticket { pending = false; submitTask = nil } }
-            do {
-                // Section 8 item 7: an offline report journals its clientId;
-                // the replay returns the SAME stored receipt, never a duplicate.
-                let journal = PulseSection8Journal.shared
-                let intent = journal.enqueue(owner: api.userId, kind: "report", targetId: target,
-                                             payload: ["reason": chosenReason])
-                defer { journal.confirm(owner: api.userId, clientId: intent.clientId) }
-                let verdict = try await api.report(userId: target, reason: chosenReason, details: content, clientId: intent.clientId)
-                guard owns(epoch, target), actionTicket == ticket else { return }
+            func eligible() -> Bool {
+                owns(epoch, target) && actionTicket == ticket &&
+                    session.ownsSignedRoomRead(api, generation: epoch, store: accountStore)
+            }
+            func finish(updated: Bool) {
+                journal.confirm(owner: api.userId, clientId: intent.clientId)
                 PulseHaptics.success()
-                session.toasts.show(verdict.updated == true
-                    ? "Report updated - thanks for the extra detail"
-                    : "Report submitted. Thanks for helping keep Pulse safe.")
+                session.toasts.show(updated ? "Report updated." : "Report submitted privately.")
                 dismiss()
                 onDone()
+            }
+            guard eligible(), session.isForeground else { return }
+            do {
+                let verdict = try await api.report(userId: target, reason: chosenReason, details: content, clientId: intent.clientId)
+                guard eligible() else { return }
+                finish(updated: verdict.updated == true)
             } catch {
-                guard owns(epoch, target), actionTicket == ticket else { return }
-                session.toasts.show(ChatsViewModel.describe(error))
+                guard eligible() else { return }
+                let status = (error as? PulseAPIClient.Failure)?.status
+                if ![400, 401, 403, 404, 409, 422, 429].contains(status ?? 0),
+                   (try? await api.confirmAccountReport(target: target, clientId: intent.clientId, reason: chosenReason)) == true,
+                   eligible() {
+                    finish(updated: false)
+                } else if eligible() {
+                    session.toasts.show("The report isn’t confirmed. You can retry this same submission.")
+                }
             }
         }
     }

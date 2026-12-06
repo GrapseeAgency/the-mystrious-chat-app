@@ -363,6 +363,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/users/{peer}/blocks",s.nativeBlocks)
  route(m,"GET /api/users/{peer}/report",s.nativeAccountReport)
  route(m,"POST /api/users/{peer}/report",s.nativeAccountReport)
+ route(m,"GET /api/users/{peer}/report-receipt",s.nativeAccountReportReceipt)
  route(m,"POST /api/v2/blocks/{peer}",s.block)
  route(m,"DELETE /api/v2/blocks/{peer}",s.unblock)
  route(m,"GET /api/v2/communities",s.communities)

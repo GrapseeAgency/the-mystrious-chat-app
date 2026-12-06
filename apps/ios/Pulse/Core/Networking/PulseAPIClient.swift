@@ -2681,6 +2681,25 @@ public struct PulseAPIClient: Sendable {
         try await blockedPage(after: nil).blocks
     }
 
+    func confirmAccountReport(target: String, clientId: String, reason: String) async throws -> Bool {
+        struct Receipt: Decodable {
+            let observationVersion: Int
+            let reporterId: String, reportedId: String, clientId: String, state: String
+            let reportId: String?, reason: String?, reportedAt: String?, evidenceRev: Int?
+        }
+        let r: Receipt = try await signedFreshRead("/api/users/\(q(target))/report-receipt?userId=\(q(userId))&clientId=\(q(clientId))")
+        guard r.observationVersion == 1, r.reporterId == userId,
+              r.reportedId == target, r.clientId == clientId else {
+            throw Failure(kind: .validation, message: "Report status wasn’t confirmed.")
+        }
+        if r.state == "unconfirmed", r.reportId == nil, r.reason == nil, r.reportedAt == nil, r.evidenceRev == nil { return false }
+        guard r.state == "accepted", r.reportId?.isEmpty == false, r.reason == reason,
+              (r.evidenceRev ?? 0) >= 1, let at = r.reportedAt, PulseFormat.date(at) != nil else {
+            throw Failure(kind: .validation, message: "Report status wasn’t confirmed.")
+        }
+        return true
+    }
+
     /// GET /api/users/{id}/report?userId={viewer} - MY prior submissions
     /// about this account (private "already reported" hint).
     public func reportHistory(reportedId: String) async throws -> [WireReportReasonRow] {
