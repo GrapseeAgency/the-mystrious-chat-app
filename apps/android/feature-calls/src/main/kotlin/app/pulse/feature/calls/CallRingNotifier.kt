@@ -33,8 +33,11 @@ object CallRingNotifier {
     /** Distinct from CallForegroundService's LOW "pulse_calls" ongoing channel. */
     const val CHANNEL_ID = "pulse_calls_ring"
     private const val NATIVE_TAG="native-call:"
+    private const val NATIVE_DEADLINE = "app.pulse.nativeCallPresentationUntil"
     private val lock=Any()
     private val retired=LinkedHashMap<String,Long>()
+    private data class PresentedRing(val until: Long, val retainUntil: Long)
+    private val presented = LinkedHashMap<String, PresentedRing>()
     private val main=Handler(Looper.getMainLooper())
 
     private fun NativeCallAlert.asExtras()=Bundle().apply{
@@ -91,6 +94,7 @@ object CallRingNotifier {
                 if(retired.size>=256) retired.keys.firstOrNull()?.let(retired::remove)
                 retired[tag]=alert.expiresMs
             }
+            presented.remove(tag)
             runCatching{nm.cancel(tag,0)}
         }
     }
@@ -132,6 +136,7 @@ object CallRingNotifier {
         notificationId: Int,
         timeoutMillis: Long = 45_000,
         nativeAlert:NativeCallAlert?=null,
+        confirmedNativeUntil: Long? = null,
         canPresentNative: () -> Boolean = { true },
     ): Boolean {
         if (timeoutMillis <= 0) return false
@@ -189,21 +194,50 @@ object CallRingNotifier {
             val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             if(nativeKey!=null && nativeAlert!=null){
                 val tag=NATIVE_TAG+nativeKey
-                val posted=synchronized(lock){
-                    val now=System.currentTimeMillis()
-                    retired.entries.removeAll{it.value<=now}
-                    if(!canPresentNative() || nativeAlert.expiresMs<=now || retired.containsKey(tag))false else{
-                        nm.notify(tag,0,builder.build())
-                        true
+                synchronized(lock) {
+                    val now = System.currentTimeMillis()
+                    retired.entries.removeAll { it.value <= now }
+                    presented.entries.removeAll { it.value.retainUntil <= now }
+                    if (!canPresentNative() || nativeAlert.expiresMs <= now || retired.containsKey(tag)) {
+                        return@synchronized false
                     }
+                    // Never let a duplicate with a slower or missing signed read
+                    // extend the earliest deadline already known for this ring.
+                    val remembered = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && presented[tag] == null) {
+                        runCatching {
+                            nm.activeNotifications.firstOrNull { it.id == 0 && it.tag == tag }
+                                ?.notification?.extras?.getLong(NATIVE_DEADLINE, 0L)
+                                ?.takeIf { it > 0L }
+                        }.getOrNull()
+                    } else null
+                    val previous = presented[tag] ?: remembered?.let { PresentedRing(it, nativeAlert.expiresMs) }
+                    val until = minOf(nativeAlert.expiresMs, confirmedNativeUntil ?: Long.MAX_VALUE,
+                        previous?.until ?: Long.MAX_VALUE)
+                    if (until <= now) {
+                        nm.cancel(tag, 0)
+                    } else if (previous == null || until < previous.until) {
+                        builder.addExtras(Bundle().apply { putLong(NATIVE_DEADLINE, until) })
+                        nm.notify(tag, 0, builder.setOnlyAlertOnce(true).setTimeoutAfter(until - now).build())
+                    }
+                    // Before Android O, re-arm the in-process timeout if a
+                    // still-visible alert was recovered after a restart.
+                    if (until > now && Build.VERSION.SDK_INT < Build.VERSION_CODES.O &&
+                        (presented[tag] == null || previous?.until != until)
+                    ) {
+                        main.postDelayed({
+                            synchronized(lock) {
+                                if (presented[tag]?.until == until || presented[tag] == null) {
+                                    runCatching { nm.cancel(tag, 0) }
+                                }
+                            }
+                        }, until - now)
+                    }
+                    if (presented[tag] == null && presented.size >= 256) {
+                        presented.entries.minByOrNull { it.value.retainUntil }?.key?.let(presented::remove)
+                    }
+                    presented[tag] = PresentedRing(until, maxOf(nativeAlert.expiresMs, previous?.retainUntil ?: 0L))
+                    until > now
                 }
-                // Pre-O platforms don't enforce the notification timeout.
-                if(posted && Build.VERSION.SDK_INT<Build.VERSION_CODES.O){
-                    main.postDelayed({
-                        if(System.currentTimeMillis()>=nativeAlert.expiresMs)runCatching{nm.cancel(tag,0)}
-                    },(nativeAlert.expiresMs-System.currentTimeMillis()).coerceAtLeast(1))
-                }
-                posted
             }else{
                 nm.notify(notificationId,builder.build())
                 true

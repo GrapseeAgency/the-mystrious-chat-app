@@ -238,7 +238,10 @@ class PulseMessagingService : FirebaseMessagingService() {
                             kotlinx.coroutines.withTimeoutOrNull(900) { proofApi.nativeCallAlertState(alert) }
                         }
                     }.getOrNull() else null
-                    if (receipt?.isSuccess == true && receipt.getOrNull() == null) return
+                    if (receipt?.isSuccess == true && receipt.getOrNull() == null) {
+                        CallRingNotifier.retractNative(this, alert) { nativeScope?.invoke() == true }
+                        return
+                    }
                     receipt?.getOrNull()
                 } else null
                 val now = System.currentTimeMillis()
@@ -260,6 +263,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     notificationId = CALL_NOTIFICATION_BASE + (conversationId?.hashCode()?.and(0x3FFFFFFF) ?: 0),
                     timeoutMillis = deadline?.let { minOf(it, confirmedUntil ?: it) - now } ?: 45_000,
                     nativeAlert=alert,
+                    confirmedNativeUntil = confirmedUntil,
                     canPresentNative = { nativeScope?.invoke() == true },
                 )
             }

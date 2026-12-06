@@ -243,7 +243,8 @@ public struct PulseAPIClient: Sendable {
         }
         guard let expires=PulseFormat.date(receipt.expiresAt),expires>now,
               expires.timeIntervalSince(now)<=120 else{throw unavailable()}
-        return min(expires,alert.expires)
+        let effectiveExpiry = min(expires, alert.expires)
+        return effectiveExpiry > now ? effectiveExpiry : nil
     }
 
     func anuxeveCallFeed(after: Int64, retainedCallId: String? = nil) async throws -> AnuxeveNativeCallFeed {

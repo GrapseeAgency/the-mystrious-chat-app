@@ -20,6 +20,13 @@ The native adapters check the account, room, call, admission and peer admission 
 
 Background alerts carry the call identity and deadline, not caller metadata. Android uses the existing call notification surface; iOS uses a standard APNs alert and opens the room on tap, not a PushKit VoIP call while suspended. The client still has to obtain a current group-call receipt before joining. The server rechecks the host's current admission, the recipient's membership and device revision, Do Not Disturb, room mute and the device quiet window immediately before provider delivery.
 
+Android deduplicates retries against the current session’s alert record and
+any still-visible native notification that carries its deadline. A duplicate
+does not ring again or extend a shorter verified deadline. A signed response that says the call has stopped
+retracts the matching Android notification, not later calls in that room.
+Both apps treat a signed response arriving after the original alert deadline as
+unavailable even if the server still reports a live ring.
+
 The native direct-call offer also records a short-lived device alert job in its own queue. Delivery rechecks that the call is still unanswered, both sessions are valid, the Spark remains accepted, the room is not blocked or muted, and quiet hours and presence permit a ring. Legacy calls never enqueue these Go-native alerts.
 
 ## Local rollout check

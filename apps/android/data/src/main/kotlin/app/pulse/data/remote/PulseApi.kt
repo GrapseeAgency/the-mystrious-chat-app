@@ -486,8 +486,10 @@ class PulseApi(
                     null
                 }
                 JsonPrimitive(true)->{
-                    verify(alert.validProof(owner,room,call,kind,expiry,System.currentTimeMillis()))
+                    val now = System.currentTimeMillis()
+                    verify(alert.validProof(owner,room,call,kind,expiry,now))
                     minOf(alert.expiresMs, requireNotNull(app.pulse.domain.sync.messageExpiryEpochMs(expiry)))
+                        .takeIf { it > now }
                 }
                 else->throw kotlinx.serialization.SerializationException("Call alert state not confirmed.")
             }
