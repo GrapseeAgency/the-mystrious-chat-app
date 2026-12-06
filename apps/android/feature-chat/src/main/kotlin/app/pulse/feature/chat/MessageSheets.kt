@@ -261,7 +261,7 @@ internal fun MessageActionSheet(
             onTogglePin,
         )
         SheetAction(PulseIcons.Bookmark, "Save to library", onToggleSave)
-        SheetAction(PulseIcons.ArrowRight, "Forward", onForward)
+        if (message.expiresAtEpochMs == null) SheetAction(PulseIcons.ArrowRight, "Forward", onForward)
         onShare?.let { SheetAction(PulseIcons.ShareArrow, "Share", it) }
         onInfo?.let { SheetAction(PulseIcons.Info, "Info", it) }
         // ── Wave 7: message→kanban card + per-message reminder (web parity) ──

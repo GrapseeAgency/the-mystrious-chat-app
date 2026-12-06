@@ -1156,11 +1156,17 @@ public final class PulseStore: Sendable {
                         throw PulseAPIClient.Failure(kind: .forbidden,
                             message: "Masked messages stay in their original conversation.")
                     }
+                    guard current.expiresAt == nil else {
+                        throw PulseAPIClient.Failure(kind: .forbidden, message: "Disappearing messages stay in their original chat.")
+                    }
                     if let root = current.parentId {
                         if try Self.threadIsDenied(db, rootId: root) { throw ThreadAccessError() }
                         guard let parent = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [root]),
                               let parentMessage = Self.messageRow(from: parent),
                               PulseRemediationLogic.threadRootAvailable(parentMessage, roomId: current.conversationId, rootId: root) else { throw ThreadAccessError() }
+                        guard parentMessage.expiresAt == nil else {
+                            throw PulseAPIClient.Failure(kind: .forbidden, message: "Replies to disappearing messages stay in their original chat.")
+                        }
                     }
                 }
                 if let root = envelope.parentId {
@@ -2132,6 +2138,32 @@ public final class PulseStore: Sendable {
             try db.execute(sql: "DELETE FROM message WHERE id = ?", arguments: ["local_" + expected.clientId])
             try db.execute(sql: "DELETE FROM outbox WHERE clientId = ?", arguments: [expected.clientId])
             return true
+        }
+    }
+
+    /// Upgrade cleanup is bounded and uses exact original cached source proof.
+    /// An unrelated, missing or moved source is never guessed to be timed.
+    func discardKnownDisappearingForwards() throws {
+        guard let owner = composerOwner, !owner.isEmpty else { return }
+        try dbQueue.write { db in
+            let forwards = try OutboxRow.fetchAll(db, sql: """
+                SELECT o.* FROM outbox o JOIN message m ON m.id='local_'||o.clientId
+                WHERE m.authorId=? AND m.conversationId=o.conversationId AND o.payloadJson LIKE '%"reviewedSource"%'
+                ORDER BY o.id LIMIT 300
+                """, arguments: [owner])
+            func message(_ id: String) throws -> WireChatMessage? {
+                guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id=?", arguments: [id]) else { return nil }
+                return Self.messageRow(from: row)
+            }
+            for entry in forwards {
+                guard let review = PulseOutboxForward.decode(entry.payloadJson)?.reviewedSource,
+                      let original = try message(review.messageId), original.conversationId == review.roomId,
+                      original.parentId == review.parentId else { continue }
+                let root = try review.parentId.flatMap { try message($0) }
+                guard original.expiresAt != nil || (root?.conversationId == review.roomId && root?.expiresAt != nil) else { continue }
+                try db.execute(sql: "DELETE FROM outbox WHERE clientId=?", arguments: [entry.clientId])
+                try db.execute(sql: "DELETE FROM message WHERE id=?", arguments: ["local_" + entry.clientId])
+            }
         }
     }
 

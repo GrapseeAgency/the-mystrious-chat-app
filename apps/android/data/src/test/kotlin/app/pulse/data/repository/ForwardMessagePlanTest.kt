@@ -27,7 +27,7 @@ class ForwardMessagePlanTest {
         assertEquals("audio", voice.kind); assertEquals(1300L, voice.message.durationMs)
     }
     @Test fun unavailableAndUnsupportedSourcesDoNotDowngradeToText() {
-        for (bad in listOf(source.copy(viewOnce = true), source.copy(deletedAt = "stamp"), source.copy(expiresAtEpochMs = 1000),
+        for (bad in listOf(source.copy(viewOnce = true), source.copy(deletedAt = "stamp"), source.copy(expiresAtEpochMs = 1000), source.copy(expiresAtEpochMs = 2000),
             source.copy(id = "local_pending"), source.copy(kind = Message.Kind.POLL), source.copy(kind = Message.Kind.SYSTEM),
             source.copy(kind = Message.Kind.STICKER, payload = null), source.copy(kind = Message.Kind.LOCATION, payload = """{"lat":true,"lng":0}"""),
             source.copy(kind = Message.Kind.IMAGE, imagePath = null))) {

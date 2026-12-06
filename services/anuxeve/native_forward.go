@@ -11,6 +11,10 @@ import (
  "time"
 )
 
+type nativeForwardPrivacyRefusal struct{clientID string}
+
+func(nativeForwardPrivacyRefusal) Error()string{return "Disappearing messages stay in their original chat."}
+
 type nativeForwardReview struct {
  RoomID string `json:"roomId"`
  MessageID string `json:"messageId"`
@@ -83,6 +87,18 @@ func lockNativeForwardRooms(ctx context.Context,tx *sql.Tx,r *http.Request,owner
 func verifyNativeForwardReview(ctx context.Context,tx *sql.Tx,owner string,b nativeSendInput,mediaPath *string)(message,error){
  f:=b.ForwardReview
  unavailable:=fail(409,"The original message changed or is no longer available.")
+ // An app-created durable copy cannot extend the life of timed content.
+ // Inspect only the timer after current room authorization, and before
+ // loading its body or attachment into the destination transaction.
+ var timed bool
+ err:=tx.QueryRowContext(ctx,`SELECT m.expires_at IS NOT NULL OR EXISTS(SELECT 1 FROM messages root
+  WHERE root.id=m.native_parent_id AND root.room_id=m.room_id AND root.expires_at IS NOT NULL)
+  FROM messages m WHERE m.id=$1 AND m.room_id=$2 AND NOT m.native_view_once
+  AND NOT EXISTS(SELECT 1 FROM native_mask_messages WHERE message_id=m.id)
+  AND NOT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$3 AND blocked=m.sender_id) OR (blocker=m.sender_id AND blocked=$3))`,
+  f.MessageID,f.RoomID,owner).Scan(&timed)
+ if errors.Is(err,sql.ErrNoRows){return message{},unavailable};if err!=nil{return message{},err}
+ if timed{return message{},nativeForwardPrivacyRefusal{clientID:b.ClientID}}
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+` FROM messages m WHERE id=$1 AND room_id=$2
   AND NOT native_view_once AND `+liveMessage+` AND NOT EXISTS(SELECT 1 FROM native_mask_messages WHERE message_id=m.id)
   AND NOT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$3 AND blocked=m.sender_id) OR (blocker=m.sender_id AND blocked=$3)) FOR SHARE`,f.MessageID,f.RoomID,owner))

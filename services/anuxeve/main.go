@@ -195,6 +195,13 @@ func errorResponse(w http.ResponseWriter,err error){
   }})
   return
  }
+ var protectedForward nativeForwardPrivacyRefusal
+ if errors.As(err,&protectedForward){
+  privateNativeMessageResponse(w)
+  respond(w,http.StatusGone,map[string]any{"error":protectedForward.Error(),
+   "code":"forward_source_disappearing","clientId":protectedForward.clientID})
+  return
+ }
  var audioExpiry nativeProfileAudioExpired
  if errors.As(err,&audioExpiry){
   w.Header().Set("Cache-Control","private, no-store")

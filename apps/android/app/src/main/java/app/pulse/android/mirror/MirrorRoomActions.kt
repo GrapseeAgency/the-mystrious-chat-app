@@ -245,7 +245,7 @@ internal fun MirrorMessageActionPanel(
                 app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", message.body)
                 onDismiss()
             }
-            MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
+            if (message.expiresAtEpochMs == null) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
                 enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
             if (!deleted) {
                 MirrorActionRow(

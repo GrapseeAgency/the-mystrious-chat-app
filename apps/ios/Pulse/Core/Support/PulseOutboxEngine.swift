@@ -428,8 +428,10 @@ public final class PulseOutboxEngine: ObservableObject {
     @discardableResult
     public func flush() async -> Bool {
         guard canWork, !working, !Task.isCancelled else { return false }
-        do { try restoreRetryHolds() }
-        catch { storageUnavailable = true; startHealTimer(); return false }
+        do {
+            try store.discardKnownDisappearingForwards()
+            try restoreRetryHolds()
+        } catch { storageUnavailable = true; startHealTimer(); return false }
         guard monotonicNow() >= retryNotBefore else { startHealTimer(); return false }
         guard let sender = senderProvider() else { return false }
         guard refreshPendingCount() else { startHealTimer(); return false }
@@ -463,6 +465,7 @@ public final class PulseOutboxEngine: ObservableObject {
                 servedRooms.insert(entry.conversationId)
             } catch { return false }
             var postingMessage = false
+            var postingReviewedForward = false
             do {
                 guard try store.isPendingOutbox(clientId: entry.clientId) else { continue }
                 if try store.hasPendingMaskStart(room: entry.conversationId) {
@@ -532,6 +535,7 @@ public final class PulseOutboxEngine: ObservableObject {
                 postingMessage = true
                 let receipt: PulseSendResult
                 if let forward, forward.reviewedSource != nil {
+                    postingReviewedForward = true
                     receipt = try await sender.sendReviewedForward(conversationId: entry.conversationId,
                         clientId: entry.clientId, content: entry.content, envelope: forward)
                 } else {
@@ -567,6 +571,18 @@ public final class PulseOutboxEngine: ObservableObject {
                 onAcknowledgement?(receipt)
             } catch {
                 if Task.isCancelled || !canWork { return false }
+                if postingReviewedForward, let failure = error as? PulseAPIClient.Failure,
+                   failure.status == 410, failure.code == "forward_source_disappearing",
+                   failure.receiptClientId == entry.clientId {
+                    do {
+                        if try store.discardOutboxIfUnchanged(entry) {
+                            onEvent?(.dropped(clientId: entry.clientId, conversationId: entry.conversationId,
+                                              reason: "Disappearing messages stay in their original chat."))
+                        }
+                    } catch { return false }
+                    _ = refreshPendingCount()
+                    continue
+                }
                 if let failure = error as? PulseAPIClient.Failure,
                    failure.status == 429 || failure.kind == .rateLimited || (failure.status == 503 && failure.retryAfter != nil) {
                     let roomOnly = postingMessage && failure.status == 429 && failure.code == "slow_mode"

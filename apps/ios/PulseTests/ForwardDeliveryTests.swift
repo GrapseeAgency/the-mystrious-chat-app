@@ -46,6 +46,8 @@ final class ForwardDeliveryTests: XCTestCase {
         for fields in cases {
             XCTAssertThrowsError(try PulseForwardDelivery.envelope(for: row(fields)))
         }
+        let live = row(["expiresAt": "2099-01-01T00:00:00Z"])
+        XCTAssertThrowsError(try PulseForwardDelivery.envelope(for: live))
         let payload = #"{"emoji":"spark","pack":"Signal"}"#
         XCTAssertEqual(try PulseForwardDelivery.envelope(for: row(["kind": "sticker", "payload": payload])).payload, payload)
     }

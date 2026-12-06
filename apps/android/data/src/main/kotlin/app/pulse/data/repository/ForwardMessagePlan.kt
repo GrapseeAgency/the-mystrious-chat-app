@@ -6,7 +6,8 @@ import app.pulse.protocol.PulseJson
 import kotlinx.serialization.json.*
 
 /** A forward is a new owned message, not a copy of another room's routing,
- * reactions, pin, anonymous identity, expiry or delivery metadata. */
+ * reactions, pin, anonymous identity or delivery metadata. Timed sources do
+ * not enter a durable forward queue. */
 internal data class ForwardMessagePlan(val message: Message, val kind: String) {
     companion object {
         fun matchesReviewedSource(reviewed: Message, live: Message): Boolean =
@@ -32,8 +33,8 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
 
         fun create(source: Message, target: String, owner: String, clientId: String, now: Long): ForwardMessagePlan {
             require(target.isNotBlank() && owner.isNotBlank() && clientId.isNotBlank()) { "A forward destination and owner are required." }
-            require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted &&
-                source.expiresAtEpochMs?.let { it <= now } != true) { "This message can't be forwarded." }
+            require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted) { "This message can't be forwarded." }
+            require(source.expiresAtEpochMs == null) { "Disappearing messages stay in their original chat." }
             require(!source.hasUnrevealedMask) { "Masked messages stay in their original conversation." }
             val kind = when (source.kind) {
                 Message.Kind.TEXT -> "text"

@@ -1091,6 +1091,11 @@ interface OutboxDao {
         "WHERE m.authorId = :owner AND m.conversationId = o.conversationId ORDER BY o.id ASC")
     suspend fun allOwned(owner: String): List<OutboxEntity>
 
+    @Query("""SELECT o.* FROM outbox o JOIN messages m ON m.id='local_' || o.clientId
+        WHERE m.authorId=:owner AND m.conversationId=o.conversationId
+          AND o.wirePayload LIKE '%"reviewedForwardSource"%' ORDER BY o.id LIMIT 300""")
+    suspend fun reviewedForwardsForCleanup(owner: String): List<OutboxEntity>
+
     @Query("UPDATE outbox SET uploadKey = NULL WHERE clientId = :clientId AND failureReason IS NULL")
     suspend fun finishUpload(clientId: String): Int
 

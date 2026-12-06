@@ -5365,8 +5365,10 @@ class PulseRepositoryImpl constructor(
                     "Refresh the source and destination chats before forwarding."
                 }
                 current.threadRootId?.let { rootId ->
+                    val root=messageDao.byId(rootId)?.toDomain()
                     check(!threadIsDenied(rootId) && app.pulse.domain.sync.threadRootAvailable(
-                        messageDao.byId(rootId)?.toDomain(), current.conversationId, rootId)) { "This thread is unavailable. Nothing was forwarded." }
+                        root, current.conversationId, rootId)) { "This thread is unavailable. Nothing was forwarded." }
+                    check(root?.expiresAtEpochMs == null) { "Disappearing messages stay in their original chat." }
                 }
                 val sourceRoom = conversationDao.byId(current.conversationId)?.toDomain()
                 val targetRoom = conversationDao.byId(targetConversationId)?.toDomain()
@@ -6119,6 +6121,31 @@ class PulseRepositoryImpl constructor(
             (excludingRooms + dispatchGate.blockedConversations()).toList()).map { it.toEntry() }
     }
 
+    private suspend fun discardKnownDisappearingForwards(binding: SignedGatewayBinding) {
+        database.withTransaction {
+            requireSignedRoomRead(binding)
+            val owner = binding.account.owner
+            for (entry in outboxDao.reviewedForwardsForCleanup(owner)) {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                val raw = entry.wirePayload ?: continue
+                if (raw.length > 8192) continue
+                val review = runCatching {
+                    (PulseJson.parseToJsonElement(raw) as? JsonObject)?.get("reviewedForwardSource") as? JsonObject
+                }.getOrNull() ?: continue
+                val sourceId = (review["messageId"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: continue
+                val room = (review["roomId"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: continue
+                val rootId = (review["parentId"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+                val source = messageDao.byId(sourceId) ?: continue
+                if (source.conversationId != room || source.threadRootId != rootId) continue
+                val root = rootId?.let { messageDao.byId(it) }
+                if (source.expiresAtEpochMs == null && (root == null || root.conversationId != room || root.expiresAtEpochMs == null)) continue
+                outboxDao.deleteByClientId(entry.clientId)
+                messageDao.deleteById(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + entry.clientId)
+            }
+            requireSignedRoomRead(binding)
+        }
+    }
+
     override suspend fun pendingOutboxCount(): Int = viewerId?.let { outboxDao.pendingCountForOwner(it) } ?: 0
 
     /** ONE POST attempt - classification rides on OutboxDeliveryException. */
@@ -6251,6 +6278,26 @@ class PulseRepositoryImpl constructor(
             viewOnce = queued.viewOnce.takeIf { it }, forwardReview = forwardReview,
         ) }
         requireSignedRoomRead(binding)
+        if (forwardReview != null && r is PulseResult.Failure && r.status == 410 &&
+            r.code == "forward_source_disappearing" && r.receiptClientId == entry.clientId) {
+            val purged = database.withTransaction {
+                requireSignedRoomRead(binding)
+                val pending = outboxDao.pendingByClientId(entry.clientId) ?: return@withTransaction false
+                val local = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + entry.clientId)
+                    ?: return@withTransaction false
+                if (pending.wirePayload != entry.wirePayload || pending.conversationId != entry.conversationId ||
+                    local.authorId != owner || local.conversationId != entry.conversationId) return@withTransaction false
+                messageDao.deleteById(local.id)
+                outboxDao.deleteByClientId(entry.clientId)
+                requireSignedRoomRead(binding)
+                true
+            }
+            if (!purged) return Result.failure(OutboxDeliveryException(OutboxFailureClass.RETRY,
+                "The forward privacy decision could not be recorded."))
+            eventsBus.tryEmit(PulseEvent.OutboxDropped(entry.clientId, "Disappearing messages stay in their original chat.",
+                entry.conversationId, null))
+            return Result.failure(OutboxDeliveryException(OutboxFailureClass.DROP, "Disappearing message was not forwarded."))
+        }
         return when (r) {
             is PulseResult.Success -> {
                 val returned = r.value.message
@@ -6443,6 +6490,7 @@ class PulseRepositoryImpl constructor(
             if (viewerId == null || sessionTokenStore.cached.isNullOrBlank() || sessionTokenStore.invalidated.value) {
                 return@serialized FlushReport(sent = 0, dropped = 0, pending = pendingOutboxCount())
             }
+            captureSignedGateway()?.let { discardKnownDisappearingForwards(it) }
             outboxRetryJournal.restore(checkNotNull(viewerId))
             flushSection8Intents()
             flushSection12Intents()

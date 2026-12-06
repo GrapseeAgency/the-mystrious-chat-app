@@ -317,7 +317,7 @@ private struct RoomMessageRow: View {
             onForward(message)
         } label: {
             Label("Forward", systemImage: "arrowshape.turn.up.right.fill")
-        }.disabled(message.deletedAt != nil || message.viewOnce == true || message.hasUnrevealedMask)
+        }.disabled(message.deletedAt != nil || message.viewOnce == true || message.hasUnrevealedMask || message.expiresAt != nil)
         if message.senderId == session.viewer?.id && message.deletedAt == nil {
             Button(role: .destructive) {
                 onDelete(message)

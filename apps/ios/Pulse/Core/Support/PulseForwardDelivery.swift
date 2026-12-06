@@ -9,6 +9,7 @@ enum PulseForwardDelivery {
         func refuse(_ message: String) -> PulseAPIClient.Failure { .init(kind: .validation, message: message) }
         guard !source.id.hasPrefix("local_"), source.viewOnce != true, source.deletedAt == nil, source.mask == nil,
               PulseRemediationLogic.isAlive(source.expiresAt, now: now) else { throw refuse("This message can't be forwarded.") }
+        guard source.expiresAt == nil else { throw refuse("Disappearing messages stay in their original chat.") }
         guard ["text", "image", "audio", "file", "sticker", "location"].contains(source.kind) else {
             throw refuse("This message type can't be forwarded. Open its original conversation instead.")
         }
