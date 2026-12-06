@@ -35,7 +35,8 @@ internal object CompleteHistory {
                 check(row.conversationId == room && row.id.isNotBlank() && !row.id.startsWith("local_")) { "Export returned an unrelated row" }
                 val position = app.pulse.domain.sync.MessageHistoryCursor(row.id, row.createdAt)
                 Instant.parse(row.createdAt)
-                check(previous == null || previous.precedes(position)) { "Export repeated or reordered rows" }
+                check((previous == null || previous.precedes(position)) &&
+                    (scanned == null || scanned.precedes(position))) { "Export repeated or reordered rows" }
                 check(next != null && !next.precedes(position)) { "Export row exceeds its scan position" }
                 previous = position
             }

@@ -3526,6 +3526,12 @@ public struct PulseAPIClient: Sendable {
     /// interrupted, unsupported, stalled or oversized scans throw, never return a prefix.
     public func streamHistory(conversationId: String, isCurrent: () -> Bool = { true },
                               consume: ([WireChatMessage]) throws -> Void) async throws {
+        struct ExportPrivacyProof: Decodable {
+            let exportPrivacyVersion: Int
+            let historyScopeVersion: Int
+            let ownerId: String
+            let conversationId: String
+        }
         try await PulseCompleteHistory.stream(room: conversationId, fetch: { cursor in
             try Task.checkCancellation()
             guard isCurrent() else { throw CancellationError() }
@@ -3535,6 +3541,11 @@ public struct PulseAPIClient: Sendable {
                 conversationId: conversationId)
             try Task.checkCancellation()
             guard isCurrent() else { throw CancellationError() }
+            guard let proof = try? decoder.decode(ExportPrivacyProof.self, from: data),
+                  proof.exportPrivacyVersion == 1, proof.historyScopeVersion == 1,
+                  proof.ownerId == self.userId, proof.conversationId == conversationId else {
+                throw Failure(kind: .validation, message: "The server did not confirm protected transcript export.")
+            }
             return try decoder.decode(WireMessagesPage.self, from: data)
         }, consume: consume)
     }

@@ -103,7 +103,7 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
  if !allowed{return fail(http.StatusNotFound,"Conversation unavailable.")}
 
  out:=[]map[string]any{}
- result:=map[string]any{"exportVersion":1,"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"syncVersion":1,"messages":out,"hasMore":false,"total":0,"nextSyncCursor":nil,"exportPosition":nil}
+ result:=map[string]any{"exportVersion":1,"exportPrivacyVersion":1,"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"syncVersion":1,"messages":out,"hasMore":false,"total":0,"nextSyncCursor":nil,"exportPosition":nil}
  var cursor nativeExportCursor
  if q.Has("cursor"){
   cursor,err=s.readNativeExportCursor(q.Get("cursor"),owner,room)
@@ -111,6 +111,7 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
  }else{
   cursor=nativeExportCursor{Version:1,Owner:owner,Room:room,Expires:time.Now().UTC().Add(nativeExportLifetime)}
   err=tx.QueryRowContext(ctx,`SELECT m.created_at,m.id FROM messages m WHERE `+nativeHistoryFilter+
+   " AND NOT m.native_view_once AND "+liveNativeThreadRoot+
    ` ORDER BY m.created_at DESC,m.id COLLATE "C" DESC LIMIT 1`,room).Scan(&cursor.Upper.CreatedAt,&cursor.Upper.ID)
   if errors.Is(err,sql.ErrNoRows){
    if err=tx.Commit();err!=nil{return err}
@@ -122,12 +123,23 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
 
  // An export can outlive its reader’s live room grant. Keep the public
  // persona in exported copies, including for the owner of a revealed mask.
+ // Protected text must be projected out here before it can reach an export file;
+ // a child also inherits its live root's disappearing-message restriction.
  rows,err:=tx.QueryContext(ctx,`SELECT m.id,
-  CASE WHEN s.id IS NOT NULL THEN 'mask_'||s.id ELSE m.sender_id END,
-  CASE WHEN s.id IS NOT NULL THEN s.alias ELSE a.name END,
-  m.body,m.native_kind,m.media_type,m.created_at,m.deleted_at,m.expires_at
+  CASE WHEN b.message_id IS NOT NULL THEN 'mask_'||b.session_id ELSE m.sender_id END,
+  CASE WHEN b.message_id IS NOT NULL THEN coalesce(s.alias,'Masked sender') ELSE a.name END,
+  CASE
+   WHEN m.deleted_at IS NOT NULL THEN 'Deleted message'
+   WHEN m.expires_at IS NOT NULL OR root.expires_at IS NOT NULL THEN 'Disappearing message'
+   WHEN m.effect='magic' THEN 'Magic message'
+   WHEN m.effect='explosive' THEN 'Explosive letters'
+   ELSE m.body
+  END,
+  m.native_kind,m.media_type,m.created_at,m.deleted_at,least(m.expires_at,root.expires_at)
   FROM messages m JOIN accounts a ON a.id=m.sender_id
-  LEFT JOIN native_mask_messages b ON b.message_id=m.id LEFT JOIN native_mask_sessions s ON s.id=b.session_id WHERE `+nativeHistoryFilter+" AND NOT m.native_view_once"+
+  LEFT JOIN messages root ON root.id=m.native_parent_id AND root.room_id=m.room_id
+  LEFT JOIN native_mask_messages b ON b.message_id=m.id LEFT JOIN native_mask_sessions s ON s.id=b.session_id
+  WHERE `+nativeHistoryFilter+" AND NOT m.native_view_once AND "+liveNativeThreadRoot+
   " AND "+nativeHistoryTuple+`<=($2::timestamptz,$3::text COLLATE "C")`+
   " AND ($4::text='' OR "+nativeHistoryTuple+`>($5::timestamptz,$4::text COLLATE "C"))
   ORDER BY m.created_at,m.id COLLATE "C" LIMIT $6`,room,cursor.Upper.CreatedAt,cursor.Upper.ID,

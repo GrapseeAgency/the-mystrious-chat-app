@@ -28,7 +28,9 @@ enum PulseCompleteHistory {
                     throw invalid("Export returned an unrelated row.")
                 }
                 let position = PulseHistoryCursor(createdAt: row.createdAt, id: row.id)
-                guard previous == nil || previous!.precedes(position), let next, !next.precedes(position) else {
+                guard previous == nil || previous!.precedes(position),
+                      scanned == nil || scanned!.precedes(position),
+                      let next, !next.precedes(position) else {
                     throw invalid("Export repeated rows or exceeded its scan position.")
                 }
                 previous = position

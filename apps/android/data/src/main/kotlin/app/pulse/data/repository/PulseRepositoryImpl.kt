@@ -7972,6 +7972,7 @@ class PulseRepositoryImpl constructor(
                 writer.appendLine("Pulse - exported chat")
                 writer.appendLine("Conversation: $conversationId")
                 writer.appendLine("Exported: ${java.time.LocalDateTime.now()}")
+                writer.appendLine("Attachments, view-once messages, and protected text are not included.")
                 writer.appendLine()
                 var exported = 0L
                 app.pulse.data.remote.CompleteHistory.stream(conversationId, fetch = { cursor ->

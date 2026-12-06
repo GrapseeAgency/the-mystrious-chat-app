@@ -2622,7 +2622,8 @@ private struct ChatActionSheet: View {
             let handle = try FileHandle(forWritingTo: fileURL)
             defer { try? handle.close() }
             func write(_ text: String) throws { try handle.write(contentsOf: Data(text.utf8)) }
-            try write("Pulse - chat export\nChat: \(title)\nExported: \(Date())\n\n")
+            try write("Pulse - chat export\nChat: \(title)\nExported: \(Date())\n")
+            try write("Attachments, view-once messages, and protected text are not included.\n\n")
             let formatter = DateFormatter()
             formatter.dateFormat = "yyyy-MM-dd HH:mm"
             var count = 0

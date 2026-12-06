@@ -572,12 +572,18 @@ class PulseApi(
             page
         }
 
-    suspend fun exportPage(conversationId: String, cursor: String?, expectedOwner: String? = null): PulseResult<MessagesPageDto> {
-        val query = listOfNotNull(expectedOwner?.let { "userId=" + anuxeveQuery(it) },
+    suspend fun exportPage(conversationId: String, cursor: String?, expectedOwner: String): PulseResult<MessagesPageDto> {
+        val query = listOfNotNull("userId=" + anuxeveQuery(expectedOwner),
             cursor?.let { "cursor=" + anuxeveQuery(it) }).joinToString("&")
-        val suffix = if (query.isEmpty()) "" else "?$query"
-        return get("/api/conversations/${roomReadPath(conversationId)}/export-page$suffix", fresh = true) {
-            scopedHistoryPage(it, conversationId, expectedOwner)
+        return get("/api/conversations/${roomReadPath(conversationId)}/export-page?$query", fresh = true) {
+            val raw = scopedRoomRead(it, conversationId, expectedOwner)
+            if (raw["exportPrivacyVersion"] != JsonPrimitive(1) ||
+                raw["historyScopeVersion"] != JsonPrimitive(1)) {
+                throw kotlinx.serialization.SerializationException("The server did not confirm protected transcript export")
+            }
+            // A full page may expire after the server scans it. The export
+            // walker still requires a signed, strictly advancing scan position.
+            decodeScopedHistoryPage(raw, conversationId, topic = null, allowSparseScan = true)
         }
     }
 
@@ -592,13 +598,16 @@ class PulseApi(
         return raw
     }
 
-    private fun scopedHistoryPage(body: String, room: String, owner: String?, topic: String? = null): MessagesPageDto {
-        val raw = scopedRoomRead(body, room, owner)
+    private fun scopedHistoryPage(body: String, room: String, owner: String?, topic: String? = null): MessagesPageDto =
+        decodeScopedHistoryPage(scopedRoomRead(body, room, owner), room, topic)
+
+    private fun decodeScopedHistoryPage(raw: JsonObject, room: String, topic: String?,
+        allowSparseScan: Boolean = false): MessagesPageDto {
         if (raw["messages"] !is kotlinx.serialization.json.JsonArray) {
             throw kotlinx.serialization.SerializationException("Missing message page")
         }
         val page = PulseJson.decodeFromJsonElement(MessagesPageDto.serializer(), raw)
-        if ((page.hasMore && page.messages.isEmpty()) ||
+        if ((!allowSparseScan && page.hasMore && page.messages.isEmpty()) ||
             page.messages.any { it.id.isBlank() || it.id.startsWith("local_") || it.conversationId != room ||
                 (topic != null && it.topicId != topic) } ||
             page.messages.map { it.id }.toSet().size != page.messages.size) {
