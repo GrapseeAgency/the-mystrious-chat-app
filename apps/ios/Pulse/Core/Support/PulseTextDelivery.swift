@@ -162,9 +162,8 @@ enum PulseTextDelivery {
             rows[message.id] = PulseMessageMerge.merge(rows[message.id], incoming: message)
         }
         return rows.values.filter { PulseRemediationLogic.isAlive($0.expiresAt) }.sorted {
-            let a = PulseFormat.date($0.createdAt) ?? .distantPast
-            let b = PulseFormat.date($1.createdAt) ?? .distantPast
-            return a == b ? $0.id < $1.id : a < b
+            PulseHistoryCursor(createdAt: $0.createdAt, id: $0.id)
+                .precedes(PulseHistoryCursor(createdAt: $1.createdAt, id: $1.id))
         }
     }
 }

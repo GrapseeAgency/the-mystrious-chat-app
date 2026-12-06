@@ -9,9 +9,8 @@ enum PulseTimelineMerge {
             row.parentId == nil && PulseRemediationLogic.isAlive(row.expiresAt) &&
                 (topicId == nil || row.topicId == topicId)
         }.sorted {
-            let left = PulseFormat.date($0.createdAt) ?? .distantPast
-            let right = PulseFormat.date($1.createdAt) ?? .distantPast
-            return left == right ? $0.id < $1.id : left < right
+            PulseHistoryCursor(createdAt: $0.createdAt, id: $0.id)
+                .precedes(PulseHistoryCursor(createdAt: $1.createdAt, id: $1.id))
         }
     }
 }

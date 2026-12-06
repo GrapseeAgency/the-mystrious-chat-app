@@ -18,9 +18,30 @@ struct PulseHistoryCursor: Equatable {
     }
 
     func precedes(_ other: PulseHistoryCursor) -> Bool {
-        let left = PulseFormat.date(createdAt) ?? .distantPast
-        let right = PulseFormat.date(other.createdAt) ?? .distantPast
-        return left == right ? id < other.id : left < right
+        let left = Self.position(createdAt)
+        let right = Self.position(other.createdAt)
+        if left.second != right.second { return left.second < right.second }
+        if left.nanosecond != right.nanosecond { return left.nanosecond < right.nanosecond }
+        return id < other.id
+    }
+
+    /// SQL orders by the full RFC3339 position, not its display timestamp.
+    /// Keep the fraction separately so messages arriving within one formatter
+    /// tick still agree with the server's (created_at, id) boundary.
+    private static func position(_ value: String) -> (second: Date, nanosecond: Int) {
+        guard let dot = value.firstIndex(of: ".") else {
+            return (PulseFormat.date(value) ?? .distantPast, 0)
+        }
+        let tail = value[value.index(after: dot)...]
+        let digits = tail.utf8.prefix { (48...57).contains($0) }
+        guard (1...9).contains(digits.count),
+              let zone = String(tail.dropFirst(digits.count)).first, zone == "Z" || zone == "+" || zone == "-",
+              let second = PulseFormat.date(String(value[..<dot]) + String(tail.dropFirst(digits.count))) else {
+            return (.distantPast, 0)
+        }
+        var fraction = digits.reduce(0) { $0 * 10 + Int($1 - 48) }
+        for _ in digits.count..<9 { fraction *= 10 }
+        return (second, fraction)
     }
 }
 
