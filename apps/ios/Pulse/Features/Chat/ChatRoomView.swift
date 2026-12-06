@@ -216,7 +216,7 @@ private struct RoomMessageRow: View {
         seen: viewModel.isSeen(message),
         seenLabel: viewModel.readLabel(message),
         flashing: viewModel.flashMessageId == message.id,
-        replyCount: viewModel.replyCount(for: message),
+        replyCount: message.deletedAt != nil ? (viewModel.signedReplyCounts[message.id] ?? 0) : viewModel.replyCount(for: message),
         bubbleRadius: bubbleRadius,
         onOpenImage: onOpenImage,
         onOpenThread: onOpenThread,
@@ -397,6 +397,7 @@ private struct RoomContent: View {
     // Wave 1 surfaces - threads, forward, info, pins, lightbox, QuickLook,
     // room search, and the media attach flow (photo picker + document).
     @State private var threadRoot: WireChatMessage?
+    @State private var retainedThreadRoot: WireChatMessage?
     @State private var threadReadAuthority = PulseReadAuthority()
     @State private var threadJumpMessageId: String?
     @State private var forwardSource: WireChatMessage?
@@ -498,7 +499,7 @@ private struct RoomContent: View {
     }
 
     private var readSurfaceObscured: Bool {
-        let messageSurface = threadRoot != nil || forwardSource != nil || infoTarget != nil ||
+        let messageSurface = threadRoot != nil || retainedThreadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
@@ -1157,6 +1158,9 @@ private struct RoomContent: View {
             ThreadView(conversation: conversation, root: root, session: session,
                 initialJumpMessageId: threadJumpMessageId, readAuthority: threadReadAuthority)
                 .id(threadReadAuthority.id)
+        }
+        .sheet(item: $retainedThreadRoot) { root in
+            RetainedRepliesSheet(session: session, roomId: conversation.id, rootId: root.id, visit: readVisitID)
         }
     }
 
@@ -1934,7 +1938,14 @@ private struct RoomContent: View {
                                     viewModel.delete(target,session:session,onFreshDeletion:present)
                                 },
                                 onOpenImage: { openLightbox($0) },
-                                onOpenThread: { threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = $0 },
+                                onOpenThread: { target in
+                                    if target.deletedAt != nil {
+                                        guard (viewModel.signedReplyCounts[target.id] ?? 0) > 0 else { return }
+                                        retainedThreadRoot = target
+                                    } else {
+                                        threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = target
+                                    }
+                                },
                                 onForward: { forwardSource = $0 },
                                 onInfo: { infoTarget = $0 },
                                 onViewOnce: { message in
@@ -3627,7 +3638,7 @@ struct BubbleView: View {
                     Button {
                         onOpenThread?(message)
                     } label: {
-                        Label(replyCount < 0 ? "View replies" : "\(replyCount) \(replyCount == 1 ? "reply" : "replies")",
+                        Label(isDeleted ? "View previous replies" : (replyCount < 0 ? "View replies" : "\(replyCount) \(replyCount == 1 ? "reply" : "replies")"),
                               systemImage: "arrow.turn.down.right")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
@@ -4598,7 +4609,7 @@ final class RoomViewModel: ObservableObject {
     @Published private(set) var signedReplyCounts: [String: Int] = [:]
     private var countWatch = UUID()
     private var nextReplyCountExpiry: Date?
-    var threadCountRoots: [String] { PulseThreadCountPolling.recentRoots(messages) }
+    var threadCountRoots: [String] { PulseThreadCountPolling.recentRoots(messages, includeDeleted: true) }
     @Published private(set) var pins: [WireChatMessage] = []
     @Published private(set) var flashMessageId: String?
     @Published private(set) var jumpRequestRevision: UInt64 = 0
@@ -7923,5 +7934,93 @@ struct RoomPeerPresenceLabel: View {
 enum PulseDMIdentity{
     static func firstName(_ raw:String,fallback:String)->String{
         raw.split(whereSeparator:{$0.isWhitespace}).first.map(String.init) ?? fallback
+    }
+}
+
+
+/// The reviewed read-only channel does not modify the thread cache or expose
+/// any normal thread actions. Protected objects never fall back to old media.
+private struct RetainedRepliesSheet: View {
+    @ObservedObject var session: PulseSession
+    let roomId: String
+    let rootId: String
+    let visit: UUID
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var snapshot: WireThreadPage?
+    @State private var unavailable = false
+    @State private var retry = 0
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("The original message was deleted. This thread is read-only.")
+                    .foregroundStyle(.secondary)
+                if scenePhase == .active, session.isForeground, let snapshot {
+                    TimelineView(.periodic(from: .now, by: 1)) { time in
+                        let rows = PulseRemediationLogic.isAlive(snapshot.parent.expiresAt, now: time.date)
+                            ? snapshot.replies.filter { $0.deletedAt == nil && PulseRemediationLogic.isAlive($0.expiresAt, now: time.date) }
+                            : []
+                        if rows.isEmpty {
+                            Text("No replies are available.")
+                        } else {
+                            ScrollView {
+                                LazyVStack(alignment: .leading, spacing: 12) {
+                                    ForEach(rows) { row in
+                                        let plain = row.kind == "text" && row.payload == nil && row.viewOnce != true &&
+                                            row.imagePath == nil && row.audioPath == nil && row.filePath == nil
+                                        Text(verbatim: plain ? row.content : "Message content is unavailable in this view.")
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else if unavailable {
+                    Text("Replies are unavailable right now.")
+                    Button("Retry") { retry += 1 }
+                } else {
+                    ProgressView("Checking replies…")
+                }
+                Spacer(minLength: 0)
+            }
+            .padding()
+            .navigationTitle("Previous replies")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } } }
+        }
+        .task(id: "\(session.sessionGeneration)|\(scenePhase)|\(session.isForeground)|\(retry)") {
+            snapshot = nil
+            unavailable = false
+            guard scenePhase == .active, session.isForeground, let store = session.store,
+                  let viewer = session.viewer else { return }
+            let generation = session.sessionGeneration, client = session.api
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && scenePhase == .active && session.isForeground &&
+                    session.ownsSignedRoomRead(client, generation: generation, store: store) &&
+                    session.ownsRoomReadVisit(conversationId: roomId, entryID: visit) &&
+                    (try? store.isDmRetired(roomId)) == false
+            }
+            while current() {
+                do {
+                    let page = try await client.thread(rootId: rootId, userId: viewer.id, retainedOnly: true)
+                    guard current() else { return }
+                    guard page.parent.conversationId == roomId, page.parent.id == rootId,
+                          page.parent.retainedThread == true else { unavailable = true; return }
+                    snapshot = page
+                    try await Task.sleep(nanoseconds: 8_000_000_000)
+                    guard current() else { return }
+                    snapshot = nil
+                } catch {
+                    guard current() else { return }
+                    snapshot = nil
+                    unavailable = true
+                    return
+                }
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { snapshot = nil } }
+        .onChange(of: session.sessionGeneration) { _, _ in snapshot = nil; dismiss() }
+        .onDisappear { snapshot = nil }
     }
 }

@@ -12,7 +12,7 @@ import kotlin.coroutines.coroutineContext
  * deliberately outside this loader, after every page has passed validation. */
 internal object CompleteThread {
     suspend fun load(rootId: String, maximumRows: Int = 10_000, maximumBytes: Long = 16L * 1024 * 1024,
-        maximumPages: Int = 512, fetch: suspend (String?) -> ThreadSliceDto): ThreadPageDto {
+        maximumPages: Int = 512, retainedOnly: Boolean = false, fetch: suspend (String?) -> ThreadSliceDto): ThreadPageDto {
         val replies = mutableListOf<ChatMessageDto>()
         val cursors = mutableSetOf<String>()
         var cursor: String? = null
@@ -27,7 +27,11 @@ internal object CompleteThread {
             coroutineContext.ensureActive()
             val parent = page.parent
             check(page.threadPageVersion == 1) { "Update the gateway to load complete threads." }
-            check(parent.id == rootId && parent.parentId == null && parent.deletedAt == null && parent.conversationId.isNotBlank() &&
+            val rootAllowed = if (retainedOnly) parent.retainedThread == true && parent.deletedAt != null &&
+                parent.content == "Deleted message" && parent.imagePath == null && parent.audioPath == null &&
+                parent.filePath == null && parent.payload == null && parent.replyTo == null
+            else parent.deletedAt == null && parent.retainedThread != true
+            check(parent.id == rootId && parent.parentId == null && rootAllowed && parent.conversationId.isNotBlank() &&
                 (room == null || parent.conversationId == room)) { "Thread returned an unrelated or unavailable parent." }
             check(parent.expiresAt?.let { Instant.parse(it).isAfter(Instant.now()) } != false) { "This thread has expired." }
             room = parent.conversationId

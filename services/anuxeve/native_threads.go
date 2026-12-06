@@ -51,6 +51,16 @@ func (root nativeThreadReadRoot) readable(now time.Time) bool {
  return root.DeletedAt != nil && (root.ExpiresAt == nil || root.ExpiresAt.After(now))
 }
 
+const nativeRetainedThreadPredicate = `p.deleted_at IS NOT NULL AND p.native_account_erased_at IS NOT NULL
+  AND EXISTS (SELECT 1 FROM messages child
+   WHERE child.room_id=p.room_id AND child.native_parent_id=p.id
+   AND child.sender_id<>p.sender_id
+   AND child.deleted_at IS NULL AND (child.expires_at IS NULL OR child.expires_at>clock_timestamp()))
+  AND NOT EXISTS (SELECT 1 FROM messages owned
+   WHERE owned.room_id=p.room_id AND owned.native_parent_id=p.id AND owned.sender_id=p.sender_id
+   AND owned.native_account_erased_at IS NULL
+   AND owned.deleted_at IS NULL AND (owned.expires_at IS NULL OR owned.expires_at>clock_timestamp()))`
+
 // Only a client opting into retained-thread semantics may receive one.
 // Ordinary deletion cannot use this path. The writer still defers any
 // root with live replies until clients support the entire read contract.
@@ -70,15 +80,7 @@ func readNativeThreadRoot(ctx context.Context, tx *sql.Tx, room, root string, op
  err = tx.QueryRowContext(ctx, `SELECT EXISTS (
   SELECT 1 FROM messages p
   WHERE p.id=$2 AND p.room_id=$1 AND p.native_parent_id IS NULL
-  AND p.deleted_at IS NOT NULL AND p.native_account_erased_at IS NOT NULL
-  AND EXISTS (SELECT 1 FROM messages child
-   WHERE child.room_id=p.room_id AND child.native_parent_id=p.id
-   AND child.sender_id<>p.sender_id
-   AND child.deleted_at IS NULL AND (child.expires_at IS NULL OR child.expires_at>clock_timestamp()))
-  AND NOT EXISTS (SELECT 1 FROM messages owned
-   WHERE owned.room_id=p.room_id AND owned.native_parent_id=p.id AND owned.sender_id=p.sender_id
-   AND owned.native_account_erased_at IS NULL
-   AND owned.deleted_at IS NULL AND (owned.expires_at IS NULL OR owned.expires_at>clock_timestamp()))
+  AND `+nativeRetainedThreadPredicate+`
  )`,room,root).Scan(&out.retained)
  if err != nil { return out,err }
  if !out.readable(time.Now()) { return out,threadGone() }

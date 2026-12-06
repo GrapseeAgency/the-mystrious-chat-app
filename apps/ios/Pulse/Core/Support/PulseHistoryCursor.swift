@@ -76,10 +76,10 @@ struct PulseHistoryWindow {
 /// A bounded fresh projection; it does not fetch reply bodies or alter pagination.
 @MainActor
 enum PulseThreadCountPolling {
-    static func recentRoots(_ rows: [WireChatMessage], visible: Set<String> = []) -> [String] {
+    static func recentRoots(_ rows: [WireChatMessage], visible: Set<String> = [], includeDeleted: Bool = false) -> [String] {
         let now = Date()
         let live = rows.filter {
-            $0.parentId == nil && $0.deletedAt == nil && !$0.id.hasPrefix("local_") &&
+            $0.parentId == nil && (includeDeleted || $0.deletedAt == nil) && !$0.id.hasPrefix("local_") &&
                 PulseRemediationLogic.isAlive($0.expiresAt, now: now)
         }
         let prioritized = live.filter { visible.contains($0.id) } + Array(live.suffix(36))

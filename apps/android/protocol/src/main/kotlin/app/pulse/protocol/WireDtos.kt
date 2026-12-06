@@ -92,6 +92,7 @@ data class ChatMessageDto(
     val sendClientId: String? = null,
     val mask: NativePublicMaskDto? = null,
     val sendMaskSessionId: String? = null,
+    val retainedThread: Boolean? = null,
 )
 
 @Serializable

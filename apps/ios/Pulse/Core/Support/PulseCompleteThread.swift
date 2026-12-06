@@ -3,7 +3,7 @@ import Foundation
 /// Buffer bounded pages before accepting any of them as complete thread history.
 enum PulseCompleteThread {
     static func load(rootId: String, maximumRows: Int = 10_000, maximumBytes: Int = 16 * 1024 * 1024,
-                     maximumPages: Int = 512, fetch: (String?) async throws -> WireThreadSlice) async throws -> WireThreadPage {
+                     maximumPages: Int = 512, retainedOnly: Bool = false, fetch: (String?) async throws -> WireThreadSlice) async throws -> WireThreadPage {
         var replies: [WireChatMessage] = []
         var cursors: Set<String> = []
         var cursor: String?
@@ -19,7 +19,12 @@ enum PulseCompleteThread {
             try Task.checkCancellation()
             let parent = page.parent
             guard page.threadPageVersion == 1 else { throw invalid("Update the gateway to load complete threads.") }
-            guard parent.id == rootId, parent.parentId == nil, parent.deletedAt == nil, !parent.conversationId.isEmpty,
+            let rootAllowed = retainedOnly
+                ? parent.retainedThread == true && parent.deletedAt != nil && parent.content == "Deleted message" &&
+                    parent.imagePath == nil && parent.audioPath == nil && parent.filePath == nil &&
+                    parent.payload == nil && parent.replyTo == nil
+                : parent.retainedThread != true && parent.deletedAt == nil
+            guard parent.id == rootId, parent.parentId == nil, rootAllowed, !parent.conversationId.isEmpty,
                   room == nil || parent.conversationId == room, PulseRemediationLogic.isAlive(parent.expiresAt) else {
                 throw invalid("Thread returned an unrelated or unavailable parent.")
             }

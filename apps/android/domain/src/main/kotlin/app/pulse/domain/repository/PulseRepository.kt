@@ -881,6 +881,9 @@ interface PulseRepository {
     suspend fun discardFailedThreadReply(conversationId: String, rootId: String, clientId: String): Result<Unit> = Result.failure(UnsupportedOperationException("Thread recovery unavailable"))
 
     /** GET /api/messages/{id}/thread?userId= → (parent, replies asc) - also upserts Room. */
+    data class RetainedReply(val id: String, val text: String, val expiresAtMs: Long?)
+    suspend fun readRetainedReplies(roomId: String, rootId: String): List<RetainedReply> =
+        throw UnsupportedOperationException("Read-only replies are not available.")
     suspend fun loadThread(rootId: String): Pair<Message, List<Message>>
 
     /** A bounded thread window; absence outside this window is NOT deletion. */

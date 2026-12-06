@@ -38,16 +38,17 @@ func(s *server) nativeThreadCounts(w http.ResponseWriter,r *http.Request)error{
  var permitted bool
  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE r.id=$1 AND "+nativeRoomVisible("$2")+")",room,owner).Scan(&permitted);err!=nil{return err}
  if !permitted{return fail(404,"Conversation unavailable.")}
- rows,err:=tx.QueryContext(ctx,`SELECT asked.id,root.id IS NOT NULL,matched.reply_count,least(root.expires_at,matched.next_expiry)
+ rows,err:=tx.QueryContext(ctx,`SELECT asked.id,p.id IS NOT NULL,matched.reply_count,least(p.expires_at,matched.next_expiry)
  FROM jsonb_array_elements_text($1::jsonb) WITH ORDINALITY AS asked(id,pos)
- LEFT JOIN messages root ON root.id=asked.id AND root.room_id=$2 AND root.native_parent_id IS NULL
-  AND root.deleted_at IS NULL AND (root.expires_at IS NULL OR root.expires_at>now())
+ LEFT JOIN messages p ON p.id=asked.id AND p.room_id=$2 AND p.native_parent_id IS NULL
+  AND (p.expires_at IS NULL OR p.expires_at>now())
+  AND (p.deleted_at IS NULL OR ($3 AND `+nativeRetainedThreadPredicate+`))
  LEFT JOIN LATERAL (
   SELECT count(*) AS reply_count,min(child.expires_at) AS next_expiry FROM messages child
-  WHERE child.room_id=$2 AND child.native_parent_id=root.id AND child.deleted_at IS NULL
+  WHERE child.room_id=$2 AND child.native_parent_id=p.id AND child.deleted_at IS NULL
   AND (child.expires_at IS NULL OR child.expires_at>now())
- ) matched ON root.id IS NOT NULL
- ORDER BY asked.pos`,string(scope),room)
+ ) matched ON p.id IS NOT NULL
+ ORDER BY asked.pos`,string(scope),room,wantsRetainedThread(r))
  if err!=nil{return err}
  defer rows.Close()
  results:=make([]map[string]any,0,len(b.RootIDs))

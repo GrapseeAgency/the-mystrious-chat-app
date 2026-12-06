@@ -823,7 +823,7 @@ class PulseApi(
 
     suspend fun threadCounts(owner: String, room: String, roots: List<String>): PulseResult<ThreadCounts> {
         require(roots.size in 1..48 && roots.toSet().size == roots.size)
-        return post("/api/v2/rooms/${roomReadPath(room)}/thread-counts", buildJsonObject {
+        return post("/api/v2/rooms/${roomReadPath(room)}/thread-counts?retainedThread=1", buildJsonObject {
             put("rootIds", JsonArray(roots.map(::JsonPrimitive)))
         }) { raw ->
             val proof = PulseJson.parseToJsonElement(raw).jsonObject
@@ -1650,11 +1650,12 @@ class PulseApi(
     private class ThreadPageFailure(val failure: PulseResult.Failure) : Exception(failure.message)
 
     /** Complete native thread assembled from bounded, reauthorized server pages. */
-    suspend fun thread(rootId: String, userId: String): PulseResult<ThreadPageDto> = try {
-        PulseResult.Success(CompleteThread.load(rootId) { cursor ->
+    suspend fun thread(rootId: String, userId: String, retainedOnly: Boolean = false): PulseResult<ThreadPageDto> = try {
+        PulseResult.Success(CompleteThread.load(rootId, retainedOnly = retainedOnly) { cursor ->
             val path = "/api/messages/$rootId/thread-page?limit=100&userId=" + java.net.URLEncoder.encode(userId, "UTF-8") +
+                (if (retainedOnly) "&retainedThread=1" else "") +
                 (cursor?.let { "&cursor=" + java.net.URLEncoder.encode(it, "UTF-8") } ?: "")
-            when (val result = get(path) { PulseJson.decodeFromString(app.pulse.protocol.ThreadSliceDto.serializer(), it) }) {
+            when (val result = get(path, fresh = retainedOnly) { PulseJson.decodeFromString(app.pulse.protocol.ThreadSliceDto.serializer(), it) }) {
                 is PulseResult.Success -> result.value
                 is PulseResult.Failure -> {
                     // A missing route or credential/proxy refusal is NOT proof

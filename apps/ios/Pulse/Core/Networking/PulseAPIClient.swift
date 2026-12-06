@@ -483,7 +483,7 @@ public struct PulseAPIClient: Sendable {
               Set(roots).count == roots.count else {
             throw Failure(kind: .validation, message: "Choose the current thread roots.")
         }
-        let data = try await postRaw("/api/v2/rooms/\(q(room))/thread-counts", body: ["rootIds": roots], rejectsRedirects: true)
+        let data = try await postRaw("/api/v2/rooms/\(q(room))/thread-counts?retainedThread=1", body: ["rootIds": roots], rejectsRedirects: true)
         let proof = try decoder.decode(Proof.self, from: data)
         guard proof.threadCountVersion == 1, proof.ownerId == userId, proof.roomId == room,
               (0...25_000).contains(proof.validForMs), proof.items.map(\.rootId) == roots,
@@ -1397,12 +1397,23 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// Complete native history; never accept a truncated legacy thread response.
-    public func thread(rootId: String, userId: String) async throws -> WireThreadPage {
-        try await PulseCompleteThread.load(rootId: rootId) { cursor in
+    public func thread(rootId: String, userId: String, retainedOnly: Bool = false) async throws -> WireThreadPage {
+        try await PulseCompleteThread.load(rootId: rootId, retainedOnly: retainedOnly) { cursor in
             var query = URLComponents()
             query.queryItems = [URLQueryItem(name: "limit", value: "100"), URLQueryItem(name: "userId", value: userId)] +
+                (retainedOnly ? [URLQueryItem(name: "retainedThread", value: "1")] : []) +
                 (cursor.map { [URLQueryItem(name: "cursor", value: $0)] } ?? [])
-            do { return try await self.get("/api/messages/\(rootId)/thread-page?\(query.percentEncodedQuery ?? "")") }
+            do {
+                let path = "/api/messages/\(self.q(rootId))/thread-page?\(query.percentEncodedQuery ?? "")"
+                if retainedOnly {
+                    var request = URLRequest(url: self.url(path), cachePolicy: .reloadIgnoringLocalCacheData,
+                                             timeoutInterval: 10)
+                    request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+                    let data = try await self.send(request, rejectsRedirects: true)
+                    return try self.decoder.decode(WireThreadSlice.self, from: data)
+                }
+                return try await self.get(path)
+            }
             catch let failure as Failure {
                 let expected: String?
                 switch failure.status { case 403: expected = "thread_access"; case 404: expected = "thread_missing"; case 410: expected = "thread_gone"; default: expected = nil }

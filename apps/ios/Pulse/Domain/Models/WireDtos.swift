@@ -321,6 +321,7 @@ public struct PulseSendResult: Sendable {
 
 public struct WireChatMessage: Codable, Hashable, Sendable, Identifiable {
     public var readByMembershipIds: [String]? = nil
+    public var retainedThread: Bool? = nil
     /// Go recovery exposes this identifier only to the original sender.
     public var sendClientId: String? = nil
     public var mask: WirePublicMask? = nil

@@ -515,6 +515,7 @@ internal fun MirrorRoom(
     var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
     LaunchedEffect(locationOpen) { if (!locationOpen) locationReview = null }
     val mediaSession = repository.attachmentSessionKey()
+    var retainedThreadFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<String?>(null) }
     var captionFor by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
     var pendingPhoto by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
     var pendingDocument by remember(repository, groupId, viewerId, mediaSession) { mutableStateOf<MirrorMediaSelection?>(null) }
@@ -743,7 +744,7 @@ internal fun MirrorRoom(
     }
     val visibleMessages = remember(messages, activeTopicId, timelineNow) { visibleRoomMessages(messages, activeTopicId, timelineNow) }
     val threadCountPhase by readerLifecycle.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
-    val threadCountRoots = app.pulse.feature.chat.signedThreadRootCandidates(visibleMessages, listState)
+    val threadCountRoots = app.pulse.feature.chat.signedThreadRootCandidates(visibleMessages, listState, includeDeleted = true)
     val threadCountFlow = remember(repository, groupId, viewerId, mediaSession, threadCountPhase, threadCountRoots) {
         if (threadCountPhase.isAtLeast(Lifecycle.State.RESUMED)) repository.observeSignedThreadCounts(groupId, threadCountRoots)
         else kotlinx.coroutines.flow.flowOf(emptyMap())
@@ -756,7 +757,7 @@ internal fun MirrorRoom(
     val latestEntries = androidx.compose.runtime.rememberUpdatedState(entries)
     val nativeReadMenus = app.pulse.ui.rememberNativeReadMenus()
     val nativeMenuRevision = nativeReadMenus.value.revision
-    val readObscured = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || infoFor != null ||
+    val readObscured = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
         menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
@@ -2646,6 +2647,10 @@ internal fun MirrorRoom(
                                 onOpenPhoto = { ordinaryPhoto = entry.message },
                                 replyCount = signedThreadCounts[entry.message.id]
                                     ?: if ((cachedThreadCounts[entry.message.id] ?: 0) > 0) -1 else 0,
+                                onOpenRetainedThread = if (entry.message.isDeleted && entry.message.threadRootId == null &&
+                                    (signedThreadCounts[entry.message.id] ?: 0) > 0) {
+                                    { retainedThreadFor = entry.message.id }
+                                } else null,
                                 onOpenThread = if (entry.message.threadRootId == null && !entry.message.isDeleted &&
                                     !entry.message.hasUnrevealedMask) {
                                     { threadJumpId = null; threadFor = entry.message }
@@ -3852,6 +3857,16 @@ internal fun MirrorRoom(
             threadJumpId = null
         }
     }
+    LaunchedEffect(foreground, readingEnabled, activeTopicId) {
+        retainedThreadFor = null
+    }
+    if (foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) {
+        retainedThreadFor?.let { rootId ->
+            androidx.compose.runtime.key(repository, groupId, rootId, mediaSession) {
+                MirrorRetainedReplies(repository, groupId, rootId, screenPrivacyOn) { retainedThreadFor = null }
+            }
+        }
+    }
     threadFor?.takeIf { quoteThreadScope?.isCurrent() != false }?.let { root ->
         androidx.compose.runtime.key(root.id, repository, viewerId) {
             MirrorThreadSheet(
@@ -4796,6 +4811,7 @@ private fun MirrorBubbleRow(
     onOpenQuote: (() -> Unit)? = null,
     replyCount: Int = 0,
     onOpenThread: (() -> Unit)? = null,
+    onOpenRetainedThread: (() -> Unit)? = null,
     // R74 - swipe-to-reply trigger + the effect-origin registration
     onReply: () -> Unit = {},
     registerRect: (Rect) -> Unit = {},
@@ -4991,6 +5007,9 @@ private fun MirrorBubbleRow(
                             lineHeight = 17.sp,
                             fontStyle = FontStyle.Italic,
                         )
+                        onOpenRetainedThread?.let { open ->
+                            androidx.compose.material3.TextButton(onClick = open) { Text("View previous replies") }
+                        }
                     } else {
                         // R54-c: sender name is the FIRST LINE INSIDE the
                         // incoming group bubble
@@ -6565,4 +6584,63 @@ internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
     }
 
     }
+}
+
+
+/** Retained replies are online-only and never enter the composer or message cache. */
+@Composable
+private fun MirrorRetainedReplies(
+    repository: PulseRepository, roomId: String, rootId: String, secure: Boolean, close: () -> Unit,
+) {
+    var rows by remember { mutableStateOf<List<PulseRepository.RetainedReply>?>(null) }
+    var unavailable by remember { mutableStateOf(false) }
+    var attempt by remember { mutableStateOf(0) }
+    var tick by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(attempt) {
+        while (true) {
+            try {
+                unavailable = false
+                rows = kotlinx.coroutines.withTimeout(10_000L) { repository.readRetainedReplies(roomId, rootId) }
+            } catch (_: kotlinx.coroutines.TimeoutCancellationException) {
+                rows = null
+                unavailable = true
+                return@LaunchedEffect
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                rows = null
+                unavailable = true
+                return@LaunchedEffect
+            }
+            repeat(8) { delay(1_000); tick = System.currentTimeMillis() }
+            rows = null
+        }
+    }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = close,
+        properties = androidx.compose.ui.window.DialogProperties(
+            securePolicy = if (secure) androidx.compose.ui.window.SecureFlagPolicy.SecureOn
+                           else androidx.compose.ui.window.SecureFlagPolicy.Inherit,
+        ),
+        title = { Text("Previous replies") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("The original message was deleted. This thread is read-only.")
+                val snapshot = rows
+                when {
+                    unavailable -> Text("Replies are unavailable right now.")
+                    snapshot == null -> androidx.compose.material3.CircularProgressIndicator()
+                    else -> LazyColumn(Modifier.heightIn(max = 330.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val visible = snapshot.filter { it.expiresAtMs?.let { end -> end > tick } != false }
+                        if (visible.isEmpty()) item { Text("No replies are available.") }
+                        itemsIndexed(visible, key = { _, reply -> reply.id }) { _, reply -> Text(reply.text) }
+                    }
+                }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = close) { Text("Done") } },
+        dismissButton = {
+            if (unavailable) androidx.compose.material3.TextButton(onClick = { attempt++ }) { Text("Retry") }
+        },
+    )
 }

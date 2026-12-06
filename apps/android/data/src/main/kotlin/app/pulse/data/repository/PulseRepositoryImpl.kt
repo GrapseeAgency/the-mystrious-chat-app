@@ -5359,6 +5359,29 @@ class PulseRepositoryImpl constructor(
             }
         }
 
+    override suspend fun readRetainedReplies(roomId: String, rootId: String): List<PulseRepository.RetainedReply> {
+        val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No active account")
+        if (dmRetired(roomId)) throw PulseApiException("NOT_FOUND", "Replies are unavailable.", 410)
+        val page = when (val response = inSignedGateway(binding) { it.thread(rootId, binding.account.owner, retainedOnly = true) }) {
+            is PulseResult.Success -> response.value
+            is PulseResult.Failure -> throw apiExceptionOf(response)
+        }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!signedGatewayCurrent(binding) || dmRetired(roomId)) throw kotlinx.coroutines.CancellationException("Room changed")
+        val parent = checkNotNull(page.parent) { "Replies are unavailable." }
+        check(parent.id == rootId && parent.conversationId == roomId && parent.retainedThread == true) { "Replies are unavailable." }
+        val rootDeadline = parent.expiresAt?.let { java.time.Instant.parse(it).toEpochMilli() }
+        val now = java.time.Instant.now()
+        return page.replies.filter { row ->
+            row.deletedAt == null && row.expiresAt?.let { java.time.Instant.parse(it).isAfter(now) } != false
+        }.map { row ->
+            val plain = row.kind == "text" && row.payload == null && row.viewOnce != true &&
+                row.imagePath == null && row.audioPath == null && row.filePath == null
+            val deadline = listOfNotNull(rootDeadline, row.expiresAt?.let { java.time.Instant.parse(it).toEpochMilli() }).minOrNull()
+            PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline)
+        }
+    }
+
     override suspend fun loadThread(rootId: String): Pair<Message, List<Message>> {
         val owner = viewerId ?: throw kotlinx.coroutines.CancellationException("No active account")
         val epoch = attachmentSession

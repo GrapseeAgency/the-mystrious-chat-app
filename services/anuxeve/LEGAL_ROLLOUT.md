@@ -122,10 +122,12 @@ live, unscrubbed reply by the root author prevents use of this contract.
 The parent is represented as a deleted-message marker with
 `retainedThread: true`; ordinary deletion, older clients and all existing
 write and attachment permissions are unchanged. Retained-thread page
-cursors cannot be reused as ordinary thread cursors. Do not produce these
-markers until both apps can preserve and open them, protected reply media
-has a matching access contract, and the database can redact a root without
-cascading through other people's replies.
+cursors cannot be reused as ordinary thread cursors. Android and iOS
+discover surviving replies through signed counts and open a fresh, uncached
+view without composer actions. Protected reply objects are labeled separately
+rather than reusing a stale attachment. Do not produce these markers until
+protected reply media has a matching access contract and the database can
+redact a root without cascading through other people's replies.
 
 Full erasure still needs a lifecycle coordinator to fence new sign-ins,
 in-flight writes and deferred sends; a thread-preserving strategy for

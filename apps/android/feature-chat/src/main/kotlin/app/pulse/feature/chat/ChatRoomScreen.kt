@@ -2548,9 +2548,9 @@ fun ChatRoomScreen(
 
 /** Prioritize visible thread roots, and warm a bounded newest neighborhood. */
 @Composable
-fun signedThreadRootCandidates(messages: List<Message>, list: androidx.compose.foundation.lazy.LazyListState): List<String> {
-    val eligible = remember(messages) {
-        messages.filter { it.threadRootId == null && !it.isDeleted && !it.id.startsWith("local_") }
+fun signedThreadRootCandidates(messages: List<Message>, list: androidx.compose.foundation.lazy.LazyListState, includeDeleted: Boolean = false): List<String> {
+    val eligible = remember(messages, includeDeleted) {
+        messages.filter { it.threadRootId == null && (includeDeleted || !it.isDeleted) && !it.id.startsWith("local_") }
     }
     val visible by remember(list) {
         androidx.compose.runtime.derivedStateOf { list.layoutInfo.visibleItemsInfo.mapNotNull { it.key as? String }.toSet() }
