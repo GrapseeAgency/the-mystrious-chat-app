@@ -31,6 +31,7 @@ type server struct {
  mailURL, mailKey string
  mail *http.Client
  push *nativePushProviders
+ billing *nativeStoreBilling
  kdf chan struct{}
  uploads chan struct{}
  streams chan struct{}
@@ -534,6 +535,8 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/v2/stories/{story}",s.deleteStory)
  route(m,"GET /api/v2/tree",s.tree)
  route(m,"GET /api/v2/membership",s.membership)
+ route(m,"GET /api/anuxeve/billing/catalog",s.nativeStoreCatalog)
+ route(m,"POST /api/anuxeve/billing/claim",s.nativeStoreClaim)
  route(m,"GET /api/anuxeve/membership/{subject}",s.nativeMembership)
  route(m,"GET /api/anuxeve/profile-verification/{subject}",s.nativeProfileVerification)
  route(m,"GET /api/anuxeve/profile-trophies/{subject}",s.nativeTrophyShelf)
@@ -594,6 +597,11 @@ func main(){
   cancel()
   if err!=nil||!ready{log.Print("Mask transport unavailable until its schema contract is ready")}else{s.maskTransportEnabled=true}
  }
+ billingContext,billingCancel:=context.WithTimeout(context.Background(),3*time.Second)
+ billing,billingErr:=loadNativeStoreBilling(billingContext,db)
+ billingCancel()
+ if billingErr!=nil{log.Print("Native store billing unavailable until its operator configuration and schema are ready")}
+ s.billing=billing
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
  httpServer:=&http.Server{Addr:address,Handler:s.routes(),ReadHeaderTimeout:5*time.Second,ReadTimeout:15*time.Second,WriteTimeout:25*time.Second,IdleTimeout:60*time.Second,MaxHeaderBytes:16<<10}
  stop,done:=signal.NotifyContext(context.Background(),os.Interrupt,syscall.SIGTERM);defer done()
@@ -608,6 +616,7 @@ func main(){
    go s.runNativeRingPushWorker(stop, true)
   }
  }
+ go s.runStoreMembershipVerifier(stop)
  go s.accountEventHub.listen(stop, dsn)
  go s.roomRelay.sweep(stop)
  go s.roomRelay.runLease(stop,db)

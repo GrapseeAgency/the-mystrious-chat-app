@@ -1,0 +1,366 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/base64"
+	"errors"
+	"io"
+	"net/http"
+	"os"
+	"sort"
+	"strings"
+	"time"
+)
+
+type nativeStoreBilling struct {
+	seal  *storeMembershipSealer
+	play  *playBillingVerifier
+	apple *appleBillingVerifier
+}
+
+type nativeStoreBillingConfig struct {
+	Play *struct {
+		PackageName string `json:"packageName"`
+		ServiceAccountFile string `json:"serviceAccountFile"`
+		Plans []playProductPlan `json:"plans"`
+	} `json:"play"`
+	Apple *struct {
+		Bundle string `json:"bundle"`
+		AppID int64 `json:"appId"`
+		Issuer string `json:"issuer"`
+		KeyID string `json:"keyId"`
+		KeyFile string `json:"keyFile"`
+		RootFile string `json:"rootFile"`
+		Products map[string]string `json:"products"`
+	} `json:"apple"`
+}
+
+// Disabled unless operator configuration is explicitly supplied and the
+// billing tables are ready. Never generate catalog IDs or a fallback key.
+func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBilling, error) {
+	if os.Getenv("ANUXEVE_NATIVE_BILLING_ENABLED") != "1" {
+		return nil, nil
+	}
+	var ready bool
+	if err := db.QueryRowContext(ctx, `SELECT to_regclass('native_store_memberships') IS NOT NULL
+		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_store_memberships')
+		AND attname='eligible_once' AND NOT attisdropped)`).Scan(&ready); err != nil || !ready {
+		return nil, errStoreObservation
+	}
+	configFile := os.Getenv("ANUXEVE_NATIVE_BILLING_CONFIG_FILE")
+	config, err := os.Open(configFile)
+	if err != nil {
+		return nil, errStoreObservation
+	}
+	defer config.Close()
+	var kind nativeStoreBillingConfig
+	if !playDecode(config, 64<<10, &kind) || (kind.Play == nil && kind.Apple == nil) {
+		return nil, errStoreObservation
+	}
+	encodedKey, err := storeBillingFile(os.Getenv("ANUXEVE_NATIVE_BILLING_KEY_FILE"), 1024)
+	if err != nil {
+		return nil, errStoreObservation
+	}
+	secret, err := base64.StdEncoding.Strict().DecodeString(strings.TrimSpace(string(encodedKey)))
+	if err != nil {
+		return nil, errStoreObservation
+	}
+	seal, err := newStoreMembershipSealer(secret)
+	if err != nil {
+		return nil, errStoreObservation
+	}
+	billing := &nativeStoreBilling{seal: seal}
+	if p := kind.Play; p != nil {
+		keys, err := storeBillingFile(p.ServiceAccountFile, 128<<10)
+		if err != nil {
+			return nil, errStoreObservation
+		}
+		billing.play, err = newPlayBillingVerifier(p.PackageName, p.Plans, keys)
+		if err != nil {
+			return nil, errStoreObservation
+		}
+	}
+	if a := kind.Apple; a != nil {
+		key, keyErr := storeBillingFile(a.KeyFile, 8<<10)
+		roots, rootsErr := storeBillingFile(a.RootFile, 128<<10)
+		if keyErr != nil || rootsErr != nil {
+			return nil, errStoreObservation
+		}
+		billing.apple, err = newAppleBillingVerifier(a.Bundle, a.Issuer, a.KeyID, a.AppID, a.Products, key, roots)
+		if err != nil {
+			return nil, errStoreObservation
+		}
+	}
+	return billing, nil
+}
+
+func storeBillingFile(path string, limit int64) ([]byte, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, errStoreObservation
+	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, limit+1))
+	if err != nil || len(data) == 0 || int64(len(data)) > limit {
+		return nil, errStoreObservation
+	}
+	return data, nil
+}
+
+type nativeStoreOffer struct {
+	Product string `json:"productId"`
+	BasePlan string `json:"basePlanId,omitempty"`
+	Tier string `json:"tier"`
+}
+
+func (b *nativeStoreBilling) catalog(provider, owner string) ([]nativeStoreOffer, string) {
+	offers := []nativeStoreOffer{}
+	binding := ""
+	if b != nil && provider == "play" && b.play != nil {
+		binding = b.seal.playAccountBinding(b.play.packageName, owner)
+		for product, tier := range b.play.products {
+			offers = append(offers, nativeStoreOffer{Product: product[0], BasePlan: product[1], Tier: tier})
+		}
+	}
+	if b != nil && provider == "apple" && b.apple != nil {
+		binding = b.seal.appleAccountBinding(b.apple.bundle, owner)
+		for product, tier := range b.apple.products {
+			offers = append(offers, nativeStoreOffer{Product: product, Tier: tier})
+		}
+	}
+	sort.Slice(offers, func(i, j int) bool {
+		if offers[i].Product == offers[j].Product {
+			return offers[i].BasePlan < offers[j].BasePlan
+		}
+		return offers[i].Product < offers[j].Product
+	})
+	return offers, binding
+}
+
+func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.actor(r)
+	if err != nil {
+		return err
+	}
+	provider := r.URL.Query().Get("provider")
+	if !oneOf(provider, "play", "apple") {
+		return fail(http.StatusBadRequest, "Choose the current native storefront.")
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := validSession(ctx, tx, r, owner); err != nil {
+		return err
+	}
+	membership, err := membershipAt(ctx, tx, owner)
+	if err != nil {
+		return err
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	offers, binding := s.billing.catalog(provider, owner)
+	if membership.Tier == "legacy" {
+		offers, binding = []nativeStoreOffer{}, ""
+	}
+	application := ""
+	if len(offers) != 0 {
+		if provider == "play" { application = s.billing.play.packageName } else { application = s.billing.apple.bundle }
+	}
+	respond(w, http.StatusOK, map[string]any{
+		"catalogVersion": 1, "ownerId": owner, "provider": provider,
+		"available": len(offers) != 0, "applicationId": application, "accountBinding": binding, "offers": offers, "membership": membership,
+	})
+	return nil
+}
+
+type nativeStoreClaimRequest struct {
+	Provider string `json:"provider"`
+	Reference string `json:"reference"`
+	Nonce string `json:"nonce"`
+}
+
+func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.actor(r)
+	if err != nil {
+		return err
+	}
+	var input nativeStoreClaimRequest
+	if err := decode(w, r, &input); err != nil {
+		return err
+	}
+	if !oneOf(input.Provider, "play", "apple") || !connectionOperationID.MatchString(input.Nonce) ||
+		(input.Provider == "apple" && !appleBillingNumber.MatchString(input.Reference)) ||
+		(input.Provider == "play" && !playBillingToken.MatchString(input.Reference)) {
+		return fail(http.StatusBadRequest, "The store purchase reference did not match this request.")
+	}
+	offers, _ := s.billing.catalog(input.Provider, owner)
+	if len(offers) == 0 {
+		return fail(http.StatusServiceUnavailable, "Purchases aren’t configured for this store.")
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 23*time.Second)
+	defer cancel()
+	if err := s.throttle(ctx, "store-membership", owner, 10, 10*time.Minute); err != nil {
+		return err
+	}
+	paidTier, eligible, err := s.reconcileStoreMembership(ctx, input.Provider, owner, input.Reference, r)
+	if err != nil {
+		if errors.Is(err, errPlayUnverified) || errors.Is(err, errAppleUnverified) {
+			return fail(http.StatusConflict, "This store purchase could not be confirmed for this account.")
+		}
+		var allowed apiError
+		if errors.As(err, &allowed) {
+			return allowed
+		}
+		return fail(http.StatusServiceUnavailable, "The store hasn’t confirmed this purchase yet. Try restoring it later.")
+	}
+	respond(w, http.StatusOK, map[string]any{
+		"claimVersion": 1, "ownerId": owner, "provider": input.Provider, "nonce": input.Nonce,
+		"eligible": eligible, "tier": paidTier,
+	})
+	return nil
+}
+
+// request is absent only for the server's private reconciliation worker. A
+// device-initiated operation rechecks the exact bearer after provider I/O.
+func (s *server) reconcileStoreMembership(ctx context.Context, provider, owner, reference string,
+	request *http.Request) (string, bool, error) {
+	b := s.billing
+	if b == nil || (provider == "play" && b.play == nil) || (provider == "apple" && b.apple == nil) ||
+		!oneOf(provider, "play", "apple") {
+		return "", false, errStoreObservation
+	}
+	start := func() (time.Time, error) {
+		var began time.Time
+		if err := s.db.QueryRowContext(ctx, "SELECT clock_timestamp()").Scan(&began); err != nil {
+			return time.Time{}, err
+		}
+		return began, nil
+	}
+	save := func(o storeMembershipObservation) (string, bool, error) {
+		tx, err := s.db.BeginTx(ctx, nil)
+		if err != nil {
+			return "", false, err
+		}
+		defer tx.Rollback()
+		if err := lockAccounts(ctx, tx, owner); err != nil {
+			return "", false, err
+		}
+		if request != nil {
+			if err := validSession(ctx, tx, request, owner); err != nil {
+				return "", false, err
+			}
+		}
+		if _, err := applyStoreMembershipObservation(ctx, tx, o); err != nil {
+			return "", false, err
+		}
+		var tier string
+		var permitted bool
+		ref := "store-v1:" + o.provider + ":" + o.evidence
+		err = tx.QueryRowContext(ctx, `SELECT coalesce(MAX(kind),''),
+			COUNT(*)>0 FROM membership_grants
+			WHERE account_id=$1 AND source='billing' AND evidence_ref=$2
+			AND issued_at<=clock_timestamp() AND expires_at>clock_timestamp()
+			AND (revoked_at IS NULL OR revoked_at>clock_timestamp())`, owner, ref).Scan(&tier, &permitted)
+		if err != nil {
+			return "", false, err
+		}
+		if err := tx.Commit(); err != nil {
+			return "", false, err
+		}
+		return tier, permitted, nil
+	}
+	began, err := start()
+	if err != nil {
+		return "", false, err
+	}
+	if provider == "apple" {
+		holder := b.seal.appleAccountBinding(b.apple.bundle, owner)
+		verified, err := b.apple.subscription(ctx, holder, reference)
+		if err != nil {
+			return "", false, err
+		}
+		o, err := b.seal.observeApple(b.apple, owner, verified, began, time.Now().UTC())
+		if err != nil {
+			return "", false, err
+		}
+		return save(o)
+	}
+	holder := b.seal.playAccountBinding(b.play.packageName, owner)
+	checkPlay := func(began time.Time) (storeMembershipObservation, verifiedPlaySubscription, error) {
+		verified, err := b.play.subscription(ctx, holder, reference)
+		if err != nil {
+			return storeMembershipObservation{}, verifiedPlaySubscription{}, err
+		}
+		o, err := b.seal.observePlay(b.play, owner, reference, verified, began, time.Now().UTC())
+		return o, verified, err
+	}
+	observation, verified, err := checkPlay(began)
+	if err != nil {
+		return "", false, err
+	}
+	tier, eligible, err := save(observation)
+	if err != nil || !verified.Eligible || verified.Acknowledged || eligible {
+		return tier, eligible, err
+	}
+	// The pending purchase is owned durably. Recheck provider status after an
+	// acknowledgement, including when that response itself may have been lost.
+	_ = b.play.acknowledge(ctx, reference, verified)
+	began, err = start()
+	if err != nil {
+		return "", false, err
+	}
+	observation, _, err = checkPlay(began)
+	if err != nil {
+		return "", false, err
+	}
+	return save(observation)
+}
+
+func (s *server) runStoreMembershipVerifier(ctx context.Context) {
+	if s.billing == nil {
+		return
+	}
+	ticker := time.NewTicker(15 * time.Second)
+	defer ticker.Stop()
+	for ctx.Err() == nil {
+		work, cancel := context.WithTimeout(ctx, 35*time.Second)
+		var provider, evidence, owner string
+		var packed []byte
+		err := s.db.QueryRowContext(work, `
+			WITH next AS (
+				SELECT provider,evidence_key FROM native_store_memberships WHERE verify_after<=clock_timestamp()
+				AND ((provider='apple' AND $1) OR (provider='play' AND $2))
+				ORDER BY verify_after,provider,evidence_key LIMIT 1 FOR UPDATE SKIP LOCKED
+			)
+			UPDATE native_store_memberships m SET verify_after=clock_timestamp()+interval '3 minutes'
+			FROM next n WHERE m.provider=n.provider AND m.evidence_key=n.evidence_key
+			RETURNING m.provider,m.evidence_key,m.account_id,m.sealed_reference`,
+			s.billing.apple != nil, s.billing.play != nil).Scan(&provider, &evidence, &owner, &packed)
+		if err == nil {
+			if reference, err := s.billing.seal.openReference(provider, owner, evidence, packed); err == nil {
+				_, _, _ = s.reconcileStoreMembership(work, provider, owner, reference, nil)
+			}
+		}
+		cancel()
+		if err != nil {
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+			}
+		} else {
+			pause := time.NewTimer(250 * time.Millisecond)
+			select {
+			case <-ctx.Done():
+				pause.Stop()
+				return
+			case <-pause.C:
+			}
+		}
+	}
+}

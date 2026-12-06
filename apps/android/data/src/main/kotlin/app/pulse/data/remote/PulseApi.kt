@@ -4021,6 +4021,28 @@ class PulseApi(
             put("review",approved)
         }){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
     }
+    suspend fun nativePlayStoreCatalog(owner: String, application: String): PulseResult<app.pulse.protocol.NativePlayStoreCatalog> =
+        get("/api/anuxeve/billing/catalog?provider=play", fresh = true) { raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.NativePlayStoreCatalog.serializer(), raw).confirmed(owner, application)
+        }
+
+    suspend fun claimNativePlaySubscription(owner: String, reference: String, nonce: String):
+        PulseResult<app.pulse.protocol.NativePlayStoreClaim> {
+        if (!Regex("[A-Za-z0-9._~+=-]{16,2048}").matches(reference) ||
+            !Regex("[0-9a-f-]{36}").matches(nonce)) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The store purchase reference is unavailable.")
+        }
+        val outcome = post("/api/anuxeve/billing/claim", buildJsonObject {
+            put("provider", "play"); put("reference", reference); put("nonce", nonce)
+        }, timeoutMillis = 36_000L) { raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.NativePlayStoreClaim.serializer(), raw).confirmed(owner, nonce)
+        }
+        return when (outcome) {
+            is PulseResult.Success -> outcome
+            is PulseResult.Failure -> PulseResult.Failure(outcome.kind, "Google Play has not confirmed this membership.")
+        }
+    }
+
     suspend fun anuxeveMembership(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveMembership> =
         get("/api/anuxeve/membership/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveMembership.serializer(),it).confirmed(owner,subject)}
     private fun expressionPath(owner:String,subject:String)="/api/anuxeve/profile-style/"+anuxeveQuery(subject)+"?ownerId="+anuxeveQuery(owner)

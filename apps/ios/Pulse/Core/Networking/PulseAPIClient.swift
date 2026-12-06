@@ -2689,6 +2689,54 @@ public struct PulseAPIClient: Sendable {
         guard receipt.confirms(owner:userId,input) else{throw Failure(kind:.validation,message:"Support operation not confirmed.")}
         return receipt
     }
+    struct NativeStoreOffer: Decodable, Sendable {
+        let productId, tier: String
+    }
+
+    struct NativeStoreCatalog: Decodable, Sendable {
+        let catalogVersion: Int
+        let ownerId, provider, applicationId, accountBinding: String
+        let available: Bool
+        let offers: [NativeStoreOffer]
+    }
+
+    struct NativeStoreClaim: Decodable, Sendable {
+        let claimVersion: Int
+        let ownerId, provider, nonce, tier: String
+        let eligible: Bool
+    }
+
+    func nativeAppleStoreCatalog(application: String) async throws -> NativeStoreCatalog {
+        let result: NativeStoreCatalog = try await signedFreshRead("/api/anuxeve/billing/catalog?provider=apple")
+        let product = #"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$"#
+        guard result.catalogVersion == 1, result.ownerId == userId, result.provider == "apple",
+              result.offers.count <= 16, Set(result.offers.map(\.productId)).count == result.offers.count,
+              result.offers.allSatisfy({ ["pro", "elite"].contains($0.tier) &&
+                  $0.productId.range(of: product, options: .regularExpression) != nil }),
+              result.available ? (result.applicationId == application && !result.offers.isEmpty &&
+                  UUID(uuidString: result.accountBinding) != nil) :
+                  (result.applicationId.isEmpty && result.accountBinding.isEmpty && result.offers.isEmpty) else {
+            throw Failure(kind: .validation, message: "The membership catalog did not match this account and app.")
+        }
+        return result
+    }
+
+    func claimNativeAppleSubscription(originalID: UInt64, nonce: UUID) async throws -> NativeStoreClaim {
+        guard originalID > 0, authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to restore this membership.")
+        }
+        let operation = nonce.uuidString.lowercased()
+        let raw = try await postRaw("/api/anuxeve/billing/claim", body: [
+            "provider": "apple", "reference": String(originalID), "nonce": operation,
+        ], timeoutCap: 24, rejectsRedirects: true)
+        let result = try decoder.decode(NativeStoreClaim.self, from: raw)
+        guard result.claimVersion == 1, result.ownerId == userId, result.provider == "apple",
+              result.nonce == operation, result.eligible ? ["pro", "elite"].contains(result.tier) : result.tier.isEmpty else {
+            throw Failure(kind: .validation, message: "The membership result did not match this store claim.")
+        }
+        return result
+    }
+
     public func anuxeveAnalytics(days:Int) async throws -> AnuxeveAnalyticsReceipt{
         let r:AnuxeveAnalyticsReceipt=try await get("/api/anuxeve/membership/analytics?days=\(days)", rejectsRedirects: true)
         guard r.ownerId==userId,r.days==days,[7,30].contains(days),["elite","legacy"].contains(r.tier),r.metrics.valid,PulseFormat.date(r.asOf) != nil else{throw Failure(kind:.validation,message:"Analytics not confirmed.")}

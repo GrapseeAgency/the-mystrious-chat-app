@@ -149,6 +149,7 @@ dependencies {
     // overrides directly - :protocol exposes serialization as `implementation`,
     // so :app needs the runtime on its own classpath (same coordinate).
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("com.android.billingclient:billing:8.3.0")
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

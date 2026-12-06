@@ -1136,6 +1136,7 @@ private fun AccountSection(repository: PulseRepository, viewerId: String, onEdit
     val statusLine = (user?.statusText ?: "").ifBlank { user?.about ?: "" }
 
     AnuxeveMembershipPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=12.dp))
+    NativePlayMembershipPanel(repository, viewerId, Modifier.padding(horizontal = 12.dp))
     AnuxeveSecurityPanel(repository,viewerId,Modifier.padding(horizontal=12.dp))
     SettingsGroup("Profile") {
         Row(

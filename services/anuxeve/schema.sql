@@ -232,6 +232,31 @@ CREATE TABLE IF NOT EXISTS membership_grants(
  OR (kind='community' AND source='community-review'))
 );
 CREATE INDEX IF NOT EXISTS membership_grants_owner_idx ON membership_grants(account_id,kind);
+
+-- Private store evidence. No device or app-facing query returns a provider
+-- reference, raw store token, receipt, or original subscription identifier.
+CREATE TABLE IF NOT EXISTS native_store_memberships(
+ provider text NOT NULL CHECK(provider IN ('apple','play')),
+ evidence_key text NOT NULL CHECK(evidence_key ~ '^[a-f0-9]{64}$'),
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ predecessor_key text CHECK(predecessor_key IS NULL OR (predecessor_key ~ '^[a-f0-9]{64}$' AND predecessor_key<>evidence_key)),
+ sealed_reference bytea NOT NULL CHECK(octet_length(sealed_reference) BETWEEN 29 AND 4096),
+ tier text CHECK(tier IN ('pro','elite')),
+ eligible_once boolean NOT NULL DEFAULT false,
+ provider_status text NOT NULL CHECK(provider_status ~ '^[A-Z0-9_]{1,64}$'),
+ provider_expires_at timestamptz,
+ verification_began_at timestamptz NOT NULL,
+ verified_at timestamptz NOT NULL,
+ verify_after timestamptz NOT NULL,
+ PRIMARY KEY(provider,evidence_key),
+ CHECK(verified_at>=verification_began_at AND verify_after>=verified_at),
+ CHECK(tier IS NULL OR provider_expires_at IS NOT NULL)
+);
+CREATE INDEX IF NOT EXISTS native_store_memberships_verify_idx ON native_store_memberships(verify_after,provider,evidence_key);
+CREATE INDEX IF NOT EXISTS native_store_memberships_owner_idx ON native_store_memberships(account_id,provider);
+CREATE INDEX IF NOT EXISTS native_store_memberships_predecessor_idx ON native_store_memberships(provider,predecessor_key)
+ WHERE predecessor_key IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS profile_expression(
  account_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
  theme text NOT NULL DEFAULT 'classic' CHECK(theme IN ('classic','forest','ocean','city')),

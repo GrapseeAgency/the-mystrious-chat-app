@@ -1209,3 +1209,36 @@ data class DiscoveryBoostReceipt(
         !java.time.Instant.parse(it).isAfter(java.time.Instant.parse(serverTime))
     } != false
 }
+
+@Serializable
+data class NativePlayStoreOffer(val productId: String, val basePlanId: String, val tier: String)
+
+@Serializable
+data class NativePlayStoreCatalog(
+    val catalogVersion: Int, val ownerId: String, val provider: String, val available: Boolean,
+    val applicationId: String, val accountBinding: String, val offers: List<NativePlayStoreOffer>,
+) {
+    fun confirmed(owner: String, application: String): NativePlayStoreCatalog {
+        require(catalogVersion == 1 && ownerId == owner && provider == "play")
+        require(offers.size <= 16 && offers.map { it.productId to it.basePlanId }.distinct().size == offers.size)
+        require(offers.all {
+            Regex("[a-z0-9][a-z0-9_.-]{0,148}").matches(it.productId) &&
+                Regex("[a-z0-9][a-z0-9-]{0,62}").matches(it.basePlanId) && it.tier in setOf("pro", "elite")
+        })
+        require(if (available) applicationId == application && Regex("[a-f0-9]{64}").matches(accountBinding) &&
+            offers.isNotEmpty() else applicationId.isEmpty() && accountBinding.isEmpty() && offers.isEmpty())
+        return this
+    }
+}
+
+@Serializable
+data class NativePlayStoreClaim(
+    val claimVersion: Int, val ownerId: String, val provider: String, val nonce: String,
+    val tier: String, val eligible: Boolean,
+) {
+    fun confirmed(owner: String, operation: String): NativePlayStoreClaim {
+        require(claimVersion == 1 && ownerId == owner && provider == "play" && nonce == operation)
+        require(if (eligible) tier in setOf("pro", "elite") else tier.isEmpty())
+        return this
+    }
+}

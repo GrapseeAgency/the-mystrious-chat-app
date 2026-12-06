@@ -186,7 +186,11 @@ struct SettingsView: View {
 
     private var accountCard: some View {
         settingsCard(title: "Account", icon: "person.crop.circle.fill") {
-            if let owner=session.viewer?.id{AnuxeveMembershipPanel(session:session,subject:owner).id(session.sessionGeneration);AnuxeveSecurityPanel(session:session).id(session.sessionGeneration)}
+            if let owner = session.viewer?.id {
+                AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
+                NativeStoreMembershipPanel(session: session).id(session.sessionGeneration)
+                AnuxeveSecurityPanel(session: session).id(session.sessionGeneration)
+            }
             HStack(spacing: 12) {
                 PulseAvatar(
                     name: prefs.viewer?.name ?? "You",
