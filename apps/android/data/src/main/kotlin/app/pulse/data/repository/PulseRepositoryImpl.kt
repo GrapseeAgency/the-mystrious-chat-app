@@ -5379,8 +5379,32 @@ class PulseRepositoryImpl constructor(
                 row.imagePath == null && row.audioPath == null && row.filePath == null
             val deadline = listOfNotNull(rootDeadline, row.expiresAt?.let { java.time.Instant.parse(it).toEpochMilli() }).minOrNull()
             val photo = row.imagePath.takeIf { row.kind == "image" && row.viewOnce != true && row.audioPath == null && row.filePath == null }
-            PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline, photo)
+            val kind = when {
+                row.viewOnce == true -> null
+                row.kind == "voice" && row.audioPath != null -> "voice"
+                row.kind == "file" && row.filePath != null && row.fileName?.substringAfterLast('.')?.lowercase() in setOf("txt", "csv") -> "file"
+                else -> null
+            }
+            PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline, photo, kind)
         }
+    }
+
+    override suspend fun loadRetainedAttachment(roomId: String, rootId: String, reply: PulseRepository.RetainedReply): PulseRepository.RetainedAttachment {
+        val binding = checkNotNull(captureSignedGateway())
+        val kind = checkNotNull(reply.attachmentKind)
+        check(foregroundProcess() && !dmRetired(roomId)) { "Attachment unavailable." }
+        val result = inSignedGateway(binding) { it.retainedAttachment(roomId, rootId, reply.id, kind) }
+        check(signedGatewayCurrent(binding) && foregroundProcess() && !dmRetired(roomId)) { "Attachment unavailable." }
+        return signedGatewayResult(result).getOrThrow()
+    }
+
+    override suspend fun renewRetainedAttachment(roomId: String, rootId: String, reply: PulseRepository.RetainedReply,
+        attachment: PulseRepository.RetainedAttachment): Long? {
+        val binding = checkNotNull(captureSignedGateway())
+        check(foregroundProcess() && !dmRetired(roomId)) { "Attachment unavailable." }
+        val result = inSignedGateway(binding) { it.retainedAttachmentProof(binding.account.owner, roomId, rootId, reply.id, attachment) }
+        check(signedGatewayCurrent(binding) && foregroundProcess() && !dmRetired(roomId)) { "Attachment unavailable." }
+        return signedGatewayResult(result).getOrThrow()
     }
 
     private suspend fun retainedPhotoReview(binding: SignedGatewayBinding, roomId: String, rootId: String,

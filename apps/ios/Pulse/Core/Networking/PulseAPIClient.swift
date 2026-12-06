@@ -1498,6 +1498,76 @@ public struct PulseAPIClient: Sendable {
     /// GET /api/conversations/{id}?userId= - one conversation. The detail is
     /// a superset of the summary shape; the tolerant envelope handles both
     /// the {conversation: …} wrapper and the bare object.
+    struct RetainedReplyAttachmentData {
+        let bytes: Data
+        let mime: String
+        let digest: String
+    }
+
+    private func retainedReplyAttachmentPath(_ message: WireChatMessage, proof: Bool) throws -> String {
+        let valid = #"^[A-Za-z0-9_-]{1,128}$"#
+        guard baseURL.scheme?.lowercased() == "https", authToken?.isEmpty == false,
+              let root = message.parentId, root != message.id, !message.id.hasPrefix("local_"),
+              [root, message.conversationId, message.id].allSatisfy({ $0.range(of: valid, options: .regularExpression) != nil }),
+              message.deletedAt == nil, message.viewOnce != true, PulseRemediationLogic.isAlive(message.expiresAt),
+              (message.kind == "file" && message.filePath != nil || message.kind == "voice" && message.audioPath != nil) else {
+            throw Failure(kind: .validation, message: "Attachment unavailable.")
+        }
+        return "/api/v2/rooms/\(message.conversationId)/attachments/\(message.id)" +
+            (proof ? "/proof" : "") + "?retainedRoot=\(root)"
+    }
+
+    func retainedReplyAttachment(_ message: WireChatMessage) async throws -> RetainedReplyAttachmentData {
+        let address = url(try retainedReplyAttachmentPath(message, proof: false))
+        let voice = message.kind == "voice"
+        let types: Set<String> = voice
+            ? ["audio/mp4","audio/x-m4a","audio/aac","audio/webm","audio/mpeg","audio/ogg","audio/wav","audio/x-wav"]
+            : ["text/plain","text/csv"]
+        let limit = voice ? 10_485_760 : 524_288
+        var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let (bytes, response) = try await Self.protectedStoryMediaSession.bytes(
+            for: Self.authorized(request, token: authToken), delegate: SignedGatewayNoRedirect()
+        )
+        let unavailable = Failure(kind: .validation, message: "Attachment unavailable.")
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
+              let mime = http.mimeType, types.contains(mime),
+              let length = Int(exactly: http.expectedContentLength), (1...limit).contains(length),
+              http.value(forHTTPHeaderField: "X-Anuxeve-Retained-Root") == message.parentId,
+              http.value(forHTTPHeaderField: "X-Anuxeve-Attachment-Room") == message.conversationId,
+              http.value(forHTTPHeaderField: "X-Anuxeve-Attachment-Message") == message.id else { throw unavailable }
+        var data = Data()
+        data.reserveCapacity(length)
+        for try await byte in bytes {
+            guard data.count < length else { throw unavailable }
+            data.append(byte)
+            if data.count & 0x3fff == 0 { try Task.checkCancellation() }
+        }
+        try Task.checkCancellation()
+        guard data.count == length else { throw unavailable }
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        return RetainedReplyAttachmentData(bytes: data, mime: mime, digest: digest)
+    }
+
+    func renewRetainedReplyAttachment(_ message: WireChatMessage, content: RetainedReplyAttachmentData) async throws -> Date? {
+        struct Proof: Decodable {
+            let attachmentProofVersion, byteLength: Int
+            let userId, conversationId, messageId, retainedRootId, mediaType, sha256: String
+            let expiresAt: String?
+        }
+        let path = try retainedReplyAttachmentPath(message, proof: true)
+        let proof: Proof = try await signedFreshRead(path)
+        let unavailable = Failure(kind: .validation, message: "Attachment unavailable.")
+        guard proof.attachmentProofVersion == 1, proof.userId == userId,
+              proof.conversationId == message.conversationId, proof.messageId == message.id,
+              proof.retainedRootId == message.parentId, proof.mediaType == content.mime,
+              proof.sha256 == content.digest, proof.byteLength == content.bytes.count else { throw unavailable }
+        try Task.checkCancellation()
+        guard let stamp = proof.expiresAt else { return nil }
+        guard let until = PulseFormat.date(stamp), until > Date() else { throw unavailable }
+        return until
+    }
+
     func confirmDownloadedRoomAttachment(room: String, message: String, mime: String, length: Int64, digest: String) async throws {
         struct Proof: Decodable {
             let attachmentProofVersion: Int

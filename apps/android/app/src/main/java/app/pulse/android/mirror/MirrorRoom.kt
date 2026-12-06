@@ -6598,6 +6598,7 @@ private fun MirrorRetainedReplies(
     var attempt by remember { mutableStateOf(0) }
     var tick by remember { mutableStateOf(System.currentTimeMillis()) }
     var selected by remember { mutableStateOf<PulseRepository.RetainedReply?>(null) }
+    var selectedAttachment by remember { mutableStateOf<PulseRepository.RetainedReply?>(null) }
     var picture by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
     var pictureUntil by remember { mutableStateOf<Long?>(null) }
     var photoUnavailable by remember { mutableStateOf(false) }
@@ -6677,6 +6678,9 @@ private fun MirrorRetainedReplies(
                 Text("The original message was deleted. This thread is read-only.")
                 val snapshot = rows
                 when {
+                    selectedAttachment != null -> selectedAttachment?.let { reply ->
+                        RetainedReplyAttachment(repository, roomId, rootId, reply) { selectedAttachment = null }
+                    }
                     selected != null -> {
                         val image = picture
                         when {
@@ -6700,6 +6704,10 @@ private fun MirrorRetainedReplies(
                         itemsIndexed(visible, key = { _, reply -> reply.id }) { _, reply ->
                             if (reply.photo != null) {
                                 androidx.compose.material3.TextButton(onClick = { selected = reply }) { Text("View protected photo") }
+                            } else if (reply.attachmentKind != null) {
+                                androidx.compose.material3.TextButton(onClick = { selectedAttachment = reply }) {
+                                    Text(if (reply.attachmentKind == "voice") "Play voice message" else "Preview document")
+                                }
                             } else Text(reply.text)
                         }
                     }

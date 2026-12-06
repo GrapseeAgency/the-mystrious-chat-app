@@ -1787,6 +1787,58 @@ class PulseApi(
         }
     }
 
+    private fun retainedAttachmentPath(room: String, root: String, id: String, proof: Boolean): String? {
+        val identity = Regex("[A-Za-z0-9_-]{1,128}")
+        if (!gateway().startsWith("https://", ignoreCase = true) || !listOf(room, root, id).all(identity::matches) ||
+            root == id || id.startsWith("local_")) return null
+        return "/api/v2/rooms/$room/attachments/$id" + (if (proof) "/proof" else "") + "?retainedRoot=$root"
+    }
+
+    internal suspend fun retainedAttachment(room: String, root: String, id: String, kind: String):
+        PulseResult<app.pulse.domain.repository.PulseRepository.RetainedAttachment> {
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Attachment unavailable.")
+        val path = retainedAttachmentPath(room, root, id, false) ?: return unavailable
+        val types = when (kind) {
+            "file" -> setOf("text/plain", "text/csv")
+            "voice" -> setOf("audio/mp4","audio/x-m4a","audio/aac","audio/webm","audio/mpeg","audio/ogg","audio/wav","audio/x-wav")
+            else -> return unavailable
+        }
+        var mime: String? = null
+        return when (val response = downloadStoryBytes(path, types, confirmsBody = { headers, bytes ->
+            headers[HttpHeaders.ContentLength]?.toIntOrNull() == bytes.size && (kind != "file" || bytes.size <= 524288)
+        }) { headers ->
+            mime = headers[HttpHeaders.ContentType]?.substringBefore(';')
+            headers["X-Anuxeve-Retained-Root"] == root && headers["X-Anuxeve-Attachment-Room"] == room &&
+                headers["X-Anuxeve-Attachment-Message"] == id
+        }) {
+            is PulseResult.Failure -> response
+            is PulseResult.Success -> {
+                val type = mime ?: return unavailable
+                val digest = java.security.MessageDigest.getInstance("SHA-256").digest(response.value).joinToString("") { "%02x".format(it) }
+                PulseResult.Success(app.pulse.domain.repository.PulseRepository.RetainedAttachment(response.value, type, digest))
+            }
+        }
+    }
+
+    internal suspend fun retainedAttachmentProof(owner: String, room: String, root: String, id: String,
+        attachment: app.pulse.domain.repository.PulseRepository.RetainedAttachment): PulseResult<Long?> {
+        val path = retainedAttachmentPath(room, root, id, true)
+            ?: return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Attachment unavailable.")
+        return get(path, fresh = true) { raw ->
+            val json = PulseJson.parseToJsonElement(raw).jsonObject
+            val expiry = json["expiresAt"]
+            val at = if (expiry == JsonNull) null else
+                app.pulse.domain.sync.messageExpiryEpochMs((expiry as? JsonPrimitive)?.takeIf { it.isString }?.content)
+            requireReadContract(json["attachmentProofVersion"] == JsonPrimitive(1) &&
+                json["userId"] == JsonPrimitive(owner) && json["conversationId"] == JsonPrimitive(room) &&
+                json["messageId"] == JsonPrimitive(id) && json["retainedRootId"] == JsonPrimitive(root) &&
+                json["mediaType"] == JsonPrimitive(attachment.mime) && json["byteLength"] == JsonPrimitive(attachment.bytes.size) &&
+                json["sha256"] == JsonPrimitive(attachment.digest) && (expiry == JsonNull || at != null) &&
+                (at == null || at > System.currentTimeMillis()))
+            at
+        }
+    }
+
     internal suspend fun confirmReviewedRoomPhoto(owner: String, room: String, id: String, parent: String?,
         reviewed: String, length: Int, digest: String, retained: Boolean = false): PulseResult<Long?> {
         val identifier = Regex("[A-Za-z0-9_-]{1,128}")

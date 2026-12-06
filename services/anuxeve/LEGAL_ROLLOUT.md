@@ -128,10 +128,13 @@ view without composer actions. Ordinary photos have a separate opt-in
 read and digest receipt for the exact other-author reply, room, and erased
 root. Both apps use the protected connection and renew permission before
 displaying, without an offline fallback. Generic uploads, root media,
-view-once media, and other attachment lanes are unchanged. Do not produce
-these markers until the remaining reply attachment types have matching access
-contracts and the database can redact a root without cascading through
-other people's replies.
+view-once media, and other attachment lanes are unchanged. Plain text and
+CSV have an in-app preview and voice has foreground-only playback using the
+same scoped bytes and renewable access checks. Neither exports a file or
+falls back to cached bytes. PDF, archive and binary previews remain closed.
+Do not produce these markers until the remaining reply attachment types have
+matching access contracts and the database can redact a root without
+cascading through other people's replies.
 
 Full erasure still needs a lifecycle coordinator to fence new sign-ins,
 in-flight writes and deferred sends; a thread-preserving strategy for

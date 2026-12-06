@@ -9,6 +9,13 @@ import (
 	"time"
 )
 
+// Only previews with an in-app renderer are included. Standard routes,
+// including downloads for archived and binary files, are unchanged.
+const nativeRetainedDocumentVoice = `octet_length(a.payload) BETWEEN 1 AND 10485760 AND (
+ (coalesce(m.native_kind,'file')='file' AND m.media_type IN ('text/plain','text/csv') AND octet_length(a.payload)<=524288)
+ OR (m.native_kind='voice' AND m.media_type IN ('audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav'))
+)`
+
 var nativeAttachmentDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)
 
 // Downloaded bytes are not a renewed permission to open or play a file. Use
@@ -21,7 +28,8 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 		return err
 	}
 	room, message := r.PathValue("room"), r.PathValue("message")
-	if !nativeCursorID.MatchString(room) || !nativeCursorID.MatchString(message) {
+	root, valid := retainedAttachmentRoot(r)
+	if !valid || !nativeCursorID.MatchString(room) || !nativeCursorID.MatchString(message) {
 		return fail(http.StatusNotFound, "Attachment unavailable.")
 	}
 	ctx := r.Context()
@@ -33,10 +41,19 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 	if err := validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
+	predicate := nativeLiveOrdinaryAttachment
+	args := []any{room, owner, message}
+	expiryProjection := "m.expires_at"
+	if root != "" {
+		predicate = nativeRetainedReplyAttachment + " AND m.native_parent_id=$4 AND " + nativeRetainedDocumentVoice
+		args = append(args, root)
+		expiryProjection = "least(m.expires_at,(SELECT p.expires_at FROM messages p WHERE p.id=m.native_parent_id AND p.room_id=m.room_id))"
+	}
 	var media, digest string
 	var size int64
+	var expiresAt *time.Time
 	err = tx.QueryRowContext(ctx, `
-		SELECT m.media_type,a.digest,octet_length(a.payload)
+		SELECT m.media_type,a.digest,octet_length(a.payload),`+expiryProjection+`
 		FROM messages m JOIN rooms r ON r.id=m.room_id JOIN message_media a ON a.message_id=m.id
 		WHERE r.id=$1 AND m.id=$3
 			AND m.media_type IN ('application/pdf','application/zip','application/octet-stream','text/plain','text/csv',
@@ -45,7 +62,7 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 			AND (r.id !~ '^s_[0-9a-f]{32}$' OR EXISTS(
 				SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id AND n.owner_id=$2
 			))
-			AND `+nativeLiveOrdinaryAttachment, room, owner, message).Scan(&media, &digest, &size)
+			AND `+predicate, args...).Scan(&media, &digest, &size, &expiresAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return fail(http.StatusNotFound, "Attachment unavailable.")
 	}
@@ -59,7 +76,8 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 		return err
 	}
 	respond(w, http.StatusOK, map[string]any{"attachmentProofVersion": 1, "userId": owner,
-		"conversationId": room, "messageId": message, "mediaType": media, "byteLength": size, "sha256": digest})
+		"conversationId": room, "messageId": message, "mediaType": media, "byteLength": size, "sha256": digest,
+		"retainedRootId": root, "expiresAt": expiresAt})
 	return nil
 }
 
@@ -75,7 +93,7 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	room, message := r.PathValue("room"), r.PathValue("message")
 	query := r.URL.Query()
 	expected := query.Get("asset")
-	retainedRoot, valid := retainedPhotoRoot(r)
+	retainedRoot, valid := retainedAttachmentRoot(r)
 	unavailable := fail(http.StatusNotFound, "Photo unavailable.")
 	if !valid || !nativeHistoryID(room) || !nativeHistoryID(message) ||
 		len(query["asset"]) > 1 || (query.Has("asset") &&
@@ -94,7 +112,7 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	predicate := nativeLiveOrdinaryAttachment
 	args := []any{room, viewer, message}
 	if retainedRoot != "" {
-		predicate = nativeRetainedPhoto + " AND m.native_parent_id=$4"
+		predicate = nativeRetainedReplyAttachment + " AND m.native_parent_id=$4"
 		args = append(args, retainedRoot)
 	}
 	var media, digest, upload, root string

@@ -5,6 +5,7 @@ import PhotosUI
 import UniformTypeIdentifiers
 import CryptoKit
 import ImageIO
+import AVFoundation
 
 /// Chat room - native rebuild of the web conversation surface. Same outcome:
 /// emerald gradient bubbles for the viewer, material bubbles for others,
@@ -7953,13 +7954,18 @@ private struct RetainedRepliesSheet: View {
     @State private var unavailable = false
     @State private var retry = 0
     @State private var selectedPhoto: WireChatMessage?
+    @State private var selectedAttachment: WireChatMessage?
 
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
                 Text("The original message was deleted. This thread is read-only.")
                     .foregroundStyle(.secondary)
-                if let selectedPhoto, scenePhase == .active, session.isForeground {
+                if let selectedAttachment, scenePhase == .active, session.isForeground {
+                    RetainedReplyAttachmentView(session: session, message: selectedAttachment, visit: visit)
+                        .id(selectedAttachment.id)
+                    Button("Back to replies") { self.selectedAttachment = nil }
+                } else if let selectedPhoto, scenePhase == .active, session.isForeground {
                     RetainedReplyPhotoView(session: session, message: selectedPhoto, visit: visit)
                         .id(selectedPhoto.id)
                     Button("Back to replies") { self.selectedPhoto = nil }
@@ -7978,6 +7984,13 @@ private struct RetainedRepliesSheet: View {
                                             row.imagePath == nil && row.audioPath == nil && row.filePath == nil
                                         if row.kind == "image", row.imagePath != nil, row.viewOnce != true {
                                             Button("View protected photo") { selectedPhoto = row }
+                                        } else if row.viewOnce != true,
+                                                  (row.kind == "voice" && row.audioPath != nil ||
+                                                   row.kind == "file" && row.filePath != nil &&
+                                                    ["txt", "csv"].contains((row.fileName ?? "").split(separator: ".").last.map { $0.lowercased() } ?? "")) {
+                                            Button(row.kind == "voice" ? "Play voice message" : "Preview document") {
+                                                selectedAttachment = row
+                                            }
                                         } else {
                                             Text(verbatim: plain ? row.content : "Message content is unavailable in this view.")
                                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -8030,7 +8043,7 @@ private struct RetainedRepliesSheet: View {
                 }
             }
         }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { snapshot = nil; selectedPhoto = nil } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { snapshot = nil; selectedPhoto = nil; selectedAttachment = nil } }
         .onChange(of: session.sessionGeneration) { _, _ in snapshot = nil; dismiss() }
         .onDisappear { snapshot = nil }
     }
@@ -8098,5 +8111,104 @@ private struct RetainedReplyPhotoView: View {
             }
         }
         .onDisappear { image = nil }
+    }
+}
+
+
+/// The voice player and plain-text preview are foreground-only. Neither uses
+/// a file provider, share sheet, cached download, or a generic upload URL.
+private struct RetainedReplyAttachmentView: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let visit: UUID
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var text: String?
+    @State private var status: String?
+    @State private var player: AVAudioPlayer?
+    @State private var interrupted = false
+
+    var body: some View {
+        Group {
+            if let text {
+                ScrollView { Text(verbatim: text).frame(maxWidth: .infinity, alignment: .leading) }
+            } else if let status {
+                Text(status)
+            } else {
+                ProgressView("Checking attachment…")
+            }
+        }
+        .privacySensitive()
+        .modifier(PulseProfileOutputProtection {
+            if message.kind == "voice" {
+                player?.stop()
+                interrupted = true
+                status = "Playback stopped."
+            }
+        })
+        .task(id: "\(scenePhase)|\(session.sessionGeneration)") {
+            text = nil; status = nil; interrupted = false
+            guard let store = session.store else { return }
+            let epoch = session.sessionGeneration, client = session.api
+            let voice = message.kind == "voice"
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && !interrupted && scenePhase == .active && session.isForeground &&
+                    session.ownsSignedRoomRead(client, generation: epoch, store: store) &&
+                    session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit) &&
+                    (try? store.isDmRetired(message.conversationId)) == false
+            }
+            guard current() else { return }
+            let output = voice ? PulseProfilePlaybackLease.begin(onLoss: {
+                player?.stop()
+                interrupted = true
+                status = "Playback stopped."
+            }) : nil
+            if voice && output == nil { status = "Audio is in use."; return }
+            defer {
+                player?.stop(); player = nil; text = nil
+                output?.finish()
+            }
+            do {
+                let data = try await client.retainedReplyAttachment(message)
+                guard current() else { return }
+                if voice {
+                    let audio = try AVAudioPlayer(data: data.bytes)
+                    guard audio.duration.isFinite, (0.01...600).contains(audio.duration) else {
+                        status = "Voice message unavailable."; return
+                    }
+                    player = audio
+                    let clock = ContinuousClock()
+                    while current(), output?.active == true {
+                        let expiry = try await client.renewRetainedReplyAttachment(message, content: data)
+                        guard current(), output?.active == true else { return }
+                        let window = min(5.0, expiry?.timeIntervalSinceNow ?? 5.0)
+                        guard window > 0, audio.play() else { status = "Voice message unavailable."; return }
+                        status = "Playing voice message…"
+                        let until = clock.now.advanced(by: .seconds(window))
+                        while current(), audio.isPlaying, clock.now < until {
+                            try await Task.sleep(for: .milliseconds(60))
+                        }
+                        let finished = current() && !audio.isPlaying
+                        audio.pause()
+                        if finished { status = "Playback finished."; return }
+                    }
+                } else {
+                    guard let document = String(data: data.bytes, encoding: .utf8) else {
+                        status = "This document cannot be previewed."; return
+                    }
+                    while current() {
+                        let expiry = try await client.renewRetainedReplyAttachment(message, content: data)
+                        guard current() else { return }
+                        let window = min(5.0, expiry?.timeIntervalSinceNow ?? 5.0)
+                        guard window > 0 else { status = "Document unavailable."; return }
+                        text = document.isEmpty ? "(Empty document)" : document
+                        try await Task.sleep(for: .seconds(window))
+                        text = nil
+                    }
+                }
+            } catch {
+                if current() { status = "Attachment access could not be confirmed." }
+            }
+        }
+        .onDisappear { player?.stop(); player = nil; text = nil }
     }
 }

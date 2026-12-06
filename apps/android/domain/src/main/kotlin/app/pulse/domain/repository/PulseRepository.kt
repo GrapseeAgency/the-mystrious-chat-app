@@ -881,7 +881,13 @@ interface PulseRepository {
     suspend fun discardFailedThreadReply(conversationId: String, rootId: String, clientId: String): Result<Unit> = Result.failure(UnsupportedOperationException("Thread recovery unavailable"))
 
     /** GET /api/messages/{id}/thread?userId= → (parent, replies asc) - also upserts Room. */
-    data class RetainedReply(val id: String, val text: String, val expiresAtMs: Long?, val photo: String? = null)
+    data class RetainedReply(val id: String, val text: String, val expiresAtMs: Long?, val photo: String? = null,
+        val attachmentKind: String? = null)
+    data class RetainedAttachment(val bytes: ByteArray, val mime: String, val digest: String)
+    suspend fun loadRetainedAttachment(roomId: String, rootId: String, reply: RetainedReply): RetainedAttachment =
+        throw UnsupportedOperationException("Attachment unavailable.")
+    suspend fun renewRetainedAttachment(roomId: String, rootId: String, reply: RetainedReply, attachment: RetainedAttachment): Long? =
+        throw UnsupportedOperationException("Attachment unavailable.")
     data class RetainedPhoto(val bytes: ByteArray, val digest: String, val expiresAtMs: Long?)
     suspend fun readRetainedPhoto(roomId: String, rootId: String, reply: RetainedReply): RetainedPhoto =
         throw UnsupportedOperationException("Photo unavailable.")

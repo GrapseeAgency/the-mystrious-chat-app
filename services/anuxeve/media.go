@@ -107,16 +107,16 @@ const nativeLiveOrdinaryAttachment = `NOT m.native_view_once AND m.deleted_at IS
   WHERE p.id=m.native_parent_id AND p.room_id=m.room_id AND p.native_parent_id IS NULL
   AND p.deleted_at IS NULL AND (p.expires_at IS NULL OR p.expires_at>clock_timestamp())))`
 
-// Explicitly requested retained photos use only their exact scrubbed root.
-// Other attachment routes keep the original live-root predicate.
-const nativeRetainedPhoto = `NOT m.native_view_once AND m.deleted_at IS NULL
+// An explicit retained attachment request uses only its exact scrubbed root.
+// Unqualified routes keep the original live-root predicate.
+const nativeRetainedReplyAttachment = `NOT m.native_view_once AND m.deleted_at IS NULL
  AND (m.expires_at IS NULL OR m.expires_at>clock_timestamp())
  AND EXISTS(SELECT 1 FROM messages p
   WHERE p.id=m.native_parent_id AND p.room_id=m.room_id AND p.native_parent_id IS NULL
   AND p.sender_id<>m.sender_id AND (p.expires_at IS NULL OR p.expires_at>clock_timestamp())
   AND `+nativeRetainedThreadPredicate+`)`
 
-func retainedPhotoRoot(r *http.Request) (string, bool) {
+func retainedAttachmentRoot(r *http.Request) (string, bool) {
  q:=r.URL.Query()
  if !q.Has("retainedRoot"){return "",true}
  root:=q.Get("retainedRoot")
@@ -126,14 +126,14 @@ func retainedPhotoRoot(r *http.Request) (string, bool) {
 // Restrict the native photo lane to the exact ordinary photo displayed in
 // its room or still-accessible thread. Do not authorize a generic upload URL.
 func (s *server) readReviewedRoomPhoto(w http.ResponseWriter,r *http.Request,tx *sql.Tx,room,id string)error{
- q:=r.URL.Query();expected:=q.Get("asset"); root,valid:=retainedPhotoRoot(r)
+ q:=r.URL.Query();expected:=q.Get("asset"); root,valid:=retainedAttachmentRoot(r)
  if !valid||!nativeHistoryID(room)||!nativeHistoryID(id)||len(q["photo"])!=1||q.Get("photo")!="1"||
   len(q["asset"])>1||(expected!=""&&(!nativeMediaRE.MatchString(expected)||!oneOf(path.Ext(expected),".jpg",".png",".webp"))){
   return fail(404,"Photo unavailable.")
  }
  predicate:=nativeLiveOrdinaryAttachment
  args:=[]any{room,id}
- if root!=""{predicate=nativeRetainedPhoto+" AND m.native_parent_id=$3";args=append(args,root)}
+ if root!=""{predicate=nativeRetainedReplyAttachment+" AND m.native_parent_id=$3";args=append(args,root)}
  var media,upload string;var bytes []byte
  err:=tx.QueryRowContext(r.Context(),`SELECT m.media_type,coalesce((SELECT u.id FROM native_story_uploads u WHERE u.message_id=m.id),''),
   a.payload FROM messages m JOIN message_media a ON a.message_id=m.id
@@ -161,15 +161,29 @@ func (s *server) readAttachment(w http.ResponseWriter,r *http.Request)error{
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  if r.URL.Query().Has("photo"){return s.readReviewedRoomPhoto(w,r,tx,room,r.PathValue("message"))}
- if r.URL.Query().Has("retainedRoot"){return fail(404,"Attachment unavailable.")}
+ root,valid:=retainedAttachmentRoot(r)
+ if !valid{return fail(404,"Attachment unavailable.")}
+ predicate:=nativeLiveOrdinaryAttachment
+ args:=[]any{room,r.PathValue("message")}
+ if root!=""{
+  if !nativeCursorID.MatchString(room)||!nativeCursorID.MatchString(r.PathValue("message")){return fail(404,"Attachment unavailable.")}
+  predicate=nativeRetainedReplyAttachment+" AND m.native_parent_id=$3 AND "+nativeRetainedDocumentVoice
+  args=append(args,root)
+ }
  var name,kind string;var data []byte
- err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND "+nativeLiveOrdinaryAttachment,room,r.PathValue("message")).Scan(&name,&kind,&data)
+ err=tx.QueryRowContext(ctx,"SELECT m.file_name,m.media_type,a.payload FROM messages m JOIN message_media a ON a.message_id=m.id WHERE m.room_id=$1 AND m.id=$2 AND "+predicate,args...).Scan(&name,&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Attachment unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  w.Header().Set("Vary","Authorization")
  w.Header().Set("X-Content-Type-Options","nosniff")
  w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
+ if root!=""{
+  w.Header().Set("X-Anuxeve-Retained-Root",root)
+  w.Header().Set("X-Anuxeve-Attachment-Room",room)
+  w.Header().Set("X-Anuxeve-Attachment-Message",r.PathValue("message"))
+  w.Header().Set("Content-Length",strconv.Itoa(len(data)))
+ }
  w.Header().Set("Content-Type",kind)
  w.Header().Set("Content-Disposition",mime.FormatMediaType("attachment",map[string]string{"filename":name}))
  w.WriteHeader(200);_,_=w.Write(data);return nil
