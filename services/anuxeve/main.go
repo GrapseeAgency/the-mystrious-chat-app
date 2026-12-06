@@ -490,6 +490,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/stories/{story}/view",s.nativeStoryViewed)
  route(m,"GET /api/stories/{story}/view",s.nativeStoryViewers)
  route(m,"GET /api/stories/{story}/starlink/{target}",s.nativeLinkedStoryOpen)
+ route(m,"GET /api/v2/stories/{story}/presentation",s.nativeStoryPresentation)
  route(m,"POST /api/uploads",s.nativeStoryUpload)
  route(m,"GET /api/uploads/{file}",s.nativeStoryUploadRead)
  route(m,"GET /api/v2/stories",s.stories)

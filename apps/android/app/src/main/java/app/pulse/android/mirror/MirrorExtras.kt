@@ -527,8 +527,6 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     var actionError by remember { mutableStateOf<String?>(null) }
     var deletedIds by remember { mutableStateOf(emptySet<String>()) }
     val visibleGroup = group.copy(stories = group.stories.filterNot { it.id in deletedIds })
-    val canPlay = playbackEnabled && confirmDelete == null && viewersFor == null &&
-        constellationFor == null && !deleting && actionError == null
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val machine = remember(group.user?.id) { StoryViewerStateMachine(group.user?.id) }
     val audioPrivacy=app.pulse.feature.stories.rememberStoryAudioPrivacy()
@@ -540,6 +538,16 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     var soundtrackAudible by remember(story?.id) { mutableStateOf(false) }
     var videoReadyId by remember(story?.id) { mutableStateOf<String?>(null) }
     val phase by lifecycle.currentStateFlow.collectAsState()
+    val access = app.pulse.feature.stories.rememberStoryPresentationAccess(story?.id, state.current?.userId, owner,
+        playbackEnabled && phase.isAtLeast(Lifecycle.State.RESUMED), owns = { ownsVideo() },
+        resolve = { id, author -> requireNotNull(videoAccount).storyPresentationLease(id, author) })
+    val canPlay = access.isCurrent && playbackEnabled && confirmDelete == null && viewersFor == null &&
+        constellationFor == null && !deleting && actionError == null
+    LaunchedEffect(access.isCurrent) {
+        if (!access.isCurrent) {
+            videoReadyId = null; confirmDelete = null; viewersFor = null; constellationFor = null
+        }
+    }
     LaunchedEffect(machine,phase,playbackEnabled) {
         if(!playbackEnabled||!phase.isAtLeast(Lifecycle.State.RESUMED))machine.on(StoryViewerInput.LeaveOffFeedStory)
     }
@@ -590,12 +598,10 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             val latest=machine.state.value.current?.story
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val markAccount = if (video || needsPhoto) {
-                videoAccount?.takeIf { ownsVideo() } ?: return@repeatOnLifecycle
-            } else account
+            val markAccount = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: return@repeatOnLifecycle
             val result = markAccount.markStoryViewed(mark.storyId)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (repository.attachmentSessionKey() != owner || ((video || needsPhoto) && !ownsVideo())) return@repeatOnLifecycle
+            if (!access.currentNow() || !ownsVideo()) return@repeatOnLifecycle
             result.fold(
                 onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
                 onFailure = { machine.on(StoryViewerInput.ViewMarkFailed(mark.storyId)) },
@@ -608,6 +614,11 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         if (viewersFor != null && viewersFor != story?.id) viewersFor = null
     }
     LaunchedEffect(state.dismissed) { if (state.dismissed) onDismiss() }
+    if (story != null && !access.isCurrent) {
+        app.pulse.feature.stories.StoryAccessGate(access,
+            onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = onDismiss)
+        return
+    }
     val tapZones:@Composable ()->Unit={
         Row(Modifier.fillMaxSize()) {
             Box(
@@ -638,19 +649,19 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                 app.pulse.feature.stories.VideoStoryStage(
                     story, lifecycle, !canPlay || state.paused, showCaption = false,
                     showSoundtrackControl = false, soundtrackAudible = soundtrackAudible, audioPrivacy=audioPrivacy,
-                    owns = { ownsVideo() },
+                    owns = { access.currentNow() && ownsVideo() && machine.state.value.current?.story?.id == story.id },
                     load = {
-                        val bound = videoAccount?.takeIf { ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
+                        val bound = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
                         bound.downloadStoryVideo(story.id, requireNotNull(story.videoPath)).getOrThrow()
                     },
                     onProgress = { point, playing ->
-                        if (ownsVideo() && machine.state.value.current?.story?.id == story.id) {
+                        if (access.currentNow() && ownsVideo() && machine.state.value.current?.story?.id == story.id) {
                             videoProgress = point
                             if (playing) videoReadyId = story.id
                         }
                     },
                     onFinish = {
-                        if (ownsVideo() && canPlay && machine.state.value.current?.story?.id == story.id) {
+                        if (access.currentNow() && ownsVideo() && canPlay && machine.state.value.current?.story?.id == story.id) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     },
@@ -661,14 +672,14 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         }else if(story!=null&&photoVisible){
             androidx.compose.runtime.key(story.id,story.imagePath,photoAttempt) {
                 app.pulse.feature.stories.StoryPhotoStage(story.id,story.imagePath,story.caption,
-                    owns = { ownsVideo() },
+                    owns = { access.currentNow() && ownsVideo() && machine.state.value.current?.story?.id == story.id },
                     load = { path ->
-                        val bound = videoAccount?.takeIf { ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
+                        val bound = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: throw IllegalStateException("Story playback session changed")
                         bound.downloadStoryPhoto(story.id, path).getOrThrow()
                     },
                     onDisplayed={
                         val latest=machine.state.value.current?.story
-                        if(latest?.id==story.id&&latest?.imagePath==story.imagePath&&ownsVideo()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
+                        if(access.currentNow()&&latest?.id==story.id&&latest?.imagePath==story.imagePath&&ownsVideo()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
                             viewersFor==null&&constellationFor==null&&confirmDelete==null&&!deleting&&actionError==null)photoReady=true
                     },
                     onRetry={photoAttempt++},

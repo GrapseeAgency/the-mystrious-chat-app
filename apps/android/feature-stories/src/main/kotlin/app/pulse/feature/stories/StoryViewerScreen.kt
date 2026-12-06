@@ -147,12 +147,24 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     LaunchedEffect(machine,phase) {
         if(!phase.isAtLeast(Lifecycle.State.RESUMED))machine.on(StoryViewerInput.LeaveOffFeedStory)
     }
+    val access = rememberStoryPresentationAccess(state.current?.story?.id, state.current?.userId, playbackSession?.owner,
+        phase.isAtLeast(Lifecycle.State.RESUMED), owns = {
+            playbackSession != null && storiesVm.acceptsComposer(playbackSession)
+        }, resolve = { id, author ->
+            storiesVm.storyPresentationLease(id, author, requireNotNull(playbackSession))
+        })
+    LaunchedEffect(access.isCurrent) {
+        if (!access.isCurrent) {
+            videoReadyId = null; viewersOpen = false; viewersTarget = null
+            constellationTarget = null; confirmDelete = false; deleteTarget = null
+        }
+    }
     val activePhoto=state.current?.story?.takeIf(::requiresStoryPhoto)
-    val photoVisible=!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)&&session!=null&&storiesVm.acceptsComposer(session)
+    val photoVisible=access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)&&session!=null&&storiesVm.acceptsComposer(session)
     var photoAttempt by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible){mutableStateOf(0)}
     var photoReady by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible,photoAttempt){mutableStateOf(false)}
     val waitingForPhoto=activePhoto!=null&&!photoReady
-    val autoBlocked=blocked||waitingForPhoto
+    val autoBlocked=blocked||waitingForPhoto||!access.isCurrent
 
     LaunchedEffect(machine, lifecycle, groups, flags.loadedOnce) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -184,22 +196,23 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     // D6: mark non-mine stories as viewed the moment they are DISPLAYED
     // (not after 5s); confirmation and the single retry are driven by the machine.
-    LaunchedEffect(state.pendingMark,lifecycle,blocked,videoReadyId,photoReady,photoVisible,activePhoto?.imagePath,state.current?.story?.id) {
+    LaunchedEffect(state.pendingMark,lifecycle,blocked,access.isCurrent,videoReadyId,photoReady,photoVisible,activePhoto?.imagePath,state.current?.story?.id) {
         val mark = state.pendingMark ?: return@LaunchedEffect
-        if (blocked || session == null) return@LaunchedEffect
+        if (blocked || !access.currentNow()) return@LaunchedEffect
         val selected=state.current?.story ?: return@LaunchedEffect
         if(selected.id!=mark.storyId)return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if (video && videoReadyId != mark.storyId) return@LaunchedEffect
-        val targetSession = (if (video || requiresStoryPhoto(selected)) playbackSession else session) ?: return@LaunchedEffect
+        val targetSession = playbackSession ?: return@LaunchedEffect
         if(requiresStoryPhoto(selected)&&(!photoVisible||!photoReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
-            if(!storiesVm.acceptsComposer(targetSession)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
+            if(!access.currentNow()||!storiesVm.acceptsComposer(targetSession)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 viewersOpen||constellationTarget!=null||confirmDelete||deleting||deleteError!=null||
                 (selected.expiresAtEpochMs>0 && selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
             val result = storiesVm.markViewed(mark.storyId, targetSession)
             currentCoroutineContext().ensureActive()
+            if (!access.currentNow()) return@repeatOnLifecycle
             result.fold(onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },
                 onFailure = { machine.on(StoryViewerInput.ViewMarkFailed(mark.storyId)) })
         }
@@ -211,6 +224,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     val current = state.current
     val group = current?.let { state.groups.getOrNull(it.groupIndex) }
+    if (current != null && !access.isCurrent) {
+        StoryAccessGate(access, onSkip = { machine.on(StoryViewerInput.TapNext) }, onClose = onClose)
+        return
+    }
 
     // Drag-down dismiss visuals (>110px or >550px/s - machine constants).
     val dragY = remember { Animatable(0f) }
@@ -287,15 +304,21 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
             current.story.isVideo && playbackSession != null -> androidx.compose.runtime.key(current.story.id) {
                 VideoStoryStage(current.story, lifecycle, state.paused || blocked, audioPrivacy=audioPrivacy,
-                    owns = { storiesVm.acceptsComposer(playbackSession) },
-                    load = { storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), playbackSession).getOrThrow() },
+                    owns = { access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                        machine.state.value.current?.story?.id == current.story.id },
+                    load = {
+                        if (!access.currentNow()) throw CancellationException("Story presentation ended")
+                        storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), playbackSession).getOrThrow()
+                    },
                     onProgress = { point, playing ->
-                        if (storiesVm.acceptsComposer(playbackSession) && machine.state.value.current?.story?.id == current.story.id) {
+                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                            machine.state.value.current?.story?.id == current.story.id) {
                             videoProgress = point
                             if (playing) videoReadyId = current.story.id
                         }
                     }, onFinish = {
-                        if (storiesVm.acceptsComposer(playbackSession) && machine.state.value.current?.story?.id == current.story.id && !blocked) {
+                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                            machine.state.value.current?.story?.id == current.story.id && !blocked) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     })
@@ -310,12 +333,16 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     StoryPhotoStage(
                         storyId=current.story.id,
                         imagePath=current.story.imagePath,
-                        owns = { storiesVm.acceptsComposer(playbackSession) },
-                        load = { path -> storiesVm.downloadStoryPhoto(current.story.id, path, playbackSession).getOrThrow() },
+                        owns = { access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
+                        machine.state.value.current?.story?.id == current.story.id },
+                        load = { path ->
+                            if (!access.currentNow()) throw CancellationException("Story presentation ended")
+                            storiesVm.downloadStoryPhoto(current.story.id, path, playbackSession).getOrThrow()
+                        },
                         caption=current.story.caption,
                         onDisplayed={
                             val latest=machine.state.value.current?.story
-                            if(latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&
+                            if(access.currentNow()&&latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&
                                 storiesVm.acceptsComposer(playbackSession)&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
                                 !viewersOpen&&constellationTarget==null&&!confirmDelete&&!deleting&&deleteError==null){
                                 photoReady=true

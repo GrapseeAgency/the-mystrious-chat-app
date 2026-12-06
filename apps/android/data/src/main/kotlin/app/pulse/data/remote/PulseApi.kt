@@ -3108,6 +3108,24 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story)
                 .also{graph->require(graph.candidateCursor==candidateCursor)}
         }
+    suspend fun storyPresentationLease(owner: String, story: String, author: String): PulseResult<Int> {
+        val id = Regex("[a-zA-Z0-9_-]{1,128}")
+        if (!id.matches(story) || !id.matches(author) || owner.isBlank())
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story access could not be confirmed.")
+        return get("/api/v2/stories/$story/presentation?requesterId=" + anuxeveQuery(owner) +
+            "&authorId=" + anuxeveQuery(author), fresh = true) {
+            val body = PulseJson.parseToJsonElement(it).jsonObject
+            val duration = (body["validForMs"] as? JsonPrimitive)?.content?.toIntOrNull()
+            require(body["presentationVersion"] == JsonPrimitive(1) &&
+                body["viewerId"] == JsonPrimitive(owner) && body["storyId"] == JsonPrimitive(story) &&
+                body["authorId"] == JsonPrimitive(author) && duration != null && duration in 0..8000 &&
+                body["validForMs"] == JsonPrimitive(duration) && body["allowed"] == JsonPrimitive(duration > 0)) {
+                "Story access could not be confirmed."
+            }
+            duration
+        }
+    }
+
     suspend fun openLinkedStory(owner:String, root:String, target:String, author:String):PulseResult<app.pulse.protocol.StoryItemDto> {
         val storyID=Regex("[a-zA-Z0-9_-]{1,128}")
         if (root == target || !storyID.matches(root) || !storyID.matches(target) || author.isBlank())

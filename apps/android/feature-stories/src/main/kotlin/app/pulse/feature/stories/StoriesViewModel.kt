@@ -196,6 +196,13 @@ class StoriesViewModel @Inject constructor(
         return result
     }
 
+    suspend fun storyPresentationLease(id: String, author: String, session: ComposerSession): Result<Int> {
+        requireComposer(session)
+        val lease = session.account.storyPresentationLease(id, author)
+        requireComposer(session)
+        return lease
+    }
+
     suspend fun downloadStoryPhoto(id: String, path: String, session: ComposerSession): Result<ByteArray> {
         requireComposer(session)
         val result = session.account.downloadStoryPhoto(id, path)

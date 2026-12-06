@@ -33,6 +33,18 @@ struct StoryViewerView: View {
     @State private var photoAttempt=UUID()
     @State private var displayedPhoto:PhotoKey?
     @State private var failedPhoto:PhotoKey?
+    @State private var presentationGrant:PresentationGrant?
+    @State private var presentationStatus:PresentationStatus = .checking
+    @State private var presentationAttempt=UUID()
+
+    private enum PresentationStatus: Equatable { case checking, retry, unavailable }
+    private struct PresentationTarget:Equatable {
+        let story:String,author:String,account:UUID
+    }
+    private struct PresentationGrant:Equatable {
+        let target:PresentationTarget
+        let deadline:Int64
+    }
 
     private struct PhotoKey:Hashable{
         let story:String,path:String
@@ -59,7 +71,65 @@ struct StoryViewerView: View {
             ownerAPI.authToken?.isEmpty == false
     }
 
-    private var playbackBlocked: Bool { !ownsPresentation || scenePhase != .active || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+    private var presentationTarget:PresentationTarget? {
+        guard let current=machine.state.current,!current.id.isEmpty,!current.userId.isEmpty else{return nil}
+        return PresentationTarget(story:current.id,author:current.userId,account:ownerEpoch)
+    }
+    private var presentationCurrent:Bool {
+        guard ownsPresentation,session.isForeground,scenePhase == .active,let grant=presentationGrant else{return false}
+        return grant.target==presentationTarget&&grant.deadline>playbackNow
+    }
+    private var presentationTaskID:String {
+        let target=presentationTarget
+        return "\(target?.story ?? "")|\(target?.author ?? "")|\(ownerEpoch)|\(scenePhase)|\(session.isForeground)|\(ownsPresentation)|\(presentationAttempt)"
+    }
+    private var playbackBlocked: Bool { !presentationCurrent || viewersOpen || constellation != nil || confirmDelete || !operations.pending.isEmpty || deleteError != nil }
+
+    private func renewPresentation() async {
+        guard !Task.isCancelled else{return}
+        presentationGrant=nil;presentationStatus = .checking
+        guard ownsPresentation,session.isForeground,scenePhase == .active,let target=presentationTarget else{return}
+        func current()->Bool {
+            !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&presentationTarget==target
+        }
+        while current(){
+            let started=playbackNow
+            do {
+                let ttl=try await ownerAPI.storyPresentationLease(story:target.story,author:target.author)
+                guard current() else{return}
+                if ttl==0{presentationGrant=nil;presentationStatus = .unavailable;return}
+                let deadline=started+Int64(ttl)
+                let remaining=deadline-playbackNow
+                guard remaining>0 else{presentationGrant=nil;presentationStatus = .retry;return}
+                presentationGrant=PresentationGrant(target:target,deadline:deadline)
+                let milliseconds=min(4_000,max(700,remaining/2))
+                try await Task.sleep(nanoseconds:UInt64(milliseconds)*1_000_000)
+            } catch {
+                guard current() else{return}
+                if !presentationCurrent{presentationGrant=nil;presentationStatus = .retry;return}
+                do {try await Task.sleep(nanoseconds:600_000_000)}catch{return}
+            }
+        }
+    }
+
+    private var accessGate: some View {
+        VStack(spacing: 12) {
+            switch presentationStatus {
+            case .checking:
+                ProgressView().tint(.white)
+                Text("Checking story access…")
+            case .retry:
+                Text("Story access couldn’t be confirmed.")
+            case .unavailable:
+                Text("This story is no longer available.")
+            }
+            if presentationStatus != .checking {
+                Button("Check again") { presentationAttempt=UUID() }.buttonStyle(.bordered)
+            }
+            Button("Next story") { machine.tapNext() }.buttonStyle(.bordered)
+            Button("Close",action:onClose).buttonStyle(.bordered)
+        }.foregroundStyle(.white).padding(24)
+    }
     private var currentPhoto:PhotoKey?{
         guard let current=machine.state.current,needsPhoto(current),let path=current.story.imagePath,!path.isEmpty else{return nil}
         return PhotoKey(story:current.id,path:path,account:ownerEpoch,attempt:photoAttempt,gateway:ownerAPI.baseURL)
@@ -121,7 +191,7 @@ struct StoryViewerView: View {
         ZStack {
             Color.black.ignoresSafeArea()
 
-            if ownsPresentation, let current = machine.state.current {
+            if presentationCurrent, let current = machine.state.current {
                 stage(for: current)
                     .offset(y: dragY)
                     .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
@@ -142,8 +212,24 @@ struct StoryViewerView: View {
                         .padding(.vertical, 8)
                         .background(Capsule().fill(Color.black.opacity(0.55)))
                 }
+            } else if scenePhase == .active, presentationTarget != nil {
+                accessGate
             } else {
                 ProgressView().tint(.white.opacity(0.6))
+            }
+        }
+        .task(id: presentationTaskID) { await renewPresentation() }
+        .task(id: presentationGrant) {
+            guard let grant=presentationGrant else{return}
+            let remaining=max(0,grant.deadline-playbackNow)
+            do {try await Task.sleep(nanoseconds:UInt64(remaining)*1_000_000)}catch{return}
+            guard !Task.isCancelled,presentationGrant==grant else{return}
+            presentationGrant=nil;presentationStatus = .retry
+        }
+        .onChange(of:presentationCurrent) { _, allowed in
+            if !allowed {
+                videoReadyID=nil;resetPhoto();viewersOpen=false;viewersStoryId=nil;viewersCursor=nil
+                constellation=nil;confirmDelete=false;deleteStoryId=nil
             }
         }
         .overlay(alignment: .bottom) {
@@ -181,6 +267,7 @@ struct StoryViewerView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
+                presentationGrant=nil
                 holdTask?.cancel()
                 holdStarted = false
                 dragging = false
@@ -252,15 +339,16 @@ struct StoryViewerView: View {
                                     soundtrack: current.story.music, videoSticker: current.story.videoSticker,
                                     videoFilter: current.story.videoFilter,audioPrivacy:audioPrivacy,
                                     load: {
-                                        guard ownsPresentation, !Task.isCancelled else { throw CancellationError() }
+                                        guard presentationCurrent, machine.state.current?.id==current.id,
+                                              !Task.isCancelled else { throw CancellationError() }
                                         let file = try await api.downloadStoryVideo(id: current.id, path: path)
-                                        guard ownsPresentation, !Task.isCancelled else {
+                                        guard presentationCurrent, machine.state.current?.id==current.id, !Task.isCancelled else {
                                             try? FileManager.default.removeItem(at: file)
                                             throw CancellationError()
                                         }
                                         return file
                                     }) { fraction, playing in
-                        guard ownsPresentation, machine.state.current?.id == current.id else { return }
+                        guard presentationCurrent, machine.state.current?.id == current.id else { return }
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
                     } onFinish: {

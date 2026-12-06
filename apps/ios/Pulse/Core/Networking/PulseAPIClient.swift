@@ -1858,6 +1858,33 @@ public struct PulseAPIClient: Sendable {
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
+    func storyPresentationLease(story: String, author: String) async throws -> Int {
+        struct Proof: Decodable {
+            let presentationVersion: Int
+            let viewerId: String
+            let storyId: String
+            let authorId: String
+            let allowed: Bool
+            let validForMs: Int
+        }
+        let invalid = Failure(kind: .validation, message: "Story access could not be confirmed.")
+        let pattern = "^[a-zA-Z0-9_-]{1,128}$"
+        guard authToken?.isEmpty == false, !userId.isEmpty,
+              story.range(of: pattern, options: .regularExpression) != nil,
+              author.range(of: pattern, options: .regularExpression) != nil else { throw invalid }
+        var request = URLRequest(url: url("/api/v2/stories/\(q(story))/presentation?requesterId=\(q(userId))&authorId=\(q(author))"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "GET"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        try Task.checkCancellation()
+        let proof = try decoder.decode(Proof.self, from: data)
+        guard proof.presentationVersion == 1, proof.viewerId == userId, proof.storyId == story,
+              proof.authorId == author, (0...8000).contains(proof.validForMs),
+              proof.allowed == (proof.validForMs > 0) else { throw invalid }
+        return proof.validForMs
+    }
+
     func openLinkedStory(root: String, target: String, author: String) async throws -> WireStoryItem {
         struct Receipt: Decodable {
             let openVersion: Int

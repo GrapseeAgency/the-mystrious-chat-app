@@ -7371,6 +7371,9 @@ class PulseRepositoryImpl constructor(
                     )
                 }
 
+            override suspend fun storyPresentationLease(storyId: String, authorId: String): Result<Int> =
+                signedGatewayResult(inSignedGateway(binding) { it.storyPresentationLease(account.owner, storyId, authorId) })
+
             override suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
                 when (val response = inSignedGateway(binding) { it.downloadStoryPhoto(storyId, imagePath) }) {
                     is PulseResult.Success -> Result.success(response.value)
