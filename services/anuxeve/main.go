@@ -508,6 +508,8 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/push/register",s.nativePushRegistration)
  route(m,"GET /api/settings",s.nativeSettings)
  route(m,"PATCH /api/settings",s.nativePatchSettings)
+ route(m,"GET /api/anuxeve/chat-appearance",s.nativePaidChatTheme)
+ route(m,"PATCH /api/anuxeve/chat-appearance",s.nativePaidChatTheme)
  route(m,"GET /api/v2/chat-preferences",s.chatPreferences)
  route(m,"PATCH /api/v2/chat-preferences",s.saveChatPreferences)
  route(m,"GET /api/stories",s.nativeStories)

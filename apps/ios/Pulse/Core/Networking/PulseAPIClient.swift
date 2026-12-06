@@ -2657,6 +2657,25 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
+    func nativePaidChatTheme() async throws -> NativePaidChatTheme {
+        let r: NativePaidChatTheme = try await signedFreshRead("/api/anuxeve/chat-appearance")
+        guard r.confirms(owner: userId) else { throw Failure(kind: .validation, message: "Chat appearance was not confirmed.") }
+        return r
+    }
+
+    func saveNativePaidChatTheme(_ theme: PaidChatLook, revision: Int64) async throws -> NativePaidChatTheme {
+        guard !userId.isEmpty, authToken?.isEmpty == false, (0..<Int64.max).contains(revision) else {
+            throw Failure(kind: .validation, message: "Review chat appearance again before saving.")
+        }
+        let raw = try await patchRaw("/api/anuxeve/chat-appearance", body: ["theme": theme.rawValue, "revision": revision],
+                                     rejectsRedirects: true)
+        let r = try decoder.decode(NativePaidChatTheme.self, from: raw)
+        guard r.confirms(owner: userId), r.theme == theme, r.revision == revision || r.revision == revision + 1 else {
+            throw Failure(kind: .validation, message: "Chat appearance was not confirmed.")
+        }
+        return r
+    }
+
     public func anuxeveSupport(ticketId:String?=nil,cursor:String?=nil) async throws -> AnuxeveSupportReceipt{
         let r:AnuxeveSupportReceipt=try await signedFreshRead("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? cursor.map{"?cursor="+q($0)} ?? ""))
         guard r.confirmed(owner:userId,expected:ticketId),r.pageCursor==cursor,ticketId != nil || r.ticket == nil else{throw Failure(kind:.validation,message:"Support receipt not confirmed.")}
@@ -8374,6 +8393,24 @@ public struct AnuxeveSecurityReceipt:Decodable,Sendable{
     var review:String?=nil
     var reviewVersion:Int?=nil
     var revokedFromReview:String?=nil
+}
+
+enum PaidChatLook: String, Decodable, CaseIterable, Sendable {
+    case standard, aurora, neon, ember
+}
+
+struct NativePaidChatTheme: Decodable, Sendable {
+    let version: Int
+    let ownerId: String
+    let theme: PaidChatLook
+    let revision: Int64
+    let canCustomize: Bool
+    let displayForMillis: Int64
+
+    func confirms(owner: String) -> Bool {
+        version == 1 && !owner.isEmpty && ownerId == owner && (0..<Int64.max).contains(revision) &&
+            (canCustomize ? (1...25_000).contains(displayForMillis) : theme == .standard && displayForMillis == 0)
+    }
 }
 
 public struct AnuxeveUploadQuota:Decodable,Sendable{let ownerId:String,tier:String,utcDay:String,usedBytes:Int64,limitBytes:Int64?,remainingBytes:Int64?,resetsAt:String}

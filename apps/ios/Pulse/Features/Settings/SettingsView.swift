@@ -189,6 +189,7 @@ struct SettingsView: View {
             if let owner = session.viewer?.id {
                 AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
                 NativeStoreMembershipPanel(session: session).id(session.sessionGeneration)
+                NativePaidChatAppearancePanel(session: session).id(session.sessionGeneration)
                 NativeCommunitiesEntry(session: session).id(session.sessionGeneration)
                 AnuxeveSecurityPanel(session: session).id(session.sessionGeneration)
             }
@@ -3120,5 +3121,160 @@ private struct RoomTimerSettingsPicker: View {
 
     private func title(for room: WireConversationSummary) -> String {
         room.name ?? room.members.first(where: { $0.id != session.viewer?.id })?.name ?? "Chat"
+    }
+}
+
+extension PaidChatLook {
+    var label: String { self == .standard ? "Default" : rawValue.capitalized }
+
+    var gradient: LinearGradient {
+        let colors: [Color] = switch self {
+        case .aurora: [Color(red: 0.09, green: 0.24, blue: 0.26), Color(red: 0.17, green: 0.16, blue: 0.32)]
+        case .neon: [Color(red: 0.10, green: 0.18, blue: 0.27), Color(red: 0.06, green: 0.14, blue: 0.22)]
+        case .ember: [Color(red: 0.28, green: 0.15, blue: 0.11), Color(red: 0.22, green: 0.14, blue: 0.23)]
+        case .standard: [PulseTheme.emberBubbleOutgoing, PulseTheme.emberBubbleOutgoing]
+        }
+        return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
+    }
+
+    var ink: Color {
+        switch self {
+        case .aurora: Color(red: 0.89, green: 1, blue: 0.96)
+        case .neon: Color(red: 0.57, green: 0.95, blue: 1)
+        case .ember: Color(red: 1, green: 0.90, blue: 0.80)
+        case .standard: .white
+        }
+    }
+}
+private struct PaidChatLookKey: EnvironmentKey {
+    static let defaultValue: PaidChatLook? = nil
+}
+extension EnvironmentValues {
+    var paidChatLook: PaidChatLook? {
+        get { self[PaidChatLookKey.self] }
+        set { self[PaidChatLookKey.self] = newValue }
+    }
+}
+
+struct PaidChatLookLease {
+    let id = UUID()
+    let state: NativePaidChatTheme
+    let deadline: ContinuousClock.Instant
+    let api: PulseAPIClient
+    let epoch: UUID
+
+    init(_ state: NativePaidChatTheme, started: ContinuousClock.Instant, api: PulseAPIClient, epoch: UUID) {
+        self.state = state
+        deadline = started.advanced(by: .milliseconds(state.displayForMillis))
+        self.api = api
+        self.epoch = epoch
+    }
+
+    var active: Bool { state.canCustomize && ContinuousClock().now < deadline }
+
+    @MainActor func accountMatches(_ session: PulseSession) -> Bool {
+        epoch == session.sessionGeneration && session.viewer?.id == api.userId &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken
+    }
+}
+
+@MainActor
+private struct NativePaidChatAppearancePanel: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseRaisedContrast) private var raisedContrast
+    @State private var lease: PaidChatLookLease?
+    @State private var choice: PaidChatLook?
+    @State private var choiceRevision: Int64?
+    @State private var request: PaidChatLook?
+    @State private var notice: String?
+    @State private var retry = 0
+
+    private var reviewed: PaidChatLookLease? {
+        guard phase == .active, let lease, lease.active, lease.accountMatches(session) else { return nil }
+        return lease
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if reviewed != nil || notice != nil || request != nil {
+                Text("Paid chat looks").font(.subheadline.weight(.semibold))
+                Text("Only you see this look. Your chat wallpaper and tint stay as they are.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if let reviewed {
+                let selected = choiceRevision == reviewed.state.revision ? choice ?? reviewed.state.theme : reviewed.state.theme
+                if choice != nil && choiceRevision != reviewed.state.revision {
+                    Text("Chat appearance changed elsewhere. Choose your look again.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Picker("Chat look", selection: Binding(get: { selected }, set: { choice = $0; choiceRevision = reviewed.state.revision })) {
+                    ForEach(PaidChatLook.allCases, id: \.self) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.menu).disabled(request != nil)
+                if selected != .standard {
+                    Text("Message preview").font(.subheadline).foregroundStyle(raisedContrast ? .white : selected.ink)
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                        .background {
+                            if raisedContrast {
+                                RoundedRectangle(cornerRadius: 12).fill(PulseTheme.emberBubbleOutgoing)
+                            } else {
+                                RoundedRectangle(cornerRadius: 12).fill(selected.gradient)
+                            }
+                        }
+                }
+                Button(request == nil ? "Apply look" : "Saving…") { request = selected }
+                    .buttonStyle(.bordered).disabled(request != nil || selected == reviewed.state.theme)
+            }
+            if let notice {
+                Text(notice).font(.caption).foregroundStyle(.secondary)
+                Button("Reload look") { choice = nil; self.notice = nil; retry += 1 }
+            }
+        }
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL):\(phase):\(retry):\(request != nil)") {
+            guard phase == .active, request == nil else { return }
+            let api = session.api, epoch = session.sessionGeneration
+            while owns(api, epoch), request == nil {
+                let started = ContinuousClock().now
+                let state = try? await api.nativePaidChatTheme()
+                guard owns(api, epoch), request == nil else { return }
+                lease = state.map { PaidChatLookLease($0, started: started, api: api, epoch: epoch) }
+                do { try await Task.sleep(for: .seconds(15)) } catch { return }
+            }
+        }
+        .task(id: lease?.id) {
+            guard let lease, lease.state.canCustomize else { return }
+            do { try await ContinuousClock().sleep(until: lease.deadline) } catch { return }
+            if self.lease?.id == lease.id { self.lease = nil }
+        }
+        .task(id: request) { await save() }
+        .onChange(of: phase) { _, current in
+            if current != .active { lease = nil; request = nil; choice = nil }
+        }
+    }
+
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
+        !Task.isCancelled && phase == .active && session.sessionGeneration == epoch &&
+            session.viewer?.id == api.userId && api.authToken?.isEmpty == false &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken
+    }
+
+    private func save() async {
+        guard let request else { return }
+        guard let reviewed, reviewed.state.revision == choiceRevision else { self.request = nil; return }
+        let api = reviewed.api, epoch = reviewed.epoch
+        guard owns(api, epoch) else { self.request = nil; return }
+        notice = nil
+        let started = ContinuousClock().now
+        let result = try? await api.saveNativePaidChatTheme(request, revision: reviewed.state.revision)
+        guard owns(api, epoch), self.request == request else { return }
+        self.request = nil
+        if let result {
+            lease = PaidChatLookLease(result, started: started, api: api, epoch: epoch)
+            choice = nil
+        } else {
+            lease = nil
+            notice = "Change not confirmed. Review the current look before saving again."
+        }
     }
 }

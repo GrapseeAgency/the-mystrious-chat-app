@@ -2314,6 +2314,7 @@ internal fun MirrorRoom(
     val roomTheme = convThemes[groupId]
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val roomTint = roomTheme?.tint
+    val paidLook = currentPaidChatLook(repository, viewerId, readingEnabled && !isNotebook)
     val glowTop = when {
         roomTint == "emerald" -> Color(0x2B10B981)
         roomTint == "rose" -> Color(0x29F43F5E)
@@ -2625,6 +2626,7 @@ internal fun MirrorRoom(
                             MirrorBubbleRow(
                                 message = entry.message,
                                 mine = mine,
+                                paidLook = paidLook,
                                 head = entry.head,
                                 isGroup = isGroup,
                                 viewerId = viewerId,
@@ -4771,6 +4773,7 @@ private fun MirrorPhraseManager(
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private fun MirrorBubbleRow(
+    paidLook: PaidChatLook?,
     message: Message,
     mine: Boolean,
     head: Boolean,
@@ -4804,8 +4807,12 @@ private fun MirrorBubbleRow(
 ) {
     val inlineAccent = BotanicalChrome.accent
     val incomingInk = BotanicalChrome.text
-    val outgoingInk = app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
     val raisedContrast = app.pulse.ui.LocalPulseHighContrast.current
+    val colorLook = paidLook?.takeIf {
+        mine && !raisedContrast && message.kind == Message.Kind.TEXT && message.deletedAt == null &&
+            message.mask == null && !message.anon && !message.viewOnce && interactiveMessageEffect(message) == null
+    }
+    val outgoingInk = colorLook?.ink ?: app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
     val outgoingStatusInk = if (raisedContrast) outgoingInk else MirrorArt.InkFaint
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
     val interactiveEffect = interactiveMessageEffect(message)
@@ -4917,7 +4924,8 @@ private fun MirrorBubbleRow(
                             } else {
                                 Modifier
                                     .mirrorBubbleShape(mine, message.deletedAt != null)
-                                    .mirrorBubbleBackground(mine, message.deletedAt != null)
+                                    .then(if (colorLook != null) Modifier.background(colorLook.brush())
+                                          else Modifier.mirrorBubbleBackground(mine, message.deletedAt != null))
                             },
                         )
                         .then(if (mentionsMe) Modifier.border(2.dp, inlineAccent.copy(alpha = 0.68f), mirrorBubbleShapeOf(mine, deleted = false)) else Modifier)

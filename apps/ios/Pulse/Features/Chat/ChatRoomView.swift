@@ -467,6 +467,36 @@ private struct RoomContent: View {
     // R2-B - the veil reads the app scene (the native blur/hidden signal).
     @Environment(\.scenePhase) private var scenePhase
 
+    @State private var paidChatLease: PaidChatLookLease?
+
+    private var paidLookEnabled: Bool {
+        scenePhase == .active && departureEpoch == nil && conversation.isSelf != true &&
+            viewModel.readSessionGeneration == session.sessionGeneration && session.viewer?.id != nil
+    }
+
+    private var currentPaidLook: PaidChatLook? {
+        guard paidLookEnabled, let lease = paidChatLease, lease.active,
+              lease.accountMatches(session) else { return nil }
+        return lease.state.theme == .standard ? nil : lease.state.theme
+    }
+
+    private func refreshPaidLook() async {
+        let api = session.api, epoch = session.sessionGeneration
+        func owns() -> Bool {
+            !Task.isCancelled && paidLookEnabled && session.sessionGeneration == epoch &&
+                session.viewer?.id == api.userId && session.api.baseURL == api.baseURL &&
+                session.api.authToken == api.authToken
+        }
+        paidChatLease = nil
+        while owns() {
+            let started = ContinuousClock().now
+            let state = try? await api.nativePaidChatTheme()
+            guard owns() else { return }
+            paidChatLease = state.map { PaidChatLookLease($0, started: started, api: api, epoch: epoch) }
+            do { try await Task.sleep(for: .seconds(state?.canCustomize == true ? 15 : 60)) } catch { return }
+        }
+    }
+
     private var readSurfaceObscured: Bool {
         let messageSurface = threadRoot != nil || forwardSource != nil || infoTarget != nil ||
             lightbox != nil || reactionTarget != nil || whoReactedOpen
@@ -570,6 +600,15 @@ private struct RoomContent: View {
 
     var body: some View {
         chatBodyStyled14
+            .environment(\.paidChatLook, currentPaidLook)
+            .task(id: "\(session.sessionGeneration):\(session.api.baseURL):\(paidLookEnabled)") {
+                await refreshPaidLook()
+            }
+            .task(id: paidChatLease?.id) {
+                guard let lease = paidChatLease, lease.state.canCustomize else { return }
+                do { try await ContinuousClock().sleep(until: lease.deadline) } catch { return }
+                if paidChatLease?.id == lease.id { paidChatLease = nil }
+            }
             .background(PulseWindowPrivacyShield(policy: { [weak model = viewModel, weak settings = prefs,
                                                           weak liveSession = session, room = conversation.id] in
                 guard let model, let settings, let liveSession,
@@ -3400,6 +3439,13 @@ private extension View {
 /// voice/image/file/system renderings, "Seen" under the viewer's tail.
 struct BubbleView: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
+    @Environment(\.paidChatLook) private var paidChatLook
+    private var outgoingLook: PaidChatLook? {
+        guard mine, !raisedContrast, message.kind == "text", message.deletedAt == nil,
+              message.mask == nil, message.anon != true, message.poll == nil, message.viewOnce != true,
+              PulseRemediationLogic.effectOfPayload(message.payload) == nil else { return nil }
+        return paidChatLook
+    }
     private func bubbleSecondaryInk(_ opacity: Double) -> Color {
         raisedContrast ? Color.white : Color.white.opacity(opacity)
     }
@@ -3719,12 +3765,17 @@ struct BubbleView: View {
                         .textSelection(.enabled)
                         .accessibilityLabel("Emoji message: \(message.content)")
                 } else {
-                    PulseBubbleBody(
+                    let formatted = PulseBubbleBody(
                         content: message.content,
                         cacheKey: message.id,
                         memberNames: memberNames,
                         mine: mine,
                     )
+                    if let look = outgoingLook {
+                        formatted.foregroundStyle(look.ink)
+                    } else {
+                        formatted
+                    }
                 }
             }
         }
@@ -4051,6 +4102,7 @@ struct BubbleView: View {
     }
 
     private var bubbleFill: some ShapeStyle {
+        if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
         // EMB-I bubbles: outgoing #17110D, incoming #2E2824 (flat, no mint).
         if mine {
             return AnyShapeStyle(PulseTheme.emberBubbleOutgoing)

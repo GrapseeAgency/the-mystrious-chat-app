@@ -11406,6 +11406,10 @@ class PulseRepositoryImpl constructor(
                 signedGatewayResult(inSignedGateway(scope) { it.claimNativePlaySubscription(owner, reference, nonce) })
             override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveMembership(owner, subject) })
+            override suspend fun nativePaidChatTheme() =
+                signedGatewayResult(inSignedGateway(scope) { it.nativePaidChatTheme(owner) })
+            override suspend fun saveNativePaidChatTheme(theme: String, revision: Long) =
+                signedGatewayResult(inSignedGateway(scope) { it.saveNativePaidChatTheme(owner, theme, revision) })
             override suspend fun anuxeveAnalytics(days: Int) =
                 signedGatewayResult(inSignedGateway(scope) { it.anuxeveAnalytics(owner, days) })
             override suspend fun anuxeveUploadQuota() =

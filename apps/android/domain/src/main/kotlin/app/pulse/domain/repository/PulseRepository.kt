@@ -1517,6 +1517,10 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveChangePassword(current: String, next: String, operation: String): Result<app.pulse.protocol.AnuxevePasswordChangeReceipt> =
         Result.failure(UnsupportedOperationException("Account security unavailable"))
+    suspend fun nativePaidChatTheme(): Result<app.pulse.protocol.NativePaidChatTheme> =
+        Result.failure(IllegalStateException("Chat appearance unavailable."))
+    suspend fun saveNativePaidChatTheme(theme: String, revision: Long): Result<app.pulse.protocol.NativePaidChatTheme> =
+        Result.failure(IllegalStateException("Chat appearance unavailable."))
     suspend fun anuxeveMembership(subject:String):Result<app.pulse.protocol.AnuxeveMembership?> = Result.success(null)
     fun boundProfileExpression(): PulseRepository? = null
     suspend fun anuxeveExpression(subject:String):Result<app.pulse.protocol.AnuxeveExpressionReceipt?> = Result.success(null)

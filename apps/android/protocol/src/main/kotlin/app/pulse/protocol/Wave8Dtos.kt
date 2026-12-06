@@ -1274,3 +1274,16 @@ data class NativePlayStoreClaim(
         return this
     }
 }
+
+@Serializable
+data class NativePaidChatTheme(
+    val version: Int, val ownerId: String, val theme: String, val revision: Long,
+    val canCustomize: Boolean, val displayForMillis: Long,
+) {
+    fun confirmed(owner: String): NativePaidChatTheme {
+        require(version == 1 && ownerId == owner && owner.isNotBlank() && revision in 0L until Long.MAX_VALUE)
+        require(theme in setOf("standard", "aurora", "neon", "ember") &&
+            (if (canCustomize) displayForMillis in 1L..25_000L else theme == "standard" && displayForMillis == 0L))
+        return this
+    }
+}

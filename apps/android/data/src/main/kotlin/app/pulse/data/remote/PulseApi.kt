@@ -3966,6 +3966,18 @@ class PulseApi(
         post("/api/anuxeve/support/receipt",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId)
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
+    suspend fun nativePaidChatTheme(owner: String): PulseResult<app.pulse.protocol.NativePaidChatTheme> =
+        get("/api/anuxeve/chat-appearance", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePaidChatTheme.serializer(), it).confirmed(owner)
+        }
+
+    suspend fun saveNativePaidChatTheme(owner: String, theme: String, revision: Long): PulseResult<app.pulse.protocol.NativePaidChatTheme> =
+        patch("/api/anuxeve/chat-appearance", buildJsonObject { put("theme", theme); put("revision", revision) }) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePaidChatTheme.serializer(), it).confirmed(owner).also {
+                require(it.theme == theme && (it.revision == revision || it.revision == revision + 1))
+            }
+        }
+
     suspend fun anuxeveAnalytics(owner:String,days:Int):PulseResult<app.pulse.protocol.AnuxeveAnalyticsReceipt> = get("/api/anuxeve/membership/analytics?days="+days){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAnalyticsReceipt.serializer(),it).confirmed(owner,days)}
     suspend fun anuxeveUploadQuota(owner:String):PulseResult<app.pulse.protocol.AnuxeveUploadQuota> = get("/api/anuxeve/membership/upload-quota"){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveUploadQuota.serializer(),it).confirmed(owner)}
     suspend fun revokeCurrentSignIn(owner: String): PulseResult<Unit> =
