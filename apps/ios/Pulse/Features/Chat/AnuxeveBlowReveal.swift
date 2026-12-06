@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 /// Short-lived noise detector. Only aggregate levels survive each callback.
-private final class StoryBlowDetector: @unchecked Sendable {
+private final class MagicBlowDetector: @unchecked Sendable {
     private let lock = NSLock()
     private var floor = 0.012
     private var seen = 0.0
@@ -48,8 +48,11 @@ private final class MagicBlowCapture {
     private var engine: AVAudioEngine?
     private var sessionBefore: (AVAudioSession.Category, AVAudioSession.Mode, AVAudioSession.CategoryOptions)?
     private var displaced: (() -> Void)?
+    private var inputPorts: Set<String> = []
 
-    func start(_ owner: UUID, displaced handler: @escaping () -> Void, detected: @escaping @MainActor () -> Void) -> Bool {
+    func start(_ owner: UUID, displaced handler: @escaping () -> Void,
+               inputChanged: @escaping @MainActor () -> Void,
+               detected: @escaping @MainActor () -> Void) -> Bool {
         if let previous = id {
             let old = displaced
             stop(previous)
@@ -59,13 +62,18 @@ private final class MagicBlowCapture {
         guard session.category != .playAndRecord, session.category != .record,
               session.mode != .voiceChat, session.mode != .videoChat,
               session.isInputAvailable, !session.isOtherAudioPlaying,
-              PulseAudioOwnership.shared.acquire(owner) else { return false }
+              PulseAudioOwnership.shared.acquireIfIdle(owner) else { return false }
         id = owner
         displaced = handler
         sessionBefore = (session.category, session.mode, session.categoryOptions)
         do {
             try session.setCategory(.record, mode: .measurement)
             try session.setActive(true)
+            inputPorts = Set(session.currentRoute.inputs.map(\.uid))
+            guard !inputPorts.isEmpty else {
+                stop(owner)
+                return false
+            }
             let candidate = AVAudioEngine()
             let input = candidate.inputNode
             let format = input.outputFormat(forBus: 0)
@@ -73,13 +81,14 @@ private final class MagicBlowCapture {
                 stop(owner)
                 return false
             }
-            let detector = StoryBlowDetector()
+            let detector = MagicBlowDetector()
             input.installTap(onBus: 0, bufferSize: 960, format: format) { buffer, _ in
                 if detector.sample(buffer) {
                     Task { @MainActor in
                         guard self.id == owner else { return }
+                        let sameInput = self.inputIsCurrent(owner)
                         self.stop(owner)
-                        detected()
+                        if sameInput { detected() } else { inputChanged() }
                     }
                 }
             }
@@ -93,9 +102,17 @@ private final class MagicBlowCapture {
         }
     }
 
+    func inputIsCurrent(_ owner: UUID) -> Bool {
+        let session = AVAudioSession.sharedInstance()
+        return id == owner && session.category == .record && session.mode == .measurement &&
+            AVCaptureDevice.authorizationStatus(for: .audio) == .authorized &&
+            session.isInputAvailable && !inputPorts.isEmpty && inputPorts == Set(session.currentRoute.inputs.map(\.uid))
+    }
+
     func stop(_ owner: UUID) {
         guard id == owner else { return }
         id = nil
+        inputPorts = []
         defer { PulseAudioOwnership.shared.release(owner) }
         let running = engine
         engine = nil
@@ -160,6 +177,8 @@ struct AnuxeveBlowReveal: View {
             let capture = MagicBlowCapture.shared
             guard capture.start(ticket, displaced: {
                 if intent == ticket { cancel() }
+            }, inputChanged: {
+                if intent == ticket { stopForInputChange() }
             }, detected: {
                 guard intent == ticket, MagicInputLease.owns(ticket) else { return }
                 guard scenePhase == .active, UIApplication.shared.applicationState == .active else {
@@ -185,8 +204,21 @@ struct AnuxeveBlowReveal: View {
             if next != .active { cancel() }
             if next == .background { permissionRequest = nil }
         }
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in cancel() }
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification)) { _ in cancel() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification)
+            .receive(on: DispatchQueue.main)) { _ in
+            if listening, let intent, !MagicBlowCapture.shared.inputIsCurrent(intent) { stopForInputChange() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: DispatchQueue.main)) { note in
+            if listening,
+               note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt == AVAudioSession.InterruptionType.began.rawValue {
+                stopForInputChange()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.mediaServicesWereResetNotification)
+            .receive(on: DispatchQueue.main)) { _ in
+            if listening { stopForInputChange() }
+        }
         .onDisappear { permissionRequest = nil; cancel() }
     }
 
@@ -203,6 +235,11 @@ struct AnuxeveBlowReveal: View {
         default:
             feedback = "Allow microphone access in Settings or tap to reveal."
         }
+    }
+
+    private func stopForInputChange() {
+        feedback = "Microphone changed or was interrupted. Tap again to listen or tap to reveal."
+        cancel()
     }
 
     private func cancel() {

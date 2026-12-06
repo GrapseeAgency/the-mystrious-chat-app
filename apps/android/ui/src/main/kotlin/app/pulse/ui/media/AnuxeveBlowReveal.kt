@@ -45,6 +45,7 @@ import kotlin.math.sqrt
 
 /** UI-only DSP: samples live in one reused buffer, with no file or network path. */
 private val magicBlowRecorder = Mutex()
+private enum class BlowResult { Detected, Quiet, InputChanged, Unavailable }
 
 @Composable
 internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color, reveal: () -> Unit) {
@@ -68,7 +69,7 @@ internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color,
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(armed, lifecycle) {
+    LaunchedEffect(armed, lifecycle, messageId, content) {
         if (!armed) return@LaunchedEffect
         if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             armed = false
@@ -95,8 +96,8 @@ internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color,
                     armed = false
                     return@repeatOnLifecycle
                 }
-                val detected = try {
-                    magicBlowRecorder.withLock { listenForBlow(app) }
+                val result = try {
+                    magicBlowRecorder.withLock { listenForBlow(app, manager) }
                 } finally {
                     ownership.release(audioTicket)
                 }
@@ -104,8 +105,12 @@ internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color,
                     return@repeatOnLifecycle
                 }
                 armed = false
-                if (detected) latestReveal()
-                else feedback = "No clear blow detected. Try again or tap to reveal."
+                when (result) {
+                    BlowResult.Detected -> latestReveal()
+                    BlowResult.Quiet -> feedback = "No clear blow detected. Try again or tap to reveal."
+                    BlowResult.InputChanged -> feedback = "Microphone changed. Tap again to listen or tap to reveal."
+                    BlowResult.Unavailable -> feedback = "Microphone unavailable. You can still tap to reveal."
+                }
             }
         } finally {
             MagicInputLease.release(displace)
@@ -124,29 +129,49 @@ internal fun AnuxeveBlowReveal(messageId: String, content: String, color: Color,
     feedback?.let { Text(it, color = color, fontSize = 11.sp) }
 }
 
-private suspend fun listenForBlow(context: Context): Boolean = withContext(Dispatchers.IO) {
-    if (android.os.Build.VERSION.SDK_INT < 23) return@withContext false
+private suspend fun listenForBlow(context: Context, audio: AudioManager): BlowResult = withContext(Dispatchers.IO) {
+    if (android.os.Build.VERSION.SDK_INT < 23) return@withContext BlowResult.Unavailable
     val rate = 16_000
     val minSize = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
     if (minSize <= 0 || ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-        return@withContext false
+        return@withContext BlowResult.Unavailable
     }
     var recorder: AudioRecord? = null
     try {
         val active = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, rate, AudioFormat.CHANNEL_IN_MONO,
             AudioFormat.ENCODING_PCM_16BIT, maxOf(minSize, 3_200))
         recorder = active
-        if (active.state != AudioRecord.STATE_INITIALIZED) return@withContext false
+        if (active.state != AudioRecord.STATE_INITIALIZED) return@withContext BlowResult.Unavailable
         active.startRecording()
-        if (active.recordingState != AudioRecord.RECORDSTATE_RECORDING) return@withContext false
+        if (active.recordingState != AudioRecord.RECORDSTATE_RECORDING) return@withContext BlowResult.Unavailable
         val samples = ShortArray(320)
         val began = android.os.SystemClock.elapsedRealtime()
+        var inputDevice: Int? = null
+        var nextInputCheck = began
+        fun sameInput(): Boolean = inputDevice != null && active.routedDevice?.id == inputDevice &&
+            audio.mode == AudioManager.MODE_NORMAL && !audio.isMicrophoneMute &&
+            active.recordingState == AudioRecord.RECORDSTATE_RECORDING &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         var floor = 0.012
         var sustained = 0
         while (android.os.SystemClock.elapsedRealtime() - began < 7_000) {
             currentCoroutineContext().ensureActive()
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now >= nextInputCheck) {
+                nextInputCheck = now + 75
+                if (inputDevice == null) {
+                    inputDevice = active.routedDevice?.id
+                    if (inputDevice == null) {
+                        if (now - began >= 350) return@withContext BlowResult.Unavailable
+                        nextInputCheck = now
+                        delay(8)
+                        continue
+                    }
+                }
+                if (!sameInput()) return@withContext BlowResult.InputChanged
+            }
             val count = active.read(samples, 0, samples.size, AudioRecord.READ_NON_BLOCKING)
-            if (count < 0) return@withContext false
+            if (count < 0) return@withContext BlowResult.Unavailable
             if (count <= 1) { delay(8); continue }
             var squares = 0.0
             var crossings = 0
@@ -162,14 +187,16 @@ private suspend fun listenForBlow(context: Context): Boolean = withContext(Dispa
                 floor = (floor * 0.82 + rms * 0.18).coerceIn(0.006, 0.08)
             } else {
                 sustained = if (rms > maxOf(0.055, floor * 2.8) && noiseRate > 0.16) sustained + count else 0
-                if (sustained >= rate / 10) return@withContext true
+                if (sustained >= rate / 10) {
+                    return@withContext if (sameInput()) BlowResult.Detected else BlowResult.InputChanged
+                }
             }
         }
-        false
+        BlowResult.Quiet
     } catch (canceled: CancellationException) {
         throw canceled
     } catch (_: Exception) {
-        false
+        BlowResult.Unavailable
     } finally {
         recorder?.let { runCatching { it.stop() }; it.release() }
     }

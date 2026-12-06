@@ -7792,8 +7792,11 @@ struct AnuxeveInteractiveMessage: View {
                     .accessibilityHint("Tap to read the message.")
                     .magicRevealSwipe(enabled: showSwipe && revealPhase == .active, sensitivity: sensitivity, reveal: reveal)
                     .disabled(revealPhase != .active)
-                    if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
-                    if showBlow { AnuxeveBlowReveal(reveal: reveal) }
+                    Group {
+                        if showShake { AnuxeveShakeReveal(sensitivity: sensitivity, reveal: reveal) }
+                        if showBlow { AnuxeveBlowReveal(reveal: reveal) }
+                    }
+                    .id(content)
                 } else {
                     Text(content).textSelection(.enabled)
                     Button { revealed = false } label: {

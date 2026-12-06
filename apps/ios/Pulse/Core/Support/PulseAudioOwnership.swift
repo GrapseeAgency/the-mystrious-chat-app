@@ -25,6 +25,14 @@ final class PulseAudioOwnership {
         return true
     }
 
+    /// Optional gesture capture must not interrupt a playing note or soundtrack.
+    func acquireIfIdle(_ token: UUID) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard owner == nil else { return false }
+        owner = token
+        return true
+    }
+
     func acquirePlayback(_ token:UUID, pause:@escaping ()->Void)->Bool {
         lock.lock(); defer{lock.unlock()}
         guard owner==nil || owner==token else{return false}

@@ -54,8 +54,10 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 Text(if (gestures.swipe) "Swipe or tap · visual only" else "Tap to reveal · visual only",
                     color = color.copy(alpha = .8f), fontSize = 11.sp)
             }
-            if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal)
-            if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal)
+            key(id, content, lifecycle) {
+                if (gestures.shake) AnuxeveShakeReveal(id, content, color, gestures.sensitivity, reveal)
+                if (gestures.blow) AnuxeveBlowReveal(id, content, color, reveal)
+            }
         } else {
             Text(content, color = color, fontSize = 15.sp, lineHeight = 20.sp)
             Text("Cover again", color = color, fontSize = 12.sp, modifier = Modifier.heightIn(min = 48.dp)
