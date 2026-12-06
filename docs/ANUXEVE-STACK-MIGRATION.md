@@ -279,3 +279,15 @@ message. The artifact is for source review, not the destination roster
 command. Before importing, establish a policy that limits migrated content
 to the reviewed audience even after membership changes, and reconcile
 unread state, ordering conflicts, and destination message keys.
+
+For destination key reconciliation, generate the roster separately from the
+same source and use `history-group-message-preflight PRIVATE_ROSTER_PATH`
+with the group-message plan on stdin. Set both independently reviewed
+`ANUXEVE_HISTORY_GROUP_PLAN_SHA256` and
+`ANUXEVE_HISTORY_GROUP_MESSAGE_PLAN_SHA256`, plus the source, map, namespace
+and explicit destination settings. Keep the roster in a private directory.
+The command validates exact audience binding and per-room ordering, then
+checks represented rosters and candidate message keys in one read-only
+database snapshot. Existing keys are conflicts, not successful replays.
+No destination rows are written, and this does not establish an access
+policy for future group members.
