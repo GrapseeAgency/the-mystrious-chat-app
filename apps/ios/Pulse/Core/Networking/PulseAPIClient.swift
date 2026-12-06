@@ -1510,7 +1510,7 @@ public struct PulseAPIClient: Sendable {
               let root = message.parentId, root != message.id, !message.id.hasPrefix("local_"),
               [root, message.conversationId, message.id].allSatisfy({ $0.range(of: valid, options: .regularExpression) != nil }),
               message.deletedAt == nil, message.viewOnce != true, PulseRemediationLogic.isAlive(message.expiresAt),
-              (message.kind == "file" && message.filePath != nil || message.kind == "voice" && message.audioPath != nil) else {
+              (message.kind == "file" && message.filePath != nil || message.kind == "audio" && message.audioPath != nil) else {
             throw Failure(kind: .validation, message: "Attachment unavailable.")
         }
         return "/api/v2/rooms/\(message.conversationId)/attachments/\(message.id)" +
@@ -1519,7 +1519,7 @@ public struct PulseAPIClient: Sendable {
 
     func retainedReplyAttachment(_ message: WireChatMessage) async throws -> RetainedReplyAttachmentData {
         let address = url(try retainedReplyAttachmentPath(message, proof: false))
-        let voice = message.kind == "voice"
+        let voice = message.kind == "audio"
         let types: Set<String> = voice
             ? ["audio/mp4","audio/x-m4a","audio/aac","audio/webm","audio/mpeg","audio/ogg","audio/wav","audio/x-wav"]
             : ["text/plain","text/csv","application/pdf"]

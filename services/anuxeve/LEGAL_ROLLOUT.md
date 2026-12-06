@@ -243,3 +243,14 @@ PostgreSQL blocks new writes to these categories once approved processing
 has begun, while allowing existing reminders to be safely cancelled. This
 does not erase old copies on offline devices or in backups, and it does
 not mark the deletion request complete.
+
+### Device copies of protected room attachments
+
+New temporary document and voice downloads on Android and iOS use an
+app-private directory bound to the exact account, gateway and credential.
+On confirmed credential retirement, the app blocks further copies in that
+scope, detaches the directory from its live name and removes it. Local
+sign-out also retires its temporary copies. Lost connectivity alone is
+not confirmation of retirement. Neither the drafts database nor copies
+explicitly shared outside the app are part of this cleanup. Old files
+created before scope binding are not attributed to an account by guessing.

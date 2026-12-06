@@ -16,7 +16,7 @@ const nativeRetainedDocumentVoice = `octet_length(a.payload) BETWEEN 1 AND 10485
   ((m.media_type IN ('text/plain','text/csv') AND octet_length(a.payload)<=524288)
    OR (m.media_type='application/pdf' AND octet_length(a.payload) BETWEEN 5 AND 4194304
     AND substring(a.payload FROM 1 FOR 5)=convert_to('%PDF-','UTF8'))))
- OR (m.native_kind='voice' AND m.media_type IN ('audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav'))
+ OR (m.native_kind='audio' AND m.media_type IN ('audio/mp4','audio/x-m4a','audio/aac','audio/webm','audio/mpeg','audio/ogg','audio/wav','audio/x-wav'))
 )`
 
 var nativeAttachmentDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)

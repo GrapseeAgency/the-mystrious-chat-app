@@ -4546,21 +4546,16 @@ class PulseRepositoryImpl constructor(
         val citedPath = if (audio) message.audioPath else message.filePath
         val expectedKind = if (audio) app.pulse.domain.model.Message.Kind.VOICE else app.pulse.domain.model.Message.Kind.FILE
         val suffixes = if (audio) "m4a|aac|webm|mp3|ogg|wav" else "pdf|zip|txt|csv|bin"
-        val scratchPrefix = if (audio) "chataudio-" else "chatdoc-"
-        fun live() = signedGatewayCurrent(binding) && !message.isDeleted && !message.viewOnce &&
+        val mediaScope = PrivateRoomCopies.scope(binding.account.gateway, binding.account.owner, binding.credential)
+        fun live() = PrivateRoomCopies.available(mediaScope) && signedGatewayCurrent(binding) && !message.isDeleted && !message.viewOnce &&
             (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
         fun unavailable() = Result.failure<app.pulse.domain.repository.ChatDocumentCopy>(IllegalStateException("Document unavailable."))
         if (!live() || message.kind != expectedKind ||
             !room.matches(Regex("[A-Za-z0-9_-]{1,128}")) || !id.matches(Regex("[A-Za-z0-9_-]{1,128}")) ||
             id.startsWith("local_") || citedPath == null || (citedPath != route && !citedPath.removePrefix("/api/uploads/")
                 .matches(Regex("[a-f0-9]{32}[.]($suffixes)")))) return@withContext unavailable()
-        val root = java.io.File(context.cacheDir, if (audio) "chat-audio" else "downloads")
-        if (!root.isDirectory && !root.mkdirs() && !root.isDirectory) return@withContext unavailable()
-        val before = System.currentTimeMillis() - 30 * 60_000L
-        root.listFiles()?.filter { it.isDirectory && it.name.startsWith(scratchPrefix) && it.lastModified() in 1L until before }
-            ?.forEach { it.deleteRecursively() }
-        val temporary = java.io.File(root, scratchPrefix + java.util.UUID.randomUUID())
-        if (!temporary.mkdir()) return@withContext unavailable()
+        val temporary = PrivateRoomCopies.newDirectory(context, mediaScope, audio, ::live)
+            ?: return@withContext unavailable()
         var keep = false
         try {
             val response = inSignedGateway(binding) {
@@ -4569,7 +4564,7 @@ class PulseRepositoryImpl constructor(
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!live()) return@withContext unavailable()
             signedGatewayResult(response).also { keep = it.isSuccess }
-        } finally { if (!keep) temporary.deleteRecursively() }
+        } finally { if (!keep) PrivateRoomCopies.discard(temporary) }
     }
 
     override suspend fun downloadMedia(filePath: String): Result<String> = withContext(Dispatchers.IO) {
@@ -5381,7 +5376,7 @@ class PulseRepositoryImpl constructor(
             val photo = row.imagePath.takeIf { row.kind == "image" && row.viewOnce != true && row.audioPath == null && row.filePath == null }
             val kind = when {
                 row.viewOnce == true -> null
-                row.kind == "voice" && row.audioPath != null -> "voice"
+                row.kind == "audio" && row.audioPath != null -> "voice"
                 row.kind == "file" && row.filePath != null && row.fileName?.substringAfterLast('.')?.lowercase() in setOf("txt", "csv", "pdf") -> "file"
                 else -> null
             }

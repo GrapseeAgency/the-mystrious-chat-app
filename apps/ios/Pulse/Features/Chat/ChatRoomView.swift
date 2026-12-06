@@ -7985,10 +7985,10 @@ private struct RetainedRepliesSheet: View {
                                         if row.kind == "image", row.imagePath != nil, row.viewOnce != true {
                                             Button("View protected photo") { selectedPhoto = row }
                                         } else if row.viewOnce != true,
-                                                  (row.kind == "voice" && row.audioPath != nil ||
+                                                  (row.kind == "audio" && row.audioPath != nil ||
                                                    row.kind == "file" && row.filePath != nil &&
                                                     ["txt", "csv", "pdf"].contains((row.fileName ?? "").split(separator: ".").last.map { $0.lowercased() } ?? "")) {
-                                            Button(row.kind == "voice" ? "Play voice message" : "Preview document") {
+                                            Button(row.kind == "audio" ? "Play voice message" : "Preview document") {
                                                 selectedAttachment = row
                                             }
                                         } else {
@@ -8142,7 +8142,7 @@ private struct RetainedReplyAttachmentView: View {
         }
         .privacySensitive()
         .modifier(PulseProfileOutputProtection {
-            if message.kind == "voice" {
+            if message.kind == "audio" {
                 player?.stop()
                 interrupted = true
                 status = "Playback stopped."
@@ -8152,7 +8152,7 @@ private struct RetainedReplyAttachmentView: View {
             text = nil; pdf = nil; status = nil; interrupted = false
             guard let store = session.store else { return }
             let epoch = session.sessionGeneration, client = session.api
-            let voice = message.kind == "voice"
+            let voice = message.kind == "audio"
             @MainActor func current() -> Bool {
                 !Task.isCancelled && !interrupted && scenePhase == .active && session.isForeground &&
                     session.ownsSignedRoomRead(client, generation: epoch, store: store) &&

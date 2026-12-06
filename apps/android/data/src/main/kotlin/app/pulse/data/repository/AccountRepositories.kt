@@ -33,7 +33,8 @@ class AccountRepositories @Inject constructor(
     // an in-flight transaction. Room/Datastore handles are reused on return.
     private val databases = mutableMapOf<String, PulseDatabase>()
     private val preferences = mutableMapOf<String, PulsePrefsLocalStore>()
-    private data class Binding(val key: String?, val token: String?, val alive: AtomicBoolean, val repo: PulseRepository, val db: PulseDatabase)
+    private data class Binding(val key: String?, val token: String?, val alive: AtomicBoolean, val repo: PulseRepository,
+        val db: PulseDatabase, val mediaScope: String?)
     // Section 14 item 10 - legacy recovery runs on IO, out of the bootstrap
     // path; its verdict is stamped in the account's own journal so restarts
     // never re-decide (or re-import) an unchanged legacy file.
@@ -66,6 +67,7 @@ class AccountRepositories @Inject constructor(
         }
         val alive = AtomicBoolean(true)
         val token = if (owner == null) null else tokens.cached
+        val mediaScope = if (owner != null && !token.isNullOrBlank()) PrivateRoomCopies.scope(origin, owner, token) else null
         val credential: () -> String? = {
             if (!alive.get()) throw CancellationException("Account session ended")
             if (owner == null) null else {
@@ -75,7 +77,10 @@ class AccountRepositories @Inject constructor(
             }
         }
         val invalid: (String?) -> Unit = { reason ->
-            if (owner != null && alive.get() && tokens.cached == token) tokens.markInvalidAsync(reason, token)
+            if (owner != null && alive.get() && tokens.cached == token) {
+                mediaScope?.let { retireMedia(it, revoked = true) }
+                tokens.markInvalidAsync(reason, token)
+            }
         }
         val proofInFlight = AtomicBoolean()
         val nextProof = AtomicLong(0)
@@ -107,7 +112,7 @@ class AccountRepositories @Inject constructor(
             db.attachmentConsumptionDao(), db.recordingJournalDao(),
             socket, prefs, tokens, context, reminders,
             owner?.let { app.pulse.domain.notify.ReminderOwner(it, origin) })
-        return Binding(key, token, alive, repo, db)
+        return Binding(key, token, alive, repo, db, mediaScope)
     }
 
     private fun start(owner: String): PulseRepository {
@@ -131,9 +136,15 @@ class AccountRepositories @Inject constructor(
         return binding.repo
     }
 
+    private fun retireMedia(key: String, revoked: Boolean) {
+        val copies = PrivateRoomCopies.detach(context, key, revoked)
+        if (copies.isNotEmpty()) recoveryScope.launch { copies.forEach(PrivateRoomCopies::discard) }
+    }
+
     private fun retire() {
         binding.alive.set(false)
         binding.repo.stop()
+        binding.mediaScope?.let { retireMedia(it, revoked = false) }
     }
 
     private fun stop(): PulseRepository {

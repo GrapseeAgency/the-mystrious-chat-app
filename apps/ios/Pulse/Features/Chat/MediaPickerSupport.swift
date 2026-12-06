@@ -453,9 +453,72 @@ struct QuickLookTarget: Identifiable {
     let url: URL
 }
 
-/// Shared media-open plumbing for the river and threads: a document tap
-/// downloads the stored file to tmp (QuickLook previews local URLs) and the
-/// image path resolves through the gateway helper.
+/// Cache-only files created from the exact signed reader. Never includes
+/// the user's drafts, captured audio, exported copies, or account database.
+enum PulsePrivateRoomCopies {
+    private final class State: @unchecked Sendable {
+        let lock = NSLock()
+        var retired = Set<String>()
+    }
+    private static let state = State()
+
+    nonisolated static func scope(_ client: PulseAPIClient) -> String? {
+        guard let origin = PulsePushProvenance.normalize(client.baseURL.absoluteString),
+              !client.userId.isEmpty, let credential = client.authToken, !credential.isEmpty else { return nil }
+        let value = [origin, client.userId, credential].map { "\($0.utf8.count):\($0)" }.joined()
+        return SHA256.hash(data: Data(("room-copy:v1:" + value).utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private nonisolated static func root() -> URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("pulse-private-room-v1", isDirectory: true)
+    }
+
+    nonisolated static func available(_ scope: String) -> Bool {
+        state.lock.lock(); defer { state.lock.unlock() }
+        return !state.retired.contains(scope)
+    }
+
+    nonisolated static func create(_ scope: String, prefix: String) throws -> URL {
+        let manager = FileManager.default
+        state.lock.lock(); defer { state.lock.unlock() }
+        guard !state.retired.contains(scope) else { throw CancellationError() }
+        try Task.checkCancellation()
+        let base = root().appendingPathComponent(scope, isDirectory: true)
+        try manager.createDirectory(at: base, withIntermediateDirectories: true,
+                                    attributes: [.protectionKey: FileProtectionType.complete])
+        let old = Date().addingTimeInterval(-1800)
+        if let children = try? manager.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey]) {
+            for child in children.prefix(64) where child.lastPathComponent.hasPrefix(prefix) {
+                if let updated = try? child.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate,
+                   updated < old {
+                    try? manager.removeItem(at: child)
+                }
+            }
+        }
+        let directory = base.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
+        try manager.createDirectory(at: directory, withIntermediateDirectories: false,
+                                    attributes: [.protectionKey: FileProtectionType.complete])
+        return directory
+    }
+
+    /// Detach this credential's copies before queueing removal. An old
+    /// continuation cannot recreate the retired namespace.
+    nonisolated static func retire(_ client: PulseAPIClient) {
+        guard let scope = scope(client) else { return }
+        state.lock.lock()
+        state.retired.insert(scope)
+        let base = root()
+        let detached = base.appendingPathComponent("retired-" + UUID().uuidString, isDirectory: true)
+        let moved = (try? FileManager.default.moveItem(at: base.appendingPathComponent(scope, isDirectory: true),
+                                                      to: detached)) != nil
+        state.lock.unlock()
+        if moved {
+            DispatchQueue.global(qos: .utility).async { try? FileManager.default.removeItem(at: detached) }
+        }
+    }
+}
+
+/// Shared media-open plumbing for the river and threads.
 enum PulseMediaOpener {
     /// Read the exact message through the room endpoint even when cached wire
     /// data still carries a legacy upload filename. Never chase that filename.
@@ -477,7 +540,8 @@ enum PulseMediaOpener {
               message.conversationId.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
               !message.id.hasPrefix("local_"),
               message.id.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
-              let credential = client.authToken, !credential.isEmpty else { throw unavailable }
+              let credential = client.authToken, !credential.isEmpty,
+              let copyScope = PulsePrivateRoomCopies.scope(client), PulsePrivateRoomCopies.available(copyScope) else { throw unavailable }
         let route = "/api/v2/rooms/\(message.conversationId)/attachments/\(message.id)"
         let prefix = "/api/uploads/"
         let legacy = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
@@ -524,17 +588,7 @@ enum PulseMediaOpener {
             default: throw unavailable
             }
         }
-        let base = FileManager.default.temporaryDirectory
-        let before = Date().addingTimeInterval(-1800)
-        if let old = try? FileManager.default.contentsOfDirectory(at: base, includingPropertiesForKeys: [.contentModificationDateKey]) {
-            for entry in old where entry.lastPathComponent.hasPrefix(scratchPrefix) {
-                if let timestamp = try? entry.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate, timestamp < before {
-                    try? FileManager.default.removeItem(at: entry)
-                }
-            }
-        }
-        let directory = base.appendingPathComponent(scratchPrefix + UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        let directory = try PulsePrivateRoomCopies.create(copyScope, prefix: scratchPrefix)
         var success = false
         defer { if !success { try? FileManager.default.removeItem(at: directory) } }
         let stem = ((audio ? "voice" : message.fileName ?? "document") as NSString).deletingPathExtension
@@ -569,6 +623,7 @@ enum PulseMediaOpener {
         try await client.confirmDownloadedRoomAttachment(room: message.conversationId, message: message.id, mime: mime,
                                                          length: total, digest: sum)
         try Task.checkCancellation()
+        guard PulsePrivateRoomCopies.available(copyScope) else { throw CancellationError() }
         success = true
         return local
     }

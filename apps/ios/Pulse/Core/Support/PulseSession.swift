@@ -1891,6 +1891,7 @@ public final class PulseSession: ObservableObject {
     /// or falling back to a token-less connection.
     public func noteAuthFailure(_ message: String? = nil) {
         rejectedAuthGeneration = generation
+        PulsePrivateRoomCopies.retire(api)
         retireDeviceAlerts(from: api)
         notificationRefreshTask?.cancel(); notificationRefreshTask = nil
         PulsePushRegistrationCenter.shared.retireRejectedBinding()
@@ -1930,6 +1931,7 @@ public final class PulseSession: ObservableObject {
         }
         guard !Task.isCancelled, generation == epoch, prefs.viewer?.id == owner,
               api.baseURL == source.baseURL && api.userId == source.userId && api.authToken == source.authToken else { return false }
+        PulsePrivateRoomCopies.retire(source)
         stop()
         retireDeviceAlerts(from: source)
         prefs.setViewer(nil)
