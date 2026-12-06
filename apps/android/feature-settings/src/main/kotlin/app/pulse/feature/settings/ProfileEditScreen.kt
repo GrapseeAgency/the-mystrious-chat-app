@@ -470,6 +470,7 @@ fun ProfileEditScreen(
         Spacer(Modifier.height(16.dp))
 
         OutlinedTextField(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
             value = state.name,
             onValueChange = { viewModel.set("name", it) },
             label = { Text("Display name") },
@@ -479,6 +480,7 @@ fun ProfileEditScreen(
         )
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
             value = state.bio,
             onValueChange = { viewModel.set("bio", it) },
             label = { Text("Bio") },
@@ -498,6 +500,7 @@ fun ProfileEditScreen(
         )
         Spacer(Modifier.height(6.dp))
         OutlinedTextField(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
             value = state.handle,
             onValueChange = viewModel::setHandle,
             prefix = { Text("@") },
@@ -559,6 +562,7 @@ fun ProfileEditScreen(
         }
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
             value = state.statusText,
             onValueChange = { viewModel.set("statusText", it) },
             label = { Text("Status text") },
