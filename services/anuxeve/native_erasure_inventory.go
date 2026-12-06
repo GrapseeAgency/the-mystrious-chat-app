@@ -132,9 +132,12 @@ const nativeErasureInventorySQL = `SELECT
   OR EXISTS(SELECT 1 FROM messages m JOIN native_message_polls p ON p.message_id=m.id WHERE m.sender_id=$1)
   OR EXISTS(SELECT 1 FROM messages m JOIN native_message_mentions p ON p.message_id=m.id WHERE m.sender_id=$1)
  ),
- EXISTS(SELECT 1 FROM global_messages WHERE author_id=$1),
+ EXISTS(SELECT 1 FROM global_messages WHERE author_id=$1 AND
+  (native_account_erased_at IS NULL OR hidden_at IS NULL OR body IS DISTINCT FROM 'Deleted message')),
  (
-  EXISTS(SELECT 1 FROM stories WHERE author_id=$1)
+  EXISTS(SELECT 1 FROM stories s WHERE s.author_id=$1 AND
+   (s.native_account_erased_at IS NULL OR s.caption<>' ' OR s.expires_at>transaction_timestamp()
+    OR s.media_type IS NOT NULL OR s.media_size IS NOT NULL OR EXISTS(SELECT 1 FROM story_media a WHERE a.story_id=s.id)))
   OR EXISTS(SELECT 1 FROM native_story_uploads WHERE owner_id=$1 AND message_id IS NULL AND payload IS NOT NULL)
  ),
  (

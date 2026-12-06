@@ -2061,6 +2061,26 @@ BEGIN;
 -- processing until the full account lifecycle has an approved coordinator.
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_started_at timestamptz;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_reviewed_at timestamptz;
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS publication_cleanup_reviewed_at timestamptz;
+ALTER TABLE global_messages ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
+ALTER TABLE stories ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
+CREATE INDEX IF NOT EXISTS global_messages_erasure_pending_idx ON global_messages(author_id,id) WHERE native_account_erased_at IS NULL;
+CREATE INDEX IF NOT EXISTS stories_erasure_pending_idx ON stories(author_id,id) WHERE native_account_erased_at IS NULL;
+DO $public_erasure$
+BEGIN
+ IF NOT EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='global_messages'::regclass
+   AND conname='global_erasure_stamp_requires_tombstone') THEN
+  ALTER TABLE global_messages ADD CONSTRAINT global_erasure_stamp_requires_tombstone
+   CHECK(native_account_erased_at IS NULL OR (hidden_at IS NOT NULL AND body='Deleted message')) NOT VALID;
+ END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_constraint WHERE conrelid='stories'::regclass
+   AND conname='story_erasure_stamp_requires_tombstone') THEN
+  ALTER TABLE stories ADD CONSTRAINT story_erasure_stamp_requires_tombstone
+   CHECK(native_account_erased_at IS NULL OR (expires_at<=native_account_erased_at AND
+    visibility='private' AND caption=' ' AND background='dawn' AND music='none' AND
+    visual_filter='original' AND sticker='none' AND media_type IS NULL AND media_size IS NULL)) NOT VALID;
+ END IF;
+END $public_erasure$;
 -- This approval is per request and cannot be set by intake or a client.
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS thread_preservation_reviewed_at timestamptz;
 
@@ -2191,6 +2211,10 @@ BEGIN
  ELSIF TG_TABLE_NAME='native_scheduled_messages' THEN
   IF NEW.cancelled_at IS NOT NULL OR NEW.sent_at IS NOT NULL THEN RETURN NEW; END IF;
   author:=NEW.owner_id;
+ ELSIF TG_TABLE_NAME='global_messages' OR TG_TABLE_NAME='stories' THEN
+  author:=NEW.author_id;
+ ELSIF TG_TABLE_NAME='native_story_uploads' THEN
+  author:=NEW.owner_id;
  ELSE
   author:=NEW.sender_id;
  END IF;
@@ -2210,5 +2234,14 @@ CREATE TRIGGER anuxeve_fence_erasing_schedule BEFORE INSERT OR UPDATE OF owner_i
  FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
 DROP TRIGGER IF EXISTS anuxeve_fence_erasing_message ON messages;
 CREATE TRIGGER anuxeve_fence_erasing_message BEFORE INSERT ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_global_message ON global_messages;
+CREATE TRIGGER anuxeve_fence_erasing_global_message BEFORE INSERT ON global_messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_story ON stories;
+CREATE TRIGGER anuxeve_fence_erasing_story BEFORE INSERT ON stories
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_story_upload ON native_story_uploads;
+CREATE TRIGGER anuxeve_fence_erasing_story_upload BEFORE INSERT ON native_story_uploads
  FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
 COMMIT;

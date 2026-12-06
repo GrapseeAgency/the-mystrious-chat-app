@@ -171,3 +171,21 @@ contents or counts. Billing, support and moderation observations are review
 items, not authorization to delete records. An empty presence list does
 not certify erasure, backups, retention, the absence of third-party copies
 or the absence of later writes.
+
+
+### Public posts and Stories (not enabled)
+
+This bounded, internal phase requires a separate publication-cleanup review
+on the exact, already isolated processing request. It hides and strips
+unreported posts while preserving their send identities. A post referenced
+by a report is hidden from the public feed but not stripped or dropped.
+The report path and moderation records are not rewritten. An account-level
+report whose supporting media is not known also defers Stories and upload
+scrubbing in this phase; it does not extend their ordinary expiry.
+
+Eligible Stories use the existing expiry boundary, neutralize captions and
+style metadata, and remove only the owned Story's media and its owned draft
+bytes. Other authors' Stories, room messages, and report evidence are not
+removed. New public posts, Stories and draft uploads are blocked while
+processing. Held records and any remaining data still require disposition;
+nothing invokes this phase from intake or from a running worker.
