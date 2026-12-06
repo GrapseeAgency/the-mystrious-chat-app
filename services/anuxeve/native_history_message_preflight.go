@@ -20,15 +20,22 @@ const historyMessageScopeMax = 100000
 
 var historyMigratedClientID = regexp.MustCompile(`^migrated_[0-9a-f]{64}$`)
 
+type historyPhotoCandidate struct {
+	MIME string `json:"mime"`
+	Size int64  `json:"size_bytes"`
+	Hash string `json:"sha256"`
+}
+
 type historyMessageCandidate struct {
-	Low                  string `json:"low_account_id"`
-	High                 string `json:"high_account_id"`
-	Room                 string `json:"room_id"`
-	Message              string `json:"message_id"`
-	Sender               string `json:"sender_id"`
-	Client               string `json:"client_id"`
-	SourceOrder          int    `json:"source_order,omitempty"`
-	RecipientUnreadState string `json:"recipient_unread_state,omitempty"`
+	Low                  string                 `json:"low_account_id"`
+	High                 string                 `json:"high_account_id"`
+	Room                 string                 `json:"room_id"`
+	Message              string                 `json:"message_id"`
+	Sender               string                 `json:"sender_id"`
+	Client               string                 `json:"client_id"`
+	SourceOrder          int                    `json:"source_order,omitempty"`
+	RecipientUnreadState string                 `json:"recipient_unread_state,omitempty"`
+	Photo                *historyPhotoCandidate `json:"photo,omitempty"`
 }
 
 type nativeHistoryMessagePreflight struct {
@@ -52,6 +59,8 @@ type nativeHistoryMessagePreflight struct {
 	ClientIDCollisions        int64  `json:"proposedClientIDCollisions"`
 	VerifiedAccountOwnership  bool   `json:"verifiedAccountOwnership"`
 	ImportAuthorized          bool   `json:"importAuthorized"`
+	PhotoCandidates           int64  `json:"photoCandidates"`
+	TargetPhotoSchemaSeen     bool   `json:"targetPhotoSchemaSeen"`
 }
 
 func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, plan string) ([]historyMessageCandidate, error) {
@@ -73,7 +82,7 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 	}
 	var version int
 	var actualSnapshot, actualOwners, actualNamespace string
-	if json.Unmarshal(doc["version"], &version) != nil || (version < 1 || version > 3) ||
+	if json.Unmarshal(doc["version"], &version) != nil || (version < 1 || version > 4) ||
 		json.Unmarshal(doc["snapshot_sha256"], &actualSnapshot) != nil || actualSnapshot != snapshot ||
 		json.Unmarshal(doc["owner_map_sha256"], &actualOwners) != nil || actualOwners != owners ||
 		json.Unmarshal(doc["source_namespace"], &actualNamespace) != nil || actualNamespace != namespace {
@@ -98,8 +107,11 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 	if version >= 2 {
 		keys = append(keys, "source_order")
 	}
-	if version == 3 {
+	if version >= 3 {
 		keys = append(keys, "recipient_unread_state")
+	}
+	if version == 4 {
+		keys = append(keys, "photo")
 	}
 	for _, rawMessage := range messages {
 		row, err := historyMapObject(rawMessage, keys...)
@@ -144,7 +156,7 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 			roomRows[candidate.Room]++
 			maxOrder[candidate.Room] = max(maxOrder[candidate.Room], candidate.SourceOrder)
 		}
-		if version == 3 {
+		if version >= 3 {
 			if json.Unmarshal(row["recipient_unread_state"], &candidate.RecipientUnreadState) != nil {
 				return nil, errors.New("invalid_message_recipient_unread_state")
 			}
@@ -153,6 +165,21 @@ func readReviewedHistoryMessages(input io.Reader, snapshot, owners, namespace, p
 			default:
 				return nil, errors.New("invalid_message_recipient_unread_state")
 			}
+		}
+		if version == 4 && !bytes.Equal(bytes.TrimSpace(row["photo"]), []byte("null")) {
+			photo, err := historyMapObject(row["photo"], "mime", "size_bytes", "sha256")
+			if err != nil {
+				return nil, errors.New("invalid_message_photo_candidate")
+			}
+			var metadata historyPhotoCandidate
+			if json.Unmarshal(photo["mime"], &metadata.MIME) != nil ||
+				json.Unmarshal(photo["size_bytes"], &metadata.Size) != nil ||
+				json.Unmarshal(photo["sha256"], &metadata.Hash) != nil ||
+				!oneOf(metadata.MIME, "image/jpeg", "image/png", "image/webp") ||
+				metadata.Size < 1 || metadata.Size > 10*1024*1024 || !historyFileDigest.MatchString(metadata.Hash) {
+				return nil, errors.New("invalid_message_photo_candidate")
+			}
+			candidate.Photo = &metadata
 		}
 		usedClients[candidate.Client], byRoom[candidate.Room], byPair[pair] = true, pair, candidate.Room
 		result = append(result, candidate)
@@ -234,10 +261,32 @@ func inspectNativeHistoryMessages(ctx context.Context, db *sql.DB, name string, 
 		report.TargetUnreadSchemaSeen = true
 	}
 
+	if report.PhotoCandidates > 0 {
+		var photoSchema bool
+		err := tx.QueryRowContext(ctx, `SELECT
+ (SELECT count(*) FROM pg_attribute WHERE attrelid=to_regclass('message_media')
+   AND attnum>0 AND NOT attisdropped AND attname IN ('message_id','payload','digest'))=3
+ AND (SELECT count(*) FROM pg_attribute WHERE attrelid=to_regclass('messages')
+   AND attnum>0 AND NOT attisdropped AND attname IN ('media_type','media_size'))=2`).Scan(&photoSchema)
+		if err != nil || !photoSchema {
+			report.Problem = "destination_photo_schema_unavailable"
+			return report
+		}
+		report.TargetPhotoSchemaSeen = true
+	}
+
 	var totals [8]int64
 	for start := 0; start < len(candidates); start += historyMessageBatchSize {
 		end := min(start+historyMessageBatchSize, len(candidates))
-		chunk, err := json.Marshal(candidates[start:end])
+		// Send only destination keys to the collision query; private photo
+		// fingerprints and source ordering never need to leave the operator.
+		keys := make([]historyMessageCandidate, end-start)
+		for i, row := range candidates[start:end] {
+			keys[i] = historyMessageCandidate{
+				Low: row.Low, High: row.High, Room: row.Room, Message: row.Message, Sender: row.Sender, Client: row.Client,
+			}
+		}
+		chunk, err := json.Marshal(keys)
 		if err != nil {
 			report.Problem = "target_message_candidates_unconfirmed"
 			return report
@@ -280,6 +329,11 @@ func writeNativeHistoryMessagePreflight(input io.Reader, output io.Writer) int {
 		report.ScopeDigestsMatched, report.Candidates = true, int64(len(candidates))
 		report.SourceOrderScopeValidated = candidates[0].SourceOrder > 0
 		report.UnreadScopeValidated = candidates[0].RecipientUnreadState != ""
+		for _, candidate := range candidates {
+			if candidate.Photo != nil {
+				report.PhotoCandidates++
+			}
+		}
 		dsn, name := os.Getenv("ANUXEVE_HISTORY_TARGET_DATABASE_URL"), os.Getenv("ANUXEVE_HISTORY_TARGET_DATABASE")
 		if !explicitHistoryTarget(dsn, name) {
 			report.Problem = "explicit_destination_required"

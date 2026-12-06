@@ -206,3 +206,19 @@ and looks for proposed room, message, and send-key collisions inside one
 read-only target snapshot. Existing keys are conflicts, not proof that
 a previous import was correct. It never merges, overwrites, or imports
 anything. No keys, identities or contents are printed.
+
+### Inspect embedded direct-chat photos (optional, read only)
+
+Add `--include-embedded-direct-photos` to the private direct-message plan
+command to nominate ordinary JPEG, PNG, and WebP messages alongside plain
+text, keeping their shared room order. This excludes restricted messages,
+reply and thread relationships, references shared with another message or
+profile/story/group photo, missing or ambiguous upload rows, and files
+without complete, size-bounded embedded bytes and matching format signatures.
+Detached backup files are not eligible through this option.
+
+Version 4 records only candidate type, size and byte fingerprint in the
+private artifact. The destination check uses the existing deterministic
+keys and inspects the photo schema without seeing source files or their
+fingerprints. This does not verify upload ownership, safely decode every
+image, create a photo access grant, or authorize an import.
