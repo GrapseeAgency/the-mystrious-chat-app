@@ -177,12 +177,13 @@ func (s *server) nativeGroupPhotoRead(w http.ResponseWriter,r *http.Request)erro
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  var bytes []byte
  var length int
+ var ownSelection bool
  headersOnly:=r.Method==http.MethodHead
- err=tx.QueryRowContext(ctx,`SELECT CASE WHEN $5::boolean THEN NULL ELSE p.payload END,octet_length(p.payload)
+ err=tx.QueryRowContext(ctx,`SELECT CASE WHEN $5::boolean THEN NULL ELSE p.payload END,octet_length(p.payload),p.owner_id=$1
  FROM native_group_photos p JOIN rooms r ON r.id=p.room_id
  WHERE r.id=$2 AND r.group_name IS NOT NULL AND p.id=$3 AND p.media_type=$4
  AND octet_length(p.payload) BETWEEN 1 AND 10485760 AND `+nativeRoomVisible("$1"),
- owner,room,id,kind,headersOnly).Scan(&bytes,&length)
+ owner,room,id,kind,headersOnly).Scan(&bytes,&length,&ownSelection)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Group photo unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Content-Type",kind)
@@ -194,6 +195,9 @@ func (s *server) nativeGroupPhotoRead(w http.ResponseWriter,r *http.Request)erro
  w.Header().Set("X-Anuxeve-Group-Photo-File",file)
  w.Header().Set("X-Anuxeve-Group-Photo-Review","1")
  w.Header().Set("X-Anuxeve-Group-Photo-Viewer",owner)
+ if headersOnly && r.Header.Get("X-Anuxeve-Group-Photo-Selection")=="1" && ownSelection {
+  w.Header().Set("X-Anuxeve-Group-Photo-Own-Selection","1")
+ }
  w.Header().Set("Content-Length",strconv.Itoa(length))
  if headersOnly{w.WriteHeader(http.StatusOK);return nil}
  _,_=w.Write(bytes);return nil

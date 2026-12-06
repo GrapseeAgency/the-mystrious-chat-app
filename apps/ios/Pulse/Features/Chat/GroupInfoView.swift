@@ -1042,7 +1042,9 @@ struct GroupInfoView: View {
                 let selected = try await api.uploadReviewedGroupPhoto(jpeg)
                 try requireSurface(epoch)
                 guard ownsReview() else { throw CancellationError() }
-                return try await api.setReviewedGroupPhoto(room: room, previous: review.previous, selected: selected)
+                return try await api.setReviewedGroupPhoto(room: room, previous: review.previous, selected: selected) {
+                    !Task.isCancelled && session.isForeground && surfaceEpoch == epoch && ownsReview()
+                }
             }
             let selected = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
             try requireSurface(epoch)
@@ -1411,7 +1413,9 @@ struct MirrorNativeGroupPhotoEditor: View {
                 guard owns() else { return }
                 let selected = try await client.uploadReviewedGroupPhoto(jpeg)
                 guard owns() else { return }
-                let result = try await client.setReviewedGroupPhoto(room: room, previous: reviewed.previous, selected: selected)
+                let result = try await client.setReviewedGroupPhoto(room: room, previous: reviewed.previous, selected: selected) {
+                    owns() && session.isForeground
+                }
                 guard owns(), result.photo == selected else { return }
                 acknowledged = Acknowledged(oldPhoto: reviewed.previous, newPhoto: selected)
                 note = "Group photo updated."

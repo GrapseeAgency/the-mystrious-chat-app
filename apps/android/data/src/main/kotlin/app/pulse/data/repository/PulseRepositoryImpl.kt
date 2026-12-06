@@ -1467,13 +1467,40 @@ class PulseRepositoryImpl constructor(
             val file = staged.filePath?.removePrefix("/api/uploads/")
             check(file != null && file.matches(Regex("[a-f0-9]{32}[.]jpg"))) { "The uploaded photo path was not confirmed." }
             val selected = "/api/uploads/$file"
-            val updated = signedGatewayResult(inSignedGateway(binding) {
-                it.patchReviewedGroupPhoto(room, owner, expected, selected)
-            }).getOrThrow()
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (!signedGatewayCurrent(binding)) throw kotlinx.coroutines.CancellationException("Group session ended")
-            cacheConversation(updated, owner, binding.account.epoch)
-            Result.success(Unit)
+            check(selected != expected) { "This photo is already current." }
+            withRoomMutation(room, binding) { _, epoch ->
+                if (!foregroundProcess()) return@withRoomMutation Result.failure(IllegalStateException("Reopen the group to review your photo."))
+                val write = inSignedGateway(binding) { it.patchReviewedGroupPhoto(room, owner, expected, selected) }
+                val updated = when (write) {
+                    is PulseResult.Success -> write.value
+                    is PulseResult.Failure -> {
+                        val status = write.status
+                        val uncertain = status == 408 || (status != null && status in 500..599) ||
+                            (status == null && write.kind in setOf(PulseResult.Failure.Kind.NETWORK,
+                                PulseResult.Failure.Kind.VALIDATION, PulseResult.Failure.Kind.SERVER, PulseResult.Failure.Kind.UNKNOWN))
+                        if (!uncertain || !foregroundProcess() || !signedGatewayCurrent(binding)) throw apiExceptionOf(write)
+                        // Never resend a possibly committed replacement. Match both
+                        // the live room projection and ownership of this unique file.
+                        val latest = inSignedGateway(binding) { it.conversationDetail(room, owner) }
+                        val detail = when (latest) {
+                            is PulseResult.Success -> latest.value
+                            is PulseResult.Failure -> throw apiExceptionOf(write)
+                        }
+                        if (detail.id != room || !detail.isGroup || detail.photo != selected ||
+                            detail.members.count { it.id == owner } != 1 || !foregroundProcess() ||
+                            !signedGatewayCurrent(binding)) throw apiExceptionOf(write)
+                        val confirmation = inSignedGateway(binding) {
+                            it.confirmGroupPhoto(owner, room, selected, requireOwnSelection = true)
+                        }
+                        if (confirmation !is PulseResult.Success || !foregroundProcess()) throw apiExceptionOf(write)
+                        detail
+                    }
+                }
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                requireSignedRoomRead(binding)
+                cacheConversation(updated, owner, epoch, binding = binding)
+                Result.success(Unit)
+            }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled
         } catch (failure: Exception) {

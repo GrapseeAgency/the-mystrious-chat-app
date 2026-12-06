@@ -1882,13 +1882,15 @@ class PulseApi(
             ((version == null && viewer == null) || (version == "1" && viewer == owner))
     }
 
-    internal suspend fun confirmGroupPhoto(owner: String, room: String, path: String): PulseResult<Unit> {
+    internal suspend fun confirmGroupPhoto(owner: String, room: String, path: String,
+        requireOwnSelection: Boolean = false): PulseResult<Unit> {
         val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Group photo unavailable.")
         val address = groupPhotoAddress(room, path) ?: return unavailable
         if (owner.isBlank() || bearerToken()?.isNotBlank() != true) return unavailable
         return try {
             val response = http.head(url(address.route)) {
                 authHeader()
+                if (requireOwnSelection) header("X-Anuxeve-Group-Photo-Selection", "1")
                 header(HttpHeaders.CacheControl, "no-cache, no-store")
                 timeout { requestTimeoutMillis = 6_000 }
             }
@@ -1896,7 +1898,9 @@ class PulseApi(
             val length = headers[HttpHeaders.ContentLength]?.toLongOrNull()
             val matched = response.status.value == 200 && matchesGroupPhoto(headers, owner, room, address.file) &&
                 headers[HttpHeaders.ContentType]?.substringBefore(';') == address.mime &&
-                length != null && length in 1L..10_485_760L
+                length != null && length in 1L..10_485_760L &&
+                (!requireOwnSelection || (headers["X-Anuxeve-Group-Photo-Review"] == "1" &&
+                    headers["X-Anuxeve-Group-Photo-Own-Selection"] == "1"))
             if (matched) PulseResult.Success(Unit) else unavailable
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled

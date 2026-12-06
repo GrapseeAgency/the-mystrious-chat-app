@@ -3804,11 +3804,12 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    func confirmGroupPhoto(room: String, path: String) async throws {
+    func confirmGroupPhoto(room: String, path: String, requireOwnSelection: Bool = false) async throws {
         let expected = try groupPhotoAddress(room: room, path: path)
         var request = URLRequest(url: expected.address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 6)
         request.httpMethod = "HEAD"
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        if requireOwnSelection { request.setValue("1", forHTTPHeaderField: "X-Anuxeve-Group-Photo-Selection") }
         let (_, response) = try await Self.protectedStoryMediaSession.bytes(
             for: Self.authorized(request, token: expected.token), delegate: SignedGatewayNoRedirect()
         )
@@ -3818,6 +3819,10 @@ public struct PulseAPIClient: Sendable {
               matchesGroupPhoto(http, room: room, file: expected.file, mime: expected.mime),
               let length = http.value(forHTTPHeaderField: "Content-Length").flatMap({ Int($0) }),
               (1...10_485_760).contains(length) else { throw unavailable }
+        if requireOwnSelection {
+            guard http.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Review") == "1",
+                  http.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Own-Selection") == "1" else { throw unavailable }
+        }
     }
 
     private func matchesGroupPhoto(_ response: HTTPURLResponse, room: String, file: String, mime: String) -> Bool {
@@ -6230,13 +6235,15 @@ public struct PulseAPIClient: Sendable {
         return group
     }
 
-    func setReviewedGroupPhoto(room: String, previous: String?, selected: String) async throws -> WireConversationSummary {
+    func setReviewedGroupPhoto(room: String, previous: String?, selected: String,
+                               stillReviewing: @MainActor () -> Bool) async throws -> WireConversationSummary {
         let expected = previous ?? ""
         let path = #"^/api/uploads/[a-f0-9]{32}[.](jpg|png|webp)$"#
         guard !userId.isEmpty, authToken?.isEmpty == false,
               room.range(of: #"^g_[A-Za-z0-9_-]{1,126}$"#, options: .regularExpression) != nil,
               expected.isEmpty || expected.range(of: path, options: .regularExpression) != nil,
-              selected.range(of: path, options: .regularExpression) != nil else {
+              selected != expected, selected.range(of: path, options: .regularExpression) != nil,
+              await stillReviewing() else {
             throw Failure(kind: .validation, message: "Reopen group info to review the current photo.")
         }
         struct Receipt: Decodable {
@@ -6250,17 +6257,39 @@ public struct PulseAPIClient: Sendable {
             let groupPhotoReceipt: Receipt
             let conversation: WireConversationSummary
         }
-        let data = try await patchRaw("/api/conversations/" + room, body: [
-            "requesterId": userId, "expectedPhoto": expected, "photo": selected
-        ], rejectsRedirects: true)
-        let result = try decoder.decode(Envelope.self, from: data)
-        let proof = result.groupPhotoReceipt, row = result.conversation
-        guard proof.version == 1, proof.ownerId == userId, proof.roomId == room,
-              proof.previous == expected, proof.current == selected, row.id == room, row.isGroup,
-              row.photo == selected, row.members.contains(where: { $0.id == userId }) else {
-            throw Failure(kind: .server, message: "The group photo did not match this request.")
+        do {
+            let data = try await patchRaw("/api/conversations/" + room, body: [
+                "requesterId": userId, "expectedPhoto": expected, "photo": selected
+            ], rejectsRedirects: true)
+            let result = try decoder.decode(Envelope.self, from: data)
+            let proof = result.groupPhotoReceipt, row = result.conversation
+            guard proof.version == 1, proof.ownerId == userId, proof.roomId == room,
+                  proof.previous == expected, proof.current == selected, row.id == room, row.isGroup,
+                  row.photo == selected, row.members.filter({ $0.id == userId }).count == 1 else {
+                throw Failure(kind: .server, message: "The group photo did not match this request.")
+            }
+            try Task.checkCancellation()
+            guard await stillReviewing() else { throw CancellationError() }
+            return row
+        } catch {
+            try Task.checkCancellation()
+            let original = error
+            if let failure = error as? Failure {
+                if let status = failure.status {
+                    guard status == 408 || (500...599).contains(status) else { throw original }
+                } else if ![.network, .server, .unknown].contains(failure.kind) { throw original }
+            } else if !(error is DecodingError) && !(error is URLError) { throw original }
+            guard await stillReviewing(),
+                  let current = try? await conversationDetail(id: room, userId: userId),
+                  current.id == room, current.isGroup, current.photo == selected,
+                  current.members.filter({ $0.id == userId }).count == 1 else { throw original }
+            try Task.checkCancellation()
+            guard await stillReviewing() else { throw CancellationError() }
+            do { try await confirmGroupPhoto(room: room, path: selected, requireOwnSelection: true) }
+            catch { try Task.checkCancellation(); throw original }
+            guard await stillReviewing() else { throw CancellationError() }
+            return current
         }
-        return row
     }
 
     public func patchConversation(
