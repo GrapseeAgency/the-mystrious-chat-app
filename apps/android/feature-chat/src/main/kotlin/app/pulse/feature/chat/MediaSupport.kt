@@ -1,5 +1,6 @@
 package app.pulse.feature.chat
 
+import kotlinx.coroutines.isActive
 import app.pulse.ui.PulseIcons
 import android.content.Context
 import android.content.Intent
@@ -384,29 +385,68 @@ fun ReviewedChatPhoto(
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     fun owned() = binding != null && epoch != null && binding.attachmentSessionKey() == epoch &&
         repo?.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
-        !aliveMessage.viewOnce && !aliveMessage.isDeleted &&
+        !aliveMessage.viewOnce && !aliveMessage.isDeleted && aliveMessage.threadRootId == message.threadRootId &&
         (aliveMessage.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
     var data by remember(binding, message.id, message.imagePath, requireUnmetered) { mutableStateOf<ByteArray?>(null) }
+    var until by remember(binding, message.id, message.imagePath, requireUnmetered) { mutableLongStateOf(0L) }
+    val jitter = (message.id.hashCode().toLong() and 0x7fffffffL) % 3_000L
+    LaunchedEffect(binding, message.id, message.imagePath, requireUnmetered, until) {
+        if (until == 0L) return@LaunchedEffect
+        kotlinx.coroutines.delay((until - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (data != null) { data = null; if (owned()) report() }
+    }
     LaunchedEffect(binding, message.id, message.imagePath, requireUnmetered) {
         if (!owned() || binding == null) { report(); return@LaunchedEffect }
+        var reviewedAt = android.os.SystemClock.elapsedRealtime()
         val bytes = binding.downloadChatPhoto(message, requireUnmetered).getOrNull()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (bytes == null) { if (owned()) report(); return@LaunchedEffect }
-        val valid = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+        val digest = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
             android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-            bounds.outWidth in 1..16_384 && bounds.outHeight in 1..16_384 &&
-                bounds.outWidth.toLong() * bounds.outHeight <= 80_000_000L
+            if (bounds.outWidth !in 1..16_384 || bounds.outHeight !in 1..16_384 ||
+                bounds.outWidth.toLong() * bounds.outHeight > 80_000_000L) null
+            else java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (!owned()) return@LaunchedEffect
-        if (!valid) { report(); return@LaunchedEffect }
+        if (digest == null || android.os.SystemClock.elapsedRealtime() >= reviewedAt + 30_000L) {
+            report(); return@LaunchedEffect
+        }
+        fun deadline(start: Long, serverExpiry: Long?): Long {
+            val minWall = listOfNotNull(serverExpiry, aliveMessage.expiresAtEpochMs).minOrNull()
+            val expires = minWall?.let {
+                android.os.SystemClock.elapsedRealtime() + (it - System.currentTimeMillis()).coerceIn(0L, 30_000L)
+            }
+            return minOf(start + 30_000L, expires ?: Long.MAX_VALUE)
+        }
+        until = deadline(reviewedAt, null)
         data = bytes
-        while (owned()) kotlinx.coroutines.delay(250)
-        data = null
+        try {
+            while (owned() && data != null) {
+                val renew = minOf(reviewedAt + 20_000L + jitter, until)
+                while (owned() && data != null && android.os.SystemClock.elapsedRealtime() < renew) {
+                    kotlinx.coroutines.delay((renew - android.os.SystemClock.elapsedRealtime()).coerceIn(1L, 250L))
+                }
+                if (!owned() || data == null || android.os.SystemClock.elapsedRealtime() >= until) break
+                val sent = android.os.SystemClock.elapsedRealtime()
+                val proof = binding.confirmChatPhoto(aliveMessage, bytes.size, digest)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!owned() || data == null || android.os.SystemClock.elapsedRealtime() >= until) break
+                if (proof.isFailure) { data = null; report(); break }
+                reviewedAt = sent
+                until = deadline(sent, proof.getOrNull())
+            }
+        } finally {
+            val expired = data != null && owned() && android.os.SystemClock.elapsedRealtime() >= until &&
+                kotlinx.coroutines.currentCoroutineContext().isActive
+            data = null
+            if (expired) report()
+        }
     }
-    val request = remember(data, context) {
-        data?.let {
+    val visible = data?.takeIf { owned() && android.os.SystemClock.elapsedRealtime() < until }
+    val request = remember(visible, context) {
+        visible?.let {
             coil.request.ImageRequest.Builder(context).data(it)
                 .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
                 .diskCachePolicy(coil.request.CachePolicy.DISABLED).crossfade(false).build()

@@ -1,4 +1,5 @@
 import SwiftUI
+import CryptoKit
 import Network
 import ImageIO
 import UIKit
@@ -170,11 +171,13 @@ struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
     let placeholder: () -> Placeholder
     @Environment(\.scenePhase) private var phase
     @State private var image: (Attempt, UIImage)?
+    @State private var displayUntil: TimeInterval = 0
 
     private struct Attempt: Equatable {
         let scope: PulseProfileSignedScope?
         let room: String
         let messageId: String
+        let parent: String?
         let path: String?
         let expiry: String?
         let unmetered: Bool
@@ -193,9 +196,9 @@ struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
         let api = session.api
         let gateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
         let owned = gateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: message.conversationId) : nil
-        return Attempt(scope: owned, room: message.conversationId, messageId: message.id, path: message.imagePath,
-            expiry: message.expiresAt, unmetered: load.requireUnmetered,
-            eligible: phase == .active && session.isForeground && message.deletedAt == nil &&
+        return Attempt(scope: owned, room: message.conversationId, messageId: message.id, parent: message.parentId,
+            path: message.imagePath, expiry: message.expiresAt, unmetered: load.requireUnmetered,
+            eligible: phase == .active && session.isForeground && !session.hasRejectedCurrentSignIn && message.deletedAt == nil &&
                 message.viewOnce != true && !message.id.hasPrefix("local_"))
     }
     private func current(_ key: Attempt) -> Bool {
@@ -204,31 +207,69 @@ struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
     var body: some View {
         let key = attempt
         Group {
-            if let image, image.0 == key, current(key) { content(image.1) }
+            if let image, image.0 == key, current(key), ProcessInfo.processInfo.systemUptime < displayUntil { content(image.1) }
             else { placeholder() }
         }
         .task(id: key) {
             guard current(key) else { load.onFailure(); return }
-            let api = session.api
+            let api = session.api, epoch = session.sessionGeneration
+            guard session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+            var reviewedAt = ProcessInfo.processInfo.systemUptime
             guard let data = try? await api.downloadReviewedRoomPhoto(message, unmetered: key.unmetered) else {
                 if current(key) { load.onFailure() }
                 return
             }
-            guard current(key) else { return }
-            let decoder = Task.detached(priority: .userInitiated) { Self.decode(data) }
-            let rendered = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
-            guard current(key) else { return }
-            guard let rendered else { load.onFailure(); return }
+            guard current(key), session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+            let length = data.count
+            let decoder = Task.detached(priority: .userInitiated) {
+                (Self.decode(data), SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined())
+            }
+            let (rendered, digest) = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
+            guard current(key), session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+            guard let rendered, ProcessInfo.processInfo.systemUptime < reviewedAt + 30 else { load.onFailure(); return }
+            func deadline(_ start: TimeInterval, expiresAt: Date?) -> TimeInterval {
+                let expiry = [expiresAt, key.expiry.flatMap(PulseFormat.date)].compactMap { $0 }.min()
+                return min(start + 30, expiry.map { ProcessInfo.processInfo.systemUptime + max(0, min(30, $0.timeIntervalSinceNow)) }
+                    ?? .greatestFiniteMagnitude)
+            }
+            displayUntil = deadline(reviewedAt, expiresAt: nil)
             image = (key, UIImage(cgImage: rendered))
-            if let expiry = key.expiry {
-                while current(key), PulseRemediationLogic.isAlive(expiry) {
-                    try? await Task.sleep(for: .milliseconds(250))
+            let jitter = Double(UInt(bitPattern: key.messageId.hashValue) % 3000) / 1000
+            while current(key), session.ownsForegroundSignIn(api, epoch: epoch), image?.0 == key {
+                let remaining = max(0, min(reviewedAt + 20 + jitter, displayUntil) - ProcessInfo.processInfo.systemUptime)
+                do { try await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000)) } catch { return }
+                guard current(key), image?.0 == key, session.ownsForegroundSignIn(api, epoch: epoch),
+                      ProcessInfo.processInfo.systemUptime < displayUntil else { break }
+                let requestAt = ProcessInfo.processInfo.systemUptime
+                do {
+                    let expiry = try await api.confirmReviewedRoomPhoto(message, length: length, digest: digest)
+                    guard current(key), session.ownsForegroundSignIn(api, epoch: epoch), image?.0 == key,
+                          ProcessInfo.processInfo.systemUptime < displayUntil else { break }
+                    reviewedAt = requestAt
+                    displayUntil = deadline(requestAt, expiresAt: expiry)
+                } catch {
+                    if current(key), image?.0 == key { image = nil; load.onFailure() }
+                    return
                 }
-                if image?.0 == key { image = nil }
+            }
+            if !Task.isCancelled, image?.0 == key {
+                image = nil
+                if current(key), ProcessInfo.processInfo.systemUptime >= displayUntil { load.onFailure() }
             }
         }
-        .onChange(of: key) { _, newKey in if image?.0 != newKey { image = nil } }
-        .onDisappear { image = nil }
+        .task(id: displayUntil) {
+            let end = displayUntil
+            guard end > 0 else { return }
+            let remaining = max(0, end - ProcessInfo.processInfo.systemUptime)
+            do { try await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000)) } catch { return }
+            guard !Task.isCancelled, end == displayUntil, image?.0 == key else { return }
+            image = nil
+            if current(key) { load.onFailure() }
+        }
+        .onChange(of: key) { _, newKey in
+            if image?.0 != newKey { image = nil; displayUntil = 0 }
+        }
+        .onDisappear { image = nil; displayUntil = 0 }
     }
 
     private nonisolated static func decode(_ data: Data) -> CGImage? {

@@ -3873,6 +3873,47 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func confirmReviewedRoomPhoto(_ message: WireChatMessage, length: Int, digest: String) async throws -> Date? {
+        let room = message.conversationId, id = message.id, root = message.parentId ?? ""
+        let identity = #"^[A-Za-z0-9_-]{1,128}$"#
+        let filePattern = #"^[a-f0-9]{32}[.](jpg|png|webp)$"#
+        let unavailable = Failure(kind: .validation, message: "Photo unavailable.")
+        guard baseURL.scheme?.lowercased() == "https", message.kind == "image", message.viewOnce != true,
+              message.deletedAt == nil, PulseRemediationLogic.isAlive(message.expiresAt), !id.hasPrefix("local_"),
+              room.range(of: identity, options: .regularExpression) != nil,
+              id.range(of: identity, options: .regularExpression) != nil,
+              root.isEmpty || root.range(of: identity, options: .regularExpression) != nil,
+              let path = message.imagePath, (1...10_485_760).contains(length),
+              digest.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil else { throw unavailable }
+        let route = "/api/v2/rooms/\(room)/attachments/\(id)"
+        let asset: String?
+        if path == route {
+            asset = nil
+        } else {
+            let prefix = "/api/uploads/"
+            let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
+            guard file.range(of: filePattern, options: .regularExpression) != nil else { throw unavailable }
+            asset = file
+        }
+        struct Proof: Decodable {
+            let photoProofVersion: Int
+            let viewerId, roomId, messageId, threadRootId, asset, mediaType, sha256: String
+            let byteLength: Int
+            let expiresAt: String?
+        }
+        let proof: Proof = try await signedFreshRead(route + "/photo-proof" + (asset.map { "?asset=" + $0 } ?? ""))
+        let expectedType = asset.map { $0.hasSuffix(".png") ? "image/png" : ($0.hasSuffix(".webp") ? "image/webp" : "image/jpeg") }
+        guard proof.photoProofVersion == 1, proof.viewerId == userId, proof.roomId == room,
+              proof.messageId == id, proof.threadRootId == root, proof.byteLength == length, proof.sha256 == digest,
+              proof.asset.isEmpty || proof.asset.range(of: filePattern, options: .regularExpression) != nil,
+              asset == nil || proof.asset == asset, ["image/jpeg", "image/png", "image/webp"].contains(proof.mediaType),
+              expectedType == nil || proof.mediaType == expectedType else { throw unavailable }
+        try Task.checkCancellation()
+        guard let expiry = proof.expiresAt else { return nil }
+        guard let at = PulseFormat.date(expiry), at > Date() else { throw unavailable }
+        return at
+    }
+
     func downloadReviewedRoomPhoto(_ message: WireChatMessage, unmetered: Bool) async throws -> Data {
         let room = message.conversationId, id = message.id
         let route = "/api/v2/rooms/\(room)/attachments/\(id)"

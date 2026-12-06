@@ -1772,6 +1772,43 @@ class PulseApi(
         }
     }
 
+    internal suspend fun confirmReviewedRoomPhoto(owner: String, room: String, id: String, parent: String?,
+        reviewed: String, length: Int, digest: String): PulseResult<Long?> {
+        val identifier = Regex("[A-Za-z0-9_-]{1,128}")
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Photo unavailable.")
+        if (!identifier.matches(owner) || !identifier.matches(room) || !identifier.matches(id) ||
+            (parent != null && !identifier.matches(parent)) || length !in 1..10_485_760 ||
+            !Regex("[a-f0-9]{64}").matches(digest) || !gateway().startsWith("https://", ignoreCase = true)) return unavailable
+        val route = "/api/v2/rooms/$room/attachments/$id"
+        val asset = if (reviewed == route) null else {
+            reviewed.removePrefix("/api/uploads/").takeIf { Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(it) }
+                ?: return unavailable
+        }
+        val expectedType = when (asset?.substringAfterLast('.')) {
+            "jpg" -> "image/jpeg"
+            "png" -> "image/png"
+            "webp" -> "image/webp"
+            else -> null
+        }
+        return get(route + "/photo-proof" + (asset?.let { "?asset=$it" } ?: ""), fresh = true) { text ->
+            val proof = requireNotNull(PulseJson.parseToJsonElement(text) as? JsonObject)
+            val actualAsset = (proof["asset"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            val media = (proof["mediaType"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            val expires = proof["expiresAt"]
+            val expiry = if (expires == JsonNull) null else
+                app.pulse.domain.sync.messageExpiryEpochMs((expires as? JsonPrimitive)?.takeIf { it.isString }?.content)
+            requireReadContract(proof["photoProofVersion"] == JsonPrimitive(1) &&
+                proof["viewerId"] == JsonPrimitive(owner) && proof["roomId"] == JsonPrimitive(room) &&
+                proof["messageId"] == JsonPrimitive(id) && proof["threadRootId"] == JsonPrimitive(parent.orEmpty()) &&
+                proof["byteLength"] == JsonPrimitive(length) && proof["sha256"] == JsonPrimitive(digest) &&
+                actualAsset != null && (actualAsset.isEmpty() || Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(actualAsset)) &&
+                (asset == null || actualAsset == asset) && media in setOf("image/jpeg", "image/png", "image/webp") &&
+                (expectedType == null || media == expectedType) && (expires == JsonNull || expiry != null) &&
+                (expiry == null || expiry > System.currentTimeMillis()))
+            expiry
+        }
+    }
+
     internal suspend fun downloadReviewedRoomPhoto(context: android.content.Context, room: String, id: String, reviewed: String,
         unmetered: Boolean, current: () -> Boolean): PulseResult<ByteArray> {
         val idPattern = Regex("[A-Za-z0-9_-]{1,128}")

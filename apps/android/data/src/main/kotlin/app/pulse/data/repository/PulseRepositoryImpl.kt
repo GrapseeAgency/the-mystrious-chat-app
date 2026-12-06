@@ -4466,6 +4466,23 @@ class PulseRepositoryImpl constructor(
         val binding = captureSignedGateway() ?: return null
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun confirmChatPhoto(message: app.pulse.domain.model.Message, length: Int,
+                digest: String): Result<Long?> {
+                fun allowed() = signedGatewayCurrent(binding) && foregroundProcess() && !message.viewOnce &&
+                    !message.isDeleted && message.kind == app.pulse.domain.model.Message.Kind.IMAGE &&
+                    (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+                val path = message.imagePath
+                if (!allowed() || path.isNullOrEmpty() || message.id.startsWith("local_"))
+                    return Result.failure(IllegalStateException("Photo unavailable"))
+                val response = kotlinx.coroutines.withTimeoutOrNull(6_000L) {
+                    inSignedGateway(binding) {
+                        it.confirmReviewedRoomPhoto(binding.account.owner, message.conversationId, message.id,
+                            message.threadRootId, path, length, digest)
+                    }
+                }
+                return if (allowed() && response != null) signedGatewayResult(response)
+                    else Result.failure(IllegalStateException("Photo unavailable"))
+            }
             override suspend fun downloadChatPhoto(message: app.pulse.domain.model.Message, requireUnmetered: Boolean): Result<ByteArray> {
                 fun allowed() = signedGatewayCurrent(binding) && !message.viewOnce && !message.isDeleted &&
                     (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)

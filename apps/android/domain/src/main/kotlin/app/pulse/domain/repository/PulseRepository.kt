@@ -956,6 +956,9 @@ interface PulseRepository {
 
     /** Private GIF playback uses the original room's account, credential and gateway. */
     fun boundChatPhoto(): PulseRepository? = null
+    /** Returns the optional earliest message or parent expiry from the exact photo proof. */
+    suspend fun confirmChatPhoto(message: app.pulse.domain.model.Message, length: Int, digest: String): Result<Long?> =
+        Result.failure(IllegalStateException("Photo unavailable"))
     suspend fun downloadChatPhoto(message: app.pulse.domain.model.Message, requireUnmetered: Boolean): Result<ByteArray> =
         Result.failure(IllegalStateException("Photo unavailable"))
     fun boundChatGif(): PulseRepository? = null

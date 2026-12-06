@@ -4,7 +4,9 @@ import (
 	"database/sql"
 	"errors"
 	"net/http"
+	"path"
 	"regexp"
+	"time"
 )
 
 var nativeAttachmentDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)
@@ -58,5 +60,75 @@ func (s *server) nativeAttachmentUseProof(w http.ResponseWriter, r *http.Request
 	}
 	respond(w, http.StatusOK, map[string]any{"attachmentProofVersion": 1, "userId": owner,
 		"conversationId": room, "messageId": message, "mediaType": media, "byteLength": size, "sha256": digest})
+	return nil
+}
+
+// Renew presentation of a previously authorized ordinary photo. No payload
+// leaves PostgreSQL or this endpoint, and the recipient cannot claim it as a
+// view-once grant. A different displayed file or thread must be reviewed anew.
+func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
+	viewer, err := s.actor(r)
+	if err != nil {
+		return err
+	}
+	room, message := r.PathValue("room"), r.PathValue("message")
+	query := r.URL.Query()
+	expected := query.Get("asset")
+	unavailable := fail(http.StatusNotFound, "Photo unavailable.")
+	if !nativeHistoryID(room) || !nativeHistoryID(message) ||
+		len(query["asset"]) > 1 || (query.Has("asset") &&
+		(!nativeMediaRE.MatchString(expected) || !oneOf(path.Ext(expected), ".jpg", ".png", ".webp"))) {
+		return unavailable
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err := validSession(ctx, tx, r, viewer); err != nil {
+		return err
+	}
+	var media, digest, upload, root string
+	var size int64
+	var expiry *time.Time
+	err = tx.QueryRowContext(ctx, `
+		SELECT m.media_type,a.digest,octet_length(a.payload),
+			coalesce((SELECT u.id FROM native_story_uploads u WHERE u.message_id=m.id),''),
+			coalesce(m.native_parent_id,''),least(m.expires_at,p.expires_at)
+		FROM messages m JOIN rooms r ON r.id=m.room_id JOIN message_media a ON a.message_id=m.id
+		LEFT JOIN messages p ON p.id=m.native_parent_id AND p.room_id=r.id
+		WHERE r.id=$1 AND m.id=$3 AND coalesce(m.native_kind,'image')='image'
+			AND m.media_type IN ('image/jpeg','image/png','image/webp')
+			AND octet_length(a.payload) BETWEEN 1 AND 10485760
+			AND `+nativeRoomVisible("$2")+`
+			AND (r.id !~ '^s_[0-9a-f]{32}$' OR EXISTS(
+				SELECT 1 FROM native_notebooks n WHERE n.room_id=r.id AND n.owner_id=$2
+			))
+			AND `+nativeLiveOrdinaryAttachment, room, viewer, message).Scan(&media, &digest, &size, &upload, &root, &expiry)
+	if errors.Is(err, sql.ErrNoRows) {
+		return unavailable
+	}
+	if err != nil {
+		return err
+	}
+	asset := ""
+	if upload != "" {
+		asset = upload + "." + nativeMediaExt(media)
+	}
+	if !nativeAttachmentDigest.MatchString(digest) || (expected != "" && asset != expected) {
+		return unavailable
+	}
+	if err := tx.Commit(); err != nil {
+		return err
+	}
+	if expiry != nil && !expiry.After(time.Now()) {
+		return unavailable
+	}
+	respond(w, http.StatusOK, map[string]any{
+		"photoProofVersion": 1, "viewerId": viewer, "roomId": room, "messageId": message,
+		"threadRootId": root, "asset": asset, "mediaType": media, "byteLength": size, "sha256": digest, "expiresAt": expiry,
+	})
 	return nil
 }
