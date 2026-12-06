@@ -46,7 +46,7 @@ internal fun NativePlayMembershipPanel(repository: PulseRepository, owner: Strin
     LaunchedEffect(binding, phase, retry) {
         if (!phase.isAtLeast(Lifecycle.State.RESUMED) || binding.attachmentSessionKey() != epoch || catalog != null) return@LaunchedEffect
         failed = false
-        val read = binding.nativePlayStoreCatalog(appId).getOrNull()
+        val read = binding.nativePlayStoreCatalog(appId, forRestore = true).getOrNull()
         if (binding.attachmentSessionKey() != epoch) return@LaunchedEffect
         catalog = read?.takeIf { it.ownerId == owner }
         failed = catalog == null
@@ -185,7 +185,11 @@ private fun PlayMembershipCheckout(binding: PulseRepository, catalog: NativePlay
     val currentPurchases = owned.orEmpty().filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
     val pending = owned.orEmpty().any { it.purchaseState == Purchase.PurchaseState.PENDING }
     val activeLine = currentPurchases.singleOrNull()
-    for (option in choices.orEmpty()) {
+    app.pulse.android.AnuxeveLegalLinks(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+    if (!catalog.checkoutReady) {
+        Text("New purchases are unavailable. You can still restore an existing membership.", style = MaterialTheme.typography.bodySmall)
+    }
+    for (option in choices.orEmpty().takeIf { catalog.checkoutReady }.orEmpty()) {
         val price = option.offer.pricingPhases.pricingPhaseList.joinToString(" · ") {
             it.formattedPrice + " " + playPeriod(it.billingPeriod)
         }
@@ -214,10 +218,27 @@ private fun PlayMembershipCheckout(binding: PulseRepository, catalog: NativePlay
                     .setOldPurchaseToken(activeLine.purchaseToken).build())
             }
             notice = null
-            val outcome = ready.launchBillingFlow(activity, flow.setProductDetailsParamsList(listOf(item.build())).build())
-            awaitingStore = outcome.responseCode == BillingClient.BillingResponseCode.OK
-            if (!awaitingStore && outcome.responseCode != BillingClient.BillingResponseCode.USER_CANCELED)
-                notice = "Google Play could not open this membership."
+            busy = true
+            val reviewedPurchases = owned
+            scope.launch {
+                try {
+                    val latest = withTimeoutOrNull(6_000) {
+                        binding.nativePlayStoreCatalog(catalog.applicationId).getOrNull()
+                    }
+                    if (!foreground() || !current() || client !== ready || !ready.isReady ||
+                        activity.isFinishing || activity.isDestroyed || awaitingStore || foreignMembership ||
+                        owned != reviewedPurchases) return@launch
+                    if (latest == null || !latest.checkoutReady || latest.checkoutPolicyVersion != catalog.checkoutPolicyVersion ||
+                        latest.accountBinding != catalog.accountBinding || latest.offers != catalog.offers) {
+                        notice = "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
+                        return@launch
+                    }
+                    val outcome = ready.launchBillingFlow(activity, flow.setProductDetailsParamsList(listOf(item.build())).build())
+                    awaitingStore = outcome.responseCode == BillingClient.BillingResponseCode.OK
+                    if (!awaitingStore && outcome.responseCode != BillingClient.BillingResponseCode.USER_CANCELED)
+                        notice = "Google Play could not open this membership."
+                } finally { busy = false }
+            }
         }) {
             Text((if (activeLine == null) option.product.name else "Change to " + option.product.name) + " · " + price)
         }

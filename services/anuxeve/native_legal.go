@@ -144,6 +144,15 @@ func loadNativeLegalRelease(path string, now time.Time) (*nativeLegalRelease, er
 	return &release, nil
 }
 
+// Binding covers the exact consumer-facing policy text, not an internal approval identifier.
+func (r *nativeLegalRelease) checkoutPolicyVersion() string {
+	if r == nil { return "" }
+	terms, privacy, subscriptions := r.Documents["terms"], r.Documents["privacy"], r.Documents["subscriptions"]
+	if terms.Digest == "" || privacy.Digest == "" || subscriptions.Digest == "" { return "" }
+	digest := sha256.Sum256([]byte(strings.Join([]string{r.Revision, r.EffectiveDate, terms.Digest, privacy.Digest, subscriptions.Digest}, "\x00")))
+	return hex.EncodeToString(digest[:])
+}
+
 type nativeLegalPage struct {
 	Title, Revision, EffectiveDate, Body string
 	Available                            bool

@@ -191,6 +191,10 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	if !oneOf(provider, "play", "apple") {
 		return fail(http.StatusBadRequest, "Choose the current native storefront.")
 	}
+	purpose := r.URL.Query().Get("purpose")
+	if !oneOf(purpose, "", "restore") || len(r.URL.Query()["purpose"]) > 1 {
+		return fail(http.StatusBadRequest, "Choose checkout or restore.")
+	}
 	ctx := r.Context()
 	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 	if err != nil {
@@ -208,9 +212,11 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 		return err
 	}
 	offers, binding := s.billing.catalog(provider, owner)
-	if membership.Tier == "legacy" {
+	policy := s.legal.checkoutPolicyVersion()
+	if membership.Tier == "legacy" || (purpose != "restore" && policy == "") {
 		offers, binding = []nativeStoreOffer{}, ""
 	}
+	if len(offers) == 0 { policy = "" }
 	application, environment := "", "production"
 	if s.billing != nil && s.billing.review {
 		environment = "review"
@@ -221,7 +227,7 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	respond(w, http.StatusOK, map[string]any{
 		"catalogVersion": 1, "ownerId": owner, "provider": provider,
 		"available": len(offers) != 0, "applicationId": application, "environment": environment, "accountBinding": binding,
-		"offers": offers, "membership": membership,
+		"offers": offers, "membership": membership, "checkoutPolicyVersion": policy,
 	})
 	return nil
 }

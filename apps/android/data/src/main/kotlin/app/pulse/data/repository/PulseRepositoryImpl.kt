@@ -11421,8 +11421,8 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = scope.account.epoch.takeIf { signedGatewayCurrent(scope) }
             override fun boundMembership(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
-            override suspend fun nativePlayStoreCatalog(application: String): Result<app.pulse.protocol.NativePlayStoreCatalog> =
-                signedGatewayResult(inSignedGateway(scope) { it.nativePlayStoreCatalog(owner, application) })
+            override suspend fun nativePlayStoreCatalog(application: String, forRestore: Boolean): Result<app.pulse.protocol.NativePlayStoreCatalog> =
+                signedGatewayResult(inSignedGateway(scope) { it.nativePlayStoreCatalog(owner, application, forRestore) })
             override suspend fun claimNativePlaySubscription(reference: String, nonce: String):
                 Result<app.pulse.protocol.NativePlayStoreClaim> =
                 signedGatewayResult(inSignedGateway(scope) { it.claimNativePlaySubscription(owner, reference, nonce) })

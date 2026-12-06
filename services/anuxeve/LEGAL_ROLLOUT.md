@@ -31,3 +31,17 @@ corresponding store requirements are in place.
 References: [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/),
 [Apple subscription disclosures](https://developer.apple.com/app-store/subscriptions/),
 and [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
+
+New native checkout and plan changes require a current approved release that
+contains Terms of Use, Privacy Policy and Subscription Terms. Immediately
+before opening the store sheet, the native app re-reads the signed checkout
+catalog and compares the policy fingerprint, account binding and offers with
+what it displayed. The fingerprint covers the three exact document digests
+and release date/revision. It is not a claim that the customer accepted a policy.
+
+If subscription text is missing, updated apps can still load a restore-only
+catalog and submit existing store purchases for verification. This gate does
+not stop provider reconciliation, renewals or claims. An older app asking the
+ordinary catalog receives no offers when the gate is closed, so it may need a
+native update to access restore. Rollout of approved legal text and store
+checkout remains separately controlled by the operator.

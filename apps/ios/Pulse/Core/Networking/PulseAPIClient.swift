@@ -2955,6 +2955,8 @@ public struct PulseAPIClient: Sendable {
         let environment: String?
         let available: Bool
         let offers: [NativeStoreOffer]
+        let checkoutPolicyVersion: String?
+        var checkoutReady: Bool { available && checkoutPolicyVersion?.isEmpty == false }
     }
 
     struct NativeStoreClaim: Decodable, Sendable {
@@ -2964,11 +2966,14 @@ public struct PulseAPIClient: Sendable {
         let eligible: Bool
     }
 
-    func nativeAppleStoreCatalog(application: String) async throws -> NativeStoreCatalog {
-        let result: NativeStoreCatalog = try await signedFreshRead("/api/anuxeve/billing/catalog?provider=apple")
+    func nativeAppleStoreCatalog(application: String, forRestore: Bool = false) async throws -> NativeStoreCatalog {
+        let path = "/api/anuxeve/billing/catalog?provider=apple" + (forRestore ? "&purpose=restore" : "")
+        let result: NativeStoreCatalog = try await signedFreshRead(path)
         let product = #"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$"#
         guard result.catalogVersion == 1, result.ownerId == userId, result.provider == "apple",
               ["production","review"].contains(result.environment ?? "production"),
+              result.checkoutPolicyVersion.map({ $0.isEmpty || (result.available &&
+                  $0.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil) }) ?? true,
               result.offers.count <= 16, Set(result.offers.map(\.productId)).count == result.offers.count,
               result.offers.allSatisfy({ ["pro", "elite"].contains($0.tier) &&
                   $0.productId.range(of: product, options: .regularExpression) != nil }),

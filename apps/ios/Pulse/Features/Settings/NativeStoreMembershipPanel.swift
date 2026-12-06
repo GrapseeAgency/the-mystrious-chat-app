@@ -23,6 +23,8 @@ struct NativeStoreMembershipPanel: View {
         var storeEnvironment: AppStore.Environment { storefront == "review" ? .sandbox : .production }
         let products: [Product]
         let tiers: [String: String]
+        let application: String
+        let policy: String?
     }
 
     private var scope: PulseProfileSignedScope? {
@@ -39,7 +41,12 @@ struct NativeStoreMembershipPanel: View {
                 if reviewed.storefront == "review" {
                     Text("App Store sandbox · review membership only").font(.caption).foregroundStyle(.secondary)
                 }
-                ForEach(reviewed.products, id: \.id) { product in
+                AnuxeveLegalLinks(gateway: reviewed.client.baseURL.absoluteString)
+                if reviewed.policy == nil {
+                    Text("New purchases are unavailable. You can still restore an existing membership.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                ForEach(reviewed.policy == nil ? [] : reviewed.products, id: \.id) { product in
                     Button {
                         purchase(product, using: reviewed)
                     } label: {
@@ -118,7 +125,7 @@ struct NativeStoreMembershipPanel: View {
               session.ready, !Task.isCancelled, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
         reviewed = nil; loadError = false
         do {
-            let result = try await client.nativeAppleStoreCatalog(application: application)
+            let result = try await client.nativeAppleStoreCatalog(application: application, forRestore: true)
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
             guard result.available, let token = UUID(uuidString: result.accountBinding) else { return }
             let tiers = Dictionary(uniqueKeysWithValues: result.offers.map { ($0.productId, $0.tier) })
@@ -145,7 +152,8 @@ struct NativeStoreMembershipPanel: View {
             guard !Task.isCancelled, scope == original, session.ownsForegroundSignIn(client, epoch: epoch) else { return }
             foreignMembership = foreign
             reviewed = Review(scope: original, epoch: epoch, client: client, token: token,
-                              storefront: storefront, products: products, tiers: tiers)
+                              storefront: storefront, products: products, tiers: tiers, application: application,
+                              policy: result.checkoutReady ? result.checkoutPolicyVersion : nil)
         } catch {
             if !Task.isCancelled, scope == original { loadError = true }
         }
@@ -179,7 +187,7 @@ struct NativeStoreMembershipPanel: View {
 
     private func purchase(_ product: Product, using reviewed: Review) {
         let match = reviewed.products.contains { $0.id == product.id }
-        guard match, !foreignMembership, scene == .active, reviewed.scope == scope,
+        guard match, let policy=reviewed.policy, !foreignMembership, scene == .active, reviewed.scope == scope,
               session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else { return }
         run {
             let appReceipt = try await AppTransaction.shared
@@ -187,6 +195,16 @@ struct NativeStoreMembershipPanel: View {
                   reviewed.scope == scope, scene == .active,
                   session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else {
                 status = "This app’s storefront doesn’t match the reviewed membership options."
+                return
+            }
+            let latest = try await reviewed.client.nativeAppleStoreCatalog(application: reviewed.application)
+            guard !Task.isCancelled, reviewed.scope == scope, scene == .active, !foreignMembership,
+                  session.ownsForegroundSignIn(reviewed.client, epoch: reviewed.epoch) else { return }
+            let freshTiers=Dictionary(uniqueKeysWithValues: latest.offers.map { ($0.productId, $0.tier) })
+            guard latest.checkoutReady, latest.checkoutPolicyVersion == policy, freshTiers == reviewed.tiers,
+                  UUID(uuidString: latest.accountBinding) == reviewed.token,
+                  (latest.environment ?? "production") == reviewed.storefront else {
+                status = "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
                 return
             }
             switch try await product.purchase(options: [.appAccountToken(reviewed.token)]) {

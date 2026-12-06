@@ -4198,8 +4198,8 @@ class PulseApi(
             receipt.message
         }
 
-    suspend fun nativePlayStoreCatalog(owner: String, application: String): PulseResult<app.pulse.protocol.NativePlayStoreCatalog> =
-        get("/api/anuxeve/billing/catalog?provider=play", fresh = true) { raw ->
+    suspend fun nativePlayStoreCatalog(owner: String, application: String, forRestore: Boolean): PulseResult<app.pulse.protocol.NativePlayStoreCatalog> =
+        get("/api/anuxeve/billing/catalog?provider=play" + (if (forRestore) "&purpose=restore" else ""), fresh = true) { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.NativePlayStoreCatalog.serializer(), raw).confirmed(owner, application)
         }
 
