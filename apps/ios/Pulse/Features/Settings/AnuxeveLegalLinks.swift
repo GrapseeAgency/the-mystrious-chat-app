@@ -3,10 +3,12 @@ import SwiftUI
 struct AnuxeveLegalLinks: View {
     let gateway: String?
     let checkoutPolicy: String?
+    private let isCurrent: () -> Bool
 
-    init(gateway: String?, checkoutPolicy: String? = nil) {
+    init(gateway: String?, checkoutPolicy: String? = nil, isCurrent: @escaping () -> Bool = { true }) {
         self.gateway = gateway
         self.checkoutPolicy = checkoutPolicy
+        self.isCurrent = isCurrent
     }
     @Environment(\.openURL) private var openURL
     @State private var failed = false
@@ -37,6 +39,7 @@ struct AnuxeveLegalLinks: View {
             VStack(alignment: .leading, spacing: 4) {
                 Button {
                     failed = false
+                    guard isCurrent() else { failed = true; return }
                     openURL(policyURL) { accepted in failed = !accepted }
                 } label: {
                     Label("Terms & Policies", systemImage: "arrow.up.right.square")

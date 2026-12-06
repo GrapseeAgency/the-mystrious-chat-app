@@ -552,6 +552,12 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   ){
    Text("Support",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
    AnuxeveOfflineHelpCenter(helpOpen) { helpOpen = !helpOpen }
+   val policyScope=bound.pushRegistrationScope()?.takeIf{it.owner==owner&&it.epoch==epoch}
+   if(policyScope!=null){
+    app.pulse.android.AnuxeveLegalLinks(policyScope.gateway,isCurrent={
+     current()&&bound.pushRegistrationScope()==policyScope&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    })
+   }
    Text("Contact support or report an issue. Elite and Legacy requests receive queue priority. Never include passwords or payment details.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    error?.let{
     Text(it,color=MaterialTheme.colorScheme.error,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})

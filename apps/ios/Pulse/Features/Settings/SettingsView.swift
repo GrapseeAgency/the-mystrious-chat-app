@@ -1567,7 +1567,13 @@ struct SettingsView: View {
     private var supportCard: some View {
         settingsCard(title: "Support", icon: "questionmark.circle") {
             AnuxeveOfflineHelpCenter()
-            if session.viewer?.id != nil {
+            if let owner = session.viewer?.id {
+                let gateway = session.api.baseURL
+                let epoch = session.sessionGeneration
+                AnuxeveLegalLinks(gateway: gateway.absoluteString, isCurrent: {
+                    settingsPhase == .active && session.ready && session.viewer?.id == owner &&
+                     session.sessionGeneration == epoch && session.api.baseURL == gateway
+                }).id("support-policy:\(epoch):\(gateway)")
                 AnuxeveSupportPanel(session: session).id("\(session.sessionGeneration):\(session.api.baseURL)")
             } else {
                 Text("Sign in to contact support or report an issue.").font(.footnote).foregroundStyle(.secondary)
