@@ -78,6 +78,7 @@ import app.pulse.domain.model.ConversationMember
 import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -140,7 +141,8 @@ internal fun MirrorMessageActionPanel(
     // optimistic local overrides so the panel reacts on the same tap
     var savedLocal by remember(message.id) { mutableStateOf(saved) }
     LaunchedEffect(saved) { savedLocal = saved }
-    var pinnedLocal by remember(message.id) { mutableStateOf(message.pinnedAt != null) }
+    var reviewedPinAt by remember(message.id, message.pinnedAt) { mutableStateOf(message.pinnedAt) }
+    val pinnedLocal = reviewedPinAt != null
     var pendingOp by remember(message.id) { mutableStateOf<String?>(null) }
     var note by remember { mutableStateOf<String?>(null) }
     val clipboard = LocalClipboardManager.current
@@ -290,12 +292,13 @@ internal fun MirrorMessageActionPanel(
                     enabled = pendingOp == null && namedActionsAllowed,
                 ) {
                     op("pin") {
-                        val next = if (pinnedLocal) {
-                            repository.unpinMessage(message.id).getOrThrow()
-                            false
-                        } else repository.pinMessage(message.id).getOrThrow().pinnedAt != null
+                        val reviewed = reviewedPinAt
+                        val next = if (reviewed != null) {
+                            repository.unpinReviewedMessage(message.copy(pinnedAt = reviewed)).getOrThrow()
+                            repository.observeMessage(conversationId, message.id).first().let { it?.pinnedAt }
+                        } else repository.pinMessage(message.id).getOrThrow().pinnedAt
                         requireActionOwner()
-                        pinnedLocal = next
+                        reviewedPinAt = next
                         null
                     }
                 }

@@ -1078,6 +1078,7 @@ public struct PulseAPIClient: Sendable {
     private struct MessagePinReceipt: Decodable {
         let messageId: String; let pinned: Bool
         let scopeVersion: Int?; let ownerId: String?; let roomId: String?
+        let unpinReviewVersion: Int?; let expectedPinnedAt: String?; let removed: Bool?
     }
 
     /// Explicit addition; an old gateway must refuse rather than toggle on retry.
@@ -1109,6 +1110,25 @@ public struct PulseAPIClient: Sendable {
             guard pin.messageId == id, !pin.pinned else {
                 throw Failure(kind: .validation, message: "The pin removal did not match this message.")
             }
+        }
+    }
+
+    /// Older gateways do not recognize this route and cannot silently drop the comparison.
+    func unpinReviewedMessage(_ reviewed: WireChatMessage) async throws {
+        struct Envelope: Decodable { let message: WireChatMessage; let pin: MessagePinReceipt; let unpinned: Bool }
+        guard authToken?.isEmpty == false, let expected = reviewed.pinnedAt, PulseFormat.date(expected) != nil,
+              reviewed.deletedAt == nil, reviewed.viewOnce != true else {
+            throw Failure(kind: .validation, message: "Review the current pin before removing it.")
+        }
+        let path = interactionPath(messageID: reviewed.id, action: "reviewed-unpin", room: reviewed.conversationId)
+        let data = try await postRaw(path, body: ["userId": userId, "expectedPinnedAt": expected], rejectsRedirects: true)
+        let response = try decoder.decode(Envelope.self, from: data)
+        let pin = response.pin
+        guard response.unpinned, pin.scopeVersion == 1, pin.ownerId == userId, pin.roomId == reviewed.conversationId,
+              pin.messageId == reviewed.id, !pin.pinned, pin.unpinReviewVersion == 1, pin.expectedPinnedAt == expected,
+              pin.removed != nil, response.message.id == reviewed.id, response.message.conversationId == reviewed.conversationId,
+              response.message.pinnedAt == nil, response.message.deletedAt == nil, response.message.viewOnce != true else {
+            throw Failure(kind: .validation, message: "The reviewed pin removal was not confirmed.")
         }
     }
 

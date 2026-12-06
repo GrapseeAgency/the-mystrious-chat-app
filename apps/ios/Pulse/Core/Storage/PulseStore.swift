@@ -1370,12 +1370,27 @@ public final class PulseStore: Sendable {
         }
     }
 
+    /// Local cache maintenance only; signed user actions use the reviewed variant.
     public func clearMessagePin(id: String) throws {
         try dbQueue.write { db in
             guard let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [id]),
                   var message = Self.messageRow(from: row) else { return }
-            message.pinnedAt = nil
+            message.pinnedAt = nil; message.pinnedBy = nil
             try Self.writeMessage(message, db: db)
+        }
+    }
+
+    func clearReviewedMessagePin(id: String, room: String, expectedPin: String, snapshotRequest: UInt64) throws -> Bool {
+        try dbQueue.write { db in
+            guard messageSnapshotVersions.accepts(id, request: snapshotRequest),
+                  let row = try Row.fetchOne(db, sql: "SELECT * FROM message WHERE id = ?", arguments: [id]),
+                  var message = Self.messageRow(from: row), message.conversationId == room,
+                  message.pinnedAt == expectedPin, message.deletedAt == nil else { return false }
+            message.pinnedAt = nil
+            message.pinnedBy = nil
+            try Self.writeMessage(message, db: db)
+            messageSnapshotVersions.note([id], request: snapshotRequest)
+            return true
         }
     }
 

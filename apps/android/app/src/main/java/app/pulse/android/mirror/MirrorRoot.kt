@@ -1558,7 +1558,7 @@ private fun MirrorRoomScaffold(
                             apply = { timerReview = it }, onUnconfirmed = { timerReview = null })
                     }
                 },
-                onUnpinMessage = { messageId -> repository.unpinMessage(messageId) },
+                onUnpinMessage = { message -> repository.unpinReviewedMessage(message) },
                 fetchPinned = { repository.pinnedMessages(convo.id) },
                 pipActive = pipActive,
                 onTogglePip = onTogglePip,

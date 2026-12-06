@@ -44,28 +44,47 @@ func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"messages":out,"ownerId":owner,"roomId":room,"pinSnapshotVersion":1,"complete":complete});return nil
 }
 func(s *server) pinMessageState(w http.ResponseWriter,r *http.Request)error{
+ return s.changeMessagePinState(w,r,false)
+}
+func(s *server) reviewedUnpinMessage(w http.ResponseWriter,r *http.Request)error{
+ return s.changeMessagePinState(w,r,true)
+}
+func(s *server) changeMessagePinState(w http.ResponseWriter,r *http.Request,reviewed bool)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("message")
- var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned,omitempty"`}
+ var b struct{UserID string `json:"userId"`;Pinned *bool `json:"pinned,omitempty"`;ExpectedPinnedAt string `json:"expectedPinnedAt,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};if b.UserID!=owner{return fail(403,"Account mismatch.")}
- if r.Method=="DELETE"{v:=false;b.Pinned=&v};if b.Pinned==nil{return fail(400,"Choose a pin state.")}
+ var expectedAt time.Time
+ if reviewed{
+  if b.Pinned!=nil||!nativeHistoryID(id)||!nativeHistoryID(r.URL.Query().Get("conversationId"))||len(b.ExpectedPinnedAt)>40{
+   return fail(400,"Review the room and exact pin before removal.")
+  }
+  expectedAt,err=time.Parse(time.RFC3339Nano,b.ExpectedPinnedAt)
+  if err!=nil||expectedAt.IsZero(){return fail(400,"Review the current pin before removal.")}
+ }
+ if reviewed||r.Method=="DELETE"{v:=false;b.Pinned=&v};if b.Pinned==nil{return fail(400,"Choose a pin state.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var room string
  err=tx.QueryRowContext(ctx,"SELECT room_id FROM messages WHERE id=$1",id).Scan(&room);if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
  if expected,provided:=r.URL.Query()["conversationId"];provided&&(len(expected)!=1||expected[0]!=room){return fail(404,"Message unavailable.")}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  if err=requireUnmaskedGroupAction(ctx,tx,room,owner);err!=nil{return err}
- m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage,id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage+" FOR UPDATE",id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ if reviewed&&m.PinnedAt!=nil&&!m.PinnedAt.Equal(expectedAt){return fail(409,"The pin changed. Review the current pin before removing it.")}
+ removed:=false
  if *b.Pinned&&m.PinnedAt==nil{
   tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};_,limit:=pinLimits(tier)
   var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage,room).Scan(&count);err!=nil{return err};if count>=limit{return fail(409,"Pinned message limit reached.")}
-  m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=now(),pinned_by=$2,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,owner));if err!=nil{return err}
+  m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=clock_timestamp(),pinned_by=$2,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,owner));if err!=nil{return err}
  }else if !*b.Pinned&&m.PinnedAt!=nil{
   m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=NULL,pinned_by=NULL,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id));if err!=nil{return err}
+  removed=true
  }
  v,err:=nativeMessage(ctx,tx,room,owner,m);if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"message":v,"pin":map[string]any{"scopeVersion":1,"ownerId":owner,"roomId":room,"messageId":id,"pinned":*b.Pinned},"unpinned":!*b.Pinned});return nil
+ pin:=map[string]any{"scopeVersion":1,"ownerId":owner,"roomId":room,"messageId":id,"pinned":*b.Pinned}
+ if reviewed{pin["unpinReviewVersion"]=1;pin["expectedPinnedAt"]=b.ExpectedPinnedAt;pin["removed"]=removed}
+ respond(w,200,map[string]any{"message":v,"pin":pin,"unpinned":!*b.Pinned});return nil
 }
 func analyticsAt(ctx context.Context,tx *sql.Tx,owner string,days int)(map[string]any,error){
  // Only aggregate currently retained records. Read counts exclude inferred

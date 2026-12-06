@@ -1331,6 +1331,24 @@ class PulseApi(
             Unit
         }
 
+    suspend fun unpinReviewedMessage(messageId: String, owner: String, room: String, expectedPinnedAt: String): PulseResult<Unit> =
+        post(messageInteractionPath(messageId, "reviewed-unpin", room),
+            jsonOf("userId" to owner, "expectedPinnedAt" to expectedPinnedAt)) { raw ->
+            val envelope = requireNotNull(PulseJson.parseToJsonElement(raw) as? JsonObject)
+            val proof = requireNotNull(envelope["pin"] as? JsonObject)
+            validateInteractionScope(proof, owner, room)
+            require(envelope["unpinned"] == JsonPrimitive(true) && proof["scopeVersion"] == JsonPrimitive(1) &&
+                proof["ownerId"] == JsonPrimitive(owner) && proof["roomId"] == JsonPrimitive(room) &&
+                proof["messageId"] == JsonPrimitive(messageId) && proof["pinned"] == JsonPrimitive(false) &&
+                proof["unpinReviewVersion"] == JsonPrimitive(1) && proof["expectedPinnedAt"] == JsonPrimitive(expectedPinnedAt) &&
+                (proof["removed"] == JsonPrimitive(true) || proof["removed"] == JsonPrimitive(false))) {
+                "The reviewed pin removal was not confirmed."
+            }
+            val latest = messageOf(raw)
+            require(latest.id == messageId && latest.conversationId == room && latest.pinnedAt == null &&
+                latest.deletedAt == null && latest.viewOnce != true)
+        }
+
     suspend fun savedStates(owner: String, ids: List<String>): PulseResult<app.pulse.protocol.SavedStatesDto> =
         post("/api/users/$owner/saved-state", buildJsonObject { put("ids", kotlinx.serialization.json.JsonArray(ids.map { kotlinx.serialization.json.JsonPrimitive(it) })) }) { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.SavedStatesDto.serializer(), raw).also { page ->

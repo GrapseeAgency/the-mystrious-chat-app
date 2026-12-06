@@ -2388,7 +2388,7 @@ fun ChatRoomScreen(
                 actionTarget = null
             },
             onTogglePin = {
-                viewModel.toggleMessagePin(target.id)
+                viewModel.toggleMessagePin(target)
                 actionTarget = null
             },
             onToggleSave = {

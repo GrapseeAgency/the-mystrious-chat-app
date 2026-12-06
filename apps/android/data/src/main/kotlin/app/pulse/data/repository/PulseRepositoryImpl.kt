@@ -4811,31 +4811,47 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun unpinMessage(messageId: String): Result<Unit> {
+    override suspend fun unpinMessage(messageId: String): Result<Unit> =
+        Result.failure(IllegalStateException("Review the current pin before removing it."))
+
+    override suspend fun unpinReviewedMessage(message: Message): Result<Unit> {
+        val messageId = message.id
+        val expected = message.pinnedAt?.takeIf { runCatching { java.time.Instant.parse(it) }.isSuccess }
+            ?: return Result.failure(IllegalStateException("Review the current pin before removing it."))
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
         if (!messageActions.add(messageId)) return Result.failure(IllegalStateException("This message is still updating."))
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
             requireSignedRoomRead(binding)
             val original = messageDao.byId(messageId) ?: return Result.failure(IllegalStateException("Refresh this message before changing its pin."))
+            if (original.conversationId != message.conversationId || original.pinnedAt != expected ||
+                original.deletedAt != null || message.viewOnce ||
+                (original.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true)) {
+                return Result.failure(IllegalStateException("The pin changed. Review it before removing it."))
+            }
             val watermark = messageEventClock.get()
-            val response = inSignedGateway(binding) { it.unpinMessage(messageId, binding.account.owner, original.conversationId) }
+            val response = inSignedGateway(binding) {
+                it.unpinReviewedMessage(messageId, binding.account.owner, original.conversationId, expected)
+            }
             requireSignedRoomRead(binding)
             when (response) {
                 is PulseResult.Failure -> return Result.failure(apiExceptionOf(response))
                 is PulseResult.Success -> messageCacheMutex.withLock {
-                    database.withTransaction {
+                    val cleared = database.withTransaction {
                         requireSignedRoomRead(binding)
                         kotlin.coroutines.coroutineContext.ensureActive()
-                        // A later relayed re-pin wins over this operation's late ACK.
-                        if ((messageEventRevisions[messageId] ?: 0L) <= watermark) {
-                            messageDao.byId(messageId)?.takeIf { it.conversationId == original.conversationId }
-                                ?.let { messageDao.upsertAll(listOf(it.copy(pinnedAt = null))) }
-                        }
+                        // A later relayed or snapshotted re-pin wins over this ACK.
+                        val latest = messageDao.byId(messageId)
+                        val canApply = (messageEventRevisions[messageId] ?: 0L) <= watermark && latest != null &&
+                            latest.conversationId == original.conversationId && latest.pinnedAt == expected && latest.deletedAt == null
+                        if (canApply) messageDao.upsertAll(listOf(checkNotNull(latest).copy(pinnedAt = null)))
                         requireSignedRoomRead(binding)
+                        canApply
                     }
-                    messageEventRevisions[messageId] = messageEventClock.incrementAndGet()
-                    messageCacheChanges.value = messageEventClock.get()
+                    if (cleared) {
+                        messageEventRevisions[messageId] = messageEventClock.incrementAndGet()
+                        messageCacheChanges.value = messageEventClock.get()
+                    }
                 }
             }
             requireSignedRoomRead(binding)

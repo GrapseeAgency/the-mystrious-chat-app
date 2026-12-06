@@ -452,6 +452,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/conversations/{room}/pinned",s.pinnedMessages)
  route(m,"POST /api/messages/{message}/pin-state",s.pinMessageState)
  route(m,"DELETE /api/messages/{message}/pin",s.pinMessageState)
+ route(m,"POST /api/messages/{message}/reviewed-unpin",s.reviewedUnpinMessage)
  route(m,"GET /api/v2/analytics",s.analytics)
  route(m,"GET /api/anuxeve/membership/analytics",s.analytics)
  route(m,"GET /api/anuxeve/support",s.supportRead)

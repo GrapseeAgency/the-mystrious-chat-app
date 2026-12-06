@@ -984,17 +984,22 @@ class ChatRoomViewModel @Inject constructor(
     }
 
     private val pinActions = mutableSetOf<String>()
-    fun toggleMessagePin(messageId: String) {
+    fun toggleMessagePin(selected: Message) {
+        val messageId = selected.id
         val epoch = repo.attachmentSessionKey() ?: return
-        if (!pinActions.add(messageId)) return
-        val selected = messages.value.firstOrNull { it.id == messageId } ?: _state.value.pins.firstOrNull { it.id == messageId }
+        if (selected.conversationId != conversationId || selected.viewOnce || !pinActions.add(messageId)) return
         viewModelScope.launch {
             try {
                 if (repo.attachmentSessionKey() != epoch) return@launch
-                if (selected?.pinnedAt != null) {
-                    repo.unpinMessage(messageId)
-                        .onSuccess { if (repo.attachmentSessionKey() == epoch) { notify("Message unpinned"); loadPins() } }
-                        .onFailure { if (repo.attachmentSessionKey() == epoch) notify(it.message ?: "Couldn't remove the pin", isError = true) }
+                if (selected.pinnedAt != null) {
+                    repo.unpinReviewedMessage(selected)
+                        .onSuccess { if (repo.attachmentSessionKey() == epoch) { notify("Reviewed pin removed"); loadPins() } }
+                        .onFailure {
+                            if (repo.attachmentSessionKey() == epoch) {
+                                notify(it.message ?: "Couldn't remove the pin", isError = true)
+                                loadPins()
+                            }
+                        }
                 } else {
                     repo.pinMessage(messageId)
                         .onSuccess { if (repo.attachmentSessionKey() == epoch) { notify(if (it.pinnedAt != null) "Message pinned" else "Message unpinned"); loadPins() } }

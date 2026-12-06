@@ -800,6 +800,8 @@ interface PulseRepository {
     /** GET /api/conversations/{id}/pinned?userId= - pinned rows, pinnedAt asc (also upserts Room). */
     suspend fun pinnedMessages(conversationId: String): List<Message>
     suspend fun unpinMessage(messageId: String): Result<Unit> = Result.failure(UnsupportedOperationException("Explicit unpin unavailable"))
+    suspend fun unpinReviewedMessage(message: Message): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Reviewed unpin unavailable"))
 
     /** Own rejected intents remain recoverable even when this thread is unavailable. */
     fun observeFailedThreadReplies(conversationId: String, rootId: String): Flow<List<OutboxEntry>> = kotlinx.coroutines.flow.flowOf(emptyList())

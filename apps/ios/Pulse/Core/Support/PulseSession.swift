@@ -817,6 +817,7 @@ public final class PulseSession: ObservableObject {
         defer { if messageActions[requested.id] == ticket { messageActions.removeValue(forKey: requested.id) } }
         let incoming: WireChatMessage?
         var deletionProof:PulseAPIClient.OwnDeletionReceipt?
+        var reviewedUnpin: (pin: String, snapshot: UInt64)?
         switch action {
         case .edit(let content):
             try store.enqueueComposerEdit(requested,text: content,owner: viewer.id)
@@ -839,7 +840,11 @@ public final class PulseSession: ObservableObject {
             deletionProof=response.receipt
         case .unpin:
             guard ownsSignedRoomRead(client, generation: epoch, store: store) else { throw CancellationError() }
-            try await client.unpinMessage(id: requested.id, userId: viewer.id, expectedRoom: requested.conversationId)
+            guard let pin = requested.pinnedAt, pin == cached.pinnedAt, cached.deletedAt == nil else {
+                throw PulseAPIClient.Failure(kind: .validation, message: "The pin changed. Review it before removing it.")
+            }
+            reviewedUnpin = (pin, store.beginMessageSnapshot())
+            try await client.unpinReviewedMessage(requested)
             incoming = nil
         }
         try Task.checkCancellation()
@@ -861,7 +866,9 @@ public final class PulseSession: ObservableObject {
                 case .pin, .unpin: break // never rewind a later relayed pin/reaction
                 }
             }
-        } else { try applyPinRemoval(requested.id, startedAt: revision) }
+        } else if let reviewedUnpin {
+            try applyReviewedPinRemoval(requested, expectedPin: reviewedUnpin.pin, snapshot: reviewedUnpin.snapshot, startedAt: revision)
+        }
         guard let retained = try store.message(id: requested.id) else {
             throw PulseAPIClient.Failure(kind: .notFound, message: "This message is no longer available.")
         }
@@ -967,10 +974,12 @@ public final class PulseSession: ObservableObject {
         return retained
     }
 
-    public func applyPinRemoval(_ id: String, startedAt revision: UInt64) throws {
-        guard acceptsSyncMessage(id, startedAt: revision) else { return }
-        try store?.clearMessagePin(id: id)
-        noteMessageRevision(id)
+    private func applyReviewedPinRemoval(_ requested: WireChatMessage, expectedPin: String, snapshot: UInt64,
+                                         startedAt revision: UInt64) throws {
+        guard acceptsSyncMessage(requested.id, startedAt: revision),
+              try store?.clearReviewedMessagePin(id: requested.id, room: requested.conversationId,
+                                                expectedPin: expectedPin, snapshotRequest: snapshot) == true else { return }
+        noteMessageRevision(requested.id)
         messageVisibilityClock.send(Date())
     }
 

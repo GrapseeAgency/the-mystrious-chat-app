@@ -458,7 +458,7 @@ internal fun MirrorRoom(
     onMuteChoice: (String?) -> Unit,
     onTtlChoice: (Int) -> Unit,
     roomSettingsBusy: Boolean = false,
-    onUnpinMessage: suspend (String) -> Result<Unit>,
+    onUnpinMessage: suspend (Message) -> Result<Unit>,
     fetchPinned: suspend () -> List<Message>,
     pipActive: Boolean,
     onTogglePip: () -> Unit,
@@ -4356,7 +4356,7 @@ private fun MirrorRoomSearchSheet(
 private fun MirrorPinnedSheet(
     messages: List<Message>,
     fetchPinned: suspend () -> List<Message>,
-    onUnpin: suspend (String) -> Result<Unit>,
+    onUnpin: suspend (Message) -> Result<Unit>,
     onDismiss: () -> Unit,
 ) {
     var pinned by remember { mutableStateOf<List<Message>?>(null) }
@@ -4437,13 +4437,14 @@ private fun MirrorPinnedSheet(
                                         busy = busy + message.id
                                         scope.launch {
                                             try {
-                                                onUnpin(message.id).getOrThrow()
-                                                pinned = pinned?.filterNot { it.id == message.id }
+                                                onUnpin(message).getOrThrow()
+                                                // Refresh rather than deleting a newer replacement pin locally.
+                                                pinned = fetchPinned()
                                                 error = null
                                             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                                                 throw cancelled
                                             } catch (_: Exception) {
-                                                error = "Couldn't remove pin. Try Unpin again."
+                                                error = "Couldn’t confirm the current pin. Refresh before trying again."
                                             } finally {
                                                 busy = busy - message.id
                                             }
