@@ -260,13 +260,22 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   }
   if(own||loaded.music!="none")Text("Profile music",style=MaterialTheme.typography.titleMedium,color=BotanicalChrome.text)
   if(loaded.music!="none"){
+   val preparing=playing==loaded.music&&audibleTrack==null
+   val buttonTitle=if(preparing)"Cancel" else if(playing==loaded.music)"Stop" else "Play"
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
     OutlinedButton(onClick={
      autoStarted=true;softPlayback=false;playbackError=null
      playing=if(playing==loaded.music)null else loaded.music
-    }){Text(if(playing==loaded.music)"Stop" else "Play")}
+    },modifier=Modifier.semantics{
+     contentDescription=when(buttonTitle){
+      "Cancel"->"Cancel preparing profile music"
+      "Stop"->"Stop profile music"
+      else->"Play profile music"
+     }
+    }){Text(buttonTitle)}
    }
+   if(preparing&&!softPlayback)Text("Preparing profile music…",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
    if(loaded.adaptiveMusic)Text("Track changes with the time on this device.",color=BotanicalChrome.muted,
     style=MaterialTheme.typography.bodySmall)
    loaded.sceneAtmosphere?.takeIf{it!="natural"}?.let{atmosphere->

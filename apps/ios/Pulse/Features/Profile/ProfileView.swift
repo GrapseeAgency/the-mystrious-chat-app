@@ -2111,12 +2111,20 @@ struct AnuxeveWorldPanel:View{
     }
     if own || r.music != "none" { Text("Profile music").font(.headline) }
     if r.music != "none"{
-     HStack{
-      Text(r.music.capitalized+" · 15 sec");Spacer()
-      Button(playing==r.music ? "Stop":"Play"){
-       autoStarted=true;softPlayback=false;playbackError=nil
-       playing=playing==r.music ? nil:r.music
-      }.buttonStyle(.bordered)
+     let preparing=playing==r.music && audibleTrack==nil
+     let playingTrack=playing==r.music && !preparing
+     ViewThatFits(in:.horizontal){
+      HStack{
+       Text(r.music.capitalized+" · 15 sec");Spacer()
+       ambientPlaybackButton(r.music,preparing:preparing,playingTrack:playingTrack)
+      }.fixedSize(horizontal:true,vertical:false)
+      VStack(alignment:.leading,spacing:6){
+       Text(r.music.capitalized+" · 15 sec")
+       ambientPlaybackButton(r.music,preparing:preparing,playingTrack:playingTrack)
+      }
+     }.frame(maxWidth:.infinity,alignment:.leading)
+     if preparing && !softPlayback {
+      Text("Preparing profile music…").font(.caption).foregroundStyle(.secondary)
      }
      if r.adaptiveMusic == true{
       Text("Track changes with the time on this device.").font(.caption).foregroundStyle(.secondary)
@@ -2322,6 +2330,13 @@ struct AnuxeveWorldPanel:View{
    autoStarted=false
   }
   .onDisappear{resetPresentation()}
+ }
+ private func ambientPlaybackButton(_ music:String,preparing:Bool,playingTrack:Bool)->some View{
+  Button(preparing ? "Cancel" : (playingTrack ? "Stop" : "Play")){
+   autoStarted=true;softPlayback=false;playbackError=nil
+   playing=playing==music ? nil:music
+  }.buttonStyle(.bordered)
+   .accessibilityLabel(preparing ? "Cancel preparing profile music" : (playingTrack ? "Stop profile music" : "Play profile music"))
  }
  private func resetPresentation(){
   reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil;saveNotice=nil

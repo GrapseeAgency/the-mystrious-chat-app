@@ -1646,6 +1646,7 @@ private struct MirrorProfileIdentity: View {
     @State private var editOpen = false
     @State private var signOutArmed = false
     @State private var verifiedProfile: WireVerificationBadge?
+    @StateObject private var headerAudio = ProfileHeaderAudio()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -1667,6 +1668,11 @@ private struct MirrorProfileIdentity: View {
                 .background(MirrorArt.chip).clipShape(Capsule())
                 .padding(.top, 10)
 
+            if let owner=session.viewer?.id {
+                ProfileHeaderAudioBar(audio:headerAudio,scope:
+                    PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:owner,subject:owner))
+            }
+
             if let about = model.profile?.about, !about.isEmpty {
                 ProfileBioText(text: about, style: profileStyle?.bioStyle, accent: MirrorArt.accent2,
                     foreground: MirrorArt.textSoft, typeface: profileStyle?.bioFont, useGradient: profileStyle?.bioGradient, animate: profileStyle?.bioAnimated)
@@ -1682,10 +1688,10 @@ private struct MirrorProfileIdentity: View {
             if let owner = session.viewer?.id {
                 AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
                 AnuxeveTrophyShelf(session: session, subject: owner).id(session.sessionGeneration)
-                AnuxeveWorldPanel(session: session, subject: owner, onScene: updateScene, onAtmosphere: updateAtmosphere).id(session.sessionGeneration)
+                AnuxeveWorldPanel(session: session, subject: owner, onScene: updateScene, onAtmosphere: updateAtmosphere, headerAudio:headerAudio).id(session.sessionGeneration)
                 AnuxeveExpressionPanel(session: session, subject: owner, onStyle: updateStyle).id(session.sessionGeneration)
                 NativeVoiceBioPanel(session: session, subject: owner).id(session.sessionGeneration)
-                NativeProfileSoundtrackPanel(session: session, subject: owner).id(session.sessionGeneration)
+                NativeProfileSoundtrackPanel(session: session, subject: owner, headerAudio:headerAudio).id(session.sessionGeneration)
             }
             AnuxeveSocialPanel(session: session).id(session.sessionGeneration)
             AnuxeveExplorePanel(session:session,onProfile:{p in
