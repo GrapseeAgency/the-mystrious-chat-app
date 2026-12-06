@@ -616,6 +616,10 @@ func main(){
   if !writeNativeErasureInventory(os.Stdin,os.Stdout){os.Exit(1)}
   return
  }
+ if len(os.Args)==2&&os.Args[1]=="call-readiness"{
+  if !writeNativeCallReadiness(os.Stdout){os.Exit(1)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="push-readiness"{
   if !writeNativePushReadiness(os.Stdout){os.Exit(1)}
   return

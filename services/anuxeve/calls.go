@@ -7,7 +7,6 @@ import(
  "encoding/base64"
  "errors"
  "net/http"
- "os"
  "strconv"
  "strings"
  "time"
@@ -30,17 +29,6 @@ func scanCall(row scanner)(directCall,error){
  var c directCall
  err:=row.Scan(&c.ID,&c.RoomID,&c.CallerID,&c.CalleeID,&c.Mode,&c.State,&c.Offer,&c.Answer,&c.Revision,&c.ExpiresAt)
  return c,err
-}
-func turnConfig()([]string,string){
- secret:=os.Getenv("ANUXEVE_TURN_SECRET")
- if len(secret)<32{return nil,""}
- urls:=[]string{}
- for _,raw:=range strings.Split(os.Getenv("ANUXEVE_TURN_URLS"),","){
-  v:=strings.TrimSpace(raw)
-  if len(v)>256||(!strings.HasPrefix(v,"turn:")&&!strings.HasPrefix(v,"turns:"))||strings.ContainsAny(v,"\r\n \t@"){return nil,""}
-  urls=append(urls,v)
- }
- if len(urls)==0||len(urls)>4{return nil,""};return urls,secret
 }
 func (s *server) callConfig(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)

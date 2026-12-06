@@ -21,7 +21,7 @@ type nativePushReadiness struct {
 
 // Deliberately excludes table rows, credentials, accounts, bundle/project
 // names and provider traffic. Use the ordinary service's exact config parser.
-func writeNativePushReadiness(output io.Writer) bool {
+func collectNativePushReadiness() nativePushReadiness {
 	r := nativePushReadiness{
 		Version: 1, Blockers: []string{},
 		NotChecked: []string{
@@ -66,6 +66,11 @@ func writeNativePushReadiness(output io.Writer) bool {
 		r.Blockers = append(r.Blockers, checkNativePushSchemaResult)
 	}
 	r.LocalReady = r.IOSReady && r.AndroidReady && r.SchemaReady
+	return r
+}
+
+func writeNativePushReadiness(output io.Writer) bool {
+	r := collectNativePushReadiness()
 	e := json.NewEncoder(output)
 	e.SetIndent("", "  ")
 	return e.Encode(r) == nil && r.LocalReady

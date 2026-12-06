@@ -21,3 +21,18 @@ The native adapters check the account, room, call, admission and peer admission 
 Background alerts carry the call identity and deadline, not caller metadata. Android uses the existing call notification surface; iOS uses a standard APNs alert and opens the room on tap, not a PushKit VoIP call while suspended. The client still has to obtain a current group-call receipt before joining. The server rechecks the host's current admission, the recipient's membership and device revision, Do Not Disturb, room mute and the device quiet window immediately before provider delivery.
 
 The native direct-call offer also records a short-lived device alert job in its own queue. Delivery rechecks that the call is still unanswered, both sessions are valid, the Spark remains accepted, the room is not blocked or muted, and quiet hours and presence permit a ring. Legacy calls never enqueue these Go-native alerts.
+
+## Local rollout check
+
+The service's `call-readiness` command reports TURN configuration, call schema,
+the native direct-call cleanup index, and the existing APNs/FCM readiness checks.
+It reports only Boolean states and stable blocker codes. It inspects schema
+metadata in read-only transactions and does not connect to TURN, send alerts,
+inspect account rows, or alter the database. A local pass is not proof of
+provider permissions, relay reachability, device media, or rollout approval.
+
+Use non-hierarchical [TURN URIs](https://www.rfc-editor.org/rfc/rfc7065.html#section-3.1):
+a DNS name, IPv4 address, or bracketed IPv6 address, with an optional port
+and a single supported transport parameter. Native clients accept UDP or TCP
+with `turn:`, and TLS over TCP with `turns:`. The service rejects the entire
+list if any entry is malformed rather than advertising unusable call settings.
