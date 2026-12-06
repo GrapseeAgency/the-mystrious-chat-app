@@ -7413,12 +7413,19 @@ struct AnuxeveNativeCallSignal:Decodable,Sendable{
 struct AnuxeveNativeCallFeed:Decodable,Sendable{
     let ownerId:String,version:Int,nextCursor:Int64,signals:[AnuxeveNativeCallSignal],active:[AnuxeveNativeCallPayload]
     let activeComplete: Bool?
+    let requestedAfter: Int64?
     func confirmed(_ owner:String,after:Int64)->Bool{
-        guard ownerId==owner,version==1,signals.count<=100,active.count<=10,
+        guard ownerId==owner,version==1,requestedAfter==nil || requestedAfter==after,
+              signals.count<=100,active.count<=10,
               Set(active.map{$0.callId}).count==active.count,active.allSatisfy({$0.valid(owner)}) else{return false}
+        var identities = Dictionary(uniqueKeysWithValues: active.map { ($0.callId, $0) })
         var last=after
         for s in signals{
             guard s.seq>last,s.payload.valid(owner),["call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"].contains(s.event) else{return false}
+            if let seen = identities[s.payload.callId] {
+                guard seen.conversationId == s.payload.conversationId, seen.from == s.payload.from,
+                      seen.to == s.payload.to, seen.kind == s.payload.kind else { return false }
+            } else { identities[s.payload.callId] = s.payload }
             if ["call:offer","call:answer"].contains(s.event),s.payload.sdp?.hasPrefix("v=0") != true{return false}
             if s.event=="call:ice",s.payload.candidate?.isEmpty != false{return false}
             last=s.seq

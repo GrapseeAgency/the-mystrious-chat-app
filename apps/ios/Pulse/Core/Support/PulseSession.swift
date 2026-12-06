@@ -2419,6 +2419,24 @@ public final class PulseSession: ObservableObject {
         if wasReady{callEngine?.handleSocketDisconnected()}
     }
 
+    private func confirmDirectCallCredentialRetired(
+        error: Error, client: PulseAPIClient, epoch: UUID, accountStore: PulseStore?
+    ) async -> Bool {
+        guard (error as? PulseAPIClient.Failure)?.status == 401, !Task.isCancelled,
+              ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return false }
+        do {
+            try await client.confirmAnuxeveSession()
+        } catch PulseAPIClient.SignedSessionProofError.credentialRetired {
+            guard !Task.isCancelled,
+                  ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return false }
+            noteAuthFailure("Sign in again.")
+            return true
+        } catch {
+            // An unconfirmed permission response does not retire this sign-in.
+        }
+        return false
+    }
+
     private func runNativeCallTransport(owner:String,epoch:UUID)async{
         let client = api, accountStore = store
         func current() -> Bool {
@@ -2433,7 +2451,8 @@ public final class PulseSession: ObservableObject {
             guard nativeCallReady, !active.isEmpty, let lastFeedAt,
                   ProcessInfo.processInfo.systemUptime - lastFeedAt < 8 else { return false }
             if let failure = error as? PulseAPIClient.Failure {
-                return failure.kind == .network || failure.status == 429 || (failure.status ?? 0) >= 500
+                return failure.kind == .network || failure.status == 401 || failure.status == 429 ||
+                    (failure.status ?? 0) >= 500
             }
             return error is URLError
         }
@@ -2465,11 +2484,18 @@ public final class PulseSession: ObservableObject {
                 let complete = page.activeComplete ?? (page.active.count < 10)
                 let received = Dictionary(uniqueKeysWithValues: page.active.map { ($0.callId, $0) })
                 let latest = complete ? received : active.merging(received) { _, newer in newer }
-                let terminal=Set(page.signals.filter{["call:reject","call:cancel","call:hangup"].contains($0.event)}.map{$0.payload.callId})
-                for signal in page.signals{
-                    if !retired.contains(signal.payload.callId){handle(.callSignal(event:signal.event,raw:signal.payload.raw))}
-                    if ["call:reject","call:cancel","call:hangup"].contains(signal.event){retired.insert(signal.payload.callId)}
-                    cursor=signal.seq
+                let terminalEvents: Set<String> = ["call:reject", "call:cancel", "call:hangup"]
+                let terminal = Set(page.signals.filter { terminalEvents.contains($0.event) }.map { $0.payload.callId })
+                for signal in page.signals {
+                    let id = signal.payload.callId
+                    if terminalEvents.contains(signal.event) {
+                        if retired.insert(id).inserted {
+                            handle(.callSignal(event: signal.event, raw: signal.payload.raw))
+                        }
+                    } else if !retired.contains(id), !terminal.contains(id), !complete || latest[id] != nil {
+                        handle(.callSignal(event: signal.event, raw: signal.payload.raw))
+                    }
+                    cursor = signal.seq
                 }
                 for (id,p) in active where latest[id]==nil && !terminal.contains(id) && !retired.contains(id){
                     var raw=p.raw;raw["reason"]="offline"
@@ -2482,7 +2508,9 @@ public final class PulseSession: ObservableObject {
                 try await Task.sleep(nanoseconds:page.signals.count==100 ? 100_000_000 : (latest.isEmpty ? 2_000_000_000 : 750_000_000))
             }catch{
                 guard current() else{return}
-                if let f=error as? PulseAPIClient.Failure,f.kind == .auth{noteAuthFailure();return}
+                if await confirmDirectCallCredentialRetired(error: error, client: client, epoch: epoch,
+                                                            accountStore: accountStore) { return }
+                guard current() else { return }
                 let wait = max(min(30, 1 << min(failures + 1, 5)), (error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
                 if !toleratesInterruption(error) || failures > 0 ||
                     ProcessInfo.processInfo.systemUptime - (lastFeedAt ?? 0) + Double(wait) >= 8 {
@@ -2520,9 +2548,12 @@ public final class PulseSession: ObservableObject {
                 }
             }catch{
                 guard self.ownsSignedRoomRead(client, generation: epoch, store: accountStore), self.nativeCallSendEpoch == sendEpoch else { return }
-                if let f=error as? PulseAPIClient.Failure,f.kind == .auth{self.noteAuthFailure();return}
-                self.callEngine?.handleNativeSignalFailure(callId:callId)
-                self.loseNativeCallTransport()
+                if await self.confirmDirectCallCredentialRetired(error: error, client: client, epoch: epoch,
+                                                                 accountStore: accountStore) { return }
+                guard !Task.isCancelled, self.nativeCallSendEpoch == sendEpoch,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                self.callEngine?.handleNativeSignalFailure(callId: callId)
+                self.reconcileCallAlerts()
             }
         }
         // Local queue admission only; failure is delivered to the matching engine.

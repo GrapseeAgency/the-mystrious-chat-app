@@ -1034,7 +1034,8 @@ class PulseRepositoryImpl constructor(
             val status = failure.status
             return directCallReady.value && active.isNotEmpty() && lastFeedAt >= 0L &&
                 android.os.SystemClock.elapsedRealtime() - lastFeedAt < 8_000L &&
-                (failure.kind == PulseResult.Failure.Kind.NETWORK || status == 429 || (status != null && status >= 500))
+                (failure.kind == PulseResult.Failure.Kind.NETWORK || status == 401 || status == 429 ||
+                    (status != null && status >= 500))
         }
         suspend fun deliver(event:String,p:app.pulse.protocol.AnuxeveNativeCallPayload){
             requireSignedRoomRead(binding)
@@ -1073,7 +1074,9 @@ class PulseRepositoryImpl constructor(
                                 continue
                             }
                             loseTransport();goCallIceJson=null;nextConfig=0L
-                            if(config.kind==PulseResult.Failure.Kind.AUTH)return
+                            // A verified retirement invalidates current(); an
+                            // unconfirmed 401 only makes signaling unavailable.
+                            if (!current()) return
                             delay(maxOf(5_000L,(config.retryAfter?:0).toLong()*1000));continue
                         }
                     }
@@ -1089,12 +1092,20 @@ class PulseRepositoryImpl constructor(
                         directCallReady.value=true;failures=0
                         val complete = page.activeComplete ?: (page.active.size < 10)
                         val latest = (if (complete) emptyMap() else active) + page.active.associateBy { it.callId }
-                        val terminal=page.signals.filter{it.event in setOf("call:reject","call:cancel","call:hangup")}.map{it.payload.callId}.toSet()
-                        for(signal in page.signals){
-                            if(signal.payload.callId !in retired)deliver(signal.event,signal.payload)
-                            if(signal.payload.callId in terminal)retired.add(signal.payload.callId)
-                            cursor=signal.seq
+                        val terminalEvents = setOf("call:reject", "call:cancel", "call:hangup")
+                        val terminal = page.signals.filter { it.event in terminalEvents }.map { it.payload.callId }.toSet()
+                        for (signal in page.signals) {
+                            if (!current() || !foregroundProcess()) break
+                            val id = signal.payload.callId
+                            if (signal.event in terminalEvents) {
+                                if (retired.add(id)) deliver(signal.event, signal.payload)
+                            } else if (id !in retired && id !in terminal && (!complete || id in latest)) {
+                                deliver(signal.event, signal.payload)
+                            }
+                            cursor = signal.seq
                         }
+                        if (!current()) return
+                        if (!foregroundProcess()) continue
                         for((id,p) in active){
                             if(id !in latest && id !in terminal && id !in retired){
                                 deliver("call:cancel",p.copy(reason="offline"));deliver("call:hangup",p)
@@ -1112,7 +1123,7 @@ class PulseRepositoryImpl constructor(
                             (response.retryAfter ?: 0).toLong() * 1000)
                         if (!toleratesInterruption(response) || failures > 0 ||
                             android.os.SystemClock.elapsedRealtime() - lastFeedAt + retry >= 8_000L) loseTransport()
-                        if(response.kind==PulseResult.Failure.Kind.AUTH)return
+                        if (!current()) return
                         failures=(failures+1).coerceAtMost(5)
                         delay(retry)
                     }
@@ -8920,7 +8931,8 @@ class PulseRepositoryImpl constructor(
                     }
                     is PulseResult.Failure -> {
                         requireSignedRoomRead(binding)
-                        directCallReady.value=false
+                        // The signed feed owns transport readiness. A refused
+                        // command is a failure of this call, not of every call.
                         error(result.message?:"Call signal not acknowledged")
                     }
                 }

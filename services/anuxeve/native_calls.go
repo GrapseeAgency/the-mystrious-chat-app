@@ -139,5 +139,5 @@ func(s *server) nativeCallFeed(w http.ResponseWriter,r *http.Request)error{
  ORDER BY j.seq LIMIT 100`,owner,token,after);if err!=nil{return err}
  events:=[]nativeCallEvent{};next:=after
  for rows.Next(){var v nativeCallEvent;var raw []byte;if err=rows.Scan(&v.Seq,&v.Event,&raw);err!=nil{rows.Close();return err};v.Payload=json.RawMessage(raw);events=append(events,v);next=v.Seq};err=rows.Err();rows.Close();if err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"version":1,"nextCursor":next,"signals":events,"active":active,"activeComplete":activeComplete});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"version":1,"requestedAfter":after,"nextCursor":next,"signals":events,"active":active,"activeComplete":activeComplete});return nil
 }

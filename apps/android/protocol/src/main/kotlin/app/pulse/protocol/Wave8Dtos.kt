@@ -807,12 +807,21 @@ data class AnuxeveNativeCallPayload(
 @kotlinx.serialization.Serializable
 data class AnuxeveNativeCallSignal(val seq:Long,val event:String,val payload:AnuxeveNativeCallPayload)
 @kotlinx.serialization.Serializable
-data class AnuxeveNativeCallFeed(val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,val active:List<AnuxeveNativeCallPayload>,val activeComplete:Boolean?=null){
+data class AnuxeveNativeCallFeed(
+    val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,
+    val active:List<AnuxeveNativeCallPayload>,val activeComplete:Boolean?=null,
+    val requestedAfter:Long?=null,
+){
     fun confirmed(owner:String,after:Long):AnuxeveNativeCallFeed{
-        require(ownerId==owner&&version==1&&signals.size<=100&&active.size<=10&&active.map{it.callId}.distinct().size==active.size&&active.all{it.valid(owner)})
+        require(ownerId==owner&&version==1&&(requestedAfter==null||requestedAfter==after)&&signals.size<=100&&active.size<=10&&active.map{it.callId}.distinct().size==active.size&&active.all{it.valid(owner)})
+        val identities = active.associateBy { it.callId }.toMutableMap()
         var last=after
         for(s in signals){
             require(s.seq>last&&s.payload.valid(owner)&&s.event in setOf("call:offer","call:answer","call:ice","call:reject","call:cancel","call:hangup"))
+            val seen = identities[s.payload.callId]
+            require(seen == null || (seen.conversationId == s.payload.conversationId &&
+                seen.from == s.payload.from && seen.to == s.payload.to && seen.kind == s.payload.kind))
+            if (seen == null) identities[s.payload.callId] = s.payload
             if(s.event=="call:offer"||s.event=="call:answer")require(s.payload.sdp?.startsWith("v=0")==true)
             if(s.event=="call:ice")require(s.payload.candidate?.isNotBlank()==true)
             last=s.seq

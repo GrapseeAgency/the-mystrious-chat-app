@@ -420,8 +420,17 @@ class PulseApi(
             probe.close()
         }
     }
-    suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> =
-        get("/api/v2/calls/config", fresh = true){raw->
+    private suspend fun <T> signedCallAttempt(owner: String, request: suspend () -> PulseResult<T>): PulseResult<T> {
+        val origin = recoveryGateway()
+        val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return offlineFailure
+        val result = request()
+        if (result is PulseResult.Failure && result.status == 401 && bearerToken() == token &&
+            recoveryGateway() == origin) confirmAnuxeveSession(owner, origin, token)
+        return result
+    }
+
+    suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> = signedCallAttempt(owner) {
+        get("/api/v2/calls/config", fresh = true, notifyAuthFailure = false){raw->
             val r=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallConfig.serializer(),raw)
             require(r.ownerId==owner)
             if(!r.available){require(r.iceServers.isEmpty());null}else{
@@ -430,6 +439,7 @@ class PulseApi(
                 PulseJson.parseToJsonElement(raw).jsonObject["iceServers"].toString()
             }
         }
+    }
     internal suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):PulseResult<Long?> =
         get("/api/v2/native-call-alerts/${alert.callId}?kind=${alert.kind}&roomId=${alert.roomId}", fresh = true){raw->
             val parsed=PulseJson.parseToJsonElement(raw).jsonObject
@@ -450,16 +460,21 @@ class PulseApi(
             }
         }
 
-    suspend fun anuxeveCallFeed(owner:String,after:Long):PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
-        get("/api/v2/native-calls/feed?after="+after, fresh = true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(),it).confirmed(owner,after)}
-    suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> =
+    suspend fun anuxeveCallFeed(owner: String, after: Long): PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
+        signedCallAttempt(owner) {
+            get("/api/v2/native-calls/feed?after=" + after, fresh = true, notifyAuthFailure = false) {
+                PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(), it).confirmed(owner, after)
+            }
+        }
+    suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> = signedCallAttempt(owner) {
         post("/api/v2/native-calls/signals",buildJsonObject{
             put("event",s.event);put("payload",buildJsonObject{
                 put("callId",s.callId);put("conversationId",s.conversationId);put("from",s.from);put("to",s.to);put("kind",s.kind.wire)
                 s.sdp?.let{put("sdp",it)};s.candidate?.let{put("candidate",it)};s.sdpMid?.let{put("sdpMid",it)}
                 s.sdpMLineIndex?.let{put("sdpMLineIndex",it)};s.reason?.let{put("reason",it)};s.durationSec?.let{put("durationSec",it)}
             })
-        }){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["callId"]==JsonPrimitive(s.callId)&&r["event"]==JsonPrimitive(s.event)&&r["accepted"]==JsonPrimitive(true))}
+        }, notifyAuthFailure = false){raw->val r=PulseJson.parseToJsonElement(raw).jsonObject;require(r["ownerId"]==JsonPrimitive(owner)&&r["callId"]==JsonPrimitive(s.callId)&&r["event"]==JsonPrimitive(s.event)&&r["accepted"]==JsonPrimitive(true))}
+    }
     /**
      * Subscribe with an immutable credential and origin. Stream frames are only
      * invalidations; the caller always re-reads an authenticated snapshot.
