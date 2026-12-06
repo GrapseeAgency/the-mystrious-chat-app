@@ -2449,6 +2449,14 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    var nativePasswordObservationKey: String? {
+        guard !userId.isEmpty, let authToken, !authToken.isEmpty else { return nil }
+        let scope = ["native-password-observation-v1", userId, baseURL.absoluteString, authToken]
+            .map { "\($0.utf8.count):\($0)" }.joined()
+        let digest = SHA256.hash(data: Data(scope.utf8)).map { String(format: "%02x", $0) }.joined()
+        return "native-password-operation:v1|" + digest
+    }
+
     func anuxevePasswordChangeState(operation: String? = nil) async throws -> AnuxevePasswordChangeReceipt {
         let query = operation.map { "?operationId=" + q($0) } ?? ""
         let receipt: AnuxevePasswordChangeReceipt = try await signedFreshRead("/api/anuxeve/auth/security/password" + query)

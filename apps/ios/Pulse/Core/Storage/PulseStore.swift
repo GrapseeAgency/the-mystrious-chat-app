@@ -470,6 +470,30 @@ public final class PulseStore: Sendable {
         }
     }
 
+    // Password observation stores only an opaque operation on the exact
+    // credential-scoped key. This is not an editable draft or backup setting.
+    static let passwordObservationLifetime: Int64 = 48 * 60 * 60 * 1_000
+    func stagePasswordObservation(key: String, operation: String, now: Int64) throws -> Bool {
+        try dbQueue.write { db in
+            let prefix = "native-password-operation:v1|"
+            try db.execute(sql: """
+                DELETE FROM wave7Cache WHERE key IN (SELECT key FROM wave7Cache
+                WHERE substr(key,1,length(?))=? AND updatedAt<=? ORDER BY updatedAt LIMIT 500)
+                """, arguments: [prefix, prefix, now - Self.passwordObservationLifetime])
+            try db.execute(sql: """
+                INSERT INTO wave7Cache(key,json,updatedAt) VALUES(?,?,?)
+                ON CONFLICT(key) DO NOTHING
+                """, arguments: [key, operation, now])
+            return db.changesCount == 1
+        }
+    }
+
+    func forgetPasswordObservation(key: String, operation: String) throws {
+        try dbQueue.write { db in
+            try db.execute(sql: "DELETE FROM wave7Cache WHERE key=? AND json=?", arguments: [key, operation])
+        }
+    }
+
     // wave7 collaboration & hub snapshot cache (v7)
     public func saveWave7Cache(key: String, json: String, updatedAt: Int64) throws {
         try dbQueue.write { db in

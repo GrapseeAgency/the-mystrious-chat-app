@@ -174,7 +174,12 @@ private fun NativePasswordChangePanel(
 
     LaunchedEffect(account, epoch, request) {
         if (!current()) return@LaunchedEffect
-        available = account.anuxevePasswordChangeState().getOrNull()?.state == "available"
+        val memento = account.pendingPasswordChangeOperation()
+        val status = account.anuxevePasswordChangeState().getOrNull()
+        currentCoroutineContext().ensureActive()
+        if (!current()) return@LaunchedEffect
+        if (memento.isSuccess) setPending(memento.getOrNull())
+        available = memento.isSuccess && status?.state == "available"
     }
 
     Text("Password", style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
@@ -200,7 +205,17 @@ private fun NativePasswordChangePanel(
             }
         }, enabled = !loading) { Text("Check password change") }
         TextButton(onClick = {
-            if (current()) { setPending(null); notice = null; clearFields() }
+            if (!current() || loading) return@TextButton
+            loading = true
+            jobs.launch {
+                try {
+                    val forgotten = account.forgetPasswordChangeObservation(pending)
+                    if (current()) {
+                        if (forgotten.isSuccess) { setPending(null); notice = null; clearFields() }
+                        else notice = "Couldn’t clear this observation. Check again."
+                    }
+                } finally { loading = false }
+            }
         }, enabled = !loading) { Text("Stop checking") }
     } else if (available == true && !open) {
         OutlinedButton(onClick = { if (current()) { open = true; notice = null } }, enabled = !loading,

@@ -10781,6 +10781,37 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveUploadQuota(): Result<app.pulse.protocol.AnuxeveUploadQuota> =
         boundMembership()?.anuxeveUploadQuota() ?: membershipUnavailable()
 
+    private val passwordObservationPrefix = "native-password-operation:v1|"
+    private val passwordObservationLifetime = 48L * 60 * 60 * 1_000
+
+    private fun passwordObservationKey(binding: SignedGatewayBinding): String {
+        val values = listOf("native-password-observation-v1", binding.account.owner,
+            binding.account.gateway, binding.credential)
+        val material = values.joinToString("") { "${it.length}:$it" }
+        return passwordObservationPrefix + java.security.MessageDigest.getInstance("SHA-256")
+            .digest(material.toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it) }
+    }
+
+    private suspend fun forgetPasswordObservation(binding: SignedGatewayBinding, operation: String) {
+        database.withTransaction {
+            requireSignedRoomRead(binding)
+            val key = passwordObservationKey(binding)
+            if (wave7Dao.get(key)?.json == operation) wave7Dao.delete(key)
+            requireSignedRoomRead(binding)
+        }
+    }
+
+    private suspend fun acknowledgePasswordObservation(binding: SignedGatewayBinding, operation: String) {
+        try {
+            forgetPasswordObservation(binding, operation)
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            // The signed receipt still stands. A retained opaque row can be
+            // settled again without repeating the password action.
+        }
+    }
+
     override fun boundAccountSecurity(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         val owner = binding.account.owner
@@ -10810,17 +10841,64 @@ class PulseRepositoryImpl constructor(
                 return if (observed is PulseResult.Success && observed.value.state in setOf("revoked", "expired"))
                     Result.success(observed.value) else signedGatewayResult(attempt)
             }
-            override suspend fun anuxevePasswordChangeState(operation: String?) =
-                signedGatewayResult(inSignedGateway(binding) { it.anuxevePasswordChangeState(owner, operation) })
+            override suspend fun pendingPasswordChangeOperation(): Result<String?> = runCatching {
+                database.withTransaction {
+                    requireSignedRoomRead(binding)
+                    wave7Dao.pruneExpiredRetryHolds(passwordObservationPrefix,
+                        System.currentTimeMillis() - passwordObservationLifetime)
+                    val row = wave7Dao.get(passwordObservationKey(binding))
+                    requireSignedRoomRead(binding)
+                    row?.json?.also { require(it.matches(Regex("[A-Za-z0-9_-]{16,128}"))) }
+                }
+            }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+
+            override suspend fun forgetPasswordChangeObservation(operation: String): Result<Unit> = runCatching {
+                forgetPasswordObservation(binding, operation)
+            }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }
+
+            override suspend fun anuxevePasswordChangeState(operation: String?):
+                Result<app.pulse.protocol.AnuxevePasswordChangeReceipt> {
+                val observed = inSignedGateway(binding) { it.anuxevePasswordChangeState(owner, operation) }
+                if (operation != null && observed is PulseResult.Success && observed.value.state == "changed") {
+                    acknowledgePasswordObservation(binding, operation)
+                }
+                return signedGatewayResult(observed)
+            }
+
             override suspend fun anuxeveChangePassword(current: String, next: String, operation: String):
                 Result<app.pulse.protocol.AnuxevePasswordChangeReceipt> {
-                if (!foregroundProcess()) return Result.failure(IllegalStateException("Reopen Account Security first."))
-                val attempt = inSignedGateway(binding) { it.anuxeveChangePassword(owner, current, next, operation) }
-                if (attempt is PulseResult.Failure && attempt.status !in setOf(400, 401, 403, 404, 429)) {
-                    val observed = inSignedGateway(binding) { it.anuxevePasswordChangeState(owner, operation) }
-                    if (observed is PulseResult.Success && observed.value.state == "changed") return Result.success(observed.value)
+                if (!foregroundProcess() || !operation.matches(Regex("[A-Za-z0-9_-]{16,128}"))) {
+                    return Result.failure(IllegalStateException("Reopen Account Security first."))
                 }
-                return signedGatewayResult(attempt)
+                val staged = runCatching {
+                    database.withTransaction {
+                        requireSignedRoomRead(binding)
+                        val key = passwordObservationKey(binding)
+                        val now = System.currentTimeMillis()
+                        val previous = wave7Dao.get(key)
+                        check(previous == null || previous.updatedAt <= now - passwordObservationLifetime) {
+                            "Check the previous password change first."
+                        }
+                        wave7Dao.upsert(Wave7CacheEntity(key, operation, now))
+                        requireSignedRoomRead(binding)
+                    }
+                }
+                staged.exceptionOrNull()?.let {
+                    if (it is kotlinx.coroutines.CancellationException) throw it
+                    return Result.failure(it)
+                }
+                val attempt = inSignedGateway(binding) {
+                    if (!foregroundProcess()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,
+                        "Reopen Account Security first.", status = 400)
+                    else it.anuxeveChangePassword(owner, current, next, operation)
+                }
+                if (attempt is PulseResult.Success ||
+                    (attempt is PulseResult.Failure && attempt.status in setOf(400, 401, 403, 404, 429))) {
+                    acknowledgePasswordObservation(binding, operation)
+                    return signedGatewayResult(attempt)
+                }
+                val observed = anuxevePasswordChangeState(operation)
+                return if (observed.getOrNull()?.state == "changed") observed else signedGatewayResult(attempt)
             }
             override suspend fun anuxeveSecurity(revoke: Boolean, review: String?) =
                 signedGatewayResult(inSignedGateway(binding) { it.anuxeveSecurity(owner, revoke, review) })

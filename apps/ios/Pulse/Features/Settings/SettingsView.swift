@@ -2022,7 +2022,13 @@ private struct NativePasswordChangePanel: View {
                     Text("This password change may have reached the server.").font(.caption)
                     Button("Check password change") { observe(operation) }.disabled(pendingTask != nil)
                     Button("Stop checking", role: .cancel) {
-                        self.operation = nil; notice = nil; clearFields()
+                        let client = session.api
+                        guard let store = session.store, let key = client.nativePasswordObservationKey,
+                              session.ownsSignedRoomRead(client, generation: session.sessionGeneration, store: store) else { return }
+                        do {
+                            try store.forgetPasswordObservation(key: key, operation: operation)
+                            self.operation = nil; notice = nil; clearFields()
+                        } catch { notice = "Couldn’t clear this observation. Check again." }
                     }.disabled(pendingTask != nil)
                 } else if !open {
                     Button("Change password") { open = true; notice = nil }
@@ -2039,18 +2045,33 @@ private struct NativePasswordChangePanel: View {
             if pendingTask != nil { ProgressView() }
             if let notice { Text(notice).font(.caption) }
         }
-        .task(id: "\(session.sessionGeneration):\(phase):\(exposure)") {
+        .task(id: "\(session.sessionGeneration):\(session.api.nativePasswordObservationKey ?? ""):\(phase):\(exposure)") {
             guard phase == .active, let store = session.store else { return }
             let client = session.api, epoch = session.sessionGeneration
-            guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+            guard let key = client.nativePasswordObservationKey,
+                  session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             let receipt = try? await client.anuxevePasswordChangeState()
             guard !Task.isCancelled, phase == .active, session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
-            available = receipt?.state == "available"
+            do {
+                if let stored = try store.loadWave7Cache(key: key) {
+                    let now = Int64(Date().timeIntervalSince1970 * 1000)
+                    if stored.updatedAt <= now - PulseStore.passwordObservationLifetime {
+                        try store.forgetPasswordObservation(key: key, operation: stored.json)
+                        operation = nil
+                    } else {
+                        guard stored.json.range(of: "^[A-Za-z0-9_-]{16,128}$", options: .regularExpression) != nil else {
+                            available = false; return
+                        }
+                        operation = stored.json
+                    }
+                } else { operation = nil }
+                available = receipt?.state == "available"
+            } catch { available = false }
         }
         .onChange(of: phase) { _, next in
             if next != .active { clearFields(); open = false }
         }
-        .onChange(of: session.sessionGeneration) { _, _ in
+        .onChange(of: session.api.nativePasswordObservationKey) { _, _ in
             reset(); available = nil; exposure = UUID()
         }
         .onDisappear { reset() }
@@ -2063,7 +2084,8 @@ private struct NativePasswordChangePanel: View {
         pendingTicket = nil; pendingTask?.cancel(); pendingTask = nil
     }
 
-    private func finish(_ receipt: AnuxevePasswordChangeReceipt) {
+    private func finish(_ receipt: AnuxevePasswordChangeReceipt, store: PulseStore, key: String, operation id: String) {
+        try? store.forgetPasswordObservation(key: key, operation: id)
         operation = nil; open = false
         notice = (receipt.revokedOtherSessions ?? 0) > 0
             ? "Password changed. Other sign-ins were revoked."
@@ -2074,8 +2096,20 @@ private struct NativePasswordChangePanel: View {
     private func change() {
         guard phase == .active, canSubmit, pendingTask == nil, operation == nil, let store = session.store else { return }
         let client = session.api, epoch = session.sessionGeneration
-        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        guard let key = client.nativePasswordObservationKey,
+              session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         let old = currentPassword, next = nextPassword, id = UUID().uuidString, ticket = UUID()
+        do {
+            guard try store.stagePasswordObservation(key: key, operation: id,
+                    now: Int64(Date().timeIntervalSince1970 * 1000)) else {
+                notice = "Check the earlier password change first."
+                exposure = UUID()
+                return
+            }
+        } catch {
+            notice = "Couldn’t save the confirmation reference. No password was sent."
+            return
+        }
         clearFields(); operation = id; notice = nil; pendingTicket = ticket
         pendingTask = Task { @MainActor in
             defer { if pendingTicket == ticket { pendingTask = nil; pendingTicket = nil } }
@@ -2086,11 +2120,12 @@ private struct NativePasswordChangePanel: View {
             guard active(), phase == .active else { return }
             do {
                 let receipt = try await client.anuxeveChangePassword(current: old, next: next, operation: id)
-                if active() { finish(receipt) }
+                if active() { finish(receipt, store: store, key: key, operation: id) }
             } catch {
                 guard active() else { return }
                 let status = (error as? PulseAPIClient.Failure)?.status ?? 0
                 if [400, 401, 403, 404, 429].contains(status) {
+                    try? store.forgetPasswordObservation(key: key, operation: id)
                     operation = nil
                     notice = status == 403 ? "The current password wasn’t accepted." :
                         status == 429 ? "Too many attempts. Try again later." : "Password change was refused."
@@ -2104,14 +2139,15 @@ private struct NativePasswordChangePanel: View {
     private func observe(_ id: String) {
         guard phase == .active, pendingTask == nil, operation == id, let store = session.store else { return }
         let client = session.api, epoch = session.sessionGeneration, ticket = UUID()
-        guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
+        guard let key = client.nativePasswordObservationKey,
+              session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         pendingTicket = ticket
         pendingTask = Task { @MainActor in
             defer { if pendingTicket == ticket { pendingTask = nil; pendingTicket = nil } }
             let result = try? await client.anuxevePasswordChangeState(operation: id)
             guard !Task.isCancelled, pendingTicket == ticket,
                   session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
-            if let result, result.state == "changed" { finish(result) }
+            if let result, result.state == "changed" { finish(result, store: store, key: key, operation: id) }
             else { notice = "Not confirmed yet. Nothing was resent." }
         }
     }
