@@ -1467,6 +1467,20 @@ public struct PulseAPIClient: Sendable {
     /// GET /api/conversations/{id}?userId= - one conversation. The detail is
     /// a superset of the summary shape; the tolerant envelope handles both
     /// the {conversation: …} wrapper and the bare object.
+    func confirmDownloadedDocument(room: String, message: String, mime: String, length: Int64, digest: String) async throws {
+        struct Proof: Decodable {
+            let attachmentProofVersion: Int
+            let userId, conversationId, messageId, mediaType, sha256: String
+            let byteLength: Int64
+        }
+        let proof: Proof = try await signedFreshRead("/api/v2/rooms/\(q(room))/attachments/\(q(message))/proof")
+        guard proof.attachmentProofVersion == 1, proof.userId == userId, proof.conversationId == room,
+              proof.messageId == message, proof.mediaType == mime, proof.byteLength == length, proof.sha256 == digest else {
+            throw Failure(kind: .validation, message: "The downloaded document could not be confirmed.")
+        }
+        try Task.checkCancellation()
+    }
+
     public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = true) async throws -> WireConversationSummary {
         guard !id.isEmpty, !userId.isEmpty, userId == self.userId else {
             throw Failure(kind: .validation, message: "The room session changed. Reopen the chat before refreshing it.")

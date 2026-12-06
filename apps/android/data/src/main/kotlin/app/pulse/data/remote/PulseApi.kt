@@ -1992,7 +1992,8 @@ class PulseApi(
         }
     }
 
-    suspend fun downloadChatAttachment(path: String, directory: java.io.File, name: String, expected: Long?, audio: Boolean): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
+    suspend fun downloadChatAttachment(path: String, directory: java.io.File, name: String, expected: Long?,
+                                       audio: Boolean, owner: String): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Document unavailable.")
             val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return@withContext unavailable
@@ -2036,6 +2037,7 @@ class PulseApi(
                 val target = java.io.File(directory, "$safe.$extension")
                 val deadline = android.os.SystemClock.elapsedRealtime() + 20_000
                 var total = 0L
+                val digest = if (audio) null else java.security.MessageDigest.getInstance("SHA-256")
                 http.inputStream.use { input ->
                     target.outputStream().use { output ->
                         val buffer = ByteArray(32 * 1024)
@@ -2047,10 +2049,27 @@ class PulseApi(
                             if (read == 0 || total + read > limit || expected != null && total + read > expected) return@withContext unavailable
                             total += read
                             output.write(buffer, 0, read)
+                            digest?.update(buffer, 0, read)
                         }
                     }
                 }
                 if (total <= 0 || length != null && length != total || expected != null && expected != total) return@withContext unavailable
+                if (digest != null) {
+                    val sum = digest.digest().joinToString("") { "%02x".format(it) }
+                    val room = path.substringBefore("/attachments/").substringAfterLast('/')
+                    val message = path.substringAfterLast('/')
+                    val proof = get("$path/proof", fresh = true) { raw ->
+                        val json = PulseJson.parseToJsonElement(raw) as? JsonObject
+                        requireReadContract(json?.get("attachmentProofVersion") == JsonPrimitive(1) &&
+                            json?.get("userId") == JsonPrimitive(owner) &&
+                            json?.get("conversationId") == JsonPrimitive(room) &&
+                            json?.get("messageId") == JsonPrimitive(message) &&
+                            json?.get("mediaType") == JsonPrimitive(mime) && json?.get("byteLength") == JsonPrimitive(total) &&
+                            json?.get("sha256") == JsonPrimitive(sum))
+                        Unit
+                    }
+                    if (proof !is PulseResult.Success) return@withContext unavailable
+                }
                 PulseResult.Success(app.pulse.domain.repository.ChatDocumentCopy(target.absolutePath, mime))
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled

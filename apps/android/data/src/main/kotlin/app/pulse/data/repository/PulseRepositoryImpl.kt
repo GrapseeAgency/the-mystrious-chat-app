@@ -4416,7 +4416,7 @@ class PulseRepositoryImpl constructor(
         var keep = false
         try {
             val response = inSignedGateway(binding) {
-                it.downloadChatAttachment(route, temporary, if (audio) "voice" else message.fileName.orEmpty(), message.fileSize, audio)
+                it.downloadChatAttachment(route, temporary, if (audio) "voice" else message.fileName.orEmpty(), message.fileSize, audio, binding.account.owner)
             }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!live()) return@withContext unavailable()

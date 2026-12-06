@@ -1,4 +1,5 @@
 import SwiftUI
+import CryptoKit
 import UIKit
 import PhotosUI
 import UniformTypeIdentifiers
@@ -481,9 +482,10 @@ enum PulseMediaOpener {
         let prefix = "/api/uploads/"
         let legacy = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
         guard path == route || legacy.range(of: "^[a-f0-9]{32}[.](\(legacyExtensions))$", options: .regularExpression) != nil,
-              let url = URL(string: route, relativeTo: client.baseURL)?.absoluteURL,
-              url.scheme == "https", url.host == client.baseURL.host, url.port == client.baseURL.port,
-              url.user == nil, url.fragment == nil else { throw unavailable }
+              PulsePushProvenance.normalize(client.baseURL.absoluteString) != nil else { throw unavailable }
+        let url = PulseAPIClient.requestURL(baseURL: client.baseURL, path: route)
+        guard url.scheme == "https", url.host?.lowercased() == client.baseURL.host?.lowercased(),
+              url.port == client.baseURL.port, url.user == nil, url.fragment == nil, url != client.baseURL else { throw unavailable }
         let limit = Int64(PulseMediaSupport.maxDocumentBytes)
         let expectedBytes = message.fileSize.map { Int64($0) }
         if let size = expectedBytes, !(1...limit).contains(size) { throw unavailable }
@@ -544,6 +546,7 @@ enum PulseMediaOpener {
         var buffer = Data()
         buffer.reserveCapacity(32 * 1024)
         var total: Int64 = 0
+        var digest = SHA256()
         for try await byte in stream {
             try Task.checkCancellation()
             total += 1
@@ -551,12 +554,22 @@ enum PulseMediaOpener {
             buffer.append(byte)
             if buffer.count == 32 * 1024 {
                 try file.write(contentsOf: buffer)
+                if !audio { digest.update(data: buffer) }
                 buffer.removeAll(keepingCapacity: true)
             }
         }
         guard total > 0, expectedBytes.map({ total == $0 }) ?? true,
               response.expectedContentLength < 0 || response.expectedContentLength == total else { throw unavailable }
-        if !buffer.isEmpty { try file.write(contentsOf: buffer) }
+        if !buffer.isEmpty {
+            try file.write(contentsOf: buffer)
+            if !audio { digest.update(data: buffer) }
+        }
+        if !audio {
+            guard let mime else { throw unavailable }
+            let sum = digest.finalize().map { String(format: "%02x", $0) }.joined()
+            try await client.confirmDownloadedDocument(room: message.conversationId, message: message.id, mime: mime,
+                                                       length: total, digest: sum)
+        }
         try Task.checkCancellation()
         success = true
         return local
@@ -833,6 +846,9 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
             .alert("Couldn't download the file", isPresented: $failure) { Button("OK", role: .cancel) {} }
             .onChange(of: source) { _, _ in retire() }
             .onDisappear { retire() }
+            .onReceive(session.messageVisibilityClock) { _ in
+                if target != nil && !stillOwnsDocument() { retire() }
+            }
             .task(id: message.expiresAt) {
                 guard let timestamp = message.expiresAt, let expiry = PulseFormat.date(timestamp) else { return }
                 while !Task.isCancelled {
@@ -841,6 +857,15 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
                     do { try await Task.sleep(nanoseconds: UInt64(min(wait, 3600) * 1_000_000_000)) } catch { return }
                 }
             }
+    }
+
+    private func stillOwnsDocument() -> Bool {
+        guard let source, let current = try? session.store?.message(id: source.message),
+              current.conversationId == message.conversationId, current.parentId == message.parentId,
+              current.kind == "file", current.deletedAt == nil, current.viewOnce != true, current.filePath == source.path,
+              current.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true else { return false }
+        if let root = current.parentId, session.threadAccessDenied(rootId: root) { return false }
+        return true
     }
 
     private func open() {
@@ -859,10 +884,7 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
             do {
                 local = try await PulseMediaOpener.scopedDocument(snapshot, client: client)
                 guard !Task.isCancelled, attempt == identity, self.source == source, let prepared = local else { return }
-                if let current = try? session.store?.message(id: source.message),
-                   current.deletedAt != nil || current.filePath != source.path ||
-                   (current.expiresAt.map { PulseFormat.date($0).map { $0 <= Date() } ?? true } ?? false) { return }
-                if let root = snapshot.parentId, session.threadAccessDenied(rootId: root) { return }
+                guard stillOwnsDocument() else { return }
                 target = QuickLookTarget(url: prepared)
                 local = nil
             } catch {

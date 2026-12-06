@@ -5151,7 +5151,12 @@ private fun MirrorBubbleRow(
                                         try {
                                             val prepared = account.openChatDocument(message).getOrThrow()
                                             local = prepared
-                                            if (!mayOpen()) return@launch
+                                            val current = account.observeMessage(message.conversationId, message.id).first()
+                                            if (!mayOpen() || current == null || current.kind != Message.Kind.FILE ||
+                                                current.conversationId != message.conversationId || current.threadRootId != message.threadRootId ||
+                                                current.filePath != message.filePath || current.isDeleted || current.viewOnce ||
+                                                current.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true ||
+                                                (current.expiresAtRaw != null && current.expiresAtEpochMs == null)) return@launch
                                             val intent = if (share) app.pulse.feature.chat.MediaSupport.buildShareIntent(
                                                 documentContext, prepared.path, prepared.mime, null
                                             ) else app.pulse.feature.chat.MediaSupport.buildOpenIntent(
