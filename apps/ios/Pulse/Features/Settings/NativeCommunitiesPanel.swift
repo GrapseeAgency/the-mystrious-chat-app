@@ -132,9 +132,10 @@ struct NativeCommunityMentions: Decodable, Sendable {
     let version: Int
     let ownerId, communityId, before, next: String
     let mentions: [NativeCommunityMention]
+    let displayForMillis: Int64?
 
     func confirms(_ owner: String, room: String, cursor: String) -> Bool {
-        guard version == 1, ownerId == owner, communityId == room, before == cursor,
+        guard version == 1, ownerId == owner, communityId == room, before == cursor, (1...25_000).contains(displayForMillis ?? 25_000),
               mentions.count <= 40, Set(mentions.map(\.id)).count == mentions.count, mentions.allSatisfy(\.valid),
               mentions.prefix(while: { $0.priority }).count == mentions.filter(\.priority).count,
               mentions.filter(\.priority).count <= 8 else { return false }
@@ -886,7 +887,7 @@ private struct NativeCommunityRoom: View {
             guard !Task.isCancelled, current, pane == "Mentions", mentionsBefore == cursor,
                   review?.mentionsAvailable == true else { return }
             mentionPage = value
-            mentionsUntil = value == nil ? 0 : started + 25
+            mentionsUntil = value.map { started + Double($0.displayForMillis ?? 25_000) / 1000 } ?? 0
             mentionsFailed = value == nil
             if value == nil { return }
             do { try await Task.sleep(for: .seconds(12)) } catch { return }

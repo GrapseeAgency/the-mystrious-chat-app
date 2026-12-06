@@ -4,6 +4,7 @@ import (
 	"encoding/hex"
 	"net/http"
 	"strings"
+	"time"
 	"unicode/utf8"
 )
 
@@ -49,6 +50,11 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 	if eligible && entry.State == "joined" {
 		mentions, err = nativeCommunityMentionAvailable(ctx, tx)
 		if err != nil { return err }
+		if mentions {
+			stage,e:=nativeMentionStage(ctx,tx,false);if e!=nil{return e}
+			deadline,e:=nativeMentionsEntitlement(ctx,tx,owner,stage);if e!=nil{return e}
+			mentions=deadline.After(time.Now())
+		}
 		reports, err = nativeCommunityReviewReady(ctx, tx)
 		if err != nil { return err }
 		if reports {

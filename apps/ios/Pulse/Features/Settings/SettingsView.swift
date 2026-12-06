@@ -190,6 +190,7 @@ struct SettingsView: View {
                 AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
                 NativeStoreMembershipPanel(session: session).id(session.sessionGeneration)
                 NativePaidChatAppearancePanel(session: session).id(session.sessionGeneration)
+                NativeCommunityPreviewPanel(session: session).id(session.sessionGeneration)
                 NativeCommunitiesEntry(session: session).id(session.sessionGeneration)
                 AnuxeveSecurityPanel(session: session).id(session.sessionGeneration)
             }
@@ -3307,5 +3308,110 @@ private struct NativePaidChatAppearancePanel: View {
             lease = nil
             notice = "Change not confirmed. Review the current look before saving again."
         }
+    }
+}
+
+@MainActor
+private struct NativeCommunityPreviewPanel: View {
+    @ObservedObject var session: PulseSession
+    @Environment(\.scenePhase) private var phase
+    @State private var review: Review?
+    @State private var choice: Review?
+    @State private var pending: Review?
+    @State private var notice: String?
+    @State private var refresh = 0
+
+    private struct Review: Identifiable {
+        let id = UUID()
+        let state: NativeFeaturePreview
+        let deadline: ContinuousClock.Instant
+        let api: PulseAPIClient
+        let epoch: UUID
+    }
+
+    private var current: Review? {
+        guard let review, owns(review.api, review.epoch), ContinuousClock().now < review.deadline else { return nil }
+        return review
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if current != nil || notice != nil || pending != nil {
+                Text("Feature previews").font(.subheadline.weight(.semibold))
+            }
+            if let current {
+                let state = current.state
+                Text((state.stage == "alpha" ? "Alpha" : "Early access") + " · Community mentions").font(.subheadline)
+                Text(state.enabled && state.eligible ? "Preview on. Open a community and select Mentions." :
+                     state.enabled ? "Preview access is paused for your tier. You can still leave it." :
+                     "See mentions of you in Communities before general release. This does not turn on alerts.")
+                    .font(.caption).foregroundStyle(.secondary)
+                Button(pending != nil ? "Saving…" : state.enabled ? "Leave preview" : "Join preview") { choice = current }
+                    .buttonStyle(.bordered).disabled(pending != nil || (!state.enabled && !state.eligible))
+            }
+            if let notice {
+                Text(notice).font(.caption).foregroundStyle(.secondary)
+                Button("Refresh previews") { self.notice = nil; refresh += 1 }
+            }
+        }
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL):\(phase):\(refresh):\(pending != nil)") {
+            let api = session.api, epoch = session.sessionGeneration
+            while owns(api, epoch), pending == nil {
+                let began = ContinuousClock().now
+                let state = try? await api.nativeCommunityPreview()
+                guard owns(api, epoch), pending == nil else { return }
+                review = makeReview(state, began: began, api: api, epoch: epoch)
+                do { try await Task.sleep(for: .seconds(review == nil ? 60 : 12)) } catch { return }
+            }
+        }
+        .task(id: review?.id) {
+            guard let review else { return }
+            do { try await ContinuousClock().sleep(until: review.deadline) } catch { return }
+            if review.id == self.review?.id { self.review = nil; choice = nil }
+        }
+        .task(id: pending?.id) {
+            guard let pending else { return }
+            await apply(pending)
+        }
+        .confirmationDialog(choice?.state.enabled == true ? "Leave Community mentions preview?" : "Join Community mentions preview?",
+            isPresented: Binding(get: { choice != nil }, set: { if !$0 { choice = nil } }),
+            titleVisibility: .visible, presenting: choice) { selected in
+                Button(selected.state.enabled ? "Leave preview" : "Join preview") { pending = selected; choice = nil }
+                Button("Cancel", role: .cancel) { choice = nil }
+            } message: { selected in
+                Text(selected.state.enabled ?
+                     "You’ll lose preview access to Mentions. Your messages and alert preferences won’t change." :
+                     "Mentions stay private to you. The preview may change or end, and it won’t add notifications.")
+            }
+        .onChange(of: phase) { _, value in
+            if value != .active { review = nil; choice = nil; pending = nil; notice = nil }
+        }
+    }
+
+    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
+        !Task.isCancelled && phase == .active && session.sessionGeneration == epoch &&
+            session.viewer?.id == api.userId && api.authToken?.isEmpty == false &&
+            session.api.baseURL == api.baseURL && session.api.authToken == api.authToken
+    }
+
+    private func makeReview(_ state: NativeFeaturePreview?, began: ContinuousClock.Instant,
+                            api: PulseAPIClient, epoch: UUID) -> Review? {
+        guard let state, state.feature != nil, let life = state.displayForMillis else { return nil }
+        return Review(state: state, deadline: began.advanced(by: .milliseconds(life)), api: api, epoch: epoch)
+    }
+
+    private func apply(_ selection: Review) async {
+        guard let current, current.state.stageRevision == selection.state.stageRevision,
+              current.state.revision == selection.state.revision, current.state.stage == selection.state.stage else {
+            pending = nil
+            notice = "The preview changed. Review it again before saving."
+            return
+        }
+        let start = ContinuousClock().now
+        let result = try? await selection.api.saveNativeCommunityPreview(selection.state, enabled: !selection.state.enabled)
+        guard owns(selection.api, selection.epoch), pending?.id == selection.id else { return }
+        pending = nil
+        review = makeReview(result, began: start, api: selection.api, epoch: selection.epoch)
+        if result == nil { notice = "Choice not confirmed. Refresh previews before trying again." }
     }
 }

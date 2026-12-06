@@ -369,6 +369,29 @@ CREATE TABLE IF NOT EXISTS native_community_mentions(
 CREATE INDEX IF NOT EXISTS community_mentions_recipient_page_idx
  ON native_community_mentions(recipient_id,community_id,created_at DESC,message_id DESC);
 CREATE INDEX IF NOT EXISTS community_mentions_expiry_idx ON native_community_mentions(created_at);
+CREATE TABLE IF NOT EXISTS native_release_stages(
+ feature text PRIMARY KEY CHECK(feature='community-mentions'),
+ stage text NOT NULL CHECK(stage IN ('stable','early','alpha','off')),
+ revision bigint NOT NULL DEFAULT 1 CHECK(revision>0)
+);
+CREATE OR REPLACE FUNCTION anuxeve_revision_native_preview_stage() RETURNS trigger AS $$
+BEGIN
+ IF NEW.stage IS DISTINCT FROM OLD.stage THEN NEW.revision := OLD.revision+1;
+ ELSE NEW.revision := OLD.revision; END IF;
+ RETURN NEW;
+END; $$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS native_preview_stage_revision ON native_release_stages;
+CREATE TRIGGER native_preview_stage_revision BEFORE UPDATE ON native_release_stages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_revision_native_preview_stage();
+CREATE TABLE IF NOT EXISTS native_preview_enrollments(
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ feature text NOT NULL REFERENCES native_release_stages(feature) ON DELETE CASCADE,
+ stage text NOT NULL CHECK(stage IN ('early','alpha')),
+ stage_revision bigint NOT NULL CHECK(stage_revision>0),
+ enabled boolean NOT NULL DEFAULT false,
+ revision bigint NOT NULL CHECK(revision>0),
+ PRIMARY KEY(account_id,feature,stage,stage_revision)
+);
 -- Non-transferable community participation, never wallet currency.
 CREATE TABLE IF NOT EXISTS native_community_participation(
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

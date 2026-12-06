@@ -351,7 +351,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             val page = withTimeoutOrNull(6_000) { repo.nativeCommunityMentions(id, cursor).getOrNull() }
             if (!current() || pane != "Mentions" || mentionsBefore != cursor || review?.mentionsAvailable != true) break
             mentionPage = page
-            mentionsUntil = if (page == null) 0 else started + 25_000
+            mentionsUntil = page?.let { started + it.displayForMillis } ?: 0L
             mentionsFailed = page == null
             if (page == null) break
             delay(12_000)

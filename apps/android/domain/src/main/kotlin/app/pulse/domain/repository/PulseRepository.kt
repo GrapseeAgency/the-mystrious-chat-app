@@ -1529,6 +1529,10 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun nativeVideoQualityLeaseMillis(): Result<Long> =
         Result.failure(IllegalStateException("Call video quality unavailable."))
+    suspend fun nativeCommunityPreview(): Result<app.pulse.protocol.NativeFeaturePreview> =
+        Result.failure(IllegalStateException("Feature previews unavailable."))
+    suspend fun saveNativeCommunityPreview(state: app.pulse.protocol.NativeFeaturePreview, enabled: Boolean): Result<app.pulse.protocol.NativeFeaturePreview> =
+        Result.failure(IllegalStateException("Feature previews unavailable."))
     suspend fun nativePaidChatTheme(): Result<app.pulse.protocol.NativePaidChatTheme> =
         Result.failure(IllegalStateException("Chat appearance unavailable."))
     suspend fun saveNativePaidChatTheme(theme: String, revision: Long): Result<app.pulse.protocol.NativePaidChatTheme> =

@@ -99,6 +99,9 @@ func recordNativeCommunityMentions(ctx context.Context, tx *sql.Tx, owner string
 	if err != nil {
 		return err
 	}
+	stage,err:=nativeMentionStage(ctx,tx,true);if err!=nil{return err}
+	if stage.mode=="off"{return nil}
+	args:=[]any{m.ID,owner,c.ID,string(body),c.CreatorID}
 	eligible := "true"
 	if c.LegacyOnly {
 		eligible = `EXISTS(SELECT 1 FROM membership_grants g WHERE g.account_id=a.id AND g.kind='legacy'
@@ -110,6 +113,14 @@ func recordNativeCommunityMentions(ctx context.Context, tx *sql.Tx, owner string
 			return err
 		}
 	}
+	if stage.preview(){
+		tier,e:=nativeCommunityMentionTier(ctx,tx,stage.mode=="alpha")
+		if e!=nil{return e}
+		eligible += ` AND ` + tier + ` AND EXISTS(SELECT 1 FROM native_preview_enrollments enroll
+		 WHERE enroll.account_id=a.id AND enroll.feature='community-mentions' AND enroll.stage=$6
+		 AND enroll.stage_revision=$7 AND enroll.enabled)`
+		args=append(args,stage.mode,stage.revision)
+	}
 	_, err = tx.ExecContext(ctx, `INSERT INTO native_community_mentions(message_id,recipient_id,community_id,created_at,recipient_joined_at)
 		SELECT msg.id,a.id,msg.community_id,msg.created_at,member.joined_at
 		FROM community_messages msg
@@ -120,7 +131,7 @@ func recordNativeCommunityMentions(ctx context.Context, tx *sql.Tx, owner string
 		AND NOT EXISTS(SELECT 1 FROM blocks b WHERE
 		 (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id) OR
 		 (b.blocker=$5 AND b.blocked=a.id) OR (b.blocked=$5 AND b.blocker=a.id))
-		ON CONFLICT(message_id,recipient_id) DO NOTHING`, m.ID, owner, c.ID, string(body), c.CreatorID)
+		ON CONFLICT(message_id,recipient_id) DO NOTHING`, args...)
 	return err
 }
 
@@ -207,6 +218,10 @@ func (s *server) nativeCommunityMentions(w http.ResponseWriter, r *http.Request)
 	if !ready {
 		return fail(404, "Community mentions unavailable.")
 	}
+	stage,err:=nativeMentionStage(ctx,tx,false);if err!=nil{return err}
+	deadline,err:=nativeMentionsEntitlement(ctx,tx,owner,stage)
+	if err!=nil{return err}
+	if !deadline.After(time.Now()){return fail(404,"Community mentions unavailable.")}
 	boosted, err := nativeCommunityMentionTier(ctx, tx, true)
 	if err != nil {
 		return err
@@ -268,7 +283,9 @@ func (s *server) nativeCommunityMentions(w http.ResponseWriter, r *http.Request)
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"version": 1, "ownerId": owner, "communityId": id, "before": raw, "next": next, "mentions": items})
+	remaining:=time.Until(deadline).Milliseconds()
+	if remaining<=0{return fail(404,"Community mentions unavailable.")}
+	respond(w, 200, map[string]any{"version": 1, "ownerId": owner, "communityId": id, "before": raw, "next": next, "mentions": items,"displayForMillis":remaining})
 	return nil
 }
 

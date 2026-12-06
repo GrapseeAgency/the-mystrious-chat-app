@@ -106,3 +106,21 @@ community chat and mentions; it cannot be undone through an older client.
 Review metadata expires separately from chat history. Upgrade all community API
 instances before authorizing moderation, and do not roll back code that no
 longer honors the moderation visibility flag.
+
+### Native early access and alpha previews
+
+Community mentions is the first implemented candidate. With no explicit
+`native_release_stages` row it follows its stable rollout; no existing room
+feature is silently switched off. After authorized schema rollout, an
+operator can explicitly stage the `community-mentions` candidate:
+`early` admits current Pro, Elite and Legacy members; `alpha` admits Elite
+and Legacy only. Both require signed opt-in inside Account → Feature previews.
+Use `stable` for general availability or `off` to stop serving and recording
+mentions without changing ordinary community chat or reports.
+
+Stage revisions are advanced by the database on mode changes. Enrollment
+belongs to the precise stage revision and does not carry over to a later
+cohort. Lease expiry, tier loss, opt-out and operator stop withdraw preview
+data from the native surfaces; the existing room and block rules still apply.
+This does not enable notifications. Do not move an established stable feature
+into a paid preview without a product decision and coordinated rollout.

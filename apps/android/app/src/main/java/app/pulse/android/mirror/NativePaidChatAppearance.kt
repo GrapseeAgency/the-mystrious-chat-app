@@ -146,3 +146,89 @@ internal fun NativePaidChatAppearancePanel(repository: PulseRepository, viewer: 
         }
     }
 }
+
+private data class CommunityPreviewReview(
+    val state: app.pulse.protocol.NativeFeaturePreview,
+    val deadline: Long,
+)
+
+@Composable
+internal fun NativeCommunityPreviewPanel(repository: PulseRepository, viewer: String, modifier: Modifier = Modifier) {
+    val epoch = repository.attachmentSessionKey()
+    val bound = remember(repository, epoch, viewer) { repository.boundMembership() } ?: return
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val foreground = phase.isAtLeast(Lifecycle.State.RESUMED)
+    val scope = rememberCoroutineScope()
+    var review by remember(bound, foreground) { mutableStateOf<CommunityPreviewReview?>(null) }
+    var decision by remember(bound, foreground) { mutableStateOf<CommunityPreviewReview?>(null) }
+    var busy by remember(bound) { mutableStateOf(false) }
+    var notice by remember(bound, foreground) { mutableStateOf<String?>(null) }
+    var refresh by remember(bound) { mutableStateOf(0) }
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
+        bound.attachmentSessionKey() == epoch && bound.viewerId == viewer &&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(bound, foreground, busy, refresh) {
+        if (!foreground || busy) return@LaunchedEffect
+        while (current()) {
+            val began = SystemClock.elapsedRealtime()
+            val state = withTimeoutOrNull(4_000) { bound.nativeCommunityPreview().getOrNull() }
+            if (!current()) return@LaunchedEffect
+            review = state?.takeIf { it.feature != null }?.let { CommunityPreviewReview(it, began + it.displayForMillis) }
+            delay(if (review == null) 60_000 else 12_000)
+        }
+    }
+    LaunchedEffect(review?.deadline) {
+        val deadline = review?.deadline ?: return@LaunchedEffect
+        delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+        if (review?.deadline == deadline) { review = null; decision = null }
+    }
+    val fresh = review?.takeIf { it.deadline > SystemClock.elapsedRealtime() }
+    if (!current() || (fresh == null && notice == null && !busy)) return
+    Column(modifier.fillMaxWidth().profileSeasonalPanel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Feature previews", style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
+        if (fresh != null) {
+            val stage = if (fresh.state.stage == "alpha") "Alpha" else "Early access"
+            Text("$stage · Community mentions", color = BotanicalChrome.text)
+            Text(if (fresh.state.enabled && fresh.state.eligible) "Preview on. Open a community and select Mentions."
+                else if (fresh.state.enabled) "Preview access is paused for your tier. You can still leave it."
+                else "See mentions of you in Communities before general release. This does not turn on alerts.",
+                style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+            Button(enabled = !busy && (fresh.state.enabled || fresh.state.eligible), onClick = { decision = fresh }) {
+                Text(if (busy) "Saving…" else if (fresh.state.enabled) "Leave preview" else "Join preview")
+            }
+        }
+        notice?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+            TextButton(onClick = { notice = null; refresh++ }) { Text("Refresh previews") }
+        }
+    }
+    val chosen = decision
+    if (chosen != null) {
+        val enabling = !chosen.state.enabled
+        AlertDialog(onDismissRequest = { decision = null },
+            title = { Text(if (enabling) "Join Community mentions preview?" else "Leave Community mentions preview?") },
+            text = { Text(if (enabling) "Mentions stay private to you. The preview may change or end, and it won’t add notifications."
+                else "You’ll lose preview access to Mentions. Your messages and alert preferences won’t change.") },
+            confirmButton = {
+                TextButton(enabled = !busy && fresh?.state == chosen.state, onClick = {
+                    decision = null
+                    if (!current() || review?.state != chosen.state ||
+                        SystemClock.elapsedRealtime() >= (review?.deadline ?: 0)) return@TextButton
+                    busy = true; notice = null
+                    scope.launch {
+                        try {
+                            val began = SystemClock.elapsedRealtime()
+                            val result = withTimeoutOrNull(6_000) {
+                                bound.saveNativeCommunityPreview(chosen.state, enabling).getOrNull()
+                            }
+                            if (current()) {
+                                review = result?.let { CommunityPreviewReview(it, began + it.displayForMillis) }
+                                if (result == null) notice = "Choice not confirmed. Refresh previews before trying again."
+                            }
+                        } finally { busy = false }
+                    }
+                }) { Text(if (enabling) "Join preview" else "Leave preview") }
+            }, dismissButton = { TextButton(onClick = { decision = null }) { Text("Cancel") } })
+    }
+}

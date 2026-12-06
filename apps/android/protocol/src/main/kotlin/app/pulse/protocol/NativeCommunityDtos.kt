@@ -129,10 +129,10 @@ data class NativeCommunityMention(val id: String, val name: String, val body: St
 @Serializable
 data class NativeCommunityMentions(
     val version: Int, val ownerId: String, val communityId: String, val before: String,
-    val next: String, val mentions: List<NativeCommunityMention>,
+    val next: String, val mentions: List<NativeCommunityMention>, val displayForMillis: Long = 25_000,
 ) {
     fun confirmed(owner: String, room: String, cursor: String): NativeCommunityMentions {
-        require(version == 1 && ownerId == owner && communityId == room && before == cursor &&
+        require(version == 1 && ownerId == owner && communityId == room && before == cursor && displayForMillis in 1L..25_000L &&
             mentions.size <= 40 && mentions.map { it.id }.distinct().size == mentions.size)
         require(next.isEmpty() || (next != before && mentions.size == 40 && next.length <= 1400 &&
             next.matches(Regex("[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+"))))
@@ -184,3 +184,19 @@ data class NativeCommunityDecisionReceipt(
     val version: Int, val ownerId: String, val communityId: String,
     val messageId: String, val action: String, val revision: Long,
 )
+
+@Serializable
+data class NativeFeaturePreview(
+    val version: Int, val ownerId: String, val feature: String? = null, val stage: String? = null,
+    val stageRevision: Long = 0, val eligible: Boolean, val enabled: Boolean,
+    val revision: Long, val displayForMillis: Long = 0,
+) {
+    fun confirmed(owner: String): NativeFeaturePreview {
+        require(version == 1 && ownerId == owner && revision in 0L until Long.MAX_VALUE)
+        if (feature == null) require(stage == null && stageRevision == 0L && revision == 0L &&
+            displayForMillis == 0L && !eligible && !enabled)
+        else require(feature == "community-mentions" && stage != null && stage in setOf("early", "alpha") &&
+            stageRevision in 1L until Long.MAX_VALUE && displayForMillis in 1L..25_000L)
+        return this
+    }
+}

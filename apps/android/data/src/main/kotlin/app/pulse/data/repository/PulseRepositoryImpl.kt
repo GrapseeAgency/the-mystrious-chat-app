@@ -11418,6 +11418,10 @@ class PulseRepositoryImpl constructor(
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveMembership(owner, subject) })
             override suspend fun nativeVideoQualityLeaseMillis() =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeVideoQualityLeaseMillis(owner) })
+            override suspend fun nativeCommunityPreview() =
+                signedGatewayResult(inSignedGateway(scope) { it.nativeCommunityPreview(owner) })
+            override suspend fun saveNativeCommunityPreview(state: app.pulse.protocol.NativeFeaturePreview, enabled: Boolean) =
+                signedGatewayResult(inSignedGateway(scope) { it.saveNativeCommunityPreview(owner, state, enabled) })
             override suspend fun nativePaidChatTheme() =
                 signedGatewayResult(inSignedGateway(scope) { it.nativePaidChatTheme(owner) })
             override suspend fun saveNativePaidChatTheme(theme: String, revision: Long) =

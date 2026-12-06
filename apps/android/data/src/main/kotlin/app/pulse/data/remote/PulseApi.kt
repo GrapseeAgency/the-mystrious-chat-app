@@ -3977,6 +3977,23 @@ class PulseApi(
         post("/api/anuxeve/support/receipt",buildJsonObject{
             put("action",input.action);put("ticketId",input.ticketId);put("clientId",input.clientId)
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportOperationReceipt.serializer(),it).confirmed(owner,input)}
+    suspend fun nativeCommunityPreview(owner: String): PulseResult<app.pulse.protocol.NativeFeaturePreview> =
+        get("/api/anuxeve/feature-previews/community-mentions", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeFeaturePreview.serializer(), it).confirmed(owner)
+        }
+
+    suspend fun saveNativeCommunityPreview(owner: String, state: app.pulse.protocol.NativeFeaturePreview, enabled: Boolean): PulseResult<app.pulse.protocol.NativeFeaturePreview> =
+        patch("/api/anuxeve/feature-previews/community-mentions", buildJsonObject {
+            put("feature", state.feature ?: ""); put("stage", state.stage ?: "")
+            put("stageRevision", state.stageRevision); put("revision", state.revision); put("enabled", enabled)
+        }) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeFeaturePreview.serializer(), it).confirmed(owner).also { returned ->
+                require(returned.feature == state.feature && returned.stage == state.stage &&
+                    returned.stageRevision == state.stageRevision && returned.enabled == enabled &&
+                    returned.revision == state.revision + (if (state.enabled == enabled) 0L else 1L))
+            }
+        }
+
     suspend fun nativePaidChatTheme(owner: String): PulseResult<app.pulse.protocol.NativePaidChatTheme> =
         get("/api/anuxeve/chat-appearance", fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePaidChatTheme.serializer(), it).confirmed(owner)

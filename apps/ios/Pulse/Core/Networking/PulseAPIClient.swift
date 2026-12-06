@@ -2670,6 +2670,27 @@ public struct PulseAPIClient: Sendable {
             throw error
         }
     }
+    func nativeCommunityPreview() async throws -> NativeFeaturePreview {
+        let r:NativeFeaturePreview = try await signedFreshRead("/api/anuxeve/feature-previews/community-mentions")
+        guard r.confirms(userId) else { throw Failure(kind:.validation,message:"Feature preview not confirmed.") }
+        return r
+    }
+
+    func saveNativeCommunityPreview(_ state: NativeFeaturePreview, enabled: Bool) async throws -> NativeFeaturePreview {
+        guard state.confirms(userId), let stage=state.stage, let stageRevision=state.stageRevision else {
+            throw Failure(kind:.validation,message:"Review the preview before saving.")
+        }
+        let body: [String:Any] = ["feature":"community-mentions","stage":stage,"stageRevision":stageRevision,
+                                   "revision":state.revision,"enabled":enabled]
+        let bytes = try await patchRaw("/api/anuxeve/feature-previews/community-mentions",body:body,rejectsRedirects:true)
+        let r = try decoder.decode(NativeFeaturePreview.self,from:bytes)
+        guard r.confirms(userId), r.feature==state.feature, r.stage==stage, r.stageRevision==stageRevision,
+              r.enabled==enabled, r.revision==state.revision+(state.enabled==enabled ? 0 : 1) else {
+            throw Failure(kind:.validation,message:"Preview choice not confirmed.")
+        }
+        return r
+    }
+
     func nativePaidChatTheme() async throws -> NativePaidChatTheme {
         let r: NativePaidChatTheme = try await signedFreshRead("/api/anuxeve/chat-appearance")
         guard r.confirms(owner: userId) else { throw Failure(kind: .validation, message: "Chat appearance was not confirmed.") }
@@ -8469,6 +8490,23 @@ public struct AnuxeveSecurityReceipt:Decodable,Sendable{
     var review:String?=nil
     var reviewVersion:Int?=nil
     var revokedFromReview:String?=nil
+}
+
+struct NativeFeaturePreview: Decodable, Sendable {
+    let version: Int
+    let ownerId: String
+    let feature, stage: String?
+    let stageRevision: Int64?
+    let eligible, enabled: Bool
+    let revision: Int64
+    let displayForMillis: Int64?
+
+    func confirms(_ owner: String) -> Bool {
+        guard version==1, ownerId==owner, (0..<Int64.max).contains(revision) else { return false }
+        if feature==nil { return stage==nil && stageRevision==nil && displayForMillis==nil && revision==0 && !eligible && !enabled }
+        return feature=="community-mentions" && ["early","alpha"].contains(stage ?? "") &&
+            (1..<Int64.max).contains(stageRevision ?? 0) && (1...25_000).contains(displayForMillis ?? 0)
+    }
 }
 
 enum PaidChatLook: String, Decodable, CaseIterable, Sendable {
