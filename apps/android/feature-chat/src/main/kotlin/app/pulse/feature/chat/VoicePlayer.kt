@@ -294,6 +294,12 @@ class VoicePlayer @Inject constructor(
                     }
                 }
             }
+            mp.setOnSeekCompleteListener {
+                if (current() && authorized()) {
+                    val position = runCatching { mp.currentPosition.toLong() }.getOrNull()
+                    if (position != null) _playback.value = _playback.value?.copy(positionMs = position)
+                }
+            }
             mp.setOnCompletionListener {
                 if (current()) {
                     ticker?.cancel()
@@ -326,6 +332,25 @@ class VoicePlayer @Inject constructor(
                 }
             }
         }
+    }
+
+    fun canSeek(presentation: Source): Boolean = source === presentation && authorized() && player != null &&
+        _playback.value?.let { !it.loading && it.messageId == presentation.message.id && it.durationMs > 0 } == true
+
+    /** Seeking a paused note must not start it, renew focus, or fetch its file. */
+    fun seek(presentation: Source, fraction: Float) {
+        if (!fraction.isFinite() || !canSeek(presentation)) return
+        val mp = player ?: return
+        val snapshot = _playback.value ?: return
+        val position = (fraction.coerceIn(0f, 1f) * snapshot.durationMs).toLong().coerceIn(0L, snapshot.durationMs)
+        val accepted = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) mp.seekTo(position, MediaPlayer.SEEK_CLOSEST)
+            else {
+                @Suppress("DEPRECATION")
+                mp.seekTo(position.toInt())
+            }
+        }.isSuccess
+        if (accepted && canSeek(presentation)) _playback.value = _playback.value?.copy(positionMs = position)
     }
 
     /** 1x → 1.5x → 2x → 1x, persisted + applied live on the active player. */

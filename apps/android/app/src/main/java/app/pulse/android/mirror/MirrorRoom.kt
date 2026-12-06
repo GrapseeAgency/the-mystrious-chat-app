@@ -6453,6 +6453,7 @@ internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
         onDispose { lifecycle.lifecycle.removeObserver(observer); vm.player.releaseIfActive(presentation) }
     }
     val bars = active?.waveform
+    Column {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -6507,5 +6508,10 @@ internal fun MirrorVoiceNoteBubble(message: Message, mine: Boolean) {
                 fontWeight = FontWeight.Medium,
             )
         }
+    }
+    if (active != null && vm.player.canSeek(presentation)) {
+        app.pulse.feature.chat.VoiceNotePosition(presentation, vm.player, progress.toFloat(), controlInk)
+    }
+
     }
 }

@@ -113,6 +113,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.AnnotatedString
@@ -4603,6 +4604,36 @@ private fun VoiceBubbleStatic(message: Message, contentColor: Color) {
     }
 }
 
+/** Loaded, reviewed voice notes expose an accessible native position control. */
+@Composable
+fun VoiceNotePosition(
+    source: VoicePlayer.Source, player: VoicePlayer, progress: Float, color: Color, modifier: Modifier = Modifier,
+) {
+    var draft by remember(source) { mutableStateOf<Float?>(null) }
+    val value = (draft ?: progress).coerceIn(0f, 1f)
+    androidx.compose.material3.Slider(
+        value = value,
+        onValueChange = { draft = it },
+        onValueChangeFinished = {
+            val wanted = draft
+            draft = null
+            if (wanted != null) player.seek(source, wanted)
+        },
+        colors = androidx.compose.material3.SliderDefaults.colors(
+            thumbColor = color, activeTrackColor = color, inactiveTrackColor = color.copy(alpha = 0.28f),
+        ),
+        modifier = modifier.widthIn(max = 168.dp).semantics {
+            contentDescription = "Voice note position"
+            setProgress { wanted ->
+                if (!player.canSeek(source)) false else {
+                    player.seek(source, wanted)
+                    true
+                }
+            }
+        },
+    )
+}
+
 /**
  * Voice playback shows the authorized media's 26 measured envelope windows
  * when available, otherwise a determinate track: play/pause, playback
@@ -4649,7 +4680,11 @@ private fun VoiceBubble(
                     .size(34.dp)
                     .clip(CircleShape)
                     .background(contentColor.copy(alpha = 0.18f))
-                    .clickable { voicePlayer.toggle(presentation, foreground) },
+                    .clickable(onClickLabel = when {
+                        loading -> "Cancel loading voice note"
+                        playing -> "Pause voice note"
+                        else -> "Play voice note"
+                    }) { voicePlayer.toggle(presentation, foreground) },
                 contentAlignment = Alignment.Center,
             ) {
                 if (loading) {
@@ -4705,6 +4740,10 @@ private fun VoiceBubble(
                     )
                 }
             }
+        }
+
+        if (active != null && voicePlayer.canSeek(presentation)) {
+            VoiceNotePosition(presentation, voicePlayer, fraction, contentColor)
         }
 
         // Transcript strip (spec §1 row 15).

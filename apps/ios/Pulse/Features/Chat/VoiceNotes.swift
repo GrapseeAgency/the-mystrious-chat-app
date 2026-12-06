@@ -349,6 +349,19 @@ final class VoicePlaybackManager: ObservableObject {
         }
     }
 
+    /// Reposition the already loaded clip without acquiring audio or starting it.
+    @discardableResult
+    func seek(messageId: String, fraction: Double) -> Bool {
+        guard fraction.isFinite, activeId == messageId, let player, var current = state,
+              current.messageId == messageId, player.duration.isFinite, player.duration > 0 else { return false }
+        let bounded = min(1, max(0, fraction))
+        player.currentTime = bounded * player.duration
+        current = PlaybackState(messageId: current.messageId, progress: bounded,
+                                playing: player.isPlaying, rate: current.rate, waveform: current.waveform)
+        state = current
+        return true
+    }
+
     /// Finished clip → replay from the top without re-downloading.
     @discardableResult
     func replay() -> Bool {
@@ -555,6 +568,12 @@ final class PrivateChatVoicePlayback: ObservableObject {
 
     func setRate(_ rate: Float) { player.setRate(rate) }
 
+    func seek(_ fraction: Double, message: WireChatMessage, session: PulseSession) {
+        guard let original = active, original.id == message.id, loadingId == nil,
+              stillOwns(original, message: message, session: session) else { return }
+        _ = player.seek(messageId: original.id, fraction: fraction)
+    }
+
     func revoke(messageId: String) {
         if active?.id == messageId { stop() }
     }
@@ -605,10 +624,10 @@ struct SignedChatVoice: View {
                     onRateCycle: {
                         rate = VoicePlaybackManager.nextRate(after: rate)
                         playback.setRate(rate)
-                    }, onTranscribe: nil)
-            .overlay(alignment: .bottomTrailing) {
-                if playback.loadingId != nil { ProgressView().controlSize(.mini).accessibilityLabel("Loading voice note") }
-            }
+                    }, onTranscribe: nil, onSeek: { fraction in
+                        guard let reviewed, reviewed == source else { return }
+                        playback.seek(fraction, message: message, session: session)
+                    }, loading: playback.loadingId == message.id)
             .modifier(PulseProfileOutputProtection(stop: playback.stop))
             .onAppear { reviewed = source }
             .onChange(of: source) { _, next in playback.stop(); reviewed = next }
@@ -633,7 +652,11 @@ struct VoiceBubble: View {
     let onPlayToggle: (() -> Void)?
     let onRateCycle: (() -> Void)?
     let onTranscribe: (() -> Void)?
+    var onSeek: ((Double) -> Void)? = nil
+    var loading = false
 
+    @State private var editingPosition = false
+    @State private var seekDraft: Double?
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var incomingInk: Color {
@@ -642,14 +665,28 @@ struct VoiceBubble: View {
     private var playbackInk: Color { mine ? .white : incomingInk }
     private var controlFill: Color { playbackInk.opacity(mine ? 0.18 : 0.12) }
 
-    private var isPlaying: Bool { playback?.playing == true }
+    private var currentPlayback: VoicePlaybackManager.PlaybackState? {
+        guard playback?.messageId == message.id else { return nil }
+        return playback
+    }
+    private var isPlaying: Bool { currentPlayback?.playing == true }
     private var progress: Double {
-        guard let value = playback?.progress, value.isFinite else { return 0 }
+        guard let value = currentPlayback?.progress, value.isFinite else { return 0 }
         return min(1, max(0, value))
     }
 
+    private var currentPosition: Double { seekDraft ?? progress }
+    private var canSeek: Bool { currentPlayback != nil && onSeek != nil }
+    private var positionControl: Binding<Double> {
+        Binding(get: { currentPosition }, set: { next in
+            guard canSeek else { return }
+            if editingPosition { seekDraft = next }
+            else { onSeek?(next) } // accessibility and keyboard adjustments
+        })
+    }
+
     private var bars: [CGFloat]? {
-        guard let waveform = playback?.waveform, waveform.count == 26 else { return nil }
+        guard let waveform = currentPlayback?.waveform, waveform.count == 26 else { return nil }
         return waveform.map { CGFloat(3 + min(1, max(0, $0)) * 17) }
     }
 
@@ -664,9 +701,13 @@ struct VoiceBubble: View {
                 Button {
                     onPlayToggle?()
                 } label: {
-                    Image(systemName: isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(playbackInk)
+                    Group {
+                        if loading { ProgressView().controlSize(.mini).tint(playbackInk).accessibilityHidden(true) }
+                        else {
+                            Image(systemName: isPlaying ? "pause.fill" : "play.fill")
+                                .font(.system(size: 14, weight: .semibold)).foregroundStyle(playbackInk)
+                        }
+                    }
                         .frame(width: 32, height: 32)
                         .background(Circle().fill(controlFill))
                         .frame(width: 44, height: 44)
@@ -674,7 +715,7 @@ struct VoiceBubble: View {
                 }
                 .buttonStyle(PulseButtonStyle())
                 .disabled(onPlayToggle == nil)
-                .accessibilityLabel(isPlaying ? "Pause voice note" : "Play voice note")
+                .accessibilityLabel(loading ? "Cancel loading voice note" : isPlaying ? "Pause voice note" : "Play voice note")
 
                 Spacer(minLength: 4)
 
@@ -706,20 +747,34 @@ struct VoiceBubble: View {
                     HStack(spacing: 2) {
                         ForEach(bars.indices, id: \.self) { index in
                             Capsule()
-                                .fill(barColor(played: Double(index + 1) / Double(bars.count) <= progress))
+                                .fill(barColor(played: Double(index + 1) / Double(bars.count) <= currentPosition))
                                 .frame(maxWidth: .infinity)
                                 .frame(height: bars[index])
                         }
                     }
-                } else {
+                } else if !canSeek {
                     ProgressView(value: progress).tint(playbackInk)
                 }
             }
-            .frame(maxWidth: 168, minHeight: 20)
-            .accessibilityLabel("Playback position")
-            .accessibilityValue("\(Int(progress * 100)) percent")
+            .frame(maxWidth: 168)
+            .accessibilityHidden(canSeek)
+            if canSeek {
+                Slider(value: positionControl, in: 0...1, onEditingChanged: { editing in
+                    if editing { editingPosition = true; seekDraft = progress }
+                    else {
+                        let requested = seekDraft
+                        editingPosition = false; seekDraft = nil
+                        if let requested, canSeek { onSeek?(requested) }
+                    }
+                })
+                .frame(maxWidth: 168, minHeight: 32)
+                .tint(playbackInk)
+                .accessibilityLabel("Voice note position")
+                .accessibilityValue("\(Int(currentPosition * 100)) percent")
+            }
             transcriptStrip
         }
+        .onChange(of: canSeek) { _, _ in editingPosition = false; seekDraft = nil }
     }
 
     private func barColor(played: Bool) -> Color {

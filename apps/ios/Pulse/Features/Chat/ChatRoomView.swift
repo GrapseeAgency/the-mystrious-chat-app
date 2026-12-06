@@ -226,6 +226,8 @@ private struct RoomMessageRow: View {
         onVoicePlayToggle: { viewModel.toggleVoicePlayback(message, session: session) },
         onVoiceRateCycle: { viewModel.cycleVoiceRate() },
         onTranscribe: { viewModel.transcribeVoice(message, session: session) },
+        onVoiceSeek: { viewModel.seekVoicePlayback($0, message: message, session: session) },
+        voiceLoading: viewModel.voiceLoadingId == message.id,
         onPollVote: { optionId in
             viewModel.updatePoll(message, optionID: optionId, session: session)
         },
@@ -3417,6 +3419,8 @@ struct BubbleView: View {
     var onVoicePlayToggle: (() -> Void)? = nil
     var onVoiceRateCycle: (() -> Void)? = nil
     var onTranscribe: (() -> Void)? = nil
+    var onVoiceSeek: ((Double) -> Void)? = nil
+    var voiceLoading = false
     var onPollVote: ((String) -> Void)? = nil
     var onPollClose: (() -> Void)? = nil
     var onViewOnceOpen: ((WireChatMessage) -> Void)? = nil
@@ -3800,6 +3804,8 @@ struct BubbleView: View {
                 onPlayToggle: onVoicePlayToggle,
                 onRateCycle: onVoiceRateCycle,
                 onTranscribe: onTranscribe,
+                onSeek: onVoiceSeek,
+                loading: voiceLoading,
             )
         } else if let gifSession {
             SignedChatVoice(session: gifSession, message: message, mine: mine)
@@ -4724,7 +4730,9 @@ final class RoomViewModel: ObservableObject {
     private weak var voiceSession: PulseSession?
     private var topicTicker: AnyCancellable?
     private var voicePlaybackObservation: AnyCancellable?
+    private var voiceLoadingObservation: AnyCancellable?
     private let playback = PrivateChatVoicePlayback()
+    @Published private(set) var voiceLoadingId: String?
     @Published private(set) var voicePlaybackDisplay: VoicePlaybackManager.PlaybackState?
     private let initialSignedRoomScope: PulseProfileSignedScope?
 
@@ -4835,6 +4843,7 @@ final class RoomViewModel: ObservableObject {
         self.firstUnreadMessageId = conversation.firstUnreadMessageId
         self.roomScreenPrivacy = conversation.screenPrivacy
         voicePlaybackObservation = playback.$state.sink { [weak self] state in self?.voicePlaybackDisplay = state }
+        voiceLoadingObservation = playback.$loadingId.sink { [weak self] id in self?.voiceLoadingId = id }
         for member in conversation.members where member.id != viewerId {
             readerMemberships[member.id] = member.readMembershipId
             if let stamp = member.lastReadAt, let at = PulseFormat.date(stamp), at.timeIntervalSince1970 > 0 {
@@ -7023,6 +7032,10 @@ final class RoomViewModel: ObservableObject {
     }
 
     // ── Wave 2 voice playback (spec §1 rows 12/13) ───────
+
+    func seekVoicePlayback(_ position: Double, message: WireChatMessage, session: PulseSession) {
+        playback.seek(position, message: message, session: session)
+    }
 
     func toggleVoicePlayback(_ message: WireChatMessage, session: PulseSession) {
         guard let scope = initialSignedRoomScope, let source = PrivateChatVoicePlayback.source(message, session),
