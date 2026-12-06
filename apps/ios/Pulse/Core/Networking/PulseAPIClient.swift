@@ -2814,37 +2814,37 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind: .validation, message: "Profile style needs the original signed-in account.")
         }
         do {
-            var request = URLRequest(url: url("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))"))
-            request.cachePolicy = .reloadIgnoringLocalCacheData
-            let bytes = try await send(request, rejectsRedirects: true)
-            let r = try decoder.decode(AnuxeveExpressionReceipt.self, from: bytes)
+            let r:AnuxeveExpressionReceipt=try await signedFreshRead("/api/anuxeve/profile-style/\(q(subject))?ownerId=\(q(userId))")
             guard r.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile expression not confirmed.")}
             return r
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    public func anuxeveExpressionSave(_ style:AnuxeveProfileExpression) async throws -> AnuxeveExpressionReceipt{
-        guard !userId.isEmpty, authToken?.isEmpty == false, (0..<Int.max).contains(style.revision) else {
+    public func anuxeveExpressionSave(_ style:AnuxeveProfileExpression,reviewedOperation:Bool=false,owns:()->Bool={true}) async throws -> AnuxeveExpressionReceipt{
+        guard owns(),!userId.isEmpty, authToken?.isEmpty == false, (0..<Int.max).contains(style.revision) else {
             throw Failure(kind: .validation, message: "Review the signed-in profile style before saving.")
         }
         var body:[String:Any]=["mood":style.mood,"aura":style.aura,"bioStyle":style.bioStyle,"visibility":style.visibility,"revision":style.revision]
+        let operation=reviewedOperation ? UUID().uuidString.lowercased() : nil
+        if let operation{body["operationId"]=operation}
         if let layout=style.layout { body["layout"]=layout }
         if let motion=style.nameMotion{body["nameMotion"]=motion}
         if let expression=style.avatarExpression { body["avatarExpression"]=expression }
         if let font=style.bioFont { body["bioFont"]=font }
         if let gradient=style.bioGradient { body["bioGradient"]=gradient }
         if let animated=style.bioAnimated { body["bioAnimated"]=animated }
-        let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",body:body, rejectsRedirects: true)
-        let r=try decoder.decode(AnuxeveExpressionReceipt.self,from:data)
-        var expected=style;expected.revision+=1
-        if expected.layout == nil { expected.layout=r.style.layout }
-        if expected.nameMotion==nil{expected.nameMotion=r.style.nameMotion}
-        if expected.avatarExpression == nil { expected.avatarExpression = r.style.avatarExpression }
-        if expected.bioFont == nil { expected.bioFont = r.style.bioFont }
-        if expected.bioGradient == nil { expected.bioGradient = r.style.bioGradient }
-        if expected.bioAnimated == nil { expected.bioAnimated = r.style.bioAnimated }
-        expected.avatarMotion = r.style.avatarMotion
-        guard r.confirmed(viewer:userId,subject:userId),r.style==expected else{throw Failure(kind:.validation,message:"Expression not confirmed.")}
-        return r
+        do{
+            let data=try await postRaw("/api/anuxeve/profile-style/\(q(userId))?ownerId=\(q(userId))",body:body,rejectsRedirects:true)
+            let r=try decoder.decode(AnuxeveExpressionReceipt.self,from:data)
+            guard owns(),r.confirmed(viewer:userId,subject:userId),r.confirmsSave(style,operation:operation)
+            else{throw Failure(kind:.validation,message:"Profile expression wasn’t confirmed.")}
+            return r
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let receipt=try? await anuxeveExpression(subject:userId)
+            if owns(),let receipt,receipt.confirmsSave(style,operation:operation){return receipt}
+            throw error
+        }
     }
     public func anuxeveDiscoverySettings() async throws -> AnuxeveDiscoverySettings? {
         do{
@@ -7570,6 +7570,24 @@ public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
 public struct AnuxeveExpressionReceipt:Decodable,Sendable{
     let viewerId:String,subjectId:String,style:AnuxeveProfileExpression,bio:String
     let options:AnuxeveExpressionOptions?
+    let saveOperationVersion:Int?
+    let saveOperation:AnuxeveProfileSaveOperation?
+    func confirmsSave(_ prior:AnuxeveProfileExpression,operation:String?)->Bool{
+        guard prior.revision>=0,prior.revision<Int.max else{return false}
+        var expected=prior
+        expected.revision+=1
+        expected.layout=expected.layout ?? style.layout
+        expected.nameMotion=expected.nameMotion ?? style.nameMotion
+        expected.avatarExpression=expected.avatarExpression ?? style.avatarExpression
+        expected.bioFont=expected.bioFont ?? style.bioFont
+        expected.bioGradient=expected.bioGradient ?? style.bioGradient
+        expected.bioAnimated=expected.bioAnimated ?? style.bioAnimated
+        expected.avatarMotion=style.avatarMotion
+        guard style==expected else{return false}
+        guard let operation else{return true}
+        return saveOperationVersion==1 && saveOperation?.operationId==operation &&
+            saveOperation?.reviewedRevision==prior.revision && saveOperation?.revision==style.revision
+    }
     func allowedDraft(_ draft:AnuxeveProfileExpression)->AnuxeveProfileExpression{
         var projected=draft
         if !(options?.auras ?? ["none","amber","jade","moon","rose"]).contains(draft.aura){projected.aura=style.aura}
@@ -7584,7 +7602,9 @@ public struct AnuxeveExpressionReceipt:Decodable,Sendable{
         return projected
     }
     func confirmed(viewer:String,subject:String)->Bool{
-        viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections")
+        viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections") &&
+        (saveOperationVersion==nil || viewer==subject && saveOperationVersion==1) &&
+        (saveOperation==nil || saveOperationVersion==1 && saveOperation?.valid==true && saveOperation?.revision==style.revision)
     }
 }
 
@@ -7834,7 +7854,7 @@ public struct AnuxeveSharedGrowth: Decodable, Sendable {
   (0...100).contains(foliage ?? 100)
  }
 }
-struct AnuxeveWorldSaveOperation:Decodable,Sendable {
+struct AnuxeveProfileSaveOperation:Decodable,Sendable {
  let operationId:String
  let reviewedRevision:Int,revision:Int
  var valid:Bool {
@@ -7849,7 +7869,7 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
  var sceneAtmosphere:String?=nil
  var adaptiveMusic:Bool?=nil
  var saveOperationVersion:Int?
- var saveOperation:AnuxeveWorldSaveOperation?
+ var saveOperation:AnuxeveProfileSaveOperation?
  func confirmsSave(_ prior:AnuxeveWorldSettings,operation:String?)->Bool{
   guard let next=settings,prior.revision>=0,prior.revision<Int.max,next.revision==prior.revision+1,
         next.music==prior.music,next.musicVisibility==prior.musicVisibility,next.treeOverride==prior.treeOverride,

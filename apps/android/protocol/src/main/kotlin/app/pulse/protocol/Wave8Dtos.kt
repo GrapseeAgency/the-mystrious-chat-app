@@ -476,7 +476,15 @@ data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle
         (avatarMotion != true || avatarExpression == true && mood != "none")
 }
 @Serializable
-data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String,val options:AnuxeveExpressionOptions?=null){
+data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val style:AnuxeveProfileExpression,val bio:String,val options:AnuxeveExpressionOptions?=null,
+    val saveOperationVersion:Int?=null,val saveOperation:AnuxeveProfileSaveOperation?=null){
+    fun confirmsSave(prior:AnuxeveProfileExpression,id:String?):Boolean=
+        prior.revision in 0L until Long.MAX_VALUE&&
+        style==prior.copy(revision=prior.revision+1,layout=prior.layout?:style.layout,
+          nameMotion=prior.nameMotion?:style.nameMotion,avatarExpression=prior.avatarExpression?:style.avatarExpression,
+          avatarMotion=style.avatarMotion,bioFont=prior.bioFont?:style.bioFont,
+          bioGradient=prior.bioGradient?:style.bioGradient,bioAnimated=prior.bioAnimated?:style.bioAnimated)&&
+        (id==null||saveOperationVersion==1&&saveOperation==AnuxeveProfileSaveOperation(id,prior.revision,style.revision))
     fun allowedDraft(draft:AnuxeveProfileExpression):AnuxeveProfileExpression{
         val allowed=options
         val avatar=if(allowed?.avatarExpression==true)draft.avatarExpression else style.avatarExpression
@@ -494,6 +502,8 @@ data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val
     }
     fun confirmed(viewer:String,subject:String):AnuxeveExpressionReceipt{
         require(viewerId==viewer && subjectId==subject && style.valid() && (viewer==subject || style.visibility=="connections"))
+        require(saveOperationVersion==null||(viewer==subject&&saveOperationVersion==1))
+        require(saveOperation==null||saveOperationVersion==1&&saveOperation.confirmsRevision(style.revision))
         return this
     }
 }
@@ -699,24 +709,26 @@ data class AmbientProfileMusicProof(val viewerId:String,val subjectId:String,val
  val sceneAtmosphere:String,val validForMs:Long)
 
 @Serializable
-data class AnuxeveWorldSaveOperation(val operationId:String,val reviewedRevision:Long,val revision:Long)
+data class AnuxeveProfileSaveOperation(val operationId:String,val reviewedRevision:Long,val revision:Long){
+ fun confirmsRevision(current:Long)=isGlobalSendId(operationId)&&reviewedRevision in 0L until Long.MAX_VALUE&&
+  revision==reviewedRevision+1&&revision==current
+}
 
 @Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
  val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false,
- val saveOperationVersion:Int?=null,val saveOperation:AnuxeveWorldSaveOperation?=null){
+ val saveOperationVersion:Int?=null,val saveOperation:AnuxeveProfileSaveOperation?=null){
  fun confirmsSave(prior:AnuxeveWorldSettings,id:String?):Boolean{
   val next=settings ?: return false
   return prior.revision in 0L until Long.MAX_VALUE&&next.revision==prior.revision+1&&next.music==prior.music&&
    next.musicVisibility==prior.musicVisibility&&next.treeOverride==prior.treeOverride&&
    (prior.scene==null||next.scene==prior.scene)&&(prior.adaptiveMusic==null||next.adaptiveMusic==prior.adaptiveMusic)&&
-   (id==null||saveOperationVersion==1&&saveOperation==AnuxeveWorldSaveOperation(id,prior.revision,next.revision))
+   (id==null||saveOperationVersion==1&&saveOperation==AnuxeveProfileSaveOperation(id,prior.revision,next.revision))
  }
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
   require(saveOperationVersion==null||(viewer==subject&&saveOperationVersion==1))
   saveOperation?.let{
-   require(saveOperationVersion==1&&isGlobalSendId(it.operationId)&&it.reviewedRevision in 0L until Long.MAX_VALUE&&
-    it.revision==it.reviewedRevision+1&&it.revision==settings?.revision)
+   require(saveOperationVersion==1&&settings!=null&&it.confirmsRevision(settings.revision))
   }
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
   require(scene in setOf("classic","forest","ocean","city"))

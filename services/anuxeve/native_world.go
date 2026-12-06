@@ -24,7 +24,7 @@ func expressionAudience(ctx context.Context,tx *sql.Tx,owner,subject string)erro
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err};b,err:=blocked(ctx,tx,owner,subject);if err!=nil{return err}
  if b||c.State!="accepted"{return fail(404,"Profile unavailable.")};return nil
 }
-type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`;Layout string `json:"layout,omitempty"`;NameMotion *bool `json:"nameMotion,omitempty"`;AvatarExpression *bool `json:"avatarExpression,omitempty"`;AvatarMotion *bool `json:"avatarMotion,omitempty"`;BioFont *string `json:"bioFont,omitempty"`;BioGradient *bool `json:"bioGradient,omitempty"`;BioAnimated *bool `json:"bioAnimated,omitempty"`}
+type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`;Layout string `json:"layout,omitempty"`;NameMotion *bool `json:"nameMotion,omitempty"`;AvatarExpression *bool `json:"avatarExpression,omitempty"`;AvatarMotion *bool `json:"avatarMotion,omitempty"`;BioFont *string `json:"bioFont,omitempty"`;BioGradient *bool `json:"bioGradient,omitempty"`;BioAnimated *bool `json:"bioAnimated,omitempty"`;Operation string `json:"operationId,omitempty"`}
 func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionReady,avatarReady,bioFontReady,bioTreatmentReady bool)map[string]any{
  e=effectiveExpression(e,m)
  style:=nativeStyleData{Mood:e.Mood,Aura:e.Aura,BioStyle:e.BioStyle,Visibility:e.Visibility,Revision:e.Revision,Layout:e.Layout}
@@ -77,9 +77,17 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
   count(*) FILTER(WHERE attname IN ('bio_gradient','bio_animated'))=2 FROM pg_attribute
   WHERE attrelid=to_regclass('profile_expression') AND NOT attisdropped
   AND attname IN ('name_motion','avatar_expression','bio_font','bio_gradient','bio_animated')`).Scan(&motionReady,&avatarReady,&bioFontReady,&bioTreatmentReady);err!=nil{return err}
+ operationReady,operation,err:=currentNativeProfileSave(ctx,tx,owner,subject,nativeStyleSaveKey,e.Revision)
+ if err!=nil{return err}
  if write{
-  var b nativeStyleData;if err=decode(w,r,&b);err!=nil{return err}
-  if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
+  var b nativeStyleData
+  if err=decode(w,r,&b);err!=nil{return err}
+  if b.Operation!=""{
+   if !operationReady{return fail(503,"Profile expression save confirmation is unavailable.")}
+   if !connectionOperationID.MatchString(b.Operation){return fail(400,"Invalid profile expression operation.")}
+   if operation!=nil&&operation.Operation==b.Operation{return fail(409,"This profile expression operation already has a receipt.")}
+  }
+  if b.Revision!=e.Revision||e.Revision>=math.MaxInt64-1{return fail(409,"Profile changed. Refresh and retry.")}
   x,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err}
   stored:=e
   active:=effectiveExpression(stored,m)
@@ -127,38 +135,59 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
   if avatarReady{
    if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET avatar_expression=$2 WHERE account_id=$1`,owner,e.AvatarExpression);err!=nil{return err}
   }
+  operation=nil
+  if b.Operation!=""{
+   operation=&nativeProfileSaveOperation{Operation:b.Operation,ReviewedRevision:b.Revision,Revision:e.Revision}
+   if err=writeNativeProfileSave(ctx,tx,owner,nativeStyleSaveKey,*operation);err!=nil{return err}
+  }
  }
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
- respond(w,200,styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady));return nil
+ payload:=styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady)
+ addNativeProfileSave(payload,operationReady,operation)
+ respond(w,200,payload);return nil
 }
 type nativeScene struct{Theme string `json:"theme"`;Visibility string `json:"visibility"`;Atmosphere *string `json:"atmosphere,omitempty"`}
 type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`;AdaptiveMusic *bool `json:"adaptiveMusic,omitempty"`; Operation string `json:"operationId,omitempty"`}
-type nativeWorldSaveOperation struct{
+type nativeProfileSaveOperation struct{
  Operation string `json:"operationId"`
  ReviewedRevision int64 `json:"reviewedRevision"`
  Revision int64 `json:"revision"`
 }
 const nativeWorldSaveKey="profile-world.v1:latest"
+const nativeStyleSaveKey="profile-style.v1:latest"
 
-func readNativeWorldSave(ctx context.Context,tx *sql.Tx,owner string,revision int64)(*nativeWorldSaveOperation,error){
+func currentNativeProfileSave(ctx context.Context,tx *sql.Tx,owner,subject,key string,revision int64)(bool,*nativeProfileSaveOperation,error){
+ if owner!=subject{return false,nil,nil}
+ var available bool
+ if err:=tx.QueryRowContext(ctx,"SELECT to_regclass('native_settings_operations') IS NOT NULL").Scan(&available);err!=nil{return false,nil,err}
+ if !available{return false,nil,nil}
+ op,err:=readNativeProfileSave(ctx,tx,owner,key,revision)
+ return available,op,err
+}
+
+func addNativeProfileSave(payload map[string]any,available bool,operation *nativeProfileSaveOperation){
+ if available{payload["saveOperationVersion"]=1}
+ if operation!=nil{payload["saveOperation"]=operation}
+}
+
+func readNativeProfileSave(ctx context.Context,tx *sql.Tx,owner,key string,revision int64)(*nativeProfileSaveOperation,error){
  var raw []byte
- err:=tx.QueryRowContext(ctx,`SELECT receipt FROM native_settings_operations WHERE account_id=$1 AND client_id=$2`,owner,nativeWorldSaveKey).Scan(&raw)
+ err:=tx.QueryRowContext(ctx,`SELECT receipt FROM native_settings_operations WHERE account_id=$1 AND client_id=$2`,owner,key).Scan(&raw)
  if errors.Is(err,sql.ErrNoRows){return nil,nil}
  if err!=nil{return nil,err}
- var op nativeWorldSaveOperation
+ var op nativeProfileSaveOperation
  if err=json.Unmarshal(raw,&op);err!=nil{return nil,err}
  if !connectionOperationID.MatchString(op.Operation)||op.ReviewedRevision<0||op.Revision<=op.ReviewedRevision||op.Revision-op.ReviewedRevision!=1{
-  return nil,errors.New("invalid profile world save receipt")
+  return nil,errors.New("invalid profile save receipt")
  }
  if op.Revision!=revision{return nil,nil}
  return &op,nil
 }
-func writeNativeWorldSave(ctx context.Context,tx *sql.Tx,owner string,op nativeWorldSaveOperation)error{
+func writeNativeProfileSave(ctx context.Context,tx *sql.Tx,owner,key string,op nativeProfileSaveOperation)error{
  raw,err:=json.Marshal(op)
  if err!=nil{return err}
  _,err=tx.ExecContext(ctx,`INSERT INTO native_settings_operations(account_id,client_id,digest,receipt) VALUES($1,$2,$3,$4::jsonb)
- ON CONFLICT(account_id,client_id) DO UPDATE SET digest=excluded.digest,receipt=excluded.receipt`,owner,nativeWorldSaveKey,op.Operation,string(raw))
+ ON CONFLICT(account_id,client_id) DO UPDATE SET digest=excluded.digest,receipt=excluded.receipt`,owner,key,op.Operation,string(raw))
  return err
 }
 
@@ -195,14 +224,8 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   return nil
  }
  var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
- var operation *nativeWorldSaveOperation
- var operationReady bool
- if owner==subject{
-  if err=tx.QueryRowContext(ctx,"SELECT to_regclass('native_settings_operations') IS NOT NULL").Scan(&operationReady);err!=nil{return err}
-  if operationReady{
-   operation,err=readNativeWorldSave(ctx,tx,owner,e.Revision);if err!=nil{return err}
-  }
- }
+ operationReady,operation,err:=currentNativeProfileSave(ctx,tx,owner,subject,nativeWorldSaveKey,e.Revision)
+ if err!=nil{return err}
  if write{
   var b nativeWorldInput;if err=decode(w,r,&b);err!=nil{return err}
   if b.Operation!=""{
@@ -240,8 +263,8 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   }
   operation=nil
   if b.Operation!=""{
-   operation=&nativeWorldSaveOperation{Operation:b.Operation,ReviewedRevision:b.Revision,Revision:e.Revision}
-   if err=writeNativeWorldSave(ctx,tx,owner,*operation);err!=nil{return err}
+   operation=&nativeProfileSaveOperation{Operation:b.Operation,ReviewedRevision:b.Revision,Revision:e.Revision}
+   if err=writeNativeProfileSave(ctx,tx,owner,nativeWorldSaveKey,*operation);err!=nil{return err}
   }
  }
  theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any;var growth *nativeSharedGrowth
@@ -261,8 +284,7 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  }
  if err=tx.Commit();err!=nil{return err}
  payload:=map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"}
- if operationReady{payload["saveOperationVersion"]=1}
- if operation!=nil{payload["saveOperation"]=operation}
+ addNativeProfileSave(payload,operationReady,operation)
  respond(w,200,payload);return nil
 }
 

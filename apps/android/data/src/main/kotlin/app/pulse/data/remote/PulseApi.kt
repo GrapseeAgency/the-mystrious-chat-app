@@ -3922,8 +3922,13 @@ class PulseApi(
         get(expressionPath(owner,subject), fresh = true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,subject)
         }
-    suspend fun anuxeveExpressionSave(owner:String,style:app.pulse.protocol.AnuxeveProfileExpression):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt> =
-        post(expressionPath(owner,owner),buildJsonObject{
+    suspend fun anuxeveExpressionSave(owner:String,style:app.pulse.protocol.AnuxeveProfileExpression,
+        reviewedOperation:Boolean,owns:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveExpressionReceipt>{
+        val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile expression wasn’t confirmed.")
+        if(!owns())return unavailable
+        val operation=if(reviewedOperation)java.util.UUID.randomUUID().toString() else null
+        val written=post(expressionPath(owner,owner),buildJsonObject{
+            operation?.let{put("operationId",it)}
             put("mood",style.mood);put("aura",style.aura);put("bioStyle",style.bioStyle);put("visibility",style.visibility);put("revision",style.revision)
             style.layout?.let { put("layout",it) }
             style.nameMotion?.let { put("nameMotion",it) }
@@ -3933,13 +3938,15 @@ class PulseApi(
             style.bioAnimated?.let { put("bioAnimated",it) }
         }){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveExpressionReceipt.serializer(),it).confirmed(owner,owner).also{r->
-                require(r.style==style.copy(revision=style.revision+1,layout=style.layout ?: r.style.layout,
-                    nameMotion=style.nameMotion ?: r.style.nameMotion,
-                    avatarExpression=style.avatarExpression ?: r.style.avatarExpression, avatarMotion=r.style.avatarMotion,
-                    bioFont=style.bioFont ?: r.style.bioFont, bioGradient=style.bioGradient ?: r.style.bioGradient,
-                    bioAnimated=style.bioAnimated ?: r.style.bioAnimated))
+                require(r.confirmsSave(style,operation))
             }
         }
+        if(!owns())return unavailable
+        if(written is PulseResult.Success||operation==null)return written
+        val observed=anuxeveExpression(owner,owner)
+        if(!owns())return unavailable
+        return if(observed is PulseResult.Success&&observed.value.confirmsSave(style,operation))observed else written
+    }
 
     suspend fun anuxeveDiscoverySettings(owner:String):PulseResult<app.pulse.protocol.AnuxeveDiscoverySettings> =
         get("/api/anuxeve/discovery"){

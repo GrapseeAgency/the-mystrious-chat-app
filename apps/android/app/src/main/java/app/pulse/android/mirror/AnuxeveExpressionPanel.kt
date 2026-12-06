@@ -73,7 +73,7 @@ internal fun AnuxeveExpressionPanel(
         val phase=foregroundEpoch
         val result=bound.anuxeveExpression(subject)
         currentCoroutineContext().ensureActive()
-        if(!current()||foregroundEpoch!=phase||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        if(!current()||busy||foregroundEpoch!=phase||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
         result.fold(onSuccess={receipt=it;error=null;if(!own)visitorReceipt++},
             onFailure={receipt=null;error=it.message?:"Profile expression unavailable."})
     }
@@ -96,7 +96,7 @@ internal fun AnuxeveExpressionPanel(
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer=LifecycleEventObserver { _, event ->
             if(event==Lifecycle.Event.ON_PAUSE){
-                foregroundEpoch++; receipt=null; error=null
+                foregroundEpoch++; receipt=null; error=null;actionError=null
                 if(current())latestStyleCallback?.invoke(null)
             }
         }
@@ -192,10 +192,15 @@ internal fun AnuxeveExpressionPanel(
                     busy=true;actionError=null
                     scope.launch{
                         try{
-                            val result=bound.anuxeveExpressionSave(requested)
+                            val result=bound.anuxeveExpressionSave(requested,loaded.saveOperationVersion==1){
+                                current()&&foregroundEpoch==phase&&receipt?.style?.revision==requested.revision&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                            }
                             currentCoroutineContext().ensureActive()
                             if(!current()||foregroundEpoch!=phase||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
-                            result.fold(onSuccess={receipt=it;draft=null},onFailure={actionError=it.message?:"Expression not confirmed. Cancel and refresh before retrying."})
+                            result.fold(onSuccess={receipt=it;draft=null},onFailure={
+                                receipt=null
+                                actionError="Save not confirmed. Review the latest expression before saving again."
+                            })
                         }finally{busy=false}
                     }
                 },modifier=Modifier.fillMaxWidth()){Text(if(busy)"Saving…" else "Save expression")}

@@ -11298,9 +11298,11 @@ class PulseRepositoryImpl constructor(
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override suspend fun anuxeveExpression(subject: String): Result<app.pulse.protocol.AnuxeveExpressionReceipt?> =
                 anuxevePreview(inSignedGateway(binding) { it.anuxeveExpression(owner, subject) })
-            override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression):
+            override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression,reviewedOperation:Boolean,owns:()->Boolean):
                 Result<app.pulse.protocol.AnuxeveExpressionReceipt> =
-                signedGatewayResult(inSignedGateway(binding) { it.anuxeveExpressionSave(owner, style) })
+                signedGatewayResult(inSignedGateway(binding) {
+                    it.anuxeveExpressionSave(owner,style,reviewedOperation){owns()&&signedGatewayCurrent(binding)}
+                })
         }
     }
 
@@ -11308,8 +11310,8 @@ class PulseRepositoryImpl constructor(
         boundProfileExpression()?.anuxeveExpression(subject)
             ?: Result.failure(IllegalStateException("Reopen the original signed-in profile."))
 
-    override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression): Result<app.pulse.protocol.AnuxeveExpressionReceipt> =
-        boundProfileExpression()?.anuxeveExpressionSave(style)
+    override suspend fun anuxeveExpressionSave(style: app.pulse.protocol.AnuxeveProfileExpression,reviewedOperation:Boolean,owns:()->Boolean): Result<app.pulse.protocol.AnuxeveExpressionReceipt> =
+        boundProfileExpression()?.anuxeveExpressionSave(style,reviewedOperation,owns)
             ?: Result.failure(IllegalStateException("Reopen the original signed-in profile."))
 
     private fun <T> exploreScopeUnavailable(): Result<T> =

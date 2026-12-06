@@ -1784,17 +1784,17 @@ struct AnuxeveExpressionPanel:View{
         .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
         .onChange(of: currentReceipt?.style, initial: true) { _, style in onStyle?(style) }
         .onChange(of: session.sessionGeneration) { _, _ in
-            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil
+            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil;actionError=nil
         }
         .onChange(of: session.api.baseURL) { _, _ in
-            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil
+            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil;actionError=nil
         }
         .onChange(of: subject) { _, _ in
-            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil
+            foregroundEpoch += 1; retireReceipt(); draft = nil; intent = nil; error = nil;actionError=nil
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                foregroundEpoch+=1; retireReceipt(); error=nil
+                foregroundEpoch+=1; retireReceipt(); error=nil;actionError=nil
             }
         }
         .onDisappear { onStyle?(nil) }
@@ -1810,11 +1810,11 @@ struct AnuxeveExpressionPanel:View{
             while current(epoch,api) && foregroundEpoch==phase && scenePhase == .active{
                 do{
                     let r=try await api.anuxeveExpression(subject:subject)
-                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
+                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active,intent==nil else{return}
                     receiptClient=api;receiptEpoch=epoch;receipt=r;error=nil
                     if !own && r != nil{visitorReceipt=UUID()}
                 }catch{
-                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
+                    guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active,intent==nil else{return}
                     retireReceipt();self.error="Profile expression unavailable."
                 }
                 do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
@@ -1829,18 +1829,22 @@ struct AnuxeveExpressionPanel:View{
     private func save() async{
         guard let requested=intent, own else { return }
         guard let api = receiptClient, let epoch = receiptEpoch, current(epoch, api),
-              currentReceipt != nil, scenePhase == .active else { intent=nil; draft=nil; return }
+              let reviewed=currentReceipt, reviewed.style.revision==requested.revision,scenePhase == .active
+        else { intent=nil; draft=nil; return }
         let phase=foregroundEpoch
         actionError=nil
         defer{if current(epoch,api){intent=nil}}
         guard scenePhase == .active else{return}
         do{
-            let r=try await api.anuxeveExpressionSave(requested)
+            let r=try await api.anuxeveExpressionSave(requested,reviewedOperation:reviewed.saveOperationVersion==1){
+                current(epoch,api)&&foregroundEpoch==phase&&scenePhase == .active&&intent==requested
+            }
             guard current(epoch,api),foregroundEpoch==phase,scenePhase == .active else{return}
             receipt=r;draft=nil;error=nil
         }catch{
             if current(epoch,api),foregroundEpoch==phase,scenePhase == .active{
-                actionError="Expression not confirmed. Cancel and refresh before retrying."
+                retireReceipt()
+                actionError="Save not confirmed. Review the latest expression before saving again."
             }
         }
     }
