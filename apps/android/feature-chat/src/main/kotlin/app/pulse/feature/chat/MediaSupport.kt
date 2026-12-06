@@ -244,7 +244,7 @@ object MediaSupport {
     fun buildOpenIntent(context: Context, absolutePath: String, mime: String): Intent {
         val uri = fileUri(context, absolutePath)
         val intent = Intent(Intent.ACTION_VIEW).apply { setDataAndType(uri, mime) }
-        return singleAttachmentChooser(intent, uri, "Open in another app")
+        return singleAttachmentChooser(context, intent, uri, "Open in another app")
     }
 
     fun buildShareIntent(context: Context, absolutePath: String, mime: String, text: String?): Intent {
@@ -254,17 +254,24 @@ object MediaSupport {
             putExtra(Intent.EXTRA_STREAM, uri)
             if (!text.isNullOrBlank()) putExtra(Intent.EXTRA_TEXT, text)
         }
-        return singleAttachmentChooser(intent, uri, "Share a copy")
+        return singleAttachmentChooser(context, intent, uri, "Share a copy")
     }
 
     /** Both chooser layers carry the same single, read-only grant. */
-    private fun singleAttachmentChooser(intent: Intent, uri: Uri, title: String): Intent {
+    private fun singleAttachmentChooser(context: Context, intent: Intent, uri: Uri, title: String): Intent {
         val clip = android.content.ClipData.newRawUri("pulse-attachment", uri)
         intent.clipData = clip
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        var owner = context
+        while (owner !is android.app.Activity && owner is android.content.ContextWrapper) {
+            val base = owner.baseContext
+            if (base === owner) break
+            owner = base
+        }
         return Intent.createChooser(intent, title).apply {
             clipData = clip
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            if (owner !is android.app.Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     }
 

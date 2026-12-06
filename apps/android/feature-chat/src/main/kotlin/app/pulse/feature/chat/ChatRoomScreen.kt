@@ -5271,7 +5271,7 @@ private fun LinkPreviewCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(if (mine) Color.White.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surface.copy(alpha = 0.75f))
-            .clickable(enabled = destination != null, role = Role.Button) {
+            .clickable(enabled = destination != null, role = androidx.compose.ui.semantics.Role.Button) {
                 destination?.let { target ->
                     runCatching {
                         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(target.toASCIIString())).apply {
