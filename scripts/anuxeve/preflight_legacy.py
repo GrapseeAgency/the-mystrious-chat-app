@@ -57,7 +57,7 @@ CHECKS = {
         JOIN ConversationParticipant p ON p.id=o.participantId JOIN Message m ON m.id=o.messageId
         WHERE p.conversationId<>m.conversationId""",
     "read_observations_with_unknown_source": """SELECT COUNT(*) FROM MessageReadObservation
-        WHERE source NOT IN ('visible','all','migrated')""",
+        WHERE source IS NULL OR source NOT IN ('visible','all','legacy')""",
     "media_metadata_without_complete_payload": """SELECT COUNT(*) FROM UploadedFile
         WHERE bytes IS NULL OR size<1 OR length(bytes)<>size""",
 }
@@ -261,6 +261,7 @@ def direct_message_plan(db, links, pair_plan, namespace):
     """Rehearse IDs and per-room order without emitting text or timestamps."""
     needed = {
         "Conversation": {"ttlSeconds"},
+        "ConversationParticipant": {"joinedAt"},
         "Message": {"createdAt", "viaAutomation", "anonAlias", "payload", "linkUrl", "editedAt", "fileName",
                     "fileSize", "durationMs", "pinnedAt", "pinnedBy", "viewedAt", "viewedBy",
                     "transcript", "transcribedAt", "transcribedById"},
@@ -284,8 +285,17 @@ def direct_message_plan(db, links, pair_plan, namespace):
             WHERE c.isGroup=0 AND c.isSelf=0 AND c.appKey IS NULL AND c.ttlSeconds=0
             GROUP BY c.id HAVING count(*)=2
         )
-        SELECT p.id,m.id,m.senderId,p.first_member,p.second_member,m.createdAt
+        SELECT p.id,m.id,m.senderId,p.first_member,p.second_member,m.createdAt,
+               recipient.joinedAt,m.createdAt < recipient.joinedAt,observation.messageId IS NOT NULL,
+               observation.source,
+               EXISTS(SELECT 1 FROM MessageReadObservation wrong
+                      JOIN ConversationParticipant wp ON wp.id=wrong.participantId
+                      WHERE wrong.messageId=m.id AND wp.conversationId<>p.id)
         FROM pairs p JOIN Message m ON m.conversationId=p.id
+        LEFT JOIN ConversationParticipant recipient ON recipient.conversationId=p.id
+          AND recipient.userId=CASE m.senderId WHEN p.first_member THEN p.second_member ELSE p.first_member END
+        LEFT JOIN MessageReadObservation observation
+          ON observation.messageId=m.id AND observation.participantId=recipient.id
         WHERE m.kind='text' AND typeof(m.content)='text' AND length(m.content) BETWEEN 1 AND 8000
           AND instr(m.content,char(0))=0
           AND m.deletedAt IS NULL AND m.expiresAt IS NULL AND m.editedAt IS NULL
@@ -303,7 +313,9 @@ def direct_message_plan(db, links, pair_plan, namespace):
     candidates, rooms, ids, clients = [], {}, set(), set()
     source_positions, last_instant = {}, {}
     timestamp_ties = 0
-    for source_room, source_message, author, first, second, created_at in rows:
+    unread_counts = dict.fromkeys(("unread", "before_join", "observed", "legacy_exclusion"), 0)
+    for (source_room, source_message, author, first, second, created_at, joined_at,
+         raw_before_join, has_observation, observation_source, cross_room) in rows:
         if author not in (first, second):
             raise ManifestError("message_plan_author_outside_room")
         pair = tuple(sorted((links[first], links[second])))
@@ -312,6 +324,22 @@ def direct_message_plan(db, links, pair_plan, namespace):
         if not all(isinstance(x, str) and SOURCE_ACCOUNT_ID.fullmatch(x) for x in (source_room, source_message)):
             raise ManifestError("message_plan_invalid_source_identity")
         instant = legacy_message_instant(created_at)
+        joined = legacy_message_instant(joined_at)
+        if raw_before_join not in (0, 1) or bool(raw_before_join) != (instant < joined):
+            raise ManifestError("message_plan_unread_join_order_disagrees_with_utc")
+        if cross_room:
+            raise ManifestError("message_plan_cross_room_observation")
+        if has_observation and observation_source not in ("visible", "all", "legacy"):
+            raise ManifestError("message_plan_unknown_observation_source")
+        if raw_before_join:
+            unread_state = "before_join"
+        elif observation_source in ("visible", "all"):
+            unread_state = "observed"
+        elif observation_source == "legacy":
+            unread_state = "legacy_exclusion"
+        else:
+            unread_state = "unread"
+        unread_counts[unread_state] += 1
         previous = last_instant.get(source_room)
         if previous is not None:
             if instant < previous:
@@ -330,7 +358,7 @@ def direct_message_plan(db, links, pair_plan, namespace):
         candidates.append({
             "low_account_id": pair[0], "high_account_id": pair[1], "room_id": room,
             "message_id": message, "sender_id": links[author], "client_id": client,
-            "source_order": position,
+            "source_order": position, "recipient_unread_state": unread_state,
         })
         if len(candidates) > 100_000:
             raise ManifestError("message_plan_scope_too_large")
@@ -338,10 +366,10 @@ def direct_message_plan(db, links, pair_plan, namespace):
         raise ManifestError("message_plan_no_candidates")
     candidates.sort(key=lambda row: row["message_id"])
     return {
-        "version": 2, "snapshot_sha256": pair_plan["snapshot_sha256"],
+        "version": 3, "snapshot_sha256": pair_plan["snapshot_sha256"],
         "owner_map_sha256": pair_plan["owner_map_sha256"], "source_namespace": namespace,
         "messages": candidates,
-    }, total - len(candidates), timestamp_ties
+    }, total - len(candidates), timestamp_ties, unread_counts
 
 
 def write_private_history_scope(path, document, label):
@@ -530,6 +558,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     message_document = None
     excluded_messages = None
     timestamp_ties = None
+    unread_counts = None
     db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
@@ -558,7 +587,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
                     if not orphan_rows and map_report.get("coverage_complete"):
                         pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
                         if message_plan_path is not None:
-                            message_document, excluded_messages, timestamp_ties = direct_message_plan(db, links, pair_document, source_namespace)
+                            (message_document, excluded_messages, timestamp_ties, unread_counts) = direct_message_plan(
+                                db, links, pair_document, source_namespace)
             if media_manifest is not None:
                 media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
     finally:
@@ -580,6 +610,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             "message_count": len(message_document["messages"]),
             "ordinary_direct_messages_not_in_scope": excluded_messages,
             "same_instant_messages_after_first": timestamp_ties,
+            "recipient_unread_state_counts": unread_counts,
             "message_plan_sha256": write_private_history_scope(message_plan_path, message_document, "message_plan"),
             "authorizes_import": False,
         }

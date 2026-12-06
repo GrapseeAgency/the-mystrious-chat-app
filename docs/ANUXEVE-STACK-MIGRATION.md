@@ -188,6 +188,16 @@ positions per room. It still accepts version 1 for collision checks, but
 reports that no order scope was validated. Neither version applies
 destination timestamps or proves how the final import will handle ties.
 
+Version 3 additionally carries the recipient's legacy unread disposition:
+unread, before joining, explicitly observed, or previously excluded by legacy
+rules. A cross-room observation, unrecognized source, or inconsistent join
+boundary blocks this version of the plan. It never uses the broad
+`lastReadAt` watermark to infer a specific observation. The destination
+checker validates the disposition and checks the read schema, without reading
+user observations. An eventual import may use non-sharing migrated exclusions
+to preserve unread counts; this plan never grants a sender-visible receipt,
+and it does not copy observation times or manual unread badges.
+
 Give the reviewed plan bytes on stdin to `history-message-preflight`. Use
 the same destination, backup and owner-map settings as above, and supply
 `ANUXEVE_HISTORY_SOURCE_NAMESPACE` and the exact reviewed
