@@ -133,6 +133,7 @@ internal fun MirrorProfile(
     onOpenSettings: () -> Unit,
     onOpenSaved: () -> Unit,
     onEditProfile: () -> Unit,
+    showStoryCircles: Boolean = true,
 ) {
     val context = LocalContext.current
     var worldScene by remember(viewerId){mutableStateOf("classic")}
@@ -525,7 +526,9 @@ internal fun MirrorProfile(
                 NativeVoiceBioPanel(repository, viewerId, viewerId, Modifier.padding(horizontal = 20.dp))
                 AnuxeveWorldPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp),onScene={worldScene=it},onAtmosphere={worldAtmosphere=it},headerAudio=headerAudio)
                 NativeProfileSoundtrackPanel(repository, viewerId, viewerId, headerAudio)
-                AnuxeveCirclesPanel(repository,viewerId,Modifier.padding(horizontal=20.dp))
+                if (showStoryCircles) {
+                    AnuxeveCirclesPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))
+                }
                 NativeActivityPresencePanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp))
                 AnuxeveExpressionPanel(repository,viewerId,viewerId,Modifier.padding(horizontal=20.dp)){coverStyle=it}
                 AnuxeveSocialPanel(repository, viewerId, Modifier.padding(horizontal = 20.dp))

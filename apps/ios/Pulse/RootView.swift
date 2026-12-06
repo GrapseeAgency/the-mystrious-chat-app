@@ -434,6 +434,7 @@ struct RootView: View {
                     // Hub tab and the Settings sheet (web ProfileMoreMenu).
                     onOpenHub: { switchTab(.hub) },
                     onOpenSettings: { settingsOpen = true },
+                    showStoryAudienceEditor: !settingsOpen,
                 )
                     .id(session.sessionGeneration)
                     .transition(panelTransition)

@@ -24,6 +24,19 @@ struct SettingsView: View {
     @AppStorage(PulseMirrorAuditGate.key) private var mirrorAudit = PulseMirrorAuditGate.defaultValue
     // 3-d - the honest remote-push registration state (Notifications card).
     @ObservedObject private var pushCenter = PulsePushRegistrationCenter.shared
+    private struct AudienceSettingsPresentation {
+        let scope: PulseProfileSignedScope
+        let identity = UUID()
+    }
+    @State private var audienceSettingsPresentation: AudienceSettingsPresentation?
+    private static let storyAudienceAnchor = "settings-privacy-story-audience"
+
+    private var storyAudienceScope: PulseProfileSignedScope? {
+        guard settingsPhase == .active, session.isForeground, session.ready, !session.hasRejectedCurrentSignIn else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
+                                       subject: Self.storyAudienceAnchor)
+    }
+
     private struct PrivateAccountReadKey: Equatable {
         let scope: PulseProfileSignedScope?
         let active: Bool
@@ -175,6 +188,19 @@ struct SettingsView: View {
                     }
                 }
                 .environment(\.colorScheme, .dark)
+            }
+            .onChange(of: settingsPhase) { _, phase in
+                if phase != .active { settingsJump = nil }
+            }
+            .task(id: storyAudienceScope) {
+                guard !Task.isCancelled else { return }
+                if let scope = storyAudienceScope {
+                    if audienceSettingsPresentation?.scope != scope {
+                        audienceSettingsPresentation = AudienceSettingsPresentation(scope: scope)
+                    }
+                } else {
+                    audienceSettingsPresentation = nil
+                }
             }
             .tint(settingsAccent)
             .navigationBarTitleDisplayMode(.inline)
@@ -967,9 +993,16 @@ struct SettingsView: View {
         settingsCard(title: "Connections", icon: "person.2.fill") {
             ConnectionSignalPreferencesView(session: session, accent: settingsAccent).id(session.sessionGeneration)
             ConnectionAutoAcceptSettingsView(session: session).id(session.sessionGeneration)
-            if let owner = session.viewer?.id {
-                AnuxeveCirclesPanel(session: session, owner: owner).id(session.sessionGeneration)
+            Button {
+                guard storyAudienceScope != nil else { return }
+                settingsJump = SectionJump(destination: Self.storyAudienceAnchor)
+            } label: {
+                settingsLinkRow(icon: "person.2.circle", label: "Story audience & close friends",
+                    caption: "Manage your circles and the default audience for new stories in Privacy & Security.",
+                    value: "Privacy")
             }
+            .buttonStyle(.plain)
+            .disabled(storyAudienceScope == nil)
         }
     }
 
@@ -1044,6 +1077,21 @@ struct SettingsView: View {
         }
     }
 
+    private var storyAudiencePrivacyControl: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let scope = storyAudienceScope, let presentation = audienceSettingsPresentation,
+               presentation.scope == scope {
+                AnuxeveCirclesPanel(session: session, owner: scope.owner,
+                    openRequest: settingsJump?.destination == Self.storyAudienceAnchor ? settingsJump?.trigger : nil)
+                    .id(presentation.identity)
+            } else if settingsPhase == .active && session.isForeground {
+                settingsRow(icon: "person.2.circle", label: "Story audience & close friends",
+                            value: storyAudienceScope == nil ? "Sign in to manage" : "Checking connection")
+            }
+        }
+        .id(Self.storyAudienceAnchor)
+    }
+
     private var privacyCard: some View {
         settingsCard(title: "Privacy & Security", icon: "shield.checkerboard") {
             toggleRow(icon: "location", title: "Allow approximate location",
@@ -1071,6 +1119,7 @@ struct SettingsView: View {
             toggleRow(icon: "checkmark.circle", title: "Read receipts", description: "Show others when you've read their messages.", isOn: prefs.readReceipts) {
                 prefs.setReadReceipts($0)
             }
+            storyAudiencePrivacyControl
             // Section 9 item 3: story-specific read privacy - off means your
             // story views NEVER disclose to authors (lists, counts, receipts).
             toggleRow(icon: "eye.circle", title: "Story view receipts", description: "Share new views with story authors. Views you make while this is off aren't sent to authors.", isOn: prefs.storyViewReceipts) {

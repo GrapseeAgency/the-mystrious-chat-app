@@ -24,7 +24,10 @@ private final class CacheClearPermit: @unchecked Sendable {
 /// recording and upload journals, ephemeral sessions, and the SQLite store.
 private actor PulseURLCacheMaintenance {
     static let shared = PulseURLCacheMaintenance()
-    func diskUsage() -> Int { URLCache.shared.currentDiskUsage }
+    func usage() -> Sample {
+        let cache = URLCache.shared
+        return Sample(disk: cache.currentDiskUsage, memory: cache.currentMemoryUsage)
+    }
     struct Sample: Sendable {
         let disk: Int
         let memory: Int
@@ -44,7 +47,7 @@ struct PulseCacheManagement: View {
     @Environment(\.scenePhase) private var phase
     @State private var foreground = UUID()
     @State private var sample = UUID()
-    @State private var bytes: Int?
+    @State private var usage: PulseURLCacheMaintenance.Sample?
     @State private var confirm = false
     @State private var confirmedForeground: UUID?
     @State private var operation: UUID?
@@ -54,9 +57,9 @@ struct PulseCacheManagement: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             Text("Network cache").font(.subheadline.weight(.semibold))
-            if let bytes, operation == nil {
-                Text(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file) + " on disk")
-                    .font(.footnote).foregroundStyle(.secondary)
+            if let usage, operation == nil {
+                Text("On disk: \(formatted(usage.disk))").font(.footnote).foregroundStyle(.secondary)
+                Text("In memory: \(formatted(usage.memory))").font(.footnote).foregroundStyle(.secondary)
             } else if operation == nil {
                 ProgressView("Measuring network cache…")
             }
@@ -67,7 +70,11 @@ struct PulseCacheManagement: View {
                 confirmedForeground = foreground
                 confirm = true
             }.disabled(operation != nil || phase != .active)
-            if operation != nil { ProgressView("Clearing network cache…") }
+            Button("Measure again") {
+                guard phase == .active, operation == nil else { return }
+                usage = nil; note = nil; sample = UUID()
+            }.disabled(operation != nil || phase != .active)
+            if operation != nil { ProgressView("Clearing and measuring network cache…") }
             if let note { Text(note).font(.footnote).foregroundStyle(.secondary) }
         }
         .task(id: sample) { await measure() }
@@ -80,7 +87,7 @@ struct PulseCacheManagement: View {
         .confirmationDialog("Clear network cache?", isPresented: $confirm, titleVisibility: .visible) {
             Button("Clear network cache", role: .destructive) {
                 guard phase == .active, confirmedForeground == foreground, operation == nil else { return }
-                note = nil; bytes = nil; sample = UUID()
+                note = nil; usage = nil; sample = UUID()
                 permit = CacheClearPermit()
                 operation = UUID()
             }
@@ -90,22 +97,26 @@ struct PulseCacheManagement: View {
         }
     }
 
+    private func formatted(_ bytes: Int) -> String {
+        ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
+    }
+
     private func invalidateReview() {
         permit?.revoke()
         permit = nil
         foreground = UUID()
         confirmedForeground = nil
         confirm = false
-        bytes = nil
+        usage = nil
         note = nil
     }
 
     private func measure() async {
         guard phase == .active, operation == nil else { return }
         let stamp = foreground, ticket = sample
-        let measured = await PulseURLCacheMaintenance.shared.diskUsage()
+        let measured = await PulseURLCacheMaintenance.shared.usage()
         guard !Task.isCancelled, phase == .active, ticket == sample, stamp == foreground, operation == nil else { return }
-        bytes = measured
+        usage = measured
     }
 
     private func clearConfirmed() async {
@@ -116,7 +127,7 @@ struct PulseCacheManagement: View {
                 permit?.revoke()
                 permit = nil
                 operation = nil
-                if phase == .active && bytes == nil { sample = UUID() }
+                if phase == .active && usage == nil { sample = UUID() }
             }
         }
         guard !Task.isCancelled, phase == .active, confirmedForeground == stamp, let permit else { return }
@@ -124,7 +135,7 @@ struct PulseCacheManagement: View {
         do {
             let remaining = try await PulseURLCacheMaintenance.shared.clear(using: permit)
             guard !Task.isCancelled, phase == .active, foreground == stamp, operation == ticket else { return }
-            bytes = remaining.disk
+            usage = remaining
             note = remaining.disk == 0 && remaining.memory == 0 ? "Network cache cleared." :
                 "Some network responses were cached again after clearing."
         } catch is CancellationError {

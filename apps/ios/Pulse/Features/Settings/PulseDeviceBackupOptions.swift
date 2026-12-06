@@ -43,6 +43,13 @@ struct PulseDeviceBackupOptions: View {
     @State private var choosing = false
     @State private var exporting = false
     @State private var busy = false
+    @State private var stage: Stage?
+    @State private var exportGeneration: UUID?
+    private enum Stage: String {
+        case reading = "Reading encrypted backup…"
+        case sealing = "Encrypting selected device settings…"
+        case opening = "Unlocking and validating backup…"
+    }
     @State private var runner: Task<Void, Never>?
     @State private var message: String?
     @State private var unlockError = false
@@ -50,6 +57,11 @@ struct PulseDeviceBackupOptions: View {
         let current: PulseDevicePreferenceBackup
         let replacement: PulseDevicePreferenceBackup
         let generation: UUID
+        var changed: Int {
+            [current.motion != replacement.motion, current.textSize != replacement.textSize,
+             current.contrast != replacement.contrast, current.photoDownload != replacement.photoDownload,
+             current.photoQuality != replacement.photoQuality].filter { $0 }.count
+        }
     }
     @State private var preview: Review?
 
@@ -63,21 +75,23 @@ struct PulseDeviceBackupOptions: View {
                     guard preview == nil else { return }
                     message = nil
                     entry = .create
-                }.disabled(busy || preview != nil)
+                }.disabled(busy || preview != nil || phase != .active)
                 Button("Choose a settings backup") {
                     guard preview == nil else { return }
                     message = nil
                     choosing = true
-                }.disabled(busy || preview != nil)
+                }.disabled(busy || preview != nil || phase != .active)
                 if let preview { review(preview) }
-                if busy && !exporting { ProgressView("Preparing backup…").font(.footnote) }
+                if busy, !exporting, let stage { ProgressView(stage.rawValue).font(.footnote) }
                 if let message { Text(message).font(.footnote).foregroundStyle(.secondary) }
             }
             .sheet(item: $entry, onDismiss: resetPassphrase) { kind in passphraseSheet(kind) }
             .fileImporter(isPresented: $choosing, allowedContentTypes: [.pulseDeviceBackup, .data], onCompletion: chooseBackup)
             .fileExporter(isPresented: $exporting, document: document,
                 contentType: .pulseDeviceBackup, defaultFilename: "Anuxeve-device-settings") { result in
-                document = nil
+                let generation = exportGeneration
+                document = nil; exportGeneration = nil; stage = nil
+                guard let generation, owns(generation) else { return }
                 switch result {
                 case .success: message = "Encrypted settings backup saved."
                 case .failure: message = "Couldn’t save the backup. Choose another destination and try again."
@@ -88,6 +102,11 @@ struct PulseDeviceBackupOptions: View {
             }
             .onDisappear(perform: revokeWork)
             .onChange(of: session.ready) { _, ready in if !ready { revokeWork() } }
+            .onChange(of: session.sessionGeneration) { _, _ in revokeWork() }
+            .onChange(of: session.api.baseURL) { _, _ in revokeWork() }
+            .onChange(of: phase) { _, next in
+                if next == .background && !choosing && !exporting { revokeWork() }
+            }
         }
     }
 
@@ -100,7 +119,7 @@ struct PulseDeviceBackupOptions: View {
                     Text("Couldn’t unlock this file. Check the passphrase and try again.")
                         .foregroundStyle(.red)
                 }
-                if busy { ProgressView("Unlocking backup…") }
+                if busy, let stage { ProgressView(stage.rawValue) }
                 SecureField("Passphrase", text: $passphrase).textContentType(.none).disabled(busy)
                 if kind == .create {
                     SecureField("Confirm passphrase", text: $repeated).textContentType(.none)
@@ -133,16 +152,18 @@ struct PulseDeviceBackupOptions: View {
         let backup = review.replacement
         return VStack(alignment: .leading, spacing: 5) {
             Divider()
-            Text("Replace these five device settings?").font(.subheadline.weight(.semibold))
+            Text(review.changed == 0 ? "Settings already match" : "Review device settings").font(.subheadline.weight(.semibold))
+            Text("\(review.changed) of 5 settings would change.").font(.caption).foregroundStyle(.secondary)
             let current = review.current
             Text(change("Motion", motionLabel(current.motion), motionLabel(backup.motion)))
             Text(change("Minimum text", current.textSize.capitalized, backup.textSize.capitalized))
             Text(change("Increased contrast", current.contrast ? "On" : "Off", backup.contrast ? "On" : "Off"))
             Text(change("Photo downloads", downloadLabel(current.photoDownload), downloadLabel(backup.photoDownload)))
             Text(change("Photo quality", qualityLabel(current.photoQuality), qualityLabel(backup.photoQuality)))
-            Button("Restore five settings") {
-                guard phase == .active else { return }
+            Button(review.changed == 0 ? "Done" : "Restore reviewed settings") {
+                guard phase == .active, self.preview?.generation == review.generation else { return }
                 self.preview = nil
+                guard review.changed > 0 else { return }
                 do {
                     guard owns(review.generation),
                           try prefs.restoreDevicePreferenceBackup(backup, replacing: review.current) else {
@@ -154,7 +175,7 @@ struct PulseDeviceBackupOptions: View {
                     message = "Couldn’t restore these settings."
                 }
             }
-            Button("Cancel restore") { preview = nil }
+            if review.changed > 0 { Button("Cancel restore") { preview = nil } }
         }
         .font(.footnote)
     }
@@ -173,8 +194,9 @@ struct PulseDeviceBackupOptions: View {
         guard case let .success(url) = result else { return }
         let generation = session.sessionGeneration
         guard owns(generation) else { return }
-        busy = true
+        busy = true; stage = .reading
         runner = Task {
+            defer { if !Task.isCancelled, owns(generation) { busy = false; stage = nil } }
             do {
                 let work = Task.detached(priority: .userInitiated) { try PulseDeviceBackup.read(url) }
                 let contents = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
@@ -184,7 +206,6 @@ struct PulseDeviceBackupOptions: View {
             } catch {
                 if !Task.isCancelled { message = "Couldn’t read this backup file." }
             }
-            if !Task.isCancelled { busy = false }
         }
     }
 
@@ -193,13 +214,14 @@ struct PulseDeviceBackupOptions: View {
         let source = input
         let current = prefs.devicePreferenceBackup
         let generation = session.sessionGeneration
-        guard !busy, owns(generation) else { return }
+        guard !busy, phase == .active, owns(generation) else { return }
         passphrase = ""
         repeated = ""
         unlockError = false
         if kind == .create { entry = nil }
-        busy = true
+        busy = true; stage = kind == .create ? .sealing : .opening
         runner = Task {
+            defer { if !Task.isCancelled, owns(generation), !exporting { busy = false; stage = nil } }
             do {
                 if kind == .create {
                     let work = Task.detached(priority: .userInitiated) {
@@ -207,7 +229,9 @@ struct PulseDeviceBackupOptions: View {
                     }
                     let contents = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
                     guard !Task.isCancelled, owns(generation) else { return }
+                    guard phase == .active else { return }
                     document = PulseDeviceBackupDocument(data: contents)
+                    exportGeneration = generation
                     exporting = true
                 } else {
                     guard let source else { throw PulseDeviceBackup.Failure.invalid }
@@ -215,7 +239,7 @@ struct PulseDeviceBackupOptions: View {
                         try PulseDeviceBackup.open(source, phrase: phrase)
                     }
                     let restored = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
-                    guard !Task.isCancelled, owns(generation) else { return }
+                    guard !Task.isCancelled, phase == .active, owns(generation) else { return }
                     busy = false
                     entry = nil
                     input = nil
@@ -248,6 +272,9 @@ struct PulseDeviceBackupOptions: View {
         choosing = false
         exporting = false
         document = nil
+        exportGeneration = nil
+        stage = nil
+        message = nil
         preview = nil
         entry = nil
         busy = false

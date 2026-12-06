@@ -17,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -56,21 +59,30 @@ fun CacheManagementControls(viewModel: SettingsViewModel = hiltViewModel()) {
     }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text("Image cache", style = MaterialTheme.typography.titleSmall)
-        val usage = when {
-            busy -> "Measuring after clearing…"
-            space.imageDiskDisabled -> "Disk image cache is off."
-            else -> space.imageCacheBytes?.let { Formatter.formatShortFileSize(context, it) + " on disk" }
-                ?: "Disk usage not measured."
+        if (busy) {
+            Text("Clearing and measuring image cache…",
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodyMedium)
+        } else {
+            fun usage(bytes: Long?, disabled: Boolean): String = when {
+                disabled -> "Off"
+                bytes != null -> Formatter.formatShortFileSize(context, bytes)
+                else -> "Not measured"
+            }
+            Text("On disk: " + usage(space.imageCacheBytes, space.imageDiskDisabled),
+                style = MaterialTheme.typography.bodyMedium)
+            Text("In memory: " + usage(space.imageMemoryBytes, space.imageMemoryDisabled),
+                style = MaterialTheme.typography.bodyMedium)
         }
-        Text(usage, style = MaterialTheme.typography.bodyMedium)
         Text("Clears disposable images for this app on this device. Chats, drafts, and saved attachments stay.",
             style = MaterialTheme.typography.bodySmall)
         TextButton(enabled = !busy && phase.isAtLeast(Lifecycle.State.RESUMED) && space.imageCacheConfigured != false,
             onClick = { if (isResumed()) confirmation = foreground }) { Text("Clear image cache") }
-        if (!busy && space.imageCacheBytes == null && !space.imageDiskDisabled) {
-            TextButton(onClick = { if (isResumed()) viewModel.refreshFootprint() }) { Text("Measure again") }
-        }
-        result?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        TextButton(enabled = !busy && phase.isAtLeast(Lifecycle.State.RESUMED), onClick = {
+            if (isResumed()) { result = null; viewModel.refreshFootprint() }
+        }) { Text("Measure again") }
+        result?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodySmall) }
     }
     val reviewed = confirmation
     if (reviewed != null && isResumed()) AlertDialog(

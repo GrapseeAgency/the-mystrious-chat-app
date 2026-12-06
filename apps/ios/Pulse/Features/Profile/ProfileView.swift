@@ -22,6 +22,7 @@ struct ProfileView: View {
     // (web ProfileMoreMenu parity); RootView hands the real switches.
     var onOpenHub: () -> Void = {}
     var onOpenSettings: () -> Void = {}
+    var showStoryAudienceEditor = true
 
     @State private var identitySheet = false
     // Wave 6 - the full profile editor (F-CP-04/09) via the real PATCH.
@@ -96,7 +97,9 @@ struct ProfileView: View {
                             NativeVoiceBioPanel(session: session, subject: owner)
                             AnuxeveWorldPanel(session:session,subject:owner,onScene:{worldScene=$0},onAtmosphere:{worldAtmosphere=$0},headerAudio:profileHeaderAudio).id(session.sessionGeneration)
                             NativeProfileSoundtrackPanel(session:session,subject:owner,headerAudio:profileHeaderAudio).id(session.sessionGeneration)
-                            AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
+                            if showStoryAudienceEditor {
+                                AnuxeveCirclesPanel(session:session,owner:owner).id(session.sessionGeneration)
+                            }
                         }
                         if let owner=session.viewer?.id{NativeActivityPresencePanel(session:session,subject:owner).id(session.sessionGeneration)}
                         if let owner=session.viewer?.id{AnuxeveExpressionPanel(session:session,subject:owner,onStyle:{coverStyle=$0}).id(session.sessionGeneration)}
@@ -2492,6 +2495,7 @@ struct AnuxeveCirclesPanel: View {
 
     @ObservedObject var session: PulseSession
     let owner: String
+    var openRequest: UUID? = nil
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @State private var baseline: AnuxeveCircles?
@@ -2553,6 +2557,11 @@ struct AnuxeveCirclesPanel: View {
         }
         .modifier(PulseBotanicalPanelChrome())
         .tint(botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop)
+        .onChange(of: openRequest, initial: true) { _, request in
+            guard request != nil, !expanded, scenePhase == .active, session.viewer?.id == owner else { return }
+            expanded = true
+            startPage()
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { foregroundEpoch = UUID(); review = nil; notice = nil; clearPage() }
             else if error == nil { startPage() }

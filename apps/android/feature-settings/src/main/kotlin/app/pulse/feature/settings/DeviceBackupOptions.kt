@@ -16,6 +16,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -24,9 +25,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.pulse.domain.settings.DevicePreferenceBackup
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -47,7 +55,19 @@ fun DeviceBackupOptions(
     key(owner) { DeviceBackupControls(owner, read, restore) }
 }
 
-private data class BackupReview(val current: DevicePreferenceBackup, val replacement: DevicePreferenceBackup)
+private data class BackupReview(val current: DevicePreferenceBackup, val replacement: DevicePreferenceBackup) {
+    val changed: Int get() = listOf(
+        current.motion != replacement.motion, current.textSize != replacement.textSize,
+        current.contrast != replacement.contrast, current.photoDownload != replacement.photoDownload,
+        current.photoQuality != replacement.photoQuality,
+    ).count { it }
+}
+private enum class BackupStage(val label: String) {
+    PICKING("Choose an encrypted backup file"), READING("Reading encrypted backup…"),
+    SEALING("Encrypting selected device settings…"), SAVING("Choose where to save the encrypted file"),
+    WRITING("Writing encrypted backup…"), OPENING("Unlocking and validating backup…"),
+    RESTORING("Restoring reviewed device settings…"),
+}
 
 @Composable
 private fun DeviceBackupControls(
@@ -57,6 +77,9 @@ private fun DeviceBackupControls(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    var stage by remember { mutableStateOf<BackupStage?>(null) }
     var operation by remember { mutableStateOf<String?>(null) }
     var passphrase by remember { mutableStateOf("") }
     var repeatPassphrase by remember { mutableStateOf("") }
@@ -73,13 +96,29 @@ private fun DeviceBackupControls(
         unlockError = false
     }
 
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                if (operation != null) { importBytes = null; resetEntry() }
+                if (pendingReview != null) {
+                    pendingReview = null
+                    status = "Restore review closed. Open the backup again to review."
+                }
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+
     val writeDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
         val contents = exportBytes
         exportBytes = null
         if (uri == null || contents == null) {
+            stage = null
             busy = false
             return@rememberLauncherForActivityResult
         }
+        stage = BackupStage.WRITING
         scope.launch {
             try {
                 withContext(Dispatchers.IO) {
@@ -93,15 +132,18 @@ private fun DeviceBackupControls(
             } catch (_: Exception) {
                 status = "Couldn’t save the backup. Choose another destination and try again."
             } finally {
+                stage = null
                 busy = false
             }
         }
     }
     val openDocument = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri == null) {
+            stage = null
             busy = false
             return@rememberLauncherForActivityResult
         }
+        stage = BackupStage.READING
         scope.launch {
             try {
                 importBytes = withContext(Dispatchers.IO) {
@@ -129,6 +171,7 @@ private fun DeviceBackupControls(
             } catch (_: Exception) {
                 status = "Couldn’t read this backup file."
             } finally {
+                stage = null
                 busy = false
             }
         }
@@ -137,23 +180,27 @@ private fun DeviceBackupControls(
         Text("Backup options", style = MaterialTheme.typography.titleSmall)
         Text("Save or restore an encrypted file with motion, text size, contrast, and two chat-photo preferences. Chats, drafts, media, and permissions are not included.",
             style = MaterialTheme.typography.bodySmall)
-        TextButton(enabled = !busy && operation == null && pendingReview == null, onClick = {
+        TextButton(enabled = !busy && operation == null && pendingReview == null && phase == Lifecycle.State.RESUMED, onClick = {
             status = null
             operation = "create"
         }) { Text("Create encrypted settings backup") }
-        TextButton(enabled = !busy && operation == null && pendingReview == null, onClick = {
+        TextButton(enabled = !busy && operation == null && pendingReview == null && phase == Lifecycle.State.RESUMED, onClick = {
             status = null
             busy = true
+            stage = BackupStage.PICKING
             runCatching { openDocument.launch(arrayOf("application/octet-stream", "*/*")) }.onFailure {
                 busy = false
+                stage = null
                 status = "Android’s file picker is unavailable."
             }
         }) { Text("Choose a settings backup") }
         if (busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
-            Text("Processing backup…", style = MaterialTheme.typography.bodySmall)
+            Text(stage?.label ?: "Processing backup…", modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                style = MaterialTheme.typography.bodySmall)
         }
-        status?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        status?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            style = MaterialTheme.typography.bodySmall) }
     }
 
     operation?.let { kind ->
@@ -180,38 +227,50 @@ private fun DeviceBackupControls(
                 }
             },
             confirmButton = {
-                TextButton(enabled = DeviceBackupCodec.acceptable(passphrase) && (!creating || passphrase == repeatPassphrase),
-                    onClick = {
+                TextButton(enabled = phase == Lifecycle.State.RESUMED && DeviceBackupCodec.acceptable(passphrase) &&
+                    (!creating || passphrase == repeatPassphrase), onClick = {
+                        if (busy || lifecycle.currentState != Lifecycle.State.RESUMED || operation != kind) return@TextButton
                         val phrase = passphrase
                         val input = importBytes
                         importBytes = null
                         resetEntry()
                         busy = true
+                        stage = if (creating) BackupStage.SEALING else BackupStage.OPENING
                         scope.launch {
                             try {
                                 if (creating) {
                                     val selection = read()
                                     exportBytes = withContext(Dispatchers.Default) { DeviceBackupCodec.seal(selection, phrase) }
+                                    if (lifecycle.currentState != Lifecycle.State.RESUMED) {
+                                        exportBytes = null; busy = false; stage = null
+                                        status = "Backup preparation was interrupted. Start again when ready."
+                                        return@launch
+                                    }
+                                    stage = BackupStage.SAVING
                                     writeDocument.launch("Anuxeve-device-settings.anuxeve")
                                 } else {
                                     val source = input ?: throw IOException("Backup unavailable")
                                     val replacement = withContext(Dispatchers.Default) { DeviceBackupCodec.open(source, phrase) }
-                                    pendingReview = BackupReview(read(), replacement)
-                                    busy = false
+                                    val current = read()
+                                    if (lifecycle.currentState == Lifecycle.State.RESUMED) pendingReview = BackupReview(current, replacement)
+                                    else status = "Restore review closed. Open the backup again to review."
+                                    busy = false; stage = null
                                 }
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: AEADBadTagException) {
                                 // Keep only the bounded encrypted bytes, never the entered passphrase.
                                 busy = false
-                                if (!creating && input != null) {
+                                stage = null
+                                if (!creating && input != null && lifecycle.currentState == Lifecycle.State.RESUMED) {
                                     importBytes = input
                                     operation = "open"
                                     unlockError = true
-                                } else status = "Couldn’t prepare the backup."
+                                } else status = if (creating) "Couldn’t prepare the backup." else "Couldn’t unlock the backup."
                             } catch (_: Exception) {
                                 exportBytes = null
                                 busy = false
+                                stage = null
                                 status = if (creating) "Couldn’t prepare the backup." else
                                     "This file doesn’t contain supported device settings."
                             }
@@ -226,10 +285,11 @@ private fun DeviceBackupControls(
         val replacement = review.replacement
         AlertDialog(
             onDismissRequest = { pendingReview = null },
-            title = { Text("Replace these device settings?") },
+            title = { Text(if (review.changed == 0) "Settings already match" else "Review device settings") },
             text = {
                 Column(Modifier.heightIn(min = 56.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     val current = review.current
+                    Text("${review.changed} of 5 settings would change.", style = MaterialTheme.typography.labelMedium)
                     Text(backupChange("Motion", motionLabel(current.motion), motionLabel(replacement.motion)))
                     Text(backupChange("Minimum text", current.textSize.replaceFirstChar { it.uppercase() },
                         replacement.textSize.replaceFirstChar { it.uppercase() }))
@@ -241,9 +301,12 @@ private fun DeviceBackupControls(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(enabled = phase == Lifecycle.State.RESUMED, onClick = {
+                    if (busy || pendingReview !== review || lifecycle.currentState != Lifecycle.State.RESUMED) return@TextButton
                     pendingReview = null
+                    if (review.changed == 0) return@TextButton
                     busy = true
+                    stage = BackupStage.RESTORING
                     scope.launch {
                         try {
                             status = if (restore(owner, review.current, replacement)) "Device settings restored."
@@ -253,12 +316,15 @@ private fun DeviceBackupControls(
                         } catch (_: Exception) {
                             status = "Couldn’t restore these settings."
                         } finally {
+                            stage = null
                             busy = false
                         }
                     }
-                }) { Text("Restore five settings") }
+                }) { Text(if (review.changed == 0) "Done" else "Restore reviewed settings") }
             },
-            dismissButton = { TextButton(onClick = { pendingReview = null }) { Text("Cancel") } },
+            dismissButton = {
+                if (review.changed > 0) TextButton(onClick = { pendingReview = null }) { Text("Cancel") }
+            },
         )
     }
 }

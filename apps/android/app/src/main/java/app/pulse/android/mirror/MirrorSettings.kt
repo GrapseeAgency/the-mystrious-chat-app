@@ -351,6 +351,14 @@ internal fun MirrorSettingsScreen(
         } else sectionCue.snapTo(1f)
     }
     var pickerMenu by remember { mutableStateOf<String?>(null) }
+    val audienceEpoch = repository.attachmentSessionKey()
+    var storyAudienceOpen by remember(repository, viewerId, audienceEpoch, section) { mutableStateOf(false) }
+    fun canOpenStoryAudience() = audienceEpoch != null && repository.attachmentSessionKey() == audienceEpoch &&
+        repository.viewerId == viewerId && recoveryLifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED
+    val openStoryAudience: () -> Unit = {
+        if (canOpenStoryAudience()) storyAudienceOpen = true
+    }
+
 
     fun savePrefs(patch: WirePulsePrefs) {
         val target = repository.boundToCurrentAccount()
@@ -559,8 +567,8 @@ internal fun MirrorSettingsScreen(
                             onQuietStart = { value -> session.setQuietStart(value) },
                             onQuietEnd = { value -> session.setQuietEnd(value) },
                         )
-                        SettingsSection.Privacy -> PrivacySection(repository, prefs, viewerId, connected) { savePrefs(it) }
-                        SettingsSection.Connections -> ConnectionsSection(repository)
+                        SettingsSection.Privacy -> PrivacySection(repository, prefs, viewerId, connected, openStoryAudience) { savePrefs(it) }
+                        SettingsSection.Connections -> ConnectionsSection(repository, openStoryAudience)
                         SettingsSection.Realtime -> RealtimeSection(repository, connected, presence.size)
                         SettingsSection.Accessibility -> AccessibilitySection(
                             textSizeFloor=textSizeFloor,textSizeSaveFailed=textSizeSaveFailed,onTextSize=session::setTextSizeFloor,
@@ -589,6 +597,10 @@ internal fun MirrorSettingsScreen(
                     }
                 }
             }
+        }
+        if (storyAudienceOpen && audienceEpoch != null &&
+            repository.viewerId == viewerId && repository.attachmentSessionKey() == audienceEpoch) {
+            StoryAudienceSettingsDialog(repository, viewerId) { storyAudienceOpen = false }
         }
         when (pickerMenu) {
             "ui-theme" -> MirrorSettingsMenu(
@@ -2058,6 +2070,7 @@ private fun PrivacySection(
     prefs: ResolvedPrefs,
     viewerId: String,
     connected: Boolean,
+    onOpenStoryAudience: () -> Unit,
     onPrefs: (WirePulsePrefs) -> Unit,
 ) {
     val ownerEpoch = repository.attachmentSessionKey()
@@ -2124,6 +2137,13 @@ private fun PrivacySection(
             checked = locationAllowed,
             onCheckedChange = { locationSaveFailed = !ChatLocationPrivacy.setAllowed(locationContext, it) })
         if (locationSaveFailed) Text("Couldn’t change location sharing.", color = SubPageInk.Rose400, fontSize = 12.sp)
+    }
+    SettingsGroup("Story audience") {
+        SettingsPickerRow(
+            glyph = "LUsersRound", title = "Story audience & close friends",
+            caption = "Set the default for new stories and manage your close friends list.",
+            value = "Manage", onClick = onOpenStoryAudience,
+        )
     }
     SettingsGroup("Visibility") {
         SettingsPickerBlock(
@@ -2347,10 +2367,45 @@ private fun PrivacySection(
 }
 
 @Composable
-private fun ConnectionsSection(repository: PulseRepository) {
+private fun ConnectionsSection(repository: PulseRepository, onOpenStoryAudience: () -> Unit) {
     ConnectionSignalSettings(repository)
     ConnectionAutoAcceptSettings(repository)
-    repository.viewerId?.let { owner -> AnuxeveCirclesPanel(repository, owner) }
+    SettingsGroup("Circles") {
+        SettingsPickerRow(
+            glyph = "LUsersRound", title = "Story audience & close friends",
+            caption = "Manage the accepted connections in your close friends circle.",
+            value = "Manage", onClick = onOpenStoryAudience,
+        )
+    }
+}
+
+@Composable
+private fun StoryAudienceSettingsDialog(repository: PulseRepository, owner: String, onDismiss: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            Modifier.fillMaxWidth()
+                .heightIn(max = (LocalConfiguration.current.screenHeightDp * .80f).dp)
+                .clip(shape)
+                .background(BotanicalChrome.sheet)
+                .border(1.dp, BotanicalChrome.border, shape)
+                .padding(12.dp),
+        ) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                SettingsIconTile("LUsersRound")
+                Text("Story audience & close friends", modifier = Modifier.weight(1f).semantics { heading() },
+                    color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
+                TextButton(onClick = onDismiss) { Text("Close", color = BotanicalChrome.accent) }
+            }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                AnuxeveCirclesPanel(repository, owner, initiallyExpanded = true)
+            }
+        }
+    }
 }
 
 @Composable
@@ -2843,7 +2898,9 @@ private fun DataSection(
 ) {
     SettingsGroup("Backup") {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
-            app.pulse.feature.settings.DeviceBackupOptions(viewerId, readBackup, restoreBackup)
+            androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
+                app.pulse.feature.settings.DeviceBackupOptions(viewerId, readBackup, restoreBackup)
+            }
         }
     }
     SettingsGroup("Cache management") {

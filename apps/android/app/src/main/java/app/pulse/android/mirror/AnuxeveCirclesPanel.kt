@@ -23,14 +23,19 @@ private data class CircleSaveReview(val page: AnuxeveCircles, val mode: String, 
 private data class CirclePageRequest(val sequence: Long, val search: String, val after: String)
 
 @Composable
-internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
+internal fun AnuxeveCirclesPanel(
+    repository: PulseRepository,
+    owner: String,
+    modifier: Modifier = Modifier,
+    initiallyExpanded: Boolean = false,
+) {
     val epoch = repository.attachmentSessionKey()
     val bound = remember(repository, owner, epoch) { repository.boundCircles() } ?: return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var foregroundEpoch by remember(lifecycle, bound, epoch) { mutableStateOf(0L) }
-    var expanded by remember(bound, epoch) { mutableStateOf(false) }
+    var expanded by remember(bound, epoch, initiallyExpanded) { mutableStateOf(initiallyExpanded) }
     var baseline by remember(bound, epoch) { mutableStateOf<AnuxeveCircles?>(null) }
     var page by remember(bound, epoch) { mutableStateOf<AnuxeveCircles?>(null) }
     var mode by remember(bound, epoch) { mutableStateOf("peers") }
@@ -164,8 +169,10 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
     }
 
     Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp)) {
-        TextButton(enabled = !busy, onClick = { expanded = !expanded; notice = null; clearPage(); if (!conflict) error = null }) {
-            Text("Story audience & close friends", color = BotanicalChrome.accent)
+        if (!initiallyExpanded) {
+            TextButton(enabled = !busy, onClick = { expanded = !expanded; notice = null; clearPage(); if (!conflict) error = null }) {
+                Text("Story audience & close friends", color = BotanicalChrome.accent)
+            }
         }
         if (!expanded || !foreground || !current()) return@Column
         val saved = baseline

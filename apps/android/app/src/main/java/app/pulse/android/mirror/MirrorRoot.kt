@@ -793,6 +793,7 @@ internal fun MirrorRoot(
                                 onOpenSettings = { settingsOpen = true },
                                 onOpenSaved = { profileSavedOpen = true },
                                 onEditProfile = { profileEditOpen = true },
+                                showStoryCircles = !settingsOpen,
                             )
                         }
                     }

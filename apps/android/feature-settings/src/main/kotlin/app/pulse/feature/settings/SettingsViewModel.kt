@@ -622,6 +622,8 @@ class SettingsViewModel @Inject constructor(
         val imageDiskDisabled: Boolean = false,
         val imageCacheConfigured: Boolean? = null,
         val error: String? = null,
+        val imageMemoryBytes: Long? = null,
+        val imageMemoryDisabled: Boolean = false,
     ) {
         val totalBytes: Long? get() {
             val db = databaseBytes ?: return null
@@ -647,15 +649,28 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
-    private data class ImageDiskUsage(val bytes: Long?, val diskDisabled: Boolean, val configured: Boolean)
-    private fun imageDiskUsage(): ImageDiskUsage? = runCatching {
+    private data class ImageUsage(
+        val disk: Long?, val memory: Long?, val diskDisabled: Boolean,
+        val memoryDisabled: Boolean, val configured: Boolean?,
+    )
+    private fun imageUsage(): ImageUsage? = runCatching {
         val loader = appContext.imageLoader
-        val disk = loader.diskCache
-        ImageDiskUsage(disk?.size, disk == null, disk != null || loader.memoryCache != null)
+        val disk = runCatching { loader.diskCache }
+        val memory = runCatching { loader.memoryCache }
+        val diskCache = disk.getOrNull()
+        val memoryCache = memory.getOrNull()
+        ImageUsage(
+            disk = runCatching { diskCache?.size }.getOrNull(),
+            memory = runCatching { memoryCache?.size?.toLong() }.getOrNull(),
+            diskDisabled = disk.isSuccess && diskCache == null,
+            memoryDisabled = memory.isSuccess && memoryCache == null,
+            configured = if (diskCache != null || memoryCache != null) true
+                else if (disk.isSuccess && memory.isSuccess) false else null,
+        )
     }.getOrNull()
 
     private fun measureFootprint(): Footprint {
-        val cache = imageDiskUsage()
+        val cache = imageUsage()
         val database = runCatching {
             val dir = requireNotNull(appContext.getDatabasePath("pulse.db").parentFile)
             if (!dir.exists()) 0L else (dir.listFiles() ?: throw IOException("Database directory unavailable"))
@@ -667,8 +682,13 @@ class SettingsViewModel @Inject constructor(
             if (!dir.exists()) 0L else dir.walkTopDown().onFail { _, error -> throw error }
                 .filter { it.isFile }.sumOf { it.length() }
         }.getOrNull()
-        return Footprint(database, cache?.bytes, attachments, cache?.diskDisabled == true, cache?.configured,
-            if (cache == null || database == null || attachments == null) "Some storage usage could not be measured." else null)
+        return Footprint(
+            databaseBytes = database, imageCacheBytes = cache?.disk, attachmentBytes = attachments,
+            imageDiskDisabled = cache?.diskDisabled == true, imageCacheConfigured = cache?.configured,
+            error = if (database == null || attachments == null || (cache?.disk == null && cache?.diskDisabled != true))
+                "Some storage usage could not be measured." else null,
+            imageMemoryBytes = cache?.memory, imageMemoryDisabled = cache?.memoryDisabled == true,
+        )
     }
 
     fun clearImageCache(stillAuthorized: () -> Boolean, onCleared: (ImageCacheClearResult) -> Unit) {
