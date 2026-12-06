@@ -191,3 +191,71 @@ final class PulseComposerTextView: UITextView {
         if let text = UIPasteboard.general.string ?? UIPasteboard.general.url?.absoluteString { insertText(text) }
     }
 }
+
+/// Reflows utility controls without replacing the UIKit editor or its first responder.
+struct PulseAdaptiveComposerRow<Leading: View, Editor: View, Trailing: View>: View {
+    @Environment(\.dynamicTypeSize) private var textSize
+    private let leading: Leading
+    private let editor: Editor
+    private let trailing: Trailing
+
+    init(@ViewBuilder leading: () -> Leading, @ViewBuilder editor: () -> Editor, @ViewBuilder trailing: () -> Trailing) {
+        self.leading = leading()
+        self.editor = editor()
+        self.trailing = trailing()
+    }
+
+    var body: some View {
+        PulseComposerRowLayout(minimumEditorWidth: textSize >= .xxxLarge ? 180 : 110) {
+            ZStack(alignment: .leading) { leading }
+            ZStack(alignment: .leading) { editor }
+            ZStack(alignment: .trailing) { trailing }
+        }
+    }
+}
+
+private struct PulseComposerRowLayout: Layout {
+    let minimumEditorWidth: CGFloat
+    private let gap: CGFloat = 4
+
+    private struct Parts {
+        let start: CGSize
+        let editor: CGSize
+        let end: CGSize
+        let below: Bool
+
+        var railHeight: CGFloat { max(start.height, end.height) }
+    }
+
+    private func parts(width: CGFloat, subviews: Subviews) -> Parts {
+        let actionProposal = ProposedViewSize(width: width / 2, height: nil)
+        let start = subviews[0].sizeThatFits(actionProposal)
+        let end = subviews[2].sizeThatFits(actionProposal)
+        let inline = max(0, width - start.width - end.width - 2 * gap)
+        let below = inline < minimumEditorWidth
+        let editorWidth = below ? width : inline
+        let editor = subviews[1].sizeThatFits(ProposedViewSize(width: editorWidth, height: nil))
+        return Parts(start: start, editor: CGSize(width: editorWidth, height: editor.height), end: end, below: below)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 3 else { return .zero }
+        let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 264
+        guard width > 0 else { return .zero }
+        let p = parts(width: width, subviews: subviews)
+        return CGSize(width: width, height: p.below ? p.editor.height + gap + p.railHeight : max(p.editor.height, p.railHeight))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 3, bounds.width > 0 else { return }
+        let p = parts(width: bounds.width, subviews: subviews)
+        // SwiftUI mirrors the logical coordinates in right-to-left locales.
+        func place(_ index: Int, size: CGSize, x: CGFloat, y: CGFloat) {
+            subviews[index].place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + y),
+                                  anchor: .topLeading, proposal: ProposedViewSize(width: size.width, height: size.height))
+        }
+        place(0, size: p.start, x: 0, y: bounds.height - p.start.height)
+        place(1, size: p.editor, x: p.below ? 0 : p.start.width + gap, y: p.below ? 0 : bounds.height - p.editor.height)
+        place(2, size: p.end, x: max(0, bounds.width - p.end.width), y: bounds.height - p.end.height)
+    }
+}

@@ -1439,42 +1439,46 @@ struct ThreadView: View {
     }
 
     private var composer: some View {
-        HStack(alignment: .bottom, spacing: 6) {
-            if attachmentParked {
+        PulseAdaptiveComposerRow {
+            HStack(spacing: 4) {
+                if attachmentParked {
+                    Button {
+                        attachmentParked = false
+                        attachmentRecoveryChecked = false
+                        Task { await recoverAttachment() }
+                    } label: {
+                        Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
+                    }.accessibilityLabel("Review saved thread attachment")
+                } else { attachmentMenu }
                 Button {
-                    attachmentParked = false
-                    attachmentRecoveryChecked = false
-                    Task { await recoverAttachment() }
+                    guard confirmationScope != nil,
+                          let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                              viewer: session.viewer?.id, subject: conversation.id) else { return }
+                    composerFocused = false
+                    pollComposerScope = scope
+                    showPollComposer = true
                 } label: {
-                    Image(systemName: "paperclip").frame(minWidth: 44, minHeight: 44)
-                }.accessibilityLabel("Review saved thread attachment")
-            } else { attachmentMenu }
-            Button {
-                guard confirmationScope != nil,
-                      let scope = PulseProfileSignedScope(session.sessionGeneration, session.api,
-                          viewer: session.viewer?.id, subject: conversation.id) else { return }
-                composerFocused = false
-                pollComposerScope = scope
-                showPollComposer = true
-            } label: {
-                Image(systemName: "chart.bar.xaxis").frame(minWidth: 44, minHeight: 44)
+                    Image(systemName: "chart.bar.xaxis").frame(minWidth: 44, minHeight: 44)
+                }
+                .accessibilityLabel("New poll in this thread")
+                .disabled(confirmationScope == nil)
             }
-            .accessibilityLabel("New poll in this thread")
-            .disabled(confirmationScope == nil)
+        } editor: {
             PulseComposerInput(text: Binding(get: { draft }, set: editDraft),
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: "Reply in thread", session: session, accessibilityInputName: "Reply")
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .background(Capsule().fill(Color(.secondarySystemBackground)))
+                .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color(.secondarySystemBackground)))
                 .disabled(draftJournal == nil || draftSession != session.sessionGeneration)
-
+        } trailing: {
             Button {
                 sendReply()
                 PulseHaptics.tap()
             } label: {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.system(size: 32))
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
                     .foregroundStyle(canSend ? AnyShapeStyle(PulseTheme.gradient(named: "emerald")) : AnyShapeStyle(Color.secondary.opacity(0.4)))
             }
             .buttonStyle(PulseButtonStyle())

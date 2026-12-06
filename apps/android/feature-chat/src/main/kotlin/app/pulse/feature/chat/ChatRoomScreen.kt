@@ -111,6 +111,12 @@ import app.pulse.ui.text.SensitiveClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -1818,63 +1824,59 @@ fun ChatRoomScreen(
                             onCancel = viewModel::cancelRecording,
                         )
                     } else {
-                        // EMB composer: [incognito] [ pill: smile | field | camera ] [attach] [mic/send]
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            // R3-B item 4 - the incognito arming toggle (web anonNext;
-                            // GROUPS only - the server clamps anon off on DMs).
-                            if (conversation?.isGroupish == true) {
-                                IconButton(
-                                    onClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        viewModel.toggleIncognito()
-                                    },
-                                    modifier = Modifier
-                                        .clip(CircleShape)
-                                        .semantics {
-                                            contentDescription = if (anonNext) {
-                                                "Turn off incognito"
-                                            } else {
-                                                "Incognito - next send hides your name"
-                                            }
-                                            stateDescription = if (anonNext) "Armed" else "Off"
+                        AdaptiveChatInputRow(
+                            modifier = Modifier.fillMaxWidth()
+                                .heightIn(min = 52.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(EmberPalette.PillFill)
+                                .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(22.dp))
+                                .padding(horizontal = 2.dp, vertical = 2.dp),
+                            leading = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    // R3-B item 4 - the incognito arming toggle (web anonNext;
+                                    // GROUPS only - the server clamps anon off on DMs).
+                                    if (conversation?.isGroupish == true) {
+                                        IconButton(
+                                            onClick = {
+                                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                viewModel.toggleIncognito()
+                                            },
+                                            modifier = Modifier
+                                                .clip(CircleShape)
+                                                .semantics {
+                                                    contentDescription = if (anonNext) {
+                                                        "Turn off incognito"
+                                                    } else {
+                                                        "Incognito - next send hides your name"
+                                                    }
+                                                    stateDescription = if (anonNext) "Armed" else "Off"
+                                                },
+                                        ) {
+                                            Icon(
+                                                if (anonNext) PulseIcons.EyeOff else PulseIcons.Eye,
+                                                contentDescription = null,
+                                                tint = if (anonNext) EmberPalette.Online else Color.White.copy(alpha = 0.55f),
+                                                modifier = Modifier.size(20.dp),
+                                            )
+                                        }
+                                    }
+                                    IconButton(
+                                        onClick = {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            stickerOpen = true
                                         },
-                                ) {
-                                    Icon(
-                                        if (anonNext) PulseIcons.EyeOff else PulseIcons.Eye,
-                                        contentDescription = null,
-                                        tint = if (anonNext) EmberPalette.Online else Color.White.copy(alpha = 0.55f),
-                                        modifier = Modifier.size(20.dp),
-                                    )
+                                        modifier = Modifier.clip(CircleShape),
+                                    ) {
+                                        Icon(
+                                            PulseIcons.Smile,
+                                            contentDescription = "Open stamp picker",
+                                            tint = Color.White.copy(alpha = 0.55f),
+                                            modifier = Modifier.size(22.dp),
+                                        )
+                                    }
                                 }
-                            }
-                            // EMB: the 52dp glass pill - PillFill, white 8% border, radius 26.
-                            Row(
-                                Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 52.dp)
-                                    .clip(RoundedCornerShape(26.dp))
-                                    .background(EmberPalette.PillFill)
-                                    .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(26.dp))
-                                    .padding(horizontal = 2.dp, vertical = 2.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                // R5-B ITEM 1 - the smile button now hosts the
-                                // stamp picker (R19-a retired the draft-append
-                                // emoji popup; stamps are registry ids).
-                                IconButton(
-                                    onClick = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        stickerOpen = true
-                                    },
-                                    modifier = Modifier.clip(CircleShape),
-                                ) {
-                                    Icon(
-                                        PulseIcons.Smile,
-                                        contentDescription = "Open stamp picker",
-                                        tint = Color.White.copy(alpha = 0.55f),
-                                        modifier = Modifier.size(22.dp),
-                                    )
-                                }
+                            },
+                            editor = {
                                 BasicTextField(
                                     value = draft,
                                     onValueChange = {
@@ -1884,10 +1886,11 @@ fun ChatRoomScreen(
                                     textStyle = TextStyle(fontSize = 15.sp, color = Color.White, lineHeight = 25.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
                                     cursorBrush = SolidColor(EmberPalette.Amber),
                                     modifier = Modifier
-                                        .weight(1f)
+                                        .fillMaxWidth()
                                         .focusRequester(composerFocus)
                                         .semantics { contentDescription = "Message" }
                                         .padding(horizontal = 4.dp, vertical = 14.dp),
+                                    maxLines = 5,
                                     decorationBox = { inner ->
                                         Box {
                                             if (draft.isEmpty()) {
@@ -1901,7 +1904,8 @@ fun ChatRoomScreen(
                                         }
                                     },
                                 )
-                                // D30 camera glyph - the EXISTING capture trigger.
+                            },
+                            trailing = {
                                 IconButton(
                                     onClick = onCameraCapture,
                                     modifier = Modifier.clip(CircleShape),
@@ -1913,8 +1917,8 @@ fun ChatRoomScreen(
                                         modifier = Modifier.size(22.dp),
                                     )
                                 }
-                            }
-                        }
+                            },
+                        )
                     }
                 }
                 Spacer(Modifier.width(6.dp))
@@ -4897,10 +4901,35 @@ private fun HoldRecordSlot(
                 },
                 CircleShape,
             )
-            .clickable(
-                enabled = !recording && !micVisible && canSend && enabled,
-                role = androidx.compose.ui.semantics.Role.Button,
-                onClick = onSend,
+            .then(
+                if (recording || micVisible) {
+                    // The gesture remains hold-to-record for touch. Assistive
+                    // activation uses the same reviewed start/send/cancel paths.
+                    Modifier.semantics(mergeDescendants = true) {
+                        role = Role.Button
+                        if (!enabled || (recording && sending)) {
+                            disabled()
+                        } else if (recording) {
+                            onClick(label = "Send voice note") {
+                                onRecordArm(false)
+                                onRecordFinish(false)
+                                true
+                            }
+                            customActions = listOf(CustomAccessibilityAction("Cancel voice note") {
+                                onRecordArm(false)
+                                onRecordFinish(true)
+                                true
+                            })
+                        } else {
+                            onClick(label = "Start voice note") {
+                                onRecordStart()
+                                true
+                            }
+                        }
+                    }
+                } else {
+                    Modifier.clickable(enabled = canSend && enabled, role = Role.Button, onClick = onSend)
+                }
             ),
     ) {
         when {

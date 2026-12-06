@@ -2678,14 +2678,15 @@ private struct RoomContent: View {
     /// Type-check relief: the 52pt ember input capsule split out of the
     /// composer builder (smile opens the stamp picker, text field, camera).
     private var emberComposerCapsule: some View {
-        HStack(spacing: 8) {
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return PulseAdaptiveComposerRow {
             PulseAttentionMenu(symbol: "face.smiling",
                 enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
                 makeMenu: { expressionActions },
                 visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
-                .frame(width: 40, height: 44)
+                .frame(width: 44, height: 44)
                 .accessibilityLabel("Message expressions")
-
+        } editor: {
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
@@ -2707,26 +2708,25 @@ private struct RoomContent: View {
                         .transition(.opacity)
                 }
             }
-
-            // EMB-I - camera shortcut inside the capsule; it
-            // rides the EXISTING D30 camera capture flow.
+        } trailing: {
             Button {
                 requestCamera()
             } label: {
                 Image(systemName: "camera")
                     .font(.system(size: 20, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.80))
-                    .frame(width: 30, height: 44)
+                    .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Camera")
         }
-        .padding(.leading, 10)
-        .padding(.trailing, 8)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
         .frame(minHeight: 52)
-        .background(Capsule().fill(PulseTheme.emberChrome.opacity(0.92)))
-        .overlay(Capsule().strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1))
+        .background(shape.fill(PulseTheme.emberChrome.opacity(0.92)))
+        .overlay(shape.strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1)
+            .allowsHitTesting(false))
     }
 
     /// D31 - the ALWAYS-MOUNTED trailing composer slot. EMB-I visuals: the

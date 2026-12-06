@@ -962,64 +962,68 @@ fun ThreadScreen(
         }
         // Composer - thread reply send (parentId rides the ordinary path).
         Surface(tonalElevation = 2.dp, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                ThreadAttachmentControl(viewModel.threadAttachmentRepository, viewModel.conversationId, viewModel.rootId,
-                    valid = !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId),
-                    active = readingEnabled && lightboxTarget == null && discardConfirm == null && !threadPollComposer)
-                BasicTextField(
-                    value = draft,
-                    onValueChange = viewModel::changeDraft,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface, lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
-                    cursorBrush = SolidColor(PulsePalette.Emerald),
-                    modifier = Modifier
-                        .weight(1f)
-                        .semantics { contentDescription = "Reply" }
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f), RoundedCornerShape(22.dp))
-                        .padding(horizontal = 16.dp, vertical = 11.dp),
-                    decorationBox = { inner ->
-                        Box {
-                            if (draft.isEmpty()) {
-                                Text("Reply in thread", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+            val canSend = draft.isNotBlank() && !state.sending && !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId)
+            AdaptiveChatInputRow(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
+                leading = {
+                    ThreadAttachmentControl(viewModel.threadAttachmentRepository, viewModel.conversationId, viewModel.rootId,
+                        valid = !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId),
+                        active = readingEnabled && lightboxTarget == null && discardConfirm == null && !threadPollComposer)
+                },
+                editor = {
+                    BasicTextField(
+                        value = draft,
+                        onValueChange = viewModel::changeDraft,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface, lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
+                        cursorBrush = SolidColor(PulsePalette.Emerald),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics { contentDescription = "Reply" }
+                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f), RoundedCornerShape(22.dp))
+                            .padding(horizontal = 16.dp, vertical = 11.dp),
+                        maxLines = 5,
+                        decorationBox = { inner ->
+                            Box {
+                                if (draft.isEmpty()) {
+                                    Text("Reply in thread", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                                }
+                                inner()
                             }
-                            inner()
-                        }
-                    },
-                )
-                Spacer(Modifier.width(6.dp))
-                val canSend = draft.isNotBlank() && !state.sending && !state.unavailable && threadRootAvailable(parent, viewModel.conversationId, viewModel.rootId)
-                IconButton(
-                    enabled = canSend,
-                    onClick = {
-                        if (!canSend) return@IconButton
-                        viewModel.send()
-                        jumpResolved = true // an explicit send supersedes a suspended search jump
-                        anchoredToLatest = false
-                        flashId = null
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    },
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .size(44.dp)
-                        .background(
-                            if (canSend) {
-                                Brush.linearGradient(listOf(PulsePalette.Emerald, PulsePalette.EmeraldDeep))
-                            } else {
-                                SolidColor(MaterialTheme.colorScheme.surfaceVariant)
-                            },
-                            CircleShape,
-                        ),
-                ) {
-                    Icon(
-                        PulseIcons.PaperPlane,
-                        contentDescription = "Send reply",
-                        tint = if (canSend) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp),
+                        },
                     )
-                }
-            }
+                },
+                trailing = {
+                    IconButton(
+                        enabled = canSend,
+                        onClick = {
+                            if (!canSend) return@IconButton
+                            viewModel.send()
+                            jumpResolved = true // an explicit send supersedes a suspended search jump
+                            anchoredToLatest = false
+                            flashId = null
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        },
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .size(48.dp)
+                            .background(
+                                if (canSend) {
+                                    Brush.linearGradient(listOf(PulsePalette.Emerald, PulsePalette.EmeraldDeep))
+                                } else {
+                                    SolidColor(MaterialTheme.colorScheme.surfaceVariant)
+                                },
+                                CircleShape,
+                            ),
+                    ) {
+                        Icon(
+                            PulseIcons.PaperPlane,
+                            contentDescription = "Send reply",
+                            tint = if (canSend) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                },
+            )
         }
 
         SnackbarHost(hostState = snackbar)
