@@ -39,17 +39,32 @@ enum PulseForwardDelivery {
             payload: try PulseMessageOrigin.forwardPayload(source.payload))
     }
 
+    nonisolated static func matchesReviewedSource(_ reviewed: WireChatMessage, _ live: WireChatMessage) -> Bool {
+        live.id == reviewed.id && live.conversationId == reviewed.conversationId &&
+            live.parentId == reviewed.parentId && live.topicId == reviewed.topicId &&
+            live.senderId == reviewed.senderId && live.createdAt == reviewed.createdAt && live.editedAt == reviewed.editedAt &&
+            live.kind == reviewed.kind && live.content.utf8.elementsEqual(reviewed.content.utf8) &&
+            live.payload.map { Data($0.utf8) } == reviewed.payload.map { Data($0.utf8) } &&
+            live.imagePath == reviewed.imagePath && live.audioPath == reviewed.audioPath && live.filePath == reviewed.filePath &&
+            live.fileName == reviewed.fileName && live.fileSize == reviewed.fileSize && live.durationMs == reviewed.durationMs &&
+            live.expiresAt == reviewed.expiresAt && live.mask == reviewed.mask && live.anon == reviewed.anon &&
+            live.viewOnce == reviewed.viewOnce && live.deletedAt == nil && reviewed.deletedAt == nil
+    }
+
     static func enqueue(source: WireChatMessage, targetId: String, viewer: PulseViewer, store: PulseStore) throws -> WireChatMessage {
         try Task.checkCancellation()
         guard !targetId.isEmpty, let current = try store.message(id: source.id), current.conversationId == source.conversationId else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Refresh the original message before forwarding it.")
+        }
+        guard matchesReviewedSource(source, current) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "The original message changed. Open it again before forwarding.")
         }
         let forward = try envelope(for: current)
         let id = UUID().uuidString
         var message = TempMessages.make(conversationId: targetId, viewer: viewer, clientId: id,
             content: current.content, parentId: nil, attachment: forward)
         message.payload = forward.payload
-        try store.enqueueMessage(message, clientId: id, envelope: forward, forwarding: current)
+        try store.enqueueMessage(message, clientId: id, envelope: forward, forwarding: source)
         return message
     }
 }

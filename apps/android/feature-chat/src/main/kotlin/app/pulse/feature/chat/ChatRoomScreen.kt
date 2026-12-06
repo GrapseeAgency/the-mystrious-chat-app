@@ -2447,11 +2447,12 @@ fun ChatRoomScreen(
     }
 
     forwardTarget?.let { source ->
+        val forwardScope = remember(source, viewerId, viewModel) { viewModel.bindMessageForward(source) }
         ForwardSheet(
             conversations = conversations,
             onDismiss = { forwardTarget = null },
             onSend = { targets ->
-                viewModel.forwardTo(source, targets, viewerId)
+                viewModel.forwardTo(forwardScope, source, targets, viewerId)
             },
         )
     }

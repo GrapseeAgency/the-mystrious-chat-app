@@ -870,6 +870,7 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Story photo upload unavailable"))
 
     /** Forward = re-POST the source's content + media fields into the target conversation. */
+    fun boundMessageForward(source: Message): PulseRepository? = null
     suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message>
 
     /** PATCH /api/conversations/{id}/draft {userId, draft} - server mirror, fire-and-forget silent fail. */

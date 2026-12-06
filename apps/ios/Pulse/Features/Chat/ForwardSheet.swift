@@ -15,7 +15,11 @@ struct ForwardSheet: View {
     @State private var phase: Phase = .loading
     @State private var sending = false
     @State private var errorText: String?
-    @State private var ownerEpoch: UUID?
+    private struct ForwardScope: Equatable {
+        let signed: PulseProfileSignedScope
+        let store: ObjectIdentifier
+    }
+    @State private var reviewed: ForwardScope?
     @State private var loadRevision = UUID()
     @State private var reloadToken = UUID()
     @Environment(\.dismiss) private var dismiss
@@ -25,6 +29,13 @@ struct ForwardSheet: View {
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
     private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
     private var fieldFill: Color { seasonal ? PulseTheme.emberBubbleIncoming : Color(.secondarySystemBackground) }
+
+    @MainActor private func currentScope() -> ForwardScope? {
+        guard session.ready, session.isForeground, let store = session.store,
+              let signed = PulseProfileSignedScope(session.sessionGeneration, session.api,
+                                                   viewer: session.viewer?.id, subject: source.conversationId) else { return nil }
+        return ForwardScope(signed: signed, store: ObjectIdentifier(store))
+    }
 
     var body: some View {
         NavigationStack {
@@ -58,7 +69,7 @@ struct ForwardSheet: View {
                                 .font(.subheadline.weight(.semibold))
                         }
                     }
-                    .disabled(selected.isEmpty || sending || source.mask != nil)
+                    .disabled(selected.isEmpty || sending || source.mask != nil || reviewed == nil || reviewed != currentScope())
                 }
             }
         }
@@ -68,10 +79,11 @@ struct ForwardSheet: View {
         .presentationDragIndicator(.visible)
         .task(id: reloadToken) {
             guard source.mask == nil else { return }
-            if ownerEpoch == nil { ownerEpoch = session.sessionGeneration }
+            if reviewed == nil { reviewed = currentScope() }
             await load()
         }
         .onChange(of: session.sessionGeneration) { _ in dismiss() }
+        .onChange(of: session.api.baseURL) { _ in dismiss() }
     }
 
     // content
@@ -216,10 +228,11 @@ struct ForwardSheet: View {
     }
 
     @MainActor private func load() async {
-        guard !Task.isCancelled, let owner = session.viewer?.id, ownerEpoch == session.sessionGeneration else { return }
-        let epoch = session.sessionGeneration, api = session.api, ticket = UUID()
+        guard !Task.isCancelled, let reviewed, reviewed == currentScope(), let store = session.store else { return }
+        let owner = reviewed.signed.owner, api = session.api, ticket = UUID()
         loadRevision = ticket
-        if conversations.isEmpty, let cached = try? session.store?.cachedConversations() {
+        let request = store.beginConversationSnapshot()
+        if conversations.isEmpty, let cached = try? store.cachedConversations() {
             conversations = cached.compactMap { row in
                 guard let raw = row.wireJson?.data(using: .utf8), let wire = try? JSONDecoder().decode(WireConversationSummary.self, from: raw),
                       wire.members.contains(where: { $0.id == owner }) else { return nil }
@@ -230,12 +243,20 @@ struct ForwardSheet: View {
         do {
             let rows = try await api.conversations()
             try Task.checkCancellation()
-            guard !Task.isCancelled, session.sessionGeneration == epoch, loadRevision == ticket else { return }
-            conversations = rows.filter { $0.members.contains(where: { $0.id == owner }) }
+            guard !Task.isCancelled, reviewed == currentScope(), loadRevision == ticket else { return }
+            _ = try session.commitInboxSnapshot(rows, request: request, client: api, epoch: reviewed.signed.epoch, store: store)
+            // If a more recent inbox already committed, use that projection.
+            if let cached = try? store.cachedConversations() {
+                conversations = cached.compactMap { row in
+                    guard let raw = row.wireJson, let summary = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
+                          summary.members.contains(where: { $0.id == owner }) else { return nil }
+                    return summary
+                }
+            }
             selected.formIntersection(Set(conversations.map(\.id)))
             phase = .loaded
         } catch is CancellationError { return } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, loadRevision == ticket else { return }
+            guard !Task.isCancelled, reviewed == currentScope(), loadRevision == ticket else { return }
             if conversations.isEmpty { phase = .failed(RoomViewModel.describe(error)) }
             else { phase = .loaded; errorText = "Showing saved chats. Forwards will remain queued until delivery is confirmed." }
         }
@@ -244,8 +265,8 @@ struct ForwardSheet: View {
     /// Commit each independent target before reporting it queued. Failed targets
     /// remain selected; retries never resend targets already accepted into storage.
     @MainActor private func send() {
-        guard source.mask == nil, !sending, !selected.isEmpty, ownerEpoch == session.sessionGeneration,
-              session.ready, let viewer = session.viewer, let store = session.store else { return }
+        guard source.mask == nil, !sending, !selected.isEmpty, let reviewed, reviewed == currentScope(),
+              let viewer = session.viewer, let store = session.store else { return }
         if let rootId = source.parentId, session.threadAccessDenied(rootId: rootId) {
             errorText = "This thread is unavailable. Nothing was forwarded."
             return

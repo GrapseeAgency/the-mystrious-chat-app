@@ -5264,18 +5264,42 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    /** All forward kinds enter the same durable queue BEFORE any network request. */
-    override suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message> {
-        val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-        val epoch = attachmentSession
+    override fun boundMessageForward(source: Message): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        if (source.isDeleted || source.viewOnce || source.hasUnrevealedMask || source.id.startsWith("local_")) return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override val viewerId get() = binding.account.owner
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+            override suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message> =
+                enqueueReviewedForward(binding, targetConversationId, source, expected = thisReviewedSource)
+
+            private val thisReviewedSource = source
+        }
+    }
+
+    /** Only a picker bound at review can enqueue a forward. */
+    override suspend fun forwardMessage(targetConversationId: String, source: Message): Result<Message> =
+        Result.failure(IllegalStateException("Reopen the original message before forwarding."))
+
+    private suspend fun enqueueReviewedForward(binding: SignedGatewayBinding, targetConversationId: String,
+        source: Message, expected: Message): Result<Message> {
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
         val clientId = java.util.UUID.randomUUID().toString()
         try {
             kotlin.coroutines.coroutineContext.ensureActive()
             val temp = database.withTransaction {
                 requireConversationOwner(owner, epoch)
-                val current = messageDao.byId(source.id)?.toDomain()
+                requireSignedRoomRead(binding)
+                val current = messageDao.byId(expected.id)?.toDomain()
                     ?: throw IllegalStateException("Refresh the original message before forwarding it.")
-                check(current.conversationId == source.conversationId) { "The source conversation changed." }
+                check(ForwardMessagePlan.matchesReviewedSource(expected, source) &&
+                    ForwardMessagePlan.matchesReviewedSource(expected, current)) {
+                    "The original message changed. Open it again before forwarding."
+                }
+                check(!dmRetired(current.conversationId) && !dmRetired(targetConversationId)) {
+                    "Refresh the source and destination chats before forwarding."
+                }
                 current.threadRootId?.let { rootId ->
                     check(!threadIsDenied(rootId) && app.pulse.domain.sync.threadRootAvailable(
                         messageDao.byId(rootId)?.toDomain(), current.conversationId, rootId)) { "This thread is unavailable. Nothing was forwarded." }
@@ -5290,6 +5314,7 @@ class PulseRepositoryImpl constructor(
                 messageDao.upsertAll(listOf(MessageEntity.from(plan.message)))
                 outboxDao.insert(OutboxEntity(conversationId = targetConversationId, clientId = clientId,
                     content = plan.message.body, kind = plan.kind, createdAt = plan.message.createdAt, wirePayload = plan.message.payload))
+                requireSignedRoomRead(binding)
                 requireConversationOwner(owner, epoch)
                 kotlin.coroutines.coroutineContext.ensureActive()
                 plan.message

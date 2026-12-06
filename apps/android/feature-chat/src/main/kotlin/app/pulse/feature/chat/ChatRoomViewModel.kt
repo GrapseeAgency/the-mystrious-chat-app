@@ -1037,19 +1037,27 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
-    suspend fun forwardTo(source: Message, targetIds: List<String>, expectedOwner: String?): Map<String, String> {
-        val bound = repo.boundToCurrentAccount()
-        val owner = bound.viewerId
-        val epoch = bound.attachmentSessionKey()
-        if (owner == null || owner != expectedOwner) throw kotlinx.coroutines.CancellationException("Forward account changed")
-        val failed = linkedMapOf<String, String>()
+    fun bindMessageForward(source: Message): PulseRepository? = repo.boundMessageForward(source)
+
+    suspend fun forwardTo(bound: PulseRepository?, source: Message, targetIds: List<String>, expectedOwner: String?): Map<String, String> {
         val targets = targetIds.distinct()
+        val owner = bound?.viewerId
+        val epoch = bound?.attachmentSessionKey()
+        if (bound == null || owner == null || owner != expectedOwner || epoch == null)
+            return targets.associateWith { "Reopen the original message before forwarding." }
+        val failed = linkedMapOf<String, String>()
         for (target in targets) {
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (bound.viewerId != owner || bound.attachmentSessionKey() != epoch) throw kotlinx.coroutines.CancellationException("Forward account changed")
+            if (bound.viewerId != owner || bound.attachmentSessionKey() != epoch) {
+                failed[target] = "Reopen the original message before forwarding."
+                continue
+            }
             try {
                 bound.forwardMessage(target, source).getOrThrow()
-            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                failed[target] = "Reopen the original message before forwarding."
+            } catch (error: Exception) {
                 failed[target] = error.message ?: "Forward wasn't queued."
             }
         }

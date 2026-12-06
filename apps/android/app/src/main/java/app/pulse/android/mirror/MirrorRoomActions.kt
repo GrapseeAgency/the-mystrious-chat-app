@@ -389,17 +389,22 @@ internal fun MirrorForwardSheet(
     onDismiss: () -> Unit,
     onForwarded: (String) -> Unit,
 ) {
-    val bound = remember(repository) { repository.boundToCurrentAccount() }
-    val owner = remember(bound) { bound.viewerId }
-    val epoch = remember(bound) { bound.attachmentSessionKey() }
+    val bound = remember(repository, source) { repository.boundMessageForward(source) }
+    val owner = remember(bound) { bound?.viewerId }
+    val epoch = remember(bound) { bound?.attachmentSessionKey() }
     val actionScope = rememberCoroutineScope()
-    val conversations by bound.observeConversations().collectAsStateWithLifecycle(initialValue = emptyList())
+    val destinations = remember(bound) { bound?.observeConversations() ?: kotlinx.coroutines.flow.flowOf(emptyList()) }
+    val conversations by destinations.collectAsStateWithLifecycle(initialValue = emptyList())
     var query by remember { mutableStateOf("") }
     var busyId by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     MirrorSheet(title = "Forward to", onDismiss = onDismiss) {
         if (source.hasUnrevealedMask) {
             Text("Masked messages stay in their original conversation.", color = BotanicalChrome.muted, fontSize = 13.sp)
+            return@MirrorSheet
+        }
+        if (bound == null || epoch == null || bound.attachmentSessionKey() != epoch) {
+            Text("Reopen the original message before forwarding.", color = BotanicalChrome.muted, fontSize = 13.sp)
             return@MirrorSheet
         }
         MirrorSheetSearchField(query = query, onQuery = { query = it })
@@ -423,7 +428,10 @@ internal fun MirrorForwardSheet(
                                     if (bound.viewerId != owner || bound.attachmentSessionKey() != epoch) throw CancellationException("Forward account changed")
                                     onForwarded(convo.title)
                                     onDismiss()
-                                } catch (cancelled: CancellationException) { throw cancelled } catch (failure: Exception) {
+                                } catch (cancelled: CancellationException) {
+                                    currentCoroutineContext().ensureActive()
+                                    error = "Reopen the original message before forwarding."
+                                } catch (failure: Exception) {
                                     error = failure.message ?: "Forward wasn't queued. Try again."
                                 } finally { busyId = null }
                             }

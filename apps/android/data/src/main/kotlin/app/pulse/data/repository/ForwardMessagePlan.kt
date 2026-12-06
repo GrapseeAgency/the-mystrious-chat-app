@@ -9,6 +9,16 @@ import kotlinx.serialization.json.*
  * reactions, pin, anonymous identity, expiry or delivery metadata. */
 internal data class ForwardMessagePlan(val message: Message, val kind: String) {
     companion object {
+        fun matchesReviewedSource(reviewed: Message, live: Message): Boolean =
+            live.id == reviewed.id && live.conversationId == reviewed.conversationId &&
+                live.threadRootId == reviewed.threadRootId && live.topicId == reviewed.topicId &&
+                live.authorId == reviewed.authorId && live.createdAt == reviewed.createdAt && live.editedAt == reviewed.editedAt &&
+                live.kind == reviewed.kind && live.body == reviewed.body && live.payload == reviewed.payload &&
+                live.imagePath == reviewed.imagePath && live.audioPath == reviewed.audioPath && live.filePath == reviewed.filePath &&
+                live.fileName == reviewed.fileName && live.fileSize == reviewed.fileSize && live.durationMs == reviewed.durationMs &&
+                live.expiresAtEpochMs == reviewed.expiresAtEpochMs && live.mask == reviewed.mask && live.anon == reviewed.anon &&
+                live.viewOnce == reviewed.viewOnce && !live.isDeleted && !reviewed.isDeleted
+
         fun create(source: Message, target: String, owner: String, clientId: String, now: Long): ForwardMessagePlan {
             require(target.isNotBlank() && owner.isNotBlank() && clientId.isNotBlank()) { "A forward destination and owner are required." }
             require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted &&

@@ -1136,6 +1136,20 @@ public final class PulseStore: Sendable {
                           let current = Self.messageRow(from: row), current.conversationId == source.conversationId,
                           current.deletedAt == nil, current.viewOnce != true,
                           PulseRemediationLogic.isAlive(current.expiresAt) else { throw ThreadAccessError() }
+                    guard PulseForwardDelivery.matchesReviewedSource(source, current) else {
+                        throw PulseAPIClient.Failure(kind: .validation, message: "The original message changed. Open it again before forwarding.")
+                    }
+                    if let owner = self.composerOwner {
+                        for room in Set([source.conversationId, message.conversationId]) {
+                            guard try !Self.dmRetired(db, room),
+                                  let roomRow = try PulseConversationRow.fetchOne(db, key: room),
+                                  let raw = roomRow.wireJson,
+                                  let summary = try? JSONDecoder().decode(WireConversationSummary.self, from: Data(raw.utf8)),
+                                  summary.id == room, summary.members.contains(where: { $0.id == owner }) else {
+                                throw PulseAPIClient.Failure(kind: .forbidden, message: "Refresh the source and destination chats before forwarding.")
+                            }
+                        }
+                    }
                     guard current.mask == nil else {
                         throw PulseAPIClient.Failure(kind: .forbidden,
                             message: "Masked messages stay in their original conversation.")
