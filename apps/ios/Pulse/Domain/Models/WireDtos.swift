@@ -1020,6 +1020,8 @@ public struct WireSearchMessage: Codable, Hashable, Sendable {
     public var viewOnce: Bool? = nil
     public var anon: Bool? = nil
     public var anonAlias: String? = nil
+    public var topicId: String? = nil
+    public var parentId: String? = nil
 
     public var payload: String? = nil
 

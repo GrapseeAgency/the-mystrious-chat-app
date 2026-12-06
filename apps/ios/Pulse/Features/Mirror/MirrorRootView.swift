@@ -2272,6 +2272,8 @@ struct MirrorRoomView: View {
     @State private var replyReview: ReviewedRoomMediaScope?
     @State private var threadPresentation: MirrorThreadDestination?
     @State private var quoteDestination: MirrorQuoteReview?
+    @State private var searchRoomScope: ReviewedRoomMediaScope?
+    @State private var pendingSearchFocus: MirrorQuoteReview?
     @State private var quoteOpenRequest: UUID?
     @State private var quoteOpenTask: Task<Void, Never>?
     @State private var quoteJump: MirrorQuoteJump?
@@ -2296,10 +2298,16 @@ struct MirrorRoomView: View {
     private struct MirrorQuoteReview: Identifiable {
         let id = UUID()
         let roomView: ReviewedRoomMediaScope
-        let carrierID: String
+        let carrierID: String?
         let carrierTopic: String?
         let targetID: String
         let expectedRootID: String?
+
+        var isQuote: Bool { carrierID != nil }
+
+        func acceptsRoot(_ root: String?) -> Bool {
+            isQuote && expectedRootID == nil || expectedRootID == root
+        }
     }
 
     private struct MirrorQuoteJump: Equatable {
@@ -2664,7 +2672,7 @@ struct MirrorRoomView: View {
                     muted: row.muted,
                     onDismiss: { menuOpen = false },
                     onRoomInfo: { menuOpen = false; activeSheet = .info },
-                    onSearch: { menuOpen = false; activeSheet = .search },
+                    onSearch: beginMirrorRoomSearch,
                     onPinned: { menuOpen = false; activeSheet = .pinned },
                     onMute: { preset in
                         menuOpen = false
@@ -2690,7 +2698,7 @@ struct MirrorRoomView: View {
             }
             .presentationDragIndicator(.visible)
         }
-        .sheet(item: $activeSheet) { sheet in
+        .sheet(item: $activeSheet, onDismiss: finishMirrorRoomSheet) { sheet in
             let generation = session.sessionGeneration
             MirrorRoomSheetView(
                 sheet: sheet,
@@ -2703,6 +2711,8 @@ struct MirrorRoomView: View {
                 namedObjectsSupported: !anonNext && armedEffect == nil,
                 richReview: richReview,
                 locationReview: locationReview,
+                searchScope: searchRoomScope,
+                onSearchResult: selectMirrorSearchResult,
                 canShareLocation: { activeSheet == .location && !anonNext && ChatLocationPrivacy.allowed },
                 onInsertDraft: { text in
                     draft = text
@@ -2822,7 +2832,10 @@ struct MirrorRoomView: View {
             if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
         .onChange(of: session.isForeground) { _, active in
-            if !active { clearOneTimePresentation(); cancelMirrorQuoteOpen() }
+            if !active {
+                clearOneTimePresentation(); cancelMirrorQuoteOpen()
+                if activeSheet == .search { activeSheet = nil }
+            }
         }
         .onChange(of: session.activeRoomId) { _, room in
             // A full-screen lightbox may suspend the presenting room.
@@ -3169,15 +3182,40 @@ struct MirrorRoomView: View {
         quoteOpenRequest = nil
         quoteOpenTask?.cancel()
         quoteOpenTask = nil
-        if closePreview { quoteDestination = nil }
+        if closePreview { quoteDestination = nil; pendingSearchFocus = nil }
+    }
+
+    private func beginMirrorRoomSearch() {
+        menuOpen = false
+        guard quoteDestination == nil, threadPresentation == nil, !recording,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, topic: selectedTopicId) else { return }
+        cancelMirrorQuoteOpen()
+        searchRoomScope = scope
+        activeSheet = .search
+    }
+
+    private func selectMirrorSearchResult(_ hit: WireSearchMessage) {
+        guard activeSheet == .search, scenePhase == .active, session.isForeground,
+              let scope = searchRoomScope, selectedTopicId == scope.topic, scope.currentStore(session) != nil,
+              hit.conversationId == scope.room, scope.topic == nil || hit.topicId == scope.topic,
+              !hit.id.isEmpty, !hit.id.hasPrefix("local_"), hit.isVisibleSearchHit() else { return }
+        pendingSearchFocus = MirrorQuoteReview(roomView: scope, carrierID: nil, carrierTopic: hit.topicId,
+                                               targetID: hit.id, expectedRootID: hit.parentId)
+        activeSheet = nil
+    }
+
+    private func finishMirrorRoomSheet() {
+        let next = pendingSearchFocus
+        pendingSearchFocus = nil; searchRoomScope = nil
+        if let next { openMirrorFocusedMessage(next) }
     }
 
     private func mirrorQuoteStore(_ review: MirrorQuoteReview, visible: Bool) -> PulseStore? {
         guard scenePhase == .active, session.isForeground, selectedTopicId == review.roomView.topic,
               let store = review.roomView.currentStore(session, requireVisible: visible),
-              (try? store.isDmRetired(review.roomView.room)) == false,
-              let carrier = try? store.message(id: review.carrierID), mirrorRootIsLive(carrier),
-              carrier.topicId == review.carrierTopic,
+              (try? store.isDmRetired(review.roomView.room)) == false else { return nil }
+        guard let carrierID = review.carrierID else { return store }
+        guard let carrier = try? store.message(id: carrierID), mirrorRootIsLive(carrier), carrier.topicId == review.carrierTopic,
               let quote = carrier.replyTo, quote.id == review.targetID, quote.quoteVersion == 1,
               quote.deleted == false, quote.maskSessionId == nil, PulseRemediationLogic.isAlive(quote.expiresAt),
               quote.sourceRootId == nil || review.expectedRootID == nil || quote.sourceRootId == review.expectedRootID else { return nil }
@@ -3209,11 +3247,11 @@ struct MirrorRoomView: View {
                         .padding()
                     }
                 } else {
-                    Text("This quoted message is no longer available.")
+                    Text("This message is no longer available.")
                         .foregroundStyle(.secondary).padding()
                 }
             }
-            .navigationTitle("Quoted message")
+            .navigationTitle(review.isQuote ? "Quoted message" : "Search result")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -3231,9 +3269,15 @@ struct MirrorRoomView: View {
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, topic: selectedTopicId) else { return }
         let review = MirrorQuoteReview(roomView: scope, carrierID: requested.id, carrierTopic: requested.topicId,
                                       targetID: snippet.id, expectedRootID: snippet.sourceRootId)
-        guard let store = mirrorQuoteStore(review, visible: true) else { return }
+        openMirrorFocusedMessage(review)
+    }
+
+    private func openMirrorFocusedMessage(_ review: MirrorQuoteReview) {
+        guard activeSheet == nil, threadPresentation == nil, quoteDestination == nil, !recording,
+              let store = mirrorQuoteStore(review, visible: true) else { return }
+        let scope = review.roomView
         cancelMirrorQuoteOpen()
-        if review.expectedRootID == nil, mirrorQuotedTarget(review, in: store, parent: nil) != nil,
+        if review.isQuote, review.expectedRootID == nil, mirrorQuotedTarget(review, in: store, parent: nil) != nil,
            topicMessages.contains(where: { $0.id == review.targetID && mirrorRootIsLive($0) }) {
             quoteJump = MirrorQuoteJump(messageId: review.targetID)
             return
@@ -3258,8 +3302,8 @@ struct MirrorRoomView: View {
                 guard let found = page.messages.first(where: { $0.id == review.targetID }),
                       found.topicId == review.carrierTopic, found.deletedAt == nil,
                       found.mask == nil, found.anon != true, PulseRemediationLogic.isAlive(found.expiresAt),
-                      review.expectedRootID == nil || review.expectedRootID == page.threadId else {
-                    session.toasts.show("This quoted message is no longer available.")
+                      review.acceptsRoot(page.threadId) else {
+                    session.toasts.show("This message is no longer available.")
                     return
                 }
                 if let rootID = page.threadId {
@@ -3289,13 +3333,18 @@ struct MirrorRoomView: View {
                         session.toasts.show("This quoted message is no longer available.")
                         return
                     }
-                    quoteDestination = review
+                    if !review.isQuote, topicMessages.contains(where: { $0.id == review.targetID && mirrorRootIsLive($0) }) {
+                        quoteJump = MirrorQuoteJump(messageId: review.targetID)
+                    } else {
+                        quoteDestination = review
+                    }
                 }
             } catch {
                 guard current() else { return }
                 let status = (error as? PulseAPIClient.Failure)?.status
                 session.toasts.show([403, 404, 410].contains(status ?? 0) ?
-                    "This quoted message is no longer available." : "Couldn’t open the quoted message. Tap it to retry.")
+                    "This message is no longer available." : (review.isQuote ? "Couldn’t open the quoted message. Tap it to retry." :
+                    "Couldn’t open this result. Go back to search to retry."))
             }
         }
     }
@@ -4716,6 +4765,139 @@ struct MirrorRoomKebab: View {
     }
 }
 
+@MainActor
+private struct MirrorSignedRoomSearch: View {
+    @ObservedObject var session: PulseSession
+    let scope: ReviewedRoomMediaScope
+    let onOpen: (WireSearchMessage) -> Void
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var text = ""
+    @State private var results: [WireSearchMessage] = []
+    @State private var resultRevisions: [String: UInt64] = [:]
+    @State private var scopeRetired = false
+    @State private var confirmedQuery = Data()
+    @State private var next: String?
+    @State private var consumed = Set<String>()
+    @State private var busy = false
+    @State private var errorText: String?
+    @State private var request = UUID()
+    @State private var retry = UUID()
+    @State private var moreTask: Task<Void, Never>?
+
+    private struct Key: Equatable { let query: Data; let retry: UUID }
+    private var needle: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var key: Key { Key(query: Data(needle.utf8), retry: retry) }
+    private var active: Bool {
+        guard !scopeRetired, scenePhase == .active, session.isForeground, let store = scope.currentStore(session) else { return false }
+        return (try? store.isDmRetired(scope.room)) == false
+    }
+
+    var body: some View {
+        MirrorPanel(title: scope.topic == nil ? "Search in conversation" : "Search in topic") {
+            MirrorPanelSearch(query: $text)
+            MirrorPanelScroll {
+                TimelineView(.periodic(from: .now, by: 1)) { clock in
+                    LazyVStack(alignment: .leading, spacing: 8) {
+                        if !active { MirrorPanelHint("Reopen search from this chat.") }
+                        else if needle.isEmpty { MirrorPanelHint("Enter words or a filename.") }
+                        else if needle.utf16.count > 64 { MirrorPanelHint("Use 64 characters or fewer.") }
+                        else if confirmedQuery != key.query { ProgressView("Searching…") }
+                        else {
+                            let live = results.filter { $0.isVisibleSearchHit(now: clock.date) }
+                            if busy && live.isEmpty { ProgressView("Searching…") }
+                            if !busy && live.isEmpty && next == nil && errorText == nil { MirrorPanelHint("No matches found.") }
+                            ForEach(live, id: \.id) { hit in
+                                Button {
+                                    guard active, confirmedQuery == key.query,
+                                          results.contains(hit), hit.isVisibleSearchHit(), let revision = resultRevisions[hit.id],
+                                          session.acceptsSyncMessage(hit.id, startedAt: revision) else { return }
+                                    onOpen(hit)
+                                } label: {
+                                    VStack(alignment: .leading, spacing: 3) {
+                                        Text(hit.searchSenderName + " · " + MirrorRowTime.short(hit.createdAt ?? ""))
+                                            .font(.caption).foregroundStyle(MirrorArt.faint)
+                                        Text(hit.content.flatMap { $0.isEmpty ? nil : $0 } ?? hit.fileName ?? "Attachment")
+                                            .font(.subheadline).foregroundStyle(MirrorArt.textSoft).lineLimit(3)
+                                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 5)
+                                }.buttonStyle(.plain).accessibilityHint("Opens this message in Mirror")
+                            }
+                            if let errorText {
+                                Text(errorText).font(.caption).foregroundStyle(MirrorArt.textSoft)
+                                Button("Retry") { if next != nil { startMore() } else { retry = UUID() } }
+                                    .disabled(busy)
+                            } else if next != nil {
+                                Button(busy ? "Loading…" : "More results", action: startMore).disabled(busy)
+                            }
+                        }
+                    }.padding(.horizontal, 8)
+                }
+            }
+        }
+        .task(id: key) {
+            moreTask?.cancel(); moreTask = nil; request = UUID()
+            let current = key
+            results = []; resultRevisions = [:]; next = nil; confirmedQuery = Data()
+            consumed.removeAll(); errorText = nil; busy = false
+            guard active, !needle.isEmpty, needle.utf16.count <= 64 else { return }
+            do { try await Task.sleep(nanoseconds: 320_000_000) } catch { return }
+            guard !Task.isCancelled, current == key, active else { return }
+            confirmedQuery = current.query
+            await load(query: needle, expected: current, cursor: nil)
+        }
+        .onReceive(session.messageVisibilityClock) { _ in
+            results.removeAll { hit in
+                guard let revision = resultRevisions[hit.id] else { return true }
+                return !session.acceptsSyncMessage(hit.id, startedAt: revision)
+            }
+        }
+        .onReceive(session.inboxSnapshots) { rooms in
+            if !rooms.contains(where: { $0.id == scope.room }) {
+                scopeRetired = true; results = []; request = UUID()
+                moreTask?.cancel(); moreTask = nil
+            }
+        }
+        .onDisappear { request = UUID(); moreTask?.cancel(); moreTask = nil }
+    }
+
+    private func startMore() {
+        guard active, !busy, let cursor = next, confirmedQuery == key.query else { return }
+        let submitted = needle, expected = key
+        moreTask?.cancel()
+        moreTask = Task { await load(query: submitted, expected: expected, cursor: cursor) }
+    }
+
+    private func load(query: String, expected: Key, cursor: String?) async {
+        guard active, expected == key, let store = scope.currentStore(session) else { return }
+        let client = session.api, stamp = UUID(), watermark = session.messageRevision
+        request = stamp; busy = true; errorText = nil
+        defer { if request == stamp { busy = false } }
+        func current() -> Bool {
+            !Task.isCancelled && request == stamp && active && expected == key && scope.currentStore(session) === store
+        }
+        do {
+            let page = try await client.searchMessages(query, cursor: cursor, room: scope.room, topic: scope.topic)
+            guard current() else { return }
+            let incoming = page.messages ?? []
+            let known = Set(results.map(\.id))
+            let priorTail = results.last.flatMap { hit in hit.createdAt.map { PulseHistoryCursor(createdAt: $0, id: hit.id) } }
+            let nextHead = incoming.first.flatMap { hit in hit.createdAt.map { PulseHistoryCursor(createdAt: $0, id: hit.id) } }
+            guard (page.nextCursor.map { !consumed.contains($0) } ?? true),
+                  incoming.allSatisfy({ !known.contains($0.id) }),
+                  priorTail == nil || nextHead == nil || nextHead!.precedes(priorTail!) else {
+                errorText = "Search returned a repeated page. Your earlier results are kept."
+                return
+            }
+            if let cursor { consumed.insert(cursor) }
+            let eligible = incoming.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
+            for hit in eligible { resultRevisions[hit.id] = watermark }
+            results.append(contentsOf: eligible)
+            next = page.nextCursor
+        } catch {
+            if current() { errorText = "Couldn’t confirm this search. Please try again." }
+        }
+    }
+}
+
 struct MirrorRoomSheetView: View {
     let sheet: MirrorRoomSheet
     let row: MirrorViewModel.MirrorRow
@@ -4729,6 +4911,8 @@ struct MirrorRoomSheetView: View {
     var namedObjectsSupported: Bool = false
     var richReview: ReviewedRoomMediaScope?
     var locationReview: ReviewedRoomMediaScope?
+    var searchScope: ReviewedRoomMediaScope?
+    var onSearchResult: (WireSearchMessage) -> Void = { _ in }
     var canShareLocation: () -> Bool = { false }
     var onInsertDraft: (String) -> Void = { _ in }
     var onSent: () -> Void = {}
@@ -4738,7 +4922,6 @@ struct MirrorRoomSheetView: View {
     var onCreated: (WireChatMessage) -> Void = { _ in }
     var onSendReactionObject: (PulseReactionObject) -> Void = { _ in }
     @Environment(\.dismiss) private var dismiss
-    @State private var query = ""
     @State private var pinned: [WireChatMessage]?
     @State private var pinError: String?
     @State private var pinBusy = false
@@ -4789,24 +4972,11 @@ struct MirrorRoomSheetView: View {
                 }
             }
         case .search:
-            MirrorPanel(title: "Search in conversation") {
-                MirrorPanelSearch(query: $query)
-                MirrorPanelScroll {
-                    let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-                    let hits = q.isEmpty
-                        ? []
-                        : messages.filter { PulseRemediationLogic.isVisiblePreview($0, now: previewNow) && $0.content.lowercased().contains(q) }.suffix(40)
-                    if !q.isEmpty && hits.isEmpty {
-                        MirrorPanelHint("No matches in this conversation")
-                    }
-                    ForEach(Array(hits), id: \.id) { hit in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(hit.interactionPreview ?? hit.content ?? "").font(.system(size: 13)).foregroundColor(MirrorArt.textSoft).lineLimit(2)
-                            Text(MirrorRowTime.short(hit.createdAt))
-                                .font(.system(size: 10)).foregroundColor(MirrorArt.faint)
-                        }
-                        .padding(.horizontal, 8).padding(.vertical, 6)
-                    }
+            if let searchScope {
+                MirrorSignedRoomSearch(session: session, scope: searchScope, onOpen: onSearchResult)
+            } else {
+                MirrorPanel(title: "Search in conversation") {
+                    MirrorPanelHint("Close search and reopen it from this chat.")
                 }
             }
         case .pinned:

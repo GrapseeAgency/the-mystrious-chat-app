@@ -70,9 +70,15 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   return fail(http.StatusBadRequest,"A user and search text of 1 to 64 UTF-16 units are required.")
  }
  if err=nativeUser(r,owner);err!=nil{return err}
+ room,topic:=q.Get("roomId"),q.Get("topicId")
+ if (q.Has("roomId")&&!nativeHistoryID(room))||(q.Has("topicId")&&(room==""||!nativeHistoryID(topic))){
+  return fail(http.StatusBadRequest,"Invalid room or topic search.")
+ }
 
- // Keep the query itself out of the signed continuation token.
+ // Keep the query itself out of the signed continuation token. A cursor for
+ // a room cannot be replayed in Global Search or across topic boundaries.
  scope:=s.digest("native-search-scope-v1", owner, needle)
+ if room!=""{scope=s.digest("native-room-search-v1",owner,room,topic,needle)}
  cursor:=nativeSearchCursor{Version:1,Scope:scope,Expires:time.Now().UTC().Add(20*time.Minute)}
  if q.Has("cursor"){
   cursor,err=s.readNativeSearchCursor(q.Get("cursor"),scope)
@@ -84,6 +90,13 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
  if err!=nil{return err}
  defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ if room!=""{
+  var permitted bool
+  err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM rooms r WHERE r.id=$1 AND "+nativeRoomVisible("$2")+")",room,owner).Scan(&permitted)
+  if err!=nil{return err}
+  if !permitted{return fail(http.StatusNotFound,"Conversation unavailable.")}
+  if topic!=""{if err=requireNativeTopic(ctx,tx,room,topic);err!=nil{return err}}
+ }
 
  rows,err:=tx.QueryContext(ctx,`SELECT m.id,r.id,m.created_at,r.group_name IS NOT NULL,
   coalesce(nullif(r.group_name,''),peer.name,'Chat')
@@ -92,7 +105,17 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   WHERE `+nativeRoomVisible("$1")+" AND NOT m.native_view_once AND "+liveMessage+`
    AND (strpos(lower(m.body),lower($2))>0 OR strpos(lower(coalesce(m.file_name,'')),lower($2))>0)
    AND ($3::text='' OR `+nativeHistoryTuple+`<($4::timestamptz,$3::text COLLATE "C"))
-  ORDER BY m.created_at DESC,m.id COLLATE "C" DESC LIMIT $5`, owner,needle,cursor.Before.ID,cursor.Before.CreatedAt,nativeSearchLimit+1)
+   AND ($6::text='' OR m.room_id=$6)
+   AND ($7::text='' OR m.native_topic_id=$7)
+   AND ($6::text='' OR (
+    m.effect NOT IN ('magic','explosive') AND
+    (m.native_parent_id IS NULL OR EXISTS (
+     SELECT 1 FROM messages parent WHERE parent.id=m.native_parent_id AND parent.room_id=m.room_id
+      AND parent.native_parent_id IS NULL AND parent.deleted_at IS NULL
+      AND (parent.expires_at IS NULL OR parent.expires_at>now())
+    ))
+   ))
+  ORDER BY m.created_at DESC,m.id COLLATE "C" DESC LIMIT $5`, owner,needle,cursor.Before.ID,cursor.Before.CreatedAt,nativeSearchLimit+1,room,topic)
  if err!=nil{return err}
  defer rows.Close()
  hits:=make([]nativeSearchHit,0,nativeSearchLimit+1)
@@ -117,6 +140,17 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   if err!=nil{return err}
   if wire["kind"]=="location"{delete(wire,"payload")}
   wire["conversationName"],wire["isGroup"]=hit.Title,hit.Group
+  if room!=""{
+   // Search does not grant media or effect playback. Only a bounded text
+   // preview and navigation context leave this legacy-compatible route.
+   body,_:=wire["content"].(string)
+   chars:=[]rune(body)
+   if len(chars)>320{body=string(chars[:320])+"…"}
+   wire=map[string]any{"id":hit.ID,"conversationId":room,"conversationName":hit.Title,"isGroup":hit.Group,
+    "content":body,"kind":wire["kind"],"createdAt":wire["createdAt"],"deletedAt":wire["deletedAt"],
+    "expiresAt":wire["expiresAt"],"viewOnce":wire["viewOnce"],"topicId":wire["topicId"],"parentId":wire["parentId"],
+    "sender":wire["sender"],"anon":wire["anon"],"anonAlias":wire["anonAlias"],"fileName":wire["fileName"]}
+  }
   rendered=append(rendered,renderedHit{Wire:wire,Expires:msg.ExpiresAt})
  }
  var next any
@@ -133,6 +167,7 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   if hit.Expires==nil||hit.Expires.After(at){out=append(out,hit.Wire)}
  }
  respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"searchScopeVersion":1,"ownerId":owner,
-  "searchQuery":q.Get("q"),"requestCursor":q.Get("cursor"),"messages":out,"hasMore":more,"nextCursor":next,"total":len(out)})
+  "searchQuery":q.Get("q"),"requestCursor":q.Get("cursor"),"searchRoomId":room,"searchTopicId":topic,
+  "messages":out,"hasMore":more,"nextCursor":next,"total":len(out)})
  return nil
 }

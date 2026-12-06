@@ -3335,7 +3335,11 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// Failed search is distinct from a successful empty result.
-    public func searchMessages(_ query: String, cursor: String? = nil, requirePagination: Bool = false) async throws -> WireSearchPage {
+    public func searchMessages(_ query: String, cursor: String? = nil, requirePagination: Bool = false,
+                               room: String? = nil, topic: String? = nil) async throws -> WireSearchPage {
+        guard topic == nil || room != nil else {
+            throw Failure(kind: .validation, message: "A topic search needs its original room.")
+        }
         guard query.trimmingCharacters(in: .whitespacesAndNewlines).utf16.count <= 64 else {
             throw Failure(kind: .validation, message: "Search text must be 64 UTF-16 units or fewer.")
         }
@@ -3344,28 +3348,43 @@ public struct PulseAPIClient: Sendable {
             let ownerId: String?
             let searchQuery: String?
             let requestCursor: String?
+            let searchRoomId: String?
+            let searchTopicId: String?
         }
         guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let path = Self.searchPath(userId: userId, query: query) + (cursor.map { "&cursor=\(q($0))" } ?? "")
+        let path = Self.searchPath(userId: userId, query: query) + (cursor.map { "&cursor=\(q($0))" } ?? "") +
+            (room.map { "&roomId=\(q($0))" } ?? "") + (topic.map { "&topicId=\(q($0))" } ?? "")
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
         let data = try await send(request, rejectsRedirects: true)
         let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let scope = try decoder.decode(Scope.self, from: data)
-        if raw?.keys.contains("searchScopeVersion") == true || raw?.keys.contains("ownerId") == true {
+        if room != nil || raw?.keys.contains("searchScopeVersion") == true || raw?.keys.contains("ownerId") == true {
             guard scope.searchScopeVersion == 1, scope.ownerId == userId,
-                  scope.searchQuery?.utf8.elementsEqual(query.utf8) == true,
-                  scope.requestCursor == (cursor ?? "") else {
+                  scope.searchQuery?.utf8.elementsEqual(query.utf8) == true, scope.requestCursor == (cursor ?? ""),
+                  room == nil || (scope.searchRoomId == room && scope.searchTopicId == (topic ?? "")) else {
                 throw Failure(kind: .validation, message: "Search response did not confirm this request.")
             }
         }
         let page = try decoder.decode(WireSearchPage.self, from: data)
         guard page.messages != nil else { throw Failure(kind: .server, message: "Search results are missing.") }
-        if requirePagination {
+        if requirePagination || room != nil {
             try validateFeedPage(version: page.feedPageVersion, more: page.hasMore, next: page.nextCursor, cursor: cursor)
             guard let rows = page.messages, rows.count <= 30, Set(rows.map(\.id)).count == rows.count,
                   rows.allSatisfy({ !$0.id.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !$0.conversationId.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) else {
                 throw Failure(kind: .validation, message: "Invalid search page identities.")
+            }
+            if let room {
+                let positions = rows.compactMap { hit -> PulseHistoryCursor? in
+                    guard hit.conversationId == room, topic == nil || hit.topicId == topic,
+                          !hit.id.hasPrefix("local_"), hit.viewOnce == false, hit.deletedAt == nil,
+                          hit.imagePath == nil, hit.filePath == nil, hit.payload == nil,
+                          let date = hit.createdAt, PulseFormat.date(date) != nil else { return nil }
+                    return PulseHistoryCursor(createdAt: date, id: hit.id)
+                }
+                guard positions.count == rows.count, zip(positions, positions.dropFirst()).allSatisfy({ $0.1.precedes($0.0) }) else {
+                    throw Failure(kind: .validation, message: "The room search lost its scope.")
+                }
             }
         }
         try Task.checkCancellation()
