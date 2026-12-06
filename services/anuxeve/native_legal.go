@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -12,6 +13,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"syscall"
 	"time"
 	"unicode"
 	"unicode/utf8"
@@ -75,17 +77,34 @@ func nativeLegalExactObject(raw []byte, expected ...string) (map[string]json.Raw
 	return fields, true
 }
 
-func loadNativeLegalRelease(path string, now time.Time) (*nativeLegalRelease, error) {
-	if path == "" {
+const (
+	nativeLegalManifestPath = "ANUXEVE_APPROVED_POLICY_FILE"
+	nativeLegalManifestSHA  = "ANUXEVE_APPROVED_POLICY_SHA256"
+)
+
+var nativeLegalReleaseDigest = regexp.MustCompile(`^[a-f0-9]{64}$`)
+var errNativeLegalApprovalMissing = errors.New("policy_release_approval_missing")
+var errNativeLegalApprovalMismatch = errors.New("policy_release_approval_digest_mismatch")
+var errNativeLegalManifestInvalid = errors.New("policy_release_manifest_unavailable_or_invalid")
+
+func loadConfiguredNativeLegalRelease(now time.Time) (*nativeLegalRelease, error) {
+	return loadNativeLegalRelease(os.Getenv(nativeLegalManifestPath), os.Getenv(nativeLegalManifestSHA), now)
+}
+
+func loadNativeLegalRelease(path, expectedDigest string, now time.Time) (*nativeLegalRelease, error) {
+	if path == "" && expectedDigest == "" {
 		return nil, nil
 	}
+	if path == "" || !nativeLegalReleaseDigest.MatchString(expectedDigest) {
+		return nil, errNativeLegalApprovalMissing
+	}
 	const limit = 512 << 10
-	bad := errors.New("approved policy release is unavailable or invalid")
+	bad := errNativeLegalManifestInvalid
 	info, err := os.Stat(path)
 	if err != nil || !info.Mode().IsRegular() || info.Size() > limit || info.Size() == 0 {
 		return nil, bad
 	}
-	f, err := os.Open(path)
+	f, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NONBLOCK, 0)
 	if err != nil {
 		return nil, bad
 	}
@@ -96,9 +115,15 @@ func loadNativeLegalRelease(path string, now time.Time) (*nativeLegalRelease, er
 	}
 	raw, err := io.ReadAll(io.LimitReader(f, limit+1))
 	final, statErr := f.Stat()
-	if err != nil || statErr != nil || len(raw) > limit || !utf8.Valid(raw) ||
+	if err != nil || statErr != nil || len(raw) > limit || int64(len(raw)) != current.Size() || !utf8.Valid(raw) ||
 		final.Size() != current.Size() || !final.ModTime().Equal(current.ModTime()) {
 		return nil, bad
+	}
+	// A manifest cannot approve itself by claiming state=approved and
+	// supplying hashes of its own documents. Pin the exact reviewed bytes.
+	digest := sha256.Sum256(raw)
+	if subtle.ConstantTimeCompare([]byte(hex.EncodeToString(digest[:])), []byte(expectedDigest)) != 1 {
+		return nil, errNativeLegalApprovalMismatch
 	}
 	root, ok := nativeLegalExactObject(raw, "state", "revision", "effectiveDate", "approvalRef", "documents")
 	if !ok {

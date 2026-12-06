@@ -600,6 +600,10 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)==2&&os.Args[1]=="policy-readiness"{
+  if !writeNativePolicyReadiness(os.Stdout,time.Now()){os.Exit(1)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="history-group-archive-rehearsal"{
   if !writeNativeGroupArchiveRehearsal(os.Stdout){os.Exit(1)}
   return
@@ -672,7 +676,7 @@ func main(){
  billingCancel()
  if billingErr!=nil{log.Print("Native store billing unavailable until its operator configuration and schema are ready")}
  s.billing=billing
- legal,legalErr:=loadNativeLegalRelease(os.Getenv("ANUXEVE_APPROVED_POLICY_FILE"),time.Now())
+ legal,legalErr:=loadConfiguredNativeLegalRelease(time.Now())
  if legalErr!=nil{log.Print("Approved Terms & Policies are unavailable")}
  s.legal=legal
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"

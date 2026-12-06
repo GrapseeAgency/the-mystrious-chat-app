@@ -81,7 +81,7 @@ func writeNativeMembershipReadiness(output io.Writer) bool {
 			}
 		}
 	}
-	legal,legalErr:=loadNativeLegalRelease(os.Getenv("ANUXEVE_APPROVED_POLICY_FILE"),time.Now())
+	legal,legalErr:=loadConfiguredNativeLegalRelease(time.Now())
 	if legalErr!=nil||legal.checkoutPolicyVersion()==""{
 		r.Missing=append(r.Missing,"approved_checkout_policy_release")
 	}else if oneOf(r.Mode,"production","review"){

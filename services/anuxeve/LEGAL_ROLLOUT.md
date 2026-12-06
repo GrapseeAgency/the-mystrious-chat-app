@@ -7,9 +7,21 @@ The app does not claim that opening a document constitutes acceptance.
 
 The default is no published policies. An authorized operator must first obtain
 owner/legal approval for the exact text, approved effective date, and the
-public HTTPS gateway address. Mount an approved release file and set
-`ANUXEVE_APPROVED_POLICY_FILE` only during a separately authorized rollout.
-The file is not sourced from a repository draft or obtained from a URL.
+public HTTPS gateway address. During a separately authorized rollout, mount
+the approved release file and set both `ANUXEVE_APPROVED_POLICY_FILE` and
+`ANUXEVE_APPROVED_POLICY_SHA256`. The latter must come from the exact file
+recorded at approval, including its whitespace and all metadata. Do not
+derive a replacement approval digest from a file found on the running
+server. An absent or mismatched pin leaves public legal routes and new
+checkout closed. The file is not sourced from a repository draft or obtained
+from a URL.
+
+Run `policy-readiness` in the intended environment to check the pin, the
+manifest and the document set without starting the service or publishing
+anything. It reports whether approved public documents and checkout policy
+documents are locally available. The full-set verdict also checks Community
+Guidelines and Subscription Terms. It prints no bodies or approval references.
+A local pass is not a legal review, a checkout approval, or a rollout decision.
 
 The release JSON has `state` (exactly `approved`), `revision` (unique release
 identifier), `effectiveDate` (UTC date in YYYY-MM-DD), `approvalRef` (private
