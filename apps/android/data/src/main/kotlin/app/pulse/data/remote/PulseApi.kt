@@ -483,7 +483,7 @@ class PulseApi(
                 }
                 JsonPrimitive(true)->{
                     require(alert.validProof(owner,room,call,kind,expiry,System.currentTimeMillis())){"Call alert unavailable."}
-                    requireNotNull(app.pulse.domain.sync.messageExpiryEpochMs(expiry))
+                    minOf(alert.expiresMs, requireNotNull(app.pulse.domain.sync.messageExpiryEpochMs(expiry)))
                 }
                 else->error("Call alert state not confirmed.")
             }

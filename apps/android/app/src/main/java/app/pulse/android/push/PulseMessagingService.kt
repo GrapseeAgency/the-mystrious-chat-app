@@ -119,7 +119,8 @@ class PulseMessagingService : FirebaseMessagingService() {
         }
         // Modern message pushes are data-only, so cold-process delivery reaches
         // this guard too. Loading the durable owner must not depend on a UI
-        // having started the repository. No network work blocks the FCM callback.
+        // having started the repository. Only a bound call may make a
+        // short, optional signed read before presenting its generic alert.
         val owner = repository.viewerId ?: runCatching { kotlinx.coroutines.runBlocking {
             kotlinx.coroutines.withTimeoutOrNull(2_000) { prefs.viewerId.first() }
         } }.getOrNull()
@@ -225,6 +226,24 @@ class PulseMessagingService : FirebaseMessagingService() {
                 if (handledInApp) return
                 if(alert!=null && !alert.validFor(repository.viewerId ?: owner,
                     app.pulse.core.PulseEndpoints.gatewayHttpUrl.takeIf{it.isNotBlank()} ?: gateway))return
+                // A provider can finish delivering after the caller hangs
+                // up. If an existing signed gateway is already bound, use its
+                // exact ring receipt to avoid posting a known-ended call. A
+                // cold or offline client keeps the generic alert; tap still
+                // requires a fresh receipt, and never answers the call.
+                val confirmedUntil = if (alert != null) {
+                    val proofApi = repository.boundNativeCallAlerts()
+                    val receipt = if (proofApi != null && proofApi.viewerId == alert.recipient) runCatching {
+                        kotlinx.coroutines.runBlocking {
+                            kotlinx.coroutines.withTimeoutOrNull(900) { proofApi.nativeCallAlertState(alert) }
+                        }
+                    }.getOrNull() else null
+                    if (receipt?.isSuccess == true && receipt.getOrNull() == null) return
+                    receipt?.getOrNull()
+                } else null
+                val now = System.currentTimeMillis()
+                if (alert != null && (nativeScope?.invoke() != true || !alert.validFor(owner, gateway, now) ||
+                    (confirmedUntil != null && confirmedUntil <= now))) return
                 val callerName = data["callerName"].orEmpty()
                 val callKind = data["callKind"] ?: "voice"
                 CallRingNotifier.showIncoming(
@@ -239,7 +258,7 @@ class PulseMessagingService : FirebaseMessagingService() {
                     },
                     conversationId = conversationId,
                     notificationId = CALL_NOTIFICATION_BASE + (conversationId?.hashCode()?.and(0x3FFFFFFF) ?: 0),
-                    timeoutMillis = deadline?.let { it - System.currentTimeMillis() } ?: 45_000,
+                    timeoutMillis = deadline?.let { minOf(it, confirmedUntil ?: it) - now } ?: 45_000,
                     nativeAlert=alert,
                     canPresentNative = { nativeScope?.invoke() == true },
                 )

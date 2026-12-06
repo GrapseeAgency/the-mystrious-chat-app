@@ -177,16 +177,30 @@ struct RootView: View {
                 session?.viewer?.id == owner && session?.ready == true && session?.isForeground == true && session?.connected == true
             }
             PulseReminderNotificationDelegate.shared.foregroundNativeRing = { [weak session, weak prefs] alert in
-                guard let session, let prefs, session.ready, session.viewer?.id == alert.recipient,
-                      !PulseAppLock.shared.needsLock,
-                      PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin),
-                      !prefs.isQuietHoursNow, prefs.presenceMode != "dnd",
-                      !Self.mutedForForegroundAlert(alert.roomId, in: session) else { return [] }
-                if alert.kind == "gcall", let ring = session.groupCallEngine?.ring,
-                   ring.conversationId == alert.roomId, ring.callId == alert.callId { return [] }
-                if alert.kind == "call", let call = session.callEngine,
-                   call.state == .incomingRinging, call.activeCallId == alert.callId,
-                   call.activeCallConversationId == alert.roomId { return [] }
+                guard let session, let prefs else { return [] }
+                let api = session.api, generation = session.sessionGeneration, store = session.store
+                func canPresent() -> Bool {
+                    guard session.ready, session.isForeground,
+                          session.ownsSignedRoomRead(api, generation: generation, store: store),
+                          alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString),
+                          !PulseAppLock.shared.needsLock,
+                          PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin),
+                          !prefs.isQuietHoursNow, prefs.presenceMode != "dnd",
+                          !Self.mutedForForegroundAlert(alert.roomId, in: session) else { return false }
+                    if alert.kind == "gcall", let ring = session.groupCallEngine?.ring,
+                       ring.conversationId == alert.roomId, ring.callId == alert.callId { return false }
+                    if alert.kind == "call", let call = session.callEngine,
+                       call.state == .incomingRinging, call.activeCallId == alert.callId,
+                       call.activeCallConversationId == alert.roomId { return false }
+                    return true
+                }
+                guard canPresent() else { return [] }
+                do {
+                    guard let until = try await api.nativeCallAlertState(alert, timeoutCap: 0.9),
+                          until > Date() else { return [] }
+                } catch is CancellationError { return [] }
+                catch { /* Unreachable or unsupported gateway: keep the safe generic fallback. */ }
+                guard !Task.isCancelled, canPresent() else { return [] }
                 return prefs.soundOn && prefs.notifSound ? [.banner, .list, .sound] : [.banner, .list]
             }
             // Go snapshots do not produce socket arrival banners, so APNs

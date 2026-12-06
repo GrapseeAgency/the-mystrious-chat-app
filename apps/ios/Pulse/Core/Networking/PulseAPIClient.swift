@@ -222,7 +222,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// An exact authenticated not-ringing receipt returns nil; unknowns throw.
-    func nativeCallAlertState(_ alert:PulseNativeCallAlert) async throws->Date?{
+    func nativeCallAlertState(_ alert:PulseNativeCallAlert, timeoutCap:TimeInterval=6) async throws->Date?{
         struct Receipt:Decodable{
             let version:Int
             let ownerId:String,conversationId:String,callId:String,kind:String
@@ -231,7 +231,7 @@ public struct PulseAPIClient: Sendable {
         }
         func unavailable()->Failure {Failure(kind:.validation,message:"Call alert unavailable.")}
         guard alert.validFor(owner:userId,gateway:baseURL.absoluteString) else{throw unavailable()}
-        let receipt:Receipt=try await signedFreshRead("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))")
+        let receipt:Receipt=try await signedFreshRead("/api/v2/native-call-alerts/\(q(alert.callId))?kind=\(q(alert.kind))&roomId=\(q(alert.roomId))", timeoutCap:timeoutCap)
         try Task.checkCancellation()
         let now=Date()
         guard receipt.version==1,receipt.ownerId==userId,receipt.conversationId==alert.roomId,
@@ -242,7 +242,7 @@ public struct PulseAPIClient: Sendable {
         }
         guard let expires=PulseFormat.date(receipt.expiresAt),expires>now,
               expires.timeIntervalSince(now)<=120 else{throw unavailable()}
-        return expires
+        return min(expires,alert.expires)
     }
 
     func anuxeveCallFeed(after: Int64, retainedCallId: String? = nil) async throws -> AnuxeveNativeCallFeed {

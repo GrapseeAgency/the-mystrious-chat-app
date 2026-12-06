@@ -71,3 +71,10 @@ start workers, inspect account rows, apply schema, contact either provider,
 or send notifications. Output is limited to booleans and stable blocker codes.
 Both platforms must be locally ready for a successful exit. Local readiness
 does not establish console permissions, device registration or live delivery.
+
+On receipt, an already signed-in Android app and a foreground iOS app can
+make a short read of the exact ring. An authoritative not-ringing receipt
+suppresses a stale banner; unavailable reads keep the authenticated generic
+fallback. Taps still require their own fresh receipt. The receipt cannot extend
+the original alert deadline. This does not change iOS system presentation of
+an APNs alert while the app is in the background.
