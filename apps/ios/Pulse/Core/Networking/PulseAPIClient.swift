@@ -1517,7 +1517,7 @@ public struct PulseAPIClient: Sendable {
     public func createConversation(memberIds: [String], isGroup: Bool, name: String? = nil) async throws -> WireConversationSummary {
         var body: [String: Any] = ["creatorId": userId, "memberIds": memberIds, "isGroup": isGroup]
         if let name { body["name"] = name }
-        if !isGroup { return try WireConversationEnvelope.extract(from: try await postRaw("/api/conversations", body: body)) }
+        if !isGroup { return try WireConversationEnvelope.extract(from: try await postRaw("/api/conversations", body: body, rejectsRedirects: true)) }
         let intent = groupCreationIntent(memberIds: memberIds, name: name)
         let id = try await creationOperations.begin(intent)
         body["clientId"] = id

@@ -29,6 +29,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,7 +86,6 @@ internal fun MirrorUserPage(
     userId: String,
     viewerId: String,
     repository: PulseRepository,
-    conversations: List<Conversation>,
     presence: Set<String>,
     onDismiss: () -> Unit,
     onOpenConversation: (String) -> Unit,
@@ -229,17 +229,57 @@ internal fun MirrorUserPage(
     }
 
     val user = profile
+    val presentedUser by rememberUpdatedState(userId)
+    val roomBinder=remember(repository,viewerId,userId,ownerEpoch){repository.boundProfileRooms()}
+    var profileRooms by remember(roomBinder,userId){mutableStateOf<List<Conversation>?>(null)}
+    var roomDeadline by remember(roomBinder,userId){mutableStateOf(0L)}
+    var roomError by remember(roomBinder,userId){mutableStateOf<String?>(null)}
+    fun canUseRooms()=presentedUser==userId&&viewerId!=userId&&profile?.id==userId&&blockKnown&&!blocked&&!blockBusy&&roomBinder!=null&&
+        ownerEpoch!=null&&roomBinder.attachmentSessionKey()==ownerEpoch&&repository.attachmentSessionKey()==ownerEpoch&&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(roomBinder,user?.id,blockKnown,blocked,blockBusy,phase){
+        val owned=roomBinder ?: return@LaunchedEffect
+        if(!canUseRooms()){profileRooms=null;roomDeadline=0L;roomError=null;return@LaunchedEffect}
+        while(canUseRooms()){
+            val started=android.os.SystemClock.elapsedRealtime()
+            val result=owned.profileRooms(userId)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if(!canUseRooms())return@LaunchedEffect
+            val deadline=started+25_000L
+            profileRooms=result.getOrNull()?.takeIf{deadline>android.os.SystemClock.elapsedRealtime()}
+            roomDeadline=if(profileRooms==null)0L else deadline
+            roomError=if(profileRooms==null)"Shared rooms couldn’t be confirmed." else null
+            delay((started + 15_000L - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(1_000L))
+        }
+    }
+    LaunchedEffect(roomDeadline){
+        val deadline=roomDeadline
+        if(deadline==0L)return@LaunchedEffect
+        delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if(roomDeadline==deadline){profileRooms=null;roomDeadline=0L}
+    }
+    val freshRooms=profileRooms.takeIf{canUseRooms()&&roomDeadline>android.os.SystemClock.elapsedRealtime()}
+    fun openReviewedRoom(room:Conversation){
+        val owned=roomBinder ?: return
+        if(dmBusy||!canUseRooms()||roomDeadline<=android.os.SystemClock.elapsedRealtime()||
+           profileRooms?.none{it.id==room.id}!=false)return
+        dmBusy=true;roomError=null
+        actionScope.launch{
+            try{
+                val reviewed=owned.confirmProfileRoom(userId,room.id,room.isGroupish)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(canUseRooms())reviewed.fold(onSuccess={onOpenConversation(it.id)},onFailure={
+                    profileRooms=null;roomDeadline=0L;roomError="This room couldn’t be confirmed as shared."
+                })
+            }finally{dmBusy=false}
+        }
+    }
     val presenceVisible=phase.isAtLeast(Lifecycle.State.RESUMED)&&presenceFresh
     val online=presenceVisible&&user?.lastSeenIso!=null&&presence.contains(userId)&&
         !setOf("away","offline").contains(user?.availability)
     // groups where BOTH the viewer and this person are members (real overlap)
-    val sharedGroups = conversations
-        .filter { it.isGroupish && it.members.any { m -> m.id == userId } }
-        .take(6)
-    // existing 1:1 DM with this person, when one is already on the wire
-    val existingDm = conversations.firstOrNull { convo ->
-        !convo.isGroupish && !convo.isSelf && convo.members.any { it.id == userId }
-    }
+    val sharedGroups = freshRooms.orEmpty().filter { it.isGroupish }.take(6)
+    val existingDm = freshRooms?.firstOrNull { !it.isGroupish }
     val isSelf = userId == viewerId
 
     val profileAccent = BotanicalChrome.accent
@@ -468,7 +508,7 @@ internal fun MirrorUserPage(
                         }
                         Spacer(Modifier.height(12.dp))
                         // shared groups (real membership overlap)
-                        Column(
+                        if(!isSelf) Column(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
                                 .background(BotanicalChrome.field).padding(6.dp),
                         ) {
@@ -479,7 +519,7 @@ internal fun MirrorUserPage(
                             )
                             if (sharedGroups.isEmpty()) {
                                 Text(
-                                    "No shared groups yet - say hello in a room you both joined.",
+                                    roomError ?: if(freshRooms==null)"Checking shared groups…" else "No shared groups yet.",
                                     color = secondaryInk, fontSize = 12.sp,
                                     modifier = Modifier.padding(horizontal = 10.dp).padding(bottom = 10.dp),
                                 )
@@ -487,7 +527,7 @@ internal fun MirrorUserPage(
                                 for (room in sharedGroups) {
                                     Row(
                                         Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                                            .clickable { onOpenConversation(room.id) }
+                                            .clickable(enabled=!dmBusy) { openReviewedRoom(room) }
                                             .padding(horizontal = 8.dp, vertical = 6.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -516,7 +556,7 @@ internal fun MirrorUserPage(
                                 Box(Modifier.padding(horizontal = 10.dp).height(1.dp).fillMaxWidth().background(MirrorArt.Hairline))
                                 Row(
                                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-                                        .clickable { onOpenConversation(existingDm.id) }
+                                        .clickable(enabled=!dmBusy) { openReviewedRoom(existingDm) }
                                         .padding(horizontal = 8.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -538,24 +578,21 @@ internal fun MirrorUserPage(
                             Row(
                                 Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(16.dp))
                                     .background(if (dmBusy || isSelf) BotanicalChrome.field else profileAccent)
-                                    .clickable(enabled = !isSelf && !dmBusy) {
-                                        val epoch = ownerEpoch ?: return@clickable
-                                        if (repository.attachmentSessionKey() != epoch) return@clickable
-                                        val owned = repository.boundToCurrentAccount()
-                                        dmBusy = true
+                                    .clickable(enabled = !isSelf && !dmBusy && canUseRooms()) {
+                                        val owned=roomBinder ?: return@clickable
+                                        if(!canUseRooms())return@clickable
+                                        if(existingDm!=null){openReviewedRoom(existingDm);return@clickable}
+                                        dmBusy=true
                                         actionScope.launch {
                                             try {
-                                                val target = existingDm ?: owned.createDm(userId).getOrThrow()
+                                                val target=owned.openProfileDm(userId,::canUseRooms).getOrThrow()
                                                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                                if (repository.attachmentSessionKey() == epoch) onOpenConversation(target.id)
-                                            } catch (cancelled: kotlinx.coroutines.CancellationException) {
-                                                throw cancelled
-                                            } catch (error: Exception) {
-                                                if (repository.attachmentSessionKey() == epoch) android.widget.Toast.makeText(context,
-                                                    error.message ?: "Could not open chat", android.widget.Toast.LENGTH_LONG).show()
-                                            } finally {
-                                                if (repository.attachmentSessionKey() == epoch) dmBusy = false
-                                            }
+                                                if(canUseRooms())onOpenConversation(target.id)
+                                            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+                                            catch(error:Exception){
+                                                if(canUseRooms())android.widget.Toast.makeText(context,
+                                                    error.message ?: "Could not open chat",android.widget.Toast.LENGTH_LONG).show()
+                                            }finally{dmBusy=false}
                                         }
                                     }
                                     .padding(horizontal = 12.dp),

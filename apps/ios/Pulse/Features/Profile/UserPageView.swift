@@ -148,7 +148,7 @@ struct UserPageView: View {
             presenceFresh=false
             messageTask?.cancel();blockTask?.cancel();roomTask?.cancel();model.retireSharedRooms()
         }
-        .onChange(of: session.sessionGeneration) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
+        .onChange(of: profileScope) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
     }
 
     @ViewBuilder
@@ -464,14 +464,14 @@ struct UserPageView: View {
         return VStack(spacing: 8) {
             if !isViewer {
                 Button {
-                    guard messageTask == nil, blockTask == nil else { return }
+                    guard messageTask == nil, blockTask == nil, let scope=sharedRoomScope else { return }
                     session.noteRoomNavigationIntent()
-                    let epoch = session.sessionGeneration, navigation = session.roomNavigationGeneration
+                    let navigation = session.roomNavigationGeneration
                     messageTask = Task { @MainActor in
                         defer { messageTask = nil }
                         guard session.roomNavigationGeneration == navigation else { return }
                         if let conversation = await model.message(), !Task.isCancelled,
-                           session.sessionGeneration == epoch, session.roomNavigationGeneration == navigation {
+                           sharedRoomScope==scope,session.roomNavigationGeneration==navigation {
                             onOpenRoom(conversation)
                         }
                     }
@@ -694,21 +694,29 @@ final class UserPageModel: ObservableObject {
 
     /// Return the confirmed DM to the owning view; it knows which tab must open.
     func message() async -> WireConversationSummary? {
-        guard let session, !messaging, let viewer = session.viewer else { return nil }
-        let api = session.api, epoch = session.sessionGeneration, target = userId
-        messaging = true
-        defer { messaging = false }
+        guard let session, !messaging, let viewer = session.viewer,let store=session.store,
+              user?.id==userId,blockKnown,!blocked,!blockBusy else { return nil }
+        let api=session.api,epoch=session.sessionGeneration,target=userId,revision=profileRevision
+        func owns()->Bool{
+            !Task.isCancelled && session.isForeground && isConfigured(epoch:epoch,target:target) && profileRevision==revision &&
+                user?.id==target && blockKnown && !blocked && !blockBusy &&
+                session.ownsSignedRoomRead(api,generation:epoch,store:store)
+        }
+        guard owns() else{return nil}
+        messaging=true
+        defer{messaging=false}
         do {
             let conv = try await PulseConversationNavigation.create(viewerId: viewer.id,
                 memberIds: [target], isGroup: false) {
-                try await api.createConversation(memberIds: [target], isGroup: false)
+                guard owns() else{throw CancellationError()}
+                return try await api.createConversation(memberIds:[target],isGroup:false)
             }
-            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target else { return nil }
+            guard owns() else{return nil}
             PulseHaptics.success()
             session.noteInboxChanged()
             return conv
         } catch {
-            guard !Task.isCancelled, session.sessionGeneration == epoch, userId == target else { return nil }
+            guard owns() else{return nil}
             session.toasts.show(ChatsViewModel.describe(error))
             return nil
         }

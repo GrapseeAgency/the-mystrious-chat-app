@@ -482,6 +482,13 @@ interface PulseRepository {
     suspend fun checkHandle(handle: String): Result<HandleCheck>
     /** Case-insensitive name lookup (onboarding "that's me - log in"); null when free. */
     suspend fun lookupUserByName(name: String): Result<User?>
+    fun boundProfileRooms(): PulseRepository? = null
+    suspend fun profileRooms(peer:String):Result<List<Conversation>> =
+        Result.failure(UnsupportedOperationException("Shared rooms unavailable"))
+    suspend fun confirmProfileRoom(peer:String,room:String,group:Boolean):Result<Conversation> =
+        Result.failure(UnsupportedOperationException("Shared room unavailable"))
+    suspend fun openProfileDm(peer:String,owns:()->Boolean):Result<Conversation> =
+        Result.failure(UnsupportedOperationException("Direct chat unavailable"))
     suspend fun createDm(otherUserId: String): Result<Conversation>
     suspend fun createGroup(name: String, memberIds: List<String>): Result<Conversation>
 

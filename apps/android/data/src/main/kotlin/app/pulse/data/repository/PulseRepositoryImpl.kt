@@ -2836,6 +2836,62 @@ class PulseRepositoryImpl constructor(
                 else Result.failure(OnboardingError.of(r))
         }
 
+    override fun boundProfileRooms(): PulseRepository? {
+        val binding=captureSignedGateway() ?: return null
+        val owner=binding.account.owner
+        val epoch=binding.account.epoch
+        fun active()=foregroundProcess()&&signedGatewayCurrent(binding)
+        fun unavailable()=IllegalStateException("Reopen this profile in the original signed-in session.")
+        fun matches(dto:ConversationSummaryDto,peer:String,group:Boolean):Boolean{
+            val ids=dto.members.map{it.id}
+            return dto.id.isNotBlank()&&dto.isSelf!=true&&dto.isGroup==group&&owner in ids&&peer in ids&&
+                ids.distinct().size==ids.size&&(group||ids.size==2)
+        }
+        return object:PulseRepository by this@PulseRepositoryImpl{
+            override fun attachmentSessionKey():String?=epoch.takeIf{signedGatewayCurrent(binding)}
+            override fun boundProfileRooms():PulseRepository?=this.takeIf{signedGatewayCurrent(binding)}
+            override suspend fun profileRooms(peer:String):Result<List<Conversation>>{
+                if(!active()||peer.isBlank()||peer==owner)return Result.failure(unavailable())
+                val result=signedGatewayResult(inSignedGateway(binding){it.conversations(owner)})
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!active())return Result.failure(unavailable())
+                return result.mapCatching{page->page.conversations.filter{matches(it,peer,it.isGroup)}.map{it.toDomain(owner)}}
+            }
+            override suspend fun confirmProfileRoom(peer:String,room:String,group:Boolean):Result<Conversation>{
+                if(!active()||peer.isBlank()||peer==owner||room.isBlank())return Result.failure(unavailable())
+                val review=conversationSnapshots.beginRead(room)
+                val result=signedGatewayResult(inSignedGateway(binding){it.conversationDetail(room,owner)})
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!active()||!conversationSnapshots.isCurrent(review))return Result.failure(unavailable())
+                val dto=result.getOrElse{return Result.failure(it)}
+                if(dto.id!=room||!matches(dto,peer,group))return Result.failure(IllegalStateException("Both memberships couldn’t be confirmed."))
+                return try{
+                    Result.success(cacheConversation(dto,owner,epoch,read=review,binding=binding))
+                }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+                 catch(failure:Exception){Result.failure(failure)}
+            }
+            override suspend fun openProfileDm(peer:String,owns:()->Boolean):Result<Conversation>{
+                if(!active()||!owns()||peer.isBlank()||peer==owner)return Result.failure(unavailable())
+                val receipt=inSignedGateway(binding){client->
+                    if(!active()||!owns()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Review the original profile.")
+                    else client.createConversation(owner,listOf(peer),false,null)
+                }
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if(!active()||!owns())return Result.failure(unavailable())
+                return when(receipt){
+                    is PulseResult.Success->{
+                        if(!matches(receipt.value,peer,false))Result.failure(IllegalStateException("Direct chat participants weren’t confirmed."))
+                        else try{
+                            Result.success(cacheConversation(receipt.value,owner,epoch,binding=binding))
+                        }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+                         catch(failure:Exception){Result.failure(failure)}
+                    }
+                    is PulseResult.Failure->Result.failure(apiExceptionOf(receipt))
+                }
+            }
+        }
+    }
+
     override suspend fun createDm(otherUserId: String): Result<Conversation> = createConversation(listOf(otherUserId), isGroup = false, name = null)
     override suspend fun createGroup(name: String, memberIds: List<String>): Result<Conversation> = createConversation(memberIds, isGroup = true, name = name)
 

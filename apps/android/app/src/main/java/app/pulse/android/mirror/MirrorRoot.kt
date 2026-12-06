@@ -1124,7 +1124,6 @@ internal fun MirrorRoot(
                 userId = userPageFor!!,
                 viewerId = viewerId.orEmpty(),
                 repository = repository,
-                conversations = conversations,
                 presence = presence,
                 onDismiss = { userPageFor = null },
                 onOpenConversation = { conversationId ->
