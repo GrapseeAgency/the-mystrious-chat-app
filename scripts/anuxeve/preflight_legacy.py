@@ -233,6 +233,63 @@ def stable_history_key(domain, namespace, legacy_id):
     )).hexdigest()
 
 
+def group_roster_plan(db, links, snapshot_hash, map_hash, namespace):
+    columns = {row[1] for row in db.execute('PRAGMA table_info("Conversation")')}
+    if "name" not in columns:
+        raise ManifestError("group_plan_source_schema_incomplete")
+    rows = db.execute("""
+        SELECT c.id,c.name,c.isSelf,c.appKey,p.userId,p.role,
+            EXISTS(SELECT 1 FROM ConversationParticipant l
+                JOIN UserBlock b ON b.blockerId=l.userId
+                JOIN ConversationParticipant r ON r.conversationId=l.conversationId AND r.userId=b.blockedId
+                WHERE l.conversationId=c.id)
+        FROM Conversation c LEFT JOIN ConversationParticipant p ON p.conversationId=c.id
+        WHERE c.isGroup=1 ORDER BY c.id COLLATE BINARY,p.userId COLLATE BINARY
+    """)
+    groups, counts, target_keys = [], Counter(), set()
+    seats = 0
+    for source_room, roster in groupby(rows, key=lambda row: row[0]):
+        _, name, self_room, app_key, account, role, blocked = next(roster)
+        members = []
+        invalid = False
+        def add_member(account, role):
+            nonlocal invalid
+            if account not in links or role not in ("admin", "member"):
+                invalid = True
+            elif len(members) <= 250:
+                members.append({"account_id": links[account], "role": role})
+        add_member(account, role)
+        for _, _, _, _, account, role, _ in roster:
+            add_member(account, role)
+        if self_room != 0 or app_key is not None:
+            counts["nonordinary_groups_excluded"] += 1
+        elif not isinstance(name, str) or not 1 <= len(name.strip()) <= 60 or len(name) > 60 or "\x00" in name:
+            counts["groups_with_invalid_name"] += 1
+        elif blocked:
+            counts["groups_with_source_blocks"] += 1
+        elif invalid or not 1 <= len(members) <= 250 or len({m["account_id"] for m in members}) != len(members):
+            counts["groups_with_invalid_roster"] += 1
+        elif not any(m["role"] == "admin" for m in members):
+            counts["groups_without_admin"] += 1
+        else:
+            if not isinstance(source_room, str) or not SOURCE_ACCOUNT_ID.fullmatch(source_room):
+                raise ManifestError("invalid_group_plan_source_identity")
+            room = "g_" + stable_history_key("anuxeve-history-group-v1", namespace, source_room)[:32]
+            if room in target_keys:
+                raise ManifestError("group_plan_candidate_identity_collision")
+            target_keys.add(room)
+            seats += len(members)
+            if seats > 100000 or len(groups) >= 10000:
+                raise ManifestError("group_plan_scope_too_large")
+            members.sort(key=lambda row: row["account_id"])
+            groups.append({"room_id": room, "members": members})
+    if not groups:
+        raise ManifestError("group_plan_no_candidates")
+    groups.sort(key=lambda row: row["room_id"])
+    return {"version": 1, "snapshot_sha256": snapshot_hash, "owner_map_sha256": map_hash,
+            "source_namespace": namespace, "groups": groups}, dict(counts)
+
+
 LEGACY_MESSAGE_UTC = re.compile(
     r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}:[0-9]{2}"
     r"(?:\.[0-9]{1,6})?(?:Z|\+00:00)?"
@@ -704,8 +761,8 @@ def has_sidecars(path):
 
 def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None,
             message_plan_path=None, source_namespace=None, include_photos=False, *,
-            verify_message_plan_path=None, expected_message_plan_sha256=None):
-    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None):
+            verify_message_plan_path=None, expected_message_plan_sha256=None, group_plan_path=None):
+    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None or group_plan_path is not None):
         raise ManifestError("message_plan_verify_requires_read_only_mode")
     message_scope_requested = message_plan_path is not None or verify_message_plan_path is not None
     signature = identity(path)
@@ -727,6 +784,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     map_report = None
     media_report = None
     pair_document = None
+    group_document = None
+    group_exclusions = {}
     message_document = None
     excluded_messages = None
     timestamp_ties = None
@@ -751,13 +810,17 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             checks = {name: db.execute(sql).fetchone()[0] for name, sql in CHECKS.items()}
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
-                if pair_plan_path is None and not message_scope_requested:
+                if pair_plan_path is None and not message_scope_requested and group_plan_path is None:
                     map_report = inspect_account_map(db, account_map, snapshot_hash)
                 else:
                     links, map_digest = read_account_map(account_map, snapshot_hash, return_digest=True)
                     map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
                     if not orphan_rows and map_report.get("coverage_complete"):
-                        pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
+                        if group_plan_path is not None:
+                            group_document, group_exclusions = group_roster_plan(
+                                db, links, snapshot_hash, map_digest, source_namespace)
+                        if pair_plan_path is not None or message_scope_requested:
+                            pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
                         if message_scope_requested:
                             (message_document, excluded_messages, timestamp_ties,
                              unread_counts, photo_counts, order_report) = direct_message_plan(
@@ -772,6 +835,9 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         raise ManifestError("pair_plan_source_checks_incomplete")
     if message_scope_requested and message_document is None:
         raise ManifestError("message_plan_source_checks_incomplete")
+    if group_plan_path is not None and group_document is None:
+        raise ManifestError("group_plan_source_checks_incomplete")
+    group_report = None
     pair_report = None
     message_report = None
     if pair_plan_path is not None:
@@ -797,9 +863,17 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             **({"reviewed_source_plan_matches": True} if verify_message_plan_path is not None else {}),
             "authorizes_import": False,
         }
+    if group_plan_path is not None:
+        group_report = {
+            "group_count": len(group_document["groups"]),
+            "excluded_groups_by_reason": group_exclusions,
+            "group_plan_sha256": write_private_history_scope(group_plan_path, group_document, "group_plan"),
+            "authorizes_import": False,
+        }
     return {
         "snapshot_sha256": snapshot_hash,
         **({"direct_pair_plan": pair_report} if pair_report is not None else {}),
+        **({"group_roster_plan": group_report} if group_report is not None else {}),
         **({"direct_message_plan": message_report} if message_report is not None else {}),
         **({"account_map": map_report} if account_map is not None else {}),
         **({"media_backup": media_report} if media_manifest is not None else {}),
@@ -826,6 +900,7 @@ def main():
     parser.add_argument("--media-manifest", type=Path, help="private manifest of missing persistent chat attachments")
     parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--write-group-roster-plan", type=Path, help="write a new private group roster scope only")
     scope.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
     scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
     scope.add_argument("--verify-direct-message-plan", type=Path,
@@ -840,13 +915,13 @@ def main():
     message_scope_requested = args.write_direct_message_plan is not None or args.verify_direct_message_plan is not None
     if args.include_embedded_direct_photos and not message_scope_requested:
         parser.error("--include-embedded-direct-photos needs a direct message plan mode")
-    if (args.write_direct_pair_plan is not None or message_scope_requested) and args.account_map is None:
-        parser.error("a direct migration scope needs --account-map")
-    if message_scope_requested:
+    if (args.write_direct_pair_plan is not None or message_scope_requested or args.write_group_roster_plan is not None) and args.account_map is None:
+        parser.error("a migration scope needs --account-map")
+    if message_scope_requested or args.write_group_roster_plan is not None:
         if args.source_namespace is None or TARGET_ACCOUNT_ID.fullmatch(args.source_namespace) is None:
-            parser.error("direct message plans need a reviewed --source-namespace")
+            parser.error("message and group roster plans need a reviewed --source-namespace")
     elif args.source_namespace is not None:
-        parser.error("--source-namespace applies only to direct message plans")
+        parser.error("--source-namespace applies only to message and group roster plans")
     if args.require_exact_native_order and args.verify_direct_message_plan is None:
         parser.error("--require-exact-native-order needs --verify-direct-message-plan")
     if args.verify_direct_message_plan is not None:
@@ -861,7 +936,8 @@ def main():
                          args.write_direct_pair_plan, args.write_direct_message_plan, args.source_namespace,
                          args.include_embedded_direct_photos,
                          verify_message_plan_path=args.verify_direct_message_plan,
-                         expected_message_plan_sha256=args.expected_message_plan_sha256)
+                         expected_message_plan_sha256=args.expected_message_plan_sha256,
+                         group_plan_path=args.write_group_roster_plan)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2

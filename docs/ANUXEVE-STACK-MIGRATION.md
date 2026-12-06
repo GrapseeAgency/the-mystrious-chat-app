@@ -244,3 +244,21 @@ next distinct instant. It neither changes timestamps nor chooses an import
 policy. Use `--require-exact-native-order` to fail the read-only check when
 an unchanged-timestamp import would reorder messages. This does not modify
 existing plan bytes or certify ordering against other destination history.
+
+### Reconcile ordinary private group rosters (read only)
+
+Use `--account-map … --source-namespace … --write-group-roster-plan …`
+with the standalone SQLite backup. The private plan contains deterministic
+group keys and mapped memberships with existing admin/member roles. It does
+not contain legacy IDs, titles, invite links, messages, or media. Groups with
+source blocks, invalid rosters, no admin, or self/app-room markers are
+excluded. Exclusions are reported as aggregate counts.
+
+Pass the reviewed bytes on stdin to `history-group-preflight`, with
+`ANUXEVE_HISTORY_GROUP_PLAN_SHA256`, the same source and account-map digests
+and namespace, and the explicit read-only destination settings above. It
+counts missing/deleting accounts, current blocks within each roster, and
+active or retired destination key conflicts in a single read-only snapshot.
+It does not create memberships, prove consent or ownership, merge rooms,
+restore groups, or migrate messages. A clean roster is only a prerequisite
+for a separately reviewed group-content and access policy.
