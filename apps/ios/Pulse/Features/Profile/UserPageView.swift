@@ -1087,6 +1087,7 @@ struct ProtectedProfileCover: View {
     var transparentPlaceholder = false
     @Environment(\.scenePhase) private var phase
     @State private var rendered: (key: Key, image: UIImage)?
+    @State private var groupDisplayUntil: TimeInterval = 0
 
     private struct Key: Equatable {
         let scope: PulseProfileSignedScope?
@@ -1094,19 +1095,21 @@ struct ProtectedProfileCover: View {
         let group: Bool
         let connected: Bool
         let foreground: Bool
+        let authRejection: Int?
     }
     private var key: Key {
         let api = session.api
         let sameGateway = PulseWalletOperations.gatewayKey(api.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL)
         return Key(scope: sameGateway ? PulseProfileSignedScope(session.sessionGeneration, api, viewer: session.viewer?.id, subject: subject) : nil,
                    path: path, group: group, connected: group && session.connected,
-                   foreground: phase == .active && session.isForeground)
+                   foreground: phase == .active && session.isForeground, authRejection: group ? session.authRejectedTick : nil)
     }
 
     var body: some View {
         let attempt = key
         Group {
-            if attempt.foreground, attempt.scope != nil, let rendered, rendered.key == attempt {
+            if attempt.foreground, attempt.scope != nil, let rendered, rendered.key == attempt,
+               !group || ProcessInfo.processInfo.systemUptime < groupDisplayUntil {
                 Image(uiImage: rendered.image).resizable().scaledToFill()
             } else if !transparentPlaceholder {
                 Rectangle().fill(PulseTheme.glassFill)
@@ -1115,17 +1118,52 @@ struct ProtectedProfileCover: View {
         .task(id: attempt) {
             guard attempt == key, attempt.foreground, attempt.scope != nil else { return }
             let api = session.api
+            let epoch = session.sessionGeneration
+            var reviewedAt = ProcessInfo.processInfo.systemUptime
             let response: Data?
-            if group { response = try? await api.downloadGroupPhoto(room: subject, path: path) }
+            if group {
+                guard session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+                response = try? await api.downloadGroupPhoto(room: subject, path: path)
+            }
             else { response = try? await api.downloadProfileCover(subject: subject, path: path) }
             guard let bytes = response, !Task.isCancelled, attempt == key else { return }
             let decode = Task.detached(priority: .userInitiated) { Self.decode(bytes) }
             let img = await withTaskCancellationHandler { await decode.value } onCancel: { decode.cancel() }
             guard !Task.isCancelled, attempt == key, let img else { return }
+            if group {
+                guard session.ownsForegroundSignIn(api, epoch: epoch),
+                      ProcessInfo.processInfo.systemUptime < reviewedAt + 30 else { return }
+                groupDisplayUntil = reviewedAt + 30
+            }
             rendered = (attempt, UIImage(cgImage: img))
+            guard group else { return }
+
+            let jitter = Double(UInt(bitPattern: subject.hashValue) % 3000) / 1000
+            while !Task.isCancelled, attempt == key, session.ownsForegroundSignIn(api, epoch: epoch) {
+                let delay = max(0, reviewedAt + 20 + jitter - ProcessInfo.processInfo.systemUptime)
+                do { try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000)) } catch { return }
+                guard !Task.isCancelled, attempt == key, session.ownsForegroundSignIn(api, epoch: epoch),
+                      rendered?.key == attempt else { break }
+                reviewedAt = ProcessInfo.processInfo.systemUptime
+                do { try await api.confirmGroupPhoto(room: subject, path: path) }
+                catch { break }
+                guard !Task.isCancelled, attempt == key, session.ownsForegroundSignIn(api, epoch: epoch),
+                      rendered?.key == attempt, ProcessInfo.processInfo.systemUptime < groupDisplayUntil else { break }
+                groupDisplayUntil = reviewedAt + 30
+            }
+            if !Task.isCancelled, rendered?.key == attempt { rendered = nil }
         }
-        .onChange(of: attempt) { _, newKey in if rendered?.key != newKey { rendered = nil } }
-        .onDisappear { rendered = nil }
+        .task(id: groupDisplayUntil) {
+            let deadline = groupDisplayUntil
+            guard group, deadline > 0 else { return }
+            let remaining = max(0, deadline - ProcessInfo.processInfo.systemUptime)
+            do { try await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000)) } catch { return }
+            if !Task.isCancelled, groupDisplayUntil == deadline { rendered = nil }
+        }
+        .onChange(of: attempt) { _, newKey in
+            if rendered?.key != newKey { rendered = nil; groupDisplayUntil = 0 }
+        }
+        .onDisappear { rendered = nil; groupDisplayUntil = 0 }
     }
 
     private nonisolated static func decode(_ data: Data) -> CGImage? {

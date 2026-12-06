@@ -399,6 +399,8 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Group photo editing unavailable"))
     suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
         Result.failure(IllegalStateException("Group photo unavailable"))
+    suspend fun confirmGroupPhoto(room: String, path: String): Result<Unit> =
+        Result.failure(IllegalStateException("Group photo unavailable"))
     fun boundProfileCover(): PulseRepository? = null
 
     fun boundProfileAvatar(): PulseRepository? = null

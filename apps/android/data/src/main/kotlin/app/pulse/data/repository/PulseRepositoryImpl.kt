@@ -1440,7 +1440,9 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override suspend fun readGroupPhoto(room: String, path: String): Result<ByteArray> =
-                signedGatewayResult(inSignedGateway(binding) { it.downloadGroupPhoto(room, path) })
+                signedGatewayResult(inSignedGateway(binding) { it.downloadGroupPhoto(binding.account.owner, room, path) })
+            override suspend fun confirmGroupPhoto(room: String, path: String): Result<Unit> =
+                signedGatewayResult(inSignedGateway(binding) { it.confirmGroupPhoto(binding.account.owner, room, path) })
             override suspend fun saveReviewedGroupPhoto(room: String, expected: String?, jpeg: String): Result<Unit> =
                 saveSignedReviewedGroupPhoto(binding, room, expected, jpeg)
         }

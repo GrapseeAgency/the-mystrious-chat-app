@@ -39,6 +39,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -313,9 +314,17 @@ fun ProtectedGroupPhoto(room: String, path: String, label: String, modifier: Mod
     fun owns() = bound != null && epoch != null && bound.attachmentSessionKey() == epoch &&
         repo?.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     var bitmap by remember(bound, room, path) { mutableStateOf<android.graphics.Bitmap?>(null) }
+    var until by remember(bound, room, path) { mutableLongStateOf(0L) }
+    val wakeJitter = (room.hashCode().toLong() and 0x7fffffffL) % 3_000L
+    LaunchedEffect(bound, room, path, until) {
+        if (until == 0L) return@LaunchedEffect
+        kotlinx.coroutines.delay((until - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        bitmap = null
+    }
     LaunchedEffect(bound, room, path) {
         val original = bound ?: return@LaunchedEffect
         if (!owns()) return@LaunchedEffect
+        var reviewedAt = android.os.SystemClock.elapsedRealtime()
         val data = original.readGroupPhoto(room, path).getOrNull() ?: return@LaunchedEffect
         val image = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -329,13 +338,27 @@ fun ProtectedGroupPhoto(room: String, path: String, label: String, modifier: Mod
             }
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (owns() && image != null) {
-            bitmap = image
-            while (owns()) kotlinx.coroutines.delay(250)
-            bitmap = null
-        }
+        if (!owns() || image == null || android.os.SystemClock.elapsedRealtime() >= reviewedAt + 30_000L)
+            return@LaunchedEffect
+        until = reviewedAt + 30_000L
+        bitmap = image
+        try {
+            while (owns()) {
+                val renew = reviewedAt + 20_000L + wakeJitter
+                while (owns() && android.os.SystemClock.elapsedRealtime() < renew) {
+                    kotlinx.coroutines.delay((renew - android.os.SystemClock.elapsedRealtime()).coerceIn(1L, 250L))
+                }
+                if (!owns() || bitmap == null) break
+                val requestAt = android.os.SystemClock.elapsedRealtime()
+                val renewed = original.confirmGroupPhoto(room, path).isSuccess
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!renewed || !owns() || bitmap == null || android.os.SystemClock.elapsedRealtime() >= until) break
+                reviewedAt = requestAt
+                until = reviewedAt + 30_000L
+            }
+        } finally { bitmap = null }
     }
-    bitmap?.takeIf { owns() }?.let {
+    bitmap?.takeIf { owns() && android.os.SystemClock.elapsedRealtime() < until }?.let {
         androidx.compose.foundation.Image(it.asImageBitmap(), label, modifier, contentScale = ContentScale.Crop)
     }
 }

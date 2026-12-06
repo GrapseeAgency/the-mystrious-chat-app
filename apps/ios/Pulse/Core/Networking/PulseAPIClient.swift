@@ -3783,7 +3783,7 @@ public struct PulseAPIClient: Sendable {
         return try await downloadProtectedPhoto(address, token: token)
     }
 
-    func downloadGroupPhoto(room: String, path: String) async throws -> Data {
+    private func groupPhotoAddress(room: String, path: String) throws -> (address: URL, file: String, mime: String, token: String) {
         let prefix = "/api/uploads/"
         let file = path.hasPrefix(prefix) ? String(path.dropFirst(prefix.count)) : path
         let base = baseURL.absoluteString.hasSuffix("/") ? String(baseURL.absoluteString.dropLast()) : baseURL.absoluteString
@@ -3794,10 +3794,38 @@ public struct PulseAPIClient: Sendable {
             throw Failure(kind: .validation, message: "Group photo unavailable.")
         }
         let mime = file.hasSuffix(".png") ? "image/png" : (file.hasSuffix(".webp") ? "image/webp" : "image/jpeg")
-        return try await downloadProtectedPhoto(address, token: token) {
-            $0.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Room") == room &&
-                $0.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-File") == file && $0.mimeType == mime
+        return (address, file, mime, token)
+    }
+
+    func downloadGroupPhoto(room: String, path: String) async throws -> Data {
+        let expected = try groupPhotoAddress(room: room, path: path)
+        return try await downloadProtectedPhoto(expected.address, token: expected.token) {
+            matchesGroupPhoto($0, room: room, file: expected.file, mime: expected.mime)
         }
+    }
+
+    func confirmGroupPhoto(room: String, path: String) async throws {
+        let expected = try groupPhotoAddress(room: room, path: path)
+        var request = URLRequest(url: expected.address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 6)
+        request.httpMethod = "HEAD"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let (_, response) = try await Self.protectedStoryMediaSession.bytes(
+            for: Self.authorized(request, token: expected.token), delegate: SignedGatewayNoRedirect()
+        )
+        try Task.checkCancellation()
+        let unavailable = Failure(kind: .server, message: "Group photo unavailable.")
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == expected.address,
+              matchesGroupPhoto(http, room: room, file: expected.file, mime: expected.mime),
+              let length = http.value(forHTTPHeaderField: "Content-Length").flatMap({ Int($0) }),
+              (1...10_485_760).contains(length) else { throw unavailable }
+    }
+
+    private func matchesGroupPhoto(_ response: HTTPURLResponse, room: String, file: String, mime: String) -> Bool {
+        let version = response.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Review")
+        let viewer = response.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Viewer")
+        return response.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-Room") == room &&
+            response.value(forHTTPHeaderField: "X-Anuxeve-Group-Photo-File") == file &&
+            response.mimeType == mime && ((version == nil && viewer == nil) || (version == "1" && viewer == userId))
     }
 
     func downloadProfileCover(subject: String, path: String) async throws -> Data {

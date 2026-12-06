@@ -131,6 +131,7 @@ import io.ktor.client.request.patch
 import io.ktor.client.request.post
 import io.ktor.client.request.put
 import io.ktor.client.request.header
+import io.ktor.client.request.head
 import io.ktor.client.request.setBody
 import io.ktor.client.statement.readBytes
 import io.ktor.client.statement.bodyAsText
@@ -1851,18 +1852,56 @@ class PulseApi(
         }
     }
 
-    internal suspend fun downloadGroupPhoto(room: String, path: String): PulseResult<ByteArray> {
+    private data class GroupPhotoAddress(val route: String, val file: String, val mime: String)
+
+    private fun groupPhotoAddress(room: String, path: String): GroupPhotoAddress? {
         val file = path.removePrefix("/api/uploads/").takeIf { Regex("[a-f0-9]{32}[.](jpg|png|webp)").matches(it) }
         if (!Regex("g_[A-Za-z0-9_-]{1,126}").matches(room) || file == null ||
             !gateway().startsWith("https://", ignoreCase = true))
-            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Group photo unavailable.")
+            return null
         val type = when (file.substringAfterLast('.')) {
             "jpg" -> "image/jpeg"
             "png" -> "image/png"
             else -> "image/webp"
         }
-        return downloadStoryBytes("/api/v2/rooms/$room/group-photo/$file", setOf(type)) { headers ->
-            headers["X-Anuxeve-Group-Photo-Room"] == room && headers["X-Anuxeve-Group-Photo-File"] == file
+        return GroupPhotoAddress("/api/v2/rooms/$room/group-photo/$file", file, type)
+    }
+
+    internal suspend fun downloadGroupPhoto(owner: String, room: String, path: String): PulseResult<ByteArray> {
+        val address = groupPhotoAddress(room, path)
+            ?: return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Group photo unavailable.")
+        return downloadStoryBytes(address.route, setOf(address.mime)) { headers ->
+            matchesGroupPhoto(headers, owner, room, address.file)
+        }
+    }
+
+    private fun matchesGroupPhoto(headers: io.ktor.http.Headers, owner: String, room: String, file: String): Boolean {
+        val version = headers["X-Anuxeve-Group-Photo-Review"]
+        val viewer = headers["X-Anuxeve-Group-Photo-Viewer"]
+        return headers["X-Anuxeve-Group-Photo-Room"] == room && headers["X-Anuxeve-Group-Photo-File"] == file &&
+            ((version == null && viewer == null) || (version == "1" && viewer == owner))
+    }
+
+    internal suspend fun confirmGroupPhoto(owner: String, room: String, path: String): PulseResult<Unit> {
+        val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Group photo unavailable.")
+        val address = groupPhotoAddress(room, path) ?: return unavailable
+        if (owner.isBlank() || bearerToken()?.isNotBlank() != true) return unavailable
+        return try {
+            val response = http.head(url(address.route)) {
+                authHeader()
+                header(HttpHeaders.CacheControl, "no-cache, no-store")
+                timeout { requestTimeoutMillis = 6_000 }
+            }
+            val headers = response.headers
+            val length = headers[HttpHeaders.ContentLength]?.toLongOrNull()
+            val matched = response.status.value == 200 && matchesGroupPhoto(headers, owner, room, address.file) &&
+                headers[HttpHeaders.ContentType]?.substringBefore(';') == address.mime &&
+                length != null && length in 1L..10_485_760L
+            if (matched) PulseResult.Success(Unit) else unavailable
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            unavailable
         }
     }
 
