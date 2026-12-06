@@ -11,7 +11,8 @@ import androidx.compose.ui.unit.dp
 import java.net.URI
 
 @Composable
-internal fun AnuxeveLegalLinks(gateway: String) {
+internal fun AnuxeveLegalLinks(gateway: String, checkoutPolicy: String? = null) {
+    if (checkoutPolicy != null && !Regex("[a-f0-9]{64}").matches(checkoutPolicy)) return
     val base = remember(gateway) {
         runCatching { URI(gateway) }.getOrNull()?.takeIf {
             it.scheme.equals("https", ignoreCase = true) && !it.host.isNullOrBlank() &&
@@ -20,11 +21,11 @@ internal fun AnuxeveLegalLinks(gateway: String) {
         }
     } ?: return
     val open = LocalUriHandler.current
-    var failed by remember(base) { mutableStateOf(false) }
+    var failed by remember(base, checkoutPolicy) { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         TextButton(onClick = {
             failed = false
-            try { open.openUri(base.toASCIIString().trimEnd('/') + "/legal") }
+            try { open.openUri(base.toASCIIString().trimEnd('/') + "/legal" + (checkoutPolicy?.let { "?checkout=$it" } ?: "")) }
             catch (_: IllegalArgumentException) { failed = true }
         }) { Text("Terms & Policies ↗") }
         if (failed) Text("Couldn’t open Terms & Policies.", color = MaterialTheme.colorScheme.error)

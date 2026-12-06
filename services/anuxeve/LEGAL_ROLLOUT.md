@@ -266,3 +266,12 @@ sign-out also retires its temporary copies. Lost connectivity alone is
 not confirmation of retirement. Neither the drafts database nor copies
 explicitly shared outside the app are part of this cleanup. Old files
 created before scope binding are not attributed to an account by guessing.
+
+Public document links from the index carry a non-secret fingerprint of the
+visible release. The membership links on Android and iOS carry the separate
+checkout policy fingerprint from the reviewed catalog and expose only the
+three checkout documents. A missing or changed release at the receiving
+gateway does not silently substitute new text for either scoped URL.
+Unscoped links for onboarding, About and store metadata still show the
+latest available approved release. Roll out gateway support before scoped
+membership links are used across a mixed server fleet.

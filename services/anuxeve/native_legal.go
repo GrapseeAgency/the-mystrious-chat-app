@@ -10,6 +10,7 @@ import (
 	"html/template"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"regexp"
 	"strings"
@@ -178,8 +179,35 @@ func (r *nativeLegalRelease) checkoutPolicyVersion() string {
 	return hex.EncodeToString(digest[:])
 }
 
+// The public link fingerprint deliberately excludes private approval metadata.
+func (r *nativeLegalRelease) publicPolicyVersion() string {
+	parts := []string{"anuxeve-public-policy-v1", r.Revision, r.EffectiveDate}
+	for _, id := range nativeLegalOrder {
+		parts = append(parts, id, r.Documents[id].Digest)
+	}
+	digest := sha256.Sum256([]byte(strings.Join(parts, "\x00")))
+	return hex.EncodeToString(digest[:])
+}
+
+func legalPolicyLinkScope(rawQuery string, release *nativeLegalRelease) (string, bool, bool) {
+	values, err := url.ParseQuery(rawQuery)
+	if err != nil {
+		return "", false, false
+	}
+	public, checkout := values["release"], values["checkout"]
+	if len(public)+len(checkout) > 1 {
+		return "", false, false
+	}
+	if len(checkout) == 1 {
+		version := release.checkoutPolicyVersion()
+		return "?checkout=" + version, true, version != "" && checkout[0] == version
+	}
+	version := release.publicPolicyVersion()
+	return "?release=" + version, false, len(public) == 0 || public[0] == version
+}
+
 type nativeLegalPage struct {
-	Title, Revision, EffectiveDate, Body string
+	Title, Revision, EffectiveDate, Body, BackLink string
 	Available                            bool
 	Links                                []nativeLegalLink
 }
@@ -191,7 +219,7 @@ var nativeLegalTemplate = template.Must(template.New("legal").Parse(`<!doctype h
 <style>body{font:1rem/1.6 system-ui,sans-serif;margin:2rem auto;max-width:44rem;padding:0 1.2rem}article{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.5rem 0}a{color:inherit}h1{line-height:1.2}:root{color-scheme:light dark}</style>
 <main><h1>{{.Title}}</h1>
 {{if .Available}}<p>Revision {{.Revision}} · Effective {{.EffectiveDate}}</p>
-{{if .Body}}<article>{{.Body}}</article><p><a href="../legal">Terms &amp; Policies</a></p>{{else}}<ul>{{range .Links}}<li><a href="{{.Path}}">{{.Title}}</a></li>{{end}}</ul>{{end}}
+{{if .Body}}<article>{{.Body}}</article><p><a href="{{.BackLink}}">Terms &amp; Policies</a></p>{{else}}<ul>{{range .Links}}<li><a href="{{.Path}}">{{.Title}}</a></li>{{end}}</ul>{{end}}
 {{else}}<p>No approved document is available at this address.</p>{{end}}</main></html>`))
 
 func (s *server) nativeLegalPage(w http.ResponseWriter, r *http.Request) error {
@@ -199,16 +227,24 @@ func (s *server) nativeLegalPage(w http.ResponseWriter, r *http.Request) error {
 	page := nativeLegalPage{Title: "Terms & Policies"}
 	status := http.StatusNotFound
 	if release := s.legal; release != nil {
-		page.Revision, page.EffectiveDate = release.Revision, release.EffectiveDate
-		if id := r.PathValue("document"); id != "" {
-			if doc, ok := release.Documents[id]; ok {
-				page.Title, page.Body, page.Available = nativeLegalTitles[id], doc.Body, true
+		query, checkout, matches := legalPolicyLinkScope(r.URL.RawQuery, release)
+		if matches {
+			eligible := func(id string) bool {
+				_, present := release.Documents[id]
+				return present && (!checkout || oneOf(id, "terms", "privacy", "subscriptions"))
 			}
-		} else {
-			page.Available = true
-			for _, id := range nativeLegalOrder {
-				if _, ok := release.Documents[id]; ok {
-					page.Links = append(page.Links, nativeLegalLink{"legal/" + id, nativeLegalTitles[id]})
+			page.Revision, page.EffectiveDate = release.Revision, release.EffectiveDate
+			page.BackLink = "../legal" + query
+			if id := r.PathValue("document"); id != "" {
+				if eligible(id) {
+					page.Title, page.Body, page.Available = nativeLegalTitles[id], release.Documents[id].Body, true
+				}
+			} else {
+				page.Available = true
+				for _, id := range nativeLegalOrder {
+					if eligible(id) {
+						page.Links = append(page.Links, nativeLegalLink{"legal/" + id + query, nativeLegalTitles[id]})
+					}
 				}
 			}
 		}

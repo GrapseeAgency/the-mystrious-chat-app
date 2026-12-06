@@ -44,7 +44,7 @@ struct NativeStoreMembershipPanel: View {
                 if reviewed.storefront == "review" {
                     Text("App Store sandbox · review membership only").font(.caption).foregroundStyle(.secondary)
                 }
-                AnuxeveLegalLinks(gateway: reviewed.client.baseURL.absoluteString)
+                AnuxeveLegalLinks(gateway: reviewed.client.baseURL.absoluteString, checkoutPolicy: reviewed.policy)
                 if reviewed.otherPaidStore == "play" {
                     Text("This Anuxeve account has a Google Play membership. Manage it in Google Play before buying here.")
                         .font(.caption).foregroundStyle(.secondary)

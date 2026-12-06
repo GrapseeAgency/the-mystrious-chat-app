@@ -2,6 +2,12 @@ import SwiftUI
 
 struct AnuxeveLegalLinks: View {
     let gateway: String?
+    let checkoutPolicy: String?
+
+    init(gateway: String?, checkoutPolicy: String? = nil) {
+        self.gateway = gateway
+        self.checkoutPolicy = checkoutPolicy
+    }
     @Environment(\.openURL) private var openURL
     @State private var failed = false
 
@@ -17,6 +23,12 @@ struct AnuxeveLegalLinks: View {
         else { return nil }
         let root = String(components.path.reversed().drop(while: { $0 == "/" }).reversed())
         components.path = root + "/legal"
+        if let checkoutPolicy {
+            guard checkoutPolicy.utf8.count == 64,
+                  checkoutPolicy.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })
+            else { return nil }
+            components.queryItems = [URLQueryItem(name: "checkout", value: checkoutPolicy)]
+        }
         return components.url
     }
 
@@ -32,7 +44,7 @@ struct AnuxeveLegalLinks: View {
                 .buttonStyle(.borderless)
                 if failed { Text("Couldn’t open Terms & Policies.").font(.caption).foregroundStyle(.secondary) }
             }
-            .onChange(of: gateway) { _, _ in failed = false }
+            .onChange(of: policyURL) { _, _ in failed = false }
         }
     }
 }

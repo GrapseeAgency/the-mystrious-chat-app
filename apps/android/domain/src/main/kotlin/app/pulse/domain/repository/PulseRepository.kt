@@ -375,6 +375,7 @@ interface PulseRepository {
 
     /** Pin owner membership, quota, analytics and profile verification to the same signed-in server. */
     fun boundMembership(): PulseRepository? = null
+    fun boundMembershipGateway(): String? = null
     suspend fun nativePlayStoreCatalog(application: String, forRestore: Boolean = false): Result<app.pulse.protocol.NativePlayStoreCatalog> =
         Result.failure(IllegalStateException("Google Play membership unavailable."))
     suspend fun claimNativePlaySubscription(reference: String, nonce: String): Result<app.pulse.protocol.NativePlayStoreClaim> =

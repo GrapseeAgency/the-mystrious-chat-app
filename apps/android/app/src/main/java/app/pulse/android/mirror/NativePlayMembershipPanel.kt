@@ -191,7 +191,9 @@ private fun PlayMembershipCheckout(binding: PulseRepository, catalog: NativePlay
     val currentPurchases = owned.orEmpty().filter { it.purchaseState == Purchase.PurchaseState.PURCHASED }
     val pending = owned.orEmpty().any { it.purchaseState == Purchase.PurchaseState.PENDING }
     val activeLine = currentPurchases.singleOrNull()
-    app.pulse.android.AnuxeveLegalLinks(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
+    binding.boundMembershipGateway()?.let { gateway ->
+        app.pulse.android.AnuxeveLegalLinks(gateway, catalog.checkoutPolicyVersion.takeIf { catalog.checkoutReady })
+    }
     if (catalog.otherPaidStore == "apple") {
         Text("This Anuxeve account has an App Store membership. Manage it in the App Store before buying here.",
             style = MaterialTheme.typography.bodySmall)
