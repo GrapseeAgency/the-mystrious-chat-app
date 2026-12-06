@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.media.MediaRecorder
+import android.os.SystemClock
 import android.net.Uri
 import android.util.Base64
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -40,23 +42,38 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.core.media.AnuxeveAudioAttachment
+import app.pulse.core.audio.AudioOwnership
 import app.pulse.domain.model.AttachmentDraft
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.media.ImagePreparation
 import app.pulse.ui.media.LocalChatPhotoQuality
+import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-private data class ThreadPick(val repository: PulseRepository, val epoch: String, val draft: AttachmentDraft, val camera: Boolean)
+private data class ThreadPick(val repository: PulseRepository, val epoch: String, val draft: AttachmentDraft,
+                              val camera: Boolean, val microphone: Boolean = false)
 private data class ThreadAttachment(val selection: ThreadPick, val preview: Bitmap?)
+private class ThreadVoiceTake(val selection: ThreadPick, val file: File, val recorder: MediaRecorder,
+                              val token: String, val startedAt: Long) {
+    fun finish(keep: Boolean): Boolean {
+        val stopped = runCatching { recorder.stop() }.isSuccess
+        runCatching { recorder.release() }
+        AudioOwnership.shared.release(token)
+        if (!keep || !stopped) file.delete()
+        return stopped
+    }
+}
 
 @Composable
 fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId: String, valid: Boolean, active: Boolean) {
@@ -69,6 +86,8 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     var menu by remember(repository, roomId, rootId) { mutableStateOf(false) }
     var picker by remember(repository, roomId, rootId) { mutableStateOf<ThreadPick?>(null) }
     var cameraUri by remember(repository, roomId, rootId) { mutableStateOf<Uri?>(null) }
+    var voiceTake by remember(repository, roomId, rootId) { mutableStateOf<ThreadVoiceTake?>(null) }
+    var voiceElapsed by remember(repository, roomId, rootId) { mutableStateOf(0L) }
     var review by remember(repository, roomId, rootId) { mutableStateOf<ThreadAttachment?>(null) }
     var recoveryChecked by remember(repository, roomId, rootId) { mutableStateOf(false) }
     var parked by remember(repository, roomId, rootId) { mutableStateOf(false) }
@@ -86,9 +105,20 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
     fun removeCapture(uri: Uri?) {
         if (uri != null) runCatching { context.contentResolver.delete(uri, null, null) }
     }
-    DisposableEffect(repository, roomId, rootId) {
-        onDispose { removeCapture(cameraUri) }
+    fun cancelVoice() {
+        val current = voiceTake ?: return
+        voiceTake = null
+        voiceElapsed = 0L
+        current.finish(keep = false)
     }
+    DisposableEffect(repository, roomId, rootId, lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) cancelVoice()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer); cancelVoice(); removeCapture(cameraUri) }
+    }
+    LaunchedEffect(valid, active) { if (!valid || !active) cancelVoice() }
     val currentEpoch = repository.attachmentSessionKey()
     LaunchedEffect(valid, currentEpoch, recoveryTick) {
         if (!valid || currentEpoch == null) {
@@ -184,16 +214,104 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         else { picker = null; error = "Camera access is off. Enable it in Settings or choose a photo instead." }
     }
 
-    fun choose(kind: String, capture: Boolean = false) {
+    fun startVoice(pick: ThreadPick) {
+        if (picker !== pick || !pick.microphone || !owns(pick) || !foreground()) {
+            if (picker === pick) picker = null
+            return
+        }
+        picker = null
+        val token = "thread-microphone:" + pick.draft.selectionId
+        if (!AudioOwnership.shared.acquireExclusive(token)) {
+            error = "Leave your call or live room before recording a reply."
+            return
+        }
+        val file = File(context.cacheDir, "voice-${pick.draft.selectionId}.m4a")
+        var orphan: MediaRecorder? = null
+        try {
+            val recording = MediaRecorder().also { orphan = it }
+            recording.setAudioSource(MediaRecorder.AudioSource.MIC)
+            recording.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+            recording.setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+            recording.setAudioChannels(1)
+            recording.setAudioSamplingRate(44_100)
+            recording.setAudioEncodingBitRate(32_000)
+            recording.setMaxDuration(600_000)
+            recording.setOutputFile(file.absolutePath)
+            recording.setOnErrorListener { _, _, _ ->
+                if (voiceTake?.token == token) {
+                    cancelVoice()
+                    if (owns(pick)) error = "The microphone was interrupted. Nothing was sent."
+                }
+            }
+            recording.prepare()
+            recording.start()
+            voiceTake = ThreadVoiceTake(pick, file, recording, token, SystemClock.elapsedRealtime())
+        } catch (_: Exception) {
+            runCatching { orphan?.release() }
+            AudioOwnership.shared.release(token)
+            file.delete()
+            error = "Couldn’t start the microphone. Nothing was sent."
+        }
+    }
+    fun stopVoice() {
+        val take = voiceTake ?: return
+        if (!foreground() || !owns(take.selection)) { cancelVoice(); return }
+        voiceTake = null
+        voiceElapsed = 0L
+        val elapsed = SystemClock.elapsedRealtime() - take.startedAt
+        if (!take.finish(keep = elapsed >= 600L) || elapsed < 600L) {
+            error = "The recording was too short or interrupted. Nothing was sent."
+            return
+        }
+        job = scope.launch {
+            try {
+                val bytes = MediaSupport.audioToDataUrl(context, take.file).getOrThrow()
+                val pick = take.selection
+                val staged = pick.draft.copy(dataUrl = bytes, durationMs = elapsed.coerceIn(600L, 600_000L))
+                if (!owns(pick)) return@launch
+                pick.repository.stageReviewedThreadAttachment(staged, pick.epoch).getOrThrow()
+                if (owns(pick)) review = ThreadAttachment(pick.copy(draft = staged), null)
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (owns(take.selection)) error = "Couldn’t save the recording. Nothing was sent." }
+            finally { job = null }
+        }.also { it.invokeOnCompletion { take.file.delete() } }
+    }
+    LaunchedEffect(voiceTake) {
+        val current = voiceTake ?: return@LaunchedEffect
+        while (voiceTake === current) {
+            if (!owns(current.selection) || !foreground()) { cancelVoice(); break }
+            voiceElapsed = SystemClock.elapsedRealtime() - current.startedAt
+            if (voiceElapsed >= 590_000L) { stopVoice(); break }
+            delay(150)
+        }
+    }
+    val microphonePermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val pending = picker?.takeIf { it.microphone } ?: return@rememberLauncherForActivityResult
+        if (!granted) { picker = null; error = "Microphone access is off. Nothing was recorded." }
+        else scope.launch {
+            repeat(12) {
+                if (!owns(pending) || picker !== pending) return@launch
+                if (foreground()) { startVoice(pending); return@launch }
+                delay(50)
+            }
+            if (picker === pending) picker = null
+        }
+    }
+
+    fun choose(kind: String, capture: Boolean = false, microphone: Boolean = false) {
         menu = false
-        if (!canReview || !recoveryChecked || !foreground() || picker != null || review != null || job != null) return
+        if (!canReview || !recoveryChecked || !foreground() || picker != null || review != null || job != null || voiceTake != null) return
         val signed = repository.boundThreadAttachments() ?: return
         val epoch = signed.attachmentSessionKey() ?: return
         error = null
-        val pick = ThreadPick(signed, epoch, AttachmentDraft(UUID.randomUUID().toString(), roomId, kind, "", threadRootId = rootId), capture)
+        val pick = ThreadPick(signed, epoch, AttachmentDraft(UUID.randomUUID().toString(), roomId, kind, "", threadRootId = rootId),
+            capture, microphone)
         picker = pick
         try {
-            if (capture) {
+            if (microphone) {
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startVoice(pick)
+                else microphonePermission.launch(Manifest.permission.RECORD_AUDIO)
+            } else if (capture) {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) openCamera(pick)
                 else cameraPermission.launch(Manifest.permission.CAMERA)
             } else if (kind == "image") photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -202,7 +320,7 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
         } catch (_: Exception) { picker = null; error = "The system picker is unavailable." }
     }
     Box {
-        IconButton(enabled = valid && active && recoveryChecked && picker == null && review == null && job == null, onClick = {
+        IconButton(enabled = valid && active && recoveryChecked && picker == null && review == null && job == null && voiceTake == null, onClick = {
             if (parked) { parked = false; recoveryTick++; recoveryChecked = false } else menu = true
         }) {
             if (job != null) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
@@ -213,7 +331,16 @@ fun ThreadAttachmentControl(repository: PulseRepository, roomId: String, rootId:
             DropdownMenuItem(text = { Text("Camera") }, onClick = { choose("image", capture = true) })
             DropdownMenuItem(text = { Text("Document") }, onClick = { choose("file") })
             DropdownMenuItem(text = { Text("Audio file") }, onClick = { choose("audio") })
+            DropdownMenuItem(text = { Text("Record voice note") }, onClick = { choose("audio", microphone = true) })
         }
+    }
+    if (voiceTake != null && valid && active) {
+        val seconds = voiceElapsed / 1000L
+        AlertDialog(onDismissRequest = ::cancelVoice, properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
+            title = { Text("Recording thread reply") },
+            text = { Text(java.lang.String.format(java.util.Locale.getDefault(), "%d:%02d", seconds / 60L, seconds % 60L)) },
+            confirmButton = { TextButton(onClick = ::stopVoice) { Text("Stop and review") } },
+            dismissButton = { TextButton(onClick = ::cancelVoice) { Text("Discard") } })
     }
     val selected = review
     if (valid && active && selected != null && owns(selected.selection)) {

@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import Combine
 import PhotosUI
 import UIKit
@@ -78,6 +79,11 @@ struct ThreadView: View {
     @State private var attachmentCaptionConflict = false
     @State private var attachmentRecoveryChecked = false
     @State private var attachmentParked = false
+    @State private var threadRecorder: VoiceRecorder?
+    @State private var voicePermissionPending = false
+    @State private var recordedAt: TimeInterval?
+    @State private var voiceElapsed: TimeInterval = 0
+    @State private var voiceReviewScratch: URL?
     @State private var photoPicker = false
     @State private var cameraPicker = false
     @State private var cameraRequestPending = false
@@ -87,9 +93,9 @@ struct ThreadView: View {
     @State private var pickedPhoto: PhotosPickerItem?
 
     private enum AttachmentKind: String {
-        case photo, camera, document = "file", audio
+        case photo, camera, document = "file", audio, voiceNote
         var photoMedia: Bool { self == .photo || self == .camera }
-        var wire: String { photoMedia ? "image" : rawValue }
+        var wire: String { photoMedia ? "image" : (self == .voiceNote ? "audio" : rawValue) }
     }
 
     private struct AttachmentIntent {
@@ -266,6 +272,8 @@ struct ThreadView: View {
                 }
                 if rootUnavailable {
                     Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
+                } else if threadRecorder != nil {
+                    threadVoiceControls
                 } else { composer }
             }
             .seasonalSubpage()
@@ -319,8 +327,25 @@ struct ThreadView: View {
         .onChange(of: session.isForeground) { _, foreground in
             if foreground { requestScopeRefresh() }
             else {
+                if threadRecorder != nil { cancelVoiceCapture() }
                 scopeRefresh.cancel()
                 pollTask?.cancel(); pollTask = nil; pollTicket = nil; closePollCandidate = nil
+            }
+        }
+        .onChange(of: readScenePhase) { _, phase in
+            if phase == .background, threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: DispatchQueue.main)) { _ in
+            if threadRecorder != nil { cancelVoiceCapture(); errorText = "Recording was interrupted. Nothing was sent." }
+        }
+        .task(id: recordedAt) {
+            guard let start = recordedAt else { return }
+            while !Task.isCancelled, recordedAt == start, threadRecorder != nil {
+                guard let intent = attachmentIntent, ownsAttachment(intent), session.isForeground, readScenePhase == .active
+                else { cancelVoiceCapture(); return }
+                voiceElapsed = ProcessInfo.processInfo.systemUptime - start
+                if voiceElapsed >= 590 { stopVoiceCapture(); return }
+                do { try await Task.sleep(nanoseconds: 150_000_000) } catch { return }
             }
         }
         .onReceive(session.messageVisibilityClock) { now in
@@ -380,6 +405,7 @@ struct ThreadView: View {
             }
         } message: { Text("No one will be able to vote after it closes.") }
         .onDisappear {
+            if threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
             if !cameraPicker && !photoPicker && !documentPicker {
                 clearAttachment()
                 if !attachmentParked { attachmentRecoveryChecked = false }
@@ -950,7 +976,7 @@ struct ThreadView: View {
 
     private func beginAttachment(_ kind: AttachmentKind) {
         guard confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
-              attachmentRecoveryChecked, !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending,
+              threadRecorder == nil, !voicePermissionPending, attachmentRecoveryChecked, !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending,
               !showPollComposer, let store = session.store,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
               let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
@@ -962,6 +988,7 @@ struct ThreadView: View {
         switch kind {
         case .photo: systemPickerVisit = intent.id; photoPicker = true
         case .document, .audio: systemPickerVisit = intent.id; documentPicker = true
+        case .voiceNote: requestThreadMicrophone(intent)
         case .camera:
             guard CameraPicker.isAvailable else {
                 clearAttachment()
@@ -994,6 +1021,91 @@ struct ThreadView: View {
                 }
             }
         }
+    }
+
+    private func requestThreadMicrophone(_ intent: AttachmentIntent) {
+        voicePermissionPending = true
+        Task { @MainActor in
+            let granted = await VoiceRecorder.requestPermission()
+            guard ownsAttachment(intent), voicePermissionPending else { return }
+            guard granted else {
+                cancelVoiceCapture()
+                errorText = "Microphone access is off. Nothing was recorded."
+                return
+            }
+            for _ in 0..<12 {
+                guard ownsAttachment(intent), voicePermissionPending,
+                      UIApplication.shared.applicationState != .background else { break }
+                if UIApplication.shared.applicationState == .active && session.isForeground {
+                    let recorder = VoiceRecorder()
+                    do {
+                        try recorder.start()
+                        if let url = recorder.fileURL {
+                            try? FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: url.path)
+                        }
+                        threadRecorder = recorder
+                        recordedAt = ProcessInfo.processInfo.systemUptime
+                        voiceElapsed = 0
+                        voicePermissionPending = false
+                        errorText = nil
+                    } catch {
+                        cancelVoiceCapture()
+                        errorText = (error as NSError).domain == "PulseAudio" ?
+                            "Leave your call or live room before recording a reply." : "Couldn’t start the microphone. Nothing was sent."
+                    }
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 50_000_000)
+            }
+            if attachmentIntent?.id == intent.id { cancelVoiceCapture() }
+        }
+    }
+
+    private func cancelVoiceCapture() {
+        threadRecorder?.cancel()
+        threadRecorder = nil
+        recordedAt = nil
+        voiceElapsed = 0
+        voicePermissionPending = false
+        if attachmentIntent?.kind == .voiceNote { attachmentIntent = nil }
+    }
+
+    private func stopVoiceCapture() {
+        guard let recorder = threadRecorder, let start = recordedAt, let intent = attachmentIntent,
+              intent.kind == .voiceNote, ownsAttachment(intent), session.isForeground, readScenePhase == .active
+        else { cancelVoiceCapture(); return }
+        let elapsed = ProcessInfo.processInfo.systemUptime - start
+        guard elapsed >= 0.6, let url = recorder.fileURL else {
+            cancelVoiceCapture()
+            errorText = "The recording was too short. Nothing was sent."
+            return
+        }
+        recorder.stop()
+        threadRecorder = nil
+        recordedAt = nil
+        voiceElapsed = 0
+        voiceReviewScratch = url
+        prepareAttachment(intent) {
+            defer { if voiceReviewScratch == url { voiceReviewScratch = nil } }
+            let work = Task.detached(priority: .userInitiated) {
+                defer { try? FileManager.default.removeItem(at: url) }
+                return try await AnuxeveAudioAttachment.prepare(url)
+            }
+            let audio = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+            return AttachmentReview(intent: intent, dataUrl: audio.dataURL, byteCount: audio.size,
+                durationMs: audio.durationMS.rounded(), preview: nil, name: nil)
+        }
+    }
+
+    private var threadVoiceControls: some View {
+        let seconds = Int(voiceElapsed)
+        return HStack(spacing: 10) {
+            Label(String(format: "%d:%02d", seconds / 60, seconds % 60), systemImage: "mic.fill")
+                .accessibilityLabel("Recording thread reply")
+            Spacer()
+            Button("Discard", role: .destructive, action: cancelVoiceCapture)
+            Button("Stop and review", action: stopVoiceCapture).buttonStyle(.borderedProminent)
+        }.padding(14)
     }
 
     private func finishCameraPicker() {
@@ -1117,7 +1229,9 @@ struct ThreadView: View {
     }
 
     private func clearAttachment() {
+        if threadRecorder != nil || voicePermissionPending { cancelVoiceCapture() }
         attachmentTask?.cancel()
+        if let scratch = voiceReviewScratch { try? FileManager.default.removeItem(at: scratch); voiceReviewScratch = nil }
         attachmentTask = nil
         attachmentIntent = nil
         attachmentReview = nil
@@ -1252,6 +1366,7 @@ struct ThreadView: View {
             Button { beginAttachment(.camera) } label: { Label("Camera", systemImage: "camera") }
             Button { beginAttachment(.document) } label: { Label("Document", systemImage: "doc") }
             Button { beginAttachment(.audio) } label: { Label("Audio file", systemImage: "waveform") }
+            Button { beginAttachment(.voiceNote) } label: { Label("Record voice note", systemImage: "mic") }
         } label: {
             if attachmentTask != nil {
                 ProgressView().frame(minWidth: 44, minHeight: 44)
@@ -1261,7 +1376,7 @@ struct ThreadView: View {
         }
         .accessibilityLabel("Attach to thread")
         .disabled(confirmationScope == nil || !attachmentRecoveryChecked || attachmentTask != nil ||
-            attachmentReview != nil || cameraRequestPending)
+            attachmentReview != nil || cameraRequestPending || voicePermissionPending)
     }
 
     private var composer: some View {
