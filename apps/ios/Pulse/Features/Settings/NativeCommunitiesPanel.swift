@@ -37,10 +37,11 @@ struct NativeCommunityIndex: Decodable, Sendable {
 struct NativeCommunityReview: Decodable, Sendable, Equatable {
     let reviewVersion: Int, ownerId: String, community: NativeCommunity
     let canParticipate, canAccept, canManage: Bool
+    let mentionsAvailable: Bool?
 
     func confirms(_ owner: String, room: String) -> Bool {
         reviewVersion == 1 && ownerId == owner && community.id == room && community.confirms(owner) &&
-            (!canParticipate || community.state == "joined") &&
+            (mentionsAvailable != true || canParticipate) && (!canParticipate || community.state == "joined") &&
             (!canAccept || (community.state == "invited" && community.role == "member")) &&
             canManage == (community.role == "owner" && community.state == "joined")
     }
@@ -102,6 +103,31 @@ struct NativeCommunityMessages: Decodable, Sendable {
               Set(messages.map(\.id)).count == messages.count, messages.allSatisfy(\.valid) else { return false }
         guard let nextCursor else { return true }
         return messages.count == 50 && messages.last.map { $0.createdAt + "|" + $0.id } == nextCursor
+    }
+}
+
+struct NativeCommunityMention: Decodable, Sendable, Identifiable {
+    let id, name, body, createdAt: String
+    let priority: Bool
+
+    var valid: Bool {
+        validNativeCommunityID(id) && !name.isEmpty && (1...8000).contains(body.unicodeScalars.count) &&
+            PulseFormat.date(createdAt) != nil
+    }
+}
+
+struct NativeCommunityMentions: Decodable, Sendable {
+    let version: Int
+    let ownerId, communityId, before, next: String
+    let mentions: [NativeCommunityMention]
+
+    func confirms(_ owner: String, room: String, cursor: String) -> Bool {
+        guard version == 1, ownerId == owner, communityId == room, before == cursor,
+              mentions.count <= 40, Set(mentions.map(\.id)).count == mentions.count, mentions.allSatisfy(\.valid),
+              mentions.prefix(while: { $0.priority }).count == mentions.filter(\.priority).count,
+              mentions.filter(\.priority).count <= 8 else { return false }
+        return next.isEmpty || (next != before && mentions.count == 40 && next.utf8.count <= 1400 &&
+            next.range(of: #"^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$"#, options: .regularExpression) != nil)
     }
 }
 
@@ -318,6 +344,10 @@ private struct NativeCommunityRoom: View {
     @State private var action: Task<Void, Never>?
     @State private var notice: String?
     @State private var pane = "Chat"
+    @State private var mentionPage: NativeCommunityMentions?
+    @State private var mentionsBefore = ""
+    @State private var mentionsUntil: TimeInterval = 0
+    @State private var mentionsFailed = false
     @State private var decision: Decision?
 
     private struct Decision: Identifiable {
@@ -337,10 +367,12 @@ private struct NativeCommunityRoom: View {
                 if signed.canParticipate {
                     Picker("Community section", selection: $pane) {
                         Text("Chat").tag("Chat")
+                        if signed.mentionsAvailable == true { Text("Mentions").tag("Mentions") }
                         Text("Members").tag("Members")
                         if signed.canManage { Text("Invite").tag("Invite") }
                     }.pickerStyle(.segmented).padding(.horizontal, 16)
-                    if pane == "Members" { rosterView(signed) }
+                    if pane == "Mentions", signed.mentionsAvailable == true { mentionList }
+                    else if pane == "Members" { rosterView(signed) }
                     else if pane == "Invite" && signed.canManage { invitationView(signed) }
                     else { conversationView }
                 } else {
@@ -356,6 +388,18 @@ private struct NativeCommunityRoom: View {
         }
         .task(id: retry) { await refreshRoom() }
         .task(id: "\(pane):\(retry):\(review?.community.revision ?? -1)") { await refreshRoster() }
+        .task(id: "\(pane):\(mentionsBefore):\(retry):\(review?.community.revision ?? -1):\(review?.mentionsAvailable == true)") {
+            await refreshMentions()
+        }
+        .task(id: mentionsUntil) {
+            let limit = mentionsUntil
+            guard limit > 0 else { return }
+            do { try await Task.sleep(for: .seconds(max(0, limit - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            if !Task.isCancelled, mentionsUntil == limit {
+                mentionPage = nil; mentionsFailed = true
+            }
+        }
         .task(id: "\(pane):\(submitted):\(searchRevision):\(retry)") {
             if pane == "Invite" { await refreshCandidates() }
         }
@@ -406,6 +450,10 @@ private struct NativeCommunityRoom: View {
                     .accessibilityElement(children: .combine)
                 }
             }
+            if review?.mentionsAvailable == true {
+                Text("Use @username to mention a member.").font(.caption).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 16)
+            }
             HStack {
                 TextField("Write a message", text: $draft, axis: .vertical)
                     .disabled(action != nil || sendID != nil).lineLimit(1...4)
@@ -417,6 +465,30 @@ private struct NativeCommunityRoom: View {
         }
     }
 
+    private var mentionList: some View {
+        let page = mentionPage.flatMap { candidate in
+            candidate.before == mentionsBefore && current &&
+            ProcessInfo.processInfo.systemUptime < mentionsUntil ? candidate : nil
+        }
+        return List {
+            Text("Mentions of you from the last 30 days. Some mentions from Elite and Legacy members appear first on each page.")
+                .font(.caption).foregroundStyle(.secondary)
+            if !mentionsBefore.isEmpty { Button("Recent mentions") { mentionsBefore = "" } }
+            if mentionsFailed { Button("Reload mentions") { retry += 1 } }
+            else if page == nil { Text("Confirming mentions…").foregroundStyle(.secondary) }
+            else if page?.mentions.isEmpty == true { Text("No mentions on this page.").foregroundStyle(.secondary) }
+            ForEach(page?.mentions ?? []) { mention in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(mention.name).font(.caption.weight(.semibold))
+                    if mention.priority { Text("Priority mention").font(.caption2.weight(.medium)) }
+                    Text(mention.body).textSelection(.enabled)
+                }
+                .accessibilityElement(children: .combine)
+            }
+            if let next = page?.next, !next.isEmpty { Button("Earlier mentions") { mentionsBefore = next } }
+        }
+    }
+
     private func rosterView(_ signed: NativeCommunityReview) -> some View {
         List {
             if let roster {
@@ -425,6 +497,16 @@ private struct NativeCommunityRoom: View {
                         VStack(alignment: .leading) {
                             Text(person.name)
                             Text("@" + person.username + " · " + (person.state ?? "")).font(.caption).foregroundStyle(.secondary)
+                            if signed.mentionsAvailable == true, person.id != signIn.owner, person.state == "joined",
+                               person.username.range(of: #"^[A-Za-z0-9_]{3,20}$"#, options: .regularExpression) != nil {
+                                Button("Mention @" + person.username) {
+                                    guard current, sendID == nil, action == nil else { return }
+                                    let prefix = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+                                    let next = (prefix.isEmpty ? "" : prefix + " ") + "@" + person.username + " "
+                                    guard next.unicodeScalars.count <= 8000 else { return }
+                                    draft = next; pane = "Chat"
+                                }.buttonStyle(.borderless).disabled(action != nil || sendID != nil)
+                            }
                         }
                         Spacer()
                         if signed.canManage, person.role == "member" {
@@ -494,6 +576,7 @@ private struct NativeCommunityRoom: View {
     private func clearPresentation() {
         review = nil; messages = []; latestIDs = []; latestCursor = nil; older = nil; olderUntil = 0
         historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []; decision = nil
+        mentionPage = nil; mentionsUntil = 0; mentionsFailed = false
     }
 
     private func refreshRoom() async {
@@ -506,6 +589,10 @@ private struct NativeCommunityRoom: View {
                     decision = nil; roster = nil; candidatePage = nil; candidateRows = []; searchRevision += 1
                 }
                 review = value; reviewUntil = began + 30
+                if value.mentionsAvailable != true {
+                    mentionPage = nil; mentionsUntil = 0; mentionsBefore = ""
+                    if pane == "Mentions" { pane = "Chat" }
+                }
                 if !value.canParticipate {
                     messages = []; latestIDs = []; latestCursor = nil; older = nil; olderUntil = 0
                     historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []
@@ -537,6 +624,22 @@ private struct NativeCommunityRoom: View {
                 if signIn.owns(session) { clearPresentation(); notice = "This community could not be confirmed." }
                 return
             }
+        }
+    }
+
+    private func refreshMentions() async {
+        mentionPage = nil; mentionsUntil = 0; mentionsFailed = false
+        let cursor = mentionsBefore
+        while current, pane == "Mentions", mentionsBefore == cursor, review?.mentionsAvailable == true {
+            let started = ProcessInfo.processInfo.systemUptime
+            let value = try? await signIn.api.nativeCommunityMentions(room, before: cursor)
+            guard !Task.isCancelled, current, pane == "Mentions", mentionsBefore == cursor,
+                  review?.mentionsAvailable == true else { return }
+            mentionPage = value
+            mentionsUntil = value == nil ? 0 : started + 25
+            mentionsFailed = value == nil
+            if value == nil { return }
+            do { try await Task.sleep(for: .seconds(12)) } catch { return }
         }
     }
 

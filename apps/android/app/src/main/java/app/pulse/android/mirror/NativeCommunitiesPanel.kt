@@ -1,6 +1,8 @@
 package app.pulse.android.mirror
 
 import android.os.SystemClock
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -179,6 +181,10 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     var submitted by remember { mutableStateOf("") }
     var candidateRetry by remember { mutableIntStateOf(0) }
     var pane by remember { mutableStateOf("Chat") }
+    var mentionPage by remember { mutableStateOf<NativeCommunityMentions?>(null) }
+    var mentionsBefore by remember { mutableStateOf("") }
+    var mentionsUntil by remember { mutableStateOf(0L) }
+    var mentionsFailed by remember { mutableStateOf(false) }
     var retry by remember { mutableIntStateOf(0) }
     var notice by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -190,6 +196,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
         review = null; chat = emptyList(); older = null; latestCursor = null; latestIds = emptySet()
         olderUntil = 0; historyLoaded = false
         members = null; candidates = null; decision = null
+        mentionPage = null; mentionsUntil = 0; mentionsFailed = false
     }
     LaunchedEffect(id, expires) {
         if (expires == 0L) return@LaunchedEffect
@@ -217,6 +224,10 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             review = incoming
             if (old != null && old.community.revision != incoming.community.revision) {
                 decision = null; members = null; candidates = null; candidateRetry++
+            }
+            if (!incoming.mentionsAvailable) {
+                mentionPage = null; mentionsUntil = 0; mentionsBefore = ""
+                if (pane == "Mentions") pane = "Chat"
             }
             if (!incoming.canParticipate) {
                 chat = emptyList(); older = null; historyLoaded = false; members = null; candidates = null
@@ -253,6 +264,31 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             delay(12_000)
         }
     }
+    LaunchedEffect(pane, mentionsBefore, retry, review?.community?.revision, review?.mentionsAvailable) {
+        mentionPage = null; mentionsUntil = 0; mentionsFailed = false
+        if (!current() || review?.mentionsAvailable != true || pane != "Mentions") return@LaunchedEffect
+        val cursor = mentionsBefore
+        while (current() && pane == "Mentions" && mentionsBefore == cursor && review?.mentionsAvailable == true) {
+            val started = SystemClock.elapsedRealtime()
+            val page = withTimeoutOrNull(6_000) { repo.nativeCommunityMentions(id, cursor).getOrNull() }
+            if (!current() || pane != "Mentions" || mentionsBefore != cursor || review?.mentionsAvailable != true) break
+            mentionPage = page
+            mentionsUntil = if (page == null) 0 else started + 25_000
+            mentionsFailed = page == null
+            if (page == null) break
+            delay(12_000)
+        }
+    }
+    LaunchedEffect(mentionsUntil) {
+        val limit = mentionsUntil
+        if (limit <= 0) return@LaunchedEffect
+        delay((limit - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (mentionsUntil == limit) {
+            mentionPage = null
+            mentionsFailed = true
+        }
+    }
+
     LaunchedEffect(pane, submitted, candidateRetry, retry) {
         if (!current() || review?.canManage != true || review?.canParticipate != true || pane != "Invite") return@LaunchedEffect
         val wanted = submitted
@@ -280,17 +316,54 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
         }
     }
     if (signed.canParticipate) {
-        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            listOf("Chat", "Members").plus(if (signed.canManage) listOf("Invite") else emptyList()).forEach { option ->
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            val tabs = listOf("Chat") + (if (signed.mentionsAvailable) listOf("Mentions") else emptyList()) +
+                "Members" + (if (signed.canManage) listOf("Invite") else emptyList())
+            tabs.forEach { option ->
                 FilterChip(selected = pane == option, onClick = { pane = option }, label = { Text(option) })
             }
         }
         when (pane) {
+            "Mentions" -> {
+                val page = mentionPage?.takeIf { it.before == mentionsBefore && current() &&
+                    signed.mentionsAvailable && SystemClock.elapsedRealtime() < mentionsUntil }
+                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        Text("Mentions of you from the last 30 days. Some mentions from Elite and Legacy members appear first on each page.",
+                            style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+                        if (mentionsBefore.isNotEmpty()) TextButton(onClick = { mentionsBefore = "" }) { Text("Recent mentions") }
+                        if (mentionsFailed) TextButton(onClick = { retry++ }) { Text("Reload mentions") }
+                        else if (page == null) Text("Confirming mentions…")
+                        else if (page.mentions.isEmpty()) Text("No mentions on this page.")
+                    }
+                    items(page?.mentions.orEmpty(), key = { it.id }) { mention ->
+                        Column {
+                            Text(mention.name, style = MaterialTheme.typography.labelMedium)
+                            if (mention.priority) Text("Priority mention", style = MaterialTheme.typography.labelSmall,
+                                color = BotanicalChrome.accent)
+                            Text(mention.body)
+                        }
+                    }
+                    if (!page?.next.isNullOrEmpty()) item {
+                        TextButton(onClick = { page?.next?.let { mentionsBefore = it } }) { Text("Earlier mentions") }
+                    }
+                }
+            }
             "Members" -> LazyColumn(Modifier.weight(1f)) {
                 val list = members?.members
                 if (list == null) item { TextButton(onClick = { retry++ }) { Text("Load members") } }
                 else items(list, key = { it.id }) { person ->
                     Text(person.name + " · @" + person.username + " · " + person.state.orEmpty())
+                    if (signed.mentionsAvailable && person.id != signed.ownerId && person.state == "joined" &&
+                        person.username.matches(Regex("[A-Za-z0-9_]{3,20}"))) {
+                        TextButton(enabled = !busy && pendingSend == null, onClick = {
+                            if (current() && pendingSend == null) {
+                                val prefix = draft.trimEnd()
+                                val next = (if (prefix.isEmpty()) "" else "$prefix ") + "@${person.username} "
+                                if (next.length <= 8000) { draft = next; pane = "Chat" }
+                            }
+                        }) { Text("Mention @${person.username}") }
+                    }
                     if (signed.canManage && person.role == "member") {
                         TextButton(enabled = !busy, onClick = {
                             decision = CommunityDecision("remove", "Remove " + person.name, person.id, signed.community.revision)
@@ -352,6 +425,8 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                         }
                     }
                 }
+                if (signed.mentionsAvailable) Text("Use @username to mention a member.",
+                    style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
                 OutlinedTextField(draft, { draft = it.take(8000) }, enabled = !busy && pendingSend == null,
                     label = { Text("Write a message") }, modifier = Modifier.fillMaxWidth())
                 Button(enabled = !busy && draft.isNotBlank(), onClick = {

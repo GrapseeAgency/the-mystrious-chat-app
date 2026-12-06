@@ -323,6 +323,16 @@ CREATE TABLE IF NOT EXISTS community_messages(
  UNIQUE(community_id,sender_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS community_messages_page_idx ON community_messages(community_id,created_at DESC,id DESC);
+CREATE TABLE IF NOT EXISTS native_community_mentions(
+ message_id text NOT NULL REFERENCES community_messages(id) ON DELETE CASCADE,
+ recipient_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ community_id text NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+ created_at timestamptz NOT NULL, recipient_joined_at timestamptz NOT NULL,
+ PRIMARY KEY(message_id,recipient_id)
+);
+CREATE INDEX IF NOT EXISTS community_mentions_recipient_page_idx
+ ON native_community_mentions(recipient_id,community_id,created_at DESC,message_id DESC);
+CREATE INDEX IF NOT EXISTS community_mentions_expiry_idx ON native_community_mentions(created_at);
 -- Non-transferable community participation, never wallet currency.
 CREATE TABLE IF NOT EXISTS native_community_participation(
  account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

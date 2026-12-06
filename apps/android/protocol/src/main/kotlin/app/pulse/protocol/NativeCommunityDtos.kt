@@ -35,11 +35,11 @@ data class NativeCommunityIndex(
 @Serializable
 data class NativeCommunityReview(
     val reviewVersion: Int, val ownerId: String, val community: NativeCommunity,
-    val canParticipate: Boolean, val canAccept: Boolean, val canManage: Boolean,
+    val canParticipate: Boolean, val canAccept: Boolean, val canManage: Boolean, val mentionsAvailable: Boolean = false,
 ) {
     fun confirmed(owner: String, room: String): NativeCommunityReview {
         require(reviewVersion == 1 && ownerId == owner && community.id == room && community.confirmed(owner) &&
-            (!canParticipate || community.state == "joined") &&
+            (!mentionsAvailable || canParticipate) && (!canParticipate || community.state == "joined") &&
             (!canAccept || community.state == "invited" && community.role == "member") &&
             canManage == (community.role == "owner" && community.state == "joined"))
         return this
@@ -105,6 +105,29 @@ data class NativeCommunityMessages(
             messages.map { it.id }.distinct().size == messages.size && messages.all { it.confirmed() })
         require(nextCursor == null || (messages.size == 50 &&
             nextCursor == messages.last().createdAt + "|" + messages.last().id))
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityMention(val id: String, val name: String, val body: String, val createdAt: String, val priority: Boolean)
+
+@Serializable
+data class NativeCommunityMentions(
+    val version: Int, val ownerId: String, val communityId: String, val before: String,
+    val next: String, val mentions: List<NativeCommunityMention>,
+) {
+    fun confirmed(owner: String, room: String, cursor: String): NativeCommunityMentions {
+        require(version == 1 && ownerId == owner && communityId == room && before == cursor &&
+            mentions.size <= 40 && mentions.map { it.id }.distinct().size == mentions.size)
+        require(next.isEmpty() || (next != before && mentions.size == 40 && next.length <= 1400 &&
+            next.matches(Regex("[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+"))))
+        require(mentions.takeWhile { it.priority }.size == mentions.count { it.priority } &&
+            mentions.count { it.priority } <= 8 && mentions.all {
+                communityKey.matches(it.id) && it.name.isNotBlank() && it.body.isNotBlank() &&
+                    it.body.codePointCount(0, it.body.length) <= 8000 &&
+                    runCatching { java.time.Instant.parse(it.createdAt) }.isSuccess
+            })
         return this
     }
 }

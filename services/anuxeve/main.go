@@ -382,6 +382,7 @@ func (s *server) routes() http.Handler{
  route(m,"POST /api/v2/communities/{community}/membership",s.communityMembership)
  route(m,"GET /api/v2/communities/{community}/members",s.communityMembers)
  route(m,"GET /api/v2/communities/{community}/messages",s.communityMessages)
+ route(m,"GET /api/v2/communities/{community}/mentions",s.nativeCommunityMentions)
  route(m,"POST /api/v2/communities/{community}/messages",s.communitySend)
  route(m,"GET /api/conversations",s.nativeInbox)
  route(m,"GET /api/composer-state",s.nativeComposerState)
@@ -666,6 +667,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_call_attempts WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_calls WHERE expires_at<=now()")
    _ = s.pruneNativeGroupCallHistory(c)
+   s.pruneNativeCommunityMentions(c)
    _,_ = s.db.ExecContext(c,"DELETE FROM account_events WHERE created_at<now()-interval '1 day'")
    if s.billing!=nil{
     _,_ = s.db.ExecContext(c,"DELETE FROM native_store_billing_events WHERE received_at<now()-interval '14 days'")

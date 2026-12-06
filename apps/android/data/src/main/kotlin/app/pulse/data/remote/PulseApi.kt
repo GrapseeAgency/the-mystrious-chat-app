@@ -4095,6 +4095,11 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMessages.serializer(), it).confirmed(owner, id)
         }
 
+    suspend fun nativeCommunityMentions(owner: String, id: String, before: String): PulseResult<app.pulse.protocol.NativeCommunityMentions> =
+        get(communityPath(id) + "/mentions?before=" + anuxeveQuery(before), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMentions.serializer(), it).confirmed(owner, id, before)
+        }
+
     suspend fun nativeCommunitySend(owner: String, id: String, body: String, operation: String): PulseResult<app.pulse.protocol.NativeCommunityMessage> =
         post(communityPath(id) + "/messages", buildJsonObject {
             put("body", body); put("clientId", operation)

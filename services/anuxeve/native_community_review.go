@@ -42,12 +42,18 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 		return err
 	}
 	eligible := !entry.Premium || membership.Premium
+	mentions := false
+	if eligible && entry.State == "joined" {
+		mentions, err = nativeCommunityMentionAvailable(ctx, tx)
+		if err != nil { return err }
+	}
 	if err := tx.Commit(); err != nil {
 		return err
 	}
 	respond(w, 200, map[string]any{
 		"reviewVersion": 1, "ownerId": owner, "community": entry,
 		"canParticipate": eligible && entry.State == "joined",
+		"mentionsAvailable": mentions,
 		"canAccept": eligible && entry.State == "invited" && entry.Role == "member",
 		"canManage": entry.Role == "owner" && entry.State == "joined",
 	})

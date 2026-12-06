@@ -2792,6 +2792,15 @@ public struct PulseAPIClient: Sendable {
         return value
     }
 
+    func nativeCommunityMentions(_ room: String, before: String) async throws -> NativeCommunityMentions {
+        let address = try nativeCommunityPath(room)
+        let value: NativeCommunityMentions = try await signedFreshRead(address + "/mentions?before=" + q(before))
+        guard value.confirms(userId, room: room, cursor: before) else {
+            throw Failure(kind: .validation, message: "Community mentions could not be confirmed.")
+        }
+        return value
+    }
+
     func nativeCommunitySend(_ room: String, body: String, operation: UUID) async throws -> NativeCommunityMessage {
         let address = try nativeCommunityPath(room), key = operation.uuidString.lowercased()
         let bytes = try await postRaw(address + "/messages", body: ["body":body, "clientId":key], rejectsRedirects: true)
