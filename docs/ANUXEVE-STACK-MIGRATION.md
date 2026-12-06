@@ -262,3 +262,20 @@ active or retired destination key conflicts in a single read-only snapshot.
 It does not create memberships, prove consent or ownership, merge rooms,
 restore groups, or migrate messages. A clean roster is only a prerequisite
 for a separately reviewed group-content and access policy.
+
+### Scope group text against current membership
+
+Use `--write-group-message-plan …` in place of the roster-output option,
+with the same backup, account map, and namespace. It derives the same
+eligible groups and binds the message scope to the canonical roster digest.
+Only ordinary text at or after every current member's join instant can be
+nominated. Messages from former members, earlier history, attachments,
+threads, restricted content, and unsupported shapes are withheld. Output
+contains deterministic keys and positions, not message text, membership
+timestamps, or read receipts.
+
+This conservative boundary is not proof that a member actually saw a
+message. The artifact is for source review, not the destination roster
+command. Before importing, establish a policy that limits migrated content
+to the reviewed audience even after membership changes, and reconcile
+unread state, ordering conflicts, and destination message keys.

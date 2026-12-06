@@ -233,7 +233,7 @@ def stable_history_key(domain, namespace, legacy_id):
     )).hexdigest()
 
 
-def group_roster_plan(db, links, snapshot_hash, map_hash, namespace):
+def group_roster_plan(db, links, snapshot_hash, map_hash, namespace, source_rooms=None):
     columns = {row[1] for row in db.execute('PRAGMA table_info("Conversation")')}
     if "name" not in columns:
         raise ManifestError("group_plan_source_schema_incomplete")
@@ -283,6 +283,8 @@ def group_roster_plan(db, links, snapshot_hash, map_hash, namespace):
                 raise ManifestError("group_plan_scope_too_large")
             members.sort(key=lambda row: row["account_id"])
             groups.append({"room_id": room, "members": members})
+            if source_rooms is not None:
+                source_rooms[room] = source_room
     if not groups:
         raise ManifestError("group_plan_no_candidates")
     groups.sort(key=lambda row: row["room_id"])
@@ -555,6 +557,91 @@ def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
     }, total - len(candidates), timestamp_ties, unread_counts, dict(photo_counts), order_projection.summary()
 
 
+def group_message_plan(db, links, roster, source_rooms):
+    """Nominate only text that does not predate any current membership."""
+    needed = {
+        "Conversation": {"ttlSeconds"},
+        "ConversationParticipant": {"joinedAt"},
+        "Message": {"createdAt", "viaAutomation", "anonAlias", "payload", "linkUrl", "editedAt",
+                    "fileName", "fileSize", "durationMs", "pinnedAt", "pinnedBy", "viewedAt", "viewedBy",
+                    "transcript", "transcribedAt", "transcribedById"},
+    }
+    for table, required in needed.items():
+        columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
+        if not required.issubset(columns):
+            raise ManifestError("group_message_source_schema_incomplete")
+    namespace = roster["source_namespace"]
+    candidates, keys, counts = [], set(), Counter()
+    order = NativeHistoryOrderProjection()
+    for group in roster["groups"]:
+        room = group["room_id"]
+        source_room = source_rooms[room]
+        members = {}
+        for account, joined_at in db.execute("""
+            SELECT userId,joinedAt FROM ConversationParticipant WHERE conversationId=?
+        """, (source_room,)):
+            members[account] = legacy_message_instant(joined_at)
+        if not members:
+            raise ManifestError("group_message_scope_roster_missing")
+        audience_floor = max(members.values())
+        total = db.execute("SELECT count(*) FROM Message WHERE conversationId=?", (source_room,)).fetchone()[0]
+        if not total:
+            continue
+        rows = db.execute("""
+            SELECT m.id,m.senderId,m.createdAt
+            FROM Message m JOIN Conversation c ON c.id=m.conversationId
+            WHERE m.conversationId=? AND c.ttlSeconds=0
+              AND m.kind='text' AND typeof(m.content)='text' AND length(m.content) BETWEEN 1 AND 8000
+              AND instr(m.content,char(0))=0
+              AND m.deletedAt IS NULL AND m.expiresAt IS NULL AND m.editedAt IS NULL
+              AND m.anon=0 AND m.anonAlias IS NULL AND m.viewOnce=0 AND m.viaAutomation=0
+              AND m.parentId IS NULL AND m.topicId IS NULL AND m.replyToId IS NULL
+              AND m.imagePath IS NULL AND m.audioPath IS NULL AND m.filePath IS NULL
+              AND m.fileName IS NULL AND m.fileSize IS NULL AND m.durationMs IS NULL
+              AND m.payload IS NULL AND m.linkUrl IS NULL
+              AND m.pinnedAt IS NULL AND m.pinnedBy IS NULL AND m.viewedAt IS NULL AND m.viewedBy IS NULL
+              AND m.transcript IS NULL AND m.transcribedAt IS NULL AND m.transcribedById IS NULL
+              AND NOT EXISTS(SELECT 1 FROM Message child WHERE child.parentId=m.id)
+              AND NOT EXISTS(SELECT 1 FROM Message quote WHERE quote.replyToId=m.id)
+            ORDER BY m.createdAt,m.id COLLATE BINARY
+        """, (source_room,))
+        plain_rows = 0
+        position = 0
+        for legacy, author, raw_instant in rows:
+            plain_rows += 1
+            if author not in members:
+                counts["authored_outside_current_roster"] += 1
+                continue
+            instant = legacy_message_instant(raw_instant)
+            if instant < audience_floor:
+                counts["predates_current_group_membership"] += 1
+                continue
+            if not isinstance(legacy, str) or not SOURCE_ACCOUNT_ID.fullmatch(legacy):
+                raise ManifestError("invalid_group_message_identity")
+            message = stable_history_key("anuxeve-history-message-v1", namespace, legacy)[:32]
+            if message in keys:
+                raise ManifestError("group_message_candidate_identity_collision")
+            keys.add(message)
+            order.add(room, instant, message)
+            position += 1
+            candidates.append({
+                "room_id": room, "message_id": message, "sender_id": links[author], "source_order": position,
+                "client_id": "migrated_" + stable_history_key("anuxeve-history-send-v1", namespace, legacy),
+            })
+            if len(candidates) > 100000:
+                raise ManifestError("group_message_plan_scope_too_large")
+        counts["unsupported_message_shape"] += total - plain_rows
+    if not candidates:
+        raise ManifestError("group_message_plan_no_candidates")
+    candidates.sort(key=lambda row: row["message_id"])
+    return {
+        "version": 1, "snapshot_sha256": roster["snapshot_sha256"],
+        "owner_map_sha256": roster["owner_map_sha256"], "source_namespace": namespace,
+        "group_roster_plan_sha256": hashlib.sha256(history_scope_bytes(roster, "group_plan")).hexdigest(),
+        "messages": candidates,
+    }, dict(counts), order.summary()
+
+
 def history_scope_bytes(document, label):
     raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
     if len(raw) > MAX_MAP_BYTES:
@@ -761,8 +848,9 @@ def has_sidecars(path):
 
 def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None,
             message_plan_path=None, source_namespace=None, include_photos=False, *,
-            verify_message_plan_path=None, expected_message_plan_sha256=None, group_plan_path=None):
-    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None or group_plan_path is not None):
+            verify_message_plan_path=None, expected_message_plan_sha256=None, group_plan_path=None, group_message_plan_path=None):
+    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None or group_plan_path is not None
+                                             or group_message_plan_path is not None):
         raise ManifestError("message_plan_verify_requires_read_only_mode")
     message_scope_requested = message_plan_path is not None or verify_message_plan_path is not None
     signature = identity(path)
@@ -785,6 +873,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     media_report = None
     pair_document = None
     group_document = None
+    group_messages = None
+    group_scope_requested = group_plan_path is not None or group_message_plan_path is not None
     group_exclusions = {}
     message_document = None
     excluded_messages = None
@@ -810,15 +900,19 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             checks = {name: db.execute(sql).fetchone()[0] for name, sql in CHECKS.items()}
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
-                if pair_plan_path is None and not message_scope_requested and group_plan_path is None:
+                if pair_plan_path is None and not message_scope_requested and not group_scope_requested:
                     map_report = inspect_account_map(db, account_map, snapshot_hash)
                 else:
                     links, map_digest = read_account_map(account_map, snapshot_hash, return_digest=True)
                     map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
                     if not orphan_rows and map_report.get("coverage_complete"):
-                        if group_plan_path is not None:
+                        if group_scope_requested:
+                            source_rooms = {} if group_message_plan_path is not None else None
                             group_document, group_exclusions = group_roster_plan(
-                                db, links, snapshot_hash, map_digest, source_namespace)
+                                db, links, snapshot_hash, map_digest, source_namespace, source_rooms)
+                            if group_message_plan_path is not None:
+                                group_messages, message_exclusions, group_order = group_message_plan(
+                                    db, links, group_document, source_rooms)
                         if pair_plan_path is not None or message_scope_requested:
                             pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
                         if message_scope_requested:
@@ -835,9 +929,10 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         raise ManifestError("pair_plan_source_checks_incomplete")
     if message_scope_requested and message_document is None:
         raise ManifestError("message_plan_source_checks_incomplete")
-    if group_plan_path is not None and group_document is None:
+    if group_scope_requested and group_document is None:
         raise ManifestError("group_plan_source_checks_incomplete")
     group_report = None
+    group_message_report = None
     pair_report = None
     message_report = None
     if pair_plan_path is not None:
@@ -870,10 +965,22 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             "group_plan_sha256": write_private_history_scope(group_plan_path, group_document, "group_plan"),
             "authorizes_import": False,
         }
+    if group_message_plan_path is not None:
+        group_message_report = {
+            "group_roster_plan_sha256": group_messages["group_roster_plan_sha256"],
+            "group_message_plan_sha256": write_private_history_scope(
+                group_message_plan_path, group_messages, "group_message_plan"),
+            "candidate_count": len(group_messages["messages"]),
+            "excluded_messages_by_reason": message_exclusions,
+            "excluded_groups_by_reason": group_exclusions,
+            "native_timeline_projection": group_order,
+            "authorizes_import": False,
+        }
     return {
         "snapshot_sha256": snapshot_hash,
         **({"direct_pair_plan": pair_report} if pair_report is not None else {}),
         **({"group_roster_plan": group_report} if group_report is not None else {}),
+        **({"group_message_plan": group_message_report} if group_message_report is not None else {}),
         **({"direct_message_plan": message_report} if message_report is not None else {}),
         **({"account_map": map_report} if account_map is not None else {}),
         **({"media_backup": media_report} if media_manifest is not None else {}),
@@ -900,6 +1007,7 @@ def main():
     parser.add_argument("--media-manifest", type=Path, help="private manifest of missing persistent chat attachments")
     parser.add_argument("--media-directory", type=Path, help="flat, standalone backup directory to inspect read-only")
     scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--write-group-message-plan", type=Path, help="write a new private group text-candidate scope")
     scope.add_argument("--write-group-roster-plan", type=Path, help="write a new private group roster scope only")
     scope.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
     scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
@@ -915,9 +1023,10 @@ def main():
     message_scope_requested = args.write_direct_message_plan is not None or args.verify_direct_message_plan is not None
     if args.include_embedded_direct_photos and not message_scope_requested:
         parser.error("--include-embedded-direct-photos needs a direct message plan mode")
-    if (args.write_direct_pair_plan is not None or message_scope_requested or args.write_group_roster_plan is not None) and args.account_map is None:
+    group_scope_requested = args.write_group_roster_plan is not None or args.write_group_message_plan is not None
+    if (args.write_direct_pair_plan is not None or message_scope_requested or group_scope_requested) and args.account_map is None:
         parser.error("a migration scope needs --account-map")
-    if message_scope_requested or args.write_group_roster_plan is not None:
+    if message_scope_requested or group_scope_requested:
         if args.source_namespace is None or TARGET_ACCOUNT_ID.fullmatch(args.source_namespace) is None:
             parser.error("message and group roster plans need a reviewed --source-namespace")
     elif args.source_namespace is not None:
@@ -937,7 +1046,8 @@ def main():
                          args.include_embedded_direct_photos,
                          verify_message_plan_path=args.verify_direct_message_plan,
                          expected_message_plan_sha256=args.expected_message_plan_sha256,
-                         group_plan_path=args.write_group_roster_plan)
+                         group_plan_path=args.write_group_roster_plan,
+                         group_message_plan_path=args.write_group_message_plan)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2
