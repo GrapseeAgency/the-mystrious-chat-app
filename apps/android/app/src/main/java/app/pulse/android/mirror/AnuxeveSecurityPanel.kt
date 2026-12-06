@@ -196,6 +196,8 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
         page?.let { signed ->
+            Text("The app reports its platform. This doesn’t identify a specific device.",
+                color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
             if (signed.sessions.none { !it.current } && cursor == null) {
                 Text("No other active sign-ins.", color = BotanicalChrome.muted)
             }
@@ -207,7 +209,12 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
                     else -> "Other sign-in"
                 }
                 Text(title, color = BotanicalChrome.text, style = MaterialTheme.typography.titleSmall)
-                Text("Signed in ${signInDate(slot.openedAt)}", color = BotanicalChrome.muted,
+                val platform = if (slot.current) when (slot.platform) {
+                    "android" -> " · Android"
+                    "ios" -> " · iOS"
+                    else -> ""
+                } else ""
+                Text("Signed in ${signInDate(slot.openedAt)}$platform", color = BotanicalChrome.muted,
                     style = MaterialTheme.typography.bodySmall)
                 if (!slot.current) {
                     TextButton(onClick = { selection = slot }, enabled = ready) { Text("Review revocation") }

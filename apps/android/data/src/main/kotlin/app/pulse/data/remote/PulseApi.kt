@@ -240,6 +240,7 @@ class PulseApi(
         boundOrigin: String? = null,
         boundCredential: String? = null,
         notifyAuthFailure: Boolean = true,
+        signInPlatform: String? = null,
         parse: ((String) -> T)? = null,
     ): PulseResult<T> {
         val target = if (boundOrigin == null) {
@@ -256,6 +257,7 @@ class PulseApi(
                 contentType(ContentType.Application.Json)
                 if (body != null) setBody(body.toString())
                 if (timeoutMillis != null) timeout { requestTimeoutMillis = timeoutMillis }
+                if (signInPlatform != null) header("X-Anuxeve-Sign-In-Platform", signInPlatform)
                 if (boundCredential == null) authHeader()
                 else header(HttpHeaders.Authorization, "Bearer $boundCredential")
             }
@@ -1345,7 +1347,8 @@ class PulseApi(
             }
         }
     suspend fun anuxeveAuthEnter(action:String,fields:Map<String,String>): PulseResult<UserAuthEnvelopeDto> =
-        post("/api/anuxeve/auth/"+action,authFields(fields),timeoutMillis=15_000) { decodeUserAuth(it) }
+        post("/api/anuxeve/auth/"+action, authFields(fields), timeoutMillis=15_000,
+            signInPlatform="android") { decodeUserAuth(it) }
     /** Protected account addresses, codes and passwords are never sent through redirects
      * or re-resolved against a mutable endpoint configuration. */
     internal suspend fun <T> onProtectedAccountOrigin(origin:String,block:suspend (PulseApi)->T):T{

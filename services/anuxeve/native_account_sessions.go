@@ -91,10 +91,14 @@ func(s *server) nativeAccountSessions(w http.ResponseWriter,r *http.Request)erro
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead})
  if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- // Only a known, currently backed registration contributes a platform.
+ // Prefer the platform reported by the original sign-in. Older sign-ins
+ // may have a registered app platform or no label, regardless of push consent.
+ // Row-to-JSON lookup keeps this compatible until the additive column is applied.
  // Never send provider identifiers, IP addresses, or raw user agents.
  const projection=`SELECT a.token_hash,a.created_at,a.expires_at,
-  coalesce((SELECT d.platform FROM native_push_devices d WHERE d.account_id=a.account_id
+  coalesce(CASE WHEN to_jsonb(a)->>'reported_platform' IN ('android','ios')
+   THEN to_jsonb(a)->>'reported_platform' END,
+  (SELECT d.platform FROM native_push_devices d WHERE d.account_id=a.account_id
    AND d.session_hash=a.token_hash AND d.platform IN ('android','ios') ORDER BY d.updated_at DESC LIMIT 1),'')
   FROM sessions a WHERE a.account_id=$1 AND a.revoked_at IS NULL AND a.expires_at>clock_timestamp()`
  result:=[]nativeSessionRow{}

@@ -120,9 +120,27 @@ func (s *server) consume(ctx context.Context,tx *sql.Tx,purpose string,b confirm
  if _,err=tx.ExecContext(ctx,"DELETE FROM auth_challenges WHERE id=$1",b.ChallengeID);err!=nil{return "",nil,err}
  return email,payload,nil
 }
-func mint(ctx context.Context,tx *sql.Tx,id string)(string,error){
+// A client-declared operating-system family is optional display metadata.
+// Never infer it from an IP, user agent, or a device identifier.
+func nativeReportedPlatform(r *http.Request) string {
+ claims := r.Header.Values("X-Anuxeve-Sign-In-Platform")
+ if len(claims) == 1 && oneOf(claims[0], "android", "ios") { return claims[0] }
+ return ""
+}
+func mint(ctx context.Context,tx *sql.Tx,id,platform string)(string,error){
  token,err:=randomHex(32);if err!=nil{return "",err}
- _,err=tx.ExecContext(ctx,"INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '30 days')",hashToken(token),id)
+ digest:=hashToken(token)
+ if platform!=""{
+  var installed bool
+  if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute
+   WHERE attrelid=to_regclass('sessions') AND attname='reported_platform' AND NOT attisdropped)`).Scan(&installed);err!=nil{return "",err}
+  if installed{
+   _,err=tx.ExecContext(ctx,`INSERT INTO sessions(token_hash,account_id,expires_at,reported_platform)
+    VALUES($1,$2,now()+interval '30 days',$3)`,digest,id,platform)
+   return token,err
+  }
+ }
+ _,err=tx.ExecContext(ctx,"INSERT INTO sessions(token_hash,account_id,expires_at) VALUES($1,$2,now()+interval '30 days')",digest,id)
  return token,err
 }
 func (s *server) signupVerify(w http.ResponseWriter,r *http.Request)error{
@@ -145,7 +163,7 @@ func (s *server) signupVerify(w http.ResponseWriter,r *http.Request)error{
  id,err:=randomHex(16);if err!=nil{return err}
  u,err:=scanUser(tx.QueryRowContext(ctx,"INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style,color) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT DO NOTHING RETURNING "+userColumns,id,p.Name,p.Username,email,p.PasswordHash,p.BirthDate,p.TreeStyle,p.Color))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Account details unavailable. Restart signup.")};if err!=nil{return err}
- token,err:=mint(ctx,tx,id);if err!=nil{return err}
+ token,err:=mint(ctx,tx,id,nativeReportedPlatform(r));if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM auth_challenges WHERE email=$1 AND purpose='signup'",email);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
@@ -162,7 +180,7 @@ func (s *server) login(w http.ResponseWriter,r *http.Request)error{
  var current string;if err=tx.QueryRowContext(ctx,"SELECT password_hash FROM accounts WHERE id=$1 FOR UPDATE",id).Scan(&current);err!=nil{return err}
  if current!=hash{return fail(401,"Email or password incorrect.")}
  u,err:=scanUser(tx.QueryRowContext(ctx,"SELECT "+userColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
- token,err:=mint(ctx,tx,id);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ token,err:=mint(ctx,tx,id,nativeReportedPlatform(r));if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"user":u,"token":token});return nil
 }

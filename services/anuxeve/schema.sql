@@ -1851,3 +1851,10 @@ CREATE TABLE IF NOT EXISTS native_account_comparison_marks (
  CHECK(owner_id<>peer_id)
 );
 COMMIT;
+
+BEGIN;
+-- Optional coarse platform provided by the app at original sign-in.
+-- Not an authenticated hardware identity and independent of push settings.
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS reported_platform text
+ CHECK(reported_platform IN ('android','ios'));
+COMMIT;

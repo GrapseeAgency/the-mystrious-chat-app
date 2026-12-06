@@ -1887,13 +1887,17 @@ private struct AnuxeveReviewedSignIns: View {
                 }
                 if let notice{Text(notice).font(.caption)}
                 if let page {
+                    Text("The app reports its platform. This doesn’t identify a specific device.")
+                        .font(.caption).foregroundStyle(.secondary)
                     if cursor==nil && page.sessions.allSatisfy(\.current) {
                         Text("No other active sign-ins.").font(.caption).foregroundStyle(.secondary)
                     }
                     ForEach(page.sessions){signIn in
                         VStack(alignment:.leading,spacing:3) {
                             Text(signIn.label).font(.subheadline.weight(.semibold))
-                            Text("Signed in \(signInDate(signIn.openedAt))").font(.caption).foregroundStyle(.secondary)
+                            let platform = signIn.current ? (signIn.platform == "android" ? " · Android" :
+                                signIn.platform == "ios" ? " · iOS" : "") : ""
+                            Text("Signed in \(signInDate(signIn.openedAt))\(platform)").font(.caption).foregroundStyle(.secondary)
                             if !signIn.current {
                                 Button("Review revocation",role:.destructive) {
                                     picked=signIn;alert=true
