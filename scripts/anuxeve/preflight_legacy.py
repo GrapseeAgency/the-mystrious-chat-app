@@ -313,6 +313,56 @@ def review_embedded_direct_photo(db, path, references):
     return {"mime": mime, "size_bytes": size, "sha256": hashlib.sha256(data).hexdigest()}, None
 
 
+MAX_HISTORY_MICROSECOND = 253402300799999999
+
+
+class NativeHistoryOrderProjection:
+    """Assess the destination (created_at, id COLLATE C) tuple in source order."""
+
+    def __init__(self):
+        self.pending = {}
+        self.inverted_rooms = set()
+        self.inversions = 0
+        self.offset_rows = 0
+        self.max_offset_us = 0
+        self.blocked_groups = 0
+
+    def add(self, room, instant, destination_id):
+        previous = self.pending.get(room)
+        offset = 0
+        if previous is not None:
+            last_instant, last_id, last_offset = previous
+            if instant < last_instant:
+                raise ManifestError("message_plan_source_order_disagrees_with_utc")
+            if instant == last_instant:
+                inverted = destination_id < last_id
+                offset = last_offset + int(inverted)
+                if inverted:
+                    self.inversions += 1
+                    self.inverted_rooms.add(room)
+            elif last_offset >= instant - last_instant:
+                # Never move a later, distinct source instant just to fit
+                # earlier tied rows: that requires a different import policy.
+                self.blocked_groups += 1
+        self.pending[room] = (instant, destination_id, offset)
+        if offset:
+            self.offset_rows += 1
+            self.max_offset_us = max(self.max_offset_us, offset)
+
+    def summary(self):
+        overflow_groups = sum(instant + offset > MAX_HISTORY_MICROSECOND
+                              for instant, _, offset in self.pending.values())
+        return {
+            "exact_native_order_at_unchanged_timestamps": self.inversions == 0,
+            "rooms_with_equal_timestamp_id_order_conflicts": len(self.inverted_rooms),
+            "adjacent_equal_timestamp_id_order_conflicts": self.inversions,
+            "forward_microsecond_policy_would_shift_messages": self.offset_rows,
+            "max_forward_offset_microseconds": self.max_offset_us,
+            "groups_without_forward_microsecond_space": self.blocked_groups + overflow_groups,
+            "forward_microsecond_policy_applied": False,
+        }
+
+
 def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
     """Rehearse IDs and per-room order without emitting text or timestamps."""
     needed = {
@@ -378,6 +428,7 @@ def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
     candidates, rooms, ids, clients = [], {}, set(), set()
     source_positions, last_instant = {}, {}
     timestamp_ties = 0
+    order_projection = NativeHistoryOrderProjection()
     unread_counts = dict.fromkeys(("unread", "before_join", "observed", "legacy_exclusion"), 0)
     for (source_room, source_message, author, first, second, created_at, joined_at,
          raw_before_join, has_observation, observation_source, image_path, cross_room) in rows:
@@ -426,6 +477,7 @@ def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
         client = "migrated_" + stable_history_key("anuxeve-history-send-v1", namespace, source_message)
         if rooms.setdefault(room, source_room) != source_room or message in ids or client in clients:
             raise ManifestError("message_plan_candidate_identity_collision")
+        order_projection.add(source_room, instant, message)
         ids.add(message)
         clients.add(client)
         candidates.append({
@@ -443,7 +495,7 @@ def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
         "version": 4 if include_photos else 3, "snapshot_sha256": pair_plan["snapshot_sha256"],
         "owner_map_sha256": pair_plan["owner_map_sha256"], "source_namespace": namespace,
         "messages": candidates,
-    }, total - len(candidates), timestamp_ties, unread_counts, dict(photo_counts)
+    }, total - len(candidates), timestamp_ties, unread_counts, dict(photo_counts), order_projection.summary()
 
 
 def history_scope_bytes(document, label):
@@ -707,7 +759,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
                     if not orphan_rows and map_report.get("coverage_complete"):
                         pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
                         if message_scope_requested:
-                            (message_document, excluded_messages, timestamp_ties, unread_counts, photo_counts) = direct_message_plan(
+                            (message_document, excluded_messages, timestamp_ties,
+                             unread_counts, photo_counts, order_report) = direct_message_plan(
                                 db, links, pair_document, source_namespace, include_photos)
             if media_manifest is not None:
                 media_report = inspect_media_backup(db, media_manifest, media_directory, snapshot_hash)
@@ -737,6 +790,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             "message_count": len(message_document["messages"]),
             "ordinary_direct_messages_not_in_scope": excluded_messages,
             "same_instant_messages_after_first": timestamp_ties,
+            "native_timeline_projection": order_report,
             "recipient_unread_state_counts": unread_counts,
             **({"direct_photo_preflight_counts": photo_counts} if include_photos else {}),
             "message_plan_sha256": plan_digest,
@@ -776,6 +830,8 @@ def main():
     scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
     scope.add_argument("--verify-direct-message-plan", type=Path,
                        help="read and compare an existing private plan against the source; write nothing")
+    parser.add_argument("--require-exact-native-order", action="store_true",
+                        help="fail the read-only review if original timestamps would reorder messages")
     parser.add_argument("--expected-message-plan-sha256", help="independently reviewed digest for verification mode")
     parser.add_argument("--source-namespace", help="stable reviewed 32-hex identifier for this legacy installation")
     parser.add_argument("--include-embedded-direct-photos", action="store_true",
@@ -791,6 +847,8 @@ def main():
             parser.error("direct message plans need a reviewed --source-namespace")
     elif args.source_namespace is not None:
         parser.error("--source-namespace applies only to direct message plans")
+    if args.require_exact_native_order and args.verify_direct_message_plan is None:
+        parser.error("--require-exact-native-order needs --verify-direct-message-plan")
     if args.verify_direct_message_plan is not None:
         if args.expected_message_plan_sha256 is None or not FILE_DIGEST.fullmatch(args.expected_message_plan_sha256):
             parser.error("--verify-direct-message-plan needs --expected-message-plan-sha256")
@@ -815,6 +873,9 @@ def main():
         print("Cannot inspect the SQLite snapshot; verify its format, integrity and read access.", file=sys.stderr)
         return 2
     print(json.dumps(result, indent=2, sort_keys=True))
+    if (args.require_exact_native_order and not result["direct_message_plan"]["native_timeline_projection"][
+            "exact_native_order_at_unchanged_timestamps"]):
+        return 1
     return int(not result["sqlite_quick_check_passed"] or bool(result["foreign_key_violations"])
                or bool(result["missing_required_columns"])
                or (args.account_map is not None and not (result["account_map"] or {}).get("coverage_complete"))

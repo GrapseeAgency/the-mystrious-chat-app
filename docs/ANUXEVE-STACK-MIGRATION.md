@@ -235,3 +235,12 @@ mapping, including source order, unread classifications, and embedded photo
 fingerprints when enabled. This mode writes no files, sends no data to
 PostgreSQL and never grants import permission. A mismatch needs a new source
 review; do not accept it by replacing the expected digest.
+
+The source check also projects the destination timeline's actual sort key,
+`(created_at, id COLLATE "C")`. Rows sharing an instant can sort differently
+once their message IDs change. The report counts those conflicts and shows
+whether a hypothetical forward-microsecond adjustment would fit before the
+next distinct instant. It neither changes timestamps nor chooses an import
+policy. Use `--require-exact-native-order` to fail the read-only check when
+an unchanged-timestamp import would reorder messages. This does not modify
+existing plan bytes or certify ordering against other destination history.
