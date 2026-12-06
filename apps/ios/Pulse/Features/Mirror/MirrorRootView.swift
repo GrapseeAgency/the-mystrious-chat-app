@@ -2271,6 +2271,9 @@ struct MirrorRoomView: View {
     @State private var locationReview: ReviewedRoomMediaScope?
     @State private var replyReview: ReviewedRoomMediaScope?
     @State private var threadPresentation: MirrorThreadDestination?
+    @State private var quoteDestination: MirrorQuoteReview?
+    @State private var quoteOpenRequest: UUID?
+    @State private var quoteOpenTask: Task<Void, Never>?
     @State private var quoteJump: MirrorQuoteJump?
     @State private var threadReplyCounts: [String: Int] = [:]
     @State private var nextThreadCountExpiry: Date?
@@ -2282,7 +2285,21 @@ struct MirrorRoomView: View {
         let room: WireConversationSummary
         let root: WireChatMessage
         let scope: ReviewedRoomMediaScope
+        let initialReply: String?
         let authority = PulseReadAuthority()
+
+        init(room: WireConversationSummary, root: WireChatMessage, scope: ReviewedRoomMediaScope, initialReply: String? = nil) {
+            self.room = room; self.root = root; self.scope = scope; self.initialReply = initialReply
+        }
+    }
+
+    private struct MirrorQuoteReview: Identifiable {
+        let id = UUID()
+        let roomView: ReviewedRoomMediaScope
+        let carrierID: String
+        let carrierTopic: String?
+        let targetID: String
+        let expectedRootID: String?
     }
 
     private struct MirrorQuoteJump: Equatable {
@@ -2496,7 +2513,8 @@ struct MirrorRoomView: View {
                 }
                 .onDisappear { visibleReadIDs = []; updateReadBoundary() }
                 .onChange(of: topicMessages.last?.id) { _ in
-                    if !didInitialScroll || isReadingTail || topicMessages.last?.senderId == session.viewer?.id {
+                    if quoteDestination == nil, threadPresentation == nil,
+                       (!didInitialScroll || isReadingTail || topicMessages.last?.senderId == session.viewer?.id) {
                         if !topicMessages.isEmpty { proxy.scrollTo("read-tail", anchor: .bottom); didInitialScroll = true }
                     }
                     updateReadBoundary()
@@ -2515,7 +2533,8 @@ struct MirrorRoomView: View {
                     if quoteJump == jump { quoteJump = nil }
                 }
                 .onChange(of: trayOpen) { _ in updateReadBoundary() }
-                .onChange(of: activeSheet != nil || menuOpen || trayEffectsOpen || docPickerOpen || photoPickerOpen) { _ in updateReadBoundary() }
+                .onChange(of: activeSheet != nil || menuOpen || trayEffectsOpen || docPickerOpen || photoPickerOpen ||
+                          quoteDestination != nil || threadPresentation != nil) { _ in updateReadBoundary() }
                 // R102 tap-away scrim (web 5113-5131): a transparent catcher
                 // over the message list closes the tray; the tray + composer
                 // themselves stay interactive.
@@ -2660,9 +2679,16 @@ struct MirrorRoomView: View {
         }
         .sheet(item: $threadPresentation) { target in
             if target.scope.currentStore(session) != nil {
-                ThreadView(conversation: target.room, root: target.root, session: session, readAuthority: target.authority)
+                ThreadView(conversation: target.room, root: target.root, session: session,
+                           initialJumpMessageId: target.initialReply, readAuthority: target.authority)
                     .id(target.authority.id)
             }
+        }
+        .sheet(item: $quoteDestination) { review in
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                mirrorQuotePreview(review)
+            }
+            .presentationDragIndicator(.visible)
         }
         .sheet(item: $activeSheet) { sheet in
             let generation = session.sessionGeneration
@@ -2777,6 +2803,7 @@ struct MirrorRoomView: View {
         }
         .onChange(of: session.sessionGeneration) { _, _ in
             replyReview = nil; threadPresentation = nil; quoteJump = nil
+            cancelMirrorQuoteOpen()
             resetMirrorTopics()
             observeMirrorThreadCounts()
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
@@ -2786,6 +2813,7 @@ struct MirrorRoomView: View {
         }
         .onChange(of: session.api.baseURL) { _, _ in
             replyReview = nil; threadPresentation = nil; quoteJump = nil
+            cancelMirrorQuoteOpen()
             resetMirrorTopics()
             observeMirrorThreadCounts()
             if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
@@ -2794,7 +2822,7 @@ struct MirrorRoomView: View {
             if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
         .onChange(of: session.isForeground) { _, active in
-            if !active { clearOneTimePresentation() }
+            if !active { clearOneTimePresentation(); cancelMirrorQuoteOpen() }
         }
         .onChange(of: session.activeRoomId) { _, room in
             // A full-screen lightbox may suspend the presenting room.
@@ -2877,6 +2905,7 @@ struct MirrorRoomView: View {
             threadReplyObserver?.cancel(); threadReplyObserver = nil; threadCountScope = nil
             topicOperations.stop(); topicReadTicket = UUID()
             cancelMirrorOlderHistory()
+            cancelMirrorQuoteOpen(closePreview: false)
             receiptMembersRefresh.cancel()
             session.hideRoomReadVisit(conversationId: row.id, entryID: readVisitID)
         }
@@ -2941,7 +2970,7 @@ struct MirrorRoomView: View {
     private func updateReadBoundary() {
         guard session.ownsRoomReadVisit(conversationId: row.id, entryID: readVisitID) else { return }
         let ids = !trayOpen && activeSheet == nil && !menuOpen && !trayEffectsOpen && !docPickerOpen && !photoPickerOpen &&
-            threadPresentation == nil ? topicMessages.filter {
+            threadPresentation == nil && quoteDestination == nil ? topicMessages.filter {
             visibleReadIDs.contains($0.id) && !$0.id.hasPrefix("local_") && $0.deletedAt == nil &&
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }.map(\.id) : []
@@ -3110,7 +3139,8 @@ struct MirrorRoomView: View {
     }
 
     private func openMirrorThread(_ requested: WireChatMessage) {
-        guard canOpenMirrorThread(requested), threadPresentation == nil, !recording,
+        guard canOpenMirrorThread(requested), threadPresentation == nil, quoteDestination == nil,
+              quoteOpenRequest == nil, !recording,
               !roomOperations.pending.contains("open-thread"),
               let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID),
               let root = mirrorSource(requested.id, scope: scope) else { return }
@@ -3135,21 +3165,138 @@ struct MirrorRoomView: View {
         })
     }
 
+    private func cancelMirrorQuoteOpen(closePreview: Bool = true) {
+        quoteOpenRequest = nil
+        quoteOpenTask?.cancel()
+        quoteOpenTask = nil
+        if closePreview { quoteDestination = nil }
+    }
+
+    private func mirrorQuoteStore(_ review: MirrorQuoteReview, visible: Bool) -> PulseStore? {
+        guard scenePhase == .active, session.isForeground, selectedTopicId == review.roomView.topic,
+              let store = review.roomView.currentStore(session, requireVisible: visible),
+              (try? store.isDmRetired(review.roomView.room)) == false,
+              let carrier = try? store.message(id: review.carrierID), mirrorRootIsLive(carrier),
+              carrier.topicId == review.carrierTopic,
+              let quote = carrier.replyTo, quote.id == review.targetID, quote.quoteVersion == 1,
+              quote.deleted == false, quote.maskSessionId == nil, PulseRemediationLogic.isAlive(quote.expiresAt),
+              quote.sourceRootId == nil || review.expectedRootID == nil || quote.sourceRootId == review.expectedRootID else { return nil }
+        return store
+    }
+
+    private func mirrorQuotedTarget(_ review: MirrorQuoteReview, in store: PulseStore, parent: String?) -> WireChatMessage? {
+        guard let row = try? store.message(id: review.targetID), row.conversationId == review.roomView.room,
+              row.topicId == review.carrierTopic, row.parentId == parent, row.deletedAt == nil,
+              row.mask == nil, row.anon != true, PulseRemediationLogic.isAlive(row.expiresAt) else { return nil }
+        return row
+    }
+
+    private func mirrorQuotePreview(_ review: MirrorQuoteReview) -> some View {
+        let store = mirrorQuoteStore(review, visible: false)
+        let message = store.flatMap { mirrorQuotedTarget(review, in: $0, parent: nil) }
+        return NavigationStack {
+            Group {
+                if let message {
+                    let preview = WireConversationSummary.preview(of: message)
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(message.displayAuthorName).font(.headline)
+                            Text(PulseFormat.listStamp(message.createdAt)).font(.caption).foregroundStyle(.secondary)
+                            Text(preview.isEmpty ? "Attachment" : preview)
+                                .textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .padding()
+                    }
+                } else {
+                    Text("This quoted message is no longer available.")
+                        .foregroundStyle(.secondary).padding()
+                }
+            }
+            .navigationTitle("Quoted message")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Back to chat") { quoteDestination = nil }
+                }
+            }
+        }
+    }
+
     private func openMirrorQuote(_ snippet: WireReplySnippet, in requested: WireChatMessage) {
-        guard snippet.quoteVersion == 1, snippet.deleted != true, PulseRemediationLogic.isAlive(snippet.expiresAt),
-              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID),
-              let store = scope.currentStore(session),
-              let carrier = try? store.message(id: requested.id), carrier.conversationId == scope.room, carrier.deletedAt == nil,
-              let current = carrier.replyTo, current.id == snippet.id, current.quoteVersion == 1,
-              current.deleted != true, PulseRemediationLogic.isAlive(current.expiresAt) else { return }
-        if topicMessages.contains(where: { $0.id == snippet.id && mirrorRootIsLive($0) }) {
-            quoteJump = MirrorQuoteJump(messageId: snippet.id)
-        } else if let summary = mirrorSummary(scope) {
-            // Reuse the native room renderer's signed exact anchor and
-            // inherited thread resolution rather than guessing a nearby row.
-            session.requestOpenRoom(summary, jumpMessageId: snippet.id)
-        } else {
-            session.toasts.show("This quoted message couldn’t be located.")
+        guard snippet.quoteVersion == 1, snippet.deleted == false, snippet.maskSessionId == nil,
+              PulseRemediationLogic.isAlive(snippet.expiresAt), !snippet.id.isEmpty, !snippet.id.hasPrefix("local_"),
+              quoteDestination == nil, threadPresentation == nil, activeSheet == nil, !recording,
+              !roomOperations.pending.contains("open-thread"),
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, topic: selectedTopicId) else { return }
+        let review = MirrorQuoteReview(roomView: scope, carrierID: requested.id, carrierTopic: requested.topicId,
+                                      targetID: snippet.id, expectedRootID: snippet.sourceRootId)
+        guard let store = mirrorQuoteStore(review, visible: true) else { return }
+        cancelMirrorQuoteOpen()
+        if review.expectedRootID == nil, mirrorQuotedTarget(review, in: store, parent: nil) != nil,
+           topicMessages.contains(where: { $0.id == review.targetID && mirrorRootIsLive($0) }) {
+            quoteJump = MirrorQuoteJump(messageId: review.targetID)
+            return
+        }
+
+        let client = session.api, requestID = UUID()
+        quoteOpenRequest = requestID
+        quoteOpenTask = Task { @MainActor in
+            defer {
+                if quoteOpenRequest == requestID { quoteOpenRequest = nil; quoteOpenTask = nil }
+            }
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && quoteOpenRequest == requestID && activeSheet == nil && !recording &&
+                    threadPresentation == nil && quoteDestination == nil &&
+                    mirrorQuoteStore(review, visible: true) === store
+            }
+            do {
+                let revision = session.messageRevision
+                let snapshot = store.beginMessageSnapshot()
+                let page = try await client.messageWindow(conversationId: scope.room, anchorId: review.targetID)
+                guard current() else { return }
+                guard let found = page.messages.first(where: { $0.id == review.targetID }),
+                      found.topicId == review.carrierTopic, found.deletedAt == nil,
+                      found.mask == nil, found.anon != true, PulseRemediationLogic.isAlive(found.expiresAt),
+                      review.expectedRootID == nil || review.expectedRootID == page.threadId else {
+                    session.toasts.show("This quoted message is no longer available.")
+                    return
+                }
+                if let rootID = page.threadId {
+                    let validated = try await session.validatedThreadWindow(rootId: rootID, roomId: scope.room, anchorId: review.targetID)
+                    guard current() else { return }
+                    let summary: WireConversationSummary
+                    if let cached = mirrorSummary(scope) { summary = cached }
+                    else { summary = try await client.conversationDetail(id: scope.room, userId: client.userId) }
+                    guard current() else { return }
+                    guard summary.id == scope.room, validated.parent?.id == rootID,
+                          validated.messages.contains(where: { $0.id == review.targetID }),
+                          !session.threadAccessDenied(rootId: rootID),
+                          let root = mirrorSource(rootID, scope: scope), root.topicId == review.carrierTopic,
+                          mirrorQuotedTarget(review, in: store, parent: rootID) != nil else {
+                        session.toasts.show("The quoted reply is no longer available.")
+                        return
+                    }
+                    threadPresentation = MirrorThreadDestination(room: summary, root: root, scope: scope, initialReply: review.targetID)
+                } else {
+                    // A focused read is not a consumed timeline page. Only the
+                    // exact row is reconciled; surrounding rows and media are not loaded.
+                    if session.acceptsSyncMessage(found.id, startedAt: revision) {
+                        _ = try store.mergeMessages([found], snapshotRequest: snapshot)
+                    }
+                    guard current() else { return }
+                    guard mirrorQuotedTarget(review, in: store, parent: nil) != nil else {
+                        session.toasts.show("This quoted message is no longer available.")
+                        return
+                    }
+                    quoteDestination = review
+                }
+            } catch {
+                guard current() else { return }
+                let status = (error as? PulseAPIClient.Failure)?.status
+                session.toasts.show([403, 404, 410].contains(status ?? 0) ?
+                    "This quoted message is no longer available." : "Couldn’t open the quoted message. Tap it to retry.")
+            }
         }
     }
 
@@ -3213,6 +3360,7 @@ struct MirrorRoomView: View {
             guard topicSigner?.currentStore(session, requireVisible: true) != nil,
                   mirrorTopics.contains(where: { $0.id == id }) else { return }
         }
+        cancelMirrorQuoteOpen()
         selectedTopicId = id
         resetMirrorHistory()
         didInitialScroll = false
