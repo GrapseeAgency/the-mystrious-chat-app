@@ -471,21 +471,25 @@ class PulseApi(
     }
     internal suspend fun nativeCallAlertState(alert:app.pulse.domain.model.NativeCallAlert):PulseResult<Long?> =
         get("/api/v2/native-call-alerts/${alert.callId}?kind=${alert.kind}&roomId=${alert.roomId}", fresh = true){raw->
-            val parsed=PulseJson.parseToJsonElement(raw).jsonObject
+            val parsed=(PulseJson.parseToJsonElement(raw) as? JsonObject)
+                ?: throw kotlinx.serialization.SerializationException("Call alert state not confirmed.")
             fun field(key:String)=(parsed[key] as? JsonPrimitive)?.takeIf{it.isString}?.content
+            fun verify(valid:Boolean,message:String="Call alert unavailable.") {
+                if(!valid)throw kotlinx.serialization.SerializationException(message)
+            }
             val expiry=field("expiresAt")
             val owner=field("ownerId");val room=field("conversationId");val call=field("callId");val kind=field("kind")
-            require(parsed["version"]==JsonPrimitive(1) && alert.matchesProof(owner,room,call,kind)){"Call alert unavailable."}
+            verify(parsed["version"]==JsonPrimitive(1) && alert.matchesProof(owner,room,call,kind))
             when(parsed["ringing"]){
                 JsonPrimitive(false)->{
-                    require(parsed["expiresAt"]==null){"Ambiguous call alert state."}
+                    verify(parsed["expiresAt"]==null,"Ambiguous call alert state.")
                     null
                 }
                 JsonPrimitive(true)->{
-                    require(alert.validProof(owner,room,call,kind,expiry,System.currentTimeMillis())){"Call alert unavailable."}
+                    verify(alert.validProof(owner,room,call,kind,expiry,System.currentTimeMillis()))
                     minOf(alert.expiresMs, requireNotNull(app.pulse.domain.sync.messageExpiryEpochMs(expiry)))
                 }
-                else->error("Call alert state not confirmed.")
+                else->throw kotlinx.serialization.SerializationException("Call alert state not confirmed.")
             }
         }
 

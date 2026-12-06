@@ -78,3 +78,10 @@ suppresses a stale banner; unavailable reads keep the authenticated generic
 fallback. Taps still require their own fresh receipt. The receipt cannot extend
 the original alert deadline. This does not change iOS system presentation of
 an APNs alert while the app is in the background.
+
+On a call alert tap, both native clients can retry transient connection failures
+while resolving the chat and confirming the exact ring. The two reads share a
+six-second window capped by the original alert expiry. A retired ring, malformed
+receipt, or rejected account is never treated as a connection failure. Changing
+rooms/accounts, locking or leaving the app prevents late navigation. The alert
+still cannot answer a call.

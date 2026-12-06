@@ -538,6 +538,36 @@ internal fun MirrorRoot(
             messageProofApi.attachmentSessionKey() == request.ownerEpoch && allowNativeAlertNavigation &&
             callAlertLifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
         if(!currentAlert() || !currentMessage()){roomOpenRequest=null;return@LaunchedEffect}
+        val callReadDeadline = android.os.SystemClock.elapsedRealtime() + 6_000
+        fun currentRequest() = ownsOwner() && currentAlert() &&
+            request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)
+        suspend fun <T : Any> readForCall(block: suspend () -> T): T {
+            val boundAlert = alert ?: return block()
+            val pauses = longArrayOf(300, 800)
+            var retry = 0
+            while (true) {
+                currentCoroutineContext().ensureActive()
+                if (!currentRequest()) throw CancellationException("Call alert navigation changed.")
+                val remaining = minOf(callReadDeadline - android.os.SystemClock.elapsedRealtime(),
+                    boundAlert.expiresMs - System.currentTimeMillis())
+                if (remaining <= 0) throw app.pulse.domain.model.PulseApiException("NETWORK", "Call check timed out.")
+                try {
+                    val value = kotlinx.coroutines.withTimeoutOrNull(minOf(2_000L, remaining)) { block() }
+                    if (!currentRequest()) throw CancellationException("Call alert navigation changed.")
+                    if (value != null && android.os.SystemClock.elapsedRealtime() < callReadDeadline) return value
+                    throw app.pulse.domain.model.PulseApiException("NETWORK", "Call check timed out.")
+                } catch (failure: app.pulse.domain.model.PulseApiException) {
+                    val transient = failure.retryAfter == null && (
+                        (failure.kind == "NETWORK" && failure.status == null) || failure.status in setOf(408, 502, 503, 504)
+                    )
+                    if (!transient || retry >= pauses.size) throw failure
+                    val pause = pauses[retry++]
+                    if (callReadDeadline - android.os.SystemClock.elapsedRealtime() <= pause ||
+                        boundAlert.expiresMs - System.currentTimeMillis() <= pause) throw failure
+                    delay(pause)
+                }
+            }
+        }
         try {
             if (request.messageNotification) {
                 val messageId = requireNotNull(request.jumpId)
@@ -556,9 +586,20 @@ internal fun MirrorRoot(
             if (!ownsOwner()) return@LaunchedEffect
             val conversation = if (request.personal) {
                 app.pulse.domain.sync.resolvePersonalConversation(requireNotNull(owner), request.id, cached, api::createSelfChat, api::createDm)
-            } else app.pulse.domain.sync.resolveConversationForOpen(request.id, cached, api::conversationDetail)
+            } else readForCall { app.pulse.domain.sync.resolveConversationForOpen(request.id, cached, api::conversationDetail) }
             if(!ownsOwner()||!currentAlert())return@LaunchedEffect
-            val admittedUntil = alert?.let { requireNotNull(alertApi).confirmNativeCallAlert(it).getOrThrow() }
+            // Wrap the nullable outcome so an authoritative not-ringing
+            // receipt never gets treated as a timeout and retried.
+            data class RingReceipt(val until: Long?)
+            val ring = alert?.let {
+                readForCall { RingReceipt(requireNotNull(alertApi).nativeCallAlertState(it).getOrThrow()) }
+            }
+            val admittedUntil = ring?.until
+            if (ring != null && admittedUntil == null) {
+                if (currentRequest()) android.widget.Toast.makeText(navigationContext,
+                    "This call is no longer ringing.", android.widget.Toast.LENGTH_SHORT).show()
+                return@LaunchedEffect
+            }
             currentCoroutineContext().ensureActive()
             if (currentAlert() && currentMessage() && (admittedUntil==null||admittedUntil>System.currentTimeMillis()) &&
                 request.stillCurrent(roomOpenRequest, viewerId, repository, tab, openRoom?.id)) {

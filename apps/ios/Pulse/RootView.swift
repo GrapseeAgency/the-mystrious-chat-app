@@ -1021,6 +1021,39 @@ struct RootView: View {
                     alert.validFor(owner: session.viewer?.id, gateway: session.api.baseURL.absoluteString) &&
                     PulsePushRegistrationCenter.shared.permitsNativeAttention(owner: alert.recipient, origin: alert.origin)
             }
+            let callReadDeadline = ProcessInfo.processInfo.systemUptime + 6
+            func readForCall<T>(_ alert:PulseNativeCallAlert, _ read:(TimeInterval) async throws -> T) async throws -> T {
+                let pauses:[Double] = [0.3, 0.8]
+                var retry=0
+                while true {
+                    guard callCurrent(alert) else { throw CancellationError() }
+                    let remaining = min(callReadDeadline - ProcessInfo.processInfo.systemUptime,
+                                        alert.expires.timeIntervalSinceNow)
+                    guard remaining > 0 else { throw URLError(.timedOut) }
+                    do {
+                        let value = try await read(min(2, remaining))
+                        guard callCurrent(alert) else { throw CancellationError() }
+                        guard ProcessInfo.processInfo.systemUptime < callReadDeadline else { throw URLError(.timedOut) }
+                        return value
+                    } catch {
+                        let transient:Bool
+                        if let urlError=error as? URLError {
+                            transient = [.timedOut, .notConnectedToInternet, .networkConnectionLost,
+                                         .cannotConnectToHost, .cannotFindHost, .dnsLookupFailed].contains(urlError.code)
+                        } else if let failure=error as? PulseAPIClient.Failure {
+                            transient = failure.retryAfter == nil && (
+                                (failure.kind == .network && failure.status == nil) ||
+                                failure.status.map { [408, 502, 503, 504].contains($0) } == true
+                            )
+                        } else { transient=false }
+                        guard transient, retry < pauses.count, callCurrent(alert) else { throw error }
+                        let pause=pauses[retry];retry+=1
+                        guard callReadDeadline - ProcessInfo.processInfo.systemUptime > pause,
+                              alert.expires.timeIntervalSinceNow > pause else { throw error }
+                        try await Task.sleep(nanoseconds:UInt64(pause*1_000_000_000))
+                    }
+                }
+            }
             do {
                 if let callAlert, !callCurrent(callAlert) { return }
                 if let messageTap {
@@ -1033,12 +1066,23 @@ struct RootView: View {
                     }
                 }
                 let conversation = try await PulseConversationNavigation.conversation(id: conversationId, cached: cached) {
-                    try await api.conversationDetail(id: conversationId, userId: api.userId)
+                    if let callAlert {
+                        return try await readForCall(callAlert) { cap in
+                            try await api.conversationDetail(id: conversationId, userId: api.userId, timeoutCap:cap)
+                        }
+                    }
+                    return try await api.conversationDetail(id: conversationId, userId: api.userId)
                 }
                 if let callAlert{
                     guard callCurrent(callAlert) else { return }
-                    let until = try await api.confirmNativeCallAlert(callAlert)
-                    guard until > Date(), callCurrent(callAlert) else { return }
+                    let until = try await readForCall(callAlert) { cap in
+                        try await api.nativeCallAlertState(callAlert, timeoutCap:cap)
+                    }
+                    guard callCurrent(callAlert) else { return }
+                    guard let until, until > Date() else {
+                        session.toasts.show("This call is no longer ringing.")
+                        return
+                    }
                 }
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation, messageCurrent() else { return }
@@ -1047,6 +1091,8 @@ struct RootView: View {
                 if callAlert != nil || messageTap != nil{dismissSheetsForLinkedRoom()}
                 switchTab(.chats)
                 session.requestOpenRoom(conversation, jumpMessageId: jumpMessageId)
+            } catch is CancellationError {
+                return
             } catch {
                 guard !Task.isCancelled, linkedRoomTicket == ticket, session.sessionGeneration == epoch,
                       tab == originTab, session.roomNavigationGeneration == navigation else { return }

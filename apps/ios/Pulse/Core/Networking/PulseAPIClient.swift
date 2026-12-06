@@ -448,14 +448,14 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
-    private func signedRoomRead(_ path: String, conversationId: String, rejectsRedirects: Bool = true) async throws -> Data {
+    private func signedRoomRead(_ path: String, conversationId: String, rejectsRedirects: Bool = true, timeoutCap:TimeInterval=6) async throws -> Data {
         guard !conversationId.isEmpty, !userId.isEmpty, let authToken, !authToken.isEmpty else {
             throw Failure(kind: .auth, message: "Sign in to refresh this chat.")
         }
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.httpMethod = "GET"
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
-        let data = try await send(request, rejectsRedirects: rejectsRedirects)
+        let data = try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects)
         // Older deployments do not echo the scope. Their replies still must
         // come from this signed transport and pass endpoint-specific validation.
         _ = try confirmRoomReadScope(data, conversationId: conversationId)
@@ -1501,12 +1501,12 @@ public struct PulseAPIClient: Sendable {
         try Task.checkCancellation()
     }
 
-    public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = true) async throws -> WireConversationSummary {
+    public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = true, timeoutCap:TimeInterval=6) async throws -> WireConversationSummary {
         guard !id.isEmpty, !userId.isEmpty, userId == self.userId else {
             throw Failure(kind: .validation, message: "The room session changed. Reopen the chat before refreshing it.")
         }
         let data = try await signedRoomRead("/api/conversations/\(q(id))?userId=\(q(userId))",
-                                            conversationId: id, rejectsRedirects: rejectsRedirects)
+                                            conversationId: id, rejectsRedirects: rejectsRedirects, timeoutCap:timeoutCap)
         let detail = try WireConversationEnvelope.extract(from: data)
         guard detail.id == id, !userId.isEmpty, detail.members.contains(where: { $0.id == userId }) else {
             throw Failure(kind: .server, message: "The room response did not confirm your membership in this chat.")
