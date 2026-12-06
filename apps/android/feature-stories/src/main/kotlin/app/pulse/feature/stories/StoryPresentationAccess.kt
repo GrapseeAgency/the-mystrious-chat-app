@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -27,6 +28,7 @@ class StoryPresentationAccess internal constructor(
     val status: StoryAccessStatus,
     val isCurrent: Boolean,
     val currentNow: () -> Boolean,
+    val receiptPolicyNow: () -> String?,
     val retry: () -> Unit,
 )
 
@@ -35,13 +37,15 @@ class StoryPresentationAccess internal constructor(
 @Composable
 fun rememberStoryPresentationAccess(
     story: String?, author: String?, audienceScope: String?, active: Boolean,
-    owns: () -> Boolean, resolve: suspend (String, String) -> Result<Int>,
+    owns: () -> Boolean, resolve: suspend (String, String) -> Result<PulseRepository.SignedStoryPresentation>,
 ): StoryPresentationAccess {
     val ownsNow by rememberUpdatedState(owns)
     val resolveNow by rememberUpdatedState(resolve)
     val foreground by rememberUpdatedState(active)
     var status by remember(story, author, audienceScope, active) { mutableStateOf(StoryAccessStatus.Checking) }
     var deadline by remember(story, author, audienceScope, active) { mutableLongStateOf(0L) }
+    var reviewedFirstPresentation by remember(story, author, audienceScope, active) { mutableStateOf(false) }
+    var firstReceiptPolicy by remember(story, author, audienceScope, active) { mutableStateOf<String?>(null) }
     var attempt by remember(story, author, audienceScope) { mutableIntStateOf(0) }
     fun currentNow() = foreground && deadline > SystemClock.elapsedRealtime() && ownsNow()
     LaunchedEffect(story, author, audienceScope, active, deadline) {
@@ -63,9 +67,10 @@ fun rememberStoryPresentationAccess(
         }
         while (foreground && ownsNow()) {
             val started = SystemClock.elapsedRealtime()
-            val lease = try { withTimeoutOrNull(4_500) { resolveNow(story, author).getOrNull() } }
+            val grant = try { withTimeoutOrNull(4_500) { resolveNow(story, author).getOrNull() } }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { null }
+            val lease = grant?.validForMs
             currentCoroutineContext().ensureActive()
             if (!foreground || !ownsNow()) return@LaunchedEffect
             if (lease == 0) {
@@ -74,6 +79,10 @@ fun rememberStoryPresentationAccess(
                 return@LaunchedEffect
             }
             if (lease != null && lease in 1..8000 && started + lease > SystemClock.elapsedRealtime()) {
+                if (!reviewedFirstPresentation) {
+                    firstReceiptPolicy = grant?.receiptPolicy
+                    reviewedFirstPresentation = true
+                }
                 deadline = started + lease
                 status = StoryAccessStatus.Current
                 delay(((deadline - SystemClock.elapsedRealtime()) / 2).coerceIn(700L, 4_000L))
@@ -90,7 +99,7 @@ fun rememberStoryPresentationAccess(
     val shown = currentNow()
     return StoryPresentationAccess(
         if (!shown && status == StoryAccessStatus.Current) StoryAccessStatus.Retry else status,
-        shown, ::currentNow,
+        shown, ::currentNow, { firstReceiptPolicy.takeIf { currentNow() } },
     ) { if (foreground && ownsNow()) attempt++ }
 }
 

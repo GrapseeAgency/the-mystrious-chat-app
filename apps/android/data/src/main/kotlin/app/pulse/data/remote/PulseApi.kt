@@ -2169,10 +2169,11 @@ class PulseApi(
         }
 
     /** POST only an actual displayed Story; the signed reply must name that exact operation. */
-    suspend fun markStoryViewed(storyId: String, requesterId: String): PulseResult<StoryViewAckDto> {
-        if (!Regex("[a-zA-Z0-9_-]{1,128}").matches(storyId) || requesterId.isBlank())
+    suspend fun markStoryViewed(storyId: String, requesterId: String, receiptPolicy: String): PulseResult<StoryViewAckDto> {
+        if (!Regex("[a-zA-Z0-9_-]{1,128}").matches(storyId) || requesterId.isBlank() ||
+            !storyReceiptPolicyPattern.matches(receiptPolicy))
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story view could not be confirmed.")
-        return post("/api/stories/$storyId/view", jsonOf("requesterId" to requesterId)) {
+        return post("/api/stories/$storyId/view", jsonOf("requesterId" to requesterId, "receiptPolicy" to receiptPolicy)) {
             val body = PulseJson.parseToJsonElement(it).jsonObject
             val count = (body["viewCount"] as? JsonPrimitive)?.content?.toIntOrNull()
             val visible = body["receiptVisible"]
@@ -3150,7 +3151,9 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story)
                 .also{graph->require(graph.candidateCursor==candidateCursor)}
         }
-    suspend fun storyPresentationLease(owner: String, story: String, author: String): PulseResult<Int> {
+    private val storyReceiptPolicyPattern = Regex("[A-Za-z0-9_-]{1,1983}[.][a-f0-9]{64}")
+
+    suspend fun storyPresentationLease(owner: String, story: String, author: String): PulseResult<app.pulse.domain.repository.PulseRepository.SignedStoryPresentation> {
         val id = Regex("[a-zA-Z0-9_-]{1,128}")
         if (!id.matches(story) || !id.matches(author) || owner.isBlank())
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story access could not be confirmed.")
@@ -3164,7 +3167,10 @@ class PulseApi(
                 body["validForMs"] == JsonPrimitive(duration) && body["allowed"] == JsonPrimitive(duration > 0)) {
                 "Story access could not be confirmed."
             }
-            duration
+            val policy = (body["receiptPolicy"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            require(if (policy != null) duration > 0 && storyReceiptPolicyPattern.matches(policy)
+                else "receiptPolicy" !in body) { "Story receipt policy did not match its presentation." }
+            app.pulse.domain.repository.PulseRepository.SignedStoryPresentation(duration, policy)
         }
     }
 

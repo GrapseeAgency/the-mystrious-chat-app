@@ -454,6 +454,24 @@ CREATE TABLE IF NOT EXISTS story_views(
  viewed_at timestamptz NOT NULL DEFAULT now(),PRIMARY KEY(story_id,viewer_id)
 );
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS story_receipts boolean NOT NULL DEFAULT true;
+-- Personal seen-state is never joined into an owner's receipt audience.
+CREATE TABLE IF NOT EXISTS native_story_personal_seen(
+ story_id text NOT NULL REFERENCES stories(id) ON DELETE CASCADE,
+ viewer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ PRIMARY KEY(story_id,viewer_id)
+);
+CREATE INDEX IF NOT EXISTS native_story_personal_seen_owner_idx ON native_story_personal_seen(viewer_id,story_id);
+CREATE OR REPLACE FUNCTION anuxeve_clear_retired_story_seen() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NEW.expires_at<=clock_timestamp() AND NEW.expires_at IS DISTINCT FROM OLD.expires_at THEN
+  DELETE FROM native_story_personal_seen WHERE story_id=NEW.id;
+ END IF;
+ RETURN NULL;
+END;
+$$;
+DROP TRIGGER IF EXISTS anuxeve_clear_retired_story_seen ON stories;
+CREATE TRIGGER anuxeve_clear_retired_story_seen AFTER UPDATE OF expires_at ON stories
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_clear_retired_story_seen();
 -- Keep circle membership changes private; only the owner receives this event.
 CREATE OR REPLACE FUNCTION anuxeve_circle_event() RETURNS trigger LANGUAGE plpgsql AS $anuxeve$
 BEGIN

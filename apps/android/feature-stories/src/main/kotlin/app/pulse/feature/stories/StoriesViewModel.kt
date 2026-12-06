@@ -196,7 +196,8 @@ class StoriesViewModel @Inject constructor(
         return result
     }
 
-    suspend fun storyPresentationLease(id: String, author: String, session: ComposerSession): Result<Int> {
+    suspend fun storyPresentationLease(id: String, author: String, session: ComposerSession):
+        Result<PulseRepository.SignedStoryPresentation> {
         requireComposer(session)
         val lease = session.account.storyPresentationLease(id, author)
         requireComposer(session)
@@ -224,9 +225,9 @@ class StoriesViewModel @Inject constructor(
     // viewer actions
 
     /** Calls remain in the viewer's coroutine; only acknowledged actions change shared state. */
-    suspend fun markViewed(storyId: String, expiresAtEpochMs: Long, session: ComposerSession): Result<Int> {
+    suspend fun markViewed(storyId: String, expiresAtEpochMs: Long, receiptPolicy: String, session: ComposerSession): Result<Int> {
         requireComposer(session)
-        val result = session.account.markDisplayedStoryViewed(storyId, expiresAtEpochMs)
+        val result = session.account.markDisplayedStoryViewed(storyId, expiresAtEpochMs, receiptPolicy)
         requireComposer(session)
         result.onSuccess { count ->
             refreshGeneration++; refreshJob?.cancel()

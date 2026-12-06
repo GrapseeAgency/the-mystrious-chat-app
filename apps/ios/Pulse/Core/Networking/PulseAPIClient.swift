@@ -1858,7 +1858,17 @@ public struct PulseAPIClient: Sendable {
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    func storyPresentationLease(story: String, author: String) async throws -> Int {
+    struct StoryPresentationLease: Sendable {
+        let validForMs: Int
+        let receiptPolicy: String?
+    }
+
+    private static func validStoryReceiptPolicy(_ value: String) -> Bool {
+        value.utf8.count <= 2048 && value.range(of: #"^[A-Za-z0-9_-]{1,1983}[.][a-f0-9]{64}$"#,
+                                               options: .regularExpression) != nil
+    }
+
+    func storyPresentationLease(story: String, author: String) async throws -> StoryPresentationLease {
         struct Proof: Decodable {
             let presentationVersion: Int
             let viewerId: String
@@ -1866,6 +1876,7 @@ public struct PulseAPIClient: Sendable {
             let authorId: String
             let allowed: Bool
             let validForMs: Int
+            let receiptPolicy: String?
         }
         let invalid = Failure(kind: .validation, message: "Story access could not be confirmed.")
         let pattern = "^[a-zA-Z0-9_-]{1,128}$"
@@ -1881,8 +1892,9 @@ public struct PulseAPIClient: Sendable {
         let proof = try decoder.decode(Proof.self, from: data)
         guard proof.presentationVersion == 1, proof.viewerId == userId, proof.storyId == story,
               proof.authorId == author, (0...8000).contains(proof.validForMs),
-              proof.allowed == (proof.validForMs > 0) else { throw invalid }
-        return proof.validForMs
+              proof.allowed == (proof.validForMs > 0),
+              proof.receiptPolicy.map({ proof.allowed && Self.validStoryReceiptPolicy($0) }) ?? true else { throw invalid }
+        return StoryPresentationLease(validForMs: proof.validForMs, receiptPolicy: proof.receiptPolicy)
     }
 
     func openLinkedStory(root: String, target: String, author: String) async throws -> WireStoryItem {
@@ -3456,13 +3468,15 @@ public struct PulseAPIClient: Sendable {
 
     /// POST /api/stories/{id}/view { requesterId } - idempotent view mark
     /// (owner short-circuits server-side without recording a self-view).
-    public func markStoryViewed(id: String) async throws -> WireStoryViewCount {
+    public func markStoryViewed(id: String, receiptPolicy: String) async throws -> WireStoryViewCount {
         let invalid = Failure(kind: .validation, message: "Story view did not match its signed request.")
         guard authToken?.isEmpty == false, !userId.isEmpty else {
             throw Failure(kind: .auth, message: "Sign in to confirm this Story view.")
         }
-        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil else { throw invalid }
-        let data = try await postRaw("/api/stories/\(q(id))/view", body: ["requesterId": userId], rejectsRedirects: true)
+        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              Self.validStoryReceiptPolicy(receiptPolicy) else { throw invalid }
+        let data = try await postRaw("/api/stories/\(q(id))/view",
+            body: ["requesterId": userId, "receiptPolicy": receiptPolicy], rejectsRedirects: true)
         try Task.checkCancellation()
         let result = try decoder.decode(WireStoryViewCount.self, from: data)
         guard let count = result.viewCount, count >= 0,

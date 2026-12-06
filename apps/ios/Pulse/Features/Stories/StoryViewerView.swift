@@ -37,6 +37,7 @@ struct StoryViewerView: View {
     @State private var presentationGrant:PresentationGrant?
     @State private var presentationStatus:PresentationStatus = .checking
     @State private var presentationAttempt=UUID()
+    @State private var receiptReview:PresentationReceiptReview?
 
     private enum PresentationStatus: Equatable { case checking, retry, unavailable }
     private struct PresentationTarget:Equatable {
@@ -45,6 +46,10 @@ struct StoryViewerView: View {
     private struct PresentationGrant:Equatable {
         let target:PresentationTarget
         let deadline:Int64
+    }
+    private struct PresentationReceiptReview {
+        let target:PresentationTarget
+        let proof:String?
     }
 
     private struct PhotoKey:Hashable{
@@ -90,18 +95,20 @@ struct StoryViewerView: View {
         guard !Task.isCancelled else{return}
         presentationGrant=nil;presentationStatus = .checking
         guard ownsPresentation,session.isForeground,scenePhase == .active,let target=presentationTarget else{return}
+        if receiptReview?.target != target { receiptReview=nil }
         func current()->Bool {
             !Task.isCancelled&&ownsPresentation&&session.isForeground&&scenePhase == .active&&presentationTarget==target
         }
         while current(){
             let started=playbackNow
             do {
-                let ttl=try await ownerAPI.storyPresentationLease(story:target.story,author:target.author)
+                let lease=try await ownerAPI.storyPresentationLease(story:target.story,author:target.author)
                 guard current() else{return}
-                if ttl==0{presentationGrant=nil;presentationStatus = .unavailable;return}
-                let deadline=started+Int64(ttl)
+                if lease.validForMs==0{presentationGrant=nil;presentationStatus = .unavailable;return}
+                let deadline=started+Int64(lease.validForMs)
                 let remaining=deadline-playbackNow
                 guard remaining>0 else{presentationGrant=nil;presentationStatus = .retry;return}
+                if receiptReview == nil { receiptReview=PresentationReceiptReview(target:target,proof:lease.receiptPolicy) }
                 presentationGrant=PresentationGrant(target:target,deadline:deadline)
                 let milliseconds=min(4_000,max(700,remaining/2))
                 try await Task.sleep(nanoseconds:UInt64(milliseconds)*1_000_000)
@@ -268,7 +275,7 @@ struct StoryViewerView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
-                presentationGrant=nil
+                presentationGrant=nil;receiptReview=nil
                 holdTask?.cancel()
                 holdStarted = false
                 dragging = false
@@ -669,9 +676,10 @@ struct StoryViewerView: View {
         // leaves ONLY on a confirmed ack (or a permanent refusal), so the
         // retry lifetime outlives this viewer's dismissal AND process death.
         let journal = PulseSection8Journal.shared
-        guard let expiresAt=visible.story.expiresAt else{return}
+        guard let expiresAt=visible.story.expiresAt,receiptReview?.target==presentationTarget,
+              let policy=receiptReview?.proof else{return}
         let gateway=api.baseURL.absoluteString
-        let payload=["_gateway":gateway,"expiresAt":expiresAt]
+        let payload=["_gateway":gateway,"expiresAt":expiresAt,"receiptPolicy":policy]
         let intent:PulseSection8Journal.Intent
         if let existing=journal.pending(owner:api.userId).first(where:{
             $0.kind=="story-view" && $0.targetId==mark.storyId && $0.payload==payload
@@ -682,7 +690,7 @@ struct StoryViewerView: View {
         guard !Task.isCancelled,presentationCurrent,machine.state.current?.id==mark.storyId,
               PulseFormat.date(expiresAt).map({$0>Date()}) == true else { return }
         do {
-            let receipt = try await api.markStoryViewed(id: mark.storyId)
+            let receipt = try await api.markStoryViewed(id: mark.storyId, receiptPolicy: policy)
             // The API call guarantees a non-negative viewCount before returning.
             let count = receipt.viewCount ?? 0
             guard !Task.isCancelled,ownsPresentation else{return}

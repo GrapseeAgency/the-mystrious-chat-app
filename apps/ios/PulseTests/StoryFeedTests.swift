@@ -42,10 +42,10 @@ final class StoryFeedTests: XCTestCase {
         for body in ["{}", #"{"viewCount":0}"#, "{\(scope),\"viewCount\":null}", "{\(scope),\"viewCount\":-1}",
                      "{\(scope),\"viewCount\":\"1\"}", "{\(scope),\"viewCount\":true}"] {
             let (api, session) = client(body); defer { session.invalidateAndCancel() }
-            do { _ = try await api.markStoryViewed(id: "a"); XCTFail("Accepted malformed receipt: \(body)") } catch { }
+            do { _ = try await api.markStoryViewed(id: "a", receiptPolicy: "fixture." + String(repeating: "a", count: 64)); XCTFail("Accepted malformed receipt: \(body)") } catch { }
         }
         let (api, session) = client("{\(scope),\"viewCount\":0}"); defer { session.invalidateAndCancel() }
-        let receipt = try await api.markStoryViewed(id: "a"); XCTAssertEqual(receipt.viewCount, 0)
+        let receipt = try await api.markStoryViewed(id: "a", receiptPolicy: "fixture." + String(repeating: "a", count: 64)); XCTAssertEqual(receipt.viewCount, 0)
     }
     func testFeedPreservesAccessFailureInsteadOfReturningNil() async {
         let (api, session) = client(#"{"error":"not allowed"}"#, status: 403); defer { session.invalidateAndCancel() }

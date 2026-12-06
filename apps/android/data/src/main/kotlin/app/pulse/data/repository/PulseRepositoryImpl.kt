@@ -494,10 +494,11 @@ class PulseRepositoryImpl constructor(
                             continue
                         }
                         if (expires - System.currentTimeMillis() > STORY_TTL_MS + 300_000L) continue
+                        val policy = (body["receiptPolicy"] as? JsonPrimitive)?.takeIf { it.isString }?.content ?: continue
                         inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
                             if (expires <= System.currentTimeMillis()) {
                                 PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story expired.")
-                            } else it.markStoryViewed(intent.targetId, owner)
+                            } else it.markStoryViewed(intent.targetId, owner, policy)
                         }
                     } else {
                         inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
@@ -7428,7 +7429,8 @@ class PulseRepositoryImpl constructor(
                     )
                 }
 
-            override suspend fun storyPresentationLease(storyId: String, authorId: String): Result<Int> =
+            override suspend fun storyPresentationLease(storyId: String, authorId: String):
+                Result<PulseRepository.SignedStoryPresentation> =
                 signedGatewayResult(inSignedGateway(binding) { it.storyPresentationLease(account.owner, storyId, authorId) })
 
             override suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
@@ -7459,8 +7461,8 @@ class PulseRepositoryImpl constructor(
             override suspend fun deleteStory(storyId: String): Result<Unit> =
                 deleteBoundStory(binding, storyId)
 
-            override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
-                markBoundStoryViewed(binding, storyId, expiresAtEpochMs)
+            override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long, receiptPolicy: String): Result<Int> =
+                markBoundStoryViewed(binding, storyId, expiresAtEpochMs, receiptPolicy)
 
             override suspend fun createStory(caption: String, background: String?, imagePath: String?): Result<StoryItem> =
                 createStoryWithMusic(caption, background, imagePath, "none")
@@ -7602,10 +7604,11 @@ class PulseRepositoryImpl constructor(
     override suspend fun markStoryViewed(storyId: String): Result<Int> =
         Result.failure(IllegalStateException("The displayed Story expiry was not confirmed."))
 
-    override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
-        boundStoryComposer()?.markDisplayedStoryViewed(storyId, expiresAtEpochMs) ?: storyScopeUnavailable()
+    override suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long, receiptPolicy: String): Result<Int> =
+        boundStoryComposer()?.markDisplayedStoryViewed(storyId, expiresAtEpochMs, receiptPolicy) ?: storyScopeUnavailable()
 
-    private suspend fun markBoundStoryViewed(scope: SignedGatewayBinding, storyId: String, expiresAtEpochMs: Long): Result<Int> {
+    private suspend fun markBoundStoryViewed(scope: SignedGatewayBinding, storyId: String, expiresAtEpochMs: Long,
+        receiptPolicy: String): Result<Int> {
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         val now = System.currentTimeMillis()
@@ -7620,13 +7623,14 @@ class PulseRepositoryImpl constructor(
             section8Journal.enqueueOrReuseStoryView(owner, storyId, kotlinx.serialization.json.buildJsonObject {
                 put("_gateway", scope.account.gateway)
                 put("expiresAtEpochMs", expiresAtEpochMs)
+                put("receiptPolicy", receiptPolicy)
             })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { return Result.failure(IllegalStateException("Could not save the Story view receipt.", error)) }
         val receipt = inSignedGateway(scope) {
             if (expiresAtEpochMs <= System.currentTimeMillis()) {
                 PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story expired.")
-            } else it.markStoryViewed(storyId, owner)
+            } else it.markStoryViewed(storyId, owner, receiptPolicy)
         }
         if (!signedGatewayCurrent(scope)) return storyScopeUnavailable()
         val result = when (receipt) {

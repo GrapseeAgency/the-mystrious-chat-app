@@ -53,6 +53,11 @@ const receiptAudience=`u.story_receipts AND s.visibility IN ('connections','clos
 func nativeCount(ctx context.Context,tx *sql.Tx,storyID,viewer string)(int64,bool,error){
  var count int64;var mine bool
  err:=tx.QueryRowContext(ctx,"SELECT count(*) FILTER(WHERE "+receiptAudience+"),coalesce(bool_or(v.viewer_id=$2),false) FROM story_views v JOIN stories s ON s.id=v.story_id JOIN accounts u ON u.id=v.viewer_id WHERE v.story_id=$1",storyID,viewer).Scan(&count,&mine)
+ if err!=nil||mine{return count,mine,err}
+ ready,err:=nativeStoryPersonalSeenReady(ctx,tx)
+ if err!=nil||!ready{return count,mine,err}
+ err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM native_story_personal_seen
+  WHERE story_id=$1 AND viewer_id=$2)`,storyID,viewer).Scan(&mine)
  return count,mine,err
 }
 func (s *server) nativeStories(w http.ResponseWriter,r *http.Request)error{
@@ -155,6 +160,20 @@ func nativeStoryPageProjection(ctx context.Context,tx *sql.Tx,viewer string,auth
  }
  if err=rows.Err();err!=nil{rows.Close();return nil,nil,err}
  if err=rows.Close();err!=nil{return nil,nil,err}
+ ready,err:=nativeStoryPersonalSeenReady(ctx,tx)
+ if err!=nil{return nil,nil,err}
+ if ready{
+  rows,err=tx.QueryContext(ctx,`SELECT story_id FROM native_story_personal_seen
+   WHERE viewer_id=$1 AND story_id=ANY($2::text[])`,viewer,ids)
+  if err!=nil{return nil,nil,err}
+  for rows.Next(){
+   var id string
+   if err=rows.Scan(&id);err!=nil{rows.Close();return nil,nil,err}
+   v:=views[id];v.seen=true;views[id]=v
+  }
+  if err=rows.Err();err!=nil{rows.Close();return nil,nil,err}
+  if err=rows.Close();err!=nil{return nil,nil,err}
+ }
  return people,views,nil
 }
 
@@ -463,6 +482,10 @@ func (s *server) nativeDeleteStory(w http.ResponseWriter,r *http.Request)error{
  res,err:=tx.ExecContext(ctx,"UPDATE stories SET expires_at=least(expires_at,now()) WHERE id=$1 AND author_id=$2",id,owner);if err!=nil{return err};n,err:=res.RowsAffected();if err!=nil{return err};if n==0{return fail(404,"Story unavailable.")}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_media WHERE story_id=$1",id);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"DELETE FROM story_views WHERE story_id=$1",id);err!=nil{return err}
+ ready,err:=nativeStoryPersonalSeenReady(ctx,tx);if err!=nil{return err}
+ if ready{
+  if _,err=tx.ExecContext(ctx,"DELETE FROM native_story_personal_seen WHERE story_id=$1",id);err!=nil{return err}
+ }
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ok":true,"deleteReceiptVersion":1,"ownerId":owner,"storyId":id})
@@ -472,10 +495,14 @@ func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("story")
  if !nativeCursorID.MatchString(id){return fail(400,"Invalid Story identity.")}
- var b struct{RequesterID string `json:"requesterId"`};if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
+ var b struct{RequesterID string `json:"requesterId"`;ReceiptPolicy string `json:"receiptPolicy,omitempty"`}
+ if err=decode(w,r,&b);err!=nil{return err};if err=nativeIdentity(r,owner,b.RequesterID);err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  author,err:=authorizeStoryView(ctx,tx,r,owner,id);if err!=nil{return err}
- receipts,err:=recordSharedStoryView(ctx,tx,id,owner,author);if err!=nil{return err}
+ mayShare,err:=s.nativeStoryMayShare(ctx,tx,b.ReceiptPolicy,owner,id,author);if err!=nil{return err}
+ if err=recordNativeStoryPersonalSeen(ctx,tx,owner,id,author);err!=nil{return err}
+ receipts:=false
+ if mayShare{receipts,err=recordSharedStoryView(ctx,tx,id,owner,author);if err!=nil{return err}}
  count,_,err:=nativeCount(ctx,tx,id,owner);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"viewReceiptVersion":1,"viewerId":owner,"storyId":id,"viewCount":count,"receiptVisible":receipts,"owner":author==owner});return nil

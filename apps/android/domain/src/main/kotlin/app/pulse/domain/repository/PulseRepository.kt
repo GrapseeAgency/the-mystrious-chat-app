@@ -556,7 +556,8 @@ interface PulseRepository {
     suspend fun createVideoStory(caption: String, videoPath: String): Result<StoryItem> =
         Result.failure(UnsupportedOperationException("Video stories are unavailable."))
     /** A verified zero means the signed viewer currently cannot present that exact story. */
-    suspend fun storyPresentationLease(storyId: String, authorId: String): Result<Int> =
+    data class SignedStoryPresentation(val validForMs: Int, val receiptPolicy: String?)
+    suspend fun storyPresentationLease(storyId: String, authorId: String): Result<SignedStoryPresentation> =
         Result.failure(UnsupportedOperationException("Story access could not be confirmed"))
 
     suspend fun downloadStoryPhoto(storyId: String, imagePath: String): Result<ByteArray> =
@@ -573,7 +574,7 @@ interface PulseRepository {
     /** POST /api/stories/{id}/view {requesterId} → fresh viewCount (idempotent; owner short-circuits). */
     suspend fun markStoryViewed(storyId: String): Result<Int>
     /** The durable mark must carry the expiry of the exact displayed Story. */
-    suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long): Result<Int> =
+    suspend fun markDisplayedStoryViewed(storyId: String, expiresAtEpochMs: Long, receiptPolicy: String): Result<Int> =
         Result.failure(UnsupportedOperationException("The displayed Story was not confirmed."))
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only viewers list, oldest first (403 otherwise). */

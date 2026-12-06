@@ -217,7 +217,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             if(!access.currentNow()||!storiesVm.acceptsComposer(targetSession)||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 viewersOpen||constellationTarget!=null||confirmDelete||deleting||deleteError!=null||
                 (selected.expiresAtEpochMs>0 && selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
-            val result = storiesVm.markViewed(mark.storyId, displayedExpiry, targetSession)
+            val policy = access.receiptPolicyNow() ?: return@repeatOnLifecycle
+            val result = storiesVm.markViewed(mark.storyId, displayedExpiry, policy, targetSession)
             currentCoroutineContext().ensureActive()
             if (!access.currentNow()) return@repeatOnLifecycle
             result.fold(onSuccess = { machine.on(StoryViewerInput.ViewMarkOk(mark.storyId, it)) },

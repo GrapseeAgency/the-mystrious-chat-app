@@ -130,12 +130,14 @@ public final class StoriesSessionModel: ObservableObject {
                     journal.confirm(owner:owner,clientId:intent.clientId)
                     continue
                 }
-                guard gateway==api.baseURL.absoluteString,session.api.baseURL==api.baseURL,
+                guard let policy=intent.payload["receiptPolicy"],
+                      gateway==api.baseURL.absoluteString,session.api.baseURL==api.baseURL,
                       api.authToken != nil, session.api.authToken == api.authToken else{continue}
                 do {
-                    _ = try await api.markStoryViewed(id: intent.targetId)
+                    let receipt = try await api.markStoryViewed(id: intent.targetId, receiptPolicy: policy)
                     guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                     journal.confirm(owner: owner, clientId: intent.clientId)
+                    if expiry > Date() { markViewedLocally(storyId: intent.targetId, viewCount: receipt.viewCount) }
                 } catch let failure as PulseAPIClient.Failure
                       where failure.kind == .notFound || failure.kind == .forbidden {
                     guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }

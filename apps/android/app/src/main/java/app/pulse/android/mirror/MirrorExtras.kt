@@ -605,7 +605,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
                 (selected.expiresAtEpochMs>0&&selected.expiresAtEpochMs<=System.currentTimeMillis()))return@repeatOnLifecycle
             val markAccount = videoAccount?.takeIf { access.currentNow() && ownsVideo() } ?: return@repeatOnLifecycle
-            val result = markAccount.markDisplayedStoryViewed(mark.storyId, displayedExpiry)
+            val policy = access.receiptPolicyNow() ?: return@repeatOnLifecycle
+            val result = markAccount.markDisplayedStoryViewed(mark.storyId, displayedExpiry, policy)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!access.currentNow() || !ownsVideo()) return@repeatOnLifecycle
             result.fold(

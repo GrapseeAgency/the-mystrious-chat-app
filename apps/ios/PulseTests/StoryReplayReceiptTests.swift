@@ -124,12 +124,12 @@ final class StoryReplayReceiptTests: XCTestCase {
             "viewCount": 0, "receiptVisible": false, "owner": false,
             "viewReceiptVersion": 1, "viewerId": "me", "storyId": "s-1",
         ])
-        let hidden = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1")
+        let hidden = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1", receiptPolicy: "fixture." + String(repeating: "a", count: 64))
         XCTAssertEqual(hidden.viewCount, 0)
         XCTAssertEqual(hidden.receiptVisible, false)
         Stub.responses["/api/stories/s-1/view"] = (200, ["viewCount": 1])
         do {
-            _ = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1")
+            _ = try await api(authToken: "fixture-session").markStoryViewed(id: "s-1", receiptPolicy: "fixture." + String(repeating: "a", count: 64))
             XCTFail("an unscoped count is not a confirmed view")
         } catch { /* expected */ }
     }

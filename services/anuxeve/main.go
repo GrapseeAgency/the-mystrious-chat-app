@@ -615,6 +615,7 @@ func (s *server) maintenance(ctx context.Context){
    _ = s.expireNativeUploads(c)
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
+   _,_ = s.db.ExecContext(c,"DELETE FROM native_story_personal_seen v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_call_signals WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_call_signals WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_ring_push_outbox WHERE expires_at<=now()")

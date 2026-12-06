@@ -29,13 +29,20 @@ func(s *server) nativeStoryPresentation(w http.ResponseWriter,r *http.Request)er
   AND (s.media_type IS NULL OR s.media_type LIKE 'image/%' OR s.media_type='video/mp4')`,
   viewer,story,author).Scan(&expires)
  if err!=nil&&!errors.Is(err,sql.ErrNoRows){return err}
+ var proof string
+ if err==nil{
+  proof,err=s.signNativeStoryReceiptPolicy(ctx,tx,viewer,story,author,expires)
+  if err!=nil{return err}
+ }
  if err=tx.Commit();err!=nil{return err}
  valid:=time.Until(expires).Milliseconds()
  if valid<0{valid=0}
  if valid>8000{valid=8000}
- respond(w,http.StatusOK,map[string]any{
+ response:=map[string]any{
   "presentationVersion":1,"viewerId":viewer,"storyId":story,"authorId":author,
   "allowed":valid>0,"validForMs":valid,
- })
+ }
+ if valid>0{response["receiptPolicy"]=proof}
+ respond(w,http.StatusOK,response)
  return nil
 }
