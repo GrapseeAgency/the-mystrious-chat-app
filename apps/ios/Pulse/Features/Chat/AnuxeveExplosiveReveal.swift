@@ -7,15 +7,19 @@ struct AnuxeveExplosiveReveal: View {
     let content: String
     let mine: Bool
     @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.scenePhase) private var phase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
-    private var reduced: Bool { systemReduced || appReduced }
+    private var reduced: Bool { systemReduced || appReduced || intensity == .still }
+    private var active: Bool { phase == .active }
+    private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.82 : 1) }
     @State private var opened = false
     @State private var reading: Bool
     @State private var pageIndex = 0
     @State private var pass = 0
     @State private var gatheredByPage: [Int: Set<Int>] = [:]
     @State private var orderByPage: [[Int]] = []
-    @State private var flightStart: Date?
+    @State private var flightStart: TimeInterval?
 
     init(content: String, mine: Bool) {
         self.content = content
@@ -52,12 +56,14 @@ struct AnuxeveExplosiveReveal: View {
                 if available.isEmpty {
                     Text(String(page)).textSelection(.enabled)
                 } else {
-                    TimelineView(.animation(minimumInterval: 1.0 / 60, paused: flightStart == nil || reduced)) { timeline in
-                        let fraction = reduced ? 1 : flightStart.map {
-                            min(1, max(0, timeline.date.timeIntervalSince($0) / ExplosiveFlight.duration))
+                    TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
+                                            paused: flightStart == nil || reduced || !active)) { _ in
+                        let fraction = reduced || !active ? 1 : flightStart.map {
+                            min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / flightDuration))
                         } ?? 1
-                        ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction) { index in
-                            guard pageIndex == renderedPage, pass == renderedPass, !reading else { return }
+                        ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
+                                             active: active, gentle: intensity == .gentle) { index in
+                            guard active, pageIndex == renderedPage, pass == renderedPass, !reading else { return }
                             gatheredByPage[renderedPage, default: []].insert(index)
                         }
                         .id("\(renderedPass):\(renderedPage)")
@@ -67,10 +73,9 @@ struct AnuxeveExplosiveReveal: View {
                     }.joined())
                 }
                 if allPages.count > 1 {
-                    HStack(spacing: 10) {
-                        if pageIndex > 0 { action("Back") { changePage(by: -1) } }
-                        Text("\(pageIndex + 1) / \(allPages.count)").font(.caption)
-                        if pageIndex + 1 < allPages.count { action("Next") { changePage(by: 1) } }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) { pager(allPages.count) }
+                        VStack(alignment: .leading, spacing: 3) { pager(allPages.count) }
                     }
                 }
                 action("Read full message") { flightStart = nil; reading = true }
@@ -78,13 +83,17 @@ struct AnuxeveExplosiveReveal: View {
         }
         .task(id: flightStart) {
             guard let start = flightStart else { return }
-            do { try await Task.sleep(nanoseconds: 720_000_000) } catch { return }
+            do { try await Task.sleep(nanoseconds: UInt64(flightDuration * 1_000_000_000)) } catch { return }
             if start == flightStart { flightStart = nil }
         }
+        .onChange(of: reduced) { _, reduced in if reduced { flightStart = nil } }
+        .onChange(of: intensity) { _, _ in flightStart = nil }
+        .onChange(of: phase) { _, phase in if phase != .active { flightStart = nil } }
         .onDisappear { flightStart = nil }
     }
 
     private func open() {
+        guard active else { return }
         pass &+= 1
         pageIndex = 0
         gatheredByPage.removeAll()
@@ -99,19 +108,27 @@ struct AnuxeveExplosiveReveal: View {
         }
         reading = false
         opened = true
-        flightStart = reduced ? nil : Date()
+        flightStart = reduced ? nil : ProcessInfo.processInfo.systemUptime
     }
 
     private func changePage(by delta: Int) {
+        guard active else { return }
         pageIndex = min(max(0, pageIndex + delta), max(0, pages.count - 1))
-        flightStart = reduced || !(gatheredByPage[pageIndex] ?? []).isEmpty ? nil : Date()
+        flightStart = reduced || !(gatheredByPage[pageIndex] ?? []).isEmpty ? nil : ProcessInfo.processInfo.systemUptime
+    }
+
+    @ViewBuilder private func pager(_ count: Int) -> some View {
+        if pageIndex > 0 { action("Back") { changePage(by: -1) } }
+        Text("\(pageIndex + 1) / \(count)").font(.caption).fixedSize()
+            .accessibilityLabel("Page \(pageIndex + 1) of \(count)")
+        if pageIndex + 1 < count { action("Next") { changePage(by: 1) } }
     }
 
     private func action(_ title: String, activate: @escaping () -> Void) -> some View {
         Button(action: activate) {
             Text(title).font(.caption.weight(.semibold)).frame(minHeight: 44)
                 .contentShape(Rectangle())
-        }.buttonStyle(.plain)
+        }.buttonStyle(.plain).disabled(!active)
     }
 }
 
@@ -120,10 +137,13 @@ private struct ExplosiveLetterField: View {
     let order: [Int]
     let gathered: Set<Int>
     let fraction: Double
+    let active: Bool
+    let gentle: Bool
     let gather: (Int) -> Void
-    private let columns = 3
-    private let rowHeight: CGFloat = 46
-    private let trayHeight: CGFloat = 48
+    @Environment(\.dynamicTypeSize) private var textSize
+    @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
+    @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
+    private var columns: Int { textSize.isAccessibilitySize ? 2 : 3 }
 
     var body: some View {
         let rows = (order.count + columns - 1) / columns
@@ -147,10 +167,10 @@ private struct ExplosiveLetterField: View {
                         let pose = Self.pose(index: index, fraction: fraction)
                         let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
                         let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
-                            + pose.y * min(tileWidth, rowHeight)
+                            + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         ExplosiveLetter(letter: String(page[index]), tileWidth: tileWidth, tileHeight: rowHeight,
-                            ready: fraction >= 1, tray: tray, gather: { gather(index) })
-                            .rotationEffect(.degrees(Double(pose.z) * 35))
+                            ready: active && fraction >= 1, tray: tray, gather: { gather(index) })
+                            .rotationEffect(.degrees(Double(pose.z) * 35 * (gentle ? 0.4 : 1)))
                             .position(
                                 x: tileWidth / 2 + min(max(x + dx, 0), max(0, space.size.width - tileWidth)),
                                 y: rowHeight / 2 + min(max(y + dy, 0), max(0, tray.maxY - rowHeight))
@@ -190,6 +210,8 @@ private struct ExplosiveLetter: View {
         Button(action: gather) {
             Text(letter)
                 .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
                 .frame(minWidth: min(34, tileWidth), minHeight: 32)
                 .background(RoundedRectangle(cornerRadius: 8).fill(.primary.opacity(0.085)))
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.18)))

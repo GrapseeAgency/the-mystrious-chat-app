@@ -2,6 +2,7 @@ package app.pulse.ui.media
 
 import android.os.Build
 import app.pulse.ui.LocalPulseReducedMotion
+import app.pulse.ui.LocalPulseGentleMotion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.withFrameNanos
@@ -40,6 +42,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.text.BreakIterator
 import java.util.Locale
 
@@ -95,25 +100,37 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 @Composable
 fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     val motion = !LocalPulseReducedMotion.current
+    val gentle = LocalPulseGentleMotion.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var opened by remember(id, content) { mutableStateOf(false) }
     var reading by remember(id, content, mine) { mutableStateOf(mine) }
     var pageIndex by remember(id, content) { mutableStateOf(0) }
     var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
+    DisposableEffect(lifecycle, id, content) {
+        val observer = LifecycleEventObserver { _, _ ->
+            active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+            if (!active) playback = 1f
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
     val pages = remember(id, content) { splitExplosiveText(content).chunked(EXPLOSIVE_PAGE_LENGTH) }
     val order = remember(id, content, pages, pass) {
         pages.map { page -> scatteredSlots(page.indices.filter { i -> page[i].any { !it.isWhitespace() } }) }
     }
     val page = pages.getOrNull(pageIndex).orEmpty()
-    val active = order.getOrNull(pageIndex).orEmpty()
+    val activeSlots = order.getOrNull(pageIndex).orEmpty()
     val gathered = progress[pageIndex].orEmpty()
-    val assembled = active.all { it in gathered }
+    val assembled = activeSlots.all { it in gathered }
     val ready = !motion || playback >= 1f
     fun gather(index: Int) {
-        if (ready) progress = progress + (pageIndex to (progress[pageIndex].orEmpty() + index))
+        if (active && ready) progress = progress + (pageIndex to (progress[pageIndex].orEmpty() + index))
     }
     fun open() {
+        if (!active) return
         pass += 1
         playback = if (motion) 0f else 1f
         opened = true
@@ -122,18 +139,21 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
         progress = emptyMap()
     }
     fun pageBy(delta: Int) {
+        if (!active) return
         pageIndex = (pageIndex + delta).coerceIn(0, pages.lastIndex.coerceAtLeast(0))
         playback = if (motion && progress[pageIndex].isNullOrEmpty()) 0f else 1f
     }
-    LaunchedEffect(id, content, pass, opened, reading, pageIndex, motion) {
-        if (!motion || !opened || reading) {
+    LaunchedEffect(id, content, pass, opened, reading, pageIndex, motion, gentle, active) {
+        if (!motion || !active || !opened || reading) {
             playback = 1f
             return@LaunchedEffect
         }
         if (playback >= 1f) return@LaunchedEffect
+        val duration = ExplosiveFlight.durationNanos * (if (gentle) 0.82 else 1.0)
         val start = withFrameNanos { it }
+        val from = playback
         while (playback < 1f) playback = withFrameNanos { now ->
-            ((now - start).toDouble() / ExplosiveFlight.durationNanos).toFloat().coerceIn(0f, 1f)
+            (from + ((now - start).toDouble() / duration).toFloat()).coerceIn(0f, 1f)
         }
     }
 
@@ -161,7 +181,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     val renderedPage = pageIndex
                     val renderedPass = pass
                     androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
-                        ExplosiveLetterField(page, active, gathered, if (motion) playback else 1f, ready, color) { index ->
+                        ExplosiveLetterField(page, activeSlots, gathered, if (motion) playback else 1f,
+                            active && ready, gentle, color) { index ->
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
@@ -170,10 +191,14 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     }.joinToString(""), color = color, fontSize = 15.sp)
                 }
                 if (pages.size > 1) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (pageIndex > 0) ExplosiveAction("Back", color) { pageBy(-1) }
-                        Text("${pageIndex + 1} / ${pages.size}", color = color, fontSize = 12.sp)
-                        if (pageIndex + 1 < pages.size) ExplosiveAction("Next", color) { pageBy(1) }
+                    BoxWithConstraints(Modifier.fillMaxWidth()) {
+                        val pager: @Composable () -> Unit = {
+                            if (pageIndex > 0) ExplosiveAction("Back", color) { pageBy(-1) }
+                            Text("${pageIndex + 1} / ${pages.size}", color = color, fontSize = 12.sp)
+                            if (pageIndex + 1 < pages.size) ExplosiveAction("Next", color) { pageBy(1) }
+                        }
+                        if (maxWidth < 180.dp * LocalDensity.current.fontScale) Column { pager() }
+                        else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { pager() }
                     }
                 }
                 ExplosiveAction("Read full message", color) { reading = true }
@@ -185,11 +210,12 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
-    ready: Boolean, color: Color, gather: (Int) -> Unit,
+    ready: Boolean, gentle: Boolean, color: Color, gather: (Int) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
-    val columns = (maxWidth.value / 44f).toInt().coerceIn(1, 4)
+    val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val columns = (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
     val width = maxWidth / columns
-    val cell = 46.dp
+    val cell = 48.dp * scale
     val rows = (order.size + columns - 1) / columns
     val sourceOrder = order.sorted()
     val trayTop = cell * rows + 8.dp
@@ -212,7 +238,8 @@ private fun ExplosiveLetterField(
                 val x = destination % columns
                 val y = destination / columns
                 val pose = authoredPose(index, playback)
-                val bowSize = minOf(widthPx, cellPx)
+                val accentMotion = if (gentle) .4f else 1f
+                val bowSize = minOf(widthPx, cellPx) * accentMotion
                 val dx = (source % columns - x) * widthPx * (1f - pose.progress)
                 val dy = (source / columns - y) * cellPx * (1f - pose.progress) + pose.bow * bowSize
                 var drag by remember { mutableStateOf(Offset.Zero) }
@@ -232,7 +259,7 @@ private fun ExplosiveLetterField(
                     .graphicsLayer {
                         translationX = (dx + drag.x).coerceIn(-x * widthPx, fieldWidthPx - (x + 1) * widthPx)
                         translationY = (dy + drag.y).coerceIn(-y * cellPx, trayBottomPx - (y + 1) * cellPx)
-                        rotationZ = pose.tilt * 35f
+                        rotationZ = pose.tilt * 35f * accentMotion
                     }.then(dragModifier)
                     .clickable(enabled = ready, role = Role.Button) { gather(index) }
                     .semantics { contentDescription = "Gather ${page[index]}" },
@@ -251,7 +278,7 @@ private fun ExplosiveLetterField(
 
 @Composable
 private fun ExplosiveAction(title: String, color: Color, activate: () -> Unit) {
-    Box(Modifier.heightIn(min = 44.dp).clickable(role = Role.Button, onClick = activate).padding(horizontal = 4.dp),
+    Box(Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = activate).padding(horizontal = 4.dp),
         contentAlignment = Alignment.CenterStart) {
         Text(title, color = color, fontSize = 13.sp)
     }
