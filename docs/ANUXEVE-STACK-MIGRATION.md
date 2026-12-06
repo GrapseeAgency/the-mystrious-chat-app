@@ -280,6 +280,13 @@ command. Before importing, establish a policy that limits migrated content
 to the reviewed audience even after membership changes, and reconcile
 unread state, ordering conflicts, and destination message keys.
 
+Before destination reconciliation, use the same source, ownership map and
+namespace with `--verify-group-plans PRIVATE_ROSTER PRIVATE_TEXT_PLAN`,
+`--expected-group-roster-sha256` and `--expected-group-message-sha256`.
+This read-only mode checks both independently reviewed digests, regenerates
+both plans from the unchanged backup, and requires exact byte matches and
+the same audience binding. It writes no files and never contacts PostgreSQL.
+
 For destination key reconciliation, generate the roster separately from the
 same source and use `history-group-message-preflight PRIVATE_ROSTER_PATH`
 with the group-message plan on stdin. Set both independently reviewed

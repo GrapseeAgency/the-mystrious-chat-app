@@ -649,40 +649,41 @@ def history_scope_bytes(document, label):
     return raw
 
 
-def verify_private_message_scope(path, expected_digest, document):
+def verify_private_history_scope(path, expected_digest, document, label):
+    prefix = "reviewed_" + label
     if not isinstance(expected_digest, str) or not FILE_DIGEST.fullmatch(expected_digest):
-        raise ManifestError("reviewed_message_plan_digest_required")
+        raise ManifestError(prefix + "_digest_required")
     flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
     try:
         directory = os.open(path.parent, flags | os.O_DIRECTORY)
         try:
             parent = os.fstat(directory)
             if parent.st_uid != os.geteuid() or stat.S_IMODE(parent.st_mode) & 0o077:
-                raise ManifestError("reviewed_message_plan_directory_not_private")
+                raise ManifestError(prefix + "_directory_not_private")
             before = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
             if (not stat.S_ISREG(before.st_mode) or before.st_uid != os.geteuid()
                 or before.st_nlink != 1 or stat.S_IMODE(before.st_mode) & 0o077
                 or not 1 <= before.st_size <= MAX_MAP_BYTES):
-                raise ManifestError("reviewed_message_plan_not_private_regular_file")
+                raise ManifestError(prefix + "_not_private_regular_file")
             with os.fdopen(os.open(path.name, flags, dir_fd=directory), "rb") as stream:
                 first = os.fstat(stream.fileno())
                 if first.st_nlink != 1 or stat_signature(before) != stat_signature(first):
-                    raise ManifestError("reviewed_message_plan_changed")
+                    raise ManifestError(prefix + "_changed")
                 raw = stream.read(MAX_MAP_BYTES + 1)
                 after = os.fstat(stream.fileno())
                 current = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
                 if (len(raw) != first.st_size or after.st_nlink != 1 or current.st_nlink != 1
                     or stat_signature(first) != stat_signature(after)
                     or stat_signature(first) != stat_signature(current)):
-                    raise ManifestError("reviewed_message_plan_changed")
+                    raise ManifestError(prefix + "_changed")
         finally:
             os.close(directory)
     except OSError:
-        raise ManifestError("reviewed_message_plan_unavailable") from None
+        raise ManifestError(prefix + "_unavailable") from None
     if hashlib.sha256(raw).hexdigest() != expected_digest:
-        raise ManifestError("reviewed_message_plan_digest_mismatch")
-    if raw != history_scope_bytes(document, "message_plan"):
-        raise ManifestError("reviewed_message_plan_does_not_match_source")
+        raise ManifestError(prefix + "_digest_mismatch")
+    if raw != history_scope_bytes(document, label):
+        raise ManifestError(prefix + "_does_not_match_source")
     return expected_digest
 
 
@@ -848,10 +849,15 @@ def has_sidecars(path):
 
 def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None,
             message_plan_path=None, source_namespace=None, include_photos=False, *,
-            verify_message_plan_path=None, expected_message_plan_sha256=None, group_plan_path=None, group_message_plan_path=None):
-    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None or group_plan_path is not None
-                                             or group_message_plan_path is not None):
+            verify_message_plan_path=None, expected_message_plan_sha256=None, group_plan_path=None,
+            group_message_plan_path=None, verify_group_plans=None):
+    write_scope = any(candidate is not None for candidate in
+                      (message_plan_path, pair_plan_path, group_plan_path, group_message_plan_path))
+    if verify_message_plan_path is not None and (write_scope or verify_group_plans is not None):
         raise ManifestError("message_plan_verify_requires_read_only_mode")
+    if verify_group_plans is not None and write_scope:
+        raise ManifestError("group_plan_verify_requires_read_only_mode")
+    group_text_requested = group_message_plan_path is not None or verify_group_plans is not None
     message_scope_requested = message_plan_path is not None or verify_message_plan_path is not None
     signature = identity(path)
     if not path.is_file() or has_sidecars(path):
@@ -874,7 +880,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
     pair_document = None
     group_document = None
     group_messages = None
-    group_scope_requested = group_plan_path is not None or group_message_plan_path is not None
+    group_scope_requested = group_plan_path is not None or group_text_requested
     group_exclusions = {}
     message_document = None
     excluded_messages = None
@@ -907,10 +913,10 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
                     map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
                     if not orphan_rows and map_report.get("coverage_complete"):
                         if group_scope_requested:
-                            source_rooms = {} if group_message_plan_path is not None else None
+                            source_rooms = {} if group_text_requested else None
                             group_document, group_exclusions = group_roster_plan(
                                 db, links, snapshot_hash, map_digest, source_namespace, source_rooms)
-                            if group_message_plan_path is not None:
+                            if group_text_requested:
                                 group_messages, message_exclusions, group_order = group_message_plan(
                                     db, links, group_document, source_rooms)
                         if pair_plan_path is not None or message_scope_requested:
@@ -931,6 +937,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         raise ManifestError("message_plan_source_checks_incomplete")
     if group_scope_requested and group_document is None:
         raise ManifestError("group_plan_source_checks_incomplete")
+    if group_text_requested and group_messages is None:
+        raise ManifestError("group_message_plan_source_checks_incomplete")
     group_report = None
     group_message_report = None
     pair_report = None
@@ -941,8 +949,8 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
                        "authorizes_import": False}
     if message_scope_requested:
         if verify_message_plan_path is not None:
-            plan_digest = verify_private_message_scope(
-                verify_message_plan_path, expected_message_plan_sha256, message_document)
+            plan_digest = verify_private_history_scope(
+                verify_message_plan_path, expected_message_plan_sha256, message_document, "message_plan")
             if identity(path) != signature or has_sidecars(path):
                 raise ManifestError("message_plan_snapshot_changed")
         else:
@@ -965,11 +973,21 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             "group_plan_sha256": write_private_history_scope(group_plan_path, group_document, "group_plan"),
             "authorizes_import": False,
         }
-    if group_message_plan_path is not None:
+    if group_text_requested:
+        if verify_group_plans is not None:
+            roster_path, text_path, roster_sha, text_sha = verify_group_plans
+            roster_digest = verify_private_history_scope(roster_path, roster_sha, group_document, "group_plan")
+            if roster_digest != group_messages["group_roster_plan_sha256"]:
+                raise ManifestError("reviewed_group_plan_audience_mismatch")
+            text_digest = verify_private_history_scope(text_path, text_sha, group_messages, "group_message_plan")
+            if identity(path) != signature or has_sidecars(path):
+                raise ManifestError("group_message_plan_snapshot_changed")
+        else:
+            text_digest = write_private_history_scope(group_message_plan_path, group_messages, "group_message_plan")
         group_message_report = {
             "group_roster_plan_sha256": group_messages["group_roster_plan_sha256"],
-            "group_message_plan_sha256": write_private_history_scope(
-                group_message_plan_path, group_messages, "group_message_plan"),
+            "group_message_plan_sha256": text_digest,
+            **({"reviewed_source_plans_match": True} if verify_group_plans is not None else {}),
             "candidate_count": len(group_messages["messages"]),
             "excluded_messages_by_reason": message_exclusions,
             "excluded_groups_by_reason": group_exclusions,
@@ -1013,6 +1031,10 @@ def main():
     scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
     scope.add_argument("--verify-direct-message-plan", type=Path,
                        help="read and compare an existing private plan against the source; write nothing")
+    scope.add_argument("--verify-group-plans", type=Path, nargs=2, metavar=("ROSTER", "TEXT"),
+                       help="compare both private group plans to the same source; write nothing")
+    parser.add_argument("--expected-group-roster-sha256", help="independently reviewed roster plan digest")
+    parser.add_argument("--expected-group-message-sha256", help="independently reviewed group text plan digest")
     parser.add_argument("--require-exact-native-order", action="store_true",
                         help="fail the read-only review if original timestamps would reorder messages")
     parser.add_argument("--expected-message-plan-sha256", help="independently reviewed digest for verification mode")
@@ -1023,7 +1045,8 @@ def main():
     message_scope_requested = args.write_direct_message_plan is not None or args.verify_direct_message_plan is not None
     if args.include_embedded_direct_photos and not message_scope_requested:
         parser.error("--include-embedded-direct-photos needs a direct message plan mode")
-    group_scope_requested = args.write_group_roster_plan is not None or args.write_group_message_plan is not None
+    group_scope_requested = any(plan is not None for plan in
+                                (args.write_group_roster_plan, args.write_group_message_plan, args.verify_group_plans))
     if (args.write_direct_pair_plan is not None or message_scope_requested or group_scope_requested) and args.account_map is None:
         parser.error("a migration scope needs --account-map")
     if message_scope_requested or group_scope_requested:
@@ -1038,6 +1061,14 @@ def main():
             parser.error("--verify-direct-message-plan needs --expected-message-plan-sha256")
     elif args.expected_message_plan_sha256 is not None:
         parser.error("--expected-message-plan-sha256 applies only to verification mode")
+    group_digests = (args.expected_group_roster_sha256, args.expected_group_message_sha256)
+    verify_group_plans = None
+    if args.verify_group_plans is not None:
+        if not all(digest is not None and FILE_DIGEST.fullmatch(digest) for digest in group_digests):
+            parser.error("--verify-group-plans needs both expected group digests")
+        verify_group_plans = (*args.verify_group_plans, *group_digests)
+    elif any(digest is not None for digest in group_digests):
+        parser.error("expected group digests apply only to --verify-group-plans")
     if (args.media_manifest is None) != (args.media_directory is None):
         parser.error("--media-manifest and --media-directory must be used together")
     try:
@@ -1047,7 +1078,8 @@ def main():
                          verify_message_plan_path=args.verify_direct_message_plan,
                          expected_message_plan_sha256=args.expected_message_plan_sha256,
                          group_plan_path=args.write_group_roster_plan,
-                         group_message_plan_path=args.write_group_message_plan)
+                         group_message_plan_path=args.write_group_message_plan,
+                         verify_group_plans=verify_group_plans)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2
