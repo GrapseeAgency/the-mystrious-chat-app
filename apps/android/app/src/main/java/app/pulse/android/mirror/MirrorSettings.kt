@@ -1688,32 +1688,43 @@ private fun NotificationsSection(
         }
     }
 
-    SettingsGroup("Test") {
+    val previewSound=soundOn&&prefs.notifSound
+    val previewVibration=hapticsOn&&prefs.notifVibrate
+    val previewBlocked=when{
+        prefs.presenceMode=="dnd"->"Do Not Disturb is on."
+        quietNow->"Quiet hours are active."
+        !previewSound&&!previewVibration->"Turn on message sound or vibration to preview an alert."
+        else->null
+    }
+    SettingsGroup("Alert preview") {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 12.dp)) {
             Box(
                 Modifier
                     .fillMaxWidth()
                     .height(48.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(BotanicalChrome.accent.copy(alpha = 0.10f))
+                    .background(if(previewBlocked==null)BotanicalChrome.accent.copy(alpha=0.10f) else BotanicalChrome.field)
                     .border(1.dp, BotanicalChrome.border, RoundedCornerShape(12.dp))
-                    .clickable(role = Role.Button, enabled = !quietNow && prefs.presenceMode != "dnd") {
-                        PreviewAlertHook.playPreview(soundOn && prefs.notifSound, hapticsOn && prefs.notifVibrate, style)
+                    .clickable(role=Role.Button,enabled=previewBlocked==null) {
+                        if(prefs.presenceMode!="dnd"&&!isQuietHoursNow(quietHoursOn,quietStart,quietEnd)){
+                            PreviewAlertHook.playPreview(previewSound,previewVibration,style)
+                        }
                     },
                 contentAlignment = Alignment.Center,
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MirrorLucideIcon("LPlay", tint = BotanicalChrome.accent, modifier = Modifier.size(16.dp))
+                    val ink=if(previewBlocked==null)BotanicalChrome.accent else BotanicalChrome.muted
+                    MirrorLucideIcon("LPlay",tint=ink,modifier=Modifier.size(16.dp))
                     Text(
                         "Preview alert",
-                        color = BotanicalChrome.accent,
+                        color = ink,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
             Text(
-                "Uses the selected sound and vibration, subject to device settings and quiet hours.",
+                previewBlocked ?: "Uses the selected sound and vibration. Device notification settings still apply.",
                 color = BotanicalChrome.control(MirrorArt.TextSoft, 0xFFD2BCCF, 0xFFBBCDC7),
                 fontSize = 11.5.sp,
                 lineHeight = 16.sp,

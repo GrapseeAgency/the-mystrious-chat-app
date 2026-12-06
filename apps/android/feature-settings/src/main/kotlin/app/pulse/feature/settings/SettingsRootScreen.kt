@@ -93,6 +93,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.hilt.navigation.compose.hiltViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import app.pulse.ui.PulseAvatar
 import app.pulse.ui.EmberPalette
@@ -920,7 +921,18 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
     val quietOn by viewModel.quietHoursOn.collectAsStateWithLifecycle()
     val quietStart by viewModel.quietStart.collectAsStateWithLifecycle()
     val quietEnd by viewModel.quietEnd.collectAsStateWithLifecycle()
-    val quietNow = viewModel.isQuietNow()
+    var quietNow by remember(quietOn,quietStart,quietEnd){mutableStateOf(viewModel.isQuietNow())}
+    LaunchedEffect(quietOn,quietStart,quietEnd){
+        if(quietOn)while(true){quietNow=viewModel.isQuietNow();delay(30_000)}
+    }
+    val previewSound=soundOn&&prefs.notifSound==true
+    val previewVibration=hapticsOn&&prefs.notifVibrate==true
+    val previewBlocked=when{
+        prefs.presenceMode=="dnd"->"Do Not Disturb is on."
+        quietNow->"Quiet hours are active."
+        !previewSound&&!previewVibration->"Turn on message sound or vibration to preview an alert."
+        else->null
+    }
     val style by viewModel.messageAlertStyle.collectAsStateWithLifecycle()
     val saveFailed by viewModel.messageAlertSaveFailed.collectAsStateWithLifecycle()
     val pushStatus by viewModel.pushStatus.collectAsStateWithLifecycle()
@@ -956,13 +968,16 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         // Test group :1258-1275): plays the REAL incoming ding through
         // IncomingAttention - honoring soundOn, haptics and quiet hours.
         HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
-        Text("Test", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 6.dp))
+        Text("Alert preview",fontSize=12.sp,fontWeight=FontWeight.SemiBold,color=MaterialTheme.colorScheme.onSurfaceVariant,modifier=Modifier.padding(bottom=6.dp))
         Button(
             // R14 gap 2 - the REAL :app IncomingAttention path through the
             // domain seam (feature modules cannot see app-module code).
-            onClick = { PreviewAlertHook.playPreview(soundOn && prefs.notifSound == true,
-                hapticsOn && prefs.notifVibrate == true, style) },
-            enabled = !quietNow && prefs.presenceMode != "dnd",
+            onClick={
+                if(prefs.presenceMode!="dnd"&&!viewModel.isQuietNow()){
+                    PreviewAlertHook.playPreview(previewSound,previewVibration,style)
+                }
+            },
+            enabled=previewBlocked==null,
             modifier = Modifier.fillMaxWidth().height(44.dp),
             shape = RoundedCornerShape(14.dp),
             colors = ButtonDefaults.buttonColors(
@@ -975,7 +990,7 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             Text("Preview alert", fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         }
         Text(
-            "Uses the selected sound and vibration. Device notification settings still apply.",
+            previewBlocked ?: "Uses the selected sound and vibration. Device notification settings still apply.",
             fontSize = 11.5.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp),

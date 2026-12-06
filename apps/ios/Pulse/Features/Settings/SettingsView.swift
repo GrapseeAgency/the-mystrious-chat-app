@@ -751,24 +751,34 @@ struct SettingsView: View {
 
             Divider().padding(.vertical, 4)
 
-            Button {
-                // Preview alert - honors the toggles above exactly like the
-                // incoming path (quiet hours AND the soundOn master gate).
-                if !prefs.isQuietHoursNow, prefs.presenceMode != "dnd" {
-                    if prefs.soundOn, prefs.notifSound { PulseMessageAlertFeedback.sound(prefs.messageSoundPack) }
-                    if prefs.hapticsOn, prefs.notifVibrate { PulseMessageAlertFeedback.vibe(prefs.messageVibration) }
+            TimelineView(.periodic(from:.now,by:30)){_ in
+                let sound=prefs.soundOn && prefs.notifSound
+                let vibration=prefs.hapticsOn && prefs.notifVibrate
+                let blocked: String? = {
+                    if prefs.presenceMode=="dnd" { return "Do Not Disturb is on." }
+                    if prefs.isQuietHoursNow { return "Quiet hours are active." }
+                    if !sound && !vibration { return "Turn on message sound or vibration to preview an alert." }
+                    return nil
+                }()
+                VStack(alignment:.leading,spacing:6){
+                    Button {
+                        guard !prefs.isQuietHoursNow,prefs.presenceMode != "dnd" else{return}
+                        if prefs.soundOn,prefs.notifSound{PulseMessageAlertFeedback.sound(prefs.messageSoundPack)}
+                        if prefs.hapticsOn,prefs.notifVibrate{PulseMessageAlertFeedback.vibe(prefs.messageVibration)}
+                    } label: {
+                        Label("Preview alert",systemImage:"play")
+                            .font(.system(size:13.5,weight:.semibold))
+                            .foregroundStyle(blocked == nil ? PulseTheme.emberGlowTop : PulseTheme.textSecondary)
+                            .frame(maxWidth:.infinity,minHeight:42)
+                            .background(RoundedRectangle(cornerRadius:12,style:.continuous)
+                                .fill(PulseTheme.emberGlowTop.opacity(blocked == nil ? 0.10 : 0.04)))
+                    }
+                    .buttonStyle(.plain).disabled(blocked != nil)
+                    Text(blocked ?? "Uses the selected sound and vibration. Device notification settings still apply.")
+                        .font(.system(size:11.5))
+                        .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                 }
-            } label: {
-                Label("Preview alert", systemImage: "play")
-                    .font(.system(size: 13.5, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberGlowTop)
-                    .frame(maxWidth: .infinity, minHeight: 42)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(PulseTheme.emberGlowTop.opacity(0.10)))
             }
-            .buttonStyle(.plain)
-            Text("Uses the selected sound and vibration, honoring the toggles above and quiet hours.")
-                .font(.system(size: 11.5))
-                .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
 
             // 3-d - REMOTE push (R8-web transport parity): the honest
             // registration state. The rows above are all in-app surfaces;
