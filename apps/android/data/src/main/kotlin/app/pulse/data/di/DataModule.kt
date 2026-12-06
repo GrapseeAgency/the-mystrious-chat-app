@@ -62,9 +62,7 @@ object DataModule {
 
     @Provides
     @Singleton
-    fun provideSocket(tokenStore: SessionTokenStore): PulseSocketClient = PulseSocketClient(
-        onAuthInvalid = { reason -> tokenStore.markInvalidAsync(reason) },
-    )
+    fun provideSocket(): PulseSocketClient = PulseSocketClient()
     @Provides
     @Singleton
     fun provideRepository(accounts: app.pulse.data.repository.AccountRepositories): PulseRepository = accounts.repository

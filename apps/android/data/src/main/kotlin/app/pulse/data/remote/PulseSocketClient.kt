@@ -195,7 +195,7 @@ class PulseSocketClient(
             disconnect()
             return
         }
-        if (sameViewer && socket?.connected() == true) return
+        if (sameViewer && isJoined) return
         disconnectSocket() // clean slate - no double handlers across reconnects
         activeCredential = currentToken
 
@@ -266,8 +266,9 @@ class PulseSocketClient(
                     obj.optString("error").takeIf { it.isNotEmpty() }
                 }.getOrNull() ?: raw.ifBlank { null }
                 Log.w(TAG, "join rejected: $message")
-                _signals.tryEmit(Signal.SessionRejected(message ?: "Session token is invalid or has been rotated. Log in again."))
+                _signals.tryEmit(Signal.SessionRejected(message ?: "Account verification unavailable."))
                 onAuthInvalid(message)
+                disconnect()
             }
         }
         // Fence payload callbacks as well as lifecycle callbacks. A queued event

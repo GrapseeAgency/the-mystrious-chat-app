@@ -1523,8 +1523,8 @@ public final class PulseSession: ObservableObject {
         prefs.patchRemote = { [weak self] patch in
             self?.sendPrefsPatch(patch)
         }
-        prefs.authRejectionHandler = { [weak self] message in
-            self?.noteAuthFailure(message)
+        prefs.authRejectionHandler = { [weak self] _ in
+            self?.recheckCredentialAfterRefusal()
         }
     }
 
@@ -1616,8 +1616,8 @@ public final class PulseSession: ObservableObject {
                 guard !Task.isCancelled,
                       self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                       prefs.viewer?.id == owner else { return }
-                prefs.notePatchSettled(successful: false, note: "Settings were not confirmed. Sign in to the original account before retrying.")
-                self.noteAuthFailure(failure.message)
+                prefs.notePatchSettled(successful: false, note: "The server did not confirm these settings. Your changes are kept on this device.")
+                if failure.status == 401 { self.recheckCredentialAfterRefusal() }
             } catch {
                 guard !Task.isCancelled,
                       self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
@@ -1725,6 +1725,34 @@ public final class PulseSession: ObservableObject {
         }
     }
 
+    private var credentialRecheck: Task<Void, Never>?
+    private var credentialRecheckAfter: TimeInterval = 0
+
+    private func recheckCredentialAfterRefusal() {
+        let client = api, epoch = generation, accountStore = store
+        guard credentialRecheck == nil, ProcessInfo.processInfo.systemUptime >= credentialRecheckAfter,
+              ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+        credentialRecheck = Task { @MainActor [weak self, weak accountStore] in
+            guard let self else { return }
+            defer {
+                if self.generation == epoch {
+                    self.credentialRecheck = nil
+                    self.credentialRecheckAfter = ProcessInfo.processInfo.systemUptime + 3
+                }
+            }
+            guard let accountStore else { return }
+            do {
+                try await client.confirmAnuxeveSession()
+            } catch PulseAPIClient.SignedSessionProofError.credentialRetired {
+                guard !Task.isCancelled,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                self.noteAuthFailure("Sign in again.")
+            } catch {
+                // A refusal from another operation did not prove retirement.
+            }
+        }
+    }
+
     /// The server rejected the active credential. Stop authenticated live
     /// activity and clear transient hints, without discarding offline drafts
     /// or falling back to a token-less connection.
@@ -1733,6 +1761,7 @@ public final class PulseSession: ObservableObject {
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
         socket?.disconnect()
+        credentialRecheck?.cancel(); credentialRecheck = nil
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport()
@@ -1794,6 +1823,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
         generation = UUID()
+        credentialRecheck?.cancel(); credentialRecheck = nil; credentialRecheckAfter = 0
         stopNativeRefreshStream()
         nativeLiveTask?.cancel();nativeLiveTask=nil;goLiveMode=false
         nativeCallTask?.cancel();nativeCallTask=nil;loseNativeCallTransport();nativeCallMedia=nil
@@ -2045,9 +2075,9 @@ public final class PulseSession: ObservableObject {
             guard let self, let store else { return false }
             return !self.goLiveMode && self.ownsSignedRoomRead(signed, generation: epoch, store: store)
         }
-        relay.signals = { [weak self, weak store] signal in
+        relay.signals = { [weak self, weak store, weak relay] signal in
             Task { @MainActor in
-                guard let self, let store, !self.goLiveMode,
+                guard let self, let store, let relay, self.socket === relay, !self.goLiveMode,
                       self.ownsSignedRoomRead(signed, generation: epoch, store: store) else { return }
                 self.handle(signal)
             }
@@ -2063,6 +2093,8 @@ public final class PulseSession: ObservableObject {
                 ownsSignedRoomRead(client, generation: epoch, store: accountStore)
         }
         var discoveryDelay: UInt64 = 1_000_000_000
+        var legacySelected = false
+        var legacyStartedAt: TimeInterval = 0
         while current(){
             let go=await client.anuxeveGoBackend()
             guard current() else{return}
@@ -2071,9 +2103,29 @@ public final class PulseSession: ObservableObject {
                 callEngine?.handleSocketDisconnected();groupCallEngine?.handleSocketDisconnected()
                 socket?.disconnect();socket=nil;connected=false;onlineUserIds=[];typers=[:];break
             }
-            if go == false { startLegacyRelay(signed: client, store: accountStore, epoch: epoch) }
-            let retry = socket != nil ? 60_000_000_000 : discoveryDelay + UInt64.random(in: 0..<250_000_000)
-            do { try await Task.sleep(nanoseconds: retry) } catch { return }
+            if go == false {
+                legacySelected = true
+                let now = ProcessInfo.processInfo.systemUptime
+                if let relay = socket, !relay.isJoined, now - legacyStartedAt >= 12 {
+                    relay.disconnect()
+                    socket = nil
+                }
+                if socket == nil {
+                    startLegacyRelay(signed: client, store: accountStore, epoch: epoch)
+                    legacyStartedAt = now
+                }
+            }
+            do {
+                if socket?.isJoined == true {
+                    for _ in 0..<15 {
+                        try await Task.sleep(nanoseconds: 2_000_000_000)
+                        if !current() || socket?.isJoined != true { break }
+                    }
+                } else {
+                    let retry = (legacySelected ? 6_000_000_000 : discoveryDelay) + UInt64.random(in: 0..<250_000_000)
+                    try await Task.sleep(nanoseconds: retry)
+                }
+            } catch { return }
             discoveryDelay = min(discoveryDelay * 2, 20_000_000_000)
         }
         guard current(),goLiveMode else{return}
@@ -3039,11 +3091,18 @@ public final class PulseSession: ObservableObject {
             // Presence broadcasts can precede our own accepted join. Only the
             // socket's post-ack readiness signal can enable realtime actions.
             onlineUserIds = Set(ids)
-        case .joinError(let message):
-            // Wave 8 - the relay verified our presented join token and
-            // refused it (rotated elsewhere / invalid). End the signed
-            // session; this relay never reconnects without a credential.
-            noteAuthFailure(message)
+        case .joinError:
+            // The legacy relay uses the same rejection event when its
+            // verifier is unreachable. Re-discover it with the same signed
+            // identity, and only retire the account with exact server proof.
+            socket?.disconnect()
+            socket = nil
+            connected = false
+            onlineUserIds.removeAll()
+            typers.removeAll()
+            callEngine?.handleSocketDisconnected()
+            groupCallEngine?.handleSocketDisconnected()
+            recheckCredentialAfterRefusal()
             return
         case .connectionState(let isOn):
             connected = isOn

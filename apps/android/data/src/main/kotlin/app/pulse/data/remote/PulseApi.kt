@@ -168,9 +168,11 @@ class PulseApi(
     private val http: HttpClient,
     /** Current session credential - null = ride header-less (web migration window). */
     private val bearerToken: () -> String? = { null },
-    /** Fired on any 401 so the token store can clear + surface re-login. */
+    /** Invoked only by an exact signed credential-retirement confirmation. */
     private val onAuthInvalid: (String?) -> Unit = {},
     private val gateway: () -> String = { PulseEndpoints.gatewayHttpUrl },
+    /** A generic 401 only schedules verification of the original signed scope. */
+    private val onAuthHint: () -> Unit = {},
 ) {
     private fun url(path: String): String = gateway().trimEnd('/') + if (path.startsWith("/")) path else "/$path"
 
@@ -401,10 +403,8 @@ class PulseApi(
         } catch (_: Exception) {
             // non-JSON body - keep the raw text as the message
         }
-        // Wave 8 - a 401 means the presented token is invalid/rotated. The
-        // typed Kind.AUTH failure rides back to the caller AND the hook lets
-        // the store layer clear the credential + raise the re-login flow.
-        if (status == 401 && notifyAuthFailure) onAuthInvalid(message)
+        // Resource/edge refusals are not authoritative session state.
+        if (status == 401 && notifyAuthFailure) onAuthHint()
         retryAfter = listOfNotNull(retryAfter?.takeIf { it > 0 }, retryAfterSeconds(retryHeader, serverDate)).maxOrNull()
         val base = PulseResult.fromHttp(status, message)
         return base.copy(code = code, suggestion = suggestion, status = status, retryAfter = retryAfter, receiptClientId = receiptClientId, readRetirement = readRetirement, storyUploadExpiry = storyUploadExpiry, deletionRefusal=deletionRefusal, profileAudioExpiry=profileAudioExpiry, groupCallRetirement=groupCallRetirement)
@@ -585,6 +585,20 @@ class PulseApi(
             if (confirmAnuxeveSession(owner, origin, token)) onRefresh()
         }
         return confirmed
+    }
+
+    internal suspend fun recheckSignedCredential(owner: String) {
+        val origin = recoveryGateway().takeIf { it.isNotBlank() } ?: return
+        val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return
+        val transport = http.config { followRedirects = false }
+        try {
+            val bound = PulseApi(transport, bearerToken = { token }, onAuthInvalid = { message ->
+                if (bearerToken() == token && recoveryGateway() == origin) onAuthInvalid(message)
+            }, gateway = { origin })
+            bound.confirmAnuxeveSession(owner, origin, token)
+        } finally {
+            transport.close()
+        }
     }
 
     private suspend fun confirmAnuxeveSession(owner: String, origin: String, token: String): Boolean {
@@ -2755,9 +2769,10 @@ class PulseApi(
     internal fun boundAuthenticatedClient(): PulseApi? {
         val origin = recoveryGateway().takeIf { it.isNotBlank() } ?: return null
         val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return null
+        fun current() = bearerToken() == token && recoveryGateway() == origin
         return PulseApi(http, { token }, { invalid ->
-            if (bearerToken() == token && recoveryGateway() == origin) onAuthInvalid(invalid)
-        }, { origin })
+            if (current()) onAuthInvalid(invalid)
+        }, { origin }, onAuthHint = { if (current()) onAuthHint() })
     }
 
     internal fun groupCallBindingMatches(bound: PulseApi): Boolean = authenticatedBindingMatches(bound)
@@ -2883,7 +2898,7 @@ class PulseApi(
         val transport = http.config { followRedirects = false }
         try {
             val fixed = PulseApi(transport, bearerToken = bearerToken, onAuthInvalid = onAuthInvalid,
-                gateway = { scope.gateway })
+                gateway = { scope.gateway }, onAuthHint = onAuthHint)
             val supported = if (quietHours != null) fixed.anuxeveGoBackend() else null
             if (!current()) return changed
             if (quietHours != null && supported == null) {
@@ -3326,7 +3341,8 @@ class PulseApi(
         val transport = http.config { followRedirects = false }
         return try {
             val scoped = PulseApi(transport, bearerToken = { credential },
-                onAuthInvalid = { token -> if (current()) onAuthInvalid(token) }, gateway = { origin })
+                onAuthInvalid = { message -> if (current()) onAuthInvalid(message) }, gateway = { origin },
+                onAuthHint = { if (current()) onAuthHint() })
             if (!current()) retired else run(scoped)
         } finally {
             transport.close()

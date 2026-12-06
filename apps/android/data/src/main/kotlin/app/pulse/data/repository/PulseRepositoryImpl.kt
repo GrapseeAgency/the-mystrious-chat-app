@@ -734,7 +734,7 @@ class PulseRepositoryImpl constructor(
                 }
                 break
             }
-            if (go == false && !legacySelected) {
+            if (go == false && (!legacySelected || !socket.isJoined)) {
                 synchronized(this@PulseRepositoryImpl) {
                     if (!current()) return
                     socket.connect(owner, binding.account.gateway) {
@@ -751,7 +751,12 @@ class PulseRepositoryImpl constructor(
             }
             // A confirmed legacy gateway stays usable during brief probe failures,
             // and can move to Go without requiring the user to sign out.
-            delay(if (legacySelected) 60_000L else discoveryDelay + kotlin.random.Random.nextLong(250))
+            if (legacySelected && socket.isJoined) {
+                delay(500)
+                kotlinx.coroutines.withTimeoutOrNull(29_500L) { connectedFlow.first { !it } }
+            } else {
+                delay((if (legacySelected) 8_000L else discoveryDelay) + kotlin.random.Random.nextLong(250))
+            }
             discoveryDelay = (discoveryDelay * 2).coerceAtMost(20_000L)
         }
         if(!current()||!goLiveMode)return
@@ -1859,17 +1864,9 @@ class PulseRepositoryImpl constructor(
                             }
                         }
                         is PulseSocketClient.Signal.SessionRejected -> {
+                            // The verified legacy relay itself can be unable to
+                            // reach its identity service. Its hint is not logout.
                             eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                            // Wave 8 - the relay verified our PRESENTED token and
-                            // refused it (rotated/invalid). Clear the credential;
-                            // the app layer routes to the honest re-login flow.
-                            val rejectedToken = sessionTokenStore.cached
-                            val rejectedEpoch = attachmentSession
-                            scope.launch {
-                                if (attachmentSession == rejectedEpoch && viewerId != null) {
-                                    sessionTokenStore.markInvalid(signal.error, rejectedToken)
-                                }
-                            }
                         }
                         is PulseSocketClient.Signal.Joined -> onlineIds.value = signal.onlineUserIds.toSet()
                         is PulseSocketClient.Signal.PresenceSnapshot -> onlineIds.value = signal.onlineUserIds.toSet()

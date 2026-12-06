@@ -15,6 +15,7 @@ import app.pulse.domain.repository.PulseRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.ktor.client.HttpClient
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CancellationException
@@ -33,12 +34,12 @@ class AccountRepositories @Inject constructor(
     private val databases = mutableMapOf<String, PulseDatabase>()
     private val preferences = mutableMapOf<String, PulsePrefsLocalStore>()
     private data class Binding(val key: String?, val token: String?, val alive: AtomicBoolean, val repo: PulseRepository, val db: PulseDatabase)
-    private var binding = create(null, "")
-    private val router = AccountRepositoryRouter(binding.repo, ::start, ::stop)
     // Section 14 item 10 - legacy recovery runs on IO, out of the bootstrap
     // path; its verdict is stamped in the account's own journal so restarts
     // never re-decide (or re-import) an unchanged legacy file.
     private val recoveryScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+    private var binding = create(null, "")
+    private val router = AccountRepositoryRouter(binding.repo, ::start, ::stop)
     val repository: PulseRepository get() = router.repository
 
     private fun database(key: String?): PulseDatabase {
@@ -76,13 +77,31 @@ class AccountRepositories @Inject constructor(
         val invalid: (String?) -> Unit = { reason ->
             if (owner != null && alive.get() && tokens.cached == token) tokens.markInvalidAsync(reason, token)
         }
-        val api = PulseApi(http, bearerToken = credential, onAuthInvalid = invalid, gateway = {
+        val proofInFlight = AtomicBoolean()
+        val nextProof = AtomicLong(0)
+        lateinit var api: PulseApi
+        fun requestProof() {
+            if (owner == null || token.isNullOrBlank() || !alive.get() || tokens.cached != token ||
+                tokens.invalidated.value || android.os.SystemClock.elapsedRealtime() < nextProof.get() ||
+                !proofInFlight.compareAndSet(false, true)) return
+            recoveryScope.launch {
+                try {
+                    if (alive.get() && tokens.cached == token && !tokens.invalidated.value) {
+                        api.recheckSignedCredential(owner)
+                    }
+                } finally {
+                    nextProof.set(android.os.SystemClock.elapsedRealtime() + 3_000)
+                    proofInFlight.set(false)
+                }
+            }
+        }
+        api = PulseApi(http, bearerToken = credential, onAuthInvalid = invalid, gateway = {
             if (!alive.get()) throw CancellationException("Account session ended")
             // Only onboarding follows endpoint edits. An account never moves its
             // credential to a different origin by reading a mutable global URL.
             if (owner == null) PulseEndpoints.gatewayHttpUrl else origin
-        })
-        val socket = PulseSocketClient(onAuthInvalid = invalid)
+        }, onAuthHint = ::requestProof)
+        val socket = PulseSocketClient(onAuthInvalid = { requestProof() })
         val repo = PulseRepositoryImpl(api, db, db.conversationDao(), db.messageDao(), db.outboxDao(),
             db.draftDao(), db.topicDao(), db.savedDao(), db.callLogDao(), db.storyDao(), db.wave7Dao(),
             db.attachmentConsumptionDao(), db.recordingJournalDao(),
