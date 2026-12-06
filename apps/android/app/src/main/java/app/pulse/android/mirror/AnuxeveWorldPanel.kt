@@ -348,12 +348,18 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
       try{
        if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
           receipt?.settings?.revision!=save.revision)return@launch
-       val result=bound.anuxeveWorldSave(save)
+       val result=bound.anuxeveWorldSave(save,loaded.saveOperationVersion==1){
+        current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+       }
        currentCoroutineContext().ensureActive();if(!current())return@launch
        result.fold(onSuccess={
         draft=null
         if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))receipt=it
-       },onFailure={error=it.message?:"Settings not confirmed."})
+       },onFailure={
+        if(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)){
+         receipt=null;retry++;error="Save not confirmed. Review the latest settings before saving again."
+        }
+       })
       }finally{busy=false}
      }
     },enabled=!busy&&save!=null,modifier=Modifier.fillMaxWidth()){Text(if(busy)"Saving…" else "Save profile world")}

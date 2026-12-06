@@ -699,9 +699,25 @@ data class AmbientProfileMusicProof(val viewerId:String,val subjectId:String,val
  val sceneAtmosphere:String,val validForMs:Long)
 
 @Serializable
+data class AnuxeveWorldSaveOperation(val operationId:String,val reviewedRevision:Long,val revision:Long)
+
+@Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
- val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false){
+ val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false,
+ val saveOperationVersion:Int?=null,val saveOperation:AnuxeveWorldSaveOperation?=null){
+ fun confirmsSave(prior:AnuxeveWorldSettings,id:String?):Boolean{
+  val next=settings ?: return false
+  return prior.revision in 0L until Long.MAX_VALUE&&next.revision==prior.revision+1&&next.music==prior.music&&
+   next.musicVisibility==prior.musicVisibility&&next.treeOverride==prior.treeOverride&&
+   (prior.scene==null||next.scene==prior.scene)&&(prior.adaptiveMusic==null||next.adaptiveMusic==prior.adaptiveMusic)&&
+   (id==null||saveOperationVersion==1&&saveOperation==AnuxeveWorldSaveOperation(id,prior.revision,next.revision))
+ }
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{
+  require(saveOperationVersion==null||(viewer==subject&&saveOperationVersion==1))
+  saveOperation?.let{
+   require(saveOperationVersion==1&&isGlobalSendId(it.operationId)&&it.reviewedRevision in 0L until Long.MAX_VALUE&&
+    it.revision==it.reviewedRevision+1&&it.revision==settings?.revision)
+  }
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
   require(scene in setOf("classic","forest","ocean","city"))
   require(!adaptiveMusic||music!="none")

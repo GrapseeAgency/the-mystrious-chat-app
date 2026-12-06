@@ -3,6 +3,8 @@ package main
 import(
  "context"
  "database/sql"
+ "encoding/json"
+ "errors"
  "math"
  "net/http"
  "time"
@@ -131,7 +133,35 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
  respond(w,200,styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady));return nil
 }
 type nativeScene struct{Theme string `json:"theme"`;Visibility string `json:"visibility"`;Atmosphere *string `json:"atmosphere,omitempty"`}
-type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`;AdaptiveMusic *bool `json:"adaptiveMusic,omitempty"`}
+type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music string `json:"music"`;MusicVisibility string `json:"musicVisibility"`;Revision int64 `json:"revision"`;Scene *nativeScene `json:"scene,omitempty"`;AdaptiveMusic *bool `json:"adaptiveMusic,omitempty"`; Operation string `json:"operationId,omitempty"`}
+type nativeWorldSaveOperation struct{
+ Operation string `json:"operationId"`
+ ReviewedRevision int64 `json:"reviewedRevision"`
+ Revision int64 `json:"revision"`
+}
+const nativeWorldSaveKey="profile-world.v1:latest"
+
+func readNativeWorldSave(ctx context.Context,tx *sql.Tx,owner string,revision int64)(*nativeWorldSaveOperation,error){
+ var raw []byte
+ err:=tx.QueryRowContext(ctx,`SELECT receipt FROM native_settings_operations WHERE account_id=$1 AND client_id=$2`,owner,nativeWorldSaveKey).Scan(&raw)
+ if errors.Is(err,sql.ErrNoRows){return nil,nil}
+ if err!=nil{return nil,err}
+ var op nativeWorldSaveOperation
+ if err=json.Unmarshal(raw,&op);err!=nil{return nil,err}
+ if !connectionOperationID.MatchString(op.Operation)||op.ReviewedRevision<0||op.Revision<=op.ReviewedRevision||op.Revision-op.ReviewedRevision!=1{
+  return nil,errors.New("invalid profile world save receipt")
+ }
+ if op.Revision!=revision{return nil,nil}
+ return &op,nil
+}
+func writeNativeWorldSave(ctx context.Context,tx *sql.Tx,owner string,op nativeWorldSaveOperation)error{
+ raw,err:=json.Marshal(op)
+ if err!=nil{return err}
+ _,err=tx.ExecContext(ctx,`INSERT INTO native_settings_operations(account_id,client_id,digest,receipt) VALUES($1,$2,$3,$4::jsonb)
+ ON CONFLICT(account_id,client_id) DO UPDATE SET digest=excluded.digest,receipt=excluded.receipt`,owner,nativeWorldSaveKey,op.Operation,string(raw))
+ return err
+}
+
 func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,false)}
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
 func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bool)error{
@@ -165,9 +195,22 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   return nil
  }
  var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
+ var operation *nativeWorldSaveOperation
+ var operationReady bool
+ if owner==subject{
+  if err=tx.QueryRowContext(ctx,"SELECT to_regclass('native_settings_operations') IS NOT NULL").Scan(&operationReady);err!=nil{return err}
+  if operationReady{
+   operation,err=readNativeWorldSave(ctx,tx,owner,e.Revision);if err!=nil{return err}
+  }
+ }
  if write{
   var b nativeWorldInput;if err=decode(w,r,&b);err!=nil{return err}
-  if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
+  if b.Operation!=""{
+   if !operationReady{return fail(503,"Profile world save confirmation is unavailable.")}
+   if !connectionOperationID.MatchString(b.Operation){return fail(400,"Invalid profile world operation.")}
+   if operation!=nil&&operation.Operation==b.Operation{return fail(409,"This profile world operation already has a receipt.")}
+  }
+  if b.Revision!=e.Revision||e.Revision>=math.MaxInt64-1{return fail(409,"Profile changed. Refresh and retry.")}
   if b.AdaptiveMusic!=nil&&!canAdaptMusic{return fail(403,"Adaptive profile music is unavailable.")}
   if !oneOf(b.Music,"none","dawn","tide","starlight")||!oneOf(b.MusicVisibility,"private","connections")||b.TreeOverride!=nil&&!oneOf(*b.TreeOverride,"oak","willow","pine"){return fail(400,"Invalid profile world.")}
   if b.Scene!=nil&&(!oneOf(b.Scene.Theme,"classic","forest","ocean","city")||!oneOf(b.Scene.Visibility,"private","connections")){return fail(400,"Invalid scene.")}
@@ -195,6 +238,11 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   if chosen!=nil{
    if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET scene_atmosphere=$2 WHERE account_id=$1`,owner,x.Atmosphere);err!=nil{return err}
   }
+  operation=nil
+  if b.Operation!=""{
+   operation=&nativeWorldSaveOperation{Operation:b.Operation,ReviewedRevision:b.Revision,Revision:e.Revision}
+   if err=writeNativeWorldSave(ctx,tx,owner,*operation);err!=nil{return err}
+  }
  }
  theme:=effectiveExpression(e,m).Theme;music:=e.Music;var settings any;var growth *nativeSharedGrowth
  var projectedAtmosphere *string
@@ -212,7 +260,10 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   if music=="none"&&theme=="classic"&&growth==nil{return fail(404,"Profile world unavailable.")}
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"});return nil
+ payload:=map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"}
+ if operationReady{payload["saveOperationVersion"]=1}
+ if operation!=nil{payload["saveOperation"]=operation}
+ respond(w,200,payload);return nil
 }
 
 // Visitors receive visual parameters, never private chat activity or the

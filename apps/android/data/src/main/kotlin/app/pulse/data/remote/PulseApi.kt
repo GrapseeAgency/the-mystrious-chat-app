@@ -3809,8 +3809,13 @@ class PulseApi(
             (started+proof.validForMs).also{require(it>android.os.SystemClock.elapsedRealtime())}
         }
     }
-    suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
-        post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
+    suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings,reviewedOperation:Boolean,
+        owns:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt>{
+        val notConfirmed=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile world settings weren’t confirmed.")
+        if(!owns())return notConfirmed
+        val operation=if(reviewedOperation)java.util.UUID.randomUUID().toString() else null
+        val written=post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
+            operation?.let{put("operationId",it)}
             put("treeOverride",settings.treeOverride?.let{ kotlinx.serialization.json.JsonPrimitive(it) }?:kotlinx.serialization.json.JsonNull)
             put("music",settings.music);put("musicVisibility",settings.musicVisibility);put("revision",settings.revision)
             settings.adaptiveMusic?.let{put("adaptiveMusic",it)}
@@ -3819,9 +3824,14 @@ class PulseApi(
                 it.atmosphere?.let { value -> put("atmosphere",value) }
             })}
         }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,owner).also{r->
-            val next=requireNotNull(r.settings);require(next.revision==settings.revision+1&&next.music==settings.music&&next.musicVisibility==settings.musicVisibility&&next.treeOverride==settings.treeOverride&&(settings.scene==null||next.scene==settings.scene)&&
-                (settings.adaptiveMusic==null||settings.adaptiveMusic==next.adaptiveMusic))
+            require(r.confirmsSave(settings,operation))
         }}
+        if(!owns())return notConfirmed
+        if(written is PulseResult.Success||operation==null)return written
+        val observation=anuxeveWorld(owner,owner)
+        if(!owns())return notConfirmed
+        return if(observation is PulseResult.Success&&observation.value.confirmsSave(settings,operation))observation else written
+    }
     suspend fun anuxeveSupport(owner:String,ticketId:String?,cursor:String?):PulseResult<app.pulse.protocol.AnuxeveSupportReceipt> =
         get("/api/anuxeve/support"+(ticketId?.let{"?ticketId="+anuxeveQuery(it)}?:cursor?.let{"?cursor="+anuxeveQuery(it)}?:"")){
             val receipt=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveSupportReceipt.serializer(),it).confirmed(owner,ticketId)

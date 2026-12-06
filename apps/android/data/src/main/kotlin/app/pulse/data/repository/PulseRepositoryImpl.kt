@@ -11061,16 +11061,18 @@ class PulseRepositoryImpl constructor(
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveWorld(owner, subject) })
             override suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String):Result<Long> =
                 signedGatewayResult(inSignedGateway(scope) { it.renewAmbientProfileMusic(owner,subject,music,adaptive,atmosphere) })
-            override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings) =
-                signedGatewayResult(inSignedGateway(scope) { it.anuxeveWorldSave(owner, settings) })
+            override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings,reviewedOperation:Boolean,owns:()->Boolean) =
+                signedGatewayResult(inSignedGateway(scope) {
+                    it.anuxeveWorldSave(owner,settings,reviewedOperation){owns()&&signedGatewayCurrent(scope)}
+                })
         }
     }
 
     override suspend fun anuxeveWorld(subject: String): Result<app.pulse.protocol.AnuxeveWorldReceipt?> =
         boundProfileWorld()?.anuxeveWorld(subject) ?: Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
 
-    override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings): Result<app.pulse.protocol.AnuxeveWorldReceipt> =
-        boundProfileWorld()?.anuxeveWorldSave(settings) ?: Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
+    override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings,reviewedOperation:Boolean,owns:()->Boolean): Result<app.pulse.protocol.AnuxeveWorldReceipt> =
+        boundProfileWorld()?.anuxeveWorldSave(settings,reviewedOperation,owns) ?: Result.failure(IllegalStateException("Reopen the profile on the original signed-in gateway."))
 
     override suspend fun anuxeveSupport(ticketId:String?,cursor:String?):Result<app.pulse.protocol.AnuxeveSupportReceipt>{
         val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))

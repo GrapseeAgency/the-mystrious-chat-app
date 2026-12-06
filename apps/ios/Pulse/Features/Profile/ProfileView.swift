@@ -2076,6 +2076,7 @@ struct AnuxeveWorldPanel:View{
  @State private var softPlayback=false
  @State private var error:String?
  @State private var playbackError:String?
+ @State private var saveNotice:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
  private var presentationScope:PulseProfileSignedScope?{
@@ -2137,7 +2138,7 @@ struct AnuxeveWorldPanel:View{
      }
     }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
     if let settings=r.settings,own{
-     Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil}.disabled(intent != nil)
+     Button(draft==nil ? "Customize music and tree":"Cancel"){draft=draft==nil ? settings:nil;error=nil;saveNotice=nil}.disabled(intent != nil)
      if let d=draft{
       Picker("Original ambient track",selection:Binding(get:{d.music},set:{var next=d;next.music=$0;draft=next})){
        ForEach(["none","dawn","tide","starlight"],id:\.self){Text($0.capitalized).tag($0)}
@@ -2189,12 +2190,13 @@ struct AnuxeveWorldPanel:View{
       }
       Button(intent==nil ? "Save profile world":"Saving…"){
        guard let save, let scope=presentationScope, reviewedScope==scope, scenePhase == .active else{return}
-       playing=nil;intent=SaveIntent(scope:scope,settings:save)
+       playing=nil;saveNotice=nil;intent=SaveIntent(scope:scope,settings:save)
       }.buttonStyle(.borderedProminent).disabled(save==nil)
      }
     }
    }else if own,let error{Button("Profile world unavailable · Retry"){retry+=1};Text(error).font(.caption)}
    if receipt != nil,let error{Text(error).font(.caption).foregroundStyle(.red)}
+   if own,let saveNotice{Text(saveNotice).font(.caption).foregroundStyle(.secondary)}
   }
   .frame(maxWidth:.infinity,alignment:.leading)
   .modifier(PulseBotanicalPanelChrome(showsContent: showsContent))
@@ -2222,12 +2224,15 @@ struct AnuxeveWorldPanel:View{
          receipt?.settings?.revision==d.settings.revision else{return}
    error=nil
    do{
-    let r=try await api.anuxeveWorldSave(d.settings)
+    let r=try await api.anuxeveWorldSave(d.settings,reviewedOperation:receipt?.saveOperationVersion==1){
+     owns(epoch,api) && presentationScope==d.scope && scenePhase == .active && intent?.id==d.id
+    }
     guard owns(epoch,api),presentationScope==d.scope,scenePhase == .active,intent?.id==d.id else{return}
     draft=nil;receipt=r;onScene?(r.scene ?? "classic");onAtmosphere?(r.sceneAtmosphere ?? "natural")
    }
    catch{if owns(epoch,api),presentationScope==d.scope,scenePhase == .active,intent?.id==d.id{
-    self.error="Settings not confirmed. Cancel and refresh before retrying."
+    reviewedScope=nil;receipt=nil
+    saveNotice="Save not confirmed. Review the latest settings before saving again."
    }}
   }
   .task(id:autoplayKey){
@@ -2319,7 +2324,7 @@ struct AnuxeveWorldPanel:View{
   .onDisappear{resetPresentation()}
  }
  private func resetPresentation(){
-  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil
+  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil;saveNotice=nil
   stopAmbient();onScene?("classic");onAtmosphere?("natural")
  }
  private func stopAmbient(){

@@ -2619,21 +2619,31 @@ public struct PulseAPIClient: Sendable {
         return deadline
     }
 
-    public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings) async throws -> AnuxeveWorldReceipt{
+    public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings,reviewedOperation:Bool=false,owns:()->Bool={true}) async throws -> AnuxeveWorldReceipt{
+        let unavailable=Failure(kind:.validation,message:"Profile world settings weren’t confirmed.")
+        guard owns(),settings.revision>=0,settings.revision<Int.max else{throw unavailable}
+        let operation=reviewedOperation ? UUID().uuidString.lowercased() : nil
         let tree:Any=settings.treeOverride.map{$0 as Any} ?? NSNull()
         var body:[String:Any]=["treeOverride":tree,"music":settings.music,"musicVisibility":settings.musicVisibility,"revision":settings.revision]
+        if let operation{body["operationId"]=operation}
         if let adaptive=settings.adaptiveMusic{body["adaptiveMusic"]=adaptive}
         if let scene=settings.scene{
             var options = ["theme":scene.theme,"visibility":scene.visibility]
             if let atmosphere=scene.atmosphere { options["atmosphere"]=atmosphere }
             body["scene"]=options
         }
-        guard settings.revision < Int.max else { throw Failure(kind:.validation,message:"Profile world revision unavailable.") }
-        let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body,rejectsRedirects:true)
-        let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
-        guard result.confirmed(viewer:userId,subject:userId),let next=result.settings,next.revision==settings.revision+1,next.music==settings.music,next.musicVisibility==settings.musicVisibility,next.treeOverride==settings.treeOverride,settings.scene==nil || next.scene==settings.scene,
-              settings.adaptiveMusic==nil || next.adaptiveMusic==settings.adaptiveMusic else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
-        return result
+        do{
+            let data=try await postRaw("/api/anuxeve/profile-world/\(q(userId))",body:body,rejectsRedirects:true)
+            let result=try decoder.decode(AnuxeveWorldReceipt.self,from:data)
+            guard owns(),result.confirmed(viewer:userId,subject:userId),result.confirmsSave(settings,operation:operation) else{throw unavailable}
+            return result
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let receipt=try? await anuxeveWorld(subject:userId)
+            if owns(),let receipt,receipt.confirmsSave(settings,operation:operation){return receipt}
+            throw error
+        }
     }
     public func anuxeveSupport(ticketId:String?=nil,cursor:String?=nil) async throws -> AnuxeveSupportReceipt{
         let r:AnuxeveSupportReceipt=try await get("/api/anuxeve/support"+(ticketId.map{"?ticketId="+q($0)} ?? cursor.map{"?cursor="+q($0)} ?? ""))
@@ -7824,14 +7834,34 @@ public struct AnuxeveSharedGrowth: Decodable, Sendable {
   (0...100).contains(foliage ?? 100)
  }
 }
+struct AnuxeveWorldSaveOperation:Decodable,Sendable {
+ let operationId:String
+ let reviewedRevision:Int,revision:Int
+ var valid:Bool {
+  operationId.range(of:"^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$",options:.regularExpression) != nil &&
+  reviewedRevision>=0 && reviewedRevision<Int.max && revision==reviewedRevision+1
+ }
+}
 public struct AnuxeveWorldReceipt:Decodable,Sendable{
  let viewerId:String,subjectId:String,music:String,settings:AnuxeveWorldSettings?
  let scene:String?
  let growth:AnuxeveSharedGrowth?
  var sceneAtmosphere:String?=nil
  var adaptiveMusic:Bool?=nil
+ var saveOperationVersion:Int?
+ var saveOperation:AnuxeveWorldSaveOperation?
+ func confirmsSave(_ prior:AnuxeveWorldSettings,operation:String?)->Bool{
+  guard let next=settings,prior.revision>=0,prior.revision<Int.max,next.revision==prior.revision+1,
+        next.music==prior.music,next.musicVisibility==prior.musicVisibility,next.treeOverride==prior.treeOverride,
+        prior.scene==nil || next.scene==prior.scene,prior.adaptiveMusic==nil || next.adaptiveMusic==prior.adaptiveMusic else{return false}
+  guard let operation else{return true}
+  return saveOperationVersion==1 && saveOperation?.operationId==operation &&
+      saveOperation?.reviewedRevision==prior.revision && saveOperation?.revision==next.revision
+ }
  func confirmed(viewer:String,subject:String)->Bool{
   viewerId==viewer && subjectId==subject && ["none","dawn","tide","starlight"].contains(music) &&
+  (saveOperationVersion==nil || viewer==subject && saveOperationVersion==1) &&
+  (saveOperation==nil || saveOperationVersion==1 && saveOperation?.valid==true && saveOperation?.revision==settings?.revision) &&
   ["classic","forest","ocean","city"].contains(scene ?? "classic") &&
   (adaptiveMusic != true || music != "none") &&
   (sceneAtmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true) &&
