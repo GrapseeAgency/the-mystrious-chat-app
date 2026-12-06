@@ -682,6 +682,7 @@ func main(){
  for i:=0;i<4;i++{go s.runResetDeliveryWorker(stop)}
  for i:=0;i<4;i++{go s.runSignupDeliveryWorker(stop)}
  go s.runNativeDirectCallExpiry(stop)
+ go s.runNativeGroupCallExpiry(stop)
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
@@ -715,7 +716,6 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_ring_push_outbox WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_direct_ring_push_outbox WHERE expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_group_call_attempts WHERE expires_at<=now()")
-   _,_ = s.db.ExecContext(c,"DELETE FROM native_group_calls WHERE expires_at<=now()")
    _ = s.pruneNativeGroupCallHistory(c)
    s.pruneNativeCommunityMentions(c)
    s.pruneNativeCommunityReviews(c)

@@ -61,13 +61,19 @@ func activeNativeGroupCall(ctx context.Context, tx *sql.Tx, owner string) (bool,
 
 // The group room lock serializes admission, feed delivery and journal writes.
 func pruneNativeGroupCall(ctx context.Context, tx *sql.Tx, room string) error {
+	return pruneNativeGroupCallRooms(ctx, tx, []string{room})
+}
+
+// Each selected room must already be locked. Two statements let the empty
+// call check see membership deletions from the same transaction.
+func pruneNativeGroupCallRooms(ctx context.Context, tx *sql.Tx, rooms []string) error {
 	if _, err := tx.ExecContext(ctx, `DELETE FROM native_group_call_members g
- USING native_group_calls c,rooms r WHERE c.id=g.call_id AND r.id=c.room_id AND r.id=$1
- AND (c.expires_at<=now() OR NOT (`+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+"))", room); err != nil {
+ USING native_group_calls c,rooms r WHERE c.id=g.call_id AND r.id=c.room_id AND r.id=ANY($1::text[])
+ AND (c.expires_at<=now() OR NOT (`+nativeGroupCallMemberLive+" AND "+nativeRoomVisible("g.account_id")+"))", rooms); err != nil {
 		return err
 	}
-	_, err := tx.ExecContext(ctx, `DELETE FROM native_group_calls c WHERE c.room_id=$1
- AND (c.expires_at<=now() OR NOT EXISTS(SELECT 1 FROM native_group_call_members g WHERE g.call_id=c.id))`, room)
+	_, err := tx.ExecContext(ctx, `DELETE FROM native_group_calls c WHERE c.room_id=ANY($1::text[])
+ AND (c.expires_at<=now() OR NOT EXISTS(SELECT 1 FROM native_group_call_members g WHERE g.call_id=c.id))`, rooms)
 	return err
 }
 
