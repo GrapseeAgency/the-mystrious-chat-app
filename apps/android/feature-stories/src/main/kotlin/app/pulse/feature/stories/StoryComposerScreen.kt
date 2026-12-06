@@ -1,6 +1,24 @@
 package app.pulse.feature.stories
 
 import app.pulse.ui.PulseIcons
+import app.pulse.ui.LocalPulseReducedMotion
+import app.pulse.ui.LocalPulseGentleMotion
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import android.content.Context
 import android.net.Uri
 import android.graphics.Bitmap
@@ -22,6 +40,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -176,6 +196,24 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val context = LocalContext.current
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
+    val phase by lifecycle.currentStateFlow.collectAsState()
+    val reduced = LocalPulseReducedMotion.current
+    val gentle = LocalPulseGentleMotion.current
+    val gate = remember { Animatable(1f) }
+    var editCue by remember { mutableStateOf(0) }
+    val canAnimate = phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+        !cs.posting && !cs.uploading && !reduced
+    var consumedCue by remember { mutableStateOf(0) }
+    LaunchedEffect(editCue, canAnimate, gentle, cs.mode) {
+        val shouldPlay = editCue != consumedCue && canAnimate
+        consumedCue = editCue
+        if (shouldPlay) {
+            gate.snapTo(0f)
+            gate.animateTo(1f, tween(if (gentle) 700 else 540, easing = LinearEasing))
+        } else {
+            gate.snapTo(1f)
+        }
+    }
     val previewAudio = rememberStoryAudioPrivacy()
     val canPostDraft=when(cs.mode){
         ComposerState.Mode.PHOTO -> draftPhoto!=null&&!cs.uploading&&!cs.posting
@@ -210,6 +248,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     photoSticker = PhotoSticker.NONE
                     placement=StickerPlacement();placementDraft=placement
                     cs = cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO).withUploading(false)
+                    editCue++
                 } catch (cancelled: CancellationException) { throw cancelled
                 } catch (failure: Exception) {
                     if (storiesVm.acceptsComposer(session)) cs = cs.withUploading(false)
@@ -231,6 +270,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     if(storiesVm.acceptsComposer(session)&&cs.mode==ComposerState.Mode.VIDEO){
                         draftVideo=StoryVideoDraft(bytes)
                         cs=cs.copy(videoPath=null).withUploading(false)
+                        editCue++
                     }
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (failure: Exception) {
@@ -258,6 +298,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 photoSticker=sticker
                 placement=requested;placementDraft=requested
                 cs=cs.copy(imagePath=null,mode=ComposerState.Mode.PHOTO).withUploading(false)
+                editCue++
             }catch(cancelled:CancellationException){throw cancelled}
             catch(failure:Exception){
                 if(storiesVm.acceptsComposer(session))cs=cs.withUploading(false).withError("Couldn't apply that filter. Your previous photo is kept.")
@@ -307,12 +348,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Color(0xFF09090B))) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF09090B))) {
+        val stageHeight = (maxHeight * .43f).coerceIn(216.dp, 340.dp)
         Column(
             Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
+                .imePadding()
                 .padding(14.dp),
         ) {
             // Header: close + title + explicit Post.
@@ -331,7 +374,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 Text(
                     "New status",
                     color = Color.White,
-                    fontSize = 17.sp,
+                    fontSize = 20.sp,
+                    fontFamily = FontFamily.Serif,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                 )
@@ -353,268 +397,326 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                 }
             }
 
-            StoryAudiencePrompt(audience, enabled = !cs.posting)
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 6.dp)) {
+                StoryAudiencePrompt(audience, enabled = !cs.posting)
 
-            // Text / Photo pill toggle.
-            Spacer(Modifier.height(12.dp))
-            Row(
-                Modifier
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(Zinc800)
-                    .padding(4.dp),
-            ) {
-                ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT) {
-                    if (!cs.posting) {
-                        previewAudio.stopPreview()
-                        photoJob?.cancel()
-                        cs = cs.withUploading(false).withMode(ComposerState.Mode.TEXT)
-                    }
-                }
-                ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
-                    if (!cs.posting) {
-                        previewAudio.stopPreview()
-                        photoJob?.cancel()
-                        cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
-                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                    }
-                }
-                if (canPickVideo) {
-                    ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
+                // Text / Photo pill toggle.
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Zinc800)
+                        .horizontalScroll(rememberScrollState())
+                        .padding(4.dp),
+                ) {
+                    ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT) {
                         if (!cs.posting) {
                             previewAudio.stopPreview()
                             photoJob?.cancel()
-                            cs = cs.withUploading(false).withMode(ComposerState.Mode.VIDEO)
-                            videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                            cs = cs.withUploading(false).withMode(ComposerState.Mode.TEXT)
+                        }
+                    }
+                    ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
+                        if (!cs.posting) {
+                            previewAudio.stopPreview()
+                            photoJob?.cancel()
+                            cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
+                            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        }
+                    }
+                    if (canPickVideo) {
+                        ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
+                            if (!cs.posting) {
+                                previewAudio.stopPreview()
+                                photoJob?.cancel()
+                                cs = cs.withUploading(false).withMode(ComposerState.Mode.VIDEO)
+                                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                            }
                         }
                     }
                 }
-            }
 
-            Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
 
-            // Stage.
-            when (cs.mode) {
-                ComposerState.Mode.TEXT -> Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(brush = StoryPalette.gradient(cs.background)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    TextField(
-                        value = cs.caption,
-                        onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
-                        enabled = !cs.posting,
-                        placeholder = {
-                            Text(
-                                "Type your status…",
-                                color = Color.White.copy(alpha = 0.75f),
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        },
-                        textStyle = TextStyle(
-                            color = Color.White,
-                            fontSize = 22.sp,
-                            lineHeight = 30.sp,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                        ),
-                        colors = TextFieldDefaults.colors(
-                            focusedContainerColor = Color.Transparent,
-                            unfocusedContainerColor = Color.Transparent,
-                            cursorColor = Color.White,
-                            focusedIndicatorColor = Color.Transparent,
-                            unfocusedIndicatorColor = Color.Transparent,
-                        ),
-                        modifier = Modifier
+                // Stage.
+                when (cs.mode) {
+                    ComposerState.Mode.TEXT -> Box(
+                        Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp),
+                            .height(stageHeight)
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(brush = StoryPalette.gradient(cs.background)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        StoryEditorialGate(gate, canAnimate, gentle, Modifier.matchParentSize())
+                        TextField(
+                            value = cs.caption,
+                            onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
+                            enabled = !cs.posting,
+                            placeholder = {
+                                Text(
+                                    "Type your status…",
+                                    color = Color.White.copy(alpha = 0.75f),
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            },
+                            textStyle = TextStyle(
+                                color = Color.White,
+                                fontSize = 22.sp,
+                                lineHeight = 30.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                shadow = Shadow(Color.Black.copy(alpha = .70f), Offset(0f, 1.5f), 5f),
+                            ),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Color.Transparent,
+                                unfocusedContainerColor = Color.Transparent,
+                                cursorColor = Color.White,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 26.dp, vertical = 14.dp),
+                        )
+                    }
+
+                    ComposerState.Mode.PHOTO -> Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(stageHeight)
+                            .clip(RoundedCornerShape(22.dp))
+                            .background(Zinc800),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        val preview = draftPhoto?.preview
+                        when {
+                            cs.uploading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                CircularProgressIndicator(color = Color.White.copy(alpha = 0.7f))
+                                Spacer(Modifier.height(10.dp))
+                                Text("Preparing photo…", color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
+                            }
+                            preview != null -> AsyncImage(
+                                model = preview,
+                                contentDescription = "Story photo preview",
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            else -> Text(
+                                "Pick a photo to share",
+                                color = Color.White.copy(alpha = 0.6f),
+                                fontSize = 14.sp,
+                            )
+                        }
+                        StoryEditorialGate(gate, canAnimate, gentle, Modifier.matchParentSize())
+                    }
+                    ComposerState.Mode.VIDEO -> Box(
+                        Modifier.fillMaxWidth().height(stageHeight).clip(RoundedCornerShape(22.dp)).background(Zinc800),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            if (cs.uploading) {
+                                CircularProgressIndicator(color = Color.White)
+                                Text("Preparing video…", color = Color.White)
+                            } else {
+                                val selectedPath = draftVideo?.localId
+                                val selectedBytes = draftVideo?.bytes
+                                if (selectedPath != null && selectedBytes != null && session != null) {
+                                    StoryComposerVideoPreview(selectedPath, selectedBytes, videoFilter, videoSticker,
+                                        enabled = !cs.posting, owns = { storiesVm.acceptsComposer(session) },
+                                        modifier = Modifier.fillMaxWidth().weight(1f))
+                                } else {
+                                    Text(if (selectedPath == null) "Choose an MP4 up to 10 MiB" else "Choose video again to preview",
+                                        color = Color.White)
+                                }
+                                androidx.compose.material3.TextButton(onClick = {
+                                    previewAudio.stopPreview()
+                                    videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
+                                }, enabled = !cs.posting) { Text(if (draftVideo == null) "Choose video" else "Replace video") }
+                            }
+                        }
+                        StoryEditorialGate(gate, canAnimate, gentle, Modifier.matchParentSize())
+                    }
+                }
+
+                Spacer(Modifier.height(10.dp))
+
+                if(cs.mode==ComposerState.Mode.PHOTO && originalPhoto!=null){
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        PhotoFilter.entries.forEach{filter->
+                            FilterChip(selected=photoFilter==filter,onClick={applyFilter(filter)},enabled=!cs.uploading&&!cs.posting,label={Text(filter.label)})
+                        }
+                    }
+                }
+
+                if(cs.mode==ComposerState.Mode.PHOTO&&draftPhoto!=null&&originalPhoto!=null){
+                    Text("Sticker",color=Color.White,fontSize=12.sp)
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
+                    }
+                    if(photoSticker!=PhotoSticker.NONE){
+                        val enabled=!cs.uploading&&!cs.posting
+                        Column(Modifier.fillMaxWidth()){
+                            Text("Sticker placement")
+                            Text("Horizontal");androidx.compose.material3.Slider(value=placementDraft.x,onValueChange={placementDraft=placementDraft.copy(x=it)},enabled=enabled)
+                            Text("Vertical");androidx.compose.material3.Slider(value=placementDraft.y,onValueChange={placementDraft=placementDraft.copy(y=it)},enabled=enabled)
+                            Text("Size");androidx.compose.material3.Slider(value=placementDraft.size,onValueChange={placementDraft=placementDraft.copy(size=it)},valueRange=.04f.. .18f,enabled=enabled)
+                            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                                androidx.compose.material3.OutlinedButton(onClick={placementDraft=StickerPlacement()},enabled=enabled,modifier=Modifier.weight(1f)){Text("Reset")}
+                                androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&placementDraft!=placement,modifier=Modifier.weight(1f)){Text("Apply")}
+                            }
+                            if(placementDraft!=placement)Text("Apply to update the published photo.")
+                        }
+                    }
+                }
+
+                if (!soundtrackAvailable) Text("Refresh the Story audience or choose another track.", style = MaterialTheme.typography.bodySmall)
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                    musicChoices.forEach { track ->
+                        FilterChip(selected = music == track, onClick = {
+                            if (music != track) { previewAudio.stopPreview(); music = track }
+                        }, enabled = mayPreviewMusic(), label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
+                    }
+                    if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
+                        StoryMusicPreview(music, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
+                    }
+                }
+                if (cs.mode == ComposerState.Mode.VIDEO) {
+                    VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { if (videoFilter != it) { videoFilter = it; editCue++ } })
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
+                        listOf("none", "star", "heart", "moon").forEach { sticker ->
+                            FilterChip(selected = videoSticker == sticker, onClick = { if (videoSticker != sticker) { videoSticker = sticker; editCue++ } },
+                                enabled = !cs.posting, label = { Text(sticker.replaceFirstChar { it.uppercase() }) })
+                        }
+                        VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
+                    }
+                }
+                // Caption (photo mode: optional) + live 280 counter.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (cs.mode == ComposerState.Mode.TEXT) {
+                        Spacer(Modifier.weight(1f))
+                    } else {
+                        TextField(
+                            value = cs.caption,
+                            onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
+                            enabled = !cs.posting,
+                            placeholder = {
+                                Text(
+                                    "Add a caption (optional)…",
+                                    color = Color(0xFFA1A1AA),
+                                )
+                            },
+                            textStyle = TextStyle(color = Color.White, fontSize = 15.sp),
+                            colors = TextFieldDefaults.colors(
+                                focusedContainerColor = Zinc800,
+                                unfocusedContainerColor = Zinc800,
+                                cursorColor = Color.White,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                            ),
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                    }
+                    val remaining = ComposerState.CAPTION_MAX - cs.caption.length
+                    Text(
+                        "$remaining",
+                        color = if (remaining <= 20) Rose500 else Color(0xFFA1A1AA),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(end = 4.dp).semantics {
+                            contentDescription = "$remaining characters remaining"
+                        },
                     )
                 }
 
-                ComposerState.Mode.PHOTO -> Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(Zinc800),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    val preview = draftPhoto?.preview
-                    when {
-                        cs.uploading -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            CircularProgressIndicator(color = Color.White.copy(alpha = 0.7f))
-                            Spacer(Modifier.height(10.dp))
-                            Text("Preparing photo…", color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
-                        }
-                        preview != null -> AsyncImage(
-                            model = preview,
-                            contentDescription = "Story photo preview",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                        else -> Text(
-                            "Pick a photo to share",
-                            color = Color.White.copy(alpha = 0.6f),
-                            fontSize = 14.sp,
-                        )
-                    }
-                }
-                ComposerState.Mode.VIDEO -> Box(
-                    Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(22.dp)).background(Zinc800),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        if (cs.uploading) {
-                            CircularProgressIndicator(color = Color.White)
-                            Text("Preparing video…", color = Color.White)
-                        } else {
-                            val selectedPath = draftVideo?.localId
-                            val selectedBytes = draftVideo?.bytes
-                            if (selectedPath != null && selectedBytes != null && session != null) {
-                                StoryComposerVideoPreview(selectedPath, selectedBytes, videoFilter, videoSticker,
-                                    enabled = !cs.posting, owns = { storiesVm.acceptsComposer(session) },
-                                    modifier = Modifier.fillMaxWidth().weight(1f))
-                            } else {
-                                Text(if (selectedPath == null) "Choose an MP4 up to 10 MiB" else "Choose video again to preview",
-                                    color = Color.White)
-                            }
-                            androidx.compose.material3.TextButton(onClick = {
-                                previewAudio.stopPreview()
-                                videoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly))
-                            }, enabled = !cs.posting) { Text(if (draftVideo == null) "Choose video" else "Replace video") }
-                        }
-                    }
-                }
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            if(cs.mode==ComposerState.Mode.PHOTO && originalPhoto!=null){
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                    PhotoFilter.entries.forEach{filter->
-                        FilterChip(selected=photoFilter==filter,onClick={applyFilter(filter)},enabled=!cs.uploading&&!cs.posting,label={Text(filter.label)})
-                    }
-                }
-            }
-
-            if(cs.mode==ComposerState.Mode.PHOTO&&draftPhoto!=null&&originalPhoto!=null){
-                Text("Sticker",color=Color.White,fontSize=12.sp)
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                    PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
-                }
-                if(photoSticker!=PhotoSticker.NONE){
-                    val enabled=!cs.uploading&&!cs.posting
-                    Column(Modifier.fillMaxWidth()){
-                        Text("Sticker placement")
-                        Text("Horizontal");androidx.compose.material3.Slider(value=placementDraft.x,onValueChange={placementDraft=placementDraft.copy(x=it)},enabled=enabled)
-                        Text("Vertical");androidx.compose.material3.Slider(value=placementDraft.y,onValueChange={placementDraft=placementDraft.copy(y=it)},enabled=enabled)
-                        Text("Size");androidx.compose.material3.Slider(value=placementDraft.size,onValueChange={placementDraft=placementDraft.copy(size=it)},valueRange=.04f.. .18f,enabled=enabled)
-                        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                            androidx.compose.material3.OutlinedButton(onClick={placementDraft=StickerPlacement()},enabled=enabled,modifier=Modifier.weight(1f)){Text("Reset")}
-                            androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&placementDraft!=placement,modifier=Modifier.weight(1f)){Text("Apply")}
-                        }
-                        if(placementDraft!=placement)Text("Apply to update the published photo.")
-                    }
-                }
-            }
-
-            if (!soundtrackAvailable) Text("Refresh the Story audience or choose another track.", style = MaterialTheme.typography.bodySmall)
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-                musicChoices.forEach { track ->
-                    FilterChip(selected = music == track, onClick = {
-                        if (music != track) { previewAudio.stopPreview(); music = track }
-                    }, enabled = mayPreviewMusic(), label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
-                }
-                if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
-                    StoryMusicPreview(music, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
-                }
-            }
-            if (cs.mode == ComposerState.Mode.VIDEO) {
-                VideoStoryFilterSelector(videoFilter, enabled = !cs.posting, onSelect = { videoFilter = it })
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-                    listOf("none", "star", "heart", "moon").forEach { sticker ->
-                        FilterChip(selected = videoSticker == sticker, onClick = { videoSticker = sticker },
-                            enabled = !cs.posting, label = { Text(sticker.replaceFirstChar { it.uppercase() }) })
-                    }
-                    VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
-                }
-            }
-            // Caption (photo mode: optional) + live 280 counter.
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextField(
-                    value = cs.caption,
-                    onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
-                        enabled = !cs.posting,
-                    placeholder = {
-                        Text(
-                            if (cs.mode == ComposerState.Mode.TEXT) "Type your status…" else "Add a caption (optional)…",
-                            color = Color(0xFFA1A1AA),
-                        )
-                    },
-                    textStyle = TextStyle(color = Color.White, fontSize = 15.sp),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Zinc800,
-                        unfocusedContainerColor = Zinc800,
-                        cursorColor = Color.White,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                    ),
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(10.dp))
-                val remaining = ComposerState.CAPTION_MAX - cs.caption.length
-                Text(
-                    "$remaining",
-                    color = if (remaining <= 20) Rose500 else Color(0xFFA1A1AA),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(end = 4.dp),
-                )
-            }
-
-            Spacer(Modifier.height(10.dp))
-
-            // 8 gradient swatches - text-story affordance (wire: background only for text).
-            if (cs.mode == ComposerState.Mode.TEXT) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-                ) {
-                    StoryPalette.keys.forEach { key ->
-                        val selected = key == cs.background
-                        Box(
-                            Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .background(brush = Brush.linearGradient(StoryPalette.swatchColors(key)))
-                                .border(
-                                    width = if (selected) 2.5.dp else 1.dp,
-                                    color = if (selected) Color.White else Color.White.copy(alpha = 0.25f),
-                                    shape = CircleShape,
-                                )
-                                .clickable { cs = cs.withBackground(key) },
-                            contentAlignment = Alignment.Center,
-                        ) {}
-                    }
-                }
-            }
-
-            cs.error?.let { message ->
                 Spacer(Modifier.height(10.dp))
-                Text(
-                    message,
-                    color = Rose500,
-                    fontSize = 13.sp,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Rose500.copy(alpha = 0.10f))
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                )
+
+                // 8 gradient swatches - text-story affordance (wire: background only for text).
+                if (cs.mode == ComposerState.Mode.TEXT) {
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    ) {
+                        StoryPalette.keys.forEach { key ->
+                            val selected = key == cs.background
+                            Box(
+                                Modifier.size(48.dp)
+                                    .clip(CircleShape)
+                                    .selectable(selected = selected, enabled = !cs.posting, role = Role.RadioButton) {
+                                        if (!selected) { cs = cs.withBackground(key); editCue++ }
+                                    }
+                                    .semantics { contentDescription = "Background ${key.replaceFirstChar { it.uppercase() }}" },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Box(
+                                    Modifier.size(34.dp).clip(CircleShape)
+                                        .background(brush = Brush.linearGradient(StoryPalette.swatchColors(key)))
+                                        .border(
+                                            width = if (selected) 2.5.dp else 1.dp,
+                                            color = Color.White.copy(alpha = if (selected) 1f else .36f),
+                                            shape = CircleShape,
+                                        ),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                cs.error?.let { message ->
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        message,
+                        color = Rose500,
+                        fontSize = 13.sp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Rose500.copy(alpha = 0.10f))
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                    )
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun StoryEditorialGate(timeline: Animatable<Float, *>, animated: Boolean, gentle: Boolean, modifier: Modifier) {
+    Canvas(modifier) {
+        val inset = 13.dp.toPx()
+        val horizontal = 17.dp.toPx()
+        val vertical = 13.dp.toPx()
+        if (size.width < 2 * (inset + horizontal) || size.height < 2 * (inset + vertical)) return@Canvas
+        val progress = if (animated) timeline.value else 1f
+        val strike = (kotlin.math.sin(progress * Math.PI).toFloat()).coerceAtLeast(0f)
+        val brass = Color(0xFFF4D6AB)
+        for (side in 0..3) {
+            val sx = if (side % 2 == 0) 1f else -1f
+            val sy = if (side < 2) 1f else -1f
+            val x = if (sx > 0) inset else size.width - inset
+            val y = if (sy > 0) inset else size.height - inset
+            val corner = Path().apply {
+                moveTo(x, y + sy * vertical)
+                lineTo(x, y + sy * 4.dp.toPx())
+                quadraticBezierTo(x, y, x + sx * 4.dp.toPx(), y)
+                lineTo(x + sx * horizontal, y)
+            }
+            drawPath(corner, Color.Black.copy(alpha = .58f), style = Stroke(2.5.dp.toPx()))
+            drawPath(corner, brass.copy(alpha = .49f + strike * (if (gentle) .13f else .34f)), style = Stroke(1.dp.toPx()))
+        }
+        if (!gentle && strike > .01f) {
+            val end = size.width - inset - horizontal
+            val start = inset + horizontal
+            val x = start + (end - start) * progress
+            val y = inset
+            val length = 30.dp.toPx()
+            val tail = (x - length).coerceAtLeast(start)
+            if (x > tail + .5f) drawLine(
+                Brush.horizontalGradient(listOf(Color.Transparent, brass.copy(alpha = strike * .85f)), tail, x),
+                Offset(tail, y), Offset(x, y), strokeWidth = 1.dp.toPx(),
+            )
         }
     }
 }

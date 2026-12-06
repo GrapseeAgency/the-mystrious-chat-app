@@ -1359,6 +1359,7 @@ private fun AppearanceSection(
             SettingsPillPicker(value=animationIntensity,options=listOf("standard" to "Full","gentle" to "Gentle","still" to "Still"),
                 glyphFor={ "LSparkles" },onChange=onIntensity)
         }
+        app.pulse.ui.SettingsMotionStudy(animationIntensity, BotanicalChrome.accent)
         if(motionSaveFailed)Text("Couldn't save motion. Your previous choice is still active.",color=SubPageInk.Rose400,fontSize=12.sp)
     }
 

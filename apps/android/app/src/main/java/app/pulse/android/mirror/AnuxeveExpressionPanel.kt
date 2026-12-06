@@ -226,23 +226,20 @@ private fun ExpressionChoices(label:String,choices:List<String>,selected:String,
 }
 @Composable
 private fun ExpressionArt(style:AnuxeveProfileExpression,bio:String){
-    val tint=auraColor(style.aura)
-    Column(Modifier.fillMaxWidth().background(Brush.radialGradient(listOf(tint.copy(alpha=.15f),Color.Transparent)),RoundedCornerShape(14.dp)).padding(12.dp),horizontalAlignment=Alignment.CenterHorizontally){
-        Canvas(Modifier.fillMaxWidth().height(96.dp)){
-            val scale=minOf(size.width/200f,size.height/96f)
-            val c=Offset(size.width/2,size.height/2)
-            fun point(x:Float,y:Float)=Offset(c.x+(x-100f)*scale,c.y+(y-48f)*scale)
-            for((rx,ry,alpha) in listOf(Triple(62f,34f,.2f),Triple(48f,30f,.45f))){
-                drawOval(tint.copy(alpha=alpha),topLeft=Offset(c.x-rx*scale,c.y-ry*scale),size=Size(rx*2*scale,ry*2*scale),style=Stroke(1.dp.toPx()))
+    val tint = auraColor(style.aura)
+    Column(Modifier.fillMaxWidth().background(Brush.radialGradient(listOf(tint.copy(alpha = .15f), Color.Transparent)), RoundedCornerShape(14.dp)).padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) {
+            Canvas(Modifier.matchParentSize()) {
+                val radius = minOf(size.height * .42f, size.width * .39f)
+                if (radius <= 0f) return@Canvas
+                for (factor in listOf(1f, .84f)) {
+                    val rx = radius * 1.64f * factor
+                    val ry = radius * .66f * factor
+                    drawOval(tint.copy(alpha = if (factor == 1f) .19f else .34f),
+                        topLeft = center - Offset(rx, ry), size = Size(rx * 2, ry * 2), style = Stroke(1.dp.toPx()))
+                }
             }
-            drawCircle(tint,23*scale,c,style=Stroke(1.6.dp.toPx()))
-            val star=Path().apply{
-                fun move(x:Float,y:Float){val p=point(x,y);moveTo(p.x,p.y)}
-                fun curve(cx:Float,cy:Float,x:Float,y:Float){val a=point(cx,cy);val b=point(x,y);quadraticBezierTo(a.x,a.y,b.x,b.y)}
-                move(100f,30f);curve(104f,45f,118f,48f);curve(104f,52f,100f,66f);curve(96f,52f,82f,48f);curve(96f,45f,100f,30f);close()
-            }
-            drawPath(star,tint)
-            listOf(51f to 25f,148f to 69f,159f to 29f,43f to 64f).forEach{(x,y)->drawCircle(tint.copy(alpha=.65f),1.7f*scale,point(x,y))}
+            ProfileAvatarAura(style, Modifier.size(66.dp), preview = true)
         }
         if(style.mood!="none")Text(human(style.mood),color=tint,fontWeight=FontWeight.SemiBold)
         if (bio.isNotBlank()) ProfileBioText(bio, style.bioStyle, MirrorArt.Text, tint, align = TextAlign.Center, typeface = style.bioFont, useGradient = style.bioGradient, animate = style.bioAnimated)
@@ -251,94 +248,140 @@ private fun ExpressionArt(style:AnuxeveProfileExpression,bio:String){
 
 
 @Composable
-internal fun ProfileAvatarAura(style: AnuxeveProfileExpression?, modifier: Modifier = Modifier) {
+internal fun ProfileAvatarAura(
+    style: AnuxeveProfileExpression?, modifier: Modifier = Modifier, preview: Boolean = false,
+) {
     Box(modifier) {
-        ProfileAuraRing(style, Modifier.matchParentSize())
+        ProfileAuraRing(style, Modifier.matchParentSize(), preview)
         if (style?.avatarExpression == true && style.mood != "none") {
             MoodAvatarMark(style.mood, style.avatarMotion == true,
-                Modifier.align(Alignment.BottomStart).padding(2.dp))
+                Modifier.align(Alignment.BottomStart).padding(2.dp), label = !preview)
         }
     }
 }
 
 @Composable
-private fun ProfileAuraRing(style: AnuxeveProfileExpression?, modifier: Modifier) {
+private fun ProfileAuraRing(style: AnuxeveProfileExpression?, modifier: Modifier, preview: Boolean) {
     val aura = style?.aura?.takeUnless { it == "none" } ?: return
     val tint = auraColor(aura)
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val state by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val state by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val animate = state.isAtLeast(Lifecycle.State.RESUMED) &&
-        !app.pulse.ui.LocalPulseReducedMotion.current && aura in setOf("pulse", "diamond")
-    val angle = if (animate) {
-        val animation = rememberInfiniteTransition(label = "profile aura")
-        animation.animateFloat(0f, 360f, infiniteRepeatable(tween(6200, easing = LinearEasing)), label = "light").value
-    } else 0f
-    var touch by remember(aura) { mutableStateOf(0L) }
-    val glow = remember { Animatable(0f) }
-    LaunchedEffect(touch, animate) {
-        if (touch == 0L || !animate || aura != "diamond") {
-            glow.snapTo(0f)
-        } else {
-            glow.snapTo(1f)
-            glow.animateTo(0f, tween(620, easing = LinearOutSlowInEasing))
-        }
+        !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val signature = if (preview) aura + ":" + style?.mood else aura
+    val reveal = remember { Animatable(1f) }
+    var presented by remember { mutableStateOf<String?>(null) }
+    var touch by remember(signature, animate, gentle) { mutableStateOf(0L) }
+    LaunchedEffect(signature, touch, animate, gentle) {
+        val opening = presented != signature && (preview || aura == "pulse")
+        presented = signature
+        if (animate && (opening || touch > 0L)) {
+            reveal.snapTo(0f)
+            reveal.animateTo(1f, tween(if (gentle) 570 else if (aura == "diamond") 980 else 760, easing = LinearOutSlowInEasing))
+        } else reveal.snapTo(1f)
     }
     val surface = if (aura == "diamond" && animate) modifier
         .clip(CircleShape)
-        .semantics { contentDescription = "Pulse the profile aura" }
-        .clickable(role = Role.Button, onClickLabel = "Pulse aura") { touch++ }
+        .semantics { contentDescription = "Diamond aura" }
+        .clickable(role = Role.Button, onClickLabel = "Send light around the aura") { touch++ }
     else modifier
     Canvas(surface) {
-        val radius = size.minDimension / 2 - 2.dp.toPx()
-        if (radius <= 0f) return@Canvas
-        if (aura in setOf("pulse", "diamond")) {
-            val brush = Brush.sweepGradient(listOf(tint.copy(alpha = .38f), tint, Color.White.copy(alpha = .94f), tint.copy(alpha = .38f)))
-            drawCircle(tint.copy(alpha = .22f), radius + 2.dp.toPx(), style = Stroke(3.dp.toPx()))
-            val bloom = glow.value
-            if (bloom > 0f) drawCircle(tint.copy(alpha = bloom * .64f), radius - 1.dp.toPx(),
-                style = Stroke((2f + 3f * bloom).dp.toPx()))
-            drawArc(brush, angle, 330f, false, topLeft = center - Offset(radius, radius),
-                size = Size(radius * 2, radius * 2), style = Stroke(2.8.dp.toPx()))
-        } else {
-            drawCircle(tint.copy(alpha = .86f), radius, style = Stroke(2.dp.toPx()))
+        val radius = size.minDimension / 2f - 3.dp.toPx()
+        if (radius <= 2.dp.toPx()) return@Canvas
+        fun point(angle: Float, distance: Float): Offset {
+            val theta = Math.toRadians(angle.toDouble())
+            return center + Offset(kotlin.math.cos(theta).toFloat(), kotlin.math.sin(theta).toFloat()) * distance
+        }
+        fun rim(color: Color, angle: Float, sweep: Float, r: Float, width: Float) {
+            drawArc(color, angle, sweep, false, topLeft = center - Offset(r, r), size = Size(r * 2, r * 2),
+                style = Stroke(width.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+        val inner = radius - 2.dp.toPx()
+        val p = if (animate) reveal.value else 1f
+        val glow = (1f - kotlin.math.abs(p * 2f - 1f)).coerceIn(0f, 1f)
+        drawCircle(Color(0xFF1C1823).copy(alpha = .83f), radius, style = Stroke(3.2.dp.toPx()))
+        drawCircle(tint.copy(alpha = .77f), radius, style = Stroke(1.1.dp.toPx()))
+        drawCircle(tint.copy(alpha = .32f), inner, style = Stroke(.7.dp.toPx()))
+        val count = if (aura in setOf("diamond", "pulse")) 8 else 4
+        repeat(count) { i ->
+            val d = -90f + (360f / count) * i
+            val short = i % 2 == 1
+            val width = if (short) 2.4f else 3.8f
+            val tip = point(d, radius + .9.dp.toPx())
+            val path = Path().apply {
+                moveTo(tip.x, tip.y)
+                listOf(point(d + width, radius), point(d, inner - 1.dp.toPx()), point(d - width, radius)).forEach {
+                    lineTo(it.x, it.y)
+                }
+                close()
+            }
+            drawPath(path, tint.copy(alpha = if (short) .57f else .92f))
+            if (!short) drawLine(Color.White.copy(alpha = .42f), tip, point(d - width, radius), .65.dp.toPx())
+        }
+        rim(tint.copy(alpha = .85f), 202f, 31f, inner, 1.15f)
+        rim(Color.White.copy(alpha = .48f), 204f, 15f, radius, .82f)
+        if (glow > 0f) {
+            val heading = (if (gentle) -121f else -142f) + (if (gentle) 163f else 285f) * p
+            rim(tint.copy(alpha = .52f * glow), heading - 44f, 54f, inner, 1.7f)
+            rim(Color.White.copy(alpha = .9f * glow), heading, 14f, radius, 1.8f)
         }
     }
 }
 
-/** Profile-only, owner-authored expression. Does not inspect a photo or the microphone. */
+private fun moodEtching(mood: String): List<List<Offset>> = when (mood) {
+    "calm" -> listOf(listOf(Offset(3f, 10f), Offset(7f, 8f), Offset(12f, 10f), Offset(17f, 12f), Offset(21f, 10f)), listOf(Offset(3f, 15f), Offset(7f, 13f), Offset(12f, 15f), Offset(17f, 17f), Offset(21f, 15f)))
+    "joyful" -> listOf(listOf(Offset(12f, 3f), Offset(14.4f, 9.6f), Offset(21f, 12f), Offset(14.4f, 14.4f), Offset(12f, 21f), Offset(9.6f, 14.4f), Offset(3f, 12f), Offset(9.6f, 9.6f), Offset(12f, 3f)))
+    "reflective" -> listOf(listOf(Offset(4f, 9f), Offset(12f, 4f), Offset(20f, 9f)), listOf(Offset(4f, 15f), Offset(12f, 20f), Offset(20f, 15f)), listOf(Offset(8f, 12f), Offset(16f, 12f)))
+    "focused" -> listOf(listOf(Offset(12f, 4f), Offset(20f, 12f), Offset(12f, 20f), Offset(4f, 12f), Offset(12f, 4f)), listOf(Offset(12f, 9f), Offset(12f, 15f)), listOf(Offset(9f, 12f), Offset(15f, 12f)))
+    "dreamy" -> listOf(listOf(Offset(17f, 5f), Offset(12f, 4f), Offset(7f, 7f), Offset(5f, 12f), Offset(7f, 17f), Offset(12f, 20f), Offset(17f, 19f), Offset(13f, 16f), Offset(11f, 12f), Offset(13f, 8f), Offset(17f, 5f)))
+    "vibrant" -> listOf(listOf(Offset(14f, 3f), Offset(5f, 13f), Offset(11f, 13f), Offset(10f, 21f), Offset(19f, 10f), Offset(13f, 10f), Offset(14f, 3f)))
+    "dark" -> listOf(listOf(Offset(4f, 12f), Offset(8f, 6f), Offset(16f, 6f), Offset(20f, 12f), Offset(16f, 18f), Offset(8f, 18f), Offset(4f, 12f)), listOf(Offset(8f, 12f), Offset(16f, 12f)))
+    "dreamcore" -> listOf(listOf(Offset(4f, 18f), Offset(4f, 9f), Offset(8f, 6f), Offset(12f, 9f), Offset(12f, 18f)), listOf(Offset(12f, 18f), Offset(12f, 9f), Offset(16f, 6f), Offset(20f, 9f), Offset(20f, 18f)), listOf(Offset(8f, 18f), Offset(16f, 18f)))
+    else -> emptyList()
+}
+
 @Composable
-private fun MoodAvatarMark(mood: String, animationEntitled: Boolean, modifier: Modifier = Modifier) {
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+private fun MoodAvatarMark(mood: String, animationEntitled: Boolean, modifier: Modifier = Modifier, label: Boolean) {
+    val phase by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     val canMove = animationEntitled && phase.isAtLeast(Lifecycle.State.RESUMED) &&
-        !app.pulse.ui.LocalPulseReducedMotion.current
-    val pulse = remember { Animatable(1f) }
+        !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+    val sweep = remember { Animatable(1f) }
+    var shown by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(mood, canMove) {
-        if (canMove) {
-            pulse.snapTo(0.87f)
-            pulse.animateTo(1f, tween(320, easing = LinearOutSlowInEasing))
-        } else pulse.snapTo(1f)
+        val fresh = mood != shown
+        shown = mood
+        if (canMove && fresh) {
+            sweep.snapTo(0f)
+            sweep.animateTo(1f, tween(580, easing = LinearOutSlowInEasing))
+        } else sweep.snapTo(1f)
     }
+    val paths = remember(mood) { moodEtching(mood) }
+    if (paths.isEmpty()) return
     val tint = profileMoodTint(mood).let { if (mood == "dark") Color(0xFFBAAACE) else it }
-    Canvas(modifier.size(27.dp).semantics { contentDescription = "Profile mood: ${human(mood)}" }) {
-        val radius = size.minDimension / 2f * pulse.value
-        val edge = radius * 0.89f
-        drawCircle(Color(0xFF201D28), radius)
-        drawCircle(tint.copy(alpha = .74f), edge, style = Stroke(radius * .09f))
-        val eyeY = center.y - radius * .16f
-        for (side in listOf(-1, 1)) {
-            val x = center.x + side * radius * .25f
-            if (mood in setOf("dreamy", "calm", "dreamcore")) {
-                drawLine(tint, Offset(x - .11f * radius, eyeY), Offset(x + .11f * radius, eyeY),
-                    .10f * radius, cap = androidx.compose.ui.graphics.StrokeCap.Round)
-            } else drawCircle(tint, radius * .10f, Offset(x, eyeY))
+    val description = if (label) Modifier.semantics { contentDescription = "Profile mood: ${human(mood)}" } else Modifier
+    Canvas(modifier.size(27.dp).then(description)) {
+        val r = size.minDimension / 2f
+        fun point(x: Float, y: Float) = center + Offset(x - 12f, y - 12f) * (r / 15f)
+        val frame = listOf(point(12f, -2f), point(23f, 4f), point(23f, 20f), point(12f, 26f), point(1f, 20f), point(1f, 4f))
+        val seal = Path().apply {
+            moveTo(frame.first().x, frame.first().y)
+            frame.drop(1).forEach { lineTo(it.x, it.y) }
+            close()
         }
-        val mouth = Path().apply {
-            moveTo(center.x - radius * .26f, center.y + radius * .18f)
-            val tilt = if (mood in setOf("joyful", "vibrant")) .48f else if (mood in setOf("focused", "dark")) .18f else .32f
-            quadraticBezierTo(center.x, center.y + radius * tilt, center.x + radius * .26f, center.y + radius * .18f)
+        drawPath(seal, Color(0xFF201D28))
+        drawPath(seal, tint.copy(alpha = .66f), style = Stroke(.85.dp.toPx()))
+        val progress = if (canMove) sweep.value else 1f
+        val gloss = (1f - kotlin.math.abs(progress * 2f - 1f)) * .55f
+        if (gloss > 0f) drawLine(Color.White.copy(alpha = gloss), frame[0], frame[1], 1.dp.toPx())
+        for (line in paths) {
+            val ink = Path().apply {
+                val first = point(line.first().x, line.first().y)
+                moveTo(first.x, first.y)
+                line.drop(1).forEach { val p = point(it.x, it.y); lineTo(p.x, p.y) }
+            }
+            drawPath(ink, tint, style = Stroke(1.2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round,
+                join = androidx.compose.ui.graphics.StrokeJoin.Round))
         }
-        drawPath(mouth, tint, style = Stroke(.105f * radius, cap = androidx.compose.ui.graphics.StrokeCap.Round))
     }
 }
 

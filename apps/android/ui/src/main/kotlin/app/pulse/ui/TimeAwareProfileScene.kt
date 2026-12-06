@@ -45,7 +45,8 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val lifecycleState by lifecycle.currentStateFlow.collectAsState()
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
-    val reduceMotion = LocalPulseReducedMotion.current
+    val reduceMotion = LocalPulseReducedMotion.current || PulseMotionGate.quiet
+    val gentle = LocalPulseGentleMotion.current
     val context = LocalContext.current
     var phaseOfDay by remember { mutableStateOf(ProfileDayPhase.forHour(java.time.LocalTime.now().hour)) }
     var systemClockChange by remember { mutableStateOf(0L) }
@@ -87,37 +88,37 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         ProfileDayPhase.Night -> listOf(Color(0xFF101B36), Color(0xFF344765), Color(0xFF34465A), Color(0xFF192C3E), Color(0xFFE8ECDC))
     }
     val night = phaseOfDay == ProfileDayPhase.Night
-    var pan by remember(theme) { mutableStateOf(0f) }
     val panning = interactive && resumed && !reduceMotion && theme != "classic"
-    val gesture = if (panning) Modifier
-        .semantics {
-            contentDescription = "Interactive profile scene"
-            stateDescription = if (night) "Night" else "Daylight"
+    var pan by remember(theme, panning) { mutableStateOf(0f) }
+    val semantics = Modifier.semantics {
+        contentDescription = if (panning) "Interactive profile scene" else "Profile scene"
+        stateDescription = phaseOfDay.name
+        if (panning) {
             customActions = listOf(
                 CustomAccessibilityAction("Look left") { pan = (pan + 0.02f).coerceIn(-0.04f, 0.04f); true },
                 CustomAccessibilityAction("Look right") { pan = (pan - 0.02f).coerceIn(-0.04f, 0.04f); true },
                 CustomAccessibilityAction("Center scene") { pan = 0f; true },
             )
         }
-        .pointerInput(theme) {
-            detectHorizontalDragGestures { change, delta ->
-                change.consume()
-                pan = (pan + delta / size.width.coerceAtLeast(1) * .22f).coerceIn(-.04f, .04f)
-            }
+    }
+    val gesture = if (panning) Modifier.pointerInput(theme) {
+        detectHorizontalDragGestures { change, delta ->
+            change.consume()
+            pan = (pan + delta / size.width.coerceAtLeast(1) * .22f).coerceIn(-.04f, .04f)
         }
-    else Modifier
+    } else Modifier
     Box(Modifier.fillMaxSize().clipToBounds()
         .onGloballyPositioned { coordinates ->
             val visible = coordinates.boundsInWindow()
             onScreen = visible.width > 1f && visible.height > 1f
-        }.then(gesture)) {
+        }.then(semantics).then(gesture)) {
     Canvas(Modifier.fillMaxSize().graphicsLayer {
         if (panning) {
             scaleX = 1.10f
             translationX = size.width * pan
         }
     }) {
-        val phase = if (animate) frameSeconds else 0.0
+        val phase = if (animate) frameSeconds * (if (gentle) 0.52 else 1.0) else 0.0
         drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(scene.take(2)))
         val tint = when (atmosphere) {
             "mist" -> Color(0xFFB9D5E3).copy(alpha = .33f)

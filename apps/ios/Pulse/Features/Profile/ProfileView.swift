@@ -1084,6 +1084,7 @@ struct AnuxeveProfileScene: View {
     @GestureState private var drag: CGFloat = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.pulseAnimationIntensity) private var intensity
     @State private var sceneDate = Date()
     @State private var clockRevision = 0
 
@@ -1093,9 +1094,18 @@ struct AnuxeveProfileScene: View {
         static func at(_ date: Date) -> Self {
             switch Calendar.autoupdatingCurrent.component(.hour, from: date) {
             case 7..<10: return .morning
-            case .daylight: return .daylight
+            case 10..<17: return .daylight
             case 17..<20: return .dusk
             default: return .night
+            }
+        }
+
+        var label: String {
+            switch self {
+            case .morning: "Morning"
+            case .daylight: "Daylight"
+            case .dusk: "Dusk"
+            case .night: "Night"
             }
         }
 
@@ -1112,7 +1122,11 @@ struct AnuxeveProfileScene: View {
 
 
     private var panning: Bool {
-        interactive && theme != "classic" && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
+        interactive && sceneMotion && theme != "classic"
+    }
+
+    private var sceneMotion: Bool {
+        intensity != .still && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
     }
 
     private func color(_ hex: UInt32) -> Color {
@@ -1134,7 +1148,8 @@ struct AnuxeveProfileScene: View {
                 }
             }()
             let night = dayPart == .night
-            let animated = allowsMotion && !reduceMotion && !PulseMotion.reduceMotion && scenePhase == .active
+            let animated = allowsMotion && sceneMotion
+            let rate = intensity == .gentle ? 0.52 : 1.0
             ZStack {
                 LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
                 if atmosphere != "natural" {
@@ -1144,7 +1159,7 @@ struct AnuxeveProfileScene: View {
                     LinearGradient(colors: [tone, .clear], startPoint: .top, endPoint: .bottom)
                 }
                 TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { frame in
-                  let phase = animated ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 640) : 0
+                  let phase = animated ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 640) * rate : 0
                   Canvas { context, size in
                     let w = size.width, h = size.height, scale = min(w/360, h/132)
                     func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
@@ -1247,8 +1262,9 @@ struct AnuxeveProfileScene: View {
                     pan = min(0.04, max(-0.04, pan + value.translation.width / 1600))
                 }
             })
-        .accessibilityLabel(interactive ? "Interactive profile scene" : "Profile scene")
-        .accessibilityValue(dayPart == .night ? "Night" : "Daylight")
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(panning ? "Interactive profile scene" : "Profile scene")
+        .accessibilityValue(dayPart.label)
         .accessibilityActions {
             if panning {
                 Button("Look left") { pan = min(0.04, pan + 0.02) }
@@ -1256,9 +1272,9 @@ struct AnuxeveProfileScene: View {
                 Button("Center scene") { pan = 0 }
             }
         }
-        .accessibilityHidden(!panning)
         .allowsHitTesting(panning)
         .onChange(of: theme) { _, _ in pan = 0 }
+        .onChange(of: panning) { _, enabled in if !enabled { pan = 0 } }
     }
 }
 
@@ -1897,22 +1913,18 @@ private struct AnuxeveExpressionArt:View{
     }
     var body:some View{
         VStack(spacing:8){
-            Canvas{ctx,size in
-                let scale=min(size.width/200,size.height/96)
-                let center=CGPoint(x:size.width/2,y:size.height/2)
-                func point(_ x:CGFloat,_ y:CGFloat)->CGPoint{CGPoint(x:center.x+(x-100)*scale,y:center.y+(y-48)*scale)}
-                func oval(_ rx:CGFloat,_ ry:CGFloat)->Path{Path(ellipseIn:CGRect(x:center.x-rx*scale,y:center.y-ry*scale,width:2*rx*scale,height:2*ry*scale))}
-                ctx.stroke(oval(62,34),with:.color(tint.opacity(0.2)),lineWidth:1)
-                ctx.stroke(oval(48,30),with:.color(tint.opacity(0.45)),lineWidth:1)
-                ctx.stroke(oval(23,23),with:.color(tint),lineWidth:1.6)
-                var star=Path()
-                star.move(to:point(100,30));star.addQuadCurve(to:point(118,48),control:point(104,45))
-                star.addQuadCurve(to:point(100,66),control:point(104,52));star.addQuadCurve(to:point(82,48),control:point(96,52))
-                star.addQuadCurve(to:point(100,30),control:point(96,45));star.closeSubpath()
-                ctx.fill(star,with:.color(tint))
-                let dots:[(CGFloat,CGFloat)]=[(51,25),(148,69),(159,29),(43,64)]
-                for (x,y) in dots{let p=point(x,y);ctx.fill(Path(ellipseIn:CGRect(x:p.x-1.7*scale,y:p.y-1.7*scale,width:3.4*scale,height:3.4*scale)),with:.color(tint.opacity(0.65)))}
-            }.frame(height:96).accessibilityHidden(true)
+            ZStack {
+                Canvas { context, size in
+                    let radius = min(size.height * 0.42, size.width * 0.39)
+                    let c = CGPoint(x: size.width / 2, y: size.height / 2)
+                    for scale in [CGFloat(1), 0.84] {
+                        let rx = radius * 1.64 * scale, ry = radius * 0.66 * scale
+                        context.stroke(Path(ellipseIn: CGRect(x: c.x - rx, y: c.y - ry, width: 2 * rx, height: 2 * ry)),
+                                       with: .color(tint.opacity(scale == 1 ? 0.19 : 0.34)), lineWidth: 1)
+                    }
+                }.accessibilityHidden(true)
+                ProfileAvatarAura(style: style, preview: true).frame(width: 66, height: 66)
+            }.frame(height: 96)
             if style.mood != "none"{Text(style.mood.capitalized).font(.subheadline.weight(.semibold)).foregroundStyle(tint)}
             if !bio.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty{
                 ProfileBioText(text: bio, style: style.bioStyle, accent: tint, foreground: .primary, size: .subheadline, typeface: style.bioFont, useGradient: style.bioGradient, animate: style.bioAnimated)
@@ -2756,6 +2768,8 @@ struct ProfileCoverDepth: ViewModifier {
     let layout: String?
     var mood: String? = nil
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseAnimationIntensity) private var intensity
 
     private var moodTint: Color {
         switch mood {
@@ -2773,10 +2787,12 @@ struct ProfileCoverDepth: ViewModifier {
 
     func body(content: Content) -> some View {
         Group {
-            if layout == "immersive" && !reducedMotion {
+            if layout == "immersive" && !reducedMotion && !PulseMotion.reduceMotion &&
+                intensity != .still && phase == .active {
+                let depth: CGFloat = intensity == .gentle ? 0.48 : 1
                 content.visualEffect { artwork, proxy in
                     let shift = min(8, max(0, -proxy.frame(in: .global).minY * 0.14))
-                    artwork.scaleEffect(1.10).offset(y: shift)
+                    artwork.scaleEffect(1 + 0.10 * depth).offset(y: shift * depth)
                 }
             } else {
                 content
@@ -2792,12 +2808,18 @@ struct ProfileCoverDepth: ViewModifier {
 
 struct ProfileAvatarAura: View {
     let style: AnuxeveProfileExpression?
+    var preview = false
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
+    @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var scenePhase
-    @State private var touchAt: Date?
+    @State private var started: ContinuousClock.Instant?
+    @State private var presented: String?
+    @State private var tap = 0
+    @State private var consumedTap = 0
 
-    private var motionAllowed: Bool { !reducedMotion && !PulseMotion.reduceMotion && scenePhase == .active }
-    private var interactive: Bool { style?.aura == "diamond" && motionAllowed }
+    private var motion: Bool {
+        !reducedMotion && !PulseMotion.reduceMotion && intensity != .still && scenePhase == .active
+    }
 
     private func tint(_ aura: String) -> Color {
         switch aura {
@@ -2811,99 +2833,178 @@ struct ProfileAvatarAura: View {
         }
     }
 
+    private struct Cue: Equatable {
+        let signature: String
+        let tap: Int
+        let motion: Bool
+    }
+
     var body: some View {
-        ZStack {
-            Color.clear
-            if let aura = style?.aura, aura != "none" {
-                let color = tint(aura)
-                if aura == "pulse" || aura == "diamond" {
-                    let moves = motionAllowed
-                    TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !moves)) { frame in
-                        let angle = moves ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 6.2) * 360 / 6.2 : 0
-                        let elapsed = touchAt.map { frame.date.timeIntervalSince($0) } ?? 1
-                        let bloom = moves ? max(0, min(1, 1 - elapsed / 0.62)) : 0
-                        Circle().strokeBorder(AngularGradient(gradient: Gradient(colors: [
-                            color.opacity(0.38), color, .white.opacity(0.94), color.opacity(0.38)
-                        ]), center: .center, angle: .degrees(angle)), lineWidth: 2.8)
-                        .overlay { Circle().strokeBorder(color.opacity(bloom * 0.64), lineWidth: 2 + bloom * 3) }
+        ZStack(alignment: .bottomLeading) {
+            if let style, style.aura != "none" {
+                let aura = style.aura
+                let cue = Cue(signature: preview ? aura + ":" + style.mood : aura, tap: tap, motion: motion)
+                let gentle = intensity == .gentle
+                let duration = Duration.milliseconds(gentle ? 570 : aura == "diamond" ? 980 : 760)
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !motion || started == nil)) { _ in
+                    let elapsed = started.map { $0.duration(to: ContinuousClock().now) }
+                    let t = motion ? elapsed.map { min(1, max(0, $0 / duration)) } ?? 1 : 1
+                    ring(aura, progress: 1 - pow(1 - t, 2), gentle: gentle)
+                        .accessibilityHidden(true)
+                        .allowsHitTesting(false)
+                }
+                .task(id: cue) {
+                    guard !Task.isCancelled else { return }
+                    let opening = presented != cue.signature && (preview || aura == "pulse")
+                    let pressed = motion && cue.tap != consumedTap
+                    consumedTap = cue.tap
+                    presented = cue.signature
+                    started = nil
+                    if pressed || opening, motion { started = ContinuousClock().now }
+                    guard let timestamp = started else { return }
+                    do { try await Task.sleep(for: duration) } catch { return }
+                    if !Task.isCancelled, started == timestamp { started = nil }
+                }
+                if aura == "diamond", motion {
+                    Button { tap &+= 1 } label: {
+                        Circle().fill(.clear).contentShape(Circle())
                     }
-                } else {
-                    Circle().strokeBorder(color.opacity(0.86), lineWidth: 2)
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Diamond aura")
+                    .accessibilityHint("Sends light around the aura")
                 }
             }
-        }
-        .overlay {
-            if interactive {
-                Button { touchAt = Date() } label: {
-                    Circle().fill(Color.clear).contentShape(Circle())
-                }.buttonStyle(.plain).accessibilityLabel("Pulse the profile aura")
-            }
-        }
-        .accessibilityHidden(!interactive)
-        .allowsHitTesting(interactive)
-        .overlay(alignment: .bottomLeading) {
             if let style, style.avatarExpression == true, style.mood != "none" {
-                ProfileMoodAvatarMark(mood: style.mood, moves: motionAllowed && style.avatarMotion == true)
+                ProfileMoodAvatarMark(mood: style.mood, moves: motion && style.avatarMotion == true)
                     .padding(2)
                     .allowsHitTesting(false)
-                    .accessibilityHidden(true)
+                    .accessibilityLabel("Profile mood: \(style.mood.capitalized)")
+                    .accessibilityHidden(preview)
+            }
+        }
+        .onChange(of: motion) { _, allowed in if !allowed { started = nil; consumedTap = tap } }
+        .onDisappear { started = nil; consumedTap = tap }
+    }
+
+    private func ring(_ aura: String, progress: Double, gentle: Bool) -> some View {
+        Canvas { context, size in
+            let c = CGPoint(x: size.width / 2, y: size.height / 2)
+            let radius = min(size.width, size.height) / 2 - 3
+            guard radius > 2 else { return }
+            let inner = radius - 2
+            let color = tint(aura)
+            func point(_ degrees: Double, _ r: CGFloat) -> CGPoint {
+                let angle = degrees * .pi / 180
+                return CGPoint(x: c.x + CGFloat(cos(angle)) * r, y: c.y + CGFloat(sin(angle)) * r)
+            }
+            func circle(_ r: CGFloat) -> Path {
+                Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: 2 * r, height: 2 * r))
+            }
+            func arc(_ start: Double, _ sweep: Double, _ r: CGFloat, _ width: CGFloat, _ ink: Color) {
+                var path = Path()
+                path.addArc(center: c, radius: r, startAngle: .degrees(start), endAngle: .degrees(start + sweep), clockwise: false)
+                context.stroke(path, with: .color(ink), style: StrokeStyle(lineWidth: width, lineCap: .round))
+            }
+            context.stroke(circle(radius), with: .color(Color(red: 0.11, green: 0.09, blue: 0.14).opacity(0.83)), lineWidth: 3.2)
+            context.stroke(circle(radius), with: .color(color.opacity(0.77)), lineWidth: 1.1)
+            context.stroke(circle(inner), with: .color(color.opacity(0.32)), lineWidth: 0.7)
+            let count = aura == "pulse" || aura == "diamond" ? 8 : 4
+            for i in 0..<count {
+                let d = -90 + 360 / Double(count) * Double(i)
+                let short = i % 2 == 1
+                let width = short ? 2.4 : 3.8
+                let tip = point(d, radius + 0.9)
+                var facet = Path()
+                facet.move(to: tip)
+                for p in [point(d + width, radius), point(d, inner - 1), point(d - width, radius)] { facet.addLine(to: p) }
+                facet.closeSubpath()
+                context.fill(facet, with: .color(color.opacity(short ? 0.57 : 0.92)))
+                if !short {
+                    var edge = Path()
+                    edge.move(to: tip)
+                    edge.addLine(to: point(d - width, radius))
+                    context.stroke(edge, with: .color(.white.opacity(0.42)), lineWidth: 0.65)
+                }
+            }
+            arc(202, 31, inner, 1.15, color.opacity(0.85))
+            arc(204, 15, radius, 0.82, .white.opacity(0.48))
+            let glow = max(0, 1 - abs(progress * 2 - 1))
+            if glow > 0 {
+                let d = (gentle ? -121.0 : -142.0) + (gentle ? 163.0 : 285.0) * progress
+                arc(d - 44, 54, inner, 1.7, color.opacity(0.52 * glow))
+                arc(d, 14, radius, 1.8, .white.opacity(0.9 * glow))
             }
         }
     }
 }
 
-/// A profile-only mood mark based on the author's chosen value, never inference.
 private struct ProfileMoodAvatarMark: View {
     let mood: String
     let moves: Bool
-    @State private var scale: CGFloat = 1
+    @State private var shown: String?
+    @State private var edge = 0.0
+
+    private var etching: [[CGPoint]] {
+        switch mood {
+        case "calm": return [[CGPoint(x: 3, y: 10), CGPoint(x: 7, y: 8), CGPoint(x: 12, y: 10), CGPoint(x: 17, y: 12), CGPoint(x: 21, y: 10)], [CGPoint(x: 3, y: 15), CGPoint(x: 7, y: 13), CGPoint(x: 12, y: 15), CGPoint(x: 17, y: 17), CGPoint(x: 21, y: 15)]]
+        case "joyful": return [[CGPoint(x: 12, y: 3), CGPoint(x: 14.4, y: 9.6), CGPoint(x: 21, y: 12), CGPoint(x: 14.4, y: 14.4), CGPoint(x: 12, y: 21), CGPoint(x: 9.6, y: 14.4), CGPoint(x: 3, y: 12), CGPoint(x: 9.6, y: 9.6), CGPoint(x: 12, y: 3)]]
+        case "reflective": return [[CGPoint(x: 4, y: 9), CGPoint(x: 12, y: 4), CGPoint(x: 20, y: 9)], [CGPoint(x: 4, y: 15), CGPoint(x: 12, y: 20), CGPoint(x: 20, y: 15)], [CGPoint(x: 8, y: 12), CGPoint(x: 16, y: 12)]]
+        case "focused": return [[CGPoint(x: 12, y: 4), CGPoint(x: 20, y: 12), CGPoint(x: 12, y: 20), CGPoint(x: 4, y: 12), CGPoint(x: 12, y: 4)], [CGPoint(x: 12, y: 9), CGPoint(x: 12, y: 15)], [CGPoint(x: 9, y: 12), CGPoint(x: 15, y: 12)]]
+        case "dreamy": return [[CGPoint(x: 17, y: 5), CGPoint(x: 12, y: 4), CGPoint(x: 7, y: 7), CGPoint(x: 5, y: 12), CGPoint(x: 7, y: 17), CGPoint(x: 12, y: 20), CGPoint(x: 17, y: 19), CGPoint(x: 13, y: 16), CGPoint(x: 11, y: 12), CGPoint(x: 13, y: 8), CGPoint(x: 17, y: 5)]]
+        case "vibrant": return [[CGPoint(x: 14, y: 3), CGPoint(x: 5, y: 13), CGPoint(x: 11, y: 13), CGPoint(x: 10, y: 21), CGPoint(x: 19, y: 10), CGPoint(x: 13, y: 10), CGPoint(x: 14, y: 3)]]
+        case "dark": return [[CGPoint(x: 4, y: 12), CGPoint(x: 8, y: 6), CGPoint(x: 16, y: 6), CGPoint(x: 20, y: 12), CGPoint(x: 16, y: 18), CGPoint(x: 8, y: 18), CGPoint(x: 4, y: 12)], [CGPoint(x: 8, y: 12), CGPoint(x: 16, y: 12)]]
+        case "dreamcore": return [[CGPoint(x: 4, y: 18), CGPoint(x: 4, y: 9), CGPoint(x: 8, y: 6), CGPoint(x: 12, y: 9), CGPoint(x: 12, y: 18)], [CGPoint(x: 12, y: 18), CGPoint(x: 12, y: 9), CGPoint(x: 16, y: 6), CGPoint(x: 20, y: 9), CGPoint(x: 20, y: 18)], [CGPoint(x: 8, y: 18), CGPoint(x: 16, y: 18)]]
+        default: return []
+        }
+    }
 
     private var tint: Color {
         switch mood {
         case "joyful": Color(red: 0.90, green: 0.71, blue: 0.47)
         case "vibrant": Color(red: 0.92, green: 0.60, blue: 0.43)
-        case "reflective": Color(red: 0.53, green: 0.65, blue: 0.83)
+        case "reflective": Color(red: 0.50, green: 0.60, blue: 0.74)
         case "focused": Color(red: 0.73, green: 0.77, blue: 0.64)
-        case "dreamy", "dreamcore", "dark": Color(red: 0.75, green: 0.66, blue: 0.83)
-        default: Color(red: 0.74, green: 0.83, blue: 0.78)
+        case "dreamy": Color(red: 0.76, green: 0.63, blue: 0.80)
+        case "dreamcore": Color(red: 0.60, green: 0.57, blue: 0.79)
+        case "dark": Color(red: 0.73, green: 0.67, blue: 0.81)
+        default: Color(red: 0.74, green: 0.82, blue: 0.78)
         }
     }
 
     var body: some View {
-        Canvas { context, size in
-            let r = size.width / 2
-            let center = CGPoint(x: r, y: r)
-            func circle(x: CGFloat, y: CGFloat, radius: CGFloat) -> Path {
-                Path(ellipseIn: CGRect(x: x - radius, y: y - radius, width: 2 * radius, height: 2 * radius))
-            }
-            context.fill(circle(x: r, y: r, radius: r),
-                with: .color(Color(red: 0.125, green: 0.114, blue: 0.157)))
-            context.stroke(circle(x: r, y: r, radius: 0.89 * r), with: .color(tint.opacity(0.74)), lineWidth: r * 0.09)
-            let y = center.y - 0.16 * r
-            for side in [CGFloat(-1), CGFloat(1)] {
-                let x = center.x + side * 0.25 * r
-                if ["dreamy", "dreamcore", "calm"].contains(mood) {
-                    var eye = Path()
-                    eye.move(to: CGPoint(x: x - 0.11 * r, y: y))
-                    eye.addLine(to: CGPoint(x: x + 0.11 * r, y: y))
-                    context.stroke(eye, with: .color(tint), style: StrokeStyle(lineWidth: 0.1 * r, lineCap: .round))
-                } else {
-                    context.fill(circle(x: x, y: y, radius: 0.1 * r), with: .color(tint))
+        if !etching.isEmpty {
+            Canvas { context, size in
+                let r = min(size.width, size.height) / 2
+                func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                    CGPoint(x: size.width / 2 + (x - 12) * r / 15, y: size.height / 2 + (y - 12) * r / 15)
+                }
+                let frame = [point(12, -2), point(23, 4), point(23, 20), point(12, 26), point(1, 20), point(1, 4)]
+                var seal = Path()
+                seal.move(to: frame[0])
+                for p in frame.dropFirst() { seal.addLine(to: p) }
+                seal.closeSubpath()
+                context.fill(seal, with: .color(Color(red: 0.125, green: 0.114, blue: 0.157)))
+                context.stroke(seal, with: .color(tint.opacity(0.66)), lineWidth: 0.85)
+                var top = Path()
+                top.move(to: frame[0]); top.addLine(to: frame[1])
+                if moves { context.stroke(top, with: .color(.white.opacity(edge)), lineWidth: 1) }
+                for line in etching {
+                    guard let first = line.first else { continue }
+                    var path = Path()
+                    path.move(to: point(first.x, first.y))
+                    for p in line.dropFirst() { path.addLine(to: point(p.x, p.y)) }
+                    context.stroke(path, with: .color(tint), style: StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round))
                 }
             }
-            var mouth = Path()
-            let tilt: CGFloat = ["joyful", "vibrant"].contains(mood) ? 0.48 : ["focused", "dark"].contains(mood) ? 0.18 : 0.32
-            let lip = center.y + 0.18 * r
-            mouth.move(to: CGPoint(x: center.x - 0.26 * r, y: lip))
-            mouth.addQuadCurve(to: CGPoint(x: center.x + 0.26 * r, y: lip),
-                control: CGPoint(x: center.x, y: center.y + tilt * r))
-            context.stroke(mouth, with: .color(tint), style: StrokeStyle(lineWidth: 0.105 * r, lineCap: .round))
-        }
-        .frame(width: 27, height: 27)
-        .scaleEffect(scale)
-        .task(id: "\(mood):\(moves)") {
-            scale = moves ? 0.87 : 1
-            if moves { withAnimation(.easeOut(duration: 0.32)) { scale = 1 } }
+            .frame(width: 27, height: 27)
+            .accessibilityElement(children: .ignore)
+            .task(id: "\(mood):\(moves)") {
+                guard !Task.isCancelled else { return }
+                let fresh = shown != mood
+                shown = mood
+                edge = moves && fresh ? 0.55 : 0
+                if moves && fresh { withAnimation(.easeOut(duration: 0.58)) { edge = 0 } }
+            }
         }
     }
 }

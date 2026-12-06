@@ -598,6 +598,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
         }
         Text("Gentle softens message motion. Still stops decorative animation. Reduce motion always takes priority.",
             style=MaterialTheme.typography.bodySmall)
+        app.pulse.ui.SettingsMotionStudy(intensity, MaterialTheme.colorScheme.primary)
         if(failedMotion)Text("Couldn't save motion. Your previous choice is still active.",color=MaterialTheme.colorScheme.error)
 
         Text(

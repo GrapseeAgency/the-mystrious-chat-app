@@ -377,6 +377,7 @@ struct SettingsView: View {
             ),options:[("standard","Full"),("gentle","Gentle"),("still","Still")])
             Text("Gentle softens message motion. Still stops decorative animation. Reduce Motion always takes priority.")
                 .font(.caption).foregroundStyle(.secondary)
+            SettingsMotionStudy(mode: prefs.animationIntensity, ink: PulseTheme.emberGlowTop)
 
             // R2-D - the five locked design languages (web ui-theme.ts R25
             // parity; the selection persists under the web's exact
@@ -3673,5 +3674,109 @@ private struct SettingsJewelToggleFace: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Read-only preview of the active policy. This never changes a preference.
+private struct SettingsMotionStudy: View {
+    let mode: PulseAnimationIntensity
+    let ink: Color
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+
+    private var canPlay: Bool { mode != .still && !appReduced && !systemReduced && phase == .active }
+
+    var body: some View {
+        SettingsMotionStudyPanel(mode: mode, ink: ink, canPlay: canPlay)
+            .id("\(mode.rawValue)-\(canPlay)")
+    }
+}
+
+private struct SettingsMotionStudyPanel: View {
+    let mode: PulseAnimationIntensity
+    let ink: Color
+    let canPlay: Bool
+    @State private var start: Date?
+    private var duration: TimeInterval { mode == .gentle ? 0.36 : 0.62 }
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                artwork
+                action.fixedSize(horizontal: true, vertical: false)
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                artwork
+                action
+            }
+        }
+        .onDisappear { start = nil }
+        .task(id: start) {
+            guard let onset = start else { return }
+            do { try await Task.sleep(nanoseconds: UInt64(duration * 1_000_000_000)) }
+            catch { return }
+            if start == onset { start = nil }
+        }
+    }
+
+    private var artwork: some View {
+        Group {
+            if canPlay, let start {
+                TimelineView(.animation(minimumInterval: 1.0 / 60.0)) { frame in
+                    let t = min(1, max(0, frame.date.timeIntervalSince(start) / duration))
+                    study(progress: CGFloat(1 - pow(1 - t, 2.2)))
+                }
+            } else {
+                study(progress: 1)
+            }
+        }
+        .frame(width: 120, height: 44)
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var action: some View {
+        if canPlay {
+            Button("Preview motion") { start = Date() }
+                .buttonStyle(.plain)
+                .foregroundStyle(ink)
+                .frame(minHeight: 44)
+        } else {
+            Text("Still preview").foregroundStyle(ink)
+        }
+    }
+
+    private func study(progress: CGFloat) -> some View {
+        let height: CGFloat = !canPlay ? 0 : mode == .gentle ? 5 : 13
+        return Canvas { context, size in
+            let u = size.width / 120
+            let baseline = size.height * 0.65
+            let first = CGPoint(x: 7 * u, y: baseline)
+            let last = CGPoint(x: 113 * u, y: baseline)
+            var arc = Path()
+            arc.move(to: first)
+            arc.addCurve(to: CGPoint(x: 51 * u, y: baseline - height * u),
+                         control1: CGPoint(x: 28 * u, y: baseline),
+                         control2: CGPoint(x: 33 * u, y: baseline - height * u))
+            arc.addCurve(to: last,
+                         control1: CGPoint(x: 71 * u, y: baseline - height * u),
+                         control2: CGPoint(x: 78 * u, y: baseline))
+            var marks = Path()
+            let ticks: [CGFloat] = [7, 33.5, 60, 86.5, 113]
+            for x in ticks {
+                marks.move(to: CGPoint(x: x * u, y: baseline + 5 * u))
+                marks.addLine(to: CGPoint(x: x * u, y: baseline + 8 * u))
+            }
+            context.stroke(marks, with: .color(ink.opacity(0.46)), lineWidth: u)
+            context.stroke(arc, with: .color(ink.opacity(0.30)),
+                           style: StrokeStyle(lineWidth: 1.2 * u, lineCap: .round))
+            context.stroke(arc.trimmedPath(from: 0, to: progress), with: .color(ink),
+                           style: StrokeStyle(lineWidth: 1.8 * u, lineCap: .round))
+            for point in progress >= 0.995 ? [first, last] : [first] {
+                let r = 2.2 * u
+                context.fill(Path(ellipseIn: CGRect(x: point.x-r, y: point.y-r, width: 2*r, height: 2*r)),
+                             with: .color(ink))
+            }
+        }
     }
 }

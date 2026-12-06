@@ -76,6 +76,18 @@ struct StoryComposerView: View {
     @State private var canPickVideo = false
     @StateObject private var operations = PulseRoomOperations()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseAnimationIntensity) private var motionIntensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReducedMotion = false
+    @State private var gateStarted: Date?
+    private var mayAnimateGate: Bool {
+        scenePhase == .active && !reduceMotion && !appReducedMotion && motionIntensity != .still &&
+            !pickerPresent && !cs.posting && !cs.uploading
+    }
+
+    private func cueEditorialGate() {
+        gateStarted = mayAnimateGate ? Date() : nil
+    }
+
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     @State private var storyAudience: StoryAudienceReview?
@@ -148,15 +160,32 @@ struct StoryComposerView: View {
                     VStack(spacing: 12) {
                         audiencePrompt
                         modePills.disabled(cs.posting)
-                        stage.frame(minHeight: 210, idealHeight: 260, maxHeight: 320).disabled(cs.posting)
+                        stage
+                            .frame(minHeight: 210, idealHeight: 260, maxHeight: 320)
+                            .overlay {
+                                StoryEditorialGate(started: mayAnimateGate ? gateStarted : nil, gentle: motionIntensity == .gentle)
+                                    .allowsHitTesting(false)
+                                    .accessibilityHidden(true)
+                            }
+                            .disabled(cs.posting)
                         captionRow.disabled(cs.posting)
                         soundtrackEditor
                         if cs.mode == .video {
-                            Picker("Video filter", selection: $videoFilter) {
+                            Picker("Video filter", selection: Binding(get: { videoFilter }, set: { value in
+                                if videoFilter != value {
+                                    videoFilter = value
+                                    cueEditorialGate()
+                                }
+                            })) {
                                 ForEach(["original", "warm", "cool", "mono"], id: \.self) { Text($0.capitalized).tag($0) }
                             }.pickerStyle(.segmented).disabled(cs.posting)
                             HStack {
-                                Picker("Video sticker", selection: $videoSticker) {
+                                Picker("Video sticker", selection: Binding(get: { videoSticker }, set: { value in
+                                    if videoSticker != value {
+                                        videoSticker = value
+                                        cueEditorialGate()
+                                    }
+                                })) {
                                     ForEach(["none", "star", "heart", "moon"], id: \.self) {
                                         Text($0.capitalized).tag($0)
                                     }
@@ -219,8 +248,15 @@ struct StoryComposerView: View {
             }
         }
         .modifier(StoryAudioProtection(privacy: soundtrackPreviewAudio))
-        .onDisappear { soundtrackPreviewAudio.silence(); operations.stop() }
-        .onChange(of: cs.mode) { _, _ in soundtrackPreviewAudio.silence(); showingVideoPreview = false }
+        .task(id: gateStarted) {
+            guard let started = gateStarted else { return }
+            do { try await Task.sleep(for: .milliseconds(motionIntensity == .gentle ? 730 : 570)) } catch { return }
+            if gateStarted == started { gateStarted = nil }
+        }
+        .onChange(of: motionIntensity) { _, _ in gateStarted = nil }
+        .onChange(of: mayAnimateGate) { _, allowed in if !allowed { gateStarted = nil } }
+        .onDisappear { gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
+        .onChange(of: cs.mode) { _, _ in gateStarted = nil; soundtrackPreviewAudio.silence(); showingVideoPreview = false }
         .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
         .onChange(of: draftScope) { previous, current in
             if let previous, previous != current { closeRetiredDraft() }
@@ -306,7 +342,7 @@ struct StoryComposerView: View {
             .accessibilityLabel("Close composer")
 
             Text("New status")
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(.title3, design: .serif, weight: .semibold))
                 .foregroundStyle(.white)
             Spacer()
 
@@ -388,11 +424,13 @@ struct StoryComposerView: View {
                     text: Binding(get: { cs.caption }, set: { cs = cs.withCaption($0) }),
                     axis: .vertical,
                 )
-                .font(.system(size: 22, weight: .bold))
+                .font(.system(.title2, weight: .bold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .tint(.white)
-                .padding(.horizontal, 20)
+                .shadow(color: .black.opacity(0.7), radius: 3, y: 1)
+                .padding(.horizontal, 26)
+                .padding(.vertical, 14)
             }
         case .photo:
             ZStack {
@@ -494,21 +532,26 @@ struct StoryComposerView: View {
 
     private var captionRow: some View {
         HStack(spacing: 10) {
-            TextField(
-                cs.mode == .text ? "Type your status…" : "Add a caption (optional)…",
-                text: Binding(get: { cs.caption }, set: { cs = cs.withCaption($0) }),
-                axis: .vertical,
-            )
-            .font(.system(size: 15))
-            .foregroundStyle(.white)
-            .tint(seasonalEditor ? editorAccent : .white)
-            .padding(12)
-            .background(RoundedRectangle(cornerRadius: 14).fill(editorPill))
+            if cs.mode == .text {
+                Spacer()
+            } else {
+                TextField(
+                    "Add a caption (optional)…",
+                    text: Binding(get: { cs.caption }, set: { cs = cs.withCaption($0) }),
+                    axis: .vertical,
+                )
+                .font(.system(size: 15))
+                .foregroundStyle(.white)
+                .tint(seasonalEditor ? editorAccent : .white)
+                .padding(12)
+                .background(RoundedRectangle(cornerRadius: 14).fill(editorPill))
 
+            }
             let remaining = StoryComposerState.captionMax - cs.caption.utf16.count
             Text("\(remaining)")
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(remaining <= 20 ? StoryPalette.pair(for: "rose").1 : Color.white.opacity(0.4))
+                .foregroundStyle(remaining <= 20 ? StoryPalette.pair(for: "rose").1 : Color.white.opacity(0.6))
+                .accessibilityLabel("\(remaining) characters remaining")
         }
     }
 
@@ -528,8 +571,10 @@ struct StoryComposerView: View {
                 ForEach(StoryPalette.keys, id: \.self) { key in
                     let selected = key == cs.background
                     Button {
+                        guard !selected else { return }
                         PulseHaptics.tap()
                         cs = cs.withBackground(key)
+                        cueEditorialGate()
                     } label: {
                         Circle()
                             .fill(StoryPalette.gradient(for: key))
@@ -684,6 +729,7 @@ struct StoryComposerView: View {
                 try prepareLocalPhoto(rendered)
                 photoFilter=next;photoSticker=chosen;placement=transform;placementDraft=transform
                 cs=cs.withUploading(false)
+                cueEditorialGate()
                 return true
             }catch{
                 guard !Task.isCancelled,draftScope == scope,cs.mode == .photo else{return false}
@@ -711,6 +757,7 @@ struct StoryComposerView: View {
                 showingVideoPreview=false
                 cs.videoPath=nil
                 cs=cs.withUploading(false)
+                cueEditorialGate()
                 return true
             }catch{
                 guard !Task.isCancelled,draftScope == scope,cs.mode == .video else{return false}
@@ -736,6 +783,7 @@ struct StoryComposerView: View {
                 originalPhoto=photo.jpeg
                 photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
                 cs=cs.withUploading(false)
+                cueEditorialGate()
                 return true
             }catch{
                 guard !Task.isCancelled,draftScope == scope,cs.mode == .photo else{return false}
@@ -748,6 +796,53 @@ struct StoryComposerView: View {
 }
 
 
+
+private struct StoryEditorialGate: View {
+    let started: Date?
+    let gentle: Bool
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: gentle ? 1.0 / 30 : 1.0 / 60, paused: started == nil)) { timeline in
+            let elapsed = started.map { timeline.date.timeIntervalSince($0) / (gentle ? 0.70 : 0.54) } ?? 1
+            let progress = min(max(elapsed, 0), 1)
+            let strike = max(0, sin(progress * .pi))
+            Canvas { context, size in
+                let inset: CGFloat = 13
+                let horizontal: CGFloat = 17
+                let vertical: CGFloat = 13
+                guard size.width >= 2 * (inset + horizontal),
+                      size.height >= 2 * (inset + vertical) else { return }
+                let brass = Color(red: 244.0 / 255, green: 214.0 / 255, blue: 171.0 / 255)
+                for side in 0..<4 {
+                    let sx: CGFloat = side % 2 == 0 ? 1 : -1
+                    let sy: CGFloat = side < 2 ? 1 : -1
+                    let x = sx > 0 ? inset : size.width - inset
+                    let y = sy > 0 ? inset : size.height - inset
+                    var corner = Path()
+                    corner.move(to: CGPoint(x: x, y: y + sy * vertical))
+                    corner.addLine(to: CGPoint(x: x, y: y + sy * 4))
+                    corner.addQuadCurve(to: CGPoint(x: x + sx * 4, y: y), control: CGPoint(x: x, y: y))
+                    corner.addLine(to: CGPoint(x: x + sx * horizontal, y: y))
+                    context.stroke(corner, with: .color(.black.opacity(0.58)), lineWidth: 2.5)
+                    context.stroke(corner, with: .color(brass.opacity(0.49 + strike * (gentle ? 0.13 : 0.34))), lineWidth: 1)
+                }
+                if !gentle && strike > 0.01 {
+                    let start = inset + horizontal
+                    let end = size.width - inset - horizontal
+                    let x = start + (end - start) * CGFloat(progress)
+                    let tail = max(start, x - 30)
+                    if x > tail + 0.5 {
+                        let from = CGPoint(x: tail, y: inset), to = CGPoint(x: x, y: inset)
+                        let light = Path { path in path.move(to: from); path.addLine(to: to) }
+                        context.stroke(light, with: .linearGradient(
+                            Gradient(colors: [.clear, brass.opacity(strike * 0.85)]), startPoint: from, endPoint: to
+                        ), lineWidth: 1)
+                    }
+                }
+            }
+        }
+    }
+}
 
 // Match the Story service's scrub and preserve the file's media offsets,
 // orientation, timing and quality. Only recognized container boxes are removed.
