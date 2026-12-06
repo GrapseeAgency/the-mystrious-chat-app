@@ -94,6 +94,8 @@ class VoicePlayer @Inject constructor(
     private var foreground: (() -> Boolean)? = null
     private var mediaCopy: ChatDocumentCopy? = null
     private var watch: Job? = null
+    private var proofWatch: Job? = null
+    private var permittedUntil = 0L
     private var authorityWatch: Job? = null
     private var reviewedRowLive = false
     private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
@@ -163,16 +165,33 @@ class VoicePlayer @Inject constructor(
                 if (runCatching { mp.pause() }.isFailure) { failPlayback(); return }
                 ticker?.cancel()
                 _playback.value = current.copy(playing = false)
+                proofWatch?.cancel(); proofWatch = null
                 giveUpAudio()
             } else {
-                if (!claimAudio()) return
-                if (runCatching {
-                    if (current.durationMs in 1..current.positionMs) mp.seekTo(0)
-                    applyRate(rate.value)
-                    mp.start()
-                }.isFailure) { failPlayback(); return }
-                _playback.value = current.copy(playing = true)
-                startTicker()
+                val fetched = mediaCopy ?: return
+                val ticket = generation
+                _playback.value = current.copy(loading = true)
+                loading = scope.launch {
+                    try {
+                        if (!reviewAgain(presentation, fetched, ticket)) {
+                            if (ticket == generation) loseServerAccess()
+                            return@launch
+                        }
+                        if (!claimAudio()) { if (ticket == generation) _playback.value = current; return@launch }
+                        if (runCatching {
+                            if (current.durationMs in 1..current.positionMs) mp.seekTo(0)
+                            applyRate(rate.value)
+                            mp.start()
+                        }.isFailure) { failPlayback(); return@launch }
+                        _playback.value = current.copy(playing = true)
+                        startTicker()
+                        startProofWatch(presentation, fetched, ticket)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        if (ticket == generation) loseServerAccess()
+                    }
+                }
             }
             return
         }
@@ -187,6 +206,9 @@ class VoicePlayer @Inject constructor(
             while (ticket == generation && isActive) {
                 delay(150)
                 if (!presentationCurrent()) { release(); break }
+                if (_playback.value?.playing == true && SystemClock.elapsedRealtime() >= permittedUntil) {
+                    loseServerAccess(); break
+                }
             }
         }
         val initialAuthority = MutableStateFlow<Boolean?>(null)
@@ -216,6 +238,8 @@ class VoicePlayer @Inject constructor(
                 val fetched = api.openChatAudio(message).getOrThrow()
                 copy = fetched
                 if (!isActive || ticket != generation || !authorized()) return@launch
+                permittedUntil = proofDeadline(fetched.reviewedAtElapsedMs, fetched.expiresAtEpochMs, message)
+                if (SystemClock.elapsedRealtime() >= permittedUntil) { loseServerAccess(); return@launch }
                 mediaCopy = fetched
                 copy = null
                 prepareAndPlay(message.id, fetched.path, ticket)
@@ -225,8 +249,54 @@ class VoicePlayer @Inject constructor(
         }
     }
 
+    private fun proofDeadline(requestedAt: Long, server: Long?, message: Message): Long {
+        val now = SystemClock.elapsedRealtime()
+        val expiry = listOfNotNull(server, message.expiresAtEpochMs).minOrNull()
+        val explicitEnd = expiry?.let { now + (it - System.currentTimeMillis()).coerceIn(0L, 8_000L) }
+        return minOf(requestedAt + 8_000L, explicitEnd ?: Long.MAX_VALUE)
+    }
+
+    private suspend fun reviewAgain(presentation: Source, copy: ChatDocumentCopy, ticket: Long): Boolean {
+        val api = presentation.api ?: return false
+        if (ticket != generation || !authorized() || mediaCopy !== copy) return false
+        val requestedAt = SystemClock.elapsedRealtime()
+        if (_playback.value?.playing == true && requestedAt >= permittedUntil) return false
+        val proof = api.renewChatAudio(presentation.message, copy)
+        if (ticket != generation || !authorized() || mediaCopy !== copy || !currentCoroutineContext().isActive ||
+            proof.isFailure || (_playback.value?.playing == true && SystemClock.elapsedRealtime() >= permittedUntil)) return false
+        val end = proofDeadline(requestedAt, proof.getOrNull(), presentation.message)
+        if (end <= SystemClock.elapsedRealtime()) return false
+        permittedUntil = end
+        return true
+    }
+
+    private fun startProofWatch(presentation: Source, copy: ChatDocumentCopy, ticket: Long) {
+        proofWatch?.cancel()
+        proofWatch = scope.launch {
+            try {
+                while (ticket == generation && _playback.value?.playing == true) {
+                    delay((permittedUntil - SystemClock.elapsedRealtime() - 3_500L).coerceIn(1_000L, 4_500L))
+                    if (ticket != generation || _playback.value?.playing != true) return@launch
+                    if (!reviewAgain(presentation, copy, ticket)) {
+                        if (ticket == generation) loseServerAccess()
+                        return@launch
+                    }
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (ticket == generation) loseServerAccess()
+            }
+        }
+    }
+
+    private fun loseServerAccess() {
+        release()
+        _notices.tryEmit("Voice note access could not be confirmed.")
+    }
+
     private fun claimAudio(): Boolean {
-        if (!authorized()) return false
+        if (!authorized() || SystemClock.elapsedRealtime() >= permittedUntil) return false
         val ticket = generation
         if (!AudioOwnership.shared.acquirePlayback(audioToken) { scope.launch { if (ticket == generation) release() } }) {
             _notices.tryEmit("Leave your live room/call or stop recording before playing a voice note.")
@@ -274,7 +344,9 @@ class VoicePlayer @Inject constructor(
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             mp.setOnPreparedListener {
                 if (current()) {
-                    if (!authorized()) { release(); return@setOnPreparedListener }
+                    if (!authorized() || SystemClock.elapsedRealtime() >= permittedUntil) {
+                        loseServerAccess(); return@setOnPreparedListener
+                    }
                     val duration = runCatching { mp.duration }.getOrDefault(0)
                     val audioOnly = runCatching {
                         mp.trackInfo.none { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_VIDEO }
@@ -284,6 +356,9 @@ class VoicePlayer @Inject constructor(
                     else {
                         _playback.value = Playback(messageId, true, false, 0, duration.toLong())
                         startTicker()
+                        val activeSource = source
+                        val activeCopy = mediaCopy
+                        if (activeSource != null && activeCopy != null) startProofWatch(activeSource, activeCopy, ticket)
                         envelope?.cancel()
                         envelope = scope.launch {
                             val measured = measureVoiceEnvelope(localPath, duration.toLong())
@@ -303,6 +378,7 @@ class VoicePlayer @Inject constructor(
             mp.setOnCompletionListener {
                 if (current()) {
                     ticker?.cancel()
+                    proofWatch?.cancel(); proofWatch = null
                     _playback.value = _playback.value?.copy(playing = false, positionMs = it.duration.toLong())
                     giveUpAudio()
                 }
@@ -396,6 +472,8 @@ class VoicePlayer @Inject constructor(
         player = null
         giveUpAudio()
         watch?.cancel(); watch = null
+        proofWatch?.cancel(); proofWatch = null
+        permittedUntil = 0L
         authorityWatch?.cancel(); authorityWatch = null
         reviewedRowLive = false
         if (receiverActive) {

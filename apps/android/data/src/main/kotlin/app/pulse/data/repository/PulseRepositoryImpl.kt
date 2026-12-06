@@ -4535,6 +4535,21 @@ class PulseRepositoryImpl constructor(
             override fun boundChatAudio(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
             override suspend fun openChatAudio(message: app.pulse.domain.model.Message) =
                 fetchChatAttachment(binding, message, audio = true)
+            override suspend fun renewChatAudio(message: app.pulse.domain.model.Message,
+                copy: app.pulse.domain.repository.ChatDocumentCopy): Result<Long?> {
+                fun current() = signedGatewayCurrent(binding) && foregroundProcess() && !message.isDeleted &&
+                    !message.viewOnce && message.kind == app.pulse.domain.model.Message.Kind.VOICE &&
+                    !message.id.startsWith("local_") && message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false
+                fun unavailable() = Result.failure<Long?>(IllegalStateException("Voice note unavailable."))
+                if (!current() || !copy.mime.startsWith("audio/")) return unavailable()
+                val proof = kotlinx.coroutines.withTimeoutOrNull(3_500L) {
+                    inSignedGateway(binding) {
+                        it.confirmDownloadedRoomAttachment(binding.account.owner, message.conversationId,
+                            message.id, copy.mime, copy.byteLength, copy.digest)
+                    }
+                }
+                return if (current() && proof != null) signedGatewayResult(proof) else unavailable()
+            }
         }
     }
 

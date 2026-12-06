@@ -520,17 +520,26 @@ enum PulsePrivateRoomCopies {
 
 /// Shared media-open plumbing for the river and threads.
 enum PulseMediaOpener {
+    struct ReviewedAttachment: Sendable {
+        let url: URL
+        let mime: String
+        let byteLength: Int64
+        let digest: String
+        let reviewedAt: TimeInterval
+        let expiresAt: Date?
+    }
+
     /// Read the exact message through the room endpoint even when cached wire
     /// data still carries a legacy upload filename. Never chase that filename.
     nonisolated static func scopedDocument(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
-        try await scopedAttachment(message, client: client, audio: false)
+        try await scopedAttachment(message, client: client, audio: false).url
     }
 
-    nonisolated static func scopedVoice(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
+    nonisolated static func scopedVoice(_ message: WireChatMessage, client: PulseAPIClient) async throws -> ReviewedAttachment {
         try await scopedAttachment(message, client: client, audio: true)
     }
 
-    private nonisolated static func scopedAttachment(_ message: WireChatMessage, client: PulseAPIClient, audio: Bool) async throws -> URL {
+    private nonisolated static func scopedAttachment(_ message: WireChatMessage, client: PulseAPIClient, audio: Bool) async throws -> ReviewedAttachment {
         let unavailable = PulseAPIClient.Failure(kind: .validation, message: audio ? "Voice note unavailable." : "Document unavailable.")
         let wirePath = audio ? message.audioPath : message.filePath
         let legacyExtensions = audio ? "m4a|aac|webm|mp3|ogg|wav" : "pdf|zip|txt|csv|bin"
@@ -620,12 +629,14 @@ enum PulseMediaOpener {
         }
         guard let mime else { throw unavailable }
         let sum = digest.finalize().map { String(format: "%02x", $0) }.joined()
-        try await client.confirmDownloadedRoomAttachment(room: message.conversationId, message: message.id, mime: mime,
-                                                         length: total, digest: sum)
+        let reviewedAt = ProcessInfo.processInfo.systemUptime
+        let expiresAt = try await client.confirmDownloadedRoomAttachment(room: message.conversationId, message: message.id,
+                                                                         mime: mime, length: total, digest: sum)
         try Task.checkCancellation()
         guard PulsePrivateRoomCopies.available(copyScope) else { throw CancellationError() }
         success = true
-        return local
+        return ReviewedAttachment(url: local, mime: mime, byteLength: total, digest: sum,
+                                  reviewedAt: reviewedAt, expiresAt: expiresAt)
     }
 
     static func safePreviewName(_ name: String) -> String {

@@ -1570,20 +1570,23 @@ public struct PulseAPIClient: Sendable {
         return until
     }
 
-    func confirmDownloadedRoomAttachment(room: String, message: String, mime: String, length: Int64, digest: String) async throws {
+    func confirmDownloadedRoomAttachment(room: String, message: String, mime: String, length: Int64, digest: String,
+                                         timeoutCap: TimeInterval = 6) async throws -> Date? {
         struct Proof: Decodable {
             let attachmentProofVersion: Int
             let userId, conversationId, messageId, mediaType, sha256: String
             let byteLength: Int64
             let retainedRootId, expiresAt: String?
         }
-        let proof: Proof = try await signedFreshRead("/api/v2/rooms/\(q(room))/attachments/\(q(message))/proof")
-        let live = proof.expiresAt.map { PulseFormat.date($0).map { $0 > Date() } ?? false } ?? true
+        let proof: Proof = try await signedFreshRead("/api/v2/rooms/\(q(room))/attachments/\(q(message))/proof", timeoutCap: timeoutCap)
+        let until = proof.expiresAt.flatMap(PulseFormat.date)
+        let live = proof.expiresAt == nil || until.map { $0 > Date() } == true
         guard live, (proof.retainedRootId ?? "").isEmpty, proof.attachmentProofVersion == 1, proof.userId == userId, proof.conversationId == room,
               proof.messageId == message, proof.mediaType == mime, proof.byteLength == length, proof.sha256 == digest else {
             throw Failure(kind: .validation, message: "The downloaded attachment could not be confirmed.")
         }
         try Task.checkCancellation()
+        return until
     }
 
     public func conversationDetail(id: String, userId: String, rejectsRedirects: Bool = true, timeoutCap:TimeInterval=6) async throws -> WireConversationSummary {

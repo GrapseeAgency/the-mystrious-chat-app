@@ -1020,6 +1020,8 @@ interface PulseRepository {
     fun boundChatAudio(): PulseRepository? = null
     suspend fun openChatAudio(message: app.pulse.domain.model.Message): Result<ChatDocumentCopy> =
         Result.failure(IllegalStateException("Voice note unavailable."))
+    suspend fun renewChatAudio(message: app.pulse.domain.model.Message, copy: ChatDocumentCopy): Result<Long?> =
+        Result.failure(IllegalStateException("Voice note unavailable."))
 
     /** GET /api/uploads/{file} → bytes saved under cacheDir/downloads. */
     suspend fun downloadMedia(filePath: String): Result<String>
@@ -1921,7 +1923,10 @@ interface PulseRepository {
 }
 
 /** An app-owned temporary copy, granted to another app only at the explicit hand-off. */
-data class ChatDocumentCopy(val path: String, val mime: String) {
+data class ChatDocumentCopy(
+    val path: String, val mime: String, val byteLength: Long, val digest: String,
+    val reviewedAtElapsedMs: Long, val expiresAtEpochMs: Long?,
+) {
     fun discard() {
         val file = java.io.File(path)
         val parent = file.parentFile ?: return

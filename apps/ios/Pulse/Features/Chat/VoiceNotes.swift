@@ -441,19 +441,25 @@ final class PrivateChatVoicePlayback: ObservableObject {
     private var inboxObservation: AnyCancellable?
     private var task: Task<Void, Never>?
     private var watchdog: Task<Void, Never>?
+    private var proofWatch: Task<Void, Never>?
     private var envelopeTask: Task<Void, Never>?
     private var ticket = UUID()
     private var active: Source?
     private var copy: URL?
+    private var approvedCopy: PulseMediaOpener.ReviewedAttachment?
+    private var permittedUntil: TimeInterval = 0
     private var lease: PulseProfilePlaybackLease?
 
     init() {
         stateObservation = player.$state.sink { [weak self] value in
             guard let self else { return }
             state = value
-            if value?.playing == false, let held = lease {
-                lease = nil
-                held.finish()
+            if value?.playing == false {
+                proofWatch?.cancel(); proofWatch = nil
+                if let held = lease {
+                    lease = nil
+                    held.finish()
+                }
             }
         }
     }
@@ -489,9 +495,28 @@ final class PrivateChatVoicePlayback: ObservableObject {
             if loadingId == presented.id { stop(); return }
             if let state, state.messageId == presented.id {
                 if state.playing { player.pause(); return }
-                guard claim() else { session.toasts.show("Audio is in use."); return }
-                let started = state.progress >= 0.999 ? player.replay() : player.resume()
-                if !started { fail(session) }
+                guard let reviewed = approvedCopy else { fail(session); return }
+                let proof = ticket, client = session.api
+                loadingId = presented.id
+                task = Task { [weak self, weak session] in
+                    guard let self, let session else { return }
+                    defer { if ticket == proof { task = nil; loadingId = nil } }
+                    do {
+                        guard try await renewProof(reviewed, client: client, ticket: proof,
+                                                   presented: presented, message: message, session: session) else {
+                            if ticket == proof, !Task.isCancelled { loseServerAccess(session) }
+                            return
+                        }
+                        guard claim() else { session.toasts.show("Audio is in use."); return }
+                        let started = state.progress >= 0.999 ? player.replay() : player.resume()
+                        if started {
+                            startProofWatch(reviewed, client: client, ticket: proof,
+                                            presented: presented, message: message, session: session)
+                        } else { fail(session) }
+                    } catch {
+                        if ticket == proof, !Task.isCancelled { loseServerAccess(session) }
+                    }
+                }
                 return
             }
         }
@@ -520,6 +545,9 @@ final class PrivateChatVoicePlayback: ObservableObject {
                 guard self?.stillOwns(presented, message: message, session: session, checkRow: step % 6 == 0) == true else {
                     self?.stop(); return
                 }
+                if let self, state?.playing == true, ProcessInfo.processInfo.systemUptime >= permittedUntil {
+                    loseServerAccess(session); return
+                }
                 step += 1
                 do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
             }
@@ -531,19 +559,78 @@ final class PrivateChatVoicePlayback: ObservableObject {
                 if let self, self.ticket == proof { self.task = nil; self.loadingId = nil }
             }
             do {
-                pending = try await PulseMediaOpener.scopedVoice(message, client: client)
-                guard let session, let self, let fetched = pending, ticket == proof, !Task.isCancelled,
+                let reviewed = try await PulseMediaOpener.scopedVoice(message, client: client)
+                pending = reviewed.url
+                guard let session, let self, ticket == proof, !Task.isCancelled,
                       stillOwns(presented, message: message, session: session) else { return }
+                permittedUntil = deadline(requestedAt: reviewed.reviewedAt, server: reviewed.expiresAt, message: message)
+                guard ProcessInfo.processInfo.systemUptime < permittedUntil else { loseServerAccess(session); return }
                 guard claim() else { stop(); session.toasts.show("Audio is in use."); return }
-                copy = fetched
+                copy = reviewed.url
+                approvedCopy = reviewed
                 pending = nil
-                if player.start(messageId: message.id, localURL: fetched, rate: rate, maximumDuration: 600.25) {
-                    resolveEnvelope(fetched, proof: proof, presented: presented, message: message, session: session)
+                if player.start(messageId: message.id, localURL: reviewed.url, rate: rate, maximumDuration: 600.25) {
+                    startProofWatch(reviewed, client: client, ticket: proof,
+                                    presented: presented, message: message, session: session)
+                    resolveEnvelope(reviewed.url, proof: proof, presented: presented, message: message, session: session)
                 } else { fail(session) }
             } catch {
                 if let self, let session, self.ticket == proof, !Task.isCancelled { self.fail(session) }
             }
         }
+    }
+
+    private func deadline(requestedAt: TimeInterval, server: Date?, message: WireChatMessage) -> TimeInterval {
+        let now = ProcessInfo.processInfo.systemUptime
+        let expiry = [server, message.expiresAt.flatMap(PulseFormat.date)].compactMap { $0 }.min()
+        return min(requestedAt + 8, now + max(0, min(8, expiry?.timeIntervalSinceNow ?? 8)))
+    }
+
+    private func renewProof(_ reviewed: PulseMediaOpener.ReviewedAttachment, client: PulseAPIClient, ticket proof: UUID,
+                            presented: Source, message: WireChatMessage, session: PulseSession) async throws -> Bool {
+        guard ticket == proof, copy == reviewed.url,
+              stillOwns(presented, message: message, session: session) else { return false }
+        let requestedAt = ProcessInfo.processInfo.systemUptime
+        guard state?.playing != true || requestedAt < permittedUntil else { return false }
+        let expiry = try await client.confirmDownloadedRoomAttachment(room: message.conversationId, message: message.id,
+            mime: reviewed.mime, length: reviewed.byteLength, digest: reviewed.digest, timeoutCap: 3.5)
+        let now = ProcessInfo.processInfo.systemUptime
+        guard !Task.isCancelled, ticket == proof, copy == reviewed.url,
+              stillOwns(presented, message: message, session: session),
+              state?.playing != true || now < permittedUntil else { return false }
+        let next = deadline(requestedAt: requestedAt, server: expiry, message: message)
+        guard next > now else { return false }
+        permittedUntil = next
+        return true
+    }
+
+    private func startProofWatch(_ reviewed: PulseMediaOpener.ReviewedAttachment, client: PulseAPIClient, ticket proof: UUID,
+                                 presented: Source, message: WireChatMessage, session: PulseSession) {
+        proofWatch?.cancel()
+        proofWatch = Task { [weak self, weak session] in
+            while !Task.isCancelled {
+                guard let self, let session, ticket == proof, state?.playing == true else { return }
+                let wait = max(1, min(4.5, permittedUntil - ProcessInfo.processInfo.systemUptime - 3.5))
+                do {
+                    try await Task.sleep(for: .seconds(wait))
+                    guard !Task.isCancelled, ticket == proof, state?.playing == true else { return }
+                    let renewed = try await renewProof(reviewed, client: client, ticket: proof,
+                                                       presented: presented, message: message, session: session)
+                    if !renewed {
+                        if ticket == proof, !Task.isCancelled { loseServerAccess(session) }
+                        return
+                    }
+                } catch {
+                    if ticket == proof, !Task.isCancelled { loseServerAccess(session) }
+                    return
+                }
+            }
+        }
+    }
+
+    private func loseServerAccess(_ session: PulseSession) {
+        stop()
+        session.toasts.show("Voice note access could not be confirmed.")
     }
 
     private func resolveEnvelope(_ file: URL, proof: UUID, presented: Source,
@@ -561,6 +648,7 @@ final class PrivateChatVoicePlayback: ObservableObject {
     }
 
     private func claim() -> Bool {
+        guard ProcessInfo.processInfo.systemUptime < permittedUntil else { return false }
         if lease?.active == true { return true }
         lease = PulseProfilePlaybackLease.begin { [weak self] in self?.stop() }
         return lease != nil
@@ -582,6 +670,8 @@ final class PrivateChatVoicePlayback: ObservableObject {
         ticket = UUID()
         task?.cancel(); task = nil
         watchdog?.cancel(); watchdog = nil
+        proofWatch?.cancel(); proofWatch = nil
+        permittedUntil = 0; approvedCopy = nil
         envelopeTask?.cancel(); envelopeTask = nil
         visibilityObservation?.cancel(); visibilityObservation = nil
         inboxObservation?.cancel(); inboxObservation = nil
@@ -597,7 +687,7 @@ final class PrivateChatVoicePlayback: ObservableObject {
     }
 
     deinit {
-        task?.cancel(); watchdog?.cancel(); envelopeTask?.cancel()
+        task?.cancel(); watchdog?.cancel(); proofWatch?.cancel(); envelopeTask?.cancel()
         if let copy { try? FileManager.default.removeItem(at: copy.deletingLastPathComponent()) }
         if let lease { Task { @MainActor in lease.finish() } }
     }

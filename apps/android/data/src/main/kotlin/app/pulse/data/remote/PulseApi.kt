@@ -2176,6 +2176,29 @@ class PulseApi(
         }
     }
 
+    internal suspend fun confirmDownloadedRoomAttachment(
+        owner: String, room: String, message: String, mime: String, length: Long, digest: String,
+    ): PulseResult<Long?> {
+        val id = Regex("[A-Za-z0-9_-]{1,128}")
+        if (!id.matches(owner) || !id.matches(room) || !id.matches(message) || length !in 1L..10_485_760L ||
+            !Regex("[a-f0-9]{64}").matches(digest)) {
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Attachment unavailable.")
+        }
+        return get("/api/v2/rooms/$room/attachments/$message/proof", fresh = true) { raw ->
+            val json = PulseJson.parseToJsonElement(raw) as? JsonObject
+            val expiry = json?.get("expiresAt")
+            val end = (expiry as? JsonPrimitive)?.takeIf { it.isString }?.content
+                ?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) }
+            requireReadContract((expiry == JsonNull || end?.let { it > System.currentTimeMillis() } == true) &&
+                (json?.get("retainedRootId") ?: JsonPrimitive("")) == JsonPrimitive("") &&
+                json?.get("attachmentProofVersion") == JsonPrimitive(1) &&
+                json?.get("userId") == JsonPrimitive(owner) && json?.get("conversationId") == JsonPrimitive(room) &&
+                json?.get("messageId") == JsonPrimitive(message) && json?.get("mediaType") == JsonPrimitive(mime) &&
+                json?.get("byteLength") == JsonPrimitive(length) && json?.get("sha256") == JsonPrimitive(digest))
+            end
+        }
+    }
+
     suspend fun downloadChatAttachment(path: String, directory: java.io.File, name: String, expected: Long?,
                                        audio: Boolean, owner: String): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
@@ -2239,29 +2262,15 @@ class PulseApi(
                     }
                 }
                 if (total <= 0 || length != null && length != total || expected != null && expected != total) return@withContext unavailable
-                run {
-                    val sum = digest.digest().joinToString("") { "%02x".format(it) }
-                    val room = path.substringBefore("/attachments/").substringAfterLast('/')
-                    val message = path.substringAfterLast('/')
-                    val proof = get("$path/proof", fresh = true) { raw ->
-                        val json = PulseJson.parseToJsonElement(raw) as? JsonObject
-                        val expiry = json?.get("expiresAt")
-                        val active = expiry == JsonNull || (expiry as? JsonPrimitive)?.takeIf { it.isString }
-                            ?.content?.let { app.pulse.domain.sync.messageExpiryEpochMs(it) }
-                            ?.let { it > System.currentTimeMillis() } == true
-                        requireReadContract(active &&
-                            (json?.get("retainedRootId") ?: JsonPrimitive("")) == JsonPrimitive("") &&
-                            json?.get("attachmentProofVersion") == JsonPrimitive(1) &&
-                            json?.get("userId") == JsonPrimitive(owner) &&
-                            json?.get("conversationId") == JsonPrimitive(room) &&
-                            json?.get("messageId") == JsonPrimitive(message) &&
-                            json?.get("mediaType") == JsonPrimitive(mime) && json?.get("byteLength") == JsonPrimitive(total) &&
-                            json?.get("sha256") == JsonPrimitive(sum))
-                        Unit
-                    }
-                    if (proof !is PulseResult.Success) return@withContext unavailable
-                }
-                PulseResult.Success(app.pulse.domain.repository.ChatDocumentCopy(target.absolutePath, mime))
+                val sum = digest.digest().joinToString("") { "%02x".format(it) }
+                val room = path.substringBefore("/attachments/").substringAfterLast('/')
+                val message = path.substringAfterLast('/')
+                val reviewedAt = android.os.SystemClock.elapsedRealtime()
+                val proof = confirmDownloadedRoomAttachment(owner, room, message, mime, total, sum)
+                if (proof !is PulseResult.Success) return@withContext unavailable
+                PulseResult.Success(app.pulse.domain.repository.ChatDocumentCopy(
+                    target.absolutePath, mime, total, sum, reviewedAt, proof.value,
+                ))
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
