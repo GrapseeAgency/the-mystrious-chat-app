@@ -3107,7 +3107,7 @@ public final class PulseSession: ObservableObject {
                 do{try await Task.sleep(nanoseconds:450_000_000)}catch{return}
                 guard current() else{return}
                 let revision=self.callAlertRevision
-                let nearest=await PulsePushNotifications.reconcileDeliveredCallAlerts(using:client,isCurrent:current)
+                let nearest=await PulsePushNotifications.reconcileDeliveredCallAlerts(using: client, generation: epoch, isCurrent: current)
                 guard current() else{return}
                 if revision != self.callAlertRevision{continue}
                 self.callAlertExpiryTask?.cancel()

@@ -26,6 +26,9 @@ does not ring again or extend a shorter verified deadline. A signed response tha
 retracts the matching Android notification, not later calls in that room.
 Both apps treat a signed response arriving after the original alert deadline as
 unavailable even if the server still reports a live ring.
+On iOS, foreground notification cleanup removes already-expired hints before
+network reads and retains a shorter signed deadline for the active session.
+A subsequent offline refresh cannot extend that deadline.
 
 The native direct-call offer also records a short-lived device alert job in its own queue. Delivery rechecks that the call is still unanswered, both sessions are valid, the Spark remains accepted, the room is not blocked or muted, and quiet hours and presence permit a ring. Legacy calls never enqueue these Go-native alerts.
 

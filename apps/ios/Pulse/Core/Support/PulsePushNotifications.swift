@@ -34,6 +34,12 @@ public enum PulsePushNotifications {
     @MainActor private static var desiredBadge = 0
     @MainActor private static var appliedBadge: Int?
     @MainActor private static var badgeTask: Task<Void, Never>?
+    private struct CallAlertDeadline {
+        let until: Date
+        let retainUntil: Date
+    }
+    @MainActor private static var callAlertDeadlineGeneration: UUID?
+    @MainActor private static var callAlertDeadlines: [String: CallAlertDeadline] = [:]
 
     /// Serialize writes: an older completion must not overwrite the newest
     /// account's badge. The OS still owns whether badge permission is enabled.
@@ -150,42 +156,74 @@ public enum PulsePushNotifications {
     /// Unknown transport/auth results keep the alert. Return the nearest
     /// deadline so the foreground can also sweep a ring that simply expires.
     @MainActor
-    static func reconcileDeliveredCallAlerts(using client:PulseAPIClient,isCurrent:()->Bool) async -> Date? {
+    static func reconcileDeliveredCallAlerts(using client: PulseAPIClient, generation: UUID,
+                                             isCurrent: () -> Bool) async -> Date? {
         let center=UNUserNotificationCenter.current()
         let origin=client.baseURL.absoluteString
-        let delivered=await center.deliveredNotifications()
-        guard !Task.isCancelled,isCurrent() else{return nil}
-        var nextExpiry:Date?
-        var proofReads=0
-        for notification in delivered {
-            guard !Task.isCancelled,isCurrent() else{return nil}
-            guard let alert=PulseNativeCallAlert.decode(notification.request.content.userInfo,allowExpired:true),
-                  alert.matchesScope(owner:client.userId,gateway:origin) else{continue}
-            let id=notification.request.identifier
-            var retract=alert.expires<=Date()
-            if !retract,proofReads<16 {
-                proofReads+=1
-                do { retract=(try await client.nativeCallAlertState(alert))==nil }
-                catch { /* No proof; expiry remains independently authoritative. */ }
-            }
-            guard !Task.isCancelled,isCurrent() else{return nil}
-            if retract || alert.expires<=Date(){
-                // Never let an older proof remove a replacement delivered
-                // while we were waiting on the network.
-                let latest=await center.deliveredNotifications()
-                guard !Task.isCancelled,isCurrent() else{return nil}
-                if latest.contains(where:{item in
-                    guard item.request.identifier==id,
-                          let observed=PulseNativeCallAlert.decode(item.request.content.userInfo,allowExpired:true) else{return false}
-                    return observed.identity==alert.identity
-                }){
-                    center.removeDeliveredNotifications(withIdentifiers:[id])
-                }
-            }else if nextExpiry.map({alert.expires<$0}) ?? true{
-                nextExpiry=alert.expires
-            }
+        let delivered = await center.deliveredNotifications()
+        guard !Task.isCancelled, isCurrent() else { return nil }
+        if callAlertDeadlineGeneration != generation {
+            callAlertDeadlines.removeAll()
+            callAlertDeadlineGeneration = generation
         }
-        return nextExpiry
+        let now = Date()
+        callAlertDeadlines = callAlertDeadlines.filter { $0.value.retainUntil > now }
+        let scoped = delivered.compactMap { notification -> (id: String, alert: PulseNativeCallAlert)? in
+            guard let alert = PulseNativeCallAlert.decode(notification.request.content.userInfo, allowExpired: true),
+                  alert.matchesScope(owner: client.userId, gateway: origin) else { return nil }
+            return (notification.request.identifier, alert)
+        }
+        func deadline(_ alert: PulseNativeCallAlert) -> Date {
+            min(alert.expires, callAlertDeadlines[alert.identity]?.until ?? alert.expires)
+        }
+        func shorten(_ alert: PulseNativeCallAlert, until: Date) {
+            let key = alert.identity
+            let previous = callAlertDeadlines[key]
+            if previous == nil, callAlertDeadlines.count >= 256,
+               let evicted = callAlertDeadlines.min(by: { $0.value.retainUntil < $1.value.retainUntil })?.key {
+                callAlertDeadlines.removeValue(forKey: evicted)
+            }
+            callAlertDeadlines[key] = CallAlertDeadline(until: min(deadline(alert), until),
+                retainUntil: max(alert.expires, previous?.retainUntil ?? alert.expires))
+        }
+        // Expired alerts never wait behind signed network reads. Recheck the
+        // exact payload after awaiting the OS so a replacement cannot be removed.
+        func removeExpired() async {
+            let expired = Set(scoped.lazy.filter { deadline($0.alert) <= Date() }.map { $0.id })
+            guard !expired.isEmpty else { return }
+            let latest = await center.deliveredNotifications()
+            guard !Task.isCancelled, isCurrent() else { return }
+            let identifiers = latest.compactMap { item -> String? in
+                let id = item.request.identifier
+                guard expired.contains(id),
+                      let alert = PulseNativeCallAlert.decode(item.request.content.userInfo, allowExpired: true),
+                      scoped.contains(where: { $0.id == id && $0.alert.identity == alert.identity }),
+                      deadline(alert) <= Date() else { return nil }
+                return id
+            }
+            if !identifiers.isEmpty { center.removeDeliveredNotifications(withIdentifiers: identifiers) }
+        }
+        await removeExpired()
+        let budgetEnd = ProcessInfo.processInfo.systemUptime + 2
+        var checked = Set<String>()
+        for item in scoped.sorted(by: { deadline($0.alert) < deadline($1.alert) }) {
+            guard !Task.isCancelled, isCurrent() else { return nil }
+            let alert = item.alert
+            if deadline(alert) <= Date() || !checked.insert(alert.identity).inserted { continue }
+            let timeout = min(0.8, budgetEnd - ProcessInfo.processInfo.systemUptime, deadline(alert).timeIntervalSinceNow)
+            guard timeout >= 0.15, checked.count <= 16 else { break }
+            do {
+                let proof = try await client.nativeCallAlertState(alert, timeoutCap: timeout)
+                guard !Task.isCancelled, isCurrent() else { return nil }
+                shorten(alert, until: proof ?? Date())
+            } catch is CancellationError {
+                return nil
+            } catch { /* A transient failure cannot extend a known deadline. */ }
+        }
+        await removeExpired()
+        guard !Task.isCancelled, isCurrent() else { return nil }
+        let after = Date()
+        return scoped.map { deadline($0.alert) }.filter { $0 > after }.min()
     }
 
     @MainActor
