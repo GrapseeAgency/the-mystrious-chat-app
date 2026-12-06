@@ -992,6 +992,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @Environment(\.scenePhase) private var scenePhase
  @State private var opened=false
  @State private var page:AnuxeveGlobalPage?
+ @State private var pageDeadline:ContinuousClock.Instant?
  @State private var before=""
  @State private var newerCursors:[String]=[]
  @State private var revision=0
@@ -1015,6 +1016,23 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
  @State private var globalTailVisible=false
  private var busy:Bool{intent != nil || recoveryCheck != nil}
  private var journal:PulseGlobalSendJournal{.init(owner:scope.owner,gateway:scope.gateway)}
+ private func freshPage()->AnuxeveGlobalPage? {
+  guard opened,owns(session.api),let deadline=pageDeadline,deadline > ContinuousClock().now else{return nil}
+  return page
+ }
+ private func mayDispatch(_ action:AnuxeveGlobalAction)->Bool {
+  if action.action=="leave" { return true }
+  guard let reviewed=freshPage(),!reviewed.suspended else{return false}
+  if action.action=="join" { return !reviewed.joined && reviewed.rulesVersion==action.rulesVersion }
+  guard reviewed.joined else{return false}
+  switch action.action {
+  case "send":return true
+  case "report":return reviewed.messages.contains{$0.id==action.messageId && $0.authorId != scope.owner}
+  case "remove":return reviewed.canRemoveOwnMessages==true &&
+      reviewed.messages.contains{$0.id==action.messageId && $0.authorId==scope.owner}
+  default:return false
+  }
+ }
 
  var body:some View{
   VStack(alignment:.leading,spacing:12){
@@ -1050,7 +1068,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
      }
      .buttonStyle(.borderless)
     }
-    if let p=page{
+    if let p=freshPage(){
      if !p.joined{
       Text("Global Chat").font(.headline)
       Text("Your display name, username and messages are visible to joined members. Do not share private information, harass others or post spam. Leaving does not erase published messages.").font(.caption)
@@ -1085,7 +1103,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
         Button("Jump to newest"){proxy.scrollTo("global-chat-newest",anchor:.bottom)}.disabled(busy)
        }
       }.id(before)
-      if let cursor=p.nextCursor{Button("Older messages"){older(cursor)}.disabled(busy)}
+      if let cursor=p.nextCursor{Button("Older messages"){if freshPage()?.nextCursor==cursor{older(cursor)}}.disabled(busy)}
       if p.suspended{Text("Sending is suspended.")}
       else{
        let content=AnuxeveGlobalText.trimmed(draft)
@@ -1121,8 +1139,16 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
   }
   .onChange(of:scenePhase){_,phase in
    if phase != .active {
-    page=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil
+    page=nil;pageDeadline=nil;pageError=nil;intent=nil;recoveryCheck=nil;removeId=nil;cancelReview=nil
    }
+  }
+  .task(id:pageDeadline) {
+   guard let deadline=pageDeadline else{return}
+   let clock=ContinuousClock()
+   do{try await clock.sleep(until:deadline,tolerance:.zero)}catch{return}
+   guard !Task.isCancelled,pageDeadline==deadline else{return}
+   page=nil;pageDeadline=nil;removeId=nil
+   if opened,owns(session.api){pageError="Feed access needs a fresh confirmation."}
   }
   .task(id:"\(opened):\(trackingRevision):\(scenePhase)"){
    let api=session.api
@@ -1137,13 +1163,22 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    var failures=0
    while owns(api){
     do{
-     let r=try await api.anuxeveGlobalPage(before:cursor,known:page)
+     let started=ContinuousClock().now
+     let r=try await api.anuxeveGlobalPage(before:cursor,known:freshPage())
      guard owns(api),opened,!busy,before==cursor else{return}
-     page=r;pageError=r==nil ? "Global Chat is not available.":nil
-     failures=r==nil ? min(failures+1,3):0
+     if let r {
+      let deadline=started.advanced(by:.seconds(r.joined && !r.suspended ? 12 : 25))
+      if deadline > ContinuousClock().now {
+       page=r;pageDeadline=deadline;pageError=nil;failures=0
+      }else{
+       page=nil;pageDeadline=nil;pageError="Feed access needs a fresh confirmation.";failures=min(failures+1,3)
+      }
+     }else{
+      page=nil;pageDeadline=nil;pageError="Global Chat is not available.";failures=min(failures+1,3)
+     }
     }catch{
      guard owns(api),opened,!busy,before==cursor else{return}
-     page=nil;pageError="Global Chat unavailable.";failures=min(failures+1,3)
+     page=nil;pageDeadline=nil;pageError="Global Chat unavailable.";failures=min(failures+1,3)
     }
     if let id=removeId,page?.messages.contains(where:{$0.id==id}) != true {removeId=nil}
     let seconds=failures>0 ? (5 << (failures-1)) : (page?.joined==true&&page?.suspended==false ? 5:15)
@@ -1155,6 +1190,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    guard let action=intent,opened,owns(api) else{return}
    defer{if sameScope(api),intent==action{intent=nil}}
    actionError=nil;notice=nil
+   guard mayDispatch(action) else{actionError="Refresh the feed before trying again.";return}
    if action.action=="send"{
     guard trackingReady,let key=action.clientId,pendingSend==nil||pendingSend==key else{return}
     do{try journal.record(key);pendingSend=key}
@@ -1230,7 +1266,7 @@ private struct ScopedAnuxeveGlobalChatPanel:View {
    }}
   }
  }
- private func navigate(_ cursor:String){before=cursor;page=nil;pageError=nil;removeId=nil;cancelReview=nil}
+ private func navigate(_ cursor:String){before=cursor;page=nil;pageDeadline=nil;pageError=nil;removeId=nil;cancelReview=nil}
  private func latest(){newerCursors=[];navigate("")}
  private func older(_ cursor:String){
   guard cursor != before else {return}

@@ -20,6 +20,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  val bound=remember(repository,boundary){repository.boundToCurrentAccount()}
  var open by remember(bound,boundary){mutableStateOf(false)}
  var page by remember(bound,boundary){mutableStateOf<AnuxeveGlobalPage?>(null)}
+ var pageDeadline by remember(bound,boundary){mutableStateOf(0L)}
  var before by remember(bound,boundary){mutableStateOf("")}
  var newerCursors by remember(bound,boundary){mutableStateOf(emptyList<String>())}
  var pageError by remember(bound,boundary){mutableStateOf<String?>(null)}
@@ -40,6 +41,17 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  val lifecycle by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
  fun current()=repository.globalChatScope()==boundary&&bound.globalChatScope()==boundary
  fun foreground()=lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED
+ fun freshPage():AnuxeveGlobalPage?=page.takeIf{open&&current()&&foreground()&&
+    pageDeadline>android.os.SystemClock.elapsedRealtime()}
+ LaunchedEffect(bound,boundary,pageDeadline){
+  val deadline=pageDeadline
+  if(deadline==0L)return@LaunchedEffect
+  delay((deadline-android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+  if(pageDeadline==deadline){
+   page=null;pageDeadline=0L;report=null;remove=null
+   if(open&&foreground()&&current())pageError="Feed access needs a fresh confirmation."
+  }
+ }
  LaunchedEffect(bound,boundary,open,trackingRevision,lifecycle){
   trackingReady=false
   if(!open||!foreground()||!current())return@LaunchedEffect
@@ -54,19 +66,23 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  }
  LaunchedEffect(bound,boundary,open,before,revision,busy,lifecycle){
   if(!open||lifecycle!=androidx.lifecycle.Lifecycle.State.RESUMED){
-   page=null;pageError=null;report=null;remove=null;cancelReview=null
+   page=null;pageDeadline=0L;pageError=null;report=null;remove=null;cancelReview=null
    return@LaunchedEffect
   }
   if(busy)return@LaunchedEffect
   val cursor=before
   var failures=0
   while(current()){
-   val r=bound.anuxeveGlobalPage(boundary,cursor,page)
+   val started=android.os.SystemClock.elapsedRealtime()
+   val r=bound.anuxeveGlobalPage(boundary,cursor,freshPage())
    currentCoroutineContext().ensureActive()
    if(!current()||!open||!foreground()||busy||before!=cursor)return@LaunchedEffect
-   val refreshed=r.getOrNull()
+   val result=r.getOrNull()
+   val deadline=started+(if(result?.joined==true&&!result.suspended)12_000L else 25_000L)
+   val refreshed=result?.takeIf{deadline>android.os.SystemClock.elapsedRealtime()}
+   pageDeadline=if(refreshed!=null)deadline else 0L
    page=refreshed
-   pageError=if(refreshed!=null)null else r.exceptionOrNull()?.message?:"Global Chat is not available."
+   pageError=if(refreshed!=null)null else r.exceptionOrNull()?.message?:"Feed access needs a fresh confirmation."
    if(refreshed==null||!refreshed.joined||refreshed.suspended){report=null;remove=null}
    if(report!=null&&refreshed?.messages?.any{it.id==report}!=true)report=null
    if(remove!=null&&refreshed?.messages?.any{it.id==remove}!=true)remove=null
@@ -74,7 +90,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
    delay(if(failures>0)5_000L*(1 shl (failures-1)) else if(refreshed!=null&&refreshed.joined&&!refreshed.suspended)5_000L else 15_000L)
   }
  }
- fun navigate(cursor:String){before=cursor;page=null;pageError=null;report=null;remove=null;cancelReview=null}
+ fun navigate(cursor:String){before=cursor;page=null;pageDeadline=0L;pageError=null;report=null;remove=null;cancelReview=null}
  fun latest(){newerCursors=emptyList();navigate("")}
  fun older(cursor:String){
   if(cursor==before)return
@@ -88,6 +104,17 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
  }
  fun act(action:AnuxeveGlobalAction){
   if(busy||!open||!foreground()||!current())return
+  val reviewed=freshPage()
+  val eligible=when(action.action){
+   "leave" -> true
+   "join" -> reviewed!=null&&!reviewed.joined&&!reviewed.suspended&&reviewed.rulesVersion==action.rulesVersion
+   "send" -> reviewed?.joined==true&&!reviewed.suspended
+   "report" -> reviewed?.joined==true&&!reviewed.suspended&&reviewed.messages.any{it.id==action.messageId&&it.authorId!=owner}
+   "remove" -> reviewed?.joined==true&&!reviewed.suspended&&reviewed.canRemoveOwnMessages&&
+       reviewed.messages.any{it.id==action.messageId&&it.authorId==owner}
+   else -> false
+  }
+  if(!eligible){actionError="Refresh the feed before trying again.";return}
   val messageKey=action.clientId
   if(action.action=="send"&&(!trackingReady||messageKey==null||
      (pendingSend!=null&&pendingSend!=messageKey)))return
@@ -196,7 +223,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
     TextButton(onClick={latest()},enabled=!busy){Text("Latest")}
     if(newerCursors.isNotEmpty())TextButton(onClick={newer()},enabled=!busy){Text("Newer messages")}
    }
-   val p=page
+   val p=freshPage()
    if(p==null){if(pageError==null)CircularProgressIndicator() else TextButton(onClick={revision++}){Text("Retry feed")}}
    else if(!p.joined){
     Text("Global Chat",style=MaterialTheme.typography.titleLarge)
@@ -228,7 +255,7 @@ internal fun AnuxeveGlobalChatPanel(repository:PulseRepository,owner:String){
       scope.launch{timeline.scrollToItem(0)}
      }){Text("Jump to newest")}
     }
-    p.nextCursor?.let{cursor->TextButton(onClick={older(cursor)},enabled=!busy){Text("Older messages")}}
+    p.nextCursor?.let{cursor->TextButton(onClick={if(freshPage()?.nextCursor==cursor)older(cursor)},enabled=!busy){Text("Older messages")}}
     if(p.suspended)Text("Sending is suspended.")
     else{
      val content=AnuxeveGlobalText.trimmed(draft)
