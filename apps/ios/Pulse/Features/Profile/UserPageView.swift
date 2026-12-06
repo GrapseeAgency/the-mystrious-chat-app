@@ -38,6 +38,9 @@ struct UserPageView: View {
 
     @State private var messageTask: Task<Void, Never>?
     @State private var blockTask: Task<Void, Never>?
+    @State private var roomTask: Task<Void, Never>?
+    @State private var openingSharedRoom: String?
+    @State private var sharedRoomError: String?
     @State private var profileRetry=0
     @State private var retryingProfile=false
     @State private var presenceFresh=false
@@ -59,6 +62,20 @@ struct UserPageView: View {
         seasonal ? AnyShapeStyle(profileAccent) : AnyShapeStyle(PulseTheme.brandGradient)
     }
     @StateObject private var model = UserPageModel()
+
+    private struct ProfileReadKey: Equatable {
+        let scope: PulseProfileSignedScope?
+        let phase: ScenePhase
+        let retry: Int
+    }
+    private var profileScope: PulseProfileSignedScope? {
+        PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:userId)
+    }
+    private var sharedRoomScope: PulseProfileSignedScope? {
+        guard scenePhase == .active, model.isConfigured(epoch: session.sessionGeneration,target:userId),
+              model.user?.id == userId, model.blockKnown, !model.blocked, session.viewer?.id != userId else { return nil }
+        return profileScope
+    }
 
     var body: some View {
         Group {
@@ -93,24 +110,44 @@ struct UserPageView: View {
         .tint(profileAccent)
         .navigationTitle(model.user?.name ?? "Profile")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: "\(session.sessionGeneration)-\(userId)-\(scenePhase)-\(profileRetry)") {
+        .task(id: ProfileReadKey(scope:profileScope,phase:scenePhase,retry:profileRetry)) {
             presenceFresh=false
-            guard scenePhase == .active else { return }
+            guard scenePhase == .active,let scope=profileScope else { return }
             let epoch=session.sessionGeneration
             model.configure(session: session, userId: userId)
             await model.load()
-            guard !Task.isCancelled,scenePhase == .active,model.isConfigured(epoch:epoch,target:userId) else{return}
+            guard !Task.isCancelled,scenePhase == .active,profileScope==scope,model.isConfigured(epoch:epoch,target:userId) else{return}
             presenceFresh=model.user?.id==userId
             retryingProfile=false
             while !Task.isCancelled {
                 do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                 await model.refreshProfile()
-                guard !Task.isCancelled,scenePhase == .active,model.isConfigured(epoch:epoch,target:userId) else{return}
+                guard !Task.isCancelled,scenePhase == .active,profileScope==scope,model.isConfigured(epoch:epoch,target:userId) else{return}
                 presenceFresh=model.user?.id==userId
             }
         }
+        .task(id: sharedRoomScope) {
+            guard !Task.isCancelled else { return }
+            model.retireSharedRooms()
+            guard let scope = sharedRoomScope else { return }
+            while !Task.isCancelled && sharedRoomScope == scope {
+                await model.refreshSharedRooms()
+                do { try await Task.sleep(for: .seconds(15)) } catch { return }
+            }
+        }
+        .task(id: model.sharedRoomsUntil) {
+            guard let deadline = model.sharedRoomsUntil else { return }
+            do { try await ContinuousClock().sleep(until:deadline,tolerance:.zero) } catch { return }
+            if !Task.isCancelled { model.expireSharedRooms(at:deadline) }
+        }
+        .onChange(of: sharedRoomScope) { _, _ in
+            roomTask?.cancel();roomTask=nil;openingSharedRoom=nil;sharedRoomError=nil
+        }
         .onChange(of:scenePhase){_,phase in if phase != .active{presenceFresh=false}}
-        .onDisappear { presenceFresh=false;messageTask?.cancel();blockTask?.cancel() }
+        .onDisappear {
+            presenceFresh=false
+            messageTask?.cancel();blockTask?.cancel();roomTask?.cancel();model.retireSharedRooms()
+        }
         .onChange(of: session.sessionGeneration) { _, _ in messageTask?.cancel(); blockTask?.cancel() }
     }
 
@@ -344,7 +381,7 @@ struct UserPageView: View {
 
     @ViewBuilder
     private var roomsInCommon: some View {
-        if !model.sharedRooms.isEmpty {
+        if sharedRoomScope != nil, !model.sharedRooms.isEmpty || sharedRoomError != nil {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Rooms in common")
                     .font(.system(size: 11, weight: .semibold))
@@ -352,9 +389,18 @@ struct UserPageView: View {
                     .foregroundStyle(PulseTheme.textSecondary)
                 ForEach(Array(model.sharedRooms.prefix(3)), id: \.id) { room in
                     Button {
+                        guard let scope=sharedRoomScope,roomTask==nil else{return}
                         PulseHaptics.tap()
                         messageTask?.cancel()
-                        onOpenRoom(room)
+                        sharedRoomError=nil
+                        openingSharedRoom=room.id
+                        roomTask=Task {
+                            let reviewed=await model.confirmSharedRoom(room.id)
+                            guard !Task.isCancelled,sharedRoomScope==scope,openingSharedRoom==room.id else{return}
+                            roomTask=nil;openingSharedRoom=nil
+                            if let reviewed{onOpenRoom(reviewed)}
+                            else{sharedRoomError="This room couldn’t be confirmed as shared."}
+                        }
                     } label: {
                         HStack(spacing: 10) {
                             RowAvatar(name: room.name ?? "Group", colorName: nil, photoPath: room.photo, size: 32, groupID: room.id)
@@ -363,14 +409,21 @@ struct UserPageView: View {
                                 .foregroundStyle(PulseTheme.titleOnPanel)
                                 .lineLimit(1)
                             Spacer()
-                            Text("\(room.members.count) \(room.members.count == 1 ? "member" : "members")")
-                                .font(.system(size: 11))
-                                .foregroundStyle(PulseTheme.textTertiary)
+                            if openingSharedRoom==room.id {
+                                ProgressView().controlSize(.small).accessibilityLabel("Confirming room access")
+                            }else{
+                                Text("\(room.members.count) \(room.members.count == 1 ? "member" : "members")")
+                                    .font(.system(size: 11))
+                                    .foregroundStyle(PulseTheme.textTertiary)
+                            }
                         }
                         .padding(8)
                         .background(RoundedRectangle(cornerRadius: 12).fill(PulseTheme.rowFill))
                     }
-                    .buttonStyle(PulseButtonStyle())
+                    .buttonStyle(PulseButtonStyle()).disabled(roomTask != nil)
+                }
+                if let sharedRoomError {
+                    Text(sharedRoomError).font(.caption).foregroundStyle(.secondary)
                 }
                 if model.sharedRooms.count > 3 {
                     Text("+\(model.sharedRooms.count - 3) more")
@@ -493,6 +546,9 @@ final class UserPageModel: ObservableObject {
     @Published private(set) var blockKnown = false
     private var reviewedBlockedAt: String?
     @Published private(set) var sharedRooms: [WireConversationSummary] = []
+    @Published private(set) var sharedRoomsUntil: ContinuousClock.Instant?
+    private var sharedRoomsRequest=UUID()
+    private var openingRoom:UUID?
     @Published private(set) var messaging = false
     @Published private(set) var blockBusy = false
     @Published private(set) var errorText: String?
@@ -501,24 +557,28 @@ final class UserPageModel: ObservableObject {
     private weak var session: PulseSession?
     private var userId = ""
     private var configuredEpoch: UUID?
+    private var configuredScope: PulseProfileSignedScope?
     private var blockRevision: UInt = 0
     private var profileRevision = UUID()
     private var profileRequest = UUID()
     private var serverProfileRevision: Int64?
 
     func isConfigured(epoch: UUID, target: String) -> Bool {
-        configuredEpoch == epoch && userId == target
+        guard configuredEpoch==epoch,userId==target,let session,let configuredScope else{return false}
+        return configuredScope==PulseProfileSignedScope(epoch,session.api,viewer:session.viewer?.id,subject:target)
     }
 
     func configure(session: PulseSession, userId: String) {
-        guard configuredEpoch != session.sessionGeneration || self.userId != userId else { return }
+        guard let scope=PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:userId),
+              configuredScope != scope else{return}
+        configuredScope=scope
         configuredEpoch = session.sessionGeneration
         profileRevision = UUID()
         profileRequest = UUID(); serverProfileRevision = nil
         blockRevision &+= 1
         self.session = session
         self.userId = userId
-        user = nil; stats = nil; statsFailed = false; sharedRooms = []; errorText = nil
+        user = nil; stats = nil; statsFailed = false; retireSharedRooms(); errorText = nil
         blocked = false; blockKnown = false; blockBusy = false; reviewedBlockedAt = nil
     }
 
@@ -548,10 +608,54 @@ final class UserPageModel: ObservableObject {
             guard isCurrent(), session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) else { return }
             if blockTicket == blockRevision { blocked = state.blocked; reviewedBlockedAt = state.blockedAt; blockKnown = true }
         }
-        guard isCurrent() else { return }
-        if user != nil, sharedRooms.isEmpty, let mine = try? await api.conversations() {
-            guard isCurrent() else { return }
-            sharedRooms = mine.filter { $0.isGroup && $0.members.contains(where: { $0.id == target }) }
+    }
+
+    func retireSharedRooms() {
+        sharedRoomsRequest=UUID();openingRoom=nil;sharedRoomsUntil=nil;sharedRooms=[]
+    }
+
+    func expireSharedRooms(at deadline:ContinuousClock.Instant) {
+        if sharedRoomsUntil==deadline { sharedRoomsUntil=nil;sharedRooms=[] }
+    }
+
+    func refreshSharedRooms() async {
+        if openingRoom==nil { _=await readSharedRooms(force:false) }
+    }
+
+    func confirmSharedRoom(_ id:String) async -> WireConversationSummary? {
+        guard openingRoom==nil,let deadline=sharedRoomsUntil,deadline>ContinuousClock().now,
+              sharedRooms.contains(where:{$0.id==id}) else{return nil}
+        let operation=UUID()
+        openingRoom=operation
+        defer{if openingRoom==operation{openingRoom=nil}}
+        return await readSharedRooms(force:true)?.first(where:{$0.id==id})
+    }
+
+    private func readSharedRooms(force:Bool) async -> [WireConversationSummary]? {
+        guard let session,let store=session.store else{return nil}
+        let api=session.api, epoch=session.sessionGeneration,target=userId,profileTicket=profileRevision,ticket=UUID()
+        sharedRoomsRequest=ticket
+        func owns() -> Bool {
+            !Task.isCancelled && sharedRoomsRequest==ticket && isConfigured(epoch:epoch,target:target) &&
+                profileRevision==profileTicket && blockKnown && !blocked && !blockBusy &&
+                user?.id==target && target != api.userId &&
+                session.ownsSignedRoomRead(api,generation:epoch,store:store)
+        }
+        guard owns() else{return nil}
+        let clock=ContinuousClock()
+        let deadline=clock.now.advanced(by:.seconds(25))
+        do {
+            let inbox=try await session.refreshCanonicalInbox(client:api,epoch:epoch,store:store,reuseRecent:!force)
+            guard owns() else{return nil}
+            guard let inbox,deadline>clock.now else{retireSharedRooms();return nil}
+            let shared=inbox.filter{ room in
+                room.isGroup && room.members.contains(where:{$0.id==api.userId}) && room.members.contains(where:{$0.id==target})
+            }
+            sharedRoomsUntil=deadline;sharedRooms=shared
+            return shared
+        }catch{
+            if owns(){retireSharedRooms()}
+            return nil
         }
     }
 
@@ -583,7 +687,7 @@ final class UserPageModel: ObservableObject {
             guard isCurrent() else { return }
             user = nil
             stats = nil
-            sharedRooms = []
+            retireSharedRooms()
             errorText = "Profile access could not be confirmed."
         }
     }
@@ -662,7 +766,7 @@ final class UserPageModel: ObservableObject {
             if blocked {
                 user = nil
                 stats = nil
-                sharedRooms = []
+                retireSharedRooms()
             } else {
                 await refreshProfile(allowDuringConfirmedChange: true)
             }
