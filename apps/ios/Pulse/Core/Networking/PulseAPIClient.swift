@@ -2620,18 +2620,24 @@ public struct PulseAPIClient: Sendable {
     }
 
     public func safetyState(peerId: String) async throws -> WireSafetyState {
-        let request = URLRequest(url: url("/api/users/\(q(peerId))/safety?userId=\(q(userId))"))
-        return try confirmedSafety(try await send(request), peer: peerId)
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var request = URLRequest(url: url("/api/users/\(q(peerId))/safety?userId=\(q(userId))"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData)
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        return try confirmedSafety(try await send(request, rejectsRedirects: true), peer: peerId)
     }
 
     public func verifySafety(peerId: String) async throws -> WireSafetyVerdict {
-        let data = try await postRaw("/api/users/\(q(peerId))/safety", body: ["userId": userId])
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await postRaw("/api/users/\(q(peerId))/safety", body: ["userId": userId], rejectsRedirects: true)
         let state = try confirmedSafety(data, peer: peerId, desired: true)
         return WireSafetyVerdict(verified: state.verified, verifiedAt: state.verifiedAt)
     }
 
     public func resetSafety(peerId: String) async throws {
-        let data = try await deleteRaw("/api/users/\(q(peerId))/safety?userId=\(q(userId))", body: ["userId": userId])
+        guard authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        let data = try await deleteRaw("/api/users/\(q(peerId))/safety?userId=\(q(userId))",
+                                       body: ["userId": userId], rejectsRedirects: true)
         _ = try confirmedSafety(data, peer: peerId, desired: false)
     }
 

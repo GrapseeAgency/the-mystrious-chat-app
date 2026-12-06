@@ -10909,15 +10909,15 @@ class PulseRepositoryImpl constructor(
     }
 
     override suspend fun safetyState(peerId: String): Result<SafetyState> =
-        ownedPeerRequest { api.safetyState(peerId, it) }.map {
+        signedRoomAttention { bound, owner -> bound.safetyState(peerId, owner) }.map {
             SafetyState(it.peerId, it.safetyNumber, it.verified, it.verifiedAt)
         }
 
     private suspend fun changePeerVerification(peerId: String, desired: Boolean): Result<SafetyState> =
-        ownedPeerRequest { owner ->
-            when (val receipt = if (desired) api.safetyVerify(peerId, owner) else api.safetyUnverify(peerId, owner)) {
+        signedRoomAttention { bound, owner ->
+            when (val receipt = if (desired) bound.safetyVerify(peerId, owner) else bound.safetyUnverify(peerId, owner)) {
                 is PulseResult.Failure -> receipt
-                is PulseResult.Success -> api.safetyState(peerId, owner)
+                is PulseResult.Success -> bound.safetyState(peerId, owner)
             }
         }.mapCatching {
             check(it.verified == desired) { "Comparison state changed. Refresh before retrying." }

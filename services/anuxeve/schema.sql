@@ -1840,3 +1840,14 @@ CREATE TABLE IF NOT EXISTS native_account_report_operations (
 CREATE INDEX IF NOT EXISTS native_account_report_operations_rate_idx
  ON native_account_report_operations(reporter_id,accepted_at DESC);
 COMMIT;
+
+BEGIN;
+-- A private account-comparison checkmark, not an encryption key or grant.
+CREATE TABLE IF NOT EXISTS native_account_comparison_marks (
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ peer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ marked_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(owner_id,peer_id),
+ CHECK(owner_id<>peer_id)
+);
+COMMIT;
