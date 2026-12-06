@@ -364,69 +364,105 @@ struct RoomInfoSheet: View {
 
 
 @MainActor
-private struct AnuxeveDmDeletionSection:View{
-    @ObservedObject var session:PulseSession
+private struct AnuxeveDmDeletionSection: View {
+    @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var scenePhase
-    let room:String
-    @State private var receipt:AnuxeveDmDeletion?
-    @State private var armed:AnuxeveDmDeletion?
-    @State private var intent:AnuxeveDmDeletion?
-    @State private var error:String?
-    @State private var retry=0
-    var body:some View{
-        if let current=receipt,current.state=="active"{
-            Section("Delete chat for both"){
-                Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.").font(.caption).foregroundStyle(.secondary)
-                if current.eligible != true{Text(current.reason ?? "Deletion unavailable").font(.caption)}
-                else if armed==nil{Button("Review deletion",role:.destructive){armed=current}}
-                else{
+    let room: String
+
+    private struct Review {
+        let id = UUID()
+        let snapshot: AnuxeveDmDeletion
+        let api: PulseAPIClient
+        let epoch: UUID
+        let store: PulseStore
+    }
+
+    @State private var receipt: Review?
+    @State private var armed: Review?
+    @State private var intent: Review?
+    @State private var error: String?
+    @State private var retry = 0
+
+    var body: some View {
+        if let shown = receipt, shown.snapshot.state == "active", owns(shown) {
+            Section("Delete chat for both") {
+                Text("Permanently removes the server chat history for both participants. Exported copies and already-delivered notifications cannot be recalled.")
+                    .font(.caption).foregroundStyle(.secondary)
+                if shown.snapshot.eligible != true {
+                    Text(shown.snapshot.reason ?? "Deletion unavailable").font(.caption)
+                } else if armed == nil {
+                    Button("Review deletion", role: .destructive) {
+                        if owns(shown), scenePhase == .active { armed = shown; error = nil }
+                    }.disabled(intent != nil)
+                } else {
                     Text("This cannot be undone.").foregroundStyle(.red)
-                    Button("Cancel"){armed=nil}.disabled(intent != nil)
-                    Button(intent==nil ? "Delete for both":"Deleting…",role:.destructive){intent=armed}.disabled(intent != nil)
+                    Button("Cancel") { armed = nil }.disabled(intent != nil)
+                    Button(intent == nil ? "Delete for both" : "Deleting…", role: .destructive) {
+                        guard let armed, intent == nil, owns(armed), scenePhase == .active,
+                              receipt?.snapshot == armed.snapshot else { return }
+                        intent = armed
+                    }.disabled(intent != nil)
                 }
-                if let error{Text(error).font(.caption).foregroundStyle(.red)}
+                if let error { Text(error).font(.caption).foregroundStyle(.red) }
             }
-        }else if let error{
-            Section{Text(error).font(.caption);Button("Retry"){retry+=1}}
+        } else if let error {
+            Section { Text(error).font(.caption); Button("Retry") { retry += 1 } }
         }
-        // A stable invisible host maintains the status task even before the first response.
-        Color.clear.frame(height:0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
-            .task(id:"\(session.sessionGeneration):\(room):\(retry):\(intent != nil):\(scenePhase)"){
+
+        Color.clear.frame(height: 0).listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+            .task(id: "\(session.sessionGeneration):\(room):\(retry):\(intent != nil):\(scenePhase)") {
                 guard scenePhase == .active else {
-                    armed=nil
-                    if intent==nil{receipt=nil}
+                    armed = nil
+                    if intent == nil { receipt = nil }
                     return
                 }
-                guard intent==nil else{return}
-                let epoch=session.sessionGeneration,api=session.api
-                while !Task.isCancelled && session.sessionGeneration==epoch{
-                    do{
-                        let next=try await api.anuxeveDmDeletion(room:room)
-                        guard owns(epoch,api) else{return}
-                        if let next,next.state=="deleted"{try session.acceptDmRetirement(next,epoch:epoch);return}
-                        receipt=next
-                        if armed?.updatedAt != next?.updatedAt || armed?.metadataRev != next?.metadataRev || next?.eligible != true{armed=nil}
-                    }catch{guard owns(epoch,api) else{return};receipt=nil;armed=nil;self.error="Deletion status unavailable."}
-                    do{try await Task.sleep(nanoseconds:15_000_000_000)}catch{return}
+                guard intent == nil, let store = session.store else { return }
+                let epoch = session.sessionGeneration, api = session.api
+                func current() -> Bool {
+                    !Task.isCancelled && scenePhase == .active &&
+                        session.ownsSignedRoomRead(api, generation: epoch, store: store)
+                }
+                while current() {
+                    do {
+                        let next = try await api.anuxeveDmDeletion(room: room)
+                        guard current() else { return }
+                        if let next, next.state == "deleted" {
+                            try session.acceptDmRetirement(next, epoch: epoch)
+                            return
+                        }
+                        receipt = next.map { Review(snapshot: $0, api: api, epoch: epoch, store: store) }
+                        error = nil
+                        if armed?.snapshot != next || next?.eligible != true { armed = nil }
+                    } catch {
+                        guard current() else { return }
+                        receipt = nil; armed = nil; self.error = "Deletion status unavailable."
+                    }
+                    do { try await Task.sleep(for: .seconds(15)) } catch { return }
                 }
             }
-            .task(id:intent){
-                guard let snapshot=intent else{return}
-                let epoch=session.sessionGeneration,api=session.api
-                defer{if owns(epoch,api){intent=nil;armed=nil}}
-                do{
-                    let result=try await api.anuxeveDeleteDm(snapshot)
-                    guard owns(epoch,api) else{return}
-                    try session.acceptDmRetirement(result,epoch:epoch)
-                }catch{
-                    if owns(epoch,api){
-                        receipt=nil
-                        self.error=(error as? PulseAPIClient.Failure)?.message ?? "Deletion not confirmed. Refresh before trying again."
-                    }
+            .task(id: intent?.id) {
+                guard let action = intent else { return }
+                defer {
+                    if intent?.id == action.id { intent = nil; armed = nil }
                 }
+                guard owns(action), scenePhase == .active else { return }
+                do {
+                    let result = try await action.api.anuxeveDeleteDm(action.snapshot)
+                    guard owns(action) else { return }
+                    try session.acceptDmRetirement(result, epoch: action.epoch)
+                } catch {
+                    guard owns(action) else { return }
+                    receipt = nil
+                    self.error = (error as? PulseAPIClient.Failure)?.message ?? "Deletion not confirmed. Refresh before trying again."
+                }
+            }
+            .onChange(of: session.sessionGeneration) { _, _ in
+                receipt = nil; armed = nil; intent = nil; error = nil
             }
     }
-    private func owns(_ epoch:UUID,_ api:PulseAPIClient)->Bool{
-        !Task.isCancelled && session.sessionGeneration==epoch && session.viewer?.id==api.userId
+
+    private func owns(_ review: Review) -> Bool {
+        !Task.isCancelled && review.snapshot.conversationId == room &&
+            session.ownsSignedRoomRead(review.api, generation: review.epoch, store: review.store)
     }
 }

@@ -10393,36 +10393,54 @@ class PulseRepositoryImpl constructor(
         eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
         scheduleConversationsRefresh()
     }
-    override suspend fun anuxeveDmDeletion(room:String):Result<app.pulse.protocol.AnuxeveDmDeletion?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        val result=anuxevePreview(api.anuxeveDmDeletion(owner,room))
+    override suspend fun anuxeveDmDeletion(room: String): Result<app.pulse.protocol.AnuxeveDmDeletion?> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+        return readScopedDmDeletion(binding, room)
+    }
+
+    private suspend fun readScopedDmDeletion(binding: SignedGatewayBinding, room: String):
+        Result<app.pulse.protocol.AnuxeveDmDeletion?> {
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
+        if (room.startsWith("g_") || app.pulse.domain.model.PulseDemo.isDemoConversation(room)) {
+            return Result.success(null)
+        }
+        val result = anuxevePreview(inSignedGateway(binding) { it.anuxeveDmDeletion(owner, room) })
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        requireConversationOwner(owner,epoch)
-        result.getOrNull()?.takeIf{it.state=="deleted"}?.let{retireDm(it,owner,epoch)}
+        requireSignedRoomRead(binding)
+        result.getOrNull()?.takeIf { it.state == "deleted" }?.let { retireDm(it, owner, epoch, binding) }
         return result
     }
-    override suspend fun anuxeveDeleteDm(snapshot:app.pulse.protocol.AnuxeveDmDeletion):Result<app.pulse.protocol.AnuxeveDmDeletion>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession
-        if(snapshot.viewerId!=owner||snapshot.state!="active"||snapshot.eligible!=true)return Result.failure(IllegalStateException("Refresh deletion status."))
-        return when(val response=api.anuxeveDeleteDm(owner,snapshot)){
-            is PulseResult.Success->{
-                requireConversationOwner(owner,epoch)
-                retireDm(response.value,owner,epoch)
+
+    override suspend fun anuxeveDeleteDm(snapshot: app.pulse.protocol.AnuxeveDmDeletion):
+        Result<app.pulse.protocol.AnuxeveDmDeletion> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+        val owner = binding.account.owner
+        val epoch = binding.account.epoch
+        val room = snapshot.conversationId
+        if (snapshot.viewerId != owner || snapshot.state != "active" || snapshot.eligible != true ||
+            room.startsWith("g_") || app.pulse.domain.model.PulseDemo.isDemoConversation(room) || !foregroundProcess()) {
+            return Result.failure(IllegalStateException("Review deletion in the original direct chat."))
+        }
+        val response = inSignedGateway(binding) {
+            if (!foregroundProcess()) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,
+                "Review deletion in the original direct chat.")
+            else it.anuxeveDeleteDm(owner, snapshot)
+        }
+        requireSignedRoomRead(binding)
+        return when (response) {
+            is PulseResult.Success -> {
+                retireDm(response.value, owner, epoch, binding)
                 Result.success(response.value)
             }
             is PulseResult.Failure -> {
-                // A lost or unreadable response does not mean the deletion failed.
-                // Never resend a destructive action here. Read its authenticated receipt.
-                requireConversationOwner(owner, epoch)
+                // No destructive replay, and no fallback on a new account,
+                // gateway or credential. An exact canonical receipt may prove
+                // retirement even when the original reply was lost.
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                val observed = when (response.status) {
-                    400, 401, 403, 404 -> null
-                    else -> anuxeveDmDeletion(snapshot.conversationId).getOrNull()
-                }
-                requireConversationOwner(owner, epoch)
-                val retired = observed?.takeIf { it.state == "deleted" }
+                val retired = if (response.status in setOf(400, 401, 403, 404)) null
+                    else readScopedDmDeletion(binding, room).getOrNull()?.takeIf { it.state == "deleted" }
+                requireSignedRoomRead(binding)
                 if (retired != null) Result.success(retired)
                 else Result.failure(IllegalStateException(response.message ?: "Deletion not confirmed."))
             }

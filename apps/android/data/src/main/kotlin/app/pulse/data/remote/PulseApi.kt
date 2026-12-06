@@ -3353,7 +3353,9 @@ class PulseApi(
         }
     private fun dmDeletionPath(room:String)="/api/anuxeve/dm-deletion/"+anuxeveQuery(room)
     suspend fun anuxeveDmDeletion(owner:String,room:String):PulseResult<app.pulse.protocol.AnuxeveDmDeletion> =
-        get(dmDeletionPath(room)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(),it).confirmed(owner,room)}
+        get(dmDeletionPath(room), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveDmDeletion.serializer(), it).confirmed(owner, room)
+        }
     suspend fun anuxeveDeleteDm(owner:String,snapshot:app.pulse.protocol.AnuxeveDmDeletion):PulseResult<app.pulse.protocol.AnuxeveDmDeletion> =
         post(dmDeletionPath(snapshot.conversationId),buildJsonObject{
             put("confirm","delete-for-both");put("updatedAt",requireNotNull(snapshot.updatedAt));put("metadataRev",requireNotNull(snapshot.metadataRev))

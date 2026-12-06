@@ -102,7 +102,7 @@ func (s *server) retireLockedRoom(ctx context.Context, tx *sql.Tx, room string) 
 type nativeRetirement struct{Low,High string;Updated time.Time;Revision int64;Retired *time.Time}
 func retirementSnapshot(ctx context.Context,tx *sql.Tx,owner,room string)(nativeRetirement,error){
  var v nativeRetirement
- err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,changed_at,retirement_revision,retired_at FROM rooms WHERE id=$1 AND $2 IN (low_id,high_id)",room,owner).Scan(&v.Low,&v.High,&v.Updated,&v.Revision,&v.Retired)
+ err:=tx.QueryRowContext(ctx,"SELECT low_id,high_id,changed_at,retirement_revision,retired_at FROM rooms WHERE id=$1 AND group_name IS NULL AND $2 IN (low_id,high_id)",room,owner).Scan(&v.Low,&v.High,&v.Updated,&v.Revision,&v.Retired)
  if errors.Is(err,sql.ErrNoRows){return v,fail(404,"Conversation unavailable.")};return v,err
 }
 func retirementReceipt(v nativeRetirement,owner,room string)map[string]any{
@@ -110,15 +110,17 @@ func retirementReceipt(v nativeRetirement,owner,room string)map[string]any{
  return map[string]any{"viewerId":owner,"conversationId":room,"state":"active","updatedAt":nativeStamp(v.Updated),"metadataRev":v.Revision,"eligible":true,"reason":nil}
 }
 func(s *server) nativeRetirementRead(w http.ResponseWriter,r *http.Request)error{
- w.Header().Set("Cache-Control","private, no-store")
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ if !nativeCursorID.MatchString(room)||nativeGroupID(room)||nativeNotebookID(room){return fail(404,"Conversation unavailable.")}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  v,err:=retirementSnapshot(ctx,tx,owner,room);if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,retirementReceipt(v,owner,room));return nil
 }
 func(s *server) nativeRetirementWrite(w http.ResponseWriter,r *http.Request)error{
- w.Header().Set("Cache-Control","private, no-store")
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
+ if !nativeCursorID.MatchString(room)||nativeGroupID(room)||nativeNotebookID(room){return fail(404,"Conversation unavailable.")}
  var b struct{Confirm string `json:"confirm"`;UpdatedAt string `json:"updatedAt"`;MetadataRev *int64 `json:"metadataRev"`}
  if err=decode(w,r,&b);err!=nil{return err};at,e:=time.Parse(time.RFC3339Nano,b.UpdatedAt);if b.Confirm!="delete-for-both"||b.MetadataRev==nil||*b.MetadataRev<0||e!=nil{return fail(400,"Explicit confirmation and current snapshot required.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()

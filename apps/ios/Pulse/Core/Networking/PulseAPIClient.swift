@@ -2007,16 +2007,18 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveDmDeletion(room:String) async throws -> AnuxeveDmDeletion? {
         do{
-            let result:AnuxeveDmDeletion=try await get("/api/anuxeve/dm-deletion/\(q(room))")
+            let result: AnuxeveDmDeletion = try await signedFreshRead("/api/anuxeve/dm-deletion/\(q(room))")
             guard result.confirmed(owner:userId,room:room) else{throw Failure(kind:.validation,message:"Deletion status not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
     public func anuxeveDeleteDm(_ snapshot:AnuxeveDmDeletion) async throws -> AnuxeveDmDeletion{
-        guard snapshot.confirmed(owner:userId,room:snapshot.conversationId),snapshot.state=="active",snapshot.eligible==true,
+        guard authToken?.isEmpty == false, !userId.isEmpty,
+              snapshot.confirmed(owner:userId,room:snapshot.conversationId),snapshot.state=="active",snapshot.eligible==true,
               let at=snapshot.updatedAt,let revision=snapshot.metadataRev else{throw Failure(kind:.validation,message:"Refresh deletion status.")}
         do {
-            let data=try await postRaw("/api/anuxeve/dm-deletion/\(q(snapshot.conversationId))",body:["confirm":"delete-for-both","updatedAt":at,"metadataRev":revision])
+            let data = try await postRaw("/api/anuxeve/dm-deletion/\(q(snapshot.conversationId))",
+                body: ["confirm": "delete-for-both", "updatedAt": at, "metadataRev": revision], rejectsRedirects: true)
             let result=try decoder.decode(AnuxeveDmDeletion.self,from:data)
             guard result.confirmed(owner:userId,room:snapshot.conversationId),result.state=="deleted" else{throw Failure(kind:.validation,message:"Deletion not confirmed.")}
             return result
