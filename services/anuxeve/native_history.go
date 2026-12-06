@@ -136,7 +136,7 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
   return fail(http.StatusNotFound, "Conversation unavailable.")
  }
 
- var parent message
+ var parent nativeThreadReadRoot
  var rootWire, wireThread any
  if anchorID != "" && thread == "" {
   var scope *string
@@ -145,9 +145,9 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
   if scope != nil { thread = *scope }
  }
  if thread != "" {
-  parent,err = availableThreadRoot(ctx,tx,room,thread)
+  parent,err = readNativeThreadRoot(ctx,tx,room,thread,wantsRetainedThread(r))
   if err != nil { return err }
-  rootWire,err = nativeMessage(ctx,tx,room,owner,parent)
+  rootWire,err = projectNativeThreadReadRoot(ctx,tx,room,owner,parent)
   if err != nil { return err }
   wireThread = thread
  }
@@ -208,7 +208,7 @@ func (s *server) nativeMessageWindow(w http.ResponseWriter, r *http.Request) err
  if anchorID != "" && anchor.ExpiresAt != nil && !anchor.ExpiresAt.After(time.Now()) {
   return fail(http.StatusGone, "Message is no longer available.")
  }
- if thread != "" && !nativeThreadRootAlive(parent,time.Now()) { return threadGone() }
+ if thread != "" && !parent.readable(time.Now()) { return threadGone() }
  if err = tx.Commit(); err != nil { return err }
  respond(w, http.StatusOK, map[string]any{
   "messageWindowVersion":1,"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"anchorId":wireAnchor,"threadId":wireThread,"parent":rootWire,

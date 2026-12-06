@@ -39,6 +39,69 @@ func nativeThreadRootAlive(m message, now time.Time) bool {
  return m.DeletedAt == nil && (m.ExpiresAt == nil || m.ExpiresAt.After(now))
 }
 
+// An erased root is a read-only marker, never a valid root for sending,
+// forwarding, polling, opening view-once media, or restoring drafts.
+type nativeThreadReadRoot struct {
+ message
+ retained bool
+}
+
+func (root nativeThreadReadRoot) readable(now time.Time) bool {
+ if !root.retained { return nativeThreadRootAlive(root.message, now) }
+ return root.DeletedAt != nil && (root.ExpiresAt == nil || root.ExpiresAt.After(now))
+}
+
+// Only a client opting into retained-thread semantics may receive one.
+// Ordinary deletion cannot use this path. The writer still defers any
+// root with live replies until clients support the entire read contract.
+func readNativeThreadRoot(ctx context.Context, tx *sql.Tx, room, root string, optIn bool) (nativeThreadReadRoot, error) {
+ var out nativeThreadReadRoot
+ if !optIn {
+  m, err := availableThreadRoot(ctx, tx, room, root)
+  out.message = m
+  return out, err
+ }
+ m, err := scanMessage(tx.QueryRowContext(ctx, "SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND id=$2 AND native_parent_id IS NULL", room, root))
+ if errors.Is(err, sql.ErrNoRows) { return out, threadMissing() }
+ if err != nil { return out, err }
+ out.message = m
+ if nativeThreadRootAlive(m,time.Now()) { return out,nil }
+ if m.DeletedAt == nil || (m.ExpiresAt != nil && !m.ExpiresAt.After(time.Now())) { return out,threadGone() }
+ err = tx.QueryRowContext(ctx, `SELECT EXISTS (
+  SELECT 1 FROM messages p
+  WHERE p.id=$2 AND p.room_id=$1 AND p.native_parent_id IS NULL
+  AND p.deleted_at IS NOT NULL AND p.native_account_erased_at IS NOT NULL
+  AND EXISTS (SELECT 1 FROM messages child
+   WHERE child.room_id=p.room_id AND child.native_parent_id=p.id
+   AND child.sender_id<>p.sender_id
+   AND child.deleted_at IS NULL AND (child.expires_at IS NULL OR child.expires_at>clock_timestamp()))
+  AND NOT EXISTS (SELECT 1 FROM messages owned
+   WHERE owned.room_id=p.room_id AND owned.native_parent_id=p.id AND owned.sender_id=p.sender_id
+   AND owned.native_account_erased_at IS NULL
+   AND owned.deleted_at IS NULL AND (owned.expires_at IS NULL OR owned.expires_at>clock_timestamp()))
+ )`,room,root).Scan(&out.retained)
+ if err != nil { return out,err }
+ if !out.readable(time.Now()) { return out,threadGone() }
+ return out,nil
+}
+
+func projectNativeThreadReadRoot(ctx context.Context, tx *sql.Tx, room, owner string, root nativeThreadReadRoot) (map[string]any, error) {
+ wire, err := nativeMessage(ctx,tx,room,owner,root.message)
+ if err != nil { return nil,err }
+ if root.retained {
+  // The canonical tombstone projector already removes the body, media,
+  // replies, reactions and pins. Do not grant any original-root actions.
+  wire["retainedThread"] = true
+  wire["sendClientId"] = nil
+ }
+ return wire,nil
+}
+
+func wantsRetainedThread(r *http.Request) bool {
+ values := r.URL.Query()["retainedThread"]
+ return len(values) == 1 && values[0] == "1"
+}
+
 // Authorize before returning root or child content. A bounded continuation
 // belongs to one viewer, room and root, and cannot chase new arrivals.
 func (s *server) nativeThreadPage(w http.ResponseWriter, r *http.Request) error {
@@ -65,11 +128,12 @@ func (s *server) nativeThreadPage(w http.ResponseWriter, r *http.Request) error 
  if errors.Is(err,sql.ErrNoRows) { return threadMissing() }
  if err != nil { return err }
  if !allowed { return threadAccess() }
- parent, err := availableThreadRoot(ctx, tx, room, root)
+ parent, err := readNativeThreadRoot(ctx, tx, room, root, wantsRetainedThread(r))
  if err != nil { return err }
 
  // This token uses the existing signed tuple encoding with an isolated scope.
  scope := "thread:"+root
+ if parent.retained { scope = "retained-thread:"+root }
  cursor := nativeSyncCursor{Room:room,Owner:owner,Topic:scope}
  if q.Has("cursor") {
   cursor, err = s.decodeNativeSync(q.Get("cursor"))
@@ -105,7 +169,7 @@ func (s *server) nativeThreadPage(w http.ResponseWriter, r *http.Request) error 
   cursor.AfterAt,cursor.AfterID = tail.CreatedAt,tail.ID
   next = s.encodeNativeSync(cursor)
  }
- rootWire, err := nativeMessage(ctx,tx,room,owner,parent)
+ rootWire, err := projectNativeThreadReadRoot(ctx,tx,room,owner,parent)
  if err != nil { return err }
  replies := make([]map[string]any,0,len(batch))
  for _, row := range batch {
@@ -114,7 +178,7 @@ func (s *server) nativeThreadPage(w http.ResponseWriter, r *http.Request) error 
   if err != nil { return err }
   replies = append(replies,wire)
  }
- if !nativeThreadRootAlive(parent,time.Now()) { return threadGone() }
+ if !parent.readable(time.Now()) { return threadGone() }
  if err := tx.Commit(); err != nil { return err }
  respond(w,200,map[string]any{"parent":rootWire,"replies":replies,"threadPageVersion":1,"hasMore":more,"nextCursor":next})
  return nil
