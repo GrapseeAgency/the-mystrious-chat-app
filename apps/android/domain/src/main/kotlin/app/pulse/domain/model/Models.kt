@@ -487,8 +487,8 @@ data class ScheduledItem(
     val creationClientId: String? = null,
 )
 
-/** Fresh room timer state. A nil revision is only supported by legacy gateways. */
-data class RoomTimerReview(val seconds: Int, val revision: Long?)
+/** Local review from the original signed room read, never sent as a wire credential. */
+data class RoomTimerReview(val seconds: Int, val revision: Long?, val localScope: String? = null)
 
 /**
  * Server detail meta for the group-info surface (web ConversationDetail
@@ -532,6 +532,7 @@ data class GroupMeta(
     val lostStreakCount: Int = 0,
     val lostStreakBest: Int = 0,
     val ttlRevision: Long? = null,
+    val roomTimerReview: RoomTimerReview? = null,
 ) {
     val isAdmin: Boolean get() = myRole == "admin"
 

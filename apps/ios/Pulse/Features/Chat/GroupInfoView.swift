@@ -41,7 +41,6 @@ struct GroupInfoView: View {
     @State private var leaveOpen = false
     @State private var confirmAction: MemberAction?
     @State private var ttlOpen = false
-    @State private var ttlReview: WireConversationSummary?
     @State private var slowModeReview: (Int, PulseProfileSignedScope)?
     @State private var slowModeOpen = false
     @State private var broadcastOpen = false
@@ -302,21 +301,18 @@ struct GroupInfoView: View {
                     .disabled(detail.slowModeSeconds == nil || busy)
                 }
             }
-            // The server allows any current participant to set this group timer.
+            // Participants use the same signed timer review as Chat Settings.
             Section {
-                Button {
-                    ttlReview = detail
-                    ttlOpen = true
-                } label: {
-                    HStack {
-                        Label("Disappearing messages", systemImage: "timer")
-                        Spacer()
-                        Text(detail.ttlSeconds == nil ? "Not loaded" : Self.ttlLabel(detail.ttlSeconds))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                DisclosureGroup(isExpanded: $ttlOpen) {
+                    if ttlOpen {
+                        NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) {
+                            reloadDetail()
+                        }
                     }
+                } label: {
+                    Label("Disappearing messages", systemImage: "timer")
                 }
-                .disabled(detail.ttlSeconds == nil || detail.ttlRevision == nil || busy)
+                .disabled(busy)
             }
 
     }
@@ -625,22 +621,6 @@ struct GroupInfoView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Only admins can post while announcement mode is on.")
-        }
-        .confirmationDialog(
-            "Disappearing messages",
-            isPresented: $ttlOpen,
-            titleVisibility: .visible,
-        ) {
-            if let reviewed = ttlReview, let active = reviewed.ttlSeconds {
-                ForEach(Self.ttlPresets, id: \.seconds) { preset in
-                    Button(preset.seconds == active ? preset.label + " (current)" : preset.label) {
-                        if preset.seconds != active { setTtl(preset.seconds, reviewed: reviewed) }
-                    }
-                }
-            }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("New messages in this group disappear after the selected time.")
         }
     }
 
@@ -1009,18 +989,6 @@ struct GroupInfoView: View {
                 session.toasts.show("Couldn't confirm the invite link. Get the current link again before sharing it.")
             }
         }
-    }
-
-    private func setTtl(_ seconds: Int, reviewed: WireConversationSummary) {
-        ttlReview = nil
-        mutate(request: { api, owner in
-            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
-        }, apply: { fresh in
-            guard let applied = fresh.ttlSeconds else {
-                throw PulseAPIClient.Failure(kind: .server, message: "Disappearing-message setting couldn't be confirmed")
-            }
-            try acceptDetail(fresh, notice: applied == 0 ? "Disappearing messages off" : "New messages disappear after \(Self.ttlLabel(applied).lowercased())")
-        })
     }
 
     private func setSlowMode(_ seconds: Int, reviewed: Int, scope: PulseProfileSignedScope) {

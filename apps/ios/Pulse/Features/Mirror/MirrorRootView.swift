@@ -6787,6 +6787,7 @@ private struct MirrorScreenSecurityEditor: View {
 struct NativeDisappearingTimer: View {
     let room: String
     @ObservedObject var session: PulseSession
+    var showsTitle = true
     let onChanged: () -> Void
     @State private var detail: WireConversationSummary?
     @State private var loadError: String?
@@ -6804,8 +6805,10 @@ struct NativeDisappearingTimer: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
-            Label("Disappearing messages", systemImage: "timer")
-                .font(.subheadline.weight(.semibold))
+            if showsTitle {
+                Label("Disappearing messages", systemImage: "timer")
+                    .font(.subheadline.weight(.semibold))
+            }
             Text("Applies only to new messages.")
                 .font(.caption).foregroundStyle(.secondary)
             if let reviewed = detail, let current = reviewed.ttlSeconds {
@@ -6899,6 +6902,7 @@ struct NativeDisappearingTimer: View {
                 detail = accepted; busy = false
                 self.proof = Proof(client: client, epoch: epoch, deadline: ProcessInfo.processInfo.systemUptime + 30)
                 session.noteInboxChanged()
+                session.toasts.show(seconds == 0 ? "Disappearing messages off." : "Timer updated for new messages.")
                 onChanged()
             } catch {
                 guard ticket == write, owns(epoch, owner, client) else { return }

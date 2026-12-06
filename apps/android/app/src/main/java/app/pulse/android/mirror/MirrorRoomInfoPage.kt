@@ -826,16 +826,20 @@ internal fun MirrorRoomInfoPage(
 
     fun commitTtl(ttlSeconds: Int) {
         val reviewed = meta ?: return
-        if (ttlPending || ttlSeconds == reviewed.ttlSeconds) return
+        val timer = reviewed.roomTimerReview ?: return
+        val signed = repository.pushRegistrationScope() ?: return
+        if (ttlPending || ttlSeconds == reviewed.ttlSeconds || signed.owner != viewerId) return
         metaTicket++
         ttlPending = true
         scope.launch {
-            val res = repositoryResult { repository.setDisappearingTtl(conversationId, ttlSeconds,
-                app.pulse.domain.model.RoomTimerReview(reviewed.ttlSeconds, reviewed.ttlRevision)) }
+            val res = try {
+                repositoryResult { repository.setDisappearingTtl(conversationId, ttlSeconds, timer) }
+            } finally { ttlPending = false }
+            currentCoroutineContext().ensureActive()
+            if (repository.pushRegistrationScope() != signed) return@launch
             metaTicket++
-            ttlPending = false
             res.onSuccess { applied ->
-                meta = meta?.copy(ttlSeconds = applied.seconds, ttlRevision = applied.revision)
+                meta = meta?.copy(ttlSeconds = applied.seconds, ttlRevision = applied.revision, roomTimerReview = applied)
                 showNote(
                     if (applied.seconds == 0) "Disappearing messages off" else "New messages vanish after ${infoTtlLong(applied.seconds)}",
                     false,
@@ -1563,7 +1567,11 @@ internal fun MirrorRoomInfoPage(
                                     }
                                 }
                                 if (ttlOpen) {
-                                    InfoTtlStrip(current = m.ttlSeconds, pending = ttlPending, onCommit = ::commitTtl)
+                                    if (m.roomTimerReview == null) {
+                                        Text("The timer isn’t available on this server.", color = MirrorArt.TextSoft, fontSize = 12.sp)
+                                    } else {
+                                        InfoTtlStrip(current = m.ttlSeconds, pending = ttlPending, onCommit = ::commitTtl)
+                                    }
                                 }
                             }
 

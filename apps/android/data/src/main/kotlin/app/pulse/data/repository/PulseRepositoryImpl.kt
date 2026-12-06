@@ -5762,11 +5762,12 @@ class PulseRepositoryImpl constructor(
     /** Live group meta - ALSO upserts the Room conversation cache (rename TTL etc. flow into the list). */
     override suspend fun groupMeta(conversationId: String): Result<GroupMeta> {
         return try {
-            val owner = viewerId ?: return Result.failure(IllegalStateException("No active account"))
-            val epoch = attachmentSession
+            val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("No signed-in room session"))
+            val owner = binding.account.owner
+            val epoch = binding.account.epoch
             val privacyRead = prefsLocalStore.roomPrivacy.readTicket(conversationId)
             requireConversationOwner(owner, epoch)
-            val result = readConversationSnapshot(conversationId) { dto, owner ->
+            val result = readConversationSnapshot(conversationId, binding) { dto, owner ->
                 val ttl = dto.ttlSeconds
                 val slow = dto.slowModeSeconds
                 val broadcast = dto.broadcastMode
@@ -5801,6 +5802,8 @@ class PulseRepositoryImpl constructor(
                             lostStreakCount = streakCountOf(dto.lostStreak),
                             lostStreakBest = streakBestOf(dto.lostStreak),
                             ttlRevision = dto.ttlRevision,
+                            roomTimerReview = dto.ttlRevision?.takeIf { dto.isSelf != true && it >= 0 && it < Long.MAX_VALUE }
+                                ?.let { signedTimerReview(binding, conversationId, ttl, it) },
                         ),
                     )
                 }
@@ -5808,10 +5811,10 @@ class PulseRepositoryImpl constructor(
 
             result.map { meta ->
                 prefsLocalStore.roomPrivacy.mergeSnapshot(privacyRead, meta.myScreenPrivacy) {
-                    viewerId == owner && attachmentSession == epoch
+                    signedGatewayCurrent(binding)
                 }
                 val local = prefsLocalStore.roomPrivacy.observe(conversationId).first()
-                requireConversationOwner(owner, epoch)
+                requireSignedRoomRead(binding)
                 meta.copy(myScreenPrivacy = local.on ?: true)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
@@ -6376,7 +6379,7 @@ class PulseRepositoryImpl constructor(
                         seconds == null || seconds !in listOf(0, 86_400, 604_800, 2_592_000) ||
                         revision == null || revision < 0 || revision == Long.MAX_VALUE) {
                         Result.failure(IllegalStateException("A current timer couldn't be confirmed for this chat."))
-                    } else Result.success(app.pulse.domain.model.RoomTimerReview(seconds, revision))
+                    } else Result.success(signedTimerReview(binding, conversationId, seconds, revision))
                 }.map { it.first }.let { if (active()) it else Result.failure(stale()) }
             }
 
@@ -6397,11 +6400,27 @@ class PulseRepositoryImpl constructor(
         return writeReviewedRoomTimer(binding, conversationId, ttlSeconds, reviewed)
     }
 
+    private val timerReviewSessionSalt = java.util.UUID.randomUUID().toString()
+
+    private fun signedTimerReview(binding: SignedGatewayBinding, room: String, seconds: Int, revision: Long):
+        app.pulse.domain.model.RoomTimerReview {
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        for (field in listOf(timerReviewSessionSalt, binding.account.owner, binding.account.epoch, binding.account.gateway,
+            binding.credential, room, seconds.toString(), revision.toString())) {
+            val bytes = field.toByteArray(Charsets.UTF_8)
+            digest.update(java.nio.ByteBuffer.allocate(Int.SIZE_BYTES).putInt(bytes.size).array())
+            digest.update(bytes)
+        }
+        val scope = digest.digest().joinToString("") { "%02x".format(it) }
+        return app.pulse.domain.model.RoomTimerReview(seconds, revision, scope)
+    }
+
     private suspend fun writeReviewedRoomTimer(binding: SignedGatewayBinding, conversationId: String, ttlSeconds: Int,
         reviewed: app.pulse.domain.model.RoomTimerReview, allowed: () -> Boolean = { true }): Result<app.pulse.domain.model.RoomTimerReview> {
         val revision = reviewed.revision
-        if (revision == null || revision < 0 || revision == Long.MAX_VALUE) return Result.failure(
-            IllegalStateException("Refresh the disappearing-message timer before changing it."))
+        if (revision == null || revision < 0 || revision == Long.MAX_VALUE ||
+            reviewed != signedTimerReview(binding, conversationId, reviewed.seconds, revision)) return Result.failure(
+            IllegalStateException("Refresh the disappearing-message timer on this sign-in before changing it."))
         return withRoomMutation(conversationId, binding) { owner, epoch ->
             if (!allowed()) return@withRoomMutation Result.failure(IllegalStateException("Reopen the timer settings."))
             when (val r = inSignedGateway(binding) {
@@ -6410,7 +6429,9 @@ class PulseRepositoryImpl constructor(
             }) {
                 is PulseResult.Success -> {
                     cacheConversation(r.value, owner, epoch, binding = binding)
-                    Result.success(app.pulse.domain.model.RoomTimerReview(ttlSeconds, r.value.ttlRevision))
+                    val next = r.value.ttlRevision
+                        ?: return@withRoomMutation Result.failure(IllegalStateException("Timer revision wasn't confirmed."))
+                    Result.success(signedTimerReview(binding, conversationId, ttlSeconds, next))
                 }
                 is PulseResult.Failure -> Result.failure(apiExceptionOf(r))
             }

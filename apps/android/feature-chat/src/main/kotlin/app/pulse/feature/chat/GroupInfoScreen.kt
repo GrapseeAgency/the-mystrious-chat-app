@@ -196,18 +196,18 @@ class GroupInfoViewModel @Inject constructor(
     /** F-MS-19 - server presets 0 · 86 400 · 604 800 · 2 592 000 (route truth). */
     fun setTtl(ttlSeconds: Int, reviewed: GroupMeta) {
         if (_state.value.ttlPending || reviewed.ttlSeconds == ttlSeconds || _state.value.meta != reviewed) return
+        val timer = reviewed.roomTimerReview ?: return
         metaReadTicket++
         _state.value = _state.value.copy(ttlPending = true, loading = false)
         val owner = repo.viewerId
         val epoch = repo.attachmentSessionKey()
         viewModelScope.launch {
             try {
-                repo.setDisappearingTtl(conversationId, ttlSeconds,
-                    app.pulse.domain.model.RoomTimerReview(reviewed.ttlSeconds, reviewed.ttlRevision))
+                repo.setDisappearingTtl(conversationId, ttlSeconds, timer)
                     .onSuccess { applied ->
                         if (repo.viewerId == owner && repo.attachmentSessionKey() == epoch) {
                             _state.value = _state.value.copy(meta = _state.value.meta?.copy(
-                                ttlSeconds = applied.seconds, ttlRevision = applied.revision))
+                                ttlSeconds = applied.seconds, ttlRevision = applied.revision, roomTimerReview = applied))
                             notify(if (applied.seconds > 0) "New messages disappear (${ttlLabel(applied.seconds)})" else "Disappearing messages off")
                         }
                     }
@@ -1079,7 +1079,7 @@ fun GroupInfoScreen(
                                 val active = meta?.ttlSeconds == preset
                                 AssistChip(
                                     onClick = { meta?.let { viewModel.setTtl(preset, it) } },
-                                    enabled = meta != null && !state.loading && !state.ttlPending && !active,
+                                    enabled = meta?.roomTimerReview != null && !state.loading && !state.ttlPending && !active,
                                     label = {
                                         Text(
                                             if (preset == 0) "Off" else GroupInfoViewModel.ttlLabel(preset),

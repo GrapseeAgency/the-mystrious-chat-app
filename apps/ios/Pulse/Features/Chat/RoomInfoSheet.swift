@@ -161,32 +161,14 @@ struct RoomInfoSheet: View {
                 .padding(.vertical, 2)
             }
 
-            // disappearing messages (web header-menu TTL presets, chat-room
-            // tsx:4223-4261 - Off · 24h · 7d · 30d) - the same ladder groups use.
-            Section {
-                ForEach(GroupInfoView.ttlPresets, id: \.seconds) { preset in
-                    Button {
-                        PulseHaptics.tap()
-                        if let active = detail.ttlSeconds, preset.seconds != active {
-                            setTtl(preset.seconds, reviewed: detail)
-                        }
-                    } label: {
-                        HStack {
-                            Label(preset.label, systemImage: "timer")
-                            Spacer()
-                            if detail.ttlSeconds == preset.seconds {
-                                Image(systemName: "checkmark")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(PulseTheme.emerald)
-                            }
-                        }
+            if conversation.isSelf != true {
+                Section {
+                    NativeDisappearingTimer(room: conversation.id, session: session, showsTitle: false) {
+                        reloadDetail()
                     }
-                    .disabled(detail.ttlSeconds == nil || detail.ttlRevision == nil || detail.ttlSeconds == preset.seconds)
+                } header: {
+                    Text("Disappearing messages")
                 }
-            } header: {
-                Text("Disappearing messages")
-            } footer: {
-                Text("New messages vanish after the selected time.")
             }
 
             // R2-D - notification mute presets (web :2419-2455 parity:
@@ -322,19 +304,6 @@ struct RoomInfoSheet: View {
                 reloadDetail()
             }
         }
-    }
-
-    private func setTtl(_ seconds: Int, reviewed: WireConversationSummary) {
-        mutate(request: { api, owner in
-            try await api.setDisappearingTtl(conversation.id, userId: owner, ttlSeconds: seconds, reviewed: reviewed)
-        }, apply: { fresh in
-            guard let applied = fresh.ttlSeconds else {
-                throw PulseAPIClient.Failure(kind: .server, message: "Disappearing messages were not confirmed.")
-            }
-            try acceptDetail(fresh)
-            session.toasts.show(applied == 0 ? "Disappearing messages off" :
-                "New messages vanish after \(GroupInfoView.ttlLabel(applied).lowercased())")
-        })
     }
 
     private func setMuted(_ preset: String?) {

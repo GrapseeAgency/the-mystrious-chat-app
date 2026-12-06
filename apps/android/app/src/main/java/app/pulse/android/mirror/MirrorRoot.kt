@@ -1371,7 +1371,7 @@ private fun MirrorRoomScaffold(
             currentCoroutineContext().ensureActive()
             if (visible && settingsRevision == revision && settingsReadTicket == readTicket && !settingsBusy &&
                 repository.viewerId == viewerId && repository.attachmentSessionKey() == epoch) {
-                timerReview = app.pulse.domain.model.RoomTimerReview(meta.ttlSeconds, meta.ttlRevision)
+                timerReview = meta.roomTimerReview
                 screenPrivacy = meta.screenPrivacy
             }
         } catch (cancelled: CancellationException) {
