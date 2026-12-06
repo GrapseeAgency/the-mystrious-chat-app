@@ -45,6 +45,8 @@ internal class GoRoomRelay(
         @Volatile var instance: String? = null
         @Volatile var gate = 0L
         var order = 0L
+        var voicePlaneVersion = false
+        var confirmedStagePlane = false
         var mediaSequence = 0L
         var wanted = linkedMapOf<String, JsonObject>()
         var rejoin = 0
@@ -54,13 +56,14 @@ internal class GoRoomRelay(
         data class Intent(val room: String, val name: String, val fields: JsonObject, val press: Long? = null,
                           val stage: ReviewedStageIntent? = null) : Work
         data class Recover(val seat: Seat, val status: Int?) : Work
-        data class Audio(val seat: Seat, val gate: Long, val event: String, val fields: JsonObject) : Work
+        data class Audio(val seat: Seat, val gate: Long, val event: String, val fields: JsonObject, val lane: Long) : Work
     }
     private val controls = Channel<Work>(32)
     private val audio = Channel<Work.Audio>(3, BufferOverflow.DROP_OLDEST)
     private val motion = Channel<Work.Intent>(Channel.CONFLATED)
     @Volatile private var active: Seat? = null
     private val latestPress = AtomicLong()
+    private val audioLane = AtomicLong()
 
     suspend fun submit(room: String, event: String, fields: JsonObject = JsonObject(emptyMap())) {
         if (!current() || !goRoomId.matches(room)) return
@@ -68,11 +71,12 @@ internal class GoRoomRelay(
             val seat = active ?: return
             val gate = seat.gate
             if (available() && seat.room == room && (gate > 0 || event == "voice:transcript"))
-                audio.trySend(Work.Audio(seat, gate, event, fields))
+                audio.trySend(Work.Audio(seat, gate, event, fields, audioLane.get()))
             return
         }
         if (!available() && !event.endsWith(":leave") && event != "voice:ptt") return
         if (event == "space:move") { motion.trySend(Work.Intent(room, event, fields)); return }
+        if (event in setOf("stage:join", "stage:leave", "stage:end")) audioLane.incrementAndGet()
         val press = if (event == "voice:ptt") latestPress.incrementAndGet() else null
         if (press != null || event == "voice:leave" || event == "stage:leave" || event == "stage:end") {
             active?.takeIf { it.room == room }?.gate = 0
@@ -99,13 +103,22 @@ internal class GoRoomRelay(
             reader = launch { read(seat) }
         }
         suspend fun send(seat: Seat, event: String, fields: JsonObject, press: Long? = null): PulseResult<app.pulse.data.remote.GoRoomAck> {
+            if (event == "voice:join" &&
+                (fields["plane"]?.jsonPrimitive?.content == "stage") != seat.confirmedStagePlane) {
+                return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The live audio plane has not changed yet.")
+            }
             val order = ++seat.order
             val isPtt = event == "voice:ptt"
             if (isPtt) seat.gate = 0L
             else if (event == "voice:leave" || event == "stage:leave") seat.gate = 0L
-            val result = api.goRoomCommand(seat.room, owner, seat.attempt, seat.instance, event, order, fields)
+            val wireFields = if (event == "voice:join" && !seat.voicePlaneVersion)
+                JsonObject(fields - "plane") else fields
+            val result = api.goRoomCommand(seat.room, owner, seat.attempt, seat.instance, event, order, wireFields)
             if (current() && active === seat && result is PulseResult.Success) {
                 seat.instance = result.value.instance
+                seat.voicePlaneVersion = seat.voicePlaneVersion || result.value.voicePlaneVersion == 1
+                if (event == "stage:join") seat.confirmedStagePlane = true
+                if (event == "stage:leave") seat.confirmedStagePlane = false
                 if (isPtt && available() && press == latestPress.get() && fields["on"]?.jsonPrimitive?.content == "true") seat.gate = order
             }
             return result
@@ -138,7 +151,7 @@ internal class GoRoomRelay(
                     is Work.Audio -> {
                         val seat = active
                         val instance = seat?.instance
-                        if (seat == null || seat !== work.seat || instance == null || !available() ||
+                        if (seat == null || seat !== work.seat || instance == null || !available() || work.lane != audioLane.get() ||
                             (work.event == "voice:chunk" && (seat.gate == 0L || seat.gate != work.gate))) continue
                         val fields = buildJsonObject {
                             for ((key, value) in work.fields) put(key, value)
@@ -167,6 +180,7 @@ internal class GoRoomRelay(
                         }
                         if (leaving) {
                             seat.wanted.remove(kind)
+                            if (work.name == "stage:leave") seat.wanted.remove("voice")
                         }
                         val hadInstance = seat.instance != null
                         if (work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true" &&
@@ -251,11 +265,15 @@ internal class GoRoomRelay(
                     val page = result.value
                     if (misses > 0 || previous == null) readiness(true)
                     if (page.stageEnded && previous?.stageEnded != true) {
-                        controls.trySend(Work.Intent(seat.room, "stage:leave", JsonObject(emptyMap())))
+                        audioLane.incrementAndGet()
+                        controls.send(Work.Intent(seat.room, "stage:leave", JsonObject(emptyMap())))
                         deliver(PulseEvent.StageEnded(StageEndedPayload(seat.room)))
                     }
                     if (page.stage != null && page.stage != previous?.stage)
                         deliver(PulseEvent.StageState(StageStatePayload(seat.room, page.stage)))
+                    if (!page.voiceJoined && previous?.voiceJoined == true) {
+                        deliver(PulseEvent.VoiceRoster(VoiceRosterPayload(seat.room, emptyList())))
+                    }
                     if (page.voiceJoined) {
                         if (page.voice != previous?.voice) {
                             val old = previous?.voice.orEmpty().associateBy { it.userId }

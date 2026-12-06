@@ -1300,6 +1300,8 @@ interface PulseRepository {
     // Wave 5 voice rooms / stage / space (all best-effort emits)
     /** voice:join - registers this device's voice seat; re-emitted on reconnect. */
     suspend fun emitVoiceJoin(conversationId: String, user: PulseVoiceUser)
+    suspend fun emitScopedRoomVoiceJoin(conversationId: String, user: PulseVoiceUser, stage: Boolean) =
+        emitVoiceJoin(conversationId, user)
     suspend fun emitVoiceLeave(conversationId: String)
     suspend fun emitVoicePtt(conversationId: String, userId: String, on: Boolean)
     /** voice:chunk - 16kHz Int16LE base64, 4000-sample 250ms blocks, seq starts at 1. */

@@ -9239,9 +9239,14 @@ class PulseRepositoryImpl constructor(
         return true // never fall back to an unrelated relay after selecting Go
     }
 
-    override suspend fun emitVoiceJoin(conversationId: String, user: PulseVoiceUser) {
+    override suspend fun emitVoiceJoin(conversationId: String, user: PulseVoiceUser) =
+        emitScopedRoomVoiceJoin(conversationId, user, stage = false)
+
+    override suspend fun emitScopedRoomVoiceJoin(conversationId: String, user: PulseVoiceUser, stage: Boolean) {
         if (user.id != viewerId) return
-        if (!dispatchGoRoom(conversationId, "voice:join")) socket.emitVoiceJoin(conversationId, user)
+        if (!dispatchGoRoom(conversationId, "voice:join", buildJsonObject {
+                put("plane", if (stage) "stage" else "voice")
+            })) socket.emitVoiceJoin(conversationId, user)
     }
 
     override suspend fun emitVoiceLeave(conversationId: String) {

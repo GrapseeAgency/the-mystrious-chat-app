@@ -15,9 +15,10 @@ internal val goRoomAttempt = Regex("[a-f0-9]{32}")
 internal data class GoRoomAck(
     val version: Int, val ownerId: String, val conversationId: String,
     val attempt: String, val instance: String, val event: String, val order: Long, val active: Boolean,
+    val voicePlaneVersion: Int? = null,
 ) {
     fun confirmed(owner: String, room: String, join: String, gateway: String?, name: String, number: Long) = apply {
-        require(version == 1 && ownerId == owner && conversationId == room && attempt == join &&
+        require(version == 1 && (voicePlaneVersion == null || voicePlaneVersion == 1) && ownerId == owner && conversationId == room && attempt == join &&
             goRoomAttempt.matches(instance) && (gateway == null || instance == gateway) && event == name && order == number)
     }
 }

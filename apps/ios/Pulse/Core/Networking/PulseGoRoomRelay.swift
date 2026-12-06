@@ -4,6 +4,7 @@ struct GoRoomAck: Decodable, Sendable {
     let version, order: Int
     let ownerId, conversationId, attempt, instance, event: String
     let active: Bool
+    let voicePlaneVersion: Int?
 }
 
 struct GoRoomPage: Sendable, Decodable {
@@ -113,6 +114,8 @@ final class PulseGoRoomRelay {
         var instance: String?
         var gate = 0
         var order = 0
+        var voicePlaneVersion = false
+        var confirmedStagePlane = false
         var mediaSequence = 0
         var wanted: [String: [String: Any]] = [:]
         var rejoins = 0
@@ -235,7 +238,13 @@ final class PulseGoRoomRelay {
             audio.removeAll { $0.event == "voice:chunk" }
             controls.removeAll { $0.room == room && $0.event == "voice:ptt" }
             fields["on"] = on
-        case "stage:join": fields["asHost"] = raw["asHost"] as? Bool ?? false
+        case "voice:join":
+            guard let plane = raw["plane"] as? String, ["voice", "stage"].contains(plane) else { return }
+            fields["plane"] = plane
+        case "stage:join":
+            fields["asHost"] = raw["asHost"] as? Bool ?? false
+            active?.gate = 0
+            audio.removeAll()
         case "stage:hand":
             guard let raised = raw["raised"] as? Bool else { return }
             fields["on"] = raised
@@ -257,7 +266,7 @@ final class PulseGoRoomRelay {
             guard let x = raw["x"] as? Double, let y = raw["y"] as? Double, x.isFinite, y.isFinite else { return }
             fields = ["x": min(1, max(0, x)), "y": min(1, max(0, y))]
             controls.removeAll { $0.room == room && $0.event == event }
-        case "voice:join", "space:join", "voice:leave", "stage:leave", "space:leave": break
+        case "space:join", "voice:leave", "stage:leave", "space:leave": break
         default: return
         }
         guard canUse || event.hasSuffix(":leave") || event == "voice:ptt" else { return }
@@ -323,16 +332,25 @@ final class PulseGoRoomRelay {
             return
         }
         if joins { seat.wanted[kind] = work.fields }
-        if leaves { seat.wanted[kind] = nil }
+        if leaves {
+            seat.wanted[kind] = nil
+            if work.event == "stage:leave" { seat.wanted["voice"] = nil }
+        }
         if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press != lastPress { return }
+        if work.event == "voice:join", (work.fields["plane"] as? String == "stage") != seat.confirmedStagePlane { return }
         let wasNew = seat.instance == nil
         seat.order += 1
         let order = seat.order
+        var wireFields = work.fields
+        if work.event == "voice:join" && !seat.voicePlaneVersion { wireFields.removeValue(forKey: "plane") }
         do {
             let reply = try await client.goRoomCommand(room: work.room, attempt: seat.attempt, instance: seat.instance,
-                name: work.event, order: order, fields: work.fields)
+                name: work.event, order: order, fields: wireFields)
             guard !Task.isCancelled, current(), !stopped, active === seat else { return }
             seat.instance = reply.instance
+            seat.voicePlaneVersion = seat.voicePlaneVersion || reply.voicePlaneVersion == 1
+            if work.event == "stage:join" { seat.confirmedStagePlane = true }
+            if work.event == "stage:leave" { seat.confirmedStagePlane = false }
             if work.event == "voice:ptt", work.press == lastPress, work.fields["on"] as? Bool == true, canUse {
                 seat.gate = order
             }
@@ -413,6 +431,9 @@ final class PulseGoRoomRelay {
                     }
                     if let stage = page.stage, stage != previous?.stage {
                         self.emit(.stageState(conversationId: seat.room, raw: stage.raw))
+                    }
+                    if !page.voiceJoined && previous?.voiceJoined == true {
+                        self.emit(.voiceRoster(conversationId: seat.room, roster: []))
                     }
                     if page.voiceJoined {
                         if page.voice != previous?.voice {

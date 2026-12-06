@@ -13,7 +13,11 @@ host. Demotion closes a speaker's transmit gate and retires buffered media
 from that speaker generation, even if the same seat is promoted again. The receiving roster and
 audio frames are scoped to the exact participant incarnation. Expiry,
 authorization failure, network loss and process restart do not re-arm a mic.
-Rejoining fetches a fresh roster rather than playing missed audio.
+Rejoining fetches a fresh roster rather than playing missed audio. Ordinary
+voice and stage audio are different planes: crossing the stage boundary first
+retires the current audio generation, and a separate join must name the new
+plane once the signed relay acknowledges support. Leaving a stage cannot
+silently grant a normal voice seat on the upgraded gateway.
 
 Only the current host receives review tokens for raised hands and current
 speakers. Approve, dismiss, and demote must carry the token from the visible

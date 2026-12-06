@@ -611,6 +611,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
             microphoneReady = false
             audioIssue = engine.stopMicrophone()
         }
+        if session.roomCaptionsUseDeviceRecognition {
+            for peer in voice.roster { engine.resetPeer(peer.id) }
+            voice.playback = [:]
+            captions = []
+        }
         stage.beginJoin(conversationId: conversationId, asHost: false)
         open(.stage)
         emitStageJoin(asHost: false) // ST-1 - ALWAYS as listener
@@ -627,9 +632,12 @@ public final class VoiceRoomSessionModel: ObservableObject {
         let seatConversationId = conversationId
         revokeStageMicrophone()
         stage.leave()
-        // The voice seat existed only for the stage → release it too.
-        if !voice.userJoinedVoice, voice.conversationId == seatConversationId {
-            releaseVoiceSeat()
+        if voice.conversationId == seatConversationId {
+            if voice.userJoinedVoice {
+                if session.roomCaptionsUseDeviceRecognition { emitVoiceJoin(conversationId: seatConversationId) }
+            } else {
+                releaseVoiceSeat()
+            }
         }
     }
 
@@ -719,6 +727,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
         stopTransmitting(emitPttOff: voice.transmitting)
         captionGeneration = UUID()
         accumulator.clear()
+        if session.roomCaptionsUseDeviceRecognition {
+            for peer in voice.roster { engine.resetPeer(peer.id) }
+            voice.playback = [:]
+            captions = []
+        }
         if microphoneReady {
             microphoneReady = false
             audioIssue = engine.stopMicrophone()
@@ -732,8 +745,12 @@ public final class VoiceRoomSessionModel: ObservableObject {
         stage.applyEnded()
         if surface == .stage { surface = nil; surfaceConversationId = nil }
         session.toasts.show(toast)
-        if !voice.userJoinedVoice, voice.conversationId == seatConversationId {
-            releaseVoiceSeat()
+        if let seatConversationId, voice.conversationId == seatConversationId {
+            if voice.userJoinedVoice {
+                if session.roomCaptionsUseDeviceRecognition { emitVoiceJoin(conversationId: seatConversationId) }
+            } else {
+                releaseVoiceSeat()
+            }
         }
     }
 
@@ -890,14 +907,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
         if connected {
             space.noteConnected()
             // Re-join on every successful (re)connect.
-            if voice.userJoinedVoice, let conversationId = voice.conversationId {
-                emitVoiceJoin(conversationId: conversationId)
-            }
             if stage.joined {
                 emitStageJoin(asHost: stage.wasHost) // remembered role (ST-8)
-                if let conversationId = stage.conversationId, !voice.userJoinedVoice {
-                    emitVoiceJoin(conversationId: conversationId)
-                }
+                if let conversationId = stage.conversationId { emitVoiceJoin(conversationId: conversationId) }
+            } else if voice.userJoinedVoice, let conversationId = voice.conversationId {
+                emitVoiceJoin(conversationId: conversationId)
             }
             if space.joined, let conversationId = spaceConversationId {
                 emitRoom(.spaceJoin, VoiceRoomWire.spaceJoin(
@@ -933,13 +947,12 @@ public final class VoiceRoomSessionModel: ObservableObject {
     private func emitVoiceJoin(conversationId: String? = nil) {
         let conversation = conversationId ?? voice.conversationId
         guard let conversation else { return }
-        emitRoom(.voiceJoin, VoiceRoomWire.voiceJoin(
-            conversationId: conversation,
-            userId: viewerId,
-            name: viewerName,
-            username: viewerUsername,
-            color: viewerColor,
-        ))
+        var payload = VoiceRoomWire.voiceJoin(conversationId: conversation, userId: viewerId,
+            name: viewerName, username: viewerUsername, color: viewerColor)
+        if session.roomCaptionsUseDeviceRecognition {
+            payload["plane"] = stage.joined && stage.conversationId == conversation ? "stage" : "voice"
+        }
+        emitRoom(.voiceJoin, payload)
     }
 
     private func emitVoiceLeave() {

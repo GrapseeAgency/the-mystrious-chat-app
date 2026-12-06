@@ -72,6 +72,7 @@ type nativeRelayEvent struct {
 }
 type nativeRelayCommand struct {
  Event string `json:"event"`
+ Plane string `json:"plane,omitempty"`
  Attempt string `json:"attempt"`
  Instance string `json:"instance,omitempty"`
  Target string `json:"target,omitempty"`
@@ -154,6 +155,9 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
  if h.instance==""||h.instance!=lease.instance||h.pid!=lease.pid{return "",false,fail(503,"Live rooms are temporarily unavailable.")}
  h.pruneLocked(now)
  if c.Instance!=""&&c.Instance!=h.instance{return "",false,fail(410,"Live room service restarted.")}
+ if c.Plane!=""&&(c.Event!="voice:join"||!oneOf(c.Plane,"voice","stage")){
+  return "",false,fail(400,"Invalid live audio plane.")
+ }
  p:=h.seats[owner]
  if p!=nil&&(p.room!=room||p.attempt!=c.Attempt||p.session!=session){
   // No ambiguous retry can silently replace a current seat. Clients leave
@@ -161,6 +165,7 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
   return "",false,fail(409,"Leave the current live room before joining another.")
  }
  if p==nil{
+  if c.Event=="voice:join"&&c.Plane=="stage"{return "",false,fail(409,"Join the stage before opening its audio.")}
   if !nativeRelayJoin(c.Event)||c.Instance!=""||c.Order==0{return "",false,fail(410,"Live room admission expired.")}
   if _,seen:=h.retired[owner+":"+c.Attempt];seen{return "",false,fail(410,"Live room admission expired.")}
   r:=h.rooms[room]
@@ -188,6 +193,7 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
  switch c.Event{
  case "voice:join":
   if p.stageEnded{return "",false,fail(410,"The stage ended.")}
+  if c.Plane!=""&&(c.Plane=="stage")!=p.stage{return "",false,fail(409,"The live audio plane changed.")}
   if !p.voice{p.voice=true;p.talking=false;p.gate=0;p.seq=0;p.voiceGeneration++}
  case "voice:leave":
   p.voice,p.talking,p.gate=false,false,0
@@ -220,13 +226,20 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
   changed=false
  case "stage:join":
   if p.stageEnded{return "",false,fail(410,"The stage ended.")}
-  if !p.stage{p.stage=true;p.speaker=false;p.talking=false;p.gate=0;p.voiceGeneration++;p.stageRevision++}
+  if !p.stage{
+   // Joining a stage never implicitly turns the ordinary voice seat into a stage seat.
+   p.stage=true;p.voice=false;p.speaker=false;p.talking=false;p.gate=0;p.talkAt=time.Time{}
+   p.voiceGeneration++;p.stageRevision++
+  }
   if r.host==""&&(!r.hadHost||c.Host){r.host=owner;r.hadHost=true;p.hand=time.Time{};p.stageRevision++}
  case "stage:leave":
-  if !p.stage {changed=false} else {p.voiceGeneration++;p.stageRevision++}
+  if !p.stage {changed=false;break}
+  // Release stage audio atomically. Only a separate explicit ordinary join
+  // can enter the other plane, even if the client's leave sequence is interrupted.
+  p.voice=false;p.voiceGeneration++;p.stageRevision++
   if r.host==owner{r.host=""}
   p.stage,p.speaker,p.talking,p.stageEnded,p.gate=false,false,false,false,0
-  p.hand=time.Time{}
+  p.hand,p.talkAt=time.Time{},time.Time{}
  case "stage:hand":
   if !p.stage||p.stageEnded||p.speaker||r.host==owner||c.On==nil{return "",false,fail(403,"Only listeners may raise a hand.")}
   if *c.On&&p.hand.IsZero(){p.hand=now;p.stageRevision++}
@@ -312,7 +325,7 @@ func (s *server) nativeRoomRelayIntent(w http.ResponseWriter,r *http.Request)err
   return fail(400,"Invalid live room operation.")
  }
  instance,active,err:=s.roomRelay.apply(room,owner,session,lease,c,time.Now());if err!=nil{return err}
- respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active})
+ respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active,"voicePlaneVersion":1})
  return nil
 }
 

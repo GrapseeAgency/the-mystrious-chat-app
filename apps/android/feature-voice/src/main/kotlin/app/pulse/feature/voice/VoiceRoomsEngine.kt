@@ -410,7 +410,7 @@ class VoiceRoomsEngine @Inject constructor(
     fun leaveAll() {
         clearStageEnd()
         val stage = stageMachine.state.value
-        if (stage.joined) leaveStage(stage.conversationId)
+        if (stage.joined) exitStage(stage.conversationId, ended = false, resumeVoice = false)
         leaveVoice()
         spaceGeneration++
         spaceMoveJob?.cancel()
@@ -518,6 +518,7 @@ class VoiceRoomsEngine @Inject constructor(
         if (!prepareAudio(conversationId)) return
         cancelPtt()
         seats.joinStage(conversationId)
+        voiceMachine.state.value.roster.forEach { audio.dropPeer(it.id) }
         captionGeneration++; captions.clear()
         _microphoneEnabled.value = false
         stageMachine.dispatchJoinRequested(conversationId)
@@ -528,7 +529,7 @@ class VoiceRoomsEngine @Inject constructor(
         scope.launch {
             if (!ownsStage(api, epoch, ticket, conversationId)) return@launch
             runCatching { api.emitStageJoin(conversationId, me, asHost = false) }
-            if (ownsStage(api, epoch, ticket, conversationId)) runCatching { api.emitVoiceJoin(conversationId, me) }
+            if (ownsStage(api, epoch, ticket, conversationId)) runCatching { api.emitScopedRoomVoiceJoin(conversationId, me, stage = true) }
         }
         startRoomService()
     }
@@ -629,14 +630,26 @@ class VoiceRoomsEngine @Inject constructor(
 
     fun leaveStage(conversationId: String) = exitStage(conversationId, ended = false)
 
-    private fun exitStage(conversationId: String, ended: Boolean) {
+    private fun exitStage(conversationId: String, ended: Boolean, resumeVoice: Boolean = true) {
         if (!seats.stageJoined || seats.roomId != conversationId) return
         clearStageEnd()
         cancelPtt()
         val api = sessionRepo
-        if (!ended) scope.launch { runCatching { api.emitStageLeave(conversationId) } }
+        val epoch = sessionEpoch
+        val me = identity
         if (ended) stageMachine.dispatchEnded(conversationId) else stageMachine.leave()
-        if (seats.leaveStage()) releaseAudioSeat(conversationId)
+        val lastSeat = seats.leaveStage()
+        voiceMachine.state.value.roster.forEach { audio.dropPeer(it.id) }
+        scope.launch {
+            if (!ownsAccount(api, epoch)) return@launch
+            // Native transport already queues stage:leave on a confirmed remote ending.
+            if (!ended) runCatching { api.emitStageLeave(conversationId) }
+            if (!lastSeat && resumeVoice && ownsAccount(api, epoch) &&
+                seats.roomId == conversationId && seats.voiceJoined && !seats.stageJoined) {
+                runCatching { api.emitScopedRoomVoiceJoin(conversationId, me, stage = false) }
+            }
+        }
+        if (lastSeat) releaseAudioSeat(conversationId)
         _microphoneEnabled.value = false
         captionGeneration++; captions.clear()
         if (hasAudioRoom) startRoomService()
@@ -744,7 +757,7 @@ class VoiceRoomsEngine @Inject constructor(
                     scope.launch {
                         if (!ownsStage(api, epoch, ticket, effect.conversationId)) return@launch
                         runCatching { api.emitStageJoin(effect.conversationId, me, asHost = effect.asHost) }
-                        if (ownsStage(api, epoch, ticket, effect.conversationId)) runCatching { api.emitVoiceJoin(effect.conversationId, me) }
+                        if (ownsStage(api, epoch, ticket, effect.conversationId)) runCatching { api.emitScopedRoomVoiceJoin(effect.conversationId, me, stage = true) }
                     }
                 }
                 is StageRoomStateMachine.Effect.EmitVoiceRejoin -> emitVoiceJoin(effect.conversationId)
@@ -784,7 +797,7 @@ class VoiceRoomsEngine @Inject constructor(
         // VR-8: on reconnect, re-emit voice:join if still joined (rate-limited).
         val voice = voiceMachine.state.value
         val now = SystemClock.elapsedRealtime()
-        if (connected && voice.joined && now - lastVoiceResyncMs >= VOICE_RESYNC_MS) {
+        if (connected && voice.joined && !seats.stageJoined && now - lastVoiceResyncMs >= VOICE_RESYNC_MS) {
             lastVoiceResyncMs = now
             emitVoiceJoin(voice.conversationId)
         }
@@ -800,7 +813,7 @@ class VoiceRoomsEngine @Inject constructor(
             scope.launch {
                 if (!ownsStage(api, epoch, ticket, stage.conversationId)) return@launch
                 runCatching { api.emitStageJoin(stage.conversationId, me, asHost = stage.wasHost) }
-                if (ownsStage(api, epoch, ticket, stage.conversationId)) runCatching { api.emitVoiceJoin(stage.conversationId, me) }
+                if (ownsStage(api, epoch, ticket, stage.conversationId)) runCatching { api.emitScopedRoomVoiceJoin(stage.conversationId, me, stage = true) }
             }
         }
         // SP-5: reconnect attempts counted; the ERROR terminal state is the
@@ -837,7 +850,7 @@ class VoiceRoomsEngine @Inject constructor(
         val epoch = sessionEpoch; val ticket = audioGeneration
         scope.launch {
             if (ownsAccount(api, epoch) && ticket == audioGeneration && seats.roomId == conversationId)
-                runCatching { api.emitVoiceJoin(conversationId, me) }
+                runCatching { api.emitScopedRoomVoiceJoin(conversationId, me, stage = seats.stageJoined) }
         }
     }
 
