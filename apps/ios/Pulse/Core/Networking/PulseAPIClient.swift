@@ -2699,11 +2699,16 @@ public struct PulseAPIClient: Sendable {
               featured.allSatisfy({!$0.isEmpty && $0 != userId}),
               featured.isEmpty || (scope=="global" && after.isEmpty && query.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && inRegion==nil),
               page.ownerId==userId,page.scope==scope,page.regionQuery==inRegion,ids.count<=30,Set(ids).count==ids.count,ids==ids.sorted(),ids.allSatisfy({!$0.isEmpty && $0 != userId}),continuation else{throw Failure(kind:.validation,message:"Discovery page not confirmed.")}
+        let pageMs = page.proof?.displayForMs ?? 20_000
+        guard (1...20_000).contains(pageMs) else {
+            throw Failure(kind: .validation, message: "Discovery lifetime could not be confirmed.")
+        }
+        page.pageDeadline = started.advanced(by: .milliseconds(pageMs))
         if let durations = page.spotlightDisplayForMs {
             guard Set(durations.keys) == Set(featured), durations.values.allSatisfy({ (1...20_000).contains($0) }) else {
                 throw Failure(kind: .validation, message: "Spotlight lifetime could not be confirmed.")
             }
-            page.spotlightDeadlines = durations.mapValues { started.advanced(by: .milliseconds($0)) }
+            page.spotlightDeadlines = durations.mapValues { started.advanced(by: .milliseconds(min($0, pageMs))) }
         }
         return page
     }
@@ -7085,9 +7090,14 @@ public struct AnuxeveDiscoveryPage:Decodable,Sendable{
     var proof:AnuxeveDiscoveryPageProof?=nil
     var spotlightDisplayForMs: [String:Int64]? = nil
     var spotlightDeadlines: [String:ContinuousClock.Instant] = [:]
+    var pageDeadline: ContinuousClock.Instant? = nil
 
     private enum CodingKeys: String, CodingKey {
         case ownerId, scope, people, nextCursor, regionQuery, spotlights, proof, spotlightDisplayForMs
+    }
+
+    func isDisplayable(at instant: ContinuousClock.Instant) -> Bool {
+        pageDeadline.map { $0 > instant } == true
     }
 
     func currentSpotlights(at instant: ContinuousClock.Instant) -> [AnuxeveDiscoveryPerson] {
@@ -7099,6 +7109,7 @@ public struct AnuxeveDiscoveryPage:Decodable,Sendable{
 struct AnuxeveDiscoveryPageProof:Decodable,Sendable{
     let version:Int,query:String,after:String,revision:Int
     let cursorVersion:Int?
+    let displayForMs:Int64?
 }
 
 struct NativeActivityPresence:Decodable,Sendable {

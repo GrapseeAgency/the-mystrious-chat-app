@@ -651,7 +651,7 @@ struct AnuxeveExplorePanel: View {
     private var currentSettings: Bool { reviewedScope != nil && reviewedScope == exploreScope }
     @State private var pageError:String?
     @State private var page:AnuxeveDiscoveryPage?
-    @State private var spotlightRetirementTick = ContinuousClock().now
+    @State private var directoryRetirementTick = ContinuousClock().now
     @State private var input=""
     @State private var query=""
     @State private var regionInput=""
@@ -670,7 +670,11 @@ struct AnuxeveExplorePanel: View {
     }
     var body:some View {
         let request=browseKey
-        let spotlightDeadlines = request != nil && pageIdentity == request ? (page?.spotlightDeadlines ?? [:]) : [:]
+        let reviewedPage = request != nil && pageIdentity == request ? page : nil
+        let displayNow = max(directoryRetirementTick, ContinuousClock().now)
+        let visiblePage = reviewedPage.flatMap { $0.isDisplayable(at: displayNow) ? $0 : nil }
+        let deadlines = (reviewedPage.map { Array($0.spotlightDeadlines.values) } ?? []) +
+            (reviewedPage?.pageDeadline.map { [$0] } ?? [])
         let controls=textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8))
             : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
@@ -764,8 +768,8 @@ struct AnuxeveExplorePanel: View {
                                     Button("Refresh discovery settings"){after="";retry+=1;browseRetry+=1}
                                 }
                             }
-                            else if browseKey != nil,pageIdentity==browseKey,let page{
-                                let featured=page.currentSpotlights(at: max(spotlightRetirementTick, ContinuousClock().now))
+                            else if let page = visiblePage {
+                                let featured=page.currentSpotlights(at: displayNow)
                                 let featuredIDs=Set(featured.map(\.id))
                                 if !featured.isEmpty {
                                     Text("Worldwide spotlights").font(.subheadline.weight(.semibold))
@@ -799,9 +803,17 @@ struct AnuxeveExplorePanel: View {
                                 }
                                 controls{
                                     if !after.isEmpty{Button("First page"){after=""}}
-                                    if let cursor=page.nextCursor{Button("Next page"){after=cursor}}
+                                    if let cursor=page.nextCursor {
+                                        Button("Next page") {
+                                            if browseKey == request, self.page?.nextCursor == cursor,
+                                               self.page?.isDisplayable(at: ContinuousClock().now) == true { after=cursor }
+                                        }
+                                    }
                                 }.buttonStyle(.borderless)
-                            }else if browseKey != nil{ProgressView("Finding people…")}
+                            }else if browseKey != nil {
+                                ProgressView(reviewedPage == nil ? "Finding people…" : "Refreshing people…")
+                                if reviewedPage != nil { Button("Retry people") { browseRetry+=1 } }
+                            }
                         }
                     }
                 }
@@ -812,12 +824,12 @@ struct AnuxeveExplorePanel: View {
         }
         .task(id:request){await browse(request)}
         .task(id:profileTap){await confirmProfileTap(profileTap)}
-        .task(id: spotlightDeadlines) {
+        .task(id: deadlines) {
             let clock = ContinuousClock()
-            for deadline in spotlightDeadlines.values.sorted() {
+            for deadline in deadlines.sorted() {
                 do { try await clock.sleep(until: deadline, tolerance: .zero) } catch { return }
                 guard !Task.isCancelled else { return }
-                spotlightRetirementTick = clock.now
+                directoryRetirementTick = clock.now
             }
         }
         .onChange(of: request) { _, latest in
@@ -892,7 +904,8 @@ struct AnuxeveExplorePanel: View {
         }
     }
     private func reviewProfile(_ peer: String, in query: ExploreQuery, spotlight: Bool) {
-        guard profileTap == nil, browseKey == query, pageIdentity == query else { return }
+        guard profileTap == nil, browseKey == query, pageIdentity == query,
+              page?.isDisplayable(at: ContinuousClock().now) == true else { return }
         profileError = nil; profileErrorQuery = nil
         profileTap = ExploreTap(query: query, peer: peer, spotlight: spotlight)
     }
@@ -911,7 +924,8 @@ struct AnuxeveExplorePanel: View {
             guard eligible() else { return }
             page = result; pageIdentity = query; pageError = nil
             let candidates = tap.spotlight ? result.currentSpotlights(at: ContinuousClock().now) : result.people
-            if let latest = candidates.first(where: { $0.id == tap.peer }) { onProfile(latest) }
+            if result.isDisplayable(at: ContinuousClock().now),
+               let latest = candidates.first(where: { $0.id == tap.peer }) { onProfile(latest) }
             else { profileErrorQuery = query; profileError = "This profile is no longer in these results." }
         } catch {
             guard eligible() else { return }

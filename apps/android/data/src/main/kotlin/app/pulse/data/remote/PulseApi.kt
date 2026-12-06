@@ -3842,7 +3842,10 @@ class PulseApi(
                 if (durations != null) {
                     require(durations.keys == featured.toSet() && durations.values.all { n -> n in 1L..20_000L })
                 }
-                r.copy(spotlightDeadlinesElapsedMs = durations.orEmpty().mapValues { (_, ms) -> started + ms })
+                val pageMs = proof?.displayForMs ?: 20_000L
+                require(pageMs in 1L..20_000L)
+                r.copy(spotlightDeadlinesElapsedMs = durations.orEmpty().mapValues { (_, ms) -> started + minOf(ms, pageMs) },
+                    pageDeadlineElapsedMs = started + pageMs)
             }
         }
     }

@@ -162,7 +162,7 @@ func (s *server) discover(w http.ResponseWriter,r *http.Request)error{
  }
  w.Header().Set("Cache-Control","private, no-store")
  var appliedRegion any;if filterRegion!=""{appliedRegion=rawRegion}
- proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision}
+ proof:=map[string]any{"version":1,"query":requestedQuery,"after":after,"revision":revision,"displayForMs":20_000}
  if version=="2"{
   proof["cursorVersion"]=2
   respond(w,200,map[string]any{"ownerId":id,"scope":scope,"people":discoveryCards(people),"nextCursor":next,

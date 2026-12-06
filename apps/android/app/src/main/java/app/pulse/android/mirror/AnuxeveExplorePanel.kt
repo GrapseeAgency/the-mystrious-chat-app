@@ -128,7 +128,8 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 pageError = null
                 pageIdentity = q
                 val candidates = if (tap.spotlight) latest.currentSpotlights(android.os.SystemClock.elapsedRealtime()) else latest.people
-                if (candidates.any { it.id == tap.peer }) profileAction(tap.peer)
+                if (latest.isDisplayable(android.os.SystemClock.elapsedRealtime()) && candidates.any { it.id == tap.peer })
+                    profileAction(tap.peer)
                 else profileError = q to "This profile is no longer in these results."
             } else {
                 val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
@@ -147,17 +148,20 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     fun reviewProfile(peer: String, spotlight: Boolean) {
         val query = liveBrowse ?: return
         if (profileTap != null || !current() || pageIdentity != query ||
+            page?.isDisplayable(android.os.SystemClock.elapsedRealtime()) != true ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         profileError = null
         profileTap = ExploreTap(query, peer, spotlight)
     }
-    val visiblePage=page.takeIf{browse!=null&&pageIdentity==browse}
-    var spotlightNow by remember(bound, epoch) { mutableStateOf(0L) }
-    val spotlightDeadlines = visiblePage?.spotlightDeadlinesElapsedMs.orEmpty()
-    LaunchedEffect(bound, epoch, spotlightDeadlines) {
-        for (deadline in spotlightDeadlines.values.distinct().sorted()) {
+    val reviewedPage=page.takeIf{browse!=null&&pageIdentity==browse}
+    var lifetimeTick by remember(bound, epoch) { mutableStateOf(0L) }
+    val displayNow = maxOf(lifetimeTick, android.os.SystemClock.elapsedRealtime())
+    val visiblePage = reviewedPage?.takeIf { it.isDisplayable(displayNow) }
+    val deadlines = reviewedPage?.let { it.spotlightDeadlinesElapsedMs.values + it.pageDeadlineElapsedMs }.orEmpty()
+    LaunchedEffect(bound, epoch, deadlines) {
+        for (deadline in deadlines.distinct().sorted()) {
             delay((deadline - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
-            spotlightNow = android.os.SystemClock.elapsedRealtime()
+            lifetimeTick = android.os.SystemClock.elapsedRealtime()
         }
     }
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
@@ -252,9 +256,12 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                     TextButton(onClick={after="";retry++;browseRetry++}){Text("Refresh discovery settings")}
                 }
             }
-            else if(visiblePage==null&&browse!=null)Text("Finding people…")
+            else if(visiblePage==null&&browse!=null) {
+                Text(if (reviewedPage == null) "Finding people…" else "Refreshing people…")
+                if (reviewedPage != null) TextButton(onClick={browseRetry++}){Text("Retry people")}
+            }
             else visiblePage?.let { result ->
-                val currentSpotlights = result.currentSpotlights(maxOf(spotlightNow, android.os.SystemClock.elapsedRealtime()))
+                val currentSpotlights = result.currentSpotlights(displayNow)
                 val featured=currentSpotlights.map{it.id}.toSet()
                 if(featured.isNotEmpty()){
                     Text("Worldwide spotlights",style=MaterialTheme.typography.titleSmall)
@@ -292,7 +299,11 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             }
             FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                 if(after.isNotEmpty())TextButton(onClick={after=""}){Text("First page")}
-                visiblePage?.nextCursor?.let{cursor->TextButton(onClick={after=cursor}){Text("Next page")}}
+                visiblePage?.let { reviewed -> reviewed.nextCursor?.let { cursor ->
+                    TextButton(onClick={
+                        if (page === reviewed && reviewed.isDisplayable(android.os.SystemClock.elapsedRealtime())) after=cursor
+                    }){Text("Next page")}
+                } }
             }
         }
     }
