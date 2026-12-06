@@ -189,3 +189,18 @@ bytes. Other authors' Stories, room messages, and report evidence are not
 removed. New public posts, Stories and draft uploads are blocked while
 processing. Held records and any remaining data still require disposition;
 nothing invokes this phase from intake or from a running worker.
+
+### Profile media and visibility (not enabled)
+
+The profile phase requires a separate cleanup review of the exact isolated
+request. It turns off discovery, boosts, visible activity, and active
+profile media publication. When no account-level moderation review remains,
+it removes the owner's avatar, cover, About text, voice bio, soundtrack,
+track link, and their exact profile receipts. Image and profile-receipt
+deletions are bounded batches. Shared group photos, identity rows,
+membership and billing evidence, and other people's content are unchanged.
+
+A moderation hold still withdraws discovery and activity, but preserves
+profile content and its receipts, including the older avatar-only path.
+PostgreSQL rejects profile media and discovery changes that could republish
+an isolated account. Nothing activates this phase from intake or a worker.

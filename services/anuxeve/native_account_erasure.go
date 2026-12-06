@@ -177,6 +177,10 @@ func (s *server) eraseNativeAccountContentBatch(ctx context.Context, owner, oper
 }
 
 func clearNativeErasedAvatar(ctx context.Context, tx *sql.Tx, owner string) (bool, error) {
+	hold, err := nativeProfileUnderModerationReview(ctx, tx, owner)
+	if err != nil || hold {
+		return false, err
+	}
 	result, err := tx.ExecContext(ctx, `UPDATE accounts SET
  cover_path=CASE WHEN cover_path=avatar_path THEN NULL ELSE cover_path END,
  avatar_path=NULL,revision=revision+1 WHERE id=$1 AND avatar_path IS NOT NULL`, owner)

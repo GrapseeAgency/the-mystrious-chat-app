@@ -83,7 +83,8 @@ var nativeErasureInventoryCategories = [...]string{
 	"push_device_registrations",
 	"pending_sends_or_retained_unsent_bodies",
 	"password_reset_challenges",
-	"profile_images_or_write_receipts",
+	"profile_images_about_or_write_receipts",
+	"discovery_or_activity_visibility",
 	"profile_voices_soundtracks_or_external_links",
 	"authored_chat_rows_not_scrubbed",
 	"authored_chat_markers_inconsistent",
@@ -106,14 +107,25 @@ const nativeErasureInventorySQL = `SELECT
  EXISTS(SELECT 1 FROM native_scheduled_messages WHERE owner_id=$1 AND sent_at IS NULL AND (cancelled_at IS NULL OR body<>'')),
  EXISTS(SELECT 1 FROM auth_challenges c JOIN accounts a ON a.email=c.email WHERE a.id=$1 AND c.purpose='reset'),
  (
-  EXISTS(SELECT 1 FROM accounts WHERE id=$1 AND (avatar_path IS NOT NULL OR cover_path IS NOT NULL))
+  EXISTS(SELECT 1 FROM accounts WHERE id=$1 AND (avatar_path IS NOT NULL OR cover_path IS NOT NULL OR about<>''))
   OR EXISTS(SELECT 1 FROM profile_media WHERE owner_id=$1)
   OR EXISTS(SELECT 1 FROM native_profile_operations WHERE account_id=$1)
+ ),
+ (
+  EXISTS(SELECT 1 FROM accounts WHERE id=$1 AND (discovery<>'off' OR NOT private_account OR presence<>'invisible'
+   OR region IS NOT NULL OR worldwide_region IS NOT NULL OR last_active_at IS NOT NULL))
+  OR EXISTS(SELECT 1 FROM native_discovery_boosts WHERE account_id=$1 AND active_until>transaction_timestamp())
+  OR EXISTS(SELECT 1 FROM native_activity_sharing WHERE account_id=$1 AND sharing)
+  OR EXISTS(SELECT 1 FROM native_activity_leases WHERE account_id=$1)
+  OR EXISTS(SELECT 1 FROM native_activity_manual WHERE account_id=$1)
  ),
  (
   EXISTS(SELECT 1 FROM native_voice_bios WHERE account_id=$1 AND payload IS NOT NULL)
   OR EXISTS(SELECT 1 FROM native_profile_soundtracks WHERE account_id=$1 AND payload IS NOT NULL)
   OR EXISTS(SELECT 1 FROM native_profile_track_links WHERE account_id=$1 AND content_id<>'')
+  OR EXISTS(SELECT 1 FROM profile_expression WHERE account_id=$1 AND (music<>'none' OR visibility<>'private'))
+  OR EXISTS(SELECT 1 FROM native_settings_operations WHERE account_id=$1
+    AND client_id IN ('profile-audio-sharing.v1:voice-bio','profile-audio-sharing.v1:profile-soundtrack'))
  ),
  EXISTS(SELECT 1 FROM messages WHERE sender_id=$1 AND native_account_erased_at IS NULL),
  EXISTS(SELECT 1 FROM messages WHERE sender_id=$1 AND native_account_erased_at IS NOT NULL AND

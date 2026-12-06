@@ -2062,6 +2062,8 @@ BEGIN;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_started_at timestamptz;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_reviewed_at timestamptz;
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS publication_cleanup_reviewed_at timestamptz;
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS profile_cleanup_reviewed_at timestamptz;
+CREATE INDEX IF NOT EXISTS profile_media_erasure_owner_idx ON profile_media(owner_id,id);
 ALTER TABLE global_messages ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
 ALTER TABLE stories ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
 CREATE INDEX IF NOT EXISTS global_messages_erasure_pending_idx ON global_messages(author_id,id) WHERE native_account_erased_at IS NULL;
@@ -2213,8 +2215,22 @@ BEGIN
   author:=NEW.owner_id;
  ELSIF TG_TABLE_NAME='global_messages' OR TG_TABLE_NAME='stories' THEN
   author:=NEW.author_id;
- ELSIF TG_TABLE_NAME='native_story_uploads' THEN
+ ELSIF TG_TABLE_NAME='native_story_uploads' OR TG_TABLE_NAME='profile_media' THEN
   author:=NEW.owner_id;
+ ELSIF TG_TABLE_NAME='native_voice_bios' OR TG_TABLE_NAME='native_profile_soundtracks' THEN
+  IF NEW.payload IS NULL AND NEW.visibility='private' THEN RETURN NEW; END IF;
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME='native_profile_track_links' THEN
+  IF NEW.content_id='' AND NEW.visibility='private' THEN RETURN NEW; END IF;
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME='native_discovery_boosts' THEN
+  IF NEW.active_until IS NULL OR NEW.active_until<=clock_timestamp() THEN RETURN NEW; END IF;
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME='native_activity_sharing' THEN
+  IF NOT NEW.sharing THEN RETURN NEW; END IF;
+  author:=NEW.account_id;
+ ELSIF TG_TABLE_NAME IN ('native_activity_leases','native_activity_manual','native_profile_operations') THEN
+  author:=NEW.account_id;
  ELSE
   author:=NEW.sender_id;
  END IF;
@@ -2244,4 +2260,54 @@ CREATE TRIGGER anuxeve_fence_erasing_story BEFORE INSERT ON stories
 DROP TRIGGER IF EXISTS anuxeve_fence_erasing_story_upload ON native_story_uploads;
 CREATE TRIGGER anuxeve_fence_erasing_story_upload BEFORE INSERT ON native_story_uploads
  FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_profile_media ON profile_media;
+CREATE TRIGGER anuxeve_fence_erasing_profile_media BEFORE INSERT OR UPDATE ON profile_media
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_voice_bio ON native_voice_bios;
+CREATE TRIGGER anuxeve_fence_erasing_voice_bio BEFORE INSERT OR UPDATE ON native_voice_bios
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_soundtrack ON native_profile_soundtracks;
+CREATE TRIGGER anuxeve_fence_erasing_soundtrack BEFORE INSERT OR UPDATE ON native_profile_soundtracks
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_track_link ON native_profile_track_links;
+CREATE TRIGGER anuxeve_fence_erasing_track_link BEFORE INSERT OR UPDATE ON native_profile_track_links
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_profile_receipt ON native_profile_operations;
+CREATE TRIGGER anuxeve_fence_erasing_profile_receipt BEFORE INSERT OR UPDATE ON native_profile_operations
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_discovery_boost ON native_discovery_boosts;
+CREATE TRIGGER anuxeve_fence_erasing_discovery_boost BEFORE INSERT OR UPDATE ON native_discovery_boosts
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_activity_setting ON native_activity_sharing;
+CREATE TRIGGER anuxeve_fence_erasing_activity_setting BEFORE INSERT OR UPDATE ON native_activity_sharing
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_activity_lease ON native_activity_leases;
+CREATE TRIGGER anuxeve_fence_erasing_activity_lease BEFORE INSERT OR UPDATE ON native_activity_leases
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_activity_manual ON native_activity_manual;
+CREATE TRIGGER anuxeve_fence_erasing_activity_manual BEFORE INSERT OR UPDATE ON native_activity_manual
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_owner();
+
+-- Keep an isolated profile from becoming discoverable again, while
+-- still permitting a reviewed cleanup to null individual fields.
+CREATE OR REPLACE FUNCTION anuxeve_fence_erasing_profile_fields() RETURNS trigger LANGUAGE plpgsql AS $profile_fence$
+BEGIN
+ IF NOT anuxeve_account_erasure_in_progress(NEW.id) THEN RETURN NEW; END IF;
+ IF (NEW.discovery IS DISTINCT FROM OLD.discovery AND NEW.discovery<>'off') OR
+    (NEW.region IS DISTINCT FROM OLD.region AND NEW.region IS NOT NULL) OR
+    (NEW.worldwide_region IS DISTINCT FROM OLD.worldwide_region AND NEW.worldwide_region IS NOT NULL) OR
+    (NEW.private_account IS DISTINCT FROM OLD.private_account AND NOT NEW.private_account) OR
+    (NEW.presence IS DISTINCT FROM OLD.presence AND NEW.presence<>'invisible') OR
+    (NEW.last_active_at IS DISTINCT FROM OLD.last_active_at AND NEW.last_active_at IS NOT NULL) OR
+    (NEW.about IS DISTINCT FROM OLD.about AND NEW.about<>'') OR
+    (NEW.avatar_path IS DISTINCT FROM OLD.avatar_path AND NEW.avatar_path IS NOT NULL) OR
+    (NEW.cover_path IS DISTINCT FROM OLD.cover_path AND NEW.cover_path IS NOT NULL) THEN
+  RAISE EXCEPTION 'Account profile unavailable' USING ERRCODE='PDE01';
+ END IF;
+ RETURN NEW;
+END $profile_fence$;
+DROP TRIGGER IF EXISTS anuxeve_fence_erasing_profile_fields ON accounts;
+CREATE TRIGGER anuxeve_fence_erasing_profile_fields
+ BEFORE UPDATE OF discovery,region,worldwide_region,private_account,presence,last_active_at,about,avatar_path,cover_path
+ ON accounts FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_erasing_profile_fields();
 COMMIT;
