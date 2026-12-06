@@ -333,6 +333,32 @@ CREATE TABLE IF NOT EXISTS community_messages(
  UNIQUE(community_id,sender_id,client_id)
 );
 CREATE INDEX IF NOT EXISTS community_messages_page_idx ON community_messages(community_id,created_at DESC,id DESC);
+ALTER TABLE community_messages ADD COLUMN IF NOT EXISTS moderated_at timestamptz;
+CREATE TABLE IF NOT EXISTS native_community_moderation_cases(
+ message_id text PRIMARY KEY REFERENCES community_messages(id) ON DELETE CASCADE,
+ community_id text NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+ state text NOT NULL DEFAULT 'open' CHECK (state IN ('open','kept','removed')),
+ revision bigint NOT NULL DEFAULT 1 CHECK (revision > 0),
+ recommendation text NOT NULL DEFAULT '' CHECK (recommendation IN ('','recommend-keep','recommend-remove')),
+ reviewer_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ decider_id text REFERENCES accounts(id) ON DELETE SET NULL,
+ created_at timestamptz NOT NULL DEFAULT now(), closed_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS community_cases_open_idx ON native_community_moderation_cases(community_id,created_at,message_id)
+ WHERE state='open';
+CREATE INDEX IF NOT EXISTS community_cases_retention_idx ON native_community_moderation_cases(created_at,closed_at);
+CREATE TABLE IF NOT EXISTS native_community_report_signals(
+ message_id text NOT NULL REFERENCES native_community_moderation_cases(message_id) ON DELETE CASCADE,
+ reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reason text NOT NULL CHECK (reason IN ('spam','harassment','unsafe','other')),
+ created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(message_id,reporter_id)
+);
+CREATE INDEX IF NOT EXISTS community_report_rate_idx ON native_community_report_signals(reporter_id,created_at);
+CREATE TABLE IF NOT EXISTS native_community_review_assignments(
+ community_id text NOT NULL, reviewer_id text NOT NULL, member_joined_at timestamptz NOT NULL,
+ enabled boolean NOT NULL DEFAULT false, PRIMARY KEY(community_id,reviewer_id),
+ FOREIGN KEY(community_id,reviewer_id) REFERENCES community_members(community_id,account_id) ON DELETE CASCADE
+);
 CREATE TABLE IF NOT EXISTS native_community_mentions(
  message_id text NOT NULL REFERENCES community_messages(id) ON DELETE CASCADE,
  recipient_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,

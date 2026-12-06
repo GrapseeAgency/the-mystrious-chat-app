@@ -44,9 +44,17 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 	}
 	eligible := !entry.Premium || membership.Premium
 	mentions := false
+	reports := false
+	role := ""
 	if eligible && entry.State == "joined" {
 		mentions, err = nativeCommunityMentionAvailable(ctx, tx)
 		if err != nil { return err }
+		reports, err = nativeCommunityReviewReady(ctx, tx)
+		if err != nil { return err }
+		if reports {
+			role, err = nativeCommunityReviewRole(ctx, tx, owner, entry)
+			if err != nil { return err }
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		return err
@@ -55,6 +63,8 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 		"reviewVersion": 1, "ownerId": owner, "community": entry,
 		"canParticipate": eligible && entry.State == "joined",
 		"mentionsAvailable": mentions,
+        "reportsAvailable": reports,
+        "reviewRole": role,
 		"canAccept": !entry.LegacyOnly && eligible && entry.State == "invited" && entry.Role == "member",
 		"canManage": entry.Role == "owner" && entry.State == "joined",
 	})

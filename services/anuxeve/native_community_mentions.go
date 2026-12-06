@@ -217,7 +217,7 @@ func (s *server) nativeCommunityMentions(w http.ResponseWriter, r *http.Request)
 		 AND own.joined_at=x.recipient_joined_at
 		JOIN community_messages m ON m.id=x.message_id AND m.community_id=x.community_id
 		JOIN accounts a ON a.id=m.sender_id
-		WHERE x.community_id=$1 AND x.recipient_id=$2 AND x.created_at>=now()-interval '30 days'
+		WHERE x.community_id=$1 AND x.recipient_id=$2 AND `+visibleCommunityMessage+` AND x.created_at>=now()-interval '30 days'
 		AND ($3='' OR (x.created_at,x.message_id)<($4,$3))
 		AND EXISTS(SELECT 1 FROM community_members cm WHERE cm.community_id=$1 AND cm.account_id=a.id AND cm.state='joined' AND cm.joined_at<=x.created_at)
 		AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id))

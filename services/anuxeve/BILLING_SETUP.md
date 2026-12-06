@@ -88,3 +88,21 @@ while a responder is assigned. If either condition ends, members retain
 read-only access to their previous threads and can use general support.
 No email, staff identity disclosure, guaranteed response time, or platform
 moderation permission is implied.
+
+### Community review assignments
+
+Legacy tier alone never gives a person access to community reports. After an
+approved schema rollout, assign only trusted Legacy reviewers who are already
+joined to the specific community, using `native_community_review_assignments`
+with their exact current `member_joined_at` and approval recorded by the
+operator. Removal, rejoining, tier expiry, blocks or withdrawal of the active
+assignment cut off review access. A reviewer cannot recommend a decision about
+their own message or their own report.
+
+The native Reports tab shows room-scoped message evidence, the selected reason
+categories and advisory recommendations, not reporter identities. Owners
+decide whether to keep or remove content. Remove hides the message from normal
+community chat and mentions; it cannot be undone through an older client.
+Review metadata expires separately from chat history. Upgrade all community API
+instances before authorizing moderation, and do not roll back code that no
+longer honors the moderation visibility flag.

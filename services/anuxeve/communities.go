@@ -174,7 +174,7 @@ func (s *server) communityMessages(w http.ResponseWriter,r *http.Request)error{
  if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  c,err:=lockCommunity(ctx,tx,r,owner,id);if err!=nil{return err};if err=communityAccess(ctx,tx,owner,c);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT "+cmProjection+" FROM community_messages m JOIN accounts a ON a.id=m.sender_id WHERE m.community_id=$1 AND ($3='' OR (m.created_at,m.id)<($4,$3)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=m.sender_id) OR (b.blocked=$2 AND b.blocker=m.sender_id)) ORDER BY m.created_at DESC,m.id DESC LIMIT 51",id,owner,key,at)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+cmProjection+" FROM community_messages m JOIN accounts a ON a.id=m.sender_id WHERE m.community_id=$1 AND "+visibleCommunityMessage+" AND ($3='' OR (m.created_at,m.id)<($4,$3)) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=m.sender_id) OR (b.blocked=$2 AND b.blocker=m.sender_id)) ORDER BY m.created_at DESC,m.id DESC LIMIT 51",id,owner,key,at)
  if err!=nil{return err};items:=[]communityMessage{}
  for rows.Next(){m,e:=scanCM(rows);if e!=nil{rows.Close();return e};items=append(items,m)}
  err=rows.Err();rows.Close();if err!=nil{return err}
@@ -189,10 +189,13 @@ func (s *server) communitySend(w http.ResponseWriter,r *http.Request)error{
  if utf8.RuneCountInString(b.Body)<1||utf8.RuneCountInString(b.Body)>8000||!clientIDRE.MatchString(b.ClientID){return fail(400,"Invalid message.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  c,err:=lockCommunity(ctx,tx,r,owner,id);if err!=nil{return err};if err=communityAccess(ctx,tx,owner,c);err!=nil{return err}
- lookup:="SELECT "+cmProjection+" FROM community_messages m JOIN accounts a ON a.id=m.sender_id WHERE m.community_id=$1 AND m.sender_id=$2 AND m.client_id=$3"
+ lookup:="SELECT "+cmProjection+" FROM community_messages m JOIN accounts a ON a.id=m.sender_id WHERE m.community_id=$1 AND m.sender_id=$2 AND m.client_id=$3 AND "+visibleCommunityMessage
  m,err:=scanCM(tx.QueryRowContext(ctx,lookup,id,owner,b.ClientID));status:=200
  if err==nil{if m.Body!=b.Body{return fail(409,"Send identity already used.")}}else{
   if !errors.Is(err,sql.ErrNoRows){return err}
+  var removed bool
+  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM community_messages m WHERE m.community_id=$1 AND m.sender_id=$2 AND m.client_id=$3 AND NOT ("+visibleCommunityMessage+"))",id,owner,b.ClientID).Scan(&removed);err!=nil{return err}
+  if removed{return fail(410,"Message is no longer available.")}
   var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM community_messages WHERE sender_id=$1 AND created_at>now()-interval '1 minute'",owner).Scan(&n);err!=nil{return err};if n>=30{return fail(429,"Slow down.")}
   mid,e:=randomHex(16);if e!=nil{return e}
   if _,err=tx.ExecContext(ctx,"INSERT INTO community_messages(id,community_id,sender_id,client_id,body) VALUES($1,$2,$3,$4,$5)",mid,id,owner,b.ClientID,b.Body);err!=nil{return err}

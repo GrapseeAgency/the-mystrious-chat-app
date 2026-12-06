@@ -11390,6 +11390,12 @@ class PulseRepositoryImpl constructor(
                 use { it.nativeCommunityMessages(owner, id, before) }
             override suspend fun joinNativeLegacyLounge(id: String, nonce: String) =
                 use { it.joinNativeLegacyLounge(owner, id, nonce) }
+            override suspend fun reportNativeCommunityMessage(id: String, message: String, reason: String) =
+                use { it.reportNativeCommunityMessage(owner, id, message, reason) }
+            override suspend fun nativeCommunityReviewQueue(id: String) =
+                use { it.nativeCommunityReviewQueue(owner, id) }
+            override suspend fun decideNativeCommunityReport(id: String, message: String, decision: String, revision: Long) =
+                use { it.decideNativeCommunityReport(owner, id, message, decision, revision) }
             override suspend fun nativeCommunityMentions(id: String, before: String) =
                 use { it.nativeCommunityMentions(owner, id, before) }
             override suspend fun nativeCommunitySend(id: String, body: String, operation: String) =

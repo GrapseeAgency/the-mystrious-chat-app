@@ -2811,6 +2811,41 @@ public struct PulseAPIClient: Sendable {
         }
     }
 
+    func reportNativeCommunityMessage(_ room: String, message: String, reason: String) async throws {
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId, communityId, messageId, reason: String
+            let accepted: Bool
+        }
+        let path = try nativeCommunityPath(room) + "/reports"
+        let data = try await postRaw(path, body: ["messageId":message, "reason":reason], rejectsRedirects: true)
+        let r = try decoder.decode(Receipt.self, from: data)
+        guard r.version == 1, r.ownerId == userId, r.communityId == room, r.messageId == message,
+              r.reason == reason, r.accepted else { throw Failure(kind:.validation,message:"Report was not confirmed.") }
+    }
+
+    func nativeCommunityReviewQueue(_ room: String) async throws -> NativeCommunityReviewQueue {
+        let path = try nativeCommunityPath(room) + "/reports/review"
+        let r: NativeCommunityReviewQueue = try await signedFreshRead(path)
+        guard r.confirms(userId, room: room) else { throw Failure(kind:.validation,message:"Review queue was not confirmed.") }
+        return r
+    }
+
+    func decideNativeCommunityReport(_ room: String, message: String, action: String, revision: Int64) async throws {
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId, communityId, messageId, action: String
+            let revision: Int64
+        }
+        let path = try nativeCommunityPath(room) + "/reports/review"
+        let data = try await postRaw(path, body: ["messageId":message,"action":action,"revision":revision], rejectsRedirects: true)
+        let r = try decoder.decode(Receipt.self, from: data)
+        guard r.version == 1, r.ownerId == userId, r.communityId == room, r.messageId == message, r.action == action,
+              (1..<Int64.max).contains(revision), r.revision == revision+1 else {
+            throw Failure(kind:.validation,message:"Review decision was not confirmed.")
+        }
+    }
+
     func nativeCommunityMentions(_ room: String, before: String) async throws -> NativeCommunityMentions {
         let address = try nativeCommunityPath(room)
         let value: NativeCommunityMentions = try await signedFreshRead(address + "/mentions?before=" + q(before))

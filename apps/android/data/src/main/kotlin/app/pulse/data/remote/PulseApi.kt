@@ -4103,6 +4103,27 @@ class PulseApi(
             requireReadContract(r.version == 1 && r.ownerId == owner && r.communityId == id && r.joined && r.nonce == nonce)
         }
 
+    suspend fun reportNativeCommunityMessage(owner: String, id: String, message: String, reason: String): PulseResult<Unit> =
+        post(communityPath(id) + "/reports", buildJsonObject { put("messageId", message); put("reason", reason) }) {
+            val r = PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityReportReceipt.serializer(), it)
+            requireReadContract(r.version == 1 && r.ownerId == owner && r.communityId == id &&
+                r.messageId == message && r.reason == reason && r.accepted)
+        }
+
+    suspend fun nativeCommunityReviewQueue(owner: String, id: String): PulseResult<app.pulse.protocol.NativeCommunityReviewQueue> =
+        get(communityPath(id) + "/reports/review", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityReviewQueue.serializer(), it).confirmed(owner, id)
+        }
+
+    suspend fun decideNativeCommunityReport(owner: String, id: String, message: String, decision: String, revision: Long): PulseResult<Unit> =
+        post(communityPath(id) + "/reports/review", buildJsonObject {
+            put("messageId", message); put("action", decision); put("revision", revision)
+        }) {
+            val r = PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityDecisionReceipt.serializer(), it)
+            requireReadContract(r.version == 1 && r.ownerId == owner && r.communityId == id &&
+                r.messageId == message && r.action == decision && revision in 1L until Long.MAX_VALUE && r.revision == revision + 1)
+        }
+
     suspend fun nativeCommunityMentions(owner: String, id: String, before: String): PulseResult<app.pulse.protocol.NativeCommunityMentions> =
         get(communityPath(id) + "/mentions?before=" + anuxeveQuery(before), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMentions.serializer(), it).confirmed(owner, id, before)

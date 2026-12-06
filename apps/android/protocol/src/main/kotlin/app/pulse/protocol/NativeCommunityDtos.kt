@@ -47,10 +47,13 @@ data class NativeCommunityIndex(
 data class NativeCommunityReview(
     val reviewVersion: Int, val ownerId: String, val community: NativeCommunity,
     val canParticipate: Boolean, val canAccept: Boolean, val canManage: Boolean, val mentionsAvailable: Boolean = false,
+    val reportsAvailable: Boolean = false, val reviewRole: String = "",
 ) {
     fun confirmed(owner: String, room: String): NativeCommunityReview {
         require(reviewVersion == 1 && ownerId == owner && community.id == room && community.confirmed(owner) &&
-            (!mentionsAvailable || canParticipate) && (!canParticipate || community.state == "joined") &&
+            (!mentionsAvailable || canParticipate) && (!reportsAvailable || canParticipate) &&
+            reviewRole in setOf("", "owner", "reviewer") && (reviewRole.isEmpty() || reportsAvailable) &&
+            (reviewRole != "owner" || canManage) && (!canParticipate || community.state == "joined") &&
             (!canAccept || community.state == "invited" && community.role == "member") &&
             canManage == (community.role == "owner" && community.state == "joined"))
         return this
@@ -145,3 +148,39 @@ data class NativeCommunityMentions(
 
 @Serializable
 data class NativeCommunitySendReceipt(val ownerId: String, val communityId: String, val message: NativeCommunityMessage)
+
+@Serializable
+data class NativeCommunityReportReceipt(
+    val version: Int, val ownerId: String, val communityId: String, val messageId: String,
+    val reason: String, val accepted: Boolean,
+)
+
+@Serializable
+data class NativeCommunityReviewCase(
+    val messageId: String, val body: String, val name: String, val revision: Long,
+    val recommendation: String, val canRecommend: Boolean, val reports: Int, val reasons: List<String>,
+) {
+    fun valid() = communityKey.matches(messageId) && revision in 1L until Long.MAX_VALUE && body.isNotBlank() &&
+        body.codePointCount(0, body.length) <= 8000 && name.isNotBlank() && reports > 0 &&
+        recommendation in setOf("", "recommend-keep", "recommend-remove") &&
+        (!canRecommend || recommendation.isEmpty()) && reasons.size in 1..4 && reasons.distinct().size == reasons.size &&
+        reasons.all { it in setOf("spam", "harassment", "unsafe", "other") }
+}
+
+@Serializable
+data class NativeCommunityReviewQueue(
+    val version: Int, val ownerId: String, val communityId: String, val role: String,
+    val cases: List<NativeCommunityReviewCase>,
+) {
+    fun confirmed(owner: String, room: String): NativeCommunityReviewQueue {
+        require(version == 1 && ownerId == owner && communityId == room && role in setOf("owner", "reviewer") &&
+            cases.size <= 25 && cases.map { it.messageId }.distinct().size == cases.size && cases.all { it.valid() })
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityDecisionReceipt(
+    val version: Int, val ownerId: String, val communityId: String,
+    val messageId: String, val action: String, val revision: Long,
+)

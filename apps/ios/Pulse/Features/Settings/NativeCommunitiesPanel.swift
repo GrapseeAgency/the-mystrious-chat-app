@@ -46,11 +46,14 @@ struct NativeCommunityIndex: Decodable, Sendable {
 struct NativeCommunityReview: Decodable, Sendable, Equatable {
     let reviewVersion: Int, ownerId: String, community: NativeCommunity
     let canParticipate, canAccept, canManage: Bool
-    let mentionsAvailable: Bool?
+    let mentionsAvailable, reportsAvailable: Bool?
+    let reviewRole: String?
 
     func confirms(_ owner: String, room: String) -> Bool {
         reviewVersion == 1 && ownerId == owner && community.id == room && community.confirms(owner) &&
-            (mentionsAvailable != true || canParticipate) && (!canParticipate || community.state == "joined") &&
+            (mentionsAvailable != true || canParticipate) && (reportsAvailable != true || canParticipate) &&
+            ["","owner","reviewer"].contains(reviewRole ?? "") && ((reviewRole ?? "").isEmpty || reportsAvailable == true) &&
+            (reviewRole != "owner" || canManage) && (!canParticipate || community.state == "joined") &&
             (!canAccept || (community.state == "invited" && community.role == "member")) &&
             canManage == (community.role == "owner" && community.state == "joined")
     }
@@ -137,6 +140,31 @@ struct NativeCommunityMentions: Decodable, Sendable {
               mentions.filter(\.priority).count <= 8 else { return false }
         return next.isEmpty || (next != before && mentions.count == 40 && next.utf8.count <= 1400 &&
             next.range(of: #"^[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+$"#, options: .regularExpression) != nil)
+    }
+}
+
+struct NativeCommunityReviewCase: Decodable, Sendable, Identifiable {
+    let messageId, body, name, recommendation: String
+    let revision: Int64
+    let canRecommend: Bool
+    let reports: Int
+    let reasons: [String]
+    var id: String { messageId }
+    var valid: Bool {
+        validNativeCommunityID(messageId) && (1...8000).contains(body.unicodeScalars.count) && !name.isEmpty &&
+            (1..<Int64.max).contains(revision) && ["","recommend-keep","recommend-remove"].contains(recommendation) &&
+            (!canRecommend || recommendation.isEmpty) && reports > 0 && (1...4).contains(reasons.count) &&
+            Set(reasons).count == reasons.count && reasons.allSatisfy { ["spam","harassment","unsafe","other"].contains($0) }
+    }
+}
+
+struct NativeCommunityReviewQueue: Decodable, Sendable {
+    let version: Int
+    let ownerId, communityId, role: String
+    let cases: [NativeCommunityReviewCase]
+    func confirms(_ owner: String, room: String) -> Bool {
+        version == 1 && ownerId == owner && communityId == room && ["owner","reviewer"].contains(role) &&
+            cases.count <= 25 && Set(cases.map(\.id)).count == cases.count && cases.allSatisfy(\.valid)
     }
 }
 
@@ -421,6 +449,23 @@ private struct NativeCommunityRoom: View {
     @State private var mentionsBefore = ""
     @State private var mentionsUntil: TimeInterval = 0
     @State private var mentionsFailed = false
+    @State private var reviewQueue: NativeCommunityReviewQueue?
+    @State private var reviewQueueUntil: TimeInterval = 0
+    @State private var reportTarget: ReportTarget?
+    @State private var caseDecision: CaseDecision?
+
+    private struct ReportTarget: Identifiable { let id: String }
+    private struct CaseDecision: Identifiable {
+        let id: String
+        let revision: Int64
+        let action: String
+    }
+
+    private var currentQueue: NativeCommunityReviewQueue? {
+        guard current, pane == "Reports", let reviewQueue, reviewQueue.role == review?.reviewRole,
+              ProcessInfo.processInfo.systemUptime < reviewQueueUntil else { return nil }
+        return reviewQueue
+    }
     @State private var decision: Decision?
 
     private struct Decision: Identifiable {
@@ -447,7 +492,13 @@ private struct NativeCommunityRoom: View {
                         Text("Members").tag("Members")
                         if signed.canManage, signed.community.legacyOnly != true { Text("Invite").tag("Invite") }
                     }.pickerStyle(.segmented).padding(.horizontal, 16)
-                    if pane == "Mentions", signed.mentionsAvailable == true { mentionList }
+                    if let role = signed.reviewRole, !role.isEmpty {
+                        Button(pane == "Reports" ? "Return to chat" : "Review reports") {
+                            pane = pane == "Reports" ? "Chat" : "Reports"
+                        }.padding(.horizontal, 16)
+                    }
+                    if pane == "Reports", let role = signed.reviewRole, !role.isEmpty { reviewList(role) }
+                    else if pane == "Mentions", signed.mentionsAvailable == true { mentionList }
                     else if pane == "Members" { rosterView(signed) }
                     else if pane == "Invite" && signed.canManage && signed.community.legacyOnly != true { invitationView(signed) }
                     else { conversationView }
@@ -464,6 +515,14 @@ private struct NativeCommunityRoom: View {
         }
         .task(id: retry) { await refreshRoom() }
         .task(id: "\(pane):\(retry):\(review?.community.revision ?? -1)") { await refreshRoster() }
+        .task(id: "\(pane):\(retry):\(review?.reviewRole ?? "")") { await refreshReviewQueue() }
+        .task(id: reviewQueueUntil) {
+            let deadline = reviewQueueUntil
+            guard deadline > 0 else { return }
+            do { try await Task.sleep(for: .seconds(max(0, deadline - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            if !Task.isCancelled, deadline == reviewQueueUntil { reviewQueue = nil; caseDecision = nil }
+        }
         .task(id: "\(pane):\(mentionsBefore):\(retry):\(review?.community.revision ?? -1):\(review?.mentionsAvailable == true)") {
             await refreshMentions()
         }
@@ -527,6 +586,10 @@ private struct NativeCommunityRoom: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(message.name).font(.caption.weight(.semibold))
                         Text(message.body).textSelection(.enabled)
+                        if review?.reportsAvailable==true, message.senderId != signIn.owner {
+                            Button("Report message") { if current { reportTarget = ReportTarget(id: message.id) } }
+                                .buttonStyle(.borderless).disabled(action != nil)
+                        }
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -543,6 +606,57 @@ private struct NativeCommunityRoom: View {
                               draft.unicodeScalars.count > 8000)
             }
             .padding(.horizontal, 16)
+        }
+        .confirmationDialog("Report this message?", isPresented: Binding(get: { reportTarget != nil },
+            set: { if !$0 { reportTarget = nil } }), titleVisibility: .visible, presenting: reportTarget) { target in
+            ForEach(["spam","harassment","unsafe","other"],id:\.self) { reason in
+                Button("Report: " + communityReportLabel(reason)) { sendReport(target, reason: reason) }
+            }
+            Button("Cancel", role: .cancel) { reportTarget = nil }
+        } message: { _ in
+            Text("Community reviewers won’t see your identity.")
+        }
+    }
+
+    private func reviewList(_ role: String) -> some View {
+        List {
+            Text(role=="owner" ? "Review reports and decide what stays in this community." :
+                    "You can recommend a decision. Only the community owner can remove a message.")
+                .font(.caption).foregroundStyle(.secondary)
+            if let queue = currentQueue {
+                if queue.cases.isEmpty { Text("No open reports.").foregroundStyle(.secondary) }
+                ForEach(queue.cases) { item in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(item.name).font(.subheadline.weight(.semibold))
+                        Text(item.body).textSelection(.enabled)
+                        Text(item.reasons.map(communityReportLabel).joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+                        if !item.recommendation.isEmpty {
+                            Text(item.recommendation=="recommend-remove" ? "Reviewer recommends removing" : "Reviewer recommends keeping").font(.caption)
+                        }
+                        if role=="owner" || item.canRecommend {
+                            HStack {
+                                Button(role=="owner" ? "Keep" : "Recommend keep") {
+                                    caseDecision = CaseDecision(id: item.id, revision: item.revision, action: role=="owner" ? "keep" : "recommend-keep")
+                                }
+                                Button(role=="owner" ? "Remove" : "Recommend removal") {
+                                    caseDecision = CaseDecision(id: item.id, revision: item.revision, action: role=="owner" ? "remove" : "recommend-remove")
+                                }
+                            }.buttonStyle(.borderless).disabled(action != nil)
+                        }
+                    }
+                }
+            } else {
+                Button("Refresh reports") { retry += 1 }.disabled(action != nil)
+            }
+        }
+        .confirmationDialog("Confirm review decision", isPresented: Binding(get: { caseDecision != nil },
+            set: { if !$0 { caseDecision = nil } }), titleVisibility: .visible, presenting: caseDecision) { decision in
+            Button("Confirm", role: decision.action=="remove" ? .destructive : nil) { decideReport(decision) }
+            Button("Cancel", role: .cancel) { caseDecision = nil }
+        } message: { decision in
+            Text(decision.action=="remove" ? "Remove this message from community chat and mentions?" :
+                decision.action=="keep" ? "Close the current report and keep the message?" :
+                "Send this recommendation to the owner? The message stays until the owner decides.")
         }
     }
 
@@ -659,6 +773,7 @@ private struct NativeCommunityRoom: View {
         review = nil; messages = []; latestIDs = []; latestCursor = nil; older = nil; olderUntil = 0
         historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []; decision = nil
         mentionPage = nil; mentionsUntil = 0; mentionsFailed = false
+        reviewQueue = nil; reviewQueueUntil = 0; reportTarget = nil; caseDecision = nil
     }
 
     private func refreshRoom() async {
@@ -671,6 +786,11 @@ private struct NativeCommunityRoom: View {
                     decision = nil; roster = nil; candidatePage = nil; candidateRows = []; searchRevision += 1
                 }
                 review = value; reviewUntil = began + 30
+                if (value.reviewRole ?? "").isEmpty {
+                    reviewQueue = nil; reviewQueueUntil = 0; caseDecision = nil
+                    if pane == "Reports" { pane = "Chat" }
+                }
+                if value.reportsAvailable != true { reportTarget = nil }
                 if value.mentionsAvailable != true {
                     mentionPage = nil; mentionsUntil = 0; mentionsBefore = ""
                     if pane == "Mentions" { pane = "Chat" }
@@ -706,6 +826,54 @@ private struct NativeCommunityRoom: View {
                 if signIn.owns(session) { clearPresentation(); notice = "This community could not be confirmed." }
                 return
             }
+        }
+    }
+
+    private func refreshReviewQueue() async {
+        reviewQueue = nil; reviewQueueUntil = 0
+        while current, pane=="Reports", let role=review?.reviewRole, !role.isEmpty {
+            let began = ProcessInfo.processInfo.systemUptime
+            let next = try? await signIn.api.nativeCommunityReviewQueue(room)
+            guard current, pane=="Reports", review?.reviewRole==role else { return }
+            reviewQueue = next?.role==role ? next : nil
+            reviewQueueUntil = reviewQueue == nil ? 0 : began + 25
+            do { try await Task.sleep(for: .seconds(12)) } catch { return }
+        }
+    }
+
+    private func sendReport(_ target: ReportTarget, reason: String) {
+        reportTarget = nil
+        guard current, review?.reportsAvailable == true, pane == "Chat", action == nil,
+              messages.contains(where: { $0.id==target.id && $0.senderId != signIn.owner }) else { return }
+        action = Task {
+            defer { action = nil }
+            do {
+                try await signIn.api.reportNativeCommunityMessage(room, message: target.id, reason: reason)
+                if current { notice = "Report sent." }
+            } catch {
+                if current { notice = "Report not confirmed. Refresh before trying again." }
+            }
+        }
+    }
+
+    private func decideReport(_ choice: CaseDecision) {
+        caseDecision = nil
+        guard action==nil, let queue=currentQueue,
+              queue.cases.contains(where: { $0.id==choice.id && $0.revision==choice.revision }) else { return }
+        action = Task {
+            defer { action = nil }
+            do {
+                try await signIn.api.decideNativeCommunityReport(room, message: choice.id, action: choice.action, revision: choice.revision)
+                guard current else { return }
+                if choice.action=="remove" {
+                    messages.removeAll { $0.id==choice.id }
+                    mentionPage = nil
+                }
+                notice = "Review saved."
+            } catch {
+                if current { notice = "Decision not confirmed. Review the current report again." }
+            }
+            if current { reviewQueue = nil; retry += 1 }
         }
     }
 
@@ -809,5 +977,14 @@ private struct NativeCommunityRoom: View {
             catch is CancellationError {}
             catch { if current { notice = failure } }
         }
+    }
+}
+
+private func communityReportLabel(_ reason: String) -> String {
+    switch reason {
+    case "spam": "Spam"
+    case "harassment": "Harassment"
+    case "unsafe": "Unsafe content"
+    default: "Other"
     }
 }

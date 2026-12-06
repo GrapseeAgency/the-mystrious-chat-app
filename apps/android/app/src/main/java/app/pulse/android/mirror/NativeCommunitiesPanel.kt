@@ -234,6 +234,11 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     var mentionsBefore by remember { mutableStateOf("") }
     var mentionsUntil by remember { mutableStateOf(0L) }
     var mentionsFailed by remember { mutableStateOf(false) }
+    var reviewQueue by remember { mutableStateOf<NativeCommunityReviewQueue?>(null) }
+    var reviewQueueUntil by remember { mutableStateOf(0L) }
+    var reportTarget by remember { mutableStateOf<String?>(null) }
+    var reportReason by remember { mutableStateOf("spam") }
+    var caseDecision by remember { mutableStateOf<Triple<String, Long, String>?>(null) }
     var retry by remember { mutableIntStateOf(0) }
     var notice by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -246,6 +251,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
         olderUntil = 0; historyLoaded = false
         members = null; candidates = null; decision = null
         mentionPage = null; mentionsUntil = 0; mentionsFailed = false
+        reviewQueue = null; reviewQueueUntil = 0; reportTarget = null; caseDecision = null
     }
     LaunchedEffect(id, expires) {
         if (expires == 0L) return@LaunchedEffect
@@ -274,6 +280,11 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             if (old != null && old.community.revision != incoming.community.revision) {
                 decision = null; members = null; candidates = null; candidateRetry++
             }
+            if (incoming.reviewRole.isEmpty()) {
+                reviewQueue = null; reviewQueueUntil = 0; caseDecision = null
+                if (pane == "Reports") pane = "Chat"
+            }
+            if (!incoming.reportsAvailable) reportTarget = null
             if (!incoming.mentionsAvailable) {
                 mentionPage = null; mentionsUntil = 0; mentionsBefore = ""
                 if (pane == "Mentions") pane = "Chat"
@@ -312,6 +323,24 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             if (current() && pane == "Members") members = page
             delay(12_000)
         }
+    }
+    LaunchedEffect(pane, retry, review?.reviewRole) {
+        reviewQueue = null; reviewQueueUntil = 0
+        while (current() && pane == "Reports" && !review?.reviewRole.isNullOrEmpty()) {
+            val began = SystemClock.elapsedRealtime()
+            val page = withTimeoutOrNull(6_000) { repo.nativeCommunityReviewQueue(id).getOrNull() }
+            val role = review?.reviewRole
+            if (!current() || pane != "Reports" || role.isNullOrEmpty()) break
+            reviewQueue = page?.takeIf { it.role == role }
+            reviewQueueUntil = if (reviewQueue == null) 0 else began + 25_000
+            delay(12_000)
+        }
+    }
+    LaunchedEffect(reviewQueueUntil) {
+        val deadline = reviewQueueUntil
+        if (deadline == 0L) return@LaunchedEffect
+        delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (reviewQueueUntil == deadline) { reviewQueue = null; caseDecision = null }
     }
     LaunchedEffect(pane, mentionsBefore, retry, review?.community?.revision, review?.mentionsAvailable) {
         mentionPage = null; mentionsUntil = 0; mentionsFailed = false
@@ -369,12 +398,49 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     if (signed.canParticipate) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             val tabs = listOf("Chat") + (if (signed.mentionsAvailable) listOf("Mentions") else emptyList()) +
-                "Members" + (if (signed.canManage && !signed.community.legacyOnly) listOf("Invite") else emptyList())
+                "Members" + (if (signed.canManage && !signed.community.legacyOnly) listOf("Invite") else emptyList()) +
+                (if (signed.reviewRole.isNotEmpty()) listOf("Reports") else emptyList())
             tabs.forEach { option ->
                 FilterChip(selected = pane == option, onClick = { pane = option }, label = { Text(option) })
             }
         }
         when (pane) {
+            "Reports" -> {
+                val queue = reviewQueue?.takeIf { it.role == signed.reviewRole &&
+                    SystemClock.elapsedRealtime() < reviewQueueUntil }
+                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        Text(if (signed.reviewRole == "owner") "Review reports and decide what stays in this community."
+                             else "You can recommend a decision. Only the community owner can remove a message.",
+                             style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+                        if (queue == null) TextButton(onClick = { retry++ }) { Text("Refresh reports") }
+                        else if (queue.cases.isEmpty()) Text("No open reports.")
+                    }
+                    items(queue?.cases.orEmpty(), key = { it.messageId }) { report ->
+                        Column {
+                            Text(report.name, style = MaterialTheme.typography.titleSmall)
+                            Text(report.body)
+                            Text(report.reasons.joinToString(", ") { communityReportLabel(it) },
+                                style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.muted)
+                            if (report.recommendation.isNotEmpty()) {
+                                Text(if (report.recommendation == "recommend-remove") "Reviewer recommends removing" else "Reviewer recommends keeping",
+                                    style = MaterialTheme.typography.labelSmall)
+                            }
+                            if (queue?.role == "owner" || report.canRecommend) {
+                                val ownerAction = queue?.role == "owner"
+                                Row {
+                                    TextButton(enabled = !busy, onClick = {
+                                        caseDecision = Triple(report.messageId, report.revision, if (ownerAction) "keep" else "recommend-keep")
+                                    }) { Text(if (ownerAction) "Keep" else "Recommend keep") }
+                                    TextButton(enabled = !busy, onClick = {
+                                        caseDecision = Triple(report.messageId, report.revision, if (ownerAction) "remove" else "recommend-remove")
+                                    }) { Text(if (ownerAction) "Remove" else "Recommend removal") }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
             "Mentions" -> {
                 val page = mentionPage?.takeIf { it.before == mentionsBefore && current() &&
                     signed.mentionsAvailable && SystemClock.elapsedRealtime() < mentionsUntil }
@@ -473,6 +539,11 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                         Column {
                             Text(message.name, style = MaterialTheme.typography.labelMedium)
                             Text(message.body)
+                            if (signed.reportsAvailable && message.senderId != signed.ownerId) {
+                                TextButton(enabled = !busy, onClick = { reportReason = "spam"; reportTarget = message.id }) {
+                                    Text("Report message")
+                                }
+                            }
                         }
                     }
                 }
@@ -506,6 +577,61 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
             decision = CommunityDecision(action, label, "", signed.community.revision)
         }) { Text(if (action == "close") "Close community" else "Leave") }
     }
+    reportTarget?.let { target ->
+        if (current() && signed.reportsAvailable && pane == "Chat") {
+            AlertDialog(onDismissRequest = { reportTarget = null }, title = { Text("Report this message?") }, text = {
+                Column {
+                    Text("Community reviewers won’t see your identity.")
+                    listOf("spam", "harassment", "unsafe", "other").forEach { reason ->
+                        FilterChip(selected = reportReason == reason, onClick = { reportReason = reason },
+                            label = { Text(communityReportLabel(reason)) })
+                    }
+                }
+            }, confirmButton = {
+                TextButton(enabled = !busy, onClick = {
+                    if (!current() || !signed.reportsAvailable || chat.none { it.id == target && it.senderId != signed.ownerId }) return@TextButton
+                    val reason = reportReason
+                    reportTarget = null; busy = true
+                    work.launch {
+                        try {
+                            val result = repo.reportNativeCommunityMessage(id, target, reason)
+                            if (current()) notice = if (result.isSuccess) "Report sent." else "Report not confirmed. Refresh before trying again."
+                        } finally { busy = false }
+                    }
+                }) { Text("Send report") }
+            }, dismissButton = { TextButton(onClick = { reportTarget = null }) { Text("Cancel") } })
+        }
+    }
+    caseDecision?.let { choice ->
+        AlertDialog(onDismissRequest = { caseDecision = null }, title = { Text("Confirm review decision") }, text = {
+            Text(when (choice.third) {
+                "remove" -> "Remove this message from community chat and mentions?"
+                "keep" -> "Close the current report and keep the message?"
+                "recommend-remove" -> "Recommend removal to the community owner? The message stays until the owner decides."
+                else -> "Recommend keeping this message to the community owner?"
+            })
+        }, confirmButton = {
+            TextButton(enabled = !busy, onClick = {
+                caseDecision = null
+                if (!current() || pane != "Reports" || SystemClock.elapsedRealtime() >= reviewQueueUntil ||
+                    reviewQueue?.cases?.none { it.messageId == choice.first && it.revision == choice.second } != false) return@TextButton
+                busy = true
+                work.launch {
+                    try {
+                        val result = repo.decideNativeCommunityReport(id, choice.first, choice.third, choice.second)
+                        if (current()) {
+                            if (result.isSuccess && choice.third == "remove") {
+                                chat = chat.filterNot { it.id == choice.first }
+                                mentionPage = null
+                            }
+                            notice = if (result.isSuccess) "Review saved." else "Decision not confirmed. Review the current report again."
+                            reviewQueue = null; retry++
+                        }
+                    } finally { busy = false }
+                }
+            }) { Text("Confirm") }
+        }, dismissButton = { TextButton(onClick = { caseDecision = null }) { Text("Cancel") } })
+    }
     val request = decision
     if (request != null) AlertDialog(onDismissRequest = { decision = null }, title = { Text(request.label + "?") },
         text = { Text(when {
@@ -532,4 +658,11 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                 }
             }) { Text("Confirm") }
         }, dismissButton = { TextButton(onClick = { decision = null }) { Text("Cancel") } })
+}
+
+private fun communityReportLabel(reason: String) = when(reason) {
+    "spam" -> "Spam"
+    "harassment" -> "Harassment"
+    "unsafe" -> "Unsafe content"
+    else -> "Other"
 }
