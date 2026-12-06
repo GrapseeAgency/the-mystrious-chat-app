@@ -91,6 +91,12 @@ internal fun AnuxeveMembershipPanel(repository:PulseRepository,viewer:String,sub
     Text("Edit or delete eligible messages within " + window + ".",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
     Text("Pin up to " + benefits.pinnedChats + " chats and " + benefits.pinnedMessages + " messages per chat.",
       color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    benefits.communityParticipation?.let{points->
+     Text("Community points: " + points.total + " · " + points.today + " earned today",color=BotanicalChrome.text,
+      style=MaterialTheme.typography.bodySmall)
+     Text(points.multiplier.toString() + "× participation credit. Once daily per community; not wallet coins.",
+      color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    }
    }
    Text("Daily upload allowance",color=BotanicalChrome.text,style=MaterialTheme.typography.titleSmall)
    quota?.let{q->

@@ -1934,6 +1934,11 @@ struct AnuxeveMembershipPanel:View{
        .font(.caption).foregroundStyle(.secondary)
       Text("Pin up to \(benefits.pinnedChats) chats and \(benefits.pinnedMessages) messages per chat.")
        .font(.caption).foregroundStyle(.secondary)
+      if let points=benefits.communityParticipation{
+       Text("Community points: \(points.total) · \(points.today) earned today").font(.footnote)
+       Text("\(points.multiplier)× participation credit. Once daily per community; not wallet coins.")
+        .font(.caption).foregroundStyle(.secondary)
+      }
      }
      Text("Daily upload allowance").font(.subheadline.weight(.semibold))
      if let q=quota{

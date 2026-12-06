@@ -173,6 +173,7 @@ func (s *server) communitySend(w http.ResponseWriter,r *http.Request)error{
   mid,e:=randomHex(16);if e!=nil{return e}
   if _,err=tx.ExecContext(ctx,"INSERT INTO community_messages(id,community_id,sender_id,client_id,body) VALUES($1,$2,$3,$4,$5)",mid,id,owner,b.ClientID,b.Body);err!=nil{return err}
   m,err=scanCM(tx.QueryRowContext(ctx,lookup,id,owner,b.ClientID));if err!=nil{return err};status=201
+  if err=recordCommunityParticipation(ctx,tx,owner,id,m.ID,b.Body);err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err};respond(w,status,map[string]any{"ownerId":owner,"communityId":id,"message":m});return nil
 }

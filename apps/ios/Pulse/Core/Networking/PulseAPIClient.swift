@@ -7965,12 +7965,22 @@ struct TrophyShelfState: Decodable, Sendable {
     }
 }
 
+struct AnuxeveCommunityParticipation: Decodable, Sendable {
+ let total:Int64, today:Int64, multiplier:Int, dailyAwardLimit:Int
+ func valid(tier:String)->Bool{
+  total>=0 && (0...min(total,16)).contains(today) && dailyAwardLimit==8 &&
+   multiplier==(["elite","legacy"].contains(tier) ? 2 : 1)
+ }
+}
+
 struct AnuxeveMembershipBenefits: Decodable, Sendable {
  let version:Int, paidSince:String?, editDeleteSeconds:Int, pinnedChats:Int, pinnedMessages:Int
+ let communityParticipation:AnuxeveCommunityParticipation?
  func valid(tier:String)->Bool{
   let elevated = ["elite","legacy"].contains(tier)
   return version==1 && editDeleteSeconds==(tier=="basic" ? 900 : 86400) &&
     pinnedChats==(elevated ? 30 : 5) && pinnedMessages==(elevated ? 20 : 3) &&
+    (communityParticipation?.valid(tier:tier) ?? true) &&
     (paidSince==nil || (["pro","elite"].contains(tier) && paidSince.flatMap(PulseFormat.date) != nil))
  }
 }

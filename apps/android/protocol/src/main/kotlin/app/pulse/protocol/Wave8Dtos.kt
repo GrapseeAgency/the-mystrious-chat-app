@@ -572,12 +572,19 @@ data class TrophyShelfState(val version: Int, val viewerId: String, val subjectI
 }
 
 @Serializable
+data class AnuxeveCommunityParticipation(val total:Long,val today:Long,val multiplier:Int,val dailyAwardLimit:Int) {
+ fun valid(tier:String):Boolean = total>=0 && today in 0L..minOf(total,16L) && dailyAwardLimit==8 &&
+    multiplier==(if(tier in setOf("elite","legacy")) 2 else 1)
+}
+
+@Serializable
 data class AnuxeveMembershipBenefits(val version:Int,val paidSince:String?=null,val editDeleteSeconds:Int,
- val pinnedChats:Int,val pinnedMessages:Int){
+ val pinnedChats:Int,val pinnedMessages:Int,val communityParticipation:AnuxeveCommunityParticipation?=null){
  fun valid(tier:String):Boolean{
   val elevated=tier in setOf("elite","legacy")
   return version==1 && editDeleteSeconds==(if(tier=="basic")900 else 86400) &&
    pinnedChats==(if(elevated)30 else 5) && pinnedMessages==(if(elevated)20 else 3) &&
+   (communityParticipation?.valid(tier) ?: true) &&
    (paidSince==null || (tier in setOf("pro","elite") && runCatching{java.time.Instant.parse(paidSince)}.isSuccess))
  }
 }
