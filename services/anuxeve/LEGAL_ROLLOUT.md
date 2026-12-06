@@ -20,8 +20,22 @@ Run `policy-readiness` in the intended environment to check the pin, the
 manifest and the document set without starting the service or publishing
 anything. It reports whether approved public documents and checkout policy
 documents are locally available. The full-set verdict also checks Community
-Guidelines and Subscription Terms. It prints no bodies or approval references.
-A local pass is not a legal review, a checkout approval, or a rollout decision.
+Guidelines and Subscription Terms. A correctly pinned future-dated release
+can pass the manifest checks, but reports `policy_release_effective_date_pending`
+and exits nonzero. Public and checkout readiness stay false until the approved
+UTC date. The command prints no bodies, future dates, or approval references.
+The gateway only loads a release at startup, so staging a future package is
+not automatic publication. A local pass is not a legal review, a checkout
+approval, or a rollout decision.
+
+For an authorized rollout, compare the currently effective fingerprint reported
+by `policy-readiness` with a body-free `HEAD` request on the approved gateway.
+Successful policy pages return `X-Anuxeve-Policy-Scope` (`release` or
+`checkout`) and `X-Anuxeve-Policy-Version`, which can be compared with
+`publicPolicyVersion` or `checkoutPolicyVersion` respectively. These are
+public document fingerprints, not the private approval reference or manifest
+pin. Unknown, stale, and unavailable documents return no version header.
+This comparison confirms what a gateway serves, not user acceptance.
 
 The release JSON has `state` (exactly `approved`), `revision` (unique release
 identifier), `effectiveDate` (UTC date in YYYY-MM-DD), `approvalRef` (private
