@@ -121,7 +121,20 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
  }
  uploadID:="";rawPath:="";if mediaPath!=nil&&b.ForwardReview==nil{rawPath=strings.TrimPrefix(*mediaPath,"/api/uploads/");if !nativeMediaRE.MatchString(rawPath){return fail(400,"Choose an owned staged attachment.")};uploadID=strings.SplitN(rawPath,".",2)[0];*mediaPath=rawPath}
  raw,err:=json.Marshal(b);if err!=nil{return err};h:=sha256.Sum256(raw);digest:=hex.EncodeToString(h[:])
- tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback();if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
+ tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
+ sourceAvailable:=false
+ if b.ForwardReview!=nil{
+  var committed bool
+  // This is only a lock-path hint. The destination is subsequently locked,
+  // authorized, and the exact digest and non-retired message checked again.
+  if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM messages
+   WHERE room_id=$1 AND sender_id=$2 AND client_id=$3 AND native_request_digest=$4)`,
+   room,owner,b.ClientID,digest).Scan(&committed);err!=nil{return err}
+  if committed{err=lockRoom(ctx,tx,r,owner,room,false)}else{
+   sourceAvailable,err=lockNativeForwardRooms(ctx,tx,r,owner,room,b.ForwardReview.RoomID)
+  }
+ }else{err=lockRoom(ctx,tx,r,owner,room,false)}
+ if err!=nil{return err}
  if b.ParentID!=nil{if _,err=availableThreadRoot(ctx,tx,room,*b.ParentID);err!=nil{return err}}
  old,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages WHERE room_id=$1 AND sender_id=$2 AND client_id=$3",room,owner,b.ClientID));status:=200
  if err==nil{
@@ -130,7 +143,7 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   // Confirm the actual binding before using the existing operation as a receipt.
   if err=checkNativeSendMask(ctx,tx,old.ID,b.MaskSessionID);err!=nil{return err}
   var stored,legacy *string;var expiry int;if err=tx.QueryRowContext(ctx,"SELECT native_request_digest,request_digest,coalesce(requested_expiry_seconds,expiry_seconds) FROM messages WHERE id=$1",old.ID).Scan(&stored,&legacy,&expiry);err!=nil{return err}
-  if stored!=nil{if *stored!=digest{return fail(409,"Send identity already used.")}}else if b.Kind!="text"||b.ReplyToID!=nil||b.ParentID!=nil||old.FileName!=nil||(legacy!=nil&&*legacy!=messageDigest(b.Content,effect,expiry))||(legacy==nil&&(old.Body!=b.Content||old.Effect!=effect)){return fail(409,"Send identity already used.")}
+  if stored!=nil{if *stored!=digest{return fail(409,"Send identity already used.")}}else if b.ForwardReview!=nil||b.Kind!="text"||b.ReplyToID!=nil||b.ParentID!=nil||old.FileName!=nil||(legacy!=nil&&*legacy!=messageDigest(b.Content,effect,expiry))||(legacy==nil&&(old.Body!=b.Content||old.Effect!=effect)){return fail(409,"Send identity already used.")}
  }else if errors.Is(err,sql.ErrNoRows){
   if b.MaskSessionID!=nil&&!s.maskTransportEnabled{return fail(409,"Masked sending is unavailable; nothing was sent.")}
   if b.MaskSessionID==nil{if err=requireNamedDelivery(ctx,tx,room,owner);err!=nil{return err}}
@@ -151,7 +164,8 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
   var filename,kind *string;var size *int64;var bytes []byte;var mediaDigest string
   var forwardMediaID string
   if b.ForwardReview!=nil{
-   source,e:=verifyNativeForwardReview(ctx,tx,r,owner,room,b,mediaPath)
+   if !sourceAvailable{return fail(409,"The original message changed or is no longer available.")}
+   source,e:=verifyNativeForwardReview(ctx,tx,owner,b,mediaPath)
    if e!=nil{return e}
    if mediaPath!=nil{filename,kind,size=source.FileName,source.MediaType,source.MediaSize;forwardMediaID=source.ID}
   }
@@ -180,7 +194,8 @@ func(s *server) nativeSendOwned(w http.ResponseWriter,r *http.Request,owner stri
    if _,err=tx.ExecContext(ctx,"INSERT INTO message_media(message_id,payload,digest) VALUES($1,$2,$3)",id,bytes,mediaDigest);err!=nil{return err}
    if _,err=tx.ExecContext(ctx,"UPDATE native_story_uploads SET message_id=$2,payload=NULL WHERE id=$1",uploadID,id);err!=nil{return err}
   }
-  if b.Kind=="text"&&b.MaskSessionID==nil&&!b.ViewOnce&&b.TopicID==nil{
+  // Mentions in another author's forwarded text are not new explicit mentions.
+  if b.Kind=="text"&&b.MaskSessionID==nil&&!b.ViewOnce&&b.TopicID==nil&&b.ForwardReview==nil{
    if err=captureNativeMentions(ctx,tx,owner,room,old);err!=nil{return err}
   }
   if err=nativeRestoreArchivedRecipients(ctx,tx,room,owner);err!=nil{return err}

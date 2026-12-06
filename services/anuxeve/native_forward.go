@@ -6,6 +6,7 @@ import (
  "encoding/json"
  "errors"
  "net/http"
+ "sort"
  "strings"
  "time"
 )
@@ -37,21 +38,58 @@ func(s *server) nativeReviewedForward(w http.ResponseWriter,r *http.Request)erro
  return s.nativeSendOwned(w,r,owner,b)
 }
 
-// Called only for a new destination write after the immutable request digest
-// check. An already committed client ID can settle without re-reading the source.
-func verifyNativeForwardReview(ctx context.Context,tx *sql.Tx,r *http.Request,owner,room string,b nativeSendInput,mediaPath *string)(message,error){
+// Acquire all account locks before any room lock. Lock both rooms in the
+// same order for A→B and B→A; ordinary sends, blocks and room retirement
+// already acquire accounts before rooms. Discovery is not authorization:
+// lockRoom still rechecks membership, retirement, blocks and the session.
+func lockNativeForwardRooms(ctx context.Context,tx *sql.Tx,r *http.Request,owner,target,source string)(bool,error){
+ if source==target{
+  err:=lockRoom(ctx,tx,r,owner,target,false)
+  return err==nil,err
+ }
+ accounts:=map[string]bool{owner:true}
+ rows,err:=tx.QueryContext(ctx,`SELECT low_id,high_id FROM rooms
+  WHERE id IN ($1,$2) AND group_name IS NULL AND $3 IN (low_id,high_id)`,target,source,owner)
+ if err!=nil{return false,err}
+ for rows.Next(){
+  var low,high string
+  if err=rows.Scan(&low,&high);err!=nil{rows.Close();return false,err}
+  accounts[low],accounts[high]=true,true
+ }
+ if err=rows.Err();err!=nil{rows.Close();return false,err}
+ if err=rows.Close();err!=nil{return false,err}
+ ids:=make([]string,0,len(accounts));for id:=range accounts{ids=append(ids,id)}
+ sort.Strings(ids)
+ if err=lockAccounts(ctx,tx,ids...);err!=nil{return false,err}
+ rooms:=[]string{target,source};sort.Strings(rooms)
+ sourceAvailable:=true
+ for _,room:=range rooms{
+  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{
+   var denial apiError
+   // A receipt already committed to the destination remains recoverable
+   // after the original chat is deleted, blocked or left.
+   if room==source&&errors.As(err,&denial)&&denial.Status==http.StatusNotFound{
+    sourceAvailable=false
+    continue
+   }
+   return false,err
+  }
+ }
+ return sourceAvailable,nil
+}
+
+// Called only on a new write, after canonical account and room acquisition.
+// An already committed client ID can settle without re-reading the source.
+func verifyNativeForwardReview(ctx context.Context,tx *sql.Tx,owner string,b nativeSendInput,mediaPath *string)(message,error){
  f:=b.ForwardReview
  unavailable:=fail(409,"The original message changed or is no longer available.")
- if f.RoomID!=room{
-  if err:=lockRoom(ctx,tx,r,owner,f.RoomID,false);err!=nil{return message{},err}
- }
  m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+` FROM messages m WHERE id=$1 AND room_id=$2
   AND NOT native_view_once AND `+liveMessage+` AND NOT EXISTS(SELECT 1 FROM native_mask_messages WHERE message_id=m.id)
   AND NOT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$3 AND blocked=m.sender_id) OR (blocker=m.sender_id AND blocked=$3)) FOR SHARE`,f.MessageID,f.RoomID,owner))
  if errors.Is(err,sql.ErrNoRows){return message{},unavailable};if err!=nil{return message{},err}
  stamp:=m.CreatedAt;if m.EditedAt!=nil{stamp=*m.EditedAt}
  expected,err:=time.Parse(time.RFC3339Nano,f.UpdatedAt)
- if err!=nil||!stamp.Equal(expected)||m.Effect==whisperlineEffect{return message{},unavailable}
+ if err!=nil||!stamp.Equal(expected)||!nativeThreadRootAlive(m,time.Now())||m.Effect==whisperlineEffect{return message{},unavailable}
  wire,err:=nativeMessage(ctx,tx,f.RoomID,owner,m);if err!=nil{return message{},err}
  parent,_:=wire["parentId"].(*string);topic,_:=wire["topicId"].(*string)
  if !sameForwardID(parent,f.ParentID)||!sameForwardID(topic,f.TopicID){return message{},unavailable}
