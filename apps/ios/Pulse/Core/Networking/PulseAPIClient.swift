@@ -1663,20 +1663,24 @@ public struct PulseAPIClient: Sendable {
     /// Section 8 item 7: an offline report journals its clientId; a lost-ACK
     /// replay with the SAME identity returns the SAME stored receipt.
     public func report(userId target: String, reason: String, details: String?, clientId: String? = nil) async throws -> WireReportVerdict {
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to send a private report.")
+        }
         var body: [String: Any] = ["userId": userId, "reason": reason]
         if let details { body["details"] = details }
         if let clientId { body["clientId"] = clientId }
         struct Receipt: Decodable {
             let ok: Bool; let reportReceiptVersion: Int; let reporterId: String; let reportedId: String
             let reported: Bool; let updated: Bool; let reason: String; let details: String; let reportedAt: String
-            let replayed: Bool?; let reportId: String?; let evidenceRev: Int?
+            let replayed: Bool?; let reportId: String?; let evidenceRev: Int?; let clientId: String?
         }
-        let data = try await postRaw("/api/users/\(q(target))/report", body: body)
+        let data = try await postRaw("/api/users/\(q(target))/report", body: body, rejectsRedirects: true)
         let receipt = try decoder.decode(Receipt.self, from: data)
         guard receipt.ok, receipt.reported, receipt.reportReceiptVersion == 1, receipt.reporterId == userId,
               receipt.reportedId == target, receipt.reason == reason, receipt.details == (details ?? ""),
               PulseFormat.date(receipt.reportedAt) != nil,
-              (clientId == nil || (receipt.replayed != nil && receipt.reportId != nil && (receipt.evidenceRev ?? -1) >= 0)) else {
+              receipt.clientId == nil || receipt.clientId == clientId,
+              (clientId == nil || (receipt.replayed != nil && receipt.reportId?.isEmpty == false && (receipt.evidenceRev ?? -1) >= 0)) else {
             throw Failure(kind: .server, message: "The report was not confirmed for this account and content.")
         }
         return WireReportVerdict(reported: true, updated: receipt.updated,
@@ -2681,7 +2685,7 @@ public struct PulseAPIClient: Sendable {
     /// about this account (private "already reported" hint).
     public func reportHistory(reportedId: String) async throws -> [WireReportReasonRow] {
         struct Page: Decodable { let reportHistoryVersion: Int; let reporterId: String; let reportedId: String; let reasons: [WireReportReasonRow] }
-        let page: Page = try await get("/api/users/\(q(reportedId))/report?userId=\(q(userId))")
+        let page: Page = try await signedFreshRead("/api/users/\(q(reportedId))/report?userId=\(q(userId))")
         let allowed: Set<String> = ["spam", "harassment", "impersonation", "inappropriate", "scam", "other"]
         guard page.reportHistoryVersion == 1, page.reporterId == userId, page.reportedId == reportedId,
               Set(page.reasons.compactMap(\.reason)).count == page.reasons.count,

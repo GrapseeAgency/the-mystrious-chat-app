@@ -1809,3 +1809,34 @@ CREATE TABLE IF NOT EXISTS native_tournament_create_ops (
  PRIMARY KEY(owner_id,client_id)
 );
 COMMIT;
+
+BEGIN;
+-- Native account safety reports. Only the reporter's own reason/date
+-- history is exposed; private evidence and replay receipts are moderation data.
+CREATE TABLE IF NOT EXISTS native_account_reports (
+ id text PRIMARY KEY,
+ reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reported_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ reason text NOT NULL CHECK(reason IN ('spam','harassment','impersonation','inappropriate','scam','other')),
+ details text NOT NULL DEFAULT '' CHECK(char_length(details)<=500),
+ evidence_rev bigint NOT NULL DEFAULT 1 CHECK(evidence_rev>=1),
+ reported_at timestamptz NOT NULL DEFAULT now(),
+ CHECK(reporter_id<>reported_id),
+ UNIQUE(reporter_id,reported_id,reason),
+ UNIQUE(reporter_id,id)
+);
+CREATE INDEX IF NOT EXISTS native_account_reports_subject_idx ON native_account_reports(reported_id,reported_at DESC);
+CREATE TABLE IF NOT EXISTS native_account_report_operations (
+ reporter_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL,
+ report_id text NOT NULL,
+ digest text NOT NULL,
+ evidence_rev bigint NOT NULL CHECK(evidence_rev>=1),
+ accepted_at timestamptz NOT NULL,
+ was_update boolean NOT NULL,
+ PRIMARY KEY(reporter_id,client_id),
+ FOREIGN KEY(reporter_id,report_id) REFERENCES native_account_reports(reporter_id,id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS native_account_report_operations_rate_idx
+ ON native_account_report_operations(reporter_id,accepted_at DESC);
+COMMIT;

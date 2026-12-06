@@ -3906,6 +3906,8 @@ class PulseApi(
                 raw["reportReceiptVersion"] != JsonPrimitive(1) || raw["reporterId"] != JsonPrimitive(reporterId) ||
                 raw["reportedId"] != JsonPrimitive(targetId) || raw["reason"] != JsonPrimitive(reason) ||
                 raw["details"] != JsonPrimitive(details.orEmpty()) || raw["updated"] != JsonPrimitive(receipt.updated) ||
+                (raw.containsKey("clientId") && (clientId == null || raw["clientId"] != JsonPrimitive(clientId))) ||
+                (clientId != null && (receipt.replayed == null || receipt.reportId.isNullOrBlank() || (receipt.evidenceRev ?: -1) < 0)) ||
                 runCatching { java.time.Instant.parse(raw["reportedAt"]?.jsonPrimitive?.content) }.isFailure)
                 throw kotlinx.serialization.SerializationException("The report was not confirmed for this account and content")
             receipt
@@ -3916,6 +3918,7 @@ class PulseApi(
         get(
             "/api/users/" + java.net.URLEncoder.encode(targetId, "UTF-8") + "/report?userId=" +
                 java.net.URLEncoder.encode(reporterId, "UTF-8"),
+            fresh = true,
         ) {
             val raw = PulseJson.parseToJsonElement(it) as? JsonObject
                 ?: throw kotlinx.serialization.SerializationException("Report history is missing")

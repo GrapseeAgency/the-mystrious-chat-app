@@ -10956,8 +10956,12 @@ class PulseRepositoryImpl constructor(
         boundBlockedAccounts()?.blockedPage(null)?.map { it.items }
             ?: Result.failure(IllegalStateException("Blocked accounts unavailable."))
 
-    override suspend fun myReportReasons(userId: String): Result<List<String>> =
-        ownedPeerRequest { api.reportReasons(userId, it) }.map { page -> page.reasons.map { it.reason } }
+    override suspend fun myReportReasons(userId: String): Result<List<String>> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to review your reports."))
+        val reply = inSignedGateway(binding) { it.reportReasons(userId, binding.account.owner) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(reply).map { page -> page.reasons.map { it.reason } }
+    }
 
     override fun boundGroupInvites(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
