@@ -591,6 +591,10 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)==2&&os.Args[1]=="push-readiness"{
+  if !writeNativePushReadiness(os.Stdout){os.Exit(1)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="membership-readiness"{
   if !writeNativeMembershipReadiness(os.Stdout){os.Exit(1)}
   return

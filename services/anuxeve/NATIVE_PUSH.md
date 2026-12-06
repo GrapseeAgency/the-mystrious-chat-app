@@ -17,9 +17,9 @@ Configure either or both transports:
   for the Firebase project that issued the Android device tokens. The account
   needs send access to FCM HTTP v1.
 
-Keep the secret files outside Git. Provider configuration errors disable push
-delivery without exposing credentials or preventing the chat service from
-starting. Rotating the Go service secret invalidates encrypted device tokens;
+Keep the secret files outside Git. A transport-specific configuration error disables that transport only,
+without exposing credentials or preventing the other transport or chat
+service from starting. An invalid shared origin disables both. Rotating the Go service secret invalidates encrypted device tokens;
 active clients must register again.
 
 Only committed native messages enqueue alerts. No message text, captions, or
@@ -60,3 +60,14 @@ room access after acquiring provider authorization, just like call delivery.
 [Apple response codes](https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns)
 and [Firebase retry guidance](https://firebase.google.com/docs/cloud-messaging/scale-fcm)
 describe the underlying provider behavior.
+
+
+## Redacted rollout preflight
+
+In the intended environment, run the existing service with the explicit
+`push-readiness` argument. It uses the same mounted-file parsers as startup
+and a short read-only PostgreSQL catalog check. It does not open a listener,
+start workers, inspect account rows, apply schema, contact either provider,
+or send notifications. Output is limited to booleans and stable blocker codes.
+Both platforms must be locally ready for a successful exit. Local readiness
+does not establish console permissions, device registration or live delivery.

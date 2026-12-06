@@ -12,6 +12,7 @@ import (
  "encoding/base64"
  "encoding/json"
  "encoding/pem"
+ "errors"
  "fmt"
  "io"
  randv2 "math/rand/v2"
@@ -54,48 +55,77 @@ type nativePushProviders struct {
  origin string
 }
 
+type nativePushConfigurationIssue string
+
+func (e nativePushConfigurationIssue) Error() string { return string(e) }
+
+// A bad mount for one transport must not take the healthy transport offline.
 func loadNativePushProviders() (*nativePushProviders,error) {
- path:=os.Getenv("ANUXEVE_APNS_KEY_FILE")
+ applePath:=os.Getenv("ANUXEVE_APNS_KEY_FILE")
  fcmPath:=os.Getenv("ANUXEVE_FCM_CREDENTIALS_FILE")
- if path==""&&fcmPath==""{return nil,nil}
+ if applePath==""&&fcmPath==""{return nil,nil}
  origin,err:=url.Parse(os.Getenv("ANUXEVE_PUSH_ORIGIN"))
  if err!=nil||origin.Scheme!="https"||origin.Hostname()==""||origin.User!=nil||
-    (origin.Path!=""&&origin.Path!="/")||origin.RawQuery!=""||origin.Fragment!=""{
-  return nil,fmt.Errorf("push requires a configured HTTPS gateway origin")
+    (origin.Path!=""&&origin.Path!="/")||origin.RawPath!=""||origin.RawQuery!=""||origin.ForceQuery||origin.Fragment!=""{
+  return nil,nativePushConfigurationIssue("native_push_origin_invalid")
  }
  p:=&nativePushProviders{origin:"https://"+origin.Host,http:&http.Client{
   Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse},
  }}
- if path!=""{
-  raw,err:=os.ReadFile(path)
-  if err!=nil{return nil,fmt.Errorf("cannot load configured APNs key")}
-  pk,err:=readNativePushKey(raw)
-  k,ok:=pk.(*ecdsa.PrivateKey)
-  cfg:=&nativeApplePush{key:k,team:os.Getenv("ANUXEVE_APNS_TEAM_ID"),keyID:os.Getenv("ANUXEVE_APNS_KEY_ID"),bundle:os.Getenv("ANUXEVE_APNS_BUNDLE_ID")}
-  if err!=nil||!ok||k.Curve.Params().BitSize!=256||!nativePushIdentifier.MatchString(cfg.team)||
-     !nativePushIdentifier.MatchString(cfg.keyID)||!nativePushIdentifier.MatchString(cfg.bundle){
-   return nil,fmt.Errorf("invalid APNs push configuration")
-  }
-  p.apple=cfg
+ var appleErr, firebaseErr error
+ if applePath!=""{p.apple,appleErr=loadNativeApplePush(applePath)}
+ if fcmPath!=""{p.firebase,firebaseErr=loadNativeFirebasePush(fcmPath)}
+ joined:=errors.Join(appleErr,firebaseErr)
+ if p.apple==nil&&p.firebase==nil{return nil,joined}
+ return p,joined
+}
+
+func readNativePushMount(path string) ([]byte,error){
+ const capBytes=64<<10
+ info,err:=os.Stat(path)
+ if err!=nil||!info.Mode().IsRegular()||info.Size()<=0||info.Size()>capBytes{
+  return nil,errors.New("invalid key mount")
  }
- if fcmPath!=""{
-  raw,err:=os.ReadFile(fcmPath)
-  if err!=nil{return nil,fmt.Errorf("cannot load configured Firebase credentials")}
-  var cfg struct{
-   Type string `json:"type"`
-   Email string `json:"client_email"`
-   Project string `json:"project_id"`
-   Key string `json:"private_key"`
-  }
-  if json.Unmarshal(raw,&cfg)!=nil||cfg.Type!="service_account"||!nativePushIdentifier.MatchString(cfg.Project)||emailValue(cfg.Email)!=cfg.Email{
-   return nil,fmt.Errorf("invalid Firebase service account configuration")
-  }
-  pk,err:=readNativePushKey([]byte(cfg.Key))
-  k,ok:=pk.(*rsa.PrivateKey)
-  if err!=nil||!ok||k.N.BitLen()<2048{return nil,fmt.Errorf("invalid Firebase signing key")}
-  p.firebase=&nativeFirebasePush{key:k,project:cfg.Project,email:cfg.Email}
+ f,err:=os.Open(path)
+ if err!=nil{return nil,err}
+ defer f.Close()
+ info,err=f.Stat()
+ if err!=nil||!info.Mode().IsRegular(){return nil,errors.New("invalid key mount")}
+ raw,err:=io.ReadAll(io.LimitReader(f,capBytes+1))
+ if err!=nil||len(raw)==0||len(raw)>capBytes{return nil,errors.New("invalid key mount")}
+ return raw,nil
+}
+
+func loadNativeApplePush(path string)(*nativeApplePush,error){
+ raw,err:=readNativePushMount(path)
+ if err!=nil{return nil,nativePushConfigurationIssue("native_push_apns_key_unavailable")}
+ pk,err:=readNativePushKey(raw)
+ k,ok:=pk.(*ecdsa.PrivateKey)
+ cfg:=&nativeApplePush{key:k,team:os.Getenv("ANUXEVE_APNS_TEAM_ID"),keyID:os.Getenv("ANUXEVE_APNS_KEY_ID"),bundle:os.Getenv("ANUXEVE_APNS_BUNDLE_ID")}
+ if err!=nil||!ok||k==nil||k.Curve.Params().BitSize!=256||!nativePushIdentifier.MatchString(cfg.team)||
+    !nativePushIdentifier.MatchString(cfg.keyID)||!nativePushIdentifier.MatchString(cfg.bundle){
+  return nil,nativePushConfigurationIssue("native_push_apns_configuration_invalid")
  }
- return p,nil
+ return cfg,nil
+}
+
+func loadNativeFirebasePush(path string)(*nativeFirebasePush,error){
+ raw,err:=readNativePushMount(path)
+ if err!=nil{return nil,nativePushConfigurationIssue("native_push_fcm_key_unavailable")}
+ var cfg struct{
+  Type string `json:"type"`
+  Email string `json:"client_email"`
+  Project string `json:"project_id"`
+  Key string `json:"private_key"`
+ }
+ if json.Unmarshal(raw,&cfg)!=nil||cfg.Type!="service_account"||!nativePushIdentifier.MatchString(cfg.Project)||
+    cfg.Email==""||emailValue(cfg.Email)!=cfg.Email{
+  return nil,nativePushConfigurationIssue("native_push_fcm_configuration_invalid")
+ }
+ pk,err:=readNativePushKey([]byte(cfg.Key))
+ k,ok:=pk.(*rsa.PrivateKey)
+ if err!=nil||!ok||k==nil||k.N.BitLen()<2048{return nil,nativePushConfigurationIssue("native_push_fcm_key_invalid")}
+ return &nativeFirebasePush{key:k,project:cfg.Project,email:cfg.Email},nil
 }
 
 func readNativePushKey(raw []byte)(any,error){
