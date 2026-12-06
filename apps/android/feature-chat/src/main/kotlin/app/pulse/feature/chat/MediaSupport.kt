@@ -383,21 +383,29 @@ fun ReviewedChatPhoto(
     val report by androidx.compose.runtime.rememberUpdatedState(onFailure)
     val aliveMessage by androidx.compose.runtime.rememberUpdatedState(message)
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    val room = message.conversationId
+    val root = message.threadRootId
+    val asset = message.imagePath
+    val messageExpiry = message.expiresAtEpochMs
     fun owned() = binding != null && epoch != null && binding.attachmentSessionKey() == epoch &&
         repo?.attachmentSessionKey() == epoch && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
-        !aliveMessage.viewOnce && !aliveMessage.isDeleted && aliveMessage.threadRootId == message.threadRootId &&
+        !aliveMessage.viewOnce && !aliveMessage.isDeleted && aliveMessage.conversationId == room &&
+        aliveMessage.id == message.id && aliveMessage.threadRootId == root && aliveMessage.imagePath == asset &&
         (aliveMessage.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
-    var data by remember(binding, message.id, message.imagePath, requireUnmetered) { mutableStateOf<ByteArray?>(null) }
-    var until by remember(binding, message.id, message.imagePath, requireUnmetered) { mutableLongStateOf(0L) }
+    var data by remember(binding, room, message.id, root, asset, messageExpiry, requireUnmetered, resumed) { mutableStateOf<ByteArray?>(null) }
+    var until by remember(binding, room, message.id, root, asset, messageExpiry, requireUnmetered, resumed) { mutableLongStateOf(0L) }
     val jitter = (message.id.hashCode().toLong() and 0x7fffffffL) % 3_000L
-    LaunchedEffect(binding, message.id, message.imagePath, requireUnmetered, until) {
+    LaunchedEffect(binding, room, message.id, root, asset, messageExpiry, requireUnmetered, resumed, until) {
         if (until == 0L) return@LaunchedEffect
         kotlinx.coroutines.delay((until - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
         if (data != null) { data = null; if (owned()) report() }
     }
-    LaunchedEffect(binding, message.id, message.imagePath, requireUnmetered) {
+    LaunchedEffect(binding, room, message.id, root, asset, messageExpiry, requireUnmetered, resumed) {
+        if (!resumed) return@LaunchedEffect
         if (!owned() || binding == null) { report(); return@LaunchedEffect }
-        var reviewedAt = android.os.SystemClock.elapsedRealtime()
+        val downloadAt = android.os.SystemClock.elapsedRealtime()
         val bytes = binding.downloadChatPhoto(message, requireUnmetered).getOrNull()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (bytes == null) { if (owned()) report(); return@LaunchedEffect }
@@ -410,7 +418,7 @@ fun ReviewedChatPhoto(
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if (!owned()) return@LaunchedEffect
-        if (digest == null || android.os.SystemClock.elapsedRealtime() >= reviewedAt + 30_000L) {
+        if (digest == null || android.os.SystemClock.elapsedRealtime() >= downloadAt + 30_000L) {
             report(); return@LaunchedEffect
         }
         fun deadline(start: Long, serverExpiry: Long?): Long {
@@ -420,7 +428,14 @@ fun ReviewedChatPhoto(
             }
             return minOf(start + 30_000L, expires ?: Long.MAX_VALUE)
         }
-        until = deadline(reviewedAt, null)
+        var reviewedAt = android.os.SystemClock.elapsedRealtime()
+        val firstProof = binding.confirmChatPhoto(aliveMessage, bytes.size, digest)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!owned()) return@LaunchedEffect
+        if (firstProof.isFailure) { report(); return@LaunchedEffect }
+        val initialDeadline = deadline(reviewedAt, firstProof.getOrNull())
+        if (initialDeadline <= android.os.SystemClock.elapsedRealtime()) { report(); return@LaunchedEffect }
+        until = initialDeadline
         data = bytes
         try {
             while (owned() && data != null) {
@@ -452,7 +467,7 @@ fun ReviewedChatPhoto(
                 .diskCachePolicy(coil.request.CachePolicy.DISABLED).crossfade(false).build()
         }
     }
-    if (request != null && owned()) {
+    if (resumed && request != null && owned()) {
         coil.compose.AsyncImage(model = request, contentDescription = label, contentScale = contentScale,
             modifier = modifier, onError = { if (owned()) report() })
     } else Box(modifier)

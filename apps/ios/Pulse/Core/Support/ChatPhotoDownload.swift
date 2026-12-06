@@ -211,10 +211,11 @@ struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
             else { placeholder() }
         }
         .task(id: key) {
+            guard key.eligible else { return }
             guard current(key) else { load.onFailure(); return }
             let api = session.api, epoch = session.sessionGeneration
             guard session.ownsForegroundSignIn(api, epoch: epoch) else { return }
-            var reviewedAt = ProcessInfo.processInfo.systemUptime
+            let downloadAt = ProcessInfo.processInfo.systemUptime
             guard let data = try? await api.downloadReviewedRoomPhoto(message, unmetered: key.unmetered) else {
                 if current(key) { load.onFailure() }
                 return
@@ -226,14 +227,24 @@ struct ReviewedChatPhoto<Content: View, Placeholder: View>: View {
             }
             let (rendered, digest) = await withTaskCancellationHandler { await decoder.value } onCancel: { decoder.cancel() }
             guard current(key), session.ownsForegroundSignIn(api, epoch: epoch) else { return }
-            guard let rendered, ProcessInfo.processInfo.systemUptime < reviewedAt + 30 else { load.onFailure(); return }
+            guard let rendered, ProcessInfo.processInfo.systemUptime < downloadAt + 30 else { load.onFailure(); return }
             func deadline(_ start: TimeInterval, expiresAt: Date?) -> TimeInterval {
                 let expiry = [expiresAt, key.expiry.flatMap(PulseFormat.date)].compactMap { $0 }.min()
                 return min(start + 30, expiry.map { ProcessInfo.processInfo.systemUptime + max(0, min(30, $0.timeIntervalSinceNow)) }
                     ?? .greatestFiniteMagnitude)
             }
-            displayUntil = deadline(reviewedAt, expiresAt: nil)
-            image = (key, UIImage(cgImage: rendered))
+            var reviewedAt = ProcessInfo.processInfo.systemUptime
+            do {
+                let expiry = try await api.confirmReviewedRoomPhoto(message, length: length, digest: digest)
+                guard current(key), session.ownsForegroundSignIn(api, epoch: epoch) else { return }
+                let initialDeadline = deadline(reviewedAt, expiresAt: expiry)
+                guard ProcessInfo.processInfo.systemUptime < initialDeadline else { load.onFailure(); return }
+                displayUntil = initialDeadline
+                image = (key, UIImage(cgImage: rendered))
+            } catch {
+                if current(key), session.ownsForegroundSignIn(api, epoch: epoch) { load.onFailure() }
+                return
+            }
             let jitter = Double(UInt(bitPattern: key.messageId.hashValue) % 3000) / 1000
             while current(key), session.ownsForegroundSignIn(api, epoch: epoch), image?.0 == key {
                 let remaining = max(0, min(reviewedAt + 20 + jitter, displayUntil) - ProcessInfo.processInfo.systemUptime)

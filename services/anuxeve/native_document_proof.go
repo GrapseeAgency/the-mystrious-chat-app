@@ -109,7 +109,14 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 		return err
 	}
 	defer tx.Rollback()
-	if err := validSession(ctx, tx, r, viewer); err != nil {
+	var sessionExpiry time.Time
+	err = tx.QueryRowContext(ctx, `SELECT expires_at FROM sessions
+		WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL AND expires_at>now()`,
+		hashToken(bearer(r)), viewer).Scan(&sessionExpiry)
+	if errors.Is(err, sql.ErrNoRows) {
+		return fail(http.StatusUnauthorized, "Sign in again.")
+	}
+	if err != nil {
 		return err
 	}
 	predicate := nativeLiveOrdinaryAttachment
@@ -151,7 +158,10 @@ func (s *server) nativeRoomPhotoProof(w http.ResponseWriter, r *http.Request) er
 	if err := tx.Commit(); err != nil {
 		return err
 	}
-	if expiry != nil && !expiry.After(time.Now()) {
+	if expiry == nil || sessionExpiry.Before(*expiry) {
+		expiry = &sessionExpiry
+	}
+	if !expiry.After(time.Now()) {
 		return unavailable
 	}
 	respond(w, http.StatusOK, map[string]any{
