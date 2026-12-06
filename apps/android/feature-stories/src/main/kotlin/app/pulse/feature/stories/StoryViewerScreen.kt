@@ -164,6 +164,10 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     var photoAttempt by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible){mutableStateOf(0)}
     var photoReady by remember(activePhoto?.id,activePhoto?.imagePath,session?.owner,photoVisible,photoAttempt){mutableStateOf(false)}
     val waitingForPhoto=activePhoto!=null&&!photoReady
+    val textStory=state.current?.story?.takeIf{it.kind!="video"&&!it.isVideo&&!requiresStoryPhoto(it)}
+    val textReady=storyTextFrameReady(textStory?.id, access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)){
+        access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
+    }
     val autoBlocked=blocked||waitingForPhoto||!access.isCurrent
 
     LaunchedEffect(machine, lifecycle, groups, flags.loadedOnce) {
@@ -196,13 +200,14 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
     // D6: mark non-mine stories as viewed the moment they are DISPLAYED
     // (not after 5s); confirmation and the single retry are driven by the machine.
-    LaunchedEffect(state.pendingMark,lifecycle,blocked,access.isCurrent,videoReadyId,photoReady,photoVisible,activePhoto?.imagePath,state.current?.story?.id) {
+    LaunchedEffect(state.pendingMark,lifecycle,blocked,access.isCurrent,videoReadyId,photoReady,photoVisible,textReady,activePhoto?.imagePath,state.current?.story?.id) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         if (blocked || !access.currentNow()) return@LaunchedEffect
         val selected=state.current?.story ?: return@LaunchedEffect
         if(selected.id!=mark.storyId)return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if (video && videoReadyId != mark.storyId) return@LaunchedEffect
+        if (!video && !requiresStoryPhoto(selected) && !textReady) return@LaunchedEffect
         val targetSession = playbackSession ?: return@LaunchedEffect
         if(requiresStoryPhoto(selected)&&(!photoVisible||!photoReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {

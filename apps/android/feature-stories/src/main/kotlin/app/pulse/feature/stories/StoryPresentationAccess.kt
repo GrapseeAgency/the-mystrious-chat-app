@@ -115,3 +115,18 @@ fun StoryAccessGate(access: StoryPresentationAccess, onSkip: () -> Unit, onClose
         }
     }
 }
+
+/** A granted text story is not a view until a frame following its mount. */
+@Composable
+fun storyTextFrameReady(storyId: String?, visible: Boolean, current: () -> Boolean): Boolean {
+    val exact by rememberUpdatedState(current)
+    var drawn by remember(storyId, visible) { mutableStateOf(false) }
+    LaunchedEffect(storyId, visible) {
+        if (storyId == null || !visible || !exact()) return@LaunchedEffect
+        withFrameNanos { } // mount/frame boundary
+        withFrameNanos { } // a visible frame has been offered since mount
+        currentCoroutineContext().ensureActive()
+        if (exact()) drawn = true
+    }
+    return visible && drawn
+}

@@ -30,6 +30,7 @@ struct StoryViewerView: View {
     @State private var holdTask: Task<Void, Never>?
     @State private var videoProgress: Double = 0
     @State private var videoReadyID: String?
+    @State private var textReadyID: String?
     @State private var photoAttempt=UUID()
     @State private var displayedPhoto:PhotoKey?
     @State private var failedPhoto:PhotoKey?
@@ -175,7 +176,7 @@ struct StoryViewerView: View {
         photoAttempt=UUID();displayedPhoto=nil;failedPhoto=nil
     }
     private var markTaskId: String {
-        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)|\(videoReadyID ?? "")|\(photoAttempt)|\(photoReady)"
+        "\(ownerEpoch)|\(session.sessionGeneration)|\(playbackBlocked)|\(machine.state.pendingMark?.storyId ?? "")|\(machine.state.pendingMark?.attempt ?? 0)|\(videoReadyID ?? "")|\(textReadyID ?? "")|\(photoAttempt)|\(photoReady)"
     }
     private var playbackNow: Int64 { Int64(ProcessInfo.processInfo.systemUptime * 1000) }
     @State private var viewersOpen = false
@@ -261,7 +262,7 @@ struct StoryViewerView: View {
             }
         }
         .onChange(of: machine.state.current?.id) { _, id in
-            videoProgress = 0; videoReadyID = nil; resetPhoto()
+            videoProgress = 0; videoReadyID = nil; textReadyID = nil; resetPhoto()
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
         }
@@ -278,12 +279,13 @@ struct StoryViewerView: View {
             }
             machine.setPlaybackBlocked(autoPlaybackBlocked, nowMs: playbackNow)
         }
-        .onChange(of:playbackBlocked){_,blocked in if blocked{resetPhoto()}}
+        .onChange(of:playbackBlocked){_,blocked in if blocked{resetPhoto();textReadyID=nil}}
         .task(id: markTaskId) {
             guard !playbackBlocked,let mark=machine.state.pendingMark,let active=machine.state.current,
                   mark.storyId==active.id else{return}
             if active.story.kind=="video" && videoReadyID != active.id{return}
             if needsPhoto(active) && !photoReady{return}
+            if active.story.kind != "video" && !needsPhoto(active) && textReadyID != active.id{return}
             await markViewed(mark)
         }
         .onChange(of: ownsPresentation) { _, owns in
@@ -424,6 +426,14 @@ struct StoryViewerView: View {
                         .padding(.horizontal, 28)
                         .padding(.vertical, 90)
                     Spacer(minLength: 0)
+                }
+            }
+            .background {
+                if !playbackBlocked {
+                    StoryTextFrameSignal {
+                        guard !playbackBlocked, machine.state.current?.id == current.id else { return }
+                        textReadyID = current.id
+                    }.id(current.id)
                 }
             }
         }
@@ -778,6 +788,43 @@ struct StoryViewerView: View {
     }
 }
 
+
+/// Installed only in the actual text stage. A display-link callback after a
+/// mounted frame is stronger evidence than selecting a story or receiving its lease.
+private struct StoryTextFrameSignal: UIViewRepresentable {
+    let shown: () -> Void
+    final class FrameView: UIView {
+        var shown: (() -> Void)?
+        private var displayLink: CADisplayLink?
+        private var remaining = 2
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            stop()
+            guard window != nil else { return }
+            remaining = 2
+            let link = CADisplayLink(target: self, selector: #selector(tick))
+            displayLink = link
+            link.add(to: .main, forMode: .common)
+        }
+        @objc private func tick() {
+            guard let window, !window.isHidden, window.windowScene?.activationState == .foregroundActive,
+                  bounds.width > 0, bounds.height > 0 else { return }
+            remaining -= 1
+            if remaining == 0 { stop(); shown?() }
+        }
+        func stop() { displayLink?.invalidate(); displayLink = nil }
+    }
+    func makeUIView(context: Context) -> FrameView {
+        let view = FrameView()
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.shown = shown
+        return view
+    }
+    func updateUIView(_ view: FrameView, context: Context) { view.shown = shown }
+    static func dismantleUIView(_ view: FrameView, coordinator: ()) { view.stop(); view.shown = nil }
+}
 
 private struct StarlinkTarget:Identifiable {
     let id:String,author:String

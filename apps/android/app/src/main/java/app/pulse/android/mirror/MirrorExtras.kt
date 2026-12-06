@@ -555,6 +555,10 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
     val photoVisible=needsPhoto&&canPlay&&phase.isAtLeast(Lifecycle.State.RESUMED)&&owner!=null&&repository.attachmentSessionKey()==owner
     var photoAttempt by remember(story?.id,story?.imagePath,owner,photoVisible){mutableStateOf(0)}
     var photoReady by remember(story?.id,story?.imagePath,owner,photoVisible,photoAttempt){mutableStateOf(false)}
+    val textStory=story?.takeIf{it.kind!="video"&&!it.isVideo&&!needsPhoto}
+    val textReady=app.pulse.feature.stories.storyTextFrameReady(textStory?.id,canPlay){
+        access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
+    }
     val autoPlay=canPlay&&(!needsPhoto||photoReady)
 
     LaunchedEffect(machine, visibleGroup) {
@@ -588,12 +592,12 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         }
     }
     // A slow/failed view receipt must not freeze playback. Only mark while actually visible.
-    LaunchedEffect(machine,state.pendingMark,canPlay,lifecycle,videoReadyId,photoReady,photoVisible,story?.imagePath) {
+    LaunchedEffect(machine,state.pendingMark,canPlay,lifecycle,videoReadyId,photoReady,photoVisible,textReady,story?.imagePath) {
         val mark = state.pendingMark ?: return@LaunchedEffect
         val selected=story ?: return@LaunchedEffect
         val video = selected.isVideo || selected.kind == "video"
         if(!canPlay||selected.id!=mark.storyId||(video && videoReadyId!=mark.storyId)||
-            (needsPhoto&&(!photoVisible||!photoReady)))return@LaunchedEffect
+            (needsPhoto&&(!photoVisible||!photoReady))||(!video&&!needsPhoto&&!textReady))return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             val latest=machine.state.value.current?.story
             if(owner==null||repository.attachmentSessionKey()!=owner||latest?.id!=selected.id||latest?.imagePath!=selected.imagePath||
