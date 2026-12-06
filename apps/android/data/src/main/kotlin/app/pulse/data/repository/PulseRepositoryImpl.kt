@@ -608,10 +608,9 @@ class PulseRepositoryImpl constructor(
                     if (intent.kind.startsWith("story-") && pushRegistrationScope() != publicationScope) return
                     section8Journal.confirm(owner, intent.clientId)
                 }
-                is PulseResult.Failure -> if (intent.kind == "story-delete" && receipt.status == 404) {
-                    if (publicationScope != null && purgeStorySnapshot(owner, publicationScope.gateway, intent.targetId) && pushRegistrationScope() == publicationScope) {
-                        section8Journal.confirm(owner, intent.clientId)
-                    }
+                is PulseResult.Failure -> if (intent.kind == "story-delete") {
+                    // Neither a proxy refusal nor a missing/malformed acknowledgement authorizes a local purge.
+                    continue
                 } else if (intent.kind == "story-publish" && receipt.code == "story_upload_expired") {
                     val body = kotlinx.serialization.json.Json.parseToJsonElement(intent.payload).jsonObject
                     val path = ((body["videoPath"] ?: body["imagePath"]) as? kotlinx.serialization.json.JsonPrimitive)?.content
@@ -7435,6 +7434,9 @@ class PulseRepositoryImpl constructor(
             override suspend fun signedStoryViewers(storyId: String, cursor: String?): Result<PulseRepository.SignedStoryViewers> =
                 readSignedStoryViewers(binding, storyId, cursor)
 
+            override suspend fun deleteStory(storyId: String): Result<Unit> =
+                deleteBoundStory(binding, storyId)
+
             override suspend fun markStoryViewed(storyId: String): Result<Int> =
                 markBoundStoryViewed(binding, storyId)
 
@@ -7672,8 +7674,12 @@ class PulseRepositoryImpl constructor(
         false
     }
 
-    override suspend fun deleteStory(storyId: String): Result<Unit> {
-        val scope = pushRegistrationScope() ?: return Result.failure(IllegalStateException("No active story session"))
+    override suspend fun deleteStory(storyId: String): Result<Unit> =
+        boundStoryComposer()?.deleteStory(storyId) ?: storyScopeUnavailable()
+
+    private suspend fun deleteBoundStory(binding: SignedGatewayBinding, storyId: String): Result<Unit> {
+        if (!signedGatewayCurrent(binding)) return storyScopeUnavailable()
+        val scope = binding.account
         val owner = scope.owner
         val intent = try {
             section8Journal.enqueue(owner, "story-delete", storyId, kotlinx.serialization.json.buildJsonObject {
@@ -7684,20 +7690,16 @@ class PulseRepositoryImpl constructor(
         } catch (failure: Exception) {
             return Result.failure(IllegalStateException("Could not save the deletion request. Nothing was sent.", failure))
         }
-        val receipt = inBoundGateway(scope.gateway, { pushRegistrationScope() == scope }) {
-            it.deleteStory(storyId, owner)
-        }
-        if (pushRegistrationScope() != scope) return Result.failure(IllegalStateException("The original story session ended."))
-        if (receipt is PulseResult.Success || (receipt is PulseResult.Failure && receipt.status == 404)) {
-            if (purgeStorySnapshot(owner, scope.gateway, storyId) && pushRegistrationScope() == scope) {
+        val receipt = inSignedGateway(binding) { it.deleteStory(storyId, owner) }
+        if (!signedGatewayCurrent(binding)) return storyScopeUnavailable()
+        if (receipt is PulseResult.Success) {
+            if (purgeStorySnapshot(owner, scope.gateway, storyId) && signedGatewayCurrent(binding)) {
                 section8Journal.confirm(owner, intent.clientId)
             }
-            if (receipt is PulseResult.Success) return Result.success(Unit)
+            return if (signedGatewayCurrent(binding)) Result.success(Unit) else storyScopeUnavailable()
         }
         val failure = receipt as PulseResult.Failure
-        if (failure.kind in setOf(PulseResult.Failure.Kind.FORBIDDEN, PulseResult.Failure.Kind.VALIDATION)) {
-            section8Journal.confirm(owner, intent.clientId)
-        }
+        if (failure.kind == PulseResult.Failure.Kind.FORBIDDEN) section8Journal.confirm(owner, intent.clientId)
         return Result.failure(apiExceptionOf(failure))
     }
 

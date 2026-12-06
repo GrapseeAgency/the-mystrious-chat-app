@@ -154,19 +154,7 @@ public final class StoriesSessionModel: ObservableObject {
                         guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
                         journal.confirm(owner: owner, clientId: intent.clientId)
                     }
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
-                    // Already gone server-side: the purge is the remaining duty.
-                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
-                    refreshGeneration = UUID(); flags.loading = false
-                    removeLocal(intent.targetId)
-                    if persistCache(WireStoriesPage(groups: groups)) {
-                        guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
-                        journal.confirm(owner: owner, clientId: intent.clientId)
-                    }
-                } catch let failure as PulseAPIClient.Failure where failure.kind == .forbidden || failure.kind == .validation {
-                    guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return }
-                    journal.confirm(owner: owner, clientId: intent.clientId)
-                } catch { break }
+                } catch { break } // an unconfirmed deletion stays tracked
             case "folder-create":
                 guard intent.payload["_gateway"] == api.baseURL.absoluteString, api.authToken != nil,
                       session.api.baseURL == api.baseURL, session.api.authToken == api.authToken else { continue }
@@ -553,14 +541,15 @@ public final class StoriesSessionModel: ObservableObject {
 
     /// Only a confirmed deletion removes the story and advances its viewer.
     /// An older feed read cannot restore the row after that acknowledgement.
-    public func deleteStory(id: String) async -> Bool {
+    public func deleteStory(id: String, expectedAPI: PulseAPIClient? = nil) async -> Bool {
         guard !Task.isCancelled, ownsSession else { return false }
-        let api = session.api
-        guard api.authToken != nil else { return false }
+        let api = expectedAPI ?? session.api
+        guard api.authToken?.isEmpty == false, api.authToken == session.api.authToken,
+              api.baseURL == ownerGateway, api.userId == ownerId else { return false }
         // Section 9 item 5: the delete intent is durable; the journal row
         // leaves ONLY after BOTH the server ack AND the local cache purge
         // persisted - a broken/full disk keeps the tombstone for the restore
-        // flush (which 404s safely on an already-deleted story).
+        // flush. A bare missing response is not a retirement receipt.
         let journal = PulseSection8Journal.shared
         let intent = journal.enqueue(owner: api.userId, kind: "story-delete", targetId: id,
                                      payload: ["_gateway": api.baseURL.absoluteString])
@@ -575,20 +564,6 @@ public final class StoriesSessionModel: ObservableObject {
                 journal.confirm(owner: api.userId, clientId: intent.clientId)
             }
             return true
-        } catch let failure as PulseAPIClient.Failure
-              where failure.kind == .notFound || failure.kind == .forbidden {
-            guard ownsSession, !Task.isCancelled, session.api.authToken == api.authToken else { return false }
-            if failure.kind == .forbidden {
-                journal.confirm(owner: api.userId, clientId: intent.clientId)
-                return false
-            }
-            refreshGeneration = UUID()
-            flags.loading = false
-            removeLocal(id)
-            if persistCache(WireStoriesPage(groups: groups)) {
-                journal.confirm(owner: api.userId, clientId: intent.clientId)
-            }
-            return false
         } catch {
             return false
         }

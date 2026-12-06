@@ -464,7 +464,8 @@ struct StoryViewerView: View {
                         confirmDelete = false; deleteStoryId = nil; deleteError = nil
                         operations.run(key: "delete", operation: {
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
-                            let accepted = await stories.deleteStory(id: id)
+                            guard presentationCurrent, machine.state.current?.id == id else { return }
+                            let accepted = await stories.deleteStory(id: id, expectedAPI: ownerAPI)
                             guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return false }
                             if accepted, machine.state.linkedOnly?.id == id { machine.leaveOffFeedStory() }
                             if !accepted { deleteError = "Deletion wasn't confirmed. Reconnect and try again. Tap to resume." }

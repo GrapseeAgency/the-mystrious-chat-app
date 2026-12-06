@@ -487,6 +487,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/stories/publication-audience",s.nativeStoryPublicationAudience)
  route(m,"POST /api/stories/video-upload",s.nativeStoryVideoUpload)
  route(m,"DELETE /api/stories/{story}",s.nativeDeleteStory)
+ route(m,"GET /api/v2/stories/{story}/retirement",s.nativeStoryRetirement)
  route(m,"POST /api/stories/{story}/view",s.nativeStoryViewed)
  route(m,"GET /api/stories/{story}/view",s.nativeStoryViewers)
  route(m,"GET /api/stories/{story}/starlink/{target}",s.nativeLinkedStoryOpen)

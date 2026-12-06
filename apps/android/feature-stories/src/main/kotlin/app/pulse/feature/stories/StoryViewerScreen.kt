@@ -420,7 +420,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                                 deleting = true
                                 scope.launch {
                                     try {
-                                        storiesVm.deleteStory(id, session).getOrThrow()
+                                        check(access.currentNow()) { "Story access could not be confirmed." }
+                                        storiesVm.deleteStory(id, requireNotNull(playbackSession)).getOrThrow()
                                         currentCoroutineContext().ensureActive()
                                         if(storiesVm.acceptsComposer(session)&&machine.state.value.linkedOnly?.story?.id==id)
                                             machine.on(StoryViewerInput.LeaveOffFeedStory)

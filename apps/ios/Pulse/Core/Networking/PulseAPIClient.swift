@@ -3503,10 +3503,29 @@ public struct PulseAPIClient: Sendable {
     /// DELETE /api/stories/{id}?requesterId= - the owner is a query parameter, not a body field.
     public func deleteStory(id: String) async throws {
         struct Receipt: Decodable { let ok: Bool; let deleteReceiptVersion: Int; let ownerId: String; let storyId: String }
-        let data = try await deleteRaw("/api/stories/\(q(id))?requesterId=\(Self.queryEncoded(userId))", body: [:], rejectsRedirects: true)
-        guard let receipt = try? decoder.decode(Receipt.self, from: data), receipt.ok,
-              receipt.deleteReceiptVersion == 1, receipt.ownerId == userId, receipt.storyId == id else {
-            throw Failure(kind: .server, message: "Story deletion was not confirmed. Refresh before retrying.")
+        struct Retirement: Decodable { let retirementVersion: Int; let ownerId: String; let storyId: String; let retired: Bool }
+        let invalid = Failure(kind: .validation, message: "Story deletion was not confirmed. Refresh before retrying.")
+        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in to delete this Story.") }
+        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil else { throw invalid }
+        let query = "?requesterId=\(q(userId))"
+        do {
+            let data = try await deleteRaw("/api/stories/\(q(id))\(query)", body: [:], rejectsRedirects: true)
+            guard let receipt = try? decoder.decode(Receipt.self, from: data), receipt.ok,
+                  receipt.deleteReceiptVersion == 1, receipt.ownerId == userId, receipt.storyId == id else { throw invalid }
+        } catch {
+            try Task.checkCancellation()
+            if let failure = error as? Failure, failure.kind == .auth || failure.kind == .forbidden { throw error }
+            var request = URLRequest(url: url("/api/v2/stories/\(q(id))/retirement\(query)"), cachePolicy: .reloadIgnoringLocalCacheData)
+            request.httpMethod = "GET"
+            request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+            if let bytes = try? await send(request, rejectsRedirects: true),
+               let observed = try? decoder.decode(Retirement.self, from: bytes),
+               observed.retirementVersion == 1, observed.ownerId == userId, observed.storyId == id, observed.retired {
+                try Task.checkCancellation()
+                return
+            }
+            try Task.checkCancellation()
+            throw error
         }
     }
 

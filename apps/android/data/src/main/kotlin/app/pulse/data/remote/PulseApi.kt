@@ -2198,16 +2198,32 @@ class PulseApi(
             page
         }
 
-    /** DELETE /api/stories/{id}?requesterId= → { ok: true } (owner-only 403, unknown 404). */
-    suspend fun deleteStory(storyId: String, requesterId: String): PulseResult<OkDto> =
-        deleteAt("/api/stories/$storyId?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8")) { text ->
+    /** Recover an ambiguous delete by observing exact retirement, never by repeating the write. */
+    suspend fun deleteStory(storyId: String, requesterId: String): PulseResult<OkDto> {
+        if (!Regex("[a-zA-Z0-9_-]{1,128}").matches(storyId) || requesterId.isBlank())
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story deletion could not be confirmed.")
+        val query = "?requesterId=" + anuxeveQuery(requesterId)
+        val result = deleteAt("/api/stories/$storyId$query") { text ->
             val receipt = PulseJson.parseToJsonElement(text).jsonObject
-            if (receipt["ok"] != JsonPrimitive(true) || receipt["deleteReceiptVersion"] != JsonPrimitive(1) ||
-                receipt["ownerId"] != JsonPrimitive(requesterId) || receipt["storyId"] != JsonPrimitive(storyId)) {
-                throw kotlinx.serialization.SerializationException("Story deletion did not match the request")
+            require(receipt["ok"] == JsonPrimitive(true) && receipt["deleteReceiptVersion"] == JsonPrimitive(1) &&
+                receipt["ownerId"] == JsonPrimitive(requesterId) && receipt["storyId"] == JsonPrimitive(storyId)) {
+                "Story deletion did not match the request."
             }
             OkDto(ok = true)
         }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (result !is PulseResult.Failure || result.kind in setOf(PulseResult.Failure.Kind.AUTH, PulseResult.Failure.Kind.FORBIDDEN)) return result
+        val observed = get("/api/v2/stories/$storyId/retirement$query", fresh = true) {
+            val receipt = PulseJson.parseToJsonElement(it).jsonObject
+            require(receipt["retirementVersion"] == JsonPrimitive(1) && receipt["ownerId"] == JsonPrimitive(requesterId) &&
+                receipt["storyId"] == JsonPrimitive(storyId) &&
+                (receipt["retired"] == JsonPrimitive(true) || receipt["retired"] == JsonPrimitive(false))) {
+                "Story retirement did not match the request."
+            }
+            receipt["retired"] == JsonPrimitive(true)
+        }
+        return if (observed is PulseResult.Success && observed.value) PulseResult.Success(OkDto(ok = true)) else result
+    }
 
     /** GET /api/folders?userId= - Signal-style folder rail. */
     suspend fun folders(userId: String): PulseResult<FoldersPageDto> =

@@ -807,7 +807,8 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
                     actionScope.launch {
                         try {
                             if (owner == null || repository.attachmentSessionKey() != owner) return@launch
-                            account.deleteStory(target).getOrThrow()
+                            check(access.currentNow() && ownsVideo()) { "Story access could not be confirmed." }
+                            requireNotNull(videoAccount).deleteStory(target).getOrThrow()
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
                             if (repository.attachmentSessionKey() != owner) return@launch
                             if(machine.state.value.linkedOnly?.story?.id==target)machine.on(StoryViewerInput.LeaveOffFeedStory)
