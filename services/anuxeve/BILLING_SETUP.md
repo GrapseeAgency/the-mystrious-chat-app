@@ -48,3 +48,25 @@ tickets in staff mode requires the same separate assignment. Keep an assigned
 responder during handoffs. Unassigning the last responder stops new dedicated
 requests; existing owners retain their threads and can use general support if
 needed. The lane does not promise a response time or developer access.
+
+### Legacy Lounge provisioning
+
+The Lounge is disabled unless the operator provisions and selects one dedicated
+room. Upgrade every community API instance and apply the authorized schema
+before provisioning. Do not roll back to a release without the Legacy access
+check while the dedicated room exists.
+
+Reserve a **new** community ID and create the community and its owner membership
+in the same transaction. The room must have `legacy_only=true`, `premium=false`,
+an approved display name, and an owner whose active invitation-based tier is
+Legacy. Do not repurpose an existing community or copy old chat or invitations.
+Set `ANUXEVE_LEGACY_LOUNGE_ID` to that exact ID only after the operator approves
+rollout. The room is outside the regular premium-creation quota and directory.
+Do not set that variable in the store-review environment.
+
+Eligible members choose Join in native Communities. A voluntary leave permits
+another join; curator removal creates a durable exclusion and cannot be
+bypassed by a new join. Exclusion reversal is an authorized operator decision,
+separate from membership grants. If the curator loses Legacy status, the Lounge
+stays hidden until an approved Legacy curator is in place. No Lounge membership
+confers platform-wide moderation powers.

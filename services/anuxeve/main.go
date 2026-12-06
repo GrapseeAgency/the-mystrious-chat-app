@@ -380,6 +380,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/communities/{community}/review",s.nativeCommunityReview)
  route(m,"GET /api/v2/communities/{community}/invite-candidates",s.nativeCommunityInviteCandidates)
  route(m,"POST /api/v2/communities/{community}/membership",s.communityMembership)
+ route(m,"POST /api/v2/communities/legacy-lounge/{community}/join",s.joinNativeLegacyLounge)
  route(m,"GET /api/v2/communities/{community}/members",s.communityMembers)
  route(m,"GET /api/v2/communities/{community}/messages",s.communityMessages)
  route(m,"GET /api/v2/communities/{community}/mentions",s.nativeCommunityMentions)

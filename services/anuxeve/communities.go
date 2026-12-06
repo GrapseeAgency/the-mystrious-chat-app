@@ -17,17 +17,19 @@ type community struct{
  Name string `json:"name"`
  CreatorID string `json:"creatorId"`
  Premium bool `json:"premium"`
+ LegacyOnly bool `json:"legacyOnly,omitempty"`
  Role string `json:"role"`
  State string `json:"state"`
  Revision int64 `json:"revision"`
 }
 func scanCommunity(row scanner)(community,error){
  var c community
- err:=row.Scan(&c.ID,&c.Name,&c.CreatorID,&c.Premium,&c.Role,&c.State,&c.Revision)
+ err:=row.Scan(&c.ID,&c.Name,&c.CreatorID,&c.Premium,&c.Role,&c.State,&c.Revision,&c.LegacyOnly)
  return c,err
 }
-const communityProjection="c.id,c.name,c.creator_id,c.premium,m.role,m.state,m.revision"
+const communityProjection="c.id,c.name,c.creator_id,c.premium,m.role,m.state,m.revision,"+legacyCommunitySQL
 func (s *server) communities(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
@@ -36,13 +38,15 @@ func (s *server) communities(w http.ResponseWriter,r *http.Request)error{
  var owned int
  if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&owned);err!=nil{return err}
  after:=r.URL.Query().Get("after");if after!=""&&!validCommunityID(after){return fail(400,"Invalid cursor.")}
- rows,err:=tx.QueryContext(ctx,"SELECT "+communityProjection+" FROM communities c JOIN community_members m ON m.community_id=c.id WHERE m.account_id=$1 AND m.state IN ('joined','invited') AND c.closed_at IS NULL AND c.id COLLATE \"C\">$2 AND (NOT c.premium OR $3 OR c.creator_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=c.creator_id) OR (b.blocked=$1 AND b.blocker=c.creator_id)) ORDER BY c.id COLLATE \"C\" LIMIT 51",owner,after,tier.Premium)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+communityProjection+" FROM communities c JOIN community_members m ON m.community_id=c.id WHERE m.account_id=$1 AND m.state IN ('joined','invited') AND c.closed_at IS NULL AND NOT "+legacyCommunitySQL+" AND c.id COLLATE \"C\">$2 AND (NOT c.premium OR $3 OR c.creator_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=c.creator_id) OR (b.blocked=$1 AND b.blocker=c.creator_id)) ORDER BY c.id COLLATE \"C\" LIMIT 51",owner,after,tier.Premium)
  if err!=nil{return err};items:=[]community{}
  for rows.Next(){c,e:=scanCommunity(rows);if e!=nil{rows.Close();return e};items=append(items,c)}
  err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(items)>50{items=items[:50];next=items[49].ID}
+ var lounge *nativeLegacyLounge
+ if after=="" {lounge,err=legacyLoungeOffer(ctx,tx,owner,tier);if err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":tier.Premium&&owned<premiumCommunityLimit,"premiumOwned":owned,"premiumLimit":premiumCommunityLimit});return nil
+ respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":tier.Premium&&owned<premiumCommunityLimit,"premiumOwned":owned,"premiumLimit":premiumCommunityLimit,"legacyLounge":lounge});return nil
 }
 func (s *server) createCommunity(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -78,6 +82,9 @@ func lockCommunity(ctx context.Context,tx *sql.Tx,r *http.Request,owner,id strin
  if err:=validSession(ctx,tx,r,owner);err!=nil{return community{},err}
  c,err:=scanCommunity(tx.QueryRowContext(ctx,"SELECT "+communityProjection+" FROM communities c JOIN community_members m ON m.community_id=c.id WHERE c.id=$1 AND m.account_id=$2 AND c.closed_at IS NULL FOR UPDATE OF c,m",id,owner))
  if errors.Is(err,sql.ErrNoRows){return c,fail(404,"Community unavailable.")};if err!=nil{return c,err}
+ if c.LegacyOnly{
+  allowed,e:=legacyLoungeCheck(ctx,tx,owner,c);if e!=nil{return c,e};if !allowed{return c,fail(404,"Community unavailable.")}
+ }
  if owner!=c.CreatorID{
   b,e:=blocked(ctx,tx,owner,c.CreatorID);if e!=nil{return c,e};if b{return c,fail(404,"Community unavailable.")}
  }
@@ -89,6 +96,7 @@ func communityAccess(ctx context.Context,tx *sql.Tx,owner string,c community)err
  return nil
 }
 func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")
  var b struct{Action string `json:"action"`;PeerID string `json:"peerId,omitempty"`;Revision int64 `json:"revision"`;Nonce string `json:"nonce,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
@@ -106,6 +114,7 @@ func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error
  case "invite","remove":
   if c.Role!="owner"||c.State!="joined"{return fail(403,"Community owner required.")}
   if b.Action=="invite"{
+   if c.LegacyOnly{return fail(403,"Members join the Legacy Lounge through their own invitations.")}
    if err=communityAccess(ctx,tx,owner,c);err!=nil{return err}
    low,high,e:=pair(owner,b.PeerID);if e!=nil{return e}
    denied,e:=blocked(ctx,tx,owner,b.PeerID);if e!=nil{return e};if denied{return fail(404,"Account unavailable.")}
@@ -113,15 +122,23 @@ func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error
    if c.Premium{m,e:=membershipAt(ctx,tx,b.PeerID);if e!=nil{return e};if !m.Premium{return fail(403,"Invitee requires an active premium membership.")}}
    var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM community_members WHERE community_id=$1 AND state IN ('joined','invited')",id).Scan(&n);err!=nil{return err};if n>=250{return fail(409,"Community member limit reached.")}
    if _,err=tx.ExecContext(ctx,"INSERT INTO community_members(community_id,account_id,role,state) VALUES($1,$2,'member','invited') ON CONFLICT(community_id,account_id) DO UPDATE SET state='invited',revision=community_members.revision+1,joined_at=NULL WHERE community_members.state='left'",id,b.PeerID);err!=nil{return err}
-  }else{if _,err=tx.ExecContext(ctx,"UPDATE community_members SET state='left',revision=revision+1,joined_at=NULL WHERE community_id=$1 AND account_id=$2 AND role='member' AND state<>'left'",id,b.PeerID);err!=nil{return err}}
+  }else{
+   changed,e:=tx.ExecContext(ctx,"UPDATE community_members SET state='left',revision=revision+1,joined_at=NULL WHERE community_id=$1 AND account_id=$2 AND role='member' AND state<>'left'",id,b.PeerID);if e!=nil{return e}
+   if c.LegacyOnly{
+    n,e:=changed.RowsAffected();if e!=nil{return e};if n!=1{return fail(409,"Member is no longer in the Lounge.")}
+    if err=recordLegacyLoungeRemoval(ctx,tx,id,b.PeerID);err!=nil{return err}
+   }
+  }
   if _,err=tx.ExecContext(ctx,"UPDATE community_members SET revision=revision+1 WHERE community_id=$1 AND account_id=$2",id,owner);err!=nil{return err}
  case "accept","decline","leave":
+  if c.LegacyOnly&&b.Action!="leave"{return fail(403,"Use the Legacy Lounge entrance.")}
   if c.Role=="owner"{return fail(403,"The owner must close the community.")}
   if (b.Action=="leave"&&c.State!="joined")||(b.Action!="leave"&&c.State!="invited"){return fail(409,"Action unavailable.")}
   if b.Action=="accept"&&c.Premium{m,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};if !m.Premium{return fail(403,"Active premium membership required.")}}
   state:="left";if b.Action=="accept"{state="joined"}
   if _,err=tx.ExecContext(ctx,"UPDATE community_members SET state=$3,revision=revision+1,joined_at=CASE WHEN $3='joined' THEN now() ELSE NULL END WHERE community_id=$1 AND account_id=$2",id,owner,state);err!=nil{return err}
  case "close":
+  if c.LegacyOnly{return fail(403,"The team manages the Legacy Lounge lifecycle.")}
   if c.Role!="owner"{return fail(403,"Community owner required.")}
   if _,err=tx.ExecContext(ctx,"UPDATE communities SET closed_at=now() WHERE id=$1",id);err!=nil{return err}
  }
@@ -134,10 +151,15 @@ func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error
  respond(w,200,response);return nil
 }
 func (s *server) communityMembers(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  c,err:=lockCommunity(ctx,tx,r,owner,id);if err!=nil{return err};if err=communityAccess(ctx,tx,owner,c);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,m.role,m.state FROM community_members m JOIN accounts a ON a.id=m.account_id WHERE m.community_id=$1 AND (m.state='joined' OR ($3 AND m.state='invited')) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id)) ORDER BY a.name,a.id LIMIT 250",id,owner,c.Role=="owner")
+ eligibility:="true"
+ if c.LegacyOnly{
+  eligibility="EXISTS(SELECT 1 FROM membership_grants g WHERE g.account_id=a.id AND g.kind='legacy' AND g.issued_at<=now() AND (g.expires_at IS NULL OR g.expires_at>now()) AND (g.revoked_at IS NULL OR g.revoked_at>now()))"
+ }
+ rows,err:=tx.QueryContext(ctx,"SELECT a.id,a.name,a.username,m.role,m.state FROM community_members m JOIN accounts a ON a.id=m.account_id WHERE m.community_id=$1 AND (m.state='joined' OR ($3 AND m.state='invited')) AND "+eligibility+" AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$2 AND b.blocked=a.id) OR (b.blocked=$2 AND b.blocker=a.id)) ORDER BY a.name,a.id LIMIT 250",id,owner,c.Role=="owner"&&!c.LegacyOnly)
  if err!=nil{return err};items:=[]map[string]any{}
  for rows.Next(){var id,name,username,role,state string;if err=rows.Scan(&id,&name,&username,&role,&state);err!=nil{rows.Close();return err};items=append(items,map[string]any{"id":id,"name":name,"username":username,"role":role,"state":state})}
  err=rows.Err();rows.Close();if err!=nil{return err};if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"communityId":id,"members":items});return nil
@@ -146,6 +168,7 @@ type communityMessage struct{ID string `json:"id"`;SenderID string `json:"sender
 const cmProjection="m.id,m.sender_id,a.name,m.client_id,m.body,m.created_at"
 func scanCM(row scanner)(communityMessage,error){var m communityMessage;err:=row.Scan(&m.ID,&m.SenderID,&m.Name,&m.ClientID,&m.Body,&m.CreatedAt);return m,err}
 func (s *server) communityMessages(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")
  var at time.Time;var key string
  if before:=r.URL.Query().Get("before");before!=""{parts:=strings.SplitN(before,"|",2);if len(parts)!=2||len(parts[1])!=32{return fail(400,"Invalid cursor.")};at,err=time.Parse(time.RFC3339Nano,parts[0]);if err!=nil{return fail(400,"Invalid cursor.")};key=parts[1]}
@@ -159,6 +182,7 @@ func (s *server) communityMessages(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"communityId":id,"messages":items,"nextCursor":next});return nil
 }
 func (s *server) communitySend(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")
  var b struct{Body string `json:"body"`;ClientID string `json:"clientId"`}
  if err=decode(w,r,&b);err!=nil{return err};b.Body=strings.TrimSpace(b.Body)

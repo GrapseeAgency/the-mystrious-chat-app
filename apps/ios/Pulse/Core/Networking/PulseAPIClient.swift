@@ -2792,6 +2792,24 @@ public struct PulseAPIClient: Sendable {
         return value
     }
 
+    func joinNativeLegacyLounge(_ room: String, nonce: UUID) async throws {
+        guard room.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Legacy Lounge unavailable.")
+        }
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId, communityId, nonce: String
+            let joined: Bool
+        }
+        let operation = nonce.uuidString.lowercased()
+        let data = try await postRaw("/api/v2/communities/legacy-lounge/" + room + "/join",
+                                     body: ["nonce": operation], rejectsRedirects: true)
+        let r = try decoder.decode(Receipt.self, from: data)
+        guard r.version == 1, r.ownerId == userId, r.communityId == room, r.nonce == operation, r.joined else {
+            throw Failure(kind: .validation, message: "Legacy Lounge entry could not be confirmed.")
+        }
+    }
+
     func nativeCommunityMentions(_ room: String, before: String) async throws -> NativeCommunityMentions {
         let address = try nativeCommunityPath(room)
         let value: NativeCommunityMentions = try await signedFreshRead(address + "/mentions?before=" + q(before))

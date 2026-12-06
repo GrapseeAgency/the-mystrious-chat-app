@@ -4095,6 +4095,13 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMessages.serializer(), it).confirmed(owner, id)
         }
 
+    suspend fun joinNativeLegacyLounge(owner: String, id: String, nonce: String): PulseResult<Unit> =
+        post(communityPath(id).replace("/communities/", "/communities/legacy-lounge/") + "/join",
+            buildJsonObject { put("nonce", nonce) }) { raw ->
+            val r = PulseJson.decodeFromString(app.pulse.protocol.NativeLegacyLoungeJoin.serializer(), raw)
+            requireReadContract(r.version == 1 && r.ownerId == owner && r.communityId == id && r.joined && r.nonce == nonce)
+        }
+
     suspend fun nativeCommunityMentions(owner: String, id: String, before: String): PulseResult<app.pulse.protocol.NativeCommunityMentions> =
         get(communityPath(id) + "/mentions?before=" + anuxeveQuery(before), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMentions.serializer(), it).confirmed(owner, id, before)

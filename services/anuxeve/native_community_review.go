@@ -16,6 +16,7 @@ func validCommunityID(raw string) bool {
 }
 
 func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) error {
+	privateNativeMessageResponse(w)
 	owner, err := s.actor(r)
 	if err != nil {
 		return err
@@ -54,7 +55,7 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 		"reviewVersion": 1, "ownerId": owner, "community": entry,
 		"canParticipate": eligible && entry.State == "joined",
 		"mentionsAvailable": mentions,
-		"canAccept": eligible && entry.State == "invited" && entry.Role == "member",
+		"canAccept": !entry.LegacyOnly && eligible && entry.State == "invited" && entry.Role == "member",
 		"canManage": entry.Role == "owner" && entry.State == "joined",
 	})
 	return nil
@@ -81,7 +82,7 @@ func (s *server) nativeCommunityInviteCandidates(w http.ResponseWriter, r *http.
 	if err != nil {
 		return err
 	}
-	if entry.Role != "owner" || entry.State != "joined" {
+	if entry.LegacyOnly || entry.Role != "owner" || entry.State != "joined" {
 		return fail(http.StatusForbidden, "Community owner required.")
 	}
 	if err := communityAccess(ctx, tx, owner, entry); err != nil {

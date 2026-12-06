@@ -12,23 +12,32 @@ struct NativeCommunity: Decodable, Sendable, Identifiable, Equatable {
     let id, name, creatorId, role, state: String
     let premium: Bool
     let revision: Int64
+    let legacyOnly: Bool?
 
     func confirms(_ owner: String) -> Bool {
         validNativeCommunityID(id) && validNativeCommunityAccount(creatorId) &&
             (1...60).contains(name.unicodeScalars.count) && revision >= 0 && revision < Int64.max &&
             ["owner", "member"].contains(role) && ["joined", "invited"].contains(state) &&
-            (role == "owner") == (creatorId == owner) && (role != "owner" || state == "joined")
+            (legacyOnly != true || !premium && state == "joined") && (role == "owner") == (creatorId == owner) && (role != "owner" || state == "joined")
     }
+}
+
+struct NativeLegacyLounge: Decodable, Sendable {
+    let id, name: String
+    let joined: Bool
+    var valid: Bool { validNativeCommunityID(id) && (1...60).contains(name.unicodeScalars.count) }
 }
 
 struct NativeCommunityIndex: Decodable, Sendable {
     let ownerId: String, communities: [NativeCommunity], nextCursor: String?
+    let legacyLounge: NativeLegacyLounge?
     let canCreatePremium: Bool, premiumOwned: Int, premiumLimit: Int
 
     func confirms(_ owner: String, after: String) -> Bool {
         let ids = communities.map(\.id)
         return ownerId == owner && ids.count <= 50 && ids == Array(Set(ids)).sorted() &&
-            ids.allSatisfy { $0 > after } && communities.allSatisfy { $0.confirms(owner) } &&
+            ids.allSatisfy { $0 > after } && communities.allSatisfy { $0.confirms(owner) && $0.legacyOnly != true } &&
+            (legacyLounge.map { after.isEmpty && $0.valid && !ids.contains($0.id) } ?? true) &&
             premiumOwned >= 0 && premiumLimit == 5 && (!canCreatePremium || premiumOwned < premiumLimit) &&
             (nextCursor == nil || (ids.count == 50 && nextCursor == ids.last))
     }
@@ -185,6 +194,19 @@ private struct NativeCommunityBrowser: View {
     @State private var quota = 5
     @State private var canCreatePremium = false
     @State private var detail: String?
+    @State private var lounge: NativeLegacyLounge?
+    @State private var loungeUntil: TimeInterval = 0
+    @State private var loungeJoin: LoungeJoin?
+
+    private struct LoungeJoin: Equatable {
+        let room: String
+        let nonce: UUID
+    }
+
+    private var currentLounge: NativeLegacyLounge? {
+        guard signIn.owns(session), ProcessInfo.processInfo.systemUptime < loungeUntil else { return nil }
+        return lounge
+    }
     @State private var retry = 0
     @State private var creating = false
     @State private var name = ""
@@ -209,9 +231,17 @@ private struct NativeCommunityBrowser: View {
                             Button("Refresh") { rows = nil; notice = nil; retry += 1 }
                                 .disabled(action != nil)
                         }
+                        if let offer = currentLounge {
+                            Section {
+                                Text(offer.name).font(.headline)
+                                Text("Legacy members only").font(.caption).foregroundStyle(.secondary)
+                                Button(offer.joined ? "Open Legacy Lounge" : "Join Legacy Lounge") { enter(offer) }
+                                    .disabled(action != nil)
+                            }
+                        }
                         if let notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
                         if let rows {
-                            if rows.isEmpty && notice == nil { Text("No communities or invitations yet.") }
+                            if rows.isEmpty && notice == nil && currentLounge == nil { Text("No communities or invitations yet.") }
                             ForEach(rows) { row in
                                 Button {
                                     if signIn.owns(session) { detail = row.id }
@@ -244,10 +274,27 @@ private struct NativeCommunityBrowser: View {
         .task(id: retry) {
             guard detail == nil, signIn.owns(session) else { return }
             do {
+                let began = ProcessInfo.processInfo.systemUptime
                 let page = try await signIn.api.nativeCommunityIndex(after: "")
-                if signIn.owns(session), detail == nil { adopt(page, append: false) }
+                if signIn.owns(session), detail == nil {
+                    adopt(page, append: false)
+                    acceptLounge(page.legacyLounge, began: began)
+                }
             } catch {
-                if signIn.owns(session), detail == nil { rows = []; notice = "Couldn’t confirm your communities." }
+                if signIn.owns(session), detail == nil { rows = []; lounge = nil; loungeUntil = 0; notice = "Couldn’t confirm your communities." }
+            }
+        }
+        .task(id: "\(loungeUntil):\(detail ?? "")") {
+            let deadline = loungeUntil
+            guard deadline > 0, detail == nil else { return }
+            do { try await Task.sleep(for: .seconds(max(0, deadline - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            guard signIn.owns(session), detail == nil, loungeUntil == deadline else { return }
+            lounge = nil
+            let began = ProcessInfo.processInfo.systemUptime
+            let fresh = try? await signIn.api.nativeCommunityIndex(after: "")
+            if signIn.owns(session), detail == nil, loungeUntil == deadline {
+                acceptLounge(fresh?.legacyLounge, began: began)
             }
         }
         .sheet(isPresented: $creating) {
@@ -276,6 +323,32 @@ private struct NativeCommunityBrowser: View {
         .onChange(of: session.sessionGeneration) { _, _ in dismiss() }
         .onChange(of: session.authRejectedTick) { _, _ in dismiss() }
         .onDisappear { action?.cancel() }
+    }
+
+    private func acceptLounge(_ value: NativeLegacyLounge?, began: TimeInterval) {
+        lounge = value
+        loungeUntil = value == nil ? 0 : began + 30
+        if value?.joined == true || loungeJoin?.room != value?.id { loungeJoin = nil }
+    }
+
+    private func enter(_ offer: NativeLegacyLounge) {
+        guard let currentLounge, currentLounge.id == offer.id, signIn.owns(session), detail == nil, action == nil else { return }
+        if currentLounge.joined { detail = offer.id; return }
+        let join = loungeJoin.flatMap { $0.room == offer.id ? $0 : nil } ?? LoungeJoin(room: offer.id, nonce: UUID())
+        loungeJoin = join
+        notice = nil
+        action = Task {
+            defer { action = nil }
+            do {
+                try await signIn.api.joinNativeLegacyLounge(join.room, nonce: join.nonce)
+                guard signIn.owns(session), detail == nil, loungeJoin == join else { return }
+                detail = join.room; lounge = nil; loungeUntil = 0; loungeJoin = nil
+            } catch {
+                if signIn.owns(session), detail == nil, loungeJoin == join {
+                    notice = "Lounge entry wasn’t confirmed. Refresh or retry the same join."
+                }
+            }
+        }
     }
 
     private func adopt(_ page: NativeCommunityIndex, append: Bool) {
@@ -364,16 +437,19 @@ private struct NativeCommunityRoom: View {
         VStack(alignment: .leading, spacing: 8) {
             if let signed = review, current {
                 Text(signed.community.name).font(.title3.weight(.semibold)).padding(.horizontal, 16)
+                if signed.community.legacyOnly == true {
+                    Text("Legacy members only").font(.caption).foregroundStyle(.secondary).padding(.horizontal, 16)
+                }
                 if signed.canParticipate {
                     Picker("Community section", selection: $pane) {
                         Text("Chat").tag("Chat")
                         if signed.mentionsAvailable == true { Text("Mentions").tag("Mentions") }
                         Text("Members").tag("Members")
-                        if signed.canManage { Text("Invite").tag("Invite") }
+                        if signed.canManage, signed.community.legacyOnly != true { Text("Invite").tag("Invite") }
                     }.pickerStyle(.segmented).padding(.horizontal, 16)
                     if pane == "Mentions", signed.mentionsAvailable == true { mentionList }
                     else if pane == "Members" { rosterView(signed) }
-                    else if pane == "Invite" && signed.canManage { invitationView(signed) }
+                    else if pane == "Invite" && signed.canManage && signed.community.legacyOnly != true { invitationView(signed) }
                     else { conversationView }
                 } else {
                     invitationStatus(signed)
@@ -430,8 +506,13 @@ private struct NativeCommunityRoom: View {
                 }
                 Button("Cancel", role: .cancel) { decision = nil }
             } message: {
-                Text(decision?.action == "close" ? "Members will lose access to this community." :
-                    "This applies to the community you are viewing.")
+                if decision?.action == "close" {
+                    Text("Members will lose access to this community.")
+                } else if decision?.action == "remove", review?.community.legacyOnly == true {
+                    Text("This member will lose access and cannot rejoin unless the team restores access.")
+                } else {
+                    Text("This applies to the community you are viewing.")
+                }
             }
         .onDisappear { action?.cancel(); clearPresentation() }
     }
@@ -566,8 +647,9 @@ private struct NativeCommunityRoom: View {
                 Button("Refresh") { notice = nil; retry += 1 }
                 Spacer()
                 if signed.community.state == "joined" {
-                    if signed.canManage { Button("Close community") { choose("close", "Close community") } }
-                    else { Button("Leave") { choose("leave", "Leave community") } }
+                    if signed.canManage {
+                        if signed.community.legacyOnly != true { Button("Close community") { choose("close", "Close community") } }
+                    } else { Button("Leave") { choose("leave", "Leave community") } }
                 }
             }.disabled(action != nil)
         }.padding(.horizontal, 16)

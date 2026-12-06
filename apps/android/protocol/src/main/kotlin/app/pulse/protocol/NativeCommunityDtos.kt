@@ -8,24 +8,35 @@ private val accountKey = Regex("[A-Za-z0-9_-]{1,128}")
 @Serializable
 data class NativeCommunity(
     val id: String, val name: String, val creatorId: String, val premium: Boolean,
-    val role: String, val state: String, val revision: Long,
+    val role: String, val state: String, val revision: Long, val legacyOnly: Boolean = false,
 ) {
     fun confirmed(owner: String): Boolean =
         communityKey.matches(id) && accountKey.matches(creatorId) && name.isNotBlank() &&
             name.codePointCount(0, name.length) <= 60 && revision in 0L until Long.MAX_VALUE &&
             role in setOf("owner", "member") && state in setOf("joined", "invited") &&
-            ((role == "owner") == (creatorId == owner)) && (role != "owner" || state == "joined")
+            (!legacyOnly || !premium && state == "joined") && ((role == "owner") == (creatorId == owner)) && (role != "owner" || state == "joined")
 }
+
+@Serializable
+data class NativeLegacyLounge(val id: String, val name: String, val joined: Boolean) {
+    fun valid() = communityKey.matches(id) && name.isNotBlank() && name.codePointCount(0, name.length) <= 60
+}
+
+@Serializable
+data class NativeLegacyLoungeJoin(
+    val version: Int, val ownerId: String, val communityId: String, val joined: Boolean, val nonce: String,
+)
 
 @Serializable
 data class NativeCommunityIndex(
     val ownerId: String, val communities: List<NativeCommunity>, val nextCursor: String? = null,
-    val canCreatePremium: Boolean, val premiumOwned: Int, val premiumLimit: Int,
+    val canCreatePremium: Boolean, val premiumOwned: Int, val premiumLimit: Int, val legacyLounge: NativeLegacyLounge? = null,
 ) {
     fun confirmed(owner: String, after: String): NativeCommunityIndex {
         val ids = communities.map { it.id }
         require(ownerId == owner && ids.size <= 50 && ids == ids.distinct().sorted() && ids.all { it > after } &&
-            communities.all { it.confirmed(owner) })
+            communities.all { it.confirmed(owner) && !it.legacyOnly })
+        require(legacyLounge == null || (after.isEmpty() && legacyLounge.valid() && legacyLounge.id !in ids))
         require(premiumOwned >= 0 && premiumLimit == 5 && (!canCreatePremium || premiumOwned < premiumLimit))
         require(nextCursor == null || (ids.size == 50 && nextCursor == ids.last()))
         return this

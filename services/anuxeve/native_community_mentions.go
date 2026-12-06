@@ -100,7 +100,11 @@ func recordNativeCommunityMentions(ctx context.Context, tx *sql.Tx, owner string
 		return err
 	}
 	eligible := "true"
-	if c.Premium {
+	if c.LegacyOnly {
+		eligible = `EXISTS(SELECT 1 FROM membership_grants g WHERE g.account_id=a.id AND g.kind='legacy'
+			AND g.issued_at<=now() AND (g.expires_at IS NULL OR g.expires_at>now()) AND (g.revoked_at IS NULL OR g.revoked_at>now()))
+			AND NOT EXISTS(SELECT 1 FROM native_legacy_lounge_exclusions x WHERE x.community_id=$3 AND x.account_id=a.id)`
+	} else if c.Premium {
 		eligible, err = nativeCommunityMentionTier(ctx, tx, false)
 		if err != nil {
 			return err

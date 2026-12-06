@@ -49,7 +49,10 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
     var limit by remember { mutableIntStateOf(5) }
     var count by remember { mutableIntStateOf(0) }
     var premiumAllowed by remember { mutableStateOf(false) }
-    var mode by remember { mutableStateOf<NativeCommunity?>(null) }
+    var mode by remember { mutableStateOf<String?>(null) }
+    var lounge by remember { mutableStateOf<NativeLegacyLounge?>(null) }
+    var loungeUntil by remember { mutableStateOf(0L) }
+    var loungeJoin by remember { mutableStateOf<Pair<String,String>?>(null) }
     var create by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
     var premium by remember { mutableStateOf(false) }
@@ -73,12 +76,33 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
         while (alive()) delay(500)
         close()
     }
-    LaunchedEffect(retry, mode?.id) {
+    LaunchedEffect(retry, mode) {
         if (!alive() || mode != null) return@LaunchedEffect
+        val started = SystemClock.elapsedRealtime()
         val fetched = withTimeoutOrNull(9_000) { repo.nativeCommunityIndex("").getOrNull() }
         if (!alive() || mode != null) return@LaunchedEffect
-        if (fetched != null) adopt(fetched, merge = false)
-        else { rows = emptyList(); notice = "Couldn’t confirm your communities. Refresh to try again." }
+        if (fetched != null) {
+            adopt(fetched, merge = false)
+            lounge = fetched.legacyLounge
+            loungeUntil = if (lounge != null) started + 30_000 else 0
+            if (lounge?.joined == true || loungeJoin?.first != lounge?.id) loungeJoin = null
+        } else {
+            rows = emptyList(); lounge = null; loungeUntil = 0
+            notice = "Couldn’t confirm your communities. Refresh to try again."
+        }
+    }
+    LaunchedEffect(loungeUntil, mode) {
+        val deadline = loungeUntil
+        if (deadline <= 0 || mode != null) return@LaunchedEffect
+        delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (!alive() || mode != null || loungeUntil != deadline) return@LaunchedEffect
+        lounge = null
+        val began = SystemClock.elapsedRealtime()
+        val fresh = withTimeoutOrNull(6_000) { repo.nativeCommunityIndex("").getOrNull() }?.legacyLounge
+        if (alive() && mode == null && loungeUntil == deadline) {
+            lounge = fresh
+            loungeUntil = if (fresh != null) began + 30_000 else 0
+        }
     }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
@@ -91,7 +115,7 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
                     }
                 }
                 if (room != null) {
-                    key(room.id) { NativeCommunityRoom(repo, room.id, ::alive) { mode = null; rows = null; retry++ } }
+                    key(room) { NativeCommunityRoom(repo, room, ::alive) { mode = null; rows = null; retry++ } }
                 } else {
                     Text("Premium communities: " + count + " / " + limit, style = MaterialTheme.typography.bodySmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -100,10 +124,35 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
                     }
                     notice?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                     if (rows == null || busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                    if (rows?.isEmpty() == true && notice == null) Text("No communities or invitations yet.")
+                    val offered = lounge?.takeIf { alive() && SystemClock.elapsedRealtime() < loungeUntil }
+                    if (rows?.isEmpty() == true && notice == null && offered == null) Text("No communities or invitations yet.")
                     LazyColumn(Modifier.weight(1f)) {
+                        if (offered != null) item(key = "legacy-lounge") {
+                            Column {
+                                Text(offered.name, style = MaterialTheme.typography.titleMedium)
+                                Text("Legacy members only", style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+                                TextButton(enabled = !busy, onClick = {
+                                    if (!alive() || lounge?.id != offered.id || SystemClock.elapsedRealtime() >= loungeUntil) return@TextButton
+                                    if (offered.joined) mode = offered.id
+                                    else {
+                                        val nonce = loungeJoin?.takeIf { it.first == offered.id }?.second
+                                            ?: UUID.randomUUID().toString().also { loungeJoin = offered.id to it }
+                                        busy = true; notice = null
+                                        work.launch {
+                                            try {
+                                                val result = repo.joinNativeLegacyLounge(offered.id, nonce)
+                                                if (alive() && mode == null && loungeJoin == (offered.id to nonce)) {
+                                                    if (result.isSuccess) { mode = offered.id; loungeJoin = null; lounge = null; loungeUntil = 0 }
+                                                    else notice = "Lounge entry wasn’t confirmed. Refresh or retry the same join."
+                                                }
+                                            } finally { busy = false }
+                                        }
+                                    }
+                                }) { Text(if (offered.joined) "Open Legacy Lounge" else "Join Legacy Lounge") }
+                            }
+                        }
                         items(rows.orEmpty(), key = { it.id }) { item ->
-                            TextButton(enabled = !busy, onClick = { if (alive()) mode = item }) {
+                            TextButton(enabled = !busy, onClick = { if (alive()) mode = item.id }) {
                                 val kind = if (item.premium) "Premium" else "Community"
                                 Text(item.name + " · " + kind + if (item.state == "invited") " · Invitation" else "")
                             }
@@ -151,7 +200,7 @@ private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: 
                             if (receipt == null) notice = "Creation wasn’t confirmed. Retry the same request or refresh the list."
                             else {
                                 create = false; name = ""; premium = false; originalCreation = null
-                                mode = receipt
+                                mode = receipt.id
                             }
                         } finally { busy = false }
                     }
@@ -290,7 +339,8 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     }
 
     LaunchedEffect(pane, submitted, candidateRetry, retry) {
-        if (!current() || review?.canManage != true || review?.canParticipate != true || pane != "Invite") return@LaunchedEffect
+        if (!current() || review?.canManage != true || review?.canParticipate != true ||
+            review?.community?.legacyOnly == true || pane != "Invite") return@LaunchedEffect
         val wanted = submitted
         candidates = null
         val page = withTimeoutOrNull(8_000) { repo.nativeCommunityCandidates(id, wanted, "").getOrNull() }
@@ -304,6 +354,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
         return
     }
     Text(signed.community.name, style = MaterialTheme.typography.titleMedium)
+    if (signed.community.legacyOnly) Text("Legacy members only", style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
     if (!signed.canParticipate) {
         Text(if (signed.community.state == "invited") "You’ve been invited." else "A current premium tier is required for this community.")
         Row {
@@ -318,7 +369,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     if (signed.canParticipate) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
             val tabs = listOf("Chat") + (if (signed.mentionsAvailable) listOf("Mentions") else emptyList()) +
-                "Members" + (if (signed.canManage) listOf("Invite") else emptyList())
+                "Members" + (if (signed.canManage && !signed.community.legacyOnly) listOf("Invite") else emptyList())
             tabs.forEach { option ->
                 FilterChip(selected = pane == option, onClick = { pane = option }, label = { Text(option) })
             }
@@ -450,14 +501,19 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
     Row {
         TextButton(enabled = !busy, onClick = { notice = null; retry++ }) { Text("Refresh") }
         val action = if (signed.canManage) "close" else "leave"
-        if (signed.community.state == "joined") TextButton(enabled = !busy, onClick = {
+        if (signed.community.state == "joined" && !(signed.community.legacyOnly && signed.canManage)) TextButton(enabled = !busy, onClick = {
             val label = if (action == "close") "Close community" else "Leave community"
             decision = CommunityDecision(action, label, "", signed.community.revision)
         }) { Text(if (action == "close") "Close community" else "Leave") }
     }
     val request = decision
     if (request != null) AlertDialog(onDismissRequest = { decision = null }, title = { Text(request.label + "?") },
-        text = { Text(if (request.action == "close") "Members will lose access to this community." else "This applies to the community you are viewing.") },
+        text = { Text(when {
+            request.action == "close" -> "Members will lose access to this community."
+            request.action == "remove" && signed.community.legacyOnly ->
+                "This member will lose access and cannot rejoin unless the team restores access."
+            else -> "This applies to the community you are viewing."
+        }) },
         confirmButton = {
             TextButton(enabled = !busy, onClick = {
                 decision = null

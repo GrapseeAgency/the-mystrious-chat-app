@@ -314,6 +314,16 @@ CREATE TABLE IF NOT EXISTS community_members(
  revision bigint NOT NULL DEFAULT 1 CHECK(revision>0),
  joined_at timestamptz,PRIMARY KEY(community_id,account_id)
 );
+ALTER TABLE communities ADD COLUMN IF NOT EXISTS legacy_only boolean NOT NULL DEFAULT false
+     CHECK (NOT legacy_only OR NOT premium);
+CREATE UNIQUE INDEX IF NOT EXISTS one_open_legacy_lounge_idx ON communities(legacy_only)
+ WHERE legacy_only AND closed_at IS NULL;
+CREATE TABLE IF NOT EXISTS native_legacy_lounge_exclusions(
+ community_id text NOT NULL REFERENCES communities(id) ON DELETE CASCADE,
+ account_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ excluded_at timestamptz NOT NULL DEFAULT now(),
+ PRIMARY KEY(community_id,account_id)
+);
 CREATE INDEX IF NOT EXISTS community_member_account_idx ON community_members(account_id,state);
 CREATE TABLE IF NOT EXISTS community_messages(
  id text PRIMARY KEY,community_id text NOT NULL REFERENCES communities(id),

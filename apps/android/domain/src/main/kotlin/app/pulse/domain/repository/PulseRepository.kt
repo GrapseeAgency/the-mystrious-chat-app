@@ -360,6 +360,8 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Community invitations unavailable."))
     suspend fun nativeCommunityMessages(id: String, before: String): Result<app.pulse.protocol.NativeCommunityMessages> =
         Result.failure(IllegalStateException("Community messages unavailable."))
+    suspend fun joinNativeLegacyLounge(id: String, nonce: String): Result<Unit> =
+        Result.failure(IllegalStateException("Legacy Lounge unavailable."))
     suspend fun nativeCommunityMentions(id: String, before: String): Result<app.pulse.protocol.NativeCommunityMentions> =
         Result.failure(IllegalStateException("Community mentions unavailable."))
     suspend fun nativeCommunitySend(id: String, body: String, operation: String): Result<app.pulse.protocol.NativeCommunityMessage> =
