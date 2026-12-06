@@ -943,7 +943,7 @@ data class NativePriorityListEntry(val peerId:String,val name:String,val usernam
 data class NativePriorityList(
     val priorityVersion:Int,val userId:String,val after:String,
     val entries:List<NativePriorityListEntry>,val next:String?=null,val available:Boolean=false,
-    val priorityOperationVersion:Int?=null,
+    val priorityOperationVersion:Int?=null,val priorityRecoveryVersion:Int?=null,
 ) {
     fun confirmed(owner:String, cursor:String?, expectedAvailable:Boolean=false):NativePriorityList {
         val id=Regex("[A-Za-z0-9_-]{1,128}")
@@ -960,16 +960,17 @@ data class NativePriorityList(
 
 @Serializable
 data class NativePriorityOperation(val operationId:String,val reviewedRevision:Long,val revision:Long,
-    val connectionRevision:Long,val enabled:Boolean) {
+    val connectionRevision:Long,val enabled:Boolean,val requestedEnabled:Boolean?=null,val cancelled:Boolean=false) {
     fun valid()=isGlobalSendId(operationId)&&reviewedRevision>=0&&revision>=reviewedRevision&&
-        revision-reviewedRevision<=1&&connectionRevision>0
+        revision-reviewedRevision<=1&&connectionRevision>0&&
+        (if(cancelled)requestedEnabled!=null&&revision>reviewedRevision else requestedEnabled==null||requestedEnabled==enabled)
 }
 
 @Serializable
 data class NativePriorityContact(
     val priorityVersion: Int, val userId: String, val peerId: String, val revision: Long,
     val eligible: Boolean, val enabled: Boolean, val connectionRevision:Long?=null,
-    val priorityOperationVersion:Int?=null,val operation:NativePriorityOperation?=null,
+    val priorityOperationVersion:Int?=null,val operation:NativePriorityOperation?=null,val priorityRecoveryVersion:Int?=null,
 ) {
     fun confirmed(owner: String, peer: String): NativePriorityContact {
         require(priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
@@ -981,8 +982,20 @@ data class NativePriorityContact(
     }
     fun confirmsOperation(id:String,reviewed:Long,connection:Long,desired:Boolean):Boolean =
         operation?.let{priorityOperationVersion==1&&it.operationId==id&&it.reviewedRevision==reviewed&&
-            it.connectionRevision==connection&&it.enabled==desired}==true
+            it.connectionRevision==connection&&(it.requestedEnabled?:it.enabled)==desired}==true
 }
+
+@Serializable
+data class PriorityRecoveryIntent(val peer:String,val enabled:Boolean,val revision:Long,val connectionRevision:Long,
+    val operationId:String,val cancelRequested:Boolean=false) {
+    fun valid() = peer.matches(Regex("[A-Za-z0-9_-]{1,128}")) && revision>=0 &&
+        connectionRevision>0 && isGlobalSendId(operationId)
+    fun matches(state:NativePriorityContact)=state.peerId==peer &&
+        state.confirmsOperation(operationId,revision,connectionRevision,enabled)
+    fun superseded(state:NativePriorityContact)=state.peerId==peer &&
+        (!state.eligible || state.connectionRevision!=connectionRevision || state.revision>revision)
+}
+enum class PriorityRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
 
 @Serializable
 data class ProfileSoundtrackClip(val path: String, val durationMs: Int) {

@@ -3567,17 +3567,17 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it).confirmed(owner, peer)
         }
     suspend fun setNativePriorityContact(owner: String, peer: String, enabled: Boolean, revision: Long,
-        connectionRevision: Long, reviewedOperation: Boolean, mayReadReceipt: () -> Boolean): PulseResult<app.pulse.protocol.NativePriorityContact> {
-        val operation = if (reviewedOperation) java.util.UUID.randomUUID().toString() else null
+        connectionRevision: Long, operation: String?, cancel: Boolean, mayReadReceipt: () -> Boolean): PulseResult<app.pulse.protocol.NativePriorityContact> {
         val result = patch("/api/anuxeve/priority-contacts/" + anuxeveQuery(peer), buildJsonObject {
             put("userId",owner);put("enabled",enabled);put("expectedRevision",revision)
             put("expectedConnectionRevision",connectionRevision)
             operation?.let { put("operationId",it) }
+            if(cancel)put("cancel",true)
         }) {
             PulseJson.decodeFromString(app.pulse.protocol.NativePriorityContact.serializer(), it)
                 .confirmed(owner, peer).also { state ->
-                    require(state.enabled == enabled && state.eligible && state.connectionRevision == connectionRevision &&
-                        state.revision >= revision && state.revision - revision <= 1)
+                    require((state.enabled==enabled || state.operation?.cancelled==true) && state.eligible &&
+                        state.connectionRevision==connectionRevision && state.revision>=revision && state.revision-revision<=1)
                     if (operation != null) require(state.confirmsOperation(operation,revision,connectionRevision,enabled))
                 }
         }

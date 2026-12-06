@@ -1403,12 +1403,17 @@ interface PulseRepository {
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
     suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
     fun boundPriorityContacts(): PulseRepository? = null
+    suspend fun pendingPriorityRecovery():Result<app.pulse.protocol.PriorityRecoveryIntent?> =
+        Result.failure(UnsupportedOperationException("Priority recovery unavailable"))
+    suspend fun resolvePriorityRecovery(intent:app.pulse.protocol.PriorityRecoveryIntent,retry:Boolean,cancel:Boolean,stillActive:()->Boolean):
+        Result<app.pulse.protocol.PriorityRecoveryOutcome> =
+        Result.failure(UnsupportedOperationException("Priority recovery unavailable"))
     suspend fun nativePriorityContacts(after:String?=null,available:Boolean=false):Result<app.pulse.protocol.NativePriorityList> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
 
     suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
-    suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean = false): Result<app.pulse.protocol.NativePriorityContact> =
+    suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean = false, durable:Boolean=false,mayDispatch:()->Boolean={true}): Result<app.pulse.protocol.NativePriorityContact> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
     suspend fun nativeVoiceBio(subject: String): Result<app.pulse.protocol.NativeVoiceBio?> =
         Result.failure(UnsupportedOperationException("Voice bio unavailable"))

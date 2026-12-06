@@ -39,10 +39,11 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
  operation,err:=readPriorityOperation(ctx,tx,owner,peer,eligible,enabled,revision,relation.Revision)
  if err!=nil{return err}
  if write{
-  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`;Connection *int64 `json:"expectedConnectionRevision"`; Operation string `json:"operationId,omitempty"`}
+  var b struct{Owner string `json:"userId"`;Enabled *bool `json:"enabled"`;Expected *int64 `json:"expectedRevision"`;Connection *int64 `json:"expectedConnectionRevision"`; Operation string `json:"operationId,omitempty"`; Cancel bool `json:"cancel,omitempty"`}
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Owner!=owner{return fail(403,"Account mismatch.")}
   if b.Enabled==nil||b.Expected==nil||*b.Expected<0{return fail(400,"Choose a priority state and its current revision.")}
+  if b.Cancel&&b.Operation==""{return fail(400,"Choose an exact priority operation to cancel.")}
   if *b.Enabled&&!eligible{return fail(403,"Only active connections can be priority contacts.")}
   if *b.Enabled&&b.Connection==nil{return fail(400,"Refresh the connection before giving it priority.")}
   if b.Connection!=nil&&(!eligible||*b.Connection<=0||*b.Connection!=relation.Revision){
@@ -53,7 +54,7 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
     return fail(400,"Choose a reviewed connection and an operation identity.")
    }
    if operation!=nil&&operation.Operation==b.Operation {
-    if operation.Expected!=*b.Expected||operation.Enabled!=*b.Enabled||operation.ConnectionRevision!=*b.Connection {
+    if operation.Expected!=*b.Expected||operation.desire()!=*b.Enabled||operation.ConnectionRevision!=*b.Connection {
      return fail(409,"This priority operation has different instructions.")
     }
     if err=tx.Commit();err!=nil{return err}
@@ -64,6 +65,22 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
   }else if *b.Expected!=revision && (*b.Enabled!=enabled || revision<=0 || *b.Expected!=revision-1) {
    // Legacy clients never receive an exact operation acknowledgement.
    return fail(409,"The priority setting changed. Refresh and retry.")
+  }
+  if b.Cancel {
+   if revision>=math.MaxInt64-1{return fail(409,"This priority revision cannot be advanced.")}
+   revision++
+   // Invalidate the delayed reviewed write without altering effective
+   // priority, its relationship binding or the original enabled timestamp.
+   if _,err=tx.ExecContext(ctx,`INSERT INTO native_priority_contacts(account_id,peer_id,enabled,revision,connection_revision)
+    VALUES($1,$2,false,$3,$4) ON CONFLICT(account_id,peer_id) DO UPDATE SET revision=excluded.revision`,
+    owner,peer,revision,relation.Revision);err!=nil{return err}
+   operation=&priorityOperationReceipt{Operation:b.Operation,Expected:*b.Expected,Revision:revision,
+    ConnectionRevision:*b.Connection,Enabled:enabled,Requested:b.Enabled,Cancelled:true}
+   if err=writePriorityOperation(ctx,tx,owner,peer,*operation);err!=nil{return err}
+   if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
+   if err=tx.Commit();err!=nil{return err}
+   respond(w,200,nativePriorityContactReceipt(owner,peer,revision,relation.Revision,eligible,enabled,operation))
+   return nil
   }
   var stamped bool
   if *b.Enabled||enabled{
@@ -100,7 +117,7 @@ func(s *server) nativePriorityContact(w http.ResponseWriter,r *http.Request)erro
 }
 
 func nativePriorityContactReceipt(owner,peer string,revision,connection int64,eligible,enabled bool,operation *priorityOperationReceipt)map[string]any{
- out:=map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
+ out:=map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"priorityRecoveryVersion":1,"userId":owner,"peerId":peer,"revision":revision,"eligible":eligible,"enabled":enabled}
  if eligible{out["connectionRevision"]=connection}
  if operation!=nil{out["operation"]=operation}
  return out
@@ -163,6 +180,6 @@ func(s *server) nativePriorityContacts(w http.ResponseWriter,r *http.Request)err
  var next any
  if len(entries)>pageSize{entries=entries[:pageSize];next=entries[len(entries)-1].PeerID}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"userId":owner,"after":after,"entries":entries,"next":next,"available":available})
+ respond(w,200,map[string]any{"priorityVersion":1,"priorityOperationVersion":1,"priorityRecoveryVersion":1,"userId":owner,"after":after,"entries":entries,"next":next,"available":available})
  return nil
 }

@@ -126,3 +126,66 @@ internal class GlobalMembershipJournal(private val file: File) {
         }
     }
 }
+
+internal class PriorityRecoveryJournal(private val file: File) {
+    private companion object {
+        val lock = Any()
+        val codec = kotlinx.serialization.json.Json
+        val serializer = app.pulse.protocol.PriorityRecoveryIntent.serializer()
+    }
+    private val atomic = AtomicFile(file)
+
+    private fun readLocked(): app.pulse.protocol.PriorityRecoveryIntent? {
+        val buffer = ByteArray(1025)
+        val length = try {
+            atomic.openRead().use { stream ->
+                var count = 0
+                while (count < buffer.size) {
+                    val read = stream.read(buffer, count, buffer.size - count)
+                    if (read < 0) break
+                    if (read == 0) throw IOException("Priority contact recovery record is unreadable")
+                    count += read
+                }
+                count
+            }
+        } catch (error: FileNotFoundException) {
+            if (file.exists() || File(file.path + ".bak").exists()) throw error
+            return null
+        }
+        check(length in 1..1024)
+        return codec.decodeFromString(serializer, buffer.decodeToString(endIndex = length))
+            .also { check(it.valid()) }
+    }
+
+    fun pending() = synchronized(lock) { readLocked() }
+
+    fun record(intent: app.pulse.protocol.PriorityRecoveryIntent) {
+        synchronized(lock) {
+            check(intent.valid())
+            val existing = readLocked()
+            if (existing == intent) return
+            // A local decision to cancel is one-way until the server resolves it.
+            check(existing == null || (!existing.cancelRequested && intent.cancelRequested &&
+                existing.copy(cancelRequested = true) == intent))
+            val output = atomic.startWrite()
+            try {
+                output.write(codec.encodeToString(serializer, intent).encodeToByteArray())
+                output.fd.sync()
+                atomic.finishWrite(output)
+            } catch (error: Exception) {
+                atomic.failWrite(output)
+                throw error
+            }
+            check(readLocked() == intent)
+        }
+    }
+
+    fun remove(intent: app.pulse.protocol.PriorityRecoveryIntent) {
+        synchronized(lock) {
+            val existing = readLocked() ?: return
+            if(existing!=intent)return
+            atomic.delete()
+            check(readLocked() == null)
+        }
+    }
+}

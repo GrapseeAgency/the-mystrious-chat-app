@@ -10743,6 +10743,18 @@ class PulseRepositoryImpl constructor(
         kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
         return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
     }
+    private suspend fun <T> withPriorityRecovery(binding:SignedGatewayBinding,run:(PriorityRecoveryJournal)->T):T =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            check(signedGatewayCurrent(binding)) {"Priority contact account changed."}
+            val account=binding.account
+            val scope="${account.owner.length}:${account.owner}${account.gateway}"
+            val digest=java.security.MessageDigest.getInstance("SHA-256").digest(scope.encodeToByteArray())
+                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+            val result=run(PriorityRecoveryJournal(java.io.File(context.noBackupFilesDir,"priority-recovery/$digest.json")))
+            check(signedGatewayCurrent(binding)) {"Priority contact account changed."}
+            result
+        }
+
     override fun boundPriorityContacts(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         val owner = binding.account.owner
@@ -10756,12 +10768,50 @@ class PulseRepositoryImpl constructor(
             override suspend fun nativePriorityContact(peer: String) =
                 signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContact(owner, peer) })
 
-            override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean) =
-                signedGatewayResult(inSignedGateway(binding) {
-                    it.setNativePriorityContact(owner, peer, enabled, revision, connectionRevision, reviewedOperation) {
-                        signedGatewayCurrent(binding)
-                    }
+            override suspend fun pendingPriorityRecovery() = try {
+                Result.success(withPriorityRecovery(binding) { it.pending() })
+            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+             catch(error:Exception){Result.failure(error)}
+
+            override suspend fun resolvePriorityRecovery(intent:app.pulse.protocol.PriorityRecoveryIntent,retry:Boolean,cancel:Boolean,stillActive:()->Boolean):
+                Result<app.pulse.protocol.PriorityRecoveryOutcome> = try {
+                check(withPriorityRecovery(binding) { it.pending() }==intent) {"Priority recovery changed."}
+                val choice=intent.copy(cancelRequested=intent.cancelRequested||cancel)
+                if(cancel)withPriorityRecovery(binding){it.record(choice)}
+                if(!stillActive())throw kotlinx.coroutines.CancellationException("Priority review retired")
+                val observed=nativePriorityContact(choice.peer).getOrThrow()
+                if(!stillActive())throw kotlinx.coroutines.CancellationException("Priority review retired")
+                val current=if(!choice.matches(observed)&&!choice.superseded(observed)&&(retry||cancel)&&observed.priorityRecoveryVersion==1) {
+                    signedGatewayResult(inSignedGateway(binding) {
+                        it.setNativePriorityContact(owner,choice.peer,choice.enabled,choice.revision,choice.connectionRevision,
+                            choice.operationId,choice.cancelRequested){signedGatewayCurrent(binding)&&stillActive()}
+                    }).getOrThrow()
+                }else observed
+                val outcome=when{
+                    choice.matches(current)&&current.operation?.cancelled==true -> app.pulse.protocol.PriorityRecoveryOutcome.CANCELLED
+                    choice.matches(current) -> app.pulse.protocol.PriorityRecoveryOutcome.APPLIED
+                    choice.superseded(current) -> app.pulse.protocol.PriorityRecoveryOutcome.SUPERSEDED
+                    else -> app.pulse.protocol.PriorityRecoveryOutcome.PENDING
+                }
+                if(outcome!=app.pulse.protocol.PriorityRecoveryOutcome.PENDING)withPriorityRecovery(binding){it.remove(choice)}
+                Result.success(outcome)
+            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+             catch(error:Exception){Result.failure(error)}
+
+            override suspend fun setNativePriorityContact(peer:String,enabled:Boolean,revision:Long,connectionRevision:Long,
+                reviewedOperation:Boolean,durable:Boolean,mayDispatch:()->Boolean):Result<app.pulse.protocol.NativePriorityContact> = try {
+                val id=if(reviewedOperation)java.util.UUID.randomUUID().toString() else null
+                val intent=if(durable&&id!=null)app.pulse.protocol.PriorityRecoveryIntent(peer,enabled,revision,connectionRevision,id) else null
+                if(!mayDispatch())throw kotlinx.coroutines.CancellationException("Priority review retired")
+                if(intent!=null)withPriorityRecovery(binding){it.record(intent)}
+                if(!mayDispatch())throw kotlinx.coroutines.CancellationException("Priority review retired")
+                val result=signedGatewayResult(inSignedGateway(binding) {
+                    it.setNativePriorityContact(owner,peer,enabled,revision,connectionRevision,id,false){signedGatewayCurrent(binding)&&mayDispatch()}
                 })
+                if(intent!=null&&result.getOrNull()?.let(intent::matches)==true)withPriorityRecovery(binding){it.remove(intent)}
+                result
+            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+             catch(error:Exception){Result.failure(error)}
         }
     }
 
@@ -10771,8 +10821,9 @@ class PulseRepositoryImpl constructor(
     override suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         boundPriorityContacts()?.nativePriorityContact(peer) ?: priorityScopeUnavailable()
 
-    override suspend fun setNativePriorityContact(peer: String, enabled: Boolean, revision: Long, connectionRevision: Long, reviewedOperation: Boolean): Result<app.pulse.protocol.NativePriorityContact> =
-        boundPriorityContacts()?.setNativePriorityContact(peer, enabled, revision, connectionRevision, reviewedOperation) ?: priorityScopeUnavailable()
+    override suspend fun setNativePriorityContact(peer:String,enabled:Boolean,revision:Long,connectionRevision:Long,
+        reviewedOperation:Boolean,durable:Boolean,mayDispatch:()->Boolean):Result<app.pulse.protocol.NativePriorityContact> =
+        boundPriorityContacts()?.setNativePriorityContact(peer,enabled,revision,connectionRevision,reviewedOperation,durable,mayDispatch) ?: priorityScopeUnavailable()
 
     private fun <T> priorityScopeUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen Priority Contacts on the original signed-in gateway."))

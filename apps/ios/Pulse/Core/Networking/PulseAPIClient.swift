@@ -2361,13 +2361,14 @@ public struct PulseAPIClient: Sendable {
     }
 
     func setNativePriorityContact(peer: String, enabled: Bool, revision: Int, connectionRevision: Int,
-                                  operation: String?) async throws -> NativePriorityContactReceipt {
+                                  operation:String?,cancel:Bool=false) async throws -> NativePriorityContactReceipt {
         var body:[String:Any] = ["userId":userId,"enabled":enabled,"expectedRevision":revision,
                                  "expectedConnectionRevision":connectionRevision]
         if let operation {body["operationId"]=operation}
+        if cancel {body["cancel"]=true}
         let raw = try await patchRaw("/api/anuxeve/priority-contacts/\(q(peer))", body:body,rejectsRedirects:true)
         let value = try decoder.decode(NativePriorityContactReceipt.self, from: raw)
-        guard value.confirmed(owner: userId, peer: peer), value.enabled == enabled, value.eligible,
+        guard value.confirmed(owner:userId,peer:peer),value.enabled==enabled || value.operation?.cancelled==true,value.eligible,
               value.revision >= revision, value.revision - revision <= 1,
               value.connectionRevision == connectionRevision,
               operation.map({value.confirmsOperation($0,reviewed:revision,connection:connectionRevision,desired:enabled)}) ?? true else {
@@ -7930,6 +7931,7 @@ struct NativePriorityListReceipt:Decodable,Sendable{
     let entries:[NativePriorityListEntry],next:String?
     let available:Bool?
     let priorityOperationVersion:Int?
+    let priorityRecoveryVersion:Int?
     func confirmed(owner:String,cursor:String?,expectedAvailable:Bool=false)->Bool{
         priorityVersion==1 && userId==owner && after==(cursor ?? "") && entries.count<=30 &&
         (priorityOperationVersion==nil || priorityOperationVersion==1) && (available ?? false)==expectedAvailable && Set(entries.map(\.peerId)).count==entries.count &&
@@ -7945,9 +7947,29 @@ struct NativePriorityOperation:Decodable,Sendable {
     let operationId:String
     let reviewedRevision:Int,revision:Int,connectionRevision:Int
     let enabled:Bool
+    let requestedEnabled:Bool?,cancelled:Bool?
     var valid:Bool {
         AnuxeveGlobalSendReceipt.validId(operationId) && reviewedRevision>=0 &&
-            revision>=reviewedRevision && revision-reviewedRevision<=1 && connectionRevision>0
+            revision>=reviewedRevision && revision-reviewedRevision<=1 && connectionRevision>0 &&
+            (cancelled==true ? requestedEnabled != nil && revision>reviewedRevision :
+                requestedEnabled==nil || requestedEnabled==enabled)
+    }
+}
+struct PriorityRecoveryIntent:Codable,Sendable,Equatable {
+    let peer:String
+    let enabled:Bool
+    let revision:Int,connectionRevision:Int
+    let operationId:String
+    var cancelRequested:Bool?=nil
+    var valid:Bool {
+        peer.range(of:"^[A-Za-z0-9_-]{1,128}$",options:.regularExpression) != nil &&
+            revision>=0 && connectionRevision>0 && AnuxeveGlobalSendReceipt.validId(operationId)
+    }
+    func matches(_ state:NativePriorityContactReceipt)->Bool {
+        state.peerId==peer && state.confirmsOperation(operationId,reviewed:revision,connection:connectionRevision,desired:enabled)
+    }
+    func superseded(_ state:NativePriorityContactReceipt)->Bool {
+        state.peerId==peer && (!state.eligible || state.connectionRevision != connectionRevision || state.revision>revision)
     }
 }
 
@@ -7959,6 +7981,7 @@ struct NativePriorityContactReceipt: Decodable, Sendable {
     let connectionRevision:Int?
     let priorityOperationVersion:Int?
     let operation:NativePriorityOperation?
+    let priorityRecoveryVersion:Int?
     func confirmed(owner: String, peer: String) -> Bool {
         priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
             (connectionRevision.map { eligible && $0 > 0 } ?? true) &&
@@ -7969,7 +7992,7 @@ struct NativePriorityContactReceipt: Decodable, Sendable {
     func confirmsOperation(_ id:String,reviewed:Int,connection:Int,desired:Bool)->Bool {
         guard priorityOperationVersion==1,let operation else{return false}
         return operation.operationId==id && operation.reviewedRevision==reviewed &&
-            operation.connectionRevision==connection && operation.enabled==desired
+            operation.connectionRevision==connection && (operation.requestedEnabled ?? operation.enabled)==desired
     }
 }
 

@@ -4,20 +4,112 @@ private let priorityReviewLifetime:Duration = .seconds(22)
 
 @MainActor
 private func writeReviewedPriority(_ api:PulseAPIClient, peer:String, enabled:Bool, revision:Int,
-    connection:Int, modern:Bool, owns:()->Bool) async throws -> NativePriorityContactReceipt {
+    connection:Int,modern:Bool,durable:Bool,owns:()->Bool) async throws -> NativePriorityContactReceipt {
     let operation=modern ? UUID().uuidString.lowercased() : nil
     guard owns() else{throw CancellationError()}
+    let intent=operation.flatMap{durable ? PriorityRecoveryIntent(peer:peer,enabled:enabled,revision:revision,
+        connectionRevision:connection,operationId:$0) : nil}
+    let journal=PulsePriorityRecoveryJournal(owner:api.userId,gateway:api.baseURL)
+    if let intent{try journal.record(intent)}
+    guard owns() else{throw CancellationError()}
+    let current:NativePriorityContactReceipt
     do {
-        return try await api.setNativePriorityContact(peer:peer,enabled:enabled,revision:revision,
+        current=try await api.setNativePriorityContact(peer:peer,enabled:enabled,revision:revision,
             connectionRevision:connection,operation:operation)
     }catch is CancellationError{throw CancellationError()}
     catch {
         guard let operation,owns() else{throw error}
         let fresh=try? await api.nativePriorityContact(peer:peer)
-        if owns(),let fresh,fresh.confirmsOperation(operation,reviewed:revision,connection:connection,desired:enabled) {
-            return fresh
+        guard owns(),let fresh,fresh.confirmsOperation(operation,reviewed:revision,connection:connection,desired:enabled) else{throw error}
+        current=fresh
+    }
+    guard owns() else{throw CancellationError()}
+    if let intent,intent.matches(current){try journal.remove(intent)}
+    return current
+}
+
+@MainActor
+private struct PriorityRecoveryPanel:View {
+    let api:PulseAPIClient
+    let peer:String?
+    let visible:Bool
+    let revision:UUID
+    let owns:()->Bool
+    let onReload:()->Void
+    @Binding var hasPending:Bool
+    @State private var pending:PriorityRecoveryIntent?
+    @State private var message:String?
+    private struct Work:Equatable {
+        let choice:PriorityRecoveryIntent
+        let retry:Bool
+        let cancel:Bool
+    }
+    @State private var work:Work?
+    private var journal:PulsePriorityRecoveryJournal{.init(owner:api.userId,gateway:api.baseURL)}
+
+    var body:some View {
+        if visible {
+            VStack(alignment:.leading,spacing:4) {
+                if let message{Text(message).font(.caption).foregroundStyle(.secondary)}
+                if let pending{
+                    Button("Check earlier change"){work=Work(choice:pending,retry:false,cancel:false)}
+                    if pending.cancelRequested==true{
+                        Button("Retry cancellation"){work=Work(choice:pending,retry:true,cancel:false)}
+                    }else{
+                        Button("Retry same choice"){work=Work(choice:pending,retry:true,cancel:false)}
+                        Button("Cancel pending change"){work=Work(choice:pending,retry:false,cancel:true)}
+                    }
+                }
+            }.disabled(work != nil)
+            .task(id:revision){
+                refreshJournal()
+                if let pending{await resolve(Work(choice:pending,retry:false,cancel:false))}
+            }
+            .task(id:work){
+                guard let work else{return}
+                defer{if self.work==work{self.work=nil}}
+                await resolve(work)
+            }
         }
-        throw error
+    }
+    private func refreshJournal() {
+        guard owns() else{return}
+        do{
+            let saved=try journal.pending()
+            hasPending=saved != nil
+            pending=saved.flatMap{peer==nil || peer==$0.peer ? $0 : nil}
+            if saved != nil && pending==nil{message="Check the earlier change in Priority Contacts settings."}
+        }catch{
+            hasPending=true;pending=nil;message="Couldn’t read Priority Contacts recovery."
+        }
+    }
+    private func resolve(_ request:Work) async {
+        guard owns() else{return}
+        do{
+            guard try journal.pending()==request.choice else{refreshJournal();return}
+            var intent=request.choice
+            if request.cancel{intent.cancelRequested=true;try journal.record(intent)}
+            var value=try await api.nativePriorityContact(peer:intent.peer)
+            guard owns() else{return}
+            if !intent.matches(value),!intent.superseded(value),(request.retry||request.cancel),value.priorityRecoveryVersion==1 {
+                value=try await api.setNativePriorityContact(peer:intent.peer,enabled:intent.enabled,
+                    revision:intent.revision,connectionRevision:intent.connectionRevision,operation:intent.operationId,
+                    cancel:intent.cancelRequested==true)
+            }
+            guard owns() else{return}
+            if intent.matches(value){
+                try journal.remove(intent)
+                if value.operation?.cancelled==true{message="Pending Priority Contacts change cancelled."}
+                else if intent.cancelRequested==true{message="The change had already been applied."}
+                else{message="Priority Contacts change confirmed."}
+                onReload()
+            }else if intent.superseded(value){
+                try journal.remove(intent);message="This contact changed. Review the current setting."
+                onReload()
+            }else{message="The earlier change hasn’t been confirmed."}
+        }catch is CancellationError{return}
+        catch{if owns(){message="Couldn’t check the earlier change."}}
+        refreshJournal()
     }
 }
 
@@ -33,14 +125,21 @@ struct NativePriorityContactControl: View {
     @State private var request: Task<Void, Never>?
     @State private var message: String?
     @State private var generation = UUID()
+    @State private var recoveryRevision=UUID()
+    @State private var profileReload=UUID()
+    @State private var recoveryPending=false
 
     var body: some View {
+        let api=session.api,epoch=session.sessionGeneration
         VStack(alignment: .leading, spacing: 6) {
+            PriorityRecoveryPanel(api:api,peer:peer,visible:owns(api,epoch),revision:recoveryRevision,
+                owns:{owns(api,epoch)},onReload:{profileReload=UUID()},hasPending:$recoveryPending)
+                .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
             if let state = receipt, let api = reviewedAPI, let epoch = reviewedEpoch, owns(api, epoch),
                 receiptDeadline.map({ $0 > ContinuousClock().now }) == true,
                 state.eligible, state.userId == session.viewer?.id, state.peerId == peer {
                 Toggle("Priority contact", isOn: Binding(get: { state.enabled }, set: { apply($0, state: state) }))
-                    .disabled(request != nil || state.connectionRevision == nil || scenePhase != .active)
+                    .disabled(request != nil || recoveryPending || state.connectionRevision == nil || scenePhase != .active)
                 Text("Direct alerts can come through Quiet Hours. Chat mute and Do Not Disturb still apply.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -52,7 +151,7 @@ struct NativePriorityContactControl: View {
                 }
             }
         }
-        .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(peer):\(scenePhase)") {
+        .task(id: "\(session.sessionGeneration):\(session.api.baseURL.absoluteString):\(peer):\(scenePhase):\(profileReload)") {
             guard scenePhase == .active else { return }
             let api = session.api, epoch = session.sessionGeneration
             while !Task.isCancelled && owns(api, epoch) {
@@ -86,7 +185,7 @@ struct NativePriorityContactControl: View {
     }
 
     private func apply(_ enabled: Bool, state: NativePriorityContactReceipt) {
-        guard request == nil, scenePhase == .active, state.eligible, enabled != state.enabled,
+        guard request == nil,!recoveryPending,scenePhase == .active,state.eligible, enabled != state.enabled,
               receiptDeadline.map({ $0 > ContinuousClock().now }) == true,
               let connectionRevision=state.connectionRevision, receipt?.connectionRevision==connectionRevision,
               receipt?.revision==state.revision, receipt?.peerId==state.peerId,
@@ -95,12 +194,12 @@ struct NativePriorityContactControl: View {
         generation = ticket
         message = nil
         request = Task {
-            defer { if generation == ticket { request = nil } }
+            defer{if generation==ticket{request=nil;recoveryRevision=UUID()}}
             do {
                 guard owns(api,epoch),scenePhase == .active else{return}
                 let started=ContinuousClock().now
                 let accepted=try await writeReviewedPriority(api,peer:peer,enabled:enabled,revision:state.revision,
-                    connection:connectionRevision,modern:state.priorityOperationVersion==1) {
+                    connection:connectionRevision,modern:state.priorityOperationVersion==1,durable:state.priorityRecoveryVersion==1) {
                     owns(api,epoch) && generation==ticket
                 }
                 if owns(api, epoch) && generation == ticket { adopt(accepted,started:started) }
@@ -146,8 +245,11 @@ struct NativePriorityContactsPanel:View{
     @State private var visibility=UUID()
     @State private var pageRequest=UUID()
     @State private var hintRefresh:Task<Void,Never>?
+    @State private var recoveryRevision=UUID()
+    @State private var recoveryPending=false
 
     var body:some View{
+        let api=session.api,epoch=session.sessionGeneration,ticket=visibility
         VStack(alignment:.leading,spacing:6){
             Text("Manage which contacts can reach you during Quiet Hours. Chat mute and Do Not Disturb still apply.")
                 .font(.caption).foregroundStyle(.secondary)
@@ -159,6 +261,9 @@ struct NativePriorityContactsPanel:View{
                 }
             }.disabled(busy)
             if expanded && scenePhase == .active{
+                PriorityRecoveryPanel(api:api,peer:nil,visible:current(api,epoch,ticket),revision:recoveryRevision,
+                    owns:{current(api,epoch,ticket)},onReload:{Task{await load(nil)}},hasPending:$recoveryPending)
+                    .id("\(epoch):\(api.baseURL.absoluteString):\(ticket)")
                 Button(adding ? "Back to priority contacts" : "Add a priority contact"){
                     adding.toggle();visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
                     page=nil;pageDeadline=nil;reviewed=nil;confirming=false;error=nil
@@ -177,7 +282,7 @@ struct NativePriorityContactsPanel:View{
                                 $0.revision==entry.revision && $0.connectionRevision==entry.connectionRevision })==true {
                                 reviewed=entry;confirming=true
                             }
-                        }.disabled(busy || entry.connectionRevision == nil)
+                        }.disabled(busy || recoveryPending || entry.connectionRevision == nil)
                     }
                     if let next=page.next{
                         Button("Next contacts"){if freshPage()?.next==next{Task{await load(next)}}}.disabled(busy)
@@ -286,14 +391,14 @@ struct NativePriorityContactsPanel:View{
     private func apply(_ entry:NativePriorityListEntry)async{
         let enabled=adding
         let ticket=visibility
-        guard let api=pageAPI,let epoch=pageEpoch,!busy,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
+        guard let api=pageAPI,let epoch=pageEpoch,!busy,!recoveryPending,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
               let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision}) else{return}
         pageRequest=UUID();page=nil;pageDeadline=nil;reviewed=nil;error=nil;busy=true
-        defer{busy=false}
+        defer{busy=false;recoveryRevision=UUID()}
         var confirmed=false
         do{
             _=try await writeReviewedPriority(api,peer:entry.peerId,enabled:enabled,revision:entry.revision,
-                connection:connectionRevision,modern:shown.priorityOperationVersion==1) {
+                connection:connectionRevision,modern:shown.priorityOperationVersion==1,durable:shown.priorityRecoveryVersion==1) {
                 current(api,epoch,ticket)
             }
             confirmed=true

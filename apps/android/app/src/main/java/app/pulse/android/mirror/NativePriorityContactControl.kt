@@ -24,6 +24,8 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.NativePriorityContact
 import app.pulse.protocol.NativePriorityList
 import app.pulse.protocol.NativePriorityListEntry
+import app.pulse.protocol.PriorityRecoveryIntent
+import app.pulse.protocol.PriorityRecoveryOutcome
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.conflate
@@ -36,6 +38,64 @@ private const val PRIORITY_REVIEW_MS = 22_000L
 private fun priorityElapsed() = android.os.SystemClock.elapsedRealtime()
 
 @Composable
+private fun PriorityRecovery(
+    bound:PulseRepository, active:Boolean, peer:String?, revision:Long, onReload:()->Unit, onPending:(Boolean)->Unit,
+) {
+    var pending by remember(bound,peer){mutableStateOf<PriorityRecoveryIntent?>(null)}
+    var message by remember(bound,peer){mutableStateOf<String?>(null)}
+    var running by remember(bound,peer){mutableStateOf(false)}
+    val scope=rememberCoroutineScope()
+    val allowed by rememberUpdatedState(active)
+    val reload by rememberUpdatedState(onReload)
+    val reportPending by rememberUpdatedState(onPending)
+    suspend fun resolve(intent:PriorityRecoveryIntent,retry:Boolean,cancel:Boolean) {
+        val outcome=bound.resolvePriorityRecovery(intent,retry,cancel){allowed}.getOrNull()
+        currentCoroutineContext().ensureActive()
+        if(!allowed)return
+        message=when(outcome){
+            PriorityRecoveryOutcome.APPLIED -> if(intent.cancelRequested||cancel)"The change had already been applied." else "Priority Contacts change confirmed."
+            PriorityRecoveryOutcome.CANCELLED -> "Pending Priority Contacts change cancelled."
+            PriorityRecoveryOutcome.SUPERSEDED -> "This contact changed. Review the current setting."
+            PriorityRecoveryOutcome.PENDING -> "The earlier change hasn’t been confirmed."
+            null -> "Couldn’t check the earlier change."
+        }
+        if(outcome!=null&&outcome!=PriorityRecoveryOutcome.PENDING)reload()
+    }
+    suspend fun load(){
+        val saved=bound.pendingPriorityRecovery()
+        currentCoroutineContext().ensureActive()
+        if(!allowed)return
+        pending=saved.getOrNull()?.takeIf{peer==null||it.peer==peer}
+        reportPending(saved.isFailure||saved.getOrNull()!=null)
+        if(saved.isFailure)message="Couldn’t read Priority Contacts recovery."
+        else if(saved.getOrNull()!=null&&pending==null)message="Check the earlier change in Priority Contacts settings."
+    }
+    LaunchedEffect(bound,active,peer,revision){
+        if(!active){pending=null;message=null;running=false;reportPending(false);return@LaunchedEffect}
+        running=true
+        try{load();pending?.let{resolve(it,false,false);load()}}finally{running=false}
+    }
+    fun request(retry:Boolean,cancel:Boolean) {
+        val intent=pending ?: return
+        if(!allowed||running)return
+        running=true
+        scope.launch{try{resolve(intent,retry,cancel);load()}finally{running=false}}
+    }
+    if(active){
+        message?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
+        pending?.let{choice->
+            TextButton(onClick={request(false,false)},enabled=!running){Text("Check earlier change")}
+            if(choice.cancelRequested){
+                TextButton(onClick={request(true,false)},enabled=!running){Text("Retry cancellation")}
+            }else{
+                TextButton(onClick={request(true,false)},enabled=!running){Text("Retry same choice")}
+                TextButton(onClick={request(false,true)},enabled=!running){Text("Cancel pending change")}
+            }
+        }
+    }
+}
+
+@Composable
 internal fun NativePriorityContactControl(repository: PulseRepository, owner: String, peer: String) {
     val epoch = repository.attachmentSessionKey()
     val bound = remember(repository, owner, epoch) { repository.boundPriorityContacts() } ?: return
@@ -43,6 +103,9 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
     val scope = rememberCoroutineScope()
     var receipt by remember(bound, peer, epoch) { mutableStateOf<NativePriorityContact?>(null) }
     var receiptDeadline by remember(bound, peer, epoch) { mutableLongStateOf(0L) }
+    var recoveryPending by remember(bound,peer,epoch){mutableStateOf(false)}
+    var recoveryRevision by remember(bound,peer,epoch){mutableLongStateOf(0L)}
+    var profileRefresh by remember(bound,peer,epoch){mutableLongStateOf(0L)}
     var error by remember(bound, peer, epoch) { mutableStateOf(false) }
     var job by remember(bound, peer, epoch) { mutableStateOf<Job?>(null) }
     var generation by remember(bound, peer, epoch) { mutableLongStateOf(0L) }
@@ -60,7 +123,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
         delay((deadline - priorityElapsed()).coerceAtLeast(0L))
         if (receiptDeadline == deadline) { receipt = null; receiptDeadline = 0L }
     }
-    LaunchedEffect(bound, peer, epoch, foreground) {
+    LaunchedEffect(bound, peer, epoch, foreground,profileRefresh) {
         while (owns() && foreground) {
             if (job == null && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 val ticket = generation
@@ -88,6 +151,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); job?.cancel() }
     }
+    PriorityRecovery(bound,foreground&&owns(),peer,recoveryRevision,{profileRefresh++},{recoveryPending=it})
     val state = receipt?.takeIf { owns() && foreground && receiptDeadline > priorityElapsed() && it.eligible && it.userId == owner && it.peerId == peer } ?: return
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically) {
@@ -101,11 +165,11 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
         }
         Switch(
             checked = state.enabled,
-            enabled = job == null && state.connectionRevision != null,
+            enabled = job == null && !recoveryPending && state.connectionRevision != null,
             modifier = Modifier.semantics { contentDescription = "Priority contact" },
             onCheckedChange = { enabled ->
                 val connectionRevision = state.connectionRevision ?: return@Switch
-                if (owns() && receiptDeadline > priorityElapsed() && receipt == state && enabled != state.enabled && job == null &&
+                if (owns() && receiptDeadline > priorityElapsed() && receipt == state && enabled != state.enabled && job == null && !recoveryPending &&
                     lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                     generation++
                     val ticket = generation
@@ -114,7 +178,9 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                         try {
                             if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                             val started = priorityElapsed()
-                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision, state.priorityOperationVersion==1).getOrThrow()
+                            val accepted = bound.setNativePriorityContact(peer, enabled, state.revision, connectionRevision, state.priorityOperationVersion==1,state.priorityRecoveryVersion==1){
+                                owns()&&ticket==generation&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+                            }.getOrThrow()
                             if (owns() && ticket == generation) adopt(accepted, started)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
@@ -126,7 +192,7 @@ internal fun NativePriorityContactControl(repository: PulseRepository, owner: St
                                 if (owns() && ticket == generation) adopt(fresh, started)
                             }
                         } finally {
-                            if (owns() && ticket == generation) job = null
+                            if (owns() && ticket == generation) { job=null;recoveryRevision++ }
                         }
                     }
                 }
@@ -146,6 +212,8 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
         var adding by remember{mutableStateOf(false)}
         var page by remember{mutableStateOf<NativePriorityList?>(null)}
         var pageDeadline by remember{mutableLongStateOf(0L)}
+        var recoveryRevision by remember{mutableLongStateOf(0L)}
+        var recoveryPending by remember{mutableStateOf(false)}
         var busy by remember{mutableStateOf(false)}
         var error by remember{mutableStateOf<String?>(null)}
         var reviewed by remember{mutableStateOf<NativePriorityListEntry?>(null)}
@@ -197,14 +265,14 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
             val enabled=adding
             val connectionRevision=entry.connectionRevision ?: return
             val shown=freshPage() ?: return
-            if(!active()||busy||!shown.entries.contains(entry))return
+            if(!active()||busy||recoveryPending||!shown.entries.contains(entry))return
             val modern=shown.priorityOperationVersion==1
             pageRequest++;busy=true;error=null;reviewed=null;page=null;pageDeadline=0L
             val ticket=visibility
             scope.launch{
                 try{
                     if(!active()||visibility!=ticket)return@launch
-                    val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision,modern)
+                    val result=bound.setNativePriorityContact(entry.peerId,enabled,entry.revision,connectionRevision,modern,shown.priorityRecoveryVersion==1){active()&&visibility==ticket}
                     currentCoroutineContext().ensureActive()
                     if(active()&&visibility==ticket){
                         fetch(null,ticket)
@@ -213,7 +281,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                                 else "The change wasn’t confirmed. Refresh before trying again."
                         }
                     }
-                }finally{busy=false}
+                }finally{busy=false;recoveryRevision++}
             }
         }
         LaunchedEffect(expanded,foreground,busy,adding){
@@ -251,6 +319,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                 if(!expanded){adding=false;page=null;pageDeadline=0L;error=null;reviewed=null}
             }){Text(if(expanded)"Hide priority contacts" else "Manage priority contacts")}
             if(expanded&&foreground){
+                PriorityRecovery(bound,active(),null,recoveryRevision,{load(null)},{recoveryPending=it})
                 TextButton(enabled=!busy,onClick={
                     adding=!adding;visibility++;page=null;pageDeadline=0L;reviewed=null;error=null
                 }){Text(if(adding)"Back to priority contacts" else "Add a priority contact")}
@@ -263,7 +332,7 @@ internal fun NativePriorityContactsPanel(repository:PulseRepository,owner:String
                         color=MirrorArt.TextSoft)
                     snapshot.entries.forEach{entry->
                         val label=entry.name.ifBlank{entry.username.takeIf{it.isNotBlank()}?.let{"@$it"}?:"Contact"}
-                        TextButton(enabled=!busy&&entry.connectionRevision!=null,onClick={if(freshPage()?.entries?.contains(entry)==true)reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
+                        TextButton(enabled=!busy&&!recoveryPending&&entry.connectionRevision!=null,onClick={if(freshPage()?.entries?.contains(entry)==true)reviewed=entry}){Text(if(adding)"Add $label" else "Remove $label")}
                     }
                     snapshot.next?.let{next->TextButton(enabled=!busy,onClick={if(freshPage()?.next==next)load(next)}){Text("Next contacts")}}
                 }
