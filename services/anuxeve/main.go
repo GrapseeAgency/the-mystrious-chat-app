@@ -681,6 +681,7 @@ func main(){
  go s.runNativeScheduleWorker(stop)
  for i:=0;i<4;i++{go s.runResetDeliveryWorker(stop)}
  for i:=0;i<4;i++{go s.runSignupDeliveryWorker(stop)}
+ go s.runNativeDirectCallExpiry(stop)
  go s.maintenance(stop)
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")

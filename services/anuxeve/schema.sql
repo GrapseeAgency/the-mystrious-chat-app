@@ -1031,6 +1031,8 @@ CREATE TRIGGER native_group_member_events AFTER INSERT OR UPDATE ON native_group
 ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS answered_at timestamptz;
 ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_caller_session text;
 ALTER TABLE direct_calls ADD COLUMN IF NOT EXISTS native_callee_session text;
+CREATE INDEX IF NOT EXISTS native_direct_calls_live_expiry_idx ON direct_calls(expires_at,id)
+ WHERE native_caller_session IS NOT NULL AND state IN ('ringing','active');
 CREATE TABLE IF NOT EXISTS native_call_signals(
  seq bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  call_id text NOT NULL REFERENCES direct_calls(id) ON DELETE CASCADE,
