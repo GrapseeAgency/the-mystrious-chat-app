@@ -2477,14 +2477,15 @@ private struct ConnectionSignalPreferencesView: View {
             let change = reviewed.change
             do {
                 let accepted = try await api.setAnuxeveConnectionPreferences(revision: reviewed.revision, signal: change.signal,
-                    spark: change.spark, flare: change.flare, limit: change.limit)
+                    spark:change.spark,flare:change.flare,limit:change.limit,modern:receipt?.operationVersion==1){
+                    owns(api,epoch,stamp)&&self.pending?.id==reviewed.id
+                }
                 guard owns(api, epoch, stamp), self.pending?.id == reviewed.id else { return }
                 self.receipt = accepted
             } catch {
                 guard owns(api, epoch, stamp), self.pending?.id == reviewed.id else { return }
                 await read(api, epoch, stamp, reviewed: reviewed)
-                guard owns(api, epoch, stamp), self.pending?.id == reviewed.id,
-                      self.receipt?.matches(signal: change.signal, spark: change.spark, flare: change.flare, limit: change.limit) != true else { return }
+                guard owns(api,epoch,stamp),self.pending?.id==reviewed.id else{return}
                 self.error = "Change not confirmed. Refresh before trying again."
             }
         }

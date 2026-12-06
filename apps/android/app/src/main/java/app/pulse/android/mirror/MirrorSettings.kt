@@ -2389,14 +2389,16 @@ private fun ConnectionSignalSettings(repository: PulseRepository) {
         scope.launch {
             try {
                 if (!owns() || !isResumed() || stamp != foregroundStamp) return@launch
-                val result = bound.setAnuxeveConnectionPreferences(saved.revision, preferred, spark, flare, limit)
+                val result=bound.setAnuxeveConnectionPreferences(saved.revision,preferred,spark,flare,limit,saved.operationVersion==1){
+                    owns()&&isResumed()&&stamp==foregroundStamp
+                }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (owns() && isResumed() && stamp == foregroundStamp) {
                     val accepted = result.getOrNull()
                     if (accepted != null) receipt = accepted
                     else {
                         load()
-                        if (owns() && isResumed() && stamp == foregroundStamp && receipt?.matches(preferred, spark, flare, limit) != true) {
+                        if(owns()&&isResumed()&&stamp==foregroundStamp) {
                             error = "Change not confirmed. Refresh before trying again."
                         }
                     }

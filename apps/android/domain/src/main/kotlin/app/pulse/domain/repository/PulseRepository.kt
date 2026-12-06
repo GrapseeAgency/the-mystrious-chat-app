@@ -1361,7 +1361,7 @@ interface PulseRepository {
         Result.success(null)
     suspend fun anuxeveConnections(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveConnectionPreferences(): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)
-    suspend fun setAnuxeveConnectionPreferences(revision: Long, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit: Int? = null): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)
+    suspend fun setAnuxeveConnectionPreferences(revision: Long, preferred: String? = null, spark: Boolean? = null, flare: Boolean? = null, limit:Int?=null,modern:Boolean=false,owns:()->Boolean={true}): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> = Result.success(null)
     suspend fun anuxeveIncomingSparkCount(): Result<Int?> = Result.success(null)
     suspend fun anuxeveOutgoingSparks(after: String): Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)
     suspend fun anuxeveIncomingSparks(after:String):Result<app.pulse.protocol.AnuxeveConnectionsDto?> = Result.success(null)

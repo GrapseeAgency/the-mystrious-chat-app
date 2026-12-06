@@ -263,18 +263,32 @@ data class AnuxeveConnectionDto(
     val signalKind: String? = null,
 )
 @Serializable
+data class ConnectionPreferencesReviewedRequest(val revision:Long,val preferredSignal:String?=null,
+    val acceptsSpark:Boolean?=null,val acceptsFlare:Boolean?=null,val connectionLimit:Int?=null)
+@Serializable
+data class ConnectionPreferencesOperation(val operationId:String,val requested:ConnectionPreferencesReviewedRequest,val revision:Long)
+
+@Serializable
 data class AnuxeveConnectionPreferencesDto(
     val ownerId: String, val preferredSignal: String, val revision: Long,
     val acceptsSpark: Boolean? = null, val acceptsFlare: Boolean? = null,
     val connectionLimit: Int? = null,
-    val activeConnections: Long? = null,
+    val activeConnections:Long?=null,val operationVersion:Int?=null,val operation:ConnectionPreferencesOperation?=null,
 ) {
+    fun confirms(id:String,request:ConnectionPreferencesReviewedRequest)=operationVersion==1&&
+        operation?.let{it.operationId==id&&it.requested==request}==true
     fun matches(preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?): Boolean =
         (preferred == null || preferredSignal == preferred) &&
             (spark == null || acceptsSpark == spark) && (flare == null || acceptsFlare == flare) && (limit == null || connectionLimit == limit)
     fun confirmed(owner: String): AnuxeveConnectionPreferencesDto {
         require(owner.isNotBlank() && ownerId == owner && revision >= 0 && preferredSignal in setOf("spark", "flare") &&
-            (connectionLimit ?: 0) >= 0 && (activeConnections ?: 0L) >= 0L)
+            (connectionLimit ?: 0) >= 0 && (activeConnections ?: 0L) >= 0L && (operationVersion==null||operationVersion==1))
+        require(operation?.let{
+            val r=it.requested
+            operationVersion==1&&isGlobalSendId(it.operationId)&&r.revision>=0&&it.revision>=r.revision&&
+                it.revision-r.revision<=1&&it.revision==revision&&
+                matches(r.preferredSignal,r.acceptsSpark,r.acceptsFlare,r.connectionLimit)
+        }!=false)
         return this
     }
 }

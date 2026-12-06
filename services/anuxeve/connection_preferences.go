@@ -28,6 +28,7 @@ type connectionPreferencePatch struct {
 	AcceptsFlare *bool   `json:"acceptsFlare"`
 	Limit        *int32  `json:"connectionLimit"`
 	Revision     *int64  `json:"revision"`
+	Operation string `json:"operationId,omitempty"`
 }
 
 func changeConnectionPreference(current connectionPreferences, preferred string, prior int64) (connectionPreferences, bool, error) {
@@ -123,10 +124,19 @@ func (s *server) connectionPreferences(w http.ResponseWriter, r *http.Request, w
 	if err != nil {
 		return err
 	}
+	op,err:=readConnectionPreferenceOperation(ctx,tx,owner,value);if err!=nil{return err}
 	if write {
-		next, changed, err := applyConnectionPreferencePatch(value, input)
-		if err != nil {
-			return err
+		if input.Operation!=""&&!connectionOperationID.MatchString(input.Operation){return fail(400,"Invalid preference operation.")}
+		replay:=input.Operation!=""&&op!=nil&&op.Operation==input.Operation
+		next,changed:=value,false
+		if replay {
+			if !op.matches(input){return fail(409,"This preference operation has different instructions.")}
+		}else{
+			if input.Operation!=""&&(input.Revision==nil||*input.Revision!=value.Revision){
+				return fail(409,"Connection preferences changed. Review the current settings.")
+			}
+			next,changed,err=applyConnectionPreferencePatch(value,input)
+			if err!=nil{return err}
 		}
 		if changed {
 			if _, err = tx.ExecContext(ctx, "UPDATE accounts SET preferred_connection_signal=$2,connection_signal_revision=$3,accepts_spark_requests=$4,accepts_flare_requests=$5,connection_limit=$6 WHERE id=$1", owner, next.Preferred, next.Revision, next.AcceptsSpark, next.AcceptsFlare, next.Limit); err != nil {
@@ -135,6 +145,12 @@ func (s *server) connectionPreferences(w http.ResponseWriter, r *http.Request, w
 			if _, err = tx.ExecContext(ctx, "INSERT INTO account_events(account_id) VALUES($1)", owner); err != nil {
 				return err
 			}
+		}
+		if changed{op=nil}
+		if input.Operation!=""&&!replay{
+			id:=input.Operation;input.Operation=""
+			op=&connectionPreferenceOperation{Operation:id,Requested:input,Revision:next.Revision}
+			if err=writeConnectionPreferenceOperation(ctx,tx,owner,*op);err!=nil{return err}
 		}
 		value = next
 	}
@@ -150,6 +166,8 @@ func (s *server) connectionPreferences(w http.ResponseWriter, r *http.Request, w
 	respond(w, 200, struct {
 		connectionPreferences
 		ActiveConnections int64 `json:"activeConnections"`
-	}{connectionPreferences: value, ActiveConnections: count})
+		OperationVersion int `json:"operationVersion"`
+		Operation *connectionPreferenceOperation `json:"operation,omitempty"`
+	}{connectionPreferences:value,ActiveConnections:count,OperationVersion:1,Operation:op})
 	return nil
 }

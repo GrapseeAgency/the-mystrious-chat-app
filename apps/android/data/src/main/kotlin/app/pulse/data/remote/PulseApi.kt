@@ -3350,19 +3350,25 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(), it).confirmed(owner)
         }
 
-    suspend fun setAnuxeveConnectionPreferences(
-        owner: String, revision: Long, preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?,
-    ): PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> =
-        post("/api/anuxeve/connection-preferences?ownerId=" + anuxeveQuery(owner), buildJsonObject {
-            put("revision", revision)
-            preferred?.let { put("preferredSignal", it) }
-            spark?.let { put("acceptsSpark", it) }
-            flare?.let { put("acceptsFlare", it) }
-            limit?.let { put("connectionLimit", it) }
-        }) {
-            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(), it).confirmed(owner)
-                .also { require(it.matches(preferred, spark, flare, limit) && it.revision >= revision) }
+    suspend fun setAnuxeveConnectionPreferences(owner:String,revision:Long,preferred:String?,spark:Boolean?,flare:Boolean?,limit:Int?,
+        modern:Boolean,mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveConnectionPreferencesDto> {
+        val operation=if(modern)java.util.UUID.randomUUID().toString() else null
+        val requested=app.pulse.protocol.ConnectionPreferencesReviewedRequest(revision,preferred,spark,flare,limit)
+        val result=post("/api/anuxeve/connection-preferences?ownerId="+anuxeveQuery(owner),buildJsonObject {
+            put("revision",revision);preferred?.let{put("preferredSignal",it)}
+            spark?.let{put("acceptsSpark",it)};flare?.let{put("acceptsFlare",it)}
+            limit?.let{put("connectionLimit",it)};operation?.let{put("operationId",it)}
+        }){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveConnectionPreferencesDto.serializer(),it).confirmed(owner)
+                .also{require(it.matches(preferred,spark,flare,limit)&&it.revision>=revision&&
+                    (operation==null||it.confirms(operation,requested)))}
         }
+        if(operation==null||result is PulseResult.Success)return result
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayReadReceipt())return result
+        val current=anuxeveConnectionPreferences(owner)
+        return if(current is PulseResult.Success&&current.value.confirms(operation,requested))current else result
+    }
     suspend fun anuxeveIncomingSparkCount(owner: String): PulseResult<Int> =
         get("/api/anuxeve/connections/incoming-count?ownerId=" + anuxeveQuery(owner), fresh = true) {
             val badge = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveIncomingCountDto.serializer(), it)

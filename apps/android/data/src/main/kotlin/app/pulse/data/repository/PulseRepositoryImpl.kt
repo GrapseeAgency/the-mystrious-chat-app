@@ -10474,9 +10474,16 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveConnectionPreferences(): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveConnectionPreferences(owner) }
 
-    override suspend fun setAnuxeveConnectionPreferences(revision: Long, preferred: String?, spark: Boolean?, flare: Boolean?, limit: Int?): Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> =
-        signedConnectionPreview { bound, owner -> bound.setAnuxeveConnectionPreferences(owner, revision, preferred, spark, flare, limit) }
-            .onSuccess { if (it != null) eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    override suspend fun setAnuxeveConnectionPreferences(revision:Long,preferred:String?,spark:Boolean?,flare:Boolean?,limit:Int?,
+        modern:Boolean,owns:()->Boolean):Result<app.pulse.protocol.AnuxeveConnectionPreferencesDto?> {
+        val binding=captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+        if(!owns())return Result.failure(IllegalStateException("Connection preference review changed"))
+        return anuxevePreview(inSignedGateway(binding){api->
+            api.setAnuxeveConnectionPreferences(binding.account.owner,revision,preferred,spark,flare,limit,modern){
+                owns()&&signedGatewayCurrent(binding)
+            }
+        }).onSuccess{if(it!=null)eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
+    }
 
     override suspend fun anuxeveIncomingSparkCount(): Result<Int?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveIncomingSparkCount(owner) }

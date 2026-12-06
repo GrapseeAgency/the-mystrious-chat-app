@@ -1974,19 +1974,33 @@ public struct PulseAPIClient: Sendable {
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
 
-    public func setAnuxeveConnectionPreferences(revision: Int, signal: String?, spark: Bool?, flare: Bool?, limit: Int?) async throws -> AnuxeveConnectionPreferences {
-        var body: [String: Any] = ["revision": revision]
-        if let signal { body["preferredSignal"] = signal }
-        if let spark { body["acceptsSpark"] = spark }
-        if let flare { body["acceptsFlare"] = flare }
-        if let limit { body["connectionLimit"] = limit }
-        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await postRaw("/api/anuxeve/connection-preferences?ownerId=\(q(userId))", body: body, rejectsRedirects: true)
-        let result = try decoder.decode(AnuxeveConnectionPreferences.self, from: data).confirm(owner: userId)
-        guard result.matches(signal: signal, spark: spark, flare: flare, limit: limit), result.revision >= revision else {
-            throw Failure(kind: .validation, message: "Connection preference not confirmed.")
+    @MainActor
+    func setAnuxeveConnectionPreferences(revision:Int,signal:String?,spark:Bool?,flare:Bool?,limit:Int?,
+        modern:Bool,owns:()->Bool) async throws -> AnuxeveConnectionPreferences {
+        var body:[String:Any]=["revision":revision]
+        if let signal{body["preferredSignal"]=signal}
+        if let spark{body["acceptsSpark"]=spark}
+        if let flare{body["acceptsFlare"]=flare}
+        if let limit{body["connectionLimit"]=limit}
+        guard authToken?.isEmpty==false,!userId.isEmpty,owns() else{throw CancellationError()}
+        let operation=modern ? UUID().uuidString.lowercased():nil
+        if let operation{body["operationId"]=operation}
+        let requested=ConnectionPreferencesReviewedRequest(revision:revision,preferredSignal:signal,acceptsSpark:spark,acceptsFlare:flare,connectionLimit:limit)
+        do{
+            let data=try await postRaw("/api/anuxeve/connection-preferences?ownerId=\(q(userId))",body:body,rejectsRedirects:true)
+            let result=try decoder.decode(AnuxeveConnectionPreferences.self,from:data).confirm(owner:userId)
+            guard result.matches(signal:signal,spark:spark,flare:flare,limit:limit),result.revision>=revision,
+                  operation.map({result.confirms($0,request:requested)}) ?? true else{
+                throw Failure(kind:.validation,message:"Connection preference not confirmed.")
+            }
+            return result
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let fresh=try? await anuxeveConnectionPreferences()
+            if owns(),let fresh,fresh.confirms(operation,request:requested){return fresh}
+            throw error
         }
-        return result
     }
     public func anuxeveIncomingSparkCount() async throws -> Int? {
         struct Receipt: Decodable { let ownerId: String; let pendingCount: Int }
@@ -7062,6 +7076,17 @@ final class SignedGatewayNoRedirect: NSObject, URLSessionTaskDelegate {
 private func validConnectionSignal(_ value: String?) -> Bool {
     value == nil || value == "spark" || value == "flare"
 }
+struct ConnectionPreferencesReviewedRequest:Decodable,Sendable,Equatable {
+    let revision:Int
+    let preferredSignal:String?
+    let acceptsSpark:Bool?,acceptsFlare:Bool?
+    let connectionLimit:Int?
+}
+struct ConnectionPreferencesOperation:Decodable,Sendable {
+    let operationId:String
+    let requested:ConnectionPreferencesReviewedRequest
+    let revision:Int
+}
 public struct AnuxeveConnectionPreferences: Decodable, Sendable {
     let ownerId: String
     let preferredSignal: String
@@ -7069,15 +7094,30 @@ public struct AnuxeveConnectionPreferences: Decodable, Sendable {
     let acceptsSpark: Bool?
     let acceptsFlare: Bool?
     let connectionLimit: Int?
-    let activeConnections: Int64?
+    let activeConnections:Int64?
+    var operationVersion:Int?=nil
+    var operation:ConnectionPreferencesOperation?=nil
+    func confirms(_ id:String,request:ConnectionPreferencesReviewedRequest)->Bool {
+        guard operationVersion==1,let operation else{return false}
+        return operation.operationId==id&&operation.requested==request
+    }
     func matches(signal: String?, spark: Bool?, flare: Bool?, limit: Int?) -> Bool {
         (signal == nil || signal == preferredSignal) &&
             (spark == nil || spark == acceptsSpark) && (flare == nil || flare == acceptsFlare) && (limit == nil || limit == connectionLimit)
     }
     func confirm(owner: String) throws -> Self {
         guard !owner.isEmpty, ownerId == owner, revision >= 0, ["spark", "flare"].contains(preferredSignal),
-              (0...Int(Int32.max)).contains(connectionLimit ?? 0), (activeConnections ?? 0) >= 0 else {
+              (0...Int(Int32.max)).contains(connectionLimit ?? 0), (activeConnections ?? 0) >= 0,
+              operationVersion==nil||operationVersion==1 else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Connection preference not confirmed.")
+        }
+        if let operation {
+            let r=operation.requested
+            guard operationVersion==1,AnuxeveGlobalSendReceipt.validId(operation.operationId),r.revision>=0,
+                  operation.revision>=r.revision,operation.revision-r.revision<=1,operation.revision==revision,
+                  matches(signal:r.preferredSignal,spark:r.acceptsSpark,flare:r.acceptsFlare,limit:r.connectionLimit) else{
+                throw PulseAPIClient.Failure(kind:.validation,message:"Connection preference receipt not confirmed.")
+            }
         }
         return self
     }
