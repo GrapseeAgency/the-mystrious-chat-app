@@ -775,7 +775,7 @@ data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:I
 }
 @Serializable
 data class AmbientProfileMusicProof(val viewerId:String,val subjectId:String,val music:String,val adaptiveMusic:Boolean,
- val sceneAtmosphere:String,val validForMs:Long)
+ val sceneAtmosphere:String,val validForMs:Long,val musicReview:String?=null)
 
 @Serializable
 data class AnuxeveProfileSaveOperation(val operationId:String,val reviewedRevision:Long,val revision:Long){
@@ -786,7 +786,7 @@ data class AnuxeveProfileSaveOperation(val operationId:String,val reviewedRevisi
 @Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
  val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false,
- val saveOperationVersion:Int?=null,val saveOperation:AnuxeveProfileSaveOperation?=null){
+ val saveOperationVersion:Int?=null,val saveOperation:AnuxeveProfileSaveOperation?=null,val musicReview:String?=null){
  fun confirmsSave(prior:AnuxeveWorldSettings,id:String?):Boolean{
   val next=settings ?: return false
   return prior.revision in 0L until Long.MAX_VALUE&&next.revision==prior.revision+1&&next.music==prior.music&&
@@ -802,6 +802,7 @@ data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val musi
   require(viewerId==viewer&&subjectId==subject&&music in setOf("none","dawn","tide","starlight"))
   require(scene in setOf("classic","forest","ocean","city"))
   require(!adaptiveMusic||music!="none")
+  require(musicReview==null||(music!="none"&&musicReview.matches(Regex("[a-f0-9]{64}"))))
   require(sceneAtmosphere==null||sceneAtmosphere in setOf("natural","mist","honey","moonlit"))
   require(if(viewer==subject)growth==null&&settings?.valid()==true&&settings.music==music&&settings.scene?.atmosphere==sceneAtmosphere&&
      adaptiveMusic==(settings.adaptiveMusic==true&&music!="none")

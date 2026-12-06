@@ -2347,6 +2347,7 @@ struct AnuxeveWorldPanel:View{
    do{
     let atmosphere=(preview == nil ? receipt?.sceneAtmosphere : preview?.scene?.atmosphere) ?? "natural"
     let adaptive=(preview == nil ? receipt?.adaptiveMusic : preview?.adaptiveMusic) == true
+    let musicReview=receipt?.musicReview
     let track=AnuxeveAmbient.localTrack(selected,adaptive:adaptive)
     let render=Task.detached(priority:.userInitiated){try AnuxeveAmbient.wav(track,atmosphere:atmosphere)}
     let data=try await withTaskCancellationHandler {
@@ -2357,12 +2358,12 @@ struct AnuxeveWorldPanel:View{
     let reviewed: @MainActor () -> Bool = {
      owns(epoch,api) && presentationScope==scope && hasCurrentReview && audioLease === lease && lease.active &&
      playing==selected && (preview != nil ? ownsDraft() :
-      (audition==nil && receipt?.music==selected && (receipt?.adaptiveMusic == true)==adaptive &&
+      (audition==nil && receipt?.music==selected && receipt?.musicReview==musicReview && (receipt?.adaptiveMusic == true)==adaptive &&
        (receipt?.sceneAtmosphere ?? "natural")==atmosphere && softPlayback==soft && (!soft || autoplay)))
     }
     guard reviewed() else{return}
     let renew: @MainActor () async throws -> ContinuousClock.Instant = {
-     try await api.renewAmbientProfileMusic(subject:subject,music:selected,adaptive:adaptive,atmosphere:atmosphere)
+     try await api.renewAmbientProfileMusic(subject:subject,music:selected,adaptive:adaptive,atmosphere:atmosphere,musicReview:musicReview)
     }
     let access: RenewableProfileAudioAccess?
     if preview == nil {

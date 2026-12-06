@@ -21,17 +21,22 @@ func (s *server) profileAudioVisibilityReceipt(r *http.Request, viewer, subject,
 func nativeProfileAudioDeadline(ctx context.Context, tx *sql.Tx, viewer, tokenHash, subject string, eliteOnly bool) (time.Time,error) {
 	paid,err:=nativePaidBenefitUntil(ctx,tx,subject,eliteOnly)
 	if err!=nil||!paid.After(time.Now()){return time.Time{},err}
+	session,err:=nativeAudioSessionDeadline(ctx,tx,viewer,tokenHash)
+	if err!=nil||!session.After(time.Now()){return time.Time{},err}
+	if session.Before(paid){return session,nil}
+	return paid,nil
+}
+
+func nativeAudioSessionDeadline(ctx context.Context, tx *sql.Tx, viewer, tokenHash string)(time.Time,error){
 	var millis int64
 	started:=time.Now()
-	err=tx.QueryRowContext(ctx,`SELECT FLOOR(EXTRACT(EPOCH FROM
+	err:=tx.QueryRowContext(ctx,`SELECT FLOOR(EXTRACT(EPOCH FROM
  (LEAST(expires_at,statement_timestamp()+interval '6 seconds')-statement_timestamp()))*1000)::bigint
  FROM sessions WHERE token_hash=$1 AND account_id=$2 AND revoked_at IS NULL
  AND expires_at>statement_timestamp()`,tokenHash,viewer).Scan(&millis)
 	if err==sql.ErrNoRows{return time.Time{},nil}
 	if err!=nil||millis<=0{return time.Time{},err}
-	session:=started.Add(time.Duration(millis)*time.Millisecond)
-	if session.Before(paid){return session,nil}
-	return paid,nil
+	return started.Add(time.Duration(millis)*time.Millisecond),nil
 }
 
 func respondProfileAudioLease(w http.ResponseWriter,r *http.Request,viewer,subject,asset,kind string,wav []byte,validForMS int64,visibilityReceipt string){

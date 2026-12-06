@@ -11377,8 +11377,8 @@ class PulseRepositoryImpl constructor(
             override fun boundProfileWorld(): PulseRepository? = this.takeIf { signedGatewayCurrent(scope) }
             override suspend fun anuxeveWorld(subject: String): Result<app.pulse.protocol.AnuxeveWorldReceipt?> =
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveWorld(owner, subject) })
-            override suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String):Result<Long> =
-                signedGatewayResult(inSignedGateway(scope) { it.renewAmbientProfileMusic(owner,subject,music,adaptive,atmosphere) })
+            override suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String,musicReview:String?):Result<Long> =
+                signedGatewayResult(inSignedGateway(scope) { it.renewAmbientProfileMusic(owner,subject,music,adaptive,atmosphere,musicReview) })
             override suspend fun anuxeveWorldSave(settings: app.pulse.protocol.AnuxeveWorldSettings,reviewedOperation:Boolean,owns:()->Boolean) =
                 signedGatewayResult(inSignedGateway(scope) {
                     it.anuxeveWorldSave(owner,settings,reviewedOperation){owns()&&signedGatewayCurrent(scope)}

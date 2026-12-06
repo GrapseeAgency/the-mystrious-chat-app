@@ -1522,7 +1522,7 @@ interface PulseRepository {
     suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
         Result.failure(UnsupportedOperationException("Profile audio unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)
-    suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String):Result<Long> =
+    suspend fun renewAmbientProfileMusic(subject:String,music:String,adaptive:Boolean,atmosphere:String,musicReview:String?=null):Result<Long> =
         Result.failure(IllegalStateException("Profile music access couldn’t be confirmed."))
     suspend fun anuxeveWorldSave(settings:app.pulse.protocol.AnuxeveWorldSettings,reviewedOperation:Boolean=false,owns:()->Boolean={true}):Result<app.pulse.protocol.AnuxeveWorldReceipt> = Result.failure(UnsupportedOperationException("Profile world unavailable"))
     suspend fun anuxeveSupport(ticketId:String?=null,cursor:String?=null):Result<app.pulse.protocol.AnuxeveSupportReceipt> = Result.failure(UnsupportedOperationException("Support unavailable"))

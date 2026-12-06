@@ -2745,17 +2745,19 @@ public struct PulseAPIClient: Sendable {
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    func renewAmbientProfileMusic(subject:String,music:String,adaptive:Bool,atmosphere:String) async throws -> ContinuousClock.Instant {
+    func renewAmbientProfileMusic(subject:String,music:String,adaptive:Bool,atmosphere:String,musicReview:String?) async throws -> ContinuousClock.Instant {
         struct Proof:Decodable {
             let viewerId:String, subjectId:String, music:String, sceneAtmosphere:String
             let adaptiveMusic:Bool
             let validForMs:Int
+            let musicReview:String?
         }
         let clock=ContinuousClock(), started=ContinuousClock().now
         let proof:Proof=try await signedFreshRead("/api/anuxeve/profile-world/\(q(subject))?musicAccess=1")
         let unavailable=Failure(kind:.validation,message:"Profile music access couldn’t be confirmed.")
         guard proof.viewerId==userId,proof.subjectId==subject,proof.music==music,proof.adaptiveMusic==adaptive,
-              proof.sceneAtmosphere==atmosphere,(1...6000).contains(proof.validForMs) else{throw unavailable}
+              proof.sceneAtmosphere==atmosphere,(1...6000).contains(proof.validForMs),
+              musicReview==nil || musicReview==proof.musicReview else{throw unavailable}
         let deadline=started.advanced(by:.milliseconds(proof.validForMs))
         guard deadline>clock.now else{throw unavailable}
         return deadline
@@ -8531,6 +8533,7 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
  let growth:AnuxeveSharedGrowth?
  var sceneAtmosphere:String?=nil
  var adaptiveMusic:Bool?=nil
+ var musicReview:String?=nil
  var saveOperationVersion:Int?
  var saveOperation:AnuxeveProfileSaveOperation?
  func confirmsSave(_ prior:AnuxeveWorldSettings,operation:String?)->Bool{
@@ -8547,6 +8550,7 @@ public struct AnuxeveWorldReceipt:Decodable,Sendable{
   (saveOperation==nil || saveOperationVersion==1 && saveOperation?.valid==true && saveOperation?.revision==settings?.revision) &&
   ["classic","forest","ocean","city"].contains(scene ?? "classic") &&
   (adaptiveMusic != true || music != "none") &&
+  (musicReview.map { music != "none" && $0.range(of: #"^[a-f0-9]{64}$"#,options:.regularExpression) != nil } ?? true) &&
   (sceneAtmosphere.map { ["natural","mist","honey","moonlit"].contains($0) } ?? true) &&
   (viewer==subject ? growth == nil && settings?.valid==true && settings?.music==music && settings?.scene?.atmosphere==sceneAtmosphere &&
      (adaptiveMusic==true)==(settings?.adaptiveMusic==true && music != "none") :

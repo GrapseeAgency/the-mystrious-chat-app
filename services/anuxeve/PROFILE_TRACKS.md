@@ -64,3 +64,10 @@ the bytes. Voice bios follow the same exact-publication rule with a separate
 receipt scope and keep their existing Elite-or-Legacy entitlement. A playback
 lease for either recording ends no later than the owner’s current entitlement
 or the viewer’s signed-in session, whichever ends first.
+
+Built-in ambient music stays local to the app. Playback now renews against
+the exact profile sharing revision and signed-in session. Editing or
+re-sharing a selection requires a new playback review, even if the song
+name is unchanged. Ordinary ambient playback keeps its existing access
+rules; adaptive music and paid atmospheres cannot outlast the Elite or
+Legacy entitlement. Local draft previews still stay on the device.

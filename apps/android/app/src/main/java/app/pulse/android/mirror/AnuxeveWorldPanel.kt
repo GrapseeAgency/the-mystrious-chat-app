@@ -176,15 +176,16 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   try{
    val atmosphere=if(preview!=null)preview.scene?.atmosphere?:"natural" else receipt?.sceneAtmosphere?:"natural"
    val adaptive=if(preview!=null)preview.adaptiveMusic==true else receipt?.adaptiveMusic==true
+   val musicReview=receipt?.musicReview
    val track=localProfileTrack(selected,adaptive)
    val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere,currentCoroutineContext())}
    currentCoroutineContext().ensureActive()
    fun reviewed()=current()&&playing==selected&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
      (if(preview!=null)ownsDraft() else audition==null&&receipt?.music==selected&&
-       receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
+       receipt?.musicReview==musicReview&&receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
        softPlayback==soft&&(!soft||(autoplay&&ownsAutoplay())))
    if(!reviewed())return@LaunchedEffect
-   suspend fun proof()=bound.renewAmbientProfileMusic(subject,selected,adaptive,atmosphere).getOrNull()
+   suspend fun proof()=bound.renewAmbientProfileMusic(subject,selected,adaptive,atmosphere,musicReview).getOrNull()
    var grant=if(preview==null)proof() else null
    currentCoroutineContext().ensureActive()
    if(!reviewed())return@LaunchedEffect

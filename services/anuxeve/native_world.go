@@ -7,6 +7,7 @@ import(
  "errors"
  "math"
  "net/http"
+ "strconv"
  "time"
 )
 type worldExtras struct{TreeOverride *string;MusicVisibility,SceneVisibility,Atmosphere string}
@@ -209,6 +210,10 @@ func writeNativeProfileSave(ctx context.Context,tx *sql.Tx,owner,key string,op n
 
 func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,false)}
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
+func(s *server) ambientMusicReview(r *http.Request,viewer,subject,music,audience,atmosphere string,adaptive bool,revision int64)string{
+ return s.digest("native-ambient-music-v1",viewer,hashToken(bearer(r)),subject,music,audience,atmosphere,
+   strconv.FormatBool(adaptive),strconv.FormatInt(revision,10))
+}
 func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bool)error{
  w.Header().Set("Cache-Control","private, no-store");w.Header().Add("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject");if write&&owner!=subject{return fail(403,"Only the owner can edit this profile.")}
@@ -234,9 +239,19 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   if !oneOf(e.Music,"dawn","tide","starlight")||(owner!=subject&&x.MusicVisibility!="connections"){return fail(404,"Profile music unavailable.")}
   atmosphere:="natural"
   if mayArrangeAtmosphere&&(owner==subject||x.SceneVisibility=="connections"){atmosphere=x.Atmosphere}
+  var deadline time.Time
+  if adaptiveMusic||atmosphere!="natural"{
+   deadline,err=nativeProfileAudioDeadline(ctx,tx,owner,hashToken(bearer(r)),subject,true)
+  }else{
+   deadline,err=nativeAudioSessionDeadline(ctx,tx,owner,hashToken(bearer(r)))
+  }
+  if err!=nil{return err}
   if err=tx.Commit();err!=nil{return err}
+  remaining:=min(int64(6000),time.Until(deadline).Milliseconds())
+  if remaining<=0{return fail(404,"Profile music unavailable.")}
   respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":e.Music,"adaptiveMusic":adaptiveMusic,
-   "sceneAtmosphere":atmosphere,"validForMs":6000})
+   "sceneAtmosphere":atmosphere,"validForMs":remaining,
+   "musicReview":s.ambientMusicReview(r,owner,subject,e.Music,x.MusicVisibility,atmosphere,adaptiveMusic,e.Revision)})
   return nil
  }
  var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
@@ -300,6 +315,11 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  }
  if err=tx.Commit();err!=nil{return err}
  payload:=map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"}
+ if oneOf(music,"dawn","tide","starlight"){
+  atmosphere:="natural"
+  if projectedAtmosphere!=nil{atmosphere=*projectedAtmosphere}
+  payload["musicReview"]=s.ambientMusicReview(r,owner,subject,music,x.MusicVisibility,atmosphere,adaptiveMusic,e.Revision)
+ }
  addNativeProfileSave(payload,operationReady,operation)
  respond(w,200,payload);return nil
 }
