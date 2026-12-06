@@ -11363,6 +11363,36 @@ class PulseRepositoryImpl constructor(
     private fun <T> membershipUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen membership on the original signed-in gateway."))
 
+    override fun boundNativeCommunities(): PulseRepository? {
+        val signed = captureSignedGateway() ?: return null
+        val owner = signed.account.owner
+        fun active() = foregroundProcess() && signedGatewayCurrent(signed)
+        suspend fun <T> use(request: suspend (PulseApi) -> PulseResult<T>): Result<T> {
+            if (!active()) return Result.failure(IllegalStateException("Open the original signed-in community."))
+            val reply = inSignedGateway(signed) { api ->
+                if (active()) request(api) else PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Community scope changed.")
+            }
+            return if (active()) signedGatewayResult(reply)
+                else Result.failure(IllegalStateException("Community scope changed."))
+        }
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = signed.account.epoch.takeIf { active() }
+            override suspend fun nativeCommunityIndex(after: String) = use { it.nativeCommunityIndex(owner, after) }
+            override suspend fun nativeReviewCommunity(id: String) = use { it.nativeReviewCommunity(owner, id) }
+            override suspend fun nativeCreateCommunity(name: String, premium: Boolean, operation: String) =
+                use { it.nativeCreateCommunity(owner, name, premium, operation) }
+            override suspend fun nativeCommunityAction(id: String, action: String, revision: Long, peer: String, operation: String) =
+                use { it.nativeCommunityAction(owner, id, action, revision, peer, operation) }
+            override suspend fun nativeCommunityRoster(id: String) = use { it.nativeCommunityRoster(owner, id) }
+            override suspend fun nativeCommunityCandidates(id: String, query: String, after: String) =
+                use { it.nativeCommunityCandidates(owner, id, query, after) }
+            override suspend fun nativeCommunityMessages(id: String, before: String) =
+                use { it.nativeCommunityMessages(owner, id, before) }
+            override suspend fun nativeCommunitySend(id: String, body: String, operation: String) =
+                use { it.nativeCommunitySend(owner, id, body, operation) }
+        }
+    }
+
     override fun boundMembership(): PulseRepository? {
         val scope = captureSignedGateway() ?: return null
         val owner = scope.account.owner

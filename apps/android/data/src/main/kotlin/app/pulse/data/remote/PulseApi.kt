@@ -4021,6 +4021,66 @@ class PulseApi(
             put("review",approved)
         }){decode(it)} else get("/api/anuxeve/auth/security"){decode(it)}
     }
+    private fun communityPath(id: String): String {
+        require(Regex("[a-f0-9]{32}").matches(id))
+        return "/api/v2/communities/$id"
+    }
+
+    suspend fun nativeCommunityIndex(owner: String, after: String): PulseResult<app.pulse.protocol.NativeCommunityIndex> =
+        get("/api/v2/communities?after=" + anuxeveQuery(after), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityIndex.serializer(), it).confirmed(owner, after)
+        }
+
+    suspend fun nativeReviewCommunity(owner: String, id: String): PulseResult<app.pulse.protocol.NativeCommunityReview> =
+        get(communityPath(id) + "/review", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityReview.serializer(), it).confirmed(owner, id)
+        }
+
+    suspend fun nativeCreateCommunity(owner: String, name: String, premium: Boolean, operation: String): PulseResult<app.pulse.protocol.NativeCommunity> =
+        post("/api/v2/communities", buildJsonObject {
+            put("name", name); put("premium", premium); put("clientId", operation)
+        }) {
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityCreateReceipt.serializer(), it)
+            requireReadContract(receipt.ownerId == owner && receipt.clientId == operation && receipt.community.confirmed(owner) &&
+                receipt.community.role == "owner" && receipt.community.name == name && receipt.community.premium == premium)
+            receipt.community
+        }
+
+    suspend fun nativeCommunityAction(owner: String, id: String, action: String, revision: Long, peer: String, operation: String): PulseResult<Unit> =
+        post(communityPath(id) + "/membership", buildJsonObject {
+            put("action", action); put("revision", revision); put("nonce", operation)
+            if (peer.isNotEmpty()) put("peerId", peer)
+        }) {
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityActionReceipt.serializer(), it)
+            requireReadContract(receipt.actionVersion == 1 && receipt.ownerId == owner && receipt.communityId == id &&
+                receipt.action == action && receipt.reviewedRevision == revision && receipt.peerId == peer && receipt.nonce == operation)
+        }
+
+    suspend fun nativeCommunityRoster(owner: String, id: String): PulseResult<app.pulse.protocol.NativeCommunityRoster> =
+        get(communityPath(id) + "/members", fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityRoster.serializer(), it).confirmed(owner, id)
+        }
+
+    suspend fun nativeCommunityCandidates(owner: String, id: String, query: String, after: String): PulseResult<app.pulse.protocol.NativeCommunityInvitePage> =
+        get(communityPath(id) + "/invite-candidates?q=" + anuxeveQuery(query) + "&after=" + anuxeveQuery(after), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityInvitePage.serializer(), it).confirmed(owner, id, query, after)
+        }
+
+    suspend fun nativeCommunityMessages(owner: String, id: String, before: String): PulseResult<app.pulse.protocol.NativeCommunityMessages> =
+        get(communityPath(id) + "/messages?before=" + anuxeveQuery(before), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativeCommunityMessages.serializer(), it).confirmed(owner, id)
+        }
+
+    suspend fun nativeCommunitySend(owner: String, id: String, body: String, operation: String): PulseResult<app.pulse.protocol.NativeCommunityMessage> =
+        post(communityPath(id) + "/messages", buildJsonObject {
+            put("body", body); put("clientId", operation)
+        }) {
+            val receipt = PulseJson.decodeFromString(app.pulse.protocol.NativeCommunitySendReceipt.serializer(), it)
+            requireReadContract(receipt.ownerId == owner && receipt.communityId == id && receipt.message.confirmed() &&
+                receipt.message.senderId == owner && receipt.message.clientId == operation && receipt.message.body == body)
+            receipt.message
+        }
+
     suspend fun nativePlayStoreCatalog(owner: String, application: String): PulseResult<app.pulse.protocol.NativePlayStoreCatalog> =
         get("/api/anuxeve/billing/catalog?provider=play", fresh = true) { raw ->
             PulseJson.decodeFromString(app.pulse.protocol.NativePlayStoreCatalog.serializer(), raw).confirmed(owner, application)

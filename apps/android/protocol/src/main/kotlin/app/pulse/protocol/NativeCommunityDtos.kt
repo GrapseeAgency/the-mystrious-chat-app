@@ -1,0 +1,113 @@
+package app.pulse.protocol
+
+import kotlinx.serialization.Serializable
+
+private val communityKey = Regex("[a-f0-9]{32}")
+private val accountKey = Regex("[A-Za-z0-9_-]{1,128}")
+
+@Serializable
+data class NativeCommunity(
+    val id: String, val name: String, val creatorId: String, val premium: Boolean,
+    val role: String, val state: String, val revision: Long,
+) {
+    fun confirmed(owner: String): Boolean =
+        communityKey.matches(id) && accountKey.matches(creatorId) && name.isNotBlank() &&
+            name.codePointCount(0, name.length) <= 60 && revision in 0L until Long.MAX_VALUE &&
+            role in setOf("owner", "member") && state in setOf("joined", "invited") &&
+            ((role == "owner") == (creatorId == owner)) && (role != "owner" || state == "joined")
+}
+
+@Serializable
+data class NativeCommunityIndex(
+    val ownerId: String, val communities: List<NativeCommunity>, val nextCursor: String? = null,
+    val canCreatePremium: Boolean, val premiumOwned: Int, val premiumLimit: Int,
+) {
+    fun confirmed(owner: String, after: String): NativeCommunityIndex {
+        val ids = communities.map { it.id }
+        require(ownerId == owner && ids.size <= 50 && ids == ids.distinct().sorted() && ids.all { it > after } &&
+            communities.all { it.confirmed(owner) })
+        require(premiumOwned >= 0 && premiumLimit == 5 && (!canCreatePremium || premiumOwned < premiumLimit))
+        require(nextCursor == null || (ids.size == 50 && nextCursor == ids.last()))
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityReview(
+    val reviewVersion: Int, val ownerId: String, val community: NativeCommunity,
+    val canParticipate: Boolean, val canAccept: Boolean, val canManage: Boolean,
+) {
+    fun confirmed(owner: String, room: String): NativeCommunityReview {
+        require(reviewVersion == 1 && ownerId == owner && community.id == room && community.confirmed(owner) &&
+            (!canParticipate || community.state == "joined") &&
+            (!canAccept || community.state == "invited" && community.role == "member") &&
+            canManage == (community.role == "owner" && community.state == "joined"))
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityPerson(val id: String, val name: String, val username: String, val role: String? = null, val state: String? = null) {
+    fun confirmed(): Boolean = accountKey.matches(id) && name.isNotBlank() && name.length <= 150 &&
+        username.matches(Regex("[A-Za-z0-9_.-]{1,80}"))
+}
+
+@Serializable
+data class NativeCommunityRoster(val ownerId: String, val communityId: String, val members: List<NativeCommunityPerson>) {
+    fun confirmed(owner: String, room: String): NativeCommunityRoster {
+        require(ownerId == owner && communityId == room && members.size <= 250 &&
+            members.map { it.id }.distinct().size == members.size && members.all {
+                it.confirmed() && it.role in setOf("owner", "member") && it.state in setOf("joined", "invited")
+            })
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityInvitePage(
+    val candidateVersion: Int, val ownerId: String, val communityId: String,
+    val query: String, val after: String, val candidates: List<NativeCommunityPerson>, val nextCursor: String? = null,
+) {
+    fun confirmed(owner: String, room: String, expectedQuery: String, cursor: String): NativeCommunityInvitePage {
+        val ids = candidates.map { it.id }
+        require(candidateVersion == 1 && ownerId == owner && communityId == room && query == expectedQuery && after == cursor &&
+            ids.size <= 50 && ids == ids.distinct().sorted() && ids.all { it != owner && it > cursor } &&
+            candidates.all { it.confirmed() && it.role == null && it.state == null })
+        require(nextCursor == null || (ids.size == 50 && nextCursor == ids.last()))
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunityCreateReceipt(val ownerId: String, val community: NativeCommunity, val clientId: String)
+
+@Serializable
+data class NativeCommunityActionReceipt(
+    val actionVersion: Int, val ownerId: String, val communityId: String, val action: String,
+    val reviewedRevision: Long, val peerId: String, val nonce: String,
+)
+
+@Serializable
+data class NativeCommunityMessage(
+    val id: String, val senderId: String, val name: String, val clientId: String, val body: String, val createdAt: String,
+) {
+    fun confirmed(): Boolean = communityKey.matches(id) && accountKey.matches(senderId) && name.isNotBlank() &&
+        clientId.isNotBlank() && body.isNotBlank() && body.codePointCount(0, body.length) <= 8000 &&
+        runCatching { java.time.Instant.parse(createdAt) }.isSuccess
+}
+
+@Serializable
+data class NativeCommunityMessages(
+    val ownerId: String, val communityId: String, val messages: List<NativeCommunityMessage>, val nextCursor: String? = null,
+) {
+    fun confirmed(owner: String, room: String): NativeCommunityMessages {
+        require(ownerId == owner && communityId == room && messages.size <= 50 &&
+            messages.map { it.id }.distinct().size == messages.size && messages.all { it.confirmed() })
+        require(nextCursor == null || (messages.size == 50 &&
+            nextCursor == messages.last().createdAt + "|" + messages.last().id))
+        return this
+    }
+}
+
+@Serializable
+data class NativeCommunitySendReceipt(val ownerId: String, val communityId: String, val message: NativeCommunityMessage)

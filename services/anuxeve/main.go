@@ -376,6 +376,8 @@ func (s *server) routes() http.Handler{
  route(m,"DELETE /api/v2/blocks/{peer}",s.unblock)
  route(m,"GET /api/v2/communities",s.communities)
  route(m,"POST /api/v2/communities",s.createCommunity)
+ route(m,"GET /api/v2/communities/{community}/review",s.nativeCommunityReview)
+ route(m,"GET /api/v2/communities/{community}/invite-candidates",s.nativeCommunityInviteCandidates)
  route(m,"POST /api/v2/communities/{community}/membership",s.communityMembership)
  route(m,"GET /api/v2/communities/{community}/members",s.communityMembers)
  route(m,"GET /api/v2/communities/{community}/messages",s.communityMessages)

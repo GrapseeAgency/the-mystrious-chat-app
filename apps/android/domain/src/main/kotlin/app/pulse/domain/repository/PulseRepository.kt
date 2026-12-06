@@ -345,6 +345,24 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Remote sign-out unavailable"))
 
 
+    fun boundNativeCommunities(): PulseRepository? = null
+    suspend fun nativeCommunityIndex(after: String): Result<app.pulse.protocol.NativeCommunityIndex> =
+        Result.failure(IllegalStateException("Communities unavailable."))
+    suspend fun nativeReviewCommunity(id: String): Result<app.pulse.protocol.NativeCommunityReview> =
+        Result.failure(IllegalStateException("Community unavailable."))
+    suspend fun nativeCreateCommunity(name: String, premium: Boolean, operation: String): Result<app.pulse.protocol.NativeCommunity> =
+        Result.failure(IllegalStateException("Community creation unavailable."))
+    suspend fun nativeCommunityAction(id: String, action: String, revision: Long, peer: String, operation: String): Result<Unit> =
+        Result.failure(IllegalStateException("Community action unavailable."))
+    suspend fun nativeCommunityRoster(id: String): Result<app.pulse.protocol.NativeCommunityRoster> =
+        Result.failure(IllegalStateException("Community roster unavailable."))
+    suspend fun nativeCommunityCandidates(id: String, query: String, after: String): Result<app.pulse.protocol.NativeCommunityInvitePage> =
+        Result.failure(IllegalStateException("Community invitations unavailable."))
+    suspend fun nativeCommunityMessages(id: String, before: String): Result<app.pulse.protocol.NativeCommunityMessages> =
+        Result.failure(IllegalStateException("Community messages unavailable."))
+    suspend fun nativeCommunitySend(id: String, body: String, operation: String): Result<app.pulse.protocol.NativeCommunityMessage> =
+        Result.failure(IllegalStateException("Community message unavailable."))
+
     /** Pin owner membership, quota, analytics and profile verification to the same signed-in server. */
     fun boundMembership(): PulseRepository? = null
     suspend fun nativePlayStoreCatalog(application: String): Result<app.pulse.protocol.NativePlayStoreCatalog> =

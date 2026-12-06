@@ -189,6 +189,7 @@ struct SettingsView: View {
             if let owner = session.viewer?.id {
                 AnuxeveMembershipPanel(session: session, subject: owner).id(session.sessionGeneration)
                 NativeStoreMembershipPanel(session: session).id(session.sessionGeneration)
+                NativeCommunitiesEntry(session: session).id(session.sessionGeneration)
                 AnuxeveSecurityPanel(session: session).id(session.sessionGeneration)
             }
             HStack(spacing: 12) {

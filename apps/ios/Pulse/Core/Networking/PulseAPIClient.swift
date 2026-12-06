@@ -2689,6 +2689,87 @@ public struct PulseAPIClient: Sendable {
         guard receipt.confirms(owner:userId,input) else{throw Failure(kind:.validation,message:"Support operation not confirmed.")}
         return receipt
     }
+    private func nativeCommunityPath(_ room: String) throws -> String {
+        guard room.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "Community unavailable.")
+        }
+        return "/api/v2/communities/" + room
+    }
+
+    func nativeCommunityIndex(after: String) async throws -> NativeCommunityIndex {
+        let value: NativeCommunityIndex = try await signedFreshRead("/api/v2/communities?after=" + q(after))
+        guard value.confirms(userId, after: after) else { throw Failure(kind: .validation, message: "Communities could not be confirmed.") }
+        return value
+    }
+
+    func nativeReviewCommunity(_ room: String) async throws -> NativeCommunityReview {
+        let address = try nativeCommunityPath(room)
+        let value: NativeCommunityReview = try await signedFreshRead(address + "/review")
+        guard value.confirms(userId, room: room) else { throw Failure(kind: .validation, message: "Community access could not be confirmed.") }
+        return value
+    }
+
+    func nativeCreateCommunity(name: String, premium: Bool, operation: UUID) async throws -> NativeCommunity {
+        guard authToken?.isEmpty == false, (1...60).contains(name.unicodeScalars.count) else {
+            throw Failure(kind: .validation, message: "Choose a community name.")
+        }
+        let key = operation.uuidString.lowercased()
+        let bytes = try await postRaw("/api/v2/communities", body: ["name":name, "premium":premium, "clientId":key], rejectsRedirects: true)
+        let value = try decoder.decode(NativeCommunityCreateReceipt.self, from: bytes)
+        guard value.ownerId == userId, value.clientId == key, value.community.confirms(userId),
+              value.community.role == "owner", value.community.name == name, value.community.premium == premium else {
+            throw Failure(kind: .validation, message: "Community creation could not be confirmed.")
+        }
+        return value.community
+    }
+
+    func nativeCommunityAction(_ room: String, action: String, revision: Int64, peer: String = "", operation: UUID) async throws {
+        let address = try nativeCommunityPath(room)
+        let key = operation.uuidString.lowercased()
+        var body: [String: Any] = ["action":action, "revision":revision, "nonce":key]
+        if !peer.isEmpty { body["peerId"] = peer }
+        let bytes = try await postRaw(address + "/membership", body: body, rejectsRedirects: true)
+        let value = try decoder.decode(NativeCommunityActionReceipt.self, from: bytes)
+        guard value.actionVersion == 1, value.ownerId == userId, value.communityId == room, value.action == action,
+              value.reviewedRevision == revision, value.peerId == peer, value.nonce == key else {
+            throw Failure(kind: .validation, message: "The community change could not be confirmed.")
+        }
+    }
+
+    func nativeCommunityRoster(_ room: String) async throws -> NativeCommunityRoster {
+        let address = try nativeCommunityPath(room)
+        let value: NativeCommunityRoster = try await signedFreshRead(address + "/members")
+        guard value.confirms(userId, room: room) else { throw Failure(kind: .validation, message: "Members could not be confirmed.") }
+        return value
+    }
+
+    func nativeCommunityCandidates(_ room: String, query: String, after: String) async throws -> NativeCommunityInvitePage {
+        let address = try nativeCommunityPath(room)
+        let value: NativeCommunityInvitePage = try await signedFreshRead(address + "/invite-candidates?q=" + q(query) + "&after=" + q(after))
+        guard value.confirms(userId, room: room, query: query, after: after) else {
+            throw Failure(kind: .validation, message: "Invite candidates could not be confirmed.")
+        }
+        return value
+    }
+
+    func nativeCommunityMessages(_ room: String, before: String) async throws -> NativeCommunityMessages {
+        let address = try nativeCommunityPath(room)
+        let value: NativeCommunityMessages = try await signedFreshRead(address + "/messages?before=" + q(before))
+        guard value.confirms(userId, room: room) else { throw Failure(kind: .validation, message: "Community messages could not be confirmed.") }
+        return value
+    }
+
+    func nativeCommunitySend(_ room: String, body: String, operation: UUID) async throws -> NativeCommunityMessage {
+        let address = try nativeCommunityPath(room), key = operation.uuidString.lowercased()
+        let bytes = try await postRaw(address + "/messages", body: ["body":body, "clientId":key], rejectsRedirects: true)
+        let value = try decoder.decode(NativeCommunitySendReceipt.self, from: bytes)
+        guard value.ownerId == userId, value.communityId == room, value.message.valid,
+              value.message.senderId == userId, value.message.clientId == key, value.message.body == body else {
+            throw Failure(kind: .validation, message: "The community send could not be confirmed.")
+        }
+        return value.message
+    }
+
     struct NativeStoreOffer: Decodable, Sendable {
         let productId, tier: String
     }

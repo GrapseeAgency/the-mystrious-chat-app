@@ -1,0 +1,628 @@
+import SwiftUI
+
+private func validNativeCommunityID(_ value: String) -> Bool {
+    value.range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil
+}
+
+private func validNativeCommunityAccount(_ value: String) -> Bool {
+    value.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil
+}
+
+struct NativeCommunity: Decodable, Sendable, Identifiable, Equatable {
+    let id, name, creatorId, role, state: String
+    let premium: Bool
+    let revision: Int64
+
+    func confirms(_ owner: String) -> Bool {
+        validNativeCommunityID(id) && validNativeCommunityAccount(creatorId) &&
+            (1...60).contains(name.unicodeScalars.count) && revision >= 0 && revision < Int64.max &&
+            ["owner", "member"].contains(role) && ["joined", "invited"].contains(state) &&
+            (role == "owner") == (creatorId == owner) && (role != "owner" || state == "joined")
+    }
+}
+
+struct NativeCommunityIndex: Decodable, Sendable {
+    let ownerId: String, communities: [NativeCommunity], nextCursor: String?
+    let canCreatePremium: Bool, premiumOwned: Int, premiumLimit: Int
+
+    func confirms(_ owner: String, after: String) -> Bool {
+        let ids = communities.map(\.id)
+        return ownerId == owner && ids.count <= 50 && ids == Array(Set(ids)).sorted() &&
+            ids.allSatisfy { $0 > after } && communities.allSatisfy { $0.confirms(owner) } &&
+            premiumOwned >= 0 && premiumLimit == 5 && (!canCreatePremium || premiumOwned < premiumLimit) &&
+            (nextCursor == nil || (ids.count == 50 && nextCursor == ids.last))
+    }
+}
+
+struct NativeCommunityReview: Decodable, Sendable, Equatable {
+    let reviewVersion: Int, ownerId: String, community: NativeCommunity
+    let canParticipate, canAccept, canManage: Bool
+
+    func confirms(_ owner: String, room: String) -> Bool {
+        reviewVersion == 1 && ownerId == owner && community.id == room && community.confirms(owner) &&
+            (!canParticipate || community.state == "joined") &&
+            (!canAccept || (community.state == "invited" && community.role == "member")) &&
+            canManage == (community.role == "owner" && community.state == "joined")
+    }
+}
+
+struct NativeCommunityPerson: Decodable, Sendable, Identifiable {
+    let id, name, username: String
+    let role, state: String?
+
+    var valid: Bool {
+        validNativeCommunityAccount(id) && !name.isEmpty && name.count <= 150 &&
+            username.range(of: #"^[A-Za-z0-9_.-]{1,80}$"#, options: .regularExpression) != nil
+    }
+}
+
+struct NativeCommunityRoster: Decodable, Sendable {
+    let ownerId, communityId: String
+    let members: [NativeCommunityPerson]
+
+    func confirms(_ owner: String, room: String) -> Bool {
+        ownerId == owner && communityId == room && members.count <= 250 &&
+            Set(members.map(\.id)).count == members.count && members.allSatisfy {
+                $0.valid && ["owner", "member"].contains($0.role ?? "") && ["joined", "invited"].contains($0.state ?? "")
+            }
+    }
+}
+
+struct NativeCommunityInvitePage: Decodable, Sendable {
+    let candidateVersion: Int
+    let ownerId, communityId, query, after: String
+    let candidates: [NativeCommunityPerson]
+    let nextCursor: String?
+
+    func confirms(_ owner: String, room: String, query: String, after: String) -> Bool {
+        let ids = candidates.map(\.id)
+        return candidateVersion == 1 && ownerId == owner && communityId == room &&
+            self.query == query && self.after == after && ids.count <= 50 &&
+            ids == Array(Set(ids)).sorted() && ids.allSatisfy { $0 > after && $0 != owner } &&
+            candidates.allSatisfy { $0.valid && $0.role == nil && $0.state == nil } &&
+            (nextCursor == nil || (ids.count == 50 && nextCursor == ids.last))
+    }
+}
+
+struct NativeCommunityMessage: Decodable, Sendable, Identifiable {
+    let id, senderId, name, clientId, body, createdAt: String
+    var valid: Bool {
+        validNativeCommunityID(id) && validNativeCommunityAccount(senderId) && !name.isEmpty && !clientId.isEmpty &&
+            (1...8000).contains(body.unicodeScalars.count) && PulseFormat.date(createdAt) != nil
+    }
+}
+
+struct NativeCommunityMessages: Decodable, Sendable {
+    let ownerId, communityId: String
+    let messages: [NativeCommunityMessage]
+    let nextCursor: String?
+
+    func confirms(_ owner: String, room: String) -> Bool {
+        guard ownerId == owner, communityId == room, messages.count <= 50,
+              Set(messages.map(\.id)).count == messages.count, messages.allSatisfy(\.valid) else { return false }
+        guard let nextCursor else { return true }
+        return messages.count == 50 && messages.last.map { $0.createdAt + "|" + $0.id } == nextCursor
+    }
+}
+
+struct NativeCommunityCreateReceipt: Decodable, Sendable {
+    let ownerId, clientId: String
+    let community: NativeCommunity
+}
+
+struct NativeCommunityActionReceipt: Decodable, Sendable {
+    let actionVersion: Int, ownerId: String, communityId: String, action: String, reviewedRevision: Int64
+    let peerId, nonce: String
+}
+
+struct NativeCommunitySendReceipt: Decodable, Sendable {
+    let ownerId, communityId: String
+    let message: NativeCommunityMessage
+}
+
+private struct CommunitySignIn {
+    let api: PulseAPIClient
+    let epoch: UUID
+    let owner: String
+
+    @MainActor func owns(_ session: PulseSession) -> Bool {
+        !Task.isCancelled && session.ready && session.ownsForegroundSignIn(api, epoch: epoch)
+    }
+}
+
+@MainActor
+struct NativeCommunitiesEntry: View {
+    @ObservedObject var session: PulseSession
+    @State private var show = false
+
+    var body: some View {
+        Button { show = true } label: {
+            Label("Communities", systemImage: "person.3")
+        }
+        .disabled(!session.ready || session.hasRejectedCurrentSignIn)
+        .sheet(isPresented: $show) {
+            NativeCommunityBrowser(session: session,
+                signIn: CommunitySignIn(api: session.api, epoch: session.sessionGeneration, owner: session.api.userId))
+        }
+    }
+}
+
+@MainActor
+private struct NativeCommunityBrowser: View {
+    @ObservedObject var session: PulseSession
+    let signIn: CommunitySignIn
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
+    @State private var rows: [NativeCommunity]?
+    @State private var cursor: String?
+    @State private var owned = 0
+    @State private var quota = 5
+    @State private var canCreatePremium = false
+    @State private var detail: String?
+    @State private var retry = 0
+    @State private var creating = false
+    @State private var name = ""
+    @State private var premium = false
+    @State private var creationID: UUID?
+    @State private var notice: String?
+    @State private var action: Task<Void, Never>?
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if let detail {
+                    NativeCommunityRoom(session: session, signIn: signIn, room: detail) {
+                        self.detail = nil; rows = nil; retry += 1
+                    }.id(detail)
+                } else {
+                    List {
+                        Section {
+                            Text("Premium communities: \(owned) / \(quota)")
+                            Button("Create community") { notice = nil; creating = true }
+                                .disabled(rows == nil || action != nil)
+                            Button("Refresh") { rows = nil; notice = nil; retry += 1 }
+                                .disabled(action != nil)
+                        }
+                        if let notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
+                        if let rows {
+                            if rows.isEmpty && notice == nil { Text("No communities or invitations yet.") }
+                            ForEach(rows) { row in
+                                Button {
+                                    if signIn.owns(session) { detail = row.id }
+                                } label: {
+                                    VStack(alignment: .leading) {
+                                        Text(row.name)
+                                        Text((row.premium ? "Premium" : "Community") + (row.state == "invited" ? " · Invitation" : ""))
+                                            .font(.caption).foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                            if let cursor {
+                                Button("Load more") { more(cursor) }.disabled(action != nil)
+                            }
+                        } else { ProgressView("Confirming your communities…") }
+                    }
+                }
+            }
+            .navigationTitle(detail == nil ? "Communities" : "Community")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(detail == nil ? "Done" : "Back") {
+                        if detail == nil { dismiss() }
+                        else { detail = nil; rows = nil; notice = nil; retry += 1 }
+                    }
+                }
+            }
+        }
+        .task(id: retry) {
+            guard detail == nil, signIn.owns(session) else { return }
+            do {
+                let page = try await signIn.api.nativeCommunityIndex(after: "")
+                if signIn.owns(session), detail == nil { adopt(page, append: false) }
+            } catch {
+                if signIn.owns(session), detail == nil { rows = []; notice = "Couldn’t confirm your communities." }
+            }
+        }
+        .sheet(isPresented: $creating) {
+            NavigationStack {
+                Form {
+                    TextField("Community name", text: $name).disabled(action != nil)
+                    Toggle("Premium members only", isOn: $premium)
+                        .disabled(!canCreatePremium || action != nil)
+                    if !canCreatePremium { Text("A current premium membership and an open slot are required.").font(.footnote) }
+                    if let notice { Text(notice).foregroundStyle(.secondary) }
+                }
+                .navigationTitle("Create community")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { creating = false }.disabled(action != nil) }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Create", action: create).disabled(action != nil || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                            name.unicodeScalars.count > 60 || (premium && !canCreatePremium))
+                    }
+                }
+            }
+            .interactiveDismissDisabled(action != nil)
+        }
+        .onChange(of: name) { _, _ in creationID = nil }
+        .onChange(of: premium) { _, _ in creationID = nil }
+        .onChange(of: phase) { _, next in if next != .active { dismiss() } }
+        .onChange(of: session.sessionGeneration) { _, _ in dismiss() }
+        .onChange(of: session.authRejectedTick) { _, _ in dismiss() }
+        .onDisappear { action?.cancel() }
+    }
+
+    private func adopt(_ page: NativeCommunityIndex, append: Bool) {
+        var seen = Set<String>()
+        rows = ((append ? (rows ?? []) : []) + page.communities).filter { seen.insert($0.id).inserted }
+        owned = page.premiumOwned; quota = page.premiumLimit; canCreatePremium = page.canCreatePremium; cursor = page.nextCursor
+    }
+
+    private func more(_ after: String) {
+        guard signIn.owns(session), action == nil else { return }
+        action = Task {
+            defer { action = nil }
+            do {
+                let result = try await signIn.api.nativeCommunityIndex(after: after)
+                if signIn.owns(session), cursor == after, detail == nil { adopt(result, append: true) }
+            } catch {
+                if signIn.owns(session) { notice = "Couldn’t load more communities." }
+            }
+        }
+    }
+
+    private func create() {
+        guard signIn.owns(session), action == nil else { return }
+        let label = name.trimmingCharacters(in: .whitespacesAndNewlines), paid = premium
+        guard (1...60).contains(label.unicodeScalars.count), !paid || canCreatePremium else { return }
+        let operation = creationID ?? UUID()
+        creationID = operation
+        action = Task {
+            defer { action = nil }
+            do {
+                let row = try await signIn.api.nativeCreateCommunity(name: label, premium: paid, operation: operation)
+                guard signIn.owns(session), creationID == operation else { return }
+                creating = false; detail = row.id; name = ""; premium = false; creationID = nil; notice = nil
+            } catch {
+                if signIn.owns(session), creationID == operation {
+                    notice = "Creation wasn’t confirmed. Retry the same request or refresh your list."
+                }
+            }
+        }
+    }
+}
+
+@MainActor
+private struct NativeCommunityRoom: View {
+    @ObservedObject var session: PulseSession
+    let signIn: CommunitySignIn
+    let room: String
+    let returnToList: () -> Void
+    @State private var review: NativeCommunityReview?
+    @State private var reviewUntil: TimeInterval = 0
+    @State private var messages: [NativeCommunityMessage] = []
+    @State private var latestIDs = Set<String>()
+    @State private var latestCursor: String?
+    @State private var older: String?
+    @State private var olderUntil: TimeInterval = 0
+    @State private var historyLoaded = false
+    @State private var roster: [NativeCommunityPerson]?
+    @State private var candidatePage: NativeCommunityInvitePage?
+    @State private var candidateRows: [NativeCommunityPerson] = []
+    @State private var search = ""
+    @State private var submitted = ""
+    @State private var searchRevision = 0
+    @State private var draft = ""
+    @State private var sendID: UUID?
+    @State private var retry = 0
+    @State private var action: Task<Void, Never>?
+    @State private var notice: String?
+    @State private var pane = "Chat"
+    @State private var decision: Decision?
+
+    private struct Decision: Identifiable {
+        let id = UUID()
+        let action, title, peer: String
+        let revision: Int64
+    }
+
+    private var current: Bool {
+        signIn.owns(session) && review?.community.id == room && ProcessInfo.processInfo.systemUptime < reviewUntil
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let signed = review, current {
+                Text(signed.community.name).font(.title3.weight(.semibold)).padding(.horizontal, 16)
+                if signed.canParticipate {
+                    Picker("Community section", selection: $pane) {
+                        Text("Chat").tag("Chat")
+                        Text("Members").tag("Members")
+                        if signed.canManage { Text("Invite").tag("Invite") }
+                    }.pickerStyle(.segmented).padding(.horizontal, 16)
+                    if pane == "Members" { rosterView(signed) }
+                    else if pane == "Invite" && signed.canManage { invitationView(signed) }
+                    else { conversationView }
+                } else {
+                    invitationStatus(signed)
+                    Spacer(minLength: 12)
+                }
+                controlBar(signed)
+            } else {
+                Text(notice ?? "Confirming community access…").padding(.horizontal, 16)
+                Button("Refresh community") { notice = nil; retry += 1 }.padding(.horizontal, 16)
+                Spacer()
+            }
+        }
+        .task(id: retry) { await refreshRoom() }
+        .task(id: "\(pane):\(retry):\(review?.community.revision ?? -1)") { await refreshRoster() }
+        .task(id: "\(pane):\(submitted):\(searchRevision):\(retry)") {
+            if pane == "Invite" { await refreshCandidates() }
+        }
+        .task(id: reviewUntil) {
+            let limit = reviewUntil
+            guard limit > 0 else { return }
+            do { try await Task.sleep(for: .seconds(max(0, limit - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            if !Task.isCancelled, limit == reviewUntil {
+                clearPresentation()
+                notice = "Refresh to confirm that you can still open this community."
+            }
+        }
+        .task(id: olderUntil) {
+            let limit = olderUntil
+            guard limit > 0 else { return }
+            do { try await Task.sleep(for: .seconds(max(0, limit - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            if !Task.isCancelled, limit == olderUntil {
+                messages = messages.filter { latestIDs.contains($0.id) }
+                older = latestCursor
+            }
+        }
+        .confirmationDialog(decision?.title ?? "Community action", isPresented: Binding(
+            get: { decision != nil }, set: { if !$0 { decision = nil } }), titleVisibility: .visible) {
+                if let decision {
+                    Button("Confirm", role: decision.action == "close" ? .destructive : nil) { perform(decision) }
+                }
+                Button("Cancel", role: .cancel) { decision = nil }
+            } message: {
+                Text(decision?.action == "close" ? "Members will lose access to this community." :
+                    "This applies to the community you are viewing.")
+            }
+        .onDisappear { action?.cancel(); clearPresentation() }
+    }
+
+    private var conversationView: some View {
+        VStack(spacing: 6) {
+            List {
+                if let older { Button("Earlier messages") { loadEarlier(older) }.disabled(action != nil) }
+                if !historyLoaded { Text("Waiting for confirmed messages.").font(.footnote).foregroundStyle(.secondary) }
+                if historyLoaded && messages.isEmpty { Text("No messages yet.").foregroundStyle(.secondary) }
+                ForEach(messages.reversed()) { message in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(message.name).font(.caption.weight(.semibold))
+                        Text(message.body).textSelection(.enabled)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            HStack {
+                TextField("Write a message", text: $draft, axis: .vertical)
+                    .disabled(action != nil || sendID != nil).lineLimit(1...4)
+                Button(sendID == nil ? "Send" : "Retry same send", action: send)
+                    .disabled(action != nil || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
+                              draft.unicodeScalars.count > 8000)
+            }
+            .padding(.horizontal, 16)
+        }
+    }
+
+    private func rosterView(_ signed: NativeCommunityReview) -> some View {
+        List {
+            if let roster {
+                ForEach(roster) { person in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(person.name)
+                            Text("@" + person.username + " · " + (person.state ?? "")).font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        if signed.canManage, person.role == "member" {
+                            Button("Remove") {
+                                choose("remove", "Remove " + person.name, peer: person.id)
+                            }.buttonStyle(.borderless).disabled(action != nil)
+                        }
+                    }
+                }
+            } else { Button("Load members") { retry += 1 } }
+        }
+    }
+
+    private func invitationView(_ signed: NativeCommunityReview) -> some View {
+        VStack {
+            HStack {
+                TextField("Find accepted contacts", text: $search).lineLimit(1)
+                    .onChange(of: search) { _, _ in candidatePage = nil; candidateRows = [] }
+                Button("Search") {
+                    submitted = search.trimmingCharacters(in: .whitespacesAndNewlines)
+                    searchRevision += 1
+                }.disabled(search.unicodeScalars.count > 64)
+            }.padding(.horizontal, 16)
+            List {
+                ForEach(candidateRows) { person in
+                    Button {
+                        choose("invite", "Invite " + person.name, peer: person.id)
+                    } label: {
+                        VStack(alignment: .leading) {
+                            Text(person.name)
+                            Text("@" + person.username).font(.caption).foregroundStyle(.secondary)
+                        }
+                    }.disabled(action != nil)
+                }
+                if candidatePage != nil, candidateRows.isEmpty { Text("No eligible contacts found.") }
+                if let page = candidatePage, let after = page.nextCursor {
+                    Button("More contacts") { loadCandidates(after, for: page.query) }.disabled(action != nil)
+                }
+            }
+        }
+    }
+
+    private func invitationStatus(_ signed: NativeCommunityReview) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(signed.community.state == "invited" ? "You’ve been invited." : "A current premium membership is required.")
+            HStack {
+                if signed.canAccept { Button("Accept") { choose("accept", "Accept invitation") } }
+                if signed.community.state == "invited" { Button("Decline") { choose("decline", "Decline invitation") } }
+            }
+        }.padding(.horizontal, 16)
+    }
+
+    private func controlBar(_ signed: NativeCommunityReview) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let notice { Text(notice).font(.footnote).foregroundStyle(.secondary) }
+            HStack {
+                Button("Refresh") { notice = nil; retry += 1 }
+                Spacer()
+                if signed.community.state == "joined" {
+                    if signed.canManage { Button("Close community") { choose("close", "Close community") } }
+                    else { Button("Leave") { choose("leave", "Leave community") } }
+                }
+            }.disabled(action != nil)
+        }.padding(.horizontal, 16)
+    }
+
+    private func clearPresentation() {
+        review = nil; messages = []; latestIDs = []; latestCursor = nil; older = nil; olderUntil = 0
+        historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []; decision = nil
+    }
+
+    private func refreshRoom() async {
+        while signIn.owns(session) {
+            let began = ProcessInfo.processInfo.systemUptime
+            do {
+                let value = try await signIn.api.nativeReviewCommunity(room)
+                guard signIn.owns(session) else { return }
+                if let review, review.community.revision != value.community.revision {
+                    decision = nil; roster = nil; candidatePage = nil; candidateRows = []; searchRevision += 1
+                }
+                review = value; reviewUntil = began + 30
+                if !value.canParticipate {
+                    messages = []; latestIDs = []; latestCursor = nil; older = nil; olderUntil = 0
+                    historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []
+                } else {
+                    let page = try? await signIn.api.nativeCommunityMessages(room, before: "")
+                    guard current, review == value else { return }
+                    if let page {
+                        let previous = latestIDs
+                        latestIDs = Set(page.messages.map(\.id))
+                        latestCursor = page.nextCursor
+                        let keepEarlier = ProcessInfo.processInfo.systemUptime < olderUntil &&
+                            !previous.isDisjoint(with: latestIDs)
+                        merge(page.messages + (keepEarlier ? messages.filter { !previous.contains($0.id) } : []))
+                        if !keepEarlier { older = page.nextCursor; olderUntil = 0 }
+                        historyLoaded = true
+                        if let key = sendID?.uuidString.lowercased(),
+                           page.messages.contains(where: { $0.senderId == signIn.owner && $0.clientId == key }) {
+                            sendID = nil; draft = ""
+                        }
+                    } else {
+                        messages = []; latestIDs = []; latestCursor = nil; older = nil
+                        olderUntil = 0; historyLoaded = false
+                    }
+                }
+                try await Task.sleep(for: .seconds(12))
+            } catch is CancellationError {
+                return
+            } catch {
+                if signIn.owns(session) { clearPresentation(); notice = "This community could not be confirmed." }
+                return
+            }
+        }
+    }
+
+    private func refreshRoster() async {
+        while current && pane == "Members" && review?.canParticipate == true {
+            let page = try? await signIn.api.nativeCommunityRoster(room)
+            guard current, pane == "Members" else { return }
+            roster = page?.members
+            do { try await Task.sleep(for: .seconds(12)) } catch { return }
+        }
+    }
+
+    private func refreshCandidates() async {
+        guard current, review?.canManage == true, review?.canParticipate == true else { return }
+        let query = submitted
+        let page = try? await signIn.api.nativeCommunityCandidates(room, query: query, after: "")
+        guard current, pane == "Invite", submitted == query,
+              search.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
+        candidatePage = page; candidateRows = page?.candidates ?? []
+        if page == nil { notice = "Invite search couldn’t be confirmed." }
+    }
+
+    private func loadCandidates(_ after: String, for query: String) {
+        run {
+            let page = try await signIn.api.nativeCommunityCandidates(room, query: query, after: after)
+            guard current, pane == "Invite", candidatePage?.nextCursor == after,
+                  search.trimmingCharacters(in: .whitespacesAndNewlines) == query else { return }
+            var found = Set<String>()
+            candidateRows = (candidateRows + page.candidates).filter { found.insert($0.id).inserted }
+            candidatePage = page
+        }
+    }
+
+    private func merge(_ rows: [NativeCommunityMessage]) {
+        var seen = Set<String>()
+        messages = Array(rows.filter { seen.insert($0.id).inserted }.prefix(500))
+    }
+
+    private func loadEarlier(_ cursor: String) {
+        run {
+            let page = try await signIn.api.nativeCommunityMessages(room, before: cursor)
+            guard current, older == cursor, review?.canParticipate == true else { return }
+            merge(messages + page.messages)
+            older = messages.count < 500 ? page.nextCursor : nil
+            olderUntil = ProcessInfo.processInfo.systemUptime + 30
+        }
+    }
+
+    private func send() {
+        let value = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard current, review?.canParticipate == true, action == nil,
+              (1...8000).contains(value.unicodeScalars.count) else { return }
+        let operation = sendID ?? UUID()
+        sendID = operation
+        run(failure: "Send not confirmed. Retry this same message or refresh.") {
+            let message = try await signIn.api.nativeCommunitySend(room, body: value, operation: operation)
+            guard current, review?.canParticipate == true, sendID == operation else { return }
+            merge([message] + messages)
+            draft = ""; sendID = nil
+        }
+    }
+
+    private func choose(_ action: String, _ title: String, peer: String = "") {
+        guard current, let review else { return }
+        decision = Decision(action: action, title: title, peer: peer, revision: review.community.revision)
+    }
+
+    private func perform(_ value: Decision) {
+        decision = nil
+        guard current, review?.community.revision == value.revision else { return }
+        run(failure: "Change not confirmed. Refresh the community before trying again.") {
+            try await signIn.api.nativeCommunityAction(room, action: value.action, revision: value.revision, peer: value.peer, operation: value.id)
+            guard signIn.owns(session) else { return }
+            if ["leave", "decline", "close"].contains(value.action) { returnToList() }
+            else { notice = "Community updated."; retry += 1; searchRevision += 1 }
+        }
+    }
+
+    private func run(failure: String = "Community data could not be confirmed.", _ work: @escaping @MainActor () async throws -> Void) {
+        guard current, action == nil else { return }
+        notice = nil
+        action = Task {
+            defer { action = nil }
+            do { try await work() }
+            catch is CancellationError {}
+            catch { if current { notice = failure } }
+        }
+    }
+}

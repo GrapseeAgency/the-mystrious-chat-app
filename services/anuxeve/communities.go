@@ -10,6 +10,8 @@ import (
  "unicode/utf8"
 )
 
+const premiumCommunityLimit=5
+
 type community struct{
  ID string `json:"id"`
  Name string `json:"name"`
@@ -29,15 +31,18 @@ func (s *server) communities(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err}
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
+ if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err}
- after:=r.URL.Query().Get("after");if len(after)>128{return fail(400,"Invalid cursor.")}
+ var owned int
+ if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&owned);err!=nil{return err}
+ after:=r.URL.Query().Get("after");if after!=""&&!validCommunityID(after){return fail(400,"Invalid cursor.")}
  rows,err:=tx.QueryContext(ctx,"SELECT "+communityProjection+" FROM communities c JOIN community_members m ON m.community_id=c.id WHERE m.account_id=$1 AND m.state IN ('joined','invited') AND c.closed_at IS NULL AND c.id COLLATE \"C\">$2 AND (NOT c.premium OR $3 OR c.creator_id=$1) AND NOT EXISTS(SELECT 1 FROM blocks b WHERE (b.blocker=$1 AND b.blocked=c.creator_id) OR (b.blocked=$1 AND b.blocker=c.creator_id)) ORDER BY c.id COLLATE \"C\" LIMIT 51",owner,after,tier.Premium)
  if err!=nil{return err};items:=[]community{}
  for rows.Next(){c,e:=scanCommunity(rows);if e!=nil{rows.Close();return e};items=append(items,c)}
  err=rows.Err();rows.Close();if err!=nil{return err}
  var next any;if len(items)>50{items=items[:50];next=items[49].ID}
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":tier.Premium});return nil
+ respond(w,200,map[string]any{"ownerId":owner,"communities":items,"nextCursor":next,"canCreatePremium":tier.Premium&&owned<premiumCommunityLimit,"premiumOwned":owned,"premiumLimit":premiumCommunityLimit});return nil
 }
 func (s *server) createCommunity(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
@@ -50,20 +55,20 @@ func (s *server) createCommunity(w http.ResponseWriter,r *http.Request)error{
  old,err:=scanCommunity(tx.QueryRowContext(ctx,selectOwn,owner,b.ClientID))
  if err==nil{
   if old.Name!=b.Name||old.Premium!=b.Premium{return fail(409,"Creation identity already used.")}
-  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"community":old});return nil
+  if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"community":old,"clientId":b.ClientID});return nil
  }
  if !errors.Is(err,sql.ErrNoRows){return err}
  var exists bool
  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM communities WHERE creator_id=$1 AND client_id=$2)",owner,b.ClientID).Scan(&exists);err!=nil{return err};if exists{return fail(410,"Community is closed.")}
  if b.Premium{
   m,e:=membershipAt(ctx,tx,owner);if e!=nil{return e};if !m.Premium{return fail(403,"Premium membership required.")}
-  var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&n);err!=nil{return err};if n>=5{return fail(409,"Five premium communities already created.")}
+  var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM communities WHERE creator_id=$1 AND premium AND closed_at IS NULL",owner).Scan(&n);err!=nil{return err};if n>=premiumCommunityLimit{return fail(409,"Five premium communities already created.")}
  }
  id,err:=randomHex(16);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO communities(id,creator_id,client_id,name,premium) VALUES($1,$2,$3,$4,$5)",id,owner,b.ClientID,b.Name,b.Premium);err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO community_members(community_id,account_id,role,state,joined_at) VALUES($1,$2,'owner','joined',now())",id,owner);err!=nil{return err}
  c,err:=scanCommunity(tx.QueryRowContext(ctx,selectOwn,owner,b.ClientID));if err!=nil{return err}
- if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"ownerId":owner,"community":c});return nil
+ if err=tx.Commit();err!=nil{return err};respond(w,201,map[string]any{"ownerId":owner,"community":c,"clientId":b.ClientID});return nil
 }
 // All mutations lock accounts first, then the community. This keeps invites,
 // blocks, membership revocation and message admission on a consistent boundary.
@@ -85,9 +90,13 @@ func communityAccess(ctx context.Context,tx *sql.Tx,owner string,c community)err
 }
 func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")
- var b struct{Action string `json:"action"`;PeerID string `json:"peerId,omitempty"`;Revision int64 `json:"revision"`}
+ var b struct{Action string `json:"action"`;PeerID string `json:"peerId,omitempty"`;Revision int64 `json:"revision"`;Nonce string `json:"nonce,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
- if !oneOf(b.Action,"invite","remove","accept","decline","leave","close"){return fail(400,"Unsupported community action.")}
+ if !oneOf(b.Action,"invite","remove","accept","decline","leave","close")||
+  (b.Nonce!=""&&!connectionOperationID.MatchString(b.Nonce))||b.Revision<0{
+  return fail(400,"Unsupported community action.")
+ }
+ if b.Nonce!=""&&!oneOf(b.Action,"invite","remove")&&b.PeerID!=""{return fail(400,"Unexpected community participant.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  var extra []string
  if b.Action=="invite"||b.Action=="remove"{if b.PeerID==""||b.PeerID==owner||len(b.PeerID)>128{return fail(400,"Choose another account.")};extra=[]string{b.PeerID}}
@@ -117,7 +126,12 @@ func (s *server) communityMembership(w http.ResponseWriter,r *http.Request)error
   if _,err=tx.ExecContext(ctx,"UPDATE communities SET closed_at=now() WHERE id=$1",id);err!=nil{return err}
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ownerId":owner,"communityId":id,"action":b.Action});return nil
+ response:=map[string]any{"ownerId":owner,"communityId":id,"action":b.Action}
+ if b.Nonce!=""{
+  response["actionVersion"]=1;response["nonce"]=b.Nonce
+  response["reviewedRevision"]=b.Revision;response["peerId"]=b.PeerID
+ }
+ respond(w,200,response);return nil
 }
 func (s *server) communityMembers(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();id:=r.PathValue("community")

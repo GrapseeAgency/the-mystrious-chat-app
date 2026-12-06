@@ -1,0 +1,404 @@
+package app.pulse.android.mirror
+
+import android.os.SystemClock
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.*
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import java.util.UUID
+
+@Composable
+internal fun NativeCommunitiesEntry(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
+    val epoch = repository.attachmentSessionKey()
+    var scoped by remember(repository, owner, epoch) { mutableStateOf<PulseRepository?>(null) }
+    var unavailable by remember(repository, owner, epoch) { mutableStateOf(false) }
+    Column(modifier.fillMaxWidth()) {
+        TextButton(enabled = owner.isNotBlank() && epoch != null, onClick = {
+            scoped = repository.boundNativeCommunities()
+            unavailable = scoped == null
+        }) { Text("Communities") }
+        if (unavailable) Text("Sign in to open communities.", style = MaterialTheme.typography.bodySmall)
+    }
+    val selected = scoped
+    if (selected != null && epoch != null) {
+        NativeCommunityBrowser(selected, owner, epoch) { scoped = null }
+    }
+}
+
+@Composable
+private fun NativeCommunityBrowser(repo: PulseRepository, owner: String, epoch: String, close: () -> Unit) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val work = rememberCoroutineScope()
+    var rows by remember { mutableStateOf<List<NativeCommunity>?>(null) }
+    var cursor by remember { mutableStateOf<String?>(null) }
+    var limit by remember { mutableIntStateOf(5) }
+    var count by remember { mutableIntStateOf(0) }
+    var premiumAllowed by remember { mutableStateOf(false) }
+    var mode by remember { mutableStateOf<NativeCommunity?>(null) }
+    var create by remember { mutableStateOf(false) }
+    var name by remember { mutableStateOf("") }
+    var premium by remember { mutableStateOf(false) }
+    var originalCreation by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    var retry by remember { mutableIntStateOf(0) }
+    fun alive() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        repo.attachmentSessionKey() == epoch && repo.viewerId == owner
+    fun adopt(page: NativeCommunityIndex, merge: Boolean) {
+        rows = (if (merge) rows.orEmpty() + page.communities else page.communities).distinctBy { it.id }
+        cursor = page.nextCursor
+        limit = page.premiumLimit; count = page.premiumOwned; premiumAllowed = page.canCreatePremium
+    }
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_PAUSE) close() }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(repo) {
+        while (alive()) delay(500)
+        close()
+    }
+    LaunchedEffect(retry, mode?.id) {
+        if (!alive() || mode != null) return@LaunchedEffect
+        val fetched = withTimeoutOrNull(9_000) { repo.nativeCommunityIndex("").getOrNull() }
+        if (!alive() || mode != null) return@LaunchedEffect
+        if (fetched != null) adopt(fetched, merge = false)
+        else { rows = emptyList(); notice = "Couldn’t confirm your communities. Refresh to try again." }
+    }
+    Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().systemBarsPadding().imePadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val room = mode
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(if (room == null) "Communities" else "Community", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { if (room == null) close() else { notice = null; mode = null; rows = null } }) {
+                        Text(if (room == null) "Done" else "Back")
+                    }
+                }
+                if (room != null) {
+                    key(room.id) { NativeCommunityRoom(repo, room.id, ::alive) { mode = null; rows = null; retry++ } }
+                } else {
+                    Text("Premium communities: " + count + " / " + limit, style = MaterialTheme.typography.bodySmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(enabled = !busy && rows != null, onClick = { notice = null; create = true }) { Text("Create community") }
+                        TextButton(enabled = !busy, onClick = { notice = null; rows = null; retry++ }) { Text("Refresh") }
+                    }
+                    notice?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    if (rows == null || busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (rows?.isEmpty() == true && notice == null) Text("No communities or invitations yet.")
+                    LazyColumn(Modifier.weight(1f)) {
+                        items(rows.orEmpty(), key = { it.id }) { item ->
+                            TextButton(enabled = !busy, onClick = { if (alive()) mode = item }) {
+                                val kind = if (item.premium) "Premium" else "Community"
+                                Text(item.name + " · " + kind + if (item.state == "invited") " · Invitation" else "")
+                            }
+                        }
+                        if (cursor != null) item {
+                            TextButton(enabled = !busy, onClick = {
+                                val after = cursor ?: return@TextButton
+                                busy = true
+                                work.launch {
+                                    try {
+                                        val found = repo.nativeCommunityIndex(after).getOrNull()
+                                        if (alive() && cursor == after && mode == null) {
+                                            if (found != null) adopt(found, merge = true) else notice = "Couldn’t load more communities."
+                                        }
+                                    } finally { busy = false }
+                                }
+                            }) { Text("Load more") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (create && mode == null) {
+        AlertDialog(onDismissRequest = { if (!busy) create = false }, title = { Text("Create community") }, text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(name, { name = it.take(120); originalCreation = null }, label = { Text("Community name") }, singleLine = true, enabled = !busy)
+                FilterChip(selected = premium, enabled = premiumAllowed && !busy,
+                    onClick = { premium = !premium; originalCreation = null }, label = { Text("Premium members only") })
+                if (!premiumAllowed) Text("A current premium membership and an open community slot are required.")
+                notice?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            }
+        }, confirmButton = {
+            val label = name.trim()
+            TextButton(enabled = !busy && label.isNotEmpty() && label.codePointCount(0, label.length) <= 60 && (!premium || premiumAllowed),
+                onClick = {
+                    if (!alive()) return@TextButton
+                    val operation = originalCreation ?: UUID.randomUUID().toString().also { originalCreation = it }
+                    val paid = premium
+                    busy = true; notice = null
+                    work.launch {
+                        try {
+                            val receipt = repo.nativeCreateCommunity(label, paid, operation).getOrNull()
+                            if (!alive() || originalCreation != operation) return@launch
+                            if (receipt == null) notice = "Creation wasn’t confirmed. Retry the same request or refresh the list."
+                            else {
+                                create = false; name = ""; premium = false; originalCreation = null
+                                mode = receipt
+                            }
+                        } finally { busy = false }
+                    }
+                }) { Text("Create") }
+        }, dismissButton = {
+            TextButton(enabled = !busy, onClick = { create = false }) { Text("Cancel") }
+        })
+    }
+}
+
+private data class CommunityDecision(val action: String, val label: String, val peer: String, val revision: Long)
+
+@Composable
+private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, alive: () -> Boolean, returnToList: () -> Unit) {
+    val work = rememberCoroutineScope()
+    var review by remember { mutableStateOf<NativeCommunityReview?>(null) }
+    var expires by remember { mutableLongStateOf(0L) }
+    var chat by remember { mutableStateOf<List<NativeCommunityMessage>>(emptyList()) }
+    var older by remember { mutableStateOf<String?>(null) }
+    var latestCursor by remember { mutableStateOf<String?>(null) }
+    var latestIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var olderUntil by remember { mutableLongStateOf(0L) }
+    var historyLoaded by remember { mutableStateOf(false) }
+    var members by remember { mutableStateOf<NativeCommunityRoster?>(null) }
+    var candidates by remember { mutableStateOf<NativeCommunityInvitePage?>(null) }
+    var search by remember { mutableStateOf("") }
+    var submitted by remember { mutableStateOf("") }
+    var candidateRetry by remember { mutableIntStateOf(0) }
+    var pane by remember { mutableStateOf("Chat") }
+    var retry by remember { mutableIntStateOf(0) }
+    var notice by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf("") }
+    var pendingSend by remember { mutableStateOf<String?>(null) }
+    var decision by remember { mutableStateOf<CommunityDecision?>(null) }
+    fun current() = alive() && review?.community?.id == id && SystemClock.elapsedRealtime() < expires
+    fun clearView() {
+        review = null; chat = emptyList(); older = null; latestCursor = null; latestIds = emptySet()
+        olderUntil = 0; historyLoaded = false
+        members = null; candidates = null; decision = null
+    }
+    LaunchedEffect(id, expires) {
+        if (expires == 0L) return@LaunchedEffect
+        delay((expires - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        clearView()
+        notice = "Refresh to confirm that you can still open this community."
+    }
+    LaunchedEffect(olderUntil) {
+        if (olderUntil == 0L) return@LaunchedEffect
+        delay((olderUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        chat = chat.filter { it.id in latestIds }
+        older = latestCursor
+    }
+    LaunchedEffect(id, retry) {
+        while (alive()) {
+            val checkedAt = SystemClock.elapsedRealtime()
+            val incoming = withTimeoutOrNull(8_000) { repo.nativeReviewCommunity(id).getOrNull() }
+            if (!alive()) break
+            if (incoming == null) {
+                clearView(); notice = "This community could not be confirmed."
+                break
+            }
+            val old = review
+            expires = checkedAt + 30_000
+            review = incoming
+            if (old != null && old.community.revision != incoming.community.revision) {
+                decision = null; members = null; candidates = null; candidateRetry++
+            }
+            if (!incoming.canParticipate) {
+                chat = emptyList(); older = null; historyLoaded = false; members = null; candidates = null
+            } else {
+                val page = withTimeoutOrNull(7_000) { repo.nativeCommunityMessages(id, "").getOrNull() }
+                if (current() && review == incoming) {
+                    if (page == null) {
+                        chat = emptyList(); older = null; latestCursor = null; latestIds = emptySet()
+                        olderUntil = 0; historyLoaded = false
+                    } else {
+                        val oldId = latestIds
+                        latestIds = page.messages.map { it.id }.toSet()
+                        latestCursor = page.nextCursor
+                        val keepOlder = SystemClock.elapsedRealtime() < olderUntil &&
+                            oldId.any { it in latestIds }
+                        val previouslyLoaded = chat.filter { it.id !in oldId }
+                        chat = (page.messages + (if (keepOlder) previouslyLoaded else emptyList())).distinctBy { it.id }.take(500)
+                        if (!keepOlder) { older = page.nextCursor; olderUntil = 0 }
+                        historyLoaded = true
+                        if (pendingSend != null && page.messages.any { it.clientId == pendingSend && it.senderId == incoming.ownerId }) {
+                            draft = ""; pendingSend = null
+                        }
+                    }
+                }
+            }
+            delay(12_000)
+        }
+    }
+    LaunchedEffect(pane, retry, review?.community?.revision) {
+        if (!current() || review?.canParticipate != true || pane != "Members") return@LaunchedEffect
+        while (current() && pane == "Members") {
+            val page = withTimeoutOrNull(8_000) { repo.nativeCommunityRoster(id).getOrNull() }
+            if (current() && pane == "Members") members = page
+            delay(12_000)
+        }
+    }
+    LaunchedEffect(pane, submitted, candidateRetry, retry) {
+        if (!current() || review?.canManage != true || review?.canParticipate != true || pane != "Invite") return@LaunchedEffect
+        val wanted = submitted
+        candidates = null
+        val page = withTimeoutOrNull(8_000) { repo.nativeCommunityCandidates(id, wanted, "").getOrNull() }
+        if (current() && pane == "Invite" && submitted == wanted) candidates = page
+    }
+
+    val signed = review?.takeIf { current() }
+    if (signed == null) {
+        Text(notice ?: "Confirming community access…")
+        TextButton(onClick = { notice = null; retry++ }) { Text("Refresh community") }
+        return
+    }
+    Text(signed.community.name, style = MaterialTheme.typography.titleMedium)
+    if (!signed.canParticipate) {
+        Text(if (signed.community.state == "invited") "You’ve been invited." else "A current premium tier is required for this community.")
+        Row {
+            if (signed.canAccept) TextButton(onClick = {
+                decision = CommunityDecision("accept", "Accept invitation", "", signed.community.revision)
+            }) { Text("Accept") }
+            if (signed.community.state == "invited") TextButton(onClick = {
+                decision = CommunityDecision("decline", "Decline invitation", "", signed.community.revision)
+            }) { Text("Decline") }
+        }
+    }
+    if (signed.canParticipate) {
+        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+            listOf("Chat", "Members").plus(if (signed.canManage) listOf("Invite") else emptyList()).forEach { option ->
+                FilterChip(selected = pane == option, onClick = { pane = option }, label = { Text(option) })
+            }
+        }
+        when (pane) {
+            "Members" -> LazyColumn(Modifier.weight(1f)) {
+                val list = members?.members
+                if (list == null) item { TextButton(onClick = { retry++ }) { Text("Load members") } }
+                else items(list, key = { it.id }) { person ->
+                    Text(person.name + " · @" + person.username + " · " + person.state.orEmpty())
+                    if (signed.canManage && person.role == "member") {
+                        TextButton(enabled = !busy, onClick = {
+                            decision = CommunityDecision("remove", "Remove " + person.name, person.id, signed.community.revision)
+                        }) { Text("Remove") }
+                    }
+                }
+            }
+            "Invite" -> {
+                OutlinedTextField(search, { search = it.take(64); candidates = null }, label = { Text("Find accepted contacts") },
+                    singleLine = true, modifier = Modifier.fillMaxWidth())
+                TextButton(onClick = { submitted = search.trim(); candidateRetry++ }) { Text("Search contacts") }
+                val found = candidates?.takeIf { it.query == search.trim() }
+                LazyColumn(Modifier.weight(1f)) {
+                    items(found?.candidates.orEmpty(), key = { it.id }) { person ->
+                        TextButton(enabled = !busy, onClick = {
+                            decision = CommunityDecision("invite", "Invite " + person.name, person.id, signed.community.revision)
+                        }) { Text(person.name + " · @" + person.username) }
+                    }
+                    if (found != null && found.candidates.isEmpty()) item { Text("No eligible contacts found.") }
+                    if (found?.nextCursor != null) item {
+                        TextButton(enabled = !busy, onClick = {
+                            val after = found.nextCursor ?: return@TextButton
+                            busy = true
+                            work.launch {
+                                try {
+                                    val more = repo.nativeCommunityCandidates(id, found.query, after).getOrNull()
+                                    if (current() && candidates == found && search.trim() == found.query && more != null)
+                                        candidates = more.copy(candidates = (found.candidates + more.candidates).distinctBy { it.id })
+                                } finally { busy = false }
+                            }
+                        }) { Text("More contacts") }
+                    }
+                }
+            }
+            else -> {
+                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (older != null) item {
+                        TextButton(enabled = !busy, onClick = {
+                            val before = older ?: return@TextButton
+                            busy = true
+                            work.launch {
+                                try {
+                                    val page = repo.nativeCommunityMessages(id, before).getOrNull()
+                                    if (current() && older == before && page != null) {
+                                        chat = (chat + page.messages).distinctBy { it.id }.take(500)
+                                        older = page.nextCursor.takeIf { chat.size < 500 }
+                                        olderUntil = SystemClock.elapsedRealtime() + 30_000
+                                    }
+                                } finally { busy = false }
+                            }
+                        }) { Text("Earlier messages") }
+                    }
+                    if (!historyLoaded) item { Text("Waiting for confirmed messages…") }
+                    if (historyLoaded && chat.isEmpty()) item { Text("No messages yet.") }
+                    items(chat.asReversed(), key = { it.id }) { message ->
+                        Column {
+                            Text(message.name, style = MaterialTheme.typography.labelMedium)
+                            Text(message.body)
+                        }
+                    }
+                }
+                OutlinedTextField(draft, { draft = it.take(8000) }, enabled = !busy && pendingSend == null,
+                    label = { Text("Write a message") }, modifier = Modifier.fillMaxWidth())
+                Button(enabled = !busy && draft.isNotBlank(), onClick = {
+                    if (!current()) return@Button
+                    val text = draft.trim()
+                    val operation = pendingSend ?: UUID.randomUUID().toString().also { pendingSend = it }
+                    busy = true; notice = null
+                    work.launch {
+                        try {
+                            val sent = repo.nativeCommunitySend(id, text, operation).getOrNull()
+                            if (!current() || pendingSend != operation) return@launch
+                            if (sent == null) notice = "Send not confirmed. Retry this same message or refresh."
+                            else { chat = (listOf(sent) + chat).distinctBy { it.id }; draft = ""; pendingSend = null }
+                        } finally { busy = false }
+                    }
+                }) { Text(if (pendingSend == null) "Send" else "Retry the same send") }
+            }
+        }
+    } else Spacer(Modifier.weight(1f))
+    notice?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+    Row {
+        TextButton(enabled = !busy, onClick = { notice = null; retry++ }) { Text("Refresh") }
+        val action = if (signed.canManage) "close" else "leave"
+        if (signed.community.state == "joined") TextButton(enabled = !busy, onClick = {
+            val label = if (action == "close") "Close community" else "Leave community"
+            decision = CommunityDecision(action, label, "", signed.community.revision)
+        }) { Text(if (action == "close") "Close community" else "Leave") }
+    }
+    val request = decision
+    if (request != null) AlertDialog(onDismissRequest = { decision = null }, title = { Text(request.label + "?") },
+        text = { Text(if (request.action == "close") "Members will lose access to this community." else "This applies to the community you are viewing.") },
+        confirmButton = {
+            TextButton(enabled = !busy, onClick = {
+                decision = null
+                if (!current() || signed.community.revision != request.revision) return@TextButton
+                busy = true
+                work.launch {
+                    try {
+                        val outcome = repo.nativeCommunityAction(id, request.action, request.revision, request.peer, UUID.randomUUID().toString())
+                        if (!alive()) return@launch
+                        if (outcome.isSuccess && request.action in setOf("decline", "leave", "close")) returnToList()
+                        else {
+                            notice = if (outcome.isSuccess) "Community updated." else "Change not confirmed. Review the current community before trying again."
+                            retry++; candidateRetry++
+                        }
+                    } finally { busy = false }
+                }
+            }) { Text("Confirm") }
+        }, dismissButton = { TextButton(onClick = { decision = null }) { Text("Cancel") } })
+}
