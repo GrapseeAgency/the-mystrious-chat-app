@@ -117,6 +117,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.input.pointer.pointerInput
@@ -139,6 +140,9 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.constrainHeight
+import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -3010,13 +3014,14 @@ internal fun MirrorRoom(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Row(
+                    val inputShape = RoundedCornerShape(23.dp)
+                    MirrorComposerLayout(
                         Modifier
                             .weight(1f)
                             .heightIn(min = 48.dp)
-                            .clip(CircleShape)
+                            .clip(inputShape)
                             .background(BotanicalChrome.composerField)
-                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
+                            .border(1.dp, BotanicalChrome.composerRim, inputShape)
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -3123,19 +3128,17 @@ internal fun MirrorRoom(
                                 if (composerFocused) {
                                     drawRoundRect(
                                         color = composerFocusColor,
-                                        cornerRadius = CornerRadius(size.height / 2f, size.height / 2f),
+                                        cornerRadius = CornerRadius(23.dp.toPx()),
                                         style = Stroke(width = 2.dp.toPx()),
                                     )
                                 }
                             }
-                            .padding(horizontal = 4.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.Bottom,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
                     ) {
                         // paperclip: size-9 circle, size-5 dim glyph - toggles the tray
                         Box(
                             Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
                                 .clickable(enabled = !maskHoldsComposer(), role = androidx.compose.ui.semantics.Role.Button) { trayOpen = !trayOpen },
@@ -3145,7 +3148,7 @@ internal fun MirrorRoom(
                         }
                         Box {
                             Box(
-                                Modifier.size(42.dp).clip(CircleShape).clickable(
+                                Modifier.size(48.dp).clip(CircleShape).clickable(
                                     enabled = !maskHoldsComposer() && editing == null && !sending,
                                     role = androidx.compose.ui.semantics.Role.Button,
                                 ) { expressionMenuOpen = true },
@@ -3183,9 +3186,9 @@ internal fun MirrorRoom(
                                 )
                             }
                         }
-                        Box(Modifier.weight(1f).padding(bottom = 8.dp)) {
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 8.dp)) {
                             if (draftValue.text.isBlank()) {
-                                Text("Type here", color = MirrorArt.Faint, fontSize = 15.sp, lineHeight = 20.sp)
+                                Text("Type here", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 20.sp)
                             }
                             BasicTextField(
                                 value = draftValue,
@@ -3198,7 +3201,7 @@ internal fun MirrorRoom(
                                     }
                                 },
                                 textStyle = TextStyle(
-                                    color = MirrorArt.Text,
+                                    color = BotanicalChrome.text,
                                     fontSize = 15.sp,
                                     lineHeight = 20.sp,
                                 ),
@@ -3218,9 +3221,9 @@ internal fun MirrorRoom(
                         // camera: size-9 circle, size-5 dim glyph - the artboard photo button
                         Box(
                             Modifier
-                                .size(36.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
-                                .clickable(onClickLabel = "Take photo", onClick = { startCamera() }),
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Take photo", onClick = { startCamera() }),
                             contentAlignment = Alignment.Center,
                         ) {
                             MirrorLucideIcon("LCamera", tint = MirrorArt.Dim, modifier = Modifier.size(20.dp), description = "Camera")
@@ -3238,7 +3241,7 @@ internal fun MirrorRoom(
                     )
                     Box(
                         Modifier
-                            .size(44.dp)
+                            .size(48.dp)
                             .graphicsLayer { rotationZ = fabRotation }
                             .clip(CircleShape)
                             .background(BotanicalChrome.composerField)
@@ -4545,6 +4548,42 @@ private fun MirrorPinnedSheet(
 
 internal fun MirrorRoomStamp(iso: String): String =
     runCatching { ROOM_STAMP.format(Instant.parse(iso)) }.getOrDefault("")
+
+/** Measure the editor and its three actions without changing composition or IME focus. */
+@Composable
+private fun MirrorComposerLayout(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Layout(content = content, modifier = modifier) { children, constraints ->
+        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else constraints.constrainWidth(264.dp.roundToPx())
+        val gap = 4.dp.roundToPx()
+        val buttons = listOf(children[0], children[1], children[3]).map { child ->
+            child.measure(Constraints(maxWidth = width / 3, maxHeight = constraints.maxHeight))
+        }
+        val railHeight = buttons.maxOf { it.height }
+        val inlineEditorWidth = (width - buttons.sumOf { it.width } - 3 * gap).coerceAtLeast(0)
+        val separateRail = inlineEditorWidth < (104f * fontScale.coerceAtLeast(1f)).dp.roundToPx()
+        val editorWidth = if (separateRail) width else inlineEditorWidth
+        val editorMaxHeight = if (separateRail && constraints.hasBoundedHeight) {
+            (constraints.maxHeight - railHeight - gap).coerceAtLeast(0)
+        } else constraints.maxHeight
+        val editor = children[2].measure(Constraints(minWidth = editorWidth, maxWidth = editorWidth, maxHeight = editorMaxHeight))
+        val height = constraints.constrainHeight(if (separateRail) editor.height + gap + railHeight else maxOf(editor.height, railHeight))
+        layout(width, height) {
+            if (separateRail) {
+                editor.placeRelative(0, 0)
+                buttons.forEachIndexed { index, button ->
+                    val slot = width / 3
+                    button.placeRelative(index * slot + (slot - button.width) / 2, (height - button.height).coerceAtLeast(0))
+                }
+            } else {
+                var x = 0
+                listOf(buttons[0], buttons[1], editor, buttons[2]).forEach { child ->
+                    child.placeRelative(x, height - child.height)
+                    x += child.width + gap
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun MirrorRoomHeaderIcon(glyph: String, description: String, onClick: () -> Unit = {}) {

@@ -2196,6 +2196,51 @@ private enum MirrorBubbleText {
 }
 
 @MainActor
+/// Keeps one UIKit editor mounted when the action rail changes position.
+private struct MirrorComposerLayout: Layout {
+    let largeText: Bool
+    private let action: CGFloat = 44
+    private let gap: CGFloat = 4
+
+    private func metrics(_ width: CGFloat, _ parts: Subviews) -> (rail: Bool, editor: CGSize) {
+        let inline = max(0, width - action * 2 - gap * 2)
+        let rail = inline < (largeText ? 188 : 104)
+        let editor = parts[1].sizeThatFits(ProposedViewSize(width: rail ? width : inline, height: nil))
+        return (rail, editor)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 3 else { return .zero }
+        let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? 264
+        guard width > 0 else { return .zero }
+        let measured = metrics(width, subviews)
+        return CGSize(width: width, height: measured.rail
+            ? measured.editor.height + gap + action : max(action, measured.editor.height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 3, bounds.width > 0 else { return }
+        let measured = metrics(bounds.width, subviews)
+        // SwiftUI mirrors custom-layout positions for right-to-left locales.
+        func place(_ index: Int, x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
+            subviews[index].place(at: CGPoint(x: bounds.minX + x, y: bounds.minY + y),
+                                 anchor: .topLeading, proposal: ProposedViewSize(width: width, height: height))
+        }
+        if measured.rail {
+            place(1, x: 0, y: 0, width: bounds.width, height: measured.editor.height)
+            let y = bounds.height - action
+            let actionWidth = min(action, bounds.width / 2)
+            place(0, x: 0, y: y, width: actionWidth, height: action)
+            place(2, x: bounds.width - actionWidth, y: y, width: actionWidth, height: action)
+        } else {
+            place(0, x: 0, y: bounds.height - action, width: action, height: action)
+            place(1, x: action + gap, y: bounds.height - measured.editor.height,
+                  width: max(0, bounds.width - action * 2 - gap * 2), height: measured.editor.height)
+            place(2, x: bounds.width - action, y: bounds.height - action, width: action, height: action)
+        }
+    }
+}
+
 struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
@@ -2205,6 +2250,8 @@ struct MirrorRoomView: View {
     @State private var visibleReadIDs: Set<String> = []
     @State private var didInitialScroll = false
     @State private var readRevision = 0
+    @Environment(\.dynamicTypeSize) private var composerTextSize
+    @Environment(\.pulseRaisedContrast) private var composerHighContrast
     @Environment(\.scenePhase) private var scenePhase
     // Section 15 reduced-motion: the tray's spring dismissals gate through it.
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -2371,6 +2418,8 @@ struct MirrorRoomView: View {
                         Image(systemName: "chevron.left").font(.system(size: 20)).foregroundColor(MirrorArt.textSoft)
                             .frame(width: 44, height: 44)
                     }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Back to chats")
                     if let peer=headerPeer {
                         RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar,size:40,personID:peer.id).accessibilityHidden(true)
                     }else{
@@ -2614,15 +2663,18 @@ struct MirrorRoomView: View {
                 .padding(.horizontal, 12).padding(.vertical, 12)
             } else {
                 HStack(alignment: .bottom, spacing: 8) {
-                    HStack(spacing: 4) {
+                    let shape = RoundedRectangle(cornerRadius: 23, style: .continuous)
+                    let foreground = composerHighContrast ? Color.white : MirrorArt.text
+                    let secondary = composerHighContrast ? Color.white.opacity(0.88) : MirrorArt.dim
+                    MirrorComposerLayout(largeText: composerTextSize >= .xxxLarge) {
                         // paperclip: toggles the tray - the active state wears
                         // white/10 + the text tint (web paperclip language)
                         Button {
                             withAnimation(.pulse(.pulseSnappy, reduceMotion: reduceMotion)) { trayOpen.toggle() }
                         } label: {
                             Image(systemName: "paperclip").font(.system(size: 17))
-                                .foregroundColor(trayOpen ? MirrorArt.text : MirrorArt.dim)
-                                .frame(width: 36, height: 36)
+                                .foregroundColor(trayOpen ? foreground : secondary)
+                                .frame(width: 44, height: 44)
                                 .background(trayOpen ? Color.white.opacity(0.1) : Color.clear)
                                 .clipShape(Circle())
                         }
@@ -2631,25 +2683,26 @@ struct MirrorRoomView: View {
                         PulseComposerInput(text: Binding(get: { draft }, set: { draft = $0 }),
                             focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                             placeholder: "Type here", session: session,
-                            textColor: UIColor(MirrorArt.text), placeholderColor: UIColor(MirrorArt.dim), font: .systemFont(ofSize: 15))
-                            .padding(.vertical, 6)
+                            textColor: UIColor(foreground), placeholderColor: UIColor(secondary), font: .systemFont(ofSize: 15))
+                            .padding(.horizontal, 4).padding(.vertical, 6)
                         Button { requestMirrorCamera() } label: {
-                            Image(systemName: "camera").font(.system(size: 17)).foregroundColor(MirrorArt.dim)
-                                .frame(width: 36, height: 36)
+                            Image(systemName: "camera").font(.system(size: 17)).foregroundColor(secondary)
+                                .frame(width: 44, height: 44)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel("Camera")
                     }
                     .padding(.horizontal, 4).padding(.vertical, 6)
                     .frame(minHeight: 48)
-                    .background(MirrorArt.glass7)
+                    .background(composerHighContrast ? Color(red: 0.16, green: 0.12, blue: 0.10) : MirrorArt.glass7)
                     // web focus hairline: ring-2 inset ring-accent/45 over the WHOLE pill
                     .overlay(
-                        Capsule().strokeBorder(MirrorArt.accent.opacity(0.45), lineWidth: 2)
-                            .opacity(composerFocused ? 1 : 0)
+                        shape.strokeBorder(MirrorArt.accent.opacity(composerHighContrast ? 0.9 : 0.45), lineWidth: 2)
+                            .opacity(composerFocused ? 1 : 0).allowsHitTesting(false)
                     )
-                    .overlay(Capsule().strokeBorder(MirrorArt.hairline, lineWidth: 1))
-                    .clipShape(Capsule())
+                    .overlay(shape.strokeBorder(composerHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline,
+                                                lineWidth: 1).allowsHitTesting(false))
+                    .clipShape(shape)
 
                     Button {
                         if hasSendPayload {
