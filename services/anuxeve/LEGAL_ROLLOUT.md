@@ -111,9 +111,14 @@ different cover and shared group photos. Eligible message rows keep only the
 existing deleted-message marker and structural identity; message media,
 poll text, rich payload, one-use media grants and queued alerts are removed.
 Mask linkage is preserved so an existing anonymous marker cannot expose the
-author. An authored root with still-live replies is deferred because the
-ordinary deletion trigger and native caches cascade through the whole
-thread. Do not mark this stage complete if deferred messages remain.
+author. Ordinary deletion still retires the thread. An account erasure can
+instead redact its root in place only with the same processing receipt and
+a separate, request-specific preservation review. The worker locks the room
+and exact authored row, requires the author's own replies to have been
+scrubbed first, and leaves the other authors' rows and payloads intact.
+No intake route writes that review. The database independently rejects
+unreviewed or malformed marker transitions. Do not mark this stage complete
+if deferred messages remain.
 
 The native thread page and bounded history window now support a read-only
 `retainedThread=1` request. A marked root must already be scrubbed, be
@@ -132,9 +137,9 @@ view-once media, and other attachment lanes are unchanged. Plain text and
 CSV have an in-app preview and voice has foreground-only playback using the
 same scoped bytes and renewable access checks. Neither exports a file or
 falls back to cached bytes. PDF, archive and binary previews remain closed.
-Do not produce these markers until the remaining reply attachment types have
-matching access contracts and the database can redact a root without
-cascading through other people's replies.
+Do not approve retention for live use until the remaining attachment types
+have matching access contracts and the authorization, lifecycle, and rollout
+conditions are satisfied. No account or room is removed by this primitive.
 
 Full erasure still needs a lifecycle coordinator to fence new sign-ins,
 in-flight writes and deferred sends; a thread-preserving strategy for

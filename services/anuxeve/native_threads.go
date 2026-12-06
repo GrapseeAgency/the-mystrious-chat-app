@@ -52,6 +52,7 @@ func (root nativeThreadReadRoot) readable(now time.Time) bool {
 }
 
 const nativeRetainedThreadPredicate = `p.deleted_at IS NOT NULL AND p.native_account_erased_at IS NOT NULL
+  AND p.native_retained_thread_operation IS NOT NULL
   AND EXISTS (SELECT 1 FROM messages child
    WHERE child.room_id=p.room_id AND child.native_parent_id=p.id
    AND child.sender_id<>p.sender_id

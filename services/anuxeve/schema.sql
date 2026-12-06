@@ -1070,9 +1070,13 @@ DROP TRIGGER IF EXISTS anuxeve_thread_reply_guard ON messages;
 CREATE TRIGGER anuxeve_thread_reply_guard BEFORE INSERT ON messages
  FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_thread_reply();
 
+-- Explicit, separately reviewed account-erasure markers are not ordinary
+-- message deletes. Only the guarded transition below can create one.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_retained_thread_operation text;
 CREATE OR REPLACE FUNCTION anuxeve_retire_thread_replies() RETURNS trigger LANGUAGE plpgsql AS $thread$
 BEGIN
  IF NEW.native_parent_id IS NULL AND OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL
+    AND NEW.native_retained_thread_operation IS NULL
     AND (NEW.expires_at IS NULL OR NEW.expires_at>NEW.deleted_at) THEN
   WITH gone AS (
    UPDATE messages SET body='Deleted message',effect='none', deleted_at=NEW.deleted_at,
@@ -2056,10 +2060,79 @@ BEGIN;
 -- Intake cannot set this state. No public route or service worker starts
 -- processing until the full account lifecycle has an approved coordinator.
 ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_started_at timestamptz;
+-- This approval is per request and cannot be set by intake or a client.
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS thread_preservation_reviewed_at timestamptz;
 
 -- Distinguish thoroughly scrubbed rows from legacy soft deletes, which
 -- may still have rich metadata or related payload rows.
 ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
 CREATE INDEX IF NOT EXISTS messages_native_account_erasure_idx ON messages(sender_id,id)
  WHERE native_account_erased_at IS NULL;
+CREATE INDEX IF NOT EXISTS messages_native_erasure_children_idx ON messages(native_parent_id,room_id,sender_id)
+ WHERE native_parent_id IS NOT NULL;
+
+-- Fence the one transition that may skip ordinary reply retirement. A
+-- marker is permanent, carries no original message content, and cannot
+-- be inserted as a new message or moved to another account or room.
+CREATE OR REPLACE FUNCTION anuxeve_validate_retained_thread() RETURNS trigger LANGUAGE plpgsql AS $retain$
+BEGIN
+ IF TG_OP='INSERT' THEN
+  IF NEW.native_retained_thread_operation IS NOT NULL THEN
+   RAISE EXCEPTION 'Retained threads must be scrubbed in place' USING ERRCODE='PTR01';
+  END IF;
+  RETURN NEW;
+ END IF;
+ IF OLD.native_retained_thread_operation IS NOT NULL AND
+   (NEW.native_retained_thread_operation IS DISTINCT FROM OLD.native_retained_thread_operation OR
+    NEW.sender_id IS DISTINCT FROM OLD.sender_id OR NEW.room_id IS DISTINCT FROM OLD.room_id OR
+    NEW.id IS DISTINCT FROM OLD.id OR NEW.native_account_erased_at IS DISTINCT FROM OLD.native_account_erased_at OR
+    NEW.deleted_at IS DISTINCT FROM OLD.deleted_at OR NEW.expires_at IS DISTINCT FROM OLD.expires_at OR
+    NEW.created_at IS DISTINCT FROM OLD.created_at) THEN
+  RAISE EXCEPTION 'Retained thread identity is immutable' USING ERRCODE='PTR01';
+ END IF;
+ IF NEW.native_retained_thread_operation IS NULL THEN RETURN NEW; END IF;
+
+ IF NEW.deleted_at IS NULL OR NEW.native_account_erased_at IS NULL OR NEW.native_parent_id IS NOT NULL OR
+    NEW.body IS DISTINCT FROM 'Deleted message' OR NEW.effect IS DISTINCT FROM 'none' OR
+    NEW.file_name IS NOT NULL OR NEW.media_type IS NOT NULL OR NEW.media_size IS NOT NULL OR
+    NEW.reply_to_id IS NOT NULL OR NEW.pinned_by IS NOT NULL OR NEW.pinned_at IS NOT NULL OR
+    NEW.native_kind IS NOT NULL OR NEW.native_rich_payload IS NOT NULL OR NEW.duration_ms IS NOT NULL OR
+    NEW.native_view_once OR NEW.native_viewed_at IS NOT NULL OR NEW.native_viewed_by IS NOT NULL OR
+    NEW.native_view_grant_hash IS NOT NULL OR NEW.native_view_session_hash IS NOT NULL OR
+    NEW.native_view_grant_until IS NOT NULL OR NEW.request_digest IS NOT NULL OR NEW.native_request_digest IS NOT NULL THEN
+  RAISE EXCEPTION 'Retained root is not scrubbed' USING ERRCODE='PTR01';
+ END IF;
+ IF OLD.native_retained_thread_operation IS NOT NULL THEN RETURN NEW; END IF;
+ IF OLD.deleted_at IS NOT NULL OR OLD.native_account_erased_at IS NOT NULL OR
+    NEW.sender_id IS DISTINCT FROM OLD.sender_id OR NEW.room_id IS DISTINCT FROM OLD.room_id OR
+    NEW.id IS DISTINCT FROM OLD.id OR NEW.expires_at IS DISTINCT FROM OLD.expires_at OR
+    (NEW.expires_at IS NOT NULL AND NEW.expires_at<=clock_timestamp()) THEN
+  RAISE EXCEPTION 'Invalid retained root transition' USING ERRCODE='PTR01';
+ END IF;
+ PERFORM 1 FROM native_account_deletion_requests r WHERE r.owner_id=NEW.sender_id
+  AND r.operation_id=NEW.native_retained_thread_operation
+  AND r.processing_started_at<=clock_timestamp() AND r.thread_preservation_reviewed_at<=clock_timestamp()
+  FOR SHARE;
+ IF NOT FOUND OR EXISTS (
+   SELECT 1 FROM sessions WHERE account_id=NEW.sender_id AND revoked_at IS NULL AND expires_at>clock_timestamp()
+  ) OR EXISTS (
+   SELECT 1 FROM native_scheduled_messages WHERE owner_id=NEW.sender_id AND sent_at IS NULL AND cancelled_at IS NULL
+  ) THEN
+  RAISE EXCEPTION 'Retained thread operation is not authorized' USING ERRCODE='PTR01';
+ END IF;
+ IF EXISTS (
+   SELECT 1 FROM messages c WHERE c.native_parent_id=NEW.id AND
+    (c.room_id<>NEW.room_id OR (c.sender_id=NEW.sender_id AND c.native_account_erased_at IS NULL))
+  ) OR NOT EXISTS (
+   SELECT 1 FROM messages c WHERE c.native_parent_id=NEW.id AND c.room_id=NEW.room_id
+    AND c.sender_id<>NEW.sender_id AND c.deleted_at IS NULL
+    AND (c.expires_at IS NULL OR c.expires_at>clock_timestamp())
+  ) THEN
+  RAISE EXCEPTION 'Retained replies are outside the reviewed scope' USING ERRCODE='PTR01';
+ END IF;
+ RETURN NEW;
+END $retain$;
+DROP TRIGGER IF EXISTS anuxeve_retained_thread_guard ON messages;
+CREATE TRIGGER anuxeve_retained_thread_guard BEFORE INSERT OR UPDATE ON messages
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_validate_retained_thread();
 COMMIT;
