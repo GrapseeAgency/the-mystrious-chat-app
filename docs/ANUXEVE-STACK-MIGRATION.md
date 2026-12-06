@@ -109,3 +109,30 @@ A matching digest ties the file to the supplied manifest, not to a proven
 original or authorized room membership. This does not make attachments
 available to anyone, restore expired data, import media, or authorize a
 production cutover.
+
+### Check the reviewed destination account map (read only)
+
+After the SQLite coverage check and human ownership review, the Go service's
+`history-target-preflight` command can inspect the corresponding destination
+on a separately approved rehearsal connection. Give the command the same
+private account-map bytes on standard input. Supply the independently
+recorded backup digest as `ANUXEVE_HISTORY_SOURCE_SHA256` and exact reviewed
+map-file digest as `ANUXEVE_HISTORY_OWNER_MAP_SHA256`. The tool refuses a
+changed map, a mismatched snapshot, duplicate IDs, or unknown fields before
+opening a database connection.
+
+Set `ANUXEVE_HISTORY_TARGET_DATABASE_URL` to a dedicated least-privilege
+PostgreSQL URL with an explicit role, host and database, and set
+`ANUXEVE_HISTORY_TARGET_DATABASE` to the expected database name. No normal API
+database setting, service reference, or URI query override is used. Verify
+the host and database independently; a matching database name is not proof
+of the server's identity. Use a verified TLS connection for a remote target.
+
+The command checks the target schema and mapped IDs in one read-only
+snapshot, returning only aggregate counts for missing accounts and pending
+or started deletion requests. No legacy IDs, destination IDs, contents, or
+credentials are printed. Exit 0 means the nominated accounts passed these
+specific snapshot checks only; exit 1 means blockers or an unconfirmed read;
+exit 2 means invalid or unreviewed map input. It cannot verify identity
+ownership, original backup coverage, target record conflicts, or the
+subsequent cutover. It never imports, writes, migrates, or starts the service.
