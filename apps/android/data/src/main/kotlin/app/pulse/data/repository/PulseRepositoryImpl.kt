@@ -5758,6 +5758,10 @@ class PulseRepositoryImpl constructor(
     // R2-A - round-2 parity (automations · webhooks · recap · privacy · photo)
 
     private val roomPrivacyWrites = SettingsWriteQueue(scope)
+    private data class ScreenPrivacyReview(val binding: SignedGatewayBinding,
+        val room: String, val original: String, val remoteOn: Boolean, val revision: String, val reviewedAt: Long)
+    private val screenPrivacyReview = java.util.concurrent.atomic.AtomicReference<ScreenPrivacyReview?>()
+
     override fun observePersonalScreenPrivacy(conversationId: String) = prefsLocalStore.roomPrivacy.observe(conversationId)
     override suspend fun setMyScreenPrivacy(conversationId: String, on: Boolean): Result<Unit> = writePersonalPrivacy(conversationId, on)
     override suspend fun retryPersonalScreenPrivacy(conversationId: String): Result<Unit> = writePersonalPrivacy(conversationId, null)
@@ -5767,6 +5771,14 @@ class PulseRepositoryImpl constructor(
         val epoch = attachmentSession
         fun owns() = viewerId == owner && attachmentSession == epoch
         val binding = captureSignedGateway()?.takeIf { it.account.owner == owner && it.account.epoch == epoch }
+        // Only an explicit retry can acknowledge a conflict already shown to the user.
+        val confirmation = if (on == null) screenPrivacyReview.get()?.takeIf {
+            it.room == room && it.binding.account == binding?.account && signedGatewayCurrent(it.binding) &&
+                System.nanoTime() - it.reviewedAt < 120_000_000_000L
+        } else {
+            screenPrivacyReview.get()?.takeIf { it.room == room }?.let { screenPrivacyReview.compareAndSet(it, null) }
+            null
+        }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         return roomPrivacyWrites.submit(
             prepare = {
@@ -5782,17 +5794,75 @@ class PulseRepositoryImpl constructor(
                     "Your local screen-security choice is kept. Sign in and retry syncing it."))
                 else withRoomMutation(room, binding) { _, _ ->
                     if (!prefsLocalStore.roomPrivacy.current(ticket)) Result.success(Unit)
-                    else when (val response = inSignedGateway(binding) { it.setMyScreenPrivacy(room, owner, ticket.on) }) {
-                        is PulseResult.Success -> {
-                            requireSignedRoomRead(binding)
-                            prefsLocalStore.roomPrivacy.acknowledge(ticket, ticket.on) { signedGatewayCurrent(binding) }
-                            Result.success(Unit)
-                        }
-                        is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
-                    }
+                    else synchronizePersonalScreenPrivacy(binding, ticket, confirmation)
                 }
             },
         ).await()
+    }
+
+    private suspend fun synchronizePersonalScreenPrivacy(binding: SignedGatewayBinding,
+        requested: app.pulse.data.local.RoomPrivacyLocalStore.Write, confirmation: ScreenPrivacyReview?): Result<Unit> {
+        val room = requested.room
+        val owner = binding.account.owner
+        val journal = prefsLocalStore.roomPrivacy
+        val state = when (val result = inSignedGateway(binding) { it.reviewedPersonalPrivacy(room, owner) }) {
+            is PulseResult.Success -> result.value
+            is PulseResult.Failure -> return Result.failure(if (result.status == 404)
+                IllegalStateException("This server couldn't confirm reviewed screen security. Your local choice is kept.")
+                else apiExceptionOf(result))
+        }
+        requireSignedRoomRead(binding)
+        // A queued retry may have captured the ticket before the first send bound it.
+        var ticket = journal.pending(room)?.takeIf { it.id == requested.id } ?: return Result.success(Unit)
+        fun conflict(): Result<Unit> {
+            screenPrivacyReview.set(ScreenPrivacyReview(binding, room, ticket.id, state.on, state.revision, System.nanoTime()))
+            val server = if (state.on) "on" else "off"
+            return Result.failure(IllegalStateException(
+                "Server screen security is $server. Your local choice is kept. Tap Retry to apply it to the server."))
+        }
+        fun clearReview() {
+            screenPrivacyReview.get()?.takeIf { it.room == room && it.original == ticket.id }?.let {
+                screenPrivacyReview.compareAndSet(it, null)
+            }
+        }
+        if ((ticket.remoteRevision == null && state.on == ticket.on) ||
+            (ticket.remoteRevision != null && state.operation == ticket.id &&
+                state.previous == ticket.remoteRevision && state.on == ticket.on)) {
+            journal.acknowledge(ticket, ticket.on) { signedGatewayCurrent(binding) }
+            clearReview()
+            return Result.success(Unit)
+        }
+        if (confirmation != null && confirmation.original == ticket.id &&
+            confirmation.revision == state.revision && confirmation.remoteOn == state.on &&
+            screenPrivacyReview.compareAndSet(confirmation, null)) {
+            ticket = journal.restageReviewed(ticket, state.on, state.revision) { signedGatewayCurrent(binding) }
+                ?: return Result.success(Unit)
+        }
+        val revision = if (ticket.remoteRevision != null) {
+            val pinned = checkNotNull(ticket.remoteRevision)
+            if (pinned != state.revision) return conflict()
+            pinned
+        } else {
+            if (state.on != ticket.reviewedOn) return conflict()
+            if (!journal.bindRemote(ticket, state.revision) { signedGatewayCurrent(binding) }) return Result.success(Unit)
+            state.revision
+        }
+        requireSignedRoomRead(binding)
+        if (!journal.current(ticket)) return Result.success(Unit)
+        return when (val result = inSignedGateway(binding) {
+            it.setReviewedPersonalPrivacy(room, owner, ticket.on, revision, ticket.id)
+        }) {
+            is PulseResult.Success -> {
+                requireSignedRoomRead(binding)
+                journal.acknowledge(ticket, ticket.on) { signedGatewayCurrent(binding) }
+                clearReview()
+                Result.success(Unit)
+            }
+            is PulseResult.Failure -> if (result.status == 409) {
+                clearReview()
+                Result.failure(IllegalStateException("Server screen security changed. Tap Retry to see the new setting before applying yours."))
+            } else Result.failure(apiExceptionOf(result))
+        }
     }
 
     override suspend fun setGroupPhoto(conversationId: String, photoPath: String): Result<Unit> = withRoomMutation(conversationId) { owner, epoch ->

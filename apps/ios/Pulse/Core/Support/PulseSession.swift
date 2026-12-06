@@ -1616,14 +1616,55 @@ public final class PulseSession: ObservableObject {
             guard let self, !Task.isCancelled,
                   self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
                   let prefs = self.prefs, prefs.viewer?.id == owner else { return }
+            var intent = ticket
             do {
                 guard try prefs.currentScreenPrivacy(ticket, api: client) else { return }
-                let confirmed = try await client.setMyScreenPrivacy(ticket.room, on: ticket.on)
+                let state = try await client.reviewedPersonalScreenPrivacy(ticket.room)
+                guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                      let latest = try prefs.currentScreenPrivacyTicket(ticket, api: client) else { return }
+                intent = latest
+                let operation = intent.id.uuidString.lowercased()
+                if (intent.remoteRevision == nil && state.screenPrivacy == intent.on) ||
+                   (intent.remoteRevision != nil && state.operationId == operation &&
+                    state.previousRevision == intent.remoteRevision && state.screenPrivacy == intent.on) {
+                    try prefs.acknowledgeScreenPrivacy(intent, on: intent.on)
+                    return
+                }
+                if let revised = try prefs.restageReviewedScreenPrivacy(intent, confirmed: ticket,
+                    on: state.screenPrivacy, revision: state.revision, api: client) {
+                    intent = revised
+                }
+                let revision: String
+                if let original = intent.remoteRevision {
+                    guard original == state.revision else {
+                        prefs.noteScreenPrivacyConflict(intent, on: state.screenPrivacy, revision: state.revision)
+                        return
+                    }
+                    revision = original
+                } else {
+                    guard state.screenPrivacy == intent.reviewedOn else {
+                        prefs.noteScreenPrivacyConflict(intent, on: state.screenPrivacy, revision: state.revision)
+                        return
+                    }
+                    guard try prefs.bindRemoteScreenPrivacy(intent, revision: state.revision, api: client) else { return }
+                    revision = state.revision
+                }
+                guard !Task.isCancelled,
+                      self.ownsSignedRoomRead(client, generation: epoch, store: accountStore),
+                      try prefs.currentScreenPrivacy(intent, api: client) else { return }
+                let receipt = try await client.setReviewedPersonalScreenPrivacy(intent.room, on: intent.on,
+                    expected: revision, operation: intent.id.uuidString.lowercased())
                 guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
-                try prefs.acknowledgeScreenPrivacy(ticket, on: confirmed)
+                try prefs.acknowledgeScreenPrivacy(intent, on: receipt.screenPrivacy)
             } catch {
                 guard !Task.isCancelled, self.ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
-                prefs.noteScreenPrivacyFailure(ticket)
+                let message: String?
+                switch (error as? PulseAPIClient.Failure)?.status {
+                case 409?: message = "Server screen security changed. Tap Retry to see the new setting before applying yours."
+                case 404?: message = "This server couldn't confirm reviewed screen security. Your local choice is kept."
+                default: message = nil
+                }
+                prefs.noteScreenPrivacyFailure(intent, reason: message)
             }
         }
     }

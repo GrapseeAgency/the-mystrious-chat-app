@@ -6648,6 +6648,52 @@ public struct PulseAPIClient: Sendable {
         return result.conversation
     }
 
+    struct ReviewedPersonalScreenPrivacy: Decodable {
+        let privacyVersion: Int
+        let userId, conversationId: String
+        let screenPrivacy: Bool
+        let revision: String
+        let operationId, previousRevision: String?
+    }
+
+    private func validatePersonalScreenPrivacy(_ result: ReviewedPersonalScreenPrivacy,
+                                               room: String) throws -> ReviewedPersonalScreenPrivacy {
+        let revisionFormat = #"^(0|[a-f0-9]{32})$"#
+        guard result.privacyVersion == 2, result.userId == userId, result.conversationId == room,
+              result.revision.range(of: revisionFormat, options: .regularExpression) != nil else {
+            throw Failure(kind: .validation, message: "The signed screen privacy response did not match this chat.")
+        }
+        if let operation = result.operationId {
+            guard operation.range(of: #"^[A-Za-z0-9_-]{16,128}$"#, options: .regularExpression) != nil,
+                  let previous = result.previousRevision, previous != result.revision,
+                  previous.range(of: revisionFormat, options: .regularExpression) != nil else {
+                throw Failure(kind: .validation, message: "The screen privacy receipt did not match.")
+            }
+        } else if result.previousRevision != nil {
+            throw Failure(kind: .validation, message: "The screen privacy receipt was incomplete.")
+        }
+        return result
+    }
+
+    func reviewedPersonalScreenPrivacy(_ room: String) async throws -> ReviewedPersonalScreenPrivacy {
+        let result: ReviewedPersonalScreenPrivacy = try await signedFreshRead("/api/conversations/\(q(room))/screen-privacy/reviewed")
+        return try validatePersonalScreenPrivacy(result, room: room)
+    }
+
+    func setReviewedPersonalScreenPrivacy(_ room: String, on: Bool, expected: String,
+                                           operation: String) async throws -> ReviewedPersonalScreenPrivacy {
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in again.")
+        }
+        let data = try await patchRaw("/api/conversations/\(q(room))/screen-privacy/reviewed",
+            body: ["userId": userId, "on": on, "reviewedRevision": expected, "operationId": operation], rejectsRedirects: true)
+        let result = try validatePersonalScreenPrivacy(decoder.decode(ReviewedPersonalScreenPrivacy.self, from: data), room: room)
+        guard result.screenPrivacy == on, result.operationId == operation, result.previousRevision == expected else {
+            throw Failure(kind: .validation, message: "The screen privacy receipt did not match the reviewed change.")
+        }
+        return result
+    }
+
     /// PATCH /api/conversations/{id}/screen-privacy { userId, on }
     /// → the viewer's personal veil flag (participant-only, R42).
     public func setMyScreenPrivacy(_ conversationId: String, on: Bool) async throws -> Bool {

@@ -31,8 +31,11 @@ internal class RoomPrivacyLocalStore(private val storage: DataStore<Preferences>
          * ("intent") or whether it is a migrated cache row that cannot prove
          * one ("migration-cache"). Default keeps old JSON parsing. */
         val origin: String = ORIGIN_INTENT,
+        val reviewedOn: Boolean? = null,
+        val remoteRevision: String? = null,
     )
-    data class Write(val room: String, val id: String, val on: Boolean)
+    data class Write(val room: String, val id: String, val on: Boolean,
+                     val reviewedOn: Boolean? = null, val remoteRevision: String? = null)
     data class Read(val room: String, val revision: String?, val origin: String? = null)
     private fun key(room: String) = stringPreferencesKey("room.privacy.v1." +
         java.security.MessageDigest.getInstance("SHA-256").digest(room.toByteArray(Charsets.UTF_8))
@@ -44,6 +47,7 @@ internal class RoomPrivacyLocalStore(private val storage: DataStore<Preferences>
         PulseJson.decodeFromString(Entry.serializer(), it).also { entry ->
             java.util.UUID.fromString(entry.revision)
             entry.pending?.let(java.util.UUID::fromString)
+            check(entry.remoteRevision == null || remoteToken.matches(entry.remoteRevision))
         }.let { entry ->
             // Section 13 item 6 - a row persisted before origin tracking cannot
             // prove which explicit user intent produced it, so it classifies as
@@ -51,6 +55,7 @@ internal class RoomPrivacyLocalStore(private val storage: DataStore<Preferences>
             if (raw.containsKey("origin")) entry else entry.copy(origin = ORIGIN_MIGRATION_CACHE)
         }
     }
+    private val remoteToken = Regex("0|[a-f0-9]{32}")
     private fun id() = java.util.UUID.randomUUID().toString()
 
     /**
@@ -91,18 +96,50 @@ internal class RoomPrivacyLocalStore(private val storage: DataStore<Preferences>
         return Read(room, entry?.revision, entry?.origin)
     }
     suspend fun pending(room: String): Write? = read(storage.data.first(), room)?.let { entry ->
-        entry.pending?.let { Write(room, it, entry.on) }
+        entry.pending?.let { Write(room, it, entry.on, entry.reviewedOn, entry.remoteRevision) }
     }
     suspend fun current(write: Write): Boolean = read(storage.data.first(), write.room)?.pending == write.id
     suspend fun stage(room: String, on: Boolean, owns: () -> Boolean): Write {
         val token = id()
+        var reviewed = true
         storage.edit { prefs ->
             if (!owns()) throw CancellationException("Screen-security session ended")
-            read(prefs, room) // do not silently replace a corrupt journal
-            prefs[key(room)] = entryJson.encodeToString(Entry.serializer(), Entry(on, token, token, ORIGIN_INTENT))
+            reviewed = read(prefs, room)?.on ?: true // never silently replace a corrupt journal
+            prefs[key(room)] = entryJson.encodeToString(Entry.serializer(),
+                Entry(on, token, token, ORIGIN_INTENT, reviewedOn = reviewed))
         }
-        return Write(room, token, on)
+        return Write(room, token, on, reviewedOn = reviewed)
     }
+
+    suspend fun bindRemote(write: Write, revision: String, owns: () -> Boolean): Boolean {
+        check(remoteToken.matches(revision))
+        var bound = false
+        storage.edit { prefs ->
+            if (!owns()) throw CancellationException("Screen-security session ended")
+            val entry = read(prefs, write.room) ?: return@edit
+            if (entry.pending != write.id || entry.on != write.on ||
+                (entry.remoteRevision != null && entry.remoteRevision != revision)) return@edit
+            prefs[key(write.room)] = entryJson.encodeToString(Entry.serializer(), entry.copy(remoteRevision = revision))
+            bound = true
+        }
+        return bound
+    }
+
+    suspend fun restageReviewed(write: Write, remoteOn: Boolean, revision: String, owns: () -> Boolean): Write? {
+        check(remoteToken.matches(revision))
+        val next = Write(write.room, id(), write.on, remoteOn, revision)
+        var committed = false
+        storage.edit { prefs ->
+            if (!owns()) throw CancellationException("Screen-security session ended")
+            val entry = read(prefs, write.room) ?: return@edit
+            if (entry.pending != write.id || entry.on != write.on) return@edit
+            prefs[key(write.room)] = entryJson.encodeToString(Entry.serializer(),
+                Entry(next.on, next.id, next.id, ORIGIN_INTENT, remoteOn, revision))
+            committed = true
+        }
+        return next.takeIf { committed }
+    }
+
     suspend fun acknowledge(write: Write, confirmed: Boolean, owns: () -> Boolean) {
         check(confirmed == write.on) { "Personal screen security was not confirmed" }
         storage.edit { prefs ->

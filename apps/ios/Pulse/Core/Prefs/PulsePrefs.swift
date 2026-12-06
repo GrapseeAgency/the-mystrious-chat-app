@@ -680,12 +680,22 @@ public final class PulsePrefs: ObservableObject {
     // R2-B R42 - personal screen-security veil
 
     private var screenPrivacyJournal: PulseScreenPrivacyJournal { PulseScreenPrivacyJournal(defaults: defaults) }
+    private struct ScreenPrivacyReview {
+        let owner, room: String
+        let operation: UUID
+        let on: Bool
+        let revision: String
+        let reviewedAt: TimeInterval
+    }
+    private var screenPrivacyReview: ScreenPrivacyReview?
+
 
     /// The scoped value and retry ticket commit before transport is scheduled.
     public func setScreenPrivacy(conversationId: String, on: Bool) {
         refreshSettingsOwner()
         guard let owner = settingsOwnerKey else { return }
         do {
+            if screenPrivacyReview?.room == conversationId { screenPrivacyReview = nil }
             let ticket = try screenPrivacyJournal.stage(owner: owner, room: conversationId, on: on)
             refreshScreenPrivacy(owner: owner)
             screenPrivacyNotes[conversationId] = nil
@@ -699,7 +709,15 @@ public final class PulsePrefs: ObservableObject {
         refreshSettingsOwner()
         guard let owner = settingsOwnerKey else { return }
         do {
-            if let ticket = try screenPrivacyJournal.pending(owner: owner, room: conversationId) { patchScreenPrivacy?(ticket) }
+            if var ticket = try screenPrivacyJournal.pending(owner: owner, room: conversationId) {
+                if let review = screenPrivacyReview, review.owner == owner, review.room == conversationId,
+                   review.operation == ticket.id, screenPrivacyNotes[conversationId] != nil,
+                   ProcessInfo.processInfo.systemUptime - review.reviewedAt < 120 {
+                    ticket.confirmedOtherDeviceRevision = review.revision
+                    ticket.confirmedOtherDeviceChoice = review.on
+                }
+                patchScreenPrivacy?(ticket)
+            }
         } catch {
             refreshScreenPrivacy(owner: owner)
             screenPrivacyNotes[conversationId] = "Saved screen-security choices could not be read. Nothing was discarded."
@@ -709,7 +727,7 @@ public final class PulsePrefs: ObservableObject {
         refreshSettingsOwner()
         guard let owner = settingsOwnerKey else { return }
         refreshScreenPrivacy(owner: owner)
-        if screenPrivacyReadError == nil { screenPrivacyNotes = [:] }
+        if screenPrivacyReadError == nil { screenPrivacyNotes = [:]; screenPrivacyReview = nil }
     }
     func screenPrivacyRead(conversationId: String) -> PulseScreenPrivacyRead? {
         refreshSettingsOwner()
@@ -738,17 +756,52 @@ public final class PulsePrefs: ObservableObject {
         do { return try screenPrivacyJournal.current(ticket) }
         catch { refreshScreenPrivacy(owner: ticket.owner); throw error }
     }
+    func currentScreenPrivacyTicket(_ requested: PulseScreenPrivacyTicket, api: PulseAPIClient) throws -> PulseScreenPrivacyTicket? {
+        guard try currentScreenPrivacy(requested, api: api),
+              let ticket = try screenPrivacyJournal.pending(owner: requested.owner, room: requested.room),
+              ticket.id == requested.id else { return nil }
+        return ticket
+    }
+
+    func noteScreenPrivacyConflict(_ ticket: PulseScreenPrivacyTicket, on: Bool, revision: String) {
+        guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner,
+              (try? screenPrivacyJournal.current(ticket)) == true else { return }
+        screenPrivacyReview = ScreenPrivacyReview(owner: ticket.owner, room: ticket.room, operation: ticket.id,
+            on: on, revision: revision, reviewedAt: ProcessInfo.processInfo.systemUptime)
+        screenPrivacyNotes[ticket.room] = "Server screen security is \(on ? "on" : "off"). Your local choice is kept. Tap Retry to apply it to the server."
+    }
+
+    func restageReviewedScreenPrivacy(_ ticket: PulseScreenPrivacyTicket, confirmed: PulseScreenPrivacyTicket,
+                                     on: Bool, revision: String, api: PulseAPIClient) throws -> PulseScreenPrivacyTicket? {
+        guard confirmed.confirmedOtherDeviceRevision == revision, confirmed.confirmedOtherDeviceChoice == on,
+              let review = screenPrivacyReview, review.owner == ticket.owner, review.room == ticket.room,
+              review.operation == ticket.id, review.revision == revision, review.on == on,
+              ProcessInfo.processInfo.systemUptime - review.reviewedAt < 120,
+              try currentScreenPrivacy(ticket, api: api) else { return nil }
+        screenPrivacyReview = nil
+        return try screenPrivacyJournal.restageReviewed(ticket, on: on, revision: revision)
+    }
+
+    func bindRemoteScreenPrivacy(_ ticket: PulseScreenPrivacyTicket, revision: String, api: PulseAPIClient) throws -> Bool {
+        guard try currentScreenPrivacy(ticket, api: api) else { return false }
+        return try screenPrivacyJournal.bindRemote(ticket, revision: revision)
+    }
+
     func acknowledgeScreenPrivacy(_ ticket: PulseScreenPrivacyTicket, on: Bool) throws {
         guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner else { throw CancellationError() }
         do { try screenPrivacyJournal.acknowledge(ticket, on: on) }
         catch { refreshScreenPrivacy(owner: ticket.owner); throw error }
         refreshScreenPrivacy(owner: ticket.owner)
-        if !screenPrivacyPending.contains(ticket.room) { screenPrivacyNotes[ticket.room] = nil }
+        if !screenPrivacyPending.contains(ticket.room) {
+            screenPrivacyNotes[ticket.room] = nil
+            if screenPrivacyReview?.operation == ticket.id { screenPrivacyReview = nil }
+        }
     }
-    func noteScreenPrivacyFailure(_ ticket: PulseScreenPrivacyTicket) {
+    func noteScreenPrivacyFailure(_ ticket: PulseScreenPrivacyTicket, reason: String? = nil) {
         guard settingsOwnerKey == ticket.owner, loadedSettingsOwner == ticket.owner,
               (try? screenPrivacyJournal.current(ticket)) == true else { return }
-        screenPrivacyNotes[ticket.room] = "Saved on this device; server confirmation is pending. Retry when connected."
+        if screenPrivacyReview?.operation == ticket.id { screenPrivacyReview = nil }
+        screenPrivacyNotes[ticket.room] = reason ?? "Saved on this device; server confirmation is pending. Retry when connected."
     }
     private func refreshScreenPrivacy(owner: String) {
         do {
@@ -1115,6 +1168,7 @@ public final class PulsePrefs: ObservableObject {
         screenPrivacy = [:]
         screenPrivacyPending = []
         screenPrivacyNotes = [:]
+        screenPrivacyReview = nil
         screenPrivacyReadError = nil
         screenPrivacyOrigins = [:]
         screenPrivacyActivation = UUID()

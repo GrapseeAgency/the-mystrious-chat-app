@@ -335,14 +335,11 @@ func (s *server) nativeSetScreenPrivacy(w http.ResponseWriter, r *http.Request) 
  if err := lockRoom(ctx, tx, r, owner, room, false); err != nil {
   return err
  }
- if _, err := tx.ExecContext(ctx, `WITH changed AS (
-  INSERT INTO native_room_screen_privacy(room_id,account_id,enabled)
-  VALUES ($1,$2,$3)
-  ON CONFLICT(room_id,account_id) DO UPDATE SET enabled=EXCLUDED.enabled
-  WHERE native_room_screen_privacy.enabled IS DISTINCT FROM EXCLUDED.enabled
-  RETURNING account_id
- ) INSERT INTO account_events(account_id) SELECT account_id FROM changed`, room, owner, *input.On); err != nil {
+ if changed, err := writePersonalPrivacyValue(ctx, tx, room, owner, *input.On); err != nil {
   return err
+ } else if changed {
+  // Legacy writes must invalidate reviewed native operations too.
+  if _, err := replacePersonalPrivacyStamp(ctx, tx, room, owner, *input.On, "", ""); err != nil { return err }
  }
  if err := tx.Commit(); err != nil {
   return err

@@ -6101,6 +6101,43 @@ class PulseApi(
             result
         }
 
+    internal data class ReviewedPersonalPrivacy(
+        val on: Boolean, val revision: String, val operation: String?, val previous: String?,
+    )
+
+    private fun decodeReviewedPersonalPrivacy(raw: String, room: String, owner: String): ReviewedPersonalPrivacy {
+        val json = PulseJson.parseToJsonElement(raw) as? JsonObject
+            ?: throw kotlinx.serialization.SerializationException("Screen-security state is missing.")
+        val on = json["screenPrivacy"]
+        fun string(key: String) = (json[key] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        val revision = string("revision")
+        val operation = string("operationId")
+        val previous = string("previousRevision")
+        val token = Regex("0|[a-f0-9]{32}")
+        requireReadContract(json["privacyVersion"] == JsonPrimitive(2) &&
+            string("userId") == owner && string("conversationId") == room &&
+            (on == JsonPrimitive(true) || on == JsonPrimitive(false)) &&
+            revision?.matches(token) == true &&
+            (if (operation == null) !json.containsKey("operationId") && !json.containsKey("previousRevision")
+             else operation.matches(Regex("[A-Za-z0-9_-]{16,128}")) && previous?.matches(token) == true &&
+                 previous != revision))
+        return ReviewedPersonalPrivacy(on == JsonPrimitive(true), checkNotNull(revision), operation, previous)
+    }
+
+    private fun reviewedPersonalPrivacyPath(room: String) = "/api/conversations/${roomReadPath(room)}/screen-privacy/reviewed"
+
+    internal suspend fun reviewedPersonalPrivacy(room: String, owner: String): PulseResult<ReviewedPersonalPrivacy> =
+        get(reviewedPersonalPrivacyPath(room), fresh = true) { decodeReviewedPersonalPrivacy(it, room, owner) }
+
+    internal suspend fun setReviewedPersonalPrivacy(room: String, owner: String, on: Boolean, expected: String,
+                                                  operation: String): PulseResult<ReviewedPersonalPrivacy> =
+        patch(reviewedPersonalPrivacyPath(room),
+            jsonOf("userId" to owner, "on" to on, "reviewedRevision" to expected, "operationId" to operation)) { raw ->
+            decodeReviewedPersonalPrivacy(raw, room, owner).also {
+                requireReadContract(it.on == on && it.operation == operation && it.previous == expected)
+            }
+        }
+
     companion object {
         /** Per-request cap for the slow voice-caption ASR round-trip. */
         private const val TRANSCRIBE_TIMEOUT_MS = 60_000L
