@@ -156,7 +156,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                         if(!current()||after!=reviewedCursor||outgoing!=reviewedSent||
                                             !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)||
                                             page?.connections?.none{it.peerId==entry.peerId&&it.revision==entry.revision} != false)return@launch
-                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision)
+                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision, page?.connectionOperationVersion==1)
                                         currentCoroutineContext().ensureActive()
                                         if (!current()) return@launch
                                         result.fold(
@@ -167,16 +167,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                                 }
                                             },
                                             onFailure = { failure ->
-                                                val observed = bound.anuxevePair(entry.peerId).getOrNull()
-                                                currentCoroutineContext().ensureActive()
-                                                if (current() && observed != null &&
-                                                    app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(observed, action, entry.revision)) {
-                                                    page = page?.let { existing ->
-                                                        existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
-                                                    }
-                                                    confirmed = if (accept) "${connectionAcceptedName(entry.signalKind)}: you’re connected with ${entry.name}."
-                                                        else "This request is no longer pending."
-                                                } else if (current()) {
+                                                if (current()) {
                                                     actionError = entry.peerId to (connectionActionMessage(failure)
                                                         ?: "Change not confirmed. The inbox is checking the latest request.")
                                                     error = "Checking the request…"

@@ -10371,9 +10371,14 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxevePair(owner, peerId) }
 
-    override suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> =
-        signedRoomAttention { bound, owner -> bound.anuxeveChange(owner, peerId, action, revision) }
-            .onSuccess { eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    override suspend fun anuxeveChange(peerId:String,action:String,revision:Long,modern:Boolean):Result<app.pulse.protocol.AnuxevePairDto> {
+        val binding=captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
+        val outcome=inSignedGateway(binding) { api ->
+            api.anuxeveChange(binding.account.owner,peerId,action,revision,modern) { signedGatewayCurrent(binding) }
+        }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(outcome).onSuccess { eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    }
 
     override suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveAutoAcceptRules(owner, after) }

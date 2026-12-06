@@ -1870,10 +1870,30 @@ public struct PulseAPIClient: Sendable {
             return try pair.confirm(owner: userId, peer: peer)
         } catch let failure as Failure where failure.kind == .notFound { return nil }
     }
-    public func anuxeveChange(_ peer: String, action: String, revision: Int) async throws -> AnuxevePair {
-        guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
-        let data = try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1", body: ["action":action,"revision":revision], rejectsRedirects: true)
-        return try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
+    public func anuxeveChange(_ peer:String,action:String,revision:Int,operation:String?=nil) async throws -> AnuxevePair {
+        guard authToken?.isEmpty == false,!userId.isEmpty else{throw Failure(kind:.auth,message:"Sign in again.")}
+        var body:[String:Any]=["action":action,"revision":revision]
+        if let operation{body["operationId"]=operation}
+        let data=try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1",body:body,rejectsRedirects:true)
+        let result=try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer,action:action,prior:revision)
+        if let operation,!result.confirmsOperation(operation,action:action,reviewed:revision){
+            throw Failure(kind:.validation,message:"The exact connection change was not confirmed.")
+        }
+        return result
+    }
+
+    @MainActor
+    func anuxeveReviewedChange(_ peer:String,action:String,revision:Int,modern:Bool,owns:()->Bool) async throws -> AnuxevePair {
+        let operation=modern ? UUID().uuidString.lowercased() : nil
+        guard owns() else{throw CancellationError()}
+        do{return try await anuxeveChange(peer,action:action,revision:revision,operation:operation)}
+        catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let observed=try? await anuxevePair(peer)
+            if owns(),let observed,observed.confirmsOperation(operation,action:action,reviewed:revision){return observed}
+            throw error
+        }
     }
     public func anuxeveAutoAcceptRules(after: String) async throws -> AnuxeveAutoAcceptPage? {
         do {
@@ -7026,13 +7046,25 @@ public struct AnuxeveAutoAcceptRule: Decodable, Sendable {
     let revision: Int
     var isValid: Bool { revision >= 0 && ["off", "spark", "flare"].contains(signal) && (signal == "off" || revision > 0) }
 }
+struct AnuxeveConnectionOperation:Decodable,Sendable{
+    let operationId:String,action:String
+    let reviewedRevision:Int,revision:Int
+    let autoAcceptSupported:Bool
+    let state:String,signalKind:String?
+}
 public struct AnuxevePair: Decodable, Sendable {
     let ownerId: String, peerId: String, state: String, revision: Int
     let signalKind: String?
     let supportsFlare: Bool?
     let preferredSignal: String?
     var autoAcceptRule: AnuxeveAutoAcceptRule?
-    /// A fresh read can establish the resulting state without attributing the action.
+    var connectionOperationVersion:Int?=nil
+    var operation:AnuxeveConnectionOperation?=nil
+    func confirmsOperation(_ id:String,action:String,reviewed:Int)->Bool{
+        guard connectionOperationVersion==1,let operation else{return false}
+        return operation.operationId==id&&operation.action==action&&operation.reviewedRevision==reviewed&&operation.autoAcceptSupported
+    }
+    /// Legacy state validation is separate from exact operation recovery.
     func confirmsTransition(action: String, prior: Int) -> Bool {
         let next = ["spark":"outgoing","flare":"outgoing","accept":"connected","decline":"none","cancel":"none","remove":"none"]
         let acceptedSend = ["spark", "flare"].contains(action) && state == "connected" &&
@@ -7050,6 +7082,16 @@ public struct AnuxevePair: Decodable, Sendable {
               state == "none" || supportsFlare != true || signalKind != nil else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
         }
+        guard connectionOperationVersion==nil||connectionOperationVersion==1 else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"Connection receipt was not confirmed.")
+        }
+        if let operation {
+            guard connectionOperationVersion==1,AnuxeveGlobalSendReceipt.validId(operation.operationId),
+                  operation.revision==revision,operation.state==state,operation.signalKind==signalKind,
+                  confirmsTransition(action:operation.action,prior:operation.reviewedRevision) else {
+                throw PulseAPIClient.Failure(kind:.validation,message:"Connection operation was not confirmed.")
+            }
+        }
         if let action {
             guard let prior, confirmsTransition(action: action, prior: prior) else {
                 throw PulseAPIClient.Failure(kind:.validation,message:"Connection change was not confirmed.")
@@ -7066,8 +7108,10 @@ public struct AnuxeveConnection: Decodable, Identifiable, Sendable {
 public struct AnuxeveConnections: Decodable, Sendable {
     let ownerId: String, connections: [AnuxeveConnection], nextCursor: String?
     var pageProof:AnuxeveConnectionPageProof?=nil
+    var connectionOperationVersion:Int?=nil
 
     func matchesPage(filter:String,after:String)->Bool{
+        guard connectionOperationVersion==nil||connectionOperationVersion==1 else{return false}
         guard let pageProof else{return true}
         return pageProof.version==1 && pageProof.filter==filter && pageProof.after.utf8.elementsEqual(after.utf8)
     }

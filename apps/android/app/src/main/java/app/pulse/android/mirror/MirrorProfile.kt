@@ -932,25 +932,23 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     }
     fun submit(action: String, revision: Long) {
         if (!current() || pending != null || readError != null || pair?.revision != revision) return
+        val modern=pair?.connectionOperationVersion==1
         pending = action
         actionError = null
         scope.launch {
             try {
-                val result = bound.anuxeveChange(peer, action, revision)
+                if(!current()||!resumed()||pair?.revision!=revision)return@launch
+                val result=bound.anuxeveChange(peer,action,revision,modern)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (current()) result.fold(
                     { pair = it },
                     { failure ->
                         val observed = bound.anuxevePair(peer).getOrNull()
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                        if (current() && observed != null &&
-                            app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(observed, action, revision)) {
-                            pair = observed
-                            actionError = null
-                        } else if (current()) {
+                        if (current()) {
+                            if(observed!=null)pair=observed else readError="Checking connection…"
                             actionError = connectionActionMessage(failure)
                                 ?: "The change wasn’t confirmed. Review the current connection before trying again."
-                            readError = "Checking connection…"
                         }
                     },
                 )
@@ -1220,7 +1218,7 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
                                 busy=true
                                 scope.launch {
                                     try {
-                                        val result=bound.anuxeveChange(entry.peerId,action,entry.revision)
+                                        val result=bound.anuxeveChange(entry.peerId,action,entry.revision,loaded.connectionOperationVersion==1)
                                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                         if (!current()) return@launch
                                         refresh(after)

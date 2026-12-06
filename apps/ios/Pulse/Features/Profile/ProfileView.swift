@@ -1422,7 +1422,9 @@ struct AnuxevePeerPanel: View {
                     pair?.autoAcceptRule = rule
                     return
                 }
-                let receipt = try await client.anuxeveChange(peer, action: intent.action, revision: intent.revision)
+                guard let shown=pair,shown.revision==intent.revision else{return}
+                let receipt=try await client.anuxeveReviewedChange(peer,action:intent.action,revision:intent.revision,
+                    modern:shown.connectionOperationVersion==1) { owns(client,generation,stamp) }
                 guard owns(client, generation, stamp) else { return }
                 pair = receipt
             } catch {
@@ -1438,12 +1440,8 @@ struct AnuxevePeerPanel: View {
                     }
                     return
                 }
-                if let observed, observed.confirmsTransition(action: intent.action, prior: intent.revision) {
-                    pair = observed
-                } else {
-                    readError = "Checking connection…"
-                    actionError = connectionActionMessage(error) ?? "The change wasn’t confirmed. Review the current connection before trying again."
-                }
+                if let observed{pair=observed}else{readError="Checking connection…"}
+                actionError=connectionActionMessage(error) ?? "The change wasn’t confirmed. Review the current connection before trying again."
             }
         }
     }
@@ -1572,7 +1570,7 @@ struct AnuxeveSocialPanel: View {
     @State private var tree: AnuxeveTree?
     @State private var after=""
     @State private var error:String?
-    private struct Intent: Equatable {let peer:String;let action:String;let revision:Int}
+    private struct Intent: Equatable {let peer:String;let action:String;let revision:Int;let modern:Bool}
     @State private var intent:Intent?
     var body: some View {
         VStack(alignment:.leading,spacing:10) {
@@ -1590,7 +1588,7 @@ struct AnuxeveSocialPanel: View {
                         Text(entry.name).font(.subheadline.bold())
                         if let username=entry.username {Text("@"+username).font(.caption).foregroundStyle(.secondary)}
                         AnuxeveActions(state:entry.state,kind:entry.signalKind,busy:intent != nil) {
-                            intent=Intent(peer:entry.peerId,action:$0,revision:entry.revision)
+                            intent=Intent(peer:entry.peerId,action:$0,revision:entry.revision,modern:page.connectionOperationVersion==1)
                         }
                     }.padding(10).frame(maxWidth:.infinity,alignment:.leading)
                         .background(RoundedRectangle(cornerRadius:14).fill(PulseTheme.rowFill))
@@ -1617,7 +1615,10 @@ struct AnuxeveSocialPanel: View {
             let generation=session.sessionGeneration,client=session.api
             guard client.userId == session.viewer?.id else {return}
             do {
-                _=try await client.anuxeveChange(intent.peer,action:intent.action,revision:intent.revision)
+                _=try await client.anuxeveReviewedChange(intent.peer,action:intent.action,revision:intent.revision,modern:intent.modern) {
+                    !Task.isCancelled && session.sessionGeneration==generation && session.viewer?.id==client.userId &&
+                       session.api.baseURL==client.baseURL && session.api.authToken==client.authToken
+                }
                 guard !Task.isCancelled,session.sessionGeneration == generation else {return}
                 await refresh(client,generation,cursor:after)
             } catch {

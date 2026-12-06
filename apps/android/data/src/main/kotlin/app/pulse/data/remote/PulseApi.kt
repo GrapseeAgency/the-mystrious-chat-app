@@ -3297,10 +3297,21 @@ class PulseApi(
         get(anuxevePairPath(owner,peer), fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
         }
-    suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long): PulseResult<app.pulse.protocol.AnuxevePairDto> =
-        post(anuxevePairPath(owner,peer) + "&autoAcceptReceipt=1",buildJsonObject { put("action",action); put("revision",revision) }) {
+    suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long, modern:Boolean,
+        mayReadReceipt:()->Boolean): PulseResult<app.pulse.protocol.AnuxevePairDto> {
+        val operation=if(modern)java.util.UUID.randomUUID().toString() else null
+        val outcome=post(anuxevePairPath(owner,peer) + "&autoAcceptReceipt=1",buildJsonObject {
+            put("action",action);put("revision",revision);operation?.let{put("operationId",it)}
+        }) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
+                .also{pair->require(operation==null||pair.confirmsOperation(operation,action,revision))}
         }
+        if(operation==null||outcome is PulseResult.Success)return outcome
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayReadReceipt())return outcome
+        val observed=anuxevePair(owner,peer)
+        return if(observed is PulseResult.Success&&observed.value.confirmsOperation(operation,action,revision))observed else outcome
+    }
     suspend fun anuxeveAutoAcceptRules(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptPageDto> =
         get("/api/anuxeve/connection-auto-accept?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveAutoAcceptPageDto.serializer(), it).confirmed(owner, after)

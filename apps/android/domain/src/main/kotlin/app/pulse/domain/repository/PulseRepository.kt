@@ -1350,7 +1350,7 @@ interface PulseRepository {
 
     // Anuxeve preview is absent (null) on servers with the flag disabled.
     suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> = Result.success(null)
-    suspend fun anuxeveChange(peerId: String, action: String, revision: Long): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
+    suspend fun anuxeveChange(peerId: String, action: String, revision: Long, modern:Boolean=false): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
     suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> = Result.success(null)
     suspend fun setAnuxeveAutoAcceptRule(peerId: String, signal: String, revision: Long): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> =
         Result.success(null)

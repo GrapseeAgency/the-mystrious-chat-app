@@ -205,7 +205,15 @@ data class AnuxevePairDto(
     val ownerId: String, val peerId: String, val state: String, val revision: Long,
     val signalKind: String? = null, val supportsFlare: Boolean = false, val preferredSignal: String? = null,
     val autoAcceptRule: AnuxeveAutoAcceptRuleDto? = null,
-)
+    val connectionOperationVersion:Int?=null,val operation:AnuxevePairOperation?=null,
+) {
+    fun confirmsOperation(id:String,action:String,reviewed:Long):Boolean =
+        operation?.let{connectionOperationVersion==1&&it.operationId==id&&it.action==action&&
+            it.reviewedRevision==reviewed&&it.autoAcceptSupported}==true
+}
+@Serializable
+data class AnuxevePairOperation(val operationId:String,val action:String,val reviewedRevision:Long,val revision:Long,
+    val autoAcceptSupported:Boolean,val state:String,val signalKind:String?=null)
 @Serializable
 data class AnuxeveAutoAcceptRuleDto(val signal: String, val revision: Long) {
     fun valid() = revision >= 0 && signal in setOf("off", "spark", "flare") && (signal == "off" || revision > 0)
@@ -253,6 +261,7 @@ data class AnuxeveIncomingCountDto(val ownerId: String, val pendingCount: Int)
 data class AnuxeveConnectionsDto(
     val ownerId:String,val connections:List<AnuxeveConnectionDto>,val nextCursor:String?,
     val pageProof:AnuxeveConnectionPageProof?=null,
+    val connectionOperationVersion:Int?=null,
 )
 @Serializable
 data class AnuxeveConnectionPageProof(val version:Int,val filter:String,val after:String)
@@ -267,9 +276,15 @@ object AnuxeveSocialWire {
             value.state !in states || value.revision < 0 || !validKind(value.signalKind) || !validKind(value.preferredSignal) || value.autoAcceptRule?.valid() == false ||
             (value.state == "none" && value.signalKind != null) || (value.state != "none" && value.supportsFlare && value.signalKind == null) || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
             throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
+        require(value.connectionOperationVersion==null||value.connectionOperationVersion==1)
+        require(value.operation?.let{
+            value.connectionOperationVersion==1&&isGlobalSendId(it.operationId)&&
+                it.revision==value.revision&&it.state==value.state&&it.signalKind==value.signalKind&&
+                confirmsTransition(value,it.action,it.reviewedRevision)
+        }!=false)
         return value
     }
-    /** A follow-up snapshot can prove the resulting state, not who triggered it. */
+    /** Legacy state validation is separate from exact operation recovery. */
     fun confirmsTransition(value: AnuxevePairDto, action: String, prior: Long): Boolean =
         prior >= 0 && prior < Long.MAX_VALUE && value.revision == prior + 1 && (actions[action] == value.state ||
             (action in setOf("spark", "flare") && value.state == "connected" && value.autoAcceptRule != null && value.signalKind == action)) &&
@@ -285,6 +300,7 @@ object AnuxeveSocialWire {
         value.pageProof?.let {
             if(it.version!=1||it.filter!=filter||it.after!=after)throw kotlinx.serialization.SerializationException("Connection page not confirmed")
         }
+        require(value.connectionOperationVersion==null||value.connectionOperationVersion==1)
         val ids = value.connections.map { it.peerId }
         if (value.ownerId != owner || ids.size > 50 || ids.toSet().size != ids.size || ids.any { it.isBlank() || it == owner || it <= after } ||
             ids.zipWithNext().any { (a,b) -> a >= b } || value.connections.any { it.state !in states || it.state == "none" || it.revision < 1 || !validKind(it.signalKind) } ||

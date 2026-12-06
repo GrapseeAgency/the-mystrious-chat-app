@@ -207,10 +207,11 @@ func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{re
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
- var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`}
+ var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`;Operation string `json:"operationId,omitempty"`}
  if change{
   if err=decode(w,r,&b);err!=nil{return err}
-  if b.Revision<0||!oneOf(b.Action,"spark","flare","accept","decline","cancel","remove"){return fail(400,"Invalid connection action.")}
+  if b.Revision<0||!oneOf(b.Action,"spark","flare","accept","decline","cancel","remove")||
+   (b.Operation!=""&&!connectionOperationID.MatchString(b.Operation)){return fail(400,"Invalid connection action.")}
  }
  ctx:=r.Context()
  var options *sql.TxOptions
@@ -228,13 +229,19 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  yes,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err};if yes{return fail(404,"Connection unavailable.")}
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
- if change{
+ operation,err:=readConnectionOperation(ctx,tx,owner,peer,c);if err!=nil{return err}
+ autoSupported:=r.URL.Query().Get("autoAcceptReceipt")=="1"
+ replay:=change&&b.Operation!=""&&operation!=nil&&operation.Operation==b.Operation
+ if replay&&(operation.Action!=b.Action||operation.Reviewed!=b.Revision||operation.AutoAccept!=autoSupported){
+  return fail(409,"This connection operation has different instructions.")
+ }
+ if change&&!replay{
   c,err=connectionTransition(c,owner,b.Action,b.Revision)
   if err!=nil{return err}
   if oneOf(b.Action,"spark","flare"){
    recipient,readErr:=readConnectionPreferences(ctx,tx,peer);if readErr!=nil{return readErr}
    if !recipient.allowsNewRequest(b.Action){return fail(409,"This connection request is unavailable.")}
-   if r.URL.Query().Get("autoAcceptReceipt")=="1"{
+   if autoSupported{
     auto,capErr:=mayAutoAccept(ctx,tx,owner,peer,b.Action);if capErr!=nil{return capErr}
     if auto{c.State="accepted"}
    }
@@ -242,8 +249,16 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
   if b.Action=="accept"{if err=checkConnectionCapacity(ctx,tx,owner,peer);err!=nil{return err}}
   if oneOf(c.State,"accepted","none"){if err=retireConnectionRuleWindow(ctx,tx,low,high,c.State=="accepted");err!=nil{return err}}
   if _,err=tx.ExecContext(ctx,"INSERT INTO connections(low_id,high_id,state,requester,revision,signal_kind) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT(low_id,high_id) DO UPDATE SET state=excluded.state,requester=excluded.requester,revision=excluded.revision,signal_kind=excluded.signal_kind",low,high,c.State,c.Requester,c.Revision,c.SignalKind);err!=nil{return err}
+  operation=nil
+  if b.Operation!=""{
+   operation=&connectionOperationReceipt{Operation:b.Operation,Action:b.Action,Reviewed:b.Revision,Revision:c.Revision,
+    AutoAccept:autoSupported,State:c.view(owner),Signal:connectionSignal(c)}
+   if err=writeConnectionOperation(ctx,tx,owner,peer,*operation);err!=nil{return err}
+  }
  }
  result:=connectionReceipt(owner,peer,c)
+ result["connectionOperationVersion"]=1
+ if operation!=nil{result["operation"]=operation}
  preferences,err:=readConnectionPreferences(ctx,tx,owner);if err!=nil{return err}
  result["preferredSignal"]=preferences.Preferred
  ownRule,err:=readConnectionRule(ctx,tx,owner,peer);if err!=nil{return err}
@@ -265,7 +280,7 @@ func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  receipt:=map[string]any{"version":1,"filter":filter,"after":after}
- respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next,"pageProof":receipt});return nil
+ respond(w,200,map[string]any{"ownerId":owner,"connections":items,"nextCursor":next,"pageProof":receipt,"connectionOperationVersion":1});return nil
 }
 // Only the recipient gets a count, with the same block filtering as the inbox.
 func (s *server) incomingConnectionCount(w http.ResponseWriter,r *http.Request)error{

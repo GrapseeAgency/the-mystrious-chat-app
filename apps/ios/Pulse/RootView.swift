@@ -1358,7 +1358,7 @@ struct AnuxeveNotificationsView:View{
     private struct Scope:Equatable,Hashable{let owner:String;let epoch:UUID;let gateway:URL}
     private struct Intent:Equatable{
         let peer:String;let action:String;let revision:Int;let name:String;let signalKind:String?
-        let scope:Scope;let cursor:String;let sent:Bool
+        let scope:Scope;let cursor:String;let sent:Bool;let modern:Bool
     }
     private var scope:Scope?{
         guard let owner=session.viewer?.id,owner==session.api.userId else{return nil}
@@ -1566,28 +1566,20 @@ struct AnuxeveNotificationsView:View{
                   visibleSparks?.connections.contains(where:{$0.peerId==pending.peer&&$0.revision==pending.revision})==true else{return}
             actionError=nil;errorPeer=nil;confirmed=nil
             do{
-                _=try await api.anuxeveChange(pending.peer,action:pending.action,revision:pending.revision)
+                _=try await api.anuxeveReviewedChange(pending.peer,action:pending.action,revision:pending.revision,
+                    modern:pending.modern,owns:current)
                 guard current() else{return}
                 if let page = sparks {
                     sparks = AnuxeveConnections(ownerId: page.ownerId,
-                        connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
+                        connections:page.connections.filter{$0.peerId != pending.peer},nextCursor:page.nextCursor,
+                        pageProof:page.pageProof,connectionOperationVersion:page.connectionOperationVersion)
                 }
                 confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
             }catch{
                 guard current() else { return }
-                let observed = try? await api.anuxevePair(pending.peer)
-                guard current() else { return }
-                if let observed, observed.confirmsTransition(action: pending.action, prior: pending.revision) {
-                    if let page = sparks {
-                        sparks = AnuxeveConnections(ownerId: page.ownerId,
-                            connections: page.connections.filter { $0.peerId != pending.peer }, nextCursor: page.nextCursor)
-                    }
-                    confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : "This request is no longer pending."
-                } else {
-                    errorPeer = pending.peer
-                    actionError = connectionActionMessage(error) ?? "Change not confirmed. The inbox is checking the latest request."
-                    sparkError = "Checking the request…"
-                }
+                errorPeer=pending.peer
+                actionError=connectionActionMessage(error) ?? "Change not confirmed. The inbox is checking the latest request."
+                sparkError="Checking the request…"
             }
         }
     }
@@ -1595,7 +1587,7 @@ struct AnuxeveNotificationsView:View{
         guard let scope,owns(scope),intent==nil,sparkError==nil,
               visibleSparks?.connections.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision})==true else{return}
         intent=Intent(peer:entry.peerId,action:action,revision:entry.revision,name:entry.name,signalKind:entry.signalKind,
-                      scope:scope,cursor:after,sent:outgoing)
+                      scope:scope,cursor:after,sent:outgoing,modern:visibleSparks?.connectionOperationVersion==1)
     }
     private func owns(_ expected:Scope)->Bool{
         !Task.isCancelled && scenePhase == .active && scope==expected
