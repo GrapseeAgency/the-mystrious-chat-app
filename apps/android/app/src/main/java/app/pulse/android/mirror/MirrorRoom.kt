@@ -106,6 +106,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
@@ -122,10 +123,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -492,6 +495,10 @@ internal fun MirrorRoom(
     var phraseManagerOpen by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     var trayOpen by remember { mutableStateOf(false) }
+    var roomContentHeightPx by remember { mutableStateOf(0) }
+    val roomTrayHeight = with(LocalDensity.current) {
+        if (roomContentHeightPx > 0) minOf((roomContentHeightPx * 0.42f).toDp(), 440.dp) else 200.dp
+    }
     var roomSearchOpen by remember { mutableStateOf(false) }
     var pinnedOpen by remember { mutableStateOf(false) }
     var muteStripOpen by remember { mutableStateOf(false) }
@@ -2383,7 +2390,8 @@ internal fun MirrorRoom(
                 .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(MirrorArt.Bg)))
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .imePadding(),
+                .imePadding()
+                .onSizeChanged { roomContentHeightPx = it.height },
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
@@ -2511,247 +2519,253 @@ internal fun MirrorRoom(
             // the scroll container (chat-room.tsx:4538): top + bottom soft glows
             // and a 16px dot grid over the art-scene - the mirror draws the same
             // three layers behind the bubbles.
-            LazyColumn(
-                state = listState,
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .drawBehind {
-                        val w = size.width
-                        val h = size.height
-                        // top glow: the themed color (R87) - default radial-gradient(ellipse 90% 34% at 50% -8%, rgba(245,158,11,0.055), transparent 62%)
-                        sceneGlow(
-                            core = glowTop,
-                            cx = w / 2f,
-                            cy = -0.08f * h,
-                            rx = 0.90f * w,
-                            ry = 0.34f * h,
-                            fadeStop = 0.62f,
-                        )
-                        // bottom glow: the themed color (R87) - default radial-gradient(ellipse 110% 40% at 50% 110%, rgba(20,184,166,0.04), transparent 62%)
-                        sceneGlow(
-                            core = glowBottom,
-                            cx = w / 2f,
-                            cy = 1.10f * h,
-                            rx = 1.10f * w,
-                            ry = 0.40f * h,
-                            fadeStop = 0.62f,
-                        )
-                        // dot grid: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px) @ 16px
-                        val step = 16.dp.toPx()
-                        var gx = step / 2f
-                        while (gx < w) {
-                            var gy = step / 2f
-                            while (gy < h) {
-                                drawCircle(color = Color(0x0EFFFFFF), radius = 1f, center = Offset(gx, gy))
-                                gy += step
-                            }
-                            gx += step
-                        }
-                    },
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                    start = 12.dp,
-                    top = 12.dp,
-                    end = 12.dp,
-                    bottom = 8.dp,
-                ),
-            ) {
-                item(key = "history-control") {
-                    if (historyHasMore) {
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            Row(
-                                Modifier.heightIn(min = 48.dp)
-                                    .clip(CircleShape)
-                                    .background(BotanicalChrome.field)
-                                    .border(1.dp, BotanicalChrome.border, CircleShape)
-                                    .clickable(enabled = !loadingHistory, role = Role.Button) { loadEarlierMessages() }
-                                    .padding(horizontal = 14.dp, vertical = 8.dp),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                if (loadingHistory) {
-                                    androidx.compose.material3.CircularProgressIndicator(
-                                        modifier = Modifier.size(14.dp), color = BotanicalChrome.accent, strokeWidth = 2.dp,
-                                    )
-                                } else {
-                                    MirrorLucideIcon("LArrowUpFromLine", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .drawBehind {
+                            val w = size.width
+                            val h = size.height
+                            // top glow: the themed color (R87) - default radial-gradient(ellipse 90% 34% at 50% -8%, rgba(245,158,11,0.055), transparent 62%)
+                            sceneGlow(
+                                core = glowTop,
+                                cx = w / 2f,
+                                cy = -0.08f * h,
+                                rx = 0.90f * w,
+                                ry = 0.34f * h,
+                                fadeStop = 0.62f,
+                            )
+                            // bottom glow: the themed color (R87) - default radial-gradient(ellipse 110% 40% at 50% 110%, rgba(20,184,166,0.04), transparent 62%)
+                            sceneGlow(
+                                core = glowBottom,
+                                cx = w / 2f,
+                                cy = 1.10f * h,
+                                rx = 1.10f * w,
+                                ry = 0.40f * h,
+                                fadeStop = 0.62f,
+                            )
+                            // dot grid: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px) @ 16px
+                            val step = 16.dp.toPx()
+                            var gx = step / 2f
+                            while (gx < w) {
+                                var gy = step / 2f
+                                while (gy < h) {
+                                    drawCircle(color = Color(0x0EFFFFFF), radius = 1f, center = Offset(gx, gy))
+                                    gy += step
                                 }
-                                Text(if (loadingHistory) "Loading earlier messages…" else "Load earlier messages",
-                                    color = if (loadingHistory) BotanicalChrome.muted else BotanicalChrome.accent,
-                                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                gx += step
+                            }
+                        },
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                        start = 12.dp,
+                        top = 12.dp,
+                        end = 12.dp,
+                        bottom = 8.dp,
+                    ),
+                ) {
+                    item(key = "history-control") {
+                        if (historyHasMore) {
+                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                Row(
+                                    Modifier.heightIn(min = 48.dp)
+                                        .clip(CircleShape)
+                                        .background(BotanicalChrome.field)
+                                        .border(1.dp, BotanicalChrome.border, CircleShape)
+                                        .clickable(enabled = !loadingHistory, role = Role.Button) { loadEarlierMessages() }
+                                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    if (loadingHistory) {
+                                        androidx.compose.material3.CircularProgressIndicator(
+                                            modifier = Modifier.size(14.dp), color = BotanicalChrome.accent, strokeWidth = 2.dp,
+                                        )
+                                    } else {
+                                        MirrorLucideIcon("LArrowUpFromLine", tint = BotanicalChrome.accent, modifier = Modifier.size(14.dp))
+                                    }
+                                    Text(if (loadingHistory) "Loading earlier messages…" else "Load earlier messages",
+                                        color = if (loadingHistory) BotanicalChrome.muted else BotanicalChrome.accent,
+                                        fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                }
                             }
                         }
                     }
-                }
-                itemsIndexed(entries, key = { _, e ->
-                    when (e) {
-                        is RoomEntry.DayLabel -> e.key
-                        is RoomEntry.Stamp -> e.key
-                        is RoomEntry.Msg -> e.message.id
-                        is RoomEntry.UnreadDivider -> e.key
-                    }
-                }) { _, entry ->
-                    when (entry) {
-                        is RoomEntry.UnreadDivider -> {
-                            // R77 - web 4636-4650 parity: hairline-accent rules
-                            // either side of a small accent pill, my-3, aria separator.
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 4.dp, vertical = 12.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                Box(Modifier.weight(1f).height(1.dp).background(MirrorArt.Accent.copy(alpha = 0.45f)))
+                    itemsIndexed(entries, key = { _, e ->
+                        when (e) {
+                            is RoomEntry.DayLabel -> e.key
+                            is RoomEntry.Stamp -> e.key
+                            is RoomEntry.Msg -> e.message.id
+                            is RoomEntry.UnreadDivider -> e.key
+                        }
+                    }) { _, entry ->
+                        when (entry) {
+                            is RoomEntry.UnreadDivider -> {
+                                // R77 - web 4636-4650 parity: hairline-accent rules
+                                // either side of a small accent pill, my-3, aria separator.
+                                Row(
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 4.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Box(Modifier.weight(1f).height(1.dp).background(MirrorArt.Accent.copy(alpha = 0.45f)))
+                                    Box(
+                                        Modifier
+                                            .clip(CircleShape)
+                                            .background(MirrorArt.Accent.copy(alpha = 0.15f))
+                                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                                    ) {
+                                        Text(
+                                            "UNREAD",
+                                            color = MirrorArt.Accent2,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            letterSpacing = 1.6.sp,
+                                        )
+                                    }
+                                    Box(Modifier.weight(1f).height(1.dp).background(MirrorArt.Accent.copy(alpha = 0.45f)))
+                                }
+                            }
+                            is RoomEntry.DayLabel -> {
+                                // day chip: my-3 centered, 11px medium tracking-wide faint
+                                Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
+                                    Text(
+                                        entry.label,
+                                        color = MirrorArt.Faint,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        letterSpacing = 0.3.sp,
+                                    )
+                                }
+                            }
+                            is RoomEntry.Stamp -> {
+                                // R54-c: centered "08:16" above each cluster head, my-1
+                                Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+                                    Text(
+                                        MirrorRoomTimeLabel(entry.iso),
+                                        color = MirrorArt.Faint,
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Medium,
+                                    )
+                                }
+                            }
+                            is RoomEntry.Msg -> {
+                                val mine = entry.message.authorId == viewerId
+                                val lastOwnId = visibleMessages.lastOrNull { it.authorId == viewerId && it.deletedAt == null }?.id
+                                val showReadBy = globalPrefs.readReceipts == true && mine && isGroup && !entry.message.hasUnrevealedMask &&
+                                    entry.message.id == lastOwnId && entry.message.deletedAt == null
+                                val created = MirrorRoomEpoch(entry.message.createdAt)
+                                val readers = app.pulse.domain.sync.confirmedReaders(members, viewerId, created, entry.message.readByMembershipIds)
+                                // R76 - the jump flash ring (web flashHighlight): an amber
+                                // border drawn OVER the row bounds - zero layout shift.
+                                val flashing = jumpFlashId == entry.message.id || quoteFlashId == entry.message.id
                                 Box(
                                     Modifier
-                                        .clip(CircleShape)
-                                        .background(MirrorArt.Accent.copy(alpha = 0.15f))
-                                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                                        .fillMaxWidth()
+                                        .then(
+                                            if (flashing) {
+                                                Modifier
+                                                    .background(Color(0x1AF59E0B), RoundedCornerShape(16.dp))
+                                                    .border(1.5.dp, Color(0x8CF59E0B), RoundedCornerShape(16.dp))
+                                            } else {
+                                                Modifier
+                                            },
+                                        ),
                                 ) {
-                                    Text(
-                                        "UNREAD",
-                                        color = MirrorArt.Accent2,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 1.6.sp,
-                                    )
+                                MirrorBubbleRow(
+                                    message = entry.message,
+                                    mine = mine,
+                                    paidLook = paidLook,
+                                    head = entry.head,
+                                    isGroup = isGroup,
+                                    viewerId = viewerId,
+                                    viewerName = viewerName,
+                                    memberNames = memberNames,
+                                    othersCount = members.count { it.id != viewerId },
+                                    readers = readers,
+                                    showReadBy = showReadBy,
+                                    confirmationScope = motionKey.takeIf { roomMotionActive },
+                                    ownDeleteCue = ownDeletion.cue?.takeIf { it.id==entry.message.id },
+                                    deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf{entry.message.allowsOrdinaryRoomMotion()},
+                                    verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
+                                    maskAuthorName = maskAttribution.author(entry.message),
+                                    maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
+                                    onOpenMenu = { actionFor = entry.message },
+                                    onViewOnce = { openViewOnce(entry.message) },
+                                    onOpenPhoto = { ordinaryPhoto = entry.message },
+                                    replyCount = signedThreadCounts[entry.message.id]
+                                        ?: if ((cachedThreadCounts[entry.message.id] ?: 0) > 0) -1 else 0,
+                                    onOpenRetainedThread = if (entry.message.isDeleted && entry.message.threadRootId == null &&
+                                        (signedThreadCounts[entry.message.id] ?: 0) > 0) {
+                                        { retainedThreadFor = entry.message.id }
+                                    } else null,
+                                    onOpenThread = if (entry.message.threadRootId == null && !entry.message.isDeleted &&
+                                        !entry.message.hasUnrevealedMask) {
+                                        { threadJumpId = null; threadFor = entry.message }
+                                    } else null,
+                                    onOpenQuote = if (entry.message.canOpenMirrorQuote()) {
+                                        { openReviewedRoomQuote(entry.message) }
+                                    } else null,
+                                    onVote = { option -> updatePoll(entry.message, option, maskHoldsComposer()) },
+                                    onClosePoll = if (entry.message.authorId == viewerId) {
+                                        { updatePoll(entry.message, null, maskHoldsComposer()) }
+                                    } else null,
+                                    onToggleReaction = { messageId, emoji ->
+                                        if (messageId == entry.message.id) toggleReaction(entry.message, emoji, maskHoldsComposer())
+                                    },
+                                    // R74 - swipe-to-reply + effect origin registration
+                                    onReply = {
+                                        replyTo = if (entry.message.viewOnce) entry.message.copy(body = "View-once message", imagePath = null) else entry.message
+                                    },
+                                    registerRect = { rect -> bubbleRects[entry.message.id] = rect },
+                                    repository = repository,
+                                    onRematch = {
+                                        CoroutineScope(Dispatchers.IO).launch {
+                                            runCatching { repository.refreshMessages(groupId, activeTopicId) }
+                                        }
+                                    },
+                                )
                                 }
-                                Box(Modifier.weight(1f).height(1.dp).background(MirrorArt.Accent.copy(alpha = 0.45f)))
                             }
                         }
-                        is RoomEntry.DayLabel -> {
-                            // day chip: my-3 centered, 11px medium tracking-wide faint
-                            Box(Modifier.fillMaxWidth().padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                                Text(
-                                    entry.label,
-                                    color = MirrorArt.Faint,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    letterSpacing = 0.3.sp,
-                                )
-                            }
-                        }
-                        is RoomEntry.Stamp -> {
-                            // R54-c: centered "08:16" above each cluster head, my-1
-                            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
-                                Text(
-                                    MirrorRoomTimeLabel(entry.iso),
-                                    color = MirrorArt.Faint,
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Medium,
-                                )
-                            }
-                        }
-                        is RoomEntry.Msg -> {
-                            val mine = entry.message.authorId == viewerId
-                            val lastOwnId = visibleMessages.lastOrNull { it.authorId == viewerId && it.deletedAt == null }?.id
-                            val showReadBy = globalPrefs.readReceipts == true && mine && isGroup && !entry.message.hasUnrevealedMask &&
-                                entry.message.id == lastOwnId && entry.message.deletedAt == null
-                            val created = MirrorRoomEpoch(entry.message.createdAt)
-                            val readers = app.pulse.domain.sync.confirmedReaders(members, viewerId, created, entry.message.readByMembershipIds)
-                            // R76 - the jump flash ring (web flashHighlight): an amber
-                            // border drawn OVER the row bounds - zero layout shift.
-                            val flashing = jumpFlashId == entry.message.id || quoteFlashId == entry.message.id
-                            Box(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .then(
-                                        if (flashing) {
-                                            Modifier
-                                                .background(Color(0x1AF59E0B), RoundedCornerShape(16.dp))
-                                                .border(1.5.dp, Color(0x8CF59E0B), RoundedCornerShape(16.dp))
-                                        } else {
-                                            Modifier
-                                        },
-                                    ),
+                    }
+                    if (typers.isNotEmpty()) {
+                        item(key = "room-typing-bubble") {
+                            Row(
+                                Modifier.padding(top = 6.dp),
+                                verticalAlignment = Alignment.Bottom,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
-                            MirrorBubbleRow(
-                                message = entry.message,
-                                mine = mine,
-                                paidLook = paidLook,
-                                head = entry.head,
-                                isGroup = isGroup,
-                                viewerId = viewerId,
-                                viewerName = viewerName,
-                                memberNames = memberNames,
-                                othersCount = members.count { it.id != viewerId },
-                                readers = readers,
-                                showReadBy = showReadBy,
-                                confirmationScope = motionKey.takeIf { roomMotionActive },
-                                ownDeleteCue = ownDeletion.cue?.takeIf { it.id==entry.message.id },
-                                deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf{entry.message.allowsOrdinaryRoomMotion()},
-                                verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
-                                maskAuthorName = maskAttribution.author(entry.message),
-                                maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
-                                onOpenMenu = { actionFor = entry.message },
-                                onViewOnce = { openViewOnce(entry.message) },
-                                onOpenPhoto = { ordinaryPhoto = entry.message },
-                                replyCount = signedThreadCounts[entry.message.id]
-                                    ?: if ((cachedThreadCounts[entry.message.id] ?: 0) > 0) -1 else 0,
-                                onOpenRetainedThread = if (entry.message.isDeleted && entry.message.threadRootId == null &&
-                                    (signedThreadCounts[entry.message.id] ?: 0) > 0) {
-                                    { retainedThreadFor = entry.message.id }
-                                } else null,
-                                onOpenThread = if (entry.message.threadRootId == null && !entry.message.isDeleted &&
-                                    !entry.message.hasUnrevealedMask) {
-                                    { threadJumpId = null; threadFor = entry.message }
-                                } else null,
-                                onOpenQuote = if (entry.message.canOpenMirrorQuote()) {
-                                    { openReviewedRoomQuote(entry.message) }
-                                } else null,
-                                onVote = { option -> updatePoll(entry.message, option, maskHoldsComposer()) },
-                                onClosePoll = if (entry.message.authorId == viewerId) {
-                                    { updatePoll(entry.message, null, maskHoldsComposer()) }
-                                } else null,
-                                onToggleReaction = { messageId, emoji ->
-                                    if (messageId == entry.message.id) toggleReaction(entry.message, emoji, maskHoldsComposer())
-                                },
-                                // R74 - swipe-to-reply + effect origin registration
-                                onReply = {
-                                    replyTo = if (entry.message.viewOnce) entry.message.copy(body = "View-once message", imagePath = null) else entry.message
-                                },
-                                registerRect = { rect -> bubbleRects[entry.message.id] = rect },
-                                repository = repository,
-                                onRematch = {
-                                    CoroutineScope(Dispatchers.IO).launch {
-                                        runCatching { repository.refreshMessages(groupId, activeTopicId) }
-                                    }
-                                },
-                            )
+                                val typerName = typers.first()
+                                val typerColor = members.firstOrNull { it.name == typerName }?.color
+                                MirrorAvatar(
+                                    name = typerName,
+                                    color = typerColor,
+                                    isGroup = false,
+                                    groupId = "",
+                                    online = false,
+                                    showPresence = false,
+                                    sizeDp = 24,
+                                    cornerDp = 12,
+                                )
+                                Box(
+                                    Modifier
+                                        .clip(RoundedCornerShape(18.dp))
+                                        .background(MirrorArt.BubbleIn)
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                                ) {
+                                    app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
+                                }
                             }
                         }
                     }
                 }
-                if (typers.isNotEmpty()) {
-                    item(key = "room-typing-bubble") {
-                        Row(
-                            Modifier.padding(top = 6.dp),
-                            verticalAlignment = Alignment.Bottom,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            val typerName = typers.first()
-                            val typerColor = members.firstOrNull { it.name == typerName }?.color
-                            MirrorAvatar(
-                                name = typerName,
-                                color = typerColor,
-                                isGroup = false,
-                                groupId = "",
-                                online = false,
-                                showPresence = false,
-                                sizeDp = 24,
-                                cornerDp = 12,
-                            )
-                            Box(
-                                Modifier
-                                    .clip(RoundedCornerShape(18.dp))
-                                    .background(MirrorArt.BubbleIn)
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                            ) {
-                                app.pulse.ui.RoomTypingBeats(BotanicalChrome.accent)
-                            }
-                        }
-                    }
+                if (trayOpen && !recording && !broadcastLocked) {
+                    Box(Modifier.matchParentSize().pointerInput(Unit) {
+                        detectTapGestures { trayOpen = false; trayEffectsOpen = false }
+                    })
                 }
             }
 
@@ -2973,340 +2987,27 @@ internal fun MirrorRoom(
             }
             // R74 - the slash palette (web SlashPalette): anchored above the
             // composer whenever the draft starts with '/', fuzzy filtered.
-            if (draftValue.text.startsWith("/")) {
+            if (!trayOpen && draftValue.text.startsWith("/")) {
                 MirrorSlashPalette(
                     query = draftValue.text,
                     onPick = { cmd -> runSlashCommand(cmd) },
                 )
             }
-            if (broadcastLocked) {
-                if (maskCandidate && (currentMask() != null || maskStart != null || maskUnconfirmed)) {
-                    MirrorComposerBar(
-                        glyph = "LVenetianMask",
-                        tint = MirrorArt.Accent2,
-                        text = if (maskStart != null || maskUnconfirmed) "Refresh mask state" else "Manage existing mask",
-                        onClick = {
-                            if (maskStart != null || maskUnconfirmed) refreshMasks() else maskOpen = true
-                        },
-                    )
-                }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 12.dp)
-                        .clip(RoundedCornerShape(16.dp))
-                        .background(BotanicalChrome.composerField)
-                        .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-                        .padding(horizontal = 12.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                ) {
-                    MirrorLucideIcon("LLock", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-                    Text(
-                        "Only admins can post",
-                        color = MirrorArt.Dim,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-            } else if (recording) {
-                // R73 - the in-pill recorder (web chat-room.tsx:5460-5518): cancel,
-                // pulsing radar ring, live timer, send FAB
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    val inputShape = RoundedCornerShape(23.dp)
-                    MirrorComposerLayout(
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .clip(inputShape)
-                            .background(BotanicalChrome.composerField)
-                            .border(1.dp, BotanicalChrome.composerRim, inputShape)
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Box(
-                            Modifier
-                                .size(34.dp)
-                                .clip(CircleShape)
-                                .mirrorPressClick(onClick = { cancelRecording() }),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp), description = "Cancel recording")
-                        }
-                        val radar = rememberInfiniteTransition(label = "radar")
-                        val radarAlpha by radar.animateFloat(
-                            initialValue = 0.25f,
-                            targetValue = 1f,
-                            animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-                            label = "radarAlpha",
-                        )
-                        Box(
-                            Modifier
-                                .size(14.dp)
-                                .graphicsLayer { alpha = radarAlpha }
-                                .clip(CircleShape)
-                                .background(MirrorArt.Red),
-                        )
-                        Text(
-                            "Recording voice note - %02d:%02d".format(recordSeconds / 60, recordSeconds % 60),
-                            color = MirrorArt.TextSoft,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-                    Box(
-                        Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.composerField)
-                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
-                            .mirrorPressClick(onClick = { sendRecording() }),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send voice note")
-                    }
-                }
-            } else
-            Column {
-                if (mentionSuggestion.isNotEmpty()) {
-                    // web mention popup: listbox, first-row highlight, avatars
-                    Column(
-                        Modifier
-                            .padding(horizontal = 12.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(BotanicalChrome.sheet)
-                            .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(14.dp))
-                            .padding(6.dp),
-                    ) {
-                        for ((index, name) in mentionSuggestion.withIndex()) {
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(if (index == 0) BotanicalChrome.selectionLow else Color.Transparent)
-                                    .clickable { insertMention(name) }
-                                    .padding(horizontal = 8.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                MirrorAvatar(
-                                    name = name,
-                                    color = members.firstOrNull { it.name == name }?.color,
-                                    isGroup = false,
-                                    groupId = "",
-                                    online = false,
-                                    showPresence = false,
-                                    sizeDp = 20,
-                                    cornerDp = 10,
-                                )
-                                Text(name, color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(6.dp))
-                }
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        Modifier
-                            .weight(1f)
-                            .heightIn(min = 48.dp)
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.composerField)
-                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
-                            // web focus hairline: ring-2 ring-inset ring-accent/45 over
-                            // the WHOLE pill (R64 fix - the old drawCircle painted a
-                            // floating circle INSIDE the pill instead of the inset ring).
-                            .drawBehind {
-                                if (composerFocused) {
-                                    drawRoundRect(
-                                        color = composerFocusColor,
-                                        cornerRadius = CornerRadius(23.dp.toPx()),
-                                        style = Stroke(width = 2.dp.toPx()),
-                                    )
-                                }
-                            }
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
-                    ) {
-                        // paperclip: size-9 circle, size-5 dim glyph - toggles the tray
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
-                                .clickable(enabled = !maskHoldsComposer(), role = androidx.compose.ui.semantics.Role.Button) { trayOpen = !trayOpen },
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            MirrorLucideIcon("LPaperclip", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(20.dp), description = if (trayOpen) "Close attachments" else "Open attachments")
-                        }
-                        Box {
-                            Box(
-                                Modifier.size(48.dp).clip(CircleShape).clickable(
-                                    enabled = !maskHoldsComposer() && editing == null && !sending,
-                                    role = androidx.compose.ui.semantics.Role.Button,
-                                ) { expressionMenuOpen = true },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                MirrorLucideIcon("LSmile", tint = if (pendingEffect == MirrorMessageEffect.MAGIC)
-                                    MirrorArt.Accent2 else MirrorArt.Dim, modifier = Modifier.size(20.dp),
-                                    description = "Message expressions")
-                            }
-                            androidx.compose.material3.DropdownMenu(
-                                expanded = expressionMenuOpen && !maskHoldsComposer(),
-                                onDismissRequest = { expressionMenuOpen = false },
-                            ) {
-                                androidx.compose.material3.DropdownMenuItem(
-                                    text = { Text("GIF from device") },
-                                    onClick = {
-                                        expressionMenuOpen = false
-                                        trayOpen = false
-                                        chooseGif()
-                                    },
-                                )
-                                androidx.compose.material3.DropdownMenuItem(
-                                    text = { Text("Magic Gesture") },
-                                    onClick = {
-                                        expressionMenuOpen = false
-                                        trayOpen = false
-                                        trayEffectsOpen = false
-                                        pendingEffect = MirrorMessageEffect.MAGIC
-                                        sendError = null
-                                    },
-                                )
-                                androidx.compose.material3.DropdownMenuItem(
-                                    text = { Text("Stickers") },
-                                    onClick = { expressionMenuOpen = false; stickerOpen = true },
-                                )
-                            }
-                        }
-                        Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 8.dp)) {
-                            if (draftValue.text.isBlank()) {
-                                Text("Type here", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 20.sp)
-                            }
-                            BasicTextField(
-                                value = draftValue,
-                                onValueChange = {
-                                    if (mirrorComposerAcceptsChange(draftValue.text, it.text)) {
-                                        draftValue = it
-                                        pumpTyping(it.text)
-                                    } else {
-                                        sendError = "This change wasn't inserted: the message limit is 2000 characters."
-                                    }
-                                },
-                                textStyle = TextStyle(
-                                    color = BotanicalChrome.text,
-                                    fontSize = 15.sp,
-                                    lineHeight = 20.sp,
-                                ),
-                                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                                keyboardActions = KeyboardActions(onSend = { sendNow() }),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .semantics { contentDescription = "Message" }
-                                    .onFocusChanged {
-                                        composerFocused = it.isFocused
-                                        if (!it.isFocused) stopTyping()
-                                    },
-                                maxLines = 5,
-                            )
-                        }
-                        // camera: size-9 circle, size-5 dim glyph - the artboard photo button
-                        Box(
-                            Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Take photo", onClick = { startCamera() }),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            MirrorLucideIcon("LCamera", tint = MirrorArt.Dim, modifier = Modifier.size(20.dp), description = "Camera")
-                        }
-                    }
-                    // art-fab: 44dp DARK GLASS always - plus (opens the tray) becomes
-                    // the send plane the moment the draft holds text; the rotation
-                    // ANIMATES with the web snappy spring (web L5609) and the plane
-                    // shows a spinner while the send is in flight.
-                    val hasText = draftValue.text.isNotBlank()
-                    val fabRotation by animateFloatAsState(
-                        targetValue = if (!hasText && trayOpen) 45f else 0f,
-                        animationSpec = MirrorMotion.press(),
-                        label = "fabRotation",
-                    )
-                    Box(
-                        Modifier
-                            .size(48.dp)
-                            .graphicsLayer { rotationZ = fabRotation }
-                            .clip(CircleShape)
-                            .background(BotanicalChrome.composerField)
-                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
-                            .mirrorPressClick(onClick = {
-                                if (hasText) {
-                                    sendNow()
-                                    trayOpen = false
-                                } else if (!maskHoldsComposer()) {
-                                    trayOpen = !trayOpen
-                                }
-                            }),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (sending || voiceBusy || uploadingImage || preparingAttachment) {
-                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Sending")
-                        } else if (hasText) {
-                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send message")
-                        } else {
-                            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(22.dp), description = if (trayOpen) "Close more actions" else "More message actions")
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // R101 - the attachments tray rebuilt on the web truth (chat-room.tsx
-    // 5113-5256 + trayGroups 2581-2830): the tray is a rounded block that
-    // opens DIRECTLY ABOVE the composer - four purpose groups (Create /
-    // Gather / Organise / Express) with pill section chips, a 2-col tile
-    // grid, tone-tinted 36dp icon chips and the web tile set 1:1. Photo
-    // left the tray on the web - the bar's camera button owns photos.
-    // imePadding + navigationBarsPadding lift the tray above the keyboard
-    // (the overlays are siblings of the inset-padded room Column, so they
-    // must pad themselves) and the 80dp bottom clearance (72dp composer
-    // row + 8dp web gap) keeps the composer visible under the tray.
-    // Every tile opens a real mirror surface - zero dead tiles.
-    MirrorRoomContentBoundary {
-        if (trayOpen && !broadcastLocked) {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .clickable(onClick = { trayOpen = false }),
-            ) {
+            if (trayOpen && !recording && !broadcastLocked) {
+                val trayShape = RoundedCornerShape(24.dp)
+                val stronger = app.pulse.ui.LocalPulseHighContrast.current
                 Column(
-                    Modifier
-                        .align(Alignment.BottomCenter)
-                        .imePadding()
-                        .navigationBarsPadding()
-                        .padding(start = 12.dp, end = 12.dp, bottom = 80.dp)
-                        // web: max-h-[min(58vh,440px)] overflow-y-auto rounded-3xl
-                        .heightIn(max = minOf(LocalConfiguration.current.screenHeightDp * 0.58f, 440f).dp)
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(BotanicalChrome.sheet)
-                        .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(24.dp))
-                        .verticalScroll(rememberScrollState())
-                        .padding(10.dp)
-                        .clickable(enabled = false) {},
+                    Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 4.dp)
+                        .heightIn(max = roomTrayHeight).clip(trayShape)
+                        .background(if (stronger) BotanicalChrome.panel else BotanicalChrome.sheet)
+                        .border(1.dp, if (stronger) BotanicalChrome.border else BotanicalChrome.composerRim, trayShape)
+                        .verticalScroll(rememberScrollState()).padding(10.dp),
                 ) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Attachments", color = BotanicalChrome.text, fontSize = 16.sp,
+                            fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f).semantics { heading() })
+                        MirrorRoomHeaderIcon("LX", "Close attachments") { trayOpen = false; trayEffectsOpen = false }
+                    }
                     MirrorTrayGroup(
                         "Create",
                         listOf(
@@ -3471,49 +3172,330 @@ internal fun MirrorRoom(
                             }
                         },
                     )
-                    // effects chooser pills (web 5218-5256): violet chips, arm on tap
                     if (trayEffectsOpen) {
-                        Spacer(Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            for (effect in MirrorMessageEffect.entries.filterNot { it == MirrorMessageEffect.EMOJI_BURST || it == MirrorMessageEffect.WHISPERLINE }) {
-                                Box(
-                                    Modifier
-                                        .weight(1f)
-                                        .clip(CircleShape)
-                                        .background(Color(0x1A8B5CF6)) // violet-500/10
-                                        .border(1.dp, Color(0x408B5CF6), CircleShape) // violet-500/25
-                                        .clickable {
-                                            pendingEffect = effect
-                                            trayOpen = false
-                                            trayEffectsOpen = false
-                                            sendError = "${effect.wire} effect armed - type a message and send"
-                                        }
-                                        .padding(horizontal = 8.dp, vertical = 8.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    Text(
-                                        effect.wire,
-                                        color = Color(0xFFC4B5FD), // violet-300
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
+                        val effects = MirrorMessageEffect.entries.filterNot {
+                            it == MirrorMessageEffect.EMOJI_BURST || it == MirrorMessageEffect.WHISPERLINE
+                        }
+                        MirrorTrayGroup("Message effects", effects.map { effect ->
+                            MirrorTrayTileSpec("LSparkles", effect.wire.replaceFirstChar { it.uppercase() },
+                                "Apply to the next message", TrayToneViolet) {
+                                pendingEffect = effect
+                                trayOpen = false
+                                trayEffectsOpen = false
+                                sendError = "${effect.wire} effect armed - type a message and send"
+                            }
+                        })
+                        Text("Reaction objects", color = BotanicalChrome.text, fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold, modifier = Modifier.semantics { heading() })
+                        ReactionObject.entries.chunked(2).forEach { objects ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                objects.forEach { reaction ->
+                                    Column(
+                                        Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                                            .clickable(enabled = !sending, role = Role.Button, onClickLabel = "Send ${reaction.title}") {
+                                                sendReactionObject(reaction)
+                                            }
+                                            .padding(bottom = 6.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally,
+                                    ) {
+                                        ReactionObjectPoster(reaction, Modifier.size(62.dp))
+                                        Text(reaction.title, color = BotanicalChrome.text, fontSize = 12.sp)
+                                    }
+                                }
+                                if (objects.size == 1) Spacer(Modifier.weight(1f))
+                            }
+                        }
+                    }
+                }
+            }
+            if (broadcastLocked) {
+                if (maskCandidate && (currentMask() != null || maskStart != null || maskUnconfirmed)) {
+                    MirrorComposerBar(
+                        glyph = "LVenetianMask",
+                        tint = MirrorArt.Accent2,
+                        text = if (maskStart != null || maskUnconfirmed) "Refresh mask state" else "Manage existing mask",
+                        onClick = {
+                            if (maskStart != null || maskUnconfirmed) refreshMasks() else maskOpen = true
+                        },
+                    )
+                }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 12.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(BotanicalChrome.composerField)
+                        .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                ) {
+                    MirrorLucideIcon("LLock", tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
+                    Text(
+                        "Only admins can post",
+                        color = MirrorArt.Dim,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            } else if (recording) {
+                // R73 - the in-pill recorder (web chat-room.tsx:5460-5518): cancel,
+                // pulsing radar ring, live timer, send FAB
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
+                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Box(
+                            Modifier
+                                .size(34.dp)
+                                .clip(CircleShape)
+                                .mirrorPressClick(onClick = { cancelRecording() }),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MirrorLucideIcon("LX", tint = MirrorArt.Dim, modifier = Modifier.size(18.dp), description = "Cancel recording")
+                        }
+                        val radar = rememberInfiniteTransition(label = "radar")
+                        val radarAlpha by radar.animateFloat(
+                            initialValue = 0.25f,
+                            targetValue = 1f,
+                            animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+                            label = "radarAlpha",
+                        )
+                        Box(
+                            Modifier
+                                .size(14.dp)
+                                .graphicsLayer { alpha = radarAlpha }
+                                .clip(CircleShape)
+                                .background(MirrorArt.Red),
+                        )
+                        Text(
+                            "Recording voice note - %02d:%02d".format(recordSeconds / 60, recordSeconds % 60),
+                            color = MirrorArt.TextSoft,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                    Box(
+                        Modifier
+                            .size(44.dp)
+                            .clip(CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
+                            .mirrorPressClick(onClick = { sendRecording() }),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send voice note")
+                    }
+                }
+            } else
+            Column {
+                if (!trayOpen && mentionSuggestion.isNotEmpty()) {
+                    // web mention popup: listbox, first-row highlight, avatars
+                    Column(
+                        Modifier
+                            .padding(horizontal = 12.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(BotanicalChrome.sheet)
+                            .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(14.dp))
+                            .padding(6.dp),
+                    ) {
+                        for ((index, name) in mentionSuggestion.withIndex()) {
+                            Row(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (index == 0) BotanicalChrome.selectionLow else Color.Transparent)
+                                    .clickable { insertMention(name) }
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                MirrorAvatar(
+                                    name = name,
+                                    color = members.firstOrNull { it.name == name }?.color,
+                                    isGroup = false,
+                                    groupId = "",
+                                    online = false,
+                                    showPresence = false,
+                                    sizeDp = 20,
+                                    cornerDp = 10,
+                                )
+                                Text(name, color = MirrorArt.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    val inputShape = RoundedCornerShape(23.dp)
+                    MirrorComposerLayout(
+                        Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .clip(inputShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, inputShape)
+                            // web focus hairline: ring-2 ring-inset ring-accent/45 over
+                            // the WHOLE pill (R64 fix - the old drawCircle painted a
+                            // floating circle INSIDE the pill instead of the inset ring).
+                            .drawBehind {
+                                if (composerFocused) {
+                                    drawRoundRect(
+                                        color = composerFocusColor,
+                                        cornerRadius = CornerRadius(23.dp.toPx()),
+                                        style = Stroke(width = 2.dp.toPx()),
                                     )
                                 }
                             }
+                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                    ) {
+                        // paperclip: size-9 circle, size-5 dim glyph - toggles the tray
+                        Box(
+                            Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
+                                .clickable(enabled = !maskHoldsComposer(), role = androidx.compose.ui.semantics.Role.Button) { trayOpen = !trayOpen },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MirrorLucideIcon("LPaperclip", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(20.dp), description = if (trayOpen) "Close attachments" else "Open attachments")
                         }
-                        Text("Reaction objects", fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            for (reaction in ReactionObject.entries) {
-                                Column(
-                                    Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                                        .clickable(enabled = !sending, role = androidx.compose.ui.semantics.Role.Button,
-                                            onClickLabel = "Send ${reaction.title}") { sendReactionObject(reaction) }
-                                        .padding(bottom = 6.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                ) {
-                                    ReactionObjectPoster(reaction, Modifier.size(62.dp))
-                                    Text(reaction.title, fontSize = 11.sp)
-                                }
+                        Box {
+                            Box(
+                                Modifier.size(48.dp).clip(CircleShape).clickable(
+                                    enabled = !maskHoldsComposer() && editing == null && !sending,
+                                    role = androidx.compose.ui.semantics.Role.Button,
+                                ) { expressionMenuOpen = true },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                MirrorLucideIcon("LSmile", tint = if (pendingEffect == MirrorMessageEffect.MAGIC)
+                                    MirrorArt.Accent2 else MirrorArt.Dim, modifier = Modifier.size(20.dp),
+                                    description = "Message expressions")
                             }
+                            androidx.compose.material3.DropdownMenu(
+                                expanded = expressionMenuOpen && !maskHoldsComposer(),
+                                onDismissRequest = { expressionMenuOpen = false },
+                            ) {
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text("GIF from device") },
+                                    onClick = {
+                                        expressionMenuOpen = false
+                                        trayOpen = false
+                                        chooseGif()
+                                    },
+                                )
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text("Magic Gesture") },
+                                    onClick = {
+                                        expressionMenuOpen = false
+                                        trayOpen = false
+                                        trayEffectsOpen = false
+                                        pendingEffect = MirrorMessageEffect.MAGIC
+                                        sendError = null
+                                    },
+                                )
+                                androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text("Stickers") },
+                                    onClick = { expressionMenuOpen = false; stickerOpen = true },
+                                )
+                            }
+                        }
+                        Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp, vertical = 8.dp)) {
+                            if (draftValue.text.isBlank()) {
+                                Text("Type here", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 20.sp)
+                            }
+                            BasicTextField(
+                                value = draftValue,
+                                onValueChange = {
+                                    if (mirrorComposerAcceptsChange(draftValue.text, it.text)) {
+                                        draftValue = it
+                                        pumpTyping(it.text)
+                                    } else {
+                                        sendError = "This change wasn't inserted: the message limit is 2000 characters."
+                                    }
+                                },
+                                textStyle = TextStyle(
+                                    color = BotanicalChrome.text,
+                                    fontSize = 15.sp,
+                                    lineHeight = 20.sp,
+                                ),
+                                cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                                keyboardActions = KeyboardActions(onSend = { sendNow() }),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .semantics { contentDescription = "Message" }
+                                    .onFocusChanged {
+                                        composerFocused = it.isFocused
+                                        if (!it.isFocused) stopTyping()
+                                    },
+                                maxLines = 5,
+                            )
+                        }
+                        // camera: size-9 circle, size-5 dim glyph - the artboard photo button
+                        Box(
+                            Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Take photo", onClick = { startCamera() }),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            MirrorLucideIcon("LCamera", tint = MirrorArt.Dim, modifier = Modifier.size(20.dp), description = "Camera")
+                        }
+                    }
+                    // art-fab: 44dp DARK GLASS always - plus (opens the tray) becomes
+                    // the send plane the moment the draft holds text; the rotation
+                    // ANIMATES with the web snappy spring (web L5609) and the plane
+                    // shows a spinner while the send is in flight.
+                    val hasText = draftValue.text.isNotBlank()
+                    val fabRotation by animateFloatAsState(
+                        targetValue = if (!hasText && trayOpen) 45f else 0f,
+                        animationSpec = MirrorMotion.press(),
+                        label = "fabRotation",
+                    )
+                    Box(
+                        Modifier
+                            .size(48.dp)
+                            .graphicsLayer { rotationZ = fabRotation }
+                            .clip(CircleShape)
+                            .background(BotanicalChrome.composerField)
+                            .border(1.dp, BotanicalChrome.composerRim, CircleShape)
+                            .mirrorPressClick(onClick = {
+                                if (hasText) {
+                                    sendNow()
+                                    trayOpen = false
+                                } else if (!maskHoldsComposer()) {
+                                    trayOpen = !trayOpen
+                                }
+                            }),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (sending || voiceBusy || uploadingImage || preparingAttachment) {
+                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Sending")
+                        } else if (hasText) {
+                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send message")
+                        } else {
+                            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(22.dp), description = if (trayOpen) "Close more actions" else "More message actions")
                         }
                     }
                 }
@@ -4107,32 +4089,23 @@ private class MirrorTrayTileSpec(
     val onClick: () -> Unit,
 )
 
-/** Web tray group (5152-5160): pill section chip + a 2-col tile grid, gap-2. */
+/** Compact and large-type trays use a wider, single-column action list. */
 @Composable
 private fun MirrorTrayGroup(title: String, tiles: List<MirrorTrayTileSpec>) {
-    Text(
-        title.uppercase(),
-        color = MirrorArt.Dim,
-        fontSize = 9.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.4.sp,
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(BotanicalChrome.composerField)
-            .padding(horizontal = 8.dp, vertical = 2.dp), // web px-2 py-0.5 chip
-    )
-    Spacer(Modifier.height(6.dp))
-    for (row in tiles.chunked(2)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (tile in row) {
-                MirrorTrayTile(tile, Modifier.weight(1f))
-            }
-            if (row.size == 1) {
-                Spacer(Modifier.weight(1f))
+    Text(title, color = BotanicalChrome.muted, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp).semantics { heading() })
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val columns = if (maxWidth < 342.dp || LocalDensity.current.fontScale >= 1.2f) 1 else 2
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            tiles.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    row.forEach { tile -> MirrorTrayTile(tile, Modifier.weight(1f)) }
+                    repeat(columns-row.size) { Spacer(Modifier.weight(1f)) }
+                }
             }
         }
-        Spacer(Modifier.height(8.dp))
     }
+    Spacer(Modifier.height(8.dp))
 }
 
 /** One attachments-tray tile (web 5173-5192): tone chip 36dp + label + help. */
@@ -4141,11 +4114,11 @@ private fun MirrorTrayTile(spec: MirrorTrayTileSpec, modifier: Modifier = Modifi
     Row(
         modifier
             .fillMaxWidth()
-            .alpha(if (spec.enabled) 1f else 0.4f) // web disabled:opacity-40 - whole tile
+            .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(16.dp))
             .background(BotanicalChrome.composerField)
             .border(1.dp, BotanicalChrome.composerRim, RoundedCornerShape(16.dp))
-            .clickable(enabled = spec.enabled, onClick = spec.onClick)
+            .clickable(enabled = spec.enabled, role = Role.Button, onClick = spec.onClick)
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -4159,21 +4132,17 @@ private fun MirrorTrayTile(spec: MirrorTrayTileSpec, modifier: Modifier = Modifi
         ) {
             MirrorLucideIcon(spec.icon, tint = spec.tone, modifier = Modifier.size(18.dp))
         }
-        Column {
+        Column(Modifier.weight(1f)) {
             Text(
                 spec.label,
-                color = BotanicalChrome.text,
+                color = if (spec.enabled) BotanicalChrome.text else BotanicalChrome.muted,
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 spec.help,
-                color = BotanicalChrome.faint,
+                color = BotanicalChrome.muted,
                 fontSize = 10.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }

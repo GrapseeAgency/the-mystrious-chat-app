@@ -2288,6 +2288,14 @@ private struct MirrorChatHeaderLayout: Layout {
     }
 }
 
+private struct MirrorRoomCanvasSize: PreferenceKey {
+    static let defaultValue = CGSize.zero
+    static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
+        let next = nextValue()
+        if next.width > 0, next.height > 0 { value = next }
+    }
+}
+
 struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
@@ -2422,6 +2430,7 @@ struct MirrorRoomView: View {
     // the document picker and the photo picker - every tile wires a REAL
     // send, zero dead tiles.
     @State private var trayOpen = false
+    @State private var roomCanvasSize = CGSize.zero
     @State private var trayEffectsOpen = false
     @State private var armedEffect: String?
     @State private var anonNext = false
@@ -2791,6 +2800,14 @@ struct MirrorRoomView: View {
                 }
                 .padding(.horizontal, 12).padding(.vertical, 12)
             }
+        }
+        .background {
+            GeometryReader { canvas in
+                Color.clear.preference(key: MirrorRoomCanvasSize.self, value: canvas.size)
+            }.allowsHitTesting(false)
+        }
+        .onPreferenceChange(MirrorRoomCanvasSize.self) { size in
+            if size != roomCanvasSize { roomCanvasSize = size }
         }
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
         .background {
@@ -3971,43 +3988,53 @@ struct MirrorRoomView: View {
         .clipShape(Capsule())
     }
 
-    // R102 - the web tray 1:1 (chat-room.tsx 5140-5213): scrollable panel
-    // capped at min(58vh, 440), rounded-3xl, #1c1610/80, hairline ring,
-    // p-2.5, four purpose groups with pill chips + the 2-col tile grid.
     private var trayPanel: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    trayGroup("Create", createTiles)
-                    trayGroup("Gather", gatherTiles)
-                    trayGroup("Organise", organiseTiles)
-                    trayGroup("Express", expressTiles)
+        let compact = roomTextSize >= .xLarge || (roomCanvasSize.width > 0 && roomCanvasSize.width < 390)
+        let available = roomCanvasSize.height > 0 ? min(roomCanvasSize.height * 0.42, 440) : 200
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 8) {
+                    Text("Attachments").font(.headline).accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 4)
+                    Button(action: closeTray) {
+                        Image(systemName: "xmark")
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Close attachments")
                 }
-                .padding(10)
+                .foregroundStyle(MirrorArt.text)
+                trayGroup("Create", createTiles, compact: compact)
+                trayGroup("Gather", gatherTiles, compact: compact)
+                trayGroup("Organise", organiseTiles, compact: compact)
+                trayGroup("Express", expressTiles, compact: compact)
+                if trayEffectsOpen {
+                    effectsRow(compact: compact)
+                        .padding(.bottom, 6)
+                }
             }
-            .frame(maxHeight: min(UIScreen.main.bounds.height * 0.58, 440))
-            if trayEffectsOpen {
-                effectsRow
-                    .padding(.horizontal, 12).padding(.bottom, 10)
-            }
+            .padding(10)
         }
-        .background(MirrorArt.gapInk.opacity(0.8))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(MirrorArt.hairline, lineWidth: 1))
-        .clipShape(RoundedRectangle(cornerRadius: 24))
+        .frame(maxHeight: available)
+        .background(roomHighContrast ? MirrorArt.gapInk : MirrorArt.gapInk.opacity(0.8))
+        .overlay(shape.strokeBorder(roomHighContrast ? Color.white.opacity(0.58) : MirrorArt.hairline, lineWidth: 1).allowsHitTesting(false))
+        .clipShape(shape)
         .shadow(color: .black.opacity(0.3), radius: 10, y: 4)
         .padding(.horizontal, 12).padding(.bottom, 8)
+        .accessibilityAction(.escape) { closeTray() }
     }
 
-    private func trayGroup(_ title: String, _ tiles: [MirrorTrayTileSpec]) -> some View {
+    private func trayGroup(_ title: String, _ tiles: [MirrorTrayTileSpec], compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title.uppercased())
-                .font(.system(size: 9, weight: .bold))
-                .kerning(1.4)
-                .foregroundColor(MirrorArt.dim)
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundColor(roomHighContrast ? .white : MirrorArt.textSoft)
                 .padding(.horizontal, 8).padding(.vertical, 3)
                 .background(Color.white.opacity(0.06))
                 .clipShape(Capsule())
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                .accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: compact ? 1 : 2), spacing: 8) {
                 ForEach(Array(tiles.enumerated()), id: \.offset) { _, spec in
                     MirrorTrayTile(spec: spec)
                 }
@@ -4184,8 +4211,8 @@ struct MirrorRoomView: View {
     }
 
     // web 5218-5256: violet pills under the panel; arming closes the tray
-    private var effectsRow: some View {
-        HStack(spacing: 6) {
+    private func effectsRow(compact: Bool) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: compact ? 1 : 2), spacing: 6) {
             ForEach(["confetti", "lasers", "echo", "sparkles"], id: \.self) { name in
                 Button {
                     armedEffect = name
@@ -4194,10 +4221,11 @@ struct MirrorRoomView: View {
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: effectsGlyph(name)).font(.system(size: 11, weight: .bold))
-                        Text(name).font(.system(size: 11, weight: .bold))
+                        Text(name.capitalized).font(.footnote.weight(.semibold))
                     }
                     .foregroundColor(Color(red: 0xC4/255.0, green: 0xB5/255.0, blue: 0xFD/255.0))
-                    .frame(maxWidth: .infinity).frame(height: 34)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
                     .background(Color(red: 0x8B/255.0, green: 0x5C/255.0, blue: 0xF6/255.0).opacity(0.1))
                     .overlay(Capsule().strokeBorder(Color(red: 0x8B/255.0, green: 0x5C/255.0, blue: 0xF6/255.0).opacity(0.25), lineWidth: 1))
                     .clipShape(Capsule())
@@ -5383,6 +5411,7 @@ private struct MirrorTrayTileSpec {
 /// semibold label + 10pt faint help on a white/5 hairline card.
 private struct MirrorTrayTile: View {
     let spec: MirrorTrayTileSpec
+    @Environment(\.pulseRaisedContrast) private var highContrast
 
     var body: some View {
         Button(action: spec.run) {
@@ -5394,24 +5423,27 @@ private struct MirrorTrayTile: View {
                         Image(systemName: spec.icon)
                             .font(.system(size: 15))
                             .foregroundColor(spec.tone)
+                            .accessibilityHidden(true)
                     )
                 VStack(alignment: .leading, spacing: 2) {
                     Text(spec.label)
-                        .font(.system(size: 12.5, weight: .semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundColor(MirrorArt.text)
-                        .lineLimit(1)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(spec.help)
-                        .font(.system(size: 10))
-                        .foregroundColor(MirrorArt.faint)
-                        .lineLimit(1)
+                        .font(.caption)
+                        .foregroundColor(highContrast ? .white.opacity(0.88) : MirrorArt.textSoft)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 10).padding(.vertical, 8)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
             .background(Color.white.opacity(0.05))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(MirrorArt.hairline, lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 16))
-            .opacity(spec.disabled ? 0.4 : 1.0)
+            .opacity(spec.disabled && !highContrast ? 0.62 : 1.0)
         }
         .buttonStyle(.plain)
         .disabled(spec.disabled)
