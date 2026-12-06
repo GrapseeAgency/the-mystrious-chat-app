@@ -991,27 +991,42 @@ internal fun MirrorRoom(
             }
         }
     }
-    var loadingHistory by remember(groupId) { mutableStateOf(false) }
-    var historyHasMore by remember(groupId) { mutableStateOf(true) }
-    var historyCursor by remember(groupId) { mutableStateOf<MessageHistoryCursor?>(null) }
-    val historyRequestEpoch = remember(groupId) { java.util.concurrent.atomic.AtomicLong() }
+    var loadingHistory by remember(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(false) }
+    var historyHasMore by remember(repository, groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(true) }
+    var historyCursor by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<MessageHistoryCursor?>(null)
+    }
+    var olderHistoryJob by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<kotlinx.coroutines.Job?>(null)
+    }
+    val historyRequestEpoch = remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        java.util.concurrent.atomic.AtomicLong()
+    }
+    DisposableEffect(historyRequestEpoch) {
+        onDispose { historyRequestEpoch.incrementAndGet(); olderHistoryJob?.cancel() }
+    }
     fun loadEarlierMessages() {
         if (loadingHistory || !historyHasMore || jumpMessageId != null) return
+        val signed = repository.boundRoomHistory(groupId) ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
         val requestEpoch = historyRequestEpoch.incrementAndGet()
         loadingHistory = true
         val topic = activeTopicId
-        historyScope.launch {
+        olderHistoryJob = historyScope.launch {
+            fun current() = roomActionsLive.get() && historyRequestEpoch.get() == requestEpoch &&
+                activeTopicId == topic && signed.attachmentSessionKey() == epoch
             try {
-                val rows = repository.observeRiverMessages(groupId).first()
+                val rows = signed.observeRiverMessages(groupId).first()
+                if (!current()) return@launch
                 // Search/thread caches may contain isolated older rows. Only a
                 // consumed response proves a contiguous history boundary.
                 var cursor = historyCursor
                 val known = rows.map { it.id }.toSet()
                 repeat(5) {
                     ensureActive()
-                    val page = repository.historyPage(groupId, cursor, 60)
+                    val page = signed.roomTopicHistoryPage(groupId, topic, cursor, 60)
                     ensureActive()
-                    if (!roomActionsLive.get() || historyRequestEpoch.get() != requestEpoch) return@launch
+                    if (!current()) return@launch
                     val next = page.nextCursor
                     if (next == null) { historyHasMore = false; return@launch }
                     val previous = cursor
@@ -1024,7 +1039,7 @@ internal fun MirrorRoom(
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                if (roomActionsLive.get() && historyRequestEpoch.get() == requestEpoch) sendError = "Couldn't load earlier messages. Try again."
+                if (current()) sendError = "Couldn't load earlier messages. Try again."
             } finally { if (historyRequestEpoch.get() == requestEpoch) loadingHistory = false }
         }
     }

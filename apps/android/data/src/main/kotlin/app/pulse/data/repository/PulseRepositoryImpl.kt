@@ -5115,6 +5115,25 @@ class PulseRepositoryImpl constructor(
     override suspend fun historyPage(conversationId: String, before: app.pulse.domain.sync.MessageHistoryCursor?, limit: Int): app.pulse.domain.sync.MessageHistoryPage =
         fetchHistoryPage(conversationId, before?.createdAt, before?.id, limit)
 
+    override fun boundRoomHistory(conversationId: String): PulseRepository? {
+        val binding = captureSignedGateway() ?: return null
+        val id = Regex("[A-Za-z0-9_-]{1,128}")
+        if (!id.matches(conversationId)) return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun roomTopicHistoryPage(conversationId: String, topicId: String?,
+                before: app.pulse.domain.sync.MessageHistoryCursor?, limit: Int): app.pulse.domain.sync.MessageHistoryPage {
+                check(conversationId == thisRoom && (topicId == null || id.matches(topicId)))
+                requireSignedRoomRead(binding)
+                check(!dmRetired(thisRoom)) { "The conversation is unavailable." }
+                return fetchBoundHistoryPage(binding, thisRoom, before?.createdAt, before?.id, limit, topicId)
+            }
+
+            private val thisRoom = conversationId
+        }
+    }
+
     private suspend fun fetchMessagePage(conversationId: String, before: String?, beforeId: String?, limit: Int): Pair<List<Message>, Boolean> {
         val page = fetchHistoryPage(conversationId, before, beforeId, limit)
         return page.messages to page.hasMore
@@ -5122,14 +5141,29 @@ class PulseRepositoryImpl constructor(
 
     private suspend fun fetchHistoryPage(conversationId: String, before: String?, beforeId: String?, limit: Int): app.pulse.domain.sync.MessageHistoryPage {
         val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        return fetchBoundHistoryPage(binding, conversationId, before, beforeId, limit, null)
+    }
+
+    private suspend fun fetchBoundHistoryPage(binding: SignedGatewayBinding, conversationId: String, before: String?, beforeId: String?,
+        limit: Int, topicId: String?): app.pulse.domain.sync.MessageHistoryPage {
         val watermark = messageFetchFence()
-        val page = when (val r = inSignedGateway(binding) { it.messages(conversationId, limit, before, beforeId = beforeId, expectedOwner = binding.account.owner) }) {
+        val page = when (val r = inSignedGateway(binding) {
+            it.messages(conversationId, limit, before, topicId = topicId, beforeId = beforeId, expectedOwner = binding.account.owner)
+        }) {
             is PulseResult.Success -> r.value
             is PulseResult.Failure -> throw apiExceptionOf(r)
         }
         requireSignedRoomRead(binding)
         val raw = page.messages.map { it.toDomain() }
-        return app.pulse.domain.sync.MessageHistoryPage.fromResponse(raw, cacheFetchedMessages(raw, watermark, binding), page.hasMore)
+        val positions = raw.map { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) }
+        if (before != null && beforeId != null) {
+            val limitPosition = app.pulse.domain.sync.MessageHistoryCursor(beforeId, before)
+            check(positions.all { it.precedes(limitPosition) }) { "History returned a repeated page." }
+        }
+        require(positions.all { runCatching { java.time.Instant.parse(it.createdAt) }.isSuccess })
+        val result = app.pulse.domain.sync.MessageHistoryPage.fromResponse(raw, cacheFetchedMessages(raw, watermark, binding), page.hasMore)
+        requireSignedRoomRead(binding)
+        return result
     }
 
     override suspend fun messageWindow(conversationId: String, anchorId: String?, threadId: String?,

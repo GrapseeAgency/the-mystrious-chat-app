@@ -626,7 +626,7 @@ class ChatRoomViewModel @Inject constructor(
             // elsewhere) resets the view to General - messages fall back.
             topics.collect { list ->
                 val active = _activeTopicId.value ?: return@collect
-                if (list.none { it.id == active }) _activeTopicId.value = null
+                if (list.none { it.id == active }) setActiveTopic(null)
             }
         }
         viewModelScope.launch {
@@ -1133,29 +1133,42 @@ class ChatRoomViewModel @Inject constructor(
     fun retry() {
         cancelHistory()
         val ticket = historyRevision
+        val topic = _activeTopicId.value
+        val signed = repo.boundRoomHistory(conversationId)
+        val epoch = signed?.attachmentSessionKey()
+        if (signed == null || epoch == null) {
+            _state.value = _state.value.copy(loading = false, error = "Reopen this conversation to load its history.")
+            return
+        }
         _state.value = _state.value.copy(loading = true, error = null)
         historyJob = viewModelScope.launch {
             try {
-                val page = repo.historyPage(conversationId, before = null, limit = 200)
+                val page = signed.roomTopicHistoryPage(conversationId, topic, before = null, limit = 200)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (historyRevision != ticket) return@launch
+                if (historyRevision != ticket || _activeTopicId.value != topic || signed.attachmentSessionKey() != epoch) return@launch
                 historyCursor = page.nextCursor
                 _state.value = _state.value.copy(loading = false, hasMore = page.hasMore)
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
-                if (historyRevision == ticket) _state.value = _state.value.copy(loading = false, error = failure.message)
+                if (historyRevision == ticket && _activeTopicId.value == topic && signed.attachmentSessionKey() == epoch)
+                    _state.value = _state.value.copy(loading = false, error = failure.message)
+            } finally {
+                if (historyRevision == ticket) _state.value = _state.value.copy(loading = false)
             }
         }
     }
 
-    /** A raw page cursor survives pages containing only replies or other topics. */
-    private suspend fun earlierPage(): List<Message> {
+    /** Raw rows advance even when a page contains only cached thread replies. */
+    private suspend fun earlierPage(signed: PulseRepository, epoch: String, topic: String?, ticket: Long): List<Message> {
         // A sparse pin/search cache is not a consumed page. Start at the latest
         // response if no server boundary has been established yet.
         val cursor = historyCursor
-        val page = repo.historyPage(conversationId, before = cursor, limit = PAGE_SIZE)
+        val page = signed.roomTopicHistoryPage(conversationId, topic, before = cursor, limit = PAGE_SIZE)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (historyRevision != ticket || _activeTopicId.value != topic || signed.attachmentSessionKey() != epoch) {
+            throw kotlinx.coroutines.CancellationException("This history selection changed.")
+        }
         val next = page.nextCursor
         if (next != null && cursor != null && !next.precedes(cursor)) throw IllegalStateException("History returned a repeated page")
         historyCursor = next ?: cursor
@@ -1166,13 +1179,16 @@ class ChatRoomViewModel @Inject constructor(
     fun loadOlder() {
         if (_state.value.loading || _state.value.loadingOlder || !_state.value.hasMore) return
         val ticket = historyRevision
+        val topic = _activeTopicId.value
+        val signed = repo.boundRoomHistory(conversationId) ?: return
+        val epoch = signed.attachmentSessionKey() ?: return
         _state.value = _state.value.copy(loadingOlder = true)
         historyJob = viewModelScope.launch {
             try {
                 repeat(5) {
-                    val rows = earlierPage()
+                    val rows = earlierPage(signed, epoch, topic, ticket)
                     if (!_state.value.hasMore || rows.any { it.threadRootId == null &&
-                            (_activeTopicId.value == null || it.topicId == _activeTopicId.value) &&
+                            (topic == null || it.topicId == topic) &&
                             (it.expiresAtEpochMs?.let { expiry -> expiry > System.currentTimeMillis() } != false) }) return@launch
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -1190,7 +1206,11 @@ class ChatRoomViewModel @Inject constructor(
         if (messageId.isBlank()) return
         cancelHistory()
         _threadJump.value = null
-        _activeTopicId.value = null
+        if (_activeTopicId.value != null) {
+            _activeTopicId.value = null
+            historyCursor = null
+            _state.value = _state.value.copy(hasMore = true)
+        }
         val ticket = historyRevision
         _state.value = _state.value.copy(loadingOlder = true)
         historyJob = viewModelScope.launch {
@@ -1987,10 +2007,10 @@ class ChatRoomViewModel @Inject constructor(
         cancelHistory()
         _threadJump.value = null
         _activeTopicId.value = topicId
+        historyCursor = null
+        _state.value = _state.value.copy(hasMore = true)
         if (query != null && _state.value.searchOpen) onSearchQueryChanged(query)
-        if (topicId != null) {
-            viewModelScope.launch { runCatching { repo.refreshMessages(conversationId, topicId) } }
-        }
+        retry()
     }
 
     fun createTopic(name: String, emoji: String) {
@@ -1998,8 +2018,7 @@ class ChatRoomViewModel @Inject constructor(
             repo.createTopic(conversationId, name.trim(), emoji)
                 .onSuccess { topic ->
                     runCatching { repo.refreshTopics(conversationId) }
-                    _activeTopicId.value = topic.id
-                    viewModelScope.launch { runCatching { repo.refreshMessages(conversationId, topic.id) } }
+                    setActiveTopic(topic.id)
                     notify("Filing to $emoji ${topic.name} - next send lands there")
                 }
                 .onFailure { notify("Couldn't create the topic", isError = true) }

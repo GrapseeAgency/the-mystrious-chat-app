@@ -849,6 +849,13 @@ interface PulseRepository {
         return app.pulse.domain.sync.MessageHistoryPage.fromResponse(rows, rows, more)
     }
 
+    /** Topic paging is an independent signed history scope, never a room-wide fallback. */
+    fun boundRoomHistory(conversationId: String): PulseRepository? = null
+    suspend fun roomTopicHistoryPage(conversationId: String, topicId: String?, before: app.pulse.domain.sync.MessageHistoryCursor?,
+        limit: Int): app.pulse.domain.sync.MessageHistoryPage =
+        if (topicId == null) historyPage(conversationId, before, limit)
+        else throw UnsupportedOperationException("Topic history is unavailable.")
+
     suspend fun messageWindow(conversationId: String, anchorId: String? = null, threadId: String? = null,
         before: app.pulse.domain.sync.MessageHistoryCursor? = null,
         after: app.pulse.domain.sync.MessageHistoryCursor? = null): app.pulse.domain.sync.MessageWindow =
