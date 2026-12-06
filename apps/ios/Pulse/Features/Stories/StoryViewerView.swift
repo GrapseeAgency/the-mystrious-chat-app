@@ -996,6 +996,19 @@ private struct StarlinkSheet:View {
         let deadline=started.advanced(by:.milliseconds(graph?.displayForMs ?? 22_000))
         self.graph=deadline>ContinuousClock().now ? graph?.visitorView() : nil
         graphDeadline=self.graph==nil ? nil : deadline
+        if let retryOpen, let updated=self.graph {
+            if !updated.nodes.contains(where:{$0.id==retryOpen}) || !updated.linked(target.id,retryOpen){
+                self.retryOpen=nil
+                actionError="This linked story is no longer available here."
+            }else{actionError="Could not open this story. You can try again."}
+        }
+    }
+    private func refreshAfterOpenFailure(_ id:String){
+        graphGeneration=UUID()
+        graph=nil;graphDeadline=nil
+        retryOpen=id;error=nil
+        actionError="Could not open this linked story. Rechecking the constellation."
+        retry+=1
     }
     var body:some View{
         NavigationStack{
@@ -1014,11 +1027,13 @@ private struct StarlinkSheet:View {
                         Text(error).foregroundStyle(.secondary)
                         Button("Retry"){retry+=1}
                     }else if let g=freshGraph,g.candidateCursor==candidateCursor{
+                        let full=g.canEdit && g.nodes.filter{g.linked(target.id,$0.id)}.count>=3
                         VStack(alignment: .leading, spacing: 7) {
                             Text("Story constellation").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                             Text(g.canEdit ? "Connect your stories" : "Stories in orbit")
                                 .font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                            Text(g.canEdit ? "Up to three links per active story." : "This map shows the author’s visible links.")
+                            Text(full ? "Three active links are shown. Unlink one to add another." :
+                                 g.canEdit ? "Up to three links per active story." : "This map shows the author’s visible links.")
                                 .font(.subheadline).foregroundStyle(.secondary)
                         }
                         let destinations=Set(g.nodes.filter { $0.id != target.id && (available.contains($0.id) || g.linked(target.id,$0.id)) }.map(\.id))
@@ -1044,10 +1059,11 @@ private struct StarlinkSheet:View {
                                 Spacer()
                                 if !active && destinations.contains(node.id){Button("Open"){open(node.id)}.buttonStyle(.bordered).disabled(busy)}
                                 if !active && g.canEdit{Button(connected ? "Unlink":"Link"){
-                                    if current && freshGraph?.linked(target.id,node.id)==connected {
+                                    if current, let confirmed=freshGraph, confirmed.linked(target.id,node.id)==connected,
+                                       connected || confirmed.nodes.filter({confirmed.linked(target.id,$0.id)}).count<3 {
                                         graphGeneration=UUID();intent=Intent(id:node.id,expected:connected,revision:g.editRevision)
                                     }
-                                }.buttonStyle(.borderedProminent).disabled(busy)}
+                                }.buttonStyle(.borderedProminent).disabled(busy || (!connected && full))}
                             }
                             Divider()
                         }
@@ -1099,9 +1115,11 @@ private struct StarlinkSheet:View {
         do{
             let item=try await api.openLinkedStory(root:target.id,target:id,author:target.author)
             guard current,opening==id else{return}
-            onOpen(id,item)
+            if let latest=freshGraph, latest.linked(target.id,id),latest.nodes.contains(where:{$0.id==id}){
+                onOpen(id,item)
+            }else{refreshAfterOpenFailure(id)}
         }catch{
-            if current,opening==id{retryOpen=id;actionError="Could not open this linked story."}
+            if current,opening==id{refreshAfterOpenFailure(id)}
         }
     }
     private func refresh() async{
@@ -1131,7 +1149,13 @@ private struct StarlinkSheet:View {
             guard current else{return}
             if result.authorId==target.author{candidateCursor=nil;adopt(result,started:started);error=nil}
             else{graph=nil;error="Story changed."}
-        }catch{if current{actionError="Link not confirmed. Refresh and try again."}}
+        }catch{
+            if current {
+                graphGeneration=UUID();graph=nil;graphDeadline=nil
+                actionError="Link change wasn’t confirmed. Review the refreshed constellation."
+                retry+=1
+            }
+        }
     }
 }
 private struct StarlinkCanvas: View {

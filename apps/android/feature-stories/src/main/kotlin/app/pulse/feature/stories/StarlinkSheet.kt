@@ -75,6 +75,21 @@ fun StoryConstellationSheet(
         val deadline=started+(next?.displayForMs?:22_000L)
         graph=next?.takeIf{deadline>monotonic()}?.visitorView()
         graphDeadline=if(graph==null)0L else deadline
+        retryOpen?.let { id ->
+            graph?.let { updated ->
+                if(updated.nodes.none{it.id==id} || !updated.linked(storyId,id)){
+                    retryOpen=null
+                    actionError="This linked story is no longer available here."
+                }else actionError="Could not open this story. You can try again."
+            }
+        }
+    }
+    fun refreshAfterOpenFailure(id:String) {
+        graphGeneration++
+        graph=null;graphDeadline=0L
+        retryOpen=id;error=null
+        actionError="Could not open this linked story. Rechecking the constellation."
+        retry++
     }
     LaunchedEffect(graphDeadline){
         val deadline=graphDeadline
@@ -118,10 +133,11 @@ fun StoryConstellationSheet(
             val result=(signed ?: return@LaunchedEffect).openLinkedStory(storyId,id,authorId)
             currentCoroutineContext().ensureActive()
             if(!current()||opening!=id)return@LaunchedEffect
-            result.fold(onSuccess={opened(id,it)},onFailure={
-                retryOpen=id
-                actionError="Could not open this linked story."
-            })
+            result.fold(onSuccess={
+                val latest=freshGraph()
+                if(latest!=null && latest.linked(storyId,id) && latest.nodes.any{node->node.id==id}) opened(id,it)
+                else refreshAfterOpenFailure(id)
+            },onFailure={refreshAfterOpenFailure(id)})
         }finally{if(opening==id)opening=null}
     }
     fun open(id:String){
@@ -134,7 +150,8 @@ fun StoryConstellationSheet(
     fun change(target:String,linked:Boolean,expected:Boolean){
         val reviewed=freshGraph()?:return
         if(busy||opening!=null||!current()||!reviewed.canEdit||reviewed.nodes.none{it.id==target}||
-            target==storyId||reviewed.linked(storyId,target)!=expected)return
+            target==storyId||reviewed.linked(storyId,target)!=expected||
+            (linked && reviewed.nodes.count{reviewed.linked(storyId,it.id)}>=3))return
         busy=true;graphGeneration++;actionError=null
         scope.launch{
             try{
@@ -148,7 +165,11 @@ fun StoryConstellationSheet(
                 result.fold(onSuccess={next->
                     if(next.authorId==authorId){candidateCursor=null;adopt(next,started);error=null}
                     else{graph=null;error="Story changed."}
-                },onFailure={actionError=it.message?:"Link not confirmed. Refresh and retry."})
+                },onFailure={
+                    graphGeneration++;graph=null;graphDeadline=0L
+                    actionError="Link change wasn’t confirmed. Review the refreshed constellation."
+                    retry++
+                })
             }finally{busy=false}
         }
     }
@@ -170,7 +191,12 @@ fun StoryConstellationSheet(
             else if(error!=null){Text(error.orEmpty());TextButton(onClick={retry++}){Text("Retry")}}
             else if(g==null)CircularProgressIndicator()
             else{
-                Text(if(g.canEdit)"Connect your active stories into a constellation. Up to three links per story." else "The author’s active story constellation.")
+                val full = g.canEdit && g.nodes.count{g.linked(storyId,it.id)}>=3
+                Text(when {
+                    full -> "Three active links are shown. Unlink one to add another."
+                    g.canEdit -> "Connect your active stories. Up to three links per story."
+                    else -> "The author’s visible story links."
+                })
                 val destinations=g.nodes.filter{it.id!=storyId && (it.id in available || g.linked(storyId,it.id))}.map{it.id}.toSet()
                 StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening==null, onOpen = { open(it) })
                 if(g.hasMore)Text("Showing the selected story, linked stories, and a limited page of active stories.",style=MaterialTheme.typography.bodySmall)
@@ -194,7 +220,8 @@ fun StoryConstellationSheet(
                             enabled=!busy&&opening==null,
                             modifier=Modifier.semantics { contentDescription = "Open story ${index + 1}, ${node.label}" },
                         ){Text("Open")}
-                        if(!active && g.canEdit)TextButton(onClick={change(node.id,!linked,linked)},enabled=!busy&&opening==null){Text(if(linked)"Unlink" else "Link")}
+                        if(!active && g.canEdit)TextButton(onClick={change(node.id,!linked,linked)},
+                            enabled=!busy&&opening==null&&(linked||!full)){Text(if(linked)"Unlink" else "Link")}
                     }
                     HorizontalDivider()
                 }
