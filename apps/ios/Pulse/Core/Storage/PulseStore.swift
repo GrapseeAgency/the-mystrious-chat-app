@@ -1107,7 +1107,10 @@ public final class PulseStore: Sendable {
                           let stored=Self.stagedRow(row), stored.kind==envelope.kind,stored.dataUrl==bytes,stored.durationMs==envelope.durationMs,
                           stored.viewOnce == (envelope.viewOnce == true), !stored.anon, envelope.anon != true,
                           stored.topicId == envelope.topicId, stored.replyToId == envelope.replyToId,
-                          stored.parentId == envelope.parentId else { throw CocoaError(.userCancelled) }
+                          stored.parentId == envelope.parentId,
+                          stored.kind != "file" || (stored.fileName == envelope.fileName && stored.fileSize == envelope.fileSize),
+                          (try? PulseTextDelivery.validatedContent(stored.caption, allowEmpty: true)) == message.content
+                    else { throw CocoaError(.userCancelled) }
                     if stored.viewOnce {
                         // Match the explicitly reviewed ordinary photo and
                         // caption; a stale tap must not send it as an ordinary

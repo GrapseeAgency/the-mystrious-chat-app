@@ -11,6 +11,107 @@ extension ChatPhotoQuality {
     }
 }
 
+/// In-memory handoff from a named, signed chat to a system picker. The
+/// original destination and account are independent of the current composer.
+@MainActor
+struct ReviewedRoomMediaScope {
+    let id = UUID()
+    let signed: PulseProfileSignedScope
+    let storage: ObjectIdentifier
+    let visit: UUID
+    let room: String
+    let topic: String?
+    let reply: String?
+    let quality: ChatPhotoQuality
+
+    init?(session: PulseSession, room: String, visit: UUID, topic: String? = nil, reply: String? = nil,
+          requireVisible: Bool = true) {
+        guard session.ready, let store = session.store,
+              let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room),
+              reply?.hasPrefix("local_") != true,
+              (requireVisible ? (session.isForeground && session.ownsRoomReadVisit(conversationId: room, entryID: visit)) :
+                  session.recognizesRoomMediaVisit(conversationId: room, entryID: visit)) else { return nil }
+        self.signed = signed; self.storage = ObjectIdentifier(store); self.room = room; self.visit = visit
+        self.topic = topic; self.reply = reply; self.quality = ChatPhotoQuality.selected
+    }
+
+    func currentStore(_ session: PulseSession, requireVisible: Bool = false) -> PulseStore? {
+        guard session.ready, let store = session.store, storage == ObjectIdentifier(store),
+              signed == PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id, subject: room),
+              (requireVisible ? (session.isForeground && session.ownsRoomReadVisit(conversationId: room, entryID: visit)) :
+                  session.recognizesRoomMediaVisit(conversationId: room, entryID: visit)) else { return nil }
+        return store
+    }
+
+    func stage(_ prepared: PreparedRoomMedia, in store: PulseStore) throws -> PulseStore.StagedAttachmentRow {
+        guard storage == ObjectIdentifier(store) else { throw CocoaError(.userCancelled) }
+        let staged = PulseStore.StagedAttachmentRow(selectionId: UUID().uuidString, conversationId: room,
+            kind: prepared.kind, dataUrl: prepared.dataUrl, fileName: prepared.name,
+            fileSize: prepared.byteCount, durationMs: prepared.durationMs, replyToId: reply, topicId: topic)
+        guard try store.stageAttachmentIfVacant(staged) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Review or discard the existing attachment first.")
+        }
+        return staged
+    }
+}
+
+struct PreparedRoomMedia: Sendable {
+    let kind: String
+    let dataUrl: String
+    let byteCount: Int
+    var name: String? = nil
+    var durationMs: Double? = nil
+    var photoPreview: Data? = nil
+
+    static func photo(_ jpeg: Data) -> Self {
+        Self(kind: "image", dataUrl: "data:image/jpeg;base64," + jpeg.base64EncodedString(),
+             byteCount: jpeg.count, photoPreview: jpeg)
+    }
+
+    static func document(_ url: URL) async throws -> Self {
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        let name = url.lastPathComponent.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let mime = PulseMediaSupport.mime(forExtension: url.pathExtension), name != ".", name != "..",
+              !name.isEmpty, name.utf16.count <= 120, !name.contains("/"), !name.contains("\\"),
+              !name.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) ||
+                  [0x202D, 0x202E, 0x2066, 0x2067, 0x2068, 0x2069].contains(Int($0.value)) }) else {
+            throw PulseAPIClient.Failure(kind: .validation, message: "Choose a PDF, ZIP, TXT or CSV with a valid file name.")
+        }
+        let bytes = try await PulseMediaSupport.readDocument(url: url)
+        try Task.checkCancellation()
+        return Self(kind: "file", dataUrl: "data:\(mime);base64," + bytes.base64EncodedString(),
+                    byteCount: bytes.count, name: name)
+    }
+
+    static func gif(_ url: URL) async throws -> Self {
+        let work = Task.detached(priority: .userInitiated) { () throws -> Self in
+            let bytes = try AnuxeveGIF.documentData(url)
+            try Task.checkCancellation()
+            return Self(kind: "image", dataUrl: AnuxeveGIF.dataURL(bytes), byteCount: bytes.count)
+        }
+        return try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+    }
+
+    static func audio(_ url: URL) async throws -> Self {
+        let work = Task.detached(priority: .userInitiated) { try await AnuxeveAudioAttachment.prepare(url) }
+        let audio = try await withTaskCancellationHandler { try await work.value } onCancel: { work.cancel() }
+        return Self(kind: "audio", dataUrl: audio.dataURL, byteCount: audio.size,
+                    name: "Audio attachment", durationMs: audio.durationMS.rounded())
+    }
+}
+
+enum ReviewedRoomMediaKind {
+    case photo, camera, document, gif, audio
+    var fileTypes: [UTType] {
+        switch self {
+        case .gif: return [.gif]
+        case .audio: return AnuxeveAudioAttachment.fileTypes
+        default: return PulseMediaSupport.documentTypes
+        }
+    }
+}
+
 /// Wave 1 media messaging support - the pure helpers behind the composer's
 /// attach flow (spec §1.1 media upload contract):
 ///   • images are downscaled to ≤1280px and re-encoded JPEG q0.82 BEFORE the
@@ -28,6 +129,14 @@ enum PulseMediaSupport {
     /// R42 parity: captions ride the same 2000-character message limit the
     /// server, the Android mirror composer and AttachmentValidation enforce.
     static let maxCaptionLength = 2000
+
+    static func limitedCaption(_ value: String) -> String {
+        var remaining = maxCaptionLength
+        return String(value.prefix { character in
+            remaining -= character.utf16.count
+            return remaining >= 0
+        })
+    }
 
     // images
 

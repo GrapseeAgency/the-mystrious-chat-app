@@ -633,6 +633,9 @@ interface PulseRepository {
     suspend fun clearMyMessagesWithOutcome(conversationId:String):Result<ClearOwnMessagesOutcome> =
         clearMyMessages(conversationId).map{ClearOwnMessagesOutcome(confirmed=it)}
 
+    /** Original named room, gateway and credential for picker, journal and Send. */
+    fun boundRoomAttachments(conversationId: String): PulseRepository? = null
+
     /** Ephemeral session fence, not a credential; preparation must capture it before suspending. */
     fun attachmentSessionKey(): String? = null
     suspend fun saveAttachmentDraft(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Unit> =
@@ -642,7 +645,7 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Attachment storage unavailable"))
     suspend fun discardAttachmentDraft(conversationId: String, selectionId: String, sessionKey: String): Result<Unit> =
         Result.failure(UnsupportedOperationException("Attachment storage unavailable"))
-    suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, topicId: String?, sessionKey: String): Result<Message> =
+    suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, topicId: String?, sessionKey: String, reviewedRevision: Long? = null): Result<Message> =
         Result.failure(UnsupportedOperationException("Attachment storage unavailable"))
 
     /** Freeze the signed account, origin and credential before launching a thread attachment picker. */

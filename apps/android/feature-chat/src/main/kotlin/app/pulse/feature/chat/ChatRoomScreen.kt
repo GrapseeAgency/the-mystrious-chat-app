@@ -555,51 +555,74 @@ fun ChatRoomScreen(
         }.onFailure { file.copy.discard() }
     }
 
-    // Attachment pickers - photo picker + system documents (spec row 9).
+    // Each system handoff carries the originally reviewed named account and
+    // routing. It is retired only on replacement or when the room leaves.
+    val pickerQuality = app.pulse.ui.media.LocalChatPhotoQuality.current
+    val pickerLive = remember(viewModel, conversationId) { java.util.concurrent.atomic.AtomicBoolean(true) }
+    var photoReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
+    var gifReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
+    var audioReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
+    var documentReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
+    var cameraReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        uri?.let(viewModel::onImagePicked)
+        val review = photoReview; photoReview = null
+        if (pickerLive.get() && uri != null && review != null) viewModel.onImagePicked(uri, review)
     }
-    var gifPickerEpoch by remember { mutableStateOf<String?>(null) }
     val gifPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        val epoch=gifPickerEpoch
-        gifPickerEpoch=null
-        if(uri!=null && epoch!=null) viewModel.onGifPicked(uri,epoch)
+        val review = gifReview; gifReview = null
+        if (pickerLive.get() && uri != null && review != null) viewModel.onGifPicked(uri, review)
     }
-    var audioPickerEpoch by remember { mutableStateOf<String?>(null) }
     val audioPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        val epoch=audioPickerEpoch;audioPickerEpoch=null
-        if(uri!=null&&epoch!=null)viewModel.onAudioPicked(uri,epoch)
+        val review = audioReview; audioReview = null
+        if (pickerLive.get() && uri != null && review != null) viewModel.onAudioPicked(uri, review)
     }
     val documentPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let(viewModel::onDocumentPicked)
+        val review = documentReview; documentReview = null
+        if (pickerLive.get() && uri != null && review != null) viewModel.onDocumentPicked(uri, review)
     }
 
-    // ── D30 camera capture: CAMERA runtime gate → TakePicture(FileProvider) ──
-    // The shot lands on a cacheDir/camera uri, then flows through the SAME
-    // staged pipeline as the gallery pick (onImagePicked → ≤1280px JPEG q0.82
-    // data-URL → /api/uploads → caption sheet). Denial is an INLINE explainer
-    // (no crash, no dead end).
-    var captureUri by remember { mutableStateOf<Uri?>(null) }
+    var captureUri by remember(viewModel) { mutableStateOf<Uri?>(null) }
     var cameraDenied by remember { mutableStateOf(false) }
     val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
-        val uri = captureUri
-        captureUri = null
-        if (saved && uri != null) viewModel.onImagePicked(uri)
+        val uri = captureUri; val review = cameraReview
+        captureUri = null; cameraReview = null
+        if (pickerLive.get() && saved && uri != null && review != null && viewModel.ownsRoomAttachmentSelection(review)) {
+            viewModel.onImagePicked(uri, review, fromCamera = true)
+        } else if (uri != null) runCatching { context.contentResolver.delete(uri, null, null) }
     }
-    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) {
-            cameraDenied = false
-            captureUri?.let { cameraLauncher.launch(it) }
-        } else {
-            cameraDenied = true
+    fun openReviewedRoomCamera() {
+        val review = cameraReview ?: return
+        if (!pickerLive.get() || !viewModel.ownsRoomAttachmentSelection(review)) { cameraReview = null; return }
+        try {
+            captureUri = MediaSupport.newCameraCaptureUri(context)
+            cameraLauncher.launch(requireNotNull(captureUri))
+        } catch (_: Exception) {
+            captureUri?.let { runCatching { context.contentResolver.delete(it, null, null) } }
+            captureUri = null; cameraReview = null
+            viewModel.notify("Camera is unavailable.", isError = true)
         }
     }
+    val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) { cameraDenied = false; openReviewedRoomCamera() }
+        else { cameraReview = null; cameraDenied = true }
+    }
     val onCameraCapture: () -> Unit = {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-            PackageManager.PERMISSION_GRANTED
-        val uri = MediaSupport.newCameraCaptureUri(context)
-        captureUri = uri
-        if (granted) cameraLauncher.launch(uri) else cameraPermission.launch(Manifest.permission.CAMERA)
+        cameraReview = viewModel.captureRoomAttachmentSelection(pickerQuality)
+        if (cameraReview != null) {
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED) openReviewedRoomCamera()
+            else cameraPermission.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    DisposableEffect(pickerLive) {
+        pickerLive.set(true)
+        onDispose {
+            pickerLive.set(false)
+            captureUri?.let { runCatching { context.contentResolver.delete(it, null, null) } }
+            captureUri = null
+            viewModel.cancelRecording()
+        }
     }
 
     // ── D31 hold-to-record: RECORD_AUDIO gate + honest inline explainer ──
@@ -607,19 +630,38 @@ fun ChatRoomScreen(
     // an inline explainer row above the composer (plus the one-shot notice)
     // pointing at Settings - the mic button itself stays usable, no crash.
     var micDenied by remember { mutableStateOf(false) }
+    var voiceReview by remember(viewModel) { mutableStateOf<ChatRoomViewModel.RoomAttachmentSelection?>(null) }
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val review = voiceReview; voiceReview = null
+        if (!pickerLive.get() || review == null || !viewModel.ownsRoomAttachmentSelection(review)) return@rememberLauncherForActivityResult
         if (granted) {
             micDenied = false
-            viewModel.startRecording()
+            listScope.launch {
+                repeat(12) {
+                    if (!pickerLive.get() || !viewModel.ownsRoomAttachmentSelection(review)) return@launch
+                    if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        viewModel.startRecording(review)
+                        return@launch
+                    }
+                    kotlinx.coroutines.delay(50)
+                }
+            }
         } else {
             micDenied = true
-            viewModel.notify("Microphone access was denied - enable it in Settings", isError = true)
+            viewModel.notify("Microphone access was denied. You can enable it in Settings.", isError = true)
         }
     }
     val onStartVoiceHold: () -> Unit = {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-            PackageManager.PERMISSION_GRANTED
-        if (granted) viewModel.startRecording() else micPermission.launch(Manifest.permission.RECORD_AUDIO)
+        val review = viewModel.captureRoomAttachmentSelection()
+        if (review != null && pickerLive.get() && lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+            if (granted) viewModel.startRecording(review) else {
+                voiceReview = review
+                try { micPermission.launch(Manifest.permission.RECORD_AUDIO) }
+                catch (_: Exception) { voiceReview = null; micDenied = true }
+            }
+        }
     }
     val onVoiceHoldFinish: (Boolean) -> Unit = { cancelled ->
         if (cancelled) viewModel.cancelRecording() else viewModel.stopAndSend()
@@ -1258,6 +1300,8 @@ fun ChatRoomScreen(
             state.staged?.let { staged ->
                 StagedMediaCard(
                     staged = staged,
+                    reviewedRoute = staged.intendedTopicId?.let { id -> topics.firstOrNull { it.id == id }?.name ?: "Original topic" }
+                        ?: "Main chat".takeIf { activeTopicId != null },
                     caption = caption,
                     onCaptionChange = viewModel::setAttachmentCaption,
                     onViewOnceChange = viewModel::setStagedViewOnce,
@@ -1945,26 +1989,22 @@ fun ChatRoomScreen(
         AttachSheet(
             onDismiss = { attachOpen = false; attachEffectsOpen = false },
             onAudio = {
-                val epoch=viewModel.roomPresenceSession()
-                attachOpen=false
-                if(epoch!=null){
-                    audioPickerEpoch=epoch
-                    try{audioPicker.launch(app.pulse.core.media.AnuxeveAudioAttachment.pickerTypes)}
-                    catch(_:Exception){audioPickerEpoch=null;viewModel.notify("Audio picker is unavailable.",isError=true)}
-                }
+                attachOpen = false
+                audioReview = viewModel.captureRoomAttachmentSelection()
+                if (audioReview != null) try { audioPicker.launch(app.pulse.core.media.AnuxeveAudioAttachment.pickerTypes) }
+                catch (_: Exception) { audioReview = null; viewModel.notify("Audio picker is unavailable.", isError = true) }
             },
             onGif = {
-                val epoch=viewModel.roomPresenceSession()
-                attachOpen=false
-                if(epoch!=null) {
-                    gifPickerEpoch=epoch
-                    try { gifPicker.launch(arrayOf("image/gif")) }
-                    catch (_: Exception) { gifPickerEpoch=null; viewModel.notify("GIF picker is unavailable.", isError=true) }
-                }
+                attachOpen = false
+                gifReview = viewModel.captureRoomAttachmentSelection()
+                if (gifReview != null) try { gifPicker.launch(arrayOf("image/gif")) }
+                catch (_: Exception) { gifReview = null; viewModel.notify("GIF picker is unavailable.", isError = true) }
             },
             onPhoto = {
                 attachOpen = false
-                photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                photoReview = viewModel.captureRoomAttachmentSelection(pickerQuality)
+                if (photoReview != null) try { photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+                catch (_: Exception) { photoReview = null; viewModel.notify("Photo picker is unavailable.", isError = true) }
             },
             onCamera = {
                 attachOpen = false
@@ -1972,7 +2012,9 @@ fun ChatRoomScreen(
             },
             onDocument = {
                 attachOpen = false
-                documentPicker.launch(PulseMedia.DOCUMENT_MIME_ARRAY)
+                documentReview = viewModel.captureRoomAttachmentSelection()
+                if (documentReview != null) try { documentPicker.launch(PulseMedia.DOCUMENT_MIME_ARRAY) }
+                catch (_: Exception) { documentReview = null; viewModel.notify("Document picker is unavailable.", isError = true) }
             },
             // R1-W2F F-MD-07 - one-shot fix → confirm sheet → kind:"location" row.
             onLocation = {
@@ -3127,6 +3169,7 @@ internal fun ConvThemeSheet(
 @Composable
 private fun StagedMediaCard(
     staged: StagedMedia,
+    reviewedRoute: String?,
     caption: String,
     onCaptionChange: (String) -> Unit,
     onViewOnceChange: (Boolean) -> Unit,
@@ -3134,6 +3177,22 @@ private fun StagedMediaCard(
     onRetry: () -> Unit,
     onRemove: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val previewData by androidx.compose.runtime.produceState<Any?>(null, staged.localUri, staged.kind, staged.isGIF) {
+        value = null
+        if (staged.kind == StagedMedia.Kind.IMAGE && !staged.isGIF) {
+            val source = staged.localUri
+            value = if (source.startsWith("data:image/")) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                runCatching { android.util.Base64.decode(source.substringAfter(','), android.util.Base64.DEFAULT) }.getOrNull()
+            } else source.takeIf { it.isNotEmpty() }
+        }
+    }
+    val preview = remember(previewData, context) {
+        coil.request.ImageRequest.Builder(context).data(previewData)
+            .diskCachePolicy(coil.request.CachePolicy.DISABLED)
+            .memoryCachePolicy(coil.request.CachePolicy.DISABLED)
+            .build()
+    }
     Surface(
         color = MaterialTheme.colorScheme.surface,
         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
@@ -3146,7 +3205,7 @@ private fun StagedMediaCard(
                     StagedMedia.Kind.IMAGE -> if (staged.isGIF) {
                         Icon(PulseIcons.ImageIcon, contentDescription = null, modifier = Modifier.size(36.dp))
                     } else AsyncImage(
-                        model = staged.localUri,
+                        model = preview,
                         contentDescription = "Attached photo",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
@@ -3175,6 +3234,10 @@ private fun StagedMediaCard(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (reviewedRoute != null) Text(reviewedRoute, style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (staged.intendedReplyId != null) Text("Replies to the selected message",
+                        style = MaterialTheme.typography.labelSmall)
                     when {
                         staged.error != null -> Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(

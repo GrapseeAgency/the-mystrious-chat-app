@@ -406,11 +406,10 @@ private struct RoomContent: View {
     @State private var searchOpen = false
     @State private var searchQuery = ""
     @State private var photoItem: PhotosPickerItem?
-    @State private var photoPickerOwner: UUID?
-    @State private var documentPickerOwner: UUID?
-    @State private var documentPickerGIF = false
-    @State private var documentPickerAudio = false
-    @State private var cameraPickerOwner: UUID?
+    @State private var photoPickerReview: ReviewedRoomMediaScope?
+    @State private var filePickerReview: (kind: ReviewedRoomMediaKind, scope: ReviewedRoomMediaScope)?
+    @State private var cameraPickerReview: ReviewedRoomMediaScope?
+    @State private var cameraReviewJPEG: Data?
     @State private var cameraRequest = UUID()
     @State private var showFileImporter = false
     // D30 camera capture - system camera + TCC state; D31 hold-to-record state.
@@ -1534,33 +1533,30 @@ private struct RoomContent: View {
     private var chatBodyStyled13: some View {
         chatBodyStyled12
         .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
-        // D30 camera capture - the shot flows through stageImage → the SAME
-        // ≤1280px JPEG staged pipeline as the photo picker (web parity).
-        .fullScreenCover(isPresented: $showCamera) {
-            CameraPicker(
-                onCapture: { image in
-                    guard cameraPickerOwner == session.sessionGeneration,
-                          viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-                    cameraPickerOwner = nil
-                    viewModel.stageCameraImage(image)
-                },
-                onCancel: { cameraPickerOwner = nil },
-            )
+        .fullScreenCover(isPresented: $showCamera, onDismiss: finishRoomCamera) {
+            CameraPicker(onCapture: { image in
+                guard let scope = cameraPickerReview, scope.currentStore(session) != nil else { return }
+                cameraReviewJPEG = PulseMediaSupport.downscaledJPEGData(from: image, chat: scope.quality)
+                if cameraReviewJPEG == nil { session.toasts.show("Couldn’t prepare the camera photo.") }
+            }, onCancel: { cameraPickerReview = nil; cameraReviewJPEG = nil })
             .ignoresSafeArea()
         }
-        .fileImporter(
-            isPresented: $showFileImporter,
-            allowedContentTypes: documentPickerGIF ? [.gif] : (documentPickerAudio ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes),
-            allowsMultipleSelection: false,
-        ) { result in
-            let owner = documentPickerOwner, gif = documentPickerGIF, audio = documentPickerAudio
-            documentPickerOwner = nil; documentPickerGIF = false; documentPickerAudio = false
-            guard owner == session.sessionGeneration,
-                  viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-            if case .success(let urls) = result, let url = urls.first {
-                if gif { viewModel.stageGIF(url: url, session: session) }
-                else if audio { viewModel.stageAudioFile(url: url, session: session) }
-                else { viewModel.stageDocument(url: url) }
+        .fileImporter(isPresented: $showFileImporter, allowedContentTypes: filePickerReview?.kind.fileTypes ?? PulseMediaSupport.documentTypes,
+                      allowsMultipleSelection: false) { result in
+            let review = filePickerReview
+            filePickerReview = nil
+            guard let review, review.scope.currentStore(session) != nil else { return }
+            guard case .success(let urls) = result, let url = urls.first else {
+                if case .failure = result { session.toasts.show("The selected file couldn’t be opened.") }
+                return
+            }
+            viewModel.prepareRoomAttachment(review.scope, session: session) {
+                switch review.kind {
+                case .document: return try await PreparedRoomMedia.document(url)
+                case .audio: return try await PreparedRoomMedia.audio(url)
+                case .gif: return try await PreparedRoomMedia.gif(url)
+                default: throw CocoaError(.userCancelled)
+                }
             }
         }
     }
@@ -1569,11 +1565,19 @@ private struct RoomContent: View {
         chatBodyStyled13
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
-            let owner = photoPickerOwner
-            photoPickerOwner = nil; photoItem = nil
-            guard owner == session.sessionGeneration,
-                  viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-            viewModel.importPhoto(item, session: session)
+            let scope = photoPickerReview
+            photoPickerReview = nil; photoItem = nil
+            guard let scope else { return }
+            viewModel.prepareRoomAttachment(scope, session: session) {
+                let jpeg = try await PulsePickedChatPhoto.load(item, quality: scope.quality)
+                return PreparedRoomMedia.photo(jpeg)
+            }
+        }
+        .onChange(of: session.activeRoomId) { _, active in
+            if active == conversation.id {
+                viewModel.rehydrateStagedAttachment(session: session)
+                if !showCamera && cameraReviewJPEG != nil { finishRoomCamera() }
+            }
         }
     }
 
@@ -2701,18 +2705,40 @@ private struct RoomContent: View {
         .background(PulseTheme.seasonalSurfaceMaterial())
     }
 
+    private func openRoomFile(_ kind: ReviewedRoomMediaKind) {
+        guard let scope = viewModel.captureRoomAttachment(session), !showCamera, !showPhotoPicker, !showFileImporter else { return }
+        filePickerReview = (kind, scope)
+        showFileImporter = true
+    }
+
     private func requestCamera() {
-        guard viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
+        guard let scope = viewModel.captureRoomAttachment(session), !showCamera, !showFileImporter, !showPhotoPicker else { return }
         guard CameraPicker.isAvailable else { session.toasts.show("This device has no available camera."); return }
-        let owner = session.sessionGeneration, ticket = UUID()
-        cameraPickerOwner = owner; cameraRequest = ticket
+        let ticket = UUID()
+        cameraPickerReview = scope; cameraReviewJPEG = nil; cameraRequest = ticket
         CameraPicker.requestAccess { granted in
-            DispatchQueue.main.async {
-                guard cameraRequest == ticket, cameraPickerOwner == owner, session.sessionGeneration == owner,
-                      viewModel.acceptsAttachmentSession(session, conversationId: conversation.id) else { return }
-                if granted { showCamera = true } else { cameraPickerOwner = nil; cameraDenied = true }
+            Task { @MainActor in
+                guard cameraRequest == ticket, cameraPickerReview?.id == scope.id, scope.currentStore(session) != nil else { return }
+                if !granted { cameraPickerReview = nil; cameraDenied = true; return }
+                for _ in 0..<12 {
+                    guard cameraRequest == ticket, cameraPickerReview?.id == scope.id,
+                          scope.currentStore(session) != nil, UIApplication.shared.applicationState != .background else { break }
+                    if scope.currentStore(session, requireVisible: true) != nil && UIApplication.shared.applicationState == .active {
+                        showCamera = true; return
+                    }
+                    try? await Task.sleep(nanoseconds: 60_000_000)
+                }
+                if cameraRequest == ticket { cameraPickerReview = nil }
             }
         }
+    }
+
+    private func finishRoomCamera() {
+        guard let scope = cameraPickerReview else { return }
+        guard let jpeg = cameraReviewJPEG else { cameraPickerReview = nil; return }
+        guard scope.currentStore(session, requireVisible: true) != nil else { return }
+        cameraPickerReview = nil; cameraReviewJPEG = nil
+        viewModel.prepareRoomAttachment(scope, session: session) { PreparedRoomMedia.photo(jpeg) }
     }
 
     @State private var attachmentMenuReadID = UUID()
@@ -2730,7 +2756,7 @@ private struct RoomContent: View {
         }
         return UIMenu(title: "", children: [
             item("GIF from device", "photo.on.rectangle") {
-                documentPickerOwner = epoch; documentPickerAudio = false; documentPickerGIF = true; showFileImporter = true
+                openRoomFile(.gif)
             },
             item("Magic Gesture", "wand.and.stars") { viewModel.armMagicGesture() },
             item("Stickers", "face.smiling") { stickerOpen = true },
@@ -2821,12 +2847,14 @@ private struct RoomContent: View {
             })
         }
         return UIMenu(children: [
-            item("Photo Library", "photo") { photoPickerOwner = session.sessionGeneration; showPhotoPicker = true },
-            item("Camera", "camera") { requestCamera() },
-            item("Document", "folder") { documentPickerAudio = false; documentPickerGIF = false; documentPickerOwner = session.sessionGeneration; showFileImporter = true },
-            item("Audio file","waveform") {
-                documentPickerOwner=epoch;documentPickerGIF=false;documentPickerAudio=true;showFileImporter=true
+            item("Photo Library", "photo") {
+                if !showFileImporter, !showCamera, let scope = viewModel.captureRoomAttachment(session) {
+                    photoPickerReview = scope; showPhotoPicker = true
+                }
             },
+            item("Camera", "camera") { requestCamera() },
+            item("Document", "folder") { openRoomFile(.document) },
+            item("Audio file", "waveform") { openRoomFile(.audio) },
             item("Location", "location.fill") { locationOpen = true },
             item("Schedule send", "calendar.badge.clock") { scheduleOpen = true },
             item("Scheduled sends", "clock.arrow.circlepath") { scheduledManagerOpen = true },
@@ -2962,6 +2990,15 @@ private struct RoomContent: View {
                     Text(staged.isGIF ? "GIF" : (staged.kind == .image ? "Photo" : (staged.fileName ?? "Document")))
                         .font(.caption.weight(.semibold))
                         .lineLimit(2)
+                    if let topic = staged.destinationTopic {
+                        Text(viewModel.topics.first(where: { $0.id == topic })?.name ?? "Original topic")
+                            .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                    } else if viewModel.activeTopicId != nil {
+                        Text("Main chat").font(.caption2).foregroundStyle(.secondary)
+                    }
+                    if staged.destinationReply != nil {
+                        Text("Replies to the selected message").font(.caption2).foregroundStyle(.secondary)
+                    }
                     if let size = staged.fileSize {
                         Text(PulseMediaSupport.humanized(bytes: size))
                             .font(.caption2)
@@ -4263,6 +4300,8 @@ final class RoomViewModel: ObservableObject {
         let viewOnce: Bool
         var durationMs: Double? = nil
         var previewData: Data? = nil
+        var destinationTopic: String? = nil
+        var destinationReply: String? = nil
         var isGIF:Bool{kind == .image && dataUrl.hasPrefix(AnuxeveGIF.prefix)}
         var isImportedAudio:Bool{kind == .audio && fileName=="Audio attachment"}
     }
@@ -6516,6 +6555,8 @@ final class RoomViewModel: ObservableObject {
 
     private var photoImportTask: Task<Void, Never>?
     private var photoImportGeneration = UUID()
+    private var stagedMediaScope: ReviewedRoomMediaScope?
+    private var voiceMediaScope: ReviewedRoomMediaScope?
 
     func acceptsAttachmentSession(_ candidate: PulseSession, conversationId: String) -> Bool {
         session === candidate && candidate.sessionGeneration == readSessionGeneration &&
@@ -6528,240 +6569,94 @@ final class RoomViewModel: ObservableObject {
         uploading = false
     }
 
-    func importPhoto(_ item: PhotosPickerItem, session: PulseSession) {
-        guard acceptsAttachmentSession(session, conversationId: conversationId) else { return }
+    func captureRoomAttachment(_ candidate: PulseSession) -> ReviewedRoomMediaScope? {
+        rehydrateStagedAttachment(session: candidate)
+        guard acceptsAttachmentSession(candidate, conversationId: conversationId), staged == nil, !uploading,
+              !isRecording, !maskTransmissionHeld, !dmBlocked, editingTarget == nil else {
+            errorText = "Finish the current action before choosing an attachment."
+            return nil
+        }
+        guard !anonOn else { errorText = "Turn off Incognito before choosing an attachment."; return nil }
+        guard replyTarget?.id.hasPrefix("local_") != true else {
+            errorText = "Wait for the original message before attaching a reply."; return nil
+        }
+        return ReviewedRoomMediaScope(session: candidate, room: conversationId, visit: readVisitID,
+                                      topic: activeTopicId, reply: replyTarget?.id)
+    }
+
+    func prepareRoomAttachment(_ scope: ReviewedRoomMediaScope, session: PulseSession,
+                               importMedia: @escaping () async throws -> PreparedRoomMedia) {
+        guard scope.room == conversationId, scope.currentStore(session) != nil, staged == nil, !uploading,
+              !isRecording, !anonOn, !maskTransmissionHeld, !dmBlocked, editingTarget == nil else { return }
         cancelPhotoImport()
-        guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
         let ticket = photoImportGeneration
-        let epoch = session.sessionGeneration
-        let quality = ChatPhotoQuality.selected
-        uploading = true
-        photoImportTask = Task { [weak self] in
-            guard let self else { return }
-            defer {
-                if photoImportGeneration == ticket { uploading = false; photoImportTask = nil }
-            }
-            do {
-                let jpeg = try await PulsePickedChatPhoto.load(item, quality: quality)
-                guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch else { return }
-                stagePreparedImage(jpeg)
-            } catch {
-                if !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch {
-                    errorText = "Couldn't read the selected photo. Any previous attachment is kept."
-                }
-            }
-        }
-    }
-
-    func stageImage(_ data: Data) {
-        guard let session, acceptsAttachmentSession(session, conversationId: conversationId) else { return }
-        cancelPhotoImport()
-        guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from:data,chat:ChatPhotoQuality.selected) else {
-            errorText = "Couldn't read that image"
-            return
-        }
-        stagePreparedImage(jpeg)
-    }
-
-    func stageCameraImage(_ image: UIImage) {
-        guard let session, acceptsAttachmentSession(session, conversationId: conversationId) else { return }
-        cancelPhotoImport()
-        guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        guard let jpeg = PulseMediaSupport.downscaledJPEGData(from:image,chat:ChatPhotoQuality.selected) else { errorText = "Couldn't read the camera photo"; return }
-        stagePreparedImage(jpeg)
-    }
-
-    private func stagePreparedImage(_ jpeg: Data) {
-        cancelPhotoImport()
-        guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        installPreparedAttachment(StagedMedia(
-            kind: .image,
-            dataUrl: PulseMediaSupport.dataUrl(mime: "image/jpeg", data: jpeg),
-            fileName: nil,
-            fileSize: jpeg.count,
-            previewURL: nil,
-            viewOnce: false,
-            previewData: jpeg,
-        ))
-    }
-
-    func stageGIF(url: URL, session: PulseSession) {
-        guard acceptsAttachmentSession(session, conversationId: conversationId), staged == nil,
-              !maskTransmissionHeld, !dmBlocked, !anonOn, !isRecording, editingTarget == nil else { return }
-        cancelPhotoImport()
-        let ticket = photoImportGeneration, epoch = session.sessionGeneration
         uploading = true
         photoImportTask = Task { [weak self] in
             guard let self else { return }
             defer { if photoImportGeneration == ticket { uploading = false; photoImportTask = nil } }
-            let work = Task.detached(priority: .userInitiated) {
-                let data = try AnuxeveGIF.documentData(url)
-                try Task.checkCancellation()
-                return (AnuxeveGIF.dataURL(data), data.count)
-            }
             do {
-                let (value, size) = try await withTaskCancellationHandler(operation: { try await work.value }, onCancel: { work.cancel() })
-                guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch,
-                      staged == nil, !maskTransmissionHeld, !dmBlocked, !anonOn, !isRecording, editingTarget == nil else { return }
-                guard let store=session.store, session.ready else{
-                    errorText="The account store is not ready.";return
-                }
-                let media=StagedMedia(kind:.image,dataUrl:value,fileName:nil,fileSize:size,previewURL:nil,viewOnce:false)
-                guard try store.stageAttachmentIfVacant(PulseStore.StagedAttachmentRow(
-                    selectionId:media.selectionId,conversationId:conversationId,kind:"image",dataUrl:value,
-                    caption:caption,viewOnce:false,fileName:nil,fileSize:size,durationMs:nil,
-                    replyToId:replyTarget?.id,parentId:nil,topicId:activeTopicId,anon:false)) else{
-                    errorText="Finish or discard the saved attachment before choosing a GIF.";return
-                }
-                staged=media
+                let prepared = try await importMedia()
+                try Task.checkCancellation()
+                guard photoImportGeneration == ticket, let store = scope.currentStore(session),
+                      staged == nil, !isRecording, !anonOn, !maskTransmissionHeld, !dmBlocked, editingTarget == nil else { return }
+                let saved = try scope.stage(prepared, in: store)
+                installRoomAttachment(saved, scope: scope, jpeg: prepared.photoPreview)
             } catch {
-                if !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch {
-                    errorText = "Choose a valid GIF within the size and frame limits."
+                if !Task.isCancelled, photoImportGeneration == ticket, scope.currentStore(session) != nil {
+                    errorText = (error as? PulseAPIClient.Failure)?.message ?? "The attachment couldn’t be prepared. Nothing was sent."
                 }
             }
         }
     }
 
-    func stageAudioFile(url: URL, session: PulseSession) {
-        guard acceptsAttachmentSession(session,conversationId:conversationId),staged==nil,
-              !maskTransmissionHeld,!dmBlocked,!anonOn,!isRecording,editingTarget==nil else {
-            errorText="Finish the current action before choosing audio.";return
-        }
-        cancelPhotoImport()
-        let ticket=photoImportGeneration,epoch=session.sessionGeneration
-        let originalReply=replyTarget?.id,originalTopic=activeTopicId
-        uploading=true
-        photoImportTask=Task { [weak self] in
-            guard let self else{return}
-            defer{if photoImportGeneration==ticket{uploading=false;photoImportTask=nil}}
-            let work=Task.detached(priority:.userInitiated){try await AnuxeveAudioAttachment.prepare(url)}
-            do {
-                let audio=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
-                guard !Task.isCancelled,photoImportGeneration==ticket,session.sessionGeneration==epoch,
-                      staged==nil,!maskTransmissionHeld,!dmBlocked,!anonOn,!isRecording,editingTarget==nil,
-                      let store=session.store,session.ready else{return}
-                let media=StagedMedia(kind:.audio,dataUrl:audio.dataURL,fileName:"Audio attachment",
-                    fileSize:audio.size,previewURL:nil,viewOnce:false,durationMs:audio.durationMS)
-                guard try store.stageAttachmentIfVacant(PulseStore.StagedAttachmentRow(selectionId:media.selectionId,
-                    conversationId:conversationId,kind:"audio",dataUrl:audio.dataURL,caption:caption,
-                    fileName:media.fileName,fileSize:audio.size,durationMs:audio.durationMS,
-                    replyToId:originalReply,topicId:originalTopic)) else{
-                    errorText="Finish the saved attachment first.";return
-                }
-                staged=media
-            }catch{
-                if !Task.isCancelled,photoImportGeneration==ticket,session.sessionGeneration==epoch{
-                    errorText="Choose audio in MP3, M4A or WAV format, up to 3.3 MB and ten minutes."
-                }
-            }
-        }
-    }
-
-    func stageDocument(url: URL) {
-        guard let session, acceptsAttachmentSession(session, conversationId: conversationId) else { return }
-        cancelPhotoImport()
-        guard !isRecording, staged?.kind != .audio else { errorText = "Finish or discard the voice note first."; return }
-        guard let mime = PulseMediaSupport.mime(forExtension: url.pathExtension) else {
-            errorText = "That file type isn't supported (pdf, zip, txt, csv)"; return
-        }
-        let fileName = url.lastPathComponent.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !fileName.isEmpty, fileName.utf16.count <= 120 else {
-            errorText = "Rename the document to 1–120 characters, then choose it again. Any previous attachment is kept."; return
-        }
-        let ticket = photoImportGeneration, epoch = session.sessionGeneration
-        uploading = true
-        photoImportTask = Task { [weak self] in
-            guard let self else { return }
-            defer { if photoImportGeneration == ticket { uploading = false; photoImportTask = nil } }
-            let prepared = Task.detached(priority: .userInitiated) {
-                try Task.checkCancellation()
-                let secured = url.startAccessingSecurityScopedResource()
-                defer { if secured { url.stopAccessingSecurityScopedResource() } }
-                let data = try await PulseMediaSupport.readDocument(url: url)
-                try Task.checkCancellation()
-                return (PulseMediaSupport.dataUrl(mime: mime, data: data), data.count)
-            }
-            do {
-                let (dataUrl, size) = try await withTaskCancellationHandler(operation: { try await prepared.value }, onCancel: { prepared.cancel() })
-                guard !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch else { return }
-                installPreparedAttachment(StagedMedia(kind: .file, dataUrl: dataUrl, fileName: fileName,
-                    fileSize: size, previewURL: nil, viewOnce: false))
-            } catch {
-                if !Task.isCancelled, photoImportGeneration == ticket, session.sessionGeneration == epoch {
-                    errorText = "Couldn't read that document (10 MB maximum). Any previous attachment is kept."
-                }
-            }
-        }
-    }
-
-    /// Prepared bytes have passed the caller's session/generation checks.
-    /// Replacing media is not an instruction to erase the live caption or to
-    /// turn a view-once image into a permanent image.
-    func installPreparedAttachment(_ prepared: StagedMedia) {
-        guard !isRecording, staged?.kind != .audio else { return }
-        let once = prepared.kind == .image && !prepared.isGIF && (prepared.viewOnce || (staged?.kind == .image && staged?.viewOnce == true))
-        let next = StagedMedia(kind: prepared.kind, dataUrl: prepared.dataUrl, fileName: prepared.fileName,
-            fileSize: prepared.fileSize, previewURL: prepared.previewURL, viewOnce: once,
-            durationMs: prepared.durationMs, previewData: prepared.previewData)
-        // R42 - the selection is durable the moment its bytes are prepared:
-        // process death between picking and sending restores it, and the
-        // caption/view-once edits below persist on top of it.
-        staged = next
-        persistStagedAttachment()
-    }
-
-    /// R42 - persist the staged selection (metadata + bytes) into the account
-    /// store. One staged selection per room: a newer pick replaces an older,
-    /// never-sent one.
-    private func persistStagedAttachment() {
-        guard let media = staged, let store = session?.store, session?.ready == true else { return }
-        let kind: String
-        switch media.kind { case .image: kind = "image"; case .file: kind = "file"; case .audio: kind = "audio" }
-        try? store.stageAttachment(PulseStore.StagedAttachmentRow(
-            selectionId: media.selectionId, conversationId: conversationId, kind: kind,
-            dataUrl: media.dataUrl, caption: caption, viewOnce: media.viewOnce,
-            fileName: media.fileName, fileSize: media.fileSize, durationMs: media.durationMs,
-            replyToId: replyTarget?.id, parentId: nil, topicId: activeTopicId,
-            anon: isGroupRoom && anonOn))
-    }
-
-    /// R42 - restore a staged selection persisted by a previous process.
-    func rehydrateStagedAttachment(session: PulseSession) {
-        guard staged == nil, let store = session.store else { return }
-        guard let saved = try? store.loadStagedAttachment(conversationId: conversationId) else { return }
-        guard session.sessionGeneration == readSessionGeneration else { return }
+    private func installRoomAttachment(_ saved: PulseStore.StagedAttachmentRow, scope: ReviewedRoomMediaScope, jpeg: Data? = nil) {
         let kind: StagedMedia.Kind
         switch saved.kind { case "image": kind = .image; case "file": kind = .file; case "audio": kind = .audio; default: return }
-        staged = StagedMedia(kind: kind, dataUrl: saved.dataUrl, fileName: saved.fileName,
+        stagedMediaScope = scope
+        staged = StagedMedia(selectionId: saved.selectionId, kind: kind, dataUrl: saved.dataUrl, fileName: saved.fileName,
             fileSize: saved.fileSize, previewURL: nil, viewOnce: saved.viewOnce && !saved.dataUrl.hasPrefix(AnuxeveGIF.prefix),
-            durationMs: saved.durationMs)
-        staged?.selectionId = saved.selectionId
+            durationMs: saved.durationMs, previewData: jpeg, destinationTopic: saved.topicId, destinationReply: saved.replyToId)
         caption = saved.caption
-        replyTarget = saved.replyToId.flatMap { id in messages.first { $0.id == id } }
+    }
+
+    /// A recovered attachment stays with its stored route. It does not replace
+    /// the text composer’s reply target or consume a newer text draft.
+    func rehydrateStagedAttachment(session: PulseSession) {
+        if let old = stagedMediaScope, old.currentStore(session) == nil {
+            stagedMediaScope = nil; staged = nil; caption = ""
+        }
+        guard staged == nil, let scope = ReviewedRoomMediaScope(session: session, room: conversationId,
+                     visit: readVisitID, requireVisible: false), let store = scope.currentStore(session),
+              let saved = try? store.loadStagedAttachment(conversationId: conversationId), saved.parentId == nil else { return }
+        installRoomAttachment(saved, scope: scope)
     }
 
     /// R42 - caption + view-once edits persist (debounced) so a process death
     /// mid-caption restores the typed text, not the last full re-pick.
     private var stagedEditTask: Task<Void, Never>?
     func persistStagedEdit() {
-        guard let media = staged, let store = session?.store, session?.ready == true else { return }
+        guard let media = staged, let session, let scope = stagedMediaScope, let store = scope.currentStore(session) else { return }
         let selectionId = media.selectionId
         let text = caption
         let once = media.viewOnce
         stagedEditTask?.cancel()
         stagedEditTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 600_000_000)
-            guard !Task.isCancelled else { return }
-            try? store.editStagedAttachment(selectionId: selectionId, caption: text, viewOnce: once)
-            _ = self
+            guard !Task.isCancelled, self?.staged?.selectionId == selectionId, scope.currentStore(session) === store else { return }
+            try? store.editStagedAttachment(selectionId: selectionId, caption: PulseMediaSupport.limitedCaption(text), viewOnce: once)
         }
     }
 
     /// Wave 2 view-once - flips the staged card's burn flag (image sends).
     func setStagedViewOnce(_ on: Bool) {
-        guard let current = staged, current.kind == .image, !current.isGIF else { return }
+        guard let current = staged, current.kind == .image, !current.isGIF,
+              let session, let store = stagedMediaScope?.currentStore(session, requireVisible: true) else { return }
+        do {
+            try store.editStagedAttachment(selectionId: current.selectionId,
+                caption: PulseMediaSupport.limitedCaption(caption), viewOnce: on)
+        } catch { errorText = "The one-time choice wasn’t saved. Your photo is kept."; return }
         staged = StagedMedia(
+            selectionId: current.selectionId,
             kind: current.kind,
             dataUrl: current.dataUrl,
             fileName: current.fileName,
@@ -6770,55 +6665,47 @@ final class RoomViewModel: ObservableObject {
             viewOnce: on,
             durationMs: current.durationMs,
             previewData: current.previewData,
+            destinationTopic: current.destinationTopic,
+            destinationReply: current.destinationReply
         )
-        persistStagedEdit()
     }
 
     func cancelStaged() {
         cancelPhotoImport()
-        // R42 - the user's discard is a durable consumption receipt: a stale
-        // restore can never silently resurrect this selection.
-        if let media = staged, let store = session?.store, session?.ready == true {
-            try? store.discardStagedAttachment(conversationId: conversationId, selectionId: media.selectionId)
-        }
         stagedEditTask?.cancel()
-        staged = nil
-        caption = ""
-        uploading = false
-    }
-
-    /// Commit bytes + immutable send metadata before clearing the staged card.
-    /// The account outbox owns upload/retry, even after this screen disappears.
-    func sendStaged(session: PulseSession) {
-        guard acceptsAttachmentSession(session, conversationId: conversationId) else {
-            errorText = "Return to the original account before sending this attachment."; return
-        }
-        guard let media = staged, !uploading else { return }
-        guard let viewer = session.viewer, let store = session.store, session.ready else {
-            errorText = "The account store is not ready. Your attachment is kept."
-            return
+        guard let media = staged else { return }
+        guard let session, let scope = stagedMediaScope, let store = scope.currentStore(session, requireVisible: true) else {
+            if let session = self.session { rehydrateStagedAttachment(session: session) }
+            errorText = "Review the restored attachment before discarding."; return
         }
         do {
-            let kind: String
-            switch media.kind { case .image: kind = "image"; case .file: kind = "file"; case .audio: kind = "audio" }
-            let exact = media.isGIF || media.isImportedAudio
-            let saved = exact ? try store.loadStagedAttachment(conversationId:conversationId) : nil
-            if exact && (saved?.selectionId != media.selectionId || anonOn || maskTransmissionHeld) {
-                errorText = "Reload the original named-chat attachment before sending.";return
+            try store.discardStagedAttachment(conversationId: scope.room, selectionId: media.selectionId)
+            staged = nil; stagedMediaScope = nil; caption = ""; uploading = false
+        } catch { errorText = "This attachment could not be discarded. The saved copy is kept." }
+    }
+
+    func sendStaged(session: PulseSession) {
+        guard let media = staged, !uploading, let scope = stagedMediaScope,
+              let viewer = session.viewer, let store = scope.currentStore(session, requireVisible: true),
+              !anonOn, !maskTransmissionHeld, !dmBlocked else {
+            rehydrateStagedAttachment(session: session)
+            errorText = "Return to the original named chat before sending. Your attachment is kept."; return
+        }
+        do {
+            guard let saved = try store.loadStagedAttachment(conversationId: scope.room),
+                  saved.selectionId == media.selectionId, saved.dataUrl == media.dataUrl, !saved.anon else {
+                errorText = "Reload the original saved attachment before sending."; return
             }
-            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: conversationId,
-                content: caption.trimmingCharacters(in: .whitespacesAndNewlines), dataUrl: media.dataUrl,
-                envelope: PulseOutboxForward(kind: kind, durationMs: media.durationMs,
-                    fileName: media.fileName, fileSize: media.fileSize,replyToId:saved?.replyToId,
-                    topicId: exact ? saved?.topicId : activeTopicId,
-                    anon: isGroupRoom && anonOn, viewOnce: media.viewOnce),
-                stagedSelectionId: media.selectionId,
-                replyTo: exact ? nil : replyTarget, exactStagedAttachment:exact)
+            let text = PulseMediaSupport.limitedCaption(caption)
+            try store.editStagedAttachment(selectionId: saved.selectionId, caption: text, viewOnce: media.viewOnce)
+            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: scope.room,
+                content: text, dataUrl: saved.dataUrl,
+                envelope: PulseOutboxForward(kind: saved.kind, durationMs: saved.durationMs, fileName: saved.fileName,
+                    fileSize: saved.fileSize, replyToId: saved.replyToId, topicId: saved.topicId, viewOnce: media.viewOnce),
+                stagedSelectionId: saved.selectionId, exactStagedAttachment: true)
             upsert(message)
             stagedEditTask?.cancel()
-            staged = nil; caption = ""; replyTarget = nil
-            if isGroupRoom { anonOn = false }
-            // R42 - a durably-enqueued voice take retires its journal row.
+            staged = nil; stagedMediaScope = nil; caption = ""
             if media.kind == .audio, let journalId = voiceJournalId {
                 voiceJournalId = nil
                 try? store.recordingJournalConsumed(id: journalId)
@@ -6834,8 +6721,9 @@ final class RoomViewModel: ObservableObject {
     /// Mic TCC first; if the prompt swallows the finger lift the recording
     /// simply continues with the explicit bar (cancel X + slot tap to send).
     func startVoiceRecording(session: PulseSession) {
-        guard session.isForeground, !isRecording, !uploading, voiceRecorder == nil,
-              voicePermissionTask == nil, staged == nil else { return }
+        guard voiceRecorder == nil, voicePermissionTask == nil,
+              let roomScope = captureRoomAttachment(session) else { return }
+        voiceMediaScope = roomScope
         voiceSession = session
         let generation = UUID(); voicePermissionGeneration = generation
         let account = session.sessionGeneration
@@ -6844,7 +6732,7 @@ final class RoomViewModel: ObservableObject {
             defer { if voicePermissionGeneration == generation { voicePermissionTask = nil } }
             let granted = await VoiceRecorder.requestPermission()
             guard !Task.isCancelled, generation == voicePermissionGeneration,
-                  account == session.sessionGeneration else { return }
+                  account == session.sessionGeneration, roomScope.currentStore(session, requireVisible: true) != nil else { return }
             guard session.isForeground else { voiceSession = nil; return }
             guard granted else {
                 voiceSession = nil
@@ -6883,6 +6771,7 @@ final class RoomViewModel: ObservableObject {
         voicePermissionGeneration = UUID()
         voicePermissionTask?.cancel(); voicePermissionTask = nil
         voiceSession = nil
+        voiceMediaScope = nil
         guard isRecording else { return }
         voiceRecorder?.cancel()
         teardownRecording()
@@ -6905,6 +6794,9 @@ final class RoomViewModel: ObservableObject {
     /// A failed upload must not delete the only copy of the user's recording.
     func finishAndSendVoice(session: PulseSession) {
         guard isRecording, !sendingVoice, let startedAt = recordingStartedAt else { return }
+        guard let scope = voiceMediaScope, let originalStore = scope.currentStore(session, requireVisible: true),
+              !anonOn, !maskTransmissionHeld, !dmBlocked else { cancelVoiceRecording(); return }
+        voiceMediaScope = nil
         let elapsedMs = Date().timeIntervalSince(startedAt) * 1000
         let durationMs = min(VoiceMath.maximumSendMs, VoiceMath.roundedDurationMs(fromElapsedMs: elapsedMs))
         voiceRecorder?.stop()
@@ -6923,13 +6815,12 @@ final class RoomViewModel: ObservableObject {
             if let store = session.store, let journalId = voiceJournalId {
                 try? store.recordingJournalStopped(id: journalId)
             }
-            // Staging is durable (installPreparedAttachment persists the
-            // selection): the staged bytes survive even if this process dies
-            // before the enqueue below runs.
-            installPreparedAttachment(StagedMedia(kind: .audio,
-                dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
-                fileName: "Voice note.m4a", fileSize: data.count, previewURL: nil, viewOnce: false, durationMs: durationMs))
-            caption = ""
+            // The reviewed route and the finalized bytes survive a process
+            // death before the enqueue below runs.
+            let prepared = PreparedRoomMedia(kind: "audio", dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
+                byteCount: data.count, name: "Voice note.m4a", durationMs: durationMs)
+            let saved = try scope.stage(prepared, in: originalStore)
+            installRoomAttachment(saved, scope: scope)
             // Only the temporary recorder file is removed; the staged bytes remain
             // on storage failure, or move atomically into the durable outbox.
             try? FileManager.default.removeItem(at: fileURL)

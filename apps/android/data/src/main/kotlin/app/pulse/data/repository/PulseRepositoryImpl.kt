@@ -3234,41 +3234,154 @@ class PulseRepositoryImpl constructor(
         return owner
     }
 
-    override suspend fun saveAttachmentDraft(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Unit> = try {
-        requireAttachmentSession(sessionKey)
+    override fun boundRoomAttachments(conversationId: String): PulseRepository? {
+        if (!conversationId.matches(Regex("[A-Za-z0-9_-]{1,128}"))) return null
+        val binding = captureSignedGateway() ?: return null
+        val reviewedRoom = conversationId
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? =
+                binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override suspend fun saveAttachmentDraft(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Unit> {
+                check(draft.conversationId == conversationId) { "Attachment belongs to another chat." }
+                return this@PulseRepositoryImpl.saveAttachmentDraft(draft, sessionKey, binding)
+            }
+
+            override suspend fun loadAttachmentDraft(conversationId: String, sessionKey: String): Result<app.pulse.domain.model.AttachmentDraft?> {
+                check(conversationId == reviewedRoom)
+                return this@PulseRepositoryImpl.loadAttachmentDraft(conversationId, sessionKey, binding)
+            }
+
+            override suspend fun editAttachmentDraft(conversationId: String, selectionId: String, caption: String,
+                viewOnce: Boolean, revision: Long, sessionKey: String): Result<Unit> {
+                check(conversationId == reviewedRoom)
+                return this@PulseRepositoryImpl.editAttachmentDraft(conversationId, selectionId, caption, viewOnce, revision, sessionKey, binding)
+            }
+
+            override suspend fun discardAttachmentDraft(conversationId: String, selectionId: String, sessionKey: String): Result<Unit> {
+                check(conversationId == reviewedRoom)
+                return this@PulseRepositoryImpl.discardAttachmentDraft(conversationId, selectionId, sessionKey, binding)
+            }
+
+            override suspend fun queuePreparedAttachment(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Message> {
+                check(draft.conversationId == reviewedRoom && draft.threadRootId == null)
+                return this@PulseRepositoryImpl.queuePreparedAttachment(draft, sessionKey, binding)
+            }
+
+            override suspend fun recordingJournalStart(id: String, conversationId: String,
+                file: java.io.File, sessionKey: String): Result<Unit> {
+                check(conversationId == reviewedRoom)
+                requireRoomAttachmentOwner(sessionKey, binding)
+                return this@PulseRepositoryImpl.recordingJournalStart(id, conversationId, file, sessionKey)
+            }
+
+            override suspend fun recordingJournalStopped(id: String, sessionKey: String): Result<Unit> {
+                requireRoomAttachmentOwner(sessionKey, binding)
+                return this@PulseRepositoryImpl.recordingJournalStopped(id, sessionKey)
+            }
+
+            override suspend fun recordingJournalCancelled(id: String, sessionKey: String): Result<Unit> {
+                requireRoomAttachmentOwner(sessionKey, binding)
+                return this@PulseRepositoryImpl.recordingJournalCancelled(id, sessionKey)
+            }
+
+            override suspend fun recordingJournalConsumed(id: String, sessionKey: String): Result<Unit> {
+                requireRoomAttachmentOwner(sessionKey, binding)
+                return this@PulseRepositoryImpl.recordingJournalConsumed(id, sessionKey)
+            }
+
+            override suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String,
+                viewOnce: Boolean, topicId: String?, sessionKey: String, reviewedRevision: Long?): Result<Message> {
+                check(conversationId == reviewedRoom)
+                return this@PulseRepositoryImpl.queueAttachmentDraft(conversationId, selectionId, caption, viewOnce,
+                    topicId, sessionKey, reviewedRevision, binding)
+            }
+        }
+    }
+
+    private fun requireRoomAttachmentOwner(key: String, binding: SignedGatewayBinding?): String {
+        val owner = requireAttachmentSession(key)
+        if (binding != null) {
+            check(binding.account.owner == owner && binding.account.epoch == key)
+            requireSignedRoomRead(binding)
+        }
+        return owner
+    }
+
+    override suspend fun saveAttachmentDraft(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String): Result<Unit> =
+        saveAttachmentDraft(draft, sessionKey, null)
+
+    private suspend fun saveAttachmentDraft(draft: app.pulse.domain.model.AttachmentDraft, sessionKey: String,
+                                            binding: SignedGatewayBinding?): Result<Unit> = try {
+        requireRoomAttachmentOwner(sessionKey, binding)
         require(draft.threadRootId == null) { "Thread attachments have a separate review slot." }
         val validated = withContext(Dispatchers.IO) { app.pulse.data.local.AttachmentValidation.validated(draft) }
-        val key = withContext(Dispatchers.IO) { attachmentFiles().put(draft.selectionId, validated.dataUrl) }
+        val files = attachmentFiles()
+        val key = withContext(Dispatchers.IO) { files.put(draft.selectionId, validated.dataUrl) }
         database.withTransaction {
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, binding)
             check(!dmRetired(draft.conversationId)){"Conversation retired"}
-            database.attachmentDraftDao().upsert(app.pulse.data.local.AttachmentDraftEntity.from(validated, key))
+            val dao = database.attachmentDraftDao()
+            val row = app.pulse.data.local.AttachmentDraftEntity.from(validated, key)
+            if (binding == null) dao.upsert(row)
+            else {
+                check(!validated.anon) { "Turn off Incognito before saving a named attachment." }
+                val existing = dao.get(draft.conversationId)
+                if (existing == null) {
+                    check(!attachmentConsumptionDao.contains(draft.selectionId) && outboxDao.byClientId(draft.selectionId) == null)
+                    check(dao.insertIfVacant(row) != -1L) { "Review or discard the existing attachment first." }
+                } else {
+                    check(existing.selectionId == row.selectionId && existing.fileKey == row.fileKey &&
+                        existing.metadataJson == row.metadataJson) { "Review or discard the existing attachment first." }
+                }
+            }
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, binding)
         }
         Result.success(Unit)
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun loadAttachmentDraft(conversationId: String, sessionKey: String): Result<app.pulse.domain.model.AttachmentDraft?> = try {
-        requireAttachmentSession(sessionKey)
+    override suspend fun loadAttachmentDraft(conversationId: String, sessionKey: String): Result<app.pulse.domain.model.AttachmentDraft?> =
+        loadAttachmentDraft(conversationId, sessionKey, null)
+
+    private suspend fun loadAttachmentDraft(conversationId: String, sessionKey: String,
+                                            binding: SignedGatewayBinding?): Result<app.pulse.domain.model.AttachmentDraft?> = try {
+        requireRoomAttachmentOwner(sessionKey, binding)
         val saved = if(dmRetired(conversationId))null else database.attachmentDraftDao().get(conversationId)
-        val draft = saved?.let { withContext(Dispatchers.IO) { it.toDomain(attachmentFiles().read(it.fileKey)) } }
-        requireAttachmentSession(sessionKey)
+        val files = attachmentFiles()
+        val draft = saved?.let { withContext(Dispatchers.IO) { it.toDomain(files.read(it.fileKey)) } }
+        check(draft == null || draft.conversationId == conversationId && draft.threadRootId == null)
+        requireRoomAttachmentOwner(sessionKey, binding)
         Result.success(draft)
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun editAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, revision: Long, sessionKey: String): Result<Unit> = try {
-        requireAttachmentSession(sessionKey)
+    override suspend fun editAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, revision: Long, sessionKey: String): Result<Unit> =
+        editAttachmentDraft(conversationId, selectionId, caption, viewOnce, revision, sessionKey, null)
+
+    private suspend fun editAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean,
+                                            revision: Long, sessionKey: String, binding: SignedGatewayBinding?): Result<Unit> = try {
+        requireRoomAttachmentOwner(sessionKey, binding)
         require(caption.length <= 2000) { "Caption is too long" }
-        database.attachmentDraftDao().edit(conversationId, selectionId, caption, viewOnce, revision)
+        database.withTransaction {
+            requireRoomAttachmentOwner(sessionKey, binding)
+            check(!dmRetired(conversationId))
+            database.attachmentDraftDao().edit(conversationId, selectionId, caption, viewOnce, revision)
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            requireRoomAttachmentOwner(sessionKey, binding)
+        }
         Result.success(Unit)
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun discardAttachmentDraft(conversationId: String, selectionId: String, sessionKey: String): Result<Unit> = try {
-        requireAttachmentSession(sessionKey)
+    override suspend fun discardAttachmentDraft(conversationId: String, selectionId: String, sessionKey: String): Result<Unit> =
+        discardAttachmentDraft(conversationId, selectionId, sessionKey, null)
+
+    private suspend fun discardAttachmentDraft(conversationId: String, selectionId: String, sessionKey: String,
+                                                binding: SignedGatewayBinding?): Result<Unit> = try {
+        requireRoomAttachmentOwner(sessionKey, binding)
+        val files = attachmentFiles()
         val snapshot = database.attachmentDraftDao().get(conversationId)
         val consumed = database.withTransaction {
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, binding)
             val current = database.attachmentDraftDao().get(conversationId)
             val matches = current?.selectionId == selectionId
             if (matches) {
@@ -3281,31 +3394,41 @@ class PulseRepositoryImpl constructor(
                     fileKey = current.fileKey, outcome = "discarded",
                     consumedAt = java.lang.System.currentTimeMillis()))
             }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            requireRoomAttachmentOwner(sessionKey, binding)
             matches
         }
         if (consumed) {
             // Multi-MB file cleanup never holds Room's writer lock.
-            snapshot?.let { withContext(Dispatchers.IO) { runCatching { attachmentFiles().remove(it.fileKey) } } }
+            snapshot?.let { withContext(Dispatchers.IO) { runCatching { files.remove(it.fileKey) } } }
         }
         Result.success(Unit)
     } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) { Result.failure(error) }
 
-    override suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean, topicId: String?, sessionKey: String): Result<Message> = try {
-        val owner = requireAttachmentSession(sessionKey)
+    override suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String,
+        viewOnce: Boolean, topicId: String?, sessionKey: String, reviewedRevision: Long?): Result<Message> =
+        queueAttachmentDraft(conversationId, selectionId, caption, viewOnce, topicId, sessionKey, reviewedRevision, null)
+
+    private suspend fun queueAttachmentDraft(conversationId: String, selectionId: String, caption: String, viewOnce: Boolean,
+        topicId: String?, sessionKey: String, reviewedRevision: Long?, binding: SignedGatewayBinding?): Result<Message> = try {
+        val owner = requireRoomAttachmentOwner(sessionKey, binding)
+        val files = attachmentFiles()
         val snapshot = database.attachmentDraftDao().get(conversationId)
         val prepared = snapshot?.takeIf { it.selectionId == selectionId }?.let { record ->
             withContext(Dispatchers.IO) {
                 app.pulse.data.local.AttachmentValidation.validated(
-                    record.toDomain(attachmentFiles().read(record.fileKey)).copy(caption = caption, viewOnce = viewOnce))
+                    record.toDomain(files.read(record.fileKey)).copy(caption = caption, viewOnce = viewOnce))
             }
         }
         val message = database.withTransaction {
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, binding)
             val saved = database.attachmentDraftDao().get(conversationId)
             if (saved?.selectionId != selectionId) {
                 val pending = outboxDao.pendingByClientId(selectionId)
                 val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + selectionId)
-                check(pending?.conversationId == conversationId && echo?.authorId == owner) { "Attachment changed or was already queued; check the chat" }
+                check(pending?.conversationId == conversationId && pending.content == caption && echo?.authorId == owner &&
+                    echo.conversationId == conversationId && echo.topicId == topicId && echo.viewOnce == viewOnce &&
+                    echo.threadRootId == null) { "Attachment changed or was already queued; check the original chat and topic." }
                 return@withTransaction checkNotNull(echo).toDomain()
             }
             requireResolvedMaskStart(owner, conversationId)
@@ -3314,11 +3437,19 @@ class PulseRepositoryImpl constructor(
             // The immutable reference and metadata must still match that read.
             check(record.fileKey == snapshot?.fileKey && record.metadataJson == snapshot?.metadataJson) { "Attachment changed while preparing Send" }
             val draft = checkNotNull(prepared) { "Attachment is no longer ready" }
+            check(draft.conversationId == conversationId && draft.threadRootId == null && draft.topicId == topicId) {
+                "This attachment belongs to another chat or topic. Reopen the original composer."
+            }
+            if (binding != null) {
+                check(!draft.anon) { "This saved Incognito attachment can’t be sent under your name." }
+                check(record.revision == reviewedRevision && record.viewOnce == viewOnce &&
+                    record.caption.trim() == caption.trim()) { "The saved caption or one-time choice changed. Review it again." }
+            }
             val temp = Message(id = app.pulse.domain.model.TEMP_MESSAGE_PREFIX + selectionId,
                 conversationId = conversationId, authorId = owner, authorName = owner, kind = kindOf(draft.kind),
                 body = caption, createdAt = java.time.Instant.now().toString(), durationMs = draft.durationMs,
                 fileName = draft.fileName.takeIf { draft.kind == "file" }, fileSize = draft.fileSize.takeIf { draft.kind == "file" },
-                viewOnce = viewOnce, topicId = topicId, replyToId = draft.replyToId,
+                viewOnce = viewOnce, topicId = draft.topicId, replyToId = draft.replyToId,
                 anon = draft.anon, anonAlias = if (draft.anon) app.pulse.protocol.IncognitoAlias.aliasFor(owner, conversationId) else null)
             check(!dmRetired(temp.conversationId)){"Conversation retired"}
             messageDao.upsertAll(listOf(MessageEntity.from(temp)))
@@ -3329,7 +3460,7 @@ class PulseRepositoryImpl constructor(
                 selectionId = selectionId, conversationId = conversationId, fileKey = record.fileKey,
                 outcome = "queued", consumedAt = java.lang.System.currentTimeMillis()))
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, binding)
             temp
         }
         scope.launch {
@@ -3651,13 +3782,13 @@ class PulseRepositoryImpl constructor(
     ): Result<Message> = try {
         val clientId = draft.selectionId
         val conversationId = draft.conversationId
-        val owner = requireAttachmentSession(sessionKey)
+        val owner = requireRoomAttachmentOwner(sessionKey, reviewed)
         val thread = draft.threadRootId
-        val delivery = thread?.let {
-            require(ordinaryThreadAttachment(draft)) { "Choose an ordinary thread attachment." }
-            checkNotNull(reviewed?.takeIf { gateway ->
-                gateway.account.owner == owner && gateway.account.epoch == sessionKey && signedGatewayCurrent(gateway)
-            }) { "Reopen this thread in the original account." }
+        val delivery = reviewed
+        if (thread != null) {
+            require(ordinaryThreadAttachment(draft) && delivery != null) { "Reopen this thread in the original account." }
+        } else if (delivery != null) {
+            check(!draft.anon) { "Turn off Incognito before sending a named attachment." }
         }
         suspend fun requireReview(): String? {
             if (thread == null || delivery == null) return null
@@ -3670,7 +3801,7 @@ class PulseRepositoryImpl constructor(
         }
         val key = withContext(Dispatchers.IO) { files.put(clientId, validated.dataUrl) }
         val message = database.withTransaction {
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, reviewed)
             val reviewedSlot = requireReview()
             val existing = outboxDao.byClientId(clientId)
             val echo = messageDao.byId(app.pulse.domain.model.TEMP_MESSAGE_PREFIX + clientId)
@@ -3684,7 +3815,7 @@ class PulseRepositoryImpl constructor(
                     (existing.uploadKey == null || existing.uploadKey == key)) { "This attachment was already queued with different details. Check the chat." }
                 check(existing.failureReason == null) { "This attachment is already in the chat and needs attention there" }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                requireAttachmentSession(sessionKey)
+                requireRoomAttachmentOwner(sessionKey, reviewed)
                 return@withTransaction checkNotNull(echo).toDomain()
             }
             if (reviewedSlot != null) {
@@ -3715,7 +3846,7 @@ class PulseRepositoryImpl constructor(
                 selectionId = clientId, conversationId = conversationId, fileKey = key,
                 outcome = "queued", consumedAt = java.lang.System.currentTimeMillis()))
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            requireAttachmentSession(sessionKey)
+            requireRoomAttachmentOwner(sessionKey, reviewed)
             delivery?.let { requireSignedRoomRead(it) }
             temp
         }

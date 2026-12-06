@@ -2256,14 +2256,16 @@ struct MirrorRoomView: View {
     @State private var armedEffect: String?
     @State private var anonNext = false
     @State private var docPickerOpen = false
-    @State private var pendingAttachment: (dataUrl: String, envelope: PulseOutboxForward)?
-    @State private var gifPickerEpoch: UUID?
-    @State private var audioPickerEpoch: UUID?
-    @State private var cameraPickerEpoch: UUID?
+    @State private var pendingAttachment: (dataUrl: String, envelope: PulseOutboxForward, scope: ReviewedRoomMediaScope)?
+    @State private var fileReview: (kind: ReviewedRoomMediaKind, scope: ReviewedRoomMediaScope)?
+    @State private var photoReview: ReviewedRoomMediaScope?
+    @State private var cameraReview: ReviewedRoomMediaScope?
+    @State private var cameraBytes: Data?
     @State private var cameraRequestID = UUID()
     @State private var cameraOpen = false
     @State private var localAttachment: PulseStore.StagedAttachmentRow?
-    @State private var localAttachmentEpoch: UUID?
+    @State private var localAttachmentScope: ReviewedRoomMediaScope?
+    @State private var voiceRoomScope: ReviewedRoomMediaScope?
     @State private var localAttachmentCaption = ""
     @State private var photoPickerOpen = false
     @State private var photoItem: PhotosPickerItem?
@@ -2283,10 +2285,10 @@ struct MirrorRoomView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let staged=localAttachment, localAttachmentEpoch==session.sessionGeneration {
+            if let staged=localAttachment, localAttachmentScope?.currentStore(session) != nil {
                 localAttachmentReview(staged)
             }
-            if let pending = pendingAttachment {
+            if let pending = pendingAttachment, pending.scope.currentStore(session) != nil {
                 recoveredAttachmentPanel(fileName: pending.envelope.fileName)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -2616,47 +2618,47 @@ struct MirrorRoomView: View {
         // R102 - real tray surfaces: documents via the system picker, photos
         // via PhotosPicker, and the 1s recording ticker.
         .photosPicker(isPresented: $photoPickerOpen, selection: $photoItem, matching: .images)
-        .fullScreenCover(isPresented:$cameraOpen,onDismiss:{cameraPickerEpoch=nil}){
-            CameraPicker(onCapture:{image in
-                let recorded=cameraPickerEpoch
-                cameraPickerEpoch=nil
-                guard recorded==session.sessionGeneration else{return}
-                stageMirrorCamera(image)
-            },onCancel:{cameraPickerEpoch=nil}).ignoresSafeArea()
+        .fullScreenCover(isPresented: $cameraOpen, onDismiss: finishMirrorCamera) {
+            CameraPicker(onCapture: { image in
+                guard let review = cameraReview, review.currentStore(session) != nil else { return }
+                cameraBytes = PulseMediaSupport.downscaledJPEGData(from: image, chat: review.quality)
+                if cameraBytes == nil { session.toasts.show("Couldn’t prepare the camera photo.") }
+            }, onCancel: { cameraReview = nil; cameraBytes = nil }).ignoresSafeArea()
         }
-        .fileImporter(
-            isPresented: $docPickerOpen,
-            allowedContentTypes: gifPickerEpoch != nil ? [.gif] : (audioPickerEpoch != nil ? AnuxeveAudioAttachment.fileTypes : PulseMediaSupport.documentTypes),
-            allowsMultipleSelection: false
-        ) { result in
-            let gifEpoch=gifPickerEpoch,audioEpoch=audioPickerEpoch
-            gifPickerEpoch=nil;audioPickerEpoch=nil
-            if case .success(let urls) = result, let url = urls.first {
-                if let gifEpoch {
-                    if gifEpoch==session.sessionGeneration{stageMirrorGIF(url)}
-                }else if let audioEpoch{
-                    if audioEpoch==session.sessionGeneration{stageMirrorAudio(url)}
-                }else{sendDocument(from:url)}
+        .fileImporter(isPresented: $docPickerOpen, allowedContentTypes: fileReview?.kind.fileTypes ?? PulseMediaSupport.documentTypes,
+                      allowsMultipleSelection: false) { result in
+            let review = fileReview
+            fileReview = nil
+            guard let review, review.scope.currentStore(session) != nil else { return }
+            guard case .success(let urls) = result, let url = urls.first else {
+                if case .failure = result { session.toasts.show("The selected file couldn’t be opened.") }
+                return
+            }
+            prepareMirrorAttachment(review.scope) {
+                switch review.kind {
+                case .document: return try await PreparedRoomMedia.document(url)
+                case .gif: return try await PreparedRoomMedia.gif(url)
+                case .audio: return try await PreparedRoomMedia.audio(url)
+                default: throw CocoaError(.userCancelled)
+                }
             }
         }
-        .task(id:"attachment|\(row.id)|\(session.sessionGeneration)|\(session.ready)"){
-            localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
-            guard session.ready, let store=session.store,
-                  let saved=try? store.loadStagedAttachment(conversationId:row.id),
-                  (saved.kind=="image" || (saved.kind=="audio" && saved.fileName=="Audio attachment")),
-                  !saved.anon else{return}
-            localAttachment=saved;localAttachmentEpoch=session.sessionGeneration;localAttachmentCaption=saved.caption
+        .task(id: "attachment|\(row.id)|\(session.sessionGeneration)|\(session.ready)") { restoreMirrorAttachment() }
+        .onChange(of: localAttachmentCaption) { _, value in
+            guard let saved = localAttachment, let store = localAttachmentScope?.currentStore(session) else { return }
+            let limited = PulseMediaSupport.limitedCaption(value)
+            if limited != value { localAttachmentCaption = limited; return }
+            try? store.editStagedAttachment(selectionId: saved.selectionId, caption: limited, viewOnce: saved.viewOnce)
         }
-        .onChange(of:localAttachmentCaption){_,value in
-            guard let gif=localAttachment,localAttachmentEpoch==session.sessionGeneration,let store=session.store else{return}
-            let limited=String(value.prefix(2000))
-            if limited != value {localAttachmentCaption=limited;return}
-            do {
-                try store.editStagedAttachment(selectionId: gif.selectionId, caption: limited, viewOnce: gif.viewOnce)
-            } catch { /* Exact enqueue refuses an unpersisted caption. */ }
-        }
-        .onChange(of: photoItem) { item in
-            handlePhotoPick(item)
+        .onChange(of: photoItem) { _, item in
+            guard let item else { return }
+            let review = photoReview
+            photoReview = nil; photoItem = nil
+            guard let review else { return }
+            prepareMirrorAttachment(review) {
+                let jpeg = try await PulsePickedChatPhoto.load(item, quality: review.quality)
+                return PreparedRoomMedia.photo(jpeg)
+            }
         }
         .onReceive(session.messageVisibilityClock) { now in
             if let id = oneTimeMessageID {
@@ -2685,10 +2687,16 @@ struct MirrorRoomView: View {
             clearOneTimePresentation()
         }
         .onChange(of: session.sessionGeneration) { _, _ in
+            if let pending = pendingAttachment, pending.scope.currentStore(session) == nil { pendingAttachment = nil }
+            if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
+            cameraReview = nil; fileReview = nil; photoReview = nil; cameraBytes = nil
             reactionGalleryScope = nil
             if activeSheet == .reactionObjects { activeSheet = nil }
         }
         .onChange(of: session.api.baseURL) { _, _ in
+            if let pending = pendingAttachment, pending.scope.currentStore(session) == nil { pendingAttachment = nil }
+            if let voice = voiceRoomScope, voice.currentStore(session) == nil { cancelVoiceRecording() }
+            restoreMirrorAttachment()
             reactionGalleryScope = nil
             if activeSheet == .reactionObjects { activeSheet = nil }
         }
@@ -2756,6 +2764,8 @@ struct MirrorRoomView: View {
         .onChange(of: session.connected) { connected in if connected { refreshRevision &+= 1 } }
         .onAppear {
             session.showRoomReadVisit(conversationId: row.id, entryID: readVisitID)
+            restoreMirrorAttachment()
+            if !cameraOpen && cameraBytes != nil { finishMirrorCamera() }
             scheduleReadMembersRefresh()
             if draftJournal == nil, let store = session.store {
                 let journal = PulseDraftJournal(store: store, conversationId: row.id)
@@ -2971,7 +2981,10 @@ struct MirrorRoomView: View {
 
     private func send() {
         if localAttachment != nil {sendLocalAttachment();return}
-        if pendingAttachment != nil { sendPendingAttachment(); return }
+        if let pending = pendingAttachment {
+            if pending.scope.currentStore(session, requireVisible: true) == nil { pendingAttachment = nil }
+            else { sendPendingAttachment(); return }
+        }
         let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else {
             session.toasts.show("Type a message first; the armed effect is kept.")
@@ -3175,18 +3188,17 @@ struct MirrorRoomView: View {
                 closeTray();requestMirrorCamera()
             },
             MirrorTrayTileSpec(icon:"photo",label:"Photos",help:"Pick a photo from your library",tone:MirrorTrayTone.sky){
-                closeTray();photoPickerOpen=true
+                closeTray()
+                photoReview = beginMirrorMedia()
+                if photoReview != nil { photoPickerOpen = true }
             },
             MirrorTrayTileSpec(icon:"waveform",label:"Audio file",help:"Choose an MP3, M4A or WAV",tone:MirrorTrayTone.amber){
                 closeTray()
-                guard !anonNext,!recording,localAttachment==nil,pendingAttachment==nil,session.ready else{
-                    session.toasts.show("Finish the current action before choosing audio.");return
-                }
-                gifPickerEpoch=nil;audioPickerEpoch=session.sessionGeneration;docPickerOpen=true
+                openMirrorFile(.audio)
             },
             MirrorTrayTileSpec(icon: "doc", label: "Document", help: "Share a PDF, TXT, CSV or ZIP", tone: MirrorTrayTone.orange) {
                 closeTray()
-                docPickerOpen = true
+                openMirrorFile(.document)
             },
             MirrorTrayTileSpec(icon: "text.bubble", label: "Quick phrase", help: "Save lines you send often", tone: MirrorTrayTone.sky) {
                 closeTray()
@@ -3269,10 +3281,7 @@ struct MirrorRoomView: View {
             },
             MirrorTrayTileSpec(icon:"photo.on.rectangle",label:"GIF",help:"Choose a GIF from this device",tone:MirrorTrayTone.violet){
                 closeTray()
-                guard !anonNext, !recording, pendingAttachment==nil, localAttachment==nil, session.ready else {
-                    session.toasts.show("Finish the current action before choosing a GIF.");return
-                }
-                audioPickerEpoch=nil;gifPickerEpoch=session.sessionGeneration;docPickerOpen=true
+                openMirrorFile(.gif)
             },
             MirrorTrayTileSpec(icon: "face.smiling", label: "Sticker", help: "Send a stamp from the packs", tone: MirrorTrayTone.amber) {
                 closeTray()
@@ -3446,23 +3455,23 @@ struct MirrorRoomView: View {
         }
     }
 
-    private func prepareAttachment(dataUrl: String, envelope: PulseOutboxForward) {
-        guard pendingAttachment == nil else {
+    private func prepareAttachment(dataUrl: String, envelope: PulseOutboxForward, scope: ReviewedRoomMediaScope) {
+        guard pendingAttachment == nil, scope.currentStore(session, requireVisible: true) != nil else {
             session.toasts.show("Retry or discard the previous attachment first.")
             return
         }
-        pendingAttachment = (dataUrl, envelope)
+        pendingAttachment = (dataUrl, envelope, scope)
         sendPendingAttachment()
     }
 
     private func sendPendingAttachment() {
-        guard let pending = pendingAttachment, let viewer = session.viewer,
-              let store = session.store, session.ready else {
+        guard let pending = pendingAttachment, let viewer = session.viewer, !anonNext,
+              let store = pending.scope.currentStore(session, requireVisible: true) else {
             session.toasts.show("The account store is not ready. Your attachment is kept.")
             return
         }
         do {
-            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: row.id,
+            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: pending.scope.room,
                 content: "", dataUrl: pending.dataUrl, envelope: pending.envelope)
             acceptCarrier(message)
             pendingAttachment = nil
@@ -3478,29 +3487,51 @@ struct MirrorRoomView: View {
         }
     }
 
-    private func stageMirrorGIF(_ url:URL) {
-        let epoch=session.sessionGeneration
-        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil else{return}
-        roomOperations.run(key:"gif-import",operation:{
-            let work=Task.detached(priority:.userInitiated){
-                let bytes=try AnuxeveGIF.documentData(url)
-                return (AnuxeveGIF.dataURL(bytes),bytes.count)
-            }
+    private func beginMirrorMedia() -> ReviewedRoomMediaScope? {
+        restoreMirrorAttachment()
+        guard !anonNext, !recording, pendingAttachment == nil, localAttachment == nil,
+              !roomOperations.pending.contains("attachment-import"), !docPickerOpen, !photoPickerOpen, !cameraOpen,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID) else {
+            session.toasts.show(anonNext ? "Turn off Incognito before choosing an attachment." : "Finish the current action before choosing an attachment.")
+            return nil
+        }
+        return scope
+    }
+
+    private func openMirrorFile(_ kind: ReviewedRoomMediaKind) {
+        guard let scope = beginMirrorMedia() else { return }
+        fileReview = (kind, scope)
+        docPickerOpen = true
+    }
+
+    private func restoreMirrorAttachment() {
+        if let scope = localAttachmentScope, scope.currentStore(session) == nil {
+            localAttachment = nil; localAttachmentScope = nil; localAttachmentCaption = ""
+        }
+        guard localAttachment == nil, pendingAttachment == nil,
+              let scope = ReviewedRoomMediaScope(session: session, room: row.id, visit: readVisitID, requireVisible: false),
+              let store = scope.currentStore(session), let saved = try? store.loadStagedAttachment(conversationId: row.id),
+              ["image", "audio", "file"].contains(saved.kind), saved.parentId == nil else { return }
+        localAttachment = saved; localAttachmentScope = scope; localAttachmentCaption = saved.caption
+    }
+
+    private func prepareMirrorAttachment(_ scope: ReviewedRoomMediaScope,
+                                         importMedia: @escaping () async throws -> PreparedRoomMedia) {
+        guard scope.currentStore(session) != nil, localAttachment == nil, pendingAttachment == nil,
+              !recording, !anonNext, !roomOperations.pending.contains("attachment-import") else { return }
+        roomOperations.run(key: "attachment-import", operation: {
             do {
-                let (encoded,size)=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
-                guard !Task.isCancelled,session.sessionGeneration==epoch,session.ready,
-                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
-                      localAttachment==nil,pendingAttachment==nil,!anonNext,!recording,
-                      let store=session.store else{return false}
-                let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
-                    kind:"image",dataUrl:encoded,fileSize:size)
-                guard try store.stageAttachmentIfVacant(saved) else {
-                    session.toasts.show("Finish the saved attachment first.");return false
-                }
-                localAttachment=saved;localAttachmentEpoch=epoch;localAttachmentCaption=""
+                let prepared = try await importMedia()
+                try Task.checkCancellation()
+                guard let store = scope.currentStore(session), localAttachment == nil, pendingAttachment == nil,
+                      !recording, !anonNext else { return false }
+                let saved = try scope.stage(prepared, in: store)
+                localAttachment = saved; localAttachmentScope = scope; localAttachmentCaption = saved.caption
                 return true
             } catch {
-                if !Task.isCancelled,session.sessionGeneration==epoch{session.toasts.show("Couldn't save a valid GIF within the size and frame limits.")}
+                if !Task.isCancelled && scope.currentStore(session) != nil {
+                    session.toasts.show((error as? PulseAPIClient.Failure)?.message ?? "This attachment couldn’t be prepared. Nothing was sent.")
+                }
                 return false
             }
         })
@@ -3509,13 +3540,16 @@ struct MirrorRoomView: View {
     @ViewBuilder
     private func localAttachmentReview(_ saved:PulseStore.StagedAttachmentRow)->some View{
         let gif=saved.dataUrl.hasPrefix(AnuxeveGIF.prefix)
-        let term=gif ? "GIF" : (saved.kind=="audio" ? "audio" : "photo")
+        let term = gif ? "GIF" : (saved.kind == "audio" ? "audio" : (saved.kind == "file" ? "document" : "photo"))
         VStack(alignment:.leading,spacing:6) {
             if gif {
                 AnuxeveGIFPreview(key:saved.selectionId){AnuxeveGIF.parseDataURL(saved.dataUrl)}
             } else if saved.kind=="audio" {
                 Label("Audio attachment",systemImage:"waveform")
                 if let duration=saved.durationMs{Text("\(Int(ceil(duration/1000))) sec").font(.caption2)}
+            } else if saved.kind == "file" {
+                Label(saved.fileName ?? "Document", systemImage: "doc")
+                if let size = saved.fileSize { Text(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)).font(.caption2) }
             } else {
                 MirrorStagedPhoto(dataURL:saved.dataUrl).id(saved.selectionId)
             }
@@ -3533,76 +3567,45 @@ struct MirrorRoomView: View {
         }.padding(12).modifier(PulseBotanicalPanelChrome())
     }
 
-    private func requestMirrorCamera(){
-        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil,
-              session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID) else{
-            session.toasts.show("Finish the current action before opening Camera.");return
-        }
-        let epoch=session.sessionGeneration, ticket=UUID()
-        cameraRequestID=ticket;cameraPickerEpoch=epoch
+    private func requestMirrorCamera() {
+        guard let scope = beginMirrorMedia() else { return }
+        guard CameraPicker.isAvailable else { session.toasts.show("No camera is available. Choose a photo instead."); return }
+        let ticket = UUID()
+        cameraRequestID = ticket; cameraReview = scope; cameraBytes = nil
         CameraPicker.requestAccess { granted in
-            DispatchQueue.main.async {
-                guard cameraRequestID==ticket,cameraPickerEpoch==epoch,session.sessionGeneration==epoch,
-                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID) else{return}
-                if granted{cameraOpen=true}
-                else{
-                    cameraPickerEpoch=nil
-                    session.toasts.show("Camera is unavailable. You can choose a photo instead.")
+            Task { @MainActor in
+                guard cameraRequestID == ticket, cameraReview?.id == scope.id, scope.currentStore(session) != nil else { return }
+                if !granted {
+                    cameraReview = nil
+                    session.toasts.show("Camera access is off. Choose a photo or enable access in Settings.")
+                    return
                 }
+                for _ in 0..<12 {
+                    guard cameraRequestID == ticket, cameraReview?.id == scope.id,
+                          scope.currentStore(session) != nil, UIApplication.shared.applicationState != .background else { break }
+                    if scope.currentStore(session, requireVisible: true) != nil && UIApplication.shared.applicationState == .active {
+                        cameraOpen = true
+                        return
+                    }
+                    try? await Task.sleep(nanoseconds: 60_000_000)
+                }
+                if cameraRequestID == ticket { cameraReview = nil }
             }
         }
     }
 
-    private func stageMirrorCamera(_ image:UIImage){
-        guard session.ready,session.viewer != nil,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil,
-              let store=session.store else{return}
-        guard let jpeg=PulseMediaSupport.downscaledJPEGData(from:image,chat:ChatPhotoQuality.selected) else{
-            session.toasts.show("Couldn't prepare the camera photo.");return
-        }
-        stageMirrorJPEG(jpeg,store:store)
-    }
-
-    private func stageMirrorJPEG(_ jpeg:Data,store:PulseStore){
-        do{
-            let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
-                kind:"image",dataUrl:PulseMediaSupport.dataUrl(mime:"image/jpeg",data:jpeg),fileSize:jpeg.count)
-            guard try store.stageAttachmentIfVacant(saved) else{
-                session.toasts.show("Finish the saved attachment first.");return
-            }
-            localAttachment=saved;localAttachmentEpoch=session.sessionGeneration;localAttachmentCaption=""
-        }catch{session.toasts.show("The photo couldn't be saved.")}
-    }
-
-    private func stageMirrorAudio(_ url:URL){
-        let epoch=session.sessionGeneration
-        guard session.ready,!anonNext,!recording,pendingAttachment==nil,localAttachment==nil else{return}
-        roomOperations.run(key:"audio-import",operation:{
-            let work=Task.detached(priority:.userInitiated){try await AnuxeveAudioAttachment.prepare(url)}
-            do{
-                let audio=try await withTaskCancellationHandler(operation:{try await work.value},onCancel:{work.cancel()})
-                guard !Task.isCancelled,session.sessionGeneration==epoch,session.ready,
-                      session.ownsRoomReadVisit(conversationId:row.id,entryID:readVisitID),
-                      localAttachment==nil,pendingAttachment==nil,!anonNext,!recording,let store=session.store else{return false}
-                let saved=PulseStore.StagedAttachmentRow(selectionId:UUID().uuidString,conversationId:row.id,
-                    kind:"audio",dataUrl:audio.dataURL,fileName:"Audio attachment",fileSize:audio.size,durationMs:audio.durationMS)
-                guard try store.stageAttachmentIfVacant(saved) else{
-                    session.toasts.show("Finish the saved attachment first.");return false
-                }
-                localAttachment=saved;localAttachmentEpoch=epoch;localAttachmentCaption=""
-                return true
-            }catch{
-                if !Task.isCancelled,session.sessionGeneration==epoch{
-                    session.toasts.show("Choose MP3, M4A or WAV audio, up to 3.3 MB and ten minutes.")
-                }
-                return false
-            }
-        })
+    private func finishMirrorCamera() {
+        guard let scope = cameraReview else { return }
+        guard let jpeg = cameraBytes else { cameraReview = nil; return }
+        guard scope.currentStore(session, requireVisible: true) != nil else { return }
+        cameraReview = nil; cameraBytes = nil
+        prepareMirrorAttachment(scope) { PreparedRoomMedia.photo(jpeg) }
     }
 
     private func changeMirrorViewOnce(_ value: Bool, selection: String) {
-        guard localAttachmentEpoch == session.sessionGeneration, var staged = localAttachment,
-              staged.selectionId == selection, staged.kind == "image", !staged.dataUrl.hasPrefix(AnuxeveGIF.prefix),
-              let store = session.store else { return }
+        guard var staged = localAttachment, staged.selectionId == selection, staged.kind == "image",
+              !staged.dataUrl.hasPrefix(AnuxeveGIF.prefix), let store = localAttachmentScope?.currentStore(session, requireVisible: true)
+        else { return }
         do {
             try store.editStagedAttachment(selectionId: selection, caption: localAttachmentCaption, viewOnce: value)
             staged.viewOnce = value
@@ -3612,83 +3615,51 @@ struct MirrorRoomView: View {
         }
     }
 
-    private func sendLocalAttachment(){
-        guard !anonNext,localAttachmentEpoch==session.sessionGeneration,let gif=localAttachment,
-              session.ready,let viewer=session.viewer,let store=session.store else{return}
-        do {
-            let message=try PulseAttachmentDelivery.enqueue(store:store,viewer:viewer,conversationId:row.id,
-                content:localAttachmentCaption,dataUrl:gif.dataUrl,envelope:PulseOutboxForward(kind:gif.kind,durationMs:gif.durationMs,
-                    replyToId:gif.replyToId,topicId:gif.topicId,viewOnce:gif.viewOnce),
-                stagedSelectionId:gif.selectionId,exactStagedAttachment:true)
-            acceptCarrier(message);localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
-            session.outbox?.reloadPending();session.flushOutbox()
-        } catch {session.toasts.show("Attachment could not be queued. Your saved selection is kept.")}
-    }
-
-    private func discardLocalAttachment(){
-        guard localAttachmentEpoch==session.sessionGeneration,let gif=localAttachment,let store=session.store else{return}
-        do {
-            try store.discardStagedAttachment(conversationId:row.id,selectionId:gif.selectionId)
-            localAttachment=nil;localAttachmentEpoch=nil;localAttachmentCaption=""
-        } catch {session.toasts.show("Attachment could not be discarded.")}
-    }
-
-    private func sendDocument(from url: URL) {
-        guard pendingAttachment == nil, localAttachment == nil, !recording else {
-            session.toasts.show("Finish the current recording or attachment first.")
+    private func sendLocalAttachment() {
+        guard !anonNext, let displayed = localAttachment, !displayed.anon,
+              let store = localAttachmentScope?.currentStore(session, requireVisible: true), let viewer = session.viewer else {
+            restoreMirrorAttachment()
+            session.toasts.show("Review the attachment in its original named chat before sending.")
             return
         }
-        // R43 - the read rides the cancellable async reader (deadline +
-        // close-on-cancel) off the main actor; the envelope still lands on main.
-        Task { @MainActor in
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            do {
-                guard let mime = PulseMediaSupport.mime(forExtension: url.pathExtension) else {
-                    throw PulseAPIClient.Failure(kind: .validation, message: "Choose a PDF, ZIP, TXT or CSV document.")
-                }
-                let data = try await PulseMediaSupport.readDocument(url: url)
-                prepareAttachment(dataUrl: PulseMediaSupport.dataUrl(mime: mime, data: data),
-                    envelope: PulseOutboxForward(kind: "file", fileName: url.lastPathComponent, fileSize: data.count, anon: row.isGroup && anonNext))
-            } catch { session.toasts.show((error as? PulseAPIClient.Failure)?.message ?? "Couldn't read that document.") }
+        do {
+            let caption = PulseMediaSupport.limitedCaption(localAttachmentCaption)
+            try store.editStagedAttachment(selectionId: displayed.selectionId, caption: caption, viewOnce: displayed.viewOnce)
+            let message = try PulseAttachmentDelivery.enqueue(store: store, viewer: viewer, conversationId: displayed.conversationId,
+                content: caption, dataUrl: displayed.dataUrl,
+                envelope: PulseOutboxForward(kind: displayed.kind, durationMs: displayed.durationMs,
+                    fileName: displayed.fileName, fileSize: displayed.fileSize,
+                    replyToId: displayed.replyToId, topicId: displayed.topicId, viewOnce: displayed.viewOnce),
+                stagedSelectionId: displayed.selectionId, exactStagedAttachment: true)
+            acceptCarrier(message)
+            localAttachment = nil; localAttachmentScope = nil; localAttachmentCaption = ""
+            session.outbox?.reloadPending(); session.flushOutbox()
+        } catch {
+            session.toasts.show("Attachment could not be queued. Your saved selection is kept.")
         }
     }
 
-    private func handlePhotoPick(_ item: PhotosPickerItem?) {
-        guard let item else { return }
-        photoItem = nil
-        guard pendingAttachment == nil, localAttachment == nil, !recording, !roomOperations.pending.contains("photo-import") else {
-            session.toasts.show("Finish the current attachment first.")
-            return
-        }
-        let generation = session.sessionGeneration
-        let quality = ChatPhotoQuality.selected
-        roomOperations.run(key: "photo-import", operation: {
-            do {
-                let jpeg = try await PulsePickedChatPhoto.load(item, quality: quality)
-                try Task.checkCancellation()
-                guard generation==session.sessionGeneration,!anonNext,!recording,pendingAttachment==nil,
-                      localAttachment==nil,let store=session.store,session.ready else {return false}
-                stageMirrorJPEG(jpeg,store:store)
-                return true
-            } catch {
-                if !Task.isCancelled && generation == session.sessionGeneration { session.toasts.show("Couldn't read that photo.") }
-                return false
-            }
-        })
+    private func discardLocalAttachment() {
+        guard let saved = localAttachment, let store = localAttachmentScope?.currentStore(session, requireVisible: true) else { return }
+        do {
+            try store.discardStagedAttachment(conversationId: saved.conversationId, selectionId: saved.selectionId)
+            localAttachment = nil; localAttachmentScope = nil; localAttachmentCaption = ""
+        } catch { session.toasts.show("Attachment could not be discarded.") }
     }
 
     private func startVoiceRecording() {
-        guard !recording, voiceRecorder == nil, pendingAttachment == nil, localAttachment == nil, !roomOperations.pending.contains("photo-import") else { return }
-        let generation = session.sessionGeneration
+        guard voiceRecorder == nil, let original = beginMirrorMedia() else { return }
+        voiceRoomScope = original
         roomOperations.run(key: "voice-permission", operation: {
             let granted = await VoiceRecorder.requestPermission()
-            guard !Task.isCancelled, generation == session.sessionGeneration, scenePhase == .active else { return false }
+            guard !Task.isCancelled, original.currentStore(session, requireVisible: true) != nil,
+                  voiceRoomScope?.id == original.id, scenePhase == .active else { return false }
             guard granted else {
+                voiceRoomScope = nil
                 session.toasts.show("Microphone access is off - enable it in Settings to record voice notes")
                 return false
             }
-            guard !recording, voiceRecorder == nil, pendingAttachment == nil else { return false }
+            guard !recording, !anonNext, voiceRecorder == nil, pendingAttachment == nil, localAttachment == nil else { return false }
             let recorder = VoiceRecorder()
             do { try recorder.start() }
             catch { session.toasts.show("Couldn't start recording"); return false }
@@ -3712,11 +3683,14 @@ struct MirrorRoomView: View {
 
     private func finishAndSendVoice() {
         guard recording, let startedAt = recordingStartedAt else { return }
+        guard !anonNext, let scope = voiceRoomScope, scope.currentStore(session, requireVisible: true) != nil
+        else { cancelVoiceRecording(); return }
         let elapsedMs = Date().timeIntervalSince(startedAt) * 1000
         let durationMs = min(VoiceMath.maximumSendMs, VoiceMath.roundedDurationMs(fromElapsedMs: elapsedMs))
         voiceRecorder?.stop()
         let fileURL = voiceRecorder?.fileURL
         teardownRecording()
+        voiceRoomScope = nil
         guard !VoiceMath.isTooShort(elapsedMs), let fileURL else {
             if let fileURL { try? FileManager.default.removeItem(at: fileURL) }
             retireVoiceJournal(discard: true)
@@ -3731,13 +3705,15 @@ struct MirrorRoomView: View {
                 try? store.recordingJournalStopped(id: journalId)
             }
             prepareAttachment(dataUrl: PulseMediaSupport.dataUrl(mime: "audio/mp4", data: data),
-                envelope: PulseOutboxForward(kind: "audio", durationMs: durationMs, anon: row.isGroup && anonNext))
+                envelope: PulseOutboxForward(kind: "audio", durationMs: durationMs,
+                    replyToId: scope.reply, topicId: scope.topic), scope: scope)
             // Either SQLite or the visible retry card now owns these bytes.
             if pendingAttachment != nil || session.store != nil { try? FileManager.default.removeItem(at: fileURL) }
         } catch { session.toasts.show("Couldn't read the recording. Its source file was not deleted.") }
     }
 
     private func cancelVoiceRecording() {
+        voiceRoomScope = nil
         voiceRecorder?.cancel()
         teardownRecording()
         // R42 - the user's discard is a durable receipt: a later sweep must

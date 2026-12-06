@@ -367,6 +367,8 @@ internal data class MirrorMediaSelection(
     val sessionKey: String,
     val draftRevision: Long? = null,
     val submitted: app.pulse.domain.model.AttachmentDraft? = null,
+    val originalRepository: PulseRepository? = null,
+    val photoQuality: app.pulse.ui.media.ChatPhotoQuality? = null,
 ) {
     fun freeze(caption: String): MirrorMediaSelection =
         if (submitted != null) this else copy(submitted = draft.copy(caption = caption.trim()))
@@ -1558,7 +1560,6 @@ internal fun MirrorRoom(
     // MediaRecorder AAC capture, live timer, discard below 600ms on cancel.
     val voiceScope = rememberCoroutineScope()
     var voiceSendJob by remember(groupId) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
-    var voiceOperationId by remember(groupId) { mutableStateOf(java.util.UUID.randomUUID().toString()) }
     var recording by remember(groupId) { mutableStateOf(false) }
     var recordSeconds by remember(groupId) { mutableStateOf(0) }
     var voiceBusy by remember(groupId) { mutableStateOf(false) }
@@ -1633,12 +1634,17 @@ internal fun MirrorRoom(
     }
     val recorderAudioToken = remember(groupId) { java.util.UUID.randomUUID().toString() }
     val recorderRef = remember(groupId) { mutableStateOf<MediaRecorder?>(null) }
-    var voiceTopic by remember(groupId) { mutableStateOf<String?>(null) }
-    var permissionRequestRoom by remember { mutableStateOf<String?>(null) }
+    var voiceReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
+    var permissionReview by remember(groupId) { mutableStateOf<MirrorMediaSelection?>(null) }
+    fun ownsVoice(review: MirrorMediaSelection): Boolean =
+        roomActionsLive.get() && review.draft.conversationId == groupId &&
+            review.originalRepository?.attachmentSessionKey() == review.sessionKey && repository.attachmentSessionKey() == review.sessionKey
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (permissionRequestRoom != groupId) return@rememberLauncherForActivityResult
-        permissionRequestRoom = null
-        if (granted && !maskHoldsComposer()) {
+        val review = permissionReview
+        permissionReview = null
+        val original = review?.originalRepository
+        if (review == null || original == null || !ownsVoice(review)) return@rememberLauncherForActivityResult
+        if (granted && !anonNext && !maskHoldsComposer()) {
             if (!readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                 sendError = "Return to this room to record a voice note"
                 return@rememberLauncherForActivityResult
@@ -1651,8 +1657,7 @@ internal fun MirrorRoom(
                 sendError = "Leave your live room/call or pause playback before recording"
                 return@rememberLauncherForActivityResult
             }
-            val context = context
-            val epoch = mediaSession
+            val epoch = review.sessionKey
             runCatching {
                 val file = File(context.cacheDir, "voice-note-${System.currentTimeMillis()}.m4a")
                 recordFileRef.value = file
@@ -1669,6 +1674,7 @@ internal fun MirrorRoom(
                 recorder.setAudioEncodingBitRate(32_000)
                 recorder.setAudioSamplingRate(44_100)
                 recorder.setAudioChannels(1)
+                recorder.setMaxDuration(600_000)
                 recorder.setOutputFile(file.absolutePath)
                 recorder.prepare()
                 recorder.start()
@@ -1676,15 +1682,14 @@ internal fun MirrorRoom(
                 recordFileRef.value = file
                 recording = true
                 recordedDurationMs = 0L
-                voiceOperationId = java.util.UUID.randomUUID().toString()
-                voiceTopic = activeTopicId
+                voiceReview = review
                 recordStartAt = android.os.SystemClock.elapsedRealtime()
                 recordSeconds = 0
                 // R42 - journal the take BEFORE it can be interrupted, so an
                 // abrupt process death reconstructs it (or reports it) instead
                 // of orphaning an anonymous cache file.
-                if (epoch != null) voiceScope.launch {
-                    runCatching { repository.recordingJournalStart(voiceOperationId, groupId, file, epoch) }
+                voiceScope.launch {
+                    if (ownsVoice(review)) original.recordingJournalStart(review.draft.selectionId, groupId, file, epoch)
                 }
             }.onFailure {
                 runCatching { recorderRef.value?.release() }
@@ -1692,19 +1697,11 @@ internal fun MirrorRoom(
                 app.pulse.core.audio.AudioOwnership.shared.release(recorderAudioToken)
                 recordFileRef.value?.delete()
                 recordFileRef.value = null
-                if (epoch != null) voiceScope.launch {
-                    runCatching { repository.recordingJournalCancelled(voiceOperationId, epoch) }
-                }
+                voiceReview = null
                 sendError = "Microphone unavailable"
             }
         } else {
             sendError = "Microphone permission needed for voice notes"
-        }
-    }
-    LaunchedEffect(recording) {
-        while (recording) {
-            delay(200)
-            recordSeconds = ((android.os.SystemClock.elapsedRealtime() - recordStartAt) / 1000L).toInt()
         }
     }
     fun cancelRecording() {
@@ -1716,14 +1713,18 @@ internal fun MirrorRoom(
         recordFileRef.value = null
         // R42 - the user's discard is a durable receipt: a later sweep must
         // never resurrect this take after process death.
-        mediaSession?.let { key ->
-            voiceScope.launch { runCatching { repository.recordingJournalCancelled(voiceOperationId, key) } }
+        val review = voiceReview
+        voiceReview = null
+        if (review != null && ownsVoice(review)) voiceScope.launch {
+            review.originalRepository?.recordingJournalCancelled(review.draft.selectionId, review.sessionKey)
         }
         recording = false
         recordSeconds = 0
         recordedDurationMs = 0L
     }
     fun finishRecording(): File? {
+        val review = voiceReview ?: return null
+        if (!ownsVoice(review)) { cancelRecording(); return null }
         val file = recordFileRef.value ?: return null
         val duration = recordedDurationMs.takeIf { it > 0L }
             ?: (android.os.SystemClock.elapsedRealtime() - recordStartAt).coerceAtLeast(0L)
@@ -1738,24 +1739,36 @@ internal fun MirrorRoom(
             sendError = "Recording could not be finalized. Please record again."
             return null
         }
-        recordedDurationMs = duration
-        // R42 - the container is finalized: this take is recoverable in full
-        // after an abrupt process death until it is durably queued.
-        mediaSession?.let { key ->
-            voiceScope.launch { runCatching { repository.recordingJournalStopped(voiceOperationId, key) } }
+        recordedDurationMs = duration.coerceAtMost(600_000L)
+        // R42 - the finalized take belongs to the original storage and room.
+        voiceScope.launch {
+            if (ownsVoice(review)) review.originalRepository?.recordingJournalStopped(review.draft.selectionId, review.sessionKey)
         }
         return file
     }
+    LaunchedEffect(recording) {
+        while (recording) {
+            delay(200)
+            val current = voiceReview
+            if (current == null || !ownsVoice(current) || anonNext || maskHoldsComposer()) { cancelRecording(); break }
+            recordSeconds = ((android.os.SystemClock.elapsedRealtime() - recordStartAt) / 1000L).toInt()
+            if (recordSeconds >= 590) {
+                if (finishRecording() != null) sendError = "Recording stopped at its limit. Send or discard it."
+                break
+            }
+        }
+    }
     fun sendRecording() {
-        if (maskHoldsComposer()) {
+        if (anonNext || maskHoldsComposer()) {
             sendError = "Voice notes cannot use a mask. Your recording is kept."
             return
         }
-        if (voiceBusy) return
-        val file = finishRecording() ?: return
-        val operationId = voiceOperationId
+        val review = voiceReview ?: return
+        val original = review.originalRepository ?: return
+        if (voiceBusy || !ownsVoice(review) || !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        val file = if (recording) finishRecording() ?: return else recordFileRef.value ?: return
         val duration = recordedDurationMs
-        val sessionKey = mediaSession
+        val sessionKey = review.sessionKey
         voiceBusy = true
         voiceSendJob = voiceScope.launch {
             try {
@@ -1764,16 +1777,15 @@ internal fun MirrorRoom(
                 // ack replays the stable clientKey instead of re-uploading, and
                 // a lost send ack retries without ever duplicating the take.
                 val dataUrl = app.pulse.feature.chat.MediaSupport.audioToDataUrl(context, file).getOrThrow()
-                if (sessionKey != null) {
-                    repository.queuePreparedAttachment(app.pulse.domain.model.AttachmentDraft(
-                        selectionId = operationId, conversationId = groupId, kind = "audio",
-                        dataUrl = dataUrl, durationMs = duration, topicId = voiceTopic), sessionKey).getOrThrow()
-                    runCatching { repository.recordingJournalConsumed(operationId, sessionKey) }
-                    ensureActive()
+                if (!ownsVoice(review) || anonNext || maskHoldsComposer() ||
+                    !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
+                original.queuePreparedAttachment(review.draft.copy(dataUrl = dataUrl, durationMs = duration), sessionKey).getOrThrow()
+                original.recordingJournalConsumed(review.draft.selectionId, sessionKey)
+                ensureActive()
+                if (ownsVoice(review)) {
+                    voiceReview = null
                     cancelRecording()
                     sendError = null
-                } else {
-                    sendError = "Attachment session ended. Reopen this room to retry."
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
@@ -1784,7 +1796,7 @@ internal fun MirrorRoom(
     }
     DisposableEffect(readerLifecycle, groupId) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP && recording) {
+            if (event == Lifecycle.Event.ON_PAUSE && recording) {
                 if (finishRecording() != null) {
                     sendError = "Recording stopped in the background. Send or discard it."
                 }
@@ -1895,17 +1907,19 @@ internal fun MirrorRoom(
     // Mounted room media uses the same bounded preparation and private-file
     // journal as the other native entry points. Picker intent owns the account,
     // topic, reply and anonymity; callback time must not choose a new owner.
+    val photoQuality = app.pulse.ui.media.LocalChatPhotoQuality.current
     fun ownsMedia(selection: MirrorMediaSelection): Boolean = MirrorMediaSelection.stillOwned(
         selection, mediaSession, roomActionsLive.get(), repository.attachmentSessionKey(),
-    )
+    ) && selection.originalRepository?.attachmentSessionKey() == selection.sessionKey && selection.draft.conversationId == groupId
     fun newMediaSelection(kind: String): MirrorMediaSelection? {
         if (uploadingImage || preparingAttachment || pendingPhoto != null || pendingDocument != null || pendingCamera != null || pendingGif != null || pendingAudio != null || captionFor != null) return null
-        if (maskHoldsComposer() || broadcastLocked || editing != null || recording || voiceBusy) {
+        if (anonNext || maskHoldsComposer() || broadcastLocked || editing != null || recording || voiceBusy) {
             sendError = "Finish the current action before adding an attachment."
             return null
         }
-        val epoch = mediaSession ?: return null
-        if (repository.attachmentSessionKey() != epoch) return null
+        val original = repository.boundRoomAttachments(groupId) ?: return null
+        val epoch = original.attachmentSessionKey() ?: return null
+        if (mediaSession != epoch || repository.attachmentSessionKey() != epoch) return null
         if (replyTo?.id?.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) == true) {
             sendError = "Wait for the original message to send before replying to it."
             return null
@@ -1913,15 +1927,14 @@ internal fun MirrorRoom(
         return MirrorMediaSelection(app.pulse.domain.model.AttachmentDraft(
             selectionId = java.util.UUID.randomUUID().toString(), conversationId = groupId, kind = kind, dataUrl = "",
             caption = if (kind == "file") draftValue.text else "", topicId = activeTopicId,
-            replyToId = replyTo?.id, anon = isGroup && anonNext), epoch,
-            draftRevision = if (kind == "file") composerDraft.revision else null)
+            replyToId = replyTo?.id), epoch, draftRevision = if (kind == "file") composerDraft.revision else null,
+            originalRepository = original, photoQuality = photoQuality)
     }
     fun deleteCameraScratch(uri: Uri?) {
         // Only our own freshly allocated capture URI is ever passed here,
         // never a gallery/photo-picker selection owned by another app.
         if (uri != null) runCatching { context.contentResolver.delete(uri, null, null) }
     }
-    val photoQuality=app.pulse.ui.media.LocalChatPhotoQuality.current
     fun prepareMedia(uri: Uri?, selection: MirrorMediaSelection?, cameraOwned: Boolean = false, gif: Boolean = false) {
         if (uri == null) return
         if (uri.scheme != "content") {
@@ -1929,7 +1942,8 @@ internal fun MirrorRoom(
             sendError = "Choose an attachment through a content provider in the system picker."
             return
         }
-        if (selection == null || !ownsMedia(selection)) {
+        val original = selection?.originalRepository
+        if (selection == null || original == null || !ownsMedia(selection) || anonNext || maskHoldsComposer()) {
             if (cameraOwned) deleteCameraScratch(uri)
             sendError = "Selection was interrupted. Choose the attachment again in this account."
             return
@@ -1939,7 +1953,7 @@ internal fun MirrorRoom(
             try {
                 val prepared = if (selection.draft.kind == "image") {
                     selection.draft.copy(dataUrl = if (gif) app.pulse.core.media.AnuxeveGif.readDataUrl(context, uri)
-                        else app.pulse.ui.media.ImagePreparation.imageToDataUrl(context,uri,photoQuality).getOrThrow())
+                        else app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri, selection.photoQuality).getOrThrow())
                 } else if (selection.draft.kind == "audio") {
                     val audio = app.pulse.core.media.AnuxeveAudioAttachment.read(context,uri)
                     selection.draft.copy(dataUrl=audio.dataURL,durationMs=audio.durationMs,fileSize=audio.size)
@@ -1951,7 +1965,8 @@ internal fun MirrorRoom(
                 // R42 - stage the prepared selection durably BEFORE the sheet
                 // opens: bytes land in the journal, so process death (here or
                 // mid-caption) restores the unsent selection instead of losing it.
-                repository.saveAttachmentDraft(prepared, selection.sessionKey).getOrThrow()
+                if (!ownsMedia(selection) || anonNext || maskHoldsComposer()) return@launch
+                original.saveAttachmentDraft(prepared, selection.sessionKey).getOrThrow()
                 ensureActive()
                 if (ownsMedia(selection)) { captionFor = selection.copy(draft = prepared); sendError = null }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) {
@@ -1969,11 +1984,15 @@ internal fun MirrorRoom(
         mediaSelectionRestored = true
         val epoch = mediaSession ?: return@LaunchedEffect
         if (captionFor != null || pendingPhoto != null || pendingDocument != null || pendingCamera != null || pendingGif != null || pendingAudio != null || preparingAttachment || uploadingImage) return@LaunchedEffect
-        val restored = runCatching { repository.loadAttachmentDraft(groupId, epoch).getOrThrow() }.getOrNull()
+        val original = repository.boundRoomAttachments(groupId) ?: return@LaunchedEffect
+        if (original.attachmentSessionKey() != epoch) return@LaunchedEffect
+        val restored = try { original.loadAttachmentDraft(groupId, epoch).getOrThrow() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { sendError = "The saved attachment couldn’t be restored."; return@LaunchedEffect }
             ?: return@LaunchedEffect
-        if (repository.attachmentSessionKey() != epoch) return@LaunchedEffect
+        if (repository.attachmentSessionKey() != epoch || original.attachmentSessionKey() != epoch) return@LaunchedEffect
         if (captionFor == null && pendingPhoto == null && pendingDocument == null && pendingCamera == null && pendingGif == null && pendingAudio == null) {
-            captionFor = MirrorMediaSelection(draft = restored, sessionKey = epoch)
+            captionFor = MirrorMediaSelection(draft = restored, sessionKey = epoch, originalRepository = original)
         }
     }
     fun editStagedMedia(selectionId: String, caption: String, viewOnce: Boolean) {
@@ -1983,7 +2002,7 @@ internal fun MirrorRoom(
         val nextRevision = current.draft.revision + 1
         captionFor = current.copy(draft = current.draft.copy(caption = caption, viewOnce = viewOnce, revision = nextRevision))
         historyScope.launch {
-            runCatching { repository.editAttachmentDraft(groupId, selectionId, caption, viewOnce, nextRevision, current.sessionKey) }
+            if (ownsMedia(current)) current.originalRepository?.editAttachmentDraft(groupId, selectionId, caption, viewOnce, nextRevision, current.sessionKey)
         }
     }
     fun discardStagedMedia(selection: MirrorMediaSelection) {
@@ -1991,7 +2010,7 @@ internal fun MirrorRoom(
         historyScope.launch {
             // R42 - the discard writes a durable consumption receipt; a stale
             // sheet can never resurrect this selection after recreation.
-            runCatching { repository.discardAttachmentDraft(groupId, selection.draft.selectionId, selection.sessionKey) }
+            if (ownsMedia(selection)) selection.originalRepository?.discardAttachmentDraft(groupId, selection.draft.selectionId, selection.sessionKey)
         }
     }
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -2070,10 +2089,11 @@ internal fun MirrorRoom(
         onDispose { deleteCameraScratch(cameraScratch) }
     }
     fun sendStagedAttachment(selection: MirrorMediaSelection, caption: String) {
-        if (maskHoldsComposer()) {
-            sendError = "Attachments cannot use a mask. Your attachment is kept."
+        if (anonNext || selection.draft.anon || maskHoldsComposer()) {
+            sendError = "Return to the original named chat before sending. Your attachment is kept."
             return
         }
+        val original = selection.originalRepository ?: return
         if (uploadingImage || !ownsMedia(selection)) return
         // Freeze on the first Send. A retry after an ambiguous local result must
         // not silently change the envelope under the same client ID.
@@ -2092,13 +2112,16 @@ internal fun MirrorRoom(
                 // staged draft row and its outbox successor swap inside ONE
                 // transaction (queueAttachmentDraft), so no process death can
                 // both keep the selection restorable AND re-queue it.
-                repository.queueAttachmentDraft(
-                    conversationId = groupId,
+                original.editAttachmentDraft(submitted.conversationId, submitted.selectionId, submitted.caption,
+                    submitted.viewOnce, submitted.revision, selection.sessionKey).getOrThrow()
+                original.queueAttachmentDraft(
+                    conversationId = submitted.conversationId,
                     selectionId = submitted.selectionId,
                     caption = submitted.caption,
                     viewOnce = submitted.viewOnce,
                     topicId = submitted.topicId,
                     sessionKey = selection.sessionKey,
+                    reviewedRevision = submitted.revision,
                 ).getOrThrow()
                 ensureActive()
                 if (ownsMedia(selection) && captionFor?.draft?.selectionId == submitted.selectionId) {
@@ -3181,8 +3204,12 @@ internal fun MirrorRoom(
                             add(
                                 MirrorTrayTileSpec("LMic", "Voice note", "Hold-free recording with a live timer", TrayToneAmber) {
                                     trayOpen = false
-                                    permissionRequestRoom = groupId
-                                    micPermission.launch(android.Manifest.permission.RECORD_AUDIO)
+                                    val review = newMediaSelection("audio")
+                                    if (review != null) {
+                                        permissionReview = review
+                                        try { micPermission.launch(android.Manifest.permission.RECORD_AUDIO) }
+                                        catch (_: Exception) { permissionReview = null; sendError = "Microphone access is unavailable." }
+                                    }
                                 },
                             )
                             add(

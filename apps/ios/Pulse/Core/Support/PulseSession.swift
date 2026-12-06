@@ -1062,6 +1062,13 @@ public final class PulseSession: ObservableObject {
         roomReadVisit.owns(entryID: entryID, roomID: conversationId)
     }
 
+    /// A system picker can temporarily suspend its presenter without changing
+    /// the owning navigation entry. Only preparation can use that suspended
+    /// entry; a send still requires the active foreground room.
+    func recognizesRoomMediaVisit(conversationId: String, entryID: UUID) -> Bool {
+        roomReadVisit.owner == PulseRoomReadVisit.Owner(entryID: entryID, roomID: conversationId)
+    }
+
     @discardableResult
     func hideRoomReadVisit(conversationId: String, entryID: UUID) -> Bool {
         guard roomReadVisit.suspend(entryID: entryID, roomID: conversationId) else { return false }

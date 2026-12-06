@@ -1,5 +1,7 @@
 package app.pulse.feature.chat
 
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.filter
 import app.pulse.domain.sync.reconcileResumedRoom
 import app.pulse.domain.sync.messageReceiptSnapshots
@@ -82,12 +84,16 @@ data class StagedMedia(
     val sending: Boolean = false,
     val durationMs: Long? = null,
     val intendedTopicId: String? = null,
+    val intendedReplyId: String? = null,
+    val intendedAnon: Boolean = false,
     val saved: Boolean = false,
     val caption: String = "",
     val revision: Long = 0,
     val sessionKey: String? = null,
     val importedAudio:Boolean = false,
     val photoQuality: app.pulse.ui.media.ChatPhotoQuality? = null,
+    val originalRepository: PulseRepository? = null,
+    val cameraOwned: Boolean = false,
 ) {
     enum class Kind { IMAGE, FILE, AUDIO }
     val isGIF: Boolean get() = kind == Kind.IMAGE && (mime == "image/gif" || localUri.startsWith("data:image/gif;base64,"))
@@ -291,7 +297,17 @@ class ChatRoomViewModel @Inject constructor(
 
     // The caller's resumed lifecycle owns cancellation; this never renews the
     // mounted read scope or changes pagination/scroll position.
-    suspend fun reconcileResumedRoom() = repo.reconcileResumedRoom(conversationId)
+    suspend fun reconcileResumedRoom() {
+        val current = _state.value.staged
+        if (current != null && current.originalRepository?.attachmentSessionKey() != current.sessionKey) {
+            attachmentEpoch++
+            attachmentTask?.cancel()
+            if (current.cameraOwned) withContext(Dispatchers.IO) { removeOwnedRoomCameraScratch(Uri.parse(current.localUri)) }
+            _state.value = _state.value.copy(staged = null)
+        }
+        if (_state.value.staged == null) restoreAttachmentDraft()
+        repo.reconcileResumedRoom(conversationId)
+    }
 
 
     val conversation: StateFlow<Conversation?> = repo.observeConversations()
@@ -527,6 +543,9 @@ class ChatRoomViewModel @Inject constructor(
     private var attachmentEpoch = 0L
     private var persistedAttachmentId: String? = null
     private var recordingAttachmentSession: String? = null
+    private var recordingSelection: RoomAttachmentSelection? = null
+    private var recordingJournalRepository: PulseRepository? = null
+    private var recordingJournalSession: String? = null
 
     private var composerRevision = 0L
     private var lastTypingSentAt = 0L
@@ -1245,37 +1264,63 @@ class ChatRoomViewModel @Inject constructor(
     // A saved selection is a draft, not an upload or a send. Only Send transfers
     // its bytes into the account-owned outbox in one database transaction.
     private fun restoreAttachmentDraft() {
-        val key = repo.attachmentSessionKey() ?: return
+        val original = repo.boundRoomAttachments(conversationId) ?: return
+        val key = original.attachmentSessionKey() ?: return
         val ticket = attachmentEpoch
         viewModelScope.launch {
-            repo.loadAttachmentDraft(conversationId, key).onSuccess { draft ->
-                if (draft == null || attachmentEpoch != ticket || _state.value.staged != null || repo.attachmentSessionKey() != key) return@onSuccess
+            original.loadAttachmentDraft(conversationId, key).onSuccess { draft ->
+                if (draft == null || attachmentEpoch != ticket || _state.value.staged != null ||
+                    original.attachmentSessionKey() != key || repo.attachmentSessionKey() != key) return@onSuccess
                 val kind = when (draft.kind) { "image" -> StagedMedia.Kind.IMAGE; "audio" -> StagedMedia.Kind.AUDIO; else -> StagedMedia.Kind.FILE }
                 persistedAttachmentId = draft.selectionId
                 _state.value = _state.value.copy(staged = StagedMedia(kind = kind,
                     localUri = if (kind == StagedMedia.Kind.IMAGE) draft.dataUrl else "",
                     fileName = draft.fileName, fileSize = draft.fileSize, viewOnce = draft.viewOnce && !draft.dataUrl.startsWith("data:image/gif;base64,"),
                     selectionId = draft.selectionId, durationMs = draft.durationMs, intendedTopicId = draft.topicId,
-                    saved = true, caption = draft.caption, revision = draft.revision, sessionKey = key))
+                    intendedReplyId = draft.replyToId, intendedAnon = draft.anon,
+                    saved = true, caption = draft.caption, revision = draft.revision, sessionKey = key,
+                    originalRepository = original))
             }.onFailure { notify("Saved attachment could not be restored; it has not been discarded", isError = true) }
         }
     }
 
-    fun onImagePicked(uri: Uri) = selectAttachment(uri, StagedMedia.Kind.IMAGE)
-    fun onDocumentPicked(uri: Uri) = selectAttachment(uri, StagedMedia.Kind.FILE)
+    data class RoomAttachmentSelection internal constructor(
+        val roomId: String, val session: String, val revision: Long,
+        val topic: String?, val reply: String?, val receiver: PulseRepository,
+        val photoQuality: app.pulse.ui.media.ChatPhotoQuality?,
+    )
 
-    fun onGifPicked(uri: Uri, epoch: String) {
-        if (anonNext.value) {notify("Turn off incognito before choosing a GIF.",isError=true);return}
-        if (repo.attachmentSessionKey() == epoch && _state.value.staged == null && _state.value.editing == null) {
-            selectAttachment(uri, StagedMedia.Kind.IMAGE, gif = true)
+    fun captureRoomAttachmentSelection(quality: app.pulse.ui.media.ChatPhotoQuality? = null): RoomAttachmentSelection? {
+        val state = _state.value
+        if (_recording.value || state.staged != null || state.editing != null) {
+            notify("Review or discard the existing attachment first.", isError = true)
+            return null
         }
-    }
-    fun onAudioPicked(uri:Uri,epoch:String){
-        if(anonNext.value){notify("Turn off incognito before choosing audio.",isError=true);return}
-        if(repo.attachmentSessionKey()==epoch && _state.value.staged==null && _state.value.editing==null){
-            selectAttachment(uri,StagedMedia.Kind.AUDIO,importAudio=true)
+        if (_anonNext.value) {
+            notify("Turn off Incognito before choosing a named attachment.", isError = true)
+            return null
         }
+        val original = repo.boundRoomAttachments(conversationId) ?: return null
+        val epoch = original.attachmentSessionKey() ?: return null
+        val reply = state.replyTo?.id
+        if (reply?.startsWith("local_") == true) {
+            notify("Wait for the original message before attaching a reply.", isError = true)
+            return null
+        }
+        attachmentEpoch++
+        return RoomAttachmentSelection(conversationId, epoch, attachmentEpoch, _activeTopicId.value, reply, original, quality)
     }
+
+    fun ownsRoomAttachmentSelection(review: RoomAttachmentSelection): Boolean =
+        review.roomId == conversationId && review.session == repo.attachmentSessionKey() &&
+            review.receiver.attachmentSessionKey() == review.session && review.revision == attachmentEpoch &&
+            _state.value.staged == null && _state.value.editing == null && !_recording.value && !_anonNext.value
+
+    fun onImagePicked(uri: Uri, review: RoomAttachmentSelection, fromCamera: Boolean = false) =
+        selectAttachment(uri, StagedMedia.Kind.IMAGE, review, fromCamera = fromCamera)
+    fun onDocumentPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.FILE, review)
+    fun onGifPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.IMAGE, review, gif = true)
+    fun onAudioPicked(uri: Uri, review: RoomAttachmentSelection) = selectAttachment(uri, StagedMedia.Kind.AUDIO, review, importAudio = true)
     suspend fun downloadGif(path:String):ByteArray {
         val original = gifPlaybackRepository ?: error("Reopen this chat to play its GIF.")
         val epoch = original.attachmentSessionKey() ?: error("Reopen this chat to play its GIF.")
@@ -1284,30 +1329,40 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
-    private fun selectAttachment(uri: Uri, kind: StagedMedia.Kind, gif: Boolean = false, importAudio:Boolean=false) {
-        if (_recording.value || _state.value.staged?.kind == StagedMedia.Kind.AUDIO || _state.value.staged?.sending == true) {
-            notify("Finish or discard the current recording first", isError = true)
+    private fun selectAttachment(uri: Uri, kind: StagedMedia.Kind, review: RoomAttachmentSelection,
+                                 gif: Boolean = false, importAudio: Boolean = false, fromCamera: Boolean = false) {
+        if (!ownsRoomAttachmentSelection(review) || uri.scheme != "content") {
+            if (fromCamera) removeOwnedRoomCameraScratch(uri)
             return
         }
-        val key = repo.attachmentSessionKey() ?: run { notify("The account store is not ready", isError = true); return }
         attachmentEpoch++
         attachmentTask?.cancel()
         val selected = StagedMedia(kind = kind, localUri = uri.toString(), fileName = null,
-            fileSize = null, mime = if(gif) "image/gif" else null, uploading = true, sessionKey = key,
-            intendedTopicId = if(gif||importAudio) _activeTopicId.value else null, importedAudio=importAudio)
+            fileSize = null, mime = if (gif) "image/gif" else null, uploading = true, sessionKey = review.session,
+            intendedTopicId = review.topic, intendedReplyId = review.reply, importedAudio = importAudio,
+            originalRepository = review.receiver, photoQuality = review.photoQuality, cameraOwned = fromCamera)
         _state.value = _state.value.copy(staged = selected)
         prepareAttachment(selected)
     }
 
+    private fun removeOwnedRoomCameraScratch(uri: Uri) {
+        if (uri.scheme == "content" && uri.authority == context.packageName + ".files") {
+            runCatching { context.contentResolver.delete(uri, null, null) }
+        }
+    }
+
     private fun prepareAttachment(selected: StagedMedia, autoSend: Boolean = false) {
         val id = selected.selectionId
+        val original = selected.originalRepository ?: run { stageFailed(id, "Reopen the original chat."); return }
         val key = selected.sessionKey ?: run { stageFailed(id, "The original account is no longer available"); return }
+        fun owns() = original.attachmentSessionKey() == key && repo.attachmentSessionKey() == key && !_anonNext.value
         attachmentTask = viewModelScope.launch {
+            if (!owns()) { stageFailed(id, "Reopen the original named chat."); return@launch }
             try {
                 val dataUrl = when (selected.kind) {
                     StagedMedia.Kind.AUDIO -> if(selected.importedAudio){
                         val audio=app.pulse.core.media.AnuxeveAudioAttachment.read(context,Uri.parse(selected.localUri))
-                        if(!isActive||_state.value.staged?.selectionId!=id||repo.attachmentSessionKey()!=key)return@launch
+                        if(!isActive||_state.value.staged?.selectionId!=id||!owns())return@launch
                         _state.value=_state.value.copy(staged=_state.value.staged?.copy(durationMs=audio.durationMs,fileSize=audio.size))
                         audio.dataURL
                     }else MediaSupport.audioToDataUrl(context, File(selected.localUri)).getOrThrow()
@@ -1318,7 +1373,7 @@ class ChatRoomViewModel @Inject constructor(
                             val quality = selected.photoQuality
                                 ?: app.pulse.ui.media.ChatPhotoQuality.from(prefsStore.chatPhotoQuality.first())
                             val current = _state.value.staged?.takeIf { it.selectionId == id } ?: return@launch
-                            if (!isActive || repo.attachmentSessionKey() != key) return@launch
+                            if (!isActive || !owns()) return@launch
                             _state.value = _state.value.copy(staged = current.copy(photoQuality = quality))
                             app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, Uri.parse(selected.localUri), quality).getOrThrow()
                         }
@@ -1329,16 +1384,17 @@ class ChatRoomViewModel @Inject constructor(
                         doc.dataUrl
                     }
                 }
-                if (!isActive || _state.value.staged?.selectionId != id || repo.attachmentSessionKey() != key) return@launch
+                if (!isActive || _state.value.staged?.selectionId != id || !owns()) return@launch
                 val current = _state.value.staged ?: return@launch
                 val kind = when (selected.kind) { StagedMedia.Kind.IMAGE -> "image"; StagedMedia.Kind.FILE -> "file"; StagedMedia.Kind.AUDIO -> "audio" }
-                repo.saveAttachmentDraft(app.pulse.domain.model.AttachmentDraft(id, conversationId, kind, dataUrl,
+                original.saveAttachmentDraft(app.pulse.domain.model.AttachmentDraft(id, conversationId, kind, dataUrl,
                     current.fileName, current.fileSize, current.durationMs, current.caption, current.viewOnce,
-                    current.intendedTopicId, current.revision), key).getOrThrow()
-                if (!isActive || _state.value.staged?.selectionId != id || repo.attachmentSessionKey() != key) return@launch
+                    current.intendedTopicId, current.revision, replyToId = current.intendedReplyId, anon = current.intendedAnon), key).getOrThrow()
+                if (!isActive || _state.value.staged?.selectionId != id || !owns()) return@launch
                 persistedAttachmentId = id
                 _state.value = _state.value.copy(staged = _state.value.staged?.copy(uploading = false, saved = true, error = null,
-                    localUri = if(selected.isGIF) dataUrl else selected.localUri))
+                    cameraOwned = false, localUri = if (selected.kind == StagedMedia.Kind.IMAGE) dataUrl else ""))
+                if (selected.cameraOwned) withContext(Dispatchers.IO) { removeOwnedRoomCameraScratch(Uri.parse(selected.localUri)) }
                 _state.value.staged?.let { persistAttachmentEdits(it) }
                 if (selected.kind == StagedMedia.Kind.AUDIO && !selected.importedAudio) {
                     File(selected.localUri).delete() // The account-private journal owns the bytes now.
@@ -1360,9 +1416,10 @@ class ChatRoomViewModel @Inject constructor(
 
     private fun persistAttachmentEdits(staged: StagedMedia) {
         val key = staged.sessionKey ?: return
-        if (!staged.saved) return
+        val original = staged.originalRepository ?: return
+        if (!staged.saved || original.attachmentSessionKey() != key) return
         viewModelScope.launch {
-            repo.editAttachmentDraft(conversationId, staged.selectionId, staged.caption, staged.viewOnce, staged.revision, key)
+            original.editAttachmentDraft(conversationId, staged.selectionId, staged.caption, staged.viewOnce, staged.revision, key)
                 .onFailure { stageFailed(staged.selectionId, "Latest attachment edits could not be saved") }
         }
     }
@@ -1392,14 +1449,17 @@ class ChatRoomViewModel @Inject constructor(
     fun cancelStaged() {
         val current = _state.value.staged?.takeUnless { it.sending } ?: return
         val key = current.sessionKey ?: return
+        val original = current.originalRepository ?: return
+        if (original.attachmentSessionKey() != key) { notify("Reopen the original chat to discard this attachment.", isError = true); return }
         attachmentEpoch++
         attachmentTask?.cancel(); attachmentTask = null
         val previous = persistedAttachmentId
         _state.value = _state.value.copy(staged = current.copy(sending = true))
         viewModelScope.launch {
             try {
-                repo.discardAttachmentDraft(conversationId, current.selectionId, key).getOrThrow()
-                if (previous != null && previous != current.selectionId) repo.discardAttachmentDraft(conversationId, previous, key).getOrThrow()
+                original.discardAttachmentDraft(conversationId, current.selectionId, key).getOrThrow()
+                if (previous != null && previous != current.selectionId) original.discardAttachmentDraft(conversationId, previous, key).getOrThrow()
+                if (current.cameraOwned) withContext(Dispatchers.IO) { removeOwnedRoomCameraScratch(Uri.parse(current.localUri)) }
                 if (current.kind == StagedMedia.Kind.AUDIO && !current.importedAudio && current.localUri.isNotEmpty()) File(current.localUri).delete()
                 persistedAttachmentId = null
                 if (_state.value.staged?.selectionId == current.selectionId) _state.value = _state.value.copy(staged = null)
@@ -1413,16 +1473,24 @@ class ChatRoomViewModel @Inject constructor(
         val staged = _state.value.staged ?: return
         if (staged.sending) return
         val key = staged.sessionKey ?: return
+        val original = staged.originalRepository ?: return
+        if (_anonNext.value || staged.intendedAnon || original.attachmentSessionKey() != key || repo.attachmentSessionKey() != key) {
+            notify("Return to the original named chat before sending. Your attachment is kept.", isError = true)
+            return
+        }
         if (!staged.saved || staged.uploading) {
             notify("Wait for this attachment to be saved on the device", isError = true)
             return
         }
         attachmentEpoch++
-        val topicId = if (staged.kind == StagedMedia.Kind.AUDIO || staged.isGIF) staged.intendedTopicId else _activeTopicId.value
+        val topicId = staged.intendedTopicId
         _state.value = _state.value.copy(staged = staged.copy(sending = true, error = null))
         viewModelScope.launch {
             try {
-                val sent = repo.queueAttachmentDraft(conversationId, staged.selectionId, caption.trim(), staged.viewOnce, topicId, key).getOrThrow()
+                original.editAttachmentDraft(conversationId, staged.selectionId, caption, staged.viewOnce, staged.revision, key).getOrThrow()
+                val sent = original.queueAttachmentDraft(conversationId, staged.selectionId, caption.trim(),
+                    staged.viewOnce, topicId, key, staged.revision).getOrThrow()
+                if (original.attachmentSessionKey() != key || repo.attachmentSessionKey() != key) return@launch
                 if (_state.value.staged?.selectionId == staged.selectionId) {
                     persistedAttachmentId = null
                     _state.value = _state.value.copy(staged = null)
@@ -1494,9 +1562,9 @@ class ChatRoomViewModel @Inject constructor(
      * [_recordAmps] for the live waveform and AUTO-SENDS the take when the
      * [PulseMedia.MAX_VOICE_MS] ceiling is reached mid-hold.
      */
-    fun startRecording() {
-        if (_recording.value || _sendingVoice.value || _state.value.staged != null) return
-        val attachmentKey = repo.attachmentSessionKey() ?: return
+    fun startRecording(review: RoomAttachmentSelection) {
+        if (!ownsRoomAttachmentSelection(review) || _sendingVoice.value) return
+        val attachmentKey = review.session
         if (!app.pulse.core.audio.AudioOwnership.shared.acquireExclusive(recorderAudioToken)) {
             notify("Leave your live room/call or pause playback before recording", isError = true)
             return
@@ -1531,6 +1599,9 @@ class ChatRoomViewModel @Inject constructor(
         }
         recorder = mr
         recordingAttachmentSession = attachmentKey
+        recordingSelection = review
+        recordingJournalRepository = review.receiver
+        recordingJournalSession = attachmentKey
         recordFile = file
         recordStartedAtMs = SystemClock.elapsedRealtime()
         _recordMs.value = 0L
@@ -1542,12 +1613,16 @@ class ChatRoomViewModel @Inject constructor(
         // the sweep stages a recovery under a stable selection id.
         recordingJournalId = file.nameWithoutExtension
         viewModelScope.launch {
-            runCatching { repo.recordingJournalStart(recordingJournalId ?: file.nameWithoutExtension, conversationId, file, attachmentKey) }
+            runCatching { review.receiver.recordingJournalStart(recordingJournalId ?: file.nameWithoutExtension, conversationId, file, attachmentKey) }
         }
         recordTicker?.cancel()
         recordTicker = viewModelScope.launch {
             while (isActive) {
                 delay(100)
+                if (review.receiver.attachmentSessionKey() != attachmentKey || repo.attachmentSessionKey() != attachmentKey) {
+                    cancelRecording()
+                    break
+                }
                 val elapsed = if (recordStartedAtMs > 0) SystemClock.elapsedRealtime() - recordStartedAtMs else _recordMs.value
                 _recordMs.value = elapsed
                 // Live waveform sample - maxAmplitude is the peak since the
@@ -1585,12 +1660,13 @@ class ChatRoomViewModel @Inject constructor(
      * the take was durably staged elsewhere. */
     private fun retireRecordingJournal(discard: Boolean) {
         val id = recordingJournalId ?: return
-        val key = recordingAttachmentSession ?: repo.attachmentSessionKey()
-        recordingJournalId = null
-        if (key == null) return
+        val key = recordingJournalSession
+        val original = recordingJournalRepository
+        recordingJournalId = null; recordingJournalSession = null; recordingJournalRepository = null
+        if (key == null || original == null || original.attachmentSessionKey() != key) return
         viewModelScope.launch {
-            if (discard) runCatching { repo.recordingJournalCancelled(id, key) }
-            else runCatching { repo.recordingJournalConsumed(id, key) }
+            if (discard) runCatching { original.recordingJournalCancelled(id, key) }
+            else runCatching { original.recordingJournalConsumed(id, key) }
         }
     }
 
@@ -1602,6 +1678,11 @@ class ChatRoomViewModel @Inject constructor(
      */
     fun stopAndSend() {
         if (!_recording.value) return
+        val review = recordingSelection
+        if (review == null || review.receiver.attachmentSessionKey() != review.session || _anonNext.value) {
+            cancelRecording()
+            return
+        }
         val elapsedMs = if (recordStartedAtMs > 0) SystemClock.elapsedRealtime() - recordStartedAtMs else _recordMs.value
         val attachmentKey = recordingAttachmentSession
         val finalized = stopRecorderLocked()
@@ -1627,15 +1708,15 @@ class ChatRoomViewModel @Inject constructor(
         if (journalId != null) {
             val sessionKey = attachmentKey ?: repo.attachmentSessionKey()
             if (sessionKey != null) {
-                viewModelScope.launch { runCatching { repo.recordingJournalStopped(journalId, sessionKey) } }
+                viewModelScope.launch { runCatching { review.receiver.recordingJournalStopped(journalId, sessionKey) } }
             }
         }
         // Keep the source while an upload is uncertain; expose the same staged
         // retry/discard controls as a file. Delete only after durable enqueue.
         val selected = StagedMedia(kind = StagedMedia.Kind.AUDIO, localUri = file.absolutePath,
             fileName = "Voice note.m4a", fileSize = file.length(), mime = "audio/mp4",
-            uploading = true, durationMs = durationMs, intendedTopicId = _activeTopicId.value,
-            sessionKey = attachmentKey)
+            uploading = true, durationMs = durationMs, intendedTopicId = review.topic, intendedReplyId = review.reply,
+            sessionKey = attachmentKey, originalRepository = review.receiver)
         attachmentEpoch++
         _state.value = _state.value.copy(staged = selected)
         prepareAttachment(selected, autoSend = true)
@@ -1643,6 +1724,7 @@ class ChatRoomViewModel @Inject constructor(
 
     private fun stopRecorderLocked(): Boolean {
         recordingAttachmentSession = null
+        recordingSelection = null
         recordTicker?.cancel()
         recordTicker = null
         val mr = recorder ?: return true
@@ -2369,6 +2451,7 @@ class ChatRoomViewModel @Inject constructor(
         stopRecorderLocked()
         recordFile?.delete()
         recordFile = null
+        _state.value.staged?.takeIf { it.cameraOwned }?.let { removeOwnedRoomCameraScratch(Uri.parse(it.localUri)) }
         _recording.value = false
         // R1-W2F - the one-shot location listener must never outlive the room.
         voicePlayer.release()
