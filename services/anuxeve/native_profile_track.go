@@ -6,7 +6,9 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
+	"time"
 )
 
 var spotifyProfileTrackID = regexp.MustCompile(`^[A-Za-z0-9]{22}$`)
@@ -123,8 +125,24 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	if err := validSession(ctx, tx, r, viewer); err != nil {
 		return err
 	}
-	if err := expressionAudience(ctx, tx, viewer, subject); err != nil {
-		return err
+	var connectionRevision int64
+	if !own {
+		low, high, err := pair(viewer, subject)
+		if err != nil {
+			return err
+		}
+		c, err := getConnection(ctx, tx, low, high)
+		if err != nil {
+			return err
+		}
+		denied, err := blocked(ctx, tx, viewer, subject)
+		if err != nil {
+			return err
+		}
+		if denied || c.State != "accepted" {
+			return fail(404, "Profile track unavailable.")
+		}
+		connectionRevision = c.Revision
 	}
 
 	var available bool
@@ -171,10 +189,22 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	if current.valid() {
 		track = &current
 	}
-	if !own && (!tier.Premium || visibility != "connections" || track == nil) {
-		return fail(404, "Profile track unavailable.")
+	deadline := time.Time{}
+	if !own {
+		if !tier.Premium || visibility != "connections" || track == nil {
+			return fail(404, "Profile track unavailable.")
+		}
+		deadline, err = nativePaidBenefitUntil(ctx, tx, subject, false)
+		if err != nil {
+			return err
+		}
 	}
 	response := map[string]any{"trackVersion": 1, "viewerId": viewer, "subjectId": subject, "track": track}
+	if !own {
+		response["visibilityReceipt"] = s.digest("native-profile-track-visibility-v1", viewer,
+			hashToken(bearer(r)), subject, strconv.FormatInt(connectionRevision, 10),
+			strconv.FormatInt(revision, 10), current.Provider, current.ID)
+	}
 	if write {
 		response["operationId"] = operation
 	}
@@ -183,6 +213,13 @@ func (s *server) nativeProfileTrack(w http.ResponseWriter, r *http.Request) erro
 	}
 	if err := tx.Commit(); err != nil {
 		return err
+	}
+	if !own {
+		remaining := time.Until(deadline).Milliseconds()
+		if remaining <= 0 {
+			return fail(404, "Profile track unavailable.")
+		}
+		response["displayForMillis"] = remaining
 	}
 	respond(w, 200, response)
 	return nil

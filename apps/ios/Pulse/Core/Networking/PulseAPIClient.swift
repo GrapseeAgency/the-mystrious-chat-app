@@ -9013,12 +9013,21 @@ struct ProfileTrackReceipt: Decodable, Sendable {
     let track: Track?
     let settings: Settings?
     let operationId: String?
+    let visibilityReceipt: String?
+    let displayForMillis: Int?
 
     func confirmed(viewer: String, subject: String) -> Bool {
         guard trackVersion == 1, viewerId == viewer, subjectId == subject,
               track == nil || track?.url != nil else { return false }
-        if viewer != subject { return settings == nil && track != nil }
-        guard let settings else { return false }
+        if viewer != subject {
+            guard settings == nil, track != nil, operationId == nil else { return false }
+            if let visibilityReceipt, let displayForMillis {
+                return visibilityReceipt.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil &&
+                    (1...25_000).contains(displayForMillis)
+            }
+            return visibilityReceipt == nil && displayForMillis == nil
+        }
+        guard visibilityReceipt == nil, displayForMillis == nil, let settings else { return false }
         return (0..<(Int64(1) << 62)).contains(settings.revision) &&
             (settings.visibility == "private" || (settings.visibility == "connections" && track != nil))
     }

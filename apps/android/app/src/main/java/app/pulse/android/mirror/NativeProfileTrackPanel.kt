@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import android.os.SystemClock
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         bound.viewerId == viewer
 
     var receipt by remember(bound, subject) { mutableStateOf<ProfileTrackReceipt?>(null) }
+    var receiptUntil by remember(bound, subject) { mutableLongStateOf(0L) }
     var reviewed by remember(bound, subject) { mutableStateOf<ProfileTrackReceipt.Settings?>(null) }
     var draft by remember(bound, subject) { mutableStateOf("") }
     var shared by remember(bound, subject) { mutableStateOf(false) }
@@ -44,26 +46,41 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
     var activeProfile by remember(bound, subject) { mutableStateOf(false) }
     var fence by remember(bound, subject) { mutableStateOf(UUID.randomUUID()) }
 
+    fun adopt(value: ProfileTrackReceipt?, began: Long) {
+        val until = if (!own && value != null) began + (value.displayForMillis ?: 12_000L) else 0L
+        receiptUntil = until
+        receipt = value?.takeIf { own || until > SystemClock.elapsedRealtime() }
+    }
+
+    LaunchedEffect(receiptUntil) {
+        val until = receiptUntil
+        if (until == 0L) return@LaunchedEffect
+        delay((until - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (receiptUntil == until) receipt = null
+    }
+
     LaunchedEffect(bound, subject, lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             try {
                 while (active()) {
                     if (action == null) {
                         val requestFence = fence
-                        val value = bound.profileTrack(subject).getOrNull()
+                        val began = SystemClock.elapsedRealtime()
+                        val value = withTimeoutOrNull(8_000L) { bound.profileTrack(subject).getOrNull() }
                         ensureActive()
                         if (active() && action == null && fence == requestFence) {
                             if (value?.settings?.revision != reviewed?.revision) reviewed = null
-                            receipt = value
+                            adopt(value, began)
                             activeProfile = true
                         }
                     }
-                    delay(15_000)
+                    delay(if (own) 15_000L else 9_000L)
                 }
             } finally {
                 fence = UUID.randomUUID()
                 activeProfile = false
                 receipt = null
+                receiptUntil = 0L
                 reviewed = null
                 error = null
                 draft = ""
@@ -125,16 +142,21 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
         Text("Profile track", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
         if (track != null && canLink) {
             TextButton(enabled = action == null, onClick = {
-                if (!active() || action != null) return@TextButton
+                if (!active() || action != null || (!own && receiptUntil <= SystemClock.elapsedRealtime())) return@TextButton
                 fence = UUID.randomUUID()
                 action = scope.launch {
                     try {
                         error = null
-                        val fresh = bound.profileTrack(subject).getOrNull()
+                        val began = SystemClock.elapsedRealtime()
+                        val fresh = withTimeoutOrNull(8_000L) { bound.profileTrack(subject).getOrNull() }
                         ensureActive()
                         if (!active()) return@launch
-                        receipt = fresh
-                        val destination = fresh?.takeIf { it.settings?.canLink != false }?.track?.takeIf { it == track }?.url
+                        adopt(fresh, began)
+                        val destination = receipt?.takeIf {
+                            it.settings?.canLink != false &&
+                                it.settings?.revision == visible.settings?.revision &&
+                                it.visibilityReceipt == visible.visibilityReceipt
+                        }?.track?.takeIf { it == track }?.url
                         if (destination != null) {
                             try { uriHandler.openUri(destination) }
                             catch (_: IllegalArgumentException) { error = "Couldn’t open ${track.serviceName}." }

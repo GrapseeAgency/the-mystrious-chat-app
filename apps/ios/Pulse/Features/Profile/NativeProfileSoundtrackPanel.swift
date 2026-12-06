@@ -424,6 +424,7 @@ private struct NativeProfileTrackPanel: View {
     @Environment(\.openURL) private var openURL
     @State private var receipt: ProfileTrackReceipt?
     @State private var reviewed: ProfileTrackReceipt.Settings?
+    @State private var receiptUntil: TimeInterval = 0
     @State private var receiptScope: PulseProfileSignedScope?
     @State private var draft = ""
     @State private var shared = false
@@ -446,7 +447,7 @@ private struct NativeProfileTrackPanel: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Profile track").font(.headline)
                     if let track = receipt.track, receipt.settings?.canLink != false {
-                        Button { open(track, scope: scope) } label: {
+                        Button { open(track, from: receipt, scope: scope) } label: {
                             Label("Open in \(track.serviceName)", systemImage: "arrow.up.right.square")
                         }
                         .disabled(action != nil)
@@ -478,15 +479,24 @@ private struct NativeProfileTrackPanel: View {
             while active(scope) {
                 let reviewedFence = fence
                 if action == nil {
+                    let began = ProcessInfo.processInfo.systemUptime
                     let fresh = try? await api.profileTrack(subject: subject)
                     guard active(scope) else { return }
                     if action == nil, fence == reviewedFence {
                         if fresh?.settings?.revision != reviewed?.revision { reviewed = nil }
-                        receipt = fresh
-                        receiptScope = scope
+                        adopt(fresh, scope: scope, began: began)
                     }
                 }
-                do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
+                do { try await Task.sleep(for: .seconds(session.viewer?.id == subject ? 15 : 9)) } catch { return }
+            }
+        }
+        .task(id: receiptUntil) {
+            let deadline = receiptUntil
+            guard deadline > 0 else { return }
+            do { try await Task.sleep(for: .seconds(max(0, deadline - ProcessInfo.processInfo.systemUptime))) }
+            catch { return }
+            if !Task.isCancelled, receiptUntil == deadline {
+                receipt = nil
             }
         }
         .onChange(of: signed) { _, _ in reset(); presentationGeneration = UUID() }
@@ -536,18 +546,30 @@ private struct NativeProfileTrackPanel: View {
         .interactiveDismissDisabled(action != nil)
     }
 
-    private func open(_ track: ProfileTrackReceipt.Track, scope: PulseProfileSignedScope) {
-        guard active(scope), action == nil else { return }
+    private func adopt(_ value: ProfileTrackReceipt?, scope: PulseProfileSignedScope, began: TimeInterval) {
+        let own = session.viewer?.id == subject
+        let until = value.map { began + Double($0.displayForMillis ?? 12_000) / 1_000 } ?? 0
+        receiptUntil = own ? 0 : until
+        receipt = own || until > ProcessInfo.processInfo.systemUptime ? value : nil
+        receiptScope = scope
+    }
+
+    private func open(_ track: ProfileTrackReceipt.Track, from original: ProfileTrackReceipt, scope: PulseProfileSignedScope) {
+        guard active(scope), action == nil,
+              original.settings != nil || receiptUntil > ProcessInfo.processInfo.systemUptime else { return }
         let api = session.api
         let operation = UUID()
         fence = operation
         error = nil
         action = Task { @MainActor in
             defer { if fence == operation { action = nil } }
+            let began = ProcessInfo.processInfo.systemUptime
             let fresh = try? await api.profileTrack(subject: subject)
             guard active(scope), fence == operation else { return }
-            receipt = fresh
-            guard fresh?.track == track, fresh?.settings?.canLink != false, let url = track.url else {
+            adopt(fresh, scope: scope, began: began)
+            guard let confirmed = receipt, confirmed.track == track, confirmed.settings?.canLink != false,
+                  confirmed.settings?.revision == original.settings?.revision,
+                  confirmed.visibilityReceipt == original.visibilityReceipt, let url = track.url else {
                 error = "This track is no longer available."
                 return
             }
@@ -600,6 +622,7 @@ private struct NativeProfileTrackPanel: View {
         action?.cancel()
         action = nil
         receipt = nil
+        receiptUntil = 0
         receiptScope = nil
         reviewed = nil
         draft = ""

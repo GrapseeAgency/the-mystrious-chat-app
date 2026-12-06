@@ -1376,7 +1376,9 @@ data class ProfileTrackReceipt(
     val subjectId: String,
     val track: ProfileTrackLink? = null,
     val settings: Settings? = null,
-    val operationId: String? = null
+    val operationId: String? = null,
+    val visibilityReceipt: String? = null,
+    val displayForMillis: Long? = null
 ) {
     @kotlinx.serialization.Serializable
     data class Settings(val visibility: String, val revision: Long, val canLink: Boolean)
@@ -1385,11 +1387,15 @@ data class ProfileTrackReceipt(
         require(trackVersion == 1 && viewerId == viewer && subjectId == subject)
         require(track == null || track.url != null)
         if (viewer == subject) {
+            require(visibilityReceipt == null && displayForMillis == null)
             val state = requireNotNull(settings)
             require(state.revision in 0 until (1L shl 62) && state.visibility in setOf("private", "connections"))
             require(track != null || state.visibility == "private")
         } else {
-            require(settings == null && track != null)
+            require(settings == null && track != null && operationId == null)
+            require((visibilityReceipt == null && displayForMillis == null) ||
+                (visibilityReceipt?.matches(Regex("[a-f0-9]{64}")) == true && displayForMillis != null &&
+                    displayForMillis in 1L..25_000L))
         }
     }
 }

@@ -47,3 +47,11 @@ provider, content ID and audience in the response. If a response is lost,
 a fresh signed profile read can confirm the requested state at the reviewed
 or immediately succeeding revision. This does not resend or overwrite a
 concurrent edit.
+
+Shared profile tracks use a short display window capped by the sharer's
+active entitlement. The visitor's read includes an opaque receipt tied to
+the signed-in session, connection revision and exact sharing revision.
+Android and iOS measure the window before fetching and clear the visiting
+view at expiry. A tap requires a fresh read with the same receipt; removing
+and re-sharing the same song does not retry the original tap. No provider
+account, preview fetch, autoplay or streaming capability is created.
