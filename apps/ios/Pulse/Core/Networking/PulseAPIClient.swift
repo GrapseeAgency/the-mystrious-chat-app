@@ -2960,7 +2960,10 @@ public struct PulseAPIClient: Sendable {
         let available: Bool
         let offers: [NativeStoreOffer]
         let checkoutPolicyVersion: String?
-        var checkoutReady: Bool { available && checkoutPolicyVersion?.isEmpty == false }
+        let otherPaidStore: String?
+        var checkoutReady: Bool {
+            available && checkoutPolicyVersion?.isEmpty == false && (otherPaidStore ?? "").isEmpty
+        }
     }
 
     struct NativeStoreClaim: Decodable, Sendable {
@@ -2976,6 +2979,9 @@ public struct PulseAPIClient: Sendable {
         let product = #"^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$"#
         guard result.catalogVersion == 1, result.ownerId == userId, result.provider == "apple",
               ["production","review"].contains(result.environment ?? "production"),
+              (result.otherPaidStore ?? "").isEmpty ||
+                (result.otherPaidStore == "play" && (result.environment ?? "production") == "production" &&
+                    (result.checkoutPolicyVersion ?? "").isEmpty),
               result.checkoutPolicyVersion.map({ $0.isEmpty || (result.available &&
                   $0.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil) }) ?? true,
               result.offers.count <= 16, Set(result.offers.map(\.productId)).count == result.offers.count,

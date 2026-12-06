@@ -41,3 +41,9 @@ audition is local: no publication, playback activity signal, Now Playing
 header, or external provider connection. Changing the draft, losing its
 reviewed revision, closing the editor, starting a save, or losing audio output
 stops it. Visitor playback still requires its server access lease.
+
+Both apps normalize the provider link before saving and compare the exact
+provider, content ID and audience in the response. If a response is lost,
+a fresh signed profile read can confirm the requested state at the reviewed
+or immediately succeeding revision. This does not resend or overwrite a
+concurrent edit.

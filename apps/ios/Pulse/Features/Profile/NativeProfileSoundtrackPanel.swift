@@ -578,8 +578,19 @@ private struct NativeProfileTrackPanel: View {
                 let fresh = try? await api.profileTrack(subject: subject)
                 guard active(scope), fence == operation else { return }
                 receipt = fresh
-                error = (failure as? PulseAPIClient.Failure)?.message ?? "The change wasn’t confirmed."
-                if fresh?.settings?.revision != review.revision { reviewed = nil }
+                let expected = remove ? nil : ProfileTrackReceipt.Track.normalize(submitted)
+                let desiredVisibility = publish ? "connections" : "private"
+                if (remove || expected != nil), let settings = fresh?.settings,
+                   (review.revision...(review.revision + 1)).contains(settings.revision),
+                   fresh?.track == expected, settings.visibility == desiredVisibility {
+                    // The signed read proves the requested profile state
+                    // even if the original response was lost.
+                    reviewed = nil
+                    error = nil
+                } else {
+                    error = (failure as? PulseAPIClient.Failure)?.message ?? "The change wasn’t confirmed."
+                    if fresh?.settings?.revision != review.revision { reviewed = nil }
+                }
             }
         }
     }

@@ -18,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.ProfileTrackLink
 import app.pulse.protocol.ProfileTrackReceipt
 import kotlinx.coroutines.*
 import java.util.UUID
@@ -94,8 +95,20 @@ internal fun NativeProfileTrackPanel(repository: PulseRepository, viewer: String
                     ensureActive()
                     if (!active()) return@launch
                     receipt = refreshed
-                    error = result.exceptionOrNull()?.message ?: "The change wasn’t confirmed."
-                    if (receipt?.settings?.revision != review.revision) reviewed = null
+                    val expected = if (remove) null else ProfileTrackLink.normalize(submitted)
+                    val visibleState = refreshed?.settings
+                    val desiredVisibility = if (publish) "connections" else "private"
+                    if ((remove || expected != null) && visibleState != null &&
+                        visibleState.revision in review.revision..(review.revision + 1) &&
+                        refreshed?.track == expected && visibleState.visibility == desiredVisibility) {
+                        // The requested state is confirmed independently of
+                        // whether our original response made it back.
+                        reviewed = null
+                        error = null
+                    } else {
+                        error = result.exceptionOrNull()?.message ?: "The change wasn’t confirmed."
+                        if (visibleState?.revision != review.revision) reviewed = null
+                    }
                 }
             } finally {
                 if (action === currentCoroutineContext()[Job]) action = null

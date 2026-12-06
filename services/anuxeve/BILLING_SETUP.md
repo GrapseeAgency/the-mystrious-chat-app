@@ -177,3 +177,20 @@ to launch: confirm approval and sale status for the exact store products,
 approved customer disclosures, provider notice delivery, and device evidence.
 Keep preview cohorts, Legacy operations, and voice options off until their
 separate prerequisites are approved.
+
+### Existing membership on another store
+
+The production catalog withholds new purchase and plan-change offers when
+the same Anuxeve account has an active, previously verified paid period from
+the other store. This uses the store's period end, not the shorter in-app
+benefit lease. Superseded purchase records do not block checkout.
+Restore still uses the current store's catalog and verification; it cannot
+move billing between providers. Apps re-read the catalog immediately
+before opening the store payment sheet. They name the original store
+without disclosing transaction identifiers.
+
+This is a duplicate-purchase safeguard, not a cross-store transaction lock:
+an as-yet-unverified purchase or an already opened payment sheet cannot be
+seen or cancelled by the catalog. Existing paid purchases must still be
+reconciled normally; never reject their verification because of an overlap.
+The isolated Apple review catalog cannot read production subscription state.

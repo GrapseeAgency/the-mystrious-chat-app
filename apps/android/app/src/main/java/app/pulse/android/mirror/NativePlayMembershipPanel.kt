@@ -192,7 +192,10 @@ private fun PlayMembershipCheckout(binding: PulseRepository, catalog: NativePlay
     val pending = owned.orEmpty().any { it.purchaseState == Purchase.PurchaseState.PENDING }
     val activeLine = currentPurchases.singleOrNull()
     app.pulse.android.AnuxeveLegalLinks(app.pulse.core.PulseEndpoints.gatewayHttpUrl)
-    if (!catalog.checkoutReady) {
+    if (catalog.otherPaidStore == "apple") {
+        Text("This Anuxeve account has an App Store membership. Manage it in the App Store before buying here.",
+            style = MaterialTheme.typography.bodySmall)
+    } else if (!catalog.checkoutReady) {
         Text("New purchases are unavailable. You can still restore an existing membership.", style = MaterialTheme.typography.bodySmall)
     }
     for (option in choices.orEmpty().takeIf { catalog.checkoutReady }.orEmpty()) {
@@ -236,7 +239,9 @@ private fun PlayMembershipCheckout(binding: PulseRepository, catalog: NativePlay
                         owned != reviewedPurchases) return@launch
                     if (latest == null || !latest.checkoutReady || latest.checkoutPolicyVersion != catalog.checkoutPolicyVersion ||
                         latest.accountBinding != catalog.accountBinding || latest.offers != catalog.offers) {
-                        notice = "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
+                        notice = if (latest?.otherPaidStore == "apple") {
+                            "An App Store membership is already active on this Anuxeve account."
+                        } else "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
                         return@launch
                     }
                     val outcome = ready.launchBillingFlow(activity, flow.setProductDetailsParamsList(listOf(item.build())).build())

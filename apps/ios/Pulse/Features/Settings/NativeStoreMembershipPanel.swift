@@ -27,6 +27,7 @@ struct NativeStoreMembershipPanel: View {
         let tiers: [String: String]
         let application: String
         let policy: String?
+        let otherPaidStore: String?
     }
 
     private var scope: PulseProfileSignedScope? {
@@ -44,7 +45,10 @@ struct NativeStoreMembershipPanel: View {
                     Text("App Store sandbox · review membership only").font(.caption).foregroundStyle(.secondary)
                 }
                 AnuxeveLegalLinks(gateway: reviewed.client.baseURL.absoluteString)
-                if reviewed.policy == nil {
+                if reviewed.otherPaidStore == "play" {
+                    Text("This Anuxeve account has a Google Play membership. Manage it in Google Play before buying here.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else if reviewed.policy == nil {
                     Text("New purchases are unavailable. You can still restore an existing membership.")
                         .font(.caption).foregroundStyle(.secondary)
                 }
@@ -165,7 +169,8 @@ struct NativeStoreMembershipPanel: View {
             foreignMembership = foreign
             reviewed = Review(scope: original, epoch: epoch, client: client, token: token,
                               storefront: storefront, products: checkoutProducts, tiers: tiers, application: application,
-                              policy: result.checkoutReady ? result.checkoutPolicyVersion : nil)
+                              policy: result.checkoutReady ? result.checkoutPolicyVersion : nil,
+                              otherPaidStore: result.otherPaidStore)
         } catch {
             if !Task.isCancelled, scope == original { loadError = true }
         }
@@ -216,7 +221,9 @@ struct NativeStoreMembershipPanel: View {
             guard latest.checkoutReady, latest.checkoutPolicyVersion == policy, freshTiers == reviewed.tiers,
                   UUID(uuidString: latest.accountBinding) == reviewed.token,
                   (latest.environment ?? "production") == reviewed.storefront else {
-                status = "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
+                status = latest.otherPaidStore == "play"
+                    ? "A Google Play membership is already active on this Anuxeve account."
+                    : "Checkout couldn’t be confirmed. Reopen membership options and review the current policies."
                 return
             }
             switch try await product.purchase(options: [.appAccountToken(reviewed.token)]) {

@@ -1271,11 +1271,14 @@ data class NativePlayStoreCatalog(
     val applicationId: String, val accountBinding: String, val offers: List<NativePlayStoreOffer>,
     val environment: String = "production",
     val checkoutPolicyVersion: String = "",
+    val otherPaidStore: String = "",
 ) {
-    val checkoutReady: Boolean get() = available && checkoutPolicyVersion.isNotEmpty()
+    val checkoutReady: Boolean get() = available && checkoutPolicyVersion.isNotEmpty() && otherPaidStore.isEmpty()
     fun confirmed(owner: String, application: String): NativePlayStoreCatalog {
         require(catalogVersion == 1 && ownerId == owner && provider == "play" &&
             (environment == "production" || (environment == "review" && !available)))
+        require(otherPaidStore.isEmpty() ||
+            (otherPaidStore == "apple" && environment == "production" && checkoutPolicyVersion.isEmpty()))
         require(checkoutPolicyVersion.isEmpty() ||
             (available && Regex("[a-f0-9]{64}").matches(checkoutPolicyVersion)))
         require(offers.size <= 16 && offers.map { it.productId to it.basePlanId }.distinct().size == offers.size)

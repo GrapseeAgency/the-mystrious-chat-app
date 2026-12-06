@@ -182,6 +182,29 @@ func (b *nativeStoreBilling) catalog(provider, owner string) ([]nativeStoreOffer
 	return offers, binding
 }
 
+// The app's short entitlement lease is not the paid-through date.
+// Check the last verified store period even if its internal lease lapsed.
+func otherPaidStore(ctx context.Context, tx *sql.Tx, owner, provider string) (string, error) {
+	other := "play"
+	if provider == "play" {
+		other = "apple"
+	}
+	var active bool
+	err := tx.QueryRowContext(ctx, `SELECT EXISTS (
+ SELECT 1 FROM native_store_memberships AS other_plan
+ WHERE other_plan.account_id=$1 AND other_plan.provider=$2
+ AND other_plan.tier IN ('pro','elite') AND other_plan.provider_expires_at>now()
+ AND NOT EXISTS (
+  SELECT 1 FROM native_store_memberships AS successor
+  WHERE successor.account_id=other_plan.account_id AND successor.provider=other_plan.provider
+  AND successor.predecessor_key=other_plan.evidence_key AND successor.eligible_once
+ ))`, owner, other).Scan(&active)
+	if err != nil || !active {
+		return "", err
+	}
+	return other, nil
+}
+
 func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.actor(r)
 	if err != nil {
@@ -196,7 +219,7 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 		return fail(http.StatusBadRequest, "Choose checkout or restore.")
 	}
 	ctx := r.Context()
-	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return err
 	}
@@ -208,11 +231,21 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	if err != nil {
 		return err
 	}
+	offers, binding := s.billing.catalog(provider, owner)
+	conflict := ""
+	if len(offers) != 0 && s.billing != nil && !s.billing.review {
+		conflict, err = otherPaidStore(ctx, tx, owner, provider)
+		if err != nil {
+			return err
+		}
+	}
 	if err := tx.Commit(); err != nil {
 		return err
 	}
-	offers, binding := s.billing.catalog(provider, owner)
 	policy := s.legal.checkoutPolicyVersion()
+	if conflict != "" {
+		policy = ""
+	}
 	if membership.Tier == "legacy" || (purpose != "restore" && policy == "") {
 		offers, binding = []nativeStoreOffer{}, ""
 	}
@@ -227,7 +260,7 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	respond(w, http.StatusOK, map[string]any{
 		"catalogVersion": 1, "ownerId": owner, "provider": provider,
 		"available": len(offers) != 0, "applicationId": application, "environment": environment, "accountBinding": binding,
-		"offers": offers, "membership": membership, "checkoutPolicyVersion": policy,
+		"offers": offers, "membership": membership, "checkoutPolicyVersion": policy, "otherPaidStore": conflict,
 	})
 	return nil
 }
