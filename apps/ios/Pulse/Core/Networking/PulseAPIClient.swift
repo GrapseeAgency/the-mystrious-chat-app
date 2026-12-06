@@ -4609,13 +4609,13 @@ public struct PulseAPIClient: Sendable {
 
     // 3-d - push registration + group calls
 
-    public struct PushQuietHours: Equatable, Sendable {
+    public struct PushQuietHours: Decodable, Equatable, Sendable {
         public let startMinute: Int
         public let endMinute: Int
         public let timeZone: String
     }
 
-    public struct PushMessageSound: Equatable, Sendable {
+    public struct PushMessageSound: Decodable, Equatable, Sendable {
         public let enabled: Bool
         public let pack: String
     }
@@ -4625,6 +4625,19 @@ public struct PulseAPIClient: Sendable {
     public func registerPushToken(userId: String, platform: String, token: String,
                                    apnsEnvironment: String? = nil, quietHours: PushQuietHours? = nil,
                                    messageSound: PushMessageSound? = nil) async throws -> Bool {
+        struct Registration: Decodable {
+            let ok:Bool
+            let registrationVersion:Int?
+            let registrationNonce:String?,ownerId:String?,platform:String?,apnsEnvironment:String?
+            let readStateHints:Int?
+            let quietHours:PushQuietHours?
+            let deviceMessageSound:Bool?
+            let appliedMessageSound:PushMessageSound?
+        }
+        guard self.userId==userId,!userId.isEmpty,authToken?.isEmpty==false else{
+            throw Failure(kind:.auth,message:"Register this device from your signed-in account.")
+        }
+        let nonce=UUID().uuidString.lowercased()
         var body: [String: Any] = [
             "userId": userId,
             "platform": platform,
@@ -4643,14 +4656,33 @@ public struct PulseAPIClient: Sendable {
         if let messageSound {
             body["messageSound"] = ["enabled": messageSound.enabled, "pack": messageSound.pack] as [String: Any]
         }
-        let response = try await postRaw("/api/push/register", body: body)
-        let object = try? JSONSerialization.jsonObject(with: response)
-        return (object as? [String: Any])?["deviceMessageSound"] as? Bool == true
+        let response=try await postRaw("/api/push/register?registrationNonce=\(nonce)",body:body,rejectsRedirects:true)
+        try Task.checkCancellation()
+        let receipt=try decoder.decode(Registration.self,from:response)
+        let unavailable=Failure(kind:.validation,message:"The gateway didn’t confirm this device policy.")
+        guard receipt.ok else{throw unavailable}
+        let object=try JSONSerialization.jsonObject(with:response) as? [String:Any]
+        guard object?["registrationVersion"] != nil || object?["registrationNonce"] != nil else{
+            // Older gateways can acknowledge the registration, but cannot vouch for the exact sound.
+            return false
+        }
+        guard receipt.registrationVersion==1,receipt.registrationNonce==nonce,receipt.ownerId==userId,
+              receipt.platform==platform,receipt.apnsEnvironment==(apnsEnvironment ?? ""),
+              receipt.readStateHints==1,object?["quietHours"] != nil,receipt.quietHours==quietHours,let supported=receipt.deviceMessageSound else{
+            throw unavailable
+        }
+        if supported{
+            guard let messageSound,receipt.appliedMessageSound==messageSound else{throw unavailable}
+        }else if receipt.appliedMessageSound != nil{throw unavailable}
+        return supported
     }
 
     /// DELETE /api/push/register { token } → { ok } (idempotent server-side).
     public func unregisterPushToken(token: String) async throws {
-        try await deleteEmpty("/api/push/register", body: ["token": token])
+        guard !userId.isEmpty,authToken?.isEmpty==false else {
+            throw Failure(kind:.auth,message:"This device registration has no signed-in account.")
+        }
+        try await deleteEmpty("/api/push/register",body:["token":token],rejectsRedirects:true)
     }
 
     /// POST /api/conversations/{id}/calls/ring { userId, kind } - after the
@@ -7104,12 +7136,12 @@ public struct PulseAPIClient: Sendable {
         _ = try await send(request)
     }
 
-    private func deleteEmpty(_ path: String, body: [String: Any]) async throws {
+    private func deleteEmpty(_ path: String, body: [String: Any], rejectsRedirects:Bool=false) async throws {
         var request = URLRequest(url: url(path))
         request.httpMethod = "DELETE"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
-        _ = try await send(request)
+        _ = try await send(request,rejectsRedirects:rejectsRedirects)
     }
 
     private func postEmpty(_ path: String, body: [String: Any]? = nil) async throws {

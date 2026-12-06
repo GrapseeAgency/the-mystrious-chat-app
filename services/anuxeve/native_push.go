@@ -75,6 +75,7 @@ func normalizeNativePushToken(token string) string {
 // The signed-in session owns this registration. Neither a user identifier nor
 // knowledge of a token is sufficient to remove another session's binding.
 func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r)
  if err!=nil{return err}
  var b nativePushRegistration
@@ -90,6 +91,9 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
    return fail(400,"Invalid APNs environment.")
   }
   if b.ReadStateHints!=0&&b.ReadStateHints!=1{return fail(400,"Unsupported read-state hints version.")}
+  if values:=r.URL.Query()["registrationNonce"];len(values)>1||(len(values)==1&&!connectionOperationID.MatchString(values[0])) {
+   return fail(400,"Invalid device registration nonce.")
+  }
   if b.MessageSound!=nil&&(b.Platform!="ios"||b.MessageSound.Enabled==nil||
      !oneOf(b.MessageSound.Pack,"system","woodland","raindrop")){
    return fail(400,"Invalid device message sound policy.")
@@ -170,7 +174,17 @@ func (s *server) nativePushRegistration(w http.ResponseWriter,r *http.Request)er
   }
  }
  if err=tx.Commit();err!=nil{return err}
- respond(w,200,map[string]any{"ok":true,"id":id,"revision":revision,
-  "deviceMessageSound":supportsMessageSound&&b.MessageSound!=nil})
+ payload:=map[string]any{"ok":true,"id":id,"revision":revision,"deviceMessageSound":supportsMessageSound&&b.MessageSound!=nil}
+ if nonce:=r.URL.Query().Get("registrationNonce");nonce!=""{
+  payload["registrationVersion"]=1
+  payload["registrationNonce"]=nonce
+  payload["ownerId"]=owner
+  payload["platform"]=b.Platform
+  payload["apnsEnvironment"]=b.APNSEnvironment
+  payload["quietHours"]=b.QuietHours
+  payload["readStateHints"]=b.ReadStateHints
+  if supportsMessageSound&&b.MessageSound!=nil{payload["appliedMessageSound"]=b.MessageSound}
+ }
+ respond(w,200,payload)
  return nil
 }

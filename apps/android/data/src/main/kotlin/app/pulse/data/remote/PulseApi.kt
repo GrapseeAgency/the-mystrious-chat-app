@@ -2975,24 +2975,39 @@ class PulseApi(
     /** POST /api/push/register { userId, platform: 'android', token } - upsert the FCM token. */
     suspend fun registerPushToken(userId: String, token: String,
         quietHours: app.pulse.domain.push.PushQuietHours? = null, origin: String? = null,
-        credential: String? = null): PulseResult<Unit> =
-        post(
-            "/api/push/register",
+        credential: String? = null): PulseResult<Unit> {
+        val nonce=java.util.UUID.randomUUID().toString()
+        val expectedQuiet=quietHours?.let{window->buildJsonObject{
+            put("startMinute",window.startMinute)
+            put("endMinute",window.endMinute)
+            put("timeZone",window.timeZone)
+        }}
+        return post(
+            "/api/push/register?registrationNonce="+nonce,
             buildJsonObject {
                 put("userId", userId)
                 put("platform", "android")
                 put("readStateHints", 1)
-                put("token", token)
+                put("token",token)
                 // Omission clears the existing device window on the native gateway.
-                if (quietHours != null) put("quietHours", buildJsonObject {
-                    put("startMinute", quietHours.startMinute)
-                    put("endMinute", quietHours.endMinute)
-                    put("timeZone", quietHours.timeZone)
-                })
+                expectedQuiet?.let{put("quietHours",it)}
             },
-            boundOrigin = origin,
-            boundCredential = credential,
-        )
+            boundOrigin=origin,
+            boundCredential=credential,
+        ){raw->
+            val value=PulseJson.parseToJsonElement(raw).jsonObject
+            require(value["ok"]==JsonPrimitive(true)){"Device registration was not confirmed."}
+            if("registrationVersion" in value||"registrationNonce" in value){
+                require(value["registrationVersion"]==JsonPrimitive(1)&&value["registrationNonce"]==JsonPrimitive(nonce)&&
+                    value["ownerId"]==JsonPrimitive(userId)&&value["platform"]==JsonPrimitive("android")&&
+                    value["apnsEnvironment"]==JsonPrimitive("")&&value["readStateHints"]==JsonPrimitive(1)&&
+                    value["quietHours"]==(expectedQuiet ?: JsonNull)&&value["deviceMessageSound"]==JsonPrimitive(false)){
+                    "The registration reply did not match this device policy."
+                }
+            }
+            Unit
+        }
+    }
 
     // The device token and preferences must not follow a mutable gateway or
     // a redirect. Probe the same frozen origin without sending a credential.

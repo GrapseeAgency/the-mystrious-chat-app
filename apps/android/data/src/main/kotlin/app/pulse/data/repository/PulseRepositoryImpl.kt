@@ -9365,11 +9365,10 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun registerPushToken(userId: String, token: String): Result<Unit> {
-        return when (val r = api.registerPushToken(userId, token)) {
-            is PulseResult.Success -> Result.success(Unit)
-            is PulseResult.Failure -> Result.failure(IllegalStateException(r.message ?: "push register failed"))
-        }
+    override suspend fun registerPushToken(userId:String,token:String):Result<Unit>{
+        val scope=pushRegistrationScope()?.takeIf{it.owner==userId}
+            ?: return Result.failure(IllegalStateException("Open the original signed-in device to register."))
+        return registerDevicePush(scope,token,null)
     }
 
     override fun pushRegistrationScope(): app.pulse.domain.push.PushRegistrationScope? {
@@ -9392,11 +9391,10 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun unregisterPushToken(token: String): Result<Unit> {
-        return when (val r = api.unregisterPushToken(token)) {
-            is PulseResult.Success -> Result.success(Unit)
-            is PulseResult.Failure -> Result.failure(IllegalStateException(r.message ?: "push unregister failed"))
-        }
+    override suspend fun unregisterPushToken(token:String):Result<Unit>{
+        val binding=captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("No original signed-in push registration."))
+        return signedGatewayResult(inSignedGateway(binding){it.unregisterPushToken(token)})
     }
 
     // Wave 5 voice rooms / stage / space - best-effort socket emits
