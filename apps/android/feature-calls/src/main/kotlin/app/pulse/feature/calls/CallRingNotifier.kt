@@ -62,6 +62,23 @@ object CallRingNotifier {
         }.getOrDefault(emptyList())
     }
 
+    /** Remove only rings delivered for the account and origin being retired. */
+    fun retireDelivered(context: Context, owner: String, gateway: String, cutoff: Long) {
+        if (owner.isBlank() || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        synchronized(lock) {
+            runCatching {
+                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                for (item in manager.activeNotifications) {
+                    if (item.id != 0 || item.postTime > cutoff || item.tag?.startsWith(NATIVE_TAG) != true) continue
+                    val alert = decode(item.notification.extras) ?: continue
+                    if (item.tag == NATIVE_TAG + alert.identityDigest() && alert.matchesScope(owner, gateway)) {
+                        retractNative(context, alert) { true }
+                    }
+                }
+            }
+        }
+    }
+
     /** A closed exact ring can't be recreated by an in-flight older FCM hint. */
     fun retractNative(context:Context,alert:NativeCallAlert,isCurrent:()->Boolean){
         val nm=context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager

@@ -101,6 +101,31 @@ public enum PulsePushNotifications {
         }
     }
 
+    /// Do not leave the departing account’s message or ring hints on a shared
+    /// device. Look at the actual delivered payload, not a room ID or badge.
+    @MainActor
+    static func retireDeliveredAlerts(owner: String, origin: String, cutoff: Date = Date()) {
+        guard !owner.isEmpty else { return }
+        Task { @MainActor in
+            let center = UNUserNotificationCenter.current()
+            let ids = await center.deliveredNotifications().compactMap { notification -> String? in
+                guard notification.date <= cutoff else { return nil }
+                let info = notification.request.content.userInfo
+                let id = notification.request.identifier
+                if PulsePushProvenance.matches(stamped: info["origin"] as? String, configured: origin),
+                   PulseDeliveredMessageAlert(identifier: id, userInfo: info, owner: owner) != nil {
+                    return id
+                }
+                if let alert = PulseNativeCallAlert.decode(info, allowExpired: true),
+                   alert.matchesScope(owner: owner, gateway: origin) {
+                    return id
+                }
+                return nil
+            }
+            if !ids.isEmpty { center.removeDeliveredNotifications(withIdentifiers: ids) }
+        }
+    }
+
     /// APNs collapse IDs are not guaranteed to be the delivered request IDs.
     /// Match the actual notification payload before removing an exact alert.
     @MainActor
@@ -490,6 +515,12 @@ public final class PulsePushRegistrationCenter: ObservableObject {
     }
     private var lastRegisteredOrigin: String?
     private var lastRegisteredCredentialDigest: SHA256.Digest?
+    private struct RejectedPushBinding: Equatable {
+        let owner: String
+        let origin: URL
+        let credential: SHA256.Digest
+    }
+    private var rejectedBinding: RejectedPushBinding?
     private var timeZoneObserver: NSObjectProtocol?
     private var registrationPending = false
     private var registrationGeneration = 0
@@ -712,6 +743,22 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         }
     }
 
+    /// A proven retired credential must not keep its device confirmation or retry.
+    func retireRejectedBinding() {
+        registrationGeneration &+= 1
+        registrationPending = false
+        registrationTask?.cancel()
+        registrationTask = nil
+        if let api = apiProvider?(), let credential = api.authToken, !credential.isEmpty {
+            rejectedBinding = .init(owner: api.userId, origin: api.baseURL,
+                                    credential: SHA256.hash(data: Data(credential.utf8)))
+        }
+        lastRegisteredUserId = nil
+        lastRegistrationReceipt = nil
+        policyReview = .unconfirmed
+        status = .idle
+    }
+
     func retryDevicePolicyIfBound() {
         guard deviceTokenHex != nil, status != .permissionDenied, status != .authorizing else { return }
         scheduleRegistration()
@@ -785,7 +832,10 @@ public final class PulsePushRegistrationCenter: ObservableObject {
         let messageSound = deviceMessageSound()
         let requestedRevision = policyRevision
         let origin = api.baseURL.absoluteString
-        let credentialDigest = api.authToken.map { SHA256.hash(data: Data($0.utf8)) }
+        guard let authToken = api.authToken, !authToken.isEmpty else { return }
+        let credentialDigest = SHA256.hash(data: Data(authToken.utf8))
+        guard rejectedBinding != RejectedPushBinding(owner: userId, origin: api.baseURL,
+                                                     credential: credentialDigest) else { return }
         func stillBound() -> Bool {
             guard !Task.isCancelled, deviceTokenHex == hex, let current = self.apiProvider?() else { return false }
             return current.userId == userId && current.baseURL.absoluteString == origin && current.authToken == api.authToken

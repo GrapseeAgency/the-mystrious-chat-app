@@ -1878,6 +1878,9 @@ public final class PulseSession: ObservableObject {
     /// activity and clear transient hints, without discarding offline drafts
     /// or falling back to a token-less connection.
     public func noteAuthFailure(_ message: String? = nil) {
+        retireDeviceAlerts(from: api)
+        notificationRefreshTask?.cancel(); notificationRefreshTask = nil
+        PulsePushRegistrationCenter.shared.retireRejectedBinding()
         clearNativeTypingQueue()
         // Keep the rejected credential on the bound client (fail closed).
         // Clearing it and retrying header-less bypasses legacy server auth.
@@ -1915,11 +1918,17 @@ public final class PulseSession: ObservableObject {
         guard !Task.isCancelled, generation == epoch, prefs.viewer?.id == owner,
               api.baseURL == source.baseURL && api.userId == source.userId && api.authToken == source.authToken else { return false }
         stop()
+        retireDeviceAlerts(from: source)
         prefs.setViewer(nil)
         localSignOutNotice = hadCredential && !confirmed
             ? "Signed out on this device. Server sign-out couldn't be confirmed."
             : nil
         return true
+    }
+
+    private func retireDeviceAlerts(from source: PulseAPIClient) {
+        PulsePushNotifications.setUnreadBadge(0)
+        PulsePushNotifications.retireDeliveredAlerts(owner: source.userId, origin: source.baseURL.absoluteString)
     }
 
     /// R1-W2B D23 - identity teardown for "Forget this viewer": the viewer
@@ -2031,6 +2040,7 @@ public final class PulseSession: ObservableObject {
             } catch let failure as PulseAPIClient.Failure where failure.kind == .notFound {
                 guard self.generation == epoch, self.viewer?.id == viewer.id else { return }
                 self.stop()
+                self.retireDeviceAlerts(from: client)
                 onWiped(viewer.name)
             } catch {
                 // Offline / unknown gateway - keep the session (web parity:

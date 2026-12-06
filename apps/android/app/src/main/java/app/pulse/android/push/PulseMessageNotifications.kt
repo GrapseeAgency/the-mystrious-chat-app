@@ -6,6 +6,7 @@ import android.os.Build
 import app.pulse.domain.repository.PulseRepository
 import app.pulse.domain.sync.MessageNotificationIdentity
 import app.pulse.domain.sync.MessageNotificationTarget
+import app.pulse.domain.sync.NotificationGateway
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
@@ -32,6 +33,28 @@ object PulseMessageNotifications {
             manager.cancel(SUMMARY_TAG_PREFIX + room, 0)
         }
         return true
+    }
+
+    /** Local retirement is not a read receipt. Retire only scoped tray entries. */
+    @Synchronized
+    fun retireDelivered(context: Context, owner: String, origin: String, cutoff: Long) {
+        if (owner.isBlank() || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val gateway = NotificationGateway.key(origin) ?: return
+        val summaryPrefix = "pulse-group-v3/$gateway/" + android.net.Uri.encode(owner) + "/"
+        runCatching {
+            val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            for (alert in manager.activeNotifications) {
+                val tag = alert.tag ?: continue
+                if (alert.postTime > cutoff) continue
+                val message = MessageNotificationIdentity.parse(tag)
+                val isSummary = alert.id == 0 && tag.startsWith(summaryPrefix) &&
+                    tag.removePrefix(summaryPrefix).let { it.isNotEmpty() && '/' !in it } &&
+                    (alert.notification.flags and android.app.Notification.FLAG_GROUP_SUMMARY) != 0
+                if (isSummary || (message != null && message.ownerId == owner && message.gatewayKey == gateway)) {
+                    manager.cancel(tag, alert.id)
+                }
+            }
+        }
     }
 
     @Synchronized

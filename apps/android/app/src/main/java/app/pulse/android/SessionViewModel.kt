@@ -116,7 +116,11 @@ class SessionViewModel @Inject constructor(
         viewModelScope.launch {
             sessionTokenStore.invalidated.collect { invalid ->
                 if (invalid) {
+                    val owner = repo.viewerId ?: viewerId.value
+                    val gateway = PulseEndpoints.gatewayHttpUrl
                     repo.stop()
+                    PulsePush.signOut()
+                    if (owner != null) retireDeviceAlerts(owner, gateway)
                     OutboxWorker.cancel(appContext)
                     if (!signingOut) _sessionNotice.value = "Session expired. Pending messages are kept; sign in again to synchronize."
                 }
@@ -219,6 +223,7 @@ class SessionViewModel @Inject constructor(
                 // The signed logout unbinds server push. A failed/offline
                 // logout must not use an unscoped retry with a mutable gateway.
                 PulsePush.signOut()
+                retireDeviceAlerts(owner, gateway)
                 _sessionNotice.value = if (tryRemote && !confirmed && !token.isNullOrBlank())
                     "Signed out on this device. Server sign-out wasn't confirmed." else null
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -228,6 +233,12 @@ class SessionViewModel @Inject constructor(
                 signingOut = false
             }
         }
+    }
+
+    private fun retireDeviceAlerts(owner: String, gateway: String) {
+        val cutoff = System.currentTimeMillis()
+        app.pulse.android.push.PulseMessageNotifications.retireDelivered(appContext, owner, gateway, cutoff)
+        app.pulse.feature.calls.CallRingNotifier.retireDelivered(appContext, owner, gateway, cutoff)
     }
 
     fun bootstrap(viewerId: String?) {
@@ -242,11 +253,14 @@ class SessionViewModel @Inject constructor(
 
     /** Point REST + realtime at a user-provided origin (null = go offline). */
     fun setServerBase(value: String?) {
-        if (value.orEmpty().trimEnd('/') == PulseEndpoints.gatewayHttpUrl.trimEnd('/')) return
+        val previousGateway = PulseEndpoints.gatewayHttpUrl
+        if (value.orEmpty().trimEnd('/') == previousGateway.trimEnd('/')) return
+        val previousOwner = repo.viewerId ?: viewerId.value
         _bootstrapped.value = false
         repo.stop()
         OutboxWorker.cancel(appContext)
         PulsePush.signOut()
+        if (previousOwner != null) retireDeviceAlerts(previousOwner, previousGateway)
         PulseEndpoints.applyBase(value)
         viewModelScope.launch {
             prefs.setServerBase(value)
