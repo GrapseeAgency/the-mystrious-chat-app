@@ -1995,7 +1995,8 @@ class PulseApi(
     suspend fun downloadChatAttachment(path: String, directory: java.io.File, name: String, expected: Long?,
                                        audio: Boolean, owner: String): PulseResult<app.pulse.domain.repository.ChatDocumentCopy> =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Document unavailable.")
+            val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,
+                if (audio) "Voice note unavailable." else "Document unavailable.")
             val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return@withContext unavailable
             val limit = 10L * 1024 * 1024
             if (expected != null && expected !in 1L..limit) return@withContext unavailable
@@ -2037,7 +2038,7 @@ class PulseApi(
                 val target = java.io.File(directory, "$safe.$extension")
                 val deadline = android.os.SystemClock.elapsedRealtime() + 20_000
                 var total = 0L
-                val digest = if (audio) null else java.security.MessageDigest.getInstance("SHA-256")
+                val digest = java.security.MessageDigest.getInstance("SHA-256")
                 http.inputStream.use { input ->
                     target.outputStream().use { output ->
                         val buffer = ByteArray(32 * 1024)
@@ -2049,12 +2050,12 @@ class PulseApi(
                             if (read == 0 || total + read > limit || expected != null && total + read > expected) return@withContext unavailable
                             total += read
                             output.write(buffer, 0, read)
-                            digest?.update(buffer, 0, read)
+                            digest.update(buffer, 0, read)
                         }
                     }
                 }
                 if (total <= 0 || length != null && length != total || expected != null && expected != total) return@withContext unavailable
-                if (digest != null) {
+                run {
                     val sum = digest.digest().joinToString("") { "%02x".format(it) }
                     val room = path.substringBefore("/attachments/").substringAfterLast('/')
                     val message = path.substringAfterLast('/')
@@ -2074,7 +2075,8 @@ class PulseApi(
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (_: Exception) {
-                PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, "Document download not confirmed.")
+                PulseResult.Failure(PulseResult.Failure.Kind.NETWORK,
+                    if (audio) "Voice note download not confirmed." else "Document download not confirmed.")
             } finally { connection?.disconnect() }
         }
 

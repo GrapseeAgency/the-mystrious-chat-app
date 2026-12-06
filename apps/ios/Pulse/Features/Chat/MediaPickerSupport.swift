@@ -554,7 +554,7 @@ enum PulseMediaOpener {
             buffer.append(byte)
             if buffer.count == 32 * 1024 {
                 try file.write(contentsOf: buffer)
-                if !audio { digest.update(data: buffer) }
+                digest.update(data: buffer)
                 buffer.removeAll(keepingCapacity: true)
             }
         }
@@ -562,14 +562,12 @@ enum PulseMediaOpener {
               response.expectedContentLength < 0 || response.expectedContentLength == total else { throw unavailable }
         if !buffer.isEmpty {
             try file.write(contentsOf: buffer)
-            if !audio { digest.update(data: buffer) }
+            digest.update(data: buffer)
         }
-        if !audio {
-            guard let mime else { throw unavailable }
-            let sum = digest.finalize().map { String(format: "%02x", $0) }.joined()
-            try await client.confirmDownloadedDocument(room: message.conversationId, message: message.id, mime: mime,
-                                                       length: total, digest: sum)
-        }
+        guard let mime else { throw unavailable }
+        let sum = digest.finalize().map { String(format: "%02x", $0) }.joined()
+        try await client.confirmDownloadedRoomAttachment(room: message.conversationId, message: message.id, mime: mime,
+                                                         length: total, digest: sum)
         try Task.checkCancellation()
         success = true
         return local
