@@ -1463,7 +1463,7 @@ interface PulseRepository {
     suspend fun starlinkGraph(storyId:String,candidateCursor:String?=null):Result<app.pulse.protocol.StarlinkGraph?> = Result.success(null)
     suspend fun openLinkedStory(rootId:String,targetId:String,authorId:String):Result<StoryItem> =
         Result.failure(UnsupportedOperationException("Story unavailable."))
-    suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
+    suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?=null,stillVisible:()->Boolean={true}):Result<app.pulse.protocol.StarlinkGraph> = Result.failure(UnsupportedOperationException("Starlink unavailable"))
     suspend fun anuxeveDiscoverySettings():Result<app.pulse.protocol.AnuxeveDiscoverySettings?> = Result.success(null)
     suspend fun anuxeveDiscoverySave(pref:app.pulse.protocol.AnuxeveDiscoveryPreference):Result<app.pulse.protocol.AnuxeveDiscoverySettings> = Result.failure(UnsupportedOperationException("Discovery unavailable"))
     suspend fun nativeActivity(subject:String):Result<app.pulse.protocol.AnuxeveActivityPresence> =

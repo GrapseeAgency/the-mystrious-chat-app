@@ -129,9 +129,10 @@ fun StoryConstellationSheet(
         scope.launch{
             try{
                 val shown=freshGraph() ?: return@launch
-                if(!shown.canEdit||shown.nodes.none{it.id==target}||shown.linked(storyId,target)!=expected)return@launch
+                if(!shown.canEdit||shown.editRevision!=reviewed.editRevision||shown.nodes.none{it.id==target}||
+                    shown.linked(storyId,target)!=expected)return@launch
                 val started=monotonic()
-                val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected)
+                val result=(signed ?: return@launch).starlinkChange(storyId,target,linked,expected,reviewed.editRevision){current()}
                 currentCoroutineContext().ensureActive()
                 if(!current())return@launch
                 result.fold(onSuccess={next->

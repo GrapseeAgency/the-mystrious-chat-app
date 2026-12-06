@@ -861,7 +861,7 @@ private struct StarlinkSheet:View {
     @State private var retry=0
     @State private var graphGeneration = UUID()
     @State private var candidateCursor:String?
-    private struct Intent:Equatable{let id:String;let expected:Bool}
+    private struct Intent:Equatable{let id:String;let expected:Bool;let revision:String?}
     @State private var intent:Intent?
     @State private var opening:String?
     @State private var retryOpen:String?
@@ -925,7 +925,7 @@ private struct StarlinkSheet:View {
                                 if !active && destinations.contains(node.id){Button("Open"){open(node.id)}.buttonStyle(.bordered).disabled(busy)}
                                 if !active && g.canEdit{Button(connected ? "Unlink":"Link"){
                                     if current && freshGraph?.linked(target.id,node.id)==connected {
-                                        graphGeneration = UUID(); intent=Intent(id:node.id,expected:connected)
+                                        graphGeneration=UUID();intent=Intent(id:node.id,expected:connected,revision:g.editRevision)
                                     }
                                 }.buttonStyle(.borderedProminent).disabled(busy)}
                             }
@@ -1001,12 +1001,13 @@ private struct StarlinkSheet:View {
         guard ownsSession,let pending=intent else{return}
         defer{if ownsSession{intent=nil}}
         guard current,let shown=freshGraph,shown.canEdit,shown.nodes.contains(where:{$0.id==pending.id}),
-              shown.linked(target.id,pending.id)==pending.expected else{return}
+              shown.linked(target.id,pending.id)==pending.expected,shown.editRevision==pending.revision else{return}
         let api=gatewayAPI
         actionError=nil
         do{
             let started=ContinuousClock().now
-            let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,expected:pending.expected)
+            let result=try await api.starlinkChange(storyId:target.id,targetId:pending.id,linked:!pending.expected,
+                expected:pending.expected,reviewed:pending.revision){current&&intent==pending}
             guard current else{return}
             if result.authorId==target.author{candidateCursor=nil;adopt(result,started:started);error=nil}
             else{graph=nil;error="Story changed."}

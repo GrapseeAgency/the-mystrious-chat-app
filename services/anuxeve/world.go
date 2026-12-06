@@ -106,9 +106,11 @@ func (s *server) graphRead(w http.ResponseWriter,r *http.Request,native bool)err
  if native{
   page,err=parseStarlinkCursor(r.URL.Query().Get("candidateCursor"));if err!=nil{return err}
  }else{page.at=time.Unix(0,0).UTC()}
- g,err:=readGraph(ctx,tx,owner,root,"",page,native);if err!=nil{return err};if err=tx.Commit();err!=nil{return err}
+ g,err:=readGraph(ctx,tx,owner,root,"",page,native);if err!=nil{return err}
  payload:=graphPayload(g,owner,root,native)
  if native&&g.Author==owner{
+  review,e:=readStarlinkReview(ctx,tx,owner);if e!=nil{return e}
+  starlinkReviewPayload(payload,review,root)
   if page.raw!=""{payload["candidateCursor"]=page.raw}
   if g.HasMore&&len(g.Nodes)>0{
    last:=g.Nodes[len(g.Nodes)-1]
@@ -120,6 +122,7 @@ func (s *server) graphRead(w http.ResponseWriter,r *http.Request,native bool)err
    if candidate&&cursor!=page.raw{payload["nextCandidatesCursor"]=cursor}
   }
  }
+ if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","no-store")
  respond(w,200,payload);return nil
 }
@@ -128,26 +131,40 @@ func (s *server) nativeChangeStoryLink(w http.ResponseWriter,r *http.Request)err
 func (s *server) graphChange(w http.ResponseWriter,r *http.Request,native bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();root:=r.PathValue("story")
  if native{if err=nativeIdentity(r,owner,"");err!=nil{return err}}
- var b struct{TargetID string `json:"targetId"`;Linked *bool `json:"linked"`;Expected *bool `json:"expected,omitempty"`;ExpectedLinked *bool `json:"expectedLinked,omitempty"`}
+ var b struct{TargetID string `json:"targetId"`;Linked *bool `json:"linked"`;Expected *bool `json:"expected,omitempty"`;ExpectedLinked *bool `json:"expectedLinked,omitempty"`;Operation string `json:"operationId,omitempty"`;Reviewed string `json:"reviewedRevision,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err};if native{b.Expected=b.ExpectedLinked};if b.Expected==nil||b.Linked==nil{return fail(400,"Link and expected state required.")};low,high,err:=pair(root,b.TargetID);if err!=nil{return err}
+ modern:=native&&(b.Operation!=""||b.Reviewed!="")
+ if modern&&(!starlinkOperationID.MatchString(b.Operation)||!starlinkReviewRevision.MatchString(b.Reviewed)||!nativeCursorID.MatchString(root)||!nativeCursorID.MatchString(b.TargetID)){
+  return fail(400,"Review the current constellation before changing it.")
+ }
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
+ review,err:=readStarlinkReview(ctx,tx,owner);if err!=nil{return err}
  var count int
  if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM stories WHERE author_id=$1 AND id IN ($2,$3) AND expires_at>now()",owner,low,high).Scan(&count);err!=nil{return err}
  if count!=2{return fail(404,"Choose two of your active stories.")}
  var linked bool
  if err=tx.QueryRowContext(ctx,"SELECT EXISTS(SELECT 1 FROM story_links WHERE low_id=$1 AND high_id=$2)",low,high).Scan(&linked);err!=nil{return err}
- if linked!=*b.Linked&&linked!=*b.Expected{return fail(409,"Constellation changed. Refresh and retry.")}
- if *b.Linked&&!linked{
+ replay:=modern&&review.Operation==b.Operation
+ if replay&&(review.Root!=root||review.Target!=b.TargetID||review.Reviewed!=b.Reviewed||
+  review.Expected!=*b.Expected||review.Linked!=*b.Linked||linked!=*b.Linked){return fail(409,"Constellation changed. Refresh and review it.")}
+ if modern&&!replay&&(review.Revision!=b.Reviewed||linked!=*b.Expected){return fail(409,"Constellation changed. Refresh and review it.")}
+ if !modern&&linked!=*b.Linked&&linked!=*b.Expected{return fail(409,"Constellation changed. Refresh and retry.")}
+ if !replay&&*b.Linked&&!linked{
   for _,id:=range []string{low,high}{
    if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM story_links l JOIN stories a ON a.id=l.low_id JOIN stories b ON b.id=l.high_id WHERE (l.low_id=$1 OR l.high_id=$1) AND a.expires_at>now() AND b.expires_at>now()",id).Scan(&count);err!=nil{return err}
    if count>=3{return fail(409,"Each story can have three active links.")}
   }
   if _,err=tx.ExecContext(ctx,"INSERT INTO story_links(low_id,high_id) VALUES($1,$2)",low,high);err!=nil{return err}
- }else if !*b.Linked&&linked{if _,err=tx.ExecContext(ctx,"DELETE FROM story_links WHERE low_id=$1 AND high_id=$2",low,high);err!=nil{return err}}
+ }else if !replay&&!*b.Linked&&linked{if _,err=tx.ExecContext(ctx,"DELETE FROM story_links WHERE low_id=$1 AND high_id=$2",low,high);err!=nil{return err}}
+ if !replay{
+  next:=starlinkReview{}
+  if modern{next=starlinkReview{Operation:b.Operation,Reviewed:b.Reviewed,Root:root,Target:b.TargetID,Expected:*b.Expected,Linked:*b.Linked}}
+  review,err=writeStarlinkReview(ctx,tx,owner,next);if err!=nil{return err}
+ }
  var payload any=map[string]any{"ownerId":owner,"rootId":root,"targetId":b.TargetID,"linked":*b.Linked}
  // Keep the changed endpoint in this bounded receipt, even if removing
  // its link removes its normal priority in the graph.
- if native{g,e:=readGraph(ctx,tx,owner,root,b.TargetID,starlinkCursor{at:time.Unix(0,0).UTC()},true);if e!=nil{return e};payload=graphPayload(g,owner,root,true)}
+ if native{g,e:=readGraph(ctx,tx,owner,root,b.TargetID,starlinkCursor{at:time.Unix(0,0).UTC()},true);if e!=nil{return e};graph:=graphPayload(g,owner,root,true);starlinkReviewPayload(graph,review,root);payload=graph}
  if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","no-store");respond(w,200,payload);return nil
 }

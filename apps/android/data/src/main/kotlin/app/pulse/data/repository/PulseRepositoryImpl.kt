@@ -7805,9 +7805,9 @@ class PulseRepositoryImpl constructor(
             override suspend fun openLinkedStory(rootId: String, targetId: String, authorId: String): Result<StoryItem> =
                 openBoundLinkedStory(binding, rootId, targetId, authorId)
 
-            override suspend fun starlinkChange(storyId: String, targetId: String, linked: Boolean, expected: Boolean):
+            override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?,stillVisible:()->Boolean):
                 Result<app.pulse.protocol.StarlinkGraph> =
-                when (val response = inSignedGateway(binding) { it.starlinkChange(account.owner, storyId, targetId, linked, expected) }) {
+                when (val response = inSignedGateway(binding) { it.starlinkChange(account.owner,storyId,targetId,linked,expected,reviewed){signedGatewayCurrent(binding)&&stillVisible()} }) {
                     is PulseResult.Success -> Result.success(response.value)
                     is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
                 }
@@ -10430,9 +10430,9 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun starlinkChange(storyId: String, targetId: String, linked: Boolean, expected: Boolean):
+    override suspend fun starlinkChange(storyId:String,targetId:String,linked:Boolean,expected:Boolean,reviewed:String?,stillVisible:()->Boolean):
         Result<app.pulse.protocol.StarlinkGraph> =
-        boundStoryComposer()?.starlinkChange(storyId, targetId, linked, expected) ?: storyScopeUnavailable()
+        boundStoryComposer()?.starlinkChange(storyId,targetId,linked,expected,reviewed,stillVisible) ?: storyScopeUnavailable()
 
     // Live and periodic recovery share one sweep and checkpoint. A page may
     // replay after a crash, but cannot be skipped before every purge commits.

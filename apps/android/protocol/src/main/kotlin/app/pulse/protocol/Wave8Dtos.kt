@@ -383,9 +383,20 @@ data class AnuxeveDiscoveryPageProof(val version:Int,val query:String,val after:
 data class StarlinkNode(val id:String,val label:String,val createdAt:String)
 @Serializable
 data class StarlinkEdge(val lowId:String,val highId:String)
+private val starlinkReviewRevision=Regex("0|[a-f0-9]{32}")
+@Serializable
+data class StarlinkEditReceipt(val revision:String,val operationId:String,val reviewedRevision:String,val rootId:String,
+    val targetId:String,val expectedLinked:Boolean,val linked:Boolean) {
+    fun valid()=starlinkReviewRevision.matches(revision)&&revision!="0"&&starlinkReviewRevision.matches(reviewedRevision)&&
+        reviewedRevision!=revision&&isGlobalSendId(operationId)&&rootId.isNotBlank()&&targetId.isNotBlank()&&rootId!=targetId
+}
 @Serializable
 data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:String,val canEdit:Boolean,val nodes:List<StarlinkNode>,val edges:List<StarlinkEdge>,val hasMore:Boolean,
-    val candidateCursor:String?=null,val nextCandidatesCursor:String?=null,val displayForMs:Long?=null) {
+    val candidateCursor:String?=null,val nextCandidatesCursor:String?=null,val displayForMs:Long?=null,val editRevision:String?=null,
+    val editReceipt:StarlinkEditReceipt?=null) {
+    fun confirmsEdit(id:String,reviewed:String,target:String,expected:Boolean,linked:Boolean):Boolean =
+        editReceipt?.let{it.operationId==id&&it.reviewedRevision==reviewed&&it.targetId==target&&
+            it.expectedLinked==expected&&it.linked==linked}==true && nodes.any{it.id==target} && this.linked(storyId,target)==linked
     fun visitorView():StarlinkGraph {
         if(canEdit)return this
         val allowed=nodes.filter{it.id==storyId||linked(storyId,it.id)}.map{it.id}.toSet()
@@ -400,6 +411,8 @@ data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:Str
         require(edges.size<=36 && edges.toSet().size==edges.size && edges.all{it.lowId<it.highId&&it.lowId in ids&&it.highId in ids})
         require(ids.all{id->edges.count{it.lowId==id||it.highId==id}<=3})
         require(displayForMs==null||displayForMs in 0L..22_000L)
+        require(editRevision==null || canEdit&&starlinkReviewRevision.matches(editRevision))
+        require(editReceipt?.let{canEdit&&it.valid()&&it.rootId==anchor&&it.revision==editRevision}!=false)
         require(candidateCursor==null||(canEdit&&candidateCursor.length in 3..150))
         require(nextCandidatesCursor==null||(canEdit&&hasMore&&nodes.size==24&&
             nextCandidatesCursor.length in 3..150&&nextCandidatesCursor!=candidateCursor))

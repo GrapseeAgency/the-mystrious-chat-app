@@ -2071,13 +2071,31 @@ public struct PulseAPIClient: Sendable {
         return item
     }
 
-    public func starlinkChange(storyId:String,targetId:String,linked:Bool,expected:Bool) async throws -> StarlinkGraph{
-        let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:["targetId":targetId,"linked":linked,"expectedLinked":expected], rejectsRedirects: true)
-        let result=try decoder.decode(StarlinkGraph.self,from:data)
-        guard result.confirmed(viewer:userId,anchor:storyId),result.canEdit,result.nodes.contains(where:{$0.id==targetId}),result.linked(storyId,targetId)==linked else{
-            throw Failure(kind:.validation,message:"Link not confirmed.")
+    @MainActor
+    func starlinkChange(storyId:String,targetId:String,linked:Bool,expected:Bool,reviewed:String?,
+        owns:()->Bool) async throws -> StarlinkGraph {
+        guard owns() else{throw CancellationError()}
+        let operation=reviewed.map{_ in UUID().uuidString.lowercased()}
+        var body:[String:Any]=["targetId":targetId,"linked":linked,"expectedLinked":expected]
+        if let operation,let reviewed{body["operationId"]=operation;body["reviewedRevision"]=reviewed}
+        do{
+            let data=try await postRaw("/api/anuxeve/starlink/\(q(storyId))?requesterId=\(q(userId))",body:body,rejectsRedirects:true)
+            let result=try decoder.decode(StarlinkGraph.self,from:data)
+            guard result.confirmed(viewer:userId,anchor:storyId),result.canEdit,result.nodes.contains(where:{$0.id==targetId}),
+                  result.linked(storyId,targetId)==linked else{throw Failure(kind:.validation,message:"Link not confirmed.")}
+            if let operation,let reviewed,!result.confirmsEdit(operation,reviewed:reviewed,target:targetId,expected:expected,linked:linked){
+                throw Failure(kind:.validation,message:"The exact link change was not confirmed.")
+            }
+            return result
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,let reviewed,owns() else{throw error}
+            let fresh=try? await starlinkGraph(storyId:storyId)
+            if owns(),let fresh,fresh.confirmsEdit(operation,reviewed:reviewed,target:targetId,expected:expected,linked:linked){
+                return fresh
+            }
+            throw error
         }
-        return result
     }
 
     public func anuxeveDmReceipts(after:String) async throws -> AnuxeveDmReceiptPage? {
@@ -7227,11 +7245,29 @@ public struct StarlinkNode:Decodable,Sendable,Identifiable {
 public struct StarlinkEdge:Decodable,Sendable,Hashable {
     let lowId:String,highId:String
 }
+private func validStarlinkRevision(_ value:String)->Bool{
+    value.range(of:"^(0|[a-f0-9]{32})$",options:.regularExpression) != nil
+}
+struct StarlinkEditReceipt:Decodable,Sendable {
+    let revision:String,operationId:String,reviewedRevision:String,rootId:String,targetId:String
+    let expectedLinked:Bool,linked:Bool
+    var valid:Bool{
+        validStarlinkRevision(revision)&&revision != "0" && validStarlinkRevision(reviewedRevision)&&revision != reviewedRevision &&
+        AnuxeveGlobalSendReceipt.validId(operationId) && !rootId.isEmpty && !targetId.isEmpty && rootId != targetId
+    }
+}
 public struct StarlinkGraph:Decodable,Sendable{
     let viewerId:String,authorId:String,storyId:String,canEdit:Bool,nodes:[StarlinkNode],edges:[StarlinkEdge],hasMore:Bool
     var candidateCursor:String?=nil
     var nextCandidatesCursor:String?=nil
     var displayForMs:Int64?=nil
+    var editRevision:String?=nil
+    var editReceipt:StarlinkEditReceipt?=nil
+    func confirmsEdit(_ id:String,reviewed:String,target:String,expected:Bool,linked:Bool)->Bool {
+        guard let editReceipt,editReceipt.operationId==id,editReceipt.reviewedRevision==reviewed,editReceipt.targetId==target,
+              editReceipt.expectedLinked==expected,editReceipt.linked==linked else{return false}
+        return nodes.contains{$0.id==target} && self.linked(storyId,target)==linked
+    }
     func visitorView()->StarlinkGraph {
         guard !canEdit else{return self}
         let ids=Set(nodes.filter{$0.id==storyId||linked(storyId,$0.id)}.map(\.id))
@@ -7251,6 +7287,8 @@ public struct StarlinkGraph:Decodable,Sendable{
             edges.allSatisfy{$0.lowId<$0.highId && ids.contains($0.lowId) && ids.contains($0.highId)} &&
             ids.allSatisfy{id in edges.filter{$0.lowId==id || $0.highId==id}.count<=3} &&
             (displayForMs.map{(0...22_000).contains($0)} ?? true) &&
+            (editRevision.map{canEdit&&validStarlinkRevision($0)} ?? true) &&
+            (editReceipt.map{canEdit&&$0.valid&&$0.rootId==anchor&&$0.revision==editRevision} ?? true) &&
             (candidateCursor.map{canEdit && (3...150).contains($0.utf8.count)} ?? true) &&
             (nextCandidatesCursor.map{canEdit && hasMore && nodes.count==24 && $0 != candidateCursor && (3...150).contains($0.utf8.count)} ?? true)
     }

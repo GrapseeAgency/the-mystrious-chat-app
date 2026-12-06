@@ -3421,12 +3421,25 @@ class PulseApi(
         }
     }
 
-    suspend fun starlinkChange(owner:String,story:String,target:String,linked:Boolean,expected:Boolean):PulseResult<app.pulse.protocol.StarlinkGraph> =
-        post(starlinkPath(owner,story),buildJsonObject{put("targetId",target);put("linked",linked);put("expectedLinked",expected)}){
+    suspend fun starlinkChange(owner:String,story:String,target:String,linked:Boolean,expected:Boolean,reviewed:String?,
+        mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.StarlinkGraph> {
+        val operation=reviewed?.let{java.util.UUID.randomUUID().toString()}
+        val result=post(starlinkPath(owner,story),buildJsonObject{
+            put("targetId",target);put("linked",linked);put("expectedLinked",expected)
+            if(operation!=null&&reviewed!=null){put("operationId",operation);put("reviewedRevision",reviewed)}
+        }){
             PulseJson.decodeFromString(app.pulse.protocol.StarlinkGraph.serializer(),it).confirmed(owner,story).also{graph->
-                require(graph.canEdit && graph.nodes.any{n->n.id==target} && graph.linked(story,target)==linked)
+                require(graph.canEdit&&graph.nodes.any{n->n.id==target}&&graph.linked(story,target)==linked)
+                if(operation!=null&&reviewed!=null)require(graph.confirmsEdit(operation,reviewed,target,expected,linked))
             }
         }
+        if(operation==null||reviewed==null||result is PulseResult.Success)return result
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayReadReceipt())return result
+        val fresh=starlinkGraph(owner,story,null)
+        if(fresh is PulseResult.Success&&fresh.value.confirmsEdit(operation,reviewed,target,expected,linked))return fresh
+        return result
+    }
 
     suspend fun anuxeveDmReceipts(owner:String,after:String):PulseResult<app.pulse.protocol.AnuxeveDmReceiptPage> =
         get("/api/anuxeve/dm-deletion/receipts?after="+anuxeveQuery(after), fresh = true){
