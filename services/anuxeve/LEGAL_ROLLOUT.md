@@ -152,3 +152,22 @@ Full erasure still needs the authorized coordinator that invokes this
 primitive, fencing for remaining in-flight/background mutations, coverage
 for public and community messages and moderation records, derivative copies
 and backups, and an approved retention and completion process.
+
+
+### Read-only residual inventory
+
+The private `account-erasure-inventory` service command runs only the
+inventory, not the server or any deletion worker. Use a dedicated
+least-privilege database connection through
+`ANUXEVE_ERASURE_AUDIT_DATABASE_URL`. Supply one JSON object on standard input
+with exactly `ownerId` and `operationId` from the reviewed request; do not put
+them or database credentials on the command line. The command matches an
+existing processing review before reading any categories. It exits nonzero
+if the scope or consistent read-only snapshot could not be confirmed.
+
+The output only names categories observed and still present, and whether
+structural retained-thread markers exist. It prints no record identifiers,
+contents or counts. Billing, support and moderation observations are review
+items, not authorization to delete records. An empty presence list does
+not certify erasure, backups, retention, the absence of third-party copies
+or the absence of later writes.
