@@ -6,6 +6,7 @@ struct ProfileVerificationFeed: ViewModifier {
     let subject: String?
     let update: (WireVerificationBadge?) -> Void
     @Environment(\.scenePhase) private var phase
+    @State private var visibleUntil: ContinuousClock.Instant?
 
     private struct FeedKey: Equatable {
         let scope: PulseProfileSignedScope?
@@ -22,18 +23,34 @@ struct ProfileVerificationFeed: ViewModifier {
         content
             .task(id: FeedKey(scope: scope, phase: phase, ready: session.ready)) {
                 guard !Task.isCancelled else { return }
-                update(nil)
+                clear()
                 guard let activeScope = scope, phase == .active, session.ready else { return }
-                let client = session.api
+                let client = session.api, clock = ContinuousClock()
                 while !Task.isCancelled && scope == activeScope && phase == .active {
+                    let started = clock.now
                     let mark = try? await client.profileVerification(subject: activeScope.subject)
                     guard !Task.isCancelled, scope == activeScope, phase == .active, session.ready else { return }
-                    update(mark)
-                    do { try await Task.sleep(for: .seconds(30)) } catch { return }
+                    let deadline = started.advanced(by: .seconds(30))
+                    if let mark, deadline > clock.now {
+                        visibleUntil = deadline
+                        update(mark)
+                    } else { clear() }
+                    let next = max(started.advanced(by: .seconds(20)), clock.now.advanced(by: .seconds(1)))
+                    do { try await clock.sleep(until: next, tolerance: .zero) } catch { return }
                 }
             }
-            .onChange(of: scope) { _, _ in update(nil) }
-            .onDisappear { update(nil) }
+            .task(id: visibleUntil) {
+                guard let deadline = visibleUntil else { return }
+                do { try await ContinuousClock().sleep(until: deadline, tolerance: .zero) } catch { return }
+                if !Task.isCancelled, visibleUntil == deadline { clear() }
+            }
+            .onChange(of: scope) { _, _ in clear() }
+            .onDisappear { clear() }
+    }
+
+    private func clear() {
+        visibleUntil = nil
+        update(nil)
     }
 }
 

@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -10,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,21 +39,33 @@ internal fun currentProfileVerification(repository: PulseRepository, subject: St
     val account = remember(repository, epoch, subject) { repository.boundMembership() } ?: return null
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var badge by remember(account, epoch, subject) { mutableStateOf<VerificationBadge?>(null) }
+    var visibleUntil by remember(account, epoch, subject) { mutableLongStateOf(0L) }
+    LaunchedEffect(visibleUntil) {
+        val deadline = visibleUntil
+        if (deadline == 0L) return@LaunchedEffect
+        delay((deadline - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (visibleUntil == deadline) { badge = null; visibleUntil = 0L }
+    }
     LaunchedEffect(account, epoch, subject, lifecycle) {
         if (subject.isBlank() || epoch == null) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             try {
                 while (repository.attachmentSessionKey() == epoch && account.attachmentSessionKey() == epoch) {
+                    val started = SystemClock.elapsedRealtime()
                     val fresh = account.profileVerification(subject).getOrNull()
                     currentCoroutineContext().ensureActive()
-                    if (repository.attachmentSessionKey() != epoch || account.attachmentSessionKey() != epoch) break
-                    badge = fresh
-                    delay(30_000)
+                    if (repository.attachmentSessionKey() != epoch || account.attachmentSessionKey() != epoch ||
+                        !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) break
+                    val deadline = started + 30_000L
+                    badge = fresh?.takeIf { deadline > SystemClock.elapsedRealtime() }
+                    visibleUntil = if (badge == null) 0L else deadline
+                    delay((started + 20_000L - SystemClock.elapsedRealtime()).coerceAtLeast(1_000L))
                 }
-            } finally { badge = null }
+            } finally { badge = null; visibleUntil = 0L }
         }
     }
-    return badge.takeIf { account.attachmentSessionKey() == epoch }
+    return badge.takeIf { account.attachmentSessionKey() == epoch &&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && visibleUntil > SystemClock.elapsedRealtime() }
 }
 
 /** Community gets a gold rim; Premium a violet rim with a finite reflection. */
