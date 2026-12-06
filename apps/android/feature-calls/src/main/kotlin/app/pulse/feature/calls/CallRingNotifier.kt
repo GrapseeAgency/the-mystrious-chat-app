@@ -99,6 +99,43 @@ object CallRingNotifier {
         }
     }
 
+    /**
+     * A fresh signed receipt can shorten an existing tray alert without
+     * rebuilding it, waking the screen, or alerting a second time.
+     */
+    fun shortenDeliveredNative(context: Context, alert: NativeCallAlert, confirmedUntil: Long, isCurrent: () -> Boolean) {
+        if (confirmedUntil >= alert.expiresMs) return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val tag = NATIVE_TAG + alert.identityDigest()
+        synchronized(lock) {
+            val now = System.currentTimeMillis()
+            if (!isCurrent() || alert.expiresMs <= now || (retired[tag] ?: 0L) > now) return
+            presented.entries.removeAll { it.value.retainUntil <= now }
+            val existing = presented[tag]
+            if (existing != null && existing.until <= confirmedUntil) return
+            if (existing == null && presented.size >= 256) {
+                presented.entries.minByOrNull { it.value.retainUntil }?.key?.let(presented::remove)
+            }
+            presented[tag] = PresentedRing(confirmedUntil, maxOf(alert.expiresMs, existing?.retainUntil ?: 0L))
+            if (confirmedUntil <= now) {
+                runCatching { nm.cancel(tag, 0) }
+            } else {
+                scheduleExactExpiry(nm, tag, confirmedUntil, now)
+            }
+        }
+    }
+
+    private fun scheduleExactExpiry(nm: NotificationManager, tag: String, until: Long, now: Long) {
+        main.postDelayed({
+            synchronized(lock) {
+                val observed = presented[tag]
+                if (observed?.until == until || observed == null) {
+                    runCatching { nm.cancel(tag, 0) }
+                }
+            }
+        }, until - now)
+    }
+
     fun ensureChannel(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -224,13 +261,7 @@ object CallRingNotifier {
                     if (until > now && Build.VERSION.SDK_INT < Build.VERSION_CODES.O &&
                         (presented[tag] == null || previous?.until != until)
                     ) {
-                        main.postDelayed({
-                            synchronized(lock) {
-                                if (presented[tag]?.until == until || presented[tag] == null) {
-                                    runCatching { nm.cancel(tag, 0) }
-                                }
-                            }
-                        }, until - now)
+                        scheduleExactExpiry(nm, tag, until, now)
                     }
                     if (presented[tag] == null && presented.size >= 256) {
                         presented.entries.minByOrNull { it.value.retainUntil }?.key?.let(presented::remove)

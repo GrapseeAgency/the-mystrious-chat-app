@@ -94,23 +94,38 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
             repository.viewerId==owner && repository.attachmentSessionKey()==epoch &&
             repo.attachmentSessionKey()==epoch && PulseEndpoints.gatewayHttpUrl==gateway
         if(!current())return
-        val rings=app.pulse.feature.calls.CallRingNotifier.deliveredNative(this,owner,gateway)
-        for(alert in rings){
+        val notifier = app.pulse.feature.calls.CallRingNotifier
+        val rings = notifier.deliveredNative(this, owner, gateway).sortedBy { it.expiresMs }
+        // Retract known expirations before any possibly slow signed read.
+        val now = System.currentTimeMillis()
+        val (expired, remaining) = rings.partition { it.expiresMs <= now }
+        expired.forEach { notifier.retractNative(this, it, ::current) }
+        val budget = android.os.SystemClock.elapsedRealtime() + 2_000
+        for (alert in remaining) {
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if(!current())return
-            if(alert.expiresMs<=System.currentTimeMillis()){
-                app.pulse.feature.calls.CallRingNotifier.retractNative(this,alert,::current)
+            if (!current()) return
+            val timeLeft = alert.expiresMs - System.currentTimeMillis()
+            if (timeLeft <= 0) {
+                notifier.retractNative(this, alert, ::current)
                 continue
             }
-            val state=try{repo.nativeCallAlertState(alert)}
-            catch(cancelled:kotlinx.coroutines.CancellationException){
+            val budgetLeft = budget - android.os.SystemClock.elapsedRealtime()
+            if (budgetLeft < 100) break
+            if (timeLeft < 100) continue
+            val cap = minOf(900L, timeLeft, budgetLeft)
+            val proof = try {
+                kotlinx.coroutines.withTimeoutOrNull(cap) { repo.nativeCallAlertState(alert) }
+            } catch (_: kotlinx.coroutines.CancellationException) {
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 return
-            }catch(_:Exception){continue}
-            // Null is a scoped receipt only on Success. Network, auth and
-            // generic not-found errors never permit removing an unexpired alert.
-            if(current() && state.isSuccess && state.getOrNull()==null)
-                app.pulse.feature.calls.CallRingNotifier.retractNative(this,alert,::current)
+            } catch (_: Exception) { continue }
+            if (!current()) return
+            // Only an exact signed response can retract or shorten a live hint.
+            if (proof?.isSuccess == true) {
+                val until = proof.getOrNull()
+                if (until == null) notifier.retractNative(this, alert, ::current)
+                else notifier.shortenDeliveredNative(this, alert, until, ::current)
+            }
         }
     }
 
