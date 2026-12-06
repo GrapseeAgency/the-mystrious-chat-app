@@ -2930,6 +2930,37 @@ private fun AccessibilitySection(
 
 // DATA & STORAGE
 
+/** Scale marks describe configured dimensions, not the size of a particular file. */
+@Composable
+private fun PhotoEncodingRuler(edge: Int, reference: Int, ink: Color) {
+    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(20.dp)) {
+        if (reference <= 0 || size.width <= 10.dp.toPx()) return@Canvas
+        val inset = 5.dp.toPx()
+        val width = size.width - 2 * inset
+        val y = size.height * .40f
+        fun point(fraction: Float, dy: Float = 0f) =
+            androidx.compose.ui.geometry.Offset(inset + width * fraction, y + dy.dp.toPx())
+        drawLine(ink.copy(alpha = .32f), point(0f), point(1f), .85.dp.toPx())
+        for (tick in 0..4) {
+            val mark = tick / 4f
+            drawLine(ink.copy(alpha = .52f), point(mark, 3f), point(mark, 6f), .8.dp.toPx())
+        }
+        val active = (edge.toFloat() / reference).coerceIn(0f, 1f)
+        drawLine(ink.copy(alpha = .87f), point(0f), point(active), 1.5.dp.toPx(),
+            androidx.compose.ui.graphics.StrokeCap.Round)
+        val center = point(active)
+        val r = 3.dp.toPx()
+        val facet = androidx.compose.ui.graphics.Path().apply {
+            moveTo(center.x, center.y - r)
+            lineTo(center.x + r, center.y)
+            lineTo(center.x, center.y + r)
+            lineTo(center.x - r, center.y)
+            close()
+        }
+        drawPath(facet, ink)
+    }
+}
+
 @Composable
 private fun DataSection(
     photoDownload:String,photoDownloadSaveFailed:Boolean,onPhotoDownload:(String)->Unit,
@@ -2955,9 +2986,18 @@ private fun DataSection(
     }
     SettingsGroup("Media quality"){
         SettingsPickerBlock(glyph="LImage",title="Photos you send",
-            caption="Data saver sends smaller images. More detail uses more data. GIFs and other files are unchanged."){
+            caption="Controls how ordinary photos are prepared before sending. GIFs and other files are unchanged."){
             SettingsPillPicker(value=photoQuality,options=listOf("saver" to "Data saver","balanced" to "Balanced","detail" to "More detail"),
                 glyphFor={"LImage"},onChange=onPhotoQuality)
+        }
+        val currentQuality = app.pulse.ui.media.ChatPhotoQuality.from(photoQuality)
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Text("Longest edge: up to ${currentQuality.maxEdge} px", color = BotanicalChrome.text,
+                style = MaterialTheme.typography.bodySmall)
+            Text("JPEG quality setting: ${currentQuality.jpeg}%", color = settingsSecondaryInk,
+                style = MaterialTheme.typography.labelSmall)
+            PhotoEncodingRuler(currentQuality.maxEdge,
+                app.pulse.ui.media.ChatPhotoQuality.entries.maxOf { it.maxEdge }, BotanicalChrome.accent)
         }
         if(photoQualityFailed)Text("Couldn't save photo quality.",color=SubPageInk.Rose400,fontSize=12.sp)
     }
@@ -2967,6 +3007,15 @@ private fun DataSection(
             SettingsPillPicker(value=photoDownload,options=listOf("any" to "Any network","unmetered" to "Unmetered","manual" to "Manually"),
                 glyphFor={"LImage"},onChange=onPhotoDownload)
         }
+        val eligible = app.pulse.ui.media.LocalChatUnmetered.current.eligible
+        val now = when (photoDownload) {
+            "any" -> "Eligible photos can load without a tap on any connection."
+            "unmetered" -> if (eligible) "Unmetered connection detected. Eligible photos can load automatically."
+                else "No unmetered connection confirmed. Tap to load an individual photo."
+            else -> "Automatic loading is off. Tap an individual photo to load it."
+        }
+        Text(now, color = settingsSecondaryInk, style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
         if(photoDownloadSaveFailed)Text("Couldn't save the photo download setting.",color=SubPageInk.Rose400,fontSize=12.sp)
     }
     var stats by remember(repository, viewerId) { mutableStateOf<UserStats?>(null) }

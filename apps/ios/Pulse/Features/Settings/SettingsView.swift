@@ -62,6 +62,7 @@ struct SettingsView: View {
     @Environment(\.colorSchemeContrast) private var systemContrast
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.chatPhotoEnvironment) private var effectivePhotoSettings
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
     private var settingsAccent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
@@ -1465,13 +1466,29 @@ struct SettingsView: View {
                 get:{prefs.chatPhotoQuality.rawValue},
                 set:{if let quality=ChatPhotoQuality(rawValue:$0){prefs.setChatPhotoQuality(quality)}}
             ),options:[("saver","Data saver"),("balanced","Balanced"),("detail","More detail")])
-            Text("Affects chat photos, not GIFs or documents.").font(.caption).foregroundStyle(.secondary)
+            Text("Affects ordinary photos you send, not GIFs or documents.").font(.caption).foregroundStyle(.secondary)
+            let quality = prefs.chatPhotoQuality
+            Text("Longest edge: up to \(Int(quality.maxEdge)) px").font(.footnote)
+            Text("JPEG quality setting: \(Int((quality.compression * 100).rounded()))%")
+                .font(.caption).foregroundStyle(.secondary)
+            PhotoEncodingRuler(edge: quality.maxEdge, reference: max(ChatPhotoQuality.detail.maxEdge, ChatPhotoQuality.balanced.maxEdge),
+                               ink: settingsAccent)
+                .frame(height: 20).accessibilityHidden(true)
             settingsChoices("Automatically load chat photos",selection:Binding(
                 get:{prefs.chatPhotoPolicy.rawValue},
                 set:{if let policy=ChatPhotoPolicy(rawValue:$0){prefs.setChatPhotoPolicy(policy)}}
             ),options:[("any","Any network"),("unmetered","Unmetered"),("manual","Manually")])
             Text("Applies to full-size chat photos on this device. With Unmetered, loading on another network requires an explicit tap. GIFs, files, and view-once media always need a tap.")
                 .font(.caption).foregroundStyle(.secondary)
+            let behavior: String = switch prefs.chatPhotoPolicy {
+            case .any: "Eligible photos can load without a tap on any connection."
+            case .manual: "Automatic loading is off. Tap an individual photo to load it."
+            case .unmetered:
+                effectivePhotoSettings.policy == .unmetered && effectivePhotoSettings.path.eligible
+                    ? "Unmetered connection detected. Eligible photos can load automatically."
+                    : "No unmetered connection confirmed. Tap to load an individual photo."
+            }
+            Text(behavior).font(.caption).foregroundStyle(.secondary)
             // R5-A Item 4 - the footprint tiles sit ABOVE the SQLite line
             // (web order: "Your footprint" section, then the local-data rows).
             footprintSection
@@ -4165,6 +4182,42 @@ private struct NativeLegacyInvitationPanel: View {
 // One semantic system toggle over an authored jewel face. A failed or pending
 // write never advances the art unless its existing bound value changes.
 /// The rail shows the pattern's scheduled impacts, not a hardware receipt.
+private struct PhotoEncodingRuler: View {
+    let edge: CGFloat
+    let reference: CGFloat
+    let ink: Color
+    var body: some View {
+        Canvas { context, size in
+            guard reference > 0, size.width > 10 else { return }
+            let width = size.width - 10
+            let y = size.height * 0.40
+            func point(_ fraction: CGFloat, _ dy: CGFloat = 0) -> CGPoint {
+                CGPoint(x: 5 + width * fraction, y: y + dy)
+            }
+            var rule = Path()
+            rule.move(to: point(0)); rule.addLine(to: point(1))
+            context.stroke(rule, with: .color(ink.opacity(0.32)), lineWidth: 0.85)
+            var marks = Path()
+            for tick in 0...4 {
+                let division = CGFloat(tick) / 4
+                marks.move(to: point(division, 3)); marks.addLine(to: point(division, 6))
+            }
+            context.stroke(marks, with: .color(ink.opacity(0.52)), lineWidth: 0.8)
+            let center = point(min(1, max(0, edge / reference)))
+            var measured = Path()
+            measured.move(to: point(0)); measured.addLine(to: center)
+            context.stroke(measured, with: .color(ink.opacity(0.87)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+            var facet = Path()
+            facet.move(to: CGPoint(x: center.x, y: center.y - 3))
+            facet.addLine(to: CGPoint(x: center.x + 3, y: center.y))
+            facet.addLine(to: CGPoint(x: center.x, y: center.y + 3))
+            facet.addLine(to: CGPoint(x: center.x - 3, y: center.y))
+            facet.closeSubpath()
+            context.fill(facet, with: .color(ink))
+        }
+    }
+}
+
 private struct SettingsAlertVibrationTrace: View {
     let pattern: PulseMessageVibration
     let started: ContinuousClock.Instant?
