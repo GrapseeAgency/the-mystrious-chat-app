@@ -62,3 +62,26 @@ A repository snapshot may be historical. An operator must verify the authoritati
 ### Native video story transport
 
 The Go gateway advertises `nativeVideoStoriesVersion: 1` in health. Native clients that can play MP4 can opt in with `includeVideo=1` on the story feed. Existing clients still receive only text and photos. A signed-in client stages an MP4 (up to 10 MiB) at `POST /api/stories/video-upload`, using the same owned upload-key contract, then publishes via `POST /api/stories` with the receipt’s `videoPath` and its original publication identity. Photo publication continues to use `imagePath`. Video and photo stories share the same account audience, blocked-viewer checks, quota, receipts, and expiry policy. Playback range requests reauthorize at the existing story media endpoint. The native app picker, playback lifecycle, device acceptance, and production schema application are separate work.
+
+### Match chat history to verified accounts
+
+The optional `--account-map /secure/location/links.json` argument checks an
+operator-prepared map against the SHA-256 from the **same standalone backup**.
+The private JSON object has exactly three fields: `version` (integer `1`),
+`snapshot_sha256` (the backup digest), and `accounts` (a list of objects, each
+with exactly `legacy_id` and `go_account_id`). Go account IDs follow the current
+signup format: 32 lowercase hexadecimal characters. The file is capped at
+32 MiB. Never commit it or attach it to a chat.
+
+Repeated source or target IDs fail closed. The report counts unlinked legacy
+accounts, participant rows, message authors, blocked relationships and story
+owners without printing identifiers or opening PostgreSQL. Unknown source IDs
+also fail the coverage check. A complete map means coverage only: the operator
+must independently verify that each destination exists and is controlled by the
+same person. Usernames and email similarity are not proof. Exit 1 can mean
+incomplete map coverage; malformed or snapshot-mismatched inputs exit 2. The
+original inspection behavior is unchanged when no map is supplied.
+
+No ownership is inferred, no rows are written, and the report never authorizes
+an import or redirect. Reconcile media and unsupported record families and
+approve an isolated rehearsal separately before considering a production cutover.
