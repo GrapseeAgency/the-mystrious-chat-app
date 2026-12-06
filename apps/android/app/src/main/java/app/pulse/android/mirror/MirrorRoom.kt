@@ -5187,6 +5187,8 @@ private fun MirrorBubbleRow(
                                                 current.filePath != message.filePath || current.isDeleted || current.viewOnce ||
                                                 current.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true ||
                                                 (current.expiresAtRaw != null && current.expiresAtEpochMs == null)) return@launch
+                                            account.confirmChatDocumentHandoff(current, prepared).getOrThrow()
+                                            if (!mayOpen()) return@launch
                                             val intent = if (share) app.pulse.feature.chat.MediaSupport.buildShareIntent(
                                                 documentContext, prepared.path, prepared.mime, null
                                             ) else app.pulse.feature.chat.MediaSupport.buildOpenIntent(

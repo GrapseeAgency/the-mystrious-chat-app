@@ -1787,8 +1787,10 @@ class ChatRoomViewModel @Inject constructor(
     private fun documentVisible(message: Message): Boolean {
         val current = messages.value.firstOrNull { it.id == message.id }
         return documentRepository?.attachmentSessionKey() != null && conversationId == message.conversationId &&
-            current != null && current.filePath == message.filePath && !current.isDeleted && !current.viewOnce &&
-            (current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+            current != null && current.kind == Message.Kind.FILE && current.conversationId == message.conversationId &&
+            current.threadRootId == message.threadRootId && current.filePath == message.filePath &&
+            !current.isDeleted && !current.viewOnce &&
+            (current.expiresAtRaw == null || current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } == true)
     }
 
     fun openFile(message: Message, share: Boolean) {
@@ -1812,10 +1814,23 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
-    fun claimOpenedFile(file: FileReady): Boolean {
+    suspend fun claimOpenedFile(file: FileReady): Boolean {
         if (_state.value.openedFile != file) return false
-        _state.value = _state.value.copy(openedFile = null)
-        return documentVisible(file.message).also { if (!it) file.copy.discard() }
+        var claimed = false
+        try {
+            if (!documentVisible(file.message)) return false
+            val proof = documentRepository?.confirmChatDocumentHandoff(file.message, file.copy)
+            if (_state.value.openedFile != file || !documentVisible(file.message)) return false
+            if (proof?.isSuccess != true) {
+                notify("Document access could not be confirmed.", isError = true)
+                return false
+            }
+            claimed = true
+            return true
+        } finally {
+            if (_state.value.openedFile == file) _state.value = _state.value.copy(openedFile = null)
+            if (!claimed) file.copy.discard()
+        }
     }
 
     fun cancelDocumentOpen() {

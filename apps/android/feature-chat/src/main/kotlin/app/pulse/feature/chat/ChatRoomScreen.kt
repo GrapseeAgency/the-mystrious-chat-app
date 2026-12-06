@@ -560,6 +560,9 @@ fun ChatRoomScreen(
             viewModel.cancelDocumentOpen(); return@LaunchedEffect
         }
         if (!viewModel.claimOpenedFile(file)) return@LaunchedEffect
+        if (!documentLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            file.copy.discard(); return@LaunchedEffect
+        }
         runCatching {
             val intent = if (file.share) {
                 MediaSupport.buildShareIntent(context, file.path, file.mime, null)

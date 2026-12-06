@@ -470,8 +470,10 @@ class ThreadViewModel @Inject constructor(
         val current = if (message.id == rootId) parent.value else replies.value.firstOrNull { it.id == message.id }
         return documentRepository?.attachmentSessionKey() != null && conversationId == message.conversationId &&
             !_state.value.unavailable && threadRootAvailable(parent.value, conversationId, rootId) &&
-            current != null && current.filePath == message.filePath && !current.isDeleted && !current.viewOnce &&
-            (current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
+            current != null && current.kind == Message.Kind.FILE && current.conversationId == message.conversationId &&
+            current.threadRootId == message.threadRootId && current.filePath == message.filePath &&
+            !current.isDeleted && !current.viewOnce &&
+            (current.expiresAtRaw == null || current.expiresAtEpochMs?.let { it > System.currentTimeMillis() } == true)
     }
 
     fun openFile(message: Message, share: Boolean) {
@@ -495,10 +497,23 @@ class ThreadViewModel @Inject constructor(
         }
     }
 
-    fun claimOpenedFile(file: FileReady): Boolean {
+    suspend fun claimOpenedFile(file: FileReady): Boolean {
         if (_state.value.openedFile != file) return false
-        _state.value = _state.value.copy(openedFile = null)
-        return documentVisible(file.message).also { if (!it) file.copy.discard() }
+        var claimed = false
+        try {
+            if (!documentVisible(file.message)) return false
+            val proof = documentRepository?.confirmChatDocumentHandoff(file.message, file.copy)
+            if (_state.value.openedFile != file || !documentVisible(file.message)) return false
+            if (proof?.isSuccess != true) {
+                notify("Document access could not be confirmed.", isError = true)
+                return false
+            }
+            claimed = true
+            return true
+        } finally {
+            if (_state.value.openedFile == file) _state.value = _state.value.copy(openedFile = null)
+            if (!claimed) file.copy.discard()
+        }
     }
 
     fun cancelDocumentOpen() {
@@ -755,6 +770,9 @@ fun ThreadScreen(
             viewModel.cancelDocumentOpen(); return@LaunchedEffect
         }
         if (!viewModel.claimOpenedFile(file)) return@LaunchedEffect
+        if (!documentLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+            file.copy.discard(); return@LaunchedEffect
+        }
         runCatching {
             val intent = if (file.share) {
                 MediaSupport.buildShareIntent(context, file.path, file.mime, null)

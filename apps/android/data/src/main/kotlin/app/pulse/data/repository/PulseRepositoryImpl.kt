@@ -4525,6 +4525,26 @@ class PulseRepositoryImpl constructor(
             override fun boundChatDocuments(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
             override suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<app.pulse.domain.repository.ChatDocumentCopy> =
                 fetchChatAttachment(binding, message, audio = false)
+            override suspend fun confirmChatDocumentHandoff(message: app.pulse.domain.model.Message,
+                copy: app.pulse.domain.repository.ChatDocumentCopy): Result<Unit> {
+                val copyScope = PrivateRoomCopies.scope(binding.account.gateway, binding.account.owner, binding.credential)
+                fun current() = signedGatewayCurrent(binding) && foregroundProcess() && PrivateRoomCopies.available(copyScope) &&
+                    !message.isDeleted && !message.viewOnce && message.kind == app.pulse.domain.model.Message.Kind.FILE &&
+                    !message.id.startsWith("local_") &&
+                    (message.expiresAtRaw == null || message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } == true)
+                fun unavailable() = Result.failure<Unit>(IllegalStateException("Document access could not be confirmed."))
+                if (!current() || copy.mime.startsWith("audio/")) return unavailable()
+                val proof = kotlinx.coroutines.withTimeoutOrNull(3_500L) {
+                    inSignedGateway(binding) {
+                        it.confirmDownloadedRoomAttachment(binding.account.owner, message.conversationId,
+                            message.id, copy.mime, copy.byteLength, copy.digest)
+                    }
+                }
+                if (!current() || proof == null) return unavailable()
+                return signedGatewayResult(proof).mapCatching { end ->
+                    check(end == null || end > System.currentTimeMillis()) { "Document access expired." }
+                }
+            }
         }
     }
 

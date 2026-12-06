@@ -531,8 +531,8 @@ enum PulseMediaOpener {
 
     /// Read the exact message through the room endpoint even when cached wire
     /// data still carries a legacy upload filename. Never chase that filename.
-    nonisolated static func scopedDocument(_ message: WireChatMessage, client: PulseAPIClient) async throws -> URL {
-        try await scopedAttachment(message, client: client, audio: false).url
+    nonisolated static func scopedDocument(_ message: WireChatMessage, client: PulseAPIClient) async throws -> ReviewedAttachment {
+        try await scopedAttachment(message, client: client, audio: false)
     }
 
     nonisolated static func scopedVoice(_ message: WireChatMessage, client: PulseAPIClient) async throws -> ReviewedAttachment {
@@ -872,6 +872,7 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
         let scope: PulseProfileSignedScope
         let message: String
         let path: String
+        let parent: String?
         let expiry: String?
     }
     @ObservedObject var session: PulseSession
@@ -881,6 +882,8 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
     @State private var task: Task<Void, Never>?
     @State private var attempt: UUID?
     @State private var target: QuickLookTarget?
+    @State private var previewWatch: Task<Void, Never>?
+    @State private var previewUntil: TimeInterval = 0
     @State private var failure = false
 
     private var source: Source? {
@@ -890,16 +893,22 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
               let path = message.filePath,
               let signed = PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
                                                    subject: message.conversationId) else { return nil }
-        return Source(scope: signed, message: message.id, path: path, expiry: message.expiresAt)
+        return Source(scope: signed, message: message.id, path: path, parent: message.parentId, expiry: message.expiresAt)
     }
 
     var body: some View {
         Button(action: open) { label(attempt != nil) }
             .buttonStyle(.plain)
-            .disabled(attempt != nil || source == nil)
+            .disabled(attempt != nil || target != nil || source == nil)
             .accessibilityValue(attempt == nil ? "" : "Downloading")
-            .sheet(item: $target) { item in
-                QuickLookView(url: item.url)
+            .sheet(item: $target, onDismiss: stopPreviewWatch) { item in
+                Group {
+                    if target?.id == item.id, ProcessInfo.processInfo.systemUptime < previewUntil, stillOwnsDocument() {
+                        QuickLookView(url: item.url)
+                    } else {
+                        Text("Document access is no longer available.")
+                    }
+                }
                     .ignoresSafeArea()
                     .onAppear { session.setTransientReadObscured(item.id, true) }
                     .onDisappear {
@@ -907,11 +916,21 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
                         try? FileManager.default.removeItem(at: item.url.deletingLastPathComponent())
                     }
             }
-            .alert("Couldn't download the file", isPresented: $failure) { Button("OK", role: .cancel) {} }
+            .alert("Document access could not be confirmed", isPresented: $failure) { Button("OK", role: .cancel) {} }
             .onChange(of: source) { _, _ in retire() }
             .onDisappear { retire() }
             .onReceive(session.messageVisibilityClock) { _ in
                 if target != nil && !stillOwnsDocument() { retire() }
+            }
+            .task(id: previewUntil) {
+                let end = previewUntil
+                guard end > 0, let id = target?.id else { return }
+                let remaining = max(0, end - ProcessInfo.processInfo.systemUptime)
+                do { try await Task.sleep(for: .seconds(remaining)) } catch { return }
+                if !Task.isCancelled, target?.id == id, previewUntil == end {
+                    retire()
+                    failure = true
+                }
             }
             .task(id: message.expiresAt) {
                 guard let timestamp = message.expiresAt, let expiry = PulseFormat.date(timestamp) else { return }
@@ -924,16 +943,21 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
     }
 
     private func stillOwnsDocument() -> Bool {
-        guard let source, let current = try? session.store?.message(id: source.message),
-              current.conversationId == message.conversationId, current.parentId == message.parentId,
+        guard let source, let store = session.store, (try? store.isDmRetired(source.scope.subject)) == false,
+              let current = try? store.message(id: source.message),
+              current.conversationId == source.scope.subject, current.parentId == source.parent,
               current.kind == "file", current.deletedAt == nil, current.viewOnce != true, current.filePath == source.path,
+              current.expiresAt == source.expiry,
               current.expiresAt.map({ PulseFormat.date($0).map { $0 > Date() } ?? false }) ?? true else { return false }
-        if let root = current.parentId, session.threadAccessDenied(rootId: root) { return false }
+        if let root = source.parent {
+            guard !session.threadAccessDenied(rootId: root), let parent = try? store.message(id: root),
+                  PulseRemediationLogic.threadRootAvailable(parent, roomId: source.scope.subject, rootId: root) else { return false }
+        }
         return true
     }
 
     private func open() {
-        guard task == nil, let source else { return }
+        guard task == nil, target == nil, let source, stillOwnsDocument() else { return }
         let client = session.api
         let identity = UUID()
         let snapshot = message
@@ -946,18 +970,65 @@ struct SignedChatDocumentButton<LabelContent: View>: View {
                 if let local { try? FileManager.default.removeItem(at: local.deletingLastPathComponent()) }
             }
             do {
-                local = try await PulseMediaOpener.scopedDocument(snapshot, client: client)
-                guard !Task.isCancelled, attempt == identity, self.source == source, let prepared = local else { return }
-                guard stillOwnsDocument() else { return }
-                target = QuickLookTarget(url: prepared)
+                let prepared = try await PulseMediaOpener.scopedDocument(snapshot, client: client)
+                local = prepared.url
+                guard !Task.isCancelled, attempt == identity, self.source == source, stillOwnsDocument() else { return }
+                let end = try await confirmPreview(prepared, client: client, source: source)
+                guard !Task.isCancelled, attempt == identity, self.source == source, stillOwnsDocument() else { return }
+                let preview = QuickLookTarget(url: prepared.url)
+                previewUntil = end
+                target = preview
                 local = nil
+                watchPreview(preview.id, prepared, client: client, source: source)
             } catch {
                 if !Task.isCancelled, attempt == identity, self.source == source { failure = true }
             }
         }
     }
 
+    private func confirmPreview(_ reviewed: PulseMediaOpener.ReviewedAttachment, client: PulseAPIClient,
+                                source: Source) async throws -> TimeInterval {
+        let requestedAt = ProcessInfo.processInfo.systemUptime
+        let permission = try await client.confirmDownloadedRoomAttachment(room: source.scope.subject, message: source.message,
+            mime: reviewed.mime, length: reviewed.byteLength, digest: reviewed.digest, timeoutCap: 3.5)
+        try Task.checkCancellation()
+        let now = ProcessInfo.processInfo.systemUptime
+        let expiry = [permission, source.expiry.flatMap(PulseFormat.date)].compactMap { $0 }.min()
+        let end = min(requestedAt + 8, now + max(0, min(8, expiry?.timeIntervalSinceNow ?? 8)))
+        guard now < end else { throw CocoaError(.fileReadNoPermission) }
+        return end
+    }
+
+    private func watchPreview(_ id: UUID, _ reviewed: PulseMediaOpener.ReviewedAttachment,
+                              client: PulseAPIClient, source: Source) {
+        previewWatch?.cancel()
+        previewWatch = Task {
+            while !Task.isCancelled, target?.id == id {
+                let delay = max(1, min(4.5, previewUntil - ProcessInfo.processInfo.systemUptime - 3.5))
+                do {
+                    try await Task.sleep(for: .seconds(delay))
+                    guard !Task.isCancelled, target?.id == id, self.source == source else { return }
+                    guard stillOwnsDocument(), ProcessInfo.processInfo.systemUptime < previewUntil else {
+                        retire(); return
+                    }
+                    let end = try await confirmPreview(reviewed, client: client, source: source)
+                    guard !Task.isCancelled, target?.id == id, self.source == source,
+                          stillOwnsDocument(), ProcessInfo.processInfo.systemUptime < previewUntil else { return }
+                    previewUntil = end
+                } catch {
+                    if !Task.isCancelled, target?.id == id { retire(); failure = true }
+                    return
+                }
+            }
+        }
+    }
+
+    private func stopPreviewWatch() {
+        previewWatch?.cancel(); previewWatch = nil; previewUntil = 0
+    }
+
     private func retire() {
+        stopPreviewWatch()
         task?.cancel(); task = nil; attempt = nil; failure = false
         if let target {
             session.setTransientReadObscured(target.id, false)

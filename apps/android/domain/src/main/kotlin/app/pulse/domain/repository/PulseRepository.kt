@@ -1015,6 +1015,8 @@ interface PulseRepository {
     fun boundChatDocuments(): PulseRepository? = null
     suspend fun openChatDocument(message: app.pulse.domain.model.Message): Result<ChatDocumentCopy> =
         Result.failure(IllegalStateException("Document unavailable."))
+    suspend fun confirmChatDocumentHandoff(message: app.pulse.domain.model.Message, copy: ChatDocumentCopy): Result<Unit> =
+        Result.failure(IllegalStateException("Document unavailable."))
 
     /** Private playback copies never receive a FileProvider hand-off. */
     fun boundChatAudio(): PulseRepository? = null

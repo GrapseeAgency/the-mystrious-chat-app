@@ -710,6 +710,9 @@ internal fun MirrorThreadSheet(
                 copy = prepared
                 ensureActive()
                 if (!owns()) return@launch
+                account.confirmChatDocumentHandoff(message, prepared).getOrThrow()
+                ensureActive()
+                if (!owns()) return@launch
                 recoveryClipboardContext.startActivity(app.pulse.feature.chat.MediaSupport.buildOpenIntent(
                     recoveryClipboardContext, prepared.path, prepared.mime))
                 copy = null
