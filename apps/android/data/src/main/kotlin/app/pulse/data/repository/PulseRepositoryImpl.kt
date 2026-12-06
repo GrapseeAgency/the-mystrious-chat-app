@@ -2852,10 +2852,16 @@ class PulseRepositoryImpl constructor(
             override fun boundProfileRooms():PulseRepository?=this.takeIf{signedGatewayCurrent(binding)}
             override suspend fun profileRooms(peer:String):Result<List<Conversation>>{
                 if(!active()||peer.isBlank()||peer==owner)return Result.failure(unavailable())
-                val result=signedGatewayResult(inSignedGateway(binding){it.conversations(owner)})
+                val result=refreshBoundConversations(binding,::active)
+                if(result.isFailure)return Result.failure(requireNotNull(result.exceptionOrNull()))
+                if(!active())return Result.failure(unavailable())
+                val rows=conversationDao.observeAll().first().map{it.toDomain()}
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if(!active())return Result.failure(unavailable())
-                return result.mapCatching{page->page.conversations.filter{matches(it,peer,it.isGroup)}.map{it.toDomain(owner)}}
+                return Result.success(rows.filter{room->
+                    val ids=room.members.map{it.id}
+                    !room.isSelf&&owner in ids&&peer in ids&&ids.distinct().size==ids.size&&(room.isGroupish||ids.size==2)
+                })
             }
             override suspend fun confirmProfileRoom(peer:String,room:String,group:Boolean):Result<Conversation>{
                 if(!active()||peer.isBlank()||peer==owner||room.isBlank())return Result.failure(unavailable())
@@ -2904,9 +2910,18 @@ class PulseRepositoryImpl constructor(
         if (isGroup) return persistentConversationCreation(intent, owner, epoch,
             send = { api.createConversation(owner, members, true, normalizedName, it) },
             accept = { cacheConversation(it, owner, epoch) })
-        return when (val r = api.createConversation(owner, memberIds, false, name)) {
-            is PulseResult.Success -> Result.success(cacheConversation(r.value, owner, epoch))
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
+        val binding=captureSignedGateway()?.takeIf{it.account.owner==owner&&it.account.epoch==epoch}
+            ?: return Result.failure(IllegalStateException("Open the original signed-in account to start a direct chat."))
+        if(members.size!=2||members.any{it.isBlank()})return Result.failure(IllegalArgumentException("Choose one other person."))
+        val reply=inSignedGateway(binding){it.createConversation(owner,memberIds,false,name)}
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        requireSignedRoomRead(binding)
+        return when(reply){
+            is PulseResult.Success->try{
+                Result.success(cacheConversation(reply.value,owner,epoch,binding=binding))
+            }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+             catch(failure:Exception){Result.failure(failure)}
+            is PulseResult.Failure->Result.failure(apiExceptionOf(reply))
         }
     }
 

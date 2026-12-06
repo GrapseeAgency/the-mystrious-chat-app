@@ -1085,6 +1085,13 @@ class PulseApi(
         ) { raw ->
             val root = PulseJson.parseToJsonElement(raw)
             val row = PulseJson.decodeFromString(ConversationSummaryDto.serializer(), root.unwrapOrRoot("conversation").toString())
+            if (!isGroup) {
+                val expected=(memberIds+creatorId).toSet()
+                require(expected.size==2&&expected.none{it.isBlank()}&&row.id.isNotBlank()&&!row.isGroup&&
+                    row.isSelf!=true&&row.broadcastMode!=true&&row.members.size==2&&row.members.map{it.id}.toSet()==expected){
+                    "The returned direct chat did not match both participants"
+                }
+            }
             if (clientId != null) {
                 val envelope = requireNotNull(root as? JsonObject)
                 require(envelope["clientId"] == JsonPrimitive(clientId) && envelope["replayed"] in listOf(JsonPrimitive(true), JsonPrimitive(false))) { "Creation receipt was not confirmed; keep the same retry identity" }

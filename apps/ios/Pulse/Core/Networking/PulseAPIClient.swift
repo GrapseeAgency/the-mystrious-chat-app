@@ -1517,7 +1517,19 @@ public struct PulseAPIClient: Sendable {
     public func createConversation(memberIds: [String], isGroup: Bool, name: String? = nil) async throws -> WireConversationSummary {
         var body: [String: Any] = ["creatorId": userId, "memberIds": memberIds, "isGroup": isGroup]
         if let name { body["name"] = name }
-        if !isGroup { return try WireConversationEnvelope.extract(from: try await postRaw("/api/conversations", body: body, rejectsRedirects: true)) }
+        if !isGroup {
+            let expected=Set(memberIds+[userId])
+            guard expected.count==2,expected.allSatisfy({!$0.isEmpty}),authToken?.isEmpty==false else {
+                throw Failure(kind:.validation,message:"Choose one other person in the signed-in account.")
+            }
+            let room=try WireConversationEnvelope.extract(from:try await postRaw("/api/conversations",body:body,rejectsRedirects:true))
+            try Task.checkCancellation()
+            guard !room.id.isEmpty,!room.isGroup,room.isSelf != true,room.broadcastMode != true,
+                  room.members.count==2,Set(room.members.map(\.id))==expected else{
+                throw Failure(kind:.validation,message:"The returned direct chat did not match both participants.")
+            }
+            return room
+        }
         let intent = groupCreationIntent(memberIds: memberIds, name: name)
         let id = try await creationOperations.begin(intent)
         body["clientId"] = id
