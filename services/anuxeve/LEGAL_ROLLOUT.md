@@ -136,7 +136,12 @@ displaying, without an offline fallback. Generic uploads, root media,
 view-once media, and other attachment lanes are unchanged. Plain text and
 CSV have an in-app preview and voice has foreground-only playback using the
 same scoped bytes and renewable access checks. Neither exports a file or
-falls back to cached bytes. PDF, archive and binary previews remain closed.
+falls back to cached bytes. Private PDF previews read at most 4 MiB and
+100 pages, rasterize one page at a time, and renew the exact room/reply
+receipt before displaying it. Android 9 and later use an isolated renderer
+with an unlinked input descriptor and fixed-size raster IPC. iOS draws pages
+from memory with Core Graphics. Neither opens links, exports a document, or
+keeps a reusable file. Archive and generic binary previews remain closed.
 Do not approve retention for live use until the remaining attachment types
 have matching access contracts and the authorization, lifecycle, and rollout
 conditions are satisfied. No account or room is removed by this primitive.

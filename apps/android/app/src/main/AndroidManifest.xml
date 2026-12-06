@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -27,6 +28,8 @@
 
     <application
         android:name=".PulseApplication"
+        android:appComponentFactory="app.pulse.android.PulseProcessFactory"
+        tools:replace="android:appComponentFactory"
         android:label="${pulseAppLabel}"
         android:icon="@mipmap/ic_launcher"
         android:supportsRtl="true"
@@ -142,6 +145,12 @@
             android:name="app.pulse.feature.calls.CallForegroundService"
             android:exported="false"
             android:foregroundServiceType="microphone|camera" />
+
+        <service
+            android:name="app.pulse.android.mirror.RetainedPdfProcess"
+            android:exported="false"
+            android:isolatedProcess="true"
+            android:process=":retained_pdf" />
 
         <!-- Wave 5 voice rooms: keep mic capture alive in an ongoing-room
              foreground service (same idiom: ALL services live in the app

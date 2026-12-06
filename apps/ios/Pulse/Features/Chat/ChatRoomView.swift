@@ -7987,7 +7987,7 @@ private struct RetainedRepliesSheet: View {
                                         } else if row.viewOnce != true,
                                                   (row.kind == "voice" && row.audioPath != nil ||
                                                    row.kind == "file" && row.filePath != nil &&
-                                                    ["txt", "csv"].contains((row.fileName ?? "").split(separator: ".").last.map { $0.lowercased() } ?? "")) {
+                                                    ["txt", "csv", "pdf"].contains((row.fileName ?? "").split(separator: ".").last.map { $0.lowercased() } ?? "")) {
                                             Button(row.kind == "voice" ? "Play voice message" : "Preview document") {
                                                 selectedAttachment = row
                                             }
@@ -8123,13 +8123,16 @@ private struct RetainedReplyAttachmentView: View {
     let visit: UUID
     @Environment(\.scenePhase) private var scenePhase
     @State private var text: String?
+    @State private var pdf: PulseAPIClient.RetainedReplyAttachmentData?
     @State private var status: String?
     @State private var player: AVAudioPlayer?
     @State private var interrupted = false
 
     var body: some View {
         Group {
-            if let text {
+            if let pdf, scenePhase == .active, session.isForeground {
+                RetainedReplyPDFPreview(session: session, message: message, visit: visit, document: pdf)
+            } else if let text {
                 ScrollView { Text(verbatim: text).frame(maxWidth: .infinity, alignment: .leading) }
             } else if let status {
                 Text(status)
@@ -8146,7 +8149,7 @@ private struct RetainedReplyAttachmentView: View {
             }
         })
         .task(id: "\(scenePhase)|\(session.sessionGeneration)") {
-            text = nil; status = nil; interrupted = false
+            text = nil; pdf = nil; status = nil; interrupted = false
             guard let store = session.store else { return }
             let epoch = session.sessionGeneration, client = session.api
             let voice = message.kind == "voice"
@@ -8170,7 +8173,9 @@ private struct RetainedReplyAttachmentView: View {
             do {
                 let data = try await client.retainedReplyAttachment(message)
                 guard current() else { return }
-                if voice {
+                if data.mime == "application/pdf" {
+                    pdf = data
+                } else if voice {
                     let audio = try AVAudioPlayer(data: data.bytes)
                     guard audio.duration.isFinite, (0.01...600).contains(audio.duration) else {
                         status = "Voice message unavailable."; return
@@ -8209,6 +8214,118 @@ private struct RetainedReplyAttachmentView: View {
                 if current() { status = "Attachment access could not be confirmed." }
             }
         }
-        .onDisappear { player?.stop(); player = nil; text = nil }
+        .onDisappear { player?.stop(); player = nil; text = nil; pdf = nil }
     }
+}
+
+
+/// Raster only: no embedded actions, export, external viewer or file cache.
+private struct RetainedReplyPDFPreview: View {
+    @ObservedObject var session: PulseSession
+    let message: WireChatMessage
+    let visit: UUID
+    let document: PulseAPIClient.RetainedReplyAttachmentData
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var page = 1
+    @State private var pages = 0
+    @State private var raster: UIImage?
+    @State private var unavailable = false
+    @State private var presentationTicket = UUID()
+
+    var body: some View {
+        VStack(spacing: 12) {
+            if unavailable {
+                Text("PDF preview unavailable or access could not be confirmed.")
+            } else if let raster, scenePhase == .active {
+                Image(uiImage: raster).resizable().scaledToFit()
+                    .accessibilityLabel("PDF page \(page) of \(pages)")
+            } else {
+                ProgressView("Checking PDF…")
+            }
+            if pages > 0 && !unavailable {
+                HStack {
+                    Button("Previous") { raster = nil; page -= 1 }.disabled(raster == nil || page <= 1)
+                    Button("Next") { raster = nil; page += 1 }.disabled(raster == nil || page >= pages)
+                }
+            }
+        }
+        .privacySensitive()
+        .task(id: "\(page)|\(session.sessionGeneration)|\(scenePhase)") {
+            raster = nil; unavailable = false
+            let ticket = UUID()
+            presentationTicket = ticket
+            guard let store = session.store else { return }
+            let epoch = session.sessionGeneration, client = session.api, selected = page
+            @MainActor func current() -> Bool {
+                !Task.isCancelled && presentationTicket == ticket && selected == page &&
+                    scenePhase == .active && session.isForeground &&
+                    session.ownsSignedRoomRead(client, generation: epoch, store: store) &&
+                    session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit) &&
+                    (try? store.isDmRetired(message.conversationId)) == false
+            }
+            guard current() else { return }
+            defer { if presentationTicket == ticket { raster = nil } }
+            do {
+                _ = try await client.renewRetainedReplyAttachment(message, content: document)
+                guard current() else { return }
+                let input = document.bytes
+                let task = Task.detached(priority: .userInitiated) {
+                    try drawRetainedReplyPDF(input, page: selected)
+                }
+                let rendered = try await withTaskCancellationHandler {
+                    try await task.value
+                } onCancel: {
+                    task.cancel()
+                }
+                guard current(), let image = UIImage(data: rendered.raster) else { return }
+                while current() {
+                    let expiry = try await client.renewRetainedReplyAttachment(message, content: document)
+                    guard current() else { return }
+                    let duration = min(5, expiry?.timeIntervalSinceNow ?? 5)
+                    guard duration > 0 else { throw CocoaError(.fileReadNoPermission) }
+                    pages = rendered.pages
+                    raster = image
+                    try await Task.sleep(for: .seconds(duration))
+                    raster = nil
+                }
+            } catch {
+                if current() { unavailable = true }
+            }
+        }
+        .onDisappear { presentationTicket = UUID(); raster = nil }
+    }
+}
+
+nonisolated private func drawRetainedReplyPDF(_ input: Data, page index: Int) throws -> (pages: Int, raster: Data) {
+    let invalid = CocoaError(.fileReadCorruptFile)
+    try Task.checkCancellation()
+    guard (5...4_194_304).contains(input.count), input.starts(with: "%PDF-".utf8),
+          let provider = CGDataProvider(data: input as CFData), let pdf = CGPDFDocument(provider),
+          !pdf.isEncrypted, (1...100).contains(pdf.numberOfPages), (1...pdf.numberOfPages).contains(index),
+          let page = pdf.page(at: index) else { throw invalid }
+    let crop = page.getBoxRect(.cropBox)
+    guard crop.width.isFinite, crop.height.isFinite, crop.minX.isFinite, crop.minY.isFinite,
+          (1...20_000).contains(crop.width), (1...20_000).contains(crop.height) else { throw invalid }
+    let rotated = page.rotationAngle % 180 != 0
+    let w = rotated ? crop.height : crop.width
+    let h = rotated ? crop.width : crop.height
+    let scale = min(2, 1440 / max(w, h))
+    let width = max(1, min(1440, Int(w * scale)))
+    let height = max(1, min(1440, Int(h * scale)))
+    let space = CGColorSpaceCreateDeviceRGB()
+    guard let canvas = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                 space: space, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { throw invalid }
+    let rect = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
+    canvas.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
+    canvas.fill(rect)
+    canvas.clip(to: rect)
+    canvas.concatenate(page.getDrawingTransform(.cropBox, rect: rect, rotate: 0, preserveAspectRatio: true))
+    canvas.drawPDFPage(page)
+    try Task.checkCancellation()
+    let bytes = NSMutableData()
+    guard let image = canvas.makeImage(),
+          let destination = CGImageDestinationCreateWithData(bytes as CFMutableData, UTType.jpeg.identifier as CFString, 1, nil) else { throw invalid }
+    CGImageDestinationAddImage(destination, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
+    guard CGImageDestinationFinalize(destination), (1...1_500_000).contains(bytes.length) else { throw invalid }
+    return (pdf.numberOfPages, bytes as Data)
 }

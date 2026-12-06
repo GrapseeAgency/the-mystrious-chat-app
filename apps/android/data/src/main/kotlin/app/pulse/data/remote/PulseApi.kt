@@ -1799,13 +1799,14 @@ class PulseApi(
         val unavailable = PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Attachment unavailable.")
         val path = retainedAttachmentPath(room, root, id, false) ?: return unavailable
         val types = when (kind) {
-            "file" -> setOf("text/plain", "text/csv")
+            "file" -> setOf("text/plain", "text/csv", "application/pdf")
             "voice" -> setOf("audio/mp4","audio/x-m4a","audio/aac","audio/webm","audio/mpeg","audio/ogg","audio/wav","audio/x-wav")
             else -> return unavailable
         }
         var mime: String? = null
         return when (val response = downloadStoryBytes(path, types, confirmsBody = { headers, bytes ->
-            headers[HttpHeaders.ContentLength]?.toIntOrNull() == bytes.size && (kind != "file" || bytes.size <= 524288)
+            headers[HttpHeaders.ContentLength]?.toIntOrNull() == bytes.size &&
+                (kind != "file" || bytes.size <= (if (mime == "application/pdf") 4_194_304 else 524_288))
         }) { headers ->
             mime = headers[HttpHeaders.ContentType]?.substringBefore(';')
             headers["X-Anuxeve-Retained-Root"] == root && headers["X-Anuxeve-Attachment-Room"] == room &&

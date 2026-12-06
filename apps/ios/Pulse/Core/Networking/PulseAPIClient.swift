@@ -1522,8 +1522,7 @@ public struct PulseAPIClient: Sendable {
         let voice = message.kind == "voice"
         let types: Set<String> = voice
             ? ["audio/mp4","audio/x-m4a","audio/aac","audio/webm","audio/mpeg","audio/ogg","audio/wav","audio/x-wav"]
-            : ["text/plain","text/csv"]
-        let limit = voice ? 10_485_760 : 524_288
+            : ["text/plain","text/csv","application/pdf"]
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
         let (bytes, response) = try await Self.protectedStoryMediaSession.bytes(
@@ -1532,7 +1531,8 @@ public struct PulseAPIClient: Sendable {
         let unavailable = Failure(kind: .validation, message: "Attachment unavailable.")
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
               let mime = http.mimeType, types.contains(mime),
-              let length = Int(exactly: http.expectedContentLength), (1...limit).contains(length),
+              let length = Int(exactly: http.expectedContentLength),
+              (1...(voice ? 10_485_760 : mime == "application/pdf" ? 4_194_304 : 524_288)).contains(length),
               http.value(forHTTPHeaderField: "X-Anuxeve-Retained-Root") == message.parentId,
               http.value(forHTTPHeaderField: "X-Anuxeve-Attachment-Room") == message.conversationId,
               http.value(forHTTPHeaderField: "X-Anuxeve-Attachment-Message") == message.id else { throw unavailable }

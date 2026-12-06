@@ -5382,7 +5382,7 @@ class PulseRepositoryImpl constructor(
             val kind = when {
                 row.viewOnce == true -> null
                 row.kind == "voice" && row.audioPath != null -> "voice"
-                row.kind == "file" && row.filePath != null && row.fileName?.substringAfterLast('.')?.lowercase() in setOf("txt", "csv") -> "file"
+                row.kind == "file" && row.filePath != null && row.fileName?.substringAfterLast('.')?.lowercase() in setOf("txt", "csv", "pdf") -> "file"
                 else -> null
             }
             PulseRepository.RetainedReply(row.id, if (plain) row.content else "Message content is unavailable in this view.", deadline, photo, kind)
