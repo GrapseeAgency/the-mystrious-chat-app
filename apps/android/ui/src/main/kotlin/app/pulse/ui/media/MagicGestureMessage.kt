@@ -25,6 +25,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -43,7 +45,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
     var revealed by remember(id, content, lifecycle) { mutableStateOf(false) }
     var opening by remember(id, content, lifecycle) { mutableStateOf(false) }
     val aperture = remember(id, content, lifecycle) { Animatable(0f) }
-    val reduced = LocalPulseReducedMotion.current
+    val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
@@ -62,7 +64,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
             aperture.snapTo(0f)
             return@LaunchedEffect
         }
-        if (!reduced) aperture.animateTo(1f, tween(if (gentle) 220 else 380, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
+        if (!reduced) aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) revealed = true
         opening = false
     }
@@ -78,6 +80,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 .background(color.copy(alpha = .045f), RoundedCornerShape(12.dp))
                 .border(1.dp, color.copy(alpha = .25f), RoundedCornerShape(12.dp))
                 .clickable(enabled = active && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
+                .semantics { stateDescription = if (opening) "Opening" else "Covered" }
                 .magicRevealSwipe(id, content, active && !opening && gestures.swipe, gestures.sensitivity, reveal)
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
@@ -85,7 +88,7 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
                         fontWeight = FontWeight.SemiBold)
-                    Text(if (opening) "Opening…" else if (gestures.swipe) "Swipe or tap · visual cover" else "Tap to read · visual cover",
+                    Text(if (opening) "Opening…" else if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
                         color = color.copy(alpha = .9f), fontSize = 12.sp)
                 }
             }

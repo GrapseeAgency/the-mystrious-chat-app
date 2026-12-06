@@ -12,7 +12,7 @@ struct AnuxeveExplosiveReveal: View {
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
     private var active: Bool { phase == .active }
-    private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.82 : 1) }
+    private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.64 : 0.78) }
     @State private var opened = false
     @State private var reading: Bool
     @State private var pageIndex = 0
@@ -40,8 +40,13 @@ struct AnuxeveExplosiveReveal: View {
                 Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
                 action("Scatter letters") { open() }
             } else if !opened {
-                action("Open explosive message") { open() }
-                action("Read without animation") { reading = true }
+                if reduced {
+                    action("Read message") { flightStart = nil; reading = true }
+                    action("Gather letters without motion") { open() }
+                } else {
+                    action("Open explosive message") { open() }
+                    action("Read without animation") { flightStart = nil; reading = true }
+                }
             } else {
                 let allPages = pages
                 let renderedPage = pageIndex
@@ -53,8 +58,8 @@ struct AnuxeveExplosiveReveal: View {
                 Text("EXPLOSIVE LETTERS")
                     .font(.caption2.weight(.semibold)).tracking(1.9)
                     .accessibilityAddTraits(.isHeader)
-                Text(available.isEmpty ? "Letters gathered" : flightStart == nil || reduced
-                    ? "Drag letters to the tray or tap to gather them" : "Letters in flight")
+                Text(available.isEmpty ? "Page gathered" : flightStart == nil || reduced
+                    ? "\(order.count - available.count) of \(order.count) gathered" : "Letters settling")
                     .font(.caption)
                 if available.isEmpty {
                     Text(String(page)).font(.body).lineSpacing(3).textSelection(.enabled)
@@ -74,6 +79,13 @@ struct AnuxeveExplosiveReveal: View {
                     Text(page.enumerated().map { index, letter in
                         gathered.contains(index) || letter.isWhitespace ? String(letter) : "·"
                     }.joined())
+                    if flightStart == nil || reduced {
+                        Text("Tap a letter or drag it to the tray.").font(.caption)
+                        action("Gather the rest of this page") {
+                            guard pageIndex == renderedPage, pass == renderedPass else { return }
+                            gatheredByPage[renderedPage] = Set(order)
+                        }
+                    }
                 }
                 if allPages.count > 1 {
                     ViewThatFits(in: .horizontal) {
@@ -117,7 +129,8 @@ struct AnuxeveExplosiveReveal: View {
     private func changePage(by delta: Int) {
         guard active else { return }
         pageIndex = min(max(0, pageIndex + delta), max(0, pages.count - 1))
-        flightStart = reduced || !(gatheredByPage[pageIndex] ?? []).isEmpty ? nil : ProcessInfo.processInfo.systemUptime
+        // Only an explicit opening scatters the letters.
+        flightStart = nil
     }
 
     @ViewBuilder private func pager(_ count: Int) -> some View {
@@ -171,14 +184,14 @@ private struct ExplosiveLetterField: View {
                         let x = CGFloat(destination % columns) * tileWidth
                         let y = CGFloat(destination / columns) * rowHeight
                         let pose = Self.pose(index: index, fraction: fraction)
-                        let flare = CGFloat(sin(.pi * fraction) * (gentle ? 0.32 : 1))
+                        let flare = CGFloat(sin(.pi * fraction) * (gentle ? 0.32 : 0.74))
                         let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
                         let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
                             + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         ExplosiveLetter(letter: String(page[index]), tileWidth: tileWidth, tileHeight: rowHeight,
                             ready: active && fraction >= 1, tray: tray, flare: flare, gather: { gather(index) })
-                            .scaleEffect(1 + 0.10 * flare)
-                            .rotationEffect(.degrees(Double(pose.z) * 62 * (gentle ? 0.32 : 1)))
+                            .scaleEffect(1 + 0.06 * flare)
+                            .rotationEffect(.degrees(Double(pose.z) * 44 * (gentle ? 0.32 : 0.74)))
                             .position(
                                 x: tileWidth / 2 + min(max(x + dx, 0), max(0, space.size.width - tileWidth)),
                                 y: rowHeight / 2 + min(max(y + dy, 0), max(0, tray.maxY - rowHeight))

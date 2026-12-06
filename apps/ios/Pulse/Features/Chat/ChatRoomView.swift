@@ -7950,6 +7950,7 @@ struct AnuxeveInteractiveMessage: View {
     @AppStorage(MagicGestureDeviceSettings.blow) private var showBlow = true
     @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw="standard"
     private var sensitivity:MagicGestureSensitivity{MagicGestureSensitivity(rawValue:sensitivityRaw) ?? .standard}
+    @State private var revealSource: String?
     @State private var revealed = false
     @State private var opening = false
     @State private var aperture: Double = 0
@@ -7957,10 +7958,12 @@ struct AnuxeveInteractiveMessage: View {
 
     private func reveal() {
         guard revealPhase == .active, !opening, !revealed else { return }
+        revealSource = content
         if reduced { revealed = true } else { opening = true }
     }
 
     private func resetReveal() {
+        revealSource = nil
         revealed = false
         opening = false
         aperture = 0
@@ -7969,7 +7972,7 @@ struct AnuxeveInteractiveMessage: View {
     var body: some View {
         if magic {
             VStack(alignment: .leading, spacing: 8) {
-                if !revealed || revealPhase != .active {
+                if !revealed || revealSource != content || revealPhase != .active {
                     Button(action: reveal) {
                         HStack(spacing: 12) {
                             MagicApertureMark(progress: aperture)
@@ -7977,7 +7980,7 @@ struct AnuxeveInteractiveMessage: View {
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
-                                Text(opening ? "Opening…" : showSwipe ? "Swipe or tap · visual cover" : "Tap to read · visual cover")
+                                Text(opening ? "Opening…" : showSwipe ? "Swipe across or tap to read" : "Tap to read")
                                     .font(.caption)
                             }
                         }
@@ -7988,6 +7991,7 @@ struct AnuxeveInteractiveMessage: View {
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                     .accessibilityLabel("Reveal Magic message")
+                    .accessibilityValue(opening ? "Opening" : "Covered")
                     .accessibilityHint("Tap to read the message.")
                     .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
@@ -8006,15 +8010,15 @@ struct AnuxeveInteractiveMessage: View {
                 }
             }
             .task(id: opening) {
-                guard opening, revealPhase == .active else { return }
-                let duration = intensity == .gentle ? 0.22 : 0.38
+                guard opening, let source = revealSource, source == content, revealPhase == .active else { return }
+                let duration = intensity == .gentle ? 0.16 : 0.235
                 withAnimation(.timingCurve(0.2, 0.72, 0.22, 1, duration: duration)) { aperture = 1 }
                 do { try await Task.sleep(for: .seconds(duration)) } catch { return }
-                guard !Task.isCancelled, opening, revealPhase == .active else { return }
+                guard !Task.isCancelled, opening, revealSource == source, revealPhase == .active else { return }
                 revealed = true; opening = false
             }
             .onChange(of: reduced) { _, value in
-                if value, opening, revealPhase == .active { revealed = true; opening = false }
+                if value, opening, revealSource == content, revealPhase == .active { revealed = true; opening = false }
             }
             .onChange(of: revealPhase) { _, phase in if phase != .active { resetReveal() } }
             .onChange(of: content) { _, _ in resetReveal() }

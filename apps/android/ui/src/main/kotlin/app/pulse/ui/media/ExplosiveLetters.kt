@@ -31,6 +31,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,6 +43,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -149,7 +152,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     fun pageBy(delta: Int) {
         if (!active) return
         pageIndex = (pageIndex + delta).coerceIn(0, pages.lastIndex.coerceAtLeast(0))
-        playback = if (motion && progress[pageIndex].isNullOrEmpty()) 0f else 1f
+        // Page navigation reads like turning a page, not replaying the opening.
+        playback = 1f
     }
     LaunchedEffect(id, content, pass, opened, reading, pageIndex, motion, gentle, active) {
         if (!motion || !active || !opened || reading) {
@@ -157,7 +161,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
             return@LaunchedEffect
         }
         if (playback >= 1f) return@LaunchedEffect
-        val duration = ExplosiveFlight.durationNanos * (if (gentle) 0.82 else 1.0)
+        val duration = ExplosiveFlight.durationNanos * (if (gentle) 0.64 else 0.78)
         val start = withFrameNanos { it }
         val from = playback
         while (playback < 1f) playback = withFrameNanos { now ->
@@ -172,18 +176,24 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                 ExplosiveAction("Scatter letters", color) { open() }
             }
             !opened -> {
-                ExplosiveAction("Open explosive message", color) { open() }
-                ExplosiveAction("Read without animation", color) { reading = true }
+                if (motion) {
+                    ExplosiveAction("Open explosive message", color) { open() }
+                    ExplosiveAction("Read without animation", color) { playback = 1f; reading = true }
+                } else {
+                    ExplosiveAction("Read message", color) { playback = 1f; reading = true }
+                    ExplosiveAction("Gather letters without motion", color) { open() }
+                }
             }
             else -> {
                 Text("EXPLOSIVE LETTERS", color = color, fontSize = 10.sp, letterSpacing = 1.9.sp,
                     fontWeight = FontWeight.SemiBold)
                 Text(
                     when {
-                        assembled -> "Letters gathered"
-                        !ready -> "Letters in flight"
-                        else -> "Drag letters to the tray or tap to gather them"
+                        assembled -> "Page gathered"
+                        !ready -> "Letters settling"
+                        else -> "${activeSlots.count { it in gathered }} of ${activeSlots.size} gathered"
                     }, color = color, fontSize = 12.sp,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 if (assembled) {
                     SelectionContainer {
@@ -201,6 +211,12 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     Text(page.mapIndexed { index, letter ->
                         if (index in gathered || letter.all { it.isWhitespace() }) letter else "·"
                     }.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
+                    if (ready) {
+                        Text("Tap a letter or drag it to the tray.", color = color, fontSize = 12.sp)
+                        ExplosiveAction("Gather the rest of this page", color) {
+                            if (active) progress = progress + (pageIndex to activeSlots.toSet())
+                        }
+                    }
                 }
                 if (pages.size > 1) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -213,7 +229,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                         else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { pager() }
                     }
                 }
-                ExplosiveAction("Read full message", color) { reading = true }
+                ExplosiveAction("Read full message", color) { playback = 1f; reading = true }
             }
         }
     }
@@ -237,6 +253,7 @@ private fun ExplosiveLetterField(
     val trayTopPx = with(density) { trayTop.toPx() }
     val trayBottomPx = with(density) { (trayTop + 48.dp).toPx() }
     val fieldWidthPx = widthPx * columns
+    val currentGather by rememberUpdatedState(gather)
     Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
         ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
         Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
@@ -252,20 +269,20 @@ private fun ExplosiveLetterField(
                 val x = destination % columns
                 val y = destination / columns
                 val pose = authoredPose(index, playback)
-                val accentMotion = if (gentle) .32f else 1f
+                val accentMotion = if (gentle) .32f else .74f
                 val flight = sin(Math.PI * playback.coerceIn(0f, 1f)).toFloat() * accentMotion
                 val bowSize = minOf(widthPx, cellPx) * accentMotion
                 val dx = (source % columns - x) * widthPx * (1f - pose.progress)
                 val dy = (source / columns - y) * cellPx * (1f - pose.progress) + pose.bow * bowSize
                 var drag by remember { mutableStateOf(Offset.Zero) }
                 var start by remember { mutableStateOf(Offset.Zero) }
-                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, columns, widthPx, trayTopPx, gathered.size) {
+                val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, columns, widthPx, trayTopPx, trayBottomPx) {
                     detectDragGestures(
                         onDragStart = { start = it; drag = Offset.Zero },
                         onDragCancel = { drag = Offset.Zero },
                         onDragEnd = {
                             val end = Offset(x * widthPx, y * cellPx) + start + drag
-                            if (end.x in 0f..fieldWidthPx && end.y in trayTopPx..trayBottomPx) gather(index)
+                            if (end.x in 0f..fieldWidthPx && end.y in trayTopPx..trayBottomPx) currentGather(index)
                             drag = Offset.Zero
                         },
                     ) { change, delta -> change.consume(); drag += delta }
@@ -274,9 +291,9 @@ private fun ExplosiveLetterField(
                     .graphicsLayer {
                         translationX = (dx + drag.x).coerceIn(-x * widthPx, fieldWidthPx - (x + 1) * widthPx)
                         translationY = (dy + drag.y).coerceIn(-y * cellPx, trayBottomPx - (y + 1) * cellPx)
-                        rotationZ = pose.tilt * 62f * accentMotion
-                        scaleX = 1f + .10f * flight
-                        scaleY = 1f + .10f * flight
+                        rotationZ = pose.tilt * 44f * accentMotion
+                        scaleX = 1f + .06f * flight
+                        scaleY = 1f + .06f * flight
                     }.then(dragModifier)
                     .clickable(enabled = ready, role = Role.Button) { gather(index) }
                     .semantics { contentDescription = "Gather ${page[index]}" },
