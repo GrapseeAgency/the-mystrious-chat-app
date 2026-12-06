@@ -44,6 +44,14 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 		return err
 	}
 	eligible := !entry.Premium || membership.Premium
+	deadline := time.Time{}
+	if entry.Premium && eligible {
+		deadline, err = nativePaidBenefitUntil(ctx, tx, owner, false)
+		if err != nil {
+			return err
+		}
+		eligible = deadline.After(time.Now())
+	}
 	mentions := false
 	reports := false
 	role := ""
@@ -65,7 +73,16 @@ func (s *server) nativeCommunityReview(w http.ResponseWriter, r *http.Request) e
 	if err := tx.Commit(); err != nil {
 		return err
 	}
+	reviewMillis := int64(30000)
+	if entry.Premium && eligible {
+		reviewMillis = min(reviewMillis, time.Until(deadline).Milliseconds())
+		if reviewMillis <= 0 {
+			eligible, mentions, reports, role = false, false, false, ""
+			reviewMillis = 30000 // management-only response, no participation grant
+		}
+	}
 	respond(w, 200, map[string]any{
+		"reviewForMillis": reviewMillis,
 		"reviewVersion": 1, "ownerId": owner, "community": entry,
 		"canParticipate": eligible && entry.State == "joined",
 		"mentionsAvailable": mentions,

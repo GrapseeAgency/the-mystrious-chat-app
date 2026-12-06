@@ -48,9 +48,11 @@ struct NativeCommunityReview: Decodable, Sendable, Equatable {
     let canParticipate, canAccept, canManage: Bool
     let mentionsAvailable, reportsAvailable: Bool?
     let reviewRole: String?
+    let reviewForMillis: Int?
 
     func confirms(_ owner: String, room: String) -> Bool {
         reviewVersion == 1 && ownerId == owner && community.id == room && community.confirms(owner) &&
+            (reviewForMillis.map { (1...30_000).contains($0) } ?? true) &&
             (mentionsAvailable != true || canParticipate) && (reportsAvailable != true || canParticipate) &&
             ["","owner","reviewer"].contains(reviewRole ?? "") && ((reviewRole ?? "").isEmpty || reportsAvailable == true) &&
             (reviewRole != "owner" || canManage) && (!canParticipate || community.state == "joined") &&
@@ -786,7 +788,15 @@ private struct NativeCommunityRoom: View {
                 if let review, review.community.revision != value.community.revision {
                     decision = nil; roster = nil; candidatePage = nil; candidateRows = []; searchRevision += 1
                 }
-                review = value; reviewUntil = began + 30
+                let fallback = value.community.premium && value.canParticipate ? 12_000 : 30_000
+                reviewUntil = began + Double(value.reviewForMillis ?? fallback) / 1_000
+                guard ProcessInfo.processInfo.systemUptime < reviewUntil else {
+                    clearPresentation()
+                    notice = "Refreshing community access…"
+                    try await Task.sleep(for: .seconds(1))
+                    continue
+                }
+                review = value
                 if (value.reviewRole ?? "").isEmpty {
                     reviewQueue = nil; reviewQueueUntil = 0; caseDecision = nil
                     if pane == "Reports" { pane = "Chat" }
@@ -801,7 +811,11 @@ private struct NativeCommunityRoom: View {
                     historyLoaded = false; roster = nil; candidatePage = nil; candidateRows = []
                 } else {
                     let page = try? await signIn.api.nativeCommunityMessages(room, before: "")
-                    guard current, review == value else { return }
+                    guard signIn.owns(session) else { return }
+                    guard current, review == value else {
+                        try await Task.sleep(for: .seconds(1))
+                        continue
+                    }
                     if let page {
                         let previous = latestIDs
                         latestIDs = Set(page.messages.map(\.id))
@@ -820,7 +834,8 @@ private struct NativeCommunityRoom: View {
                         olderUntil = 0; historyLoaded = false
                     }
                 }
-                try await Task.sleep(for: .seconds(12))
+                let remaining = reviewUntil - ProcessInfo.processInfo.systemUptime
+                try await Task.sleep(for: .seconds(min(12, max(1, remaining))))
             } catch is CancellationError {
                 return
             } catch {

@@ -11,3 +11,10 @@ communities owned by the account, with a maximum of five. Closing a
 community releases a slot. An expired tier cannot create another premium
 community, and the membership screen still shows the existing active count
 so it can be managed. This allowance does not grant a paid tier.
+
+The native premium community review is additionally bounded by the current
+paid entitlement deadline. Android and iOS measure that window from before
+the request, clear private room state when the window closes, and refresh
+through the signed gateway. The server still checks membership for every
+read or action. Expiry does not remove the community or its ownership;
+owners can refresh to a management-only view when access expires.

@@ -48,9 +48,11 @@ data class NativeCommunityReview(
     val reviewVersion: Int, val ownerId: String, val community: NativeCommunity,
     val canParticipate: Boolean, val canAccept: Boolean, val canManage: Boolean, val mentionsAvailable: Boolean = false,
     val reportsAvailable: Boolean = false, val reviewRole: String = "",
+    val reviewForMillis: Long? = null,
 ) {
     fun confirmed(owner: String, room: String): NativeCommunityReview {
         require(reviewVersion == 1 && ownerId == owner && community.id == room && community.confirmed(owner) &&
+            (reviewForMillis == null || reviewForMillis in 1L..30_000L) &&
             (!mentionsAvailable || canParticipate) && (!reportsAvailable || canParticipate) &&
             reviewRole in setOf("", "owner", "reviewer") && (reviewRole.isEmpty() || reportsAvailable) &&
             (reviewRole != "owner" || canManage) && (!canParticipate || community.state == "joined") &&

@@ -254,8 +254,10 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
         reviewQueue = null; reviewQueueUntil = 0; reportTarget = null; caseDecision = null
     }
     LaunchedEffect(id, expires) {
-        if (expires == 0L) return@LaunchedEffect
-        delay((expires - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        val limit = expires
+        if (limit == 0L) return@LaunchedEffect
+        delay((limit - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
+        if (limit != expires) return@LaunchedEffect
         clearView()
         notice = "Refresh to confirm that you can still open this community."
     }
@@ -275,7 +277,14 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                 break
             }
             val old = review
-            expires = checkedAt + 30_000
+            val fallback = if (incoming.community.premium && incoming.canParticipate) 12_000L else 30_000L
+            expires = checkedAt + (incoming.reviewForMillis ?: fallback)
+            if (SystemClock.elapsedRealtime() >= expires) {
+                clearView()
+                notice = "Refreshing community access…"
+                delay(1_000)
+                continue
+            }
             review = incoming
             if (old != null && old.community.revision != incoming.community.revision) {
                 decision = null; members = null; candidates = null; candidateRetry++
@@ -290,7 +299,8 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                 if (pane == "Mentions") pane = "Chat"
             }
             if (!incoming.canParticipate) {
-                chat = emptyList(); older = null; historyLoaded = false; members = null; candidates = null
+                chat = emptyList(); older = null; latestCursor = null; latestIds = emptySet()
+                olderUntil = 0; historyLoaded = false; members = null; candidates = null
             } else {
                 val page = withTimeoutOrNull(7_000) { repo.nativeCommunityMessages(id, "").getOrNull() }
                 if (current() && review == incoming) {
@@ -313,7 +323,7 @@ private fun ColumnScope.NativeCommunityRoom(repo: PulseRepository, id: String, a
                     }
                 }
             }
-            delay(12_000)
+            delay((expires - SystemClock.elapsedRealtime()).coerceIn(1_000L, 12_000L))
         }
     }
     LaunchedEffect(pane, retry, review?.community?.revision) {
