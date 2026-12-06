@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 import PhotosUI
 import AVFoundation
+import CryptoKit
 
 /// Profile - PULSE EMBER (EMB-I) mirror of the reference profile screen:
 /// the sunset ground with glass chrome, a centered 96pt avatar with the
@@ -2069,7 +2070,8 @@ struct AnuxeveWorldPanel:View{
  @State private var audioLease:PulseProfilePlaybackLease?
  @State private var playbackProgress:Double?
  @State private var audibleTrack:String?
- @State private var autoplay=false
+ @State private var storedAutoplay=false
+ @State private var loadedAutoplayKey:String?
  @State private var autoStarted=false
  @State private var softPlayback=false
  @State private var error:String?
@@ -2081,7 +2083,15 @@ struct AnuxeveWorldPanel:View{
  private var hasCurrentReview:Bool{
   reviewedScope != nil && reviewedScope == presentationScope && scenePhase == .active
  }
- private var autoplayKey:String?{session.viewer.map{"anuxeve.profile-audio.autoplay." + $0.id}}
+ private var autoplayKey:String? {
+  guard let scope=presentationScope else{return nil}
+  let key="\(scope.owner.utf8.count):\(scope.owner)\(scope.gateway.absoluteString)"
+  let digest=SHA256.hash(data:Data(key.utf8)).map{String(format:"%02x",$0)}.joined()
+  return "anuxeve.profile-audio.autoplay.v2."+digest
+ }
+ private var autoplay:Bool {
+  autoplayKey != nil && loadedAutoplayKey==autoplayKey && storedAutoplay
+ }
  private var showsContent: Bool {
   guard hasCurrentReview, let receipt else { return own && error != nil }
   return own || error != nil || receipt.growth != nil || receipt.music != "none" || (receipt.scene ?? "classic") != "classic"
@@ -2116,11 +2126,12 @@ struct AnuxeveWorldPanel:View{
       ProgressView("Now playing · "+audibleTrack.capitalized,value:progress).font(.caption)
      }
      if !own {
-      Toggle("Autoplay on profiles",isOn:Binding(get:{autoplay},set:{enabled in
-       autoplay=enabled
-       if let key=autoplayKey{UserDefaults.standard.set(enabled,forKey:key)}
+      Toggle("Start profile music automatically on this server",isOn:Binding(get:{autoplay},set:{enabled in
+       guard hasCurrentReview,let key=autoplayKey,loadedAutoplayKey==key else{return}
+       storedAutoplay=enabled
+       UserDefaults.standard.set(enabled,forKey:key)
        if !enabled && softPlayback{playing=nil}
-      })).font(.caption)
+      })).font(.caption).disabled(autoplayKey==nil||loadedAutoplayKey != autoplayKey)
      }
     }else if own{Text("No music selected.").font(.caption).foregroundStyle(.secondary)}
     if let settings=r.settings,own{
@@ -2218,7 +2229,9 @@ struct AnuxeveWorldPanel:View{
    }}
   }
   .task(id:autoplayKey){
-   autoplay=autoplayKey.map{UserDefaults.standard.bool(forKey:$0)} ?? false
+   let key=autoplayKey
+   storedAutoplay=key.map{UserDefaults.standard.bool(forKey:$0)} ?? false
+   loadedAutoplayKey=key
   }
   .task(id:"\(session.sessionGeneration):\(subject):\(autoplay):\(scenePhase):\(receipt?.music ?? "")"){
    guard hasCurrentReview,!own,autoplay,!autoStarted,playing==nil,scenePhase == .active,

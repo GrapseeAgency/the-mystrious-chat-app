@@ -83,8 +83,19 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var autoStarted by remember(bound,subject,epoch){mutableStateOf(false)}
  var softPlayback by remember(bound,subject,epoch){mutableStateOf(false)}
  val audioPrefs=remember(context){context.getSharedPreferences("anuxeve-profile-audio", Context.MODE_PRIVATE)}
- val autoplayKey="autoplay:$viewer"
- var autoplay by remember(viewer){mutableStateOf(audioPrefs.getBoolean(autoplayKey,false))}
+ val autoplayOrigin=repository.pushRegistrationScope()?.takeIf{it.owner==viewer&&it.epoch==epoch}?.gateway
+ val autoplayKey=remember(viewer,autoplayOrigin){
+  autoplayOrigin?.let{origin->
+   val scope="${viewer.length}:$viewer$origin"
+   val digest=java.security.MessageDigest.getInstance("SHA-256").digest(scope.encodeToByteArray())
+       .joinToString(""){"%02x".format(it.toInt() and 0xff)}
+   "autoplay.v2:$digest"
+  }
+ }
+ var autoplay by remember(autoplayKey){mutableStateOf(autoplayKey?.let{audioPrefs.getBoolean(it,false)}?:false)}
+ fun ownsAutoplay()=autoplayKey!=null&&repository.pushRegistrationScope()?.let{
+  it.owner==viewer&&it.epoch==epoch&&it.gateway==autoplayOrigin
+ }==true
  val scope=rememberCoroutineScope()
  val own=viewer==subject
  fun current()=epoch!=null&&bound.attachmentSessionKey()==epoch&&bound.viewerId==viewer
@@ -121,10 +132,10 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   }
  }
  LaunchedEffect(receipt?.music,autoplay,bound,subject,epoch,lifecycle){
-  if(own||!autoplay||autoStarted||!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+  if(own||!autoplay||!ownsAutoplay()||autoStarted||!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
   lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
    val track=receipt?.music?.takeIf{it!="none"}?:return@repeatOnLifecycle
-   if(autoStarted||playing!=null||!current())return@repeatOnLifecycle
+   if(autoStarted||playing!=null||!current()||!ownsAutoplay())return@repeatOnLifecycle
    val audio=context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
    if(audio.isMusicActive||audio.mode!=AudioManager.MODE_NORMAL)return@repeatOnLifecycle
    autoStarted=true;softPlayback=true;playing=track
@@ -236,11 +247,15 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }
    if(!own) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
-    Text("Autoplay on profiles",modifier=Modifier.weight(1f),color=BotanicalChrome.muted)
-    Switch(checked=autoplay,modifier=Modifier.semantics { contentDescription="Autoplay profile music" },onCheckedChange={
-     autoplay=it
-     audioPrefs.edit().putBoolean(autoplayKey,it).apply()
-     if(!it&&softPlayback)playing=null
+    Text("Start profile music automatically on this server",modifier=Modifier.weight(1f),color=BotanicalChrome.muted)
+    Switch(checked=autoplay&&ownsAutoplay(),enabled=ownsAutoplay(),
+        modifier=Modifier.semantics{contentDescription="Start profile music automatically on this server"},onCheckedChange={enabled->
+      val key=autoplayKey
+      if(key!=null&&current()&&ownsAutoplay()){
+       autoplay=enabled
+       audioPrefs.edit().putBoolean(key,enabled).apply()
+       if(!enabled&&softPlayback)playing=null
+      }
     })
    }
   }else if(own) Text("No music selected.",color=BotanicalChrome.muted)
