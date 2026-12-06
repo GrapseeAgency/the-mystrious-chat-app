@@ -1232,6 +1232,13 @@ interface PulseRepository {
     /** PATCH /api/users/{id} - only touched fields ride the body ('' clears where the wire allows). */
     suspend fun patchProfile(patch: ProfilePatch): Result<UserProfile>
 
+    suspend fun uploadReviewedProfilePhoto(dataUrl: String): Result<String> =
+        Result.failure(IllegalStateException("Sign in again before changing your profile photo."))
+
+    /** Compare only the fields the person is replacing with their reviewed values. */
+    suspend fun patchReviewedProfile(patch: ProfilePatch, reviewed: ProfilePatch): Result<UserProfile> =
+        Result.failure(IllegalStateException("Review this profile before editing."))
+
     /** GET /api/users/{id}/stats - messages/reactions/photos/voiceNotes/chats/groups. */
     suspend fun userStats(userId: String): Result<UserStats>
 

@@ -155,7 +155,10 @@ func (s *server) nativeProfilePatch(w http.ResponseWriter,r *http.Request)error{
   }
   if !errors.Is(err,sql.ErrNoRows){return err}
  }
- if expected!=nil&&current!=*expected{return fail(409,"Your profile changed. Review the current version before saving.")}
+ if expected!=nil&&current!=*expected{
+  respond(w,409,map[string]any{"code":"profile_review_changed","error":"Your profile changed. Review the current version before saving."})
+  return nil
+ }
  for k,raw:=range body{
   v,ok:=raw.(string);if !ok&&raw!=nil{return fail(400,"Invalid profile field: "+k)};v=strings.TrimSpace(v)
   column:="";var value any=v

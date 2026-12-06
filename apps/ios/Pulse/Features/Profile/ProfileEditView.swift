@@ -89,6 +89,10 @@ struct ProfileEditView: View {
     @State private var profileLoadTask: Task<Void, Never>?
     @State private var profileLoadId = UUID()
     @State private var baselineForm = [String](repeating: "", count: 6)
+    @State private var reviewedFields: [String: String] = [:]
+    @State private var savedDraftFields: [String: String] = [:]
+    @State private var editorDraftKey: String?
+    @State private var reviewConflict = false
     @State private var editorOwner: ProfileMutationGate.Owner?
     @State private var mutationGate = ProfileMutationGate()
     @State private var operationTask: Task<Void, Never>?
@@ -138,6 +142,15 @@ struct ProfileEditView: View {
                         .listRowBackground(formRowMaterial)
                     handleSection
                         .listRowBackground(formRowMaterial)
+                    if !savedDraftFields.isEmpty {
+                        Section {
+                            Text("Your current profile is shown above. Review it before applying the saved draft.")
+                                .font(.footnote)
+                            Button("Restore my draft", action: applySavedDraft)
+                                .disabled(operationTask != nil || reviewConflict)
+                        }
+                        .listRowBackground(formRowMaterial)
+                    }
                     saveSection
                 } else {
                     Section {
@@ -451,6 +464,10 @@ struct ProfileEditView: View {
                     .font(.footnote)
                     .foregroundStyle(PulseTheme.amber600)
             }
+            if reviewConflict {
+                Button("Review current profile", action: reviewCurrentProfile)
+                    .disabled(operationTask != nil)
+            }
         } footer: {
             Text("Confirmed changes appear in your profile, chats and mentions.")
         }
@@ -476,10 +493,10 @@ struct ProfileEditView: View {
 
     private var canSave: Bool {
         let trimmedName = name.trimmingCharacters(in: .whitespaces)
-        guard !trimmedName.isEmpty, trimmedName.utf16.count <= Self.nameMax else { return false }
+        guard !reviewConflict, !trimmedName.isEmpty, trimmedName.utf16.count <= Self.nameMax else { return false }
         if handleDirty {
             let handle = handleState.value.trimmingCharacters(in: .whitespaces)
-            if !handle.isEmpty && !pulseValidHandle(handle) { return false }
+            if !pulseValidHandle(handle) { return false }
         }
         return nameDirty || aboutDirty || statusIconDirty || statusTextDirty || colorDirty || handleDirty
     }
@@ -498,22 +515,28 @@ struct ProfileEditView: View {
         guard editorOwner == owner else { stopOperations(); dismiss(); return }
         mutationGate.bind(owner)
         guard !loaded, profileLoadTask == nil else { return }
-        let api = session.api
+        let api = session.api, store = session.store
+        let gateway = PulseWalletOperations.gatewayKey(api.baseURL)
+        editorDraftKey = "\(gateway.utf8.count):\(gateway)\(owner.userId)"
         let id = UUID(); profileLoadId = id
         let oldExtras = [prefs.viewerAbout, prefs.viewerStatusEmoji, prefs.viewerStatusText]
         loadingProfile = true; notice = nil
         profileLoadTask = Task { @MainActor in
             defer { if profileLoadId == id { profileLoadTask = nil; loadingProfile = false } }
             do {
-                let user = try await api.user(owner.userId)
-                guard !Task.isCancelled, profileLoadId == id, currentOwner == owner, mutationGate.owner == owner else { return }
-                guard user.id == owner.userId else {
+                let basis = try await api.confirmedProfile(owner.userId)
+                let user = basis.user
+                guard !Task.isCancelled, profileLoadId == id, currentOwner == owner, mutationGate.owner == owner,
+                      session.ownsSignedRoomRead(api, generation: owner.session, store: store) else { return }
+                guard user.id == owner.userId, basis.hasSignedScope else {
                     throw PulseAPIClient.Failure(kind: .server, message: "Profile response did not match this account.")
                 }
                 adopt(user)
                 baselineForm = formSnapshot
+                reviewedFields = user.profileEditFields
+                reviewConflict = false
                 loaded = true
-                restoreDraft()
+                offerSavedDraft()
                 // Do not roll a locally updated mirror backward when a read was
                 // already in flight. The editor's own baseline stays immutable.
                 if prefs.viewer == viewer { prefs.setViewer(PulseViewer(from: user)) }
@@ -528,7 +551,7 @@ struct ProfileEditView: View {
     }
 
     private func launchOperation(_ work: @escaping @MainActor () async -> Void) {
-        guard loaded, operationTask == nil, currentOwner == editorOwner, mutationGate.owner != nil else { return }
+        guard loaded, !reviewConflict, operationTask == nil, currentOwner == editorOwner, mutationGate.owner != nil else { return }
         let id = UUID(); operationId = id
         operationTask = Task { @MainActor in
             await work()
@@ -557,43 +580,67 @@ struct ProfileEditView: View {
         // truth on load and the post-save adopt() would otherwise persist
         // confirmed values as "unsaved" - and an edit brought back to the
         // baseline is no longer intent at all: its draft row retires.
-        guard loaded, let owner = editorOwner?.userId else { return }
+        guard loaded, currentOwner == editorOwner, let owner = editorDraftKey else { return }
         if let slot = Self.baselineSlots[field], baselineForm[slot] == value {
-            profileDrafts.clear(owner: owner, fields: [field])
+            if savedDraftFields[field.rawValue] == nil { profileDrafts.clear(owner: owner, fields: [field]) }
         } else {
-            profileDrafts.stage(owner: owner, field: field, value: value)
+            savedDraftFields.removeValue(forKey: field.rawValue)
+            profileDrafts.stage(owner: owner, field: field, value: value, retainEmpty: field == .about)
         }
     }
 
-    /// The editor opens with the account's UNSAVED intent overlaid on the
-    /// server truth - AFTER the baseline snapshot so staged values read as
-    /// dirty edits, never as confirmed state.
-    private func restoreDraft() {
-        guard let owner = editorOwner else { return }
-        let draft = profileDrafts.draft(owner: owner.userId)
-        if let name = draft.name { self.name = name }
-        if let about = draft.about { self.about = about }
-        if let username = draft.username, username != handleState.value {
-            handleState.value = username
-            scheduleHandleCheck()
+    /// A durable draft is a proposal, not permission to overwrite fields
+    /// changed elsewhere while this editor was closed.
+    private func offerSavedDraft() {
+        guard currentOwner == editorOwner, let key = editorDraftKey else { return }
+        let draft = profileDrafts.draft(owner: key)
+        if savedDraftFields.isEmpty {
+            savedDraftFields = ["name": draft.name, "about": draft.about, "username": draft.username].compactMapValues { $0 }
         }
         if draft.photo != nil, avatarPreview == nil {
             notice = "A profile photo was chosen but not saved. Pick it again to retry."
         }
     }
 
+    private func applySavedDraft() {
+        guard loaded, !reviewConflict, currentOwner == editorOwner else { return }
+        let draft = savedDraftFields
+        savedDraftFields = [:]
+        if let name = draft["name"] { self.name = name }
+        if let about = draft["about"] { self.about = about }
+        if let icon = draft["statusEmoji"] { statusEmoji = icon }
+        if let text = draft["statusText"] { statusText = text }
+        if let color = draft["color"] { self.color = color }
+        if let username = draft["username"] {
+            handleState.value = username
+            scheduleHandleCheck()
+        }
+    }
+
+    private func reviewCurrentProfile() {
+        guard reviewConflict, loaded, operationTask == nil, currentOwner == editorOwner else { return }
+        let keys = ["name", "about", "statusEmoji", "statusText", "color", "username"]
+        let values = formSnapshot
+        for index in keys.indices where values[index] != baselineForm[index] {
+            savedDraftFields[keys[index]] = values[index]
+        }
+        loaded = false
+        seedFromViewer()
+    }
+
     /// Confirmed fields leave the draft; an unrelated still-unsaved field
     /// survives. Only tickets owned by THIS editor can clear anything.
     private func clearDraft(_ fields: Set<PulseProfileDraftJournal.Field>, owner: ProfileMutationGate.Owner) {
-        guard editorOwner == owner, currentOwner == owner else { return }
-        profileDrafts.clear(owner: owner.userId, fields: fields)
+        guard editorOwner == owner, currentOwner == owner, let key = editorDraftKey else { return }
+        profileDrafts.clear(owner: key, fields: fields)
     }
 
     /// Explicit discard (the editor's Cancel) - the whole draft for THIS
     /// account retires; another account's draft is never touched.
     private func discardDraft() {
-        guard let owner = editorOwner ?? currentOwner else { return }
-        profileDrafts.clear(owner: owner.userId, fields: Set(PulseProfileDraftJournal.Field.allCases))
+        guard currentOwner == editorOwner, let key = editorDraftKey else { return }
+        savedDraftFields = [:]
+        profileDrafts.clear(owner: key, fields: Set(PulseProfileDraftJournal.Field.allCases))
     }
     private func accepts(_ ticket: ProfileMutationGate.Ticket) -> Bool {
         !Task.isCancelled && mutationGate.accepts(ticket, current: currentOwner)
@@ -650,12 +697,14 @@ struct ProfileEditView: View {
     /// Acquire ownership before the first suspension (including the picker
     /// transfer), and never re-read session.api halfway through the operation.
     private func changeMedia(_ item: PhotosPickerItem?, cover: Bool, removal:MediaRemovalReview?=nil) async {
+        let field = cover ? "coverImage" : "avatar"
+        guard let reviewedPath = reviewedFields[field] else { return }
         if item==nil{
             guard let removal,removal.cover==cover,currentOwner==removal.owner,
-                  (cover ? viewer?.coverImage : viewer?.avatar)==removal.path else{return}
+                  (cover ? viewer?.coverImage : viewer?.avatar)==removal.path, reviewedPath == removal.path else{return}
         }
         guard let ticket = mutationGate.begin(current: currentOwner) else { return }
-        let api = session.api
+        let api = session.api, store = session.store, epoch = session.sessionGeneration
         if cover { coverUploading = true } else { avatarUploading = true }
         defer {
             if mutationGate.active == ticket {
@@ -669,11 +718,12 @@ struct ProfileEditView: View {
                 guard let photo = try await item.loadTransferable(type: PulsePickedPhoto.self) else {
                     throw CocoaError(.fileReadCorruptFile)
                 }
-                guard accepts(ticket) else { return }
+                guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
                 guard let jpeg = cover ? PulseCoverImage.jpegData(from: photo.jpeg) : PulseAvatarImage.jpegData(from: photo.jpeg) else {
                     throw CocoaError(.fileReadCorruptFile)
                 }
-                let receipt = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
+                let receipt = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg),
+                    clientKey: UUID().uuidString, requireReceipt: true)
                 path = try PulseAvatarImage.managedPath(receipt)
                 guard accepts(ticket) else { return }
                 guard !path.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
@@ -681,9 +731,9 @@ struct ProfileEditView: View {
                 // the confirming PATCH so a lost reply keeps the intent.
                 if !cover { stageDraft(.photo, value: path) }
             }
-            guard accepts(ticket) else { return }
-            let store = session.store, epoch = session.sessionGeneration
-            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: [cover ? "coverImage" : "avatar": path],
+            guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
+            let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: [field: path],
+                reviewed: [field: reviewedPath],
                 current: { accepts(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
             guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store),
@@ -706,6 +756,7 @@ struct ProfileEditView: View {
                 color: current.color, avatar: cover ? current.avatar : user.avatar,
                 coverImage: cover ? user.coverImage : current.coverImage))
             prefs.noteProfileRevision(receipt.revision)
+            reviewedFields[field] = user.profileEditFields[field]
             avatarPreview = nil
             notice = nil
             clearDraft([.photo], owner: ticket.owner) // the media save is CONFIRMED
@@ -715,6 +766,7 @@ struct ProfileEditView: View {
                 : (item==nil ? "Profile photo removed" : "Profile photo updated"))
         } catch {
             guard accepts(ticket) else { return }
+            if (error as? PulseAPIClient.Failure)?.code == "profile_review_changed" { reviewConflict = true }
             notice = ChatsViewModel.describe(error)
         }
     }
@@ -741,7 +793,9 @@ struct ProfileEditView: View {
         if handleDirty { body["username"] = handle }
         do {
             let store = session.store, epoch = session.sessionGeneration
+            let reviewed = reviewedFields.filter { body[$0.key] != nil }
             let receipt = try await api.updateProfileDurable(userId: ticket.owner.userId, body: body,
+                reviewed: reviewed,
                 current: { accepts(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
             guard accepts(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store),
@@ -762,7 +816,10 @@ struct ProfileEditView: View {
                 statusText: body["statusText"] == nil ? prefs.viewerStatusText : user.statusText ?? "")
             let confirmed = [user.name, user.about ?? "", user.statusEmoji ?? "", user.statusText ?? "", user.color ?? "emerald", user.username ?? ""]
             let keys = ["name", "about", "statusEmoji", "statusText", "color", "username"]
-            for index in keys.indices where body[keys[index]] != nil { baselineForm[index] = confirmed[index] }
+            for index in keys.indices where body[keys[index]] != nil {
+                baselineForm[index] = confirmed[index]
+                reviewedFields[keys[index]] = user.profileEditFields[keys[index]]
+            }
             // Section 13 item 8 - exactly the CONFIRMED fields re-sync through
             // stageDraft: a field whose value was brought back to the (now
             // confirmed) baseline retires its draft row, while a NEWER edit
@@ -783,8 +840,13 @@ struct ProfileEditView: View {
             if body["username"] != nil { stageDraft(.username, value: handleState.value) }
         } catch let failure as PulseAPIClient.Failure where failure.status == 409 {
             guard accepts(ticket) else { return }
-            if handleState.value == submitted[5] { handleState.clashSuggestion = failure.suggestion }
-            notice = failure.message ?? "That handle was just taken"
+            if failure.code == "profile_review_changed" {
+                reviewConflict = true
+                notice = failure.message ?? "Review the current profile before saving."
+            } else {
+                if body["username"] != nil, handleState.value == submitted[5] { handleState.clashSuggestion = failure.suggestion }
+                notice = failure.message ?? "Your profile change was not accepted."
+            }
         } catch {
             guard accepts(ticket) else { return }
             notice = ChatsViewModel.describe(error)

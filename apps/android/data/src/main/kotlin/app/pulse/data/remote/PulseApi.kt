@@ -2715,8 +2715,8 @@ class PulseApi(
     suspend fun fullUser(userId: String, viewer: String? = null): PulseResult<FullUserDto> =
         get("/api/users/" + roomReadPath(userId), fresh = viewer != null) { parseScopedProfile(it, userId, viewer).first }
 
-    suspend fun profileWriteBasis(userId: String): PulseResult<Long?> =
-        get("/api/users/" + roomReadPath(userId), fresh = true) { parseScopedProfile(it, userId, userId).second }
+    suspend fun profileWriteBasis(userId: String): PulseResult<Pair<FullUserDto, Long?>> =
+        get("/api/users/" + roomReadPath(userId), fresh = true) { parseScopedProfile(it, userId, userId) }
 
     private fun parseScopedProfile(raw: String, userId: String, viewer: String?): Pair<FullUserDto, Long?> {
             val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Profile is missing.")

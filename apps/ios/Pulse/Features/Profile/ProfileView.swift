@@ -51,6 +51,8 @@ struct ProfileView: View {
     }
     // R39 - profile cover picture (web parity): pick, upload, remove.
     @State private var coverItem: PhotosPickerItem?
+    @State private var coverPickerOpen = false
+    @State private var coverPickerReview: CoverRemovalReview?
     @State private var coverOwner: ProfileMutationGate.Owner?
     @State private var coverGate = ProfileMutationGate()
     @State private var coverTask: Task<Void, Never>?
@@ -149,6 +151,7 @@ struct ProfileView: View {
             Text("Your profile will show its standard cover instead.")
         }
         .onDisappear {
+            coverPickerReview = nil; coverPickerOpen = false
             coverRemoval=nil;confirmCoverRemoval=false
             coverTask?.cancel()
             coverTask = nil
@@ -163,11 +166,15 @@ struct ProfileView: View {
             await loadStats(expectedOwner: owner)
         }
         // R39 - cover pick flows through the upload pipeline.
+        .photosPicker(isPresented: $coverPickerOpen, selection: $coverItem, matching: .images)
         .onChange(of: coverItem) { _, item in
             guard let item else { return }
             coverItem = nil
-            guard let ticket = coverGate.begin(current: currentCoverOwner) else { return }
-            coverTask = Task { await setCover(item, ticket: ticket) }
+            let review = coverPickerReview
+            coverPickerReview = nil
+            guard let review, currentCoverOwner == review.owner,
+                  let ticket = coverGate.begin(current: currentCoverOwner) else { return }
+            coverTask = Task { await setCover(item, ticket: ticket, reviewedPath: review.path) }
         }
     }
 
@@ -245,7 +252,7 @@ struct ProfileView: View {
                     .allowsHitTesting(false)
                 }
                 HStack(spacing: 8) {
-                    PhotosPicker(selection: $coverItem, matching: .images) {
+                    Button(action: beginChoosingCover) {
                         HStack(spacing: 5) {
                             if coverBusy {
                                 ProgressView().tint(.white)
@@ -287,7 +294,7 @@ struct ProfileView: View {
                     .frame(height: coverHeight)
                     .modifier(ProfileCoverDepth(layout: coverStyle?.layout, mood: coverStyle?.mood))
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            PhotosPicker(selection: $coverItem, matching: .images) {
+            Button(action: beginChoosingCover) {
                 HStack(spacing: 6) {
                     Image(systemName: "photo")
                         .font(.system(size: 12, weight: .semibold))
@@ -311,9 +318,15 @@ struct ProfileView: View {
         }
     }
 
+    @MainActor private func beginChoosingCover() {
+        guard !coverBusy, let owner = currentCoverOwner, let viewer = prefs.viewer else { return }
+        coverPickerReview = CoverRemovalReview(owner: owner, path: viewer.coverImage ?? "")
+        coverPickerOpen = true
+    }
+
     /// R39 - PhotosPicker byte flow: 2:1 banner crop -> POST /api/uploads ->
     /// PATCH coverImage -> viewer mirror refresh (web coverMutation parity).
-    @MainActor private func setCover(_ item: PhotosPickerItem, ticket: ProfileMutationGate.Ticket) async {
+    @MainActor private func setCover(_ item: PhotosPickerItem, ticket: ProfileMutationGate.Ticket, reviewedPath: String) async {
         defer { coverGate.finish(ticket) }
         guard acceptsCover(ticket), let viewer = prefs.viewer else { return }
         let api = session.api, store = session.store, epoch = session.sessionGeneration
@@ -323,15 +336,16 @@ struct ProfileView: View {
             session.toasts.show("Couldn't read that image - try another one")
             return
         }
-        guard acceptsCover(ticket) else { return }
+        guard acceptsCover(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
         do {
-            let path = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg))
+            let path = try await api.uploadMedia(dataUrl: PulseAvatarImage.dataUrl(jpeg),
+                clientKey: UUID().uuidString, requireReceipt: true)
             guard acceptsCover(ticket) else { return }
             // Section 13 item 9 - the durable receipt carries the profile revision.
             let managed=try PulseAvatarImage.managedPath(path)
             let receipt = try await api.updateProfileDurable(
                 userId: viewer.id,
-                body: ["coverImage": managed],
+                body: ["coverImage": managed], reviewed: ["coverImage": reviewedPath],
                 current: { acceptsCover(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) }
             )
             let user = receipt.user
@@ -350,6 +364,9 @@ struct ProfileView: View {
             guard acceptsCover(ticket) else { return }
             PulseHaptics.warning()
             session.toasts.show(ChatsViewModel.describe(error))
+            if (error as? PulseAPIClient.Failure)?.code == "profile_review_changed" {
+                await refreshConflictingCover(api: api, store: store, epoch: epoch, ticket: ticket)
+            }
         }
     }
 
@@ -360,6 +377,7 @@ struct ProfileView: View {
         let api = session.api, store = session.store, epoch = session.sessionGeneration
         do {
             let receipt = try await api.updateProfileDurable(userId: viewer.id, body: ["coverImage": ""],
+                reviewed: ["coverImage": reviewedPath],
                 current: { acceptsCover(ticket) && session.ownsSignedRoomRead(api, generation: epoch, store: store) })
             let user = receipt.user
             guard acceptsCover(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
@@ -376,7 +394,22 @@ struct ProfileView: View {
             guard acceptsCover(ticket) else { return }
             PulseHaptics.warning()
             session.toasts.show(ChatsViewModel.describe(error))
+            if (error as? PulseAPIClient.Failure)?.code == "profile_review_changed" {
+                await refreshConflictingCover(api: api, store: store, epoch: epoch, ticket: ticket)
+            }
         }
+    }
+
+    /// Review the latest cover after a conflict. Never resubmit the old edit.
+    @MainActor private func refreshConflictingCover(api: PulseAPIClient, store: PulseStore?, epoch: UUID,
+                                                    ticket: ProfileMutationGate.Ticket) async {
+        guard let latest = try? await api.confirmedProfile(ticket.owner.userId), latest.hasSignedScope,
+              let revision = latest.revision, (prefs.profileRevision ?? -1) <= revision,
+              acceptsCover(ticket), session.ownsSignedRoomRead(api, generation: epoch, store: store),
+              let current = prefs.viewer else { return }
+        prefs.noteProfileRevision(revision)
+        prefs.setViewer(PulseViewer(id: current.id, name: current.name, username: current.username,
+            color: current.color, avatar: current.avatar, coverImage: latest.user.coverImage))
     }
 
     /// Centered 96pt avatar with the amber presence dot, bold name, and

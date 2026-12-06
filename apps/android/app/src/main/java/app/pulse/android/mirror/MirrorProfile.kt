@@ -210,7 +210,7 @@ internal fun MirrorProfile(
         }
     }
 
-    fun changeCover(ticket: app.pulse.domain.sync.RoomControlGate.Ticket, uri: android.net.Uri?) {
+    fun changeCover(ticket: app.pulse.domain.sync.RoomControlGate.Ticket, uri: android.net.Uri?, reviewed: String) {
         scope.launch {
             try {
                 if (!gate.isCurrent(ticket)) return@launch
@@ -218,11 +218,13 @@ internal fun MirrorProfile(
                     val dataUrl = mirrorProfileUriToDataUrl(context, uri, cover = true)
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
-                    repository.uploadMedia(dataUrl).getOrThrow()
+                    repository.uploadReviewedProfilePhoto(dataUrl).getOrThrow()
                 } else ""
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!gate.isCurrent(ticket)) return@launch
-                val confirmed = repository.patchProfile(ProfilePatch(coverImage = path)).getOrThrow()
+                val confirmed = repository.patchReviewedProfile(
+                    ProfilePatch(coverImage = path), ProfilePatch(coverImage = reviewed),
+                ).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!gate.isCurrent(ticket)) return@launch
                 check(confirmed.id == viewerId && confirmsProfileMedia(path, confirmed.coverImage)) {
@@ -231,17 +233,22 @@ internal fun MirrorProfile(
                 profile = profile?.copy(coverImage = confirmed.coverImage) ?: confirmed
                 note(if (uri == null) "Cover removed" else "Cover updated")
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (gate.isCurrent(ticket)) note(error.message ?: "Could not confirm the cover update")
+                if (gate.isCurrent(ticket)) {
+                    note(error.message ?: "Could not confirm the cover update")
+                    if (error is app.pulse.domain.model.ProfileReviewConflict) profileRetry++
+                }
             } finally { if (gate.isCurrent(ticket)) { gate.finishWrite(ticket); coverBusy = false } }
         }
     }
+    var coverPickerBaseline by remember(gate) { mutableStateOf<String?>(null) }
     val pickCover = androidx.activity.compose.rememberLauncherForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
         val ticket = coverTicket; coverTicket = null
+        val reviewed = coverPickerBaseline; coverPickerBaseline = null
         if (ticket != null && gate.isCurrent(ticket)) {
-            if (uri == null) { gate.finishWrite(ticket); coverBusy = false }
-            else changeCover(ticket, uri)
+            if (uri == null || reviewed == null) { gate.finishWrite(ticket); coverBusy = false }
+            else changeCover(ticket, uri, reviewed)
         } else if (uri != null) note("Selection was interrupted. Choose the cover again.")
     }
     val removeCover: () -> Unit = {
@@ -257,7 +264,7 @@ internal fun MirrorProfile(
             confirmButton={androidx.compose.material3.TextButton(onClick={
                 coverRemovalReview=null
                 if(!coverBusy&&repository.attachmentSessionKey()==review.first&&profile?.coverImage==review.second){
-                    gate.beginWrite()?.let{ticket->coverBusy=true;changeCover(ticket,null)}
+                    gate.beginWrite()?.let{ticket->coverBusy=true;changeCover(ticket,null,review.second)}
                 }
             }){Text("Remove cover")}},
             dismissButton={androidx.compose.material3.TextButton(onClick={coverRemovalReview=null}){Text("Keep photo")}},
@@ -310,10 +317,10 @@ internal fun MirrorProfile(
                     onKebab = { kebabOpen = true },
                     onAddCover = {
                         gate.beginWrite()?.let { ticket ->
-                            coverTicket = ticket; coverBusy = true
+                            coverTicket = ticket; coverBusy = true; coverPickerBaseline = profile?.coverImage.orEmpty()
                             try { pickCover.launch(androidx.activity.result.PickVisualMediaRequest(
                                 androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-                            catch (_: Exception) { coverTicket = null; coverBusy = false; gate.finishWrite(ticket); note("Photo picker is unavailable") }
+                            catch (_: Exception) { coverTicket = null; coverPickerBaseline = null; coverBusy = false; gate.finishWrite(ticket); note("Photo picker is unavailable") }
                         }
                     },
                     onRemoveCover = removeCover,

@@ -112,6 +112,8 @@ class ProfileEditViewModel @Inject constructor(
         val removing: Boolean = false,
         /** R39 - the cover upload/remove round-trip. */
         val coverBusy: Boolean = false,
+        val reviewConflict: Boolean = false,
+        val draftAvailable: Boolean = false,
     )
 
     private val repo = repository.boundToCurrentAccount()
@@ -121,6 +123,7 @@ class ProfileEditViewModel @Inject constructor(
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
     private var baseline: app.pulse.domain.model.UserProfile? = null
+    private var draftAfterReview: ProfilePatch? = null
     private var editRevision = 0L
     private var handleRevision = 0L
     private var handleJob: kotlinx.coroutines.Job? = null
@@ -130,7 +133,7 @@ class ProfileEditViewModel @Inject constructor(
     private fun owned(): Boolean {
         val active = owner != null && session != null && repo.viewerId == owner && repo.attachmentSessionKey() == session
         if (!active) {
-            baseline = null; pendingPicker = null
+            baseline = null; pendingPicker = null; draftAfterReview = null
             _state.value = State(loading = false, error = "Reopen the profile in its original account.")
         }
         return active
@@ -155,7 +158,8 @@ class ProfileEditViewModel @Inject constructor(
                 baseline = fresh
                 _state.value = State(loading = false, userId = owner, name = fresh.name, bio = fresh.about.orEmpty(),
                     handle = fresh.handle.orEmpty(), color = fresh.color ?: "emerald", avatar = fresh.avatar,
-                    coverImage = fresh.coverImage, statusEmoji = statusIconIdOrNull(fresh.statusEmoji).orEmpty(), statusText = fresh.statusText.orEmpty())
+                    coverImage = fresh.coverImage, statusEmoji = statusIconIdOrNull(fresh.statusEmoji).orEmpty(),
+                    statusText = fresh.statusText.orEmpty(), draftAvailable = draftAfterReview != null)
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
                 if (owned()) _state.value = _state.value.copy(loading = false, error = error.message ?: "Could not load profile")
             }
@@ -209,7 +213,7 @@ class ProfileEditViewModel @Inject constructor(
     }
 
     fun beginPhotoSelection(cover: Boolean): Boolean {
-        if (!owned() || busy() || baseline == null) return false
+        if (!owned() || busy() || baseline == null || _state.value.reviewConflict) return false
         pendingPicker = cover
         _state.value = _state.value.copy(uploading = !cover, coverBusy = cover, error = null, notice = null)
         return true
@@ -225,7 +229,7 @@ class ProfileEditViewModel @Inject constructor(
         if (uri == null) { _state.value = _state.value.copy(uploading = false, coverBusy = false); return }
         changeMedia(cover) {
             require(uri.scheme == "content") { "Choose a photo from the system picker" }
-            app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri).getOrThrow()
+            app.pulse.ui.media.ImagePreparation.imageToDataUrl(context, uri, profileCover = cover).getOrThrow()
         }
     }
     // Prepared-image callers share the same transaction boundary as picker results.
@@ -238,11 +242,13 @@ class ProfileEditViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 requireOwner()
+                val original = checkNotNull(baseline)
                 val dataUrl = prepare()
                 requireOwner()
-                val path = if (dataUrl == null) "" else repo.uploadMedia(dataUrl).getOrThrow()
+                val path = if (dataUrl == null) "" else repo.uploadReviewedProfilePhoto(dataUrl).getOrThrow()
                 requireOwner()
-                val confirmed = repo.patchProfile(if (cover) ProfilePatch(coverImage = path) else ProfilePatch(avatar = path)).getOrThrow()
+                val patch = if (cover) ProfilePatch(coverImage = path) else ProfilePatch(avatar = path)
+                val confirmed = repo.patchReviewedProfile(patch, patch.reviewedAgainst(original)).getOrThrow()
                 requireOwner()
                 check(confirmed.id == owner) { "Profile response did not match this account" }
                 if (cover) {
@@ -253,24 +259,54 @@ class ProfileEditViewModel @Inject constructor(
                     _state.value = _state.value.copy(avatar = confirmed.avatar, notice = "Photo update confirmed")
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (owned()) _state.value = _state.value.copy(error = error.message ?: "Photo was not confirmed. Choose it again to retry.", notice = null)
+                if (owned()) _state.value = _state.value.copy(error = error.message ?: "Photo was not confirmed. Choose it again to retry.",
+                    reviewConflict = error is app.pulse.domain.model.ProfileReviewConflict, notice = null)
             } finally { if (owned()) _state.value = _state.value.copy(uploading = false, coverBusy = false, removing = false) }
         }
     }
 
+    private fun edits(input: State, original: app.pulse.domain.model.UserProfile) = ProfilePatch(
+        name = input.name.trim().takeIf { it != original.name.trim() },
+        about = input.bio.trim().takeIf { it != original.about.orEmpty().trim() },
+        color = input.color.takeIf { it != (original.color ?: "emerald") },
+        statusEmoji = input.statusEmoji.takeIf { it != statusIconIdOrNull(original.statusEmoji).orEmpty() },
+        statusText = input.statusText.takeIf { it != original.statusText.orEmpty() },
+        username = input.handle.takeIf { it != original.handle.orEmpty() },
+    )
+
+    fun reviewCurrentProfile() {
+        if (!owned() || busy() || !_state.value.reviewConflict) return
+        val original = baseline ?: return
+        draftAfterReview = edits(_state.value, original).takeUnless { it == ProfilePatch() } ?: draftAfterReview
+        handleRevision++
+        handleJob?.cancel()
+        baseline = null
+        _state.value = State()
+        reload()
+    }
+
+    fun restoreDraft() {
+        if (!owned() || busy() || _state.value.reviewConflict || baseline == null) return
+        val draft = draftAfterReview ?: return
+        draftAfterReview = null
+        val state = _state.value
+        _state.value = state.copy(name = draft.name ?: state.name, bio = draft.about ?: state.bio,
+            color = draft.color ?: state.color, statusEmoji = draft.statusEmoji ?: state.statusEmoji,
+            statusText = draft.statusText ?: state.statusText, draftAvailable = false)
+        editRevision++
+        draft.username?.let(::setHandle)
+    }
+
     fun save() {
-        if (!owned() || busy()) return
+        if (!owned() || busy() || _state.value.reviewConflict) return
         val original = baseline ?: return
         val submitted = _state.value
         if (submitted.name.trim().isEmpty()) { _state.value = submitted.copy(error = "Enter a display name"); return }
         val revision = editRevision
-        val patch = ProfilePatch(
-            name = submitted.name.trim().takeIf { it != original.name.trim() },
-            about = submitted.bio.trim().takeIf { it != original.about.orEmpty().trim() },
-            color = submitted.color.takeIf { it != (original.color ?: "emerald") },
-            statusEmoji = submitted.statusEmoji.takeIf { it != statusIconIdOrNull(original.statusEmoji).orEmpty() },
-            statusText = submitted.statusText.takeIf { it != original.statusText.orEmpty() },
-            username = submitted.handle.takeIf { it != original.handle.orEmpty() })
+        val patch = edits(submitted, original)
+        if (patch.username?.let { it.length < 3 } == true) {
+            _state.value = submitted.copy(error = "Enter a handle with at least 3 characters."); return
+        }
         if (patch == ProfilePatch()) {
             _state.value = submitted.copy(error = null, notice = "No changes to save")
             return
@@ -279,7 +315,7 @@ class ProfileEditViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 requireOwner()
-                val confirmed = repo.patchProfile(patch).getOrThrow()
+                val confirmed = repo.patchReviewedProfile(patch, patch.reviewedAgainst(original)).getOrThrow()
                 requireOwner()
                 check(confirmed.id == owner) { "Profile response did not match this account" }
                 baseline = original.copy(name = if (patch.name != null) confirmed.name else original.name,
@@ -290,7 +326,8 @@ class ProfileEditViewModel @Inject constructor(
                     handle = if (patch.username != null) confirmed.handle else original.handle)
                 _state.value = _state.value.copy(notice = if (editRevision == revision) "Profile updated" else "Submitted changes saved. Newer edits are kept.")
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (owned()) _state.value = _state.value.copy(error = error.message ?: "Could not confirm the profile update")
+                if (owned()) _state.value = _state.value.copy(error = error.message ?: "Could not confirm the profile update",
+                    reviewConflict = error is app.pulse.domain.model.ProfileReviewConflict)
             } finally { if (owned()) _state.value = _state.value.copy(saving = false) }
         }
     }
@@ -573,9 +610,13 @@ fun ProfileEditScreen(
             Text(message, color = MaterialTheme.colorScheme.error, fontSize = 13.sp)
             Spacer(Modifier.height(8.dp))
         }
+        if (state.reviewConflict) TextButton(onClick = viewModel::reviewCurrentProfile) { Text("Review current profile") }
+        if (state.draftAvailable) TextButton(onClick = viewModel::restoreDraft, enabled = !state.reviewConflict) {
+            Text("Restore my draft")
+        }
         Button(
             onClick = viewModel::save,
-            enabled = !state.loading && !state.saving && !state.uploading && !state.coverBusy && state.name.isNotBlank(),
+            enabled = !state.reviewConflict && !state.loading && !state.saving && !state.uploading && !state.coverBusy && state.name.isNotBlank(),
             modifier = Modifier.fillMaxWidth(),
         ) {
             if (state.saving) {

@@ -8878,13 +8878,46 @@ class PulseRepositoryImpl constructor(
         return signedGatewayResult(reply).map { it.toUserProfile() }
     }
 
-    override suspend fun patchProfile(patch: ProfilePatch): Result<UserProfile> {
+    override suspend fun uploadReviewedProfilePhoto(dataUrl: String): Result<String> {
+        val binding = captureSignedGateway()
+            ?: return Result.failure(IllegalStateException("Sign in to change your profile photo."))
+        val prefix = "data:image/jpeg;base64,"
+        if (!dataUrl.startsWith(prefix) || dataUrl.length > prefix.length + 4_500_000) {
+            return Result.failure(IllegalArgumentException("Choose a smaller profile photo."))
+        }
+        val bytes = try {
+            android.util.Base64.decode(dataUrl.substring(prefix.length), android.util.Base64.DEFAULT)
+        } catch (invalid: IllegalArgumentException) {
+            return Result.failure(invalid)
+        }
+        val key = java.util.UUID.randomUUID().toString()
+        val response = inSignedGateway(binding) { it.uploadMedia(dataUrl, key) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(response).mapCatching { upload ->
+            check(upload.receipt?.matches(binding.account.owner, key, "image/jpeg", bytes) == true) {
+                "Photo upload could not be confirmed."
+            }
+            val path = requireNotNull(upload.filePath).removePrefix("/api/uploads/")
+            check(path.matches(Regex("[0-9a-f]{32}[.]jpg"))) { "Photo path could not be confirmed." }
+            "/api/uploads/" + path
+        }
+    }
+
+    override suspend fun patchProfile(patch: ProfilePatch): Result<UserProfile> =
+        Result.failure(IllegalStateException("Review this profile before editing."))
+
+    override suspend fun patchReviewedProfile(patch: ProfilePatch, reviewed: ProfilePatch): Result<UserProfile> {
         val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to edit your profile."))
         val owner = binding.account.owner
-        val revision = signedGatewayResult(inSignedGateway(binding) { it.profileWriteBasis(owner) })
+        val (latest, confirmedRevision) = signedGatewayResult(inSignedGateway(binding) { it.profileWriteBasis(owner) })
             .getOrElse { return Result.failure(it) }
         requireSignedRoomRead(binding)
-        if (goLiveMode && revision == null) return Result.failure(IllegalStateException("The current profile could not be reviewed."))
+        val revision = confirmedRevision
+            ?: return Result.failure(IllegalStateException("The current profile could not be reviewed."))
+        val expected = patch.reviewedAgainst(latest.toUserProfile())
+        if (patch == ProfilePatch() || reviewed != expected) {
+            return Result.failure(app.pulse.domain.model.ProfileReviewConflict())
+        }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         val fields = buildJsonObject {
             patch.name?.let { put("name", it) }
@@ -8900,7 +8933,7 @@ class PulseRepositoryImpl constructor(
             // username is "explicit key" on the wire: null = untouched, "" = clear.
             patch.username?.let { put("username", it) }
             put("_gateway", binding.account.gateway)
-            if (revision != null) put("_revision", revision)
+            put("_revision", revision)
         }
         // Section 13 item 9 - the intent is durable BEFORE the wire and the SAME
         // clientId rides every attempt: a lost ACK replays the identical
@@ -8927,7 +8960,7 @@ class PulseRepositoryImpl constructor(
                 val current = r.value.currentRevision
                 if (current != null && current != r.value.revision) {
                     eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
-                    return Result.failure(IllegalStateException("Your profile has newer changes. Refresh before editing."))
+                    return Result.failure(app.pulse.domain.model.ProfileReviewConflict())
                 }
                 Log.i(TAG, "profile revision ${r.value.revision} (replayed=${r.value.replayed == true})")
                 Result.success(r.value.user.toUserProfile()).also { eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
@@ -8940,7 +8973,8 @@ class PulseRepositoryImpl constructor(
                     retire()
                 }
                 Result.failure(
-                    OnboardingError.of(r).takeIf { r.status == 400 || r.status == 409 }
+                    if (r.code == "profile_review_changed") app.pulse.domain.model.ProfileReviewConflict()
+                    else OnboardingError.of(r).takeIf { r.status == 400 || r.status == 409 }
                         ?: IllegalStateException("${r.kind}: ${r.message}"),
                 )
             }

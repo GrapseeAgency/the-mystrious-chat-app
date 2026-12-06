@@ -440,6 +440,23 @@ data class ProfilePatch(
     val statusEmoji: String? = null,
     val statusText: String? = null,
     val username: String? = null,
+) {
+    /** Capture only the values explicitly replaced by this patch. An empty
+     * string denotes a reviewed absent value, rather than an untouched key. */
+    fun reviewedAgainst(profile: UserProfile): ProfilePatch = ProfilePatch(
+        name = name?.let { profile.name },
+        about = about?.let { profile.about.orEmpty() },
+        color = color?.let { profile.color.orEmpty() },
+        avatar = avatar?.let { profile.avatar.orEmpty() },
+        coverImage = coverImage?.let { profile.coverImage.orEmpty() },
+        statusEmoji = statusEmoji?.let { profile.statusEmoji.orEmpty() },
+        statusText = statusText?.let { profile.statusText.orEmpty() },
+        username = username?.let { profile.handle.orEmpty() },
+    )
+}
+
+class ProfileReviewConflict : IllegalStateException(
+    "The profile fields you edited changed elsewhere. Review the current values before saving.",
 )
 
 // REM-A group governance + scheduling models

@@ -41,7 +41,7 @@ final class PulseProfileDraftJournal {
         return draft
     }
     private func write(_ draft: Draft, owner: String) {
-        let allEmpty = [draft.name, draft.about, draft.username, draft.photo].allSatisfy { $0?.isEmpty ?? true }
+        let allEmpty = [draft.name, draft.about, draft.username, draft.photo].allSatisfy { $0 == nil }
         if allEmpty { defaults.removeObject(forKey: key(owner)); lastWriteFailed = false }
         else if let data = try? JSONEncoder().encode(draft) {
             defaults.set(data, forKey: key(owner))
@@ -53,13 +53,14 @@ final class PulseProfileDraftJournal {
 
     /// Stage one field of UNSAVED intent. An empty value clears the field
     /// from the draft (the user edited back to nothing to save).
-    func stage(owner: String, field: Field, value: String) {
+    func stage(owner: String, field: Field, value: String, retainEmpty: Bool = false) {
         var draft = read(owner)
+        let pending = value.isEmpty && !retainEmpty ? nil : value
         switch field {
-        case .name: draft.name = value.isEmpty ? nil : value
-        case .about: draft.about = value.isEmpty ? nil : value
-        case .username: draft.username = value.isEmpty ? nil : value
-        case .photo: draft.photo = value.isEmpty ? nil : value
+        case .name: draft.name = pending
+        case .about: draft.about = pending
+        case .username: draft.username = pending
+        case .photo: draft.photo = pending
         }
         write(draft, owner: owner)
     }

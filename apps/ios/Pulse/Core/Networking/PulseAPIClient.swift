@@ -1198,11 +1198,14 @@ public struct PulseAPIClient: Sendable {
     /// calling - the server rejects oversized payloads. `clientKey` is the
     /// R42 stable upload receipt: a lost-ack retry with the same key replays
     /// the SAME stored file instead of a second orphan copy server-side.
-    public func uploadMedia(dataUrl: String, clientKey: String? = nil) async throws -> String {
+    public func uploadMedia(dataUrl: String, clientKey: String? = nil, requireReceipt: Bool = false) async throws -> String {
         var body: [String: Any] = ["dataUrl": dataUrl]
         if let clientKey, !clientKey.isEmpty { body["clientKey"] = clientKey }
         let data = try await postRaw("/api/uploads", body: body, rejectsRedirects: true)
         let result = try decoder.decode(WireUploadResult.self, from: data)
+        if requireReceipt, result.receipt == nil || clientKey?.isEmpty != false {
+            throw Failure(kind: .server, message: "Photo upload could not be confirmed.")
+        }
         if let proof = result.receipt, let clientKey, !clientKey.isEmpty {
             let segments = dataUrl.split(separator: ",", maxSplits: 1)
             guard segments.count == 2, segments[0].hasPrefix("data:"), segments[0].hasSuffix(";base64"),
@@ -2352,6 +2355,7 @@ public struct PulseAPIClient: Sendable {
     /// honest surfaced error - never retried forever. 401/429 and transport
     /// failures keep the intent pending.
     public func updateProfileDurable(userId target: String, body: [String: Any],
+                                     reviewed: [String: String]? = nil,
                                      current: @escaping @MainActor () -> Bool = { true }) async throws -> WireProfileReceipt {
         guard target == userId, authToken?.isEmpty == false, await current() else { throw CancellationError() }
         let basis = try await confirmedProfile(target)
@@ -2359,6 +2363,16 @@ public struct PulseAPIClient: Sendable {
         let revision = basis.hasSignedScope ? basis.revision : nil
         var payload: [String: String] = [:]
         for key in Self.profilePatchFields { if let value = body[key] as? String { payload[key] = value } }
+        if let reviewed {
+            guard revision != nil, !payload.isEmpty, Set(payload.keys) == Set(reviewed.keys) else {
+                throw Failure(kind: .validation, message: "The current profile could not be reviewed.")
+            }
+            let currentFields = basis.user.profileEditFields
+            guard reviewed.allSatisfy({ currentFields[$0.key] == $0.value }) else {
+                throw Failure(kind: .validation, message: "The profile fields you edited changed elsewhere. Review the current values before saving.",
+                              code: "profile_review_changed", status: 409)
+            }
+        }
         let gateway = PulseWalletOperations.gatewayKey(baseURL)
         guard let intent = await PulseSection8Journal.shared.enqueueReviewedProfile(owner: userId,
             gateway: gateway, revision: revision, fields: payload) else {
@@ -2371,7 +2385,8 @@ public struct PulseAPIClient: Sendable {
             guard await current(), !Task.isCancelled else { throw CancellationError() }
             await PulseSection8Journal.shared.confirm(owner: userId, clientId: intent.clientId)
             if let present = receipt.currentRevision, present != receipt.revision {
-                throw Failure(kind: .server, message: "Your profile has newer changes. Refresh before editing.")
+                throw Failure(kind: .validation, message: "Your profile has newer changes. Review the current values before editing.",
+                              code: "profile_review_changed", status: 409)
             }
             return receipt
         } catch let failure as Failure {
@@ -6908,5 +6923,13 @@ struct NativePriorityContactReceipt: Decodable, Sendable {
     func confirmed(owner: String, peer: String) -> Bool {
         priorityVersion == 1 && userId == owner && peerId == peer && revision >= 0 && (!enabled || eligible) &&
             (connectionRevision.map { eligible && $0 > 0 } ?? true)
+    }
+}
+
+extension WireUser {
+    var profileEditFields: [String: String] {
+        ["name": name, "about": about ?? "", "color": color ?? "", "avatar": avatar ?? "",
+         "coverImage": coverImage ?? "", "statusEmoji": statusEmoji ?? "", "statusText": statusText ?? "",
+         "username": username ?? ""]
     }
 }

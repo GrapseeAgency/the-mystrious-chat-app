@@ -500,6 +500,8 @@ internal fun MirrorEditProfilePage(
     var pendingPhoto by remember(gate) { mutableStateOf<app.pulse.domain.sync.RoomControlGate.Ticket?>(null) }
     var photoBusy by remember { mutableStateOf(false) }
     var removeAvatarReview by remember(gate) { mutableStateOf<Pair<String,String>?>(null) }
+    var reviewConflict by remember(gate) { mutableStateOf(false) }
+    var proposedDraft by remember(gate) { mutableStateOf<ProfilePatch?>(null) }
     var loading by remember { mutableStateOf(true) }
     var loadAttempt by remember { mutableStateOf(0) }
     var notice by remember { mutableStateOf<String?>(null) }
@@ -517,6 +519,7 @@ internal fun MirrorEditProfilePage(
             profile = loaded
             name = loaded.name; about = loaded.about.orEmpty(); color = loaded.color ?: "emerald"
             statusGlyph = loaded.statusEmoji.orEmpty(); statusText = loaded.statusText.orEmpty()
+            reviewConflict = false
             notice = null
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
             if (gate.isCurrent(ticket)) notice = error.message ?: "Could not load the profile"
@@ -531,7 +534,7 @@ internal fun MirrorEditProfilePage(
             statusGlyph.trim() != (base.statusEmoji ?: "") ||
             statusText.trim() != (base.statusText ?: "")
         )
-    val canSave = dirty && name.trim().isNotBlank() && !saving && !photoBusy && !loading && !handleOpen
+    val canSave = !reviewConflict && dirty && name.trim().isNotBlank() && !saving && !photoBusy && !loading && !handleOpen
 
     fun save() {
         if (!canSave) return
@@ -543,7 +546,7 @@ internal fun MirrorEditProfilePage(
         scope.launch {
             try {
                 if (!gate.isCurrent(ticket)) return@launch
-                val confirmed = repository.patchProfile(patch).getOrThrow()
+                val confirmed = repository.patchReviewedProfile(patch, patch.reviewedAgainst(original)).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!gate.isCurrent(ticket)) return@launch
                 check(confirmed.id == viewerId) { "Profile response did not match this account" }
@@ -552,7 +555,10 @@ internal fun MirrorEditProfilePage(
                 if (form() == submitted) onSaved()
                 else notice = "Submitted changes saved. Your newer edits are still here."
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                if (gate.isCurrent(ticket)) notice = error.message ?: "Could not confirm the profile update"
+                if (gate.isCurrent(ticket)) {
+                    reviewConflict = error is app.pulse.domain.model.ProfileReviewConflict
+                    notice = error.message ?: "Could not confirm the profile update"
+                }
             } finally { if (gate.isCurrent(ticket)) { gate.finishWrite(ticket); saving = false } }
         }
     }
@@ -563,13 +569,15 @@ internal fun MirrorEditProfilePage(
             if (uri == null) { gate.finishWrite(ticket); photoBusy = false }
             else scope.launch {
                 try {
+                    val reviewed = checkNotNull(profile)
                     val dataUrl = mirrorProfileUriToDataUrl(context, uri)
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
-                    val path = repository.uploadMedia(dataUrl).getOrThrow()
+                    val path = repository.uploadReviewedProfilePhoto(dataUrl).getOrThrow()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
-                    val confirmed = repository.patchProfile(ProfilePatch(avatar = path)).getOrThrow()
+                    val patch = ProfilePatch(avatar = path)
+                    val confirmed = repository.patchReviewedProfile(patch, patch.reviewedAgainst(reviewed)).getOrThrow()
                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                     if (!gate.isCurrent(ticket)) return@launch
                     check(confirmed.id == viewerId && confirmsProfileMedia(path, confirmed.avatar)) {
@@ -579,21 +587,24 @@ internal fun MirrorEditProfilePage(
                     onProfileConfirmed(confirmed, ProfilePatch(avatar=path))
                     notice = "Profile photo updated"
                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (error: Exception) {
-                    if (gate.isCurrent(ticket)) notice = error.message ?: "Could not confirm the photo update"
+                    if (gate.isCurrent(ticket)) {
+                        reviewConflict = error is app.pulse.domain.model.ProfileReviewConflict
+                        notice = error.message ?: "Could not confirm the photo update"
+                    }
                 } finally { if (gate.isCurrent(ticket)) { gate.finishWrite(ticket); photoBusy = false } }
             }
         } else if (uri != null) notice = "Selection was interrupted. Choose the photo again."
     }
 
     fun removeAvatar(review:Pair<String,String>) {
-        if(saving||photoBusy||handleOpen||repository.attachmentSessionKey()!=review.first||profile?.avatar!=review.second)return
+        if(reviewConflict||saving||photoBusy||handleOpen||repository.attachmentSessionKey()!=review.first||profile?.avatar!=review.second)return
         val ticket=gate.beginWrite() ?: return
         photoBusy=true
         scope.launch {
             try{
                 if(!gate.isCurrent(ticket))return@launch
                 val patch=ProfilePatch(avatar="")
-                val returned=repository.patchProfile(patch).getOrThrow()
+                val returned=repository.patchReviewedProfile(patch, ProfilePatch(avatar=review.second)).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if(!gate.isCurrent(ticket))return@launch
                 check(returned.id==viewerId&&confirmsProfileMedia("",returned.avatar)){
@@ -603,7 +614,10 @@ internal fun MirrorEditProfilePage(
                 onProfileConfirmed(returned,patch)
                 notice="Profile photo removed"
             }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
-            catch(failed:Exception){if(gate.isCurrent(ticket))notice=failed.message ?: "Could not remove the photo"}
+            catch(failed:Exception){if(gate.isCurrent(ticket)){
+                reviewConflict = failed is app.pulse.domain.model.ProfileReviewConflict
+                notice=failed.message ?: "Could not remove the photo"
+            }}
             finally{if(gate.isCurrent(ticket)){gate.finishWrite(ticket);photoBusy=false}}
         }
     }
@@ -690,6 +704,20 @@ internal fun MirrorEditProfilePage(
                     modifier = Modifier.clickable(enabled = !loading) { loadAttempt++ }.padding(vertical = 16.dp))
                 return@Column
             }
+            if (reviewConflict) TextButton(onClick = {
+                val original = profile
+                if (original != null && !saving && !photoBusy && !handleOpen) {
+                    proposedDraft = form().patch(original).takeUnless { it == ProfilePatch() } ?: proposedDraft
+                    profile = null
+                    loadAttempt++
+                }
+            }) { Text("Review current profile") }
+            val restore = proposedDraft
+            if (!reviewConflict && restore != null) TextButton(onClick = {
+                name = restore.name ?: name; about = restore.about ?: about; color = restore.color ?: color
+                statusGlyph = restore.statusEmoji ?: statusGlyph; statusText = restore.statusText ?: statusText
+                proposedDraft = null
+            }) { Text("Restore my draft") }
             // avatar editor block
             Column(
                 Modifier
@@ -715,7 +743,7 @@ internal fun MirrorEditProfilePage(
                             .size(48.dp)
                             .clip(CircleShape)
                             .semantics { contentDescription = "Change profile photo" }
-                            .clickable(enabled = !saving && !photoBusy && !handleOpen) {
+                            .clickable(enabled = !reviewConflict && !saving && !photoBusy && !handleOpen) {
                                 gate.beginWrite()?.let { ticket ->
                                     pendingPhoto = ticket; photoBusy = true
                                     try { pickAvatar.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
@@ -738,7 +766,7 @@ internal fun MirrorEditProfilePage(
             }
 
             profile?.avatar?.takeIf{it.isNotBlank()}?.let{path->
-                TextButton(enabled=!saving&&!photoBusy&&!handleOpen,onClick={
+                TextButton(enabled=!reviewConflict&&!saving&&!photoBusy&&!handleOpen,onClick={
                     repository.attachmentSessionKey()?.let{owner->removeAvatarReview=owner to path}
                 }){Text("Remove profile photo",color=MirrorArt.Red)}
             }
@@ -1112,7 +1140,9 @@ private fun MirrorHandleDialog(
                                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                     if (!owned()) return@launch
                                     check(verdict.available || candidate == current) { "That handle is taken - try another." }
-                                    repository.patchProfile(ProfilePatch(username = candidate)).getOrThrow()
+                                    repository.patchReviewedProfile(
+                                        ProfilePatch(username = candidate), ProfilePatch(username = current),
+                                    ).getOrThrow()
                                     kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                     if (owned()) onSaved()
                                 } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled } catch (failure: Exception) {
