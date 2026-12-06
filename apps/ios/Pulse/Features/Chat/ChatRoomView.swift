@@ -8131,16 +8131,27 @@ private struct RetainedReplyAttachmentView: View {
     let visit: UUID
     @Environment(\.scenePhase) private var scenePhase
     @State private var text: String?
+    @State private var textUntil: TimeInterval = 0
     @State private var pdf: PulseAPIClient.RetainedReplyAttachmentData?
     @State private var status: String?
     @State private var player: AVAudioPlayer?
     @State private var interrupted = false
+    @State private var playAgain = false
+    @State private var presentationTicket = UUID()
 
     var body: some View {
+        let voice = message.kind == "audio"
+        let key = "\(scenePhase)|\(session.sessionGeneration)|\(visit)|\(message.conversationId)|\(message.id)|\(playAgain)"
+        let visible = scenePhase == .active && session.isForeground &&
+            session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit)
         Group {
-            if let pdf, scenePhase == .active, session.isForeground {
+            if !visible {
+                Text("Attachment hidden.")
+            } else if voice && playAgain {
+                Button("Play voice message") { playAgain = false }
+            } else if let pdf {
                 RetainedReplyPDFPreview(session: session, message: message, visit: visit, document: pdf)
-            } else if let text {
+            } else if let text, ProcessInfo.processInfo.systemUptime < textUntil {
                 ScrollView { Text(verbatim: text).frame(maxWidth: .infinity, alignment: .leading) }
             } else if let status {
                 Text(status)
@@ -8156,26 +8167,36 @@ private struct RetainedReplyAttachmentView: View {
                 status = "Playback stopped."
             }
         })
-        .task(id: "\(scenePhase)|\(session.sessionGeneration)") {
-            text = nil; pdf = nil; status = nil; interrupted = false
-            guard let store = session.store else { return }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                player?.stop()
+                if voice { playAgain = true }
+            }
+        }
+        .task(id: key) {
+            let ticket = UUID()
+            presentationTicket = ticket
+            text = nil; textUntil = 0; pdf = nil; status = nil; interrupted = false
+            guard (!voice || !playAgain), let store = session.store else { return }
             let epoch = session.sessionGeneration, client = session.api
-            let voice = message.kind == "audio"
             @MainActor func current() -> Bool {
-                !Task.isCancelled && !interrupted && scenePhase == .active && session.isForeground &&
+                !Task.isCancelled && presentationTicket == ticket && !interrupted && scenePhase == .active && session.isForeground &&
                     session.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                     session.ownsRoomReadVisit(conversationId: message.conversationId, entryID: visit) &&
                     (try? store.isDmRetired(message.conversationId)) == false
             }
             guard current() else { return }
             let output = voice ? PulseProfilePlaybackLease.begin(onLoss: {
+                guard presentationTicket == ticket else { return }
                 player?.stop()
                 interrupted = true
                 status = "Playback stopped."
             }) : nil
             if voice && output == nil { status = "Audio is in use."; return }
             defer {
-                player?.stop(); player = nil; text = nil
+                if presentationTicket == ticket {
+                    player?.stop(); player = nil; text = nil; textUntil = 0
+                }
                 output?.finish()
             }
             do {
@@ -8189,15 +8210,17 @@ private struct RetainedReplyAttachmentView: View {
                         status = "Voice message unavailable."; return
                     }
                     player = audio
-                    let clock = ContinuousClock()
+                    defer { audio.stop() }
                     while current(), output?.active == true {
+                        let requestedAt = ProcessInfo.processInfo.systemUptime
                         let expiry = try await client.renewRetainedReplyAttachment(message, content: data)
                         guard current(), output?.active == true else { return }
-                        let window = min(5.0, expiry?.timeIntervalSinceNow ?? 5.0)
-                        guard window > 0, audio.play() else { status = "Voice message unavailable."; return }
+                        let until = retainedAttachmentDeadline(requestedAt: requestedAt, server: expiry, message: message)
+                        guard until > ProcessInfo.processInfo.systemUptime, audio.play() else {
+                            status = "Voice message unavailable."; return
+                        }
                         status = "Playing voice message…"
-                        let until = clock.now.advanced(by: .seconds(window))
-                        while current(), audio.isPlaying, clock.now < until {
+                        while current(), audio.isPlaying, ProcessInfo.processInfo.systemUptime < until {
                             try await Task.sleep(for: .milliseconds(60))
                         }
                         let finished = current() && !audio.isPlaying
@@ -8209,12 +8232,15 @@ private struct RetainedReplyAttachmentView: View {
                         status = "This document cannot be previewed."; return
                     }
                     while current() {
+                        let requestedAt = ProcessInfo.processInfo.systemUptime
                         let expiry = try await client.renewRetainedReplyAttachment(message, content: data)
                         guard current() else { return }
-                        let window = min(5.0, expiry?.timeIntervalSinceNow ?? 5.0)
-                        guard window > 0 else { status = "Document unavailable."; return }
+                        let until = retainedAttachmentDeadline(requestedAt: requestedAt, server: expiry, message: message)
+                        let remaining = until - ProcessInfo.processInfo.systemUptime
+                        guard remaining > 0 else { status = "Document unavailable."; return }
+                        textUntil = until
                         text = document.isEmpty ? "(Empty document)" : document
-                        try await Task.sleep(for: .seconds(window))
+                        try await Task.sleep(for: .seconds(remaining))
                         text = nil
                     }
                 }
@@ -8222,7 +8248,10 @@ private struct RetainedReplyAttachmentView: View {
                 if current() { status = "Attachment access could not be confirmed." }
             }
         }
-        .onDisappear { player?.stop(); player = nil; text = nil; pdf = nil }
+        .onDisappear {
+            presentationTicket = UUID()
+            player?.stop(); player = nil; text = nil; textUntil = 0; pdf = nil
+        }
     }
 }
 
@@ -8237,6 +8266,7 @@ private struct RetainedReplyPDFPreview: View {
     @State private var page = 1
     @State private var pages = 0
     @State private var raster: UIImage?
+    @State private var rasterUntil: TimeInterval = 0
     @State private var unavailable = false
     @State private var presentationTicket = UUID()
 
@@ -8244,7 +8274,8 @@ private struct RetainedReplyPDFPreview: View {
         VStack(spacing: 12) {
             if unavailable {
                 Text("PDF preview unavailable or access could not be confirmed.")
-            } else if let raster, scenePhase == .active {
+            } else if let raster, scenePhase == .active, session.isForeground,
+                      ProcessInfo.processInfo.systemUptime < rasterUntil {
                 Image(uiImage: raster).resizable().scaledToFit()
                     .accessibilityLabel("PDF page \(page) of \(pages)")
             } else {
@@ -8287,13 +8318,16 @@ private struct RetainedReplyPDFPreview: View {
                 }
                 guard current(), let image = UIImage(data: rendered.raster) else { return }
                 while current() {
+                    let requestedAt = ProcessInfo.processInfo.systemUptime
                     let expiry = try await client.renewRetainedReplyAttachment(message, content: document)
                     guard current() else { return }
-                    let duration = min(5, expiry?.timeIntervalSinceNow ?? 5)
-                    guard duration > 0 else { throw CocoaError(.fileReadNoPermission) }
+                    let until = retainedAttachmentDeadline(requestedAt: requestedAt, server: expiry, message: message)
+                    let remaining = until - ProcessInfo.processInfo.systemUptime
+                    guard remaining > 0 else { throw CocoaError(.fileReadNoPermission) }
                     pages = rendered.pages
+                    rasterUntil = until
                     raster = image
-                    try await Task.sleep(for: .seconds(duration))
+                    try await Task.sleep(for: .seconds(remaining))
                     raster = nil
                 }
             } catch {
@@ -8303,6 +8337,13 @@ private struct RetainedReplyPDFPreview: View {
         .onDisappear { presentationTicket = UUID(); raster = nil }
     }
 }
+
+private func retainedAttachmentDeadline(requestedAt: TimeInterval, server: Date?, message: WireChatMessage) -> TimeInterval {
+    let now = ProcessInfo.processInfo.systemUptime
+    let wall = [server, message.expiresAt.flatMap(PulseFormat.date)].compactMap { $0 }.min()
+    return min(requestedAt + 5, now + max(0, min(5, wall?.timeIntervalSinceNow ?? 5)))
+}
+
 
 nonisolated private func drawRetainedReplyPDF(_ input: Data, page index: Int) throws -> (pages: Int, raster: Data) {
     let invalid = CocoaError(.fileReadCorruptFile)

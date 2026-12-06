@@ -4,11 +4,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Bitmap
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaDataSource
 import android.media.MediaPlayer
 import android.os.Build
+import android.os.SystemClock
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
@@ -22,6 +24,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.core.audio.AudioOwnership
 import app.pulse.domain.repository.PulseRepository
 import java.util.UUID
@@ -34,27 +39,51 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 
+private fun retainedAttachmentDeadline(requestedAt: Long, server: Long?, message: Long?): Long {
+    val now = SystemClock.elapsedRealtime()
+    val wall = listOfNotNull(server, message).minOrNull()
+    val wallDeadline = wall?.let { now + (it - System.currentTimeMillis()).coerceIn(0L, 5_000L) }
+    return minOf(requestedAt + 5_000L, wallDeadline ?: Long.MAX_VALUE)
+}
+
 @Composable
 internal fun RetainedReplyAttachment(
     repository: PulseRepository, room: String, root: String, reply: PulseRepository.RetainedReply, close: () -> Unit,
 ) {
     val context = LocalContext.current
-    var content by remember { mutableStateOf<String?>(null) }
-    var status by remember { mutableStateOf("Checking attachment…") }
-    var pending by remember { mutableStateOf(true) }
-    var pdf by remember(room, root, reply) { mutableStateOf<PulseRepository.RetainedAttachment?>(null) }
-    LaunchedEffect(repository, room, root, reply) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+    val foreground = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
+    val voice = reply.attachmentKind == "voice"
+    val epoch = repository.attachmentSessionKey()
+    var playAgain by remember(repository, room, root, reply, epoch) { mutableStateOf(false) }
+    var content by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf<String?>(null) }
+    var contentUntil by remember(repository, room, root, reply, epoch, foreground) { mutableLongStateOf(0L) }
+    var status by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf("Checking attachment…") }
+    var pending by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf(true) }
+    var pdf by remember(repository, room, root, reply, epoch, foreground) { mutableStateOf<PulseRepository.RetainedAttachment?>(null) }
+    DisposableEffect(lifecycle, voice, repository, room, root, reply, epoch) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (voice && event == Lifecycle.Event.ON_PAUSE) playAgain = true
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(repository, room, root, reply, epoch, foreground, playAgain) {
+        fun current() = epoch != null && repository.attachmentSessionKey() == epoch &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && (!voice || !playAgain)
+        if (!foreground || !current()) return@LaunchedEffect
         pdf = null
-        val voice = reply.attachmentKind == "voice"
-        val epoch = repository.attachmentSessionKey() ?: return@LaunchedEffect
-        fun current() = repository.attachmentSessionKey() == epoch
+        pending = true
         try {
             val data = withTimeout(15_000L) { repository.loadRetainedAttachment(room, root, reply) }
             suspend fun lease(): Long {
                 check(current())
+                val requestedAt = SystemClock.elapsedRealtime()
                 val until = withTimeout(5_000L) { repository.renewRetainedAttachment(room, root, reply, data) }
                 check(current())
-                return minOf(5_000L, (until ?: Long.MAX_VALUE) - System.currentTimeMillis()).also { check(it > 0) }
+                return retainedAttachmentDeadline(requestedAt, until, reply.expiresAtMs)
+                    .also { check(it > SystemClock.elapsedRealtime()) }
             }
             if (data.mime == "application/pdf") {
                 if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) {
@@ -75,10 +104,11 @@ internal fun RetainedReplyAttachment(
             } else {
                 val text = data.bytes.decodeToString(throwOnInvalidSequence = true)
                 while (current()) {
-                    val wait = lease()
+                    val end = lease()
                     pending = false
+                    contentUntil = end
                     content = text.ifEmpty { "(Empty document)" }
-                    delay(wait)
+                    delay((end - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
                     content = null
                 }
             }
@@ -95,9 +125,12 @@ internal fun RetainedReplyAttachment(
     Column {
         val text = content
         when {
+            !foreground || epoch == null || repository.attachmentSessionKey() != epoch -> Text("Attachment hidden.")
+            voice && playAgain -> TextButton(onClick = { playAgain = false }) { Text("Play voice message") }
             pdf != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ->
                 pdf?.let { RetainedPdfPage(repository, room, root, reply, it) }
-            text != null -> Text(text, Modifier.heightIn(max = 330.dp).verticalScroll(rememberScrollState()))
+            text != null && SystemClock.elapsedRealtime() < contentUntil ->
+                Text(text, Modifier.heightIn(max = 330.dp).verticalScroll(rememberScrollState()))
             pending -> CircularProgressIndicator()
             else -> Text(status)
         }
@@ -153,11 +186,10 @@ private suspend fun playRetainedVoice(
         player.setOnCompletionListener { complete = true }
         player.setOnErrorListener { _, _, _ -> interrupt(); true }
         while (current() && !complete) {
-            val wait = lease()
-            check(current())
+            val end = lease()
+            check(current() && SystemClock.elapsedRealtime() < end)
             player.start()
             status("Playing voice message…")
-            val end = android.os.SystemClock.elapsedRealtime() + wait
             try {
                 while (current() && !complete && android.os.SystemClock.elapsedRealtime() < end) delay(60L)
             } finally {
@@ -184,24 +216,28 @@ private fun RetainedPdfPage(
     var page by remember(document) { mutableStateOf(0) }
     var pageCount by remember(document) { mutableStateOf(0) }
     var raster by remember(document, page) { mutableStateOf<Bitmap?>(null) }
+    var rasterUntil by remember(document, page) { mutableLongStateOf(0L) }
     var unavailable by remember(document, page) { mutableStateOf(false) }
     LaunchedEffect(repository, room, root, reply, document, page) {
         val epoch = repository.attachmentSessionKey() ?: return@LaunchedEffect
         fun current() = repository.attachmentSessionKey() == epoch
         suspend fun renew(): Long {
             check(current())
+            val requestedAt = SystemClock.elapsedRealtime()
             val expiry = withTimeout(5_000L) { repository.renewRetainedAttachment(room, root, reply, document) }
             check(current())
-            return minOf(5_000L, (expiry ?: Long.MAX_VALUE) - System.currentTimeMillis()).also { check(it > 0) }
+            return retainedAttachmentDeadline(requestedAt, expiry, reply.expiresAtMs)
+                .also { check(it > SystemClock.elapsedRealtime()) }
         }
         try {
             renew()
             val rendered = withTimeout(8_000L) { renderRetainedPdf(context, document.bytes, page) }
             while (current()) {
-                val lease = renew()
+                val end = renew()
                 pageCount = rendered.pages
+                rasterUntil = end
                 raster = rendered.image
-                delay(lease)
+                delay((end - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
                 raster = null
             }
         } catch (_: TimeoutCancellationException) {
@@ -215,7 +251,7 @@ private fun RetainedPdfPage(
         }
     }
     Column {
-        val bitmap = raster
+        val bitmap = raster?.takeIf { SystemClock.elapsedRealtime() < rasterUntil }
         when {
             unavailable -> Text("PDF preview unavailable or access could not be confirmed.")
             bitmap == null -> CircularProgressIndicator()
