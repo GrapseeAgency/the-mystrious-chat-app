@@ -3636,6 +3636,7 @@ private struct AnuxeveSupportPanel:View{
  @ObservedObject var session:PulseSession
  @State private var data:AnuxeveSupportReceipt?
  @State private var subject="",requestMessage="",category="help"
+ @State private var followedUp=false
  @State private var destination: Destination = .general
  @State private var replyDrafts:[String:String]=[:]
  @State private var unresolved:AnuxeveSupportOperation?
@@ -3719,20 +3720,44 @@ private struct AnuxeveSupportPanel:View{
     if !subject.isEmpty || !requestMessage.isEmpty {
      Text("Your new request draft is kept while you browse.").font(.caption).foregroundStyle(.secondary)
     }
-    if ticket.state=="open"{
-     let reply=replyDrafts[ticket.id] ?? ""
-     let canReplyHere = ticket.legacyTeamLane != true || data?.legacyTeamCanReply == true
-     if !canReplyHere {
+    let reply=replyDrafts[ticket.id] ?? ""
+    let remaining=data?.remainingThreadMessages
+    let threadFull=remaining==0
+    let closed=ticket.state=="closed"
+    if threadFull || closed {
+      Text(closed ? "This request is closed. Its messages are still available." :
+            "This request is full. Its messages are still available.")
+       .font(.caption).foregroundStyle(.secondary)
+      if !subject.isEmpty || !requestMessage.isEmpty {
+       Text("Finish your existing new request draft before preparing a follow-up.")
+        .font(.caption).foregroundStyle(.secondary)
+      }else{
+       Button(reply.isEmpty ? "Prepare follow-up" : "Copy reply into follow-up"){
+        Task{await prepareFollowUp(ticket)}
+       }.buttonStyle(.bordered).disabled(busy || !journalReady || unresolved != nil || scenePhase != .active)
+      }
+    }else if let remaining,remaining<=5{
+     Text(remaining==1 ? "1 message slot left in this request." : "\(remaining) message slots left in this request.")
+      .font(.caption).foregroundStyle(.secondary)
+    }
+    if !closed {
+     let laneAllowsReply=ticket.legacyTeamLane != true || data?.legacyTeamCanReply == true
+     let canReplyHere=laneAllowsReply && !threadFull
+     if !laneAllowsReply {
       Text("This thread is read-only for you. General support is still available.").font(.caption).foregroundStyle(.secondary)
      }
-     supportField("Reply",field:.reply){
-      TextField("Reply",text:Binding(get:{replyDrafts[ticket.id] ?? ""},set:{value in
-       guard !busy,unresolved==nil,data?.ticket?.id==ticket.id,data?.ticket?.state=="open" else{return}
-       replyDrafts[ticket.id]=value.isEmpty ? nil : value
-      }),axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply).disabled(!canReplyHere)
+     if !threadFull || !reply.isEmpty {
+      supportField("Reply",field:.reply){
+       TextField("Reply",text:Binding(get:{replyDrafts[ticket.id] ?? ""},set:{value in
+        guard !busy,unresolved==nil,data?.ticket?.id==ticket.id,data?.ticket?.state=="open" else{return}
+        replyDrafts[ticket.id]=value.isEmpty ? nil : value
+       }),axis:.vertical).lineLimit(2...5).focused($focused,equals:.reply).disabled(!canReplyHere)
+      }
      }
-     Button("Send reply"){Task{await write("reply",replyTo:ticket.id)}}.buttonStyle(.borderedProminent).tint(accent)
-      .disabled(busy || !canConfirmMessages || !canReplyHere || reply.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||reply.unicodeScalars.count>2000)
+     if !threadFull {
+      Button("Send reply"){Task{await write("reply",replyTo:ticket.id)}}.buttonStyle(.borderedProminent).tint(accent)
+       .disabled(busy || !canConfirmMessages || !canReplyHere || reply.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty||reply.unicodeScalars.count>2000)
+     }
      if let revision=ticket.closeReview,!closeNeedsRefresh,data?.staff==false{
       Button("Close request",role:.destructive){
        guard let owner=session.viewer?.id,scenePhase == .active,session.ready else{return}
@@ -3766,6 +3791,9 @@ private struct AnuxeveSupportPanel:View{
      }else{
       Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.")
        .font(.caption).foregroundStyle(.secondary)
+     }
+     if followedUp{
+      Text("Follow-up draft ready. Review it before sending.").font(.caption).foregroundStyle(.secondary)
      }
      if data == nil {
       Text("You can write a draft now. Reconnect and load support before sending.")
@@ -3864,22 +3892,40 @@ private struct AnuxeveSupportPanel:View{
   }
   .disabled(busy||unresolved != nil)
  }
- private func load(_ id:String?,cursor:String?=nil)async{
-  guard !busy,let owner=session.viewer?.id else{return}
+ @discardableResult
+ private func load(_ id:String?,cursor:String?=nil)async -> Bool{
+  guard !busy,let owner=session.viewer?.id else{return false}
   busy=true;error=nil;failedRead=false;loadTarget=id;loadCursor=cursor
   let epoch=session.sessionGeneration,api=session.api
   defer{busy=false}
   do{
    let receipt=try await api.anuxeveSupport(ticketId:id,cursor:cursor)
-   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner,session.api.baseURL==api.baseURL else{return false}
    if id == nil { requestsCursor = receipt.pageCursor }
    if data?.ticket?.id != receipt.ticket?.id{focused=nil}
-   if let ticket=receipt.ticket,ticket.state=="closed"{replyDrafts.removeValue(forKey:ticket.id)}
    data=receipt;confirmClose=false;closeReview=nil;closeNeedsRefresh=false
+   return true
   }catch{
-   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+   guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner,session.api.baseURL==api.baseURL else{return false}
    failedRead=true;self.error="Couldn't load support. Your draft is unchanged."
+   return false
   }
+ }
+ private func prepareFollowUp(_ ticket:AnuxeveSupportTicket)async{
+  guard !busy,journalReady,unresolved==nil,subject.isEmpty,requestMessage.isEmpty,
+        scenePhase == .active,session.ready,let owner=session.viewer?.id,
+        data?.ticket?.id==ticket.id,(data?.ticket?.state=="closed" || data?.remainingThreadMessages==0) else{return}
+  let epoch=session.sessionGeneration,gateway=session.api.baseURL
+  let reply=replyDrafts[ticket.id] ?? ""
+  guard await load(nil,cursor:requestsCursor),!Task.isCancelled,session.ready,
+        session.viewer?.id==owner,session.sessionGeneration==epoch,session.api.baseURL==gateway,
+        scenePhase == .active,unresolved==nil,data?.ticket==nil,subject.isEmpty,requestMessage.isEmpty else{return}
+  subject=ticket.subject
+  requestMessage=reply
+  category=["help","issue","account","billing"].contains(ticket.category) ? ticket.category : "help"
+  // Do not silently redirect a draft if its original queue is unavailable.
+  destination=destinationOf(ticket)
+  followedUp=true
  }
  private func close(_ review:CloseReview)async{
   func current()->Bool{
@@ -3901,7 +3947,7 @@ private struct AnuxeveSupportPanel:View{
     error="Close not confirmed. Refresh the request and review it before trying again."
     return
    }
-   data=receipt;replyDrafts.removeValue(forKey:review.ticket);focused=nil
+   data=receipt;focused=nil
   }catch{
    guard !Task.isCancelled,current() else{return}
    closeNeedsRefresh=true
@@ -3921,7 +3967,7 @@ private struct AnuxeveSupportPanel:View{
   session.ready&&session.sessionGeneration==epoch&&session.viewer?.id==journal.owner&&session.api.baseURL==journal.gateway
  }
  private func clearSentDraft(_ reference:AnuxeveSupportOperation){
-  if reference.action=="create"{subject="";requestMessage="";destination = .general}
+  if reference.action=="create"{subject="";requestMessage="";destination = .general;followedUp=false}
   else if reference.action=="reply"{replyDrafts.removeValue(forKey:reference.ticketId)}
  }
  private func write(_ action:String,report:IssueReview?=nil,replyTo:String?=nil)async{
@@ -3936,7 +3982,7 @@ private struct AnuxeveSupportPanel:View{
   }else if report != nil{return}
   let outboundBody:String
   if action=="reply"{
-   guard let replyTo,data?.ticket?.id==replyTo,data?.ticket?.state=="open" else{return}
+   guard let replyTo,data?.ticket?.id==replyTo,data?.ticket?.state=="open",data?.remainingThreadMessages != 0 else{return}
    outboundBody=(replyDrafts[replyTo] ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
   }else{
    guard data?.ticket==nil,!subject.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty,

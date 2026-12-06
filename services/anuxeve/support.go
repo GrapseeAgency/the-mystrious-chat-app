@@ -53,6 +53,7 @@ func supportCloseReview(t supportTicket,actor string,staff bool) string {
  digest:=sha256.Sum256([]byte(key));return "v1."+hex.EncodeToString(digest[:])
 }
 const supportPageSize=30
+const supportThreadMessageLimit=100
 
 type supportPage struct { cursor,key string; at time.Time }
 func parseSupportPage(raw string)(supportPage,error){
@@ -92,8 +93,8 @@ func supportSnapshot(ctx context.Context,tx *sql.Tx,actor string,staff bool,id s
    }
    out["legacyTeamCanReply"]=canReply
   }
-  rows,err:=tx.QueryContext(ctx,"SELECT id,author_role,body,created_at FROM support_messages WHERE ticket_id=$1 ORDER BY created_at,id LIMIT 100",id);if err!=nil{return nil,err};defer rows.Close();messages:=[]supportMessage{}
-  for rows.Next(){var m supportMessage;if err=rows.Scan(&m.ID,&m.Role,&m.Body,&m.CreatedAt);err!=nil{return nil,err};messages=append(messages,m)};if err=rows.Err();err!=nil{return nil,err};out["ticket"]=t;out["messages"]=messages;return out,nil
+  rows,err:=tx.QueryContext(ctx,"SELECT id,author_role,body,created_at FROM support_messages WHERE ticket_id=$1 ORDER BY created_at,id LIMIT $2",id,supportThreadMessageLimit);if err!=nil{return nil,err};defer rows.Close();messages:=[]supportMessage{}
+  for rows.Next(){var m supportMessage;if err=rows.Scan(&m.ID,&m.Role,&m.Body,&m.CreatedAt);err!=nil{return nil,err};messages=append(messages,m)};if err=rows.Err();err!=nil{return nil,err};out["ticket"]=t;out["messages"]=messages;out["threadMessageLimit"]=supportThreadMessageLimit;return out,nil
  }
  var rows *sql.Rows
  if lane=="membership"{
@@ -190,7 +191,7 @@ func(s *server) supportWrite(w http.ResponseWriter,r *http.Request)error{
      ready,e:=supportLaneAvailable(ctx,tx,"legacy-team");if e!=nil{return e}
      if !ready{return fail(409,"The Legacy team channel is unavailable.")}
     }
-    var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM support_messages WHERE ticket_id=$1",id).Scan(&n);err!=nil{return err};if n>=100{return fail(409,"Thread limit reached.")}
+    var n int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM support_messages WHERE ticket_id=$1",id).Scan(&n);err!=nil{return err};if n>=supportThreadMessageLimit{return fail(409,"Thread limit reached.")}
     mid,e:=randomHex(16);if e!=nil{return e};if _,err=tx.ExecContext(ctx,"INSERT INTO support_messages(id,ticket_id,author_id,author_role,client_id,body) VALUES($1,$2,$3,$4,$5,$6)",mid,id,actor,role,b.ClientID,b.Body);err!=nil{return err}
     acceptedMessage=mid
     if _,err=tx.ExecContext(ctx,"UPDATE support_tickets SET updated_at=GREATEST(clock_timestamp(),updated_at+interval '1 microsecond') WHERE id=$1",id);err!=nil{return err}

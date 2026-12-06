@@ -8799,6 +8799,8 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
  public let membershipSupport:Bool?
  public let legacyTeamSupport:Bool?
  public let legacyTeamCanReply:Bool?
+ public let threadMessageLimit:Int?
+ var remainingThreadMessages:Int?{threadMessageLimit.map{$0-messages.count}}
  func confirmed(owner:String,expected:String?)->Bool{
   ownerId==owner && !staff && tickets.count<=30 && messages.count<=100 && (expected==nil || ticket?.id==expected) &&
   (pageCursor.map{(3...150).contains($0.utf8.count)} ?? true) &&
@@ -8807,6 +8809,9 @@ public struct AnuxeveSupportReceipt:Decodable,Sendable{
   (tickets+(ticket.map{[$0]} ?? [])).allSatisfy{$0.ownerId==owner && !$0.id.isEmpty && ["open","closed"].contains($0.state) && (0...2).contains($0.priority) && ($0.membershipLane != true || (1...2).contains($0.priority)) &&
     ($0.legacyTeamLane != true || $0.priority==2 && $0.membershipLane != true)} &&
   (legacyTeamCanReply==nil || ticket?.legacyTeamLane==true) &&
+  (threadMessageLimit.map{limit in
+   ticket != nil && (1...100).contains(limit) && messages.count<=limit && Set(messages.map(\.id)).count==messages.count
+  } ?? true) &&
   messages.allSatisfy{!$0.id.isEmpty && ["user","staff"].contains($0.role) && !$0.body.isEmpty}
  }
 }

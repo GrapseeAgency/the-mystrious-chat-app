@@ -922,13 +922,17 @@ data class AnuxeveSupportTicket(val id:String,val ownerId:String,val subject:Str
 @kotlinx.serialization.Serializable
 data class AnuxeveSupportMessage(val id:String,val role:String,val body:String,val createdAt:String)
 @kotlinx.serialization.Serializable
-data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>,val pageCursor:String?=null,val nextCursor:String?=null,val closedFromReview:String?=null,val closeClientId:String?=null,val messageReceiptVersion:Int?=null,val acceptedMessageId:String?=null,val messageClientId:String?=null,val recoveryVersion:Int?=null,val membershipSupport:Boolean?=null,val legacyTeamSupport:Boolean?=null,val legacyTeamCanReply:Boolean?=null){
+data class AnuxeveSupportReceipt(val ownerId:String,val canStaff:Boolean,val staff:Boolean,val tickets:List<AnuxeveSupportTicket>,val ticket:AnuxeveSupportTicket?,val messages:List<AnuxeveSupportMessage>,val pageCursor:String?=null,val nextCursor:String?=null,val closedFromReview:String?=null,val closeClientId:String?=null,val messageReceiptVersion:Int?=null,val acceptedMessageId:String?=null,val messageClientId:String?=null,val recoveryVersion:Int?=null,val membershipSupport:Boolean?=null,val legacyTeamSupport:Boolean?=null,val legacyTeamCanReply:Boolean?=null,val threadMessageLimit:Int?=null){
+ val remainingThreadMessages:Int?
+  get()=threadMessageLimit?.let{it-messages.size}
  fun confirmed(owner:String,expectedTicket:String?=null):AnuxeveSupportReceipt{
   require(ownerId==owner&&!staff&&tickets.size<=30&&messages.size<=100)
   require((tickets+listOfNotNull(ticket)).all{it.ownerId==owner&&it.id.isNotBlank()&&it.state in listOf("open","closed")&&it.priority in 0..2&&
       (it.membershipLane!=true||it.priority in 1..2) &&
       (it.legacyTeamLane!=true||it.priority==2&&it.membershipLane!=true)})
   require(legacyTeamCanReply==null||ticket?.legacyTeamLane==true)
+  require(threadMessageLimit==null||(ticket!=null&&threadMessageLimit in 1..100&&messages.size<=threadMessageLimit&&
+      messages.distinctBy{it.id}.size==messages.size))
   require(expectedTicket==null||ticket?.id==expectedTicket)
   require(pageCursor==null||pageCursor.length in 3..150)
   require(nextCursor==null||(nextCursor.length in 3..150&&nextCursor!=pageCursor&&tickets.isNotEmpty()))

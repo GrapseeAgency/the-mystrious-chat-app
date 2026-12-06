@@ -359,6 +359,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var data by remember{mutableStateOf<app.pulse.protocol.AnuxeveSupportReceipt?>(null)}
   var busy by remember{mutableStateOf(false)}
   var error by remember{mutableStateOf<String?>(null)}
+  var followedUp by remember{mutableStateOf(false)}
   var subject by remember{mutableStateOf("")}
   var requestBody by remember{mutableStateOf("")}
   val replyDrafts=remember{mutableStateMapOf<String,String>()}
@@ -383,8 +384,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    SupportDestination.Membership -> data?.membershipSupport==true
    SupportDestination.LegacyTeam -> data?.legacyTeamSupport==true
   }
-  suspend fun load(id:String?,cursor:String?=null){
-   if(!current()||busy)return
+  suspend fun load(id:String?,cursor:String?=null):Boolean{
+   if(!current()||busy)return false
    busy=true;error=null;readFailed=false;loadTarget=id;loadCursor=cursor
    try{
     val result=bound.anuxeveSupport(id,cursor)
@@ -392,12 +393,27 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     if(current())result.onSuccess{
      closeReview=null;closeNeedsRefresh=false
      if(id==null) requestsCursor=it.pageCursor
-     it.ticket?.takeIf{ticket->ticket.state=="closed"}?.let{ticket->replyDrafts.remove(ticket.id)}
      data=it
     }.onFailure{
      readFailed=true;error="Couldn't load support. Your draft is unchanged."
     }
+    return current()&&result.isSuccess
    }finally{busy=false}
+  }
+  suspend fun prepareFollowUp(ticket:app.pulse.protocol.AnuxeveSupportTicket){
+   if(!current()||busy||!journalReady||unresolved!=null||subject.isNotEmpty()||requestBody.isNotEmpty()||
+      !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
+      data?.ticket?.id!=ticket.id||(data?.ticket?.state!="closed"&&data?.remainingThreadMessages!=0))return
+   val reply=replyDrafts[ticket.id].orEmpty()
+   if(!load(null,requestsCursor)||!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+   if(unresolved!=null||data?.ticket!=null||subject.isNotEmpty()||requestBody.isNotEmpty())return
+   subject=ticket.subject
+   requestBody=reply
+   category=ticket.category.takeIf{it in listOf("help","issue","account","billing")} ?: "help"
+   // Keep the reviewed team selected even if it is now unavailable.
+   // Sending remains disabled until the user explicitly selects another team.
+   destination=ticket.destination()
+   followedUp=true
   }
   suspend fun reloadJournal(){
    if(!current())return
@@ -408,7 +424,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
    catch(_:Exception){if(current())journalReady=false}
   }
   fun clearSentDraft(reference:app.pulse.protocol.AnuxeveSupportOperation){
-   if(reference.action=="create"){subject="";requestBody="";destination=SupportDestination.General}
+   if(reference.action=="create"){subject="";requestBody="";destination=SupportDestination.General;followedUp=false}
    else if(reference.action=="reply"){replyDrafts.remove(reference.ticketId)}
   }
   fun submit(action:String, report:SupportIssueReview?=null){
@@ -425,7 +441,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     if(data?.ticket!=null||subject.isBlank())return
     report?.body ?: requestBody.trim()
    }else{
-    if(data?.ticket?.state!="open")return
+    if(data?.ticket?.state!="open"||data?.remainingThreadMessages==0)return
     replyDrafts[reference.ticketId].orEmpty().trim()
    }
    if(outboundBody.isEmpty())return
@@ -517,7 +533,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      val receipt=result.getOrNull()
      if(receipt!=null&&receipt.ownerId==owner&&!receipt.staff&&receipt.ticket?.let{it.id==review.ticket&&it.state=="closed"}==true&&
         receipt.closedFromReview==review.version&&receipt.closeClientId==input.clientId){
-      data=receipt;replyDrafts.remove(review.ticket)
+      data=receipt
      }else{
       closeNeedsRefresh=true
       error="Close not confirmed. Refresh the request and review it before trying again."
@@ -594,6 +610,8 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
       Text("Describe what happened, what you expected, and how to reproduce it. Only the text you enter is sent. Don’t include passwords or recovery codes.",
        color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
      }
+     if(followedUp)Text("Follow-up draft ready. Review it before sending.",color=BotanicalChrome.muted,
+      style=MaterialTheme.typography.bodySmall,modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
      if(data==null){
       Text("You can write a draft now. Reconnect and load support before sending.",
        color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
@@ -627,16 +645,37 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     if(subject.isNotBlank()||requestBody.isNotBlank()){
      Text("Your new request draft is kept while you browse.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
     }
-    if(ticket.state=="open"){
-     val reply=replyDrafts[ticket.id].orEmpty()
-     val canReplyHere=ticket.legacyTeamLane!=true||data?.legacyTeamCanReply==true
-     if(!canReplyHere)Text("This thread is read-only for you. General support is still available.",color=BotanicalChrome.muted)
-     OutlinedTextField(value=reply,onValueChange={
+    val reply=replyDrafts[ticket.id].orEmpty()
+    val remaining=data?.remainingThreadMessages
+    val threadFull=remaining==0
+    val closed=ticket.state=="closed"
+    if(threadFull||closed){
+      Text(if(closed) "This request is closed. Its messages are still available."
+       else "This request is full. Its messages are still available.",color=BotanicalChrome.muted,
+       modifier=Modifier.semantics{liveRegion=LiveRegionMode.Polite})
+      if(subject.isNotEmpty()||requestBody.isNotEmpty()){
+       Text("Finish your existing new request draft before preparing a follow-up.",color=BotanicalChrome.muted,
+        style=MaterialTheme.typography.bodySmall)
+      }else{
+       TextButton(enabled=!busy&&journalReady&&unresolved==null&&phase.isAtLeast(Lifecycle.State.RESUMED),
+        colors=linkColors,onClick={scope.launch{prepareFollowUp(ticket)}}){
+        Text(if(reply.isEmpty()) "Prepare follow-up" else "Copy reply into follow-up")
+       }
+      }
+    }else if(remaining!=null&&remaining<=5){
+     Text(if(remaining==1) "1 message slot left in this request." else "$remaining message slots left in this request.",
+      color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
+    }
+    if(!closed){
+     val laneAllowsReply=ticket.legacyTeamLane!=true||data?.legacyTeamCanReply==true
+     val canReplyHere=laneAllowsReply&&!threadFull
+     if(!laneAllowsReply)Text("This thread is read-only for you. General support is still available.",color=BotanicalChrome.muted)
+     if(!threadFull||reply.isNotEmpty())OutlinedTextField(value=reply,onValueChange={
       if(it.length<=2000&&current()&&data?.ticket?.id==ticket.id&&data?.ticket?.state=="open"&&!busy&&unresolved==null){
        if(it.isEmpty())replyDrafts.remove(ticket.id) else replyDrafts[ticket.id]=it
       }
      },label={Text("Reply")},enabled=!busy&&unresolved==null&&canReplyHere,colors=fieldColors,modifier=Modifier.fillMaxWidth())
-     Button(enabled=!busy&&canConfirmMessages&&canReplyHere&&reply.isNotBlank(),colors=actionColors,onClick={
+     if(!threadFull)Button(enabled=!busy&&canConfirmMessages&&canReplyHere&&reply.isNotBlank(),colors=actionColors,onClick={
       if(data?.ticket?.id==ticket.id)submit("reply")
      }){Text("Send reply")}
      val revision=ticket.closeReview
