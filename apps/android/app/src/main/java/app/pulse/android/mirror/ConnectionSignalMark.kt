@@ -27,27 +27,19 @@ import app.pulse.ui.PulseMotionGate
 @Composable
 internal fun ConnectionSignalMark(
     signal: String?, state: String?, tint: Color, modifier: Modifier = Modifier.size(22.dp),
-    scene: String = "", motion: Boolean = false,
+    receiptCue: String? = null,
 ) {
-    val key = state to signal
-    val previous = remember(scene) { mutableStateOf<Pair<String?, String?>?>(null) }
-    val progress = remember(scene) { Animatable(1f) }
-    val allowed = motion && !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
-    LaunchedEffect(scene, key, allowed) {
-        val before = previous.value
-        if (allowed && before != null && before.first != null && before != key &&
-            (state == "incoming" || state == "outgoing" || state == "connected")
-        ) {
-            progress.snapTo(0f)
-            previous.value = key
-            progress.animateTo(1f, tween(580, easing = Easing { fraction ->
-                val remaining = 1f - fraction
-                1f - remaining * remaining * remaining
-            }))
-        } else {
-            progress.snapTo(1f)
-            previous.value = key
-        }
+    val progress = remember(receiptCue) { Animatable(1f) }
+    val consumed = remember { mutableStateOf<String?>(null) }
+    val allowed = !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
+    LaunchedEffect(receiptCue, allowed) {
+        val play = receiptCue != null && receiptCue != consumed.value && allowed
+        consumed.value = receiptCue
+        progress.snapTo(if (play) 0f else 1f)
+        if (play) progress.animateTo(1f, tween(320, easing = Easing { fraction ->
+            val remaining = 1f - fraction
+            1f - remaining * remaining * remaining
+        }))
     }
 
     val flare = signal == "flare"
@@ -55,10 +47,7 @@ internal fun ConnectionSignalMark(
     val sent = state == "incoming" || state == "outgoing"
     val design = remember(flare, accepted, sent) { signalDesign(flare, accepted, sent) }
     Canvas(modifier) {
-        val old = previous.value
-        val changing = allowed && old != null && old.first != null && old != key &&
-            (state == "incoming" || state == "outgoing" || state == "connected")
-        val percent = if (changing) 0f else if (allowed) progress.value else 1f
+        val percent = if (allowed && receiptCue != null) progress.value else 1f
         val unit = minOf(size.width, size.height) / 24f
         val pen = Stroke(width = 1.55f, cap = StrokeCap.Round, join = StrokeJoin.Round)
         val reveal = PathMeasure()

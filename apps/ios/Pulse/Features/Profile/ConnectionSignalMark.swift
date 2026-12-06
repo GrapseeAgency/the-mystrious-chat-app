@@ -5,33 +5,27 @@ struct ConnectionSignalMark: View {
     let signal: String?
     let state: String?
     let tint: Color
-    var motion = false
+    var receiptCue: String? = nil
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var sceneStart: TimeInterval?
 
-    private struct StateKey: Equatable {
-        let state: String?
-        let signal: String?
-    }
-    private var key: StateKey { StateKey(state: state, signal: signal) }
     private var mayMove: Bool {
-        motion && scenePhase == .active && !systemReduced && !appReduced && intensity != .still
+        receiptCue != nil && scenePhase == .active && !systemReduced && !appReduced && intensity != .still
     }
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !mayMove || sceneStart == nil)) { _ in
-            let fraction = mayMove ? sceneStart.map { min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / 0.58)) } ?? 1 : 1
+            let fraction = mayMove ? sceneStart.map { min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / 0.32)) } ?? 1 : 1
             let remaining = 1 - fraction
             ConnectionSignalDrawing(signal: signal, state: state, tint: tint,
                                     progress: 1 - remaining * remaining * remaining)
         }
         .accessibilityHidden(true)
-        .onChange(of: key) { previous, current in
-            guard mayMove, previous.state != nil,
-                  current.state == "incoming" || current.state == "outgoing" || current.state == "connected" else {
+        .onChange(of: receiptCue) { _, current in
+            guard mayMove, current != nil else {
                 sceneStart = nil
                 return
             }
@@ -40,7 +34,7 @@ struct ConnectionSignalMark: View {
         .onChange(of: mayMove) { _, active in if !active { sceneStart = nil } }
         .task(id: sceneStart) {
             guard let started = sceneStart else { return }
-            do { try await Task.sleep(for: .milliseconds(600)) } catch { return }
+            do { try await Task.sleep(for: .milliseconds(340)) } catch { return }
             if sceneStart == started { sceneStart = nil }
         }
 }

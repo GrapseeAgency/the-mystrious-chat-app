@@ -10811,7 +10811,13 @@ class PulseRepositoryImpl constructor(
         requireSignedRoomRead(binding)
         val result=signedGatewayResult(outcome)
         if(intent!=null&&result.getOrNull()?.let(intent::matches)==true)withConnectionRecovery(binding,peerId){it.remove(intent)}
-        result.onSuccess{eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
+        result.mapCatching { receipt ->
+            check(receipt.operation?.cancelled != true &&
+                app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(receipt, action, revision)) {
+                "The connection change was not confirmed."
+            }
+            receipt
+        }.onSuccess{eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
      catch(error:Exception){Result.failure(error)}
 

@@ -121,15 +121,30 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     val scope=rememberCoroutineScope()
     val lifecycleOwner=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val lifecycle by lifecycleOwner.currentStateFlow.collectAsState()
+    var foregroundStamp by remember(bound,epoch) { mutableLongStateOf(0L) }
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner,bound,epoch) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
+                foregroundStamp++
+                confirmed = null
+                actionError = null
+                page = null
+                loading = true
+            }
+        }
+        lifecycleOwner.addObserver(observer)
+        onDispose { lifecycleOwner.removeObserver(observer) }
+    }
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
     LaunchedEffect(bound,epoch,after,retry,busy,lifecycle,outgoing){
         if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
         val cursor = after
         val sent = outgoing
+        val stamp = foregroundStamp
         bound.connectionRefreshes().takeWhile { current() && cursor == after && sent == outgoing }.collect {
             val result = if (sent) bound.anuxeveOutgoingSparks(cursor) else bound.anuxeveIncomingSparks(cursor)
             currentCoroutineContext().ensureActive()
-            if (!current() || cursor != after || sent != outgoing || busy ||
+            if (!current() || cursor != after || sent != outgoing || pending != null || stamp != foregroundStamp ||
                 !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@collect
             result.fold(onSuccess={page=it;error=null},onFailure={error="Could not refresh connection requests."})
             loading=false
@@ -205,7 +220,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                     Text(entry.name, color = BotanicalChrome.text, fontWeight = FontWeight.SemiBold)
                 }
                 entry.username?.let { Text("@$it", color = supporting) }
-                if (outgoing) Text("${connectionPendingName(entry.signalKind)} · waiting for a response", color = supporting)
+                if (outgoing) Text("${connectionSignalName(entry.signalKind)} sent · Waiting for a response", color = supporting)
                 else Text("${connectionSignalName(entry.signalKind)} received", color = supporting)
                 actionError?.takeIf { it.first == entry.peerId }?.let { Text(it.second, color = SubPageInk.Rose400) }
                 val stack = androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f
@@ -222,28 +237,30 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = foreground),
                             border = BorderStroke(1.dp, if (sending) foreground else BotanicalChrome.border),
                             onClick = {
-                                if (!current() || busy || error != null ||
+                                if (!current() || pending != null || error != null ||
                                     !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) ||
                                     page?.connections?.none { it.peerId==entry.peerId && it.revision==entry.revision } != false) return@OutlinedButton
                                 val reviewedCursor=after
                                 val reviewedSent=outgoing
+                                val stamp=foregroundStamp
+                                val modern=page?.connectionOperationVersion==1
+                                fun ownsReview() = current() && after==reviewedCursor && outgoing==reviewedSent &&
+                                    stamp==foregroundStamp && lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
                                 pending = entry.peerId to action
                                 actionError = null
                                 confirmed = null
                                 scope.launch {
                                     try {
-                                        if(!current()||after!=reviewedCursor||outgoing!=reviewedSent||
-                                            !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)||
+                                        if(!ownsReview()||
                                             page?.connections?.none{it.peerId==entry.peerId&&it.revision==entry.revision} != false)return@launch
-                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision, page?.connectionOperationVersion==1){
-                                            current()&&after==reviewedCursor&&outgoing==reviewedSent&&
-                                                lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
-                                        }
+                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision, modern, ::ownsReview)
                                         currentCoroutineContext().ensureActive()
-                                        if (!current()) return@launch
+                                        if (!ownsReview()) return@launch
                                         result.fold(
-                                            onSuccess = {
-                                                confirmed = if (accept) "${connectionAcceptedName(entry.signalKind)}: you’re connected with ${entry.name}." else if (action == "cancel") "Request withdrawn." else "Request declined."
+                                            onSuccess = { receipt ->
+                                                val signal = connectionSignalName(entry.signalKind)
+                                                confirmed = if (accept) "${connectionAcceptedName(receipt.signalKind)}: you’re connected with ${entry.name}."
+                                                    else if (action == "cancel") "$signal withdrawn." else "$signal declined."
                                                 page = page?.let { existing ->
                                                     existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
                                                 }

@@ -1421,6 +1421,7 @@ struct AnuxeveNotificationsView:View{
     @State private var actionError:String?
     @State private var errorPeer:String?
     @State private var confirmed:String?
+    @State private var requestForegroundStamp = UUID()
     private struct ProfileDestination:Identifiable {let peerId:String;var id:String{peerId}}
     @State private var selectedProfile:ProfileDestination?
     @State private var profileRoom:WireConversationSummary?
@@ -1507,7 +1508,7 @@ struct AnuxeveNotificationsView:View{
                         .buttonStyle(.plain)
                         .accessibilityHint("Opens profile.")
                         if let username=entry.username{Text("@"+username).font(.caption).foregroundStyle(PulseTheme.textSecondary)}
-                        Text(outgoing ? "\(connectionPendingName(entry.signalKind)) · waiting for a response" : "\(connectionSignalName(entry.signalKind)) received")
+                        Text(outgoing ? "\(connectionSignalName(entry.signalKind)) sent · Waiting for a response" : "\(connectionSignalName(entry.signalKind)) received")
                             .font(.caption).foregroundStyle(PulseTheme.textSecondary)
                         if errorPeer == entry.peerId, let actionError {
                             Text(actionError).font(.caption).foregroundStyle(.red)
@@ -1599,6 +1600,13 @@ struct AnuxeveNotificationsView:View{
             selectedProfile=nil;profileRoom=nil;actionError=nil;errorPeer=nil;confirmed=nil
             intent=nil;after="";outgoing=false
         }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                requestForegroundStamp = UUID()
+                sparks = nil; sparksScope = nil; sparkError = nil; loading = true
+                actionError = nil; errorPeer = nil; confirmed = nil
+            }
+        }
         .task(id:"\(scope):\(after):\(retry):\(intent != nil):\(scenePhase):\(outgoing)"){
             guard let scope,owns(scope),intent==nil else{return}
             let api=session.api,cursor=after,sent=outgoing,store=session.store
@@ -1640,14 +1648,17 @@ struct AnuxeveNotificationsView:View{
         }
         .task(id:intent){
             guard let pending=intent else{return}
-            let api=session.api,store=session.store
-            func current() -> Bool { owns(pending.scope) && session.ownsSignedRoomRead(api, generation: pending.scope.epoch, store: store) }
+            let api=session.api,store=session.store,stamp=requestForegroundStamp
+            func current() -> Bool {
+                owns(pending.scope) && stamp == requestForegroundStamp &&
+                    session.ownsSignedRoomRead(api, generation: pending.scope.epoch, store: store)
+            }
             defer{if intent==pending{intent=nil;connectionRecoveryRevision=UUID()}}
             guard current(),after==pending.cursor,outgoing==pending.sent,
                   visibleSparks?.connections.contains(where:{$0.peerId==pending.peer&&$0.revision==pending.revision})==true else{return}
             actionError=nil;errorPeer=nil;confirmed=nil
             do{
-                _=try await api.anuxeveReviewedChange(pending.peer,action:pending.action,revision:pending.revision,
+                let receipt=try await api.anuxeveReviewedChange(pending.peer,action:pending.action,revision:pending.revision,
                     modern:pending.modern,owns:current)
                 guard current() else{return}
                 if let page = sparks {
@@ -1655,7 +1666,10 @@ struct AnuxeveNotificationsView:View{
                         connections:page.connections.filter{$0.peerId != pending.peer},nextCursor:page.nextCursor,
                         pageProof:page.pageProof,connectionOperationVersion:page.connectionOperationVersion)
                 }
-                confirmed = pending.action == "accept" ? "\(connectionAcceptedName(pending.signalKind)): you’re connected with \(pending.name)." : pending.action == "cancel" ? "Request withdrawn." : "Request declined."
+                let signal = connectionSignalName(pending.signalKind)
+                confirmed = pending.action == "accept"
+                    ? "\(connectionAcceptedName(receipt.signalKind)): you’re connected with \(pending.name)."
+                    : pending.action == "cancel" ? "\(signal) withdrawn." : "\(signal) declined."
             }catch{
                 guard current() else { return }
                 errorPeer=pending.peer

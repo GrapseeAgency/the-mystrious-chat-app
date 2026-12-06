@@ -1309,8 +1309,8 @@ private func anuxeveActions(_ state:String, kind: String? = nil, supportsFlare: 
 private func anuxeveStateLabel(_ state:String, kind: String?) -> String {
     switch state {
     case "incoming": return "\(connectionSignalName(kind)) received"
-    case "outgoing": return connectionPendingName(kind)
-    case "connected": return connectionAcceptedName(kind)
+    case "outgoing": return "\(connectionSignalName(kind)) sent"
+    case "connected": return "\(connectionAcceptedName(kind)) · Connected"
     default: return "Not connected"
     }
 }
@@ -1351,6 +1351,12 @@ struct AnuxevePeerPanel: View {
     @State private var reviewedRulePair: AnuxevePair?
     @State private var foregroundStamp = UUID()
     @State private var connectionRecoveryRevision=UUID()
+    @State private var receiptCue: String?
+    @State private var confirmed: Confirmation?
+    private struct Confirmation {
+        let revision: Int
+        let message: String
+    }
     private struct Intent: Equatable {
         let action: String
         let revision: Int
@@ -1364,7 +1370,8 @@ struct AnuxevePeerPanel: View {
                 revision:connectionRecoveryRevision,owns:{owns(api,epoch,stamp)},onReload:{retry+=1})
                 .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
             HStack(spacing: 8) {
-                ConnectionSignalMark(signal: pair?.signalKind, state: pair?.state, tint: accent, motion: readError == nil)
+                ConnectionSignalMark(signal: pair?.signalKind, state: pair?.state, tint: accent,
+                    receiptCue: readError == nil && receiptCue == pair?.operation?.operationId ? receiptCue : nil)
                     .frame(width: 22, height: 22)
                     .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
                 Text(pair.map { $0.state == "none" ? "Connect" : anuxeveStateLabel($0.state, kind: $0.signalKind) } ?? "Connect")
@@ -1373,6 +1380,10 @@ struct AnuxevePeerPanel: View {
                     .accessibilityAddTraits(.isHeader)
             }
             Text(detail).font(.subheadline).foregroundStyle(PulseTheme.textSecondary)
+            if let confirmed, confirmed.revision == pair?.revision, readError == nil {
+                Label(confirmed.message, systemImage: "checkmark.circle")
+                    .font(.subheadline).foregroundStyle(accent)
+            }
             if let pair {
                 let choices = anuxeveActions(pair.state, kind: pair.signalKind, supportsFlare: pair.supportsFlare == true)
                 let ordered = choices.filter { $0.0 == pair.preferredSignal } + choices.filter { $0.0 != pair.preferredSignal }
@@ -1474,6 +1485,16 @@ struct AnuxevePeerPanel: View {
                     modern:shown.connectionOperationVersion==1) { owns(client,generation,stamp) }
                 guard owns(client, generation, stamp) else { return }
                 pair = receipt
+                if shown.connectionOperationVersion == 1, ["outgoing", "connected"].contains(receipt.state) {
+                    receiptCue = receipt.operation?.operationId
+                }
+                let signal = connectionSignalName(shown.signalKind)
+                switch intent.action {
+                case "cancel": confirmed = Confirmation(revision: receipt.revision, message: "\(signal) withdrawn.")
+                case "decline": confirmed = Confirmation(revision: receipt.revision, message: "\(signal) declined.")
+                case "remove": confirmed = Confirmation(revision: receipt.revision, message: "Connection removed.")
+                default: break
+                }
             } catch {
                 guard owns(client, generation, stamp) else { return }
                 let observed = try? await client.anuxevePair(peer)
@@ -1491,7 +1512,7 @@ struct AnuxevePeerPanel: View {
     private func clearReviewedConnection() {
         foregroundStamp = UUID()
         showAutoAccept = false; reviewedRulePair = nil; pending = nil; removeRevision = nil
-        pair = nil; readError = nil; actionError = nil
+        pair = nil; readError = nil; actionError = nil; receiptCue = nil; confirmed = nil
     }
     private func setRule(_ signal: String, _ reviewed: AnuxevePair) {
         guard scenePhase == .active, pending == nil, readError == nil else { return }
@@ -1509,7 +1530,7 @@ struct AnuxevePeerPanel: View {
         switch pair?.state {
         case "none": return "Send a connection request. They decide whether to accept."
         case "incoming": return "This person sent you a \(connectionSignalName(pair?.signalKind))."
-        case "outgoing": return "Your request is waiting for a response."
+        case "outgoing": return "\(connectionPendingName(pair?.signalKind)) · Waiting for a response."
         case "connected": return "You’re connected."
         default: return readError == nil ? "Checking connection…" : "No connection actions are available."
         }
@@ -1521,16 +1542,20 @@ struct AnuxevePeerPanel: View {
     private func submit(_ action: String, _ revision: Int) {
         guard scenePhase == .active, pending == nil, readError == nil, pair?.revision == revision else { return }
         actionError = nil
+        receiptCue = nil; confirmed = nil
         pending = Intent(action: action, revision: revision)
     }
     private func refresh(_ client: PulseAPIClient, _ generation: UUID, _ stamp: UUID) async {
         do {
             let value = try await client.anuxevePair(peer)
             guard owns(client, generation, stamp), pending == nil else { return }
+            if confirmed?.revision != value?.revision { confirmed = nil }
+            if receiptCue != value?.operation?.operationId { receiptCue = nil }
             pair = value
             readError = value == nil ? "This connection is unavailable." : nil
         } catch {
             guard owns(client, generation, stamp), pending == nil else { return }
+            receiptCue = nil
             readError = "Could not refresh the connection."
         }
     }

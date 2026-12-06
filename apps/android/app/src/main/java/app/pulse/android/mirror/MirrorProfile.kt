@@ -6,6 +6,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
@@ -872,8 +873,8 @@ private fun anuxeveActions(state: String, kind: String? = null, supportsFlare: B
 }
 private fun anuxeveLabel(state: String, kind: String?) = when (state) {
     "incoming" -> "${connectionSignalName(kind)} received"
-    "outgoing" -> connectionPendingName(kind)
-    "connected" -> connectionAcceptedName(kind)
+    "outgoing" -> "${connectionSignalName(kind)} sent"
+    "connected" -> "${connectionAcceptedName(kind)} · Connected"
     else -> "Not connected"
 }
 
@@ -897,6 +898,8 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     var readError by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
     var actionError by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
     var pending by remember(bound, peer, epoch) { mutableStateOf<String?>(null) }
+    var confirmed by remember(bound, peer, epoch) { mutableStateOf<Pair<Long, String>?>(null) }
+    var receiptCue by remember(bound, peer, epoch) { mutableStateOf<Pair<Long, String>?>(null) }
     var retry by remember(bound, peer, epoch) { mutableStateOf(0) }
     var removeRevision by remember(bound, peer, epoch) { mutableStateOf<Long?>(null) }
     var reviewedRulePair by remember(bound, peer, epoch) { mutableStateOf<app.pulse.protocol.AnuxevePairDto?>(null) }
@@ -910,6 +913,10 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
             if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
                 ruleForegroundStamp++
                 reviewedRulePair = null
+                removeRevision = null
+                confirmed = null
+                receiptCue = null
+                pair = null
                 readError = "Checking connection…"
                 actionError = null
             }
@@ -926,10 +933,12 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         if (!current() || !resumed() || stamp != ruleForegroundStamp || pending != null) return
         result.fold(
             { value ->
+                if (confirmed?.first != value?.revision) confirmed = null
+                if (receiptCue?.first != value?.revision || receiptCue?.second != value?.operation?.operationId) receiptCue = null
                 pair = value
                 readError = if (value == null) "This connection is unavailable." else null
             },
-            { readError = "Could not refresh the connection." },
+            { receiptCue = null; readError = "Could not refresh the connection." },
         )
     }
     LaunchedEffect(bound, owner, peer, epoch, retry, pending, lifecycle) {
@@ -942,20 +951,37 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
     var recoveryRevision by remember(bound,peer,epoch){mutableStateOf(0L)}
     fun submit(action: String, revision: Long) {
         if (!current() || pending != null || readError != null || pair?.revision != revision) return
-        val modern=pair?.connectionOperationVersion==1
+        val shown = pair ?: return
+        val modern = shown.connectionOperationVersion == 1
+        val stamp = ruleForegroundStamp
+        fun ownsReview() = current() && resumed() && stamp == ruleForegroundStamp
         pending = action
         actionError = null
+        confirmed = null
+        receiptCue = null
         scope.launch {
             try {
-                if(!current()||!resumed()||pair?.revision!=revision)return@launch
-                val result=bound.anuxeveChange(peer,action,revision,modern){current()&&resumed()}
+                if(!ownsReview()||pair?.revision!=revision)return@launch
+                val result=bound.anuxeveChange(peer,action,revision,modern,::ownsReview)
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                if (current()) result.fold(
-                    { pair = it },
+                if (ownsReview()) result.fold(
+                    { receipt ->
+                        pair = receipt
+                        val signal = connectionSignalName(shown.signalKind)
+                        confirmed = when (action) {
+                            "cancel" -> receipt.revision to "$signal withdrawn."
+                            "decline" -> receipt.revision to "$signal declined."
+                            "remove" -> receipt.revision to "Connection removed."
+                            else -> null
+                        }
+                        if (modern && receipt.state in setOf("outgoing", "connected")) {
+                            receipt.operation?.operationId?.let { receiptCue = receipt.revision to it }
+                        }
+                    },
                     { failure ->
                         val observed = bound.anuxevePair(peer).getOrNull()
                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                        if (current()) {
+                        if (ownsReview()) {
                             if(observed!=null)pair=observed else readError="Checking connection…"
                             actionError = connectionActionMessage(failure)
                                 ?: "The change wasn’t confirmed. Review the current connection before trying again."
@@ -1015,15 +1041,15 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         ConnectionRecoveryControls(bound,peer,current()&&resumed()&&pending==null,recoveryRevision){retry++}
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ConnectionSignalMark(value?.signalKind, state, BotanicalChrome.accent,
-                scene = "$owner:$peer:$epoch", motion = readError == null &&
-                    lifecycle == androidx.lifecycle.Lifecycle.State.RESUMED)
+                receiptCue = receiptCue?.takeIf { it.first == value?.revision && it.second == value?.operation?.operationId &&
+                    readError == null && lifecycle == androidx.lifecycle.Lifecycle.State.RESUMED }?.second)
             Text(if (state == null || state == "none") "Connect" else anuxeveLabel(state, value?.signalKind),
                 color = BotanicalChrome.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
         Text(when (state) {
             "none" -> "Send a connection request. They decide whether to accept."
             "incoming" -> "This person sent you a ${connectionSignalName(value?.signalKind)}."
-            "outgoing" -> "Your request is waiting for a response."
+            "outgoing" -> "${connectionPendingName(value?.signalKind)} · Waiting for a response."
             "connected" -> "You’re connected."
             else -> if (readError == null) "Checking connection…" else "No connection actions are available."
         }, color = BotanicalChrome.muted, fontSize = 13.sp)
@@ -1072,6 +1098,10 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
             androidx.compose.material3.TextButton(onClick = { retry++ }, enabled = pending == null) {
                 Text("Retry connection", color = BotanicalChrome.accent)
             }
+        }
+        confirmed?.takeIf { it.first == value?.revision && readError == null }?.second?.let {
+            Text(it, color = BotanicalChrome.text, fontSize = 13.sp,
+                modifier = Modifier.semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite })
         }
         actionError?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
     }

@@ -2034,6 +2034,9 @@ public struct PulseAPIClient: Sendable {
         }
         guard owns() else{throw CancellationError()}
         if let intent,intent.matches(result){try journal.remove(intent)}
+        guard result.operation?.cancelled != true, result.confirmsTransition(action:action,prior:revision) else {
+            throw Failure(kind:.validation,message:"The connection change was not confirmed.")
+        }
         return result
     }
     public func anuxeveAutoAcceptRules(after: String) async throws -> AnuxeveAutoAcceptPage? {
