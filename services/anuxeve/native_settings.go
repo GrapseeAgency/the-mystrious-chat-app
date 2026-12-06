@@ -139,7 +139,15 @@ func (s *server) nativePatchSettings(w http.ResponseWriter,r *http.Request)error
   p:=old.Preferences
   if touched["privateAccount"]||touched["presenceMode"]||touched["storyViewReceipts"]{
    private:=p["privateAccount"].(bool)
-   if _,err=tx.ExecContext(ctx,"UPDATE accounts SET private_account=$2,presence=$3,last_active_at=CASE WHEN presence='invisible' OR $3='invisible' THEN NULL ELSE last_active_at END,story_receipts=$4,discovery_revision=discovery_revision+CASE WHEN $2 AND discovery<>'off' THEN 1 ELSE 0 END,discovery=CASE WHEN $2 THEN 'off' ELSE discovery END,region=CASE WHEN $2 THEN NULL ELSE region END,revision=revision+1 WHERE id=$1",owner,private,p["presenceMode"],p["storyViewReceipts"]);err!=nil{return err}
+   if _,err=tx.ExecContext(ctx,`UPDATE accounts SET private_account=$2,presence=$3,
+    last_active_at=CASE WHEN presence='invisible' OR $3='invisible' THEN NULL ELSE last_active_at END,story_receipts=$4,
+    discovery_revision=discovery_revision+CASE
+     WHEN (($2 OR private_account) AND (discovery<>'off' OR region IS NOT NULL))
+       OR (worldwide_region IS NOT NULL AND ($2 OR private_account OR discovery<>'global')) THEN 1 ELSE 0 END,
+    discovery=CASE WHEN $2 OR private_account THEN 'off' ELSE discovery END,
+    region=CASE WHEN $2 OR private_account THEN NULL ELSE region END,
+    worldwide_region=CASE WHEN $2 OR private_account OR discovery<>'global' THEN NULL ELSE worldwide_region END,
+    revision=revision+1 WHERE id=$1`,owner,private,p["presenceMode"],p["storyViewReceipts"]);err!=nil{return err}
    if touched["storyViewReceipts"]{if _,err=tx.ExecContext(ctx,"INSERT INTO circle_revisions(owner_id,revision) VALUES($1,1) ON CONFLICT(owner_id) DO UPDATE SET revision=circle_revisions.revision+1",owner);err!=nil{return err}}
   }
   if touched["lastSeenVisible"]&&!p["lastSeenVisible"].(bool){

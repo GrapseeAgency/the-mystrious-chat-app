@@ -48,7 +48,14 @@ func (s *server) updateProfile(w http.ResponseWriter,r *http.Request)error{
  ctx:=r.Context();tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,id);err!=nil{return err};if err=validSession(ctx,tx,r,id);err!=nil{return err}
  old,err:=readProfile(tx.QueryRowContext(ctx,"SELECT "+profileColumns+" FROM accounts WHERE id=$1",id));if err!=nil{return err}
- p,err:=readProfile(tx.QueryRowContext(ctx,"UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,last_active_at=CASE WHEN presence='invisible' OR $5='invisible' THEN NULL ELSE last_active_at END,discovery=$6,region=$7,discovery_revision=discovery_revision+CASE WHEN discovery IS DISTINCT FROM $6 OR region IS DISTINCT FROM $7 THEN 1 ELSE 0 END,revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING "+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
+ if old.Private{b.Discovery="off";b.Region=nil}
+ p,err:=readProfile(tx.QueryRowContext(ctx,`UPDATE accounts SET name=$2,about=$3,private_account=$4,presence=$5,
+  last_active_at=CASE WHEN presence='invisible' OR $5='invisible' THEN NULL ELSE last_active_at END,
+  discovery=$6,region=$7,
+  worldwide_region=CASE WHEN discovery='global' AND $6='global' AND NOT private_account AND NOT $4 THEN worldwide_region END,
+  discovery_revision=discovery_revision+CASE WHEN discovery IS DISTINCT FROM $6 OR region IS DISTINCT FROM $7
+   OR (worldwide_region IS NOT NULL AND (discovery<>'global' OR $6<>'global' OR private_account OR $4)) THEN 1 ELSE 0 END,
+  revision=revision+1 WHERE id=$1 AND revision=$8 RETURNING `+profileColumns,id,b.Name,b.About,b.Private,b.Presence,b.Discovery,b.Region,b.Revision))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Profile changed. Refresh and retry.")};if err!=nil{return err}
  fields:=[]string{};if old.Private!=p.Private{fields=append(fields,"privateAccount")};if old.Presence!=p.Presence{fields=append(fields,"presenceMode")}
  if err=stampWebSettings(ctx,tx,id,fields);err!=nil{return err}

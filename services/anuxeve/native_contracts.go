@@ -37,7 +37,9 @@ func (s *server) discoveryRead(w http.ResponseWriter,r *http.Request)error{
  ctx:=r.Context()
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- p,err:=scanDiscovery(tx.QueryRowContext(ctx,"SELECT discovery,region,discovery_revision,worldwide_region FROM accounts WHERE id=$1",owner));if err!=nil{return err}
+ p,err:=scanDiscovery(tx.QueryRowContext(ctx,`SELECT CASE WHEN private_account THEN 'off' ELSE discovery END,
+  CASE WHEN NOT private_account AND discovery='region' THEN region END,discovery_revision,
+  CASE WHEN NOT private_account AND discovery='global' THEN worldwide_region END FROM accounts WHERE id=$1`,owner));if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"preference":p,"canShareWorldwideRegion":true,"resultProofVersion":1});return nil
@@ -61,11 +63,12 @@ func (s *server) discoverySave(w http.ResponseWriter,r *http.Request)error{
  var private bool;if err=tx.QueryRowContext(ctx,"SELECT private_account FROM accounts WHERE id=$1",owner).Scan(&private);err!=nil{return err}
  if private&&p.Visibility!="off"{return fail(403,"Turn off private account before enabling discovery.")}
  next,err:=scanDiscovery(tx.QueryRowContext(ctx,`UPDATE accounts SET discovery=$2,region=$3,
-  worldwide_region=CASE WHEN $2<>'global' THEN NULL WHEN $5 THEN $6 ELSE worldwide_region END,
+  worldwide_region=CASE WHEN $2<>'global' THEN NULL WHEN $5 THEN $6 WHEN discovery='global' AND NOT private_account THEN worldwide_region ELSE NULL END,
   discovery_revision=discovery_revision+1,revision=revision+1
   WHERE id=$1 AND discovery_revision=$4 RETURNING discovery,region,discovery_revision,worldwide_region`,
    owner,p.Visibility,p.Region,p.Revision,changeWorldwide,worldwideRegion))
  if errors.Is(err,sql.ErrNoRows){return fail(409,"Discovery changed. Refresh and retry.")};if err!=nil{return err}
+ if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
  w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"ownerId":owner,"preference":next,"canShareWorldwideRegion":true,"resultProofVersion":1,"worldwideRegionInput":p.WorldwideRegion});return nil
