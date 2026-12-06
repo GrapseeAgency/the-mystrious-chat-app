@@ -117,8 +117,18 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
     internal fun refreshPushDevicePolicy() =
         app.pulse.android.push.PulsePush.refreshDevicePolicy(repository)
 
+    private fun retireOldStoryPlaybackFiles() {
+        val playbackFile = Regex("""story-video--?[0-9]+[.]mp4""")
+        // This is cold-start only: a live viewer has not created a file yet.
+        // Cache assets, imported draft videos and directories are not swept.
+        cacheDir.listFiles { _, name -> playbackFile.matches(name) }
+            ?.filter { it.isFile }
+            ?.forEach { it.delete() }
+    }
+
     override fun onCreate() {
         super.onCreate()
+        retireOldStoryPlaybackFiles()
         appScope.launch {
             for(signal in callAlertRefresh){
                 kotlinx.coroutines.delay(450) // coalesce the signaling burst

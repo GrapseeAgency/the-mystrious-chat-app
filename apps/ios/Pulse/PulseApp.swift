@@ -19,7 +19,26 @@ struct PulseApp: App {
     // didFailToRegister…) and arms the PushKit VoIP registry at launch.
     @UIApplicationDelegateAdaptor(PulseAppDelegate.self) private var appDelegate
 
+    private static func retireOldStoryPlaybackFiles() {
+        let files = FileManager.default
+        let temp = files.temporaryDirectory
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        guard let entries = try? files.contentsOfDirectory(
+            at: temp, includingPropertiesForKeys: Array(keys), options: [.skipsHiddenFiles]
+        ) else { return }
+        for url in entries where url.lastPathComponent.hasPrefix("pulse-story-") && url.pathExtension == "mp4" {
+            let name = url.deletingPathExtension().lastPathComponent
+            guard UUID(uuidString: String(name.dropFirst("pulse-story-".count))) != nil,
+                  let properties = try? url.resourceValues(forKeys: keys),
+                  properties.isRegularFile == true, properties.isSymbolicLink != true else { continue }
+            try? files.removeItem(at: url)
+        }
+    }
+
     init() {
+        // Clear only previous-process downloaded Story playback copies before
+        // creating any scenes or downloads. Local draft imports live elsewhere.
+        Self.retireOldStoryPlaybackFiles()
         // R2-D - the notification-tap delegate (reminder taps → room).
         // Registered once at process start so cold-start taps are captured
         // even before RootView attaches its routing closure.
