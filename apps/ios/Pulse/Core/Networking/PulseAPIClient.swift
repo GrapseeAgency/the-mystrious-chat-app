@@ -333,14 +333,12 @@ public struct PulseAPIClient: Sendable {
         guard rooms.allSatisfy({ !$0.id.isEmpty }), Set(rooms.map(\.id)).count == rooms.count else {
             throw Failure(kind: .validation, message: "The inbox contains invalid or duplicate rooms.")
         }
-        if let version = page.inboxVersion {
-            guard version == 1, page.ownerId == userId, page.complete == true, rooms.allSatisfy({ room in
+        if page.carriesNativeSnapshotProof {
+            guard page.inboxVersion == 1, page.ownerId == userId, page.complete == true, rooms.allSatisfy({ room in
                 let ids = room.members.map(\.id)
                 return ids.filter { $0 == userId }.count == 1 && ids.allSatisfy { !$0.isEmpty } &&
                     Set(ids).count == ids.count && (room.isSelf != true || (!room.isGroup && ids.count == 1))
             }) else { throw Failure(kind: .validation, message: "A complete inbox was not confirmed for this account.") }
-        } else if let owner = page.ownerId, owner != userId {
-            throw Failure(kind: .validation, message: "Inbox account did not match.")
         }
         try Task.checkCancellation()
         return rooms

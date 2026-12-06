@@ -296,12 +296,23 @@ public final class PulseSession: ObservableObject {
 
     /// Raw relay signals for feature view models.
     public let signals = PassthroughSubject<PulseSocketClient.Signal, Never>()
-    /// Full, persisted canonical inbox snapshots, not push-supplied counts.
-    /// Synchronous delivery retires pre-snapshot requests before they can land.
+    /// Full, persisted canonical inbox snapshots, shared by both inbox layouts,
+    /// the share picker, and notification reconciliation.
     let inboxSnapshots = PassthroughSubject<[WireConversationSummary], Never>()
 
-    func publishInboxSnapshot(_ rooms: [WireConversationSummary], epoch: UUID) {
-        guard generation == epoch else { return }
+    @discardableResult
+    func commitInboxSnapshot(_ rooms: [WireConversationSummary], request: UInt64,
+                             client: PulseAPIClient, epoch: UUID, store: PulseStore) throws -> Bool {
+        guard ready, !Task.isCancelled, ownsSignedRoomRead(client, generation: epoch, store: store),
+              let accepted = try store.commitConversationSnapshot(rooms.map { $0.toDomain() }, request: request) else {
+            return false
+        }
+        publishInboxSnapshot(rooms.filter { accepted.contains($0.id) }, client: client, epoch: epoch, store: store)
+        return true
+    }
+
+    private func publishInboxSnapshot(_ rooms: [WireConversationSummary], client: PulseAPIClient, epoch: UUID, store: PulseStore) {
+        guard !Task.isCancelled, ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         dockUnreadCount = rooms.filter { !$0.isArchived && $0.isSelf != true }
             .reduce(0) { $0 + $1.removingExpiredSummary().badgeUnreadCount }
         inboxSnapshots.send(rooms)
@@ -2442,7 +2453,7 @@ public final class PulseSession: ObservableObject {
                 self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                     self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
             }, onSnapshot: { rooms in
-                self.publishInboxSnapshot(rooms, epoch: epoch)
+                self.publishInboxSnapshot(rooms, client: client, epoch: epoch, store: store)
             })
         }
         engine.onEvent = { [weak self] event in
@@ -2743,7 +2754,7 @@ public final class PulseSession: ObservableObject {
                     self.ready && self.isForeground && self.ownsSignedRoomRead(client, generation: epoch, store: store) &&
                         self.inboxRefreshTick == inboxRevision && self.realtimeRefreshTick == liveRevision
                 }, failures: failures + 1, onSnapshot: { rooms in
-                    self.publishInboxSnapshot(rooms, epoch: epoch)
+                    self.publishInboxSnapshot(rooms, client: client, epoch: epoch, store: store)
                 })
                 guard !Task.isCancelled, self.ready, self.isForeground,
                       self.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }

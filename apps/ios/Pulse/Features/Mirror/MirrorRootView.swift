@@ -234,8 +234,9 @@ final class MirrorViewModel: ObservableObject {
         store = session.store
         let inboxEpoch = session.sessionGeneration, viewerId = session.api.userId
         inboxSnapshots = session.inboxSnapshots.sink { [weak self, weak session] rooms in
-            guard let session, session.sessionGeneration == inboxEpoch else { return }
-            self?.acceptCanonicalInbox(rooms, viewerId: viewerId)
+            guard let self, let session, let client = self.client, let store = self.store,
+                  session.ownsSignedRoomRead(client, generation: inboxEpoch, store: store) else { return }
+            self.acceptCanonicalInbox(rooms, viewerId: viewerId)
         }
         inboxInvalidations = Publishers.Merge(session.$inboxRefreshTick.dropFirst(), session.$realtimeRefreshTick.dropFirst())
             .sink { [weak self, weak session] _ in
@@ -270,8 +271,8 @@ final class MirrorViewModel: ObservableObject {
         inboxRequestID = nil; inboxRefreshQueued = false
     }
 
-    func acceptCanonicalInbox(_ rooms: [WireConversationSummary], viewerId: String) {
-        refreshRevision &+= 1 // a pre-snapshot poll cannot restore stale counts
+    private func acceptCanonicalInbox(_ rooms: [WireConversationSummary], viewerId: String) {
+        // The shared store ordered the commit before this synchronous publication.
         inbox = rooms
         projectInbox(viewerId: viewerId)
     }
@@ -284,7 +285,8 @@ final class MirrorViewModel: ObservableObject {
         let changed = rows != active || archivedRows != archived
         if rows != active { rows = active }
         if archivedRows != archived { archivedRows = archived }
-        if let client, let session = badgeSession, session.viewer?.id == client.userId, session.api.baseURL == client.baseURL,
+        if let client, let session = badgeSession, let statsSession, let store,
+           session.ownsSignedRoomRead(client, generation: statsSession, store: store),
            (changed || session.dockUnreadCount != totalUnread) { session.dockUnreadCount = totalUnread }
     }
 
@@ -303,36 +305,36 @@ final class MirrorViewModel: ObservableObject {
     }
 
     func refresh() {
-        guard let client else { return }
+        guard let session = badgeSession, session.ready, session.store != nil,
+              session.api.authToken?.isEmpty == false else { return }
+        guard let client, let store, let statsEpoch = statsSession,
+              session.ownsSignedRoomRead(client, generation: statsEpoch, store: store) else {
+            // A same-account credential replacement need not remount Mirror.
+            // Rebind before issuing a request; the prior capture is retired.
+            start(session: session)
+            return
+        }
         // Polling must not continually invalidate a request on a slow network.
         // Explicit refreshes while one runs retain a trailing fetch instead.
         guard inboxRequestID == nil else { inboxRefreshQueued = true; return }
         let requestID = UUID(); inboxRequestID = requestID
         refreshRevision &+= 1
-        let revision = refreshRevision, store = store, statsEpoch = statsSession
-        let sharedRequest = store?.beginConversationSnapshot()
+        let revision = refreshRevision
+        let sharedRequest = store.beginConversationSnapshot()
         Task { @MainActor in
             @MainActor func ownsScope() -> Bool {
-                !Task.isCancelled && self.client?.userId == client.userId &&
-                    self.client?.baseURL == client.baseURL && self.client?.authToken == client.authToken &&
-                    self.store === store
+                !Task.isCancelled && self.badgeSession === session && self.statsSession == statsEpoch &&
+                    self.store === store && session.ownsSignedRoomRead(client, generation: statsEpoch, store: store)
             }
             // rows - real summaries, same mapping the web home uses;
             // R64 web parity: the main list EXCLUDES archived chats
             let page = try? await client.conversations()
-            guard inboxRequestID == requestID, ownsScope() else { return }
+            guard inboxRequestID == requestID else { return }
             inboxRequestID = nil
             let trailing = inboxRefreshQueued; inboxRefreshQueued = false
+            guard ownsScope() else { return }
             if let page, revision == refreshRevision {
-                if let store, let sharedRequest {
-                    if let accepted = try? store.commitConversationSnapshot(page.map { $0.toDomain() }, request: sharedRequest) {
-                        inbox = page.filter { accepted.contains($0.id) }
-                        projectInbox()
-                    }
-                } else {
-                    inbox = page
-                    projectInbox()
-                }
+                _ = try? session.commitInboxSnapshot(page, request: sharedRequest, client: client, epoch: statsEpoch, store: store)
             }
             if trailing { refresh(); return }
             guard ownsScope(), revision == refreshRevision else { return }
@@ -345,7 +347,7 @@ final class MirrorViewModel: ObservableObject {
             }
             guard ownsScope(), revision == refreshRevision else { return }
             // Account aggregates are not inbox data; do not fetch them on the five-second inbox cadence.
-            if let statsEpoch, Date() >= statsNextRead,
+            if Date() >= statsNextRead,
                badgeSession?.ownsSignedRoomRead(client, generation: statsEpoch, store: store) == true {
                 let nextRead = Date().addingTimeInterval(60)
                 statsNextRead = nextRead

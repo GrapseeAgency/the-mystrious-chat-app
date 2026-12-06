@@ -558,7 +558,9 @@ class PulseApi(
                 page.conversations.map { it.id }.distinct().size == page.conversations.size) {
                 "The inbox contains invalid or duplicate rooms."
             }
-            if (page.inboxVersion != null) {
+            // Only a genuinely unmarked legacy reply may take the fallback.
+            // A partial marker (including explicit null) is not a full snapshot.
+            if ("inboxVersion" in root || "ownerId" in root || "complete" in root) {
                 require(page.inboxVersion == 1 && page.ownerId == userId && page.complete == true &&
                     page.conversations.all { room ->
                         room.members.count { it.id == userId } == 1 &&
@@ -566,8 +568,6 @@ class PulseApi(
                             room.members.map { it.id }.distinct().size == room.members.size &&
                             (room.isSelf != true || !room.isGroup && room.members.size == 1)
                     }) { "A complete inbox was not confirmed for this account." }
-            } else {
-                require(page.ownerId == null || page.ownerId == userId) { "Inbox account did not match." }
             }
             page
         }

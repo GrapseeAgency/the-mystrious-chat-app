@@ -840,10 +840,22 @@ public struct WireConversationSummary: Codable, Hashable, Sendable {
 }
 
 public struct WireConversationsPage: Codable, Sendable {
-    public var inboxVersion: Int? = nil
-    public var ownerId: String? = nil
-    public var complete: Bool? = nil
+    public let inboxVersion: Int?
+    public let ownerId: String?
+    public let complete: Bool?
     public let conversations: [WireConversationSummary]
+    let carriesNativeSnapshotProof: Bool
+
+    private enum CodingKeys: String, CodingKey { case inboxVersion, ownerId, complete, conversations }
+
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        carriesNativeSnapshotProof = fields.contains(.inboxVersion) || fields.contains(.ownerId) || fields.contains(.complete)
+        inboxVersion = try fields.decodeIfPresent(Int.self, forKey: .inboxVersion)
+        ownerId = try fields.decodeIfPresent(String.self, forKey: .ownerId)
+        complete = try fields.decodeIfPresent(Bool.self, forKey: .complete)
+        conversations = try fields.decode([WireConversationSummary].self, forKey: .conversations)
+    }
 }
 
 // N10-b home-page wire shapes (tolerant: unreachable features degrade)

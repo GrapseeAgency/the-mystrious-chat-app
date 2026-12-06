@@ -3362,7 +3362,7 @@ final class ChatsViewModel: ObservableObject {
         session.inboxSnapshots
             .sink { [weak self, weak session] rooms in
                 guard let session, session.sessionGeneration == inboxEpoch else { return }
-                self?.acceptCanonicalInbox(rooms, session: session)
+                self?.applyCanonicalInbox(rooms, session: session)
             }
             .store(in: &cancellables)
         session.signals
@@ -3409,13 +3409,6 @@ final class ChatsViewModel: ObservableObject {
             .store(in: &cancellables)
     }
 
-    /// A background badge fetch already obtained and persisted canonical truth.
-    /// Do not wait for another network request to replace a loaded inbox.
-    func acceptCanonicalInbox(_ fresh: [WireConversationSummary], session: PulseSession) {
-        inboxSnapshotFence.invalidate()
-        applyCanonicalInbox(fresh, session: session)
-    }
-
     private func applyCanonicalInbox(_ fresh: [WireConversationSummary], session: PulseSession) {
         hasLoadedSummary = true
         summaries = fresh.map { $0.removingExpiredSummary() }
@@ -3428,26 +3421,21 @@ final class ChatsViewModel: ObservableObject {
     // ── refresh ──────────────────────────────────────────────
 
     private func inboxScopeCurrent(_ client: PulseAPIClient, session: PulseSession, epoch: UUID, store: PulseStore?) -> Bool {
-        !Task.isCancelled && epoch == session.sessionGeneration && session.viewer?.id == client.userId &&
-            session.api.baseURL == client.baseURL && session.api.authToken == client.authToken && session.store === store
+        !Task.isCancelled && session.ownsSignedRoomRead(client, generation: epoch, store: store)
     }
 
     func refresh(session: PulseSession, force: Bool = false) async {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
-        let client = session.api, store = session.store
-        let sharedRequest = store?.beginConversationSnapshot()
+        let client = session.api
+        guard let store = session.store, inboxScopeCurrent(client, session: session, epoch: epoch, store: store) else { return }
+        let sharedRequest = store.beginConversationSnapshot()
         if force || summaries.isEmpty { phase = phase == .loaded ? phase : .loading }
         do {
             let fresh = try await client.conversations()
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }
-            var accepted = fresh
-            if let store, let sharedRequest {
-                guard let stored = try store.commitConversationSnapshot(fresh.map { $0.toDomain() }, request: sharedRequest) else { return }
-                accepted = fresh.filter { stored.contains($0.id) }
-            }
-            guard inboxSnapshotFence.accept(request) else { return }
-            applyCanonicalInbox(accepted, session: session)
+            guard try session.commitInboxSnapshot(fresh, request: sharedRequest, client: client, epoch: epoch, store: store) else { return }
+            _ = inboxSnapshotFence.accept(request)
             entranceOn = false
         } catch {
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
@@ -3459,19 +3447,15 @@ final class ChatsViewModel: ObservableObject {
 
     func refreshQuiet(session: PulseSession) async {
         let request = inboxSnapshotFence.begin(), epoch = session.sessionGeneration
-        let client = session.api, store = session.store
-        let sharedRequest = store?.beginConversationSnapshot()
+        let client = session.api
+        guard let store = session.store, inboxScopeCurrent(client, session: session, epoch: epoch, store: store) else { return }
+        let sharedRequest = store.beginConversationSnapshot()
         do {
             let fresh = try await client.conversations()
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }
-            var accepted = fresh
-            if let store, let sharedRequest {
-                guard let stored = try store.commitConversationSnapshot(fresh.map { $0.toDomain() }, request: sharedRequest) else { return }
-                accepted = fresh.filter { stored.contains($0.id) }
-            }
-            guard inboxSnapshotFence.accept(request) else { return }
-            applyCanonicalInbox(accepted, session: session)
+            guard try session.commitInboxSnapshot(fresh, request: sharedRequest, client: client, epoch: epoch, store: store) else { return }
+            _ = inboxSnapshotFence.accept(request)
         } catch {
             guard inboxScopeCurrent(client, session: session, epoch: epoch, store: store),
                   inboxSnapshotFence.isCurrent(request) else { return }
