@@ -1887,14 +1887,30 @@ class PulseApi(
         return downloadStoryBytes(relative, setOf("image/jpeg", "image/png", "image/webp"))
     }
 
-    internal suspend fun downloadStoryVideo(storyId: String, path: String): PulseResult<ByteArray> {
-        if (!Regex("[A-Za-z0-9_-]{1,128}").matches(storyId) || path != "/api/v2/stories/$storyId/media") {
+    internal suspend fun downloadStoryVideo(owner: String, storyId: String, path: String): PulseResult<ByteArray> {
+        if (owner.isBlank() || !Regex("[A-Za-z0-9_-]{1,128}").matches(storyId) ||
+            path != "/api/v2/stories/$storyId/media") {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Video address could not be verified.")
         }
-        return downloadStoryBytes(path, setOf("video/mp4"))
+        val digestPattern = Regex("[a-f0-9]{64}")
+        return downloadStoryBytes(path, setOf("video/mp4"), storyVideoReceipt = true,
+            confirmsBody = { headers, body ->
+                val actual = java.security.MessageDigest.getInstance("SHA-256").digest(body)
+                    .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+                headers["X-Anuxeve-Story-Video-Bytes"]?.toIntOrNull() == body.size &&
+                    headers["X-Anuxeve-Story-Video-Sha256"] == actual
+            }) { headers ->
+            headers["X-Anuxeve-Story-Video-Version"] == "1" &&
+                headers["X-Anuxeve-Story-Video-Viewer"] == owner &&
+                headers["X-Anuxeve-Story-Video-Id"] == storyId &&
+                headers["X-Anuxeve-Story-Video-Bytes"]?.toIntOrNull()?.let { it in 1..(10 * 1024 * 1024) } == true &&
+                headers["X-Anuxeve-Story-Video-Sha256"]?.let(digestPattern::matches) == true
+        }
     }
 
     private suspend fun downloadStoryBytes(path: String, expectedTypes: Set<String>, oneTimeGrant: String? = null,
+        storyVideoReceipt: Boolean = false,
+        confirmsBody: (io.ktor.http.Headers, ByteArray) -> Boolean = { _, _ -> true },
         confirms: (io.ktor.http.Headers) -> Boolean = { true }): PulseResult<ByteArray> {
         val limit = 10 * 1024 * 1024
         if (gateway().isBlank()) return offlineFailure
@@ -1902,6 +1918,7 @@ class PulseApi(
             http.prepareGet(url(path)) {
                 authHeader()
                 if (oneTimeGrant != null) header("X-Anuxeve-Once-Grant", oneTimeGrant)
+                if (storyVideoReceipt) header("X-Anuxeve-Story-Video-Receipt", "1")
                 header(HttpHeaders.CacheControl, "no-cache, no-store")
                 timeout { requestTimeoutMillis = 30_000 }
             }.execute { res ->
@@ -1925,7 +1942,12 @@ class PulseApi(
                     output.write(buffer, 0, count)
                 }
                 if (output.size() == 0) PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The story media was empty.")
-                else PulseResult.Success(output.toByteArray())
+                else {
+                    val body = output.toByteArray()
+                    if (!confirmsBody(res.headers, body)) {
+                        PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Story media could not be confirmed.")
+                    } else PulseResult.Success(body)
+                }
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) {
             throw cancelled

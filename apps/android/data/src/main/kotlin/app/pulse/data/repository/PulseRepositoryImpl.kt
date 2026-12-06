@@ -7855,7 +7855,7 @@ class PulseRepositoryImpl constructor(
         var target: File? = null
         return try {
             withContext(Dispatchers.IO) {
-                val bytes = when (val response = inSignedGateway(scope) { it.downloadStoryVideo(storyId, videoPath) }) {
+                val bytes = when (val response = inSignedGateway(scope) { it.downloadStoryVideo(scope.account.owner, storyId, videoPath) }) {
                     is PulseResult.Success -> response.value
                     is PulseResult.Failure -> throw apiExceptionOf(response)
                 }

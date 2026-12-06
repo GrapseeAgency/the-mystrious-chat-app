@@ -10,6 +10,7 @@ import(
  "errors"
  "io"
  "net/http"
+ "strconv"
  "strings"
  "time"
  "unicode/utf8"
@@ -83,7 +84,20 @@ func (s *server) readStoryMedia(w http.ResponseWriter,r *http.Request)error{
  err=tx.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM story_media m JOIN stories s ON s.id=m.story_id WHERE s.id=$2 AND "+storyAllowed,owner,r.PathValue("story")).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Story media unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- if kind=="video/mp4"{data,err=stripStoryMP4UserMetadata(data);if err!=nil{return fail(404,"Story video unavailable.")}}
+ if kind=="video/mp4"{
+  data,err=stripStoryMP4UserMetadata(data)
+  if err!=nil{return fail(404,"Story video unavailable.")}
+  // Bind native playback to the exact scrubbed representation, not the
+  // submitted digest used to identify and replay the publication.
+  if r.Header.Get("X-Anuxeve-Story-Video-Receipt")=="1"{
+   digest:=sha256.Sum256(data)
+   w.Header().Set("X-Anuxeve-Story-Video-Version","1")
+   w.Header().Set("X-Anuxeve-Story-Video-Viewer",owner)
+   w.Header().Set("X-Anuxeve-Story-Video-Id",r.PathValue("story"))
+   w.Header().Set("X-Anuxeve-Story-Video-Bytes",strconv.Itoa(len(data)))
+   w.Header().Set("X-Anuxeve-Story-Video-Sha256",hex.EncodeToString(digest[:]))
+  }
+ }
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
  w.Header().Set("Content-Type",kind)

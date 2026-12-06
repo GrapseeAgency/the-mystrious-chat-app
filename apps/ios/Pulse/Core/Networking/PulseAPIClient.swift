@@ -3488,7 +3488,7 @@ public struct PulseAPIClient: Sendable {
         return path
     }
 
-    private static let protectedStoryPhotoSession: URLSession = {
+    private static let protectedStoryMediaSession: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil
         configuration.httpCookieStorage = nil
@@ -3616,7 +3616,7 @@ public struct PulseAPIClient: Sendable {
             request.allowsConstrainedNetworkAccess = false
         }
         let mediaTypes: Set<String> = ["image/jpeg", "image/png", "image/webp"]
-        let (bytes, response) = try await Self.protectedStoryPhotoSession.bytes(
+        let (bytes, response) = try await Self.protectedStoryMediaSession.bytes(
             for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
         )
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address, confirms(http),
@@ -3636,27 +3636,42 @@ public struct PulseAPIClient: Sendable {
 
     func downloadStoryVideo(id: String, path: String) async throws -> URL {
         guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil,
-              path == "/api/v2/stories/\(id)/media", let token = authToken, !token.isEmpty else {
+              !userId.isEmpty, path == "/api/v2/stories/\(id)/media", let token = authToken, !token.isEmpty else {
             throw Failure(kind: .validation, message: "Video address could not be verified.")
         }
         let address = url(path)
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("video/mp4", forHTTPHeaderField: "Accept")
-        let (bytes, response) = try await session.bytes(for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect())
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        request.setValue("1", forHTTPHeaderField: "X-Anuxeve-Story-Video-Receipt")
+        let (bytes, response) = try await Self.protectedStoryMediaSession.bytes(
+            for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
+        )
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.mimeType == "video/mp4",
-              http.url == address, http.expectedContentLength <= Int64(Self.storyVideoLimit) else {
+              http.url == address, http.value(forHTTPHeaderField: "X-Anuxeve-Story-Video-Version") == "1",
+              http.value(forHTTPHeaderField: "X-Anuxeve-Story-Video-Viewer") == userId,
+              http.value(forHTTPHeaderField: "X-Anuxeve-Story-Video-Id") == id,
+              let length = Int(http.value(forHTTPHeaderField: "X-Anuxeve-Story-Video-Bytes") ?? ""),
+              (1...Self.storyVideoLimit).contains(length),
+              http.expectedContentLength < 0 || http.expectedContentLength == Int64(length),
+              let digest = http.value(forHTTPHeaderField: "X-Anuxeve-Story-Video-Sha256"),
+              digest.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil else {
             throw Failure(kind: .server, message: "Video is unavailable.", status: (response as? HTTPURLResponse)?.statusCode)
         }
         var data = Data()
+        data.reserveCapacity(length)
         for try await byte in bytes {
-            guard data.count < Self.storyVideoLimit else {
-                throw Failure(kind: .validation, message: "Video exceeded the download limit.")
+            guard data.count < length else {
+                throw Failure(kind: .validation, message: "Video size did not match its receipt.")
             }
             data.append(byte)
             if (data.count & 0x3fff) == 0 { try Task.checkCancellation() }
         }
         try Task.checkCancellation()
-        guard !data.isEmpty else { throw Failure(kind: .server, message: "The video was empty.") }
+        guard data.count == length,
+              SHA256.hash(data: data).map({ String(format: "%02x", $0) }).joined() == digest else {
+            throw Failure(kind: .validation, message: "Video could not be confirmed.")
+        }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("pulse-story-" + UUID().uuidString + ".mp4")
         do {
             try data.write(to: file, options: [.atomic, .completeFileProtection])
