@@ -10859,8 +10859,8 @@ class PulseRepositoryImpl constructor(
             override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
             override fun boundPriorityContacts(): PulseRepository? = this.takeIf { signedGatewayCurrent(binding) }
 
-            override suspend fun nativePriorityContacts(after: String?, available: Boolean) =
-                signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContacts(owner, after, available) })
+            override suspend fun nativePriorityContacts(after: String?, available: Boolean, search: String) =
+                signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContacts(owner, after, available, search) })
 
             override suspend fun nativePriorityContact(peer: String) =
                 signedGatewayResult(inSignedGateway(binding) { it.nativePriorityContact(owner, peer) })
@@ -10912,8 +10912,8 @@ class PulseRepositoryImpl constructor(
         }
     }
 
-    override suspend fun nativePriorityContacts(after: String?, available: Boolean): Result<app.pulse.protocol.NativePriorityList> =
-        boundPriorityContacts()?.nativePriorityContacts(after, available) ?: priorityScopeUnavailable()
+    override suspend fun nativePriorityContacts(after: String?, available: Boolean, search: String): Result<app.pulse.protocol.NativePriorityList> =
+        boundPriorityContacts()?.nativePriorityContacts(after, available, search) ?: priorityScopeUnavailable()
 
     override suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =
         boundPriorityContacts()?.nativePriorityContact(peer) ?: priorityScopeUnavailable()

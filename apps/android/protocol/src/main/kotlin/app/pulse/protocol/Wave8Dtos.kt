@@ -1030,11 +1030,11 @@ data class NativePriorityListEntry(val peerId:String,val name:String,val usernam
 data class NativePriorityList(
     val priorityVersion:Int,val userId:String,val after:String,
     val entries:List<NativePriorityListEntry>,val next:String?=null,val available:Boolean=false,
-    val priorityOperationVersion:Int?=null,val priorityRecoveryVersion:Int?=null,
+    val priorityOperationVersion:Int?=null,val priorityRecoveryVersion:Int?=null,val search:String?=null,
 ) {
-    fun confirmed(owner:String, cursor:String?, expectedAvailable:Boolean=false):NativePriorityList {
+    fun confirmed(owner:String, cursor:String?, expectedAvailable:Boolean=false,expectedSearch:String=""):NativePriorityList {
         val id=Regex("[A-Za-z0-9_-]{1,128}")
-        require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30&&available==expectedAvailable)
+        require(priorityVersion==1&&userId==owner&&after==cursor.orEmpty()&&entries.size<=30&&available==expectedAvailable&&search.orEmpty()==expectedSearch)
         require(priorityOperationVersion==null||priorityOperationVersion==1)
         require(entries.map{it.peerId}.toSet().size==entries.size)
         require(entries.all{it.peerId!=owner&&it.peerId!=after&&id.matches(it.peerId)&&

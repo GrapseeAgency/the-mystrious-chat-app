@@ -2504,10 +2504,10 @@ public struct PulseAPIClient: Sendable {
         return try decoder.decode(type, from: data)
     }
 
-    func nativePriorityContacts(after:String?=nil, available:Bool=false) async throws -> NativePriorityListReceipt {
-        let path="/api/anuxeve/priority-contacts?after="+q(after ?? "")+(available ? "&view=available" : "")
+    func nativePriorityContacts(after:String?=nil, available:Bool=false,search:String="") async throws -> NativePriorityListReceipt {
+        let path="/api/anuxeve/priority-contacts?after="+q(after ?? "")+(available ? "&view=available" : "")+(search.isEmpty ? "" : "&q="+q(search))
         let value = try await priorityRead(path, as: NativePriorityListReceipt.self)
-        guard value.confirmed(owner:userId,cursor:after,expectedAvailable:available) else{throw CocoaError(.coderInvalidValue)}
+        guard value.confirmed(owner:userId,cursor:after,expectedAvailable:available,expectedSearch:search) else{throw CocoaError(.coderInvalidValue)}
         return value
     }
 
@@ -8260,8 +8260,9 @@ struct NativePriorityListReceipt:Decodable,Sendable{
     let available:Bool?
     let priorityOperationVersion:Int?
     let priorityRecoveryVersion:Int?
-    func confirmed(owner:String,cursor:String?,expectedAvailable:Bool=false)->Bool{
-        priorityVersion==1 && userId==owner && after==(cursor ?? "") && entries.count<=30 &&
+    let search:String?
+    func confirmed(owner:String,cursor:String?,expectedAvailable:Bool=false,expectedSearch:String="")->Bool{
+        priorityVersion==1 && userId==owner && after==(cursor ?? "") && (search ?? "")==expectedSearch && entries.count<=30 &&
         (priorityOperationVersion==nil || priorityOperationVersion==1) && (available ?? false)==expectedAvailable && Set(entries.map(\.peerId)).count==entries.count &&
         entries.allSatisfy{$0.peerId != owner && $0.peerId != after &&
             (expectedAvailable ? ($0.revision>=0 && ($0.connectionRevision ?? 0)>0) :

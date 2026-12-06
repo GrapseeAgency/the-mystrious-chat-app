@@ -234,6 +234,9 @@ struct NativePriorityContactsPanel:View{
     @Environment(\.scenePhase) private var scenePhase
     @State private var expanded=false
     @State private var adding=false
+    @State private var searchDraft=""
+    @State private var search=""
+    private var normalizedSearch:String{searchDraft.trimmingCharacters(in:.whitespacesAndNewlines)}
     @State private var busy=false
     @State private var page:NativePriorityListReceipt?
     @State private var pageDeadline:ContinuousClock.Instant?
@@ -257,7 +260,7 @@ struct NativePriorityContactsPanel:View{
                 expanded.toggle()
                 if expanded{Task{await load(nil)}}else{
                     visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
-                    adding=false;page=nil;pageDeadline=nil;error=nil;reviewed=nil
+                    adding=false;page=nil;pageDeadline=nil;error=nil;reviewed=nil;confirming=false;search="";searchDraft=""
                 }
             }.disabled(busy)
             if expanded && scenePhase == .active{
@@ -265,16 +268,31 @@ struct NativePriorityContactsPanel:View{
                     owns:{current(api,epoch,ticket)},onReload:{Task{await load(nil)}},hasPending:$recoveryPending)
                     .id("\(epoch):\(api.baseURL.absoluteString):\(ticket)")
                 Button(adding ? "Back to priority contacts" : "Add a priority contact"){
-                    adding.toggle();visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+                    adding.toggle();searchDraft=search;visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
                     page=nil;pageDeadline=nil;reviewed=nil;confirming=false;error=nil
                     Task{await load(nil)}
                 }.disabled(busy)
+                TextField("Name or @username",text:Binding(get:{searchDraft},set:{value in
+                    searchDraft=String(String.UnicodeScalarView(Array(value.unicodeScalars
+                        .filter{!CharacterSet.controlCharacters.contains($0)}.prefix(64))))
+                    reviewed=nil;confirming=false
+                })).textFieldStyle(.roundedBorder).submitLabel(.search).autocorrectionDisabled()
+                    .onSubmit{if normalizedSearch != search{submitSearch(normalizedSearch)}}
+                    .disabled(busy)
+                HStack {
+                    Button("Search"){submitSearch(normalizedSearch)}.disabled(busy || normalizedSearch==search)
+                    if !search.isEmpty || !searchDraft.isEmpty {
+                        Button("Clear search"){submitSearch("")}.disabled(busy)
+                    }
+                }
+                if !search.isEmpty{Text("Results for “"+search+"”").font(.caption).foregroundStyle(.secondary)}
                 if busy{ProgressView("Updating priority contacts…")}
                 if let error{Text(error).font(.caption).foregroundStyle(.secondary)}
                 if let page=freshPage(),let api=pageAPI,let epoch=pageEpoch,current(api,epoch,visibility){
                     if page.entries.isEmpty{
                         Text(!page.after.isEmpty ? "No more contacts." :
-                            (adding ? "No other eligible contacts." : "No priority contacts.")).font(.caption)
+                            (!search.isEmpty ? "No matching contacts." :
+                                (adding ? "No other eligible contacts." : "No priority contacts."))).font(.caption)
                     }
                     ForEach(page.entries){entry in
                         Button((adding ? "Add " : "Remove ")+entry.label){
@@ -282,10 +300,10 @@ struct NativePriorityContactsPanel:View{
                                 $0.revision==entry.revision && $0.connectionRevision==entry.connectionRevision })==true {
                                 reviewed=entry;confirming=true
                             }
-                        }.disabled(busy || recoveryPending || entry.connectionRevision == nil)
+                        }.disabled(busy || normalizedSearch != search || recoveryPending || entry.connectionRevision == nil)
                     }
                     if let next=page.next{
-                        Button("Next contacts"){if freshPage()?.next==next{Task{await load(next)}}}.disabled(busy)
+                        Button("Next contacts"){if freshPage()?.next==next{Task{await load(next)}}}.disabled(busy || normalizedSearch != search)
                     }
                 }
                 if !busy{Button("Refresh from start"){Task{await load(nil)}}}
@@ -301,11 +319,13 @@ struct NativePriorityContactsPanel:View{
         .onChange(of:scenePhase){_,phase in
             visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
             page=nil;pageDeadline=nil;reviewed=nil;confirming=false;error=nil
+            search="";searchDraft=""
             if phase == .active && expanded{Task{await load(nil)}}
         }
         .onChange(of:session.api.baseURL){_,_ in
             visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
             page=nil;pageDeadline=nil;pageAPI=nil;pageEpoch=nil;reviewed=nil;confirming=false;error=nil
+            search="";searchDraft=""
             if expanded && scenePhase == .active{Task{await load(nil)}}
         }
         .task(id:pageDeadline) {
@@ -325,6 +345,7 @@ struct NativePriorityContactsPanel:View{
         .onChange(of:session.inboxRefreshTick){_,_ in refreshVisiblePage()}
         .onDisappear{
             visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+            page=nil;pageDeadline=nil;reviewed=nil;confirming=false;search="";searchDraft=""
         }
         .onChange(of:busy){_,isBusy in
             if !isBusy && expanded && scenePhase == .active && page == nil && error == nil {
@@ -339,7 +360,7 @@ struct NativePriorityContactsPanel:View{
             && session.api.authToken==api.authToken && api.authToken?.isEmpty==false
     }
     private func freshPage()->NativePriorityListReceipt? {
-        guard let deadline=pageDeadline,deadline>ContinuousClock().now else{return nil}
+        guard let page,(page.search ?? "")==search,let deadline=pageDeadline,deadline>ContinuousClock().now else{return nil}
         return page
     }
     private func adopt(_ received:NativePriorityListReceipt,api:PulseAPIClient,epoch:UUID,started:ContinuousClock.Instant) {
@@ -352,10 +373,10 @@ struct NativePriorityContactsPanel:View{
         page=received;pageAPI=api;pageEpoch=epoch;pageDeadline=deadline;error=nil
     }
     private func fetch(_ after:String?,api:PulseAPIClient,epoch:UUID,ticket:UUID) async throws{
-        let available=adding
+        let available=adding,requested=search
         let started=ContinuousClock().now
-        let receipt=try await api.nativePriorityContacts(after:after,available:available)
-        if current(api,epoch,ticket) && adding==available{adopt(receipt,api:api,epoch:epoch,started:started)}
+        let receipt=try await api.nativePriorityContacts(after:after,available:available,search:requested)
+        if current(api,epoch,ticket) && adding==available && search==requested{adopt(receipt,api:api,epoch:epoch,started:started)}
     }
     private func refreshVisiblePage(){
         let api=session.api, epoch=session.sessionGeneration, ticket=visibility
@@ -364,11 +385,11 @@ struct NativePriorityContactsPanel:View{
             defer { if visibility==ticket { hintRefresh=nil } }
             do { try await Task.sleep(nanoseconds:2_000_000_000) } catch { return }
             guard !busy,current(api,epoch,ticket),let snapshot=freshPage() else{return}
-            let request=pageRequest, available=adding
+            let request=pageRequest, available=adding, requested=search
             let cursor=snapshot.after.isEmpty ? nil : snapshot.after
             let started=ContinuousClock().now
-            guard let received=try? await api.nativePriorityContacts(after:cursor,available:available),
-                  !busy,current(api,epoch,ticket),pageRequest==request,adding==available else{return}
+            guard let received=try? await api.nativePriorityContacts(after:cursor,available:available,search:requested),
+                  !busy,current(api,epoch,ticket),pageRequest==request,adding==available,search==requested else{return}
             adopt(received,api:api,epoch:epoch,started:started)
             if let reviewed,!received.entries.contains(where: {
                 $0.peerId==reviewed.peerId && $0.revision==reviewed.revision &&
@@ -378,6 +399,14 @@ struct NativePriorityContactsPanel:View{
                 error="This contact changed. Review the updated list."
             }
         }
+    }
+    private func submitSearch(_ value:String){
+        guard !busy,current(session.api,session.sessionGeneration,visibility) else{return}
+        search=value
+        searchDraft=value
+        visibility=UUID();hintRefresh?.cancel();hintRefresh=nil
+        page=nil;pageDeadline=nil;reviewed=nil;confirming=false;error=nil
+        Task{await load(nil)}
     }
     private func load(_ after:String?)async{
         let api=session.api,epoch=session.sessionGeneration,ticket=visibility
@@ -391,8 +420,10 @@ struct NativePriorityContactsPanel:View{
     private func apply(_ entry:NativePriorityListEntry)async{
         let enabled=adding
         let ticket=visibility
-        guard let api=pageAPI,let epoch=pageEpoch,!busy,!recoveryPending,current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
-              let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&$0.connectionRevision==connectionRevision}) else{return}
+        guard let api=pageAPI,let epoch=pageEpoch,!busy,!recoveryPending,normalizedSearch==search,
+              current(api,epoch,ticket),let connectionRevision=entry.connectionRevision,
+              let shown=freshPage(),shown.entries.contains(where:{$0.peerId==entry.peerId&&$0.revision==entry.revision&&
+                  $0.connectionRevision==connectionRevision&&$0.label==entry.label}) else{return}
         pageRequest=UUID();page=nil;pageDeadline=nil;reviewed=nil;error=nil;busy=true
         defer{busy=false;recoveryRevision=UUID()}
         var confirmed=false

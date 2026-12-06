@@ -1414,7 +1414,7 @@ interface PulseRepository {
     suspend fun resolvePriorityRecovery(intent:app.pulse.protocol.PriorityRecoveryIntent,retry:Boolean,cancel:Boolean,stillActive:()->Boolean):
         Result<app.pulse.protocol.PriorityRecoveryOutcome> =
         Result.failure(UnsupportedOperationException("Priority recovery unavailable"))
-    suspend fun nativePriorityContacts(after:String?=null,available:Boolean=false):Result<app.pulse.protocol.NativePriorityList> =
+    suspend fun nativePriorityContacts(after:String?=null,available:Boolean=false,search:String=""):Result<app.pulse.protocol.NativePriorityList> =
         Result.failure(UnsupportedOperationException("Priority contacts unavailable"))
 
     suspend fun nativePriorityContact(peer: String): Result<app.pulse.protocol.NativePriorityContact> =

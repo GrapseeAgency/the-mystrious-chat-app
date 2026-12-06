@@ -3605,10 +3605,10 @@ class PulseApi(
         val current=anuxeveCircles(owner,"","")
         return if(current is PulseResult.Success&&current.value.confirms(operation,revision,mode,peerIds))current else response
     }
-    suspend fun nativePriorityContacts(owner:String,after:String?,available:Boolean=false):PulseResult<app.pulse.protocol.NativePriorityList> =
+    suspend fun nativePriorityContacts(owner:String,after:String?,available:Boolean=false,search:String=""):PulseResult<app.pulse.protocol.NativePriorityList> =
         get("/api/anuxeve/priority-contacts?after="+anuxeveQuery(after.orEmpty())+
-            (if (available) "&view=available" else ""), fresh = true) {
-            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after,available)
+            (if (available) "&view=available" else "")+(if(search.isEmpty()) "" else "&q="+anuxeveQuery(search)), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.NativePriorityList.serializer(),it).confirmed(owner,after,available,search)
         }
 
     suspend fun nativePriorityContact(owner: String, peer: String): PulseResult<app.pulse.protocol.NativePriorityContact> =
