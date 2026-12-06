@@ -65,6 +65,7 @@ public struct PulseAPIClient: Sendable {
         public var retryAfter: Int?
         public var receiptClientId: String?
         public var readRetirement: ReadRetirement?
+        var credentialProofVersion: Int? = nil
         var storyUploadExpiry: StoryUploadExpiry? = nil
         var profileAudioExpiry: ProfileAudioExpiry? = nil
 
@@ -169,11 +170,11 @@ public struct PulseAPIClient: Sendable {
             }
         } catch { return nil }
     }
-    private func signedFreshRead<T: Decodable>(_ path: String) async throws -> T {
+    private func signedFreshRead<T: Decodable>(_ path: String, timeoutCap: TimeInterval = 6) async throws -> T {
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
-        let data = try await send(request, rejectsRedirects: true)
+        let data = try await send(request, timeoutCap: timeoutCap, rejectsRedirects: true)
         return try decoder.decode(T.self, from: data)
     }
 
@@ -306,12 +307,20 @@ public struct PulseAPIClient: Sendable {
     }
 
     /// A typed signed session read is authoritative; the stream frame is not.
+    enum SignedSessionProofError: Error { case credentialRetired }
+
     func confirmAnuxeveSession() async throws {
         struct Identity: Decodable { let id: String }
         struct Proof: Decodable { let sessionProofVersion: Int; let ownerId: String; let user: Identity }
-        let proof: Proof = try await signedFreshRead("/api/anuxeve/auth/session")
-        guard proof.sessionProofVersion == 1, proof.ownerId == userId, proof.user.id == userId else {
-            throw Failure(kind: .validation, message: "Sign-in proof did not match the original session.")
+        do {
+            let proof: Proof = try await signedFreshRead("/api/anuxeve/auth/session", timeoutCap: 4)
+            guard proof.sessionProofVersion == 1, proof.ownerId == userId, proof.user.id == userId else {
+                throw Failure(kind: .validation, message: "Sign-in proof did not match the original session.")
+            }
+        } catch let rejection as Failure
+            where rejection.status == 401 && rejection.code == "credential_unavailable" &&
+                  rejection.credentialProofVersion == 1 {
+            throw SignedSessionProofError.credentialRetired
         }
     }
 
@@ -322,9 +331,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     func anuxeveLive()async throws->AnuxeveLiveSnapshot{
-        let request = URLRequest(url: url("/api/v2/native-live?userId=\(q(userId))"), cachePolicy: .reloadIgnoringLocalCacheData)
-        let raw = try await send(request, rejectsRedirects: true)
-        let r = try decoder.decode(AnuxeveLiveSnapshot.self, from: raw)
+        let r: AnuxeveLiveSnapshot = try await signedFreshRead("/api/v2/native-live?userId=\(q(userId))")
         guard r.confirmed(userId) else{throw Failure(kind:.validation,message:"Live session not confirmed.")}
         return r
     }
@@ -6640,6 +6647,10 @@ public struct PulseAPIClient: Sendable {
                 .compactMap { $0 }.max()
             var failure = Failure(kind: kind, message: message, code: code, suggestion: suggestion, status: http.statusCode, retryAfter: retryAfter, receiptClientId: receiptClientId,
                 readRetirement: (try? decoder.decode(ReadRetirementEnvelope.self, from: data))?.readRetirement)
+            if code == "credential_unavailable", http.statusCode == 401 {
+                struct Rejection: Decodable { let sessionProofVersion: Int }
+                failure.credentialProofVersion = (try? decoder.decode(Rejection.self, from: data))?.sessionProofVersion
+            }
             if code == "story_upload_expired", http.statusCode == 410 {
                 failure.storyUploadExpiry = (try? decoder.decode(StoryUploadExpiryEnvelope.self, from: data))?.storyUploadExpiry
             }

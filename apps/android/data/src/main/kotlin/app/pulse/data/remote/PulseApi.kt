@@ -209,9 +209,10 @@ class PulseApi(
     private val offlineFailure: PulseResult.Failure =
         PulseResult.Failure(PulseResult.Failure.Kind.NETWORK, OFFLINE_COPY)
 
-    private suspend fun <T> get(path: String, parse: (String) -> T): PulseResult<T> = get(path, false, parse)
+    private suspend fun <T> get(path: String, parse: (String) -> T): PulseResult<T> = get(path, false, parse = parse)
 
-    private suspend fun <T> get(path: String, fresh: Boolean, parse: (String) -> T): PulseResult<T> {
+    private suspend fun <T> get(path: String, fresh: Boolean, notifyAuthFailure: Boolean = true,
+        parse: (String) -> T): PulseResult<T> {
         if (gateway().isBlank()) return offlineFailure
         return try {
             val res = http.get(url(path)) {
@@ -220,7 +221,7 @@ class PulseApi(
             }
             val text = res.bodyAsText()
             if (res.status.isSuccess()) PulseResult.Success(parse(text))
-            else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
+            else failureOf(res.status.value, text, res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date], notifyAuthFailure)
         } catch (e: kotlinx.serialization.SerializationException) {
             PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "bad payload: ${e.message}")
         } catch (e: Exception) {
@@ -560,6 +561,7 @@ class PulseApi(
             val reply = http.get("$origin/api/anuxeve/auth/session") {
                 header(HttpHeaders.Authorization, "Bearer $token")
                 header(HttpHeaders.CacheControl, "no-cache, no-store")
+                timeout { requestTimeoutMillis = 4_000 }
             }
             if (reply.status.value !in setOf(200, 401)) return false
             val raw = PulseJson.parseToJsonElement(reply.bodyAsText()).jsonObject
@@ -583,8 +585,18 @@ class PulseApi(
         get("/api/v2/rooms/"+anuxeveQuery(room)+"/presence", fresh = true){
             PulseJson.decodeFromString(app.pulse.protocol.AnuxeveRoomPresence.serializer(),it).confirmed(owner,room)
         }
-    suspend fun anuxeveLive(owner:String):PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> =
-        get("/api/v2/native-live?userId=" + anuxeveQuery(owner), fresh = true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(),it).confirmed(owner)}
+    suspend fun anuxeveLive(owner: String): PulseResult<app.pulse.protocol.AnuxeveLiveSnapshot> {
+        val origin = recoveryGateway()
+        val token = bearerToken()?.takeIf { it.isNotBlank() } ?: return offlineFailure
+        val snapshot = get("/api/v2/native-live?userId=" + anuxeveQuery(owner),
+            fresh = true, notifyAuthFailure = false) {
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveLiveSnapshot.serializer(), it).confirmed(owner)
+        }
+        if (snapshot is PulseResult.Failure && snapshot.status == 401) {
+            confirmAnuxeveSession(owner, origin, token)
+        }
+        return snapshot
+    }
     suspend fun anuxevePresence(owner:String,profileAudio:Boolean,activityRevision:Long):PulseResult<Long> =
         post("/api/v2/presence", buildJsonObject {
             put("profileAudio", profileAudio)

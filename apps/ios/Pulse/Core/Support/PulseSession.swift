@@ -2131,11 +2131,10 @@ public final class PulseSession: ObservableObject {
                                 guard !Task.isCancelled, isForeground,
                                       ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
                                 nativeRefreshPending = true
-                            } catch let failure as PulseAPIClient.Failure
-                                  where failure.status == 401 && failure.code == "credential_unavailable" {
+                            } catch PulseAPIClient.SignedSessionProofError.credentialRetired {
                                 guard !Task.isCancelled, isForeground,
                                       ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
-                                noteAuthFailure(failure.message)
+                                noteAuthFailure("Sign in again.")
                             } catch {
                                 // An uncertain transport cannot retire a sign-in.
                             }
@@ -2243,7 +2242,18 @@ public final class PulseSession: ObservableObject {
                 guard current() else{return}
                 connected=false;onlineUserIds=[];typers=[:];fingerprint=nil
                 rooms.chatConnection(false)
-                if let failure=error as? PulseAPIClient.Failure,failure.kind == .auth{noteAuthFailure(failure.message);return}
+                if let failure = error as? PulseAPIClient.Failure, failure.status == 401, isForeground {
+                    do {
+                        try await client.confirmAnuxeveSession()
+                    } catch PulseAPIClient.SignedSessionProofError.credentialRetired {
+                        guard current(), isForeground else { return }
+                        noteAuthFailure("Sign in again.")
+                        return
+                    } catch {
+                        // An unconfirmed refusal cannot retire a signed credential.
+                    }
+                    guard current() else { return }
+                }
                 failures=min(failures+1,5)
                 let delay=max(min(30,1<<failures),(error as? PulseAPIClient.Failure)?.retryAfter ?? 0)
                 do{try await Task.sleep(nanoseconds:UInt64(delay)*1_000_000_000)}catch{return}

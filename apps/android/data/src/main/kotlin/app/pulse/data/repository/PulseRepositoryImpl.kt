@@ -857,7 +857,9 @@ class PulseRepositoryImpl constructor(
                     connectedFlow.value=false;onlineIds.value=emptySet();fingerprint=null
                     oldTypers.forEach{eventsBus.tryEmit(PulseEvent.Typing(it.roomId,it.userId,it.name,false))}
                     oldTypers=emptyList()
-                    if(result.kind==PulseResult.Failure.Kind.AUTH)return
+                    // Only the fresh signed session route can retire the token.
+                    // A bare live-read refusal remains a reconnectable outage.
+                    if (!current()) return
                     failures=(failures+1).coerceAtMost(5)
                     delay(maxOf((1_000L shl failures).coerceAtMost(30_000L),(result.retryAfter?:0).toLong()*1000));continue
                 }
