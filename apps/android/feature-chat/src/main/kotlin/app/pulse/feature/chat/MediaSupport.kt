@@ -240,32 +240,30 @@ object MediaSupport {
     /** Mime for a downloaded file - extension map with the stored name. */
     fun mimeForFile(fileName: String?): String = PulseMedia.mimeForFileName(fileName)
 
-    /** FileProvider VIEW intent - opens a downloaded document/photo outside the app. */
+    /** A verified copy leaves the chat only through the user's OS app choice. */
     fun buildOpenIntent(context: Context, absolutePath: String, mime: String): Intent {
         val uri = fileUri(context, absolutePath)
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, mime)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        return Intent.createChooser(intent, "Open with")
+        val intent = Intent(Intent.ACTION_VIEW).apply { setDataAndType(uri, mime) }
+        return singleAttachmentChooser(intent, uri, "Open in another app")
     }
 
-    /**
-     * FileProvider SEND intent - the long-press "Share" alternative and the
-     * D24 export hand-off (R1-W2H). The chooser carries ClipData + the grant
-     * flag too: some OEM resolver sheets only honor recipient grants off the
-     * chooser intent, and a dropped grant reads as "file unavailable" there.
-     */
     fun buildShareIntent(context: Context, absolutePath: String, mime: String, text: String?): Intent {
         val uri = fileUri(context, absolutePath)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = mime
             putExtra(Intent.EXTRA_STREAM, uri)
             if (!text.isNullOrBlank()) putExtra(Intent.EXTRA_TEXT, text)
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            clipData = android.content.ClipData.newRawUri("pulse-share", uri)
         }
-        return Intent.createChooser(intent, "Share").apply {
+        return singleAttachmentChooser(intent, uri, "Share a copy")
+    }
+
+    /** Both chooser layers carry the same single, read-only grant. */
+    private fun singleAttachmentChooser(intent: Intent, uri: Uri, title: String): Intent {
+        val clip = android.content.ClipData.newRawUri("pulse-attachment", uri)
+        intent.clipData = clip
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        return Intent.createChooser(intent, title).apply {
+            clipData = clip
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }
