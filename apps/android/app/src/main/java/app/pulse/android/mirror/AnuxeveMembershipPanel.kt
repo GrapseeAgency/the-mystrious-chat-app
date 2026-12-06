@@ -1,6 +1,16 @@
 package app.pulse.android.mirror
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -213,50 +223,126 @@ private val helpCenterArticles = listOf(
  HelpCenterArticle("password", "Reset a forgotten password", "Account", "login sign in recover email otp code", "On the sign-in screen, choose Forgot password? Enter the recovery code there. Never send a recovery code or password to support."),
  HelpCenterArticle("drafts", "Find drafts and queued messages", "Chat", "offline pending outbox retry unsent discard", "Open Settings → Chat → Drafts & outbox. Review a saved draft or queued send before discarding it. A send already in progress may still arrive."),
  HelpCenterArticle("timer", "Set an auto-delete timer", "Chat", "disappearing message expiry retention delete", "Open Settings → Chat → Auto-delete timer and choose a chat to review its setting. Changes apply to new messages; they do not reset earlier messages."),
- HelpCenterArticle("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Connections → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
+ HelpCenterArticle("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Privacy & Security → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
  HelpCenterArticle("requests", "Manage Spark and Flare requests", "Connections", "pending follow followers approval auto accept rules cap limit", "Open Settings → Connections to review which requests you allow, active auto-accept rules, and your connection limit. Lowering the limit keeps existing connections."),
  HelpCenterArticle("notifications", "Use quiet hours", "Notifications", "mute notifications sound vibration night do not disturb dnd", "Open Settings → Notifications → Quiet hours to choose the time window. Device notification permissions and alert settings still apply."),
  HelpCenterArticle("blocked", "Review blocked accounts", "Privacy", "block unblock safety direct chat", "Open Settings → Privacy & Security → Blocked accounts to review the list. Blocking prevents the account from messaging you in direct chats."),
  HelpCenterArticle("issue", "Report an app issue", "Support", "bug crash error broken feedback diagnostics screenshots", "In Settings → Support, choose Report an issue. Describe what happened, what you expected, and how to reproduce it. Review your text before sending. Anuxeve does not attach logs or screenshots."),
  HelpCenterArticle("support-send", "Check an unconfirmed support send", "Support", "ticket pending submitted duplicate retry recovery request missing not sent", "In Settings → Support, choose Check last send. It looks for your original request or reply without sending it again. If the server hasn’t confirmed it yet, wait and check again. Stopping tracking does not cancel the send."),
  HelpCenterArticle("voice", "Use voice to navigate chats", "Accessibility", "voice access voice control speech labels numbers dictate accessibility talk hands free", "Open Settings → Accessibility → Voice controls for device setup and chat command names. Anuxeve does not listen for commands."),
+ HelpCenterArticle("photo-policy", "Control when chat photos load", "Data & Storage", "image wifi cellular data metered manual download jpeg photo quality", "Review Chat photos in Settings → Data & Storage. Choose Unmetered to limit automatic loading or Manually to choose each photo yourself. Photos you send is separate and doesn’t change GIFs or files."),
+ HelpCenterArticle("signins", "Review your signed-in devices", "Account", "sessions device revoke login stolen unknown expiration passcode", "Open Account security from Settings to review sign-ins. If you don’t recognize a sign-in, select that exact row, review it, then revoke it. If the review expires, refresh before continuing."),
  HelpCenterArticle("cache", "Clear the image cache", "Data & Storage", "storage disk downloaded photos images network space clear cache", "Open Settings → Data & Storage → Cache management → Clear image cache. This clears replaceable image copies, not messages, drafts, or saved files."),
 )
 
 @Composable
+private fun HelpGuideSeal(open: Boolean, modifier: Modifier = Modifier) {
+ val active = LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState().value
+ val animate = active.isAtLeast(Lifecycle.State.RESUMED) &&
+  !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+ val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+ val reveal by animateFloatAsState(
+  targetValue = if (open) 1f else 0f,
+  animationSpec = if (animate) tween(if (gentle) 140 else 230) else snap(),
+  label = "Help guide seal",
+ )
+ val ink = BotanicalChrome.accent
+ Canvas(modifier.size(27.dp)) {
+  val u = size.minDimension / 24f
+  val jewel = Path().apply {
+   moveTo(12*u, 1*u); lineTo(22*u, 7*u); lineTo(22*u, 17*u)
+   lineTo(12*u, 23*u); lineTo(2*u, 17*u); lineTo(2*u, 7*u); close()
+  }
+  drawPath(jewel, ink.copy(alpha = 0.09f + reveal * 0.11f))
+  drawPath(jewel, ink, style = androidx.compose.ui.graphics.drawscope.Stroke(width = u))
+  val fold = (10f - 3f * reveal)*u
+  drawLine(ink, Offset(12*u, 7*u), Offset(fold, 10*u), u)
+  drawLine(ink, Offset(fold, 10*u), Offset(fold, 15*u), u)
+  drawLine(ink, Offset(fold, 15*u), Offset(12*u, 17*u), u)
+  drawLine(ink, Offset(12*u, 7*u), Offset(24*u-fold, 10*u), u)
+  drawLine(ink, Offset(24*u-fold, 10*u), Offset(24*u-fold, 15*u), u)
+  drawLine(ink, Offset(24*u-fold, 15*u), Offset(12*u, 17*u), u)
+  drawLine(ink, Offset(12*u, 7*u), Offset(12*u, 17*u), u)
+ }
+}
+
+@Composable
 private fun AnuxeveOfflineHelpCenter(expanded: Boolean, onToggle: () -> Unit) {
- TextButton(onClick = onToggle) {
-  Text(if (expanded) "Close Help Center" else "Help Center")
+ val shape = RoundedCornerShape(12.dp)
+ Row(
+  Modifier.fillMaxWidth().background(BotanicalChrome.panel, shape)
+   .border(1.dp, BotanicalChrome.border, shape)
+   .clickable(role = Role.Button, onClick = onToggle)
+   .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
+   .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+  verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+ ) {
+  HelpGuideSeal(expanded)
+  Text("Help Center", style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
  }
  if (!expanded) return
- // Search state belongs to the open panel only, and is never sent or saved.
+ // The search lives only in this open panel. Do not put it in saved state or the request draft.
  var query by remember { mutableStateOf("") }
- val results = remember(query) {
+ var category by remember { mutableStateOf<String?>(null) }
+ var openedArticle by remember { mutableStateOf<String?>(null) }
+ val focus = LocalFocusManager.current
+ val categories = remember { helpCenterArticles.map { it.category }.distinct() }
+ val results = remember(query, category) {
   val words = helpCenterWords(query).distinct()
-  if (words.isEmpty()) helpCenterArticles else helpCenterArticles.filter { article ->
-   words.all { word -> article.searchWords.any { it.startsWith(word) } }
+  helpCenterArticles.filter { article ->
+   (category == null || article.category == category) &&
+    words.all { word -> article.searchWords.any { it.startsWith(word) } }
   }
  }
  Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-  Text("Search guides on this device. No internet connection needed.", style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+  Text("Guides are available offline. Searching doesn’t send anything to support.",
+   style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
   OutlinedTextField(
    value = query,
-   onValueChange = { query = it.take(120) },
+   onValueChange = { query = it.take(120); openedArticle = null },
    label = { Text("Search help") },
-   singleLine = true,
-   modifier = Modifier.fillMaxWidth(),
+   keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+   singleLine = true, modifier = Modifier.fillMaxWidth(),
   )
-  if (query.isNotEmpty()) TextButton(onClick = { query = "" }) { Text("Clear search") }
-  if (results.isEmpty()) {
-   Text("No guides match. Try a shorter search, or contact support below.",
-    style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted,
-    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+  if (query.isNotEmpty()) TextButton(onClick = { query = ""; openedArticle = null }) { Text("Clear search") }
+  var showTopics by remember { mutableStateOf(false) }
+  Box {
+   OutlinedButton(onClick = { focus.clearFocus(); showTopics = true }) { Text(category ?: "All topics") }
+   DropdownMenu(expanded = showTopics, onDismissRequest = { showTopics = false }) {
+    (listOf<String?>(null) + categories).forEach { topic ->
+     DropdownMenuItem(
+      text = { Text(topic ?: "All topics") },
+      modifier = Modifier.semantics { stateDescription = if (category == topic) "Selected" else "Not selected" },
+      onClick = { category = topic; openedArticle = null; showTopics = false },
+     )
+    }
+   }
   }
+  val summary = when (results.size) {
+   0 -> "No guides match. Try another search or choose All topics."
+   1 -> "1 guide"
+   else -> "${results.size} guides"
+  }
+  Text(summary, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted,
+   modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
   results.forEach { article -> key(article.id) {
-   Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-    Text(article.category, style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.accent)
-    Text(article.title, style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text)
-    Text(article.answer, style = MaterialTheme.typography.bodySmall, color = BotanicalChrome.muted)
+   val isOpen = openedArticle == article.id
+   Column(Modifier.fillMaxWidth().background(BotanicalChrome.panel, shape).border(1.dp, BotanicalChrome.border, shape)) {
+    Row(
+     Modifier.fillMaxWidth().clickable(role = Role.Button) { focus.clearFocus(); openedArticle = if (isOpen) null else article.id }
+      .semantics { stateDescription = if (isOpen) "Expanded" else "Collapsed" }
+      .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+     verticalAlignment = Alignment.CenterVertically,
+    ) {
+     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(article.category, style = MaterialTheme.typography.labelSmall, color = BotanicalChrome.accent)
+      Text(article.title, style = MaterialTheme.typography.titleSmall, color = BotanicalChrome.text,
+       modifier = Modifier.semantics { heading() })
+     }
+     Text(if (isOpen) "−" else "+", color = BotanicalChrome.accent, modifier = Modifier.padding(start = 8.dp).clearAndSetSemantics {})
+    }
+    if (isOpen) Text(article.answer, style = MaterialTheme.typography.bodyMedium, color = BotanicalChrome.text,
+     modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp))
    }
   } }
  }
@@ -285,6 +371,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
   var readFailed by remember{mutableStateOf(false)}
   var loadTarget by remember{mutableStateOf<String?>(null)}
   var loadCursor by remember{mutableStateOf<String?>(null)}
+  var requestsCursor by remember{mutableStateOf<String?>(null)}
   var issueReview by remember{mutableStateOf<SupportIssueReview?>(null)}
   var closeReview by remember{mutableStateOf<SupportCloseReview?>(null)}
   var closeNeedsRefresh by remember{mutableStateOf(false)}
@@ -304,6 +391,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
     currentCoroutineContext().ensureActive()
     if(current())result.onSuccess{
      closeReview=null;closeNeedsRefresh=false
+     if(id==null) requestsCursor=it.pageCursor
      it.ticket?.takeIf{ticket->ticket.state=="closed"}?.let{ticket->replyDrafts.remove(ticket.id)}
      data=it
     }.onFailure{
@@ -531,10 +619,10 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      }){Text(if(category=="issue") "Review issue report" else "Submit request")}
     }
    }else{
-    TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null)}}){Text("Back to requests")}
+    TextButton(enabled=!busy,colors=linkColors,onClick={scope.launch{load(null,requestsCursor)}}){Text("Back to requests")}
     Text(ticket.subject,color=BotanicalChrome.text)
     if(ticket.destination()!=SupportDestination.General)Text(ticket.destination().title,color=BotanicalChrome.accent,style=MaterialTheme.typography.labelMedium)
-    Text(ticket.state+" · "+listOf("Standard","Elite priority","Legacy priority")[ticket.priority],color=BotanicalChrome.muted)
+    Text(ticket.state+" · "+(listOf("Standard","Elite priority","Legacy priority").getOrNull(ticket.priority) ?: "Priority unavailable"),color=BotanicalChrome.muted)
     data?.messages?.forEach{m->Text(if(m.role=="staff") ticket.destination().title else "You",style=MaterialTheme.typography.labelMedium,color=BotanicalChrome.muted);Text(m.body,color=BotanicalChrome.text)}
     if(subject.isNotBlank()||requestBody.isNotBlank()){
      Text("Your new request draft is kept while you browse.",color=BotanicalChrome.muted,style=MaterialTheme.typography.bodySmall)
@@ -570,7 +658,7 @@ internal fun AnuxeveSupportPanel(repository:PulseRepository,owner:String,modifie
      Text(if(data==null)"Loading support…" else "Updating support…",color=BotanicalChrome.muted)
     }
    }else{
-    TextButton(colors=linkColors,onClick={scope.launch{load(if(readFailed)loadTarget else ticket?.id,if(readFailed)loadCursor else null)}}){
+    TextButton(colors=linkColors,onClick={scope.launch{load(if(readFailed)loadTarget else ticket?.id,if(readFailed)loadCursor else if(ticket==null)requestsCursor else null)}}){
      Text(if(readFailed)"Retry loading support" else "Refresh support")
     }
    }

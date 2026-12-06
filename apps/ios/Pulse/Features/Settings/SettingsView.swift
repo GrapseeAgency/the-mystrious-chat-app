@@ -3473,6 +3473,25 @@ private struct AnuxeveOfflineHelpCenter: View {
 
     @State private var expanded = false
     @State private var query = ""
+    @State private var topic: String?
+    @State private var openedArticle: String?
+    @FocusState private var searching: Bool
+    @Environment(\.accessibilityReduceMotion) private var systemReduced
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.scenePhase) private var phase
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+
+    private var topics: [String] {
+        Self.articles.reduce(into: []) { values, article in
+            if !values.contains(article.category) { values.append(article.category) }
+        }
+    }
+
+    private var sealMotion: Animation? {
+        guard phase == .active, !systemReduced, !appReduced, intensity != .still else { return nil }
+        return .timingCurve(0.2, 0.78, 0.24, 1, duration: intensity == .gentle ? 0.14 : 0.23)
+    }
+
 
     nonisolated private static func words(_ value: String) -> [String] {
         value.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en_US_POSIX"))
@@ -3484,53 +3503,131 @@ private struct AnuxeveOfflineHelpCenter: View {
         Article("password", "Reset a forgotten password", "Account", "login sign in recover email otp code", "On the sign-in screen, choose Forgot password? Enter the recovery code there. Never send a recovery code or password to support."),
         Article("drafts", "Find drafts and queued messages", "Chat", "offline pending outbox retry unsent discard", "Open Settings → Chat → Drafts & outbox. Review a saved draft or queued send before discarding it. A send already in progress may still arrive."),
         Article("timer", "Set an auto-delete timer", "Chat", "disappearing message expiry retention delete", "Open Settings → Chat → Auto-delete timer and choose a chat to review its setting. Changes apply to new messages; they do not reset earlier messages."),
-        Article("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Connections → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
+        Article("audience", "Review your story audience", "Connections", "starlink stories visibility privacy close friends circle audience", "Open Settings → Privacy & Security → Story audience & close friends to review the default and manage your circle. Check the audience shown in the Story composer before posting."),
         Article("requests", "Manage Spark and Flare requests", "Connections", "pending follow followers approval auto accept rules cap limit", "Open Settings → Connections to review which requests you allow, active auto-accept rules, and your connection limit. Lowering the limit keeps existing connections."),
         Article("notifications", "Use quiet hours", "Notifications", "mute notifications sound vibration night do not disturb dnd", "Open Settings → Notifications → Quiet hours to choose the time window. Device notification permissions and alert settings still apply."),
         Article("blocked", "Review blocked accounts", "Privacy", "block unblock safety direct chat", "Open Settings → Privacy & Security → Blocked accounts to review the list. Blocking prevents the account from messaging you in direct chats."),
         Article("issue", "Report an app issue", "Support", "bug crash error broken feedback diagnostics screenshots", "In Settings → Support, choose Report an issue. Describe what happened, what you expected, and how to reproduce it. Review your text before sending. Anuxeve does not attach logs or screenshots."),
         Article("support-send", "Check an unconfirmed support send", "Support", "ticket pending submitted duplicate retry recovery request missing not sent", "In Settings → Support, choose Check last send. It looks for your original request or reply without sending it again. If the server hasn’t confirmed it yet, wait and check again. Stopping tracking does not cancel the send."),
         Article("voice", "Use voice to navigate chats", "Accessibility", "voice access voice control speech labels numbers dictate accessibility talk hands free", "Open Settings → Accessibility → Voice controls for device setup and chat command names. Anuxeve does not listen for commands."),
+        Article("photo-policy", "Control when chat photos load", "Data & Storage", "image wifi cellular data metered manual download jpeg photo quality", "Review Chat photos in Settings → Data & Storage. Choose Unmetered to limit automatic loading or Manually to choose each photo yourself. Photos you send is separate and doesn’t change GIFs or files."),
+        Article("signins", "Review your signed-in devices", "Account", "sessions device revoke login stolen unknown expiration passcode", "Open Account security from Settings to review sign-ins. If you don’t recognize a sign-in, select that exact row, review it, then revoke it. If the review expires, refresh before continuing."),
         Article("cache", "Clear the network cache", "Data & Storage", "storage disk downloaded photos images network space clear cache", "Open Settings → Data & Storage → Clear network cache. This clears replaceable network responses, not chats, drafts, or saved attachments."),
     ]
 
     private var results: [Article] {
         let words = Set(Self.words(query))
-        guard !words.isEmpty else { return Self.articles }
         return Self.articles.filter { article in
-            words.allSatisfy { word in article.searchWords.contains { $0.hasPrefix(word) } }
+            (topic == nil || topic == article.category) &&
+                words.allSatisfy { word in article.searchWords.contains { $0.hasPrefix(word) } }
         }
     }
 
     var body: some View {
-        DisclosureGroup("Help Center", isExpanded: $expanded) {
+        DisclosureGroup(isExpanded: $expanded) {
             if expanded {
+                let matches = results
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Search guides on this device. No internet connection needed.")
+                    Text("Guides are available offline. Searching doesn’t send anything to support.")
                         .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
-                    TextField("Search help", text: Binding(get: { query }, set: { query = String($0.prefix(120)) }))
-                        .textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled()
-                        .textInputAutocapitalization(.never)
-                    if !query.isEmpty { Button("Clear search") { query = "" } }
-                    let matches = results
-                    if matches.isEmpty {
-                        Text("No guides match. Try a shorter search, or contact support below.")
-                            .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                    TextField("Search help", text: Binding(get: { query }, set: { value in
+                        query = String(value.prefix(120))
+                        openedArticle = nil
+                    }))
+                    .focused($searching)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .textInputAutocapitalization(.never)
+                    if !query.isEmpty {
+                        Button("Clear search") { query = ""; openedArticle = nil }
                     }
+                    Picker("Filter help by topic", selection: $topic) {
+                        Text("All topics").tag(nil as String?)
+                        ForEach(topics, id: \.self) { Text($0).tag(Optional($0)) }
+                    }
+                    .pickerStyle(.menu)
+                    .onChange(of: topic) { _, _ in
+                        searching = false
+                        openedArticle = nil
+                    }
+                    Text(matches.isEmpty ? "No guides match. Try another search or choose All topics." :
+                         matches.count == 1 ? "1 guide" : "\(matches.count) guides")
+                        .font(.footnote).foregroundStyle(PulseTheme.textSecondary)
                     ForEach(matches) { article in
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(article.category).font(.caption2).foregroundStyle(PulseTheme.textSecondary)
-                            Text(article.title).font(.subheadline.weight(.semibold)).accessibilityAddTraits(.isHeader)
-                            Text(article.answer).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
+                        let isOpen = openedArticle == article.id
+                        DisclosureGroup(isExpanded: Binding(get: { isOpen }, set: { open in
+                            searching = false
+                            if open { openedArticle = article.id }
+                            else if openedArticle == article.id { openedArticle = nil }
+                        })) {
+                            Text(article.answer)
+                                .font(.body).foregroundStyle(PulseTheme.titleOnPanel)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.top, 6)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(article.category).font(.caption2).foregroundStyle(PulseTheme.textSecondary)
+                                Text(article.title).font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(PulseTheme.titleOnPanel)
+                            }
+                            .frame(minHeight: 44, alignment: .leading)
                         }
+                        .padding(.horizontal, 12)
+                        .modifier(PulseBotanicalPanelChrome())
                     }
                 }
                 .padding(.vertical, 6)
             }
+        } label: {
+            HStack(spacing: 10) {
+                HelpGuideSeal(reveal: expanded ? 1 : 0)
+                    .stroke(PulseTheme.emberLabelInk(fallback: .accentColor), style: StrokeStyle(lineWidth: 1.15, lineJoin: .round))
+                    .frame(width: 27, height: 27)
+                    .animation(sealMotion, value: expanded)
+                    .accessibilityHidden(true)
+                Text("Help Center").font(.subheadline.weight(.semibold))
+                    .foregroundStyle(PulseTheme.titleOnPanel)
+            }
+            .frame(minHeight: 44)
         }
-        // The Help Center never saves the query or sends it to support.
-        .onChange(of: expanded) { _, isOpen in if !isOpen { query = "" } }
+        // Browsing state belongs only to this open panel.
+        .onChange(of: expanded) { _, isOpen in
+            if !isOpen { searching = false; query = ""; topic = nil; openedArticle = nil }
+        }
+    }
+}
+
+private struct HelpGuideSeal: Shape {
+    var reveal: CGFloat
+
+    var animatableData: CGFloat {
+        get { reveal }
+        set { reveal = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let u = min(rect.width, rect.height) / 24
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.midX + (x - 12) * u, y: rect.midY + (y - 12) * u)
+        }
+        return Path { path in
+            path.move(to: point(12, 1))
+            let corners: [(CGFloat, CGFloat)] = [(22, 7), (22, 17), (12, 23), (2, 17), (2, 7)]
+            for (x, y) in corners {
+                path.addLine(to: point(x, y))
+            }
+            path.closeSubpath()
+            let fold = 10 - 3 * reveal
+            path.move(to: point(12, 7))
+            path.addLine(to: point(fold, 10))
+            path.addLine(to: point(fold, 15))
+            path.addLine(to: point(12, 17))
+            path.addLine(to: point(24 - fold, 15))
+            path.addLine(to: point(24 - fold, 10))
+            path.closeSubpath()
+            path.move(to: point(12, 7))
+            path.addLine(to: point(12, 17))
+        }
     }
 }
 
@@ -3585,6 +3682,7 @@ private struct AnuxeveSupportPanel:View{
  @State private var failedRead=false
  @State private var loadTarget:String?
  @State private var loadCursor:String?
+ @State private var requestsCursor:String?
  @Environment(\.pulseBotanicalTheme) private var botanicalTheme
  @FocusState private var focused: Field?
  private enum Field:Hashable{case subject,details,reply}
@@ -3611,10 +3709,12 @@ private struct AnuxeveSupportPanel:View{
     Text("This server can show requests but can’t confirm new messages. Update the server to send.").font(.caption).foregroundStyle(.secondary)
    }
    if let ticket=data?.ticket{
-    Button("Back to requests"){Task{await load(nil)}}.disabled(busy)
+    Button("Back to requests"){Task{await load(nil,cursor:requestsCursor)}}.disabled(busy)
     Text(ticket.subject).font(.subheadline.weight(.semibold))
     if destinationOf(ticket) != .general { Text(destinationOf(ticket).title).font(.caption.weight(.semibold)).foregroundStyle(accent) }
-    Text(ticket.state.capitalized+" · "+["Standard","Elite priority","Legacy priority"][ticket.priority]).font(.caption)
+    let priorities = ["Standard", "Elite priority", "Legacy priority"]
+    let priority = priorities.indices.contains(ticket.priority) ? priorities[ticket.priority] : "Priority unavailable"
+    Text(ticket.state.capitalized+" · "+priority).font(.caption)
     ForEach(data?.messages ?? []){m in VStack(alignment:.leading,spacing:3){Text(m.role=="staff" ? destinationOf(ticket).title:"You").font(.caption).foregroundStyle(.secondary);Text(m.body).font(.subheadline)}}
     if !subject.isEmpty || !requestMessage.isEmpty {
      Text("Your new request draft is kept while you browse.").font(.caption).foregroundStyle(.secondary)
@@ -3703,7 +3803,7 @@ private struct AnuxeveSupportPanel:View{
    if busy{
     ProgressView(data == nil ? "Loading support…" : "Updating support…").tint(accent)
    }else{
-    Button(failedRead ? "Retry loading support" : "Refresh support"){Task{await load(failedRead ? loadTarget : data?.ticket?.id,cursor:failedRead ? loadCursor : nil)}}
+    Button(failedRead ? "Retry loading support" : "Refresh support"){Task{await load(failedRead ? loadTarget : data?.ticket?.id,cursor:failedRead ? loadCursor : (data?.ticket == nil ? requestsCursor : nil))}}
    }
   }
   .frame(maxWidth:.infinity,alignment:.leading)
@@ -3772,6 +3872,7 @@ private struct AnuxeveSupportPanel:View{
   do{
    let receipt=try await api.anuxeveSupport(ticketId:id,cursor:cursor)
    guard !Task.isCancelled,session.sessionGeneration==epoch,session.viewer?.id==owner else{return}
+   if id == nil { requestsCursor = receipt.pageCursor }
    if data?.ticket?.id != receipt.ticket?.id{focused=nil}
    if let ticket=receipt.ticket,ticket.state=="closed"{replyDrafts.removeValue(forKey:ticket.id)}
    data=receipt;confirmClose=false;closeReview=nil;closeNeedsRefresh=false
