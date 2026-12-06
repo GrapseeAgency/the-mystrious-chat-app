@@ -95,8 +95,9 @@ class CallEngine @Inject constructor(
 
     /** The machine cannot process any action until bound; never reuse another owner's binding. */
     private fun ensureOwner(): Boolean {
-        val owner = repo.viewerId
-        if (owner == callOwner) return owner != null
+        val selected = repo.boundToCurrentAccount()
+        val owner = selected.viewerId
+        if (owner == callOwner && (owner == null || selected === callRepository)) return owner != null
         cancelPreparation()
         if (callOwner != null) {
             perform(machine.dispatch(CallEvent.Hangup))
@@ -104,12 +105,13 @@ class CallEngine @Inject constructor(
         }
         machine.resetViewer(owner)
         callOwner = owner
-        callRepository = owner?.let { repo.boundToCurrentAccount() }
+        callRepository = selected.takeIf { owner != null }
         return owner != null
     }
 
     private fun peerIsCurrent(ticket: CallWorkFence.Ticket): Boolean =
-        repo.viewerId == callOwner && peerWork.owns(ticket, callOwner, machine.snapshot.value.callId) &&
+        repo.boundToCurrentAccount() === callRepository && repo.viewerId == callOwner &&
+            peerWork.owns(ticket, callOwner, machine.snapshot.value.callId) &&
             machine.snapshot.value.state !in setOf(CallState.IDLE, CallState.ENDED)
 
     private fun onPeer(ticket: CallWorkFence.Ticket, action: () -> Unit) {
@@ -410,6 +412,11 @@ class CallEngine @Inject constructor(
 
     private fun perform(effects: List<CallEffect>) {
         val bound = callRepository ?: return
+        val local = machine.snapshot.value
+        callOwner?.let { owner ->
+            val ownsMedia = local.state == CallState.CONNECTING || local.state == CallState.CONNECTED
+            bound.updateLocalDirectCallLease(owner, local.callId.takeIf { ownsMedia })
+        }
         for (effect in effects) {
             Log.d(TAG, "effect $effect")
             when (effect) {

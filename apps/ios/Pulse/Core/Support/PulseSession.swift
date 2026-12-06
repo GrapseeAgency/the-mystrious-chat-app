@@ -2532,7 +2532,8 @@ public final class PulseSession: ObservableObject {
                 guard nativeCallMedia?.nativeIceServers != nil else{
                     try await Task.sleep(nanoseconds:5_000_000_000);continue
                 }
-                let page=try await client.anuxeveCallFeed(after:cursor)
+                let retained = callEngine?.retainedNativeMediaCallId
+                let page = try await client.anuxeveCallFeed(after: cursor, retainedCallId: retained)
                 guard current(),isForeground else{continue}
                 lastFeedAt = ProcessInfo.processInfo.systemUptime
                 nativeCallBoundClient = client

@@ -811,7 +811,13 @@ data class AnuxeveNativeCallFeed(
     val ownerId:String,val version:Int,val nextCursor:Long,val signals:List<AnuxeveNativeCallSignal>,
     val active:List<AnuxeveNativeCallPayload>,val activeComplete:Boolean?=null,
     val requestedAfter:Long?=null,
+    val mediaLeaseVersion: Int? = null, val retainedCallId: String? = null, val mediaLeaseRenewed: Boolean? = null,
 ){
+    fun confirmsMediaLease(requestedCall: String?): Boolean =
+        if (mediaLeaseVersion == null) retainedCallId == null && mediaLeaseRenewed == null
+        else mediaLeaseVersion == 1 && retainedCallId == requestedCall.orEmpty() &&
+            mediaLeaseRenewed != null && (requestedCall != null || mediaLeaseRenewed == false)
+
     fun confirmed(owner:String,after:Long):AnuxeveNativeCallFeed{
         require(ownerId==owner&&version==1&&(requestedAfter==null||requestedAfter==after)&&signals.size<=100&&active.size<=10&&active.map{it.callId}.distinct().size==active.size&&active.all{it.valid(owner)})
         val identities = active.associateBy { it.callId }.toMutableMap()

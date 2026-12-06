@@ -476,10 +476,14 @@ class PulseApi(
             }
         }
 
-    suspend fun anuxeveCallFeed(owner: String, after: Long): PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> =
-        signedCallAttempt(owner) {
-            get("/api/v2/native-calls/feed?after=" + after, fresh = true, notifyAuthFailure = false) {
-                PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(), it).confirmed(owner, after)
+    suspend fun anuxeveCallFeed(owner: String, after: Long, retainedCallId: String? = null):
+        PulseResult<app.pulse.protocol.AnuxeveNativeCallFeed> = signedCallAttempt(owner) {
+            val path = "/api/v2/native-calls/feed?after=$after&mediaLeaseVersion=1" +
+                (retainedCallId?.let { "&retainedCallId=" + anuxeveQuery(it) } ?: "")
+            get(path, fresh = true, notifyAuthFailure = false) { raw ->
+                val page = PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallFeed.serializer(), raw)
+                require(page.confirmsMediaLease(retainedCallId))
+                page.confirmed(owner, after)
             }
         }
     suspend fun anuxeveCallSend(owner:String,s:app.pulse.domain.model.CallSignalOut):PulseResult<Unit> = signedCallAttempt(owner) {

@@ -695,6 +695,17 @@ class PulseRepositoryImpl constructor(
     @Volatile private var goLiveMode=false
     private val directCallReady=MutableStateFlow(false)
     @Volatile private var directCallBinding: SignedGatewayBinding? = null
+    private data class LocalDirectCallLease(val epoch: String, val callId: String, val freshUntil: Long)
+    @Volatile private var localDirectCallLease: LocalDirectCallLease? = null
+    private val localDirectCallId = Regex("[A-Za-z0-9_-]{16,64}")
+
+    @Synchronized
+    override fun updateLocalDirectCallLease(owner: String, callId: String?) {
+        if (viewerId != owner || !goLiveMode) return
+        localDirectCallLease = callId?.takeIf(localDirectCallId::matches)?.let {
+            LocalDirectCallLease(attachmentSession, it, android.os.SystemClock.elapsedRealtime() + 4_000L)
+        }
+    }
     private val groupCallReady=MutableStateFlow(false)
     @Volatile private var goGroupCallTransport: GoGroupCallTransport? = null
     @Volatile private var goCallIceJson:String?=null
@@ -1087,7 +1098,9 @@ class PulseRepositoryImpl constructor(
                     }
                 }
                 if(goCallIceJson==null){delay(5_000);continue}
-                when(val response=inSignedGateway(binding) { it.anuxeveCallFeed(owner, cursor) }){
+                val retained = localDirectCallLease?.takeIf { it.epoch == epoch &&
+                    android.os.SystemClock.elapsedRealtime() < it.freshUntil }?.callId
+                when(val response=inSignedGateway(binding) { it.anuxeveCallFeed(owner, cursor, retained) }){
                     is PulseResult.Success -> {
                         if(!current())return
                         if (!foregroundProcess()) continue
@@ -1151,6 +1164,7 @@ class PulseRepositoryImpl constructor(
         socket.disconnect()
         goLiveMode=false;goGroupCallTransport=null;observedLiveRooms.clear();nativeTypingLanes.clear()
         goRoomRelay=null;roomRelayHealth.value=null
+        localDirectCallLease = null
         directCallBinding=null;directCallReady.value=false;groupCallReady.value=false;goCallIceJson=null
         scope.coroutineContext.cancelChildren()
         pumpStarted = false

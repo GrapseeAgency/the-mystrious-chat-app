@@ -444,6 +444,13 @@ public final class PulseCallEngine: ObservableObject {
     public var activeCallConversationId: String? { machine.call?.conversationId }
     var activeCallId: String? { machine.call?.callId }
 
+    var retainedNativeMediaCallId: String? {
+        switch machine.state {
+        case .connecting, .connected: return machine.call?.callId
+        default: return nil
+        }
+    }
+
     private func activateAudioRoute()->Bool {
         guard PulseCallAudioSession.shared.activateForCall(owner:audioOwner) else{return false}
         PulseCallAudioSession.shared.setInterruptionHandler(owner:audioOwner){[weak self] in self?.handleAudioInterruption()}

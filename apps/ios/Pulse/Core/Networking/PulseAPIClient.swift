@@ -225,10 +225,14 @@ public struct PulseAPIClient: Sendable {
         return expires
     }
 
-    func anuxeveCallFeed(after:Int64)async throws->AnuxeveNativeCallFeed{
-        let r:AnuxeveNativeCallFeed=try await signedFreshRead("/api/v2/native-calls/feed?after="+String(after))
-        guard r.confirmed(userId,after:after) else{throw Failure(kind:.validation,message:"Call feed not confirmed.")}
-        return r
+    func anuxeveCallFeed(after: Int64, retainedCallId: String? = nil) async throws -> AnuxeveNativeCallFeed {
+        let path = "/api/v2/native-calls/feed?after=\(after)&mediaLeaseVersion=1" +
+            (retainedCallId.map { "&retainedCallId=" + q($0) } ?? "")
+        let page: AnuxeveNativeCallFeed = try await signedFreshRead(path)
+        guard page.confirmed(userId, after: after), page.confirmsMediaLease(retainedCallId) else {
+            throw Failure(kind: .validation, message: "Call feed not confirmed.")
+        }
+        return page
     }
     func anuxeveCallSend(event:String,payload:[String:Any])async throws{
         guard authToken?.isEmpty == false, !userId.isEmpty else { throw Failure(kind: .auth, message: "Sign in again.") }
@@ -7419,6 +7423,14 @@ struct AnuxeveNativeCallFeed:Decodable,Sendable{
     let ownerId:String,version:Int,nextCursor:Int64,signals:[AnuxeveNativeCallSignal],active:[AnuxeveNativeCallPayload]
     let activeComplete: Bool?
     let requestedAfter: Int64?
+    let mediaLeaseVersion: Int?, retainedCallId: String?, mediaLeaseRenewed: Bool?
+
+    func confirmsMediaLease(_ requestedCall: String?) -> Bool {
+        guard let mediaLeaseVersion else { return retainedCallId == nil && mediaLeaseRenewed == nil }
+        return mediaLeaseVersion == 1 && retainedCallId == (requestedCall ?? "") &&
+            mediaLeaseRenewed != nil && (requestedCall != nil || mediaLeaseRenewed == false)
+    }
+
     func confirmed(_ owner:String,after:Int64)->Bool{
         guard ownerId==owner,version==1,requestedAfter==nil || requestedAfter==after,
               signals.count<=100,active.count<=10,
