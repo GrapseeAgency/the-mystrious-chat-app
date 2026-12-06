@@ -3927,7 +3927,7 @@ class PulseApi(
         if (!Regex("[A-Za-z0-9_-]{1,128}").matches(subject) || !clip.validFor(subject)) {
             return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Voice bio address could not be verified.")
         }
-        return boundedProfileWav(viewer,subject,"voice-bio",clip.path,mayRead)
+        return boundedProfileWav(viewer,subject,"voice-bio",clip.path,mayRead,clip.visibilityReceipt)
     }
 
     private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean, visibilityReceipt:String?=null):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> {

@@ -2473,7 +2473,7 @@ public struct PulseAPIClient: Sendable {
     func nativeVoiceBioBytes(subject:String,clip:NativeVoiceBioReceipt.Clip) async throws -> AuthorizedProfileAudio {
         guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
               clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
-        return try await boundedProfileWav(subject:subject,kind:"voice-bio",path:clip.path)
+        return try await boundedProfileWav(subject:subject,kind:"voice-bio",path:clip.path,visibilityReceipt:clip.visibilityReceipt)
     }
 
     func profileTrack(subject: String) async throws -> ProfileTrackReceipt? {
@@ -9080,10 +9080,12 @@ struct NativeVoiceBioReceipt: Decodable, Sendable {
     struct Clip: Decodable, Sendable, Equatable {
         let path: String
         let durationMs: Int
+        let visibilityReceipt: String?
         func valid(subject: String) -> Bool {
             let prefix = "/api/uploads/voice-bio/\(subject)/"
             return path.hasPrefix(prefix) && (500...15000).contains(durationMs) &&
-                String(path.dropFirst(prefix.count)).range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil
+                String(path.dropFirst(prefix.count)).range(of: "^[a-f0-9]{32}$", options: .regularExpression) != nil &&
+                (visibilityReceipt.map { $0.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil } ?? true)
         }
     }
     struct Settings: Decodable, Sendable {

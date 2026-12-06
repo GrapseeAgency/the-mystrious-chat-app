@@ -60,5 +60,7 @@ Recorded soundtracks use a separate playback proof. For visitors it binds
 the recording's exact sharing revision and the current signed-in session;
 a private-then-shared change cannot renew playback started under the old
 share. Both native apps require a matching proof before playing or renewing
-the bytes. Live playback leases do not extend past the owner's current paid
-entitlement, and voice-bio playback keeps its separate contract.
+the bytes. Voice bios follow the same exact-publication rule with a separate
+receipt scope and keep their existing Elite-or-Legacy entitlement. A playback
+lease for either recording ends no later than the owner’s current entitlement
+or the viewer’s signed-in session, whichever ends first.

@@ -1087,11 +1087,12 @@ data class AnuxeveNativeCallFeed(
 
 
 @Serializable
-data class NativeVoiceBioClip(val path: String, val durationMs: Int) {
+data class NativeVoiceBioClip(val path: String, val durationMs: Int, val visibilityReceipt: String? = null) {
     fun validFor(subject: String): Boolean {
         val prefix = "/api/uploads/voice-bio/$subject/"
         return path.startsWith(prefix) && path.removePrefix(prefix).matches(Regex("[0-9a-f]{32}")) &&
-            durationMs in 500..15000
+            durationMs in 500..15000 &&
+            (visibilityReceipt == null || visibilityReceipt.matches(Regex("[a-f0-9]{64}")))
     }
 }
 @Serializable

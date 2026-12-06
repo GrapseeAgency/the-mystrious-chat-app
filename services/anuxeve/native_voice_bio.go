@@ -4,11 +4,13 @@ import(
  "bytes"
  "strings"
  "context"
+ "crypto/hmac"
  "database/sql"
  "encoding/binary"
  "encoding/json"
  "errors"
  "net/http"
+ "time"
 )
 
 // Both native recorders use mono 16-bit PCM. Bound the duration using sample
@@ -190,7 +192,9 @@ func(s *server) nativeVoiceBio(w http.ResponseWriter,r *http.Request)error{
  if !own&&(!eligible||state.ID==nil||state.Visibility!="connections"){return fail(404,"Voice bio unavailable.")}
  var clip any
  if eligible&&state.ID!=nil&&state.DurationMS!=nil{
-  clip=map[string]any{"path":"/api/uploads/voice-bio/"+subject+"/"+*state.ID,"durationMs":*state.DurationMS}
+  entry:=map[string]any{"path":"/api/uploads/voice-bio/"+subject+"/"+*state.ID,"durationMs":*state.DurationMS}
+  if !own{entry["visibilityReceipt"]=s.profileAudioVisibilityReceipt(r,owner,subject,"voice-bio",*state.ID,state.Visibility,state.Revision)}
+  clip=entry
  }
  result:=map[string]any{"voiceBioVersion":1,"viewerId":owner,"subjectId":subject,"clip":clip}
  if own{
@@ -217,11 +221,24 @@ func(s *server) nativeVoiceBioRead(w http.ResponseWriter,r *http.Request)error{
  tier,err:=membershipAt(ctx,tx,subject)
  if err!=nil{return err}
  if !oneOf(tier.Tier,"elite","legacy"){return fail(404,"Voice bio unavailable.")}
- var payload []byte
- err=tx.QueryRowContext(ctx,"SELECT payload FROM native_voice_bios WHERE account_id=$1 AND asset_id=$2 AND ($3=$1 OR visibility='connections')",subject,asset,owner).Scan(&payload)
+ var visibility string
+ var revision int64
+ err=tx.QueryRowContext(ctx,"SELECT visibility,revision FROM native_voice_bios WHERE account_id=$1 AND asset_id=$2 AND ($3=$1 OR visibility='connections')",subject,asset,owner).Scan(&visibility,&revision)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Voice bio unavailable.")}
  if err!=nil{return err}
+ tag:=s.profileAudioVisibilityReceipt(r,owner,subject,"voice-bio",asset,visibility,revision)
+ requested:=r.Header.Values("X-Anuxeve-Audio-Review")
+ if len(requested)>1||(len(requested)==1&&(tag==""||!hmac.Equal([]byte(requested[0]),[]byte(tag)))){
+  return fail(404,"Voice bio unavailable.")
+ }
+ deadline,err:=nativeProfileAudioDeadline(ctx,tx,owner,hashToken(bearer(r)),subject,true)
+ if err!=nil{return err}
+ if !deadline.After(time.Now()){return fail(404,"Voice bio unavailable.")}
+ var payload []byte
+ if err=tx.QueryRowContext(ctx,"SELECT payload FROM native_voice_bios WHERE account_id=$1 AND asset_id=$2",subject,asset).Scan(&payload);err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- respondProfileAudio(w,r,owner,subject,asset,"voice-bio",payload)
+ remaining:=min(int64(6000),time.Until(deadline).Milliseconds())
+ if remaining<=0{return fail(404,"Voice bio unavailable.")}
+ respondProfileAudioLease(w,r,owner,subject,asset,"voice-bio",payload,remaining,tag)
  return nil
 }

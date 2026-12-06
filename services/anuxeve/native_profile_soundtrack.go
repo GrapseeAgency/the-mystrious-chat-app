@@ -8,7 +8,6 @@ import (
 	"errors"
 	"net/http"
 	"regexp"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -130,7 +129,7 @@ func (s *server) nativeProfileSoundtrack(w http.ResponseWriter, r *http.Request)
 	result:=profileSoundtrackReceipt(viewer,subject,state,tier.Premium)
 	if !own {
 		if clip, ok := result["clip"].(map[string]any); ok {
-			clip["visibilityReceipt"] = s.profileSoundtrackVisibilityReceipt(r,viewer,subject,state)
+			clip["visibilityReceipt"] = s.profileAudioVisibilityReceipt(r,viewer,subject,"profile-soundtrack",*state.Asset,state.Visibility,state.Revision)
 		}
 	}
 	if viewer==subject{
@@ -219,12 +218,6 @@ func (s *server) nativeProfileSoundtrackVisibility(w http.ResponseWriter, r *htt
 	return nil
 }
 
-func (s *server) profileSoundtrackVisibilityReceipt(r *http.Request, viewer, subject string, state profileSoundtrackState) string {
-	if viewer==subject || state.Asset==nil { return "" }
-	return s.digest("profile-soundtrack-visibility-v1",viewer,hashToken(bearer(r)),subject,
-		*state.Asset,strconv.FormatInt(state.Revision,10),state.Visibility)
-}
-
 func (s *server) nativeProfileSoundtrackRead(w http.ResponseWriter, r *http.Request) error {
 	viewer, err := s.actor(r)
 	if err != nil { return err }
@@ -243,13 +236,13 @@ func (s *server) nativeProfileSoundtrackRead(w http.ResponseWriter, r *http.Requ
 	if state.Asset == nil || *state.Asset != asset || (viewer != subject && state.Visibility != "connections") {
 		return fail(404, "Profile soundtrack unavailable.")
 	}
-	tag := s.profileSoundtrackVisibilityReceipt(r,viewer,subject,state)
+	tag := s.profileAudioVisibilityReceipt(r,viewer,subject,"profile-soundtrack",*state.Asset,state.Visibility,state.Revision)
 	requested := r.Header.Values("X-Anuxeve-Audio-Review")
 	if len(requested)>1 || (len(requested)==1 &&
 		(tag=="" || !hmac.Equal([]byte(requested[0]),[]byte(tag)))) {
 		return fail(404,"Profile soundtrack unavailable.")
 	}
-	deadline,err:=nativePaidBenefitUntil(ctx,tx,subject,false)
+	deadline,err:=nativeProfileAudioDeadline(ctx,tx,viewer,hashToken(bearer(r)),subject,false)
 	if err!=nil{return err}
 	if !deadline.After(time.Now()){return fail(404,"Profile soundtrack unavailable.")}
 	var wav []byte
