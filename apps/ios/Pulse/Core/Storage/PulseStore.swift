@@ -1071,7 +1071,8 @@ public final class PulseStore: Sendable {
     func enqueueMessage(_ message: WireChatMessage, clientId: String, envelope: PulseOutboxForward,
                         consumingDraft token: PulseDraftConsumption? = nil, consumingStaged stagedSelectionId: String? = nil,
                         exactStagedAttachment:Bool = false, forwarding source: WireChatMessage? = nil,
-                        reviewedThreadAttachmentRevision: Int? = nil) throws -> Bool {
+                        reviewedThreadAttachmentRevision: Int? = nil,
+                        validatingReply quoted: WireChatMessage? = nil) throws -> Bool {
         guard composerOwner == nil || composerOwner == message.senderId else { throw CocoaError(.coderInvalidValue) }
         guard let payload = PulseOutboxForward.encode(envelope) else { throw CocoaError(.coderInvalidValue) }
         if let token, token.storageIdentity != storageIdentity || token.conversationId != message.conversationId || token.parentId != message.parentId || token.parentId != envelope.parentId {
@@ -1081,6 +1082,15 @@ public final class PulseStore: Sendable {
             try self.dbQueue.write { db in
                 try Self.requireResolvedMaskStart(db, owner: message.senderId, room: message.conversationId)
                 if envelope.kind == "location", try Self.dmRetired(db, message.conversationId) { throw CocoaError(.userCancelled) }
+                if let quoted {
+                    guard quoted.id == envelope.replyToId, quoted.conversationId == message.conversationId,
+                          !quoted.id.hasPrefix("local_"), let row = try Row.fetchOne(db,
+                            sql: "SELECT * FROM message WHERE id=?", arguments: [quoted.id]),
+                          let current = Self.messageRow(from: row), current.conversationId == message.conversationId,
+                          current.topicId == envelope.topicId, current.deletedAt == nil, current.parentId == nil,
+                          current.mask == nil, current.anon != true, PulseRemediationLogic.isAlive(current.expiresAt)
+                    else { throw PulseAPIClient.Failure(kind: .validation, message: "The quoted message is no longer available. Your draft is kept.") }
+                }
                 var stagedSlot = message.conversationId
                 if let revision = reviewedThreadAttachmentRevision {
                     guard let root = envelope.parentId, root == message.parentId, let stagedSelectionId, stagedSelectionId == clientId,

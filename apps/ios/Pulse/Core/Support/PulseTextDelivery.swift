@@ -6,7 +6,8 @@ import Foundation
 enum PulseTextDelivery {
     static func enqueue(store: PulseStore, viewer: PulseViewer, conversationId: String,
                         content: String, effect: String? = nil, replyTo: WireChatMessage? = nil,
-                        topicId: String? = nil, anon: Bool = false, parentId: String? = nil, draftJournal: PulseDraftJournal? = nil) throws -> WireChatMessage {
+                        topicId: String? = nil, anon: Bool = false, parentId: String? = nil, draftJournal: PulseDraftJournal? = nil,
+                        exactReply: Bool = false) throws -> WireChatMessage {
         let text = try validatedContent(content, allowEmpty: false)
         guard !text.isEmpty, !conversationId.isEmpty else {
             throw PulseAPIClient.Failure(kind: .validation, message: "Type a message first; effects ride a text message.")
@@ -28,7 +29,8 @@ enum PulseTextDelivery {
         message.payload = payload
         let consumption = try draftJournal?.prepareSend()
         let consumed = try store.enqueueMessage(message, clientId: id, envelope: PulseOutboxForward(
-            kind: "text", replyToId: replyTo?.id, parentId: parentId, topicId: parentId == nil ? topicId : nil, payload: payload, anon: anon), consumingDraft: consumption)
+            kind: "text", replyToId: replyTo?.id, parentId: parentId, topicId: parentId == nil ? topicId : nil, payload: payload, anon: anon),
+            consumingDraft: consumption, validatingReply: exactReply ? replyTo : nil)
         if consumed { draftJournal?.didConsumeDraft() }
         return message
     }
@@ -203,6 +205,7 @@ enum TempMessages {
                 quoteVersion: source.conversationId == conversationId && source.parentId == nil &&
                     !source.id.hasPrefix("local_") && source.viewOnce != nil && source.anon != nil ? 1 : nil,
                 expiresAt: source.expiresAt, viewOnce: source.viewOnce == true,
+                maskSessionId: source.mask?.id, magicCovered: source.magicGesturePreview != nil
             )
         }
         return WireChatMessage(

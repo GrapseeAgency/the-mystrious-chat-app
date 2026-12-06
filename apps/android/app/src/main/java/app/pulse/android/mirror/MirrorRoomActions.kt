@@ -476,6 +476,7 @@ internal fun MirrorThreadSheet(
     members: List<app.pulse.domain.model.ConversationMember>,
     jumpMessageId: String? = null,
     readingEnabled: Boolean = false,
+    canPost: Boolean = true,
     /**
      * Section 13 item 11 - the room's screen-privacy state; the view-once
      * lightbox below owns a SEPARATE dialog window and leases it with the SAME
@@ -775,7 +776,7 @@ internal fun MirrorThreadSheet(
     var pollJob by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var closingPoll by remember(threadRepository, root.id, pollEpoch) { mutableStateOf<Message?>(null) }
     var threadPollComposer by remember(threadRepository, root.id, pollEpoch) { mutableStateOf(false) }
-    if (threadPollComposer) {
+    if (threadPollComposer && canPost) {
         MirrorPollBuilderSheet(repository = threadRepository, conversationId = root.conversationId,
             onDismiss = { threadPollComposer = false }, onPosted = { threadPollComposer = false },
             postInThread = { question, options ->
@@ -784,8 +785,9 @@ internal fun MirrorThreadSheet(
                 bound.createThreadPoll(root.conversationId, root.id, question, options).getOrThrow()
             })
     }
-    LaunchedEffect(pollingAllowed, pollEpoch) {
+    LaunchedEffect(pollingAllowed, pollEpoch, canPost) {
         if (!pollingAllowed) { pollJob?.cancel(); closingPoll = null }
+        if (!canPost) threadPollComposer = false
     }
     fun updateThreadPoll(candidate: Message, option: String?) {
         val bound = boundPolls ?: return
@@ -852,7 +854,7 @@ internal fun MirrorThreadSheet(
                 Text(if (loading) "Loading thread…" else "This thread is unavailable. Your draft is saved on this device.",
                     color = MirrorArt.Faint, fontSize = 12.sp, modifier = Modifier.padding(vertical = 10.dp))
             } else {
-                if (pollingAllowed) TextButton(onClick = { threadPollComposer = true }) {
+                if (canPost && pollingAllowed) TextButton(onClick = { threadPollComposer = true }) {
                     Text("New poll in this thread")
                 }
                 threadWindow?.let { window ->
@@ -928,7 +930,9 @@ internal fun MirrorThreadSheet(
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
+            if (!canPost) Text("This thread is read-only for you.", color = MirrorArt.TextSoft,
+                fontSize = 12.sp, modifier = Modifier.padding(vertical = 8.dp))
+            else Row(Modifier.fillMaxWidth().clip(CircleShape).background(MirrorArt.White7)
                 .border(1.dp, MirrorArt.Hairline, CircleShape)
                 .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp).imePadding(),
                 verticalAlignment = Alignment.CenterVertically) {

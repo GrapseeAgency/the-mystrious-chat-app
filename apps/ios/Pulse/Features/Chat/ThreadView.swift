@@ -120,7 +120,11 @@ struct ThreadView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var viewerId: String { session.viewer?.id ?? "" }
-    private var canSend: Bool { !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !rootUnavailable &&
+    private var mayPost: Bool {
+        guard !viewerId.isEmpty, !conversation.dmBlockedNow else { return false }
+        return conversation.broadcastMode != true || conversation.members.first(where: { $0.id == viewerId })?.role == "admin"
+    }
+    private var canSend: Bool { mayPost && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !rootUnavailable &&
         draftJournal?.isCurrentOwner == true && draftSession == session.sessionGeneration }
 
     private var confirmationScope: String? {
@@ -272,6 +276,8 @@ struct ThreadView: View {
                 }
                 if rootUnavailable {
                     Text("This thread is no longer available. Your draft is kept.").font(.footnote).padding()
+                } else if !mayPost {
+                    Label("This thread is read-only for you.", systemImage: "lock").font(.footnote).padding(12)
                 } else if threadRecorder != nil {
                     threadVoiceControls
                 } else { composer }
@@ -956,7 +962,7 @@ struct ThreadView: View {
 
     private func createThreadPoll(_ question: String, _ options: [String]) -> Bool {
         let api = session.api
-        guard confirmationScope != nil, let viewer = session.viewer, let store = session.store, let parent,
+        guard mayPost, confirmationScope != nil, let viewer = session.viewer, let store = session.store, let parent,
               let pollComposerScope, pollComposerScope == PulseProfileSignedScope(session.sessionGeneration, api,
                   viewer: viewer.id, subject: conversation.id),
               PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id) else { return false }
@@ -975,7 +981,7 @@ struct ThreadView: View {
     }
 
     private func beginAttachment(_ kind: AttachmentKind) {
-        guard confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
+        guard mayPost, confirmationScope != nil, scopeVisible, attachmentReview == nil, attachmentTask == nil,
               threadRecorder == nil, !voicePermissionPending, attachmentRecoveryChecked, !photoPicker, !documentPicker, !cameraPicker, !cameraRequestPending,
               !showPollComposer, let store = session.store,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id),
@@ -1123,7 +1129,7 @@ struct ThreadView: View {
     }
 
     private func ownsAttachment(_ intent: AttachmentIntent, allowingPickerReturn: Bool = false) -> Bool {
-        guard attachmentIntent?.id == intent.id, scopeVisible || (allowingPickerReturn && systemPickerVisit == intent.id),
+        guard mayPost, attachmentIntent?.id == intent.id, scopeVisible || (allowingPickerReturn && systemPickerVisit == intent.id),
               session.ready, !rootUnavailable,
               intent.roomId == conversation.id, intent.rootId == root.id,
               let parent, PulseRemediationLogic.threadRootAvailable(parent, roomId: intent.roomId, rootId: intent.rootId),
@@ -1146,7 +1152,7 @@ struct ThreadView: View {
     }
 
     private var attachmentRecoveryKey: String? {
-        guard scopeVisible, session.ready, !rootUnavailable, let parent,
+        guard mayPost, scopeVisible, session.ready, !rootUnavailable, let parent,
               PulseRemediationLogic.threadRootAvailable(parent, roomId: conversation.id, rootId: root.id) else { return nil }
         return "\(session.sessionGeneration)|\(conversation.id)|\(root.id)"
     }

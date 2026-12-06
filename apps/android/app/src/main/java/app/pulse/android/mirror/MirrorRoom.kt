@@ -3669,6 +3669,7 @@ internal fun MirrorRoom(
                 members = members,
                 jumpMessageId = threadJumpId,
                 readingEnabled = readingEnabled && !roomPanelOpen,
+                canPost = !broadcastLocked && !maskHoldsComposer(),
                 // Section 13 item 11 - the thread lightbox dialog leases its own
                 // window with the room's screen-privacy state.
                 screenPrivacyOn = screenPrivacyOn,
