@@ -446,10 +446,52 @@ def direct_message_plan(db, links, pair_plan, namespace, include_photos=False):
     }, total - len(candidates), timestamp_ties, unread_counts, dict(photo_counts)
 
 
-def write_private_history_scope(path, document, label):
+def history_scope_bytes(document, label):
     raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode("utf-8") + b"\n"
     if len(raw) > MAX_MAP_BYTES:
         raise ManifestError(label + "_scope_too_large")
+    return raw
+
+
+def verify_private_message_scope(path, expected_digest, document):
+    if not isinstance(expected_digest, str) or not FILE_DIGEST.fullmatch(expected_digest):
+        raise ManifestError("reviewed_message_plan_digest_required")
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+    try:
+        directory = os.open(path.parent, flags | os.O_DIRECTORY)
+        try:
+            parent = os.fstat(directory)
+            if parent.st_uid != os.geteuid() or stat.S_IMODE(parent.st_mode) & 0o077:
+                raise ManifestError("reviewed_message_plan_directory_not_private")
+            before = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
+            if (not stat.S_ISREG(before.st_mode) or before.st_uid != os.geteuid()
+                or before.st_nlink != 1 or stat.S_IMODE(before.st_mode) & 0o077
+                or not 1 <= before.st_size <= MAX_MAP_BYTES):
+                raise ManifestError("reviewed_message_plan_not_private_regular_file")
+            with os.fdopen(os.open(path.name, flags, dir_fd=directory), "rb") as stream:
+                first = os.fstat(stream.fileno())
+                if first.st_nlink != 1 or stat_signature(before) != stat_signature(first):
+                    raise ManifestError("reviewed_message_plan_changed")
+                raw = stream.read(MAX_MAP_BYTES + 1)
+                after = os.fstat(stream.fileno())
+                current = os.stat(path.name, dir_fd=directory, follow_symlinks=False)
+                if (len(raw) != first.st_size or after.st_nlink != 1 or current.st_nlink != 1
+                    or stat_signature(first) != stat_signature(after)
+                    or stat_signature(first) != stat_signature(current)):
+                    raise ManifestError("reviewed_message_plan_changed")
+        finally:
+            os.close(directory)
+    except OSError:
+        raise ManifestError("reviewed_message_plan_unavailable") from None
+    if hashlib.sha256(raw).hexdigest() != expected_digest:
+        raise ManifestError("reviewed_message_plan_digest_mismatch")
+    if raw != history_scope_bytes(document, "message_plan"):
+        raise ManifestError("reviewed_message_plan_does_not_match_source")
+    return expected_digest
+
+
+def write_private_history_scope(path, document, label):
+    raw = history_scope_bytes(document, label)
     # Explicit, new private artifact only. Never overwrite a snapshot or
     # follow a symlink in place of the requested output file.
     flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
@@ -609,7 +651,11 @@ def has_sidecars(path):
 
 
 def inspect(path, account_map=None, media_manifest=None, media_directory=None, pair_plan_path=None,
-            message_plan_path=None, source_namespace=None, include_photos=False):
+            message_plan_path=None, source_namespace=None, include_photos=False, *,
+            verify_message_plan_path=None, expected_message_plan_sha256=None):
+    if verify_message_plan_path is not None and (message_plan_path is not None or pair_plan_path is not None):
+        raise ManifestError("message_plan_verify_requires_read_only_mode")
+    message_scope_requested = message_plan_path is not None or verify_message_plan_path is not None
     signature = identity(path)
     if not path.is_file() or has_sidecars(path):
         raise ValueError("Supply a standalone SQLite backup with no journal or WAL sidecars.")
@@ -653,14 +699,14 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
             checks = {name: db.execute(sql).fetchone()[0] for name, sql in CHECKS.items()}
             checks["media_paths_without_complete_embedded_payload"] = db.execute(MEDIA_CHECK).fetchone()[0]
             if account_map is not None:
-                if pair_plan_path is None and message_plan_path is None:
+                if pair_plan_path is None and not message_scope_requested:
                     map_report = inspect_account_map(db, account_map, snapshot_hash)
                 else:
                     links, map_digest = read_account_map(account_map, snapshot_hash, return_digest=True)
                     map_report = inspect_account_map(db, account_map, snapshot_hash, reviewed_links=links)
                     if not orphan_rows and map_report.get("coverage_complete"):
                         pair_document = direct_pair_plan(db, links, snapshot_hash, map_digest)
-                        if message_plan_path is not None:
+                        if message_scope_requested:
                             (message_document, excluded_messages, timestamp_ties, unread_counts, photo_counts) = direct_message_plan(
                                 db, links, pair_document, source_namespace, include_photos)
             if media_manifest is not None:
@@ -671,7 +717,7 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         raise ValueError("SQLite snapshot changed while being inspected; use a fresh standalone backup.")
     if pair_plan_path is not None and pair_document is None:
         raise ManifestError("pair_plan_source_checks_incomplete")
-    if message_plan_path is not None and message_document is None:
+    if message_scope_requested and message_document is None:
         raise ManifestError("message_plan_source_checks_incomplete")
     pair_report = None
     message_report = None
@@ -679,14 +725,22 @@ def inspect(path, account_map=None, media_manifest=None, media_directory=None, p
         pair_report = {"pair_count": len(pair_document["pairs"]),
                        "pair_plan_sha256": write_private_history_scope(pair_plan_path, pair_document, "pair_plan"),
                        "authorizes_import": False}
-    if message_plan_path is not None:
+    if message_scope_requested:
+        if verify_message_plan_path is not None:
+            plan_digest = verify_private_message_scope(
+                verify_message_plan_path, expected_message_plan_sha256, message_document)
+            if identity(path) != signature or has_sidecars(path):
+                raise ManifestError("message_plan_snapshot_changed")
+        else:
+            plan_digest = write_private_history_scope(message_plan_path, message_document, "message_plan")
         message_report = {
             "message_count": len(message_document["messages"]),
             "ordinary_direct_messages_not_in_scope": excluded_messages,
             "same_instant_messages_after_first": timestamp_ties,
             "recipient_unread_state_counts": unread_counts,
             **({"direct_photo_preflight_counts": photo_counts} if include_photos else {}),
-            "message_plan_sha256": write_private_history_scope(message_plan_path, message_document, "message_plan"),
+            "message_plan_sha256": plan_digest,
+            **({"reviewed_source_plan_matches": True} if verify_message_plan_path is not None else {}),
             "authorizes_import": False,
         }
     return {
@@ -720,25 +774,36 @@ def main():
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--write-direct-pair-plan", type=Path, help="write only a new, private ordinary-DM scope file")
     scope.add_argument("--write-direct-message-plan", type=Path, help="write a new private ID and ordering scope for plain DMs")
+    scope.add_argument("--verify-direct-message-plan", type=Path,
+                       help="read and compare an existing private plan against the source; write nothing")
+    parser.add_argument("--expected-message-plan-sha256", help="independently reviewed digest for verification mode")
     parser.add_argument("--source-namespace", help="stable reviewed 32-hex identifier for this legacy installation")
     parser.add_argument("--include-embedded-direct-photos", action="store_true",
                         help="include narrowly scoped embedded JPEG, PNG and WebP photos in the private message plan")
     args = parser.parse_args()
-    if args.include_embedded_direct_photos and args.write_direct_message_plan is None:
-        parser.error("--include-embedded-direct-photos needs --write-direct-message-plan")
-    if (args.write_direct_pair_plan is not None or args.write_direct_message_plan is not None) and args.account_map is None:
+    message_scope_requested = args.write_direct_message_plan is not None or args.verify_direct_message_plan is not None
+    if args.include_embedded_direct_photos and not message_scope_requested:
+        parser.error("--include-embedded-direct-photos needs a direct message plan mode")
+    if (args.write_direct_pair_plan is not None or message_scope_requested) and args.account_map is None:
         parser.error("a direct migration scope needs --account-map")
-    if args.write_direct_message_plan is not None:
+    if message_scope_requested:
         if args.source_namespace is None or TARGET_ACCOUNT_ID.fullmatch(args.source_namespace) is None:
-            parser.error("--write-direct-message-plan needs a reviewed --source-namespace")
+            parser.error("direct message plans need a reviewed --source-namespace")
     elif args.source_namespace is not None:
-        parser.error("--source-namespace applies only to --write-direct-message-plan")
+        parser.error("--source-namespace applies only to direct message plans")
+    if args.verify_direct_message_plan is not None:
+        if args.expected_message_plan_sha256 is None or not FILE_DIGEST.fullmatch(args.expected_message_plan_sha256):
+            parser.error("--verify-direct-message-plan needs --expected-message-plan-sha256")
+    elif args.expected_message_plan_sha256 is not None:
+        parser.error("--expected-message-plan-sha256 applies only to verification mode")
     if (args.media_manifest is None) != (args.media_directory is None):
         parser.error("--media-manifest and --media-directory must be used together")
     try:
         result = inspect(args.snapshot.resolve(strict=True), args.account_map, args.media_manifest, args.media_directory,
                          args.write_direct_pair_plan, args.write_direct_message_plan, args.source_namespace,
-                         args.include_embedded_direct_photos)
+                         args.include_embedded_direct_photos,
+                         verify_message_plan_path=args.verify_direct_message_plan,
+                         expected_message_plan_sha256=args.expected_message_plan_sha256)
     except ManifestError as error:
         print(str(error), file=sys.stderr)
         return 2

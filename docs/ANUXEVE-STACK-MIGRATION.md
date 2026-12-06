@@ -222,3 +222,16 @@ private artifact. The destination check uses the existing deterministic
 keys and inspects the photo schema without seeing source files or their
 fingerprints. This does not verify upload ownership, safely decode every
 image, create a photo access grant, or authorize an import.
+
+### Recheck the reviewed message plan against its source
+
+Run the SQLite inspector with the same standalone backup, `--account-map`,
+`--source-namespace`, and photo option originally used. Use
+`--verify-direct-message-plan PATH` instead of a write option, and pass
+`--expected-message-plan-sha256` from the independent review. Keep the plan
+in its private directory. The inspector checks the plan's digest and
+compares it byte-for-byte with the plan recomputed from the backup and
+mapping, including source order, unread classifications, and embedded photo
+fingerprints when enabled. This mode writes no files, sends no data to
+PostgreSQL and never grants import permission. A mismatch needs a new source
+review; do not accept it by replacing the expected digest.
