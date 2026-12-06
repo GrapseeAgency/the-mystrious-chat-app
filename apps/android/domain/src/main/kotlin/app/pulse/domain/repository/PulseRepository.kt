@@ -636,6 +636,11 @@ interface PulseRepository {
     /** Original named room, gateway and credential for picker, journal and Send. */
     fun boundRoomAttachments(conversationId: String): PulseRepository? = null
 
+    /** Focused quote reads retain the original room, account and credential. */
+    fun boundRoomQuotes(conversationId: String): PulseRepository? = null
+    suspend fun focusedRoomQuote(conversationId: String, messageId: String): app.pulse.domain.sync.MessageWindow =
+        throw UnsupportedOperationException("Quote navigation is unavailable.")
+
     /** Pin confirmation binds the original signed room and explicit device consent. */
     fun boundRoomPin(conversationId: String): PulseRepository? = null
     suspend fun queueReviewedRoomPin(conversationId: String, operationId: String, latitude: Double, longitude: Double,

@@ -3234,6 +3234,39 @@ class PulseRepositoryImpl constructor(
         return owner
     }
 
+    override fun boundRoomQuotes(conversationId: String): PulseRepository? {
+        val room = conversationId
+        val validId = Regex("[A-Za-z0-9_-]{1,128}")
+        if (!validId.matches(room)) return null
+        val binding = captureSignedGateway() ?: return null
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = binding.account.epoch.takeIf { signedGatewayCurrent(binding) }
+
+            override fun observeMessage(conversationId: String, messageId: String): Flow<Message?> {
+                if (conversationId != room || !validId.matches(messageId) || !signedGatewayCurrent(binding))
+                    return kotlinx.coroutines.flow.flowOf(null)
+                return this@PulseRepositoryImpl.observeMessage(room, messageId)
+                    .map { if (signedGatewayCurrent(binding) && !dmRetired(room)) it else null }
+            }
+
+            override suspend fun focusedRoomQuote(conversationId: String, messageId: String): app.pulse.domain.sync.MessageWindow {
+                check(conversationId == room && validId.matches(messageId) && !messageId.startsWith("local_"))
+                requireSignedRoomRead(binding)
+                check(!dmRetired(room)) { "The conversation is unavailable." }
+                return fetchBoundMessageWindow(binding, room, messageId, null, null, null, focusedQuote = true)
+            }
+
+            override suspend fun threadWindow(conversationId: String, rootId: String, anchorId: String?,
+                before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?,
+                center: app.pulse.domain.sync.MessageHistoryCursor?): app.pulse.domain.sync.MessageWindow {
+                check(conversationId == room && validId.matches(rootId) && anchorId != null && validId.matches(anchorId))
+                requireSignedRoomRead(binding)
+                check(!dmRetired(room)) { "The conversation is unavailable." }
+                return fetchBoundThreadWindow(binding, room, rootId, anchorId, before, after, center, allowOffline = false)
+            }
+        }
+    }
+
     override fun boundRoomPin(conversationId: String): PulseRepository? {
         if (!conversationId.matches(Regex("[A-Za-z0-9_-]{1,128}"))) return null
         val review = captureSignedGateway() ?: return null
@@ -4965,6 +4998,12 @@ class PulseRepositoryImpl constructor(
     override suspend fun threadWindow(conversationId: String, rootId: String, anchorId: String?,
         before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?, center: app.pulse.domain.sync.MessageHistoryCursor?): app.pulse.domain.sync.MessageWindow {
         val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        return fetchBoundThreadWindow(binding, conversationId, rootId, anchorId, before, after, center)
+    }
+
+    private suspend fun fetchBoundThreadWindow(binding: SignedGatewayBinding, conversationId: String, rootId: String, anchorId: String?,
+        before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?,
+        center: app.pulse.domain.sync.MessageHistoryCursor?, allowOffline: Boolean = true): app.pulse.domain.sync.MessageWindow {
         val owner = binding.account.owner
         val ticket = messageCacheMutex.withLock { requireSignedRoomRead(binding); threadValidationFence.begin(rootId) }
         val watermark = messageFetchFence()
@@ -5011,7 +5050,7 @@ class PulseRepositoryImpl constructor(
             throw cancelled
         } catch (error: Exception) {
             requireSignedRoomRead(binding)
-            if (app.pulse.domain.sync.mayUseOfflineThread(error)) {
+            if (allowOffline && app.pulse.domain.sync.mayUseOfflineThread(error)) {
                 val cached = messageCacheMutex.withLock {
                     requireSignedRoomRead(binding)
                     if (!threadValidationFence.isCurrent(rootId, ticket)) throw error
@@ -5074,6 +5113,12 @@ class PulseRepositoryImpl constructor(
         before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?
     ): app.pulse.domain.sync.MessageWindow {
         val binding = captureSignedGateway() ?: throw kotlinx.coroutines.CancellationException("No signed-in room session")
+        return fetchBoundMessageWindow(binding, conversationId, anchorId, threadId, before, after)
+    }
+
+    private suspend fun fetchBoundMessageWindow(binding: SignedGatewayBinding, conversationId: String, anchorId: String?, threadId: String?,
+        before: app.pulse.domain.sync.MessageHistoryCursor?, after: app.pulse.domain.sync.MessageHistoryCursor?,
+        focusedQuote: Boolean = false): app.pulse.domain.sync.MessageWindow {
         val watermark = messageFetchFence()
         val page = when (val response = inSignedGateway(binding) { it.messageWindow(conversationId, anchorId, threadId, before, after, expectedOwner = binding.account.owner) }) {
             is PulseResult.Success -> response.value
@@ -5085,6 +5130,15 @@ class PulseRepositoryImpl constructor(
             page.messages.all { it.conversationId == conversationId && it.parentId == page.threadId } &&
             (anchorId == null || page.messages.any { it.id == anchorId })) { "Unexpected message window" }
         if (page.threadId != null) check(page.parent?.id == page.threadId && page.parent?.conversationId == conversationId && page.parent?.parentId == null) { "Unexpected thread parent" }
+        if (focusedQuote) {
+            // An isolated quote is not an earlier page or a thread admission.
+            // Only a single top-level row reaches cache; a child is admitted
+            // through the separate canonical signed thread check.
+            val raw = page.messages.single { it.id == anchorId }.toDomain()
+            val rows = if (page.threadId == null) cacheFetchedMessages(listOf(raw), watermark, binding) else listOf(raw)
+            requireSignedRoomRead(binding)
+            return app.pulse.domain.sync.MessageWindow(rows, null, page.threadId, null, null, false, false)
+        }
         val incoming = (listOfNotNull(page.parent) + page.messages).map { it.toDomain() }
         val current = cacheFetchedMessages(incoming, watermark, binding)
         return app.pulse.domain.sync.MessageWindow(

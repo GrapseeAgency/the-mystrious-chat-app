@@ -505,8 +505,8 @@ internal fun MirrorRoom(
     }
     var actionFor by remember { mutableStateOf<Message?>(null) }
     var forwardFor by remember { mutableStateOf<Message?>(null) }
-    var threadFor by remember { mutableStateOf<Message?>(null) }
-    var threadJumpId by remember { mutableStateOf<String?>(null) }
+    var threadFor by remember(repository, groupId, viewerId) { mutableStateOf<Message?>(null) }
+    var threadJumpId by remember(repository, groupId, viewerId) { mutableStateOf<String?>(null) }
     var infoFor by remember { mutableStateOf<Message?>(null) }
     var pollOpen by remember { mutableStateOf(false) }
     var stickerOpen by remember { mutableStateOf(false) }
@@ -580,6 +580,22 @@ internal fun MirrorRoom(
     var tournamentOpen by remember { mutableStateOf(false) }
     var topicsVisible by remember { mutableStateOf(false) }
     var activeTopicId by remember(groupId) { mutableStateOf<String?>(null) }
+    var quoteFocus by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<MirrorRoomQuoteReview?>(null)
+    }
+    var quoteThreadScope by remember(repository, groupId, viewerId) {
+        mutableStateOf<MirrorRoomQuoteReview?>(null)
+    }
+    var quoteLoadRequest by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<Any?>(null)
+    }
+    var quoteOpenJob by remember(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        mutableStateOf<kotlinx.coroutines.Job?>(null)
+    }
+    var quoteFlashId by remember(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf<String?>(null) }
+    DisposableEffect(repository, groupId, viewerId, mediaSession, activeTopicId) {
+        onDispose { quoteOpenJob?.cancel() }
+    }
     // R74 - the seven parity surfaces: slash palette arming, incognito,
     // red packet, effects queue, effects tray chooser, help sheet.
     var redPacketOpen by remember { mutableStateOf(false) }
@@ -733,7 +749,8 @@ internal fun MirrorRoom(
         menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
-        safetyOpen || scheduleOpen || viewOnceGrant != null || ordinaryPhoto != null || muteStripOpen || ttlStripOpen || activeEffect != null
+        safetyOpen || scheduleOpen || viewOnceGrant != null || ordinaryPhoto != null || muteStripOpen || ttlStripOpen ||
+        activeEffect != null || quoteFocus != null
     val readWindow = androidx.compose.ui.platform.LocalWindowInfo.current
     val windowFocused = readWindow.isWindowFocused
     val readRows = androidx.compose.runtime.rememberUpdatedState(visibleMessages)
@@ -793,6 +810,94 @@ internal fun MirrorRoom(
         }
     }
     val historyScope = rememberCoroutineScope()
+    val quoteRoomIsReadable = androidx.compose.runtime.rememberUpdatedState(readingEnabled && !roomPanelOpen && threadFor == null)
+    val quoteSelectedTopic = androidx.compose.runtime.rememberUpdatedState(activeTopicId)
+    fun openReviewedRoomQuote(carrier: Message) {
+        val targetId = carrier.replyToId ?: return
+        val proof = carrier.quoteBounds ?: return
+        val bound = repository.boundRoomQuotes(groupId) ?: return
+        val epoch = bound.attachmentSessionKey() ?: return
+        val review = MirrorRoomQuoteReview(bound, epoch, groupId, viewerId, activeTopicId, carrier.id, carrier.topicId, targetId, proof.sourceRootId)
+        if (!review.acceptsCarrier(carrier) || !quoteRoomIsReadable.value || !readWindow.isWindowFocused ||
+            !readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        quoteOpenJob?.cancel()
+        quoteFlashId = null
+        val request = Any()
+        quoteLoadRequest = request
+        quoteOpenJob = historyScope.launch {
+            fun current(): Boolean =
+                roomActionsLive.get() && quoteLoadRequest === request && quoteRoomIsReadable.value &&
+                    quoteSelectedTopic.value == review.selectedTopic &&
+                    readWindow.isWindowFocused && readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    review.isCurrent()
+            suspend fun carrierCurrent(): Boolean {
+                val stored = bound.observeMessage(groupId, review.carrierId).first()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                return current() && review.acceptsCarrier(stored)
+            }
+            try {
+                if (!carrierCurrent()) return@launch
+                val cached = bound.observeMessage(groupId, targetId).first()
+                if (!current()) return@launch
+                val index = latestEntries.value.indexOfFirst {
+                    it is RoomEntry.Msg && review.acceptsTarget(it.message, parent = null)
+                }
+                if (index >= 0 && review.expectedRoot == null && review.acceptsTarget(cached, parent = null) && carrierCurrent()) {
+                    val latestIndex = latestEntries.value.indexOfFirst {
+                        it is RoomEntry.Msg && review.acceptsTarget(it.message, parent = null)
+                    }
+                    if (latestIndex >= 0) {
+                        listState.scrollToItem(latestIndex + 1)
+                        if (!current()) return@launch
+                        quoteFlashId = targetId
+                        try { delay(1_650) } finally {
+                            if (quoteLoadRequest === request && quoteFlashId == targetId) quoteFlashId = null
+                        }
+                        return@launch
+                    }
+                }
+                val focused = bound.focusedRoomQuote(groupId, targetId)
+                if (!carrierCurrent()) return@launch
+                val rootId = focused.threadId
+                if ((review.expectedRoot != null && rootId != review.expectedRoot) ||
+                    !review.acceptsTarget(focused.messages.singleOrNull { it.id == targetId }, parent = rootId)) {
+                    sendError = "This quoted message is no longer available."
+                    return@launch
+                }
+                if (rootId != null) {
+                    val thread = bound.threadWindow(groupId, rootId, anchorId = targetId)
+                    if (!carrierCurrent()) return@launch
+                    val root = thread.parent
+                    val target = thread.messages.singleOrNull { it.id == targetId }
+                    if (thread.cachedOnly || root == null ||
+                        !app.pulse.domain.sync.threadRootAvailable(root, groupId, rootId) ||
+                        root.topicId != review.carrierTopic || root.anon || root.hasUnrevealedMask ||
+                        !review.acceptsTarget(target, parent = rootId)) {
+                        sendError = "This quoted reply is no longer available."
+                        return@launch
+                    }
+                    quoteThreadScope = review
+                    threadJumpId = targetId
+                    threadFor = root
+                } else {
+                    val accepted = bound.observeMessage(groupId, targetId).first()
+                    if (!carrierCurrent()) return@launch
+                    if (!review.acceptsTarget(accepted, parent = null)) {
+                        sendError = "This quoted message is no longer available."
+                        return@launch
+                    }
+                    quoteFocus = review
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                if (current()) sendError = if ((error as? app.pulse.domain.model.PulseApiException)?.status in setOf(403, 404, 410))
+                    "This quoted message is no longer available." else "Couldn’t open the quoted message. Tap it to retry."
+            } finally {
+                if (quoteLoadRequest === request) { quoteLoadRequest = null; quoteOpenJob = null }
+            }
+        }
+    }
     val oncePresentation = app.pulse.feature.chat.rememberViewOncePresentation(groupId to viewerId, readingEnabled)
     fun openViewOnce(message: Message) {
         val visit = oncePresentation.capture()
@@ -910,9 +1015,14 @@ internal fun MirrorRoom(
     // flash the bubble - the Spotlight / home search / reminder links all
     // anchor the room this way.
     var jumpFlashId by remember { mutableStateOf<String?>(null) }
-    val jumpActive = jumpMessageId != null
+    val jumpActive = jumpMessageId != null || quoteFocus != null || quoteLoadRequest != null || quoteThreadScope != null
     LaunchedEffect(jumpMessageId, jumpRequestId, groupId) {
         val target = jumpMessageId ?: return@LaunchedEffect
+        quoteOpenJob?.cancel()
+        quoteOpenJob = null
+        quoteLoadRequest = null
+        quoteFlashId = null
+        quoteFocus = null
         historyRequestEpoch.incrementAndGet() // supersede an earlier manual page request
         loadingHistory = false
         jumpFlashId = null
@@ -2457,7 +2567,7 @@ internal fun MirrorRoom(
                             val readers = app.pulse.domain.sync.confirmedReaders(members, viewerId, created, entry.message.readByMembershipIds)
                             // R76 - the jump flash ring (web flashHighlight): an amber
                             // border drawn OVER the row bounds - zero layout shift.
-                            val flashing = jumpFlashId == entry.message.id
+                            val flashing = jumpFlashId == entry.message.id || quoteFlashId == entry.message.id
                             Box(
                                 Modifier
                                     .fillMaxWidth()
@@ -2491,6 +2601,9 @@ internal fun MirrorRoom(
                                 onOpenMenu = { actionFor = entry.message },
                                 onViewOnce = { openViewOnce(entry.message) },
                                 onOpenPhoto = { ordinaryPhoto = entry.message },
+                                onOpenQuote = if (entry.message.canOpenMirrorQuote()) {
+                                    { openReviewedRoomQuote(entry.message) }
+                                } else null,
                                 onVote = { option -> updatePoll(entry.message, option, maskHoldsComposer()) },
                                 onClosePoll = if (entry.message.authorId == viewerId) {
                                     { updatePoll(entry.message, null, maskHoldsComposer()) }
@@ -3658,7 +3771,17 @@ internal fun MirrorRoom(
             onForwarded = { name -> sendError = "Forward queued for $name" },
         )
     }
-    threadFor?.let { root ->
+    LaunchedEffect(quoteThreadScope, activeTopicId, mediaSession, foreground, readingEnabled) {
+        val review = quoteThreadScope ?: return@LaunchedEffect
+        while (review.isCurrent() && review.selectedTopic == activeTopicId && readingEnabled &&
+            foreground.isAtLeast(Lifecycle.State.RESUMED)) delay(500)
+        if (quoteThreadScope == review) {
+            quoteThreadScope = null
+            threadFor = null
+            threadJumpId = null
+        }
+    }
+    threadFor?.takeIf { quoteThreadScope?.isCurrent() != false }?.let { root ->
         androidx.compose.runtime.key(root.id, repository, viewerId) {
             MirrorThreadSheet(
                 repository = repository,
@@ -3673,9 +3796,12 @@ internal fun MirrorRoom(
                 // Section 13 item 11 - the thread lightbox dialog leases its own
                 // window with the room's screen-privacy state.
                 screenPrivacyOn = screenPrivacyOn,
-                onDismiss = { threadFor = null; threadJumpId = null },
+                onDismiss = { threadFor = null; threadJumpId = null; quoteThreadScope = null },
             )
         }
+    }
+    quoteFocus?.let { review ->
+        MirrorFocusedQuoteDialog(review, foreground.isAtLeast(Lifecycle.State.RESUMED) && readingEnabled) { quoteFocus = null }
     }
     if (pollOpen) {
         MirrorPollBuilderSheet(
@@ -4610,6 +4736,7 @@ private fun MirrorBubbleRow(
     onVote: (String) -> Unit,
     onClosePoll: (() -> Unit)? = null,
     onToggleReaction: (String, String) -> Unit,
+    onOpenQuote: (() -> Unit)? = null,
     // R74 - swipe-to-reply trigger + the effect-origin registration
     onReply: () -> Unit = {},
     registerRect: (Rect) -> Unit = {},
@@ -4840,6 +4967,7 @@ private fun MirrorBubbleRow(
                                 mine = mine,
                                 strongerInk = if (raisedContrast) (if (mine) outgoingInk else incomingInk) else null,
                                 modifier = Modifier.padding(bottom = 4.dp),
+                                onOpen = onOpenQuote,
                             )
                         }
                         // R73 - the full wire-kind renderers (web bubble switch):
@@ -5193,15 +5321,87 @@ private fun MirrorBubbleRow(
     }
 }
 
+private fun Message.canOpenMirrorQuote(now: Long = System.currentTimeMillis()): Boolean {
+    val bounds = quoteBounds ?: return false
+    return !id.startsWith("local_") && !isDeleted && !anon && !hasUnrevealedMask &&
+        expiresAtEpochMs?.let { it <= now } != true && replyToId?.takeIf { it != id && !it.startsWith("local_") }?.isNotBlank() == true &&
+        bounds.version == 1 && !bounds.deleted && bounds.maskSessionId == null &&
+        bounds.expiresAtEpochMs?.let { it <= now } != true
+}
+
+private data class MirrorRoomQuoteReview(
+    val repository: PulseRepository, val session: String, val room: String, val viewer: String,
+    val selectedTopic: String?, val carrierId: String, val carrierTopic: String?, val targetId: String, val expectedRoot: String?,
+) {
+    fun isCurrent(): Boolean = repository.attachmentSessionKey() == session && repository.viewerId == viewer
+    fun acceptsCarrier(message: Message?): Boolean = message != null && message.id == carrierId &&
+        message.conversationId == room && message.threadRootId == null && message.topicId == carrierTopic &&
+        (selectedTopic == null || message.topicId == selectedTopic) && message.replyToId == targetId &&
+        message.canOpenMirrorQuote() &&
+        (expectedRoot == null || message.quoteBounds?.sourceRootId?.let { it == expectedRoot } != false)
+
+    fun acceptsTarget(message: Message?, parent: String?): Boolean = message != null && message.id == targetId &&
+        message.conversationId == room && message.topicId == carrierTopic && message.threadRootId == parent &&
+        !message.isDeleted && !message.anon && !message.hasUnrevealedMask &&
+        message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } != true
+}
+
+@Composable
+private fun MirrorFocusedQuoteDialog(review: MirrorRoomQuoteReview, active: Boolean, close: () -> Unit) {
+    val carrier by remember(review) { review.repository.observeMessage(review.room, review.carrierId) }
+        .collectAsStateWithLifecycle(initialValue = null)
+    val target by remember(review) { review.repository.observeMessage(review.room, review.targetId) }
+        .collectAsStateWithLifecycle(initialValue = null)
+    var scopeLive by remember(review) { mutableStateOf(review.isCurrent()) }
+    LaunchedEffect(review, active) {
+        while (active) {
+            scopeLive = review.isCurrent()
+            if (!scopeLive) break
+            delay(500)
+        }
+    }
+    val current = target?.takeIf {
+        active && scopeLive && review.isCurrent() && review.acceptsCarrier(carrier) && review.acceptsTarget(it, parent = null)
+    }
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = close,
+        properties = androidx.compose.ui.window.DialogProperties(securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn),
+        title = { Text("Quoted message") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (current == null) Text("This quoted message is unavailable.")
+                else {
+                    Text(current.displayAuthorName, fontWeight = FontWeight.SemiBold)
+                    Text(when {
+                        current.viewOnce -> "View-once message"
+                        current.interactionPreview != null -> current.interactionPreview.orEmpty()
+                        current.kind == Message.Kind.TEXT -> current.body.ifBlank { "Message" }
+                        current.kind == Message.Kind.IMAGE -> "Photo"
+                        current.kind == Message.Kind.VOICE -> "Voice message"
+                        current.kind == Message.Kind.VIDEO -> "Video"
+                        current.kind == Message.Kind.POLL -> "Poll"
+                        current.kind == Message.Kind.LOCATION -> "Shared location"
+                        else -> "Attachment"
+                    })
+                }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = close) { Text("Back to chat") } },
+    )
+}
+
 /** Reply quote inside a bubble: 3dp LEFT accent strip, name + truncated body. */
 @Composable
-private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, strongerInk: Color?, modifier: Modifier = Modifier) {
+private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, strongerInk: Color?,
+    modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
     Row(
         modifier
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .clip(RoundedCornerShape(6.dp))
-            .background(if (mine) Color(0x0D000000) else Color(0x0FFFFFFF)),
+            .background(if (mine) Color(0x0D000000) else Color(0x0FFFFFFF))
+            .then(if (onOpen == null) Modifier else Modifier.clickable(
+                role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Open quoted message", onClick = onOpen)),
     ) {
         Box(
             Modifier
