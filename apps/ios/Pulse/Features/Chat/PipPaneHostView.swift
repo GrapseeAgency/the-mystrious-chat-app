@@ -31,22 +31,34 @@ struct PipPaneHostView: View {
     @State private var paneEpoch: UUID?
     @State private var paneRevision: UInt64 = 0
     @State private var snapshots: [String: WireConversationSummary] = [:]
+    @State private var previews: [String: String] = [:]
+    @State private var snapshotEpoch: UUID?
 
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .topTrailing) {
-                if let focused = focusedPane(in: geo) {
+                if session.ready, snapshotEpoch == session.sessionGeneration, let focused = focusedPane(in: geo) {
                     expandedCard(focused, in: geo)
                         .transition(reduceMotion ? .opacity : .scale(scale: 0.92).combined(with: .opacity))
                 }
-                pillStack(in: geo)
+                if session.ready, snapshotEpoch == session.sessionGeneration { pillStack(in: geo) }
             }
         }
-        .allowsHitTesting(pip.isOpen)
+        .background {
+            if pip.isOpen {
+                // A detached pane already reveals private room metadata. It has
+                // no fresh room-wide privacy lease and must fail closed.
+                PulseWindowPrivacyShield(policy: { [weak pip, weak session] in
+                    pip?.isOpen == true && session?.ready == true
+                })
+            }
+        }
+        .allowsHitTesting(pip.isOpen && session.ready)
         .onAppear { reloadSnapshots(); restorePaneDraft() }
+        .onChange(of: session.ready) { _, _ in reloadSnapshots(); restorePaneDraft() }
         .onChange(of: pip.panes.map(\.conversationId)) { _, _ in reloadSnapshots() }
-        .onChange(of: pip.conversationId) { _, _ in restorePaneDraft() }
-        .onChange(of: session.sessionGeneration) { _, _ in snapshots = [:]; paneDraft = ""; paneJournal = nil; paneRoom = nil; reloadSnapshots(); restorePaneDraft() }
+        .onChange(of: pip.conversationId) { _, _ in reloadSnapshots(); restorePaneDraft() }
+        .onChange(of: session.sessionGeneration) { _, _ in snapshots = [:]; previews = [:]; snapshotEpoch = nil; paneDraft = ""; paneJournal = nil; paneRoom = nil; reloadSnapshots(); restorePaneDraft() }
         .onReceive(session.messageVisibilityClock) { _ in if pip.isOpen { reloadSnapshots() } }
 
         .animation(reduceMotion ? nil : .pulse(.pulseSnappy, reduceMotion: reduceMotion), value: pip.panes)
@@ -90,20 +102,22 @@ struct PipPaneHostView: View {
             }
             Divider().overlay(PulseTheme.zinc(200).opacity(0.5))
             VStack(alignment: .leading, spacing: 8) {
-                if let preview = conversation?.lastMessagePreview, !preview.isEmpty {
+                if let preview = previews[pane.conversationId], !preview.isEmpty {
                     Text(preview)
                         .font(.system(size: 13))
                         .foregroundStyle(PulseTheme.textPrimary)
                         .lineLimit(4)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    Text("No messages yet - say hi from here.")
+                    Text("Open the chat to see its messages.")
                         .font(.system(size: 13))
                         .foregroundStyle(PulseTheme.textSecondary)
                 }
                 Spacer(minLength: 0)
                 PipPaneComposer(
-                    draft: Binding(get: { paneDraft },set: { text in
+                    draft: Binding(get: {
+                        paneRoom == pane.conversationId && paneEpoch == session.sessionGeneration ? paneDraft : ""
+                    },set: { text in
                         guard paneRoom == pane.conversationId, paneEpoch == session.sessionGeneration, let journal = paneJournal else { return }
                         paneDraft = text; paneRevision &+= 1
                         let epoch = session.sessionGeneration
@@ -177,14 +191,30 @@ struct PipPaneHostView: View {
     private func cachedConversation(_ id: String) -> PulseConversation? { snapshots[id]?.toDomain() }
 
     private func reloadSnapshots() {
-        guard session.ready, let store = session.store else { snapshots = [:]; return }
+        guard session.ready, let store = session.store else {
+            snapshots = [:]; previews = [:]; snapshotEpoch = nil
+            return
+        }
         var next: [String: WireConversationSummary] = [:]
         for pane in pip.panes {
             if let cached = try? store.cachedConversation(id: pane.conversationId) {
                 next[pane.conversationId] = WireConversationSummary(cached: cached).removingExpiredSummary()
             }
         }
+        var safe: [String: String] = [:]
+        if let room = pip.conversationId, next[room] != nil,
+           let messages = try? store.messages(conversationId: room, limit: 12),
+           let message = messages.last(where: { $0.parentId == nil && !$0.id.hasPrefix("local_") }) {
+            if message.deletedAt != nil { safe[room] = "Message deleted" }
+            else if message.expiresAt != nil { safe[room] = "Disappearing message" }
+            else if message.viewOnce == true { safe[room] = "View-once message" }
+            else if let label = message.interactionPreview { safe[room] = label }
+            else if message.mask != nil { safe[room] = "Masked message" }
+            else { safe[room] = String(WireConversationSummary.preview(of: message).prefix(160)) }
+        }
         if snapshots != next { snapshots = next }
+        if previews != safe { previews = safe }
+        snapshotEpoch = session.sessionGeneration
     }
 
     private func restorePaneDraft() {

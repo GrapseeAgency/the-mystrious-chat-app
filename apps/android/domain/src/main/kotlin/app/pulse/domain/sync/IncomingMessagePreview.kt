@@ -20,3 +20,25 @@ val Message.magicGesturePreview: String?
 /** A presentation label, not a restriction on access to the message. */
 val Message.interactionPreview: String?
     get() = app.pulse.protocol.PulseWave7Logic.interactionPreview(kind.name, payload)
+
+
+/** Detached mini-chat never exposes the body of a room-only interaction. */
+fun Message.miniChatPreview(room: String): String? {
+    if (conversationId != room || threadRootId != null || id.startsWith("local_") ||
+        expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true ||
+        expiresAtRaw != null && expiresAtEpochMs == null) return null
+    if (isDeleted) return "Message deleted"
+    if (viewOnce) return "View-once message"
+    if (expiresAtEpochMs != null) return "Disappearing message"
+    interactionPreview?.let { return it }
+    if (hasUnrevealedMask || anon) return "Anonymous message"
+    return when (kind) {
+        Message.Kind.TEXT -> body.take(160)
+        Message.Kind.IMAGE -> "Photo"
+        Message.Kind.VOICE -> "Voice message"
+        Message.Kind.VIDEO -> "Video"
+        Message.Kind.FILE -> "File"
+        Message.Kind.POLL -> "Poll"
+        else -> "Open chat to view"
+    }
+}

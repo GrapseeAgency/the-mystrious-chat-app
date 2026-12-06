@@ -104,7 +104,11 @@ extension WireChatMessage {
     static func interactionPreview(kind: String, payload: String?) -> String? {
         guard kind == "text", (payload?.utf8.count ?? 0) <= 2048 else { return nil }
         if PulseRemediationLogic.effectOfPayload(payload) == "magic" { return "Magic message" }
-        return receiptBoundEffect(payload) == "explosive" ? "Explosive letters" : nil
+        switch receiptBoundEffect(payload) {
+        case "explosive": return "Explosive letters"
+        case "whisperline": return "Whisperline"
+        default: return nil
+        }
     }
 
     var interactionPreview: String? { Self.interactionPreview(kind: kind, payload: payload) }

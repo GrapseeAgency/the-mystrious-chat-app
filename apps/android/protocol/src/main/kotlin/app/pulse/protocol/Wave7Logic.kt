@@ -160,8 +160,12 @@ object PulseWave7Logic {
 
     /** A compact label for places that do not mount the actual interaction. */
     fun interactionPreview(kind: String, payload: String?): String? =
-        magicGesturePreview(kind, payload) ?:
-            "Explosive letters".takeIf { kind.equals("text", ignoreCase = true) && isExplosiveLettersPayload(payload) }
+        magicGesturePreview(kind, payload) ?: if (!kind.equals("text", ignoreCase = true)) null
+        else when (receiptBoundEffect(payload)) {
+            "explosive" -> "Explosive letters"
+            "whisperline" -> "Whisperline"
+            else -> null
+        }
 
     /** Presentation only. Never replace the full message body in storage. */
     fun magicGesturePreview(kind: String, payload: String?): String? {

@@ -1,6 +1,8 @@
 package app.pulse.feature.chat
 
 import android.content.Context
+import app.pulse.domain.push.PushRegistrationScope
+import app.pulse.domain.sync.NotificationGateway
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -76,13 +78,31 @@ class PulsePiPStore @Inject constructor(
     private val prefs = context.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val _state = MutableStateFlow(load())
+    private var activeScope: PushRegistrationScope? = null
+    private var storageKey: String? = null
+    private val _state = MutableStateFlow(PiPState())
     val state: StateFlow<PiPState> = _state.asStateFlow()
+
+    /** Global v2 state never had proof of which account opened a pane. */
+    @Synchronized
+    fun activate(scope: PushRegistrationScope?) {
+        if (activeScope == scope) return
+        val origin = NotificationGateway.canonical(scope?.gateway)
+        val owner = scope?.owner
+        storageKey = if (origin != null && !owner.isNullOrBlank()) {
+            val bytes = "${origin.length}:$origin${owner.length}:$owner".toByteArray(Charsets.UTF_8)
+            "pulse.pip.v3." + java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+                .joinToString("") { "%02x".format(it) }
+        } else null
+        activeScope = scope
+        _state.value = storageKey?.let(::load) ?: PiPState()
+    }
 
     // legacy contract ops (web usePipChat)
 
     /** open (or focus) the pane for a conversation - demotes the rest. */
     fun open(conversationId: String) = update { s ->
+        if (conversationId.isBlank() || conversationId.length > 128) return@update s
         val now = System.currentTimeMillis()
         val demotedAll = s.panes.map { p ->
             if (p.conversationId == conversationId) {
@@ -202,18 +222,19 @@ class PulsePiPStore @Inject constructor(
 
     // internals
 
-    private fun update(transform: (PiPState) -> PiPState) {
+    @Synchronized private fun update(transform: (PiPState) -> PiPState) {
+        val key = storageKey ?: return
         val next = transform(_state.value)
         if (next != _state.value) {
             _state.value = next
-            persist(next)
+            persist(key, next)
         }
     }
 
     /** Relaunch restore - web persist.merge() parity: sanitize panes, the
      *  focused pane must exist AND be expanded, otherwise stack-only. */
-    private fun load(): PiPState {
-        val raw = prefs.getString(KEY, null) ?: return PiPState()
+    private fun load(key: String): PiPState {
+        val raw = prefs.getString(key, null) ?: return PiPState()
         val saved = runCatching { json.decodeFromString(PiPState.serializer(), raw) }.getOrNull() ?: return PiPState()
         val panes = sanitizePanes(saved.panes)
         val focused = saved.conversationId?.let { id -> panes.firstOrNull { it.conversationId == id && !it.minimized } }
@@ -225,9 +246,9 @@ class PulsePiPStore @Inject constructor(
         )
     }
 
-    private fun persist(state: PiPState) {
+    private fun persist(key: String, state: PiPState) {
         val encoded = runCatching { json.encodeToString(PiPState.serializer(), state) }.getOrNull() ?: return
-        prefs.edit().putString(KEY, encoded).apply()
+        prefs.edit().putString(key, encoded).apply()
     }
 
     /** Web sanitizePanes: dedupe by id, clamp positions, keep the newest
@@ -246,6 +267,5 @@ class PulsePiPStore @Inject constructor(
 
     private companion object {
         const val PREFS_FILE = "pulse.pip"
-        const val KEY = "pulse.pip.v2"
     }
 }

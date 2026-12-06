@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import CryptoKit
 
 // Pulse - PiP pane store (R1-W2I, spec F-PI-01..03).
 // Mirror of the web src/components/chat/pip-store.ts (zustand + persist):
@@ -69,7 +70,8 @@ public final class PulsePiPStore: ObservableObject {
 
     /// Max simultaneously live panes (1 expanded + rest stacked) - web PIP_MAX_PANES.
     public static let maxPanes = 3
-    private static let storageKey = "pulse.pip.v2"
+    private static let storagePrefix = "pulse.pip.v3."
+    private var storageKey: String?
 
     @Published public private(set) var panes: [PipPane] = []
     @Published public private(set) var conversationId: String?
@@ -78,27 +80,37 @@ public final class PulsePiPStore: ObservableObject {
     /// ≥ 1 pane exists (window and/or stack) - web isOpen.
     public var isOpen: Bool { !panes.isEmpty }
 
-    public init() {
-        // Relaunch restore - web persist.merge() parity: sanitize panes, the
-        // focused pane must exist AND be expanded, otherwise stack-only.
-        guard
-            let raw = UserDefaults.standard.string(forKey: Self.storageKey),
-            let data = raw.data(using: .utf8),
-            let saved = try? JSONDecoder().decode(PersistedState.self, from: data)
-        else { return }
-        let panes = Self.sanitize(saved.panes)
-        let focused = saved.conversationId.flatMap { id in
-            panes.first { $0.conversationId == id && !$0.minimized }
+    public init() {}
+
+    func activate(owner: String?, gateway: URL?) {
+        let key = owner.flatMap { id -> String? in
+            guard !id.isEmpty, let url = gateway,
+                  let origin = PulsePushProvenance.normalize(url.absoluteString) else { return nil }
+            let scope = Data("\(origin.utf8.count):\(origin)\(id.utf8.count):\(id)".utf8)
+            return Self.storagePrefix + SHA256.hash(data: scope).map { String(format: "%02x", $0) }.joined()
         }
-        self.panes = panes
-        self.conversationId = focused?.conversationId
-        self.minimized = !panes.isEmpty && focused == nil
+        guard storageKey != key else { return }
+        // Never attribute the former global pane history to a signed account.
+        storageKey = key
+        conversationId = nil
+        panes = []
+        minimized = false
+        guard let key, let raw = UserDefaults.standard.string(forKey: key),
+              let saved = try? JSONDecoder().decode(PersistedState.self, from: Data(raw.utf8)) else { return }
+        let restored = Self.sanitize(saved.panes)
+        let focused = saved.conversationId.flatMap { id in
+            restored.first { $0.conversationId == id && !$0.minimized }
+        }
+        panes = restored
+        conversationId = focused?.conversationId
+        minimized = !restored.isEmpty && focused == nil
     }
 
     // legacy contract ops (web usePipChat)
 
     /// open (or focus) the pane for a conversation - demotes the rest.
     public func open(_ conversationId: String) {
+        guard storageKey != nil, !conversationId.isEmpty, conversationId.utf8.count <= 128 else { return }
         let now = Self.nowMs()
         var next = panes.map { p in
             p.conversationId == conversationId
@@ -209,10 +221,11 @@ public final class PulsePiPStore: ObservableObject {
     // internals
 
     private func persist() {
+        guard let storageKey else { return }
         let state = PersistedState(panes: panes, isOpen: isOpen, conversationId: conversationId, minimized: minimized)
         guard let data = try? JSONEncoder().encode(state),
               let raw = String(data: data, encoding: .utf8) else { return }
-        UserDefaults.standard.set(raw, forKey: Self.storageKey)
+        UserDefaults.standard.set(raw, forKey: storageKey)
     }
 
     /// Web sanitizePanes: dedupe by id, clamp positions, keep the newest

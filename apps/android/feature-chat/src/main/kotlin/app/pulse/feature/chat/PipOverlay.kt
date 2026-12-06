@@ -71,6 +71,8 @@ import app.pulse.domain.model.Conversation
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.TEMP_MESSAGE_PREFIX
 import app.pulse.domain.repository.PulseRepository
+import app.pulse.domain.sync.miniChatPreview
+import app.pulse.ui.security.SecureWindowProtection
 import app.pulse.domain.usecase.SendMessageUseCase
 import app.pulse.ui.PulseAvatar
 import app.pulse.ui.PulsePalette
@@ -84,6 +86,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -159,22 +162,26 @@ class PipOverlayViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     init {
-        // Seed a freshly opened pane's message cache - web fetchQuery
-        // limit=30 parity (one REST pull per conversation, fire-and-forget;
-        // incoming socket rows still land via the shared envelope upsert).
+        // Never kick off a mini-chat refresh through the mutable account router.
         viewModelScope.launch {
-            state
-                .map { s -> s.panes.map { it.conversationId } }
-                .distinctUntilChanged()
-                .collect { ids -> ids.forEach(::seedOnce) }
+            repo.observeAccountRepository().collectLatest { account ->
+                val binding = account.pushRegistrationScope()
+                pip.activate(binding)
+                if (binding == null) return@collectLatest
+                val seeded = mutableSetOf<String>()
+                state.map { it.panes.map(PipPane::conversationId) }.distinctUntilChanged().collect { ids ->
+                    for (room in ids) {
+                        if (repo.pushRegistrationScope() != binding) break
+                        if (seeded.add(room)) {
+                            try { account.refreshMessages(room, limit = 30) }
+                            catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                            catch (_: Exception) { /* The cache remains usable; no other account is queried. */ }
+                        }
+                    }
+                    seeded.retainAll(ids.toSet())
+                }
+            }
         }
-    }
-
-    private val seeded = mutableSetOf<String>()
-
-    private fun seedOnce(conversationId: String) {
-        if (!seeded.add(conversationId)) return
-        viewModelScope.launch { runCatching { repo.refreshMessages(conversationId, limit = 30) } }
     }
 
     fun focusPane(conversationId: String) = pip.focusPane(conversationId)
@@ -228,6 +235,7 @@ fun PipPaneOverlay(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val accountKey = viewModel.accountKey()
+    SecureWindowProtection(state.panes.isNotEmpty() && !viewerId.isNullOrBlank() && accountKey != null)
     val owned = remember(viewerId, accountKey) { viewModel.paneRepository() }
     val conversations by viewModel.conversations.collectAsStateWithLifecycle()
     val unread by viewModel.unread.collectAsStateWithLifecycle()
@@ -372,6 +380,12 @@ private fun PipExpandedPane(
 ) {
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
+    val previewRows by remember(repository, pane.conversationId) {
+        repository.observeRiverMessages(pane.conversationId)
+    }.collectAsStateWithLifecycle(initialValue = emptyList())
+    val preview = previewRows.asReversed().firstNotNullOfOrNull { message ->
+        message.miniChatPreview(pane.conversationId)?.let { message to it }
+    }
     var paneDraft by remember(repository, pane.conversationId) { mutableStateOf("") }
     var touched by remember(repository, pane.conversationId) { mutableStateOf(false) }
     var sending by remember(repository, pane.conversationId) { mutableStateOf(false) }
@@ -569,8 +583,11 @@ private fun PipExpandedPane(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 } else {
-                    val authorName = conversation.lastMessageAuthorName
-                    if (!conversation.lastMessageMine && authorName != null) {
+                    val authorName = preview?.first?.takeUnless {
+                        it.hasUnrevealedMask || it.anon || it.viewOnce || it.expiresAtEpochMs != null ||
+                            it.isOutgoingFor(repository.viewerId)
+                    }?.displayAuthorName?.takeIf { it.isNotBlank() }
+                    if (authorName != null) {
                         Text(
                             authorName,
                             fontSize = 10.sp,
@@ -582,12 +599,11 @@ private fun PipExpandedPane(
                     }
                     Text(
                         when {
-                            conversation.lastMessageDeleted -> "deleted"
-                            conversation.lastMessagePreview.isNullOrBlank() -> "No messages here yet - say hi from the mini chat."
-                            else -> conversation.lastMessagePreview.orEmpty()
+                            preview?.second.isNullOrBlank() -> "Open the chat to see its messages."
+                            else -> preview?.second.orEmpty()
                         },
                         fontSize = 12.sp,
-                        color = if (conversation.lastMessageDeleted) {
+                        color = if (preview?.first?.isDeleted == true) {
                             MaterialTheme.colorScheme.onSurfaceVariant
                         } else {
                             MaterialTheme.colorScheme.onSurface

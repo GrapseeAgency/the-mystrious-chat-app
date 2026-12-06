@@ -73,6 +73,7 @@ import androidx.compose.animation.togetherWith
 import app.pulse.android.SessionViewModel
 import app.pulse.protocol.PulseNavStyle
 import app.pulse.domain.model.Conversation
+import app.pulse.domain.sync.miniChatPreview
 import app.pulse.domain.model.Message
 import app.pulse.domain.model.QuickPhrase
 import app.pulse.domain.model.StoryGroup
@@ -249,7 +250,7 @@ internal fun MirrorRoot(
     var spotlightOpen by remember { mutableStateOf(false) }
     // R69 - the web PiP mini chat window: floats over any tab, independent of
     // the open room (web startPipChat/closePipChat).
-    var pipFor by remember { mutableStateOf<Conversation?>(null) }
+    var pipFor by remember(viewerId, sparkEpoch) { mutableStateOf<Conversation?>(null) }
     var callsOpen by remember { mutableStateOf(false) }
     var channelsOpen by remember { mutableStateOf(false) }
     var newChatOpen by remember { mutableStateOf(false) }
@@ -1580,9 +1581,15 @@ private fun MirrorPipChat(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val messages by repository.observeRiverMessages(convo.id).collectAsStateWithLifecycle(initialValue = emptyList<Message>())
-    val epoch = repository.attachmentSessionKey()
-    val target = remember(repository,viewerId,epoch) { repository.boundToCurrentAccount() }
+    val epoch = repository.attachmentSessionKey() ?: return
+    val target = remember(repository, viewerId, epoch) { repository.boundToCurrentAccount() }
+    fun owns() = viewerId.isNotBlank() && target.viewerId == viewerId &&
+        target.attachmentSessionKey() == epoch && repository.attachmentSessionKey() == epoch
+    if (!owns()) return
+    app.pulse.ui.security.SecureWindowProtection(true)
+    val messages by remember(target, convo.id) {
+        target.observeRiverMessages(convo.id)
+    }.collectAsStateWithLifecycle(initialValue = emptyList<Message>())
     val sendScope = androidx.compose.runtime.rememberCoroutineScope()
     var draft by remember(convo.id,viewerId,epoch) { mutableStateOf("") }
     var revision by remember(convo.id,viewerId,epoch) { mutableStateOf(0L) }
@@ -1590,10 +1597,13 @@ private fun MirrorPipChat(
     var sendError by remember(convo.id,viewerId,epoch) { mutableStateOf<String?>(null) }
     LaunchedEffect(convo.id,viewerId,epoch) {
         val captured = revision
-        val local = runCatching { target.observeDraft(convo.id).first() }.getOrNull()
+        val local = try { target.observeDraft(convo.id).first() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { null }
+        if (!owns()) return@LaunchedEffect
         if (revision == captured && local != null) draft = local
         val remote = target.refreshComposerDraft(convo.id).getOrNull()
-        if (revision == captured && remote != null) draft = remote
+        if (owns() && revision == captured && remote != null) draft = remote
     }
     // R72 - channel truth: the pip window cannot send into a broadcast room
     // either (the server would 403 - mirror the locked composer honestly)
@@ -1651,13 +1661,9 @@ private fun MirrorPipChat(
                 .weight(1f, fill = false)
                 .heightIn(max = 240.dp),
         ) {
-            items(messages.takeLast(10)) { message ->
-                val line = when {
-                    message.deletedAt != null -> "Message deleted"
-                    message.imagePath != null -> "Photo"
-                    message.durationMs != null -> "Voice message"
-                    else -> message.body
-                }
+            items(messages.asReversed().asSequence().mapNotNull { message ->
+                message.miniChatPreview(convo.id)?.let { message to it }
+            }.take(10).toList().asReversed()) { (message, line) ->
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
                     if (convo.isGroupish && message.authorName.isNotBlank()) {
                         Text(
@@ -1700,7 +1706,7 @@ private fun MirrorPipChat(
             } else {
             BasicTextField(
                 value = draft,
-                onValueChange = { draft = it; revision++; target.stageDraft(convo.id,it) },
+                onValueChange = { if (owns()) { draft = it; revision++; target.stageDraft(convo.id,it) } },
                 singleLine = true,
                 textStyle = TextStyle(color = MirrorArt.Text, fontSize = 12.sp),
                 cursorBrush = SolidColor(MirrorArt.Accent2),
@@ -1724,6 +1730,7 @@ private fun MirrorPipChat(
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
                     .clickable(enabled = draft.isNotBlank() && !sending) {
+                        if (!owns()) return@clickable
                         val text = draft.trim()
                         val captured = revision
                         val token = target.captureDraftToken(convo.id)
@@ -1731,7 +1738,7 @@ private fun MirrorPipChat(
                         sendScope.launch {
                             try {
                                 val result = target.sendMessage(convo.id,text,draftToken=token)
-                                if (epoch != target.attachmentSessionKey()) return@launch
+                                if (!owns()) return@launch
                                 result.onSuccess { if (revision == captured) draft = ""; sendError = null }
                                     .onFailure { sendError = it.message ?: "Message was not confirmed. Your text is retained." }
                             } finally { sending = false }

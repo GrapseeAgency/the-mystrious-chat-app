@@ -1944,6 +1944,7 @@ public final class PulseSession: ObservableObject {
         voiceRooms?.leaveVoice()
         voiceRooms?.leaveSpace()
         PulsePushNotifications.deactivate()
+        pip.activate(owner: nil, gateway: nil)
         generation = UUID()
         typerExpiryTask?.cancel(); typerExpiryTask = nil
         cancelCanonicalInboxRefresh()
@@ -2159,6 +2160,7 @@ public final class PulseSession: ObservableObject {
         // abrupt process death are staged back into their room (gracefully
         // stopped takes) or dropped honestly (unfinalized containers).
         sweepRecordingJournal()
+        pip.activate(owner: viewer.id, gateway: api.baseURL)
         ready = true
         startSavedSynchronization()
         PulsePushRegistrationCenter.shared.noteViewerChanged()

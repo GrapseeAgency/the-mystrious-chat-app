@@ -187,7 +187,9 @@ class ChatRoomViewModel @Inject constructor(
     /** Web header toggle parity: this room focused → close it; anything
      *  else (another pane focused / no pane) → open THIS conversation's pane. */
     fun togglePipPane() {
-        if (pipFocusedConversationId.value == conversationId) pipStore.close() else pipStore.open(conversationId)
+        val binding = repo.pushRegistrationScope() ?: return
+        pipStore.activate(binding)
+        if (pipStore.state.value.conversationId == conversationId) pipStore.close() else pipStore.open(conversationId)
     }
 
     /** Global-search / notification jump - the room scrolls + flashes on arrival. */
