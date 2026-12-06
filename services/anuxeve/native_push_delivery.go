@@ -115,7 +115,7 @@ func (s *server) authorizedNativeMessagePush(ctx context.Context,job nativePushJ
 func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  notice,revision,ready,err:=s.authorizedNativeMessagePush(ctx,job)
  if err!=nil{return err}
- if !ready{return s.finishNativePush(ctx,job,false)}
+ if !ready{return s.finishNativePush(ctx,job,nativePushResult{})}
  platform,environment:=notice.platform,notice.environment
  // Provider token acquisition can wait on a network call or a shared cache
  // lock. Recheck every ordinary and priority message after that wait, with
@@ -128,13 +128,13 @@ func (s *server) deliverNativePush(ctx context.Context,job nativePushJob)error{
  if result.unregistered{
   if err:=s.pruneNativePushToken(ctx,job.device,revision,notice.registrationUpdatedAt,result.invalidatedAt);err!=nil{return err}
  }
- return s.finishNativePush(ctx,job,result.retry)
+ return s.finishNativePush(ctx,job,result)
 }
 
-func (s *server) finishNativePush(ctx context.Context,job nativePushJob,retry bool)error{
- if retry&&job.attempt<5{
-  seconds:=5*(1<<(job.attempt-1))
-  _,err:=s.db.ExecContext(ctx,`UPDATE native_push_outbox SET next_attempt_at=now()+make_interval(secs=>$4)
+func (s *server) finishNativePush(ctx context.Context,job nativePushJob,result nativePushResult)error{
+ if result.retry&&job.attempt<5{
+  seconds:=nativePushRetrySeconds(result,5*(1<<(job.attempt-1)))
+  _,err:=s.db.ExecContext(ctx,`UPDATE native_push_outbox SET next_attempt_at=least(expires_at,clock_timestamp()+make_interval(secs=>$4))
    WHERE message_id=$1 AND device_id=$2 AND attempts=$3`,job.message,job.device,job.attempt,seconds)
   return err
  }

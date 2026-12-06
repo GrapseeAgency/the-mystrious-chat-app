@@ -68,7 +68,7 @@ func(s *server) claimNativeReadPush(ctx context.Context)(nativeReadPushJob,error
  return job,err
 }
 
-func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)error{
+func(s *server) authorizedNativeReadPush(ctx context.Context,job nativeReadPushJob)(nativePushMessage,int64,bool,error){
  var notice nativePushMessage
  var tokenID string
  var encrypted []byte
@@ -81,23 +81,36 @@ func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)err
     AND d.read_state_hints=1 AND se.revoked_at IS NULL AND se.expires_at>now()
     AND (`+nativeRoomVisible("d.account_id")+" OR ("+nativeRetiredPushScope+"))",job.room,job.device,job.generation,job.attempt).
   Scan(&notice.platform,&notice.environment,&tokenID,&encrypted,&revision,&notice.registrationUpdatedAt,&notice.room,&notice.recipient,&notice.expiresAt)
- if errors.Is(err,sql.ErrNoRows){return s.finishNativeReadPush(ctx,job,false)}
- if err!=nil{return err}
+ if errors.Is(err,sql.ErrNoRows){return notice,0,false,nil}
+ if err!=nil{return notice,0,false,err}
  token,ok:=s.openNativePushToken(encrypted,tokenID)
- if !ok{return s.finishNativeReadPush(ctx,job,false)}
+ if !ok{return notice,0,false,nil}
  notice.token,notice.kind=token,"read-state"
+ return notice,revision,true,nil
+}
+
+func(s *server) sendNativeReadPush(ctx context.Context,job nativeReadPushJob)error{
+ notice,revision,ready,err:=s.authorizedNativeReadPush(ctx,job)
+ if err!=nil{return err}
+ if !ready{return s.finishNativeReadPush(ctx,job,nativePushResult{})}
+ bound:=notice
+ notice.refreshDeliveryPolicy=func(ctx context.Context)(nativePushMessage,bool,error){
+  latest,rev,eligible,err:=s.authorizedNativeReadPush(ctx,job)
+  return latest,eligible&&rev==revision&&latest.platform==bound.platform&&
+   latest.environment==bound.environment&&latest.recipient==bound.recipient&&latest.room==bound.room,err
+ }
  result:=s.push.sendMessage(ctx,notice)
  if result.unregistered{
   if err:=s.pruneNativePushToken(ctx,job.device,revision,notice.registrationUpdatedAt,result.invalidatedAt);err!=nil{return err}
  }
- return s.finishNativeReadPush(ctx,job,result.retry)
+ return s.finishNativeReadPush(ctx,job,result)
 }
 
-func(s *server) finishNativeReadPush(ctx context.Context,job nativeReadPushJob,retry bool)error{
+func(s *server) finishNativeReadPush(ctx context.Context,job nativeReadPushJob,result nativePushResult)error{
  const identity=` WHERE room_id=$1 AND device_id=$2 AND generation=$3 AND attempts=$4`
- if retry&&job.attempt<4{
-  seconds:=5*(1<<(job.attempt-1))
-  _,err:=s.db.ExecContext(ctx,`UPDATE native_push_read_outbox SET next_attempt_at=now()+make_interval(secs=>$5)`+identity,
+ if result.retry&&job.attempt<4{
+  seconds:=nativePushRetrySeconds(result,5*(1<<(job.attempt-1)))
+  _,err:=s.db.ExecContext(ctx,`UPDATE native_push_read_outbox SET next_attempt_at=least(expires_at,clock_timestamp()+make_interval(secs=>$5))`+identity,
    job.room,job.device,job.generation,job.attempt,seconds)
   return err
  }

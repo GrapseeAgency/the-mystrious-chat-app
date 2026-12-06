@@ -14,6 +14,7 @@ import (
  "encoding/pem"
  "fmt"
  "io"
+ randv2 "math/rand/v2"
  "net/http"
  "net/url"
  "os"
@@ -171,6 +172,7 @@ type nativePushMessage struct {
 type nativePushResult struct {
  delivered, retry, unregistered bool
  invalidatedAt time.Time
+ retryAfterSeconds int
 }
 
 func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessage) nativePushResult {
@@ -186,7 +188,11 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   auth,err=p.firebase.bearer(ctx,p.http)
  default:return nativePushResult{}
  }
- if err!=nil{return nativePushResult{retry:true}}
+ if err!=nil{
+  result:=nativePushResult{retry:true}
+  if n.platform=="android"{result.retryAfterSeconds=10}
+  return result
+ }
  if n.refreshDeliveryPolicy!=nil{
   latest,eligible,refreshErr:=n.refreshDeliveryPolicy(ctx)
   if refreshErr!=nil{return nativePushResult{retry:true}}
@@ -257,7 +263,7 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
    collapse="r:"+base64.RawURLEncoding.EncodeToString(hashed[:])
   }
   req.Header.Set("apns-collapse-id",collapse)
-  return p.pushRequest(req,true)
+  return p.pushRequest(req,true,auth)
  case "android":
   if !oneOf(n.kind,"read-state","gcall","call"){
    data["messageSound"]=strconv.FormatBool(n.sound)
@@ -272,20 +278,60 @@ func (p *nativePushProviders) sendMessage(ctx context.Context,n nativePushMessag
   if err!=nil{return nativePushResult{}}
   req.Header.Set("Authorization","Bearer "+auth)
   req.Header.Set("Content-Type","application/json")
-  return p.pushRequest(req,false)
+  return p.pushRequest(req,false,auth)
  }
  return nativePushResult{}
 }
 
-func (p *nativePushProviders) pushRequest(req *http.Request,apple bool)nativePushResult{
+// The provider floor is additive to the worker's bounded attempts. A delay
+// past the notification's own expiry leaves no later eligible dispatch.
+func nativePushRetrySeconds(result nativePushResult, base int) int {
+ floor:=max(base,result.retryAfterSeconds)
+ return floor+randv2.IntN(min(5,max(1,floor/5))+1)
+}
+
+func nativePushRetryAfter(header string, now time.Time) int {
+ header=strings.TrimSpace(header)
+ const maximum=24*60*60 // Longer than any job in these queues.
+ if header==""{return 0}
+ if value,err:=strconv.ParseUint(header,10,64);err==nil{
+  return int(min(uint64(maximum),value))
+ }else if n,ok:=err.(*strconv.NumError);ok&&n.Err==strconv.ErrRange{
+  return maximum
+ }
+ if until,err:=http.ParseTime(header);err==nil&&until.After(now){
+  wait:=min(until.Sub(now),24*time.Hour)
+  return int((wait+time.Second-1)/time.Second)
+ }
+ return 0
+}
+
+func (c *nativePushCredentialCache) forgetIfCurrent(token string){
+ c.mu.Lock()
+ defer c.mu.Unlock()
+ if c.token==token{c.token="";c.renew=time.Time{}}
+}
+
+func (p *nativePushProviders) pushRequest(req *http.Request,apple bool,auth string)nativePushResult{
  res,err:=p.http.Do(req)
- if err!=nil{return nativePushResult{retry:true}}
+ if err!=nil{
+  result:=nativePushResult{retry:true}
+  if !apple{result.retryAfterSeconds=10}
+  return result
+ }
  defer res.Body.Close()
  if res.StatusCode>=200&&res.StatusCode<300{
   _,_=io.Copy(io.Discard,io.LimitReader(res.Body,32768))
   return nativePushResult{delivered:true}
  }
  switch {
+ case apple&&res.StatusCode==403:
+  var refusal struct{Reason string `json:"reason"`}
+  if json.NewDecoder(io.LimitReader(res.Body,32768)).Decode(&refusal)==nil&&refusal.Reason=="ExpiredProviderToken"{
+   // Never invalidate a newer credential already minted by another worker.
+   p.apple.cache.forgetIfCurrent(auth)
+   return nativePushResult{retry:true}
+  }
  case apple&&res.StatusCode==410:
   var refusal struct{
    Reason string `json:"reason"`
@@ -304,5 +350,13 @@ func (p *nativePushProviders) pushRequest(req *http.Request,apple bool)nativePus
    }
   }
  }
- return nativePushResult{retry:res.StatusCode==429||res.StatusCode>=500}
+ if res.StatusCode!=429&&res.StatusCode<500{return nativePushResult{}}
+ retryAfter:=nativePushRetryAfter(res.Header.Get("Retry-After"),time.Now())
+ if !apple{
+  retryAfter=max(retryAfter,10)
+  if res.StatusCode==429{retryAfter=max(retryAfter,60)}
+ }else if res.StatusCode==429{
+  retryAfter=max(retryAfter,10)
+ }
+ return nativePushResult{retry:true,retryAfterSeconds:retryAfter}
 }

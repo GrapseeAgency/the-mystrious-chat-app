@@ -116,7 +116,7 @@ func (s *server) sendNativeRingIfCurrent(ctx context.Context, job nativeGroupRin
 		return err
 	}
 	if !ready {
-		return s.finishNativeRingPush(ctx, job, false, direct)
+		return s.finishNativeRingPush(ctx, job, nativePushResult{}, direct)
 	}
 	bound := n
 	n.refreshDeliveryPolicy = func(ctx context.Context) (nativePushMessage, bool, error) {
@@ -133,14 +133,15 @@ func (s *server) sendNativeRingIfCurrent(ctx context.Context, job nativeGroupRin
 			return err
 		}
 	}
-	return s.finishNativeRingPush(ctx, job, result.retry, direct)
+	return s.finishNativeRingPush(ctx, job, result, direct)
 }
 
-func (s *server) finishNativeRingPush(ctx context.Context, job nativeGroupRingPushJob, retry, direct bool) error {
-	if retry && job.attempt < 3 {
+func (s *server) finishNativeRingPush(ctx context.Context, job nativeGroupRingPushJob, result nativePushResult, direct bool) error {
+	if result.retry && job.attempt < 3 {
+		seconds := nativePushRetrySeconds(result, 2*(1<<(job.attempt-1)))
 		_, err := s.db.ExecContext(ctx, `UPDATE `+nativeRingQueue(direct)+`
- SET next_attempt_at=now()+interval '2 seconds' WHERE call_id=$1 AND device_id=$2 AND attempts=$3`,
-			job.call, job.device, job.attempt)
+ SET next_attempt_at=least(expires_at,clock_timestamp()+make_interval(secs=>$4)) WHERE call_id=$1 AND device_id=$2 AND attempts=$3`,
+			job.call, job.device, job.attempt, seconds)
 		return err
 	}
 	_, err := s.db.ExecContext(ctx, "DELETE FROM "+nativeRingQueue(direct)+" WHERE call_id=$1 AND device_id=$2 AND attempts=$3",

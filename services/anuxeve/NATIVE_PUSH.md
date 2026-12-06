@@ -41,3 +41,22 @@ precedence. Group calls remain separate.
 
 References: [APNs request contract](https://developer.apple.com/documentation/usernotifications/sending-notification-requests-to-apns)
 and [FCM HTTP v1](https://firebase.google.com/docs/cloud-messaging/send/v1-api).
+
+## Provider retry and stale alerts
+
+Message, read-state and call-ring queues honor retryable provider responses and
+any valid Retry-After delay. Their bounded retries add jitter. FCM retryable
+failures wait at least ten seconds; quota responses wait at least a minute.
+No retry extends a message, cleanup hint, or ring expiry. In particular, a call
+that expires during throttling is not rung late. The durable queue controls
+eligibility; neither provider is asked to retain alerts while devices are offline.
+
+An explicit APNs ExpiredProviderToken response retires only the provider
+credential used on that attempt. It does not remove a device, clear a newer
+credential, or turn an unrelated permission error into a retry. Read-state
+delivery now rechecks the signed session, exact device/generation, and current
+room access after acquiring provider authorization, just like call delivery.
+
+[Apple response codes](https://developer.apple.com/documentation/usernotifications/handling-notification-responses-from-apns)
+and [Firebase retry guidance](https://firebase.google.com/docs/cloud-messaging/scale-fcm)
+describe the underlying provider behavior.
