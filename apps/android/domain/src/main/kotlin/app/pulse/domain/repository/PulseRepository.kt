@@ -1438,6 +1438,12 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
     suspend fun profileSoundtrackBytes(subject:String,clip:app.pulse.protocol.ProfileSoundtrackClip):Result<app.pulse.protocol.AuthorizedProfileAudio> =
         Result.failure(UnsupportedOperationException("Custom soundtrack unavailable"))
+    suspend fun pendingProfileAudioPublication(lane:String):Result<app.pulse.protocol.ProfileAudioPublication?> =
+        Result.failure(UnsupportedOperationException("Profile audio recovery unavailable"))
+    suspend fun recordProfileAudioPublication(lane:String,choice:app.pulse.protocol.ProfileAudioPublication):Result<Unit> =
+        Result.failure(UnsupportedOperationException("Profile audio recovery unavailable"))
+    suspend fun clearProfileAudioPublication(lane:String,choice:app.pulse.protocol.ProfileAudioPublication):Result<Unit> =
+        Result.failure(UnsupportedOperationException("Profile audio recovery unavailable"))
     suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
         Result.failure(UnsupportedOperationException("Profile audio unavailable"))
     suspend fun anuxeveWorld(subject:String):Result<app.pulse.protocol.AnuxeveWorldReceipt?> = Result.success(null)

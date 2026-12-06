@@ -15,17 +15,64 @@ struct PulseProfileSignedScope: Equatable {
     }
 }
 
-struct PendingProfileAudioSave {
+struct PendingProfileAudioSave:Codable,Equatable {
     let path: String
     let key: String
     let revision: Int
     let visibility: String
 
+    var valid:Bool {
+        path.range(of:"^(/api/uploads/)?[a-f0-9]{32}[.]wav$",options:.regularExpression) != nil &&
+            AnuxeveGlobalSendReceipt.validId(key)&&revision>=0&&revision<Int.max&&["private","connections"].contains(visibility)
+    }
+
     func confirmed(owner: String, route: String, actualPath: String?, actualRevision: Int?, actualVisibility: String?) -> Bool {
-        guard revision < Int.max, let filename = path.split(separator: "/").last, filename.hasSuffix(".wav") else { return false }
+        guard valid,let filename = path.split(separator: "/").last, filename.hasSuffix(".wav") else { return false }
         let asset = filename.dropLast(4)
         return actualRevision == revision + 1 && actualVisibility == visibility &&
             actualPath == "/api/uploads/\(route)/\(owner)/\(asset)"
+    }
+}
+
+struct ProfileAudioPublicationObservation {
+    var pending:PendingProfileAudioSave?=nil
+    let message:String
+}
+
+@MainActor
+func observeProfileAudioPublication(api:PulseAPIClient,lane:String,path:String?,revision:Int?,visibility:String?) -> ProfileAudioPublicationObservation? {
+    let journal=PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:lane)
+    do{
+        guard let pending=try journal.pending() else{return nil}
+        if pending.confirmed(owner:api.userId,route:lane,actualPath:path,actualRevision:revision,actualVisibility:visibility){
+            try journal.remove(pending)
+            return .init(message:"Your earlier audio save was confirmed.")
+        }
+        if let revision,revision>pending.revision {
+            try journal.remove(pending)
+            return .init(message:"The current audio changed after your earlier save. Review what’s saved now.")
+        }
+        return .init(pending:pending,message:"The earlier audio save isn’t confirmed.")
+    }catch{return .init(message:"Couldn’t read the earlier audio save.")}
+}
+
+@MainActor
+struct ProfileAudioPublicationNotice:View {
+    let status:ProfileAudioPublicationObservation
+    let dismissable:Bool
+    let onDismiss:(PendingProfileAudioSave)->Void
+    @State private var confirming=false
+    var body:some View {
+        VStack(alignment:.leading,spacing:4) {
+            Text(status.message).font(.caption).foregroundStyle(.secondary)
+            if dismissable,let pending=status.pending {
+                Button("Clear recovery notice"){confirming=true}
+                    .confirmationDialog("Clear this notice?",isPresented:$confirming){
+                        Button("Clear notice"){onDismiss(pending)}
+                        Button("Keep notice",role:.cancel){}
+                    }message:{Text("This won’t cancel the earlier save or change who can hear your profile audio.")}
+            }
+        }
     }
 }
 
@@ -72,6 +119,7 @@ struct NativeVoiceBioPanel: View {
     @State private var candidate: Data?
     @State private var uploadKey: String?
     @State private var pendingSave: PendingProfileAudioSave?
+    @State private var recovery:ProfileAudioPublicationObservation?
     @State private var captureRevision: Int?
     @State private var candidateRevision: Int?
     @State private var visibility = "private"
@@ -118,6 +166,15 @@ struct NativeVoiceBioPanel: View {
     }
 
     @ViewBuilder private var controls: some View {
+                if own,hasCurrentReview,let recovery{
+                    ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
+                        let api=session.api
+                        guard owns(session.sessionGeneration,api),hasCurrentReview else{return}
+                        do{try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"voice-bio").remove(choice)
+                           self.recovery=nil}
+                        catch{self.error="Couldn’t clear the audio notice."}
+                    }
+                }
         if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canRecord == true || receipt.settings?.hasRecording == true {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Voice bio", systemImage: "waveform").font(.headline)
@@ -197,7 +254,12 @@ struct NativeVoiceBioPanel: View {
             if next?.clip != receipt?.clip && playbackSource == .intro { cancelAction(); stopPlayback() }
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
-            receipt = next
+            receipt=next
+            if own{
+                let observed=observeProfileAudioPublication(api:api,lane:"voice-bio",path:next?.clip?.path,
+                    revision:next?.settings?.revision,visibility:next?.settings?.visibility)
+                if observed != nil||recovery?.pending != nil{recovery=observed}
+            }
             if let pendingSave, pendingSave.key == uploadKey,
                pendingSave.confirmed(owner: api.userId, route: "voice-bio", actualPath: next?.clip?.path,
                                      actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
@@ -296,19 +358,28 @@ struct NativeVoiceBioPanel: View {
                     path = try await api.stageProfileAudio(recording, clientKey: key)
                 }
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
-                if let path, let key {
-                    pendingSave = PendingProfileAudioSave(path: path, key: key, revision: settings.revision, visibility: chosen)
+                let journal=PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"voice-bio")
+                if let path,let key{
+                    let publication=PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:chosen)
+                    try journal.record(publication);pendingSave=publication
                 }
                 let next = try await api.saveNativeVoiceBio(path: path, keep: keep, visibility: chosen, revision: settings.revision)
                 guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
-                receipt = next; visibility = next.settings?.visibility ?? "private"
-                candidate = nil; uploadKey = nil; candidateRevision = nil; pendingSave = nil
+                if let pendingSave,pendingSave.confirmed(owner:api.userId,route:"voice-bio",actualPath:next.clip?.path,
+                    actualRevision:next.settings?.revision,actualVisibility:next.settings?.visibility){
+                    try? journal.remove(pendingSave);recovery=nil
+                }
+                receipt=next;visibility=next.settings?.visibility ?? "private"
+                candidate=nil;uploadKey=nil;candidateRevision=nil;pendingSave=nil
             } catch {
                 guard owns(epoch, api), actionGeneration == generation else { return }
                 if let failure = error as? PulseAPIClient.Failure, let recording, let key, uploadKey == key,
                    scenePhase == .active,
                    failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: recording, expectedPath: pendingSave?.path) {
-                    pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
+                    if let pendingSave{
+                        try? PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"voice-bio").remove(pendingSave)
+                    }
+                    recovery=nil;pendingSave=nil;uploadKey=UUID().uuidString.lowercased()
                     self.error = "The unused upload expired. Tap Save again to upload this recording."
                     return
                 }
@@ -383,6 +454,6 @@ struct NativeVoiceBioPanel: View {
     private func reset() {
         stopCapture(discard: true); stopPlayback()
         cancelAction()
-        receipt = nil; reviewedScope = nil; visibility = "private"; error = nil; confirmRemoval = false
+        receipt=nil;reviewedScope=nil;visibility="private";error=nil;confirmRemoval=false;recovery=nil
     }
 }

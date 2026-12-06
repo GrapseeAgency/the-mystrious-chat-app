@@ -252,3 +252,64 @@ internal class ConnectionRecoveryJournal(private val file: File) {
         }
     }
 }
+
+internal class ProfileAudioPublicationJournal(private val file: File) {
+    private companion object {
+        val lock = Any()
+        val codec = kotlinx.serialization.json.Json
+        val serializer = app.pulse.protocol.ProfileAudioPublication.serializer()
+    }
+    private val atomic = AtomicFile(file)
+
+    private fun readLocked(): app.pulse.protocol.ProfileAudioPublication? {
+        val buffer = ByteArray(1025)
+        val length = try {
+            atomic.openRead().use { stream ->
+                var count = 0
+                while (count < buffer.size) {
+                    val read = stream.read(buffer, count, buffer.size - count)
+                    if (read < 0) break
+                    if (read == 0) throw IOException("Profile audio publication record is unreadable")
+                    count += read
+                }
+                count
+            }
+        } catch (error: FileNotFoundException) {
+            if (file.exists() || File(file.path + ".bak").exists()) throw error
+            return null
+        }
+        check(length in 1..1024)
+        return codec.decodeFromString(serializer, buffer.decodeToString(endIndex = length))
+            .also { check(it.valid()) }
+    }
+
+    fun pending() = synchronized(lock) { readLocked() }
+
+    fun record(intent: app.pulse.protocol.ProfileAudioPublication) {
+        synchronized(lock) {
+            check(intent.valid())
+            val existing = readLocked()
+            if (existing == intent) return
+            check(existing==null){"Check the earlier audio save before publishing a replacement."}
+            val output = atomic.startWrite()
+            try {
+                output.write(codec.encodeToString(serializer, intent).encodeToByteArray())
+                output.fd.sync()
+                atomic.finishWrite(output)
+            } catch (error: Exception) {
+                atomic.failWrite(output)
+                throw error
+            }
+            check(readLocked() == intent)
+        }
+    }
+
+    fun remove(intent: app.pulse.protocol.ProfileAudioPublication) {
+        synchronized(lock) {
+            val existing = readLocked() ?: return
+            if(existing!=intent)return
+            atomic.delete()
+            check(readLocked() == null)
+        }
+    }
+}

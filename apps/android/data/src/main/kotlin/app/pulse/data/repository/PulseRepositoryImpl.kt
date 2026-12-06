@@ -10940,6 +10940,23 @@ class PulseRepositoryImpl constructor(
         return signedGatewayResult(response)
     }
 
+    private suspend fun <T> withProfileAudioPublication(scope:SignedGatewayBinding,lane:String,
+        run:(ProfileAudioPublicationJournal)->T):Result<T> = try {
+        val value=kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+            check(lane=="voice-bio"||lane=="profile-soundtrack")
+            check(signedGatewayCurrent(scope))
+            val account=scope.account
+            val scopeKey="${account.owner.length}:${account.owner}${account.gateway}"
+            val digest=java.security.MessageDigest.getInstance("SHA-256").digest(scopeKey.encodeToByteArray())
+                .joinToString(""){"%02x".format(it.toInt() and 0xff)}
+            val result=run(ProfileAudioPublicationJournal(java.io.File(context.noBackupFilesDir,"profile-audio-recovery/$digest/$lane.json")))
+            check(signedGatewayCurrent(scope))
+            result
+        }
+        Result.success(value)
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+     catch(error:Exception){Result.failure(error)}
+
     override fun boundProfileAudio(): PulseRepository? {
         val scope = captureSignedGateway() ?: return null
         val owner = scope.account.owner
@@ -10993,6 +11010,13 @@ class PulseRepositoryImpl constructor(
 
             override suspend fun profileSoundtrackBytes(subject: String, clip: app.pulse.protocol.ProfileSoundtrackClip) =
                 signedGatewayResult(inSignedGateway(scope) { it.profileSoundtrackBytes(scope.account.owner,subject,clip){signedGatewayCurrent(scope)} })
+            override suspend fun pendingProfileAudioPublication(lane:String) =
+                withProfileAudioPublication(scope,lane){it.pending()}
+            override suspend fun recordProfileAudioPublication(lane:String,choice:app.pulse.protocol.ProfileAudioPublication) =
+                withProfileAudioPublication(scope,lane){it.record(choice)}
+            override suspend fun clearProfileAudioPublication(lane:String,choice:app.pulse.protocol.ProfileAudioPublication) =
+                withProfileAudioPublication(scope,lane){it.remove(choice)}
+
             override suspend fun renewProfileAudio(audio:app.pulse.protocol.AuthorizedProfileAudio):Result<Long> =
                 signedGatewayResult(inSignedGateway(scope){it.renewProfileAudio(scope.account.owner,audio){signedGatewayCurrent(scope)}})
         }

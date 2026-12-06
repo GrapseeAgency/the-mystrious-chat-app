@@ -148,13 +148,44 @@ internal suspend fun playRenewableProfileAudio(
 }
 
 /** One already-staged draft; no recording or credential is stored in this receipt. */
-internal data class PendingProfileAudioSave(val path: String, val key: String, val revision: Long, val visibility: String) {
-    fun confirmed(owner: String, route: String, actualPath: String?, actualRevision: Long?, actualVisibility: String?): Boolean {
-        val asset = path.removePrefix("/api/uploads/").removeSuffix(".wav")
-        return revision < Long.MAX_VALUE && actualRevision == revision + 1 &&
-            actualVisibility == visibility && actualPath == "/api/uploads/$route/$owner/$asset"
+internal typealias PendingProfileAudioSave=app.pulse.protocol.ProfileAudioPublication
+
+internal data class ProfileAudioPublicationObservation(val pending:PendingProfileAudioSave?=null,val message:String?=null)
+
+internal suspend fun observeProfileAudioPublication(
+    account:PulseRepository,owner:String,lane:String,path:String?,revision:Long?,visibility:String?,owns:()->Boolean,
+):ProfileAudioPublicationObservation? {
+    if(!owns())return null
+    val found=account.pendingProfileAudioPublication(lane)
+    currentCoroutineContext().ensureActive()
+    if(!owns())return null
+    if(found.isFailure)return ProfileAudioPublicationObservation(message="Couldn’t read the earlier audio save.")
+    val choice=found.getOrNull() ?: return ProfileAudioPublicationObservation()
+    if(choice.confirmed(owner,lane,path,revision,visibility)){
+        account.clearProfileAudioPublication(lane,choice)
+        return if(owns())ProfileAudioPublicationObservation(message="Your earlier audio save was confirmed.") else null
+    }
+    if(revision!=null&&revision>choice.revision){
+        account.clearProfileAudioPublication(lane,choice)
+        return if(owns())ProfileAudioPublicationObservation(message="The current audio changed after your earlier save. Review what’s saved now.") else null
+    }
+    return ProfileAudioPublicationObservation(choice,"The earlier audio save isn’t confirmed.")
+}
+
+@Composable
+internal fun AudioPublicationNotice(observation:ProfileAudioPublicationObservation?,canDismiss:Boolean,onDismiss:()->Unit){
+    var confirm by remember(observation?.pending){mutableStateOf(false)}
+    observation?.message?.let{Text(it,style=MaterialTheme.typography.bodySmall,color=MirrorArt.TextSoft)}
+    if(canDismiss&&observation?.pending!=null) {
+        TextButton(onClick={confirm=true}){Text("Clear recovery notice")}
+        if(confirm)AlertDialog(onDismissRequest={confirm=false},
+            title={Text("Clear this notice?")},
+            text={Text("This won’t cancel the earlier save or change who can hear your profile audio.")},
+            confirmButton={TextButton(onClick={confirm=false;onDismiss()}){Text("Clear notice")}},
+            dismissButton={TextButton(onClick={confirm=false}){Text("Keep notice")}})
     }
 }
+
 
 @Composable
 internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, subject: String, modifier: Modifier = Modifier) {
@@ -170,6 +201,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var pendingSave by remember(bound, subject, epoch) { mutableStateOf<PendingProfileAudioSave?>(null) }
+    var recovery by remember(bound,subject,epoch){mutableStateOf<ProfileAudioPublicationObservation?>(null)}
     var candidateRevision by remember(bound, subject, epoch) { mutableStateOf<Long?>(null) }
     var mutationVersion by remember(bound, subject, epoch) { mutableStateOf(0L) }
     var permissionRequested by remember(bound, subject, epoch) { mutableStateOf(false) }
@@ -196,7 +228,13 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         if (candidate == null && receipt?.settings?.revision != next?.settings?.revision) {
             visibility = next?.settings?.visibility ?: "private"
         }
-        receipt = next
+        receipt=next
+        if(own){
+            val observed=observeProfileAudioPublication(bound,viewer,"voice-bio",next?.clip?.path,next?.settings?.revision,next?.settings?.visibility){
+                owns()&&version==mutationVersion&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+            }
+            if(observed!=null&&(observed.message!=null||recovery?.pending!=null))recovery=observed
+        }
         val pending = pendingSave
         if (pending != null && pending.key == uploadKey &&
             pending.confirmed(viewer, "voice-bio", next?.clip?.path, next?.settings?.revision, next?.settings?.visibility)) {
@@ -287,11 +325,20 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     bound.stageNativeVoiceBio(dataUrl,checkNotNull(key)).getOrThrow()
                 }
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
-                if (path != null) pendingSave = PendingProfileAudioSave(path, checkNotNull(key), settings.revision, chosen)
+                val publication=path?.let{PendingProfileAudioSave(it,checkNotNull(key),settings.revision,chosen)}
+                if(publication!=null){
+                    bound.recordProfileAudioPublication("voice-bio",publication).getOrThrow()
+                    pendingSave=publication
+                }
+                if(!owns()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
                 val updated = bound.saveNativeVoiceBio(path, keep, chosen, settings.revision).getOrThrow()
                 if (!owns() || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
-                receipt = updated
-                pendingSave = null; error = null
+                if(publication?.confirmed(viewer,"voice-bio",updated.clip?.path,updated.settings?.revision,updated.settings?.visibility)==true){
+                    bound.clearProfileAudioPublication("voice-bio",publication)
+                    recovery=null
+                }
+                receipt=updated
+                pendingSave=null;error=null
                 candidate = null; uploadKey = null; candidateRevision = null
                 visibility = updated.settings?.visibility ?: "private"
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -300,7 +347,8 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                     if (failure is app.pulse.core.result.UnusedProfileAudioExpired && local != null && key != null &&
                         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && uploadKey == key &&
                         failure.proof.matches(viewer, key, local, pendingSave?.path)) {
-                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
+                        pendingSave?.let{bound.clearProfileAudioPublication("voice-bio",it)}
+                        recovery=null;pendingSave=null;uploadKey=UUID.randomUUID().toString()
                         error = "The unused upload expired. Tap Save again to upload this recording."
                         return@launch
                     }
@@ -335,11 +383,18 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             recording?.cancel(); playback?.cancel(); mutation?.cancel()
         }
     }
+    if(own&&owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))AudioPublicationNotice(recovery,recovery?.pending?.key!=pendingSave?.key&&mutation==null){
+            val choice=recovery?.pending?:return@AudioPublicationNotice
+            scope.launch{
+                if(owns()&&bound.clearProfileAudioPublication("voice-bio",choice).isSuccess)recovery=null
+            }
+        }
     val loaded = receipt ?: return
     val settings = loaded.settings
     if (!owns() || (loaded.clip == null && settings?.canRecord != true && settings?.hasRecording != true)) return
     Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Voice bio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+
         loaded.clip?.let { clip ->
             val intro=playbackSource==VoiceBioPlayback.INTRO
             TextButton(onClick={if(intro)cancelPlayback()else play(clip=clip)},

@@ -64,6 +64,7 @@ internal fun NativeProfileSoundtrackPanel(
     var candidate by remember(bound, subject, epoch) { mutableStateOf<ByteArray?>(null) }
     var uploadKey by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var pendingSave by remember(bound, subject, epoch) { mutableStateOf<PendingProfileAudioSave?>(null) }
+    var recovery by remember(bound,subject,epoch){mutableStateOf<ProfileAudioPublicationObservation?>(null)}
     var visibility by remember(bound, subject, epoch) { mutableStateOf("private") }
     var action by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
@@ -111,7 +112,13 @@ internal fun NativeProfileSoundtrackPanel(
         if (candidate == null && receipt?.settings?.revision != fresh?.settings?.revision) {
             visibility = fresh?.settings?.visibility ?: "private"
         }
-        receipt = fresh
+        receipt=fresh
+        if(own){
+            val observed=observeProfileAudioPublication(bound,viewer,"profile-soundtrack",fresh?.clip?.path,fresh?.settings?.revision,fresh?.settings?.visibility){
+                foreground()&&receiptFence==fence
+            }
+            if(observed!=null&&(observed.message!=null||recovery?.pending!=null))recovery=observed
+        }
         val pending = pendingSave
         if (pending != null && pending.key == uploadKey &&
             pending.confirmed(viewer, "profile-soundtrack", fresh?.clip?.path, fresh?.settings?.revision, fresh?.settings?.visibility)) {
@@ -132,7 +139,8 @@ internal fun NativeProfileSoundtrackPanel(
                     val bytes = readSoundtrack(context, uri)
                     if (current()) {
                         candidate = bytes
-                        pendingSave = null; uploadKey = UUID.randomUUID().toString()
+                        pendingSave?.let{bound.clearProfileAudioPublication("profile-soundtrack",it)}
+                        recovery=null;pendingSave=null;uploadKey=UUID.randomUUID().toString()
                         visibility = "private"
                         error = null
                     }
@@ -180,11 +188,19 @@ internal fun NativeProfileSoundtrackPanel(
                         bound.stageNativeVoiceBio(encoded,checkNotNull(key)).getOrThrow()
                     }
                     if(!foreground())return@launch
-                    if (path != null) pendingSave = PendingProfileAudioSave(path, checkNotNull(key), settings.revision, desiredVisibility)
+                    if(path!=null){
+                        val publication=PendingProfileAudioSave(path,checkNotNull(key),settings.revision,desiredVisibility)
+                        bound.recordProfileAudioPublication("profile-soundtrack",publication).getOrThrow()
+                        pendingSave=publication
+                    }
+                    if(!foreground())return@launch
                     bound.saveProfileSoundtrack(path,desiredVisibility,settings.revision).getOrThrow()
                 }
                 if (!foreground()) return@launch
                 receipt=saved;visibility=saved.settings?.visibility?:"private"
+                pendingSave?.takeIf{it.confirmed(viewer,"profile-soundtrack",saved.clip?.path,saved.settings?.revision,saved.settings?.visibility)}?.let{
+                    bound.clearProfileAudioPublication("profile-soundtrack",it);recovery=null
+                }
                 if(!sharingOnly){candidate=null;uploadKey=null;pendingSave=null}
                 error=null
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -226,12 +242,19 @@ internal fun NativeProfileSoundtrackPanel(
         }
     }
 
+    if(own&&foreground())AudioPublicationNotice(recovery,recovery?.pending?.key!=pendingSave?.key&&action==null){
+            val choice=recovery?.pending?:return@AudioPublicationNotice
+            scope.launch{
+                if(foreground()&&bound.clearProfileAudioPublication("profile-soundtrack",choice).isSuccess)recovery=null
+            }
+        }
     val loaded = receipt ?: return
     val clip = loaded.clip
     val settings = loaded.settings
     if (!current() || (clip == null && settings?.canUpload != true && settings?.hasRecording != true)) return
     Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text("Custom profile audio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+
         if (clip != null) {
             TextButton(enabled = action == null && !previewing, onClick = {
                 if (playback != null) { stopPlayback(); return@TextButton }

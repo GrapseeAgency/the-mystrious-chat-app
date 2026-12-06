@@ -1074,6 +1074,15 @@ data class ProfileAudioUseProof(val version:Int,val viewerId:String,val subjectI
         version==1&&viewerId==viewer&&subjectId==subject&&assetId==asset&&kind==expectedKind&&bytes==size&&sha256==digest
 }
 
+@Serializable
+data class ProfileAudioPublication(val path:String,val key:String,val revision:Long,val visibility:String) {
+    fun valid()=path.matches(Regex("(/api/uploads/)?[a-f0-9]{32}[.]wav"))&&isGlobalSendId(key)&&
+        revision in 0L until Long.MAX_VALUE&&visibility in setOf("private","connections")
+    fun confirmed(owner:String,route:String,actualPath:String?,actualRevision:Long?,actualVisibility:String?):Boolean =
+        valid()&&actualRevision==revision+1&&actualVisibility==visibility&&
+            actualPath=="/api/uploads/$route/$owner/${path.substringAfterLast('/').removeSuffix(".wav")}"
+}
+
 data class AuthorizedProfileAudio(val bytes:ByteArray,val subject:String,val kind:String,val path:String,
     val digest:String,val deadlineElapsedMs:Long) {
     fun validPath()=kind in setOf("voice-bio","profile-soundtrack")&&subject.matches(Regex("[A-Za-z0-9_-]{1,128}"))&&

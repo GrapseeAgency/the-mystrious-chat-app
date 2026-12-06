@@ -54,6 +54,7 @@ struct NativeProfileSoundtrackPanel: View {
     @State private var candidate: Data?
     @State private var uploadKey: String?
     @State private var pendingSave: PendingProfileAudioSave?
+    @State private var recovery:ProfileAudioPublicationObservation?
     @State private var visibility = "private"
     @State private var pickerOpen = false
     @State private var pickerScope: PulseProfileSignedScope?
@@ -82,6 +83,15 @@ struct NativeProfileSoundtrackPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
+                if own,hasCurrentReview,let recovery{
+                    ProfileAudioPublicationNotice(status:recovery,dismissable:recovery.pending?.key!=pendingSave?.key&&action==nil){choice in
+                        let api=session.api
+                        guard current(session.sessionGeneration,api),hasCurrentReview else{return}
+                        do{try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(choice)
+                           self.recovery=nil}
+                        catch{self.error="Couldn’t clear the audio notice."}
+                    }
+                }
             if hasCurrentReview, let receipt, receipt.clip != nil || receipt.settings?.canUpload == true || receipt.settings?.hasRecording == true {
                 Text("Custom profile audio").font(.headline)
                 if let clip = receipt.clip {
@@ -180,7 +190,12 @@ struct NativeProfileSoundtrackPanel: View {
         if candidate == nil && receipt?.settings?.revision != next?.settings?.revision {
             visibility = next?.settings?.visibility ?? "private"
         }
-        receipt = next
+        receipt=next
+        if own {
+            let observed=observeProfileAudioPublication(api:api,lane:"profile-soundtrack",path:next?.clip?.path,
+                revision:next?.settings?.revision,visibility:next?.settings?.visibility)
+            if observed != nil||recovery?.pending != nil{recovery=observed}
+        }
         if let pendingSave, pendingSave.key == uploadKey,
            pendingSave.confirmed(owner: api.userId, route: "profile-soundtrack", actualPath: next?.clip?.path,
                                  actualRevision: next?.settings?.revision, actualVisibility: next?.settings?.visibility) {
@@ -260,19 +275,29 @@ struct NativeProfileSoundtrackPanel: View {
                         path=try await api.stageProfileAudio(selected, clientKey: key)
                     }else{return}
                     guard current(epoch,api),scenePhase == .active else{return}
-                    if let path, let key {
-                        pendingSave = PendingProfileAudioSave(path: path, key: key, revision: settings.revision, visibility: desired)
+                    if let path,let key{
+                        let publication=PendingProfileAudioSave(path:path,key:key,revision:settings.revision,visibility:desired)
+                        try PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").record(publication)
+                        pendingSave=publication
                     }
                     next=try await api.saveProfileSoundtrack(path:path,visibility:desired,revision:settings.revision)
                 }
                 guard current(epoch,api),scenePhase == .active else{return}
+                if let pendingSave,pendingSave.confirmed(owner:api.userId,route:"profile-soundtrack",actualPath:next.clip?.path,
+                    actualRevision:next.settings?.revision,actualVisibility:next.settings?.visibility){
+                    try? PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(pendingSave)
+                    recovery=nil
+                }
                 receipt=next;visibility=next.settings?.visibility ?? "private"
                 if !sharingOnly{candidate=nil;uploadKey=nil;pendingSave=nil}
             } catch let failure as PulseAPIClient.Failure {
                 if current(epoch, api) {
                     if !remove, !sharingOnly, scenePhase == .active, let selected, let key, uploadKey == key,
                        failure.provesProfileAudioExpiry(owner: api.userId, key: key, bytes: selected, expectedPath: pendingSave?.path) {
-                        pendingSave = nil; uploadKey = UUID().uuidString.lowercased()
+                        if let pendingSave{
+                            try? PulseProfileAudioPublicationJournal(owner:api.userId,gateway:api.baseURL,lane:"profile-soundtrack").remove(pendingSave)
+                        }
+                        recovery=nil;pendingSave=nil;uploadKey=UUID().uuidString.lowercased()
                         self.error = "The unused upload expired. Tap Save again to upload this recording."
                         return
                     }
@@ -374,7 +399,7 @@ struct NativeProfileSoundtrackPanel: View {
 
     private func reset() {
         stopPlayback(); action?.cancel(); action = nil
-        receipt = nil; reviewedScope = nil; candidate = nil; uploadKey = nil; pendingSave = nil; pickerScope = nil
+        receipt=nil;reviewedScope=nil;candidate=nil;uploadKey=nil;pendingSave=nil;pickerScope=nil;recovery=nil
         receiptFence = UUID()
         visibility = "private"; pickerOpen = false; removalRevision = nil; error = nil
     }
