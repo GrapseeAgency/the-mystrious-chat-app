@@ -2025,6 +2025,7 @@ private struct AnuxeveReviewedSignIns: View {
     @Environment(\.scenePhase) private var phase
     @State private var open = false
     @State private var page: AnuxeveSignIns?
+    @State private var pageUntil: ContinuousClock.Instant?
     @State private var cursor: String?
     @State private var previous: [String?] = []
     @State private var attempt = UUID()
@@ -2053,6 +2054,10 @@ private struct AnuxeveReviewedSignIns: View {
         PageRequest(open:open,scope:scope,cursor:cursor,generation:attempt,bulkReview:bulkReview,revoking:revoking)
     }
     private var ready: Bool { !loading && !revoking }
+    private var freshPage: AnuxeveSignIns? {
+        guard open, scope != nil, let pageUntil, pageUntil > ContinuousClock().now else { return nil }
+        return page
+    }
 
     var body: some View {
         VStack(alignment:.leading,spacing:10) {
@@ -2061,14 +2066,15 @@ private struct AnuxeveReviewedSignIns: View {
                 if !open { firstPage(); notice=nil; error=nil }
             }.disabled(revoking || scope == nil)
             if open {
-                if loading{ProgressView("Loading sign-ins…")}
+                if loading || revoking { ProgressView(revoking ? "Revoking reviewed sign-in…" : "Loading sign-ins…") }
                 if let error {
                     Text(error).font(.caption).foregroundStyle(.red)
                     Button("Refresh sign-ins"){attempt=UUID()}.disabled(!ready)
                     if cursor != nil { Button("Back to first page"){firstPage()}.disabled(!ready) }
                 }
                 if let notice{Text(notice).font(.caption)}
-                if let page {
+                if let page = freshPage {
+                    Text("Page \(previous.count + 1)").font(.caption.weight(.semibold))
                     Text("The app reports its platform. This doesn’t identify a specific device.")
                         .font(.caption).foregroundStyle(.secondary)
                     if cursor==nil && page.sessions.allSatisfy(\.current) {
@@ -2080,8 +2086,10 @@ private struct AnuxeveReviewedSignIns: View {
                             let platform = signIn.current ? (signIn.platform == "android" ? " · Android" :
                                 signIn.platform == "ios" ? " · iOS" : "") : ""
                             Text("Signed in \(signInDate(signIn.openedAt))\(platform)").font(.caption).foregroundStyle(.secondary)
+                            Text("Expires \(signInDate(signIn.expiresAt))").font(.caption).foregroundStyle(.secondary)
                             if !signIn.current {
                                 Button("Review revocation",role:.destructive) {
+                                    guard ready, freshPage?.sessions.contains(signIn) == true else { return }
                                     picked=signIn;alert=true
                                 }.disabled(!ready)
                             }
@@ -2090,12 +2098,12 @@ private struct AnuxeveReviewedSignIns: View {
                     HStack {
                         if !previous.isEmpty {
                             Button("Previous"){
-                                picked=nil;self.page=nil;cursor=previous.removeLast()
+                                retirePage();cursor=previous.removeLast()
                             }.disabled(!ready)
                         }
                         if let next=page.nextCursor {
                             Button("Next"){
-                                picked=nil;self.page=nil;previous=Array((previous+[cursor]).suffix(100));cursor=next
+                                retirePage();previous=Array((previous+[cursor]).suffix(100));cursor=next
                             }.disabled(!ready)
                         }
                     }.buttonStyle(.borderless)
@@ -2113,6 +2121,13 @@ private struct AnuxeveReviewedSignIns: View {
             }
         }
         .task(id:request) { await load(request) }
+        .task(id: pageUntil) {
+            guard let deadline = pageUntil else { return }
+            do { try await ContinuousClock().sleep(until: deadline) } catch { return }
+            guard !Task.isCancelled, pageUntil == deadline, open, !revoking else { return }
+            retirePage()
+            error = "Sign-in review expired. Refresh sign-ins."
+        }
         .onChange(of:scope) { _, _ in retire() }
         .onDisappear { retire() }
     }
@@ -2121,8 +2136,12 @@ private struct AnuxeveReviewedSignIns: View {
         PulseFormat.date(value)?.formatted(date:.abbreviated,time:.shortened) ?? "at an unavailable time"
     }
 
+    private func retirePage() {
+        page = nil; pageUntil = nil; picked = nil; alert = false
+    }
+
     private func firstPage() {
-        page=nil;cursor=nil;previous=[];picked=nil;attempt=UUID()
+        retirePage();cursor=nil;previous=[];attempt=UUID()
     }
 
     private func retire() {
@@ -2134,21 +2153,25 @@ private struct AnuxeveReviewedSignIns: View {
         guard requested.open,requested.scope != nil,requested==request,!revoking else{return}
         let api=session.api
         loading=true;error=nil
+        retirePage()
+        let expires = ContinuousClock().now.advanced(by: .seconds(30))
         defer { if request==requested { loading=false } }
         do {
             let received=try await api.anuxeveSignIns(cursor:requested.cursor)
             guard !Task.isCancelled,request==requested else{return}
-            page=received
-            if let picked,!received.sessions.contains(picked){self.picked=nil;alert=false}
+            guard expires > ContinuousClock().now else {
+                error = "Sign-in review expired. Refresh sign-ins."; return
+            }
+            page=received; pageUntil=expires
         }catch {
             guard !Task.isCancelled,request==requested else{return}
-            page=nil;picked=nil;alert=false
+            retirePage()
             error="Sign-ins couldn't be confirmed. Refresh to retry."
         }
     }
 
     private func revoke(_ reviewed:AnuxeveSignIn) {
-        guard let original=scope,open,ready,!reviewed.current,page?.sessions.contains(reviewed)==true else{return}
+        guard let original=scope,open,ready,!reviewed.current,freshPage?.sessions.contains(reviewed)==true else{return}
         let api=session.api,id=UUID()
         mutationID=id;revoking=true;alert=false;picked=nil;notice=nil;error=nil
         mutation=Task {
@@ -2160,11 +2183,11 @@ private struct AnuxeveReviewedSignIns: View {
                     notice=proof.state=="revoked" ? "That sign-in is no longer active." : "That sign-in had already expired."
                     firstPage();onChanged()
                 }else{
-                    page=nil;notice="The sign-out wasn't confirmed. Review its current status before retrying."
+                    retirePage();notice="The sign-out wasn't confirmed. Review its current status before retrying."
                 }
             }catch{
                 guard !Task.isCancelled,scope==original,open,mutationID==id else{return}
-                page=nil;notice="The sign-out wasn't confirmed. Review its current status before retrying."
+                retirePage();notice="The sign-out wasn't confirmed. Review its current status before retrying."
             }
         }
     }
@@ -2192,7 +2215,7 @@ private struct NativeDeletionRequestPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Account deletion").font(.subheadline.weight(.semibold))
             if status == "pending" {
-                Text("Request received. Your account has not been deleted.").font(.caption)
+                Text("A deletion request is pending. Your account has not been deleted.").font(.caption)
             } else if status == "available" {
                 if open {
                     Text("This submits a request. It does not immediately delete your account or cancel a store subscription.").font(.caption)
@@ -2235,6 +2258,8 @@ private struct NativeDeletionRequestPanel: View {
 
     private func start(_ credential: String? = nil) {
         guard phase == .active, work == nil, let original = scope, let store = session.store else { return }
+        guard credential == nil || (receiptScope == original && receipt?.state == "available") else { return }
+        let operation = credential.map { _ in UUID().uuidString.lowercased() }
         let client = session.api, epoch = session.sessionGeneration, id = UUID()
         guard session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
         ticket = id
@@ -2246,8 +2271,8 @@ private struct NativeDeletionRequestPanel: View {
             guard !Task.isCancelled, ticket == id, phase == .active, scope == original,
                   session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             var result: AnuxeveDeletionRequestReceipt?
-            if let credential {
-                result = try? await client.anuxeveRequestDeletion(password: credential, operation: UUID().uuidString)
+            if let credential, let operation {
+                result = try? await client.anuxeveRequestDeletion(password: credential, operation: operation)
             }
             if result == nil, !Task.isCancelled, ticket == id, phase == .active, scope == original,
                session.ownsSignedRoomRead(client, generation: epoch, store: store) {
@@ -2257,8 +2282,14 @@ private struct NativeDeletionRequestPanel: View {
                   session.ownsSignedRoomRead(client, generation: epoch, store: store) else { return }
             receipt = result
             receiptScope = original
-            if credential != nil && result?.state != "pending" {
-                notice = "Request not confirmed. Check status before trying again."
+            if let operation {
+                if result?.state == "pending", result?.operationId == operation {
+                    notice = "This deletion request was received."
+                } else if result?.state == "pending" {
+                    notice = "A request is already pending. This submission wasn’t confirmed as the source."
+                } else {
+                    notice = "Request not confirmed. Check status before trying again."
+                }
             } else if result == nil {
                 notice = "Couldn’t confirm deletion request status."
             }
@@ -2434,6 +2465,7 @@ private struct AnuxeveSecurityPanel: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var phase
     @State private var data: AnuxeveSecurityReceipt?
+    @State private var bulkUntil: ContinuousClock.Instant?
     @State private var notice: String?
     @State private var confirmation: AnuxeveSecurityReceipt?
     @State private var showConfirmation = false
@@ -2444,11 +2476,13 @@ private struct AnuxeveSecurityPanel: View {
     @State private var reviewedScope: PulseProfileSignedScope?
 
     private var securityScope: PulseProfileSignedScope? {
-        guard session.ready, let owner = session.viewer?.id else { return nil }
+        guard session.ready, session.isForeground, !session.hasRejectedCurrentSignIn, let owner = session.viewer?.id else { return nil }
         return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: owner, subject: owner)
     }
     private var currentData: AnuxeveSecurityReceipt? {
-        phase == .active && securityScope != nil && reviewedScope == securityScope ? data : nil
+        guard phase == .active, securityScope != nil, reviewedScope == securityScope,
+              let bulkUntil, bulkUntil > ContinuousClock().now else { return nil }
+        return data
     }
 
     var body: some View {
@@ -2457,7 +2491,13 @@ private struct AnuxeveSecurityPanel: View {
             if busy {
                 ProgressView(revoking ? "Revoking other sessions…" : "Loading session count…")
             } else {
-                Text(currentData.map { "\($0.otherSessions) other sign-in credentials" } ?? "Session count unavailable")
+                Text(currentData.map { receipt in
+                    switch receipt.otherSessions {
+                    case 0: "No other sign-ins"
+                    case 1: "1 other sign-in"
+                    default: "\(receipt.otherSessions) other sign-ins"
+                    }
+                } ?? "Session count unavailable")
                     .font(.subheadline)
             }
             Text("Counts sign-in credentials, not unique devices. This device stays signed in.")
@@ -2465,6 +2505,7 @@ private struct AnuxeveSecurityPanel: View {
             Button("Refresh") { request() }.disabled(busy)
             if let data = currentData, data.otherSessions > 0, data.reviewVersion == 1, data.review != nil {
                 Button("Revoke other sessions", role: .destructive) {
+                    guard data.review == currentData?.review else { return }
                     confirmation = data
                     showConfirmation = true
                 }.disabled(busy)
@@ -2490,6 +2531,13 @@ private struct AnuxeveSecurityPanel: View {
                 Text("Revoke the \(confirmation.otherSessions) reviewed sign-ins. If the list changes, nothing will be revoked.")
             }
         }
+        .task(id: bulkUntil) {
+            guard let deadline = bulkUntil else { return }
+            do { try await ContinuousClock().sleep(until: deadline) } catch { return }
+            guard !Task.isCancelled, bulkUntil == deadline, !busy else { return }
+            data = nil; bulkUntil = nil; confirmation = nil; showConfirmation = false
+            notice = "Session review expired. Refresh to see the current count."
+        }
         .onAppear { if currentData == nil { request() } }
         .onChange(of: phase) { _, next in
             if next != .active { retireReview() }
@@ -2505,7 +2553,7 @@ private struct AnuxeveSecurityPanel: View {
     private func retireReview() {
         confirmation = nil; showConfirmation = false
         action?.cancel(); action = nil; actionId = nil
-        data = nil; reviewedScope = nil; notice = nil; busy = false
+        data = nil; bulkUntil = nil; reviewedScope = nil; notice = nil; busy = false
     }
 
     private func request(_ reviewed: AnuxeveSecurityReceipt? = nil) {
@@ -2516,6 +2564,7 @@ private struct AnuxeveSecurityPanel: View {
         }
         let api = session.api
         let identifier = UUID()
+        let expires = ContinuousClock().now.advanced(by: .seconds(30))
         actionId = identifier
         let undoOthers = reviewed != nil
         busy = true
@@ -2530,15 +2579,19 @@ private struct AnuxeveSecurityPanel: View {
                 let value = try await api.anuxeveSecurity(revoke: undoOthers, review: reviewed?.review)
                 guard !Task.isCancelled, securityScope == scoped, phase == .active, actionId == identifier else { return }
                 if let reviewed, value.revoked != reviewed.otherSessions {
-                    data = nil
+                    data = nil; bulkUntil = nil
                     notice = "Session state not confirmed. Refresh to retry."
                     return
                 }
-                reviewedScope = scoped; data = value
-                if undoOthers { notice = "Other credentials revoked." }
+                reviewedScope = scoped
+                let fresh = expires > ContinuousClock().now
+                data = fresh ? value : nil
+                bulkUntil = fresh ? expires : nil
+                if undoOthers { notice = "Other sign-ins revoked." }
+                else if !fresh { notice = "Session review expired. Refresh to see the current count." }
             } catch {
                 guard !Task.isCancelled, securityScope == scoped, phase == .active, actionId == identifier else { return }
-                data = nil
+                data = nil; bulkUntil = nil
                 let message = (error as? PulseAPIClient.Failure)?.message ?? ""
                 notice = message.localizedCaseInsensitiveContains("sessions changed")
                     ? "Other sessions changed. Refresh and review before revoking."
@@ -2552,110 +2605,263 @@ private struct AnuxeveSecurityPanel: View {
 private struct ConnectionAutoAcceptSettingsView: View {
     @ObservedObject var session: PulseSession
     @Environment(\.scenePhase) private var scenePhase
-    @State private var expanded = false
-    @State private var page: AnuxeveAutoAcceptPage?
-    @State private var after = ""
-    @State private var reload = 0
-    @State private var loading = false
-    @State private var revoking: AnuxeveAutoAcceptEntry?
-    @State private var error: String?
-    @State private var changeNotice: String?
-    @State private var foregroundStamp = UUID()
+    @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
-    private var visible: Bool { expanded && scenePhase == .active }
+    private struct PageTicket: Equatable {
+        let scope: PulseProfileSignedScope
+        let cursor: String
+        let visit: UUID
+    }
+    private struct PageSnapshot {
+        let ticket: PageTicket
+        let value: AnuxeveAutoAcceptPage
+    }
+    private struct RemovalReview: Identifiable {
+        let id = UUID()
+        let ticket: PageTicket
+        let rule: AnuxeveAutoAcceptEntry
+
+        func matches(_ current: AnuxeveAutoAcceptEntry) -> Bool {
+            rule.peerId == current.peerId && rule.signal == current.signal && rule.revision == current.revision
+        }
+    }
+    private struct ReadKey: Equatable {
+        let ticket: PageTicket?
+        let reload: UUID
+        let removal: UUID?
+    }
+
+    @State private var expanded = false
+    @State private var visit = UUID()
+    @State private var cursor = ""
+    @State private var preceding: [String] = []
+    @State private var reload = UUID()
+    @State private var snapshot: PageSnapshot?
+    @State private var review: RemovalReview?
+    @State private var removal: RemovalReview?
+    @State private var loading = false
+    @State private var error: String?
+    @State private var notice: String?
+
+    private var scope: PulseProfileSignedScope? {
+        guard scenePhase == .active, session.isForeground else { return nil }
+        return PulseProfileSignedScope(session.sessionGeneration, session.api, viewer: session.viewer?.id,
+                                       subject: "auto-accept rules")
+    }
+    private var ticket: PageTicket? {
+        guard expanded, let scope else { return nil }
+        return PageTicket(scope: scope, cursor: cursor, visit: visit)
+    }
+    private var page: AnuxeveAutoAcceptPage? { snapshot?.ticket == ticket ? snapshot?.value : nil }
+    private var canBrowse: Bool { ticket != nil && !loading && removal == nil }
+    private var canReview: Bool { canBrowse && error == nil && page != nil }
+    private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop }
+    private var readKey: ReadKey { ReadKey(ticket: ticket, reload: reload, removal: removal?.id) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            DisclosureGroup("Auto-accept rules", isExpanded: $expanded) {
-                if visible {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Set up a one-time rule from someone’s profile. Only you can see your rules.")
-                            .font(.caption).foregroundStyle(PulseTheme.textSecondary)
-                        if loading { ProgressView("Checking rules…") }
-                        if !loading, error == nil, page?.rules.isEmpty == true { Text("No active rules on this page.").font(.caption) }
-                        ForEach(page?.rules ?? []) { row in
-                            HStack {
-                                VStack(alignment: .leading) {
-                                    Text(row.name.isEmpty ? row.username : row.name)
-                                    Text("@\(row.username) · Next \(connectionSignalName(row.signal))").font(.caption)
-                                }
-                                Spacer()
-                                Button("Turn off") {
-                                    guard visible, !loading, revoking == nil, error == nil,
-                                          page?.rules.contains(where: { $0.peerId == row.peerId && $0.revision == row.revision && $0.signal == row.signal }) == true else { return }
-                                    changeNotice = nil; revoking = row
-                                }.disabled(loading || revoking != nil || error != nil)
-                                    .accessibilityLabel("Turn off auto-accept for \(row.name.isEmpty ? row.username : row.name)")
-                            }
+        DisclosureGroup("Auto-accept rules", isExpanded: $expanded) {
+            if ticket != nil {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text("A rule can accept one matching request from that person. Set a rule from their profile. Only you can see your rules.")
+                        .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    if removal != nil { ProgressView("Checking and turning off rule…") }
+                    else if loading { ProgressView("Checking rules…") }
+                    if let page {
+                        Text("Page \(preceding.count + 1)").font(.caption.weight(.semibold))
+                        if !loading && page.rules.isEmpty {
+                            Text(cursor.isEmpty ? "No active auto-accept rules." : "No more active rules on this page.")
+                                .font(.caption).foregroundStyle(PulseTheme.textSecondary)
                         }
-                        if let changeNotice { Text(changeNotice).font(.caption).foregroundStyle(.secondary) }
-                        if let error { Text(error).font(.caption).foregroundStyle(.red) }
-                        HStack {
-                            Button("Refresh") { page = nil; changeNotice = nil; reload += 1 }.disabled(loading || revoking != nil)
-                            if !after.isEmpty {
-                                Button("First page") { page = nil; after = "" }.disabled(loading || revoking != nil)
-                            }
-                            if let next = page?.nextCursor {
-                                Button("Next page") { page = nil; after = next }.disabled(loading || revoking != nil || error != nil)
-                            }
-                        }.font(.caption)
+                        ForEach(page.rules) { row in ruleRow(row) }
                     }
+                    if let notice {
+                        Text(notice).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    }
+                    if let error { Text(error).font(.caption).foregroundStyle(.red) }
+                    pageControls
                 }
-            }.disabled(revoking != nil)
-        }
-        .onChange(of: expanded) { _, _ in
-            foregroundStamp = UUID()
-            page = nil; after = ""; error = nil; loading = false; changeNotice = nil
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase != .active {
-                foregroundStamp = UUID(); page = nil; error = nil; loading = false; revoking = nil; changeNotice = nil
+                .padding(.vertical, 4)
+            } else if expanded {
+                Text("Sign in to manage your rules.").font(.caption).foregroundStyle(PulseTheme.textSecondary)
             }
         }
-        .onChange(of: session.sessionGeneration) { _, _ in
-            foregroundStamp = UUID(); page = nil; after = ""; error = nil; loading = false; revoking = nil; changeNotice = nil
-        }
-        .task(id: "\(expanded):\(after):\(reload):\(scenePhase):\(revoking != nil):\(session.sessionGeneration):\(foregroundStamp)") {
-            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp, cursor = after
-            guard expanded, scenePhase == .active, revoking == nil, owns(api, epoch) else { return }
-            while owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil {
-                let tick = session.realtimeRefreshTick
-                loading = page == nil
-                await refresh(api, epoch, stamp, cursor)
-                if owns(api, epoch) && foregroundStamp == stamp && after == cursor { loading = false }
-                do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
+        .disabled(removal != nil)
+        .alert("Turn off auto-accept?", isPresented: Binding(
+            get: { review != nil },
+            set: { if !$0 { review = nil } }
+        ), presenting: review) { current in
+            Button("Turn off rule", role: .destructive) {
+                review = nil
+                guard canReview, current.ticket == ticket,
+                      page?.rules.contains(where: current.matches) == true else {
+                    notice = "The rule could not be confirmed. Refresh before reviewing again."
+                    return
+                }
+                notice = nil
+                removal = current
             }
+            Button("Keep rule", role: .cancel) { review = nil }
+        } message: { current in
+            Text("The next \(connectionSignalName(current.rule.signal)) from \(name(current.rule)) won’t be auto-accepted by this rule. This doesn’t change existing connections.")
         }
-        .task(id: revoking?.peerId) {
-            guard let row = revoking else { return }
-            let api = session.api, epoch = session.sessionGeneration, stamp = foregroundStamp
-            defer { if session.sessionGeneration == epoch && foregroundStamp == stamp { revoking = nil } }
-            guard owns(api, epoch), visible,
-                  page?.rules.contains(where: { $0.peerId == row.peerId && $0.revision == row.revision && $0.signal == row.signal }) == true else { return }
-            let modern=page?.operationVersion==1
-            page=nil
-            let receipt=try? await api.setAnuxeveAutoAcceptRule(peer:row.peerId,signal:"off",revision:row.revision,modern:modern){
-                owns(api,epoch)&&visible&&foregroundStamp==stamp
-            }
-            guard owns(api, epoch), visible, foregroundStamp == stamp else { return }
-            changeNotice = receipt == nil ? "Revocation was not confirmed. Check the rule before retrying." : "Rule turned off."
+        .onChange(of: expanded) { _, _ in retire() }
+        .onChange(of: scope) { _, _ in retire() }
+        .onDisappear(perform: retire)
+        .task(id: readKey) { [key = readKey] in await read(key) }
+        .task(id: removal?.id) { [request = removal] in
+            if let request { await turnOff(request) }
         }
     }
 
-    private func owns(_ api: PulseAPIClient, _ epoch: UUID) -> Bool {
-        !Task.isCancelled && session.sessionGeneration == epoch && session.viewer?.id == api.userId && session.api.baseURL == api.baseURL && api.authToken?.isEmpty == false && session.api.authToken == api.authToken
+    private func name(_ row: AnuxeveAutoAcceptEntry) -> String {
+        if !row.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return row.name }
+        return row.username.isEmpty ? "This person" : "@\(row.username)"
     }
 
-    private func refresh(_ api: PulseAPIClient, _ epoch: UUID, _ stamp: UUID, _ cursor: String) async {
+    private func ruleRow(_ row: AnuxeveAutoAcceptEntry) -> some View {
+        let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 7))
+            : AnyLayout(HStackLayout(spacing: 8))
+        return layout {
+            HStack(alignment: .top, spacing: 8) {
+                SettingsSignalFacet(flare: row.signal == "flare", ink: accent)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name(row)).font(.subheadline.weight(.semibold))
+                    if !row.username.isEmpty && name(row) != "@\(row.username)" {
+                        Text("@\(row.username)").font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                    }
+                    Text("Next \(connectionSignalName(row.signal)) · one-time rule")
+                        .font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Button("Review removal") {
+                guard canReview, let ticket, page?.rules.contains(where: {
+                    $0.peerId == row.peerId && $0.signal == row.signal && $0.revision == row.revision
+                }) == true else { return }
+                review = RemovalReview(ticket: ticket, rule: row)
+            }
+            .font(.caption.weight(.semibold))
+            .buttonStyle(.bordered)
+            .frame(minHeight: 44)
+            .disabled(!canReview)
+            .accessibilityLabel("Review removing auto-accept for \(name(row))")
+        }
+        .padding(8)
+        .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 10))
+        .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(accent.opacity(0.18), lineWidth: 1))
+    }
+
+    private var pageControls: some View {
+        let layout = textSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 4))
+        return layout {
+            Button("Refresh rules") { restartRead() }
+                .disabled(!canBrowse)
+            if !preceding.isEmpty {
+                Button("Previous page") {
+                    guard canBrowse, let previous = preceding.popLast() else { return }
+                    cursor = previous
+                    restartRead()
+                }.disabled(!canBrowse)
+            }
+            if let next = page?.nextCursor, next > cursor {
+                Button("Next page") {
+                    guard canReview, page?.nextCursor == next else { return }
+                    preceding.append(cursor)
+                    cursor = next
+                    restartRead()
+                }.disabled(!canReview)
+            }
+        }
+        .font(.caption.weight(.medium))
+        .buttonStyle(.bordered)
+    }
+
+    private func restartRead() {
+        snapshot = nil
+        review = nil
+        error = nil
+        reload = UUID()
+    }
+
+    private func retire() {
+        visit = UUID()
+        cursor = ""
+        preceding = []
+        restartRead()
+        removal = nil
+        loading = false
+        notice = nil
+    }
+
+    private func owns(_ current: PageTicket) -> Bool {
+        !Task.isCancelled && ticket == current
+    }
+
+    private func read(_ key: ReadKey) async {
+        guard let current = key.ticket, key.removal == nil, owns(current), readKey == key else { return }
+        let api = session.api
+        while owns(current), readKey == key {
+            let tick = session.realtimeRefreshTick
+            loading = true
+            do {
+                let result = try await api.anuxeveAutoAcceptRules(after: current.cursor)
+                guard owns(current), readKey == key else { return }
+                snapshot = result.map { PageSnapshot(ticket: current, value: $0) }
+                error = result == nil ? "This server does not offer auto-accept rule management." : nil
+                if let review, result?.rules.contains(where: review.matches) != true {
+                    self.review = nil
+                    notice = "That rule changed. Review its current state before taking action."
+                }
+            } catch {
+                guard owns(current), readKey == key else { return }
+                snapshot = nil; review = nil
+                self.error = "Couldn’t verify auto-accept rules. Refresh to try again."
+            }
+            loading = false
+            do { try await session.waitForConnectionRefresh(since: tick) } catch { return }
+        }
+    }
+
+    private func turnOff(_ request: RemovalReview) async {
+        guard removal?.id == request.id, owns(request.ticket) else { return }
+        let api = session.api
+        func current() -> Bool { owns(request.ticket) && removal?.id == request.id }
+        defer {
+            if current() {
+                restartRead()
+                loading = false
+                removal = nil
+            }
+        }
+
+        let checked: AnuxeveAutoAcceptPage?
+        do { checked = try await api.anuxeveAutoAcceptRules(after: request.ticket.cursor) }
+        catch {
+            if current() { notice = "Couldn’t verify the current rule. No change was sent." }
+            return
+        }
+        guard current() else { return }
+        guard let checked else {
+            notice = "This server no longer offers rule management. No change was sent."
+            return
+        }
+        guard checked.rules.contains(where: request.matches) else {
+            notice = "That rule already changed. No change was sent."
+            return
+        }
         do {
-            let result = try await api.anuxeveAutoAcceptRules(after: cursor)
-            guard owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil else { return }
-            page = result
-            error = result == nil ? "Auto-accept management is unavailable on this server." : nil
+            _ = try await api.setAnuxeveAutoAcceptRule(peer: request.rule.peerId, signal: "off",
+                revision: request.rule.revision, modern: checked.operationVersion == 1, owns: current)
+            guard current() else { return }
+            notice = "Rule turned off."
         } catch {
-            if owns(api, epoch), visible, foregroundStamp == stamp, after == cursor, revoking == nil {
-                page = nil; self.error = "Couldn’t refresh auto-accept rules."
-            }
+            guard current() else { return }
+            notice = "Turn-off was not confirmed. Check the refreshed rules before trying again."
         }
     }
 }

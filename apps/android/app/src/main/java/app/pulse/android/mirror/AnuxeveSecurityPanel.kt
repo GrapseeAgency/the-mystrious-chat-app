@@ -30,6 +30,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -40,9 +43,13 @@ import app.pulse.protocol.AnuxeveSecurityReceipt
 import app.pulse.protocol.AnuxeveSignIn
 import app.pulse.protocol.AnuxeveSignIns
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+
+private const val SECURITY_REVIEW_MS = 30_000L
+private fun securityClock() = android.os.SystemClock.elapsedRealtime()
 
 @Composable
 internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
@@ -52,6 +59,7 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
     val scope = rememberCoroutineScope()
     val phase by lifecycle.currentStateFlow.collectAsState()
     var data by remember(bound, epoch) { mutableStateOf<AnuxeveSecurityReceipt?>(null) }
+    var bulkUntil by remember(bound, epoch) { mutableStateOf(0L) }
     var busy by remember(bound, epoch) { mutableStateOf(false) }
     var confirming by remember(bound, epoch) { mutableStateOf<AnuxeveSecurityReceipt?>(null) }
     var notice by remember(bound, epoch) { mutableStateOf<String?>(null) }
@@ -62,8 +70,10 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
 
     suspend fun request(reviewed: AnuxeveSecurityReceipt? = null) {
         if (!active() || busy || (reviewed != null &&
-                (reviewed != data || reviewed.reviewVersion != 1 || reviewed.review == null || reviewed.otherSessions <= 0))) return
+                (reviewed != data || securityClock() >= bulkUntil || reviewed.reviewVersion != 1 ||
+                    reviewed.review == null || reviewed.otherSessions <= 0))) return
         val stamp = foregroundStamp
+        val expires = securityClock() + SECURITY_REVIEW_MS
         busy = true
         notice = null
         try {
@@ -71,13 +81,16 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
             currentCoroutineContext().ensureActive()
             if (!active() || foregroundStamp != stamp) return
             val receipt = result.getOrNull()?.takeIf { reviewed == null || it.revoked == reviewed.otherSessions }
-            data = receipt
+            val fresh = receipt != null && securityClock() < expires
+            data = receipt.takeIf { fresh }
+            bulkUntil = if (fresh) expires else 0L
             notice = if (receipt == null) {
                 val reason = result.exceptionOrNull()?.message.orEmpty()
                 if (reason.contains("sessions changed", ignoreCase = true)) {
                     "Other sessions changed. Refresh and review before revoking."
                 } else "Session state not confirmed. Refresh to retry."
-            } else if (reviewed != null) "Other credentials revoked." else null
+            } else if (reviewed != null) "Other sign-ins revoked."
+            else if (!fresh) "Session review expired. Refresh to see the current count." else null
         } finally {
             if (current()) busy = false
         }
@@ -89,10 +102,19 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
             if (data == null) request()
         }
     }
+    LaunchedEffect(bulkUntil, busy) {
+        val expiry = bulkUntil
+        if (expiry == 0L || busy) return@LaunchedEffect
+        delay((expiry - securityClock()).coerceAtLeast(0L))
+        if (bulkUntil == expiry && active()) {
+            data = null; confirming = null; bulkUntil = 0L
+            notice = "Session review expired. Refresh to see the current count."
+        }
+    }
     DisposableEffect(lifecycle, bound, epoch) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
-                foregroundStamp++; confirming = null; data = null; notice = null
+                foregroundStamp++; confirming = null; data = null; bulkUntil = 0L; notice = null
             }
         }
         lifecycle.addObserver(observer)
@@ -106,16 +128,22 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         if (busy) {
             LinearProgressIndicator(Modifier.fillMaxWidth(), color = BotanicalChrome.accent, trackColor = BotanicalChrome.field)
             Text("Updating session status…", color = BotanicalChrome.muted)
-        } else Text(data?.let { "${it.otherSessions} other sign-in credentials" } ?: "Session count unavailable",
+        } else Text(data?.takeIf { securityClock() < bulkUntil }?.let {
+            when (it.otherSessions) {
+                0 -> "No other sign-ins"
+                1 -> "1 other sign-in"
+                else -> "${it.otherSessions} other sign-ins"
+            }
+        } ?: "Session count unavailable",
             color = BotanicalChrome.muted)
         Text("Counts sign-in credentials, not unique devices. This device stays signed in.",
             color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
         OutlinedButton(onClick = { scope.launch { request() } }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
             Text("Refresh")
         }
-        val snapshot = data
+        val snapshot = data?.takeIf { securityClock() < bulkUntil }
         if (snapshot != null && snapshot.otherSessions > 0 && snapshot.reviewVersion == 1 && snapshot.review != null) {
-            OutlinedButton(onClick = { confirming = snapshot }, enabled = !busy,
+            OutlinedButton(onClick = { if (active() && securityClock() < bulkUntil) confirming = snapshot }, enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
                 Text("Revoke other sessions")
@@ -124,13 +152,14 @@ internal fun AnuxeveSecurityPanel(repository: PulseRepository, owner: String, mo
         if (snapshot != null && snapshot.otherSessions > 0 && (snapshot.reviewVersion != 1 || snapshot.review == null)) {
             Text("Reviewed revocation is unavailable on this server.", color = BotanicalChrome.muted)
         }
-        notice?.let { Text(it, color = BotanicalChrome.muted) }
-        ReviewedSignIns(bound, epoch, data?.review, current = ::active, onChanged = { scope.launch { request() } })
+        notice?.let { Text(it, color = BotanicalChrome.muted,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        ReviewedSignIns(bound, epoch, snapshot?.review, current = ::active, onChanged = { scope.launch { request() } })
         NativeDeletionRequestPanel(bound, epoch, current = ::active)
         NativePasswordChangePanel(bound, epoch, pendingPasswordChange, { pendingPasswordChange = it },
             current = ::active, onChanged = { scope.launch { request() } })
     }
-    confirming?.let { snapshot ->
+    confirming?.takeIf { securityClock() < bulkUntil }?.let { snapshot ->
         AlertDialog(
             onDismissRequest = { confirming = null },
             title = { Text("Revoke other sessions?") },
@@ -286,6 +315,7 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
     val jobs = rememberCoroutineScope()
     var open by remember(account, sessionEpoch) { mutableStateOf(false) }
     var page by remember(account, sessionEpoch) { mutableStateOf<AnuxeveSignIns?>(null) }
+    var pageUntil by remember(account, sessionEpoch) { mutableStateOf(0L) }
     var cursor by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
     var previous by remember(account, sessionEpoch) { mutableStateOf(emptyList<String?>()) }
     var revision by remember(account, sessionEpoch) { mutableStateOf(0) }
@@ -295,9 +325,11 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
     var notice by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
     var error by remember(account, sessionEpoch) { mutableStateOf<String?>(null) }
     val ready = !loading && !revoking
+    fun freshPage() = page?.takeIf { open && current() && pageUntil > securityClock() }
+    fun retirePage() { page = null; pageUntil = 0L; selection = null }
 
     fun firstPage() {
-        cursor = null; previous = emptyList(); page = null; selection = null; revision++
+        cursor = null; previous = emptyList(); retirePage(); revision++
     }
 
     LaunchedEffect(account, sessionEpoch, open, cursor, revision, bulkReview, revoking) {
@@ -305,16 +337,28 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
         val requested = cursor
         loading = true
         error = null
+        retirePage()
+        val expiry = securityClock() + SECURITY_REVIEW_MS
         try {
             val result = account.anuxeveSignIns(requested)
             currentCoroutineContext().ensureActive()
             if (!open || !current() || requested != cursor) return@LaunchedEffect
-            page = result.getOrNull()
-            if (page == null) error = "Sign-ins couldn't be confirmed. Refresh to retry."
-            val target = selection
-            if (target != null && page?.sessions?.contains(target) != true) selection = null
+            page = result.getOrNull()?.takeIf { securityClock() < expiry }
+            pageUntil = if (page == null) 0L else expiry
+            if (page == null) error = if (result.isSuccess) "Sign-in review expired. Refresh sign-ins."
+                else "Sign-ins couldn't be confirmed. Refresh to retry."
         } finally {
             loading = false
+        }
+    }
+
+    LaunchedEffect(pageUntil, revoking) {
+        val expiry = pageUntil
+        if (expiry == 0L || revoking) return@LaunchedEffect
+        delay((expiry - securityClock()).coerceAtLeast(0L))
+        if (pageUntil == expiry && open && current()) {
+            retirePage()
+            error = "Sign-in review expired. Refresh sign-ins."
         }
     }
 
@@ -325,19 +369,21 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
         Text(if (open) "Hide individual sign-ins" else "Review individual sign-ins")
     }
     if (open) {
-        if (loading) Text("Loading sign-ins…", color = BotanicalChrome.muted)
+        if (loading || revoking) Text(if (revoking) "Revoking reviewed sign-in…" else "Loading sign-ins…",
+            color = BotanicalChrome.muted, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         error?.let {
             Text(it, color = MaterialTheme.colorScheme.error)
             TextButton(onClick = { revision++ }, enabled = ready) { Text("Refresh sign-ins") }
             if (cursor != null) TextButton(onClick = { firstPage() }, enabled = ready) { Text("Back to first page") }
         }
         notice?.let { Text(it, color = BotanicalChrome.muted) }
-        page?.let { signed ->
+        freshPage()?.let { signed ->
             Text("The app reports its platform. This doesn’t identify a specific device.",
                 color = BotanicalChrome.muted, style = MaterialTheme.typography.bodySmall)
             if (signed.sessions.none { !it.current } && cursor == null) {
                 Text("No other active sign-ins.", color = BotanicalChrome.muted)
             }
+            Text("Page ${previous.size + 1}", style = MaterialTheme.typography.labelMedium, color = BotanicalChrome.muted)
             for (slot in signed.sessions) {
                 val title = when {
                     slot.current -> "Current sign-in"
@@ -353,29 +399,32 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
                 } else ""
                 Text("Signed in ${signInDate(slot.openedAt)}$platform", color = BotanicalChrome.muted,
                     style = MaterialTheme.typography.bodySmall)
+                Text("Expires ${signInDate(slot.expiresAt)}", color = BotanicalChrome.muted,
+                    style = MaterialTheme.typography.bodySmall)
                 if (!slot.current) {
-                    TextButton(onClick = { selection = slot }, enabled = ready) { Text("Review revocation") }
+                    TextButton(onClick = { if (freshPage()?.sessions?.contains(slot) == true) selection = slot },
+                        enabled = ready) { Text("Review revocation") }
                 }
             }
             if (previous.isNotEmpty() || signed.nextCursor != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (previous.isNotEmpty()) TextButton(onClick = {
-                    selection = null; page = null; cursor = previous.last(); previous = previous.dropLast(1)
+                    retirePage(); cursor = previous.last(); previous = previous.dropLast(1)
                 }, enabled = ready) { Text("Previous") }
                 signed.nextCursor?.let { next ->
                     TextButton(onClick = {
-                        selection = null; page = null; previous = (previous + listOf(cursor)).takeLast(100); cursor = next
+                        retirePage(); previous = (previous + listOf(cursor)).takeLast(100); cursor = next
                     }, enabled = ready) { Text("Next") }
                 }
             }
         }
     }
-    selection?.let { reviewed ->
+    selection?.takeIf { freshPage()?.sessions?.contains(it) == true }?.let { reviewed ->
         AlertDialog(onDismissRequest = { selection = null },
             title = { Text("Revoke this sign-in?") },
             text = { Text("This signs out only the reviewed credential created ${signInDate(reviewed.openedAt)}. Your current sign-in stays active.") },
             confirmButton = {
                 TextButton(enabled = ready, onClick = {
-                    if (!open || !current() || page?.sessions?.contains(reviewed) != true) { selection = null; return@TextButton }
+                    if (!open || !current() || freshPage()?.sessions?.contains(reviewed) != true) { selection = null; return@TextButton }
                     selection = null; revoking = true; notice = null; error = null
                     jobs.launch {
                         try {
@@ -387,7 +436,7 @@ private fun ReviewedSignIns(account: PulseRepository, sessionEpoch: String?, bul
                                 "revoked" -> { notice = "That sign-in is no longer active."; firstPage(); onChanged() }
                                 "expired" -> { notice = "That sign-in had already expired."; firstPage(); onChanged() }
                                 else -> {
-                                    page = null
+                                    retirePage()
                                     notice = "The sign-out wasn't confirmed. Review its current status before retrying."
                                 }
                             }
@@ -445,7 +494,7 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
     }
     Text("Account deletion", color = BotanicalChrome.text, style = MaterialTheme.typography.titleSmall)
     when (receipt?.state) {
-        "pending" -> Text("Request received. Your account has not been deleted.", color = BotanicalChrome.muted)
+        "pending" -> Text("A deletion request is pending. Your account has not been deleted.", color = BotanicalChrome.muted)
         "available" -> TextButton(onClick = { open = true; notice = null }, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
             Text("Request account deletion")
         }
@@ -463,7 +512,7 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("This submits a request. It does not immediately delete your account or cancel a store subscription.")
                 OutlinedTextField(
-                    value = password, onValueChange = { if (it.length <= 256) password = it },
+                    value = password, onValueChange = { if (it.encodeToByteArray().size <= 256) password = it },
                     label = { Text("Current password") }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
@@ -472,7 +521,7 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
         },
         confirmButton = {
             TextButton(enabled = password.isNotEmpty() && !busy, onClick = {
-                if (!current() || busy || password.isEmpty()) return@TextButton
+                if (!current() || busy || password.isEmpty() || receipt?.state != "available") return@TextButton
                 val credential = password
                 val operation = java.util.UUID.randomUUID().toString()
                 password = ""; open = false; busy = true
@@ -488,8 +537,11 @@ private fun NativeDeletionRequestPanel(account: PulseRepository, epoch: String?,
                         if (!current()) return@launch
                         receipt = confirmed
                         failedRead = receipt == null
-                        notice = if (receipt?.state == "pending") null else
-                            "Request not confirmed. Check status before trying again."
+                        notice = when {
+                            confirmed?.state == "pending" && confirmed.operationId == operation -> "This deletion request was received."
+                            confirmed?.state == "pending" -> "A request is already pending. This submission wasn’t confirmed as the source."
+                            else -> "Request not confirmed. Check status before trying again."
+                        }
                     } finally { busy = false }
                 }
             }) { Text("Submit deletion request", color = MaterialTheme.colorScheme.error) }

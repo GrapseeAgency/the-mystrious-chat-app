@@ -2411,6 +2411,12 @@ private fun StoryAudienceSettingsDialog(repository: PulseRepository, owner: Stri
     }
 }
 
+private data class AutoAcceptRuleReview(
+    val rule: app.pulse.protocol.AnuxeveAutoAcceptEntryDto,
+    val cursor: String,
+    val scopeStamp: Long,
+)
+
 @Composable
 private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
     val owner = repository.viewerId ?: return
@@ -2418,109 +2424,188 @@ private fun ConnectionAutoAcceptSettings(repository: PulseRepository) {
     val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
     var expanded by remember(bound, epoch) { mutableStateOf(false) }
     var page by remember(bound, epoch) { mutableStateOf<app.pulse.protocol.AnuxeveAutoAcceptPageDto?>(null) }
-    var after by remember(bound, epoch) { mutableStateOf("") }
+    var cursors by remember(bound, epoch) { mutableStateOf(listOf("")) }
+    val after = cursors.last()
     var reload by remember(bound, epoch) { mutableStateOf(0) }
     var loading by remember(bound, epoch) { mutableStateOf(false) }
     var saving by remember(bound, epoch) { mutableStateOf(false) }
+    var review by remember(bound, epoch) { mutableStateOf<AutoAcceptRuleReview?>(null) }
     var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
     var changeNotice by remember(bound, epoch) { mutableStateOf<String?>(null) }
     var foregroundStamp by remember(bound, epoch) { mutableStateOf(0L) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val ownerLifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val lifecycle by ownerLifecycle.currentStateFlow.collectAsState()
-    fun foreground() = ownerLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+    fun owns() = repository.viewerId == owner && bound.viewerId == owner &&
+        repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey() == epoch
+    fun visible() = owns() && expanded && ownerLifecycle.currentState == androidx.lifecycle.Lifecycle.State.RESUMED
+    fun current(request: AutoAcceptRuleReview) =
+        visible() && request.scopeStamp == foregroundStamp && request.cursor == cursors.last()
+
     DisposableEffect(bound, epoch, ownerLifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) {
                 foregroundStamp++
-                page = null; error = null; changeNotice = null
+                page = null; review = null; error = null; changeNotice = null; loading = false
             }
         }
         ownerLifecycle.addObserver(observer)
         onDispose { ownerLifecycle.removeObserver(observer) }
     }
-    fun owns() = repository.viewerId == owner && bound.viewerId == owner && repository.attachmentSessionKey() == epoch
+
     suspend fun refresh(cursor: String) {
         val stamp = foregroundStamp
         val answer = bound.anuxeveAutoAcceptRules(cursor)
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!owns() || !expanded || !foreground() || after != cursor || stamp != foregroundStamp) return
+        if (!visible() || saving || cursors.last() != cursor || stamp != foregroundStamp) return
         answer.fold(onSuccess = {
             page = it
+            if (review?.rule?.let { reviewed -> it?.rules?.contains(reviewed) != true } == true) {
+                review = null
+                changeNotice = "That rule changed. Review its current state before making another change."
+            }
             error = if (it == null) "Auto-accept management is unavailable on this server." else null
-        }, onFailure = { page = null; error = "Couldn’t refresh auto-accept rules." })
+        }, onFailure = {
+            page = null; review = null; error = "Couldn’t refresh auto-accept rules."
+        })
     }
+
     LaunchedEffect(bound, epoch, expanded, after, reload, saving, lifecycle) {
-        if (!expanded || saving || !owns() ||
-            lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
-        val cursor = after
+        if (!visible() || saving || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED) return@LaunchedEffect
         bound.connectionRefreshes().takeWhile { owns() }.collect {
-            loading = page == null
-            try { refresh(cursor) } finally { if (owns()) loading = false }
+            loading = true
+            try { refresh(after) } finally { if (owns()) loading = false }
             delay(1500)
         }
     }
+
+    fun revoke(request: AutoAcceptRuleReview) {
+        if (!current(request) || saving || loading || error != null || page?.rules?.contains(request.rule) != true) return
+        saving = true; review = null; changeNotice = null
+        scope.launch {
+            try {
+                val reviewedPage = bound.anuxeveAutoAcceptRules(request.cursor).getOrNull()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!current(request)) return@launch
+                if (reviewedPage == null) {
+                    changeNotice = "Couldn’t recheck the rule. No change was sent."
+                    return@launch
+                }
+                if (request.rule !in reviewedPage.rules) {
+                    changeNotice = "That rule is no longer on this page or has changed. No change was sent."
+                    return@launch
+                }
+                val result = bound.setAnuxeveAutoAcceptRule(
+                    request.rule.peerId, "off", request.rule.revision, reviewedPage.operationVersion == 1,
+                ) { current(request) }
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (current(request)) {
+                    val receipt = result.getOrNull()
+                    changeNotice = if (receipt != null && receipt.signal == "off" &&
+                        receipt.revision >= request.rule.revision) {
+                        "Rule turned off."
+                    } else {
+                        "Turning off this rule wasn’t confirmed. Check the current rules before retrying."
+                    }
+                }
+            } finally {
+                if (owns()) {
+                    page = null
+                    loading = false
+                    saving = false
+                    reload++
+                }
+            }
+        }
+    }
+
     if (!owns()) return
     SettingsGroup("Auto-accept rules") {
         Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+            SettingsStaticRow(
+                glyph = "LShieldCheck", title = "One-time approvals",
+                caption = "Set up a rule from someone’s profile. It applies only to their next matching request and only you can see it.",
+            )
             androidx.compose.material3.TextButton(enabled = !saving, onClick = {
-                expanded = !expanded; page = null; after = ""; error = null; changeNotice = null
+                expanded = !expanded; page = null; cursors = listOf("")
+                review = null; error = null; changeNotice = null
             }) {
                 Text(if (expanded) "Hide active rules" else "Review active rules", color = BotanicalChrome.accent)
             }
             if (expanded && lifecycle == androidx.lifecycle.Lifecycle.State.RESUMED) {
-                Text("Set up a one-time rule from someone’s profile. Only you can see your rules.",
-                    color = BotanicalChrome.muted, fontSize = 12.sp)
-                if (loading) Text("Checking rules…", color = BotanicalChrome.muted, fontSize = 12.sp)
-                if (!loading && error == null && page?.rules?.isEmpty() == true) {
-                    Text("No active rules on this page.", color = BotanicalChrome.muted)
+                val headline = when {
+                    saving -> "Checking the reviewed rule and waiting for confirmation…"
+                    changeNotice != null -> changeNotice
+                    loading || page == null && error == null -> "Checking rules…"
+                    page?.rules?.isEmpty() == true && cursors.size == 1 -> "No active rules."
+                    page?.rules?.isEmpty() == true -> "No rules remain on this page. Go back to check earlier rules."
+                    else -> null
                 }
-                page?.rules?.forEach { rule ->
+                headline?.let {
+                    Text(it, color = BotanicalChrome.muted, fontSize = 12.sp,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
+                error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                if (!saving) page?.rules?.forEach { rule ->
                     androidx.compose.runtime.key(rule.peerId) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            SettingsIconTile("LShieldCheck", connectionSignal = rule.signal)
                             Column(Modifier.weight(1f)) {
                                 Text(rule.name.ifBlank { rule.username }, color = BotanicalChrome.text)
                                 Text("@${rule.username} · Next ${connectionSignalName(rule.signal)}",
                                     color = BotanicalChrome.muted, fontSize = 12.sp)
                             }
                             androidx.compose.material3.TextButton(
-                                enabled = !loading && !saving && error == null,
+                                enabled = !loading && error == null,
                                 onClick = {
-                                    if (!owns() || !expanded || !foreground() || saving || loading || error != null ||
-                                        page?.rules?.none { it.peerId == rule.peerId && it.revision == rule.revision && it.signal == rule.signal } != false
-                                    ) return@TextButton
-                                    val stamp = foregroundStamp
-                                    val modern=page?.operationVersion==1
-                                    saving = true; changeNotice = null; page = null
-                                    scope.launch {
-                                        try {
-                                            if (!owns() || !expanded || !foreground() || stamp != foregroundStamp) return@launch
-                                            val result=bound.setAnuxeveAutoAcceptRule(rule.peerId,"off",rule.revision,modern){
-                                                owns()&&expanded&&foreground()&&stamp==foregroundStamp
-                                            }
-                                            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-                                            if (!owns() || !foreground() || stamp != foregroundStamp) return@launch
-                                            changeNotice = if (result.getOrNull() != null) "Rule turned off."
-                                                else "Revocation was not confirmed. Check the rule before retrying."
-                                        } finally { if (owns()) saving = false }
+                                    if (visible() && !loading && !saving && error == null && page?.rules?.contains(rule) == true) {
+                                        review = AutoAcceptRuleReview(rule, cursors.last(), foregroundStamp)
                                     }
                                 },
-                            ) { Text("Turn off") }
+                            ) { Text("Review") }
                         }
                     }
                 }
-                changeNotice?.let { Text(it, color = BotanicalChrome.muted, fontSize = 12.sp) }
-                error?.let { Text(it, color = SubPageInk.Rose400, fontSize = 12.sp) }
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    androidx.compose.material3.TextButton(enabled = !loading && !saving, onClick = { page = null; changeNotice = null; reload++ }) {
-                        Text("Refresh")
-                    }
-                    if (after.isNotEmpty()) androidx.compose.material3.TextButton(
-                        enabled = !loading && !saving, onClick = { page = null; after = "" },
-                    ) { Text("First page") }
+                review?.takeIf { current(it) }?.let { request ->
+                    androidx.compose.material3.AlertDialog(
+                        onDismissRequest = { review = null },
+                        title = { Text("Turn off this rule?") },
+                        text = {
+                            val name = request.rule.name.ifBlank { request.rule.username }
+                            Text("The next ${connectionSignalName(request.rule.signal)} from $name (@${request.rule.username}) won’t be accepted automatically once this change is confirmed.")
+                        },
+                        confirmButton = {
+                            androidx.compose.material3.TextButton(
+                                enabled = !saving && !loading && error == null && page?.rules?.contains(request.rule) == true,
+                                onClick = { revoke(request) },
+                            ) { Text("Turn off rule") }
+                        },
+                        dismissButton = {
+                            androidx.compose.material3.TextButton(onClick = { review = null }) { Text("Keep rule") }
+                        },
+                    )
+                }
+                fun showPage(next: List<String>) {
+                    if (!visible() || loading || saving || next == cursors) return
+                    page = null; review = null; error = null; changeNotice = null; cursors = next
+                }
+                Column {
+                    androidx.compose.material3.TextButton(enabled = !loading && !saving, onClick = {
+                        if (visible() && !loading && !saving) {
+                            page = null; review = null; error = null; changeNotice = null; reload++
+                        }
+                    }) { Text("Refresh rules") }
+                    if (cursors.size > 1) androidx.compose.material3.TextButton(
+                        enabled = !loading && !saving,
+                        onClick = { showPage(cursors.dropLast(1)) },
+                    ) { Text("Previous page") }
                     page?.nextCursor?.let { next ->
                         androidx.compose.material3.TextButton(
-                            enabled = !loading && !saving && error == null, onClick = { page = null; after = next },
+                            enabled = !loading && !saving && error == null,
+                            onClick = { showPage(cursors + next) },
                         ) { Text("Next page") }
                     }
                 }
