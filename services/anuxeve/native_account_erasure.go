@@ -1,0 +1,188 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+	"sort"
+)
+
+type nativeAccountContentBatch struct {
+	AvatarRemoved    bool
+	MessagesRedacted int
+	MessagesRemain   bool
+}
+
+// This is a processing primitive, not an account-deletion endpoint. Intake
+// never approves processing. The future coordinator must fence sign-in,
+// account writes and deferred sends for the duration of all erasure phases.
+func (s *server) eraseNativeAccountContentBatch(ctx context.Context, owner, operation string) (nativeAccountContentBatch, error) {
+	var out nativeAccountContentBatch
+	if owner == "" || !clientIDRE.MatchString(operation) {
+		return nativeAccountContentBatch{}, errors.New("invalid account erasure scope")
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	defer tx.Rollback()
+	if err = lockAccounts(ctx, tx, owner); err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	// No action can be authorized simply by writing a pending receipt.
+	var receipt string
+	err = tx.QueryRowContext(ctx, `SELECT owner_id FROM native_account_deletion_requests
+ WHERE owner_id=$1 AND operation_id=$2 AND processing_started_at IS NOT NULL FOR UPDATE`, owner, operation).Scan(&receipt)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nativeAccountContentBatch{}, errors.New("account content erasure not authorized")
+	}
+	if err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	var authorized bool
+	err = tx.QueryRowContext(ctx, `SELECT NOT EXISTS(SELECT 1 FROM sessions WHERE account_id=$1
+   AND revoked_at IS NULL AND expires_at>clock_timestamp())
+ AND NOT EXISTS(SELECT 1 FROM native_scheduled_messages WHERE owner_id=$1
+   AND sent_at IS NULL AND cancelled_at IS NULL)`, owner).Scan(&authorized)
+	if err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	if !authorized {
+		return nativeAccountContentBatch{}, errors.New("account content erasure not authorized")
+	}
+
+	avatar, err := clearNativeErasedAvatar(ctx, tx, owner)
+	if err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	out.AvatarRemoved = avatar
+	rows, err := tx.QueryContext(ctx, `SELECT m.id,m.room_id FROM messages m
+ WHERE m.sender_id=$1 AND m.native_account_erased_at IS NULL
+ AND NOT EXISTS(SELECT 1 FROM messages child WHERE child.native_parent_id=m.id AND child.deleted_at IS NULL)
+ ORDER BY m.id LIMIT 64 FOR UPDATE OF m`, owner)
+	if err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	type messageTarget struct{ id, room string }
+	var targets []messageTarget
+	for rows.Next() {
+		var target messageTarget
+		if err = rows.Scan(&target.id, &target.room); err != nil {
+			rows.Close()
+			return nativeAccountContentBatch{}, err
+		}
+		targets = append(targets, target)
+	}
+	iterErr := rows.Err()
+	rows.Close()
+	if iterErr != nil {
+		return nativeAccountContentBatch{}, iterErr
+	}
+	rooms := make(map[string]bool)
+	for _, target := range targets {
+		// Thread writers acquire a share lock on the root. Repeat the
+		// descendant check after locking, outside the selection snapshot.
+		// Ordinary message deletion cascades through live replies; this
+		// operation must never apply that cascade to other authors.
+		var hasReplies bool
+		err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM messages
+ WHERE native_parent_id=$1 AND deleted_at IS NULL)`, target.id).Scan(&hasReplies)
+		if err != nil {
+			return nativeAccountContentBatch{}, err
+		}
+		if hasReplies {
+			continue
+		}
+		if err = scrubNativeErasedMessage(ctx, tx, owner, target.id); err != nil {
+			return nativeAccountContentBatch{}, err
+		}
+		rooms[target.room] = true
+		out.MessagesRedacted++
+	}
+	order := make([]string, 0, len(rooms))
+	for room := range rooms {
+		order = append(order, room)
+	}
+	sort.Strings(order)
+	for _, room := range order {
+		if err = s.queueNativeReadPush(ctx, tx, room, ""); err != nil {
+			return nativeAccountContentBatch{}, err
+		}
+	}
+	if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM messages
+ WHERE sender_id=$1 AND native_account_erased_at IS NULL)`, owner).Scan(&out.MessagesRemain); err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nativeAccountContentBatch{}, err
+	}
+	return out, nil
+}
+
+func clearNativeErasedAvatar(ctx context.Context, tx *sql.Tx, owner string) (bool, error) {
+	result, err := tx.ExecContext(ctx, `UPDATE accounts SET
+ cover_path=CASE WHEN cover_path=avatar_path THEN NULL ELSE cover_path END,
+ avatar_path=NULL,revision=revision+1 WHERE id=$1 AND avatar_path IS NOT NULL`, owner)
+	if err != nil {
+		return false, err
+	}
+	n, err := result.RowsAffected()
+	if err != nil {
+		return false, err
+	}
+	// Keep a distinct cover and shared group photos outside the avatar
+	// phase, but remove obsolete personal assets and cached write receipts.
+	for _, query := range []string{
+		`DELETE FROM profile_media p USING accounts a WHERE a.id=$1 AND p.owner_id=a.id
+ AND coalesce(a.cover_path,'') NOT LIKE '/api/uploads/'||p.id||'.%'`,
+		"DELETE FROM native_profile_operations WHERE account_id=$1",
+	} {
+		if _, err = tx.ExecContext(ctx, query, owner); err != nil {
+			return false, err
+		}
+	}
+	if n > 0 {
+		if _, err = tx.ExecContext(ctx, "INSERT INTO account_events(account_id) VALUES($1)", owner); err != nil {
+			return false, err
+		}
+	}
+	return n > 0, nil
+}
+
+func scrubNativeErasedMessage(ctx context.Context, tx *sql.Tx, owner, id string) error {
+	result, err := tx.ExecContext(ctx, `UPDATE messages SET body='Deleted message',effect='none',
+ deleted_at=coalesce(deleted_at,clock_timestamp()),native_account_erased_at=clock_timestamp(),
+ edited_at=clock_timestamp(),revision=revision+1,file_name=NULL,media_type=NULL,media_size=NULL,
+ pinned_at=NULL,pinned_by=NULL,native_kind=NULL,native_rich_payload=NULL,duration_ms=NULL,
+ reply_to_id=NULL,native_view_once=false,native_viewed_at=NULL,native_viewed_by=NULL,
+ native_view_grant_hash=NULL,native_view_session_hash=NULL,native_view_grant_until=NULL,
+ request_digest=NULL,native_request_digest=NULL WHERE id=$1 AND sender_id=$2 AND native_account_erased_at IS NULL`, id, owner)
+	if err != nil {
+		return err
+	}
+	n, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n != 1 {
+		return errors.New("account erasure message changed")
+	}
+	// Keep Mask binding: removing it would reveal the sender's real
+	// profile on a marker even though the original was anonymous.
+	for _, query := range []string{
+		"DELETE FROM message_media WHERE message_id=$1",
+		"DELETE FROM native_push_outbox WHERE message_id=$1",
+		"DELETE FROM native_message_polls WHERE message_id=$1",
+		"DELETE FROM native_message_reactions WHERE message_id=$1",
+		"DELETE FROM native_message_mentions WHERE message_id=$1",
+	} {
+		if _, err = tx.ExecContext(ctx, query, id); err != nil {
+			return err
+		}
+	}
+	// Consumed chat uploads can retain an independent payload. A
+	// separate Story reference is outside this phase.
+	_, err = tx.ExecContext(ctx, `UPDATE native_story_uploads SET payload=NULL
+ WHERE message_id=$1 AND owner_id=$2 AND story_id IS NULL`, id, owner)
+	return err
+}

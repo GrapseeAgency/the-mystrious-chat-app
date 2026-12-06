@@ -2051,3 +2051,15 @@ CREATE TABLE IF NOT EXISTS native_account_deletion_requests (
  operation_id text NOT NULL CHECK (operation_id ~ '^[A-Za-z0-9_-]{16,128}$'),
  requested_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
+
+BEGIN;
+-- Intake cannot set this state. No public route or service worker starts
+-- processing until the full account lifecycle has an approved coordinator.
+ALTER TABLE native_account_deletion_requests ADD COLUMN IF NOT EXISTS processing_started_at timestamptz;
+
+-- Distinguish thoroughly scrubbed rows from legacy soft deletes, which
+-- may still have rich metadata or related payload rows.
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS native_account_erased_at timestamptz;
+CREATE INDEX IF NOT EXISTS messages_native_account_erasure_idx ON messages(sender_id,id)
+ WHERE native_account_erased_at IS NULL;
+COMMIT;

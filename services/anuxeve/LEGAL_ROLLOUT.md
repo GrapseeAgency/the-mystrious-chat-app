@@ -91,3 +91,28 @@ Link this HTTPS page in store metadata only after authorized deployment, a
 working erasure process, and an approved recovery or support route for users
 who no longer know their sign-in password. The page itself cannot finish
 erasure, cancel store billing, or erase copies someone already received.
+
+### Account content processing (not enabled)
+
+For the approved product behavior, the account's profile photo and authored
+message payloads should be erased; other people's messages must be preserved.
+There is a private, bounded processing primitive for the avatar and eligible
+direct and group messages. A pending receipt cannot invoke it: the matching
+request must enter authorized processing, with sessions already revoked
+and deferred sends cancelled. No HTTP endpoint, service worker, operator
+command, or configuration switch starts this processing.
+
+The avatar path and personal image bytes are retired together, preserving a
+different cover and shared group photos. Eligible message rows keep only the
+existing deleted-message marker and structural identity; message media,
+poll text, rich payload, one-use media grants and queued alerts are removed.
+Mask linkage is preserved so an existing anonymous marker cannot expose the
+author. An authored root with still-live replies is deferred because the
+ordinary deletion trigger and native caches cascade through the whole
+thread. Do not mark this stage complete if deferred messages remain.
+
+Full erasure still needs a lifecycle coordinator to fence new sign-ins,
+in-flight writes and deferred sends; a thread-preserving strategy for
+authored roots with other people's replies; coverage for public and community
+messages and their moderation evidence, shared references, backups, and
+other personal data; and an approved retention and completion process.
