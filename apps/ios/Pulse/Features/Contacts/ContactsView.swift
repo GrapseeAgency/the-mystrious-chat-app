@@ -643,6 +643,7 @@ struct AnuxeveExplorePanel: View {
     }
     @State private var reviewedScope: ExploreScope?
     @State private var scopeGeneration = UUID()
+    @State private var settingsRead=UUID()
     private var exploreScope: ExploreScope? {
         let api = session.api
         guard session.viewer?.id == api.userId, let token = api.authToken, !token.isEmpty else { return nil }
@@ -820,8 +821,13 @@ struct AnuxeveExplorePanel: View {
                 }
             }
         }
-        .task(id:"\(scopeGeneration):\(opened):\(retry)"){
-            if opened && (!currentSettings || confirmed==nil || retry>0){await load()}
+        .task(id:"\(scopeGeneration):\(opened):\(retry):\(saveIntent != nil):\(scenePhase)"){
+            guard opened,scenePhase == .active,saveIntent==nil else{return}
+            while !Task.isCancelled,opened,scenePhase == .active,saveIntent==nil {
+                await load()
+                if unsupported{return}
+                do{try await Task.sleep(for:.seconds(15))}catch{return}
+            }
         }
         .task(id:request){await browse(request)}
         .task(id:profileTap){await confirmProfileTap(profileTap)}
@@ -837,6 +843,12 @@ struct AnuxeveExplorePanel: View {
             if let profileTap, profileTap.query != latest { self.profileTap = nil }
         }
         .task(id:saveIntent){await save()}
+        .onChange(of:scenePhase){_,phase in
+            if phase != .active {
+                settingsRead=UUID();confirmed=nil;supportsRegionFilter=false;supportsSaveProof=false
+                saveIntent=nil;retireDirectory()
+            }
+        }
         .onChange(of: exploreScope) { _, _ in
             scopeGeneration = UUID()
             resetExplore()
@@ -851,25 +863,36 @@ struct AnuxeveExplorePanel: View {
             client.baseURL == session.api.baseURL && client.authToken?.isEmpty == false && client.authToken == session.api.authToken
     }
     private func resetExplore() {
+        settingsRead=UUID()
         reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
         error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false;supportsSaveProof=false
         profileTap=nil;profileError=nil;profileErrorQuery=nil
         query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
+    private func retireDirectory(){
+        page=nil;pageIdentity=nil;pageError=nil;profileTap=nil;profileError=nil;profileErrorQuery=nil;after=""
+    }
     private func load() async{
         let gen=session.sessionGeneration,client=session.api
-        guard current(gen,client), let scope = exploreScope else { return }
-        if !currentSettings { resetExplore() }
-        else if confirmed==nil { error=nil;unsupported=false }
+        guard current(gen,client),opened,scenePhase == .active,let scope=exploreScope else{return}
+        if !currentSettings{resetExplore()}
+        let ticket=UUID()
+        settingsRead=ticket
         do{
             let r=try await client.anuxeveDiscoverySettings()
-            guard current(gen,client) else{return}
-            confirmed=r?.preference;supportsRegionFilter=r?.canShareWorldwideRegion==true;supportsSaveProof=r?.saveOperationVersion==1
+            guard current(gen,client),settingsRead==ticket,opened,scenePhase == .active else{return}
+            let next=r?.preference
+            if confirmed != next{
+                retireDirectory()
+                if next?.visibility != "global"{regionInput="";regionQuery=nil}
+            }
+            confirmed=next;supportsRegionFilter=r?.canShareWorldwideRegion==true;supportsSaveProof=r?.saveOperationVersion==1
             error=nil;unsupported=r==nil;reviewedScope=scope
             requiresProof=requiresProof || r?.resultProofVersion==1
         }catch{
-            if current(gen,client){
-                confirmed=nil;page=nil;unsupported=false;self.error="Couldn’t load discovery settings."
+            if current(gen,client),settingsRead==ticket,opened,scenePhase == .active{
+                confirmed=nil;supportsRegionFilter=false;supportsSaveProof=false;retireDirectory()
+                unsupported=false;self.error="Couldn’t load discovery settings."
                 reviewedScope=scope
             }
         }
@@ -947,7 +970,7 @@ struct AnuxeveExplorePanel: View {
             if !Task.isCancelled{saveIntent=nil}
             return
         }
-        saveError=nil
+        settingsRead=UUID();saveError=nil
         let gen=session.sessionGeneration,client=session.api
         defer{if current(gen,client),saveIntent==pref{saveIntent=nil}}
         do{
@@ -956,7 +979,7 @@ struct AnuxeveExplorePanel: View {
                 submitted.worldwideRegion=(pref.worldwideRegion ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
             }
             let r=try await client.anuxeveDiscoverySave(submitted,reviewedOperation:supportsSaveProof){
-                current(gen,client)&&scenePhase == .active&&currentSettings&&saveIntent==pref
+                current(gen,client)&&opened&&scenePhase == .active&&currentSettings&&saveIntent==pref
             }
             guard current(gen,client),scenePhase == .active,saveIntent==pref else{return}
             confirmed=r.preference;supportsRegionFilter=r.canShareWorldwideRegion==true;supportsSaveProof=r.saveOperationVersion==1

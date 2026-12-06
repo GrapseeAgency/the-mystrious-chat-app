@@ -50,6 +50,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var unavailable by remember(bound,epoch){mutableStateOf(false)}
     var busy by remember(bound,epoch){mutableStateOf(false)}
     var retry by remember(bound,epoch){mutableStateOf(0)}
+    var settingsRead by remember(bound,epoch){mutableLongStateOf(0L)}
     var browseRetry by remember(bound,epoch){mutableStateOf(0)}
     var input by remember(bound,epoch){mutableStateOf("")}
     var query by remember(bound,epoch){mutableStateOf("")}
@@ -73,18 +74,47 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         while (current()) delay(250)
         close()
     }
+    fun retireDirectory(){
+        page=null;pageIdentity=null;pageError=null;profileTap=null;profileError=null;after=""
+    }
+    DisposableEffect(lifecycle,bound,epoch){
+        val observer=LifecycleEventObserver{_,event->
+            if(event==Lifecycle.Event.ON_PAUSE){
+                settingsRead++;confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;unavailable=false
+                retireDirectory()
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose{lifecycle.removeObserver(observer)}
+    }
     suspend fun load(){
-        if(!current())return
+        if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        val ticket=++settingsRead
         val result=bound.anuxeveDiscoverySettings()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if(!current())return
-        result.fold(onSuccess={confirmed=it?.preference;supportsRegionFilter=it?.canShareWorldwideRegion==true
+        if(!current()||settingsRead!=ticket||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
+        result.fold(onSuccess={
+                val next=it?.preference
+                if(confirmed!=next){retireDirectory();if(next?.visibility!="global"){regionInput="";regionQuery=null}}
+                confirmed=next;supportsRegionFilter=it?.canShareWorldwideRegion==true
                 supportsSaveProof=it?.saveOperationVersion==1
                 unavailable=it==null
-                requiresProof=requiresProof||it?.resultProofVersion==1;error=null},
-            onFailure={confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;page=null;unavailable=false;error="Couldn’t load discovery settings."})
+                requiresProof=requiresProof||it?.resultProofVersion==1;error=null
+            },onFailure={
+                confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;retireDirectory()
+                unavailable=false;error="Couldn’t load discovery settings."
+            })
     }
-    LaunchedEffect(bound, epoch, retry) { if (confirmed == null || retry > 0) { error=null;unavailable=false;load() } }
+    LaunchedEffect(bound,epoch,retry,busy,lifecycle){
+        if(busy)return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED){
+            while(current()&&!busy){
+                load()
+                if(unavailable)break
+                delay(15_000)
+            }
+        }
+    }
     val saved=confirmed
     val browse=saved?.takeIf{!busy&&it.visibility!="off"&&lifecycleState.isAtLeast(Lifecycle.State.RESUMED)}?.let{pref->
         ExploreQuery(pref.visibility,pref.revision,query,regionQuery.takeIf{pref.visibility=="global"&&supportsRegionFilter},after,browseRetry,pref.revision.takeIf{requiresProof})
@@ -220,7 +250,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 Button(enabled=canSave,onClick={
                     if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)||
                        confirmed?.revision!=pref.revision)return@Button
-                    busy=true;saveError=null
+                    settingsRead++;busy=true;saveError=null
                     scope.launch{
                         try{
                             val submitted=if(supportsRegionFilter&&pref.visibility=="global")
@@ -228,7 +258,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                             val result=bound.anuxeveDiscoverySave(submitted,supportsSaveProof){
                                 current()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&confirmed?.revision==submitted.revision
                             }
-                            if(!current())return@launch
+                            if(!current()||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@launch
                             result.fold(onSuccess={confirmed=it.preference;supportsRegionFilter=it.canShareWorldwideRegion;supportsSaveProof=it.saveOperationVersion==1;requiresProof=requiresProof||it.resultProofVersion==1;draft=null;page=null;after="";query="";input="";
                                 regionInput="";regionQuery=null},onFailure={saveError="Privacy change not confirmed. Review your settings before retrying.";load()})
                         }finally{busy=false}
