@@ -2492,3 +2492,37 @@ CREATE OR REPLACE FUNCTION anuxeve_group_archive_admission_visible(target_room t
  );
 $archive_visibility$;
 COMMIT;
+
+-- The archive remains separate from normal chat, attachments, search, push,
+-- receipts and exports. It has no automatic population or activation.
+BEGIN;
+CREATE TABLE IF NOT EXISTS native_group_archive_text (
+ room_id text NOT NULL,
+ source_order integer NOT NULL CHECK(source_order BETWEEN 1 AND 100000),
+ message_id text NOT NULL UNIQUE CHECK(message_id ~ '^[0-9a-f]{32}$'),
+ sender_id text NOT NULL,
+ created_at timestamptz NOT NULL CHECK(isfinite(created_at)),
+ retained_until timestamptz NOT NULL CHECK(isfinite(retained_until) AND retained_until>created_at),
+ body text NOT NULL CHECK(char_length(body) BETWEEN 1 AND 8000 AND octet_length(body)<=32000),
+ PRIMARY KEY(room_id,source_order),
+ FOREIGN KEY(room_id,sender_id) REFERENCES native_group_archive_audience(room_id,account_id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS native_group_archive_text_sender_idx ON native_group_archive_text(sender_id,room_id);
+CREATE INDEX IF NOT EXISTS native_group_archive_text_retention_idx ON native_group_archive_text(retained_until,room_id,source_order);
+
+CREATE OR REPLACE FUNCTION anuxeve_guard_group_archive_text() RETURNS trigger LANGUAGE plpgsql AS $archive_text$
+DECLARE sealed timestamptz;
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  RAISE EXCEPTION 'archived group text may not be rewritten';
+ END IF;
+ SELECT sealed_at INTO sealed FROM native_group_archive_scope WHERE room_id=NEW.room_id FOR UPDATE;
+ IF NOT FOUND OR sealed IS NOT NULL THEN
+  RAISE EXCEPTION 'archive scope is not open for staging';
+ END IF;
+ RETURN NEW;
+END $archive_text$;
+DROP TRIGGER IF EXISTS anuxeve_guard_group_archive_text ON native_group_archive_text;
+CREATE TRIGGER anuxeve_guard_group_archive_text BEFORE INSERT OR UPDATE ON native_group_archive_text
+ FOR EACH ROW EXECUTE FUNCTION anuxeve_guard_group_archive_text();
+COMMIT;

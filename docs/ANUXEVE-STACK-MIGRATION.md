@@ -297,6 +297,11 @@ Sealing requires the reviewed group's full current, unblocked roster and
 the exact join admission for each member. A sealed audience cannot expand.
 Leaving, removal, replacement of a join admission, a current room block,
 or room retirement denies access. The destination checker reports if
-these schema guards are missing. There is no archive payload store,
-serving route, or importer behind this guard yet; ordinary messaging is
+these schema guards are missing. A separate, empty text store and an unregistered read-only handler sit behind
+this guard. The handler requires a current session and matching reviewed
+admission, pages by preserved source order, and omits expired text and text
+authored by an account in deletion processing. It does not send push, add
+read receipts, or join live search/export. Retention expiry hides rows; the
+deletion lifecycle still needs a purge/reconciliation policy before activation.
+There is no importer or registered serving route; ordinary messaging is
 unaffected.
