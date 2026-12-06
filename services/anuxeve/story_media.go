@@ -61,6 +61,8 @@ func (s *server) publishStoryMedia(w http.ResponseWriter,r *http.Request)error{
   if err=tx.Commit();err!=nil{return err};respond(w,200,map[string]any{"ownerId":owner,"story":old});return nil
  }
  if !errors.Is(err,sql.ErrNoRows){return err}
+ // Preserve exact submitted-byte receipts; store a same-size sanitized copy.
+ if kind=="video/mp4"{data,err=stripStoryMP4UserMetadata(data);if err!=nil{return fail(415,"Choose a playable MP4 Story video.")}}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err}
  if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
  id,err:=randomHex(16);if err!=nil{return err}
@@ -81,6 +83,7 @@ func (s *server) readStoryMedia(w http.ResponseWriter,r *http.Request)error{
  err=tx.QueryRowContext(ctx,"SELECT m.media_type,m.payload FROM story_media m JOIN stories s ON s.id=m.story_id WHERE s.id=$2 AND "+storyAllowed,owner,r.PathValue("story")).Scan(&kind,&data)
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Story media unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
+ if kind=="video/mp4"{data,err=stripStoryMP4UserMetadata(data);if err!=nil{return fail(404,"Story video unavailable.")}}
  w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
  w.Header().Set("X-Content-Type-Options","nosniff");w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox")
  w.Header().Set("Content-Type",kind)

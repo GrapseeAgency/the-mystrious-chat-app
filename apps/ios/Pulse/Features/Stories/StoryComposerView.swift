@@ -748,6 +748,79 @@ struct StoryComposerView: View {
 }
 
 
+
+// Match the Story service's scrub and preserve the file's media offsets,
+// orientation, timing and quality. Only recognized container boxes are removed.
+nonisolated private func stripStoryMP4UserMetadata(_ source: Data) throws -> Data {
+    let invalid = CocoaError(.fileReadCorruptFile)
+    var output = source
+    var seen = 0
+    var hasType = false, hasMovie = false, hasMedia = false
+    try source.withUnsafeBytes { (input: UnsafeRawBufferPointer) in
+        try output.withUnsafeMutableBytes { (bytes: UnsafeMutableRawBufferPointer) in
+            func bigEndian(_ offset: Int, _ count: Int) -> UInt64 {
+                var value: UInt64 = 0
+                for n in 0..<count { value = (value << 8) | UInt64(input[offset + n]) }
+                return value
+            }
+            func walk(_ start: Int, _ end: Int, _ depth: Int) throws {
+                guard depth <= 8 else { throw invalid }
+                var offset = start
+                while offset < end {
+                    seen += 1
+                    guard seen <= 16384, end - offset >= 8 else { throw invalid }
+                    let kind = bigEndian(offset + 4, 4)
+                    var header = 8
+                    var size = bigEndian(offset, 4)
+                    if size == 0 {
+                        size = UInt64(end - offset)
+                    } else if size == 1 {
+                        guard end - offset >= 16 else { throw invalid }
+                        header = 16
+                        size = bigEndian(offset + 8, 8)
+                    }
+                    guard size >= UInt64(header), size <= UInt64(end - offset) else { throw invalid }
+                    let next = offset + Int(size), payload = offset + header
+                    if depth == 0 {
+                        switch kind {
+                        case 0x66747970: hasType = true // ftyp
+                        case 0x6d6f6f76: hasMovie = true // moov
+                        case 0x6d646174: hasMedia = true // mdat
+                        default: break
+                        }
+                    }
+                    switch kind {
+                    case 0x6d6f6f76, 0x7472616b, 0x6d646961: // moov, trak, mdia
+                        try walk(payload, next, depth + 1)
+                    default: break
+                    }
+                    let remove: Bool
+                    switch kind {
+                    case 0x75647461, 0x6d657461, 0x6c6f6369, 0xa978797a, 0x584d505f: // udta, meta, loci, ©xyz, XMP_
+                        remove = true
+                    case 0x75756964: // XMP's UUID; other UUID boxes are preserved.
+                        guard next - payload >= 16 else { throw invalid }
+                        remove = bigEndian(payload, 8) == 0xbe7acfcb97a942e8 &&
+                            bigEndian(payload + 8, 8) == 0x9c71999491e3afac
+                    default: remove = false
+                    }
+                    if remove {
+                        bytes[offset + 4] = 0x66
+                        bytes[offset + 5] = 0x72
+                        bytes[offset + 6] = 0x65
+                        bytes[offset + 7] = 0x65
+                        for index in payload..<next { bytes[index] = 0 }
+                    }
+                    offset = next
+                }
+            }
+            try walk(0, input.count, 0)
+        }
+    }
+    guard hasType, hasMovie, hasMedia else { throw invalid }
+    return output
+}
+
 private struct PickedStoryMP4: Transferable, Sendable {
     let bytes: Data
 
@@ -774,7 +847,7 @@ private struct PickedStoryMP4: Transferable, Sendable {
                 bytes.append(chunk)
             }
             guard !bytes.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
-            return PickedStoryMP4(bytes: bytes)
+            return PickedStoryMP4(bytes: try stripStoryMP4UserMetadata(bytes))
         }
     }
 }

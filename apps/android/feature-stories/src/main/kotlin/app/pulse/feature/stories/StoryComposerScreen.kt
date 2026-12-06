@@ -658,14 +658,27 @@ private suspend fun readStoryMP4(context: Context, uri: Uri): ByteArray = withCo
         }
     }
     require(output.size() > 0) { "The selected video is empty." }
+    val bytes = stripStoryMP4UserMetadata(output.toByteArray())
     val checker = android.media.MediaMetadataRetriever()
+    val exactBytes = object : android.media.MediaDataSource() {
+        override fun getSize(): Long = bytes.size.toLong()
+        override fun close() = Unit
+        override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
+            if (size == 0) return 0
+            if (position < 0 || position >= bytes.size.toLong()) return -1
+            val start = position.toInt()
+            val count = minOf(size, bytes.size - start)
+            bytes.copyInto(buffer, offset, start, start + count)
+            return count
+        }
+    }
     try {
-        checker.setDataSource(context, uri)
+        checker.setDataSource(exactBytes)
         require(checker.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_HAS_VIDEO) == "yes") {
             "This file has no playable video track."
         }
     } finally {
         checker.release()
     }
-    output.toByteArray()
+    bytes
 }

@@ -1,6 +1,7 @@
 package main
 
 import(
+ "bytes"
  "context"
  "crypto/hmac"
  "crypto/sha256"
@@ -331,6 +332,8 @@ func (s *server) nativeUploadMedia(w http.ResponseWriter,r *http.Request,storyVi
   return nil
  }
  if !errors.Is(err,sql.ErrNoRows){return err}
+ // Preserve exact submitted-byte receipts; store a same-size sanitized copy.
+ if storyVideo{data,err=stripStoryMP4UserMetadata(data);if err!=nil{return fail(415,"Choose a playable MP4 Story video.")}}
  now:=time.Now().UTC();q,err:=quotaAt(ctx,tx,owner,now);if err!=nil{return err};if q.RemainingBytes!=nil&&int64(len(data))>*q.RemainingBytes{return fail(429,"Daily upload allowance exhausted.")}
  id,err:=randomHex(16);if err!=nil{return err}
  if _,err=tx.ExecContext(ctx,"INSERT INTO native_story_uploads(id,owner_id,client_key,digest,media_type,payload,size_bytes) VALUES($1,$2,$3,$4,$5,$6,$7)",id,owner,b.ClientKey,digest,kind,data,len(data));err!=nil{return err}
@@ -355,7 +358,13 @@ func (s *server) nativeStoryUploadRead(w http.ResponseWriter,r *http.Request)err
  if errors.Is(err,sql.ErrNoRows){err=tx.QueryRowContext(ctx,"SELECT m.media_type,a.payload FROM native_story_uploads n JOIN messages m ON m.id=n.message_id JOIN message_media a ON a.message_id=m.id JOIN rooms r ON r.id=m.room_id WHERE n.id=$2 AND "+nativeRoomVisible("$1")+" AND "+nativeLiveOrdinaryAttachment,owner,id).Scan(&kind,&data)}
  if errors.Is(err,sql.ErrNoRows){return fail(404,"Photo unavailable.")};if err!=nil{return err}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");if raw!=id+"."+nativeMediaExt(kind){return fail(404,"Attachment unavailable.")};w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox");if strings.HasPrefix(kind,"application/")||strings.HasPrefix(kind,"text/"){w.Header().Set("Content-Disposition","attachment")};w.Header().Set("Content-Type",kind);w.WriteHeader(200);_,_=w.Write(data);return nil
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization");w.Header().Set("X-Content-Type-Options","nosniff");if raw!=id+"."+nativeMediaExt(kind){return fail(404,"Attachment unavailable.")};w.Header().Set("Content-Security-Policy","default-src 'none'; sandbox");if strings.HasPrefix(kind,"application/")||strings.HasPrefix(kind,"text/"){w.Header().Set("Content-Disposition","attachment")};w.Header().Set("Content-Type",kind)
+ if kind=="video/mp4"{
+  data,err=stripStoryMP4UserMetadata(data)
+  if err!=nil{return fail(404,"Story video unavailable.")}
+  http.ServeContent(w,r,"story.mp4",time.Time{},bytes.NewReader(data));return nil
+ }
+ w.WriteHeader(200);_,_=w.Write(data);return nil
 }
 func expandedNativeStoryMusic(track string)bool{return oneOf(track,"rainlight","emberwood")}
 
@@ -464,6 +473,8 @@ func (s *server) nativePublishStory(w http.ResponseWriter,r *http.Request)error{
   };if err!=nil{return err}
   if kind==nil||video&&*kind!="video/mp4"||!video&&!oneOf(*kind,"image/jpeg","image/png","image/webp"){return fail(415,"Story media type mismatch.")}
   if mediaPath!=uploadID+"."+nativeMediaExt(*kind){return fail(400,"Story upload path mismatch.")}
+  // A draft accepted before container sanitization may still be staged.
+  if video{bytes,err=stripStoryMP4UserMetadata(bytes);if err!=nil{return fail(415,"Choose a playable MP4 Story video.")}}
  }
  id,err:=randomHex(16);if err!=nil{return err};caption:=b.Caption;if caption==""{caption=" "}
  if _,err=tx.ExecContext(ctx,"INSERT INTO stories(id,author_id,client_id,caption,background,music,visibility,media_type,media_size,sticker,visual_filter) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)",id,owner,b.ClientID,caption,b.Background,b.Music,visibility,kind,size,b.VideoSticker,b.VideoFilter);err!=nil{return err}
