@@ -291,14 +291,14 @@ func(s *server) nativeMessages(w http.ResponseWriter,r *http.Request)error{
   for _,k:=range []string{"after","since"}{if v:=q.Get(k);v!=""{at,e:=time.Parse(time.RFC3339Nano,v);if e!=nil{return fail(400,"Invalid history boundary.")};if at.After(since){since=at}}}
   if utf8.RuneCountInString(search)>200{return fail(400,"Search too long.")}
   if search!=""{limit=min(limit,100)}
-  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND (NOT $2 OR ($3='' AND created_at<$4) OR ($3<>'' AND (created_at,id)<($4,$3))) AND (NOT $5 OR created_at>$6) AND ($7='' OR (NOT m.native_view_once AND "+liveMessage+" AND (strpos(lower(body),lower($7))>0 OR strpos(lower(coalesce(file_name,'')),lower($7))>0))) AND ($9='' OR native_topic_id=$9) ORDER BY created_at DESC,id DESC LIMIT $8",room,beforeRaw!="",key,before,!since.IsZero(),since,search,limit+1,topic)
+  rows,err=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND (NOT $2 OR ($3='' AND created_at<$4) OR ($3<>'' AND (created_at,id)<($4,$3))) AND (NOT $5 OR created_at>$6) AND ($7='' OR (NOT m.native_view_once AND "+liveMessage+" AND "+nativeSearchableMessage+" AND (strpos(lower(body),lower($7))>0 OR strpos(lower(coalesce(file_name,'')),lower($7))>0))) AND ($9='' OR native_topic_id=$9) ORDER BY created_at DESC,id DESC LIMIT $8",room,beforeRaw!="",key,before,!since.IsZero(),since,search,limit+1,topic)
  }
  if err!=nil{return err};items:=[]message{};for rows.Next(){v,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,v)};err=rows.Err();rows.Close();if err!=nil{return err}
  more:=len(items)>limit;if more{items=items[:limit]}
  result:=map[string]any{"historyScopeVersion":1,"ownerId":owner,"conversationId":room,"hasMore":more};var total int64
  if syncMode{result["syncVersion"]=1;result["nextSyncCursor"]=nil;if more{last:=items[len(items)-1];cursor.AfterAt=last.CreatedAt;cursor.AfterID=last.ID;result["nextSyncCursor"]=s.encodeNativeSync(cursor)};total=int64(len(items))}else{
   for i,j:=0,len(items)-1;i<j;i,j=i+1,j-1{items[i],items[j]=items[j],items[i]}
-  err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR (NOT m.native_view_once AND "+liveMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0))) AND ($3='' OR native_topic_id=$3)",room,search,topic).Scan(&total);if err!=nil{return err}
+  err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND ($2='' OR (NOT m.native_view_once AND "+liveMessage+" AND "+nativeSearchableMessage+" AND (strpos(lower(body),lower($2))>0 OR strpos(lower(coalesce(file_name,'')),lower($2))>0))) AND ($3='' OR native_topic_id=$3)",room,search,topic).Scan(&total);if err!=nil{return err}
   if search!=""{result["hasMore"]=false}
  }
  out:=[]map[string]any{};for _,m:=range items{v,e:=nativeMessage(ctx,tx,room,owner,m);if e!=nil{return e};out=append(out,v)}

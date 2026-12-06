@@ -4841,7 +4841,7 @@ private struct MirrorSignedRoomSearch: View {
                                 Button {
                                     guard active, confirmedQuery == key.query,
                                           results.contains(hit), hit.isVisibleSearchHit(), let revision = resultRevisions[hit.id],
-                                          session.acceptsSyncMessage(hit.id, startedAt: revision) else { return }
+                                          session.acceptsPrivateSearchHit(hit, startedAt: revision) else { return }
                                     onOpen(hit)
                                 } label: {
                                     VStack(alignment: .leading, spacing: 3) {
@@ -4878,7 +4878,7 @@ private struct MirrorSignedRoomSearch: View {
         .onReceive(session.messageVisibilityClock) { _ in
             results.removeAll { hit in
                 guard let revision = resultRevisions[hit.id] else { return true }
-                return !session.acceptsSyncMessage(hit.id, startedAt: revision)
+                return !session.acceptsPrivateSearchHit(hit, startedAt: revision)
             }
         }
         .onReceive(session.inboxSnapshots) { rooms in
@@ -4919,7 +4919,7 @@ private struct MirrorSignedRoomSearch: View {
                 return
             }
             if let cursor { consumed.insert(cursor) }
-            let eligible = incoming.filter { session.acceptsSyncMessage($0.id, startedAt: watermark) }
+            let eligible = incoming.filter { session.acceptsPrivateSearchHit($0, startedAt: watermark) }
             for hit in eligible { resultRevisions[hit.id] = watermark }
             results.append(contentsOf: eligible)
             next = page.nextCursor

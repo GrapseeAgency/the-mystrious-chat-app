@@ -8,7 +8,7 @@ import(
  "time"
 )
 // A live child is not independently accessible after its thread root is gone.
-const livePinnedThreadRoot = `(m.native_parent_id IS NULL OR EXISTS (
+const liveNativeThreadRoot = `(m.native_parent_id IS NULL OR EXISTS (
  SELECT 1 FROM messages parent WHERE parent.id=m.native_parent_id AND parent.room_id=m.room_id
   AND parent.native_parent_id IS NULL AND parent.deleted_at IS NULL
   AND (parent.expires_at IS NULL OR parent.expires_at>now())
@@ -42,7 +42,7 @@ func(s *server) pinnedMessages(w http.ResponseWriter,r *http.Request)error{
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeUser(r,owner);err!=nil{return err};ctx:=r.Context();room:=r.PathValue("room")
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
- rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND NOT m.native_view_once AND "+liveMessage+" AND "+livePinnedThreadRoot+" ORDER BY pinned_at,id LIMIT 101",room)
+ rows,err:=tx.QueryContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND NOT m.native_view_once AND "+liveMessage+" AND "+liveNativeThreadRoot+" ORDER BY pinned_at,id LIMIT 101",room)
  if err!=nil{return err};items:=[]message{}
  for rows.Next(){m,e:=scanMessage(rows);if e!=nil{rows.Close();return e};items=append(items,m)};err=rows.Err();rows.Close();if err!=nil{return err}
  complete:=len(items)<=100
@@ -76,12 +76,12 @@ func(s *server) changeMessagePinState(w http.ResponseWriter,r *http.Request,revi
  if expected,provided:=r.URL.Query()["conversationId"];provided&&(len(expected)!=1||expected[0]!=room){return fail(404,"Message unavailable.")}
  if err=lockRoom(ctx,tx,r,owner,room,false);err!=nil{return err}
  if err=requireUnmaskedGroupAction(ctx,tx,room,owner);err!=nil{return err}
- m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage+" AND "+livePinnedThreadRoot+" FOR UPDATE",id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
+ m,err:=scanMessage(tx.QueryRowContext(ctx,"SELECT "+messageColumns+" FROM messages m WHERE id=$1 AND room_id=$2 AND NOT m.native_view_once AND "+liveMessage+" AND "+liveNativeThreadRoot+" FOR UPDATE",id,room));if errors.Is(err,sql.ErrNoRows){return fail(404,"Message unavailable.")};if err!=nil{return err}
  if reviewed&&m.PinnedAt!=nil&&!m.PinnedAt.Equal(expectedAt){return fail(409,"The pin changed. Review the current pin before removing it.")}
  removed:=false
  if *b.Pinned&&m.PinnedAt==nil{
   tier,err:=membershipAt(ctx,tx,owner);if err!=nil{return err};_,limit:=pinLimits(tier)
-  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage+" AND "+livePinnedThreadRoot,room).Scan(&count);err!=nil{return err};if count>=limit{return fail(409,"Pinned message limit reached.")}
+  var count int;if err=tx.QueryRowContext(ctx,"SELECT count(*) FROM messages m WHERE room_id=$1 AND pinned_at IS NOT NULL AND "+liveMessage+" AND "+liveNativeThreadRoot,room).Scan(&count);err!=nil{return err};if count>=limit{return fail(409,"Pinned message limit reached.")}
   m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=clock_timestamp(),pinned_by=$2,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id,owner));if err!=nil{return err}
  }else if !*b.Pinned&&m.PinnedAt!=nil{
   m,err=scanMessage(tx.QueryRowContext(ctx,"UPDATE messages SET pinned_at=NULL,pinned_by=NULL,revision=revision+1 WHERE id=$1 RETURNING "+messageColumns,id));if err!=nil{return err}

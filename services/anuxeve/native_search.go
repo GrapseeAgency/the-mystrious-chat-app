@@ -16,6 +16,10 @@ import (
 
 const nativeSearchLimit = 30
 
+// A match is itself a disclosure. Covered messages must be opened by their
+// interaction, and a reply does not outlive the thread's search permission.
+const nativeSearchableMessage = "m.effect NOT IN ('magic','explosive') AND " + liveNativeThreadRoot
+
 type nativeSearchCursor struct {
  Version int `json:"v"`
  Scope string `json:"scope"`
@@ -102,19 +106,11 @@ func(s *server) nativeSearch(w http.ResponseWriter,r *http.Request)error{
   coalesce(nullif(r.group_name,''),peer.name,'Chat')
   FROM messages m JOIN rooms r ON r.id=m.room_id
   LEFT JOIN accounts peer ON peer.id=CASE WHEN r.low_id=$1 THEN r.high_id WHEN r.high_id=$1 THEN r.low_id END
-  WHERE `+nativeRoomVisible("$1")+" AND NOT m.native_view_once AND "+liveMessage+`
+  WHERE `+nativeRoomVisible("$1")+" AND NOT m.native_view_once AND "+liveMessage+" AND "+nativeSearchableMessage+`
    AND (strpos(lower(m.body),lower($2))>0 OR strpos(lower(coalesce(m.file_name,'')),lower($2))>0)
    AND ($3::text='' OR `+nativeHistoryTuple+`<($4::timestamptz,$3::text COLLATE "C"))
    AND ($6::text='' OR m.room_id=$6)
    AND ($7::text='' OR m.native_topic_id=$7)
-   AND ($6::text='' OR (
-    m.effect NOT IN ('magic','explosive') AND
-    (m.native_parent_id IS NULL OR EXISTS (
-     SELECT 1 FROM messages parent WHERE parent.id=m.native_parent_id AND parent.room_id=m.room_id
-      AND parent.native_parent_id IS NULL AND parent.deleted_at IS NULL
-      AND (parent.expires_at IS NULL OR parent.expires_at>now())
-    ))
-   ))
   ORDER BY m.created_at DESC,m.id COLLATE "C" DESC LIMIT $5`, owner,needle,cursor.Before.ID,cursor.Before.CreatedAt,nativeSearchLimit+1,room,topic)
  if err!=nil{return err}
  defer rows.Close()

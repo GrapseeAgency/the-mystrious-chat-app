@@ -1030,7 +1030,7 @@ public struct WireSearchMessage: Codable, Hashable, Sendable {
     }
 
     public func isVisibleSearchHit(now: Date = Date()) -> Bool {
-        guard deletedAt == nil, viewOnce != true else { return false }
+        guard deletedAt == nil, viewOnce != true, interactionPreview == nil else { return false }
         if let expiresAt { return PulseFormat.date(expiresAt).map { $0 > now } ?? false }
         return true
     }

@@ -5644,7 +5644,7 @@ final class RoomViewModel: ObservableObject {
               scope.topic == activeTopicId else { cancelRoomSearch(); return }
         let visible = searchResults.filter { hit in
             guard let revision = searchResultRevisions[hit.id] else { return false }
-            return hit.isVisibleSearchHit() && session.acceptsSyncMessage(hit.id, startedAt: revision)
+            return session.acceptsPrivateSearchHit(hit, startedAt: revision)
         }
         if visible != searchResults { searchResults = visible }
     }
@@ -5703,7 +5703,7 @@ final class RoomViewModel: ObservableObject {
                 if let cursor { self.consumedSearchCursors.insert(cursor) }
                 for hit in hits { self.searchResultRevisions[hit.id] = watermark }
                 self.searchResults.append(contentsOf: hits.filter {
-                    $0.isVisibleSearchHit() && session.acceptsSyncMessage($0.id, startedAt: watermark)
+                    session.acceptsPrivateSearchHit($0, startedAt: watermark)
                 })
                 self.roomSearchNext = page.nextCursor
                 self.roomSearchConfirmed = true
@@ -5719,7 +5719,7 @@ final class RoomViewModel: ObservableObject {
               scope.topic == activeTopicId, searchResults.contains(hit), hit.conversationId == scope.room,
               (try? store.isDmRetired(scope.room)) == false,
               hit.isVisibleSearchHit(), let revision = searchResultRevisions[hit.id],
-              session.acceptsSyncMessage(hit.id, startedAt: revision) else { return false }
+              session.acceptsPrivateSearchHit(hit, startedAt: revision) else { return false }
         cancelRoomSearch(); cancelHistory()
         jumpThreadRoot = nil; jumpThreadReplyId = nil
         let ticket = historyGeneration, client = session.api

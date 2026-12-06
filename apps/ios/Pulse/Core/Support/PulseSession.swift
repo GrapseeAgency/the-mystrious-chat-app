@@ -411,6 +411,18 @@ public final class PulseSession: ObservableObject {
         (messageRevisions[id] ?? 0) <= revision
     }
 
+    /// A child search hit inherits a known local root withdrawal even when
+    /// its own row was not updated or this page came from an older gateway.
+    func acceptsPrivateSearchHit(_ hit: WireSearchMessage, startedAt revision: UInt64, now: Date = Date()) -> Bool {
+        guard hit.isVisibleSearchHit(now: now), acceptsSyncMessage(hit.id, startedAt: revision) else { return false }
+        guard let root = hit.parentId else { return true }
+        guard acceptsSyncMessage(root, startedAt: revision), !threadAccessDenied(rootId: root) else { return false }
+        if let known = try? store?.message(id: root, now: .distantPast) {
+            return PulseRemediationLogic.threadRootAvailable(known, roomId: hit.conversationId, rootId: root, now: now)
+        }
+        return true
+    }
+
     func changedMessageIDs(since revision: UInt64) -> Set<String> {
         Set(messageRevisions.compactMap { $0.value > revision ? $0.key : nil })
     }

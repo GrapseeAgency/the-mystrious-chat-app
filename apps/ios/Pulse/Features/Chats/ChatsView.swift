@@ -3245,7 +3245,7 @@ final class ChatsViewModel: ObservableObject {
         let liveStories = StoriesSessionModel.liveGroups(storyGroups, nowMs: Int64(now.timeIntervalSince1970 * 1000))
         if liveStories != storyGroups { storyGroups = liveStories }
         if let hits = serverHits {
-            let visible = hits.filter { $0.isVisibleSearchHit(now: now) && session.acceptsSyncMessage($0.id, startedAt: searchMessageRevision) }
+            let visible = hits.filter { session.acceptsPrivateSearchHit($0, startedAt: searchMessageRevision, now: now) }
             if visible != hits { serverHits = visible; serverTotal = visible.count }
         }
         let next = summaries.map { $0.removingExpiredSummary(at: now) }
@@ -3553,7 +3553,7 @@ final class ChatsViewModel: ObservableObject {
                     guard !Task.isCancelled, session.ownsSignedRoomRead(client, generation: epoch, store: store), self.query == value else { return }
                     self.searchMessageRevision = watermark
                     self.serverSearching = false
-                    self.serverHits = page.messages?.filter { $0.isVisibleSearchHit() && session.acceptsSyncMessage($0.id, startedAt: watermark) }
+                    self.serverHits = page.messages?.filter { session.acceptsPrivateSearchHit($0, startedAt: watermark) }
                     self.serverTotal = self.serverHits?.count
                     self.searchNextCursor = page.nextCursor
                     self.searchHasOlder = page.hasMore == true

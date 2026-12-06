@@ -7692,7 +7692,11 @@ class PulseRepositoryImpl constructor(
                 val positions = page.messages.map { app.pulse.domain.sync.MessageHistoryCursor(it.id, it.createdAt) }
                 require(positions.zipWithNext().all { (earlier, later) -> later.precedes(earlier) }) { "Invalid room search order." }
             }
-            val items = page.messages.map { hit ->
+            // Older gateways can still return covered results. Hiding just
+            // the snippet would let a guessed query prove what the body says.
+            val items = page.messages.filterNot { hit ->
+                app.pulse.protocol.PulseWave7Logic.interactionPreview(hit.kind, hit.payload) != null
+            }.map { hit ->
                 MessageHit(
                     id = hit.id,
                     conversationId = hit.conversationId,
@@ -7700,7 +7704,7 @@ class PulseRepositoryImpl constructor(
                     isGroup = hit.isGroup,
                     senderName = if (hit.anon) hit.anonAlias ?: "Anonymous" else hit.sender?.name ?: "",
                     senderColor = if (hit.anon) null else hit.sender?.color,
-                    content = app.pulse.protocol.PulseWave7Logic.interactionPreview(hit.kind, hit.payload) ?: hit.content,
+                    content = hit.content,
                     createdAt = hit.createdAt,
                     deleted = hit.deletedAt != null,
                     imageOnly = hit.imagePath != null && hit.content.isBlank(),
@@ -7716,17 +7720,25 @@ class PulseRepositoryImpl constructor(
         }
     }
 
+    private suspend fun acceptsSearchHit(hit: MessageHit, watermark: Long): Boolean {
+        if ((messageEventRevisions[hit.id] ?: 0L) > watermark) return false
+        val root = hit.threadRootId ?: return true
+        if ((messageEventRevisions[root] ?: 0L) > watermark || threadIsDenied(root)) return false
+        val known = messageDao.byId(root)?.toDomain() ?: return true
+        return app.pulse.domain.sync.threadRootAvailable(known, hit.conversationId, root)
+    }
+
     override fun observeMessageSearch(query: String): Flow<Result<List<MessageHit>>> = kotlinx.coroutines.flow.flow {
         val binding = captureSignedGateway()
         if (binding == null) { emit(Result.failure(IllegalStateException("Sign in to search messages"))); return@flow }
         val watermark = messageEventClock.get()
         val result = searchBoundMessages(query, null, binding).map { it.items }
         val hits = result.getOrElse { emit(Result.failure(it)); return@flow }
-        emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated) { _, _ ->
+        emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated, deniedThreads) { _, _, _ ->
             messageCacheMutex.withLock {
                 // A selected result is a snapshot, not authorization to retain
                 // a body after a known edit/delete. Re-query to discover new matches.
-                if (!signedGatewayCurrent(binding)) emptyList() else hits.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                if (!signedGatewayCurrent(binding)) emptyList() else hits.filter { acceptsSearchHit(it, watermark) }
             }
         }.withSearchHitExpiry().map { Result.success(it) })
     }
@@ -7760,14 +7772,14 @@ class PulseRepositoryImpl constructor(
             }
         }.distinctUntilChanged()
         try {
-            emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated, roomAccess) { _, _, roomVisible ->
+            emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated, roomAccess, deniedThreads) { _, _, roomVisible, _ ->
                 messageCacheMutex.withLock {
                     if (room != null && (!roomVisible || !signedGatewayCurrent(binding) || dmRetired(room))) {
                         throw PulseApiException("FORBIDDEN", "This room search no longer has access.", 403)
                     }
                     // A result is not authorization to retain a known edited or deleted body.
                     if (!signedGatewayCurrent(binding)) emptyList()
-                    else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                    else page.items.filter { acceptsSearchHit(it, watermark) }
                 }
             }.withSearchHitExpiry().map {
                 if (room != null && (!signedGatewayCurrent(binding) || dmRetired(room)))
