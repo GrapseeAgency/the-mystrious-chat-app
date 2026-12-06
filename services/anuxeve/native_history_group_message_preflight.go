@@ -16,30 +16,34 @@ import (
 )
 
 type historyGroupMessageKey struct {
-	Room    string `json:"room_id"`
-	Message string `json:"message_id"`
-	Sender  string `json:"sender_id"`
-	Client  string `json:"client_id"`
+	Room        string `json:"room_id"`
+	Message     string `json:"message_id"`
+	Sender      string `json:"sender_id"`
+	Client      string `json:"client_id"`
+	SourceOrder int    `json:"source_order"`
 }
 
 type historyGroupMessageReport struct {
-	Version             int    `json:"version"`
-	Status              string `json:"status"`
-	Problem             string `json:"problem,omitempty"`
-	ScopesMatched       bool   `json:"reviewedScopesMatched"`
-	TargetChecked       bool   `json:"targetChecked"`
-	AudienceGuardSeen   bool   `json:"audienceGuardSchemaSeen"`
-	Groups              int64  `json:"groups"`
-	GroupsWithBlockers  int64  `json:"groupsWithBlockers"`
-	UnavailableGroups   int64  `json:"groupsWithUnavailableAccounts"`
-	BlockedGroups       int64  `json:"groupsWithTargetBlocks"`
-	ExistingRooms       int64  `json:"groupsWithExistingRoomKeys"`
-	RetiredRooms        int64  `json:"groupsWithRetiredRoomKeys"`
-	Messages            int64  `json:"messages"`
-	MessageIDCollisions int64  `json:"messageIdCollisions"`
-	ClientIDCollisions  int64  `json:"clientIdCollisions"`
-	MessagesConflicting int64  `json:"messagesWithKeyCollisions"`
-	ImportAuthorized    bool   `json:"importAuthorized"`
+	Version                int    `json:"version"`
+	Status                 string `json:"status"`
+	Problem                string `json:"problem,omitempty"`
+	ScopesMatched          bool   `json:"reviewedScopesMatched"`
+	TargetChecked          bool   `json:"targetChecked"`
+	AudienceGuardSeen      bool   `json:"audienceGuardSchemaSeen"`
+	ArchiveTextGuardSeen   bool   `json:"archiveTextGuardSchemaSeen"`
+	Groups                 int64  `json:"groups"`
+	GroupsWithBlockers     int64  `json:"groupsWithBlockers"`
+	UnavailableGroups      int64  `json:"groupsWithUnavailableAccounts"`
+	BlockedGroups          int64  `json:"groupsWithTargetBlocks"`
+	ExistingRooms          int64  `json:"groupsWithExistingRoomKeys"`
+	RetiredRooms           int64  `json:"groupsWithRetiredRoomKeys"`
+	Messages               int64  `json:"messages"`
+	MessageIDCollisions    int64  `json:"messageIdCollisions"`
+	ClientIDCollisions     int64  `json:"clientIdCollisions"`
+	MessagesConflicting    int64  `json:"messagesWithKeyCollisions"`
+	ArchiveIDCollisions    int64  `json:"archiveMessageIdCollisions"`
+	ArchiveOrderCollisions int64  `json:"archiveSourceOrderCollisions"`
+	ImportAuthorized       bool   `json:"importAuthorized"`
 }
 
 func readReviewedHistoryGroupMessages(input io.Reader, snapshot, owners, namespace, rosterDigest, digest string,
@@ -107,6 +111,7 @@ func readReviewedHistoryGroupMessages(input io.Reader, snapshot, owners, namespa
 		ranks[key.Room][rank], clientIDs[key.Client] = true, true
 		lastByRoom[key.Room] = max(lastByRoom[key.Room], rank)
 		previous = key.Message
+		key.SourceOrder = rank
 		result = append(result, key)
 	}
 	affected := make([]historyGroupCandidate, 0, len(ranks))
@@ -121,19 +126,47 @@ func readReviewedHistoryGroupMessages(input io.Reader, snapshot, owners, namespa
 	return result, affected, nil
 }
 
-const historyGroupMessageTargetSQL = `
- WITH nominated AS (
- SELECT * FROM jsonb_to_recordset($1::jsonb) AS p(room_id text,message_id text,sender_id text,client_id text)
+// Only compare the approved keys and source positions; never select text.
+func historyGroupMessageTargetSQL(archiveReady bool) string {
+	archiveKeys := `false AS archive_id_collision,false AS archive_order_collision`
+	if archiveReady {
+		archiveKeys = `EXISTS(SELECT 1 FROM native_group_archive_text a WHERE a.message_id=p.message_id) AS archive_id_collision,
+ EXISTS(SELECT 1 FROM native_group_archive_text a WHERE a.room_id=p.room_id AND a.source_order=p.source_order) AS archive_order_collision`
+	}
+	return `WITH nominated AS (
+ SELECT * FROM jsonb_to_recordset($1::jsonb) AS p(room_id text,message_id text,sender_id text,client_id text,source_order integer)
  ), conflicts AS (
  SELECT EXISTS(SELECT 1 FROM messages m WHERE m.id=p.message_id) AS id_collision,
- EXISTS(SELECT 1 FROM messages m WHERE m.room_id=p.room_id AND m.sender_id=p.sender_id AND m.client_id=p.client_id) AS client_collision
+ EXISTS(SELECT 1 FROM messages m WHERE m.room_id=p.room_id AND m.sender_id=p.sender_id AND m.client_id=p.client_id) AS client_collision,
+ ` + archiveKeys + `
  FROM nominated p
  )
  SELECT count(*),count(*) FILTER (WHERE id_collision),count(*) FILTER (WHERE client_collision),
- count(*) FILTER (WHERE id_collision OR client_collision) FROM conflicts`
+ count(*) FILTER (WHERE id_collision OR client_collision OR archive_id_collision OR archive_order_collision),
+ count(*) FILTER (WHERE archive_id_collision),count(*) FILTER (WHERE archive_order_collision) FROM conflicts`
+}
+
+const historyGroupArchivePreflightSchemaSQL = `WITH active_triggers AS (
+ SELECT tgrelid,tgname,tgfoid FROM pg_trigger WHERE tgenabled IN ('O','A') AND NOT tgisinternal
+ )
+ SELECT to_regprocedure('anuxeve_group_archive_admission_visible(text,text)') IS NOT NULL
+ AND NOT EXISTS (SELECT 1 FROM (VALUES
+  ('native_group_archive_scope','anuxeve_seal_group_archive_audience'),
+  ('native_group_archive_audience','anuxeve_guard_group_archive_audience'),
+  ('native_group_archive_audience','anuxeve_fence_group_archive_owner')
+ ) required(relation_name,trigger_name) WHERE NOT EXISTS(SELECT 1 FROM active_triggers t
+   WHERE t.tgrelid=to_regclass(required.relation_name) AND t.tgname::text=required.trigger_name
+   AND t.tgfoid=to_regprocedure(required.trigger_name||'()'))),
+ (SELECT count(DISTINCT a.attname) FROM pg_attribute a WHERE a.attrelid=to_regclass('native_group_archive_text')
+  AND a.attnum>0 AND NOT a.attisdropped AND a.attname IN ('room_id','message_id','source_order'))=3,
+ NOT EXISTS (SELECT 1 FROM (VALUES
+  ('anuxeve_guard_group_archive_text'),('anuxeve_fence_group_archive_owner')
+ ) required(trigger_name) WHERE NOT EXISTS(SELECT 1 FROM active_triggers t
+   WHERE t.tgrelid=to_regclass('native_group_archive_text') AND t.tgname::text=required.trigger_name
+   AND t.tgfoid=to_regprocedure(required.trigger_name||'()')))`
 
 func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name string, roster []historyGroupCandidate,
-	messages []historyGroupMessageKey, report nativeHistoryGroupMessageReport) nativeHistoryGroupMessageReport {
+	messages []historyGroupMessageKey, report historyGroupMessageReport) historyGroupMessageReport {
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		report.Problem = "readonly_target_unavailable"
@@ -151,13 +184,9 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 		return report
 	}
 
-	var guardReady bool
-	err = tx.QueryRowContext(ctx, `SELECT
- to_regprocedure('anuxeve_group_archive_admission_visible(text,text)') IS NOT NULL
- AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_archive_scope')
-  AND tgname='anuxeve_seal_group_archive_audience' AND tgenabled IN ('O','A') AND NOT tgisinternal)
- AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('native_group_archive_audience')
-  AND tgname='anuxeve_guard_group_archive_audience' AND tgenabled IN ('O','A') AND NOT tgisinternal)`).Scan(&guardReady)
+	var guardReady, archiveKeysReady, textGuardReady bool
+	err = tx.QueryRowContext(ctx, historyGroupArchivePreflightSchemaSQL).
+		Scan(&guardReady, &archiveKeysReady, &textGuardReady)
 	if err != nil {
 		report.Problem = "target_archive_guard_unconfirmed"
 		return report
@@ -182,7 +211,8 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 			groupTotals[i] += count
 		}
 	}
-	var messageTotals [4]int64
+	messageQuery := historyGroupMessageTargetSQL(archiveKeysReady)
+	var messageTotals [6]int64
 	for start := 0; start < len(messages); start += historyMessageBatchSize {
 		end := min(start+historyMessageBatchSize, len(messages))
 		raw, err := json.Marshal(messages[start:end])
@@ -190,9 +220,9 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 			report.Problem = "target_group_messages_unconfirmed"
 			return report
 		}
-		var counts [4]int64
-		err = tx.QueryRowContext(ctx, historyGroupMessageTargetSQL, string(raw)).
-			Scan(&counts[0], &counts[1], &counts[2], &counts[3])
+		var counts [6]int64
+		err = tx.QueryRowContext(ctx, messageQuery, string(raw)).
+			Scan(&counts[0], &counts[1], &counts[2], &counts[3], &counts[4], &counts[5])
 		if err != nil || counts[0] != int64(end-start) || counts[3] > counts[0] {
 			report.Problem = "target_group_messages_unconfirmed"
 			return report
@@ -207,15 +237,19 @@ func inspectNativeHistoryGroupMessages(ctx context.Context, db *sql.DB, name str
 	}
 	report.TargetChecked = true
 	report.AudienceGuardSeen = guardReady
+	report.ArchiveTextGuardSeen = archiveKeysReady && textGuardReady
 	report.GroupsWithBlockers = groupTotals[0] - groupTotals[1]
 	report.UnavailableGroups, report.BlockedGroups = groupTotals[2], groupTotals[3]
 	report.ExistingRooms, report.RetiredRooms = groupTotals[4], groupTotals[5]
 	report.MessageIDCollisions, report.ClientIDCollisions, report.MessagesConflicting = messageTotals[1], messageTotals[2], messageTotals[3]
+	report.ArchiveIDCollisions, report.ArchiveOrderCollisions = messageTotals[4], messageTotals[5]
 	report.Status = "target_group_message_keys_clear_in_snapshot"
 	if report.GroupsWithBlockers > 0 || report.MessagesConflicting > 0 {
 		report.Status = "target_group_message_blockers"
 	} else if !guardReady {
 		report.Status = "target_group_archive_guard_missing"
+	} else if !report.ArchiveTextGuardSeen {
+		report.Status = "target_group_archive_text_guard_missing"
 	}
 	return report
 }

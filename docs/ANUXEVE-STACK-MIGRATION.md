@@ -288,9 +288,11 @@ with the group-message plan on stdin. Set both independently reviewed
 and explicit destination settings. Keep the roster in a private directory.
 The command validates exact audience binding and per-room ordering, then
 checks represented rosters and candidate message keys in one read-only
-database snapshot. Existing keys are conflicts, not successful replays.
-No destination rows are written, and this does not establish an access
-policy for future group members.
+database snapshot. It separately counts collisions on an archived message
+ID or occupied source position. Existing keys are conflicts, not successful
+replays. A clean result also requires the audience and archive text guards.
+No message body is read and no destination rows are written; this does not
+establish an access policy for future group members.
 
 The destination schema includes an unpopulated archive audience guard.
 Sealing requires the reviewed group's full current, unblocked roster and
