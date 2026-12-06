@@ -205,7 +205,7 @@ data class AnuxevePairDto(
     val ownerId: String, val peerId: String, val state: String, val revision: Long,
     val signalKind: String? = null, val supportsFlare: Boolean = false, val preferredSignal: String? = null,
     val autoAcceptRule: AnuxeveAutoAcceptRuleDto? = null,
-    val connectionOperationVersion:Int?=null,val operation:AnuxevePairOperation?=null,
+    val connectionOperationVersion:Int?=null,val operation:AnuxevePairOperation?=null,val recoveryFence:String?=null,
 ) {
     fun confirmsOperation(id:String,action:String,reviewed:Long):Boolean =
         operation?.let{connectionOperationVersion==1&&it.operationId==id&&it.action==action&&
@@ -213,7 +213,21 @@ data class AnuxevePairDto(
 }
 @Serializable
 data class AnuxevePairOperation(val operationId:String,val action:String,val reviewedRevision:Long,val revision:Long,
-    val autoAcceptSupported:Boolean,val state:String,val signalKind:String?=null)
+    val autoAcceptSupported:Boolean,val state:String,val signalKind:String?=null,val fence:String?=null,
+    val reviewedFence:String?=null,val cancelled:Boolean=false)
+private val connectionFence=Regex("0|[a-f0-9]{32}")
+@Serializable
+data class ConnectionRecoveryIntent(val peer:String,val action:String,val revision:Long,val reviewedFence:String,
+    val operationId:String,val cancelRequested:Boolean=false) {
+    fun valid()=peer.matches(Regex("[A-Za-z0-9_-]{1,128}"))&&action in setOf("spark","flare","accept","decline","cancel","remove")&&
+        revision>=0&&connectionFence.matches(reviewedFence)&&isGlobalSendId(operationId)
+    fun matches(pair:AnuxevePairDto)=pair.peerId==peer&&pair.confirmsOperation(operationId,action,revision)&&
+        pair.operation?.reviewedFence==reviewedFence
+    fun superseded(pair:AnuxevePairDto)=pair.peerId==peer&&
+        (pair.revision>revision||(pair.recoveryFence!=null&&pair.recoveryFence!=reviewedFence))
+}
+enum class ConnectionRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
+
 @Serializable
 data class AnuxeveAutoAcceptRuleDto(val signal: String, val revision: Long) {
     fun valid() = revision >= 0 && signal in setOf("off", "spark", "flare") && (signal == "off" || revision > 0)
@@ -277,10 +291,14 @@ object AnuxeveSocialWire {
             (value.state == "none" && value.signalKind != null) || (value.state != "none" && value.supportsFlare && value.signalKind == null) || (action != null && (revision == null || !confirmsTransition(value, action, revision))))
             throw kotlinx.serialization.SerializationException("Connection receipt was not confirmed")
         require(value.connectionOperationVersion==null||value.connectionOperationVersion==1)
+        require(value.recoveryFence?.let(connectionFence::matches)!=false)
         require(value.operation?.let{
-            value.connectionOperationVersion==1&&isGlobalSendId(it.operationId)&&
+            val fenceValid=if(it.fence==null)it.reviewedFence==null&&!it.cancelled else
+                connectionFence.matches(it.fence)&&it.fence!="0"&&it.fence==value.recoveryFence&&
+                    it.reviewedFence?.let(connectionFence::matches)==true&&it.fence!=it.reviewedFence
+            value.connectionOperationVersion==1&&isGlobalSendId(it.operationId)&&fenceValid&&
                 it.revision==value.revision&&it.state==value.state&&it.signalKind==value.signalKind&&
-                confirmsTransition(value,it.action,it.reviewedRevision)
+                (if(it.cancelled)it.reviewedRevision==it.revision&&it.action in actions else confirmsTransition(value,it.action,it.reviewedRevision))
         }!=false)
         return value
     }

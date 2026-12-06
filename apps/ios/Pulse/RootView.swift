@@ -1371,6 +1371,7 @@ struct AnuxeveNotificationsView:View{
         scenePhase == .active && scope != nil && roomsScope==scope ? rooms:[]
     }
     @State private var intent:Intent?
+    @State private var connectionRecoveryRevision=UUID()
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var notificationAccent: Color {
         botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
@@ -1381,6 +1382,13 @@ struct AnuxeveNotificationsView:View{
                 Text("Notifications").font(.largeTitle.bold())
                 Text("Unread conversations and pending requests").font(.subheadline).foregroundStyle(.secondary)
                 Text("Spark and Flare requests").font(.headline).accessibilityAddTraits(.isHeader)
+                if let reviewed=scope {
+                    let api=session.api,store=session.store
+                    ConnectionRecoveryPanel(api:api,peer:nil,visible:owns(reviewed)&&intent==nil,revision:connectionRecoveryRevision,
+                        owns:{owns(reviewed)&&session.ownsSignedRoomRead(api,generation:reviewed.epoch,store:store)},
+                        onReload:{retry+=1})
+                        .id(reviewed)
+                }
                 Picker("Request direction", selection: Binding(
                     get: { outgoing },
                     set: { value in
@@ -1561,7 +1569,7 @@ struct AnuxeveNotificationsView:View{
             guard let pending=intent else{return}
             let api=session.api,store=session.store
             func current() -> Bool { owns(pending.scope) && session.ownsSignedRoomRead(api, generation: pending.scope.epoch, store: store) }
-            defer{if intent==pending{intent=nil}}
+            defer{if intent==pending{intent=nil;connectionRecoveryRevision=UUID()}}
             guard current(),after==pending.cursor,outgoing==pending.sent,
                   visibleSparks?.connections.contains(where:{$0.peerId==pending.peer&&$0.revision==pending.revision})==true else{return}
             actionError=nil;errorPeer=nil;confirmed=nil

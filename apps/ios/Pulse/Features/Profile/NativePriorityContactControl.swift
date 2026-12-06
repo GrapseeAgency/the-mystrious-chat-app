@@ -418,3 +418,86 @@ struct NativePriorityContactsPanel:View{
         }
     }
 }
+
+@MainActor
+struct ConnectionRecoveryPanel:View {
+    let api:PulseAPIClient
+    let peer:String?
+    let visible:Bool
+    let revision:UUID
+    let owns:()->Bool
+    let onReload:()->Void
+    @State private var pending:ConnectionRecoveryIntent?
+    @State private var message:String?
+    private struct Work:Equatable {
+        let choice:ConnectionRecoveryIntent
+        let retry:Bool
+        let cancel:Bool
+    }
+    @State private var work:Work?
+    private var journal:PulseConnectionRecoveryJournal{.init(owner:api.userId,gateway:api.baseURL)}
+
+    var body:some View {
+        if visible {
+            VStack(alignment:.leading,spacing:4) {
+                if let message{Text(message).font(.caption).foregroundStyle(.secondary)}
+                if let pending{
+                    Button("Check earlier change"){work=Work(choice:pending,retry:false,cancel:false)}
+                    if pending.cancelRequested==true{
+                        Button("Retry cancellation"){work=Work(choice:pending,retry:true,cancel:false)}
+                    }else{
+                        Button("Retry same choice"){work=Work(choice:pending,retry:true,cancel:false)}
+                        Button("Cancel pending change"){work=Work(choice:pending,retry:false,cancel:true)}
+                    }
+                }
+            }.disabled(work != nil)
+            .task(id:revision){
+                refreshJournal()
+                if let pending{await resolve(Work(choice:pending,retry:false,cancel:false))}
+            }
+            .task(id:work){
+                guard let work else{return}
+                defer{if self.work==work{self.work=nil}}
+                await resolve(work)
+            }
+        }
+    }
+    private func refreshJournal() {
+        guard owns() else{return}
+        do{
+            pending=try journal.pending(peer:peer)
+        }catch{
+            pending=nil;message="Couldn’t recover the earlier connection request."
+        }
+    }
+    private func resolve(_ request:Work) async {
+        guard owns() else{return}
+        do{
+            guard try journal.pending(peer:request.choice.peer)==request.choice else{refreshJournal();return}
+            var intent=request.choice
+            if request.cancel{intent.cancelRequested=true;try journal.record(intent)}
+            guard var value=try await api.anuxevePair(intent.peer) else{
+                if owns(){message="The earlier connection is currently unavailable."}
+                refreshJournal();return
+            }
+            guard owns() else{return}
+            if !intent.matches(value),!intent.superseded(value),(request.retry||request.cancel),value.recoveryFence==intent.reviewedFence {
+                value=try await api.anuxeveChange(intent.peer,action:intent.action,revision:intent.revision,
+                    operation:intent.operationId,fence:intent.reviewedFence,cancelPending:intent.cancelRequested==true)
+            }
+            guard owns() else{return}
+            if intent.matches(value){
+                try journal.remove(intent)
+                if value.operation?.cancelled==true{message="Pending connection change cancelled."}
+                else if intent.cancelRequested==true{message="The change had already been applied."}
+                else{message="Earlier connection change confirmed."}
+                onReload()
+            }else if intent.superseded(value){
+                try journal.remove(intent);message="The connection changed. Review its current state."
+                onReload()
+            }else{message="The earlier change hasn’t been confirmed."}
+        }catch is CancellationError{return}
+        catch{if owns(){message="Couldn’t check the earlier change."}}
+        refreshJournal()
+    }
+}

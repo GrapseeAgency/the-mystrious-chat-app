@@ -930,6 +930,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
             kotlinx.coroutines.delay(1500)
         }
     }
+    var recoveryRevision by remember(bound,peer,epoch){mutableStateOf(0L)}
     fun submit(action: String, revision: Long) {
         if (!current() || pending != null || readError != null || pair?.revision != revision) return
         val modern=pair?.connectionOperationVersion==1
@@ -938,7 +939,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
         scope.launch {
             try {
                 if(!current()||!resumed()||pair?.revision!=revision)return@launch
-                val result=bound.anuxeveChange(peer,action,revision,modern)
+                val result=bound.anuxeveChange(peer,action,revision,modern){current()&&resumed()}
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (current()) result.fold(
                     { pair = it },
@@ -952,7 +953,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
                         }
                     },
                 )
-            } finally { if (current()) pending = null }
+            } finally { if(current()){pending=null;recoveryRevision++} }
         }
     }
 
@@ -1002,6 +1003,7 @@ internal fun AnuxevePeerControl(repository: PulseRepository, owner: String, peer
             .background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, shape).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        ConnectionRecoveryControls(bound,peer,current()&&resumed()&&pending==null,recoveryRevision){retry++}
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MirrorLucideIcon(if (state == "connected") "LCheck" else "LSparkles", tint = BotanicalChrome.accent, modifier = Modifier.size(20.dp))
             Text(if (state == null || state == "none") "Connect" else anuxeveLabel(state, value?.signalKind),
@@ -1182,6 +1184,10 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
     var error by remember(bound,owner,epoch) { mutableStateOf<String?>(null) }
     var busy by remember(bound,owner,epoch) { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lifecycleOwner=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by lifecycleOwner.currentStateFlow.collectAsState()
+    var recoveryRevision by remember(bound,epoch){mutableStateOf(0L)}
+    var recoveryRefresh by remember(bound,epoch){mutableStateOf(0L)}
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     suspend fun refresh(cursor: String) {
         if (!current()) return
@@ -1192,7 +1198,7 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
         page = result.getOrNull(); tree = growth.getOrNull()
         error = result.exceptionOrNull()?.message ?: growth.exceptionOrNull()?.message
     }
-    LaunchedEffect(bound,owner,epoch,after) {
+    LaunchedEffect(bound,owner,epoch,after,recoveryRefresh) {
         page = null
         while (true) {
             if (!busy) refresh(after)
@@ -1201,6 +1207,8 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
     }
     if (!current() || (page == null && tree == null && error == null)) return
     Column(modifier.fillMaxWidth().padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
+        ConnectionRecoveryControls(bound,null,current()&&phase==androidx.lifecycle.Lifecycle.State.RESUMED&&!busy,
+            recoveryRevision){recoveryRefresh++}
         tree?.let {
             Text("Your living tree",color=MirrorArt.Text,fontWeight=FontWeight.Bold,fontSize=16.sp)
             AnuxeveLivingTree(it)
@@ -1218,12 +1226,14 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
                                 busy=true
                                 scope.launch {
                                     try {
-                                        val result=bound.anuxeveChange(entry.peerId,action,entry.revision,loaded.connectionOperationVersion==1)
+                                        val result=bound.anuxeveChange(entry.peerId,action,entry.revision,loaded.connectionOperationVersion==1){
+                                            current()&&lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+                                        }
                                         kotlinx.coroutines.currentCoroutineContext().ensureActive()
                                         if (!current()) return@launch
                                         refresh(after)
                                         result.exceptionOrNull()?.let { error=it.message ?: "Connection changed" }
-                                    } finally { if(current()) busy=false }
+                                    } finally { if(current()){busy=false;recoveryRevision++} }
                                 }
                             }
                         }

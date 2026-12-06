@@ -27,6 +27,58 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.takeWhile
 
 @Composable
+internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,active:Boolean,revision:Long,onResolved:()->Unit){
+    var pending by remember(bound,peer){mutableStateOf<app.pulse.protocol.ConnectionRecoveryIntent?>(null)}
+    var message by remember(bound,peer){mutableStateOf<String?>(null)}
+    var working by remember(bound,peer){mutableStateOf(false)}
+    val scope=rememberCoroutineScope()
+    val canWork by rememberUpdatedState(active)
+    val notify by rememberUpdatedState(onResolved)
+    suspend fun load(){
+        val result=bound.pendingConnectionRecovery(peer)
+        currentCoroutineContext().ensureActive()
+        if(canWork){pending=result.getOrNull();if(result.isFailure)message="Couldn’t recover the earlier request."}
+    }
+    suspend fun resolve(choice:app.pulse.protocol.ConnectionRecoveryIntent,retry:Boolean,cancel:Boolean){
+        val result=bound.resolveConnectionRecovery(choice,retry,cancel){canWork}.getOrNull()
+        currentCoroutineContext().ensureActive()
+        if(!canWork)return
+        message=when(result){
+            app.pulse.protocol.ConnectionRecoveryOutcome.APPLIED -> if(choice.cancelRequested||cancel)
+                "The connection change had already been applied." else "Earlier connection change confirmed."
+            app.pulse.protocol.ConnectionRecoveryOutcome.CANCELLED -> "Pending connection change cancelled."
+            app.pulse.protocol.ConnectionRecoveryOutcome.SUPERSEDED -> "The connection changed. Review its current state."
+            app.pulse.protocol.ConnectionRecoveryOutcome.PENDING -> "The earlier change hasn’t been confirmed."
+            null -> "Couldn’t confirm the earlier change."
+        }
+        if(result!=null&&result!=app.pulse.protocol.ConnectionRecoveryOutcome.PENDING)notify()
+        load()
+    }
+    LaunchedEffect(bound,peer,active,revision){
+        if(!active){pending=null;message=null;working=false;return@LaunchedEffect}
+        working=true
+        try{load();pending?.let{resolve(it,false,false)}}finally{working=false}
+    }
+    fun request(retry:Boolean,cancel:Boolean){
+        val choice=pending?:return
+        if(working||!canWork)return
+        working=true
+        scope.launch{try{resolve(choice,retry,cancel)}finally{working=false}}
+    }
+    if(active){
+        message?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
+        pending?.let{choice->
+            TextButton(onClick={request(false,false)},enabled=!working){Text("Check earlier change")}
+            if(choice.cancelRequested){TextButton(onClick={request(true,false)},enabled=!working){Text("Retry cancellation")}}
+            else{
+                TextButton(onClick={request(true,false)},enabled=!working){Text("Retry same choice")}
+                TextButton(onClick={request(false,true)},enabled=!working){Text("Cancel pending change")}
+            }
+        }
+    }
+}
+
+@Composable
 internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,
     inboxConfirmed:Boolean?,retryInbox:()->Unit,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
     val epoch=repository.attachmentSessionKey()
@@ -41,6 +93,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     var pending by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
     val busy = pending != null
     var retry by remember(bound,epoch){mutableStateOf(0)}
+    var recoveryRevision by remember(bound,epoch){mutableLongStateOf(0L)}
     val scope=rememberCoroutineScope()
     val lifecycleOwner=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val lifecycle by lifecycleOwner.currentStateFlow.collectAsState()
@@ -76,6 +129,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         }
         item {
             Text("Spark and Flare requests", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
+            ConnectionRecoveryControls(bound,null,current()&&lifecycle==androidx.lifecycle.Lifecycle.State.RESUMED&&!busy,
+                recoveryRevision){retry++}
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(false to "Received", true to "Sent").forEach { (sent, title) ->
                     FilterChip(
@@ -156,7 +211,10 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                         if(!current()||after!=reviewedCursor||outgoing!=reviewedSent||
                                             !lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)||
                                             page?.connections?.none{it.peerId==entry.peerId&&it.revision==entry.revision} != false)return@launch
-                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision, page?.connectionOperationVersion==1)
+                                        val result = bound.anuxeveChange(entry.peerId, action, entry.revision, page?.connectionOperationVersion==1){
+                                            current()&&after==reviewedCursor&&outgoing==reviewedSent&&
+                                                lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+                                        }
                                         currentCoroutineContext().ensureActive()
                                         if (!current()) return@launch
                                         result.fold(
@@ -174,7 +232,7 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                                 }
                                             },
                                         )
-                                    } finally { pending = null }
+                                    } finally { pending = null; recoveryRevision++ }
                                 }
                             },
                         ) {

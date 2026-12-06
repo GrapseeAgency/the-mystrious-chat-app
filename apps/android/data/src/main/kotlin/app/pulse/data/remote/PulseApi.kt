@@ -3294,23 +3294,27 @@ class PulseApi(
         "/api/anuxeve/connections/" + anuxeveQuery(peer) + "?ownerId=" + anuxeveQuery(owner)
 
     suspend fun anuxevePair(owner: String, peer: String): PulseResult<app.pulse.protocol.AnuxevePairDto> =
-        get(anuxevePairPath(owner,peer), fresh = true) {
+        get(anuxevePairPath(owner,peer)+"&recovery=1", fresh = true) {
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
         }
-    suspend fun anuxeveChange(owner: String, peer: String, action: String, revision: Long, modern:Boolean,
-        mayReadReceipt:()->Boolean): PulseResult<app.pulse.protocol.AnuxevePairDto> {
-        val operation=if(modern)java.util.UUID.randomUUID().toString() else null
-        val outcome=post(anuxevePairPath(owner,peer) + "&autoAcceptReceipt=1",buildJsonObject {
+    suspend fun anuxeveChange(owner:String,peer:String,action:String,revision:Long,operation:String?,
+        fence:String?,cancelPending:Boolean,mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxevePairDto> {
+        fun matches(pair:app.pulse.protocol.AnuxevePairDto)=operation!=null&&pair.confirmsOperation(operation,action,revision)&&
+            (fence==null||pair.operation?.reviewedFence==fence)
+        val outcome=post(anuxevePairPath(owner,peer)+"&autoAcceptReceipt=1",buildJsonObject {
             put("action",action);put("revision",revision);operation?.let{put("operationId",it)}
+            fence?.let{put("reviewedFence",it)}
+            if(cancelPending)put("cancelPending",true)
         }) {
-            app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer,action,revision)
-                .also{pair->require(operation==null||pair.confirmsOperation(operation,action,revision))}
+            val pair=app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
+            require(if(operation!=null)matches(pair) else app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(pair,action,revision))
+            pair
         }
         if(operation==null||outcome is PulseResult.Success)return outcome
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         if(!mayReadReceipt())return outcome
         val observed=anuxevePair(owner,peer)
-        return if(observed is PulseResult.Success&&observed.value.confirmsOperation(operation,action,revision))observed else outcome
+        return if(observed is PulseResult.Success&&matches(observed.value))observed else outcome
     }
     suspend fun anuxeveAutoAcceptRules(owner: String, after: String): PulseResult<app.pulse.protocol.AnuxeveAutoAcceptPageDto> =
         get("/api/anuxeve/connection-auto-accept?ownerId=" + anuxeveQuery(owner) + "&after=" + anuxeveQuery(after), fresh = true) {

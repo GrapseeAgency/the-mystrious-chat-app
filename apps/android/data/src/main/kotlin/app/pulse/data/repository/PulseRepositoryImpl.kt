@@ -10371,14 +10371,85 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxevePair(peerId: String): Result<app.pulse.protocol.AnuxevePairDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxevePair(owner, peerId) }
 
-    override suspend fun anuxeveChange(peerId:String,action:String,revision:Long,modern:Boolean):Result<app.pulse.protocol.AnuxevePairDto> {
-        val binding=captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in first"))
-        val outcome=inSignedGateway(binding) { api ->
-            api.anuxeveChange(binding.account.owner,peerId,action,revision,modern) { signedGatewayCurrent(binding) }
-        }
-        requireSignedRoomRead(binding)
-        return signedGatewayResult(outcome).onSuccess { eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged) }
+    private fun connectionRecoveryDigest(value:String):String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(value.encodeToByteArray())
+            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+    private fun connectionRecoveryDirectory(binding:SignedGatewayBinding):java.io.File {
+        val account=binding.account
+        val scope="${account.owner.length}:${account.owner}${account.gateway}"
+        return java.io.File(context.noBackupFilesDir,"connection-recovery/${connectionRecoveryDigest(scope)}")
     }
+
+    private suspend fun <T> withConnectionRecovery(binding:SignedGatewayBinding,peer:String,run:(ConnectionRecoveryJournal)->T):T =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+            check(signedGatewayCurrent(binding))
+            val file=java.io.File(connectionRecoveryDirectory(binding),connectionRecoveryDigest(peer)+".json")
+            val result=run(ConnectionRecoveryJournal(file))
+            check(signedGatewayCurrent(binding))
+            result
+        }
+
+    override suspend fun pendingConnectionRecovery(peer:String?):Result<app.pulse.protocol.ConnectionRecoveryIntent?> = try {
+        val binding=checkNotNull(captureSignedGateway())
+        val pending=if(peer!=null)withConnectionRecovery(binding,peer){it.pending()} else
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO){
+                val dir=connectionRecoveryDirectory(binding)
+                val next=dir.listFiles().orEmpty().asSequence()
+                    .filter{it.isFile&&it.name.matches(Regex("[a-f0-9]{64}[.]json"))}
+                    .sortedBy{it.name}.mapNotNull{file->ConnectionRecoveryJournal(file).pending()?.takeIf {
+                        file.name==connectionRecoveryDigest(it.peer)+".json"
+                    }}.firstOrNull()
+                check(signedGatewayCurrent(binding));next
+            }
+        Result.success(pending)
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+     catch(error:Exception){Result.failure(error)}
+
+    override suspend fun resolveConnectionRecovery(intent:app.pulse.protocol.ConnectionRecoveryIntent,retry:Boolean,cancel:Boolean,
+        owns:()->Boolean):Result<app.pulse.protocol.ConnectionRecoveryOutcome> = try {
+        val binding=checkNotNull(captureSignedGateway())
+        check(owns()&&withConnectionRecovery(binding,intent.peer){it.pending()}==intent)
+        val choice=intent.copy(cancelRequested=intent.cancelRequested||cancel)
+        if(cancel)withConnectionRecovery(binding,intent.peer){it.record(choice)}
+        val owner=binding.account.owner
+        val observed=signedGatewayResult(inSignedGateway(binding){it.anuxevePair(owner,intent.peer)}).getOrThrow()
+        if(!owns())throw kotlinx.coroutines.CancellationException("Connection review retired")
+        val current=if(!choice.matches(observed)&&!choice.superseded(observed)&&(retry||cancel)&&
+            observed.recoveryFence==choice.reviewedFence) {
+            signedGatewayResult(inSignedGateway(binding){it.anuxeveChange(owner,choice.peer,choice.action,choice.revision,
+                choice.operationId,choice.reviewedFence,choice.cancelRequested){owns()&&signedGatewayCurrent(binding)}}).getOrThrow()
+        }else observed
+        val result=when {
+            choice.matches(current)&&current.operation?.cancelled==true -> app.pulse.protocol.ConnectionRecoveryOutcome.CANCELLED
+            choice.matches(current) -> app.pulse.protocol.ConnectionRecoveryOutcome.APPLIED
+            choice.superseded(current) -> app.pulse.protocol.ConnectionRecoveryOutcome.SUPERSEDED
+            else -> app.pulse.protocol.ConnectionRecoveryOutcome.PENDING
+        }
+        if(result!=app.pulse.protocol.ConnectionRecoveryOutcome.PENDING)withConnectionRecovery(binding,intent.peer){it.remove(choice)}
+        Result.success(result)
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+     catch(error:Exception){Result.failure(error)}
+
+    override suspend fun anuxeveChange(peerId:String,action:String,revision:Long,modern:Boolean,owns:()->Boolean):
+        Result<app.pulse.protocol.AnuxevePairDto> = try {
+        val binding=checkNotNull(captureSignedGateway())
+        val owner=binding.account.owner
+        check(owns())
+        val reviewed=if(modern) signedGatewayResult(inSignedGateway(binding){it.anuxevePair(owner,peerId)}).getOrThrow() else null
+        check(owns()&&(reviewed==null||reviewed.revision==revision)){"The connection changed. Review the current request."}
+        val id=if(modern)java.util.UUID.randomUUID().toString() else null
+        val intent=if(id!=null)reviewed?.recoveryFence?.let{app.pulse.protocol.ConnectionRecoveryIntent(peerId,action,revision,it,id)} else null
+        if(intent!=null)withConnectionRecovery(binding,peerId){it.record(intent)}
+        if(!owns())throw kotlinx.coroutines.CancellationException("Connection review retired")
+        val outcome=inSignedGateway(binding){api->api.anuxeveChange(owner,peerId,action,revision,id,
+            intent?.reviewedFence,false){owns()&&signedGatewayCurrent(binding)}}
+        requireSignedRoomRead(binding)
+        val result=signedGatewayResult(outcome)
+        if(intent!=null&&result.getOrNull()?.let(intent::matches)==true)withConnectionRecovery(binding,peerId){it.remove(intent)}
+        result.onSuccess{eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
+    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
+     catch(error:Exception){Result.failure(error)}
 
     override suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveAutoAcceptRules(owner, after) }

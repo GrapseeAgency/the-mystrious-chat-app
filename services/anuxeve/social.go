@@ -207,11 +207,12 @@ func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{re
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
- var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`;Operation string `json:"operationId,omitempty"`}
+ var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`;Operation string `json:"operationId,omitempty"`;Fence string `json:"reviewedFence,omitempty"`;CancelPending bool `json:"cancelPending,omitempty"`}
  if change{
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision<0||!oneOf(b.Action,"spark","flare","accept","decline","cancel","remove")||
-   (b.Operation!=""&&!connectionOperationID.MatchString(b.Operation)){return fail(400,"Invalid connection action.")}
+   (b.Operation!=""&&!connectionOperationID.MatchString(b.Operation)) ||
+   (b.Fence!=""&&(!connectionFenceRE.MatchString(b.Fence)||b.Operation=="")) || (b.CancelPending&&b.Fence==""){return fail(400,"Invalid connection action.")}
  }
  ctx:=r.Context()
  var options *sql.TxOptions
@@ -231,11 +232,22 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
  operation,err:=readConnectionOperation(ctx,tx,owner,peer,c);if err!=nil{return err}
  autoSupported:=r.URL.Query().Get("autoAcceptReceipt")=="1"
+ fence:="0"
+ if operation!=nil&&operation.Fence!=""{fence=operation.Fence}
  replay:=change&&b.Operation!=""&&operation!=nil&&operation.Operation==b.Operation
- if replay&&(operation.Action!=b.Action||operation.Reviewed!=b.Revision||operation.AutoAccept!=autoSupported){
+ if replay&&(operation.Action!=b.Action||operation.Reviewed!=b.Revision||operation.AutoAccept!=autoSupported||operation.ReviewedFence!=b.Fence){
   return fail(409,"This connection operation has different instructions.")
  }
- if change&&!replay{
+ if change&&!replay&&b.Fence!=""&&(b.Fence!=fence||b.Revision!=c.Revision){
+  return fail(409,"The request changed. Review the current connection.")
+ }
+ if change&&!replay&&b.CancelPending{
+  fence,err=randomHex(16);if err!=nil{return err}
+  operation=&connectionOperationReceipt{Operation:b.Operation,Action:b.Action,Reviewed:b.Revision,Revision:c.Revision,
+   AutoAccept:autoSupported,State:c.view(owner),Signal:connectionSignal(c),Fence:fence,ReviewedFence:b.Fence,Cancelled:true}
+  if err=writeConnectionOperation(ctx,tx,owner,peer,*operation);err!=nil{return err}
+ }
+ if change&&!replay&&!b.CancelPending{
   c,err=connectionTransition(c,owner,b.Action,b.Revision)
   if err!=nil{return err}
   if oneOf(b.Action,"spark","flare"){
@@ -253,12 +265,17 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
   if b.Operation!=""{
    operation=&connectionOperationReceipt{Operation:b.Operation,Action:b.Action,Reviewed:b.Revision,Revision:c.Revision,
     AutoAccept:autoSupported,State:c.view(owner),Signal:connectionSignal(c)}
+   if b.Fence!=""{
+    fence,err=randomHex(16);if err!=nil{return err}
+    operation.Fence,operation.ReviewedFence=fence,b.Fence
+   }else{fence="0"}
    if err=writeConnectionOperation(ctx,tx,owner,peer,*operation);err!=nil{return err}
-  }
+  }else{fence="0"}
  }
  result:=connectionReceipt(owner,peer,c)
  result["connectionOperationVersion"]=1
- if operation!=nil{result["operation"]=operation}
+ result["recoveryFence"]=fence
+ if operation!=nil&&(!operation.Cancelled||b.Fence!=""||r.URL.Query().Get("recovery")=="1"){result["operation"]=operation}
  preferences,err:=readConnectionPreferences(ctx,tx,owner);if err!=nil{return err}
  result["preferredSignal"]=preferences.Preferred
  ownRule,err:=readConnectionRule(ctx,tx,owner,peer);if err!=nil{return err}

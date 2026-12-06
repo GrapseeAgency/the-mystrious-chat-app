@@ -1319,6 +1319,7 @@ struct AnuxevePeerPanel: View {
     @State private var showAutoAccept = false
     @State private var reviewedRulePair: AnuxevePair?
     @State private var foregroundStamp = UUID()
+    @State private var connectionRecoveryRevision=UUID()
     private struct Intent: Equatable {
         let action: String
         let revision: Int
@@ -1326,7 +1327,11 @@ struct AnuxevePeerPanel: View {
     }
     private var accent: Color { botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop }
     var body: some View {
+        let api=session.api,epoch=session.sessionGeneration,stamp=foregroundStamp
         VStack(alignment: .leading, spacing: 8) {
+            ConnectionRecoveryPanel(api:api,peer:peer,visible:owns(api,epoch,stamp)&&pending==nil,
+                revision:connectionRecoveryRevision,owns:{owns(api,epoch,stamp)},onReload:{retry+=1})
+                .id("\(epoch):\(api.baseURL.absoluteString):\(peer)")
             Label(pair.map { $0.state == "none" ? "Connect" : anuxeveStateLabel($0.state, kind: $0.signalKind) } ?? "Connect",
                   systemImage: pair?.state == "connected" ? "checkmark.circle.fill" : "sparkle")
                 .font(.headline)
@@ -1411,7 +1416,7 @@ struct AnuxevePeerPanel: View {
             guard let intent = pending else { return }
             let generation = session.sessionGeneration, client = session.api, stamp = foregroundStamp
             guard owns(client, generation, stamp) else { return }
-            defer { if owns(client, generation, stamp) { pending = nil } }
+            defer{if owns(client,generation,stamp){pending=nil;connectionRecoveryRevision=UUID()}}
             do {
                 if intent.action.hasPrefix("auto:") {
                     let signal = String(intent.action.dropFirst(5))
@@ -1572,8 +1577,18 @@ struct AnuxeveSocialPanel: View {
     @State private var error:String?
     private struct Intent: Equatable {let peer:String;let action:String;let revision:Int;let modern:Bool}
     @State private var intent:Intent?
+    @Environment(\.scenePhase) private var lifecycle
+    @State private var connectionRecoveryRevision=UUID()
+    @State private var connectionRefresh=UUID()
     var body: some View {
+        let api=session.api,epoch=session.sessionGeneration
         VStack(alignment:.leading,spacing:10) {
+            ConnectionRecoveryPanel(api:api,peer:nil,visible:lifecycle == .active&&session.viewer?.id==api.userId&&intent==nil,
+                revision:connectionRecoveryRevision,owns:{
+                    lifecycle == .active && session.sessionGeneration==epoch && session.viewer?.id==api.userId &&
+                        session.api.baseURL==api.baseURL && session.api.authToken==api.authToken
+                },onReload:{connectionRefresh=UUID()})
+                .id("\(epoch):\(api.baseURL.absoluteString)")
             if let tree {
                 Text("Your living tree · \((tree.treeStyle ?? "oak").capitalized)").font(.headline)
                 AnuxeveTreeCanvas(treeStyle:tree.treeStyle ?? "oak",stage:tree.stage,blossoms:tree.blossoms,birds:tree.birds,foliage:tree.foliage)
@@ -1601,7 +1616,7 @@ struct AnuxeveSocialPanel: View {
             if let error {Text(error).font(.caption).foregroundStyle(.secondary)}
         }
         .frame(maxWidth:.infinity,alignment:.leading)
-        .task(id:after) {
+        .task(id:"\(after):\(connectionRefresh):\(session.sessionGeneration)") {
             let generation=session.sessionGeneration, client=session.api
             guard client.userId == session.viewer?.id else {return}
             page=nil
@@ -1616,7 +1631,7 @@ struct AnuxeveSocialPanel: View {
             guard client.userId == session.viewer?.id else {return}
             do {
                 _=try await client.anuxeveReviewedChange(intent.peer,action:intent.action,revision:intent.revision,modern:intent.modern) {
-                    !Task.isCancelled && session.sessionGeneration==generation && session.viewer?.id==client.userId &&
+                    !Task.isCancelled && lifecycle == .active && session.sessionGeneration==generation && session.viewer?.id==client.userId &&
                        session.api.baseURL==client.baseURL && session.api.authToken==client.authToken
                 }
                 guard !Task.isCancelled,session.sessionGeneration == generation else {return}
@@ -1627,7 +1642,7 @@ struct AnuxeveSocialPanel: View {
                 guard !Task.isCancelled,session.sessionGeneration == generation else {return}
                 self.error="Connection changed or unavailable. Refresh before retrying."
             }
-            if !Task.isCancelled && session.sessionGeneration == generation {self.intent=nil}
+            if !Task.isCancelled && session.sessionGeneration == generation {self.intent=nil;connectionRecoveryRevision=UUID()}
         }
     }
     @MainActor private func refresh(_ client:PulseAPIClient,_ generation:UUID,cursor:String) async {
