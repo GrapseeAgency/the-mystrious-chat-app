@@ -10,7 +10,8 @@ The reconciler rechecks active store records and bounds benefit authority if ver
 - Create the exact approved Pro and Elite subscriptions in the respective store consoles. For Play, give plans that must be switchable in this app distinct product IDs and provide each corresponding base-plan ID. For Apple, use a single subscription group for these products. Prices, terms and durations come from the stores; the app does not invent them or advertise locally configured prices.
 - Mount a billing-only 32-byte key as a Base64 text file and keep it stable across instances. It is used for authenticated reference storage, one-way identifiers and app-account binding; an unplanned rotation breaks restoration. Do not reuse the authentication or messaging secrets.
 - For Google Play, mount a service-account JSON file allowed to read and acknowledge subscriptions for the configured production package. For Apple, mount the App Store Connect In-App Purchase private key and Apple's official App Store signing roots in PEM format. Use the exact App Store issuer identifier, key identifier, numeric App Apple ID, bundle ID and configured product IDs.
-- Set `ANUXEVE_NATIVE_BILLING_CONFIG_FILE` and `ANUXEVE_NATIVE_BILLING_KEY_FILE` to the mounted paths. `ANUXEVE_NATIVE_BILLING_ENABLED=1` enables configured stores only after the schema check. Without it, the catalog is unavailable and no provider worker starts.
+- Set `ANUXEVE_NATIVE_BILLING_CONFIG_FILE` and `ANUXEVE_NATIVE_BILLING_KEY_FILE` to the mounted paths. `ANUXEVE_NATIVE_BILLING_ENABLED=1` enables configured store verification, restore, and reconciliation only after the schema check. Without it, the catalog is unavailable and no provider worker starts.
+- New checkout and plan changes also need an explicit deployment approval bound to the exact approved policy release. Set `ANUXEVE_NATIVE_CHECKOUT_POLICY_VERSION` to the value reported by `membership-readiness` only after the operator approves checkout on that deployment. A missing, changed, or malformed value closes checkout without turning off existing purchase verification, restoration, or renewal checks. Review deployments read only `ANUXEVE_NATIVE_REVIEW_CHECKOUT_POLICY_VERSION`. Keep both unset until their respective rollouts are approved.
 
 The JSON configuration has optional `play` and `apple` sections. Play accepts `packageName`, `serviceAccountFile` and `plans` (rows with the strings `Product`, `Plan`, and `Tier`). Apple accepts `bundle`, `appId`, `issuer`, `keyId`, `keyFile`, `rootFile` and `products` (map from product ID to tier). Accepted paid tiers are `pro` and `elite` only. Never put key material or store credentials in this document or in version control.
 
@@ -169,7 +170,10 @@ the service, opening store connections, enabling a flag, or writing to the
 database. It uses a short read-only PostgreSQL transaction for schema and
 environment-marker checks, then validates the configured local catalog and
 credential mounts through the same parser used at startup. Output contains
-only named blockers and store/tier booleans, never IDs, paths, tokens, or keys.
+named blockers, store/tier booleans, and the public-policy fingerprint (when
+available), never account or product IDs, paths, tokens, or keys. A missing
+or mismatched checkout approval is reported separately from provider
+configuration. The command does not set the approval itself.
 
 For production it expects Pro and Elite on both native storefronts. In isolated
 review it expects Apple only. A successful local result is **not** permission

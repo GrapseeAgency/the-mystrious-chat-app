@@ -33,7 +33,11 @@ References: [Apple App Review Guidelines](https://developer.apple.com/app-store/
 and [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311).
 
 New native checkout and plan changes require a current approved release that
-contains Terms of Use, Privacy Policy and Subscription Terms. Immediately
+contains Terms of Use, Privacy Policy and Subscription Terms, plus a
+separate operator checkout approval for that exact policy fingerprint.
+Replacing any of the three documents or changing the release date/revision
+closes new checkout until that fingerprint is approved for the deployment.
+Immediately
 before opening the store sheet, the native app re-reads the signed checkout
 catalog and compares the policy fingerprint, account binding and offers with
 what it displayed. The fingerprint covers the three exact document digests

@@ -14,6 +14,8 @@ type nativeMembershipReadiness struct {
 	Version int `json:"version"`
 	Mode string `json:"mode"`
 	EnableFlag bool `json:"enableFlag"`
+	CheckoutPolicyVersion string `json:"checkoutPolicyVersion,omitempty"`
+	CheckoutApprovalMatches bool `json:"checkoutApprovalMatches"`
 	LocalConfigurationReady bool `json:"localConfigurationReady"`
 	PlayPro bool `json:"playProConfigured"`
 	PlayElite bool `json:"playEliteConfigured"`
@@ -82,6 +84,15 @@ func writeNativeMembershipReadiness(output io.Writer) bool {
 	legal,legalErr:=loadNativeLegalRelease(os.Getenv("ANUXEVE_APPROVED_POLICY_FILE"),time.Now())
 	if legalErr!=nil||legal.checkoutPolicyVersion()==""{
 		r.Missing=append(r.Missing,"approved_checkout_policy_release")
+	}else if oneOf(r.Mode,"production","review"){
+		r.CheckoutPolicyVersion=legal.checkoutPolicyVersion()
+		approval:=os.Getenv(nativeCheckoutApprovalSetting(r.Mode))
+		r.CheckoutApprovalMatches=approval==r.CheckoutPolicyVersion
+		if approval==""{
+			r.Missing=append(r.Missing,"checkout_rollout_approval_missing")
+		}else if !r.CheckoutApprovalMatches{
+			r.Missing=append(r.Missing,"checkout_rollout_approval_mismatch")
+		}
 	}
 	r.LocalConfigurationReady=len(r.Missing)==0
 	e:=json.NewEncoder(output);e.SetIndent("","  ")

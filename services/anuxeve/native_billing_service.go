@@ -20,6 +20,25 @@ type nativeStoreBilling struct {
 	appleEvents bool
 	playEvents  *playEventIdentity
 	review      bool
+	checkoutApproval string
+}
+
+func nativeCheckoutApprovalSetting(mode string) string {
+	if mode == "review" {
+		return "ANUXEVE_NATIVE_REVIEW_CHECKOUT_POLICY_VERSION"
+	}
+	return "ANUXEVE_NATIVE_CHECKOUT_POLICY_VERSION"
+}
+
+func (b *nativeStoreBilling) approvedCheckoutPolicy(release *nativeLegalRelease) string {
+	if b == nil {
+		return ""
+	}
+	current := release.checkoutPolicyVersion()
+	if current == "" || b.checkoutApproval != current {
+		return ""
+	}
+	return current
 }
 
 type nativeStoreBillingConfig struct {
@@ -104,7 +123,8 @@ func prepareNativeStoreBilling(ctx context.Context, db billingCatalogReader) (*n
 	if err != nil {
 		return nil, storeConfigurationFailure("storage_key_length")
 	}
-	billing := &nativeStoreBilling{seal: seal, review: mode == "review"}
+	billing := &nativeStoreBilling{seal: seal, review: mode == "review",
+		checkoutApproval: os.Getenv(nativeCheckoutApprovalSetting(mode))}
 	if p := kind.Play; p != nil {
 		keys, err := storeBillingFile(p.ServiceAccountFile, 128<<10)
 		if err != nil {
@@ -242,7 +262,7 @@ func (s *server) nativeStoreCatalog(w http.ResponseWriter, r *http.Request) erro
 	if err := tx.Commit(); err != nil {
 		return err
 	}
-	policy := s.legal.checkoutPolicyVersion()
+	policy := s.billing.approvedCheckoutPolicy(s.legal)
 	if conflict != "" {
 		policy = ""
 	}
