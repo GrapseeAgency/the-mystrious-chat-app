@@ -109,6 +109,12 @@ extension WireChatMessage {
 
     var interactionPreview: String? { Self.interactionPreview(kind: kind, payload: payload) }
 
+    /// A detached Saved window cannot host an original room's protected interaction.
+    var canUseSavedLibrary: Bool {
+        deletedAt == nil && viewOnce != true && expiresAt == nil &&
+            !["magic", "explosive", "whisperline"].contains(PulseRemediationLogic.effectOfPayload(payload) ?? "")
+    }
+
     var magicGesturePreview: String? {
         kind == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
             PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil

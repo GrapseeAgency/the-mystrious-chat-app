@@ -1,5 +1,7 @@
 package app.pulse.domain.sync
 
+import app.pulse.domain.model.Message
+import app.pulse.protocol.PulseWave7Logic
 import kotlinx.serialization.json.*
 
 /** Display provenance, not an identity-verification badge. Older payload-only
@@ -37,3 +39,8 @@ object MessageOrigin {
         return if (clean.isEmpty()) null else JsonObject(clean).toString()
     }
 }
+
+/** The detached Saved library cannot present these ordinary room interactions. */
+val Message.canUseSavedLibrary: Boolean
+    get() = !isDeleted && !viewOnce && expiresAtEpochMs == null &&
+        PulseWave7Logic.receiptBoundEffect(payload) !in setOf("magic", "explosive", "whisperline")

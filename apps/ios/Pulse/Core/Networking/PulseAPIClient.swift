@@ -3880,24 +3880,27 @@ public struct PulseAPIClient: Sendable {
 
     /// One newest-first saved window. Empty pages may still have continuation.
     public func savedPage(userId: String, cursor: String? = nil) async throws -> WireSavedPage {
-        struct Scope: Decodable { let savedPageScopeVersion: Int?; let ownerId: String?; let requestCursor: String? }
+        struct Scope: Decodable {
+            let savedPageScopeVersion: Int
+            let savedContentPolicyVersion: Int
+            let ownerId: String
+            let requestCursor: String
+        }
         guard userId == self.userId, authToken?.isEmpty == false else { throw CancellationError() }
         let path = "/api/users/\(q(userId))/saved?limit=100" + (cursor.map { "&cursor=\(q($0))" } ?? "")
         var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
         let data = try await send(request, rejectsRedirects: true)
-        let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let scope = try decoder.decode(Scope.self, from: data)
-        if object?.keys.contains("savedPageScopeVersion") == true || object?.keys.contains("ownerId") == true {
-            guard scope.savedPageScopeVersion == 1, scope.ownerId == userId, scope.requestCursor == (cursor ?? "") else {
-                throw Failure(kind: .validation, message: "Saved page did not match this request.")
-            }
+        guard scope.savedPageScopeVersion == 1, scope.savedContentPolicyVersion == 1,
+              scope.ownerId == userId, scope.requestCursor == (cursor ?? "") else {
+            throw Failure(kind: .validation, message: "Saved page did not match this request.")
         }
         let page = try decoder.decode(WireSavedPage.self, from: data)
         try validateFeedPage(version: page.feedPageVersion, more: page.hasMore, next: page.nextCursor, cursor: cursor)
         guard page.items != nil else { throw Failure(kind: .validation, message: "Saved results are missing.") }
         guard let rows = page.items, rows.count <= 100, Set(rows.map { $0.message.id }).count == rows.count,
-              rows.allSatisfy({ !$0.message.id.isEmpty && !$0.message.conversationId.isEmpty && $0.message.conversationId == $0.conversation.id && PulseFormat.date($0.savedAt) != nil &&
+              rows.allSatisfy({ $0.message.canUseSavedLibrary && !$0.message.id.isEmpty && !$0.message.conversationId.isEmpty && $0.message.conversationId == $0.conversation.id && PulseFormat.date($0.savedAt) != nil &&
                   ($0.revision == nil || WireSavedStateReceipt.validRevision($0.revision!)) }) else {
             throw Failure(kind: .validation, message: "Invalid saved page identities.")
         }

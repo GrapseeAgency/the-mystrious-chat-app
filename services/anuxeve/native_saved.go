@@ -30,7 +30,15 @@ type nativeSavedInput struct{
  Predecessor *string `json:"predecessorClientId,omitempty"`
 }
 
-const nativeSavedLive = "NOT m.native_view_once AND m.deleted_at IS NULL AND (m.expires_at IS NULL OR m.expires_at>clock_timestamp())"
+// Saved is a detached library, not an alternate reveal player or a way
+// to preserve content intended to disappear. Replies need the same live,
+// non-disappearing original root as their native room presentation.
+const nativeSavedLive = `NOT m.native_view_once AND m.deleted_at IS NULL AND m.expires_at IS NULL
+ AND m.effect NOT IN ('magic','explosive','whisperline')
+ AND (m.native_parent_id IS NULL OR EXISTS(
+   SELECT 1 FROM messages root WHERE root.id=m.native_parent_id AND root.room_id=m.room_id
+    AND root.native_parent_id IS NULL AND root.deleted_at IS NULL AND root.expires_at IS NULL
+ ))`
 
 var nativeSavedRevision=regexp.MustCompile("^(0|[1-9][0-9]{0,39})$")
 
@@ -240,6 +248,6 @@ func(s *server) nativeSavedLibrary(w http.ResponseWriter,r *http.Request)error{
  items:=[]map[string]any{}
  at:=time.Now()
  for _,item:=range rendered{if item.expires==nil||item.expires.After(at){items=append(items,item.row)}}
- respond(w,http.StatusOK,map[string]any{"feedPageVersion":1,"savedPageScopeVersion":1,"ownerId":owner,"requestCursor":q.Get("cursor"),"items":items,"nextCursor":next,"hasMore":more})
+ respond(w,http.StatusOK,map[string]any{"feedPageVersion":1, "savedPageScopeVersion":1,"savedContentPolicyVersion":1,"ownerId":owner,"requestCursor":q.Get("cursor"),"items":items,"nextCursor":next,"hasMore":more})
  return nil
 }

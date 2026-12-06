@@ -2458,12 +2458,15 @@ class PulseApi(
             val root = PulseJson.parseToJsonElement(it) as? JsonObject
                 ?: throw kotlinx.serialization.SerializationException("Saved page is missing")
             if (root["items"] !is kotlinx.serialization.json.JsonArray ||
-                (root.containsKey("savedPageScopeVersion") || root.containsKey("ownerId")) &&
-                (root["savedPageScopeVersion"] != JsonPrimitive(1) || root["ownerId"] != JsonPrimitive(userId) ||
-                    root["requestCursor"] != JsonPrimitive(cursor.orEmpty()))) {
+                root["savedPageScopeVersion"] != JsonPrimitive(1) || root["savedContentPolicyVersion"] != JsonPrimitive(1) ||
+                root["ownerId"] != JsonPrimitive(userId) || root["requestCursor"] != JsonPrimitive(cursor.orEmpty())) {
                 throw kotlinx.serialization.SerializationException("Saved page did not match this request")
             }
-            PulseJson.decodeFromJsonElement(SavedPageDto.serializer(), root)
+            PulseJson.decodeFromJsonElement(SavedPageDto.serializer(), root).also { page ->
+                require(page.items.all { item -> item.message.expiresAt == null && item.message.deletedAt == null &&
+                    item.message.viewOnce != true && app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(item.message.payload.objectPayloadText())
+                        !in setOf("magic", "explosive", "whisperline") }) { "Saved page included a protected message." }
+            }
         }
 
     private fun validTopicId(id: String): Boolean =

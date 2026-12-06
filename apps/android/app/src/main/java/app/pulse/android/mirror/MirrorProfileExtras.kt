@@ -1,5 +1,7 @@
 package app.pulse.android.mirror
 
+import app.pulse.domain.sync.interactionPreview
+
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -337,7 +339,7 @@ internal fun MirrorSavedSheet(
 @Composable
 private fun MirrorSavedRow(item: SavedItem, viewerId: String, onPress: () -> Unit) {
     val senderIsMe = item.message.authorId == viewerId
-    val preview = when {
+    val preview = item.message.interactionPreview ?: when {
         item.message.isDeleted -> "Message deleted"
         item.message.imagePath != null -> "(photo)"
         item.message.audioPath != null -> "(voice message)"

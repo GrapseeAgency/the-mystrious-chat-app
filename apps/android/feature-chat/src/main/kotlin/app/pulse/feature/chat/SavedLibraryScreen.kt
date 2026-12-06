@@ -1,6 +1,7 @@
 package app.pulse.feature.chat
 
 import app.pulse.domain.sync.interactionPreview
+import app.pulse.domain.sync.canUseSavedLibrary
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -177,12 +178,13 @@ class SavedLibraryViewModel @Inject constructor(
 
     private fun applyFilter() {
         val q = _state.value.query.trim()
+        val visible = all.filter { it.message.canUseSavedLibrary }
         _state.value = _state.value.copy(
             items = if (q.isEmpty()) {
-                all
+                visible
             } else {
-                all.filter { item ->
-                    item.message.body.contains(q, ignoreCase = true) ||
+                visible.filter { item ->
+                    (item.message.interactionPreview ?: item.message.body).contains(q, ignoreCase = true) ||
                         (item.message.integrationLabel ?: item.message.authorName).contains(q, ignoreCase = true) ||
                         (item.conversationName ?: "").contains(q, ignoreCase = true)
                 }

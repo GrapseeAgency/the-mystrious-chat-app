@@ -1813,12 +1813,18 @@ public final class PulseStore: Sendable {
 
     /// Saved-library sync: upserts every item's message row (full fidelity,
     /// shared writer) AND its savedMessages marker (savedAt ISO from wire).
-    public func upsert(savedItems: [WireSavedItem], replacingSnapshot: Bool = false, preservingMessageIds: Set<String> = [], snapshotRequest: UInt64? = nil, savedOwner: String? = nil, savedSnapshot: UInt64? = nil) throws {
+    public func upsert(savedItems: [WireSavedItem], replacingSnapshot: Bool = false, preservingMessageIds: Set<String> = [], snapshotRequest: UInt64? = nil, savedOwner: String? = nil, savedSnapshot: UInt64? = nil, trustedRootPolicy: Bool = false) throws {
         try dbQueue.write { db in
             if replacingSnapshot { try db.execute(sql: "DELETE FROM savedMessages") }
             var accepted: [String] = []
             for item in savedItems {
                 if try Self.dmRetired(db, item.message.conversationId) { continue }
+                if trustedRootPolicy {
+                    guard item.message.canUseSavedLibrary else { continue }
+                    if let parent = item.message.parentId {
+                        try Self.savedMetadata(db, key:"saved-root-policy:v1|\(item.message.id)", json:parent)
+                    }
+                }
                 if !preservingMessageIds.contains(item.message.id), messageSnapshotVersions.accepts(item.message.id, request: snapshotRequest) {
                     try Self.writeMessage(item.message, db: db)
                     accepted.append(item.message.id)
@@ -1896,13 +1902,15 @@ public final class PulseStore: Sendable {
             LEFT JOIN conversation c ON c.id = s.conversationId
             LEFT JOIN message p ON p.id = m.parentId
             WHERE NOT EXISTS (SELECT 1 FROM wave7Cache a WHERE a.key = 'thread-access-denied:v1|' || m.parentId)
-              AND (p.id IS NULL OR (p.conversationId = m.conversationId AND p.parentId IS NULL AND p.deletedAt IS NULL
-                AND (p.expiresAtEpoch IS NULL OR p.expiresAtEpoch > :now)))
+              AND (m.parentId IS NULL OR (p.id IS NULL AND EXISTS(
+                    SELECT 1 FROM wave7Cache a WHERE a.key='saved-root-policy:v1|' || m.id AND a.json=m.parentId
+                  )) OR (p.conversationId = m.conversationId AND p.parentId IS NULL AND p.deletedAt IS NULL
+                    AND p.expiresAtEpoch IS NULL))
               AND m.deletedAt IS NULL AND (m.expiresAtEpoch IS NULL OR m.expiresAtEpoch > :now)
             \(selection)
             ORDER BY s.savedAt DESC, s.messageId DESC LIMIT :pageLimit
             """, arguments: arguments).compactMap { row in
-                guard var message = Self.messageRow(from: row), message.viewOnce != true,
+                guard var message = Self.messageRow(from: row), message.canUseSavedLibrary,
                       let savedAt: String = row["savedStamp"] else { return nil }
                 // Preview deadline only; leave the canonical reply expiry untouched.
                 if let rootExpiry: Double = row["savedRootExpiry"],
@@ -3106,6 +3114,21 @@ extension PulseStore {
         let request = beginSavedSnapshot()
         try dbQueue.write { db in
             guard try !Self.dmRetired(db, message.conversationId) else { throw CocoaError(.userCancelled) }
+            if saved {
+                guard let row = try Row.fetchOne(db, sql:"SELECT * FROM message WHERE id=?", arguments:[message.id]),
+                      let current = Self.messageRow(from: row), current.conversationId == message.conversationId,
+                      current.canUseSavedLibrary else {
+                    throw PulseAPIClient.Failure(kind:.forbidden,message:"Protected messages stay in their original chat.")
+                }
+                if let id = current.parentId {
+                    guard !(try Self.threadIsDenied(db, rootId:id)),
+                          let row = try Row.fetchOne(db, sql:"SELECT * FROM message WHERE id=?", arguments:[id]),
+                          let root = Self.messageRow(from: row), root.expiresAt == nil,
+                          PulseRemediationLogic.threadRootAvailable(root, roomId:current.conversationId, rootId:id) else {
+                        throw PulseAPIClient.Failure(kind:.forbidden,message:"This reply cannot be added to Saved.")
+                    }
+                }
+            }
             let prefix = Self.savedPrefix(owner, message.id)
             let head = try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key=?", arguments: ["saved-head:v1|\(owner)|\(message.id)"])
             let previous = try head.flatMap { id in try String.fetchOne(db, sql: "SELECT json FROM wave7Cache WHERE key=?", arguments: [prefix + id]) }

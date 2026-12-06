@@ -4,6 +4,7 @@ import app.pulse.domain.model.allowsOrdinaryRoomMotion
 import app.pulse.protocol.validateSavedJournalRow
 import app.pulse.protocol.validateSavedState
 import app.pulse.domain.sync.withConversationExpiry
+import app.pulse.domain.sync.canUseSavedLibrary
 import app.pulse.domain.sync.withSavedMessageExpiry
 import app.pulse.domain.sync.messageExpiryEpochMs
 import kotlinx.coroutines.async
@@ -4695,7 +4696,19 @@ class PulseRepositoryImpl constructor(
                 database.withTransaction {
                     val current = messageDao.byId(messageId)?.toDomain()
                     if (current != null) check(!dmRetired(current.conversationId)) { "Conversation retired." }
-                    if (saved) check(current != null && savedMessageVisible(current) && !messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) { "Refresh this message before saving it." }
+                    if (saved) {
+                        check(current != null && !messageId.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
+                            "Refresh this message before saving it."
+                        }
+                        check(savedMessageVisible(current)) { "Protected messages stay in their original chat." }
+                        current.threadRootId?.let { id ->
+                            val root=messageDao.byId(id)?.toDomain()
+                            check(app.pulse.domain.sync.threadRootAvailable(root, current.conversationId, id)) {
+                                "Reopen the thread before adding this reply to Saved."
+                            }
+                            check(root?.expiresAtEpochMs == null) { "Protected messages stay in their original chat." }
+                        }
+                    }
                     val headKey = "saved-head:v1|$owner|$messageId"
                     val prior = wave7Dao.get(headKey)?.json?.let { wave7Dao.get(savedIntentPrefix(owner, messageId) + it) }?.let(::decodeSavedIntent)
                     val version = wave7Dao.get(savedVersionKey(owner, messageId))?.json ?: "0"
@@ -8509,6 +8522,9 @@ class PulseRepositoryImpl constructor(
                             val visibleItems = items.filterNot { dmRetired(it.message.conversationId) }
                             cacheFetchedMessagesLocked(visibleItems.map { it.message.toDomain() }, watermark, binding)
                             visibleItems.forEach { item ->
+                                item.message.parentId?.let { root ->
+                                    wave7Dao.upsert(Wave7CacheEntity("saved-root-policy:v1|${item.message.id}", root, System.currentTimeMillis()))
+                                }
                                 if (item.revision != null) acceptSavedState(owner, app.pulse.protocol.SavedStateReceiptDto(
                                     2, owner, item.message.id, true, item.savedAt, item.revision, visible = true))
                                 else if (wave7Dao.lastSavedIntent(savedIntentPrefix(owner, item.message.id)) == null) savedDao.upsertAll(listOf(item.toSavedEntity()))
@@ -8555,12 +8571,12 @@ class PulseRepositoryImpl constructor(
     private fun savedPageKey(owner: String, cursor: String?): String = "saved-page:v1|$owner|" +
         java.security.MessageDigest.getInstance("SHA-256").digest((cursor ?: "").toByteArray()).joinToString("") { "%02x".format(it) }
 
-    private fun savedMessageVisible(message: Message): Boolean = !message.isDeleted && !message.viewOnce &&
-        message.threadRootId?.let { it in deniedThreads.value } != true && (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false)
+    private fun savedMessageVisible(message: Message): Boolean = message.canUseSavedLibrary &&
+        message.threadRootId?.let { it in deniedThreads.value } != true
 
     override fun observeSavedPage(selectedIds: List<String>?): Flow<List<SavedItem>> = kotlinx.coroutines.flow.combine(
         savedDao.observePage(selectedIds.orEmpty(), selectedIds == null), deniedThreads,
-    ) { rows, denied -> rows.map { it.toDomain() }.filter { it.message.threadRootId?.let(denied::contains) != true } }
+    ) { rows, denied -> rows.map { it.toDomain() }.filter { it.message.canUseSavedLibrary && it.message.threadRootId?.let(denied::contains) != true } }
         .withSavedMessageExpiry().onStart {
             val owner = viewerId; val epoch = attachmentSession
             if (!selectedIds.isNullOrEmpty()) scope.launch {
@@ -8570,7 +8586,7 @@ class PulseRepositoryImpl constructor(
 
     override fun observeSavedLibrary(): Flow<List<SavedItem>> = kotlinx.coroutines.flow.combine(
         savedDao.observeLibrary(), deniedThreads,
-    ) { rows, denied -> rows.map { it.toDomain() }.filter { it.message.threadRootId?.let(denied::contains) != true } }
+    ) { rows, denied -> rows.map { it.toDomain() }.filter { it.message.canUseSavedLibrary && it.message.threadRootId?.let(denied::contains) != true } }
         .withSavedMessageExpiry()
 
     override suspend fun unsaveMessage(messageId: String): Result<Boolean> = setMessageSaved(messageId, false)

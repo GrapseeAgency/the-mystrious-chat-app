@@ -102,7 +102,7 @@ struct SavedLibraryView: View {
 
     private func visibleItems(_ rows: [WireSavedItem], now: Date = Date()) -> [WireSavedItem] {
         rows.filter { item in
-            item.message.deletedAt == nil && item.message.viewOnce != true &&
+            item.message.canUseSavedLibrary &&
                 PulseRemediationLogic.isAlive(item.message.expiresAt, now: now) &&
                 !(item.message.parentId.map(session.deniedThreadRoots.contains) ?? false)
         }
@@ -164,7 +164,7 @@ struct SavedLibraryView: View {
             let fresh = page.items ?? []
             guard !Task.isCancelled, loadGeneration == ticket, session.ownsSignedRoomRead(api, generation: epoch, store: store) else { return }
             let changed = Set(fresh.filter { !session.acceptsSyncMessage($0.message.id, startedAt: watermark) }.map { $0.message.id })
-            try store.upsert(savedItems: fresh, replacingSnapshot: false, preservingMessageIds: changed, snapshotRequest: snapshotRequest, savedOwner: viewer.id, savedSnapshot: savedSnapshot)
+            try store.upsert(savedItems: fresh, replacingSnapshot: false, preservingMessageIds: changed, snapshotRequest: snapshotRequest, savedOwner: viewer.id, savedSnapshot: savedSnapshot, trustedRootPolicy: true)
             selectedIds = fresh.map { $0.message.id }; nextCursor = page.nextCursor; cachedPage = false
             observePage()
             items = visibleItems(try store.cachedSavedPage(ids: selectedIds))

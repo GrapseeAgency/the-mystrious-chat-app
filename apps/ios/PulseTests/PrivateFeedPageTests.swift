@@ -27,6 +27,10 @@ private final class PrivateFeedProtocol: URLProtocol {
         }
         let continuation = ["empty", "repeat"].contains(mode)
         var body: [String: Any] = [key: mode == "empty" ? [] : rows, "feedPageVersion": 1, "hasMore": continuation]
+        if saved {
+            body["savedPageScopeVersion"] = 1; body["savedContentPolicyVersion"] = 1; body["ownerId"] = "owner"
+            body["requestCursor"] = mode == "repeat" ? "same" : ""
+        }
         if continuation { body["nextCursor"] = mode == "repeat" ? "same" : "next" }
         if mode == "missing-list" { body.removeValue(forKey: key) }
         if mode == "missing-more" { body.removeValue(forKey: "hasMore") }
@@ -47,7 +51,7 @@ final class PrivateFeedPageTests: XCTestCase {
                 let config = URLSessionConfiguration.ephemeral; config.protocolClasses = [PrivateFeedProtocol.self]
                 let transport = URLSession(configuration: config)
                 defer { transport.invalidateAndCancel() }
-                let api = PulseAPIClient(baseURL: URL(string: "https://private-feed.test/\(mode)")!, userId: "owner", session: transport)
+                let api = PulseAPIClient(baseURL: URL(string: "https://private-feed.test/\(mode)")!, userId: "owner", authToken: "fixture-session", session: transport)
                 do {
                     let cursor: String? = mode == "repeat" ? "same" : nil
                     let count: Int, more: Bool?

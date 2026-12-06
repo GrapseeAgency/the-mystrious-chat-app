@@ -1,5 +1,7 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.sync.canUseSavedLibrary
+
 import app.pulse.ui.PulseIcons
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -260,7 +262,7 @@ internal fun MessageActionSheet(
             if (pinned) "Unpin" else "Pin",
             onTogglePin,
         )
-        SheetAction(PulseIcons.Bookmark, "Save to library", onToggleSave)
+        if (message.canUseSavedLibrary) SheetAction(PulseIcons.Bookmark, "Save to library", onToggleSave)
         if (message.expiresAtEpochMs == null) SheetAction(PulseIcons.ArrowRight, "Forward", onForward)
         onShare?.let { SheetAction(PulseIcons.ShareArrow, "Share", it) }
         onInfo?.let { SheetAction(PulseIcons.Info, "Info", it) }

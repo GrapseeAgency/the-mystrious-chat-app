@@ -312,7 +312,7 @@ private struct RoomMessageRow: View {
             viewModel.saveMessage(message, session: session)
         } label: {
             Label("Save", systemImage: "bookmark")
-        }
+        }.disabled(!message.canUseSavedLibrary)
         Button {
             onForward(message)
         } label: {

@@ -1,5 +1,7 @@
 package app.pulse.android.mirror
 
+import app.pulse.domain.sync.canUseSavedLibrary
+
 import app.pulse.ui.media.AnuxeveEmojiBurst
 import app.pulse.ui.media.EmojiBurstStyle
 
@@ -247,7 +249,7 @@ internal fun MirrorMessageActionPanel(
             }
             if (message.expiresAtEpochMs == null) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
                 enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
-            if (!deleted) {
+            if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
                 MirrorActionRow(
                     glyph = "LStar",
                     label = if (savedLocal) "Unsave" else "Save message",
