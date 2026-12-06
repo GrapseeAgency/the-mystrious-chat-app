@@ -390,6 +390,8 @@ public final class PulseGroupCallEngine: ObservableObject {
             errorText = Self.micDeniedMessage
             return
         }
+        let quality = resolved == .video && ringOthers ? await media.prepareGroupVideoQuality() : nil
+        guard preparationIsCurrent(ticket) else { return }
         guard activateAudioSession() else {
             uiState = .idle
             joinIntent = false
@@ -414,7 +416,10 @@ public final class PulseGroupCallEngine: ObservableObject {
         media.setSharedAudioEnabled(true)
         micEnabled = true
         cameraEnabled = true
-        if resolved == .video, let video = media.startSharedVideoCapture() {
+        if resolved == .video, let video = media.startSharedVideoCapture(quality: quality, withinBudget: { [weak self] in
+            guard let self else { return false }
+            return self.joinGeneration == ticket && self.members.count <= 3
+        }) {
             cameraLive = true
             cameraEnabled = true
             localVideoTrack = video
@@ -532,6 +537,7 @@ public final class PulseGroupCallEngine: ObservableObject {
             }
         }
         members = roster
+        media.refreshMeshVideoBudget()
         ongoingMembers = roster
         let plan = PulseGroupCallPolicy.rosterPlan(
             myId: viewer.id,

@@ -448,6 +448,16 @@ class PulseApi(
         return result
     }
 
+    suspend fun nativeVideoQualityLeaseMillis(owner: String): PulseResult<Long> =
+        get("/api/anuxeve/call-video-quality", fresh = true, notifyAuthFailure = false) { raw ->
+            val r = PulseJson.parseToJsonElement(raw).jsonObject
+            require(r["version"] == JsonPrimitive(1) && r["ownerId"] == JsonPrimitive(owner))
+            val duration = (r["validForMillis"] as? JsonPrimitive)?.takeUnless { it.isString }
+                ?.content?.toLongOrNull()
+            require(duration != null && duration in 0L..25_000L)
+            duration
+        }
+
     suspend fun anuxeveCallConfig(owner:String):PulseResult<String?> = signedCallAttempt(owner) {
         get("/api/v2/calls/config", fresh = true, notifyAuthFailure = false){raw->
             val r=PulseJson.decodeFromString(app.pulse.protocol.AnuxeveNativeCallConfig.serializer(),raw)

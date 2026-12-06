@@ -2524,6 +2524,11 @@ public final class PulseSession: ObservableObject {
             guard let self, self.generation == epoch, self.viewer?.id == viewer.id else { return nil }
             return client
         }
+        media.setVideoQualityClient { [weak self] in
+            guard let self, self.goLiveMode, self.isForeground, self.api.baseURL == client.baseURL,
+                  self.api.authToken == client.authToken else { return nil }
+            return currentClient()
+        }
         let engine = PulseCallEngine(
             store: store,
             viewer: viewer,

@@ -273,6 +273,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/events",s.events)
  route(m,"GET /api/v2/native-live",s.nativeLive)
  route(m,"GET /api/v2/calls/config",s.callConfig)
+ route(m,"GET /api/anuxeve/call-video-quality",s.nativeCallVideoQuality)
  route(m,"POST /api/v2/native-calls/signals",s.nativeCallSend)
  route(m,"GET /api/v2/native-calls/feed",s.nativeCallFeed)
  route(m,"GET /api/v2/native-call-alerts/{call}",s.nativeCallAlert)

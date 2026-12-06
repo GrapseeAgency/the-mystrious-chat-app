@@ -189,6 +189,10 @@ class GroupCallEngine @Inject constructor(
     private var adm: JavaAudioDeviceModule? = null
     private var localAudioSource: AudioSource? = null
     private var localAudioTrack: AudioTrack? = null
+    private val videoBoost = CallVideoBoost(context, repo)
+    private var videoBoostTask: Job? = null
+    private var boostingVideo = false
+    private val restoreVideoCaps = mutableMapOf<String, () -> Unit>()
     private var videoCapturer: CameraVideoCapturer? = null
     private var videoSource: VideoSource? = null
     private var videoTextureHelper: SurfaceTextureHelper? = null
@@ -412,7 +416,7 @@ class GroupCallEngine @Inject constructor(
 
     /** Camera toggle (web toggleCamera - track.enabled flip, video kind only). */
     fun toggleCamera(): Boolean {
-        if (kind != CallKind.VIDEO || localVideoTrackRef == null) return _snapshot.value.cameraEnabled
+        if (!ownsCall(generation) || kind != CallKind.VIDEO || localVideoTrackRef == null) return _snapshot.value.cameraEnabled
         val next = !localVideoTrackRef!!.enabled()
         runCatching { localVideoTrackRef?.setEnabled(next) }
         _snapshot.value = _snapshot.value.copy(cameraEnabled = next)
@@ -423,7 +427,25 @@ class GroupCallEngine @Inject constructor(
     fun switchCamera(): Boolean {
         val capturer = videoCapturer ?: return false
         if (localVideoTrackRef == null) return false
-        return runCatching { capturer.switchCamera(null); true }.getOrDefault(false)
+        if (!boostingVideo) return runCatching { capturer.switchCamera(null); true }.getOrDefault(false)
+        downshiftVideoBoost(capturer, restart = false)
+        val completion = object : CameraVideoCapturer.CameraSwitchHandler {
+            override fun onCameraSwitchDone(isFrontCamera: Boolean) = finish()
+            override fun onCameraSwitchError(errorDescription: String?) = finish()
+            private fun finish() {
+                scope.launch {
+                    if (videoCapturer === capturer) runCatching {
+                        capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+                    }
+                }
+            }
+        }
+        return runCatching { capturer.switchCamera(completion); true }.getOrElse {
+            if (videoCapturer === capturer) runCatching {
+                capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            }
+            false
+        }
     }
 
     // the join path (web startJoin verbatim)
@@ -471,7 +493,11 @@ class GroupCallEngine @Inject constructor(
         joinTask = scope.launch {
             try {
                 if (!ownsCall(ticket) || !relayConnected) return@launch
-                acquireMedia(wanted)
+                val proof = if (wanted == CallKind.VIDEO && ringOthers &&
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
+                    videoBoost.prime() else null
+                if (!ownsCall(ticket) || !relayConnected) return@launch
+                acquireMedia(wanted, proof)
                 if (!ownsCall(ticket) || !relayConnected) { onTransportLost(); return@launch }
                 joinedConvId = targetConvId
                 ringAfterAdmission = ringOthers
@@ -497,7 +523,7 @@ class GroupCallEngine @Inject constructor(
      * failure NEVER fails the join: the call degrades to voice honestly
      * (web toast 'Camera unavailable - joining as a voice call').
      */
-    private fun acquireMedia(wanted: CallKind) {
+    private fun acquireMedia(wanted: CallKind, proof: CallVideoBoost.Proof?) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             throw SecurityException("Microphone permission denied")
         }
@@ -515,7 +541,7 @@ class GroupCallEngine @Inject constructor(
         }
         runCatching { localAudioTrack?.setEnabled(true) }
 
-        if (wanted == CallKind.VIDEO && !attachLocalVideo()) {
+        if (wanted == CallKind.VIDEO && !attachLocalVideo(proof)) {
             Log.w(TAG, "camera unavailable - joining as a voice call")
             _notices.tryEmit("Camera unavailable - joining as a voice call")
             kind = CallKind.VOICE
@@ -888,7 +914,11 @@ class GroupCallEngine @Inject constructor(
         peerRemoteDescSet[peerId] = false
         try {
             localAudioTrack?.let { pc.addTrack(it, listOf("pulse-group-audio")) }
-            localVideoTrackRef?.let { pc.addTrack(it, listOf("pulse-group-video")) }
+            localVideoTrackRef?.let {
+                if (boostingVideo && peers.size > 2) videoCapturer?.let { downshiftVideoBoost(it) }
+                val sender = pc.addTrack(it, listOf("pulse-group-video"))
+                if (boostingVideo) CallVideoBoost.cap(sender, 1_600_000)?.let { reset -> restoreVideoCaps[peerId] = reset }
+            }
         } catch (error: Exception) { closePeer(peerId); throw error }
         return pc
     }
@@ -947,18 +977,25 @@ class GroupCallEngine @Inject constructor(
     }
 
     /** Front camera first (web default), any camera as fallback. */
-    private fun createCapturer(): CameraVideoCapturer? {
+    private fun createCapturer(proof: CallVideoBoost.Proof?): Pair<CameraVideoCapturer, Boolean>? {
         val enumerator = Camera2Enumerator(context)
         val front = enumerator.deviceNames.firstOrNull { enumerator.isFrontFacing(it) }
         val name = front ?: enumerator.deviceNames.firstOrNull() ?: return null
-        return runCatching { enumerator.createCapturer(name, null) }.getOrNull()
+        val enhanced = videoBoost.canStart(proof, enumerator, name)
+        var opened: CameraVideoCapturer? = null
+        val failures = if (enhanced) videoBoost.fallbackOnCameraFailure(scope) {
+            opened?.let { downshiftVideoBoost(it) }
+        } else null
+        val capturer = runCatching { enumerator.createCapturer(name, failures) }.getOrNull() ?: return null
+        opened = capturer
+        return capturer to enhanced
     }
 
     /**
      * REAL camera capture start - returns false when no camera exists / the
      * start fails (the join continues voice-only, never rethrows).
      */
-    private fun attachLocalVideo(): Boolean {
+    private fun attachLocalVideo(proof: CallVideoBoost.Proof?): Boolean {
         if (localVideoTrackRef != null) return true
         val factoryNow = factory ?: return false
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) !=
@@ -966,7 +1003,7 @@ class GroupCallEngine @Inject constructor(
         ) {
             return false
         }
-        val capturer = createCapturer() ?: return false
+        val (capturer, enhanced) = createCapturer(proof) ?: return false
         return try {
             videoCapturer = capturer
             val source = factoryNow.createVideoSource(capturer.isScreencast)
@@ -974,11 +1011,30 @@ class GroupCallEngine @Inject constructor(
             val helper = SurfaceTextureHelper.create("pulse-group-video", eglBaseContext)
             videoTextureHelper = helper
             capturer.initialize(helper, context, source.capturerObserver)
-            capturer.startCapture(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            val startedEnhanced = if (enhanced) {
+                try {
+                    capturer.startCapture(CallVideoBoost.WIDTH, CallVideoBoost.HEIGHT, CallVideoBoost.FPS)
+                    true
+                } catch (_: Exception) {
+                    runCatching { capturer.stopCapture() }
+                    false
+                }
+            } else false
+            if (!startedEnhanced) {
+                capturer.startCapture(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            }
             val track = factoryNow.createVideoTrack("pulse-group-video0", source)
             localVideoTrackRef = track
             track.setEnabled(true)
             _localVideoTrack.value = track
+            if (startedEnhanced && proof != null) {
+                boostingVideo = true
+                val ticket = generation
+                videoBoostTask = videoBoost.observe(scope, proof,
+                    stillOwned = { videoCapturer === capturer && ownsCall(ticket) },
+                    withinGroupBudget = { peers.size <= 2 && _snapshot.value.members.size <= 3 },
+                    videoPeers = { peers.values.toList() }, downshift = { downshiftVideoBoost(capturer) })
+            }
             true
         } catch (e: Throwable) {
             Log.e(TAG, "camera attach failed", e)
@@ -987,7 +1043,17 @@ class GroupCallEngine @Inject constructor(
         }
     }
 
+    private fun downshiftVideoBoost(capturer: CameraVideoCapturer, restart: Boolean = true) {
+        if (!boostingVideo || videoCapturer !== capturer) return
+        boostingVideo = false
+        restoreVideoCaps.values.forEach { it() }
+        restoreVideoCaps.clear()
+        runCatching { videoSource?.adaptOutputFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS) }
+        if (restart) runCatching { capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS) }
+    }
+
     private fun closePeer(peerId: String) {
+        restoreVideoCaps.remove(peerId)
         peerObservers.remove(peerId)
         peers.remove(peerId)?.let { pc ->
             runCatching { pc.close() }
@@ -1002,6 +1068,10 @@ class GroupCallEngine @Inject constructor(
     }
 
     private fun releaseVideo() {
+        videoBoostTask?.cancel()
+        videoBoostTask = null
+        boostingVideo = false
+        restoreVideoCaps.clear()
         runCatching { videoCapturer?.stopCapture() }
         runCatching { videoCapturer?.dispose() }
         videoCapturer = null

@@ -91,6 +91,7 @@ class CallEngine @Inject constructor(
         preparationWork.invalidate()
         preparationTask?.cancel()
         preparationTask = null
+        preparedVideoBoost = null
     }
 
     /** The machine cannot process any action until bound; never reuse another owner's binding. */
@@ -163,6 +164,11 @@ class CallEngine @Inject constructor(
     private var remoteDescSet = false
 
     // video handles (audio path untouched - video is strictly additive)
+    private val videoBoost = CallVideoBoost(context, repo)
+    private var preparedVideoBoost: CallVideoBoost.Proof? = null
+    private var videoBoostTask: Job? = null
+    private var restoreVideoCap: (() -> Unit)? = null
+    private var boostingVideo = false
     private var videoCapturer: CameraVideoCapturer? = null
     private var videoSource: VideoSource? = null
     private var videoTextureHelper: SurfaceTextureHelper? = null
@@ -262,6 +268,10 @@ class CallEngine @Inject constructor(
             }
             val cameraCapable = cameraCapable()
             val resolvedKind = CallVideoPolicy.resolveOutgoingKind(kind, cameraCapable)
+            val quality = if (resolvedKind == CallKind.VIDEO) videoBoost.prime() else null
+            if (!preparationWork.owns(ticket, repo.viewerId) || !relayReady || groupCallBusy() ||
+                machine.snapshot.value.state != CallState.IDLE) return@launch
+            preparedVideoBoost = quality
             if (kind == CallKind.VIDEO && resolvedKind == CallKind.VOICE) {
                 Log.w(TAG, "video requested but no usable camera - falling back to voice")
                 _videoNotice.value = "Camera unavailable - starting a voice call"
@@ -291,7 +301,26 @@ class CallEngine @Inject constructor(
             perform(machine.dispatch(CallEvent.PreparationFailed("Connection lost. This call could not be answered.")))
             return
         }
-        perform(machine.dispatch(CallEvent.Accept))
+        val ring = machine.snapshot.value
+        if (ring.state != CallState.INCOMING_RINGING) return
+        if (ring.kind != CallKind.VIDEO || !cameraCapable() || !CallVideoPolicy.offerHasVideo(lastOfferSdp)) {
+            perform(machine.dispatch(CallEvent.Accept))
+            return
+        }
+        val owner = callOwner ?: return
+        val ticket = preparationWork.begin(owner)
+        preparationTask = scope.launch {
+            val quality = videoBoost.prime()
+            val current = machine.snapshot.value
+            if (!preparationWork.owns(ticket, repo.viewerId) || current.state != CallState.INCOMING_RINGING ||
+                current.callId != ring.callId) return@launch
+            if (!relayReady) {
+                perform(machine.dispatch(CallEvent.PreparationFailed("Connection lost. This call could not be answered.")))
+                return@launch
+            }
+            preparedVideoBoost = quality
+            perform(machine.dispatch(CallEvent.Accept))
+        }
     }
 
     fun decline() {
@@ -342,18 +371,37 @@ class CallEngine @Inject constructor(
      * No-op when no camera is attached (voice call / audio-only fallback).
      */
     fun toggleVideo(): Boolean {
-        if (!_videoCaptureActive.value) return false
+        if (!ensureOwner() || !_videoCaptureActive.value) return false
         val next = !_cameraEnabled.value
-        runCatching { localVideoTrackRef?.setEnabled(!next) }
-        _cameraEnabled.value = next
-        return next
+        val track = localVideoTrackRef ?: return false
+        val actual = runCatching { track.setEnabled(next); track.enabled() }.getOrDefault(_cameraEnabled.value)
+        _cameraEnabled.value = actual
+        return actual
     }
 
     /** Front ⇄ back camera flip (web has no equivalent - native bonus, honest no-op when N/A). */
     fun switchCamera(): Boolean {
         val capturer = videoCapturer ?: return false
         if (!_videoCaptureActive.value) return false
-        return runCatching { capturer.switchCamera(null); true }.getOrDefault(false)
+        if (!boostingVideo) return runCatching { capturer.switchCamera(null); true }.getOrDefault(false)
+        downshiftVideoBoost(capturer, restart = false)
+        val completion = object : CameraVideoCapturer.CameraSwitchHandler {
+            override fun onCameraSwitchDone(isFrontCamera: Boolean) = finish()
+            override fun onCameraSwitchError(errorDescription: String?) = finish()
+            private fun finish() {
+                scope.launch {
+                    if (videoCapturer === capturer) runCatching {
+                        capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+                    }
+                }
+            }
+        }
+        return runCatching { capturer.switchCamera(completion); true }.getOrElse {
+            if (videoCapturer === capturer) runCatching {
+                capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            }
+            false
+        }
     }
 
     /** An explicit toggle only; displayed selection follows the owned OS route. */
@@ -600,7 +648,10 @@ class CallEngine @Inject constructor(
         localTrack?.let { track -> pc?.addTrack(track, listOf("pulse-audio")) }
         // The video track (when capture started) rides its own sendrecv
         // m-line - UNIFIED_PLAN associates it with the peer's video m-line.
-        localVideoTrackRef?.let { track -> pc?.addTrack(track, listOf("pulse-video")) }
+        localVideoTrackRef?.let { track ->
+            val sender = pc?.addTrack(track, listOf("pulse-video"))
+            if (boostingVideo) restoreVideoCap = CallVideoBoost.cap(sender, 2_500_000)
+        }
         return pc
     }
 
@@ -683,11 +734,18 @@ class CallEngine @Inject constructor(
     }.getOrDefault(false)
 
     /** Front camera first (web default), any camera as fallback. */
-    private fun createCapturer(): CameraVideoCapturer? {
+    private fun createCapturer(proof: CallVideoBoost.Proof?): Pair<CameraVideoCapturer, Boolean>? {
         val enumerator = Camera2Enumerator(context)
         val front = enumerator.deviceNames.firstOrNull { enumerator.isFrontFacing(it) }
         val name = front ?: enumerator.deviceNames.firstOrNull() ?: return null
-        return runCatching { enumerator.createCapturer(name, null) }.getOrNull()
+        val enhanced = videoBoost.canStart(proof, enumerator, name)
+        var opened: CameraVideoCapturer? = null
+        val failures = if (enhanced) videoBoost.fallbackOnCameraFailure(scope) {
+            opened?.let { downshiftVideoBoost(it) }
+        } else null
+        val capturer = runCatching { enumerator.createCapturer(name, failures) }.getOrNull() ?: return null
+        opened = capturer
+        return capturer to enhanced
     }
 
     /**
@@ -698,12 +756,27 @@ class CallEngine @Inject constructor(
     private fun attachLocalVideo(): Boolean {
         if (_videoCaptureActive.value) return true
         val factoryNow = factory ?: return false
-        val capturer = createCapturer() ?: return false
+        val proof = preparedVideoBoost
+        preparedVideoBoost = null
+        val (capturer, enhanced) = createCapturer(proof) ?: return false
+        var createdSource: VideoSource? = null
+        var createdHelper: SurfaceTextureHelper? = null
         return try {
-            val source = factoryNow.createVideoSource(capturer.isScreencast)
-            val helper = SurfaceTextureHelper.create("pulse-video-capture", eglBaseContext)
+            val source = factoryNow.createVideoSource(capturer.isScreencast).also { createdSource = it }
+            val helper = SurfaceTextureHelper.create("pulse-video-capture", eglBaseContext).also { createdHelper = it }
             capturer.initialize(helper, context, source.capturerObserver)
-            capturer.startCapture(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            val startedEnhanced = if (enhanced) {
+                try {
+                    capturer.startCapture(CallVideoBoost.WIDTH, CallVideoBoost.HEIGHT, CallVideoBoost.FPS)
+                    true
+                } catch (_: Exception) {
+                    runCatching { capturer.stopCapture() }
+                    false
+                }
+            } else false
+            if (!startedEnhanced) {
+                capturer.startCapture(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS)
+            }
             val track = factoryNow.createVideoTrack("pulse-video0", source)
             track.setEnabled(true)
             videoCapturer = capturer
@@ -714,12 +787,31 @@ class CallEngine @Inject constructor(
             _videoCaptureActive.value = true
             _cameraEnabled.value = true
             _videoNotice.value = null
+            if (startedEnhanced && proof != null) {
+                boostingVideo = true
+                val call = machine.snapshot.value.callId
+                videoBoostTask = videoBoost.observe(scope, proof,
+                    stillOwned = { videoCapturer === capturer && machine.snapshot.value.callId == call },
+                    withinGroupBudget = { true }, videoPeers = { listOfNotNull(pc) }, downshift = { downshiftVideoBoost(capturer) })
+            }
             true
         } catch (e: Throwable) {
             Log.e(TAG, "camera attach failed", e)
+            runCatching { capturer.stopCapture() }
             runCatching { capturer.dispose() }
+            runCatching { createdHelper?.dispose() }
+            runCatching { createdSource?.dispose() }
             false
         }
+    }
+
+    private fun downshiftVideoBoost(capturer: CameraVideoCapturer, restart: Boolean = true) {
+        if (!boostingVideo || videoCapturer !== capturer) return
+        boostingVideo = false
+        restoreVideoCap?.invoke()
+        restoreVideoCap = null
+        runCatching { videoSource?.adaptOutputFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS) }
+        if (restart) runCatching { capturer.changeCaptureFormat(CallVideoPolicy.VIDEO_WIDTH, CallVideoPolicy.VIDEO_HEIGHT, CallVideoPolicy.VIDEO_FPS) }
     }
 
     /** Remote video intake - idempotent, ignores our own local track echo. */
@@ -796,6 +888,11 @@ class CallEngine @Inject constructor(
 
     /** Tear the media leg down (idempotent - the machine releases exactly once). */
     private fun releaseMedia() {
+        preparedVideoBoost = null
+        videoBoostTask?.cancel()
+        videoBoostTask = null
+        restoreVideoCap = null
+        boostingVideo = false
         // Invalidate BEFORE close: WebRTC may post CLOSED/ICE callbacks during teardown.
         peerWork.invalidate()
         peerTicket = null

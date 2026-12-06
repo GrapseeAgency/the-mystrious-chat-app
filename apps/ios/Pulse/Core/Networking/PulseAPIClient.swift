@@ -186,6 +186,19 @@ public struct PulseAPIClient: Sendable {
         return try decoder.decode(T.self, from: data)
     }
 
+    func nativeVideoQualityLeaseMillis() async throws -> Int64 {
+        struct Receipt: Decodable {
+            let version: Int
+            let ownerId: String
+            let validForMillis: Int64
+        }
+        let r: Receipt = try await signedFreshRead("/api/anuxeve/call-video-quality", timeoutCap: 0.8)
+        guard r.version == 1, r.ownerId == userId, (0...25_000).contains(r.validForMillis) else {
+            throw Failure(kind: .validation, message: "Call video quality was not confirmed.")
+        }
+        return r.validForMillis
+    }
+
     func anuxeveCallConfig()async throws->[PulseIceServer]?{
         let r:AnuxeveNativeCallConfig=try await signedFreshRead("/api/v2/calls/config")
         guard r.ownerId==userId else{throw Failure(kind:.validation,message:"Call configuration owner mismatch.")}

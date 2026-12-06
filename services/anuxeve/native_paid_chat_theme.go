@@ -20,16 +20,21 @@ func validNativePaidChatTheme(theme string) bool {
 	return oneOf(theme, "standard", "aurora", "neon", "ember")
 }
 
-func paidChatThemeUntil(ctx context.Context, tx *sql.Tx, owner string) (time.Time, error) {
+func nativePaidBenefitUntil(ctx context.Context, tx *sql.Tx, owner string, eliteOnly bool) (time.Time, error) {
 	const expiry = `LEAST(COALESCE(expires_at,'infinity'::timestamptz),COALESCE(revoked_at,'infinity'::timestamptz))`
 	filter := "kind IN ('pro','elite','legacy')"
+	reviewFilter := "tier IN ('pro','elite')"
+	if eliteOnly {
+		filter = "kind IN ('elite','legacy')"
+		reviewFilter = "tier='elite'"
+	}
 	store := ""
 	if inStoreReviewContext(ctx) {
 		if err := requireStoreReviewDatabase(ctx, tx); err != nil {
 			return time.Time{}, err
 		}
 		filter = "kind='legacy'"
-		store = " UNION ALL SELECT expires_at FROM native_store_review_memberships WHERE account_id=$1 AND tier IN ('pro','elite') AND expires_at>clock_timestamp()"
+		store = " UNION ALL SELECT expires_at FROM native_store_review_memberships WHERE account_id=$1 AND " + reviewFilter + " AND expires_at>clock_timestamp()"
 	}
 	var remaining int64
 	started := time.Now()
@@ -85,7 +90,7 @@ func (s *server) nativePaidChatTheme(w http.ResponseWriter, r *http.Request) err
 	if err != nil {
 		return err
 	}
-	deadline, err := paidChatThemeUntil(ctx, tx, owner)
+	deadline, err := nativePaidBenefitUntil(ctx, tx, owner, false)
 	if err != nil {
 		return err
 	}

@@ -195,6 +195,8 @@ public final class PulseCallEngine: ObservableObject {
             apply(.abortLocal, now: Date())
             return
         }
+        let quality = machine.call?.kind == .video && media.canCaptureVideo() ? await media.prepareVideoQuality() : nil
+        guard !Task.isCancelled, machine.owns(callId: callId), machine.state == .outgoingRinging else { return }
         guard signaling.isReady else { handleSocketDisconnected(); return }
         guard activateAudioRoute() else {
             errorText = "Audio is unavailable or in use. Leave your room or stop recording first."
@@ -213,7 +215,7 @@ public final class PulseCallEngine: ObservableObject {
         // offer carries a sendrecv m=video (web caller parity). A failed
         // attach degrades gracefully: the offer stays audio-only.
         if machine.call?.kind == .video {
-            let attached = connection.enableLocalVideoCapture()
+            let attached = connection.enableLocalVideoCapture(quality: quality)
             videoCaptureActive = attached
             cameraEnabled = attached
             localVideoTrack = connection.localVideoTrack()
@@ -272,6 +274,11 @@ public final class PulseCallEngine: ObservableObject {
             apply(.abortLocal, now: Date())
             return
         }
+        let announcedVideo = incomingOffer.map { PulseCallVideoPolicy.shouldAttachVideo(
+            kind: call.kind, offerSdp: $0.sdp, cameraCapable: media.canCaptureVideo()) } ?? false
+        let quality = announcedVideo ? await media.prepareVideoQuality() : nil
+        guard !Task.isCancelled, machine.owns(callId: call.callId), machine.state == .connecting else { return }
+        guard signaling.isReady else { handleSocketDisconnected(); return }
         guard activateAudioRoute() else {
             sendReject(for: call)
             errorText = "Audio is unavailable or in use. Leave your room or stop recording first."
@@ -303,7 +310,7 @@ public final class PulseCallEngine: ObservableObject {
                 cameraCapable: media.canCaptureVideo(),
             )
             if wantsVideo {
-                let attached = connection.enableLocalVideoCapture()
+                let attached = connection.enableLocalVideoCapture(quality: quality)
                 videoCaptureActive = attached
                 cameraEnabled = attached
                 localVideoTrack = connection.localVideoTrack()
