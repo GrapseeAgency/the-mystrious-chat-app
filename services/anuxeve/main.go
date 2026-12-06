@@ -274,6 +274,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/v2/native-live",s.nativeLive)
  route(m,"GET /api/v2/calls/config",s.callConfig)
  route(m,"GET /api/anuxeve/call-video-quality",s.nativeCallVideoQuality)
+ route(m,"GET /api/anuxeve/call-voice-quality",s.nativeCallVoiceQuality)
  route(m,"GET /api/anuxeve/legacy-invitation",s.nativeLegacyInvitation)
  route(m,"PATCH /api/anuxeve/legacy-invitation",s.nativeLegacyInvitation)
  route(m,"GET /api/anuxeve/feature-previews/community-mentions",s.nativeCommunityPreview)

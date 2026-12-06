@@ -211,6 +211,7 @@ public final class PulseCallEngine: ObservableObject {
             return
         }
         pc = connection
+        if machine.call?.kind == .voice { connection.enableVoiceQuality(withinBudget: { true }) }
         // Wave R1-W2D - attach the REAL camera BEFORE createOffer so the
         // offer carries a sendrecv m=video (web caller parity). A failed
         // attach degrades gracefully: the offer stays audio-only.
@@ -293,6 +294,7 @@ public final class PulseCallEngine: ObservableObject {
             return
         }
         pc = connection
+        if call.kind == .voice { connection.enableVoiceQuality(withinBudget: { true }) }
         do {
             guard let offer = incomingOffer else {
                 sendReject(for: call)

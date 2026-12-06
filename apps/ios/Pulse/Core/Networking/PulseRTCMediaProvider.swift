@@ -67,6 +67,7 @@ public protocol PulseCallPeerConnecting: AnyObject {
     func setRemoteDescription(sdp: String, type: String) async throws
     func addRemoteCandidate(candidate: String, sdpMid: String?, sdpMLineIndex: Int32?) async throws
     /// Mute = audio track enabled toggle (web parity: track.enabled).
+    @MainActor func enableVoiceQuality(withinBudget: @escaping @MainActor () -> Bool)
     func setAudioEnabled(_ enabled: Bool)
     func applyAudioEnabled(_ enabled:Bool)->Bool
     /// Wave R1-W2D - REAL camera path. Creates + attaches a front-camera
@@ -87,6 +88,7 @@ public protocol PulseCallPeerConnecting: AnyObject {
 
 public extension PulseCallPeerConnecting {
     func applyAudioEnabled(_ enabled:Bool)->Bool { false }
+    @MainActor func enableVoiceQuality(withinBudget: @escaping @MainActor () -> Bool) {}
     @MainActor func enableLocalVideoCapture(quality: PulseVideoQualityLease?) -> Bool { enableLocalVideoCapture() }
 }
 
@@ -240,6 +242,7 @@ public final class PulseRTCMediaProvider: PulseCallMediaProviding, PulseGroupCal
         if nativeGroupRelayRequired, ice?.isEmpty != false { return nil }
         let adapter = PulseRTCPeerAdapter(factory: factory, delegate: delegate, attachLocalAudio: false,
             iceOverride: ice, relayOnly: nativeGroupRelayRequired)
+        adapter?.qualityGate = qualityGate
         adapter?.sharedVideoSender = { [weak self] sender, peer in self?.limitSharedVideoSender(sender, peer: peer) }
         return adapter
     }
@@ -448,6 +451,10 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     private let pc: RTCPeerConnection
     private let factory: RTCPeerConnectionFactory
     private var audioTrack: RTCAudioTrack?
+    private var voiceSender: RTCRtpSender?
+    private var voiceTask: Task<Void,Never>?
+    private var voiceBudget: (@MainActor () -> Bool)?
+    private var voiceClosed = false
     private let box: PulseRTCDelegateBox
 
     // video handles (Wave R1-W2D - REAL camera path)
@@ -517,7 +524,7 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
         if attachLocalAudio {
             let source = factory.audioSource(with: RTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil))
             let track = factory.audioTrack(with: source, trackId: "pulse-audio0")
-            pc.add(track, streamIds: ["pulse-stream0"])
+            voiceSender = pc.add(track, streamIds: ["pulse-stream0"])
             audioTrack = track
         }
 
@@ -606,6 +613,17 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     @MainActor func attachSharedTrack(_ track: RTCMediaStreamTrack, streamId: String) {
         let sender = pc.add(track, streamIds: [streamId])
         if track is RTCVideoTrack, let sender { sharedVideoSender?(sender, pc) }
+        if track is RTCAudioTrack { voiceSender = sender }
+    }
+
+    @MainActor func enableVoiceQuality(withinBudget: @escaping @MainActor () -> Bool) { voiceBudget = withinBudget }
+
+    @MainActor private func beginVoiceQuality() {
+        guard !voiceClosed, voiceTask == nil, pc.connectionState == .connected, let gate = qualityGate,
+              let sender = voiceSender, let budget = voiceBudget, budget() else { return }
+        voiceTask = PulseVoiceHeadroom.start(peer: pc, sender: sender, gate: gate, open: { [weak self] in
+            self?.voiceClosed == false && self?.voiceSender === sender
+        }, budget: budget)
     }
 
     func setAudioEnabled(_ enabled: Bool) {
@@ -746,6 +764,11 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
     }
 
     func close() {
+        voiceClosed = true
+        voiceTask?.cancel()
+        voiceTask = nil
+        voiceSender = nil
+        voiceBudget = nil
         retireDirectBoost(restart: false)
         captureDevice = nil
         pc.delegate = nil
@@ -849,8 +872,9 @@ final class PulseRTCPeerAdapter: NSObject, RTCPeerConnectionDelegate, PulseCallP
 
     private func emitConnectionState(_ state: PulseCallConnectionState) {
         let box = self.box
-        Task { @MainActor in
+        Task { @MainActor [weak self] in
             box.current()?.peerConnectionStateDidChange(state)
+            if state == .connected { self?.beginVoiceQuality() }
         }
     }
 
@@ -911,10 +935,10 @@ fileprivate final class PulseCallVideoQualityGate {
         environmentPermitsBoost && owns(proof.client) && ContinuousClock().now < proof.deadline
     }
 
-    func fetch() async -> PulseVideoQualityLease? {
+    func fetch(voice: Bool = false) async -> PulseVideoQualityLease? {
         guard !Task.isCancelled, environmentPermitsBoost, let api = client(), owns(api) else { return nil }
         let start = ContinuousClock().now
-        guard let duration = try? await api.nativeVideoQualityLeaseMillis(), duration > 0, !Task.isCancelled else { return nil }
+        guard let duration = try? await api.nativeVideoQualityLeaseMillis(voice: voice), duration > 0, !Task.isCancelled else { return nil }
         let result = PulseVideoQualityLease(client: api, deadline: start.advanced(by: .milliseconds(duration)))
         return valid(result) ? result : nil
     }
@@ -1011,4 +1035,126 @@ fileprivate final class PulseVideoLinkObserver {
 
     func stop() { task?.cancel(); task = nil }
     deinit { task?.cancel() }
+}
+
+@MainActor
+fileprivate enum PulseVoiceHeadroom {
+    private static func localRoute() -> Bool {
+        let session = AVAudioSession.sharedInstance()
+        return session.sampleRate >= 48_000 &&
+            session.currentRoute.inputs.contains { $0.portType == .builtInMic } &&
+            !session.currentRoute.outputs.isEmpty &&
+            session.currentRoute.outputs.allSatisfy { $0.portType == .builtInSpeaker || $0.portType == .builtInReceiver }
+    }
+
+    static func start(peer: RTCPeerConnection, sender: RTCRtpSender, gate: PulseCallVideoQualityGate,
+                      open: @escaping @MainActor () -> Bool,
+                      budget: @escaping @MainActor () -> Bool) -> Task<Void,Never> {
+        Task { @MainActor in
+            guard open(), budget(), localRoute(), var proof = await gate.fetch(voice: true) else { return }
+            var before: Bool?
+            var applied: Int?
+            defer {
+                if open(), let applied, let before, let (params, encoding) = supported(sender),
+                   encoding.maxBitrateBps?.intValue == applied {
+                    encoding.maxBitrateBps = nil
+                    if readAdaptive(encoding) { encoding.setValue(NSNumber(value: before), forKey: "adaptiveAudioPacketTime") }
+                    sender.parameters = params
+                }
+            }
+            var consecutive: Int?
+            for _ in 0..<10 {
+                guard !Task.isCancelled, open(), budget(), localRoute(), gate.valid(proof) else { return }
+                let measurement = await sample(peer)
+                guard !Task.isCancelled, open(), budget(), localRoute(), gate.valid(proof) else { return }
+                if let measurement, measurement == consecutive, let (params, encoding) = supported(sender),
+                   encoding.maxBitrateBps == nil {
+                    before = readAdaptive(encoding)
+                    encoding.maxBitrateBps = NSNumber(value: measurement)
+                    encoding.setValue(NSNumber(value: true), forKey: "adaptiveAudioPacketTime")
+                    sender.parameters = params
+                    applied = measurement
+                    guard let (_, confirmed) = supported(sender), confirmed.maxBitrateBps?.intValue == measurement,
+                          readAdaptive(confirmed) else { return }
+                    break
+                }
+                consecutive = measurement
+            }
+            guard let applied else { return }
+            while !Task.isCancelled, open(), budget(), localRoute(), gate.valid(proof) {
+                do { try await Task.sleep(for: .milliseconds(500)) } catch { return }
+                guard open(), budget(), localRoute(), gate.valid(proof), await sample(peer) == applied else { return }
+                if ContinuousClock().now.duration(to: proof.deadline) <= .seconds(9) {
+                    guard let renewed = await gate.fetch(voice: true), open(), budget(), gate.valid(proof) else { return }
+                    proof = renewed
+                }
+            }
+        }
+    }
+
+    private static func supported(_ sender: RTCRtpSender) -> (RTCRtpParameters, RTCRtpEncodingParameters)? {
+        let params = sender.parameters
+        guard params.encodings.count == 1, let e = params.encodings.first,
+              e.responds(to: NSSelectorFromString("adaptiveAudioPacketTime")),
+              e.responds(to: NSSelectorFromString("setAdaptiveAudioPacketTime:")) else { return nil }
+        return (params,e)
+    }
+
+    private static func readAdaptive(_ encoding: RTCRtpEncodingParameters) -> Bool {
+        (encoding.value(forKey: "adaptiveAudioPacketTime") as? NSNumber)?.boolValue == true
+    }
+
+    private final class Snapshot: @unchecked Sendable {
+        let lock = NSLock()
+        var value: Int?
+    }
+    private static func sample(_ peer: RTCPeerConnection) async -> Int? {
+        guard peer.connectionState == .connected, let sdp = peer.remoteDescription?.sdp else { return nil }
+        let answer = Snapshot()
+        peer.statistics { report in
+            let samples = report.statistics
+            let outbound = samples.values.filter {
+                $0.type=="outbound-rtp" && (($0.values["kind"] ?? $0.values["mediaType"]) as? String)=="audio"
+            }
+            guard outbound.count==1, let stream=outbound.first,
+                  let codecID=stream.values["codecId"] as? String, let codec=samples[codecID],
+                  (codec.values["mimeType"] as? String)?.lowercased()=="audio/opus",
+                  (codec.values["clockRate"] as? NSNumber)?.intValue==48_000,
+                  let pt=(codec.values["payloadType"] as? NSNumber)?.intValue,
+                  let transportID=stream.values["transportId"] as? String,
+                  let candidateID=samples[transportID]?.values["selectedCandidatePairId"] as? String,
+                  let path=samples[candidateID], path.type=="candidate-pair",
+                  let rate=(path.values["availableOutgoingBitrate"] as? NSNumber)?.doubleValue, rate.isFinite, rate>=550_000,
+                  let rtt=(path.values["currentRoundTripTime"] as? NSNumber)?.doubleValue, rtt.isFinite, (0.001...0.20).contains(rtt) else { return }
+            let limit = remoteBudget(sdp, payload: pt)
+            answer.lock.withLock { answer.value = limit }
+        }
+        do { try await Task.sleep(for: .milliseconds(900)) } catch { return nil }
+        guard peer.connectionState == .connected, peer.remoteDescription?.sdp == sdp else { return nil }
+        return answer.lock.withLock { answer.value }
+    }
+
+    nonisolated private static func remoteBudget(_ sdp: String, payload: Int) -> Int? {
+        guard (0...127).contains(payload), sdp.utf8.count <= 16_000 else { return nil }
+        let text=sdp.replacingOccurrences(of:"\r\n",with:"\n")
+        let sections=text.components(separatedBy:"\nm=").dropFirst().filter { section in
+            let line=section.prefix(while:{$0 != "\n"}).split(separator:" ")
+            return line.count>=4 && line[0]=="audio" && line[1] != "0" && line.dropFirst(3).contains(Substring("\(payload)"))
+        }
+        guard sections.count==1, let section=sections.first else { return nil }
+        let lines=section.components(separatedBy:"\n").map{$0.trimmingCharacters(in:.whitespaces)}
+        let rtpmap=lines.map{$0.lowercased()}.filter{$0.hasPrefix("a=rtpmap:\(payload) ")}
+        guard rtpmap.count==1, let line=rtpmap.first, let format=line.split(separator:" ").last,
+              ["opus/48000","opus/48000/1","opus/48000/2"].contains(String(format)) else { return nil }
+        let attrs=lines.filter{$0.hasPrefix("a=fmtp:\(payload) ")}.flatMap{$0.split(separator:" ",maxSplits:1).last?.split(separator:";") ?? []}
+        let declared=attrs.map{$0.trimmingCharacters(in:.whitespaces)}.filter{$0.lowercased().hasPrefix("maxaveragebitrate")}
+        guard declared.count<=1 else { return nil }
+        let limit: Int
+        if let x=declared.first {
+            guard let number=x.split(separator:"=",maxSplits:1).dropFirst().first,
+                  let explicit=Int(number.trimmingCharacters(in:.whitespaces)) else { return nil }
+            limit=min(explicit,48_000)
+        } else { limit=48_000 }
+        return limit>=40_000 ? limit : nil
+    }
 }

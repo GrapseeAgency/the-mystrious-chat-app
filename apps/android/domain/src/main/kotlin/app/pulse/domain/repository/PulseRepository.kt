@@ -1527,6 +1527,8 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Account security unavailable"))
     suspend fun anuxeveChangePassword(current: String, next: String, operation: String): Result<app.pulse.protocol.AnuxevePasswordChangeReceipt> =
         Result.failure(UnsupportedOperationException("Account security unavailable"))
+    suspend fun nativeVoiceQualityLeaseMillis(): Result<Long> =
+        Result.failure(IllegalStateException("Call voice quality unavailable."))
     suspend fun nativeVideoQualityLeaseMillis(): Result<Long> =
         Result.failure(IllegalStateException("Call video quality unavailable."))
     suspend fun nativeLegacyInvitation(): Result<app.pulse.protocol.NativeLegacyInvitationView> =

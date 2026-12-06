@@ -190,6 +190,8 @@ class GroupCallEngine @Inject constructor(
     private var localAudioSource: AudioSource? = null
     private var localAudioTrack: AudioTrack? = null
     private val videoBoost = CallVideoBoost(context, repo)
+    private val voiceQuality = CallVoiceQuality(videoBoost)
+    private val voiceQualityTasks = mutableMapOf<String, Job>()
     private var videoBoostTask: Job? = null
     private var boostingVideo = false
     private val restoreVideoCaps = mutableMapOf<String, () -> Unit>()
@@ -913,7 +915,16 @@ class GroupCallEngine @Inject constructor(
         peerObservers[peerId] = observer
         peerRemoteDescSet[peerId] = false
         try {
-            localAudioTrack?.let { pc.addTrack(it, listOf("pulse-group-audio")) }
+            localAudioTrack?.let {
+                val sender = pc.addTrack(it, listOf("pulse-group-audio"))
+                val ticket = generation
+                if (sender != null && kind == CallKind.VOICE && peers.size <= 2) {
+                    voiceQualityTasks[peerId] = voiceQuality.observe(scope, pc, sender,
+                        owned = { ownsPeer(ticket, peerId, pc) },
+                        voiceRoute = { peers.size <= 2 && _snapshot.value.members.size <= 3 &&
+                            audio.route.value.output in setOf(CallOutput.SPEAKER, CallOutput.RECEIVER) })
+                }
+            }
             localVideoTrackRef?.let {
                 if (boostingVideo && peers.size > 2) videoCapturer?.let { downshiftVideoBoost(it) }
                 val sender = pc.addTrack(it, listOf("pulse-group-video"))
@@ -1053,6 +1064,7 @@ class GroupCallEngine @Inject constructor(
     }
 
     private fun closePeer(peerId: String) {
+        voiceQualityTasks.remove(peerId)?.cancel()
         restoreVideoCaps.remove(peerId)
         peerObservers.remove(peerId)
         peers.remove(peerId)?.let { pc ->

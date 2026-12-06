@@ -24,7 +24,7 @@ import org.webrtc.PeerConnection
 internal class CallVideoBoost(private val context: Context, private val repository: PulseRepository) {
     data class Proof(val binding: PulseRepository, val epoch: String, val owner: String, val deadline: Long)
 
-    private fun allowsEnvironment(): Boolean = runCatching {
+    fun allowsEnvironment(): Boolean = runCatching {
         if (Build.VERSION.SDK_INT < 29) return false
         val process = ActivityManager.RunningAppProcessInfo()
         ActivityManager.getMyMemoryState(process)
@@ -44,18 +44,22 @@ internal class CallVideoBoost(private val context: Context, private val reposito
         repository.viewerId == owner && repository.attachmentSessionKey() == epoch &&
             binding.viewerId == owner && binding.attachmentSessionKey() == epoch
 
-    suspend fun prime(): Proof? {
+    suspend fun prime(voice: Boolean = false): Proof? {
         if (!allowsEnvironment()) return null
         val bound = repository.boundMembership() ?: return null
         val epoch = bound.attachmentSessionKey() ?: return null
         val owner = bound.viewerId ?: return null
-        return fetch(bound, epoch, owner)
+        return fetch(bound, epoch, owner, voice)
     }
 
-    private suspend fun fetch(bound: PulseRepository, epoch: String, owner: String): Proof? {
+    suspend fun renewVoice(proof: Proof): Proof? = fetch(proof.binding, proof.epoch, proof.owner, true)
+
+    private suspend fun fetch(bound: PulseRepository, epoch: String, owner: String, voice: Boolean = false): Proof? {
         if (!owns(bound, epoch, owner) || !allowsEnvironment()) return null
         val started = SystemClock.elapsedRealtime()
-        val life = withTimeoutOrNull(800) { bound.nativeVideoQualityLeaseMillis().getOrNull() } ?: return null
+        val life = withTimeoutOrNull(800) {
+            (if (voice) bound.nativeVoiceQualityLeaseMillis() else bound.nativeVideoQualityLeaseMillis()).getOrNull()
+        } ?: return null
         val deadline = started + life
         if (life !in 1L..25_000L || deadline <= SystemClock.elapsedRealtime() ||
             !owns(bound, epoch, owner) || !allowsEnvironment()) return null
@@ -79,7 +83,7 @@ internal class CallVideoBoost(private val context: Context, private val reposito
             override fun onCameraClosed() = Unit
         }
 
-    private fun valid(proof: Proof): Boolean =
+    fun valid(proof: Proof): Boolean =
         SystemClock.elapsedRealtime() < proof.deadline && owns(proof.binding, proof.epoch, proof.owner) && allowsEnvironment()
 
     fun observe(scope: CoroutineScope, initial: Proof, stillOwned: () -> Boolean, withinGroupBudget: () -> Boolean,

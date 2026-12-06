@@ -11416,6 +11416,8 @@ class PulseRepositoryImpl constructor(
                 signedGatewayResult(inSignedGateway(scope) { it.claimNativePlaySubscription(owner, reference, nonce) })
             override suspend fun anuxeveMembership(subject: String): Result<app.pulse.protocol.AnuxeveMembership?> =
                 anuxevePreview(inSignedGateway(scope) { it.anuxeveMembership(owner, subject) })
+            override suspend fun nativeVoiceQualityLeaseMillis() =
+                signedGatewayResult(inSignedGateway(scope) { it.nativeVideoQualityLeaseMillis(owner, voice = true) })
             override suspend fun nativeVideoQualityLeaseMillis() =
                 signedGatewayResult(inSignedGateway(scope) { it.nativeVideoQualityLeaseMillis(owner) })
             override suspend fun nativeLegacyInvitation() =

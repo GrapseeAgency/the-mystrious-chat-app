@@ -39,3 +39,9 @@
 # AccountRepositoryRouter dispatches by this interface's ABI names. Preserve
 # every method (including newly added operations) through release R8 builds.
 -keep interface app.pulse.domain.repository.PulseRepository { *; }
+
+# Negotiated voice quality uses the public optional RTC encoder switch only
+# when the vendor binary exposes it. Keep the feature probe stable in release.
+-keepclassmembers class org.webrtc.RtpParameters$Encoding {
+    public boolean adaptiveAudioPacketTime;
+}

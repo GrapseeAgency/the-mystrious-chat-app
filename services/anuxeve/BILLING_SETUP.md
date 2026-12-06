@@ -141,3 +141,20 @@ same transaction, once; it does not cancel a prior subscription. Declining
 does not create a grant. To rescind an accepted Legacy grant, revoke the
 matching invitation-backed grant as well as its invitation in one
 authorized operator transaction; replay never reactivates it.
+
+### Elite voice headroom
+
+The native voice profile is disabled unless `ANUXEVE_ELITE_VOICE_PROFILE_ON=1`.
+Before rollout, establish device evidence for the actual supported RTC
+frameworks, microphone and handset routes, and receiver interoperability.
+The voice policy never rewrites SDP or chooses another codec. It reads the
+selected outgoing Opus stream and peer receive limits, then raises only the
+eligible local encoder's ceiling (40–48 kbps) while measured link headroom,
+the current signed membership lease, and the native adaptive packet API allow.
+The existing bitrate is not lowered or overridden if another component has
+already set a ceiling. Bluetooth/narrowband routes, low power, constrained or
+metered paths, elevated round-trip time, larger meshes, uncertainty, and
+unsupported SDKs retain the ordinary path. Leaving the eligible conditions
+restores the original encoder settings; microphone, playback and consent are
+unchanged throughout. This is not a promise of delivered bitrate or audio
+fidelity. No provider or schema changes are needed for this runtime flag.

@@ -165,6 +165,8 @@ class CallEngine @Inject constructor(
 
     // video handles (audio path untouched - video is strictly additive)
     private val videoBoost = CallVideoBoost(context, repo)
+    private val voiceQuality = CallVoiceQuality(videoBoost)
+    private var voiceQualityTask: Job? = null
     private var preparedVideoBoost: CallVideoBoost.Proof? = null
     private var videoBoostTask: Job? = null
     private var restoreVideoCap: (() -> Unit)? = null
@@ -645,7 +647,15 @@ class CallEngine @Inject constructor(
         val ticket = peerWork.begin(owner, callId)
         peerTicket = ticket
         pc = factory?.createPeerConnection(rtcConfig, PeerObserver(ticket))
-        localTrack?.let { track -> pc?.addTrack(track, listOf("pulse-audio")) }
+        localTrack?.let { track ->
+            val connection = pc
+            val sender = connection?.addTrack(track, listOf("pulse-audio"))
+            if (connection != null && sender != null && machine.snapshot.value.kind == CallKind.VOICE) {
+                voiceQualityTask = voiceQuality.observe(scope, connection, sender,
+                    owned = { pc === connection && machine.snapshot.value.callId == callId && repo.viewerId == owner },
+                    voiceRoute = { audio.route.value.output in setOf(CallOutput.SPEAKER, CallOutput.RECEIVER) })
+            }
+        }
         // The video track (when capture started) rides its own sendrecv
         // m-line - UNIFIED_PLAN associates it with the peer's video m-line.
         localVideoTrackRef?.let { track ->
@@ -889,6 +899,8 @@ class CallEngine @Inject constructor(
     /** Tear the media leg down (idempotent - the machine releases exactly once). */
     private fun releaseMedia() {
         preparedVideoBoost = null
+        voiceQualityTask?.cancel()
+        voiceQualityTask = null
         videoBoostTask?.cancel()
         videoBoostTask = null
         restoreVideoCap = null

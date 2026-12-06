@@ -502,6 +502,12 @@ public final class PulseGroupCallEngine: ObservableObject {
         // Attach the shared tracks at creation (web addTrack parity) so the
         // SDP negotiation carries them from the first offer/answer.
         if let audio = sharedAudio {
+            if kind == .voice {
+                pc.enableVoiceQuality(withinBudget: { [weak self] in
+                    guard let self else { return false }
+                    return self.isInCall && self.members.count <= 3
+                })
+            }
             pc.attachSharedTrack(audio, streamId: Self.sharedStreamId)
         }
         if kind == .video, cameraLive, let video = localVideoTrack {
