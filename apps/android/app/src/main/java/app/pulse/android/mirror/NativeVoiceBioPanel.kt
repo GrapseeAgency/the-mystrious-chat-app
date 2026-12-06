@@ -37,6 +37,7 @@ import kotlinx.coroutines.*
 
 private const val voiceRate = 16000
 private const val maximumFrames = 15 * voiceRate
+private enum class VoiceBioPlayback { INTRO, DRAFT }
 
 @SuppressLint("MissingPermission")
 private suspend fun recordIntro(stop: AtomicBoolean, owns: () -> Boolean): ByteArray = withContext(Dispatchers.IO) {
@@ -176,6 +177,11 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     var error by remember(bound, subject, epoch) { mutableStateOf<String?>(null) }
     var recording by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var playback by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
+    var playbackSource by remember(bound,subject,epoch){mutableStateOf<VoiceBioPlayback?>(null)}
+    var audible by remember(bound,subject,epoch){mutableStateOf(false)}
+    fun cancelPlayback(){
+        playback?.cancel();playback=null;playbackSource=null;audible=false
+    }
     var mutation by remember(bound, subject, epoch) { mutableStateOf<Job?>(null) }
     var removal by remember(bound, subject, epoch) { mutableStateOf(false) }
     val stopRecording = remember(bound, subject, epoch) { AtomicBoolean(false) }
@@ -186,7 +192,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         currentCoroutineContext().ensureActive()
         if (!owns() || version != mutationVersion || !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         if (next?.settings?.canRecord != true) recording?.cancel()
-        if (receipt?.clip != next?.clip) { playback?.cancel(); playback = null }
+        if(receipt?.clip!=next?.clip&&playbackSource==VoiceBioPlayback.INTRO)cancelPlayback()
         if (candidate == null && receipt?.settings?.revision != next?.settings?.revision) {
             visibility = next?.settings?.visibility ?: "private"
         }
@@ -205,7 +211,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
         if (!owns() || !own || recording != null || mutation != null || !settings.canRecord ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) return
-        playback?.cancel(); playback = null
+        cancelPlayback()
         stopRecording.set(false); error = null; candidate = null; uploadKey = null; candidateRevision = null
         recording = scope.launch {
             try {
@@ -230,23 +236,25 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     fun play(clip: NativeVoiceBioClip? = null, local: ByteArray? = null) {
         if (!owns() || playback != null || recording != null || mutation != null ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
-        error = null
+        error=null
+        playbackSource=if(local==null)VoiceBioPlayback.INTRO else VoiceBioPlayback.DRAFT
+        audible=false
         playback = scope.launch {
             try {
                 withProfileAudioOutput(context){output->
                     fun authorized()=owns()&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)&&
                         (clip==null||receipt?.clip==clip)
                     if(local!=null){
-                        if(authorized())playCanonicalProfileAudio(output,local,owns=::authorized)
+                        if(authorized())playCanonicalProfileAudio(output,local,owns=::authorized){if(it>0f)audible=true}
                     }else{
                         val downloaded=bound.nativeVoiceBioBytes(subject,checkNotNull(clip)).getOrThrow()
                         if(authorized())playRenewableProfileAudio(output,downloaded,bound,owns=::authorized,
-                            onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
+                            onProgress={if(it>0f)audible=true},onAccessLost={error="Playback stopped because access couldn’t be confirmed."})
                     }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (owns()) error = "This recording couldn’t be played." }
-            finally { if (owns() && playback === currentCoroutineContext()[Job]) playback = null }
+            finally{if(playback===currentCoroutineContext()[Job]){playback=null;playbackSource=null;audible=false}}
         }
     }
 
@@ -263,7 +271,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
             error = "Review the previous save or discard this draft before making a different change."
             return
         }
-        playback?.cancel(); playback = null; error = null
+        cancelPlayback(); error = null
         mutationVersion++
         mutation = scope.launch {
             try {
@@ -306,7 +314,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     LaunchedEffect(bound, subject, epoch, lifecycle, mutation != null) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (owns()) {
-                if (mutation == null) refresh()
+                if(mutation==null&&playbackSource!=VoiceBioPlayback.DRAFT)refresh()
                 delay(15_000)
             }
         }
@@ -314,7 +322,7 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     DisposableEffect(bound, subject, epoch, lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) {
-                recording?.cancel(); playback?.cancel()
+                recording?.cancel();cancelPlayback()
                 receipt = null; removal = false
             }
             if (event == Lifecycle.Event.ON_STOP && pendingSave == null) {
@@ -333,8 +341,11 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
     Column(modifier.fillMaxWidth().padding(vertical = 8.dp).profileSeasonalPanel().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text("Voice bio", style = MaterialTheme.typography.titleMedium, color = BotanicalChrome.text)
         loaded.clip?.let { clip ->
-            TextButton(onClick = { if (playback != null) playback?.cancel() else play(clip = clip) },
-                enabled = mutation == null && recording == null) { Text(if (playback == null) "Play intro" else "Stop intro") }
+            val intro=playbackSource==VoiceBioPlayback.INTRO
+            TextButton(onClick={if(intro)cancelPlayback()else play(clip=clip)},
+                enabled=mutation==null&&recording==null&&playbackSource!=VoiceBioPlayback.DRAFT){
+                Text(if(!intro)"Play intro" else if(audible)"Stop intro" else "Cancel loading intro")
+            }
         }
         if (own && settings?.canRecord == true) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -347,14 +358,17 @@ internal fun NativeVoiceBioPanel(repository: PulseRepository, viewer: String, su
                 else { permissionRequested = true; mic.launch(Manifest.permission.RECORD_AUDIO) }
             }, enabled = mutation == null) { Text(if (recording == null) "Record intro" else "Finish recording", color = if (recording == null) BotanicalChrome.accent else SubPageInk.Rose400) }
             if (candidate != null) {
-                TextButton(onClick = { if (playback != null) playback?.cancel() else play(local = candidate) },
-                    enabled = mutation == null) { Text(if (playback == null) "Preview recording" else "Stop preview") }
+                val draft=playbackSource==VoiceBioPlayback.DRAFT
+                TextButton(onClick={if(draft)cancelPlayback()else play(local=candidate)},
+                    enabled=mutation==null&&recording==null&&playbackSource!=VoiceBioPlayback.INTRO){
+                    Text(if(!draft)"Preview recording" else if(audible)"Stop preview" else "Cancel preview")
+                }
                 val stale = candidateRevision != settings.revision
                 if (stale) Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.",
                     color = MirrorArt.TextSoft, style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { save(settings, false, false) }, enabled = mutation == null && !stale) { Text("Publish") }
-                    TextButton(onClick = { playback?.cancel(); candidate = null; uploadKey = null; candidateRevision = null; pendingSave = null },
+                    TextButton(onClick = { if(playbackSource==VoiceBioPlayback.DRAFT)cancelPlayback(); candidate=null; uploadKey = null; candidateRevision = null; pendingSave = null },
                         enabled = mutation == null) { Text("Discard", color = MaterialTheme.colorScheme.error) }
                 }
             } else if (settings.hasRecording && settings.visibility != visibility) {

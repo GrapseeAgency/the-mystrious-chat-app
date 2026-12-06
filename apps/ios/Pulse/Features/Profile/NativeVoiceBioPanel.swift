@@ -81,7 +81,9 @@ struct NativeVoiceBioPanel: View {
     @State private var action: Task<Void, Never>?
     @State private var actionGeneration = UUID()
     @State private var confirmRemoval = false
-    @State private var playing = false
+    private enum PlaybackSource {case intro,draft}
+    @State private var playbackSource:PlaybackSource?
+    @State private var playing=false
     @State private var error: String?
 
     private var audioScope: PulseProfileSignedScope? {
@@ -99,7 +101,7 @@ struct NativeVoiceBioPanel: View {
                     guard scenePhase == .active else { return }
                     let epoch = session.sessionGeneration, api = session.api
                     while !Task.isCancelled && owns(epoch, api) {
-                        if action == nil || playing { await refresh(epoch, api) }
+                        if action==nil||playbackSource == .intro {await refresh(epoch,api)}
                         do { try await Task.sleep(nanoseconds: 15_000_000_000) } catch { return }
                     }
                 }
@@ -120,11 +122,11 @@ struct NativeVoiceBioPanel: View {
             VStack(alignment: .leading, spacing: 8) {
                 Label("Voice bio", systemImage: "waveform").font(.headline)
                 if let clip = receipt.clip {
-                    Button(playing ? "Stop intro" : "Play intro") {
-                        if playing { cancelAction(); stopPlayback() }
-                        else { beginPlayback(clip: clip) }
+                    let intro=playbackSource == .intro
+                    Button(intro ? (playing ? "Stop intro":"Cancel loading intro") : "Play intro"){
+                        if intro{cancelAction();stopPlayback()}else{beginPlayback(clip:clip)}
                     }
-                    .disabled(action != nil && !playing)
+                    .disabled(recorder != nil || (action != nil && !intro))
                 }
                 if let settings = receipt.settings, own {
                     if settings.canRecord {
@@ -139,11 +141,11 @@ struct NativeVoiceBioPanel: View {
                         }
                         .disabled(action != nil)
                         if let candidate {
-                            Button(playing ? "Stop preview" : "Preview recording") {
-                                if playing { cancelAction(); stopPlayback() }
-                                else { beginPlayback(local: candidate) }
+                            let draft=playbackSource == .draft
+                            Button(draft ? (playing ? "Stop preview":"Cancel preview") : "Preview recording"){
+                                if draft{cancelAction();stopPlayback()}else{beginPlayback(local:candidate)}
                             }
-                            .disabled(action != nil && !playing)
+                            .disabled(recorder != nil || (action != nil && !draft))
                             let stale = candidateRevision != settings.revision
                             if stale {
                                 Text("Your voice bio changed elsewhere. Preview or discard this draft, then record again to publish.")
@@ -192,7 +194,7 @@ struct NativeVoiceBioPanel: View {
             let next = try await api.nativeVoiceBio(subject: subject)
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
             if next?.settings?.canRecord != true { stopCapture(discard: false) }
-            if next?.clip != receipt?.clip && playing { cancelAction(); stopPlayback() }
+            if next?.clip != receipt?.clip && playbackSource == .intro { cancelAction(); stopPlayback() }
             if (receipt == nil || receipt?.settings?.revision != next?.settings?.revision), candidate == nil,
                let serverVisibility = next?.settings?.visibility { visibility = serverVisibility }
             receipt = next
@@ -206,9 +208,8 @@ struct NativeVoiceBioPanel: View {
         } catch {
             guard owns(epoch, api), scenePhase == .active, actionGeneration == generation else { return }
             receipt = nil; reviewedScope = nil
-            if playing { cancelAction() }
-            stopCapture(discard: false)
-            stopPlayback()
+            if playbackSource == .intro{cancelAction();stopPlayback()}
+            stopCapture(discard:false)
         }
     }
 
@@ -322,7 +323,7 @@ struct NativeVoiceBioPanel: View {
         guard hasCurrentReview,action==nil,recorder==nil,scenePhase == .active else{return}
         guard let lease=PulseProfilePlaybackLease.begin(onLoss:interruptPlayback) else{error="Audio is in use.";return}
         playbackLease=lease
-        error = nil; playing = true
+        error=nil;playbackSource=local==nil ? .intro:.draft;playing=false
         let generation = UUID()
         actionGeneration = generation
         action = Task {
@@ -335,7 +336,7 @@ struct NativeVoiceBioPanel: View {
                 let access:RenewableProfileAudioAccess?
                 func stillOwns()->Bool {
                     owns(epoch,api)&&scenePhase == .active&&playbackLease === lease&&lease.active&&
-                        (clip==nil||receipt?.clip==clip)&&playing
+                        (clip==nil||receipt?.clip==clip)&&playbackSource != nil
                 }
                 if let local{data=local;access=nil}
                 else if let clip {
@@ -348,7 +349,7 @@ struct NativeVoiceBioPanel: View {
                 let audio=try AVAudioPlayer(data:data)
                 guard audio.duration.isFinite, (0.5...15.1).contains(audio.duration), audio.play()
                 else { throw CocoaError(.fileReadUnknown) }
-                player = audio
+                player=audio;playing=true
                 while stillOwns(),audio.isPlaying {
                     if access?.allowsPlayback==false{
                         audio.volume=0;audio.stop()
@@ -370,7 +371,7 @@ struct NativeVoiceBioPanel: View {
 
     private func stopPlayback() {
         player?.volume=0;player?.stop();player=nil
-        playbackLease?.finish();playbackLease=nil;playing=false
+        playbackLease?.finish();playbackLease=nil;playing=false;playbackSource=nil
     }
 
     private func cancelAction() {
