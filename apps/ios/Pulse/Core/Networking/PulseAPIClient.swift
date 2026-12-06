@@ -2328,16 +2328,33 @@ public struct PulseAPIClient: Sendable {
 
     public func anuxeveCircles(search:String,after:String) async throws -> AnuxeveCircles? {
         do{
-            let r:AnuxeveCircles=try await get("/api/anuxeve/story-circles?search=\(q(search))&after=\(q(after))")
+            let r:AnuxeveCircles=try await signedFreshRead("/api/anuxeve/story-circles?search=\(q(search))&after=\(q(after))")
             guard let page=r.confirmed(userId,search:search,after:after) else{throw Failure(kind:.validation,message:"Circle not confirmed.")}
             return page
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
-    public func anuxeveCirclesSave(mode:String,revision:Int,peerIds:[String]) async throws -> AnuxeveCircles{
-        let data=try await postRaw("/api/anuxeve/story-circles",body:["mode":mode,"revision":revision,"peerIds":peerIds])
-        let r=try decoder.decode(AnuxeveCircles.self,from:data)
-        guard revision<Int.max,r.confirmed(userId) != nil,r.mode==mode,r.revision==revision+1,Set(r.selected.map{$0.id})==Set(peerIds) else{throw Failure(kind:.validation,message:"Circle save not confirmed.")}
-        return r
+    @MainActor
+    func anuxeveCirclesSave(mode:String,revision:Int,peerIds:[String],modern:Bool,owns:()->Bool) async throws -> AnuxeveCircles {
+        guard owns() else{throw CancellationError()}
+        let operation=modern ? UUID().uuidString.lowercased():nil
+        var body:[String:Any]=["mode":mode,"revision":revision,"peerIds":peerIds]
+        if let operation{body["operationId"]=operation}
+        do {
+            let data=try await postRaw("/api/anuxeve/story-circles",body:body,rejectsRedirects:true)
+            let r=try decoder.decode(AnuxeveCircles.self,from:data)
+            guard revision<Int.max,r.confirmed(userId) != nil,r.mode==mode,r.revision==revision+1,
+                  Set(r.selected.map{$0.id})==Set(peerIds),
+                  operation.map({r.confirms($0,reviewed:revision,wantedMode:mode,peers:peerIds)}) ?? true else{
+                throw Failure(kind:.validation,message:"Circle save not confirmed.")
+            }
+            return r
+        }catch is CancellationError{throw CancellationError()}
+        catch{
+            guard let operation,owns() else{throw error}
+            let fresh=try? await anuxeveCircles(search:"",after:"")
+            if owns(),let fresh,fresh.confirms(operation,reviewed:revision,wantedMode:mode,peers:peerIds){return fresh}
+            throw error
+        }
     }
     func nativeVoiceBioBytes(subject: String, clip: NativeVoiceBioReceipt.Clip) async throws -> Data {
         guard subject.range(of: "^[A-Za-z0-9_-]{1,128}$", options: .regularExpression) != nil,
@@ -7725,10 +7742,21 @@ public struct AnuxeveCirclePeer:Decodable,Sendable,Identifiable,Equatable{
  public let id:String
  let name:String,username:String?
 }
+struct CircleEditOperation:Decodable,Sendable {
+ let operationId:String,mode:String
+ let revision:Int,reviewedRevision:Int
+ let peerIds:[String]
+}
 public struct AnuxeveCircles:Decodable,Sendable{
  let viewerId:String,mode:String,revision:Int,selected:[AnuxeveCirclePeer],nextCursor:String?,maxFriends:Int
  private(set) var candidates:[AnuxeveCirclePeer]
  let candidateSearch:String?,candidateAfter:String?
+ var operationVersion:Int?=nil
+ var operation:CircleEditOperation?=nil
+ func confirms(_ id:String,reviewed:Int,wantedMode:String,peers:[String])->Bool {
+  guard operationVersion==1,let operation else{return false}
+  return operation.operationId==id&&operation.reviewedRevision==reviewed&&operation.mode==wantedMode&&Set(operation.peerIds)==Set(peers)
+ }
  func confirmed(_ owner:String,search:String="",after:String="")->AnuxeveCircles?{
   let id="^[A-Za-z0-9_-]{1,128}$"
   guard viewerId==owner,["peers","close","private"].contains(mode),revision>=0,revision<Int.max,maxFriends==100,
@@ -7737,6 +7765,13 @@ public struct AnuxeveCircles:Decodable,Sendable{
         candidates.allSatisfy({$0.id>after}),
         zip(candidates,candidates.dropFirst()).allSatisfy({$0.0.id<$0.1.id}),
         nextCursor==nil || (candidates.count==50 && nextCursor==candidates.last?.id) else{return nil}
+  guard operationVersion==nil||operationVersion==1 else{return nil}
+  if let operation {
+   guard operationVersion==1,AnuxeveGlobalSendReceipt.validId(operation.operationId),
+         operation.reviewedRevision>=0,operation.reviewedRevision<Int.max,operation.revision==operation.reviewedRevision+1,
+         operation.revision==revision,operation.mode==mode,operation.peerIds.count==selected.count,
+         Set(operation.peerIds)==Set(selected.map(\.id)) else{return nil}
+  }
   if candidateSearch != nil || candidateAfter != nil{
    return candidateSearch==search && candidateAfter==after ? self : nil
   }

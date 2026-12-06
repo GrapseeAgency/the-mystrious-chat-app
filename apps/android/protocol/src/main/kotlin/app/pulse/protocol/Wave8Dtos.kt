@@ -712,14 +712,23 @@ data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val musi
 @Serializable
 data class AnuxeveCirclePeer(val id:String,val name:String,val username:String?=null)
 @Serializable
+data class CircleEditOperation(val operationId:String,val reviewedRevision:Long,val revision:Long,val mode:String,val peerIds:List<String>)
+@Serializable
 data class AnuxeveCircles(val viewerId:String,val mode:String,val revision:Long,val selected:List<AnuxeveCirclePeer>,
  val candidates:List<AnuxeveCirclePeer>,val nextCursor:String?=null,val maxFriends:Int,
- val candidateSearch:String?=null,val candidateAfter:String?=null){
+ val candidateSearch:String?=null,val candidateAfter:String?=null,val operationVersion:Int?=null,val operation:CircleEditOperation?=null){
+ fun confirms(id:String,prior:Long,wantedMode:String,peers:List<String>)=operationVersion==1&&operation?.let{
+  it.operationId==id&&it.reviewedRevision==prior&&it.mode==wantedMode&&it.peerIds.toSet()==peers.toSet()
+ }==true
  fun confirmed(owner:String,search:String="",after:String=""):AnuxeveCircles{
   val id=Regex("[A-Za-z0-9_-]{1,128}")
   require(viewerId==owner&&mode in setOf("peers","close","private")&&revision in 0L until Long.MAX_VALUE&&maxFriends==100)
   require(selected.size<=maxFriends&&candidates.size<=50)
   require(selected.map{it.id}.distinct().size==selected.size)
+  require(operationVersion==null||operationVersion==1)
+  require(operation?.let{operationVersion==1&&isGlobalSendId(it.operationId)&&it.reviewedRevision in 0L until Long.MAX_VALUE&&
+      it.revision==it.reviewedRevision+1&&it.revision==revision&&it.mode==mode&&it.peerIds.size==selected.size&&
+      it.peerIds.toSet()==selected.map{entry->entry.id}.toSet()}!=false)
   require((selected+candidates).all{id.matches(it.id)&&it.id!=owner})
   require(candidates.all{it.id>after}&&candidates.zipWithNext().all{(a,b)->a.id<b.id})
   require(nextCursor==null||(candidates.size==50&&nextCursor==candidates.last().id))

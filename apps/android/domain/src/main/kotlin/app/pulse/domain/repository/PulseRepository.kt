@@ -1406,7 +1406,8 @@ interface PulseRepository {
     suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> =
         Result.success(null)
     suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> = Result.success(null)
-    suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
+    fun boundCircles():PulseRepository? = null
+    suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>,modern:Boolean=false,owns:()->Boolean={true}):Result<app.pulse.protocol.AnuxeveCircles> = Result.failure(UnsupportedOperationException("Story circles unavailable"))
     fun boundPriorityContacts(): PulseRepository? = null
     suspend fun pendingPriorityRecovery():Result<app.pulse.protocol.PriorityRecoveryIntent?> =
         Result.failure(UnsupportedOperationException("Priority recovery unavailable"))

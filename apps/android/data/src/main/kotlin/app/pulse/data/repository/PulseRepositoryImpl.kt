@@ -10819,18 +10819,27 @@ class PulseRepositoryImpl constructor(
     override suspend fun profileVerification(subject: String): Result<app.pulse.domain.model.VerificationBadge?> =
         boundMembership()?.profileVerification(subject) ?: membershipUnavailable()
 
-    override suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession;val result=api.anuxeveCircles(owner,search,after)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return anuxevePreview(result)
+    override fun boundCircles():PulseRepository? {
+        val binding=captureSignedGateway() ?: return null
+        return object:PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey():String?=binding.account.epoch.takeIf{signedGatewayCurrent(binding)}
+            override suspend fun anuxeveCircles(search:String,after:String) =
+                anuxevePreview(inSignedGateway(binding){it.anuxeveCircles(binding.account.owner,search,after)})
+            override suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>,modern:Boolean,owns:()->Boolean):
+                Result<app.pulse.protocol.AnuxeveCircles> {
+                if(!owns())return storyScopeUnavailable()
+                return signedGatewayResult(inSignedGateway(binding){it.anuxeveCirclesSave(binding.account.owner,mode,revision,peerIds,modern){
+                    owns()&&signedGatewayCurrent(binding)
+                }})
+            }
+        }
     }
-    override suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>):Result<app.pulse.protocol.AnuxeveCircles>{
-        val owner=viewerId ?: return Result.failure(IllegalStateException("Sign in first"))
-        val epoch=attachmentSession;val result=api.anuxeveCirclesSave(owner,mode,revision,peerIds)
-        kotlinx.coroutines.currentCoroutineContext().ensureActive();requireConversationOwner(owner,epoch)
-        return when(result){is PulseResult.Success->Result.success(result.value);is PulseResult.Failure->Result.failure(IllegalStateException(result.message?:"Circle save not confirmed"))}
-    }
+    override suspend fun anuxeveCircles(search:String,after:String):Result<app.pulse.protocol.AnuxeveCircles?> =
+        boundCircles()?.anuxeveCircles(search,after) ?: storyScopeUnavailable()
+    override suspend fun anuxeveCirclesSave(mode:String,revision:Long,peerIds:List<String>,modern:Boolean,owns:()->Boolean):
+        Result<app.pulse.protocol.AnuxeveCircles> =
+        boundCircles()?.anuxeveCirclesSave(mode,revision,peerIds,modern,owns) ?: storyScopeUnavailable()
+
     private suspend fun <T> withPriorityRecovery(binding:SignedGatewayBinding,run:(PriorityRecoveryJournal)->T):T =
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             check(signedGatewayCurrent(binding)) {"Priority contact account changed."}

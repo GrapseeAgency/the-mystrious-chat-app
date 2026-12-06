@@ -25,7 +25,7 @@ private data class CirclePageRequest(val sequence: Long, val search: String, val
 @Composable
 internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, modifier: Modifier = Modifier) {
     val epoch = repository.attachmentSessionKey()
-    val bound = remember(repository, owner, epoch) { repository.boundToCurrentAccount() }
+    val bound = remember(repository, owner, epoch) { repository.boundCircles() } ?: return
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val scope = rememberCoroutineScope()
     var foreground by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -44,7 +44,7 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
     var error by remember(bound, epoch) { mutableStateOf<String?>(null) }
     var notice by remember(bound, epoch) { mutableStateOf<String?>(null) }
 
-    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
+    fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.attachmentSessionKey()==epoch && bound.viewerId == owner
     fun visible() = current() && expanded && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     fun matchesDraft(receipt: AnuxeveCircles) = mode == receipt.mode &&
         selected.map { it.id }.toSet() == receipt.selected.map { it.id }.toSet()
@@ -112,7 +112,9 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
         scope.launch {
             try {
                 if (!visible() || phase != foregroundEpoch) return@launch
-                val receipt = bound.anuxeveCirclesSave(request.mode, saved.revision, request.ids).getOrNull()
+                val receipt=bound.anuxeveCirclesSave(request.mode,saved.revision,request.ids,saved.operationVersion==1){
+                    visible()&&phase==foregroundEpoch
+                }.getOrNull()
                 currentCoroutineContext().ensureActive()
                 if (!visible() || phase != foregroundEpoch) return@launch
                 if (receipt != null) {
@@ -129,7 +131,7 @@ internal fun AnuxeveCirclesPanel(repository: PulseRepository, owner: String, mod
                     observed != null && observed.revision > saved.revision &&
                         observed.mode == request.mode && observed.selected.map { it.id }.toSet() == request.ids.toSet() -> {
                         baseline = observed; mode = observed.mode; selected = observed.selected; search = ""; page = observed
-                        notice = "The saved audience matches your review."
+                        notice="The current audience matches your review, but the original save wasn’t confirmed."
                     }
                     observed != null && observed.revision > saved.revision -> {
                         conflict = true

@@ -3584,11 +3584,27 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.ProfileVerificationDto.serializer(), it).confirmed(owner, subject)
         }
     suspend fun anuxeveCircles(owner:String,search:String,after:String):PulseResult<app.pulse.protocol.AnuxeveCircles> =
-        get("/api/anuxeve/story-circles?search="+anuxeveQuery(search)+"&after="+anuxeveQuery(after)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner,search,after)}
-    suspend fun anuxeveCirclesSave(owner:String,mode:String,revision:Long,peerIds:List<String>):PulseResult<app.pulse.protocol.AnuxeveCircles> =
-        post("/api/anuxeve/story-circles",buildJsonObject{
-          put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
-        }){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet())}}
+        get("/api/anuxeve/story-circles?search="+anuxeveQuery(search)+"&after="+anuxeveQuery(after),fresh=true){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner,search,after)
+        }
+    suspend fun anuxeveCirclesSave(owner:String,mode:String,revision:Long,peerIds:List<String>,modern:Boolean,
+        mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxeveCircles>{
+        val operation=if(modern)java.util.UUID.randomUUID().toString() else null
+        val response=post("/api/anuxeve/story-circles",buildJsonObject{
+            put("mode",mode);put("revision",revision);put("peerIds",JsonArray(peerIds.map{JsonPrimitive(it)}))
+            operation?.let{put("operationId",it)}
+        }){
+            PulseJson.decodeFromString(app.pulse.protocol.AnuxeveCircles.serializer(),it).confirmed(owner).also{r->
+                require(r.mode==mode&&r.revision==revision+1&&r.selected.map{it.id}.toSet()==peerIds.toSet()&&
+                    (operation==null||r.confirms(operation,revision,mode,peerIds)))
+            }
+        }
+        if(operation==null||response is PulseResult.Success)return response
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if(!mayReadReceipt())return response
+        val current=anuxeveCircles(owner,"","")
+        return if(current is PulseResult.Success&&current.value.confirms(operation,revision,mode,peerIds))current else response
+    }
     suspend fun nativePriorityContacts(owner:String,after:String?,available:Boolean=false):PulseResult<app.pulse.protocol.NativePriorityList> =
         get("/api/anuxeve/priority-contacts?after="+anuxeveQuery(after.orEmpty())+
             (if (available) "&view=available" else ""), fresh = true) {

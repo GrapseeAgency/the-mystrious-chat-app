@@ -2532,7 +2532,8 @@ struct AnuxeveCirclesPanel: View {
         clearPage()
         notice = nil
         do {
-            let receipt = try await api.anuxeveCirclesSave(mode: request.mode, revision: request.revision, peerIds: request.ids)
+            let receipt=try await api.anuxeveCirclesSave(mode:request.mode,revision:request.revision,peerIds:request.ids,
+                modern:baseline.operationVersion==1){current(epoch,api,phase)&&saveID==id}
             guard current(epoch, api, phase), saveID == id else { return }
             self.baseline = receipt; mode = receipt.mode; selected = receipt.selected
             search = ""; page = receipt; pageStamp = id; error = nil
@@ -2546,7 +2547,7 @@ struct AnuxeveCirclesPanel: View {
                 if observed.mode == request.mode && Set(observed.selected.map(\.id)) == Set(request.ids) {
                     self.baseline = observed; mode = observed.mode; selected = observed.selected
                     search = ""; page = observed; pageStamp = id; self.error = nil
-                    notice = "The saved audience matches your review."
+                    notice="The current audience matches your review, but the original save wasn’t confirmed."
                 } else {
                     conflict = true
                     self.error = "Saved settings changed elsewhere. Your draft hasn’t been reapplied."

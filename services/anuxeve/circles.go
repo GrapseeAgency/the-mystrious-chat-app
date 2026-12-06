@@ -4,6 +4,7 @@ import(
  "database/sql"
  "math"
  "net/http"
+ "slices"
 )
 type circleState struct{
  OwnerID string `json:"ownerId"`
@@ -31,15 +32,27 @@ func (s *server) saveCircles(w http.ResponseWriter,r *http.Request)error{return 
 func (s *server) nativeSaveCircles(w http.ResponseWriter,r *http.Request)error{return s.updateCircles(w,r,true)}
 func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool)error{
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context()
- var b struct{Revision *int64 `json:"revision"`;Selected []string `json:"selected"`;Receipts *bool `json:"storyViewReceipts,omitempty"`;DefaultVisibility string `json:"defaultVisibility,omitempty"`;Mode string `json:"mode,omitempty"`;PeerIDs []string `json:"peerIds,omitempty"`}
+ var b struct{Revision *int64 `json:"revision"`;Selected []string `json:"selected"`;Receipts *bool `json:"storyViewReceipts,omitempty"`;DefaultVisibility string `json:"defaultVisibility,omitempty"`;Mode string `json:"mode,omitempty"`;PeerIDs []string `json:"peerIds,omitempty"`; Operation string `json:"operationId,omitempty"`}
  if err=decode(w,r,&b);err!=nil{return err}
  if native{if b.Revision==nil||b.PeerIDs==nil||!oneOf(b.Mode,"peers","close","private"){return fail(400,"Review the audience and selected friends before saving.")};b.Selected=b.PeerIDs;b.DefaultVisibility=b.Mode;if b.Mode=="peers"{b.DefaultVisibility="connections"}}
+ if b.Operation!=""&&(!native||!connectionOperationID.MatchString(b.Operation)||b.Receipts!=nil){return fail(400,"Invalid reviewed Circle operation.")}
  if b.DefaultVisibility!=""&&!oneOf(b.DefaultVisibility,"connections","close","private"){return fail(400,"Invalid default audience.")}
  var revision int64;if b.Revision!=nil{revision=*b.Revision}
  if revision<0||len(b.Selected)>100{return fail(400,"Choose up to 100 close friends.")}
  tx,err:=s.db.BeginTx(ctx,nil);if err!=nil{return err};defer tx.Rollback()
  if err=lockAccounts(ctx,tx,owner);err!=nil{return err};if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- old,err:=readCircles(ctx,tx,owner);if err!=nil{return err};if old.Revision!=revision||old.Revision==math.MaxInt64{return fail(409,"Circle changed. Refresh and retry.")}
+ old,err:=readCircles(ctx,tx,owner);if err!=nil{return err}
+ if b.Operation!=""{
+  op,e:=readCircleOperation(ctx,tx,old);if e!=nil{return e}
+  if op!=nil&&op.Operation==b.Operation{
+   if op.Reviewed!=revision||op.Mode!=b.Mode||!slices.Equal(op.Selected,normalizedCirclePeers(b.Selected)){
+    return fail(409,"This Circle operation has different instructions.")
+   }
+   payload,e:=nativeCirclePayload(ctx,tx,old,"","");if e!=nil{return e}
+   if e=tx.Commit();e!=nil{return e};w.Header().Set("Cache-Control","private, no-store");respond(w,200,payload);return nil
+  }
+ }
+ if old.Revision!=revision||old.Revision==math.MaxInt64{return fail(409,"Circle changed. Refresh and retry.")}
  receipts:=old.Receipts;if b.Receipts!=nil{receipts=*b.Receipts};visibility:=old.DefaultVisibility;if b.DefaultVisibility!=""{visibility=b.DefaultVisibility}
  seen:=map[string]bool{}
  for _,id:=range b.Selected{
@@ -70,7 +83,12 @@ func (s *server) updateCircles(w http.ResponseWriter,r *http.Request,native bool
  // still need an owner event for their new audience/revision.
  if !membershipChanged{if _,err=tx.ExecContext(ctx,"INSERT INTO account_events(account_id) VALUES($1)",owner);err!=nil{return err}}
  if receipts!=old.Receipts{if err=stampWebSettings(ctx,tx,owner,[]string{"storyViewReceipts"});err!=nil{return err}}
- next,err:=readCircles(ctx,tx,owner);if err!=nil{return err};var payload any=next;if native{payload,err=nativeCirclePayload(ctx,tx,next,"","");if err!=nil{return err}}
+ next,err:=readCircles(ctx,tx,owner);if err!=nil{return err}
+ if b.Operation!=""{
+  op:=circleOperationReceipt{Operation:b.Operation,Reviewed:revision,Revision:next.Revision,Mode:b.Mode,Selected:normalizedCirclePeers(b.Selected)}
+  if err=writeCircleOperation(ctx,tx,owner,op);err!=nil{return err}
+ }
+ var payload any=next;if native{payload,err=nativeCirclePayload(ctx,tx,next,"","");if err!=nil{return err}}
  if err=tx.Commit();err!=nil{return err};w.Header().Set("Cache-Control","private, no-store");respond(w,200,payload);return nil
 }
 
@@ -89,6 +107,9 @@ func nativeCirclePayload(ctx context.Context,tx *sql.Tx,c circleState,search,aft
  if err!=nil{return nil,err};defer rows.Close();candidates:=[]map[string]string{}
  for rows.Next(){var id,name,username string;if err=rows.Scan(&id,&name,&username);err!=nil{return nil,err};candidates=append(candidates,map[string]string{"id":id,"name":name,"username":username})}
  if err=rows.Err();err!=nil{return nil,err};var next any;if len(candidates)>50{candidates=candidates[:50];next=candidates[49]["id"]}
- mode:=c.DefaultVisibility;if mode=="connections"{mode="peers"}
- return map[string]any{"viewerId":c.OwnerID,"mode":mode,"revision":c.Revision,"selected":selected,"candidates":candidates,"nextCursor":next,"maxFriends":100,"candidateSearch":search,"candidateAfter":after},nil
+ op,err:=readCircleOperation(ctx,tx,c);if err!=nil{return nil,err}
+ payload:=map[string]any{"viewerId":c.OwnerID,"mode":nativeCircleMode(c.DefaultVisibility),"revision":c.Revision,"selected":selected,
+  "candidates":candidates,"nextCursor":next,"maxFriends":100,"candidateSearch":search,"candidateAfter":after,"operationVersion":1}
+ if op!=nil{payload["operation"]=op}
+ return payload,nil
 }
