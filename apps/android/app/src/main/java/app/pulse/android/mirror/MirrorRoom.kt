@@ -4236,7 +4236,8 @@ private fun MirrorRoomSearchSheet(
     }
     val failures = remember(repository, groupId, topicId, submitted) { androidx.compose.runtime.mutableStateMapOf<String, String>() }
     val retries = remember(repository, groupId, topicId, submitted) { androidx.compose.runtime.mutableStateMapOf<String, Int>() }
-    val canRead = repository?.attachmentSessionKey() != null
+    var scopeRejected by remember(repository, groupId, topicId) { mutableStateOf(false) }
+    val canRead = !scopeRejected && repository?.attachmentSessionKey() != null
     val inputValid = submitted.isNotEmpty() && submitted.length <= 64
     if (repository != null && canRead && inputValid) {
         for (pageKey in requests) {
@@ -4247,10 +4248,13 @@ private fun MirrorRoomSearchSheet(
                         if (!isActive) return@collect
                         val page = result.getOrNull()
                         if (page == null || repository.attachmentSessionKey() == null) {
-                            failures[pageKey] = "Couldn’t confirm this search. Please try again."
-                            if (repository.attachmentSessionKey() == null) pages.clear()
+                            val status = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.status
+                            if (repository.attachmentSessionKey() == null || status == 403 || status == 404 || status == 410) {
+                                scopeRejected = true; pages.clear()
+                            } else failures[pageKey] = "Couldn’t confirm this search. Please try again."
                             return@collect
                         }
+                        if (scopeRejected) return@collect
                         val index = requests.indexOf(pageKey)
                         if (index < 0) return@collect
                         val prior = requests.take(index).flatMap { pages[it]?.items.orEmpty() }

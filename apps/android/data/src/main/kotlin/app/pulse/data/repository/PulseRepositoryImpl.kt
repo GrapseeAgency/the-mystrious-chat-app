@@ -7724,25 +7724,47 @@ class PulseRepositoryImpl constructor(
     private fun observeBoundSearchPage(query: String, cursor: String?, binding: SignedGatewayBinding,
         room: String? = null, topic: String? = null): Flow<Result<app.pulse.domain.model.FeedPage<MessageHit>>> = kotlinx.coroutines.flow.flow {
         if (!signedGatewayCurrent(binding) || (room != null && dmRetired(room))) {
-            emit(Result.failure(IllegalStateException("Reopen search from the original signed-in room.")))
+            val error = if (room != null) PulseApiException("FORBIDDEN", "This room search no longer has access.", 403)
+                else IllegalStateException("Reopen search from the original signed-in account.")
+            emit(Result.failure(error))
             return@flow
         }
         val watermark = messageEventClock.get()
         val result = searchBoundMessages(query, cursor, binding, room, topic)
         val page = result.getOrElse { emit(Result.failure(it)); return@flow }
-        emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated) { _, _ ->
-            messageCacheMutex.withLock {
-                // A selected result is a snapshot, not authorization to retain
-                // a body after a known edit/delete. Re-query to discover new matches.
-                if (!signedGatewayCurrent(binding) || (room != null && dmRetired(room))) emptyList()
-                else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+        val roomAccess = if (room == null) kotlinx.coroutines.flow.flowOf(true) else kotlinx.coroutines.flow.flow {
+            // A notification can open a newly authorized room before the
+            // first inbox projection. Absence only revokes a previously seen
+            // room here; the initial search itself required server access.
+            var wasPresent = false
+            conversationDao.observeAll().collect { rows ->
+                val present = rows.any { it.id == room }
+                if (present) wasPresent = true
+                emit(present || !wasPresent)
             }
-        }.withSearchHitExpiry().map {
-            if (room != null && (!signedGatewayCurrent(binding) || dmRetired(room)))
-                Result.failure(IllegalStateException("This room search no longer has access."))
-            else Result.success(if (signedGatewayCurrent(binding)) page.copy(items = it)
-                else page.copy(items = emptyList(), nextCursor = null, hasMore = false))
-        })
+        }.distinctUntilChanged()
+        try {
+            emitAll(kotlinx.coroutines.flow.combine(messageCacheChanges, sessionTokenStore.invalidated, roomAccess) { _, _, roomVisible ->
+                messageCacheMutex.withLock {
+                    if (room != null && (!roomVisible || !signedGatewayCurrent(binding) || dmRetired(room))) {
+                        throw PulseApiException("FORBIDDEN", "This room search no longer has access.", 403)
+                    }
+                    // A result is not authorization to retain a known edited or deleted body.
+                    if (!signedGatewayCurrent(binding)) emptyList()
+                    else page.items.filter { (messageEventRevisions[it.id] ?: 0L) <= watermark }
+                }
+            }.withSearchHitExpiry().map {
+                if (room != null && (!signedGatewayCurrent(binding) || dmRetired(room)))
+                    Result.failure(IllegalStateException("This room search no longer has access."))
+                else Result.success(if (signedGatewayCurrent(binding)) page.copy(items = it)
+                    else page.copy(items = emptyList(), nextCursor = null, hasMore = false))
+            })
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (failure: PulseApiException) {
+            if (room == null || failure.status != 403) throw failure
+            emit(Result.failure(failure))
+        }
     }
 
     private val historyActions = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()

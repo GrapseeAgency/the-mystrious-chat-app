@@ -296,6 +296,7 @@ fun ChatRoomScreen(
     var reactionGallerySession by remember(conversationId, viewerId) { mutableStateOf<String?>(null) }
     var pollBuilderOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
+    LaunchedEffect(state.searchOpen) { if (!state.searchOpen) searchQuery = "" }
     var wasEditing by remember { mutableStateOf(false) }
     var draftBeforeEdit by remember { mutableStateOf<String?>(null) }
     var scrolledFlash by remember(state.flashRevision) { mutableStateOf<String?>(null) }
@@ -944,7 +945,7 @@ fun ChatRoomScreen(
             )
         }
 
-        // Expandable room search bar + hit overlay (server q= + local window).
+        // Expandable signed conversation/topic search with strict page scope.
         AnimatedVisibility(
             visible = state.searchOpen,
             enter = fadeIn() + scaleIn(initialScale = 0.97f, animationSpec = PulseMotion.soft()),
@@ -954,6 +955,12 @@ fun ChatRoomScreen(
                 query = searchQuery,
                 results = state.searchResults,
                 searching = state.searching,
+                topicSelected = activeTopicId != null,
+                confirmed = state.searchConfirmed,
+                hasMore = state.searchMore,
+                error = state.searchError,
+                onMore = viewModel::loadMoreRoomSearch,
+                onRetry = { viewModel.retryRoomSearch(searchQuery) },
                 onQueryChange = {
                     searchQuery = it
                     viewModel.onSearchQueryChanged(it)
@@ -963,9 +970,7 @@ fun ChatRoomScreen(
                     viewModel.setSearchOpen(false)
                 },
                 onOpenHit = { hit ->
-                    searchQuery = ""
-                    viewModel.setSearchOpen(false)
-                    viewModel.jumpTo(hit.id)
+                    if (viewModel.openRoomSearchHit(hit)) searchQuery = ""
                 },
             )
         }
@@ -2707,15 +2712,21 @@ private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit
     }
 }
 
-/** Expandable room search - server hits + the loaded window, deduped upstream. */
+/** Expandable room search; loading, failure and confirmed results are distinct. */
 @Composable
 private fun RoomSearchBar(
     query: String,
-    results: List<Message>,
+    results: List<app.pulse.domain.model.MessageHit>,
     searching: Boolean,
+    topicSelected: Boolean,
+    confirmed: Boolean,
+    hasMore: Boolean,
+    error: String?,
+    onMore: () -> Unit,
+    onRetry: () -> Unit,
     onQueryChange: (String) -> Unit,
     onClose: () -> Unit,
-    onOpenHit: (Message) -> Unit,
+    onOpenHit: (app.pulse.domain.model.MessageHit) -> Unit,
 ) {
     Surface(
         color = EmberPalette.CardFill,
@@ -2727,7 +2738,7 @@ private fun RoomSearchBar(
             BasicField(
                 value = query,
                 onValueChange = onQueryChange,
-                placeholder = "Search this conversation…",
+                placeholder = if (topicSelected) "Search this topic…" else "Search this conversation…",
                 leading = {
                     Icon(PulseIcons.Search, contentDescription = null, tint = Color.White.copy(alpha = 0.45f), modifier = Modifier.size(16.dp))
                 },
@@ -2739,9 +2750,11 @@ private fun RoomSearchBar(
             ) {
                 Text(
                     when {
-                        query.trim().length < 2 -> "Keep typing to search…"
+                        query.isBlank() -> "Enter words or a filename."
                         searching -> "Searching…"
-                        results.isEmpty() -> "No matches"
+                        error != null -> error
+                        confirmed && results.isEmpty() && !hasMore -> "No matches"
+                        !confirmed -> "Enter a search to see matches."
                         else -> "${results.size} ${if (results.size == 1) "match" else "matches"}"
                     },
                     style = MaterialTheme.typography.labelSmall,
@@ -2777,11 +2790,11 @@ private fun RoomSearchBar(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            PulseAvatar(name = hit.displayAuthorName, colorHex = hit.senderColor, size = 32.dp)
+                            PulseAvatar(name = hit.senderName, colorHex = hit.senderColor, size = 32.dp)
                             Column(Modifier.weight(1f)) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
-                                        hit.displayAuthorName,
+                                        hit.senderName,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.SemiBold,
                                         color = Color.White,
@@ -2798,7 +2811,7 @@ private fun RoomSearchBar(
                                 }
                                 Text(
                                     snippetAnnotated(
-                                        hit.body.ifBlank { if (hit.imagePath != null) "Photo" else "Document - ${hit.fileName ?: "file"}" },
+                                        hit.content.ifBlank { hit.fileName ?: "Attachment" },
                                         query,
                                     ),
                                     fontSize = 13.sp,
@@ -2810,6 +2823,11 @@ private fun RoomSearchBar(
                         }
                     }
                 }
+            }
+            if (error != null && query.trim().length <= 64) {
+                TextButton(onClick = onRetry, enabled = !searching) { Text("Retry") }
+            } else if (hasMore) {
+                TextButton(onClick = onMore, enabled = !searching) { Text("More results") }
             }
         }
     }

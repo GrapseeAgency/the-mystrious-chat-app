@@ -210,8 +210,11 @@ class ChatRoomViewModel @Inject constructor(
         val flashMessageId: String? = null,
         val flashRevision: Long = 0,
         val searchOpen: Boolean = false,
-        val searchResults: List<Message> = emptyList(),
+        val searchResults: List<app.pulse.domain.model.MessageHit> = emptyList(),
         val searching: Boolean = false,
+        val searchMore: Boolean = false,
+        val searchError: String? = null,
+        val searchConfirmed: Boolean = false,
         val staged: StagedMedia? = null,
         val downloadingFileId: String? = null,
         val openedFile: FileReady? = null,
@@ -276,7 +279,7 @@ class ChatRoomViewModel @Inject constructor(
     val transcribingIds: StateFlow<Set<String>> = _transcribingIds.asStateFlow()
 
     /** Share one raw Room/expiry stream before filtering the main river. */
-    private val roomRows = _state.map { (it.pins + it.searchResults).map { row -> row.id }.distinct().sorted() }
+    private val roomRows = _state.map { it.pins.map { row -> row.id }.distinct().sorted() }
         .distinctUntilChanged().flatMapLatest { selected -> repo.observeRiverMessages(conversationId, selected) }
         .shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)
 
@@ -525,8 +528,13 @@ class ChatRoomViewModel @Inject constructor(
 
     private var typingJob: Job? = null
     private var draftSaveJob: Job? = null
-    private var searchJob: Job? = null
-    private var activeSearchQuery = ""
+    private data class SignedRoomSearch(val repository: PulseRepository, val epoch: String, val query: String, val topic: String?)
+    private var roomSearch: SignedRoomSearch? = null
+    private val searchJobs = mutableMapOf<String, Job>()
+    private val searchKeys = mutableListOf<String>()
+    private val searchPages = mutableMapOf<String, app.pulse.domain.model.FeedPage<app.pulse.domain.model.MessageHit>>()
+    private val searchErrors = mutableMapOf<String, String>()
+    private val searchTickets = mutableMapOf<String, Any>()
     private var pinsJob: Job? = null
     private var flashJob: Job? = null
     private var historyJob: Job? = null
@@ -570,8 +578,8 @@ class ChatRoomViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            // This Room stream includes messages cached by pin/search requests,
-            // and emits at TTL deadlines even without any network activity.
+            // This Room stream includes retained pins and emits at TTL deadlines
+            // even without network activity. Search has its own signed page flow.
             roomRows.collect { current ->
                 val now = System.currentTimeMillis()
                 missedArrivals.configure(conversationId, repo.viewerId, _activeTopicId.value)
@@ -579,9 +587,6 @@ class ChatRoomViewModel @Inject constructor(
                 _missedCount.value = missedArrivals.count
                 _state.value = _state.value.copy(
                     pins = app.pulse.domain.sync.reconcileMessageSelection(_state.value.pins, current, now) { it.pinnedAt != null },
-                    searchResults = app.pulse.domain.sync.reconcileMessageSelection(_state.value.searchResults, current, now) {
-                        activeSearchQuery.isNotBlank() && it.body.contains(activeSearchQuery, ignoreCase = true)
-                    },
                 )
             }
         }
@@ -1230,40 +1235,181 @@ class ChatRoomViewModel @Inject constructor(
         }
     }
 
-    // ── room search (server hits + local window, deduped by id) ──
+    // ── signed search pages; do not search private carrier text in the cache ──
+
+    private fun clearRoomSearch() {
+        roomSearch = null
+        searchJobs.values.forEach { it.cancel() }
+        searchJobs.clear(); searchKeys.clear(); searchPages.clear(); searchErrors.clear(); searchTickets.clear()
+        _state.value = _state.value.copy(searchResults = emptyList(), searching = false,
+            searchMore = false, searchError = null, searchConfirmed = false)
+    }
 
     fun setSearchOpen(open: Boolean) {
-        searchJob?.cancel()
-        activeSearchQuery = ""
-        _state.value = _state.value.copy(
-            searchOpen = open,
-            searchResults = emptyList(),
-            searching = false,
-        )
+        clearRoomSearch()
+        _state.value = _state.value.copy(searchOpen = open)
     }
 
     fun onSearchQueryChanged(query: String) {
-        searchJob?.cancel()
+        clearRoomSearch()
+        if (!_state.value.searchOpen) return
         val q = query.trim()
-        activeSearchQuery = q
-        if (q.length < 2) {
-            _state.value = _state.value.copy(searchResults = emptyList(), searching = false)
+        if (q.isEmpty()) return
+        if (q.length > 64) {
+            _state.value = _state.value.copy(searchError = "Use 64 characters or fewer.")
             return
         }
-        _state.value = _state.value.copy(searching = true)
-        searchJob = viewModelScope.launch {
-            delay(250)
-            val serverHits = runCatching { repo.searchInConversation(conversationId, q) }
-                .getOrDefault(emptyList())
-            kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (activeSearchQuery != q) return@launch
-            val localHits = messages.value.filter { it.body.contains(q, ignoreCase = true) }
-            val merged = (serverHits + localHits)
-                .distinctBy { it.id }
-                .filter { !it.isDeleted && (it.expiresAtEpochMs?.let { expiry -> expiry > System.currentTimeMillis() } != false) && it.body.contains(q, ignoreCase = true) }
-                .sortedBy { it.createdAt }
-            _state.value = _state.value.copy(searchResults = merged, searching = false)
+        val bound = repo.boundRoomQuotes(conversationId)
+        val epoch = bound?.attachmentSessionKey()
+        if (bound == null || epoch == null) {
+            _state.value = _state.value.copy(searchError = "Reopen search from this chat.")
+            return
         }
+        val scope = SignedRoomSearch(bound, epoch, q, _activeTopicId.value)
+        roomSearch = scope
+        searchKeys.add("")
+        collectSearchPage(scope, key = "", debounce = true)
+    }
+
+    private fun ownsSearch(scope: SignedRoomSearch): Boolean = roomSearch === scope && _state.value.searchOpen &&
+        _activeTopicId.value == scope.topic && scope.repository.attachmentSessionKey() == scope.epoch
+
+    fun loadMoreRoomSearch() {
+        val scope = roomSearch ?: return
+        if (!ownsSearch(scope) || _state.value.searching) return
+        val cursor = searchKeys.lastOrNull()?.let { searchPages[it]?.nextCursor } ?: return
+        if (cursor in searchKeys) return
+        searchKeys.add(cursor)
+        collectSearchPage(scope, cursor)
+    }
+
+    fun retryRoomSearch(query: String) {
+        val scope = roomSearch
+        val key = searchKeys.lastOrNull()
+        if (scope != null && key != null && ownsSearch(scope) && key in searchErrors) collectSearchPage(scope, key)
+        else onSearchQueryChanged(query)
+    }
+
+    private fun publishRoomSearch(scope: SignedRoomSearch) {
+        if (!ownsSearch(scope)) return
+        val last = searchKeys.lastOrNull() ?: return
+        val page = searchPages[last]
+        val seen = hashSetOf<String>()
+        val now = System.currentTimeMillis()
+        val rows = searchKeys.flatMap { searchPages[it]?.items.orEmpty() }.filter {
+            seen.add(it.id) && !it.deleted && !it.viewOnce &&
+                it.expiresAtEpochMs?.let { expires -> expires <= now } != true
+        }
+        _state.value = _state.value.copy(
+            searchResults = rows,
+            searching = page == null && last !in searchErrors,
+            searchMore = page?.nextCursor?.let { it !in searchKeys } == true,
+            searchError = searchErrors[last],
+            searchConfirmed = page != null,
+        )
+    }
+
+    private fun collectSearchPage(scope: SignedRoomSearch, key: String, debounce: Boolean = false) {
+        val ticket = Any()
+        searchJobs.remove(key)?.cancel()
+        searchTickets[key] = ticket
+        searchErrors.remove(key)
+        publishRoomSearch(scope)
+        searchJobs[key] = viewModelScope.launch {
+            try {
+                if (debounce) delay(260)
+                scope.repository.observeRoomSearchPage(conversationId, scope.topic, scope.query, key.ifEmpty { null }).collect { result ->
+                    if (roomSearch !== scope || searchTickets[key] !== ticket) return@collect
+                    if (!ownsSearch(scope)) { clearRoomSearch(); return@collect }
+                    val page = result.getOrNull()
+                    if (page == null) {
+                        val status = (result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.status
+                        if (status == 403 || status == 404 || status == 410) {
+                            clearRoomSearch()
+                            _state.value = _state.value.copy(searchError = "This room or topic is no longer available.")
+                            return@collect
+                        }
+                        searchErrors[key] = "Couldn’t confirm this search."
+                    } else {
+                        val index = searchKeys.indexOf(key)
+                        if (index < 0) return@collect
+                        val prior = searchKeys.take(index).flatMap { searchPages[it]?.items.orEmpty() }
+                        val previousTail = prior.lastOrNull()?.let { MessageHistoryCursor(it.id, it.createdAt) }
+                        val incomingHead = page.items.firstOrNull()?.let { MessageHistoryCursor(it.id, it.createdAt) }
+                        val known = prior.mapTo(HashSet()) { it.id }
+                        if (page.nextCursor?.let { it in searchKeys.take(index + 1) } == true || page.items.any { it.id in known } ||
+                            (previousTail != null && incomingHead != null && !incomingHead.precedes(previousTail))) {
+                            searchErrors[key] = "Search returned a repeated page."
+                        } else {
+                            searchPages[key] = page
+                            searchErrors.remove(key)
+                        }
+                    }
+                    publishRoomSearch(scope)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (ownsSearch(scope) && searchTickets[key] === ticket) {
+                    searchErrors[key] = "Couldn’t confirm this search."
+                    publishRoomSearch(scope)
+                }
+            }
+        }
+    }
+
+    fun openRoomSearchHit(hit: app.pulse.domain.model.MessageHit): Boolean {
+        val scope = roomSearch ?: return false
+        val now = System.currentTimeMillis()
+        if (!ownsSearch(scope) || !_state.value.searchResults.contains(hit) || hit.conversationId != conversationId ||
+            hit.deleted || hit.viewOnce || hit.expiresAtEpochMs?.let { it <= now } == true) return false
+        setSearchOpen(false)
+        cancelHistory()
+        _threadJump.value = null
+        val ticket = historyRevision
+        historyJob = viewModelScope.launch {
+            fun current(): Boolean = historyRevision == ticket && _activeTopicId.value == scope.topic &&
+                scope.repository.attachmentSessionKey() == scope.epoch
+            fun matches(target: Message?): Boolean = target != null && target.id == hit.id && target.conversationId == conversationId &&
+                target.topicId == hit.topicId && target.threadRootId == hit.threadRootId &&
+                !target.isDeleted && !target.viewOnce &&
+                app.pulse.protocol.PulseWave7Logic.interactionPreview(target.kind.name, target.payload) == null &&
+                target.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } != true
+            try {
+                val exact = scope.repository.focusedRoomQuote(conversationId, hit.id)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                if (!current()) return@launch
+                if (exact.threadId != hit.threadRootId || !matches(exact.messages.singleOrNull { it.id == hit.id })) {
+                    notify("This message is no longer available.", isError = true)
+                    return@launch
+                }
+                if (exact.threadId == null) {
+                    val target = kotlinx.coroutines.withTimeoutOrNull(3_000) {
+                        messages.first { rows -> rows.any { it.id == hit.id && matches(it) } }.first { it.id == hit.id }
+                    }
+                    if (!current()) return@launch
+                    if (target != null) flash(target.id) else notify("This message could not be displayed.", isError = true)
+                } else {
+                    val rootId = checkNotNull(exact.threadId)
+                    val thread = scope.repository.threadWindow(conversationId, rootId, anchorId = hit.id)
+                    kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                    if (!current()) return@launch
+                    val root = thread.parent
+                    if (thread.cachedOnly || root?.topicId != hit.topicId ||
+                        !app.pulse.domain.sync.threadRootAvailable(root, conversationId, rootId) ||
+                        !matches(thread.messages.singleOrNull { it.id == hit.id })) {
+                        notify("This reply is no longer available.", isError = true)
+                        return@launch
+                    }
+                    _threadJump.value = ThreadJumpRequest(rootId, hit.id, ticket)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                if (current()) notify("Couldn’t open this search result.", isError = true)
+            }
+        }
+        return true
     }
 
     // A saved selection is a draft, not an upload or a send. Only Send transfers
@@ -1831,9 +1977,12 @@ class ChatRoomViewModel @Inject constructor(
      * via the Room flow - improvement over the web 3.5s cache poll).
      */
     fun setActiveTopic(topicId: String?) {
+        if (_activeTopicId.value == topicId) return
+        val query = roomSearch?.query
         cancelHistory()
         _threadJump.value = null
         _activeTopicId.value = topicId
+        if (query != null && _state.value.searchOpen) onSearchQueryChanged(query)
         if (topicId != null) {
             viewModelScope.launch { runCatching { repo.refreshMessages(conversationId, topicId) } }
         }
