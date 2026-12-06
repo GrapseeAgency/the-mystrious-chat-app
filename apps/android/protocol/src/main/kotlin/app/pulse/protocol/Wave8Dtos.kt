@@ -695,6 +695,10 @@ data class AnuxeveSharedGrowth(val treeStyle:String,val stage:Int,val blossoms:I
  fun valid()=treeStyle in setOf("oak","willow","pine")&&stage in 0..5&&blossoms in 0..8&&birds in 0..1&&(foliage?:100) in 0..100
 }
 @Serializable
+data class AmbientProfileMusicProof(val viewerId:String,val subjectId:String,val music:String,val adaptiveMusic:Boolean,
+ val sceneAtmosphere:String,val validForMs:Long)
+
+@Serializable
 data class AnuxeveWorldReceipt(val viewerId:String,val subjectId:String,val music:String,val settings:AnuxeveWorldSettings?=null,val scene:String="classic",val growth:AnuxeveSharedGrowth?=null,
  val sceneAtmosphere:String?=null,val adaptiveMusic:Boolean=false){
  fun confirmed(viewer:String,subject:String):AnuxeveWorldReceipt{

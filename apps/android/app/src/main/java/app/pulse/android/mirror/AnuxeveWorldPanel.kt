@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioManager
 import android.media.AudioTrack
 import android.media.AudioFormat
+import android.os.SystemClock
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -74,6 +75,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
  var receipt by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldReceipt?>(null)}
  var draft by remember(bound,subject,epoch){mutableStateOf<AnuxeveWorldSettings?>(null)}
  var error by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
+ var playbackError by remember(bound,subject,epoch){mutableStateOf<String?>(null)}
  var busy by remember(bound,subject,epoch){mutableStateOf(false)}
  var retry by remember(bound,subject,epoch){mutableStateOf(0)}
  var readFence by remember(bound,subject,epoch){mutableStateOf(0L)}
@@ -104,7 +106,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val observer=LifecycleEventObserver{_,event->
    if(event==Lifecycle.Event.ON_PAUSE){
     readFence++
-    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null
+    playing=null;receipt=null;draft=null;playbackProgress=null;audibleTrack=null;playbackError=null
     onScene?.invoke("classic");onAtmosphere?.invoke("natural")
    }
   }
@@ -147,53 +149,81 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
   val selected=playing?:return@LaunchedEffect
   if(!current()||receipt?.music!=selected||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
   val manager=context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-  if(manager==null){playing=null;error="Audio is not available.";return@LaunchedEffect}
+  if(manager==null){playing=null;if(!softPlayback)playbackError="Audio is not available.";return@LaunchedEffect}
   val soft=softPlayback
   if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
   val lease=try{ProfileAudioOutput.open(context,checkNotNull(currentCoroutineContext()[Job]))}
   catch(cancelled:CancellationException){if(playing==selected)playing=null;throw cancelled}
-  catch(failure:Exception){playing=null;error=failure.message ?: "Audio is not available.";return@LaunchedEffect}
+  catch(failure:Exception){playing=null;if(!soft)playbackError="Audio is in use.";return@LaunchedEffect}
   val listener=AudioManager.OnAudioFocusChangeListener{change->if(change<0)lease.interrupt()}
   var audio:AudioTrack?=null
   var focusGranted=false
+  var renewal:Job?=null
   try{
    val atmosphere=receipt?.sceneAtmosphere?:"natural"
    val adaptive=receipt?.adaptiveMusic==true
    val track=localProfileTrack(selected,adaptive)
    val samples=withContext(Dispatchers.Default){ambientSamples(track,atmosphere,currentCoroutineContext())}
    currentCoroutineContext().ensureActive()
-   if(!current()||receipt?.music!=selected||receipt?.adaptiveMusic!=adaptive||
-      (receipt?.sceneAtmosphere?:"natural")!=atmosphere||softPlayback!=soft||
-      !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return@LaunchedEffect
+   fun reviewed()=current()&&playing==selected&&receipt?.music==selected&&
+     receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
+     softPlayback==soft&&(!soft||(autoplay&&ownsAutoplay()))&&lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+   if(!reviewed())return@LaunchedEffect
+   suspend fun proof()=bound.renewAmbientProfileMusic(subject,selected,adaptive,atmosphere).getOrNull()
+   var grant=proof()
+   currentCoroutineContext().ensureActive()
+   if(!reviewed())return@LaunchedEffect
+   if(grant==null||grant<=SystemClock.elapsedRealtime()){
+    if(!soft)playbackError="Couldn’t confirm access to profile music."
+    playing=null;return@LaunchedEffect
+   }
    if(soft&&(manager.isMusicActive||manager.mode!=AudioManager.MODE_NORMAL)){playing=null;return@LaunchedEffect}
    @Suppress("DEPRECATION")
    val focus=manager.requestAudioFocus(listener,AudioManager.STREAM_MUSIC,AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
    focusGranted=focus==AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-   if(!focusGranted){playing=null;if(!soft)error="Audio is not available.";return@LaunchedEffect}
+   if(!focusGranted){playing=null;if(!soft)playbackError="Audio is not available.";return@LaunchedEffect}
    @Suppress("DEPRECATION")
    val player=AudioTrack(AudioManager.STREAM_MUSIC,24000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,samples.size*2,AudioTrack.MODE_STATIC)
    audio=player
    check(player.state==AudioTrack.STATE_INITIALIZED&&player.write(samples,0,samples.size)==samples.size)
    if(soft)player.setVolume(.27f)
+   fun authorized()=reviewed()&&(grant?:0L)>SystemClock.elapsedRealtime()
+   if(!authorized())return@LaunchedEffect
    lease.start(player,epoch)
-   fun authorized()=current()&&playing==selected&&receipt?.music==selected&&
-     receipt?.adaptiveMusic==adaptive&&(receipt?.sceneAtmosphere?:"natural")==atmosphere&&
-     lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+   renewal=launch {
+    while(authorized()&&lease.playing){
+     val prior=grant?:return@launch
+     delay((prior-SystemClock.elapsedRealtime()-3_000).coerceAtLeast(0))
+     if(!authorized()||!lease.playing)return@launch
+     val fresh=proof()
+     currentCoroutineContext().ensureActive()
+     if(!authorized()||!lease.playing)return@launch
+     if(fresh==null||fresh<=SystemClock.elapsedRealtime()){
+      grant=null
+      return@launch
+     }
+     grant=fresh
+    }
+   }
    val title=trackNames.getValue(track)
    audibleTrack=track;playbackProgress=0f
    headerAudio?.publish(lease,title,0f,::authorized)
-   val deadline=android.os.SystemClock.elapsedRealtime()+16_000
+   val deadline=SystemClock.elapsedRealtime()+16_000
    while(authorized()&&lease.playing&&player.playbackHeadPosition<samples.size&&
-         android.os.SystemClock.elapsedRealtime()<deadline){
+         SystemClock.elapsedRealtime()<deadline){
     val fraction=(player.playbackHeadPosition.toFloat()/samples.size).coerceIn(0f,1f)
     playbackProgress=fraction
     headerAudio?.publish(lease,title,fraction,::authorized)
     delay(120)
    }
-   if(playing==selected)playing=null
+   if(playing==selected){
+    if(!soft&&reviewed()&&(grant?:0L)<=SystemClock.elapsedRealtime())playbackError="Profile music stopped because access couldn’t be confirmed."
+    playing=null
+   }
   }catch(cancelled:CancellationException){throw cancelled}
-  catch(failure:Exception){playing=null;error="Could not play the preview."}
+  catch(failure:Exception){playing=null;if(!soft)playbackError="Could not play the preview."}
   finally{
+   renewal?.cancel()
    playbackProgress=null;audibleTrack=null
    headerAudio?.clear(lease)
    lease.close()
@@ -202,7 +232,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     @Suppress("DEPRECATION")
     runCatching { manager.abandonAudioFocus(listener) }
    }
-   if(!isActive && playing==selected)playing=null
+   if(playing==selected)playing=null
   }
  }
  LaunchedEffect(receipt?.scene,receipt?.sceneAtmosphere,bound,epoch){if(current()){
@@ -233,7 +263,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text(trackNames[loaded.music].orEmpty()+" · 15 sec",modifier=Modifier.weight(1f),color=BotanicalChrome.text)
     OutlinedButton(onClick={
-     autoStarted=true;softPlayback=false
+     autoStarted=true;softPlayback=false;playbackError=null
      playing=if(playing==loaded.music)null else loaded.music
     }){Text(if(playing==loaded.music)"Stop" else "Play")}
    }
@@ -246,6 +276,7 @@ internal fun AnuxeveWorldPanel(repository:PulseRepository,viewer:String,subject:
     Text("Now playing · "+audibleTrack?.let(trackNames::get).orEmpty(),color=BotanicalChrome.muted)
     LinearProgressIndicator(progress={fraction},modifier=Modifier.fillMaxWidth(),color=BotanicalChrome.accent,trackColor=BotanicalChrome.field)
    }
+   playbackError?.let{Text(it,color=MaterialTheme.colorScheme.error,style=MaterialTheme.typography.bodySmall)}
    if(!own) Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
     Text("Start profile music automatically on this server",modifier=Modifier.weight(1f),color=BotanicalChrome.muted)
     Switch(checked=autoplay&&ownsAutoplay(),enabled=ownsAutoplay(),

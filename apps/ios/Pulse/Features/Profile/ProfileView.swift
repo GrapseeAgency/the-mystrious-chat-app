@@ -2075,6 +2075,7 @@ struct AnuxeveWorldPanel:View{
  @State private var autoStarted=false
  @State private var softPlayback=false
  @State private var error:String?
+ @State private var playbackError:String?
  @State private var retry=0
  private var own:Bool{session.viewer?.id==subject}
  private var presentationScope:PulseProfileSignedScope?{
@@ -2112,7 +2113,7 @@ struct AnuxeveWorldPanel:View{
      HStack{
       Text(r.music.capitalized+" · 15 sec");Spacer()
       Button(playing==r.music ? "Stop":"Play"){
-       autoStarted=true;softPlayback=false
+       autoStarted=true;softPlayback=false;playbackError=nil
        playing=playing==r.music ? nil:r.music
       }.buttonStyle(.bordered)
      }
@@ -2125,6 +2126,7 @@ struct AnuxeveWorldPanel:View{
      if headerAudio == nil, let progress=playbackProgress, let audibleTrack {
       ProgressView("Now playing · "+audibleTrack.capitalized,value:progress).font(.caption)
      }
+     if let playbackError { Text(playbackError).font(.caption).foregroundStyle(.red) }
      if !own {
       Toggle("Start profile music automatically on this server",isOn:Binding(get:{autoplay},set:{enabled in
        guard hasCurrentReview,let key=autoplayKey,loadedAutoplayKey==key else{return}
@@ -2247,7 +2249,7 @@ struct AnuxeveWorldPanel:View{
    let soft=softPlayback
    let audioSession=AVAudioSession.sharedInstance()
    if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { playing=nil;return }
-   guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;error="Audio is in use.";return}
+   guard let lease=PulseProfilePlaybackLease.begin(onLoss:stopAmbient) else{playing=nil;if !soft{playbackError="Audio is in use."};return}
    audioLease=lease
    defer{
     headerAudio?.clear(id:lease.id)
@@ -2264,12 +2266,28 @@ struct AnuxeveWorldPanel:View{
     } onCancel: {
      render.cancel()
     }
-    guard owns(epoch,api),audioLease === lease,lease.active,playing==selected,
-          (receipt?.adaptiveMusic == true)==adaptive,
-          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,softPlayback==soft,scenePhase == .active else{return}
+    let reviewed: @MainActor () -> Bool = {
+     owns(epoch,api) && presentationScope==scope && hasCurrentReview && audioLease === lease && lease.active &&
+     playing==selected && receipt?.music==selected && (receipt?.adaptiveMusic == true)==adaptive &&
+     (receipt?.sceneAtmosphere ?? "natural")==atmosphere && softPlayback==soft && (!soft || autoplay)
+    }
+    guard reviewed() else{return}
+    let renew: @MainActor () async throws -> ContinuousClock.Instant = {
+     try await api.renewAmbientProfileMusic(subject:subject,music:selected,adaptive:adaptive,atmosphere:atmosphere)
+    }
+    let firstDeadline:ContinuousClock.Instant
+    do{firstDeadline=try await renew()}
+    catch{
+     if reviewed() && !soft{self.playbackError="Couldn’t confirm access to profile music."}
+     return
+    }
+    guard reviewed() else{return}
+    let access=RenewableProfileAudioAccess(deadline:firstDeadline,owns:reviewed,renew:renew)
+    defer{access.finish()}
     if soft && (audioSession.isOtherAudioPlaying || audioSession.secondaryAudioShouldBeSilencedHint) { return }
     let audio=try AVAudioPlayer(data:data)
     audio.volume=soft ? 0.27 : 0.7
+    guard access.allowsPlayback else{return}
     guard audio.play() else{throw CocoaError(.fileReadUnknown)}
     player=audio;audibleTrack=track
     session.beginProfileActivityAudio(lease.id,generation:epoch)
@@ -2277,16 +2295,16 @@ struct AnuxeveWorldPanel:View{
      audio.stop()
      if player === audio { player=nil;playbackProgress=nil;audibleTrack=nil }
     }
-    while owns(epoch,api),playing==selected,scenePhase == .active,lease.active,
-          receipt?.music==selected,receipt?.adaptiveMusic==adaptive,
-          (receipt?.sceneAtmosphere ?? "natural")==atmosphere,audio.isPlaying {
+    while reviewed(),access.allowsPlayback,audio.isPlaying {
      let fraction=min(1,max(0,audio.currentTime/max(0.001,audio.duration)))
      playbackProgress=fraction
      headerAudio?.publish(id:lease.id,scope:scope,title:track.capitalized,fraction:fraction)
      do{try await Task.sleep(nanoseconds:120_000_000)}catch{return}
     }
-    if owns(epoch,api),playing==selected{playing=nil}
-   }catch{if owns(epoch,api){playing=nil;self.error="Could not play the preview."}}
+    if reviewed() && !soft && !access.allowsPlayback{
+     self.playbackError="Profile music stopped because access couldn’t be confirmed."
+    }
+   }catch{if owns(epoch,api),audioLease === lease,!soft{self.playbackError="Could not play the preview."}}
   }
   .modifier(PulseProfileOutputProtection(stop:stopAmbient))
   .onChange(of:scenePhase){_,phase in
@@ -2301,7 +2319,7 @@ struct AnuxeveWorldPanel:View{
   .onDisappear{resetPresentation()}
  }
  private func resetPresentation(){
-  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil
+  reviewedScope=nil;receipt=nil;draft=nil;intent=nil;error=nil;playbackError=nil
   stopAmbient();onScene?("classic");onAtmosphere?("natural")
  }
  private func stopAmbient(){

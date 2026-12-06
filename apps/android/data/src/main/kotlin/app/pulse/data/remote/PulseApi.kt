@@ -3798,7 +3798,17 @@ class PulseApi(
     }
 
     suspend fun anuxeveWorld(owner:String,subject:String):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
-        get("/api/anuxeve/profile-world/"+anuxeveQuery(subject)){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
+        get("/api/anuxeve/profile-world/"+anuxeveQuery(subject),fresh=true){PulseJson.decodeFromString(app.pulse.protocol.AnuxeveWorldReceipt.serializer(),it).confirmed(owner,subject)}
+
+    suspend fun renewAmbientProfileMusic(owner:String,subject:String,music:String,adaptive:Boolean,atmosphere:String):PulseResult<Long>{
+        val started=android.os.SystemClock.elapsedRealtime()
+        return get("/api/anuxeve/profile-world/"+anuxeveQuery(subject)+"?musicAccess=1",fresh=true){
+            val proof=PulseJson.decodeFromString(app.pulse.protocol.AmbientProfileMusicProof.serializer(),it)
+            require(proof.viewerId==owner&&proof.subjectId==subject&&proof.music==music&&proof.adaptiveMusic==adaptive&&
+                proof.sceneAtmosphere==atmosphere&&proof.validForMs in 1L..6_000L)
+            (started+proof.validForMs).also{require(it>android.os.SystemClock.elapsedRealtime())}
+        }
+    }
     suspend fun anuxeveWorldSave(owner:String,settings:app.pulse.protocol.AnuxeveWorldSettings):PulseResult<app.pulse.protocol.AnuxeveWorldReceipt> =
         post("/api/anuxeve/profile-world/"+anuxeveQuery(owner),buildJsonObject{
             put("treeOverride",settings.treeOverride?.let{ kotlinx.serialization.json.JsonPrimitive(it) }?:kotlinx.serialization.json.JsonNull)

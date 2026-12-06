@@ -112,8 +112,13 @@ final class RenewableProfileAudioAccess {
 
     var allowsPlayback:Bool{!invalid&&deadline>clock.now}
 
-    init(audio:AuthorizedProfileAudio,api:PulseAPIClient,owns:@escaping @MainActor ()->Bool){
-        deadline=audio.deadline
+    convenience init(audio:AuthorizedProfileAudio,api:PulseAPIClient,owns:@escaping @MainActor ()->Bool){
+        self.init(deadline:audio.deadline,owns:owns){try await api.renewProfileAudio(audio)}
+    }
+
+    init(deadline:ContinuousClock.Instant,owns:@escaping @MainActor ()->Bool,
+         renew:@escaping @MainActor () async throws -> ContinuousClock.Instant){
+        self.deadline=deadline
         renewal=Task{[weak self] in
             while !Task.isCancelled,owns(){
                 guard let self,self.allowsPlayback else{return}
@@ -121,7 +126,7 @@ final class RenewableProfileAudioAccess {
                 do{
                     try await self.clock.sleep(until:before.advanced(by:.milliseconds(-3000)),tolerance:.zero)
                     guard !Task.isCancelled,owns(),self.allowsPlayback else{return}
-                    let fresh=try await api.renewProfileAudio(audio)
+                    let fresh=try await renew()
                     guard !Task.isCancelled,owns(),before>self.clock.now,fresh>self.clock.now else{return}
                     self.deadline=fresh
                 }catch is CancellationError{return}

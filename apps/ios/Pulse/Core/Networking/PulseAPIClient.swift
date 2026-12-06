@@ -2598,11 +2598,27 @@ public struct PulseAPIClient: Sendable {
 
     public func anuxeveWorld(subject:String) async throws -> AnuxeveWorldReceipt? {
         do{
-            let result:AnuxeveWorldReceipt=try await get("/api/anuxeve/profile-world/\(q(subject))", rejectsRedirects: true)
+            let result:AnuxeveWorldReceipt=try await signedFreshRead("/api/anuxeve/profile-world/\(q(subject))")
             guard result.confirmed(viewer:userId,subject:subject) else{throw Failure(kind:.validation,message:"Profile world not confirmed.")}
             return result
         }catch let failure as Failure where failure.kind == .notFound{return nil}
     }
+    func renewAmbientProfileMusic(subject:String,music:String,adaptive:Bool,atmosphere:String) async throws -> ContinuousClock.Instant {
+        struct Proof:Decodable {
+            let viewerId:String, subjectId:String, music:String, sceneAtmosphere:String
+            let adaptiveMusic:Bool
+            let validForMs:Int
+        }
+        let clock=ContinuousClock(), started=ContinuousClock().now
+        let proof:Proof=try await signedFreshRead("/api/anuxeve/profile-world/\(q(subject))?musicAccess=1")
+        let unavailable=Failure(kind:.validation,message:"Profile music access couldn’t be confirmed.")
+        guard proof.viewerId==userId,proof.subjectId==subject,proof.music==music,proof.adaptiveMusic==adaptive,
+              proof.sceneAtmosphere==atmosphere,(1...6000).contains(proof.validForMs) else{throw unavailable}
+        let deadline=started.advanced(by:.milliseconds(proof.validForMs))
+        guard deadline>clock.now else{throw unavailable}
+        return deadline
+    }
+
     public func anuxeveWorldSave(_ settings:AnuxeveWorldSettings) async throws -> AnuxeveWorldReceipt{
         let tree:Any=settings.treeOverride.map{$0 as Any} ?? NSNull()
         var body:[String:Any]=["treeOverride":tree,"music":settings.music,"musicVisibility":settings.musicVisibility,"revision":settings.revision]

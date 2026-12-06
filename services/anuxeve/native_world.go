@@ -135,6 +135,7 @@ type nativeWorldInput struct{TreeOverride *string `json:"treeOverride"`;Music st
 func(s *server) nativeWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,false)}
 func(s *server) nativeSaveWorld(w http.ResponseWriter,r *http.Request)error{return s.nativeWorldAction(w,r,true)}
 func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bool)error{
+ w.Header().Set("Cache-Control","private, no-store");w.Header().Add("Vary","Authorization")
  owner,err:=s.actor(r);if err!=nil{return err};ctx:=r.Context();subject:=r.PathValue("subject");if write&&owner!=subject{return fail(403,"Only the owner can edit this profile.")}
  var opts *sql.TxOptions
  if !write{opts=&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead}}
@@ -142,7 +143,6 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  if write{if err=lockAccounts(ctx,tx,owner);err!=nil{return err}}
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  if err=expressionAudience(ctx,tx,owner,subject);err!=nil{return err}
- var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err};x,err:=readWorldExtras(ctx,tx,subject,e.Visibility);if err!=nil{return err};m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
  var atmosphereReady bool
  if err=tx.QueryRowContext(ctx,`SELECT EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('profile_expression')
@@ -155,6 +155,16 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
  if canAdaptMusic{
   if err=tx.QueryRowContext(ctx,`SELECT coalesce((SELECT adaptive_music FROM profile_expression WHERE account_id=$1),false)`,subject).Scan(&adaptiveMusic);err!=nil{return err}
  }
+ if !write&&r.URL.Query().Get("musicAccess")=="1"{
+  if !oneOf(e.Music,"dawn","tide","starlight")||(owner!=subject&&x.MusicVisibility!="connections"){return fail(404,"Profile music unavailable.")}
+  atmosphere:="natural"
+  if mayArrangeAtmosphere&&(owner==subject||x.SceneVisibility=="connections"){atmosphere=x.Atmosphere}
+  if err=tx.Commit();err!=nil{return err}
+  respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":e.Music,"adaptiveMusic":adaptiveMusic,
+   "sceneAtmosphere":atmosphere,"validForMs":6000})
+  return nil
+ }
+ var signup string;if err=tx.QueryRowContext(ctx,"SELECT tree_style FROM accounts WHERE id=$1",subject).Scan(&signup);err!=nil{return err}
  if write{
   var b nativeWorldInput;if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision!=e.Revision{return fail(409,"Profile changed. Refresh and retry.")}
@@ -202,7 +212,6 @@ func(s *server) nativeWorldAction(w http.ResponseWriter,r *http.Request,write bo
   if music=="none"&&theme=="classic"&&growth==nil{return fail(404,"Profile world unavailable.")}
  }
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store")
  respond(w,200,map[string]any{"viewerId":owner,"subjectId":subject,"music":music,"scene":theme,"sceneAtmosphere":projectedAtmosphere,"settings":settings,"growth":growth,"adaptiveMusic":adaptiveMusic&&music!="none"});return nil
 }
 
