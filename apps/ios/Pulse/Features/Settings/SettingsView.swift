@@ -1319,7 +1319,7 @@ struct SettingsView: View {
                 get:{prefs.chatPhotoPolicy.rawValue},
                 set:{if let policy=ChatPhotoPolicy(rawValue:$0){prefs.setChatPhotoPolicy(policy)}}
             ),options:[("any","Any network"),("unmetered","Unmetered"),("manual","Manually")])
-            Text("Applies to full-size chat photos on this device. GIFs, files, and view-once media still need a tap.")
+            Text("Applies to full-size chat photos on this device. With Unmetered, loading on another network requires an explicit tap. GIFs, files, and view-once media always need a tap.")
                 .font(.caption).foregroundStyle(.secondary)
             // R5-A Item 4 - the footprint tiles sit ABOVE the SQLite line
             // (web order: "Your footprint" section, then the local-data rows).

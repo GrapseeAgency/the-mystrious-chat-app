@@ -2698,7 +2698,7 @@ private fun DataSection(
     }
     SettingsGroup("Automatic downloads"){
         SettingsPickerBlock(glyph="LImage",title="Chat photos",
-            caption="Controls full-size chat photos on this device. GIFs, files, and view-once media still need a tap."){
+            caption="Controls full-size chat photos on this device. With Unmetered, loading on another network requires an explicit tap. GIFs, files, and view-once media always need a tap."){
             SettingsPillPicker(value=photoDownload,options=listOf("any" to "Any network","unmetered" to "Unmetered","manual" to "Manually"),
                 glyphFor={"LImage"},onChange=onPhotoDownload)
         }

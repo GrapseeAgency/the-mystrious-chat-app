@@ -1409,7 +1409,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                 }
             }
         }
-        Text("GIFs, files, and view-once media still need a tap.",style=MaterialTheme.typography.bodySmall)
+        Text("With Unmetered, loading on another network requires an explicit tap. GIFs, files, and view-once media always need a tap.",style=MaterialTheme.typography.bodySmall)
         if(failedPhotoDownload)Text("Couldn't save the photo download setting.",color=MaterialTheme.colorScheme.error)
 
         // ── R5-B ITEM 4 - "Your footprint" live tiles (web settings-screen.tsx

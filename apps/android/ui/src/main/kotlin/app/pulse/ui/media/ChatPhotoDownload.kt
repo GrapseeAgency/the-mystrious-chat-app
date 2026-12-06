@@ -83,9 +83,9 @@ fun ChatPhotoDownload(key:String,explicitOpen:Boolean=false,content:@Composable 
     val session=LocalChatPhotoSession.current
     val lifecycle=LocalLifecycleOwner.current.lifecycle
     var visible by remember(lifecycle){mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))}
-    var requested by remember(photoKey,session,lifecycle){mutableStateOf(false)}
-    var attempt by remember(photoKey,session,lifecycle){mutableStateOf(0L)}
-    DisposableEffect(lifecycle,photoKey,session){
+    var requested by remember(photoKey,session,policy,lifecycle){mutableStateOf(false)}
+    var attempt by remember(photoKey,session,policy,lifecycle){mutableStateOf(0L)}
+    DisposableEffect(lifecycle,photoKey,session,policy){
         val observer=LifecycleEventObserver{_,event->
             if(event==Lifecycle.Event.ON_PAUSE){visible=false;requested=false;attempt++}
             else if(event==Lifecycle.Event.ON_RESUME)visible=true
@@ -98,17 +98,22 @@ fun ChatPhotoDownload(key:String,explicitOpen:Boolean=false,content:@Composable 
         val permitted=activeAutomaticPolicy==null||activeAutomaticPolicy=="any"||
             (activeAutomaticPolicy=="unmetered"&&path.eligible)
         val restricted=activeAutomaticPolicy=="unmetered"
-        val retry:()->Unit={attempt++;requested=true}
+        val retry:()->Unit={attempt++}
+        val requestManually:()->Unit={requested=true;attempt++}
         if(permitted){
             // Give each load its own state. Errors from a removed Coil painter
             // cannot block a fresh request or clear a later explicit tap.
             androidx.compose.runtime.key(photoKey,session,explicitOpen,activeAutomaticPolicy,path.revision.takeIf{restricted},attempt){
                 var failed by remember{mutableStateOf(false)}
-                if(failed)TextButton(onClick=retry){Text("Try loading photo")}
+                if(failed)TextButton(onClick=retry){
+                    Text(if(restricted)"Retry on unmetered network" else "Try loading photo")
+                }
                 else content(restricted){failed=true}
             }
         }else{
-            TextButton(onClick=retry){Text("Load photo")}
+            TextButton(onClick=requestManually){
+                Text(if(restricted)"Load photo using any network" else "Load photo")
+            }
         }
     }
 }
