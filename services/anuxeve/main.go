@@ -589,6 +589,10 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)==2&&os.Args[1]=="membership-readiness"{
+  if !writeNativeMembershipReadiness(os.Stdout){os.Exit(1)}
+  return
+ }
  dsn:=os.Getenv("DATABASE_URL")
  if dsn==""{log.Fatal("DATABASE_URL required")}
  db,err:=sql.Open("pgx",dsn);if err!=nil{log.Fatal("database configuration invalid")};defer db.Close()

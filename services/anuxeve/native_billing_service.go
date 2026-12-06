@@ -47,12 +47,25 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 	if os.Getenv("ANUXEVE_NATIVE_BILLING_ENABLED") != "1" {
 		return nil, nil
 	}
+	return prepareNativeStoreBilling(ctx,db)
+}
+
+type billingCatalogReader interface {
+	QueryRowContext(context.Context,string,...any) *sql.Row
+}
+
+type storeConfigurationFailure string
+func (e storeConfigurationFailure) Error() string { return string(e) }
+
+// This only parses local config, mounts, and catalog metadata. It never
+// contacts a store, starts a worker, or enables the purchase endpoints.
+func prepareNativeStoreBilling(ctx context.Context, db billingCatalogReader) (*nativeStoreBilling,error) {
 	mode := os.Getenv("ANUXEVE_NATIVE_BILLING_MODE")
 	if mode == "" {
 		mode = "production"
 	}
 	if !oneOf(mode, "production", "review") {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("billing_mode")
 	}
 	var ready bool
 	if err := db.QueryRowContext(ctx, `SELECT to_regclass('native_store_memberships') IS NOT NULL
@@ -61,60 +74,60 @@ func loadNativeStoreBilling(ctx context.Context, db *sql.DB) (*nativeStoreBillin
 		AND to_regclass('native_store_review_memberships') IS NOT NULL
 		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('native_store_memberships')
 		AND attname='eligible_once' AND NOT attisdropped)`).Scan(&ready); err != nil || !ready {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("required_billing_schema")
 	}
 	var declared string
 	if err := db.QueryRowContext(ctx, `SELECT COALESCE((SELECT mode FROM native_store_installation WHERE singleton),'production')`).Scan(&declared); err != nil ||
 		mode != declared {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("installation_mode_marker")
 	}
 	configFile := os.Getenv("ANUXEVE_NATIVE_BILLING_CONFIG_FILE")
 	config, err := os.Open(configFile)
 	if err != nil {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("config_file")
 	}
 	defer config.Close()
 	var kind nativeStoreBillingConfig
 	if !playDecode(config, 64<<10, &kind) || (kind.Play == nil && kind.Apple == nil) ||
 		(mode == "review" && (kind.Play != nil || kind.Apple == nil || kind.Apple.Notifications)) {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("config_format_or_review_isolation")
 	}
 	encodedKey, err := storeBillingFile(os.Getenv("ANUXEVE_NATIVE_BILLING_KEY_FILE"), 1024)
 	if err != nil {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("storage_key_mount")
 	}
 	secret, err := base64.StdEncoding.Strict().DecodeString(strings.TrimSpace(string(encodedKey)))
 	if err != nil {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("storage_key_encoding")
 	}
 	seal, err := newStoreMembershipSealer(secret)
 	if err != nil {
-		return nil, errStoreObservation
+		return nil, storeConfigurationFailure("storage_key_length")
 	}
 	billing := &nativeStoreBilling{seal: seal, review: mode == "review"}
 	if p := kind.Play; p != nil {
 		keys, err := storeBillingFile(p.ServiceAccountFile, 128<<10)
 		if err != nil {
-			return nil, errStoreObservation
+			return nil, storeConfigurationFailure("play_service_account_mount")
 		}
 		billing.play, err = newPlayBillingVerifier(p.PackageName, p.Plans, keys)
 		if err != nil {
-			return nil, errStoreObservation
+			return nil, storeConfigurationFailure("play_package_plans_or_identity")
 		}
 		if p.EventIdentity != nil {
 			billing.playEvents, err = newPlayEventIdentity(*p.EventIdentity)
-			if err != nil { return nil, errStoreObservation }
+			if err != nil { return nil, storeConfigurationFailure("play_notification_identity") }
 		}
 	}
 	if a := kind.Apple; a != nil {
 		key, keyErr := storeBillingFile(a.KeyFile, 8<<10)
 		roots, rootsErr := storeBillingFile(a.RootFile, 128<<10)
 		if keyErr != nil || rootsErr != nil {
-			return nil, errStoreObservation
+			return nil, storeConfigurationFailure("apple_key_or_roots_mount")
 		}
 		billing.apple, err = newAppleBillingVerifier(a.Bundle, a.Issuer, a.KeyID, a.AppID, a.Products, key, roots)
 		if err != nil {
-			return nil, errStoreObservation
+			return nil, storeConfigurationFailure("apple_application_products_or_identity")
 		}
 		billing.appleEvents = a.Notifications
 		billing.apple.review = billing.review

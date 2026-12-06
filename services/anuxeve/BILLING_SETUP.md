@@ -2,7 +2,7 @@
 
 Android uses Google Play Billing and iOS uses StoreKit. A payment result is not a membership grant. The API accepts an opaque store reference (Play purchase token or Apple original transaction ID), re-reads the production provider, checks the paid plan and account binding, and writes the same grants used by existing premium features. The Play reference is encrypted for refresh; Android never acknowledges locally. The gateway records the bound purchase before acknowledging with Play and re-reads it afterward before granting. iOS finishes a transaction only after the gateway confirms eligibility. Legacy remains invitation-only.
 
-The reconciler rechecks active store records and bounds benefit authority if verification stalls. It does not grant from client receipts or from notification payloads. Provider notification ingestion and a sandbox-isolated App Store review rollout are separate launch work.
+The reconciler rechecks active store records and bounds benefit authority if verification stalls. It does not grant from client receipts or from notification payloads. Provider notification ingestion and isolated App Store review are implemented below and require operator configuration.
 
 ## Operator inputs
 
@@ -158,3 +158,22 @@ unsupported SDKs retain the ordinary path. Leaving the eligible conditions
 restores the original encoder settings; microphone, playback and consent are
 unchanged throughout. This is not a promise of delivered bitrate or audio
 fidelity. No provider or schema changes are needed for this runtime flag.
+
+
+### Redacted membership preflight
+
+Before enabling checkout, the operator can invoke the existing service with
+the `membership-readiness` argument in the intended deployment environment.
+Leave `ANUXEVE_NATIVE_BILLING_ENABLED` off. The command exits without starting
+the service, opening store connections, enabling a flag, or writing to the
+database. It uses a short read-only PostgreSQL transaction for schema and
+environment-marker checks, then validates the configured local catalog and
+credential mounts through the same parser used at startup. Output contains
+only named blockers and store/tier booleans, never IDs, paths, tokens, or keys.
+
+For production it expects Pro and Elite on both native storefronts. In isolated
+review it expects Apple only. A successful local result is **not** permission
+to launch: confirm approval and sale status for the exact store products,
+approved customer disclosures, provider notice delivery, and device evidence.
+Keep preview cohorts, Legacy operations, and voice options off until their
+separate prerequisites are approved.
