@@ -4120,6 +4120,7 @@ class PulseApi(
             put("mood",style.mood);put("aura",style.aura);put("bioStyle",style.bioStyle);put("visibility",style.visibility);put("revision",style.revision)
             style.layout?.let { put("layout",it) }
             style.nameMotion?.let { put("nameMotion",it) }
+            style.statusMotion?.let { put("statusMotion",it) }
             style.avatarExpression?.let { put("avatarExpression",it) }
             style.bioFont?.let { put("bioFont",it) }
             style.bioGradient?.let { put("bioGradient",it) }

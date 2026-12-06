@@ -44,6 +44,7 @@ func (s *server) membership(w http.ResponseWriter,r *http.Request)error{
 type expression struct{
  Theme string `json:"theme"`;Aura string `json:"aura"`;Mood string `json:"mood"`;BioStyle string `json:"bioStyle"`;Layout string `json:"layout"`;Music string `json:"music"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`
  NameMotion bool `json:"-"`
+ StatusMotion string `json:"-"`
  AvatarExpression bool `json:"-"`
  BioFont string `json:"-"` // optional native-only fields; not part of the legacy contract
  BioGradient, BioAnimated *bool `json:"-"`
@@ -61,7 +62,7 @@ func effectiveExpression(e expression,m membershipView)expression{
  return e
 }
 func readExpression(ctx context.Context,tx *sql.Tx,id string)(expression,error){
- var e expression;err:=tx.QueryRowContext(ctx,"SELECT theme,aura,mood,bio_style,layout,music,visibility,revision,coalesce((to_jsonb(profile_expression)->>'name_motion')::boolean,false),coalesce((to_jsonb(profile_expression)->>'avatar_expression')::boolean,false),coalesce(to_jsonb(profile_expression)->>'bio_font','legacy'),(to_jsonb(profile_expression)->>'bio_gradient')::boolean,(to_jsonb(profile_expression)->>'bio_animated')::boolean FROM profile_expression WHERE account_id=$1",id).Scan(&e.Theme,&e.Aura,&e.Mood,&e.BioStyle,&e.Layout,&e.Music,&e.Visibility,&e.Revision,&e.NameMotion,&e.AvatarExpression,&e.BioFont,&e.BioGradient,&e.BioAnimated)
+ var e expression;err:=tx.QueryRowContext(ctx,"SELECT theme,aura,mood,bio_style,layout,music,visibility,revision,coalesce((to_jsonb(profile_expression)->>'name_motion')::boolean,false),coalesce((to_jsonb(profile_expression)->>'avatar_expression')::boolean,false),coalesce(to_jsonb(profile_expression)->>'bio_font','legacy'),(to_jsonb(profile_expression)->>'bio_gradient')::boolean,(to_jsonb(profile_expression)->>'bio_animated')::boolean,coalesce(to_jsonb(profile_expression)->>'status_motion','still') FROM profile_expression WHERE account_id=$1",id).Scan(&e.Theme,&e.Aura,&e.Mood,&e.BioStyle,&e.Layout,&e.Music,&e.Visibility,&e.Revision,&e.NameMotion,&e.AvatarExpression,&e.BioFont,&e.BioGradient,&e.BioAnimated,&e.StatusMotion)
  if errors.Is(err,sql.ErrNoRows){return expression{Theme:"classic",Aura:"amber",Mood:"calm",BioStyle:"plain",BioFont:"legacy",Layout:"classic",Music:"none",Visibility:"private"},nil}
  return e,err
 }

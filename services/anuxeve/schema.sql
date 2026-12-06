@@ -1429,6 +1429,8 @@ COMMIT;
 
 -- Profile-only opt-in, projected only while the owner remains entitled.
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS name_motion boolean NOT NULL DEFAULT false;
+ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS status_motion text NOT NULL DEFAULT 'still'
+    CHECK (status_motion IN ('still','glimmer','bloom'));
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS avatar_expression boolean NOT NULL DEFAULT false;
 ALTER TABLE profile_expression ADD COLUMN IF NOT EXISTS scene_atmosphere text NOT NULL DEFAULT 'natural'
  CHECK(scene_atmosphere IN ('natural','mist','honey','moonlit'));

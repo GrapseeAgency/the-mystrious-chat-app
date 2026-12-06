@@ -478,14 +478,17 @@ data class StarlinkGraph(val viewerId:String,val authorId:String,val storyId:Str
 
 val anuxeveBioFonts = listOf("modern","minimal","pixel","calligraphy","legacy")
 
+private val anuxeveStatusMotions = listOf("still","glimmer","bloom")
+
 @Serializable
 data class AnuxeveProfileExpression(val mood:String,val aura:String,val bioStyle:String,val visibility:String,val revision:Long,val layout:String?=null,val nameMotion:Boolean?=null,
     val avatarExpression:Boolean?=null,val avatarMotion:Boolean?=null,val bioFont:String?=null,
-    val bioGradient:Boolean?=null,val bioAnimated:Boolean?=null){
+    val bioGradient:Boolean?=null,val bioAnimated:Boolean?=null,val statusMotion:String?=null){
     fun valid()=mood in setOf("none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore") && aura in setOf("none","amber","jade","moon","rose","pulse","diamond") &&
         bioStyle in setOf("plain","serif","mono","gradient") && visibility in setOf("private","connections") && revision>=0 && revision<Long.MAX_VALUE &&
         (layout == null || layout in setOf("classic","dynamic","immersive")) &&
         (bioFont == null || bioFont in anuxeveBioFonts) &&
+        (statusMotion == null || statusMotion in anuxeveStatusMotions) &&
         ((bioGradient == null) == (bioAnimated == null)) &&
         (avatarMotion != true || avatarExpression == true && mood != "none")
 }
@@ -497,7 +500,8 @@ data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val
         style==prior.copy(revision=prior.revision+1,layout=prior.layout?:style.layout,
           nameMotion=prior.nameMotion?:style.nameMotion,avatarExpression=prior.avatarExpression?:style.avatarExpression,
           avatarMotion=style.avatarMotion,bioFont=prior.bioFont?:style.bioFont,
-          bioGradient=prior.bioGradient?:style.bioGradient,bioAnimated=prior.bioAnimated?:style.bioAnimated)&&
+          bioGradient=prior.bioGradient?:style.bioGradient,bioAnimated=prior.bioAnimated?:style.bioAnimated,
+          statusMotion=prior.statusMotion?:style.statusMotion)&&
         (id==null||saveOperationVersion==1&&saveOperation==AnuxeveProfileSaveOperation(id,prior.revision,style.revision))
     fun allowedDraft(draft:AnuxeveProfileExpression):AnuxeveProfileExpression{
         val allowed=options
@@ -510,12 +514,15 @@ data class AnuxeveExpressionReceipt(val viewerId:String,val subjectId:String,val
             bioAnimated=if(allowed?.bioAnimation==true)draft.bioAnimated else style.bioAnimated,
             layout=draft.layout?.takeIf{it in (allowed?.layouts?:listOf("classic"))}?:style.layout,
             nameMotion=if(allowed?.nameMotion==true)draft.nameMotion else style.nameMotion,
+            statusMotion=draft.statusMotion?.takeIf{it in allowed?.confirmedStatusMotions.orEmpty()}?:style.statusMotion,
             avatarExpression=avatar,
             avatarMotion=style.avatarMotion.takeIf{draft.mood!="none"&&avatar==true},
         )
     }
     fun confirmed(viewer:String,subject:String):AnuxeveExpressionReceipt{
         require(viewerId==viewer && subjectId==subject && style.valid() && (viewer==subject || style.visibility=="connections"))
+        require(options?.statusMotions == null || viewer == subject && style.statusMotion != null &&
+            options?.confirmedStatusMotions?.isNotEmpty() == true)
         require(saveOperationVersion==null||(viewer==subject&&saveOperationVersion==1))
         require(saveOperation==null||saveOperationVersion==1&&saveOperation.confirmsRevision(style.revision))
         return this
@@ -929,7 +936,8 @@ data class AnuxeveSupportOperationReceipt(
 @Serializable
 data class AnuxeveExpressionOptions(val moods:List<String>,val auras:List<String>,val bios:List<String>,
     val layouts:List<String>?=null,val nameMotion:Boolean?=null,val avatarExpression:Boolean?=null,
-    val bioFonts:List<String>?=null,val bioTreatment:Boolean?=null,val bioAnimation:Boolean?=null){
+    val bioFonts:List<String>?=null,val bioTreatment:Boolean?=null,val bioAnimation:Boolean?=null,val statusMotions:List<String>?=null){
+    val confirmedStatusMotions:List<String> get()=anuxeveStatusMotions.takeIf{it==statusMotions}.orEmpty()
     val confirmedBioFonts:List<String> get() = anuxeveBioFonts.filter{bioFonts?.contains(it)==true}
 }
 

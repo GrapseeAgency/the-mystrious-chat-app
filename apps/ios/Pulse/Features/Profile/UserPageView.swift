@@ -320,6 +320,9 @@ struct UserPageView: View {
                             .foregroundStyle(PulseTheme.textPrimary)
                     }
                 }
+                .modifier(ProfileStatusMotion(effect: model.blockKnown && !model.blocked ? coverStyle?.statusMotion : nil,
+                                              tint: profileAccent))
+                .id(session.sessionGeneration)
             }
             let bio = user.about?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             ProfileBioText(text: bio.isEmpty ? "No bio yet" : bio,

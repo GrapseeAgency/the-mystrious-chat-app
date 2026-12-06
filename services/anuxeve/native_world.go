@@ -24,11 +24,16 @@ func expressionAudience(ctx context.Context,tx *sql.Tx,owner,subject string)erro
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err};b,err:=blocked(ctx,tx,owner,subject);if err!=nil{return err}
  if b||c.State!="accepted"{return fail(404,"Profile unavailable.")};return nil
 }
-type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`;Layout string `json:"layout,omitempty"`;NameMotion *bool `json:"nameMotion,omitempty"`;AvatarExpression *bool `json:"avatarExpression,omitempty"`;AvatarMotion *bool `json:"avatarMotion,omitempty"`;BioFont *string `json:"bioFont,omitempty"`;BioGradient *bool `json:"bioGradient,omitempty"`;BioAnimated *bool `json:"bioAnimated,omitempty"`;Operation string `json:"operationId,omitempty"`}
-func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionReady,avatarReady,bioFontReady,bioTreatmentReady bool)map[string]any{
+type nativeStyleData struct{Mood string `json:"mood"`;Aura string `json:"aura"`;BioStyle string `json:"bioStyle"`;Visibility string `json:"visibility"`;Revision int64 `json:"revision"`;Layout string `json:"layout,omitempty"`;NameMotion *bool `json:"nameMotion,omitempty"`;StatusMotion *string `json:"statusMotion,omitempty"`;AvatarExpression *bool `json:"avatarExpression,omitempty"`;AvatarMotion *bool `json:"avatarMotion,omitempty"`;BioFont *string `json:"bioFont,omitempty"`;BioGradient *bool `json:"bioGradient,omitempty"`;BioAnimated *bool `json:"bioAnimated,omitempty"`;Operation string `json:"operationId,omitempty"`}
+func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionReady,avatarReady,bioFontReady,bioTreatmentReady,statusReady bool)map[string]any{
  e=effectiveExpression(e,m)
  style:=nativeStyleData{Mood:e.Mood,Aura:e.Aura,BioStyle:e.BioStyle,Visibility:e.Visibility,Revision:e.Revision,Layout:e.Layout}
  if motionReady{style.NameMotion=&e.NameMotion}
+ if statusReady{
+  motion:="still"
+  if oneOf(m.Tier,"elite","legacy")&&oneOf(e.StatusMotion,"glimmer","bloom"){motion=e.StatusMotion}
+  style.StatusMotion=&motion
+ }
  if bioFontReady{style.BioFont=&e.BioFont}
  if bioTreatmentReady{
   // Old rows keep their original appearance until the owner explicitly sets a treatment.
@@ -50,6 +55,7 @@ func styleReceipt(owner,subject,bio string,e expression,m membershipView,motionR
   if m.Premium{aura=append(aura,"pulse");bios=append(bios,"gradient");layouts=append(layouts,"dynamic")}
   if oneOf(m.Tier,"elite","legacy"){aura=append(aura,"diamond");layouts=append(layouts,"immersive")}
   options:=map[string]any{"moods":[]string{"none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"},"auras":aura,"bios":bios,"layouts":layouts,"nameMotion":motionReady&&m.Premium,"avatarExpression":avatarReady}
+  if statusReady&&oneOf(m.Tier,"elite","legacy"){options["statusMotions"]=[]string{"still","glimmer","bloom"}}
   if bioFontReady{options["bioFonts"]=[]string{"modern","minimal","pixel","calligraphy","legacy"}}
   if bioTreatmentReady{options["bioTreatment"]=true;options["bioAnimation"]=m.Premium}
   receipt["options"]=options
@@ -70,13 +76,14 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
  var bio string;if err=tx.QueryRowContext(ctx,"SELECT about FROM accounts WHERE id=$1",subject).Scan(&bio);err!=nil{return err}
  e,err:=readExpression(ctx,tx,subject);if err!=nil{return err};m,err:=membershipAt(ctx,tx,subject);if err!=nil{return err}
  if !write&&owner!=subject&&e.Visibility!="connections"{return fail(404,"Profile expression unavailable.")}
- var motionReady,avatarReady,bioFontReady,bioTreatmentReady bool
+ var motionReady,avatarReady,bioFontReady,bioTreatmentReady,statusReady bool
  if err=tx.QueryRowContext(ctx,`SELECT count(*) FILTER(WHERE attname='name_motion')=1,
   count(*) FILTER(WHERE attname='avatar_expression')=1,
   count(*) FILTER(WHERE attname='bio_font')=1,
-  count(*) FILTER(WHERE attname IN ('bio_gradient','bio_animated'))=2 FROM pg_attribute
+  count(*) FILTER(WHERE attname IN ('bio_gradient','bio_animated'))=2,
+  count(*) FILTER(WHERE attname='status_motion')=1 FROM pg_attribute
   WHERE attrelid=to_regclass('profile_expression') AND NOT attisdropped
-  AND attname IN ('name_motion','avatar_expression','bio_font','bio_gradient','bio_animated')`).Scan(&motionReady,&avatarReady,&bioFontReady,&bioTreatmentReady);err!=nil{return err}
+  AND attname IN ('name_motion','avatar_expression','bio_font','bio_gradient','bio_animated','status_motion')`).Scan(&motionReady,&avatarReady,&bioFontReady,&bioTreatmentReady,&statusReady);err!=nil{return err}
  operationReady,operation,err:=currentNativeProfileSave(ctx,tx,owner,subject,nativeStyleSaveKey,e.Revision)
  if err!=nil{return err}
  if write{
@@ -96,6 +103,12 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
   if b.NameMotion!=nil{
    if !motionReady{return fail(409,"Username motion is unavailable.")}
    e.NameMotion=*b.NameMotion
+  }
+  if b.StatusMotion!=nil{
+   if !statusReady{return fail(409,"Status motion is unavailable.")}
+   if !oneOf(*b.StatusMotion,"still","glimmer","bloom"){return fail(400,"Invalid status motion.")}
+   if !oneOf(m.Tier,"elite","legacy"){return fail(403,"Elite membership required.")}
+   e.StatusMotion=*b.StatusMotion
   }
   if b.BioFont!=nil{
    if !bioFontReady{return fail(409,"Bio typefaces are unavailable.")}
@@ -125,6 +138,9 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
   if motionReady{
    if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET name_motion=$2 WHERE account_id=$1`,owner,e.NameMotion);err!=nil{return err}
   }
+  if b.StatusMotion!=nil{
+   if _,err=tx.ExecContext(ctx,`UPDATE profile_expression SET status_motion=$2 WHERE account_id=$1`,owner,e.StatusMotion);err!=nil{return err}
+  }
   if b.BioGradient!=nil || b.BioAnimated!=nil{
    if _,err=tx.ExecContext(ctx,`UPDATE profile_expression
     SET bio_gradient=coalesce($2,bio_gradient),bio_animated=coalesce($3,bio_animated) WHERE account_id=$1`,owner,b.BioGradient,b.BioAnimated);err!=nil{return err}
@@ -142,7 +158,7 @@ func(s *server) nativeStyleAction(w http.ResponseWriter,r *http.Request,write bo
   }
  }
  if err=tx.Commit();err!=nil{return err}
- payload:=styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady)
+ payload:=styleReceipt(owner,subject,bio,e,m,motionReady,avatarReady,bioFontReady,bioTreatmentReady,statusReady)
  addNativeProfileSave(payload,operationReady,operation)
  respond(w,200,payload);return nil
 }

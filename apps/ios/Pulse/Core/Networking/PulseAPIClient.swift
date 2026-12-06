@@ -2974,6 +2974,7 @@ public struct PulseAPIClient: Sendable {
         if let operation{body["operationId"]=operation}
         if let layout=style.layout { body["layout"]=layout }
         if let motion=style.nameMotion{body["nameMotion"]=motion}
+        if let motion=style.statusMotion{body["statusMotion"]=motion}
         if let expression=style.avatarExpression { body["avatarExpression"]=expression }
         if let font=style.bioFont { body["bioFont"]=font }
         if let gradient=style.bioGradient { body["bioGradient"]=gradient }
@@ -7863,6 +7864,7 @@ public struct StarlinkGraph:Decodable,Sendable{
 }
 
 
+private let anuxeveStatusMotions = ["still","glimmer","bloom"]
 private let anuxeveBioFonts = ["modern","minimal","pixel","calligraphy","legacy"]
 
 public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
@@ -7875,6 +7877,7 @@ public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
     var bioFont: String? = nil
     var bioGradient: Bool? = nil
     var bioAnimated: Bool? = nil
+    var statusMotion: String? = nil
     var valid:Bool{
         ["none","calm","joyful","reflective","focused","dreamy","vibrant","dark","dreamcore"].contains(mood) &&
         ["none","amber","jade","moon","rose","pulse","diamond"].contains(aura) &&
@@ -7882,6 +7885,7 @@ public struct AnuxeveProfileExpression:Decodable,Sendable,Equatable{
         ["private","connections"].contains(visibility) && revision>=0 && revision<Int.max &&
         (layout.map { ["classic","dynamic","immersive"].contains($0) } ?? true) &&
         (bioFont.map { anuxeveBioFonts.contains($0) } ?? true) &&
+        (statusMotion.map { anuxeveStatusMotions.contains($0) } ?? true) &&
         ((bioGradient == nil) == (bioAnimated == nil)) &&
         (avatarMotion != true || avatarExpression == true && mood != "none")
     }
@@ -7897,6 +7901,7 @@ public struct AnuxeveExpressionReceipt:Decodable,Sendable{
         expected.revision+=1
         expected.layout=expected.layout ?? style.layout
         expected.nameMotion=expected.nameMotion ?? style.nameMotion
+        expected.statusMotion=expected.statusMotion ?? style.statusMotion
         expected.avatarExpression=expected.avatarExpression ?? style.avatarExpression
         expected.bioFont=expected.bioFont ?? style.bioFont
         expected.bioGradient=expected.bioGradient ?? style.bioGradient
@@ -7916,12 +7921,14 @@ public struct AnuxeveExpressionReceipt:Decodable,Sendable{
         if options?.bioAnimation != true{projected.bioAnimated=style.bioAnimated}
         if !(options?.layouts ?? ["classic"]).contains(draft.layout ?? ""){projected.layout=style.layout}
         if options?.nameMotion != true{projected.nameMotion=style.nameMotion}
+        if options?.confirmedStatusMotions.contains(draft.statusMotion ?? "") != true{projected.statusMotion=style.statusMotion}
         if options?.avatarExpression != true{projected.avatarExpression=style.avatarExpression}
         projected.avatarMotion=(projected.mood != "none" && projected.avatarExpression==true) ? style.avatarMotion : nil
         return projected
     }
     func confirmed(viewer:String,subject:String)->Bool{
         viewerId==viewer && subjectId==subject && style.valid && (viewer==subject || style.visibility=="connections") &&
+        (options?.statusMotions==nil || viewer==subject && style.statusMotion != nil && options?.confirmedStatusMotions.isEmpty==false) &&
         (saveOperationVersion==nil || viewer==subject && saveOperationVersion==1) &&
         (saveOperation==nil || saveOperationVersion==1 && saveOperation?.valid==true && saveOperation?.revision==style.revision)
     }
@@ -8446,6 +8453,8 @@ public struct AnuxeveExpressionOptions:Decodable,Sendable{
  var bioFonts:[String]?=nil
  var bioTreatment:Bool?=nil
  var bioAnimation:Bool?=nil
+ var statusMotions:[String]?=nil
+ var confirmedStatusMotions:[String]{statusMotions==anuxeveStatusMotions ? anuxeveStatusMotions : []}
  var confirmedBioFonts:[String]{anuxeveBioFonts.filter{bioFonts?.contains($0)==true}}
 }
 

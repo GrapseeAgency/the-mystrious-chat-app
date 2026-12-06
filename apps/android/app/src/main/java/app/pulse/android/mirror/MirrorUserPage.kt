@@ -490,8 +490,11 @@ internal fun MirrorUserPage(
                         if (blockKnown && !blocked) headerAudio.Bar(Modifier.padding(top = 9.dp))
                         // status glyph + text
                         if (!user.statusEmoji.isNullOrBlank() || !user.statusText.isNullOrBlank()) {
+                            val effect = coverStyle?.statusMotion.takeIf { blockKnown && !blocked }
                             Row(
-                                Modifier.padding(top = 12.dp),
+                                Modifier.padding(top = 12.dp)
+                                    .then(profileStatusMotion(effect, profileAccent, userId))
+                                    .padding(bottom = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {

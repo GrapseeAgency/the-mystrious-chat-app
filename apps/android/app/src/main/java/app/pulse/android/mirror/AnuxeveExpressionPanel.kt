@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -115,7 +116,7 @@ internal fun AnuxeveExpressionPanel(
             val stale=original!=null&&original.revision!=loaded.style.revision
             val accessChanged=original!=null&&(original.aura!=style.aura||original.bioStyle!=style.bioStyle||
                 original.layout!=style.layout||original.nameMotion!=style.nameMotion||original.bioFont!=style.bioFont||
-                original.bioGradient!=style.bioGradient||original.bioAnimated!=style.bioAnimated)
+                original.bioGradient!=style.bioGradient||original.bioAnimated!=style.bioAnimated||original.statusMotion!=style.statusMotion)
             Row(verticalAlignment=Alignment.CenterVertically){
                 Text("Profile expression",color=MirrorArt.Text,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f))
                 if(own)TextButton(enabled=!busy,onClick={draft=if(draft==null)loaded.style else null;actionError=null}){Text(if(draft==null)"Customize" else "Cancel", color = BotanicalChrome.accent)}
@@ -157,6 +158,12 @@ internal fun AnuxeveExpressionPanel(
                 loaded.options?.layouts?.takeIf { it.isNotEmpty() }?.let { options ->
                     ExpressionChoices("Layout",options,style.layout ?: "classic",!busy){draft=style.copy(layout=it)}
                 }
+                val statusMotions=loaded.options?.confirmedStatusMotions.orEmpty()
+                if(statusMotions.isNotEmpty()){
+                    ExpressionChoices("Status animation",statusMotions,style.statusMotion ?: "still",!busy){draft=style.copy(statusMotion=it)}
+                    Text("Plays once on your profile when you have a custom status. Sharing follows profile expression visibility.",
+                        color=MirrorArt.TextSoft,fontSize=12.sp)
+                }
                 if(loaded.options?.nameMotion==true){
                     Row(verticalAlignment=Alignment.CenterVertically,
                         horizontalArrangement=Arrangement.spacedBy(8.dp)){
@@ -184,6 +191,7 @@ internal fun AnuxeveExpressionPanel(
                     val phase=foregroundEpoch
                     val legacyGradientChanges = treatmentCanChangeLegacyGradient(style, loaded.style)
                     val requested=style.copy(
+                        statusMotion=style.statusMotion.takeUnless{it==loaded.style.statusMotion},
                         bioFont=style.bioFont.takeUnless{it==loaded.style.bioFont},
                         bioGradient=style.bioGradient.takeUnless{it==loaded.style.bioGradient&&!legacyGradientChanges},
                         bioAnimated=style.bioAnimated.takeUnless{it==loaded.style.bioAnimated&&
@@ -559,4 +567,42 @@ internal fun NativeActivityPresencePanel(repository:PulseRepository,viewer:Strin
 internal fun PremiumProfileHandle(text: String, color: Color, size: androidx.compose.ui.unit.TextUnit,
     weight: FontWeight, enabled: Boolean) {
     app.pulse.ui.ScopedPremiumHandle(text, color, BotanicalChrome.text, size, weight, enabled)
+}
+
+@Composable
+internal fun profileStatusMotion(effect: String?, tint: Color, scope: String): Modifier {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val lifecycleState by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+    val enabled = (effect == "glimmer" || effect == "bloom") &&
+        lifecycleState.isAtLeast(Lifecycle.State.RESUMED) &&
+        !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+    val progress = remember(scope) { Animatable(0f) }
+    var played by remember(scope) { mutableStateOf<String?>(null) }
+    LaunchedEffect(scope, effect, enabled) {
+        progress.snapTo(0f)
+        if (effect == "still") played = null
+        if (!enabled || played == effect) return@LaunchedEffect
+        played = effect
+        progress.animateTo(1f, tween(if (effect == "bloom") 900 else 780, easing = LinearEasing))
+    }
+    return Modifier.drawWithContent {
+        drawContent()
+        if (!enabled || played != effect || size.width <= 0f) return@drawWithContent
+        val t = progress.value
+        if (t <= 0f || t >= 1f) return@drawWithContent
+        val envelope = kotlin.math.sin(t * kotlin.math.PI).toFloat()
+        val bloom = effect == "bloom"
+        val width = size.width * if (bloom) (0.22f + 0.58f * t) else 0.36f
+        val center = size.width * if (bloom) 0.5f else t
+        val left = (center - width / 2f).coerceAtLeast(0f)
+        val right = (center + width / 2f).coerceAtMost(size.width)
+        val ink = tint.copy(alpha = envelope * if (gentle) 0.34f else 0.62f)
+        val height = minOf(1.25.dp.toPx(), size.height)
+        drawRect(
+            brush = Brush.horizontalGradient(listOf(Color.Transparent, ink, Color.Transparent), left, right),
+            topLeft = Offset(left, size.height - height),
+            size = Size(right - left, height),
+        )
+    }
 }

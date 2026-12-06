@@ -508,25 +508,31 @@ struct ProfileView: View {
     /// Status + bio at 13pt (existing prefs values verbatim).
     private var statusBioBlock: some View {
         VStack(spacing: 6) {
-            // R18-b - stored value is an icon ID (unknown -> registry default).
-            if let emoji = prefs.viewerStatusEmoji, !emoji.isEmpty {
-                HStack(spacing: 6) {
-                    Image(systemName: (PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).symbolName)
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(PulseTheme.emberGlowTop)
-                        .accessibilityLabel((PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).label)
-                    if let text = prefs.viewerStatusText, !text.isEmpty {
+            if !(prefs.viewerStatusEmoji ?? "").isEmpty || !(prefs.viewerStatusText ?? "").isEmpty {
+                Group {
+                    // R18-b - stored value is an icon ID (unknown -> registry default).
+                    if let emoji = prefs.viewerStatusEmoji, !emoji.isEmpty {
+                        HStack(spacing: 6) {
+                            Image(systemName: (PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).symbolName)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(PulseTheme.emberGlowTop)
+                                .accessibilityLabel((PulseStatusIconId.normalize(emoji) ?? PulseStatusIconId.fallback).label)
+                            if let text = prefs.viewerStatusText, !text.isEmpty {
+                                Text(text)
+                                    .font(.system(size: 13, weight: .medium))
+                                    .foregroundStyle(Color.white.opacity(0.85))
+                                    .lineLimit(1)
+                            }
+                        }
+                    } else if let text = prefs.viewerStatusText, !text.isEmpty {
                         Text(text)
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(Color.white.opacity(0.85))
                             .lineLimit(1)
                     }
                 }
-            } else if let text = prefs.viewerStatusText, !text.isEmpty {
-                Text(text)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Color.white.opacity(0.85))
-                    .lineLimit(1)
+                .modifier(ProfileStatusMotion(effect: coverStyle?.statusMotion, tint: PulseTheme.emberGlowTop))
+                .id(session.sessionGeneration)
             }
             let bio = prefs.viewerAbout?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             ProfileBioText(text: bio.isEmpty ? "No bio yet" : bio,
@@ -1693,7 +1699,7 @@ struct AnuxeveExpressionPanel:View{
                 let stale=draft.map{$0.revision != loaded.style.revision} ?? false
                 let accessChanged=draft.map{$0.aura != style.aura || $0.bioStyle != style.bioStyle ||
                     $0.layout != style.layout || $0.nameMotion != style.nameMotion || $0.bioFont != style.bioFont ||
-                    $0.bioGradient != style.bioGradient || $0.bioAnimated != style.bioAnimated} ?? false
+                    $0.bioGradient != style.bioGradient || $0.bioAnimated != style.bioAnimated || $0.statusMotion != style.statusMotion} ?? false
                 HStack{
                     Text("Profile expression").font(.headline)
                     Spacer()
@@ -1737,6 +1743,13 @@ struct AnuxeveExpressionPanel:View{
                             var next=style;next.layout=v;draft=next
                         }
                     }
+                    if let motions=loaded.options?.confirmedStatusMotions, !motions.isEmpty {
+                        choice("Status animation",values:motions,value:style.statusMotion ?? "still"){value in
+                            var next=style;next.statusMotion=value;draft=next
+                        }
+                        Text("Plays once on your profile when you have a custom status. Sharing follows profile expression visibility.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                     if loaded.options?.nameMotion==true{
                         Toggle("Animate profile handle",isOn:Binding(get:{style.nameMotion==true},set:{enabled in
                             var next=style;next.nameMotion=enabled;draft=next
@@ -1763,6 +1776,7 @@ struct AnuxeveExpressionPanel:View{
                     Button(intent==nil ? "Save expression":"Saving…"){
                         if !stale{
                             var next=style
+                            if next.statusMotion==loaded.style.statusMotion{next.statusMotion=nil}
                             if next.bioFont==loaded.style.bioFont{next.bioFont=nil}
                             let legacyGradientChanges=(next.bioStyle=="gradient") != (loaded.style.bioStyle=="gradient")
                             if next.bioGradient==loaded.style.bioGradient && !legacyGradientChanges{next.bioGradient=nil}
