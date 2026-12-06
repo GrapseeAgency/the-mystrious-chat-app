@@ -9595,23 +9595,19 @@ class PulseRepositoryImpl constructor(
     override suspend fun anuxeveDiscover(scope: String, query: String, after: String, inRegion: String?, proofRevision: Long?) =
         boundExplore()?.anuxeveDiscover(scope, query, after, inRegion, proofRevision) ?: exploreScopeUnavailable()
 
-    override suspend fun userStats(userId: String): Result<UserStats> =
-        when (val r = api.userStats(userId)) {
-            is PulseResult.Success -> Result.success(
-                UserStats(
-                    messages = r.value.messages,
-                    reactions = r.value.reactions,
-                    photos = r.value.photos,
-                    voiceNotes = r.value.voiceNotes,
-                    chats = r.value.chats,
-                    groups = r.value.groups,
-                    days = r.value.days,
-                    joinedAtIso = r.value.joinedAt,
-                    lastSeenIso = r.value.lastSeenAt,
-                ),
+    override suspend fun userStats(userId: String): Result<UserStats> {
+        val binding = captureSignedGateway() ?: return Result.failure(IllegalStateException("Sign in to see your activity."))
+        if (binding.account.owner != userId) return Result.failure(IllegalStateException("Account activity is private."))
+        val reply = inSignedGateway(binding) { it.userStats(userId) }
+        requireSignedRoomRead(binding)
+        return signedGatewayResult(reply).map {
+            UserStats(
+                messages = it.messages, reactions = it.reactions, photos = it.photos,
+                voiceNotes = it.voiceNotes, chats = it.chats, groups = it.groups, days = it.days,
+                joinedAtIso = it.joinedAt, lastSeenIso = it.lastSeenAt,
             )
-            is PulseResult.Failure -> Result.failure(IllegalStateException("${r.kind}: ${r.message}"))
         }
+    }
 
     override suspend fun safetyState(peerId: String): Result<SafetyState> =
         ownedPeerRequest { api.safetyState(peerId, it) }.map {

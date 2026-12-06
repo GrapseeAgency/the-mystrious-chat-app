@@ -22,7 +22,13 @@ public struct WireUserStats: Codable, Hashable, Sendable {
 }
 
 public struct WireUserStatsPage: Codable, Sendable {
+    public struct Scope: Codable, Sendable {
+        public let version: Int
+        public let viewerId: String
+        public let subjectId: String
+    }
     public let stats: WireUserStats
+    public let footprintScope: Scope
 }
 
 /// GET /api/users/{id}/safety?userId= - the pair's shared safety number

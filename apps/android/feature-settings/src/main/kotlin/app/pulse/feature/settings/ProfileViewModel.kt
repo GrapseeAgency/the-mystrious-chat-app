@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import app.pulse.core.PulseEndpoints
 import app.pulse.core.fx.PulseFx
 import app.pulse.domain.model.User
-import app.pulse.domain.model.UserStats
 import app.pulse.domain.repository.PulsePrefsStore
 import app.pulse.domain.repository.PulseRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,6 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -96,37 +96,18 @@ class ProfileViewModel @Inject constructor(
         }
     }
 
-    /**
-     * R14 gap 7a - profile stats row (web profile-tab.tsx:466-491):
-     * Messages / Rooms / Coins / Member since via GET /api/users/{id}/stats -
-     * the SAME loader pattern SettingsViewModel.refreshFootprintStats uses
-     * (reuse, not duplication); Coins rides the existing wallet source.
-     */
-    data class StatsUi(
-        val loading: Boolean = false,
-        val stats: UserStats? = null,
-        val error: String? = null,
-    )
+    // The profile and Settings use the same original-account request fence.
+    private val footprint = SettingsFootprintLoader(repo, viewModelScope)
+    val stats = footprint.state
 
-    private val _stats = MutableStateFlow(StatsUi())
-    val stats: StateFlow<StatsUi> = _stats.asStateFlow()
-
-    fun loadStats() {
-        val viewer = viewerId.value
-        if (viewer.isNullOrBlank() || _stats.value.loading) return
-        viewModelScope.launch {
-            _stats.value = _stats.value.copy(loading = true, error = null)
-            repo.userStats(viewer).fold(
-                onSuccess = { _stats.value = StatsUi(loading = false, stats = it) },
-                onFailure = {
-                    _stats.value = _stats.value.copy(loading = false, error = it.message ?: "Couldn't load your stats.")
-                },
-            )
-        }
-    }
+    fun loadStats() = footprint.refresh(viewerId.value)
 
     init {
         refresh()
+        viewModelScope.launch {
+            kotlinx.coroutines.flow.combine(viewerId, serverBase) { viewer, origin -> viewer to origin }
+                .collect { (viewer, _) -> footprint.refresh(viewer) }
+        }
     }
 
     fun refresh() {

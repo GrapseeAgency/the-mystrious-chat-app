@@ -2829,7 +2829,7 @@ private fun DataSection(
                     ) {
                         SettingsStatTile("LUserRound", s.chats, "Chats", Modifier.weight(1f))
                         SettingsStatTile("LUsersRound", s.groups, "Groups", Modifier.weight(1f))
-                        SettingsStatTile("LCalendarDays", s.days, "Days active", Modifier.weight(1f))
+                        SettingsStatTile("LCalendarDays", s.days, "Days since joining", Modifier.weight(1f))
                     }
                 }
             }

@@ -2765,9 +2765,23 @@ class PulseApi(
         }
 
     /** GET /api/users/{id}/stats → { stats } (messages/reactions/photos/voiceNotes/chats/groups). */
-    suspend fun userStats(userId: String): PulseResult<UserStatsDto> =
-        get("/api/users/" + java.net.URLEncoder.encode(userId, "UTF-8") + "/stats") {
-            PulseJson.decodeFromString(StatsEnvelopeDto.serializer(), it).stats ?: UserStatsDto()
+    suspend fun userStats(owner: String): PulseResult<UserStatsDto> =
+        get("/api/users/" + roomReadPath(owner) + "/stats", fresh = true) { raw ->
+            val root = PulseJson.parseToJsonElement(raw) as? JsonObject ?: error("Account activity is missing.")
+            val proof = root["footprintScope"] as? JsonObject
+            require(proof != null && proof["version"] == JsonPrimitive(1) &&
+                proof["viewerId"] == JsonPrimitive(owner) && proof["subjectId"] == JsonPrimitive(owner)) {
+                "Account activity scope did not match."
+            }
+            val stats = root["stats"] as? JsonObject ?: error("Account activity is missing.")
+            val counters = listOf("messages", "reactions", "photos", "voiceNotes", "chats", "groups", "days")
+            require(counters.all { key ->
+                (stats[key] as? JsonPrimitive)?.let { !it.isString && (it.content.toLongOrNull() ?: -1L) >= 0L } == true
+            }) { "Account activity counts could not be confirmed." }
+            requireNotNull(PulseJson.decodeFromString(StatsEnvelopeDto.serializer(), raw).stats).also {
+                require(!it.joinedAt.isNullOrBlank() && it.groups <= it.chats &&
+                    it.photos <= it.messages && it.voiceNotes <= it.messages) { "Invalid account activity summary." }
+            }
         }
 
     private fun anuxeveQuery(value: String) = java.net.URLEncoder.encode(value, "UTF-8")

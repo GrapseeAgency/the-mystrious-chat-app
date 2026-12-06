@@ -750,6 +750,9 @@ CREATE TABLE IF NOT EXISTS native_message_reactions(
  emoji text NOT NULL CHECK(emoji IN ('heart','fire','laugh','wow','sad','celebrate','thumbsup')),
  PRIMARY KEY(message_id,account_id,emoji)
 );
+-- Account footprint begins with the owner's reactions rather than scanning
+-- every message in their rooms.
+CREATE INDEX IF NOT EXISTS native_message_reactions_owner_msg_idx ON native_message_reactions(account_id,message_id);
 CREATE TABLE IF NOT EXISTS native_group_send_times(
  room_id text NOT NULL,
  account_id text NOT NULL,

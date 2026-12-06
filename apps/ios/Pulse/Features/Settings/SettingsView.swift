@@ -1180,7 +1180,7 @@ struct SettingsView: View {
         guard let owner = footprintOwner else { return }
         footprintGate.bind(owner)
         guard let ticket = footprintGate.begin(current: owner) else { return }
-        let api = session.api
+        let api = session.api, accountStore = session.store
         footprintLoading = true
         footprintTask = Task {
             defer {
@@ -1190,13 +1190,16 @@ struct SettingsView: View {
                     footprintTask = nil
                 }
             }
-            guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner) else { return }
+            guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner),
+                  session.ownsSignedRoomRead(api, generation: owner.session, store: accountStore) else { return }
             do {
                 let stats = try await api.userStats(owner.userId)
-                guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner) else { return }
+                guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner),
+                  session.ownsSignedRoomRead(api, generation: owner.session, store: accountStore) else { return }
                 footprintStats = stats
             } catch {
-                guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner) else { return }
+                guard !Task.isCancelled, footprintGate.accepts(ticket, current: footprintOwner),
+                  session.ownsSignedRoomRead(api, generation: owner.session, store: accountStore) else { return }
                 footprintFailed = true
             }
         }
@@ -1295,7 +1298,7 @@ struct SettingsView: View {
                 footprintTile(icon: "mic.fill", value: stats.voiceNotes, label: "Voice notes")
                 footprintTile(icon: "person.fill", value: stats.chats, label: "Chats")
                 footprintTile(icon: "person.2.fill", value: stats.groups, label: "Groups")
-                footprintTile(icon: "calendar", value: stats.days, label: "Days active")
+                footprintTile(icon: "calendar", value: stats.days, label: "Days since joining")
             }
         }
     }

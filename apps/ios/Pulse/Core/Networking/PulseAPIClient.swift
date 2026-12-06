@@ -1569,11 +1569,24 @@ public struct PulseAPIClient: Sendable {
         return WireDirectoryPage(users: page.users, nextCursor: page.nextCursor, hasMore: more)
     }
 
-    /// GET /api/users/{id}/stats → { stats } (real activity stamps;
-    /// lastSeenAt is scrubbed server-side when the user hides it).
+    /// Private account footprint, never a visitor's activity feed.
     public func userStats(_ id: String) async throws -> WireUserStats {
-        let page: WireUserStatsPage = try await get("/api/users/\(id)/stats")
-        return page.stats
+        guard !id.isEmpty, id == userId else {
+            throw Failure(kind: .notFound, message: "Account activity is private.")
+        }
+        let page: WireUserStatsPage = try await signedFreshRead("/api/users/\(q(id))/stats")
+        let stats = page.stats
+        guard page.footprintScope.version == 1, page.footprintScope.viewerId == id,
+              page.footprintScope.subjectId == id,
+              let messages = stats.messages, let photos = stats.photos, let voice = stats.voiceNotes,
+              let rooms = stats.chats, let groups = stats.groups,
+              let reactions = stats.reactions, let days = stats.days,
+              [messages, photos, voice, rooms, groups, reactions, days].allSatisfy({ $0 >= 0 }),
+              photos <= messages, voice <= messages, groups <= rooms,
+              stats.joinedAt?.isEmpty == false else {
+            throw Failure(kind: .validation, message: "Account activity could not be confirmed.")
+        }
+        return stats
     }
 
     public func anuxevePair(_ peer: String) async throws -> AnuxevePair? {

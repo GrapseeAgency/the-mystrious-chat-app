@@ -124,7 +124,7 @@ struct UserPageView: View {
                         .id("\(session.sessionGeneration)-\(userId)")
                 }
                 statusAndBio(user)
-                statsGrid
+                if session.viewer?.id == user.id { statsGrid }
                 roomsInCommon
                 stampsFooter(user)
                 actions(user)
@@ -532,7 +532,7 @@ final class UserPageModel: ObservableObject {
         }
         await refreshProfile()
         guard isCurrent() else { return }
-        if stats == nil && user != nil {
+        if stats == nil, target == api.userId, user?.id == target {
             do {
                 let fresh = try await api.userStats(target)
                 guard isCurrent() else { return }

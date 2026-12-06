@@ -127,6 +127,8 @@ final class MirrorViewModel: ObservableObject {
     @Published var archivedRows: [MirrorRow] = []
     @Published var profile: MirrorProfileRow?
     @Published var stats: WireUserStats?
+    private var statsNextRead: Date = .distantPast
+    private var statsSession: UUID?
     @Published var coins: Int?
 
     private weak var badgeSession: PulseSession?
@@ -218,7 +220,12 @@ final class MirrorViewModel: ObservableObject {
     func start(session: PulseSession) {
         stop()
         badgeSession = session
-        if client?.userId != session.api.userId || client?.baseURL != session.api.baseURL { profile = nil; stats = nil; coins = nil }
+        if statsSession != session.sessionGeneration || client?.userId != session.api.userId ||
+            client?.baseURL != session.api.baseURL || client?.authToken != session.api.authToken || store !== session.store {
+            profile = nil; stats = nil; coins = nil
+            statsNextRead = .distantPast
+        }
+        statsSession = session.sessionGeneration
         client = session.api
         store = session.store
         let inboxEpoch = session.sessionGeneration, viewerId = session.api.userId
@@ -298,7 +305,7 @@ final class MirrorViewModel: ObservableObject {
         guard inboxRequestID == nil else { inboxRefreshQueued = true; return }
         let requestID = UUID(); inboxRequestID = requestID
         refreshRevision &+= 1
-        let revision = refreshRevision, store = store
+        let revision = refreshRevision, store = store, statsEpoch = statsSession
         let sharedRequest = store?.beginConversationSnapshot()
         Task { @MainActor in
             @MainActor func ownsScope() -> Bool {
@@ -333,9 +340,15 @@ final class MirrorViewModel: ObservableObject {
                 profile = loaded
             }
             guard ownsScope(), revision == refreshRevision else { return }
-            if let s = try? await client.userStats(client.userId) {
-                guard ownsScope(), revision == refreshRevision else { return }
-                stats = s
+            // Account aggregates are not inbox data; do not fetch them on the five-second inbox cadence.
+            if let statsEpoch, Date() >= statsNextRead,
+               badgeSession?.ownsSignedRoomRead(client, generation: statsEpoch, store: store) == true {
+                let nextRead = Date().addingTimeInterval(60)
+                statsNextRead = nextRead
+                let summary = try? await client.userStats(client.userId)
+                guard ownsScope(), statsSession == statsEpoch, statsNextRead == nextRead,
+                      badgeSession?.ownsSignedRoomRead(client, generation: statsEpoch, store: store) == true else { return }
+                stats = summary
             }
             guard ownsScope(), revision == refreshRevision else { return }
             if let w = try? await client.wallet() {
@@ -1846,8 +1859,8 @@ private struct MirrorStatsCardView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            MirrorStatCell(value: "\(model.stats?.messages ?? 0)", label: "MESSAGES", tint: MirrorArt.text)
-            MirrorStatCell(value: "\(model.stats?.chats ?? 0)", label: "ROOMS", tint: MirrorArt.text)
+            MirrorStatCell(value: model.stats?.messages.map { String($0) } ?? "—", label: "MESSAGES", tint: MirrorArt.text)
+            MirrorStatCell(value: model.stats?.chats.map { String($0) } ?? "—", label: "ROOMS", tint: MirrorArt.text)
             MirrorStatCell(value: model.coins.map { String($0) } ?? "—", label: "COINS", tint: MirrorArt.accent)
             MirrorStatCell(value: MirrorSince.short(model.stats?.joinedAt), label: "SINCE", tint: MirrorArt.text, small: true)
         }

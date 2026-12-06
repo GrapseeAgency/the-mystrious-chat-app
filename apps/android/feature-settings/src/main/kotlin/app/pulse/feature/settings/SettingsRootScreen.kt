@@ -1468,9 +1468,9 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
                             "Voice notes" to (stats?.voiceNotes ?: 0),
                             "Chats" to (stats?.chats ?: 0),
                             "Groups" to (stats?.groups ?: 0),
-                            "Days active" to (stats?.days ?: 0),
+                            "Days since joining" to (stats?.days ?: 0),
                         )
-                        if (fs.loading && stats == null) {
+                        if (stats == null) {
                             // loading - 6 skeleton tiles in the same 3-col grid
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 repeat(2) {

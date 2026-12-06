@@ -100,6 +100,7 @@ class UserPageViewModel @Inject constructor(
         val profile: UserProfile? = null,
         val stats: UserStats? = null,
         val statsError: Boolean = false,
+        val ownProfile: Boolean = false,
         val blocked: Boolean = false,
         val blockKnown: Boolean = false,
         val reviewedBlockedAt: String? = null,
@@ -129,7 +130,8 @@ class UserPageViewModel @Inject constructor(
             try {
                 val profile = owned.userProfile(id).getOrThrow()
                 coroutineContext.ensureActive(); if (!owns()) return@launch
-                val stats = owned.userStats(id)
+                val isOwner = owned.viewerId == id
+                val stats = if (isOwner) owned.userStats(id) else null
                 coroutineContext.ensureActive(); if (!owns()) return@launch
                 val blocked = owned.blockSnapshot(id)
                 coroutineContext.ensureActive(); if (!owns()) return@launch
@@ -138,7 +140,7 @@ class UserPageViewModel @Inject constructor(
                 val mine = owned.viewerId
                 val shared = owned.observeConversations().first().filter { it.memberIds.contains(id) && mine != null && it.memberIds.contains(mine) }
                 coroutineContext.ensureActive(); if (!owns()) return@launch
-                _state.value = State(loading = false, profile = profile, stats = stats.getOrNull(), statsError = stats.isFailure,
+                _state.value = State(loading = false, profile = profile, stats = stats?.getOrNull(), statsError = stats?.isFailure == true, ownProfile = isOwner,
                     blocked = blocked.getOrNull()?.first == true, blockKnown = blocked.isSuccess, reviewedBlockedAt = blocked.getOrNull()?.second, reasons = reasons.getOrDefault(emptyList()),
                     shared = shared.take(3), sharedOverflow = (shared.size - 3).coerceAtLeast(0))
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
@@ -227,7 +229,7 @@ fun UserPageScreen(
         }
     }
 
-    val profile = state.profile
+    val profile = state.profile?.takeIf { it.id == userId }
     Column(
         Modifier
             .fillMaxSize()
@@ -308,19 +310,22 @@ fun UserPageScreen(
                 )
                 Spacer(Modifier.height(14.dp))
 
-                // Activity 3x2 grid
-                Text("Activity", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-                Spacer(Modifier.height(8.dp))
-                if (state.statsError) {
-                    Text(
-                        "Stats unavailable right now.",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 13.sp,
-                    )
-                } else {
-                    StatsGrid(state.stats)
+                // The footprint is personal; visitor pages show only shared rooms and public profile fields.
+                if (state.ownProfile && profile.id == userId) {
+                    Text("Activity", fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                    Spacer(Modifier.height(8.dp))
+                    val stats = state.stats
+                    if (stats != null) {
+                        StatsGrid(stats)
+                    } else if (state.statsError) {
+                        Text(
+                            "Stats unavailable right now.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                        )
+                    }
+                    Spacer(Modifier.height(14.dp))
                 }
-                Spacer(Modifier.height(14.dp))
 
                 // Rooms in common
                 if (state.shared.isNotEmpty()) {
@@ -446,14 +451,14 @@ private fun ProfileAvatarPhoto(profile: UserProfile) {
 }
 
 @Composable
-private fun StatsGrid(stats: UserStats?) {
+private fun StatsGrid(stats: UserStats) {
     val tiles = listOf(
-        "Messages" to (stats?.messages ?: 0),
-        "Reactions" to (stats?.reactions ?: 0),
-        "Photos" to (stats?.photos ?: 0),
-        "Voice notes" to (stats?.voiceNotes ?: 0),
-        "Chats" to (stats?.chats ?: 0),
-        "Groups" to (stats?.groups ?: 0),
+        "Messages" to stats.messages,
+        "Reactions" to stats.reactions,
+        "Photos" to stats.photos,
+        "Voice notes" to stats.voiceNotes,
+        "Chats" to stats.chats,
+        "Groups" to stats.groups,
     )
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tiles.chunked(2).forEach { row ->

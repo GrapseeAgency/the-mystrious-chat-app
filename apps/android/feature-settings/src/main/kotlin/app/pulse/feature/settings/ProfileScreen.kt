@@ -438,7 +438,6 @@ fun ProfileScreen(
         // card stays tappable-to-retry when the wallet errored.
         if (viewerId != null) {
             LaunchedEffect(viewerId) {
-                viewModel.loadStats()
                 viewModel.loadWallet()
             }
             val statsState by viewModel.stats.collectAsStateWithLifecycle()
@@ -452,11 +451,13 @@ fun ProfileScreen(
                 ProfileStatCard(
                     label = "Messages",
                     value = stats?.messages?.toString() ?: if (statsState.loading) "·" else "-",
+                    onTap = if (statsState.error != null) viewModel::loadStats else null,
                     modifier = Modifier.weight(1f),
                 )
                 ProfileStatCard(
                     label = "Rooms",
                     value = stats?.chats?.toString() ?: if (statsState.loading) "·" else "-",
+                    onTap = if (statsState.error != null) viewModel::loadStats else null,
                     modifier = Modifier.weight(1f),
                 )
                 ProfileStatCard(

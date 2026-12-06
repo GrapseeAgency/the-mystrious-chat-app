@@ -646,13 +646,16 @@ struct ProfileView: View {
     @MainActor private func loadStats(expectedOwner: ProfileMutationGate.Owner) async {
         guard !Task.isCancelled, currentCoverOwner == expectedOwner else { return }
         let owner = expectedOwner.userId, epoch = expectedOwner.session, api = session.api, ticket = UUID()
+        let accountStore = session.store
         statsReadId = ticket; stats = nil; statsFailed = false
         do {
             let fresh = try await api.userStats(owner)
-            guard !Task.isCancelled, statsReadId == ticket, session.sessionGeneration == epoch, session.viewer?.id == owner else { return }
+            guard !Task.isCancelled, statsReadId == ticket, currentCoverOwner == expectedOwner,
+                  session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) else { return }
             stats = fresh
         } catch {
-            guard !Task.isCancelled, statsReadId == ticket, session.sessionGeneration == epoch, session.viewer?.id == owner else { return }
+            guard !Task.isCancelled, statsReadId == ticket, currentCoverOwner == expectedOwner,
+                  session.ownsSignedRoomRead(api, generation: epoch, store: accountStore) else { return }
             statsFailed = true
         }
     }
