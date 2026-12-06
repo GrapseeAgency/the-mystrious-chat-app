@@ -765,11 +765,13 @@ struct StoryViewerView: View {
         .task(id: "\(viewersOpen)|\(scenePhase == .active)|\(viewersStoryId ?? "")|\(viewersCursor ?? "")|\(session.sessionGeneration)") {
             guard scenePhase == .active, session.sessionGeneration == ownerEpoch else { stories.resetViewers(); return }
             let requested = viewersCursor
-            while viewersOpen && !Task.isCancelled && requested == viewersCursor {
+            while viewersOpen && presentationCurrent && !Task.isCancelled && requested == viewersCursor {
                 if let id = viewersStoryId {
-                    await stories.loadViewers(storyId: id, cursor: requested)
+                    await stories.loadViewers(storyId: id, cursor: requested, expectedAPI: ownerAPI) {
+                        presentationCurrent && viewersOpen && viewersStoryId == id && viewersCursor == requested
+                    }
                 }
-                do { try await Task.sleep(nanoseconds: 5_000_000_000) } catch { break }
+                do { try await Task.sleep(nanoseconds: 3_000_000_000) } catch { break }
             }
         }
     }

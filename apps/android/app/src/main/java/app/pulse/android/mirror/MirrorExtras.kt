@@ -829,8 +829,9 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
         Text(actionError.orEmpty(), color = MirrorArt.Text, fontSize = 13.sp)
     }
     viewersFor?.let { id ->
-        androidx.compose.runtime.key(owner, id) {
-            MirrorStoryViewersSheet(id, account, repository, owner) { viewersFor = null }
+        if (videoAccount != null) androidx.compose.runtime.key(owner, id) {
+            MirrorStoryViewersSheet(id, videoAccount, repository, owner,
+                currentPresentation = { access.currentNow() }) { viewersFor = null }
         }
     }
     val author = group.user?.id
@@ -855,11 +856,12 @@ private fun MirrorOwnedStoryViewer(group: StoryGroup, repository: PulseRepositor
 
 /** Reuses the bounded, foreground-only owner window in the primary native shell. */
 @Composable
-private fun MirrorStoryViewersSheet(storyId: String, account: PulseRepository, repository: PulseRepository, owner: String?, onDismiss: () -> Unit) {
+private fun MirrorStoryViewersSheet(storyId: String, account: PulseRepository, repository: PulseRepository, owner: String?,
+    currentPresentation: () -> Boolean, onDismiss: () -> Unit) {
     if (owner == null) return
     MirrorSheet(title = "Viewers", onDismiss = onDismiss) {
         app.pulse.feature.stories.StoryViewerWindow(storyId, account, owner,
-            owns = { repository.attachmentSessionKey() == owner && account.attachmentSessionKey() == owner })
+            owns = { currentPresentation() && repository.attachmentSessionKey() == owner && account.attachmentSessionKey() == owner })
     }
 }
 

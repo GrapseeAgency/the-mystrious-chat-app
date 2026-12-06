@@ -575,6 +575,9 @@ interface PulseRepository {
 
     /** GET /api/stories/{id}/view?requesterId= - owner-only viewers list, oldest first (403 otherwise). */
     suspend fun storyViewers(storyId: String): Result<List<StoryViewer>>
+    data class SignedStoryViewers(val page: app.pulse.domain.model.FeedPage<StoryViewer>, val validForMs: Int)
+    suspend fun signedStoryViewers(storyId: String, cursor: String? = null): Result<SignedStoryViewers> =
+        Result.failure(UnsupportedOperationException("Viewers could not be confirmed."))
     suspend fun storyViewerWindow(storyId: String, cursor: String? = null): Result<app.pulse.domain.model.FeedPage<StoryViewer>> =
         if (cursor == null) storyViewers(storyId).map { app.pulse.domain.model.FeedPage(it.take(100), null, false) }
         else Result.failure(UnsupportedOperationException("Viewer pagination unavailable."))

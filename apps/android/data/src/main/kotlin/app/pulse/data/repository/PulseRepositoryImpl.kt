@@ -7432,6 +7432,9 @@ class PulseRepositoryImpl constructor(
                     is PulseResult.Failure -> Result.failure(apiExceptionOf(response))
                 }
 
+            override suspend fun signedStoryViewers(storyId: String, cursor: String?): Result<PulseRepository.SignedStoryViewers> =
+                readSignedStoryViewers(binding, storyId, cursor)
+
             override suspend fun markStoryViewed(storyId: String): Result<Int> =
                 markBoundStoryViewed(binding, storyId)
 
@@ -7614,31 +7617,49 @@ class PulseRepositoryImpl constructor(
         return result
     }
 
-    override suspend fun storyViewerWindow(storyId: String, cursor: String?): Result<app.pulse.domain.model.FeedPage<StoryViewer>> =
-        ownedAccountRequest(typedFailure = true) { api.storyViewersPage(storyId, it, STORY_VIEWERS_PAGE_LIMIT, cursor) }.mapCatching { dto ->
-            check(dto.viewers.size <= STORY_VIEWERS_PAGE_LIMIT && (dto.nextCursor == null || dto.nextCursor != cursor)) {
-                "The viewer continuation was not confirmed."
-            }
-            app.pulse.domain.model.FeedPage(dto.viewers.map { StoryViewer(it.userId, it.name, it.username, it.color, it.viewedAt) },
-                dto.nextCursor.takeIf { dto.hasMore }, dto.hasMore)
+    private suspend fun readSignedStoryViewers(binding: SignedGatewayBinding, storyId: String, cursor: String?):
+        Result<PulseRepository.SignedStoryViewers> =
+        signedGatewayResult(inSignedGateway(binding) {
+            it.storyViewersPage(storyId, binding.account.owner, STORY_VIEWERS_PAGE_LIMIT, cursor)
+        }).mapCatching { dto ->
+            PulseRepository.SignedStoryViewers(
+                app.pulse.domain.model.FeedPage(dto.viewers.map { StoryViewer(it.userId, it.name, it.username, it.color, it.viewedAt) },
+                    dto.nextCursor.takeIf { dto.hasMore }, dto.hasMore),
+                requireNotNull(dto.scope?.validForMs),
+            )
         }
 
+    override suspend fun signedStoryViewers(storyId: String, cursor: String?): Result<PulseRepository.SignedStoryViewers> {
+        val binding = captureSignedGateway() ?: return storyScopeUnavailable()
+        return readSignedStoryViewers(binding, storyId, cursor)
+    }
+
+    override suspend fun storyViewerWindow(storyId: String, cursor: String?): Result<app.pulse.domain.model.FeedPage<StoryViewer>> =
+        signedStoryViewers(storyId, cursor).map { it.page }
+
     override suspend fun storyViewers(storyId: String): Result<List<StoryViewer>> {
-        // Section 9 item 2: the owner sheet walks bounded viewer pages to
-        // completion; a huge audience never lands in one unbounded response.
+        val binding = captureSignedGateway() ?: return storyScopeUnavailable()
         var cursor: String? = null
         val viewers = mutableListOf<StoryViewer>()
-        var pages = 0
-        while (pages < STORY_VIEWERS_WALK_MAX) {
-            val pageResult = ownedAccountRequest(typedFailure = true) { api.storyViewersPage(storyId, it, STORY_VIEWERS_PAGE_LIMIT, cursor) }
-            val dto = pageResult.getOrNull()
-            if (dto == null) return Result.failure(pageResult.exceptionOrNull() ?: IllegalStateException("Viewer page was not confirmed"))
-            viewers += dto.viewers.map { StoryViewer(it.userId, it.name, it.username, it.color, it.viewedAt) }
-            pages++
-            if (!dto.hasMore) break
-            cursor = dto.nextCursor ?: break
+        val seen = HashSet<String>()
+        val cursors = HashSet<String>()
+        var expires = Long.MAX_VALUE
+        repeat(STORY_VIEWERS_WALK_MAX) {
+            val started = android.os.SystemClock.elapsedRealtime()
+            val result = readSignedStoryViewers(binding, storyId, cursor)
+            val receipt = result.getOrNull() ?: return Result.failure(result.exceptionOrNull() ?: IllegalStateException("Viewers could not be confirmed."))
+            expires = minOf(expires, started + receipt.validForMs)
+            if (expires <= android.os.SystemClock.elapsedRealtime())
+                return Result.failure(IllegalStateException("Viewer access expired during refresh."))
+            val page = receipt.page
+            if (page.items.any { !seen.add(it.userId) }) return Result.failure(IllegalStateException("Viewers page repeated a viewer."))
+            viewers += page.items
+            if (!page.hasMore) return Result.success(viewers)
+            val next = page.nextCursor
+            if (next.isNullOrBlank() || !cursors.add(next)) return Result.failure(IllegalStateException("Viewers page did not advance."))
+            cursor = next
         }
-        return Result.success(viewers)
+        return Result.failure(IllegalStateException("Viewers exceeded the safe refresh limit."))
     }
 
     private suspend fun purgeStorySnapshot(owner: String, gateway: String, storyId: String): Boolean = try {

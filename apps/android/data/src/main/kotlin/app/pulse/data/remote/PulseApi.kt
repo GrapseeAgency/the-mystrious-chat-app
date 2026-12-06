@@ -2060,22 +2060,27 @@ class PulseApi(
 
     /** Section 9 item 2: bounded owner-viewer page (limit 1..100, oldest-first keyset). */
     suspend fun storyViewersPage(storyId: String, requesterId: String, limit: Int, cursor: String?): PulseResult<StoryViewersDto> {
-        var url = "/api/stories/$storyId/view?requesterId=" + java.net.URLEncoder.encode(requesterId, "UTF-8") +
-            "&limit=" + limit
-        if (cursor != null) url += "&cursor=" + java.net.URLEncoder.encode(cursor, "UTF-8")
-        return get(url) {
+        if (!Regex("[a-zA-Z0-9_-]{1,128}").matches(storyId) || requesterId.isBlank() || limit !in 1..100)
+            return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Viewers could not be confirmed.")
+        var path = "/api/stories/$storyId/view?requesterId=" + anuxeveQuery(requesterId) + "&limit=" + limit
+        if (cursor != null) path += "&cursor=" + anuxeveQuery(cursor)
+        return get(path, fresh = true) {
             val root = PulseJson.parseToJsonElement(it).jsonObject
-            if (root["viewers"] !is kotlinx.serialization.json.JsonArray)
-                throw kotlinx.serialization.SerializationException("Viewers list missing")
-            val page = PulseJson.decodeFromString(StoryViewersDto.serializer(), it)
+            require(root["viewers"] is JsonArray &&
+                (root["hasMore"] == JsonPrimitive(true) || root["hasMore"] == JsonPrimitive(false))) {
+                "Viewers list did not match the signed request."
+            }
+            val page = PulseJson.decodeFromJsonElement(StoryViewersDto.serializer(), root)
             val scope = page.scope
-            if ("scope" in root && (scope == null || scope.version != 1 || scope.ownerId != requesterId ||
-                    scope.storyId != storyId || scope.cursor != cursor.orEmpty() || scope.limit != limit))
-                throw kotlinx.serialization.SerializationException("Viewers page did not match this request")
-            if (page.viewers.size > limit || page.viewers.any { row -> row.userId.isBlank() } || page.viewers.map { row -> row.userId }.distinct().size != page.viewers.size)
-                throw kotlinx.serialization.SerializationException("Invalid viewers list")
-            if (page.hasMore && (page.nextCursor.isNullOrBlank() || page.nextCursor == cursor))
-                throw kotlinx.serialization.SerializationException("Viewers page missing its cursor")
+            require(scope != null && scope.version == 1 && scope.ownerId == requesterId &&
+                scope.storyId == storyId && scope.cursor == cursor.orEmpty() && scope.limit == limit &&
+                (scope.validForMs ?: 0) in 1..6000 && page.viewers.size <= limit &&
+                page.viewers.all { row -> row.userId.isNotBlank() && row.userId != requesterId } &&
+                page.viewers.map { row -> row.userId }.distinct().size == page.viewers.size &&
+                (if (page.hasMore) page.viewers.size == limit && !page.nextCursor.isNullOrBlank() &&
+                    page.nextCursor != cursor else page.nextCursor == null)) {
+                "Viewers page did not match the signed request."
+            }
             page
         }
     }

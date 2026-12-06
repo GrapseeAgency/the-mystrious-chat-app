@@ -479,19 +479,23 @@ func (s *server) nativeStoryViewed(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"viewReceiptVersion":1,"viewerId":owner,"storyId":id,"viewCount":count,"receiptVisible":receipts,"owner":author==owner});return nil
 }
 func (s *server) nativeStoryViewers(w http.ResponseWriter,r *http.Request)error{
+ privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=nativeIdentity(r,owner,"");err!=nil{return err}
  ctx:=r.Context();id:=r.PathValue("story");limit,at,key,err:=nativePage(r,100);if err!=nil{return err}
  tx,err:=s.db.BeginTx(ctx,&sql.TxOptions{ReadOnly:true,Isolation:sql.LevelRepeatableRead});if err!=nil{return err};defer tx.Rollback()
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
- var author string;err=tx.QueryRowContext(ctx,"SELECT author_id FROM stories WHERE id=$1 AND expires_at>now()",id).Scan(&author)
- if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err};if author!=owner{return fail(403,"Only the owner can see viewers.")}
+ var expires time.Time
+ err=tx.QueryRowContext(ctx,"SELECT expires_at FROM stories WHERE id=$1 AND author_id=$2 AND expires_at>now()",id,owner).Scan(&expires)
+ if errors.Is(err,sql.ErrNoRows){return fail(404,"Story unavailable.")};if err!=nil{return err}
  rows,err:=tx.QueryContext(ctx,"SELECT u.id,u.name,u.username,u.color,v.viewed_at FROM story_views v JOIN stories s ON s.id=v.story_id JOIN accounts u ON u.id=v.viewer_id WHERE v.story_id=$1 AND "+receiptAudience+" AND ($2='' OR (date_trunc('milliseconds',v.viewed_at),u.id)>($3,$2)) ORDER BY date_trunc('milliseconds',v.viewed_at),u.id LIMIT $4",id,key,at,limit+1)
  if err!=nil{return err};items:=[]map[string]any{}
  for rows.Next(){var uid,name,username,color string;var viewed time.Time;if err=rows.Scan(&uid,&name,&username,&color,&viewed);err!=nil{rows.Close();return err};items=append(items,map[string]any{"userId":uid,"name":name,"username":username,"color":color,"viewedAt":viewed})}
  err=rows.Err();rows.Close();if err!=nil{return err}
  more:=len(items)>limit;var next any;if more{items=items[:limit];v:=items[len(items)-1];next=nativeCursor(v["viewedAt"].(time.Time),v["userId"].(string))}
  if err=tx.Commit();err!=nil{return err}
- w.Header().Set("Cache-Control","private, no-store");w.Header().Set("Vary","Authorization")
- scope:=map[string]any{"version":1,"ownerId":owner,"storyId":id,"cursor":r.URL.Query().Get("cursor"),"limit":limit}
+ validFor:=time.Until(expires).Milliseconds()
+ if validFor<=0{return fail(404,"Story unavailable.")}
+ if validFor>6000{validFor=6000}
+ scope:=map[string]any{"version":1,"ownerId":owner,"storyId":id,"cursor":r.URL.Query().Get("cursor"),"limit":limit,"validForMs":validFor}
  respond(w,200,map[string]any{"viewers":items,"hasMore":more,"nextCursor":next,"scope":scope});return nil
 }

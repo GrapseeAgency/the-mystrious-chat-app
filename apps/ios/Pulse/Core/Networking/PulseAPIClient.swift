@@ -3429,23 +3429,28 @@ public struct PulseAPIClient: Sendable {
 
     /// One owner-viewer page: `limit` (1..100) viewer rows oldest-first.
     public func storyViewersPage(id: String, limit: Int, cursor: String?) async throws -> WireStoryViewersPage {
-        var path = "/api/stories/\(id)/view?requesterId=\(Self.queryEncoded(userId))&limit=\(limit)"
-        if let cursor { path += "&cursor=\(Self.queryEncoded(cursor))" }
-        let page: WireStoryViewersPage = try await get(path, as: WireStoryViewersPage.self)
-        if let scope = page.scope {
-            guard scope.version == 1, scope.ownerId == userId, scope.storyId == id,
-                  scope.cursor == (cursor ?? ""), scope.limit == limit else {
-                throw Failure(kind: .server, message: "Viewers page did not match this request.")
-            }
+        let invalid = Failure(kind: .validation, message: "Viewers page did not match its signed request.")
+        guard authToken?.isEmpty == false, !userId.isEmpty else {
+            throw Failure(kind: .auth, message: "Sign in to view Story receipts.")
         }
-        guard let viewers = page.viewers, viewers.count <= limit,
-              viewers.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-              Set(viewers.compactMap(\.userId)).count == viewers.count else {
-            throw Failure(kind: .server, message: "The gateway did not return a valid viewers list.")
-        }
-        if page.hasMore == true && ((page.nextCursor ?? "").isEmpty || page.nextCursor == cursor) {
-            throw Failure(kind: .server, message: "The gateway did not return a viewers cursor.")
-        }
+        guard id.range(of: "^[a-zA-Z0-9_-]{1,128}$", options: .regularExpression) != nil,
+              (1...100).contains(limit) else { throw invalid }
+        var path = "/api/stories/\(q(id))/view?requesterId=\(q(userId))&limit=\(limit)"
+        if let cursor { path += "&cursor=\(q(cursor))" }
+        var request = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        request.httpMethod = "GET"
+        request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
+        let data = try await send(request, rejectsRedirects: true)
+        let page = try decoder.decode(WireStoryViewersPage.self, from: data)
+        guard let scope = page.scope, scope.version == 1, scope.ownerId == userId, scope.storyId == id,
+              scope.cursor == (cursor ?? ""), scope.limit == limit, let ttl = scope.validForMs,
+              (1...6000).contains(ttl), let viewers = page.viewers, let more = page.hasMore,
+              viewers.count <= limit,
+              viewers.allSatisfy({ $0.userId?.isEmpty == false && $0.userId != userId }),
+              Set(viewers.compactMap(\.userId)).count == viewers.count else { throw invalid }
+        if more {
+            guard viewers.count == limit, let next = page.nextCursor, !next.isEmpty, next != cursor else { throw invalid }
+        } else if page.nextCursor != nil { throw invalid }
         return page
     }
 
@@ -3468,16 +3473,31 @@ public struct PulseAPIClient: Sendable {
     /// GET /api/stories/{id}/view?requesterId= - owner-only viewers list
     /// (403 otherwise; oldest viewer first). Missing lists are protocol failures.
     public func storyViewers(id: String) async throws -> [WireStoryViewer] {
-        let page: WireStoryViewersPage = try await get(
-            "/api/stories/\(id)/view?requesterId=\(Self.queryEncoded(userId))",
-            as: WireStoryViewersPage.self,
-        )
-        guard let viewers = page.viewers,
-              viewers.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-              Set(viewers.compactMap(\.userId)).count == viewers.count else {
-            throw Failure(kind: .server, message: "The gateway did not return a valid viewers list.")
+        var cursor: String?
+        var collected: [WireStoryViewer] = []
+        var seen = Set<String>()
+        var cursors = Set<String>()
+        var expires = Double.infinity
+        for _ in 0..<20 {
+            let started = ProcessInfo.processInfo.systemUptime
+            let page = try await storyViewersPage(id: id, limit: 100, cursor: cursor)
+            expires = min(expires, started + Double(page.scope?.validForMs ?? 0) / 1000)
+            guard expires > ProcessInfo.processInfo.systemUptime else {
+                throw Failure(kind: .validation, message: "Viewer access expired during refresh.")
+            }
+            for viewer in page.viewers ?? [] {
+                guard let id = viewer.userId, seen.insert(id).inserted else {
+                    throw Failure(kind: .validation, message: "Viewers page repeated a viewer.")
+                }
+                collected.append(viewer)
+            }
+            if page.hasMore == false { return collected }
+            guard let next = page.nextCursor, cursors.insert(next).inserted else {
+                throw Failure(kind: .validation, message: "Viewers page did not advance.")
+            }
+            cursor = next
         }
-        return viewers
+        throw Failure(kind: .server, message: "Viewers exceeded the safe refresh limit.")
     }
 
     /// DELETE /api/stories/{id}?requesterId= - the owner is a query parameter, not a body field.

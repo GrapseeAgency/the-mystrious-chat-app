@@ -31,6 +31,8 @@ public final class StoriesSessionModel: ObservableObject {
     private var viewersStoryId: String?
 
     private var viewersGeneration = UUID()
+    private var viewersLease = UUID()
+    private var viewersExpiry: Task<Void,Never>?
     private var refreshGeneration = UUID()
     private unowned let session: PulseSession
     private let ownerEpoch: UUID
@@ -595,35 +597,50 @@ public final class StoriesSessionModel: ObservableObject {
     // owner viewers sheet (D7)
 
     /// One fetch - the sheet re-issues it every ≤5s while open.
-    public func loadViewers(storyId: String, cursor: String? = nil) async {
-        guard !Task.isCancelled, session.sessionGeneration == ownerEpoch else { return }
+    public func loadViewers(storyId: String, cursor: String? = nil, expectedAPI: PulseAPIClient? = nil,
+                            isCurrent: () -> Bool = { true }) async {
+        guard !Task.isCancelled, ownsSession else { return }
+        let api = expectedAPI ?? session.api
         if viewersStoryId != storyId { resetViewers(); viewersStoryId = storyId }
         let ticket = UUID()
         viewersGeneration = ticket
-        let api = session.api
+        func current() -> Bool {
+            !Task.isCancelled && isCurrent() && ownsSession && session.isForeground && viewersGeneration == ticket &&
+                viewersStoryId == storyId && api.userId == ownerId && api.baseURL == ownerGateway &&
+                api.authToken?.isEmpty == false && api.authToken == session.api.authToken
+        }
+        guard current() else { resetViewers(); return }
         viewersLoading = true
+        defer { if viewersGeneration == ticket { viewersLoading = false } }
+        let started = ProcessInfo.processInfo.systemUptime
         do {
             let page = try await api.storyViewersPage(id: storyId, limit: 100, cursor: cursor)
-            let collected = page.viewers ?? []
-            guard collected.count <= 100,
-                  collected.allSatisfy({ !($0.userId ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),
-                  Set(collected.compactMap(\.userId)).count == collected.count,
-                  page.hasMore != true || (page.nextCursor?.isEmpty == false && page.nextCursor != cursor) else {
-                throw PulseAPIClient.Failure(kind: .server, message: "The gateway did not return a valid viewers page.")
+            guard current() else { return }
+            guard let ttl = page.scope?.validForMs else {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Viewers could not be confirmed.")
             }
-            guard !Task.isCancelled, viewersGeneration == ticket, session.sessionGeneration == ownerEpoch,
-                  session.api.baseURL == api.baseURL else { return }
-            viewers = collected
+            let remaining = started + Double(ttl) / 1000 - ProcessInfo.processInfo.systemUptime
+            guard remaining > 0 else {
+                throw PulseAPIClient.Failure(kind: .validation, message: "Viewer access expired before the response arrived.")
+            }
+            viewers = page.viewers ?? []
             viewersNextCursor = page.hasMore == true ? page.nextCursor : nil
             viewersError = nil
+            viewersExpiry?.cancel()
+            let lease = UUID()
+            viewersLease = lease
+            viewersExpiry = Task { [weak self] in
+                do { try await Task.sleep(nanoseconds: UInt64(remaining * 1_000_000_000)) } catch { return }
+                guard !Task.isCancelled, let self, self.viewersLease == lease else { return }
+                self.viewers = []; self.viewersNextCursor = nil
+                self.viewersError = "Viewers couldn’t be confirmed. Refresh to retry."
+            }
         } catch {
-            guard !Task.isCancelled, viewersGeneration == ticket, session.sessionGeneration == ownerEpoch else { return }
-            // Names are a revocable read-receipt disclosure, not useful offline data.
-            viewers = []
-            viewersNextCursor = nil
+            guard current() else { return }
+            viewersExpiry?.cancel(); viewersExpiry = nil; viewersLease = UUID()
+            viewers = []; viewersNextCursor = nil
             viewersError = (error as? PulseAPIClient.Failure)?.message ?? "Viewers couldn't be confirmed. Reconnect to retry."
         }
-        viewersLoading = false
     }
 
     static func discardsViewers(after error: Error) -> Bool {
@@ -632,6 +649,7 @@ public final class StoriesSessionModel: ObservableObject {
     }
 
     public func resetViewers() {
+        viewersExpiry?.cancel(); viewersExpiry = nil; viewersLease = UUID()
         viewersGeneration = UUID()
         viewersStoryId = nil
         viewers = []

@@ -108,11 +108,12 @@ final class StoryReplayReceiptTests: XCTestCase {
 
     func testViewerPageRequestsKeysetWindowAndDecodesContinuation() async throws {
         Stub.responses["/api/stories/s-9/view"] = (200, ["viewers": [["userId": "u2", "name": "Bob", "username": NSNull(), "color": "teal", "viewedAt": "2026-11-01T09:05:00.000Z"]],
+            "scope": ["version": 1, "ownerId": "me", "storyId": "s-9", "cursor": "1771607000000.aa", "limit": 1, "validForMs": 6000],
             "nextCursor": "1771607100000.u2", "hasMore": true])
-        let page = try await api().storyViewersPage(id: "s-9", limit: 100, cursor: "1771607000000.aa")
+        let page = try await api(authToken: "fixture-session").storyViewersPage(id: "s-9", limit: 1, cursor: "1771607000000.aa")
         XCTAssertEqual(page.hasMore, true)
         XCTAssertEqual(page.nextCursor, "1771607100000.u2")
-        XCTAssertTrue(Stub.paths.last?.contains("limit=100") == true)
+        XCTAssertTrue(Stub.paths.last?.contains("limit=1") == true)
         XCTAssertTrue(Stub.paths.last?.contains("cursor=1771607000000.aa") == true)
     }
 

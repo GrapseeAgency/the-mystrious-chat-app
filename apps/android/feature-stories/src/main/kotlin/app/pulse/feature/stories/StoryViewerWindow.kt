@@ -1,5 +1,7 @@
 package app.pulse.feature.stories
 
+import android.os.SystemClock
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -38,33 +41,49 @@ import kotlinx.coroutines.isActive
 fun StoryViewerWindow(storyId: String, account: PulseRepository, ownerEpoch: String, owns: () -> Boolean) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val authorized by rememberUpdatedState(owns)
-    var cursor by remember(storyId, ownerEpoch) { mutableStateOf<String?>(null) }
-    var page by remember(storyId, ownerEpoch) { mutableStateOf<FeedPage<StoryViewer>?>(null) }
-    var error by remember(storyId, ownerEpoch) { mutableStateOf<String?>(null) }
-    var retry by remember(storyId, ownerEpoch) { mutableIntStateOf(0) }
+    var cursor by remember(storyId, ownerEpoch, account) { mutableStateOf<String?>(null) }
+    var page by remember(storyId, ownerEpoch, account) { mutableStateOf<FeedPage<StoryViewer>?>(null) }
+    var error by remember(storyId, ownerEpoch, account) { mutableStateOf<String?>(null) }
+    var retry by remember(storyId, ownerEpoch, account) { mutableIntStateOf(0) }
+    var deadline by remember(storyId, ownerEpoch, account) { mutableLongStateOf(0L) }
+
+    LaunchedEffect(storyId, ownerEpoch, account, deadline) {
+        val validUntil = deadline
+        if (validUntil == 0L) return@LaunchedEffect
+        delay((validUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+        if (deadline == validUntil) {
+            deadline = 0L; page = null
+            error = "Viewers could not be confirmed. Refresh to retry."
+        }
+    }
 
     LaunchedEffect(storyId, ownerEpoch, account, lifecycle, cursor, retry) {
         val pageCursor = cursor
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             try {
                 while (isActive && authorized()) {
-                    val result = account.storyViewerWindow(storyId, pageCursor)
+                    val started = SystemClock.elapsedRealtime()
+                    val result = account.signedStoryViewers(storyId, pageCursor).getOrNull()
                     currentCoroutineContext().ensureActive()
                     if (!authorized() || pageCursor != cursor) break
-                    result.fold(onSuccess = { page = it; error = null }, onFailure = {
-                        page = null
+                    if (result != null && started + result.validForMs > SystemClock.elapsedRealtime()) {
+                        deadline = started + result.validForMs
+                        page = result.page; error = null
+                        delay(((deadline - SystemClock.elapsedRealtime()) / 2).coerceIn(700L, 3_000L))
+                    } else {
+                        deadline = 0L; page = null
                         error = "Viewers could not be confirmed. Refresh to retry."
-                    })
-                    delay(5_000)
+                        delay(4_000)
+                    }
                 }
             } finally {
-                if (cursor == pageCursor) page = null
+                if (cursor == pageCursor) { deadline = 0L; page = null }
             }
         }
     }
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        val shown = page
+        val shown = page.takeIf { authorized() && deadline > SystemClock.elapsedRealtime() }
         if (shown == null) {
             Text(error ?: "Loading viewers…", color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (error != null) TextButton(onClick = { error = null; retry++ }) { Text("Retry viewers") }
@@ -81,9 +100,9 @@ fun StoryViewerWindow(storyId: String, account: PulseRepository, ownerEpoch: Str
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (cursor != null) TextButton(onClick = { page = null; error = null; cursor = null }) { Text("First page") }
+            if (cursor != null) TextButton(onClick = { deadline = 0L; page = null; error = null; cursor = null }) { Text("First page") }
             shown?.nextCursor?.takeIf { shown?.hasMore == true }?.let { next ->
-                TextButton(onClick = { page = null; error = null; cursor = next }) { Text("Next page") }
+                TextButton(onClick = { deadline = 0L; page = null; error = null; cursor = next }) { Text("Next page") }
             }
         }
     }

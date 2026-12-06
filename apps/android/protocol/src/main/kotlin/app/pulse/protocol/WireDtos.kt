@@ -688,6 +688,7 @@ data class StoryViewersScopeDto(
     val storyId: String,
     val cursor: String,
     val limit: Int,
+    val validForMs: Int? = null,
 )
 
 // Wave 2 messaging depth - polls / link previews / saved / topics / ASR

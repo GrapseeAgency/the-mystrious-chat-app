@@ -983,6 +983,7 @@ public struct WireStoryViewersPage: Codable, Sendable {
         let storyId: String
         let cursor: String
         let limit: Int
+        let validForMs: Int?
     }
 }
 

@@ -470,14 +470,16 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         Text(deleteError.orEmpty(), color = Color.White, modifier = Modifier.padding(20.dp))
     }
     val viewersId = viewersTarget
-    if (viewersOpen && viewersId != null && session != null) {
+    if (viewersOpen && viewersId != null && playbackSession != null) {
         ModalBottomSheet(
             onDismissRequest = { viewersOpen = false; storiesVm.resetViewers() },
             containerColor = EmberPalette.BubbleOut,
         ) {
             Text("Viewers", color = Color.White, fontWeight = FontWeight.SemiBold,
                 fontSize = 15.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
-            StoryViewerWindow(viewersId, session.account, session.owner, owns = { storiesVm.acceptsComposer(session) })
+            StoryViewerWindow(viewersId, playbackSession.account, playbackSession.owner, owns = {
+                access.currentNow() && storiesVm.acceptsComposer(playbackSession)
+            })
             Spacer(Modifier.height(18.dp))
         }
     }

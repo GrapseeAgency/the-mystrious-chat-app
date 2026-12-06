@@ -6,11 +6,16 @@ private final class StoryViewersProtocol: URLProtocol {
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
     override func startLoading() {
         let mode = request.value(forHTTPHeaderField: "X-Mode") ?? "valid"
-        let body = ["valid": #"{"viewers":[]}"#, "missing": "{}", "null": #"{"viewers":null}"#,
-                    "blank": #"{"viewers":[{}]}"#, "duplicate": #"{"viewers":[{"userId":"a"},{"userId":"a"}]}"#][mode]!
+        let raw: [String: [String: Any]] = [
+            "valid": ["viewers": []], "missing": [:], "null": ["viewers": NSNull()],
+            "blank": ["viewers": [[:]]], "duplicate": ["viewers": [["userId": "a"], ["userId": "a"]]],
+        ]
+        var body = raw[mode]!
+        body["scope"] = ["version": 1, "ownerId": "owner", "storyId": "story", "cursor": "", "limit": 100, "validForMs": 6000]
+        body["hasMore"] = false
         client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil,
             headerFields: ["Content-Type":"application/json"])!, cacheStoragePolicy: .notAllowed)
-        client?.urlProtocol(self, didLoad: Data(body.utf8)); client?.urlProtocolDidFinishLoading(self)
+        client?.urlProtocol(self, didLoad: try! JSONSerialization.data(withJSONObject: body)); client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
 }
@@ -22,7 +27,7 @@ final class StoryViewersTests: XCTestCase {
             let config = URLSessionConfiguration.ephemeral
             config.protocolClasses = [StoryViewersProtocol.self]; config.httpAdditionalHeaders = ["X-Mode": mode]
             let session = URLSession(configuration: config); defer { session.invalidateAndCancel() }
-            let api = PulseAPIClient(baseURL: URL(string: "https://story-viewers.test")!, userId: "owner", session: session)
+            let api = PulseAPIClient(baseURL: URL(string: "https://story-viewers.test")!, userId: "owner", authToken: "fixture-session", session: session)
             do {
                 let rows = try await api.storyViewers(id: "story")
                 XCTAssertEqual(mode, "valid"); XCTAssertTrue(rows.isEmpty)
