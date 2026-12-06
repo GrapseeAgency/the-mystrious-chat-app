@@ -55,3 +55,10 @@ Android and iOS measure the window before fetching and clear the visiting
 view at expiry. A tap requires a fresh read with the same receipt; removing
 and re-sharing the same song does not retry the original tap. No provider
 account, preview fetch, autoplay or streaming capability is created.
+
+Recorded soundtracks use a separate playback proof. For visitors it binds
+the recording's exact sharing revision and the current signed-in session;
+a private-then-shared change cannot renew playback started under the old
+share. Both native apps require a matching proof before playing or renewing
+the bytes. Live playback leases do not extend past the owner's current paid
+entitlement, and voice-bio playback keeps its separate contract.

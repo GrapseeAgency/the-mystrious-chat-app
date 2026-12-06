@@ -1187,7 +1187,7 @@ enum class PriorityRecoveryOutcome { APPLIED,CANCELLED,SUPERSEDED,PENDING }
 
 @Serializable
 data class ProfileAudioUseProof(val version:Int,val viewerId:String,val subjectId:String,val assetId:String,
-    val kind:String,val bytes:Int,val sha256:String,val validForMs:Long?=null) {
+    val kind:String,val bytes:Int,val sha256:String,val validForMs:Long?=null,val visibilityReceipt:String?=null) {
     fun confirms(viewer:String,subject:String,asset:String,expectedKind:String,size:Int,digest:String)=
         version==1&&viewerId==viewer&&subjectId==subject&&assetId==asset&&kind==expectedKind&&bytes==size&&sha256==digest
 }
@@ -1215,18 +1215,19 @@ data class ProfileAudioExpiryObservation(val version:Int,val ownerId:String,val 
     }
 }
 data class AuthorizedProfileAudio(val bytes:ByteArray,val subject:String,val kind:String,val path:String,
-    val digest:String,val deadlineElapsedMs:Long) {
+    val digest:String,val deadlineElapsedMs:Long,val visibilityReceipt:String?=null) {
     fun validPath()=kind in setOf("voice-bio","profile-soundtrack")&&subject.matches(Regex("[A-Za-z0-9_-]{1,128}"))&&
         path.startsWith("/api/uploads/$kind/$subject/")&&path.substringAfterLast('/').matches(Regex("[A-Za-z0-9_-]{1,128}"))&&
         path=="/api/uploads/$kind/$subject/${path.substringAfterLast('/')}"
 }
 
 @Serializable
-data class ProfileSoundtrackClip(val path: String, val durationMs: Int) {
+data class ProfileSoundtrackClip(val path: String, val durationMs: Int, val visibilityReceipt: String? = null) {
     fun validFor(subject: String): Boolean {
         val prefix = "/api/uploads/profile-soundtrack/$subject/"
         return subject.matches(Regex("[A-Za-z0-9_-]{1,128}")) && path.startsWith(prefix) &&
-            path.removePrefix(prefix).matches(Regex("[0-9a-f]{32}")) && durationMs in 500..15000
+            path.removePrefix(prefix).matches(Regex("[0-9a-f]{32}")) && durationMs in 500..15000 &&
+            (visibilityReceipt == null || visibilityReceipt.matches(Regex("[a-f0-9]{64}")))
     }
 }
 

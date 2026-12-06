@@ -3919,7 +3919,7 @@ class PulseApi(
 
     suspend fun profileSoundtrackBytes(viewer:String,subject:String,clip:app.pulse.protocol.ProfileSoundtrackClip,
         mayRead:()->Boolean):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> =
-        if(clip.validFor(subject))boundedProfileWav(viewer,subject,"profile-soundtrack",clip.path,mayRead)
+        if(clip.validFor(subject))boundedProfileWav(viewer,subject,"profile-soundtrack",clip.path,mayRead,clip.visibilityReceipt)
         else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "Soundtrack address could not be verified.")
 
     suspend fun nativeVoiceBioBytes(viewer:String,subject:String,clip:app.pulse.protocol.NativeVoiceBioClip,
@@ -3930,13 +3930,18 @@ class PulseApi(
         return boundedProfileWav(viewer,subject,"voice-bio",clip.path,mayRead)
     }
 
-    private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> {
+    private suspend fun boundedProfileWav(viewer:String,subject:String,kind:String,path:String,mayRead:()->Boolean, visibilityReceipt:String?=null):PulseResult<app.pulse.protocol.AuthorizedProfileAudio> {
         val limit = 480_044
         if (gateway().isBlank()) return offlineFailure
         val unavailable=PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Profile audio access couldn’t be confirmed.")
         if(!mayRead())return unavailable
         return try {
-            val loaded:PulseResult<ByteArray> = http.prepareGet(url(path)) { authHeader(); header(HttpHeaders.CacheControl,"no-cache, no-store"); timeout { requestTimeoutMillis = 15_000 } }.execute { res ->
+            val loaded:PulseResult<ByteArray> = http.prepareGet(url(path)) {
+                authHeader()
+                header(HttpHeaders.CacheControl,"no-cache, no-store")
+                visibilityReceipt?.let { header("X-Anuxeve-Audio-Review",it) }
+                timeout { requestTimeoutMillis = 15_000 }
+            }.execute { res ->
                 if (!res.status.isSuccess()) {
                     return@execute failureOf(res.status.value, res.bodyAsText(), res.headers[HttpHeaders.RetryAfter], res.headers[HttpHeaders.Date])
                 }
@@ -3965,7 +3970,7 @@ class PulseApi(
             if(!mayRead())return unavailable
             val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
                 .joinToString(""){"%02x".format(it.toInt() and 0xff)}
-            val audio=app.pulse.protocol.AuthorizedProfileAudio(bytes,subject,kind,path,digest,0L)
+            val audio=app.pulse.protocol.AuthorizedProfileAudio(bytes,subject,kind,path,digest,0L,visibilityReceipt)
             when(val fresh=renewProfileAudio(viewer,audio,mayRead)){
                 is PulseResult.Success -> PulseResult.Success(audio.copy(deadlineElapsedMs=fresh.value))
                 is PulseResult.Failure -> fresh
@@ -3999,6 +4004,7 @@ class PulseApi(
         val cap=receipt.validForMs ?: return unavailable
         val deadline=started+cap
         return if(cap in 1L..6_000L&&deadline>android.os.SystemClock.elapsedRealtime()&&
+            (audio.visibilityReceipt == null || audio.visibilityReceipt == receipt.visibilityReceipt) &&
             receipt.confirms(viewer,audio.subject,audio.path.substringAfterLast('/'),audio.kind,audio.bytes.size,audio.digest))
             PulseResult.Success(deadline) else unavailable
     }

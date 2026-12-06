@@ -6,6 +6,7 @@ struct AuthorizedProfileAudio:Sendable {
     let bytes:Data
     let subject:String,kind:String,path:String,digest:String
     let deadline:ContinuousClock.Instant
+    let visibilityReceipt: String?
 }
 
 
@@ -2563,14 +2564,15 @@ public struct PulseAPIClient: Sendable {
 
     func profileSoundtrackBytes(subject:String,clip:ProfileSoundtrackReceipt.Clip) async throws -> AuthorizedProfileAudio {
         guard clip.valid(subject: subject) else { throw CocoaError(.coderInvalidValue) }
-        return try await boundedProfileWav(subject:subject,kind:"profile-soundtrack",path:clip.path)
+        return try await boundedProfileWav(subject:subject,kind:"profile-soundtrack",path:clip.path,visibilityReceipt:clip.visibilityReceipt)
     }
 
-    private func boundedProfileWav(subject:String,kind:String,path:String) async throws -> AuthorizedProfileAudio {
+    private func boundedProfileWav(subject:String,kind:String,path:String,visibilityReceipt:String?=nil) async throws -> AuthorizedProfileAudio {
         guard let token=authToken,!token.isEmpty,!userId.isEmpty else{throw CocoaError(.coderInvalidValue)}
         let address=url(path)
         var request=URLRequest(url:address,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:15)
         request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        if let visibilityReceipt { request.setValue(visibilityReceipt, forHTTPHeaderField:"X-Anuxeve-Audio-Review") }
         let (bytes,response)=try await Self.protectedStoryMediaSession.bytes(
             for:Self.authorized(request,token:token),delegate:SignedGatewayNoRedirect())
         guard let http = response as? HTTPURLResponse, http.statusCode == 200, http.url == address,
@@ -2584,9 +2586,9 @@ public struct PulseAPIClient: Sendable {
         try Task.checkCancellation()
         guard audio.count>=16044 else{throw CocoaError(.fileReadCorruptFile)}
         let digest=SHA256.hash(data:audio).map{String(format:"%02x",$0)}.joined()
-        let draft=AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:ContinuousClock().now)
+        let draft=AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:ContinuousClock().now,visibilityReceipt:visibilityReceipt)
         let deadline=try await renewProfileAudio(draft)
-        return AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:deadline)
+        return AuthorizedProfileAudio(bytes:audio,subject:subject,kind:kind,path:path,digest:digest,deadline:deadline,visibilityReceipt:visibilityReceipt)
     }
 
     func observeProfileAudioExpiry(_ choice:PendingProfileAudioSave) async throws -> Bool {
@@ -2620,6 +2622,7 @@ public struct PulseAPIClient: Sendable {
             let bytes:Int
             let sha256:String
             let validForMs:Int64
+            let visibilityReceipt:String?
         }
         let clock=ContinuousClock()
         let started=clock.now
@@ -2628,7 +2631,8 @@ public struct PulseAPIClient: Sendable {
         guard (1...6000).contains(proof.validForMs) else{throw CocoaError(.fileReadUnknown)}
         let deadline=started.advanced(by:.milliseconds(proof.validForMs))
         guard deadline>clock.now,proof.version==1,proof.viewerId==userId,proof.subjectId==audio.subject,
-              proof.assetId==asset,proof.kind==audio.kind,proof.bytes==audio.bytes.count,proof.sha256==audio.digest else{
+              proof.assetId==asset,proof.kind==audio.kind,proof.bytes==audio.bytes.count,proof.sha256==audio.digest,
+              audio.visibilityReceipt==nil || audio.visibilityReceipt==proof.visibilityReceipt else{
             throw Failure(kind:.validation,message:"Profile audio access couldn’t be confirmed.")
         }
         return deadline
@@ -9037,10 +9041,12 @@ struct ProfileSoundtrackReceipt: Decodable, Sendable {
     struct Clip: Decodable, Sendable, Equatable {
         let path: String
         let durationMs: Int
+        let visibilityReceipt: String?
         func valid(subject: String) -> Bool {
             let prefix = "/api/uploads/profile-soundtrack/\(subject)/"
             return subject.range(of: #"^[A-Za-z0-9_-]{1,128}$"#, options: .regularExpression) != nil &&
                 path.hasPrefix(prefix) && (500...15000).contains(durationMs) &&
+                (visibilityReceipt.map { $0.range(of: #"^[a-f0-9]{64}$"#, options: .regularExpression) != nil } ?? true) &&
                 String(path.dropFirst(prefix.count)).range(of: #"^[a-f0-9]{32}$"#, options: .regularExpression) != nil
         }
     }

@@ -2,12 +2,15 @@ package main
 
 import (
 	"context"
+	"crypto/hmac"
 	"database/sql"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
+	"time"
 )
 
 var profileSoundtrackAssetRE = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -125,6 +128,11 @@ func (s *server) nativeProfileSoundtrack(w http.ResponseWriter, r *http.Request)
 		return fail(404, "Profile soundtrack unavailable.")
 	}
 	result:=profileSoundtrackReceipt(viewer,subject,state,tier.Premium)
+	if !own {
+		if clip, ok := result["clip"].(map[string]any); ok {
+			clip["visibilityReceipt"] = s.profileSoundtrackVisibilityReceipt(r,viewer,subject,state)
+		}
+	}
 	if viewer==subject{
 		op,e:=readProfileAudioShareOperation(ctx,tx,viewer,"profile-soundtrack",state.Asset,state.Revision,state.Visibility)
 		if e!=nil{return e}
@@ -211,6 +219,12 @@ func (s *server) nativeProfileSoundtrackVisibility(w http.ResponseWriter, r *htt
 	return nil
 }
 
+func (s *server) profileSoundtrackVisibilityReceipt(r *http.Request, viewer, subject string, state profileSoundtrackState) string {
+	if viewer==subject || state.Asset==nil { return "" }
+	return s.digest("profile-soundtrack-visibility-v1",viewer,hashToken(bearer(r)),subject,
+		*state.Asset,strconv.FormatInt(state.Revision,10),state.Visibility)
+}
+
 func (s *server) nativeProfileSoundtrackRead(w http.ResponseWriter, r *http.Request) error {
 	viewer, err := s.actor(r)
 	if err != nil { return err }
@@ -229,9 +243,20 @@ func (s *server) nativeProfileSoundtrackRead(w http.ResponseWriter, r *http.Requ
 	if state.Asset == nil || *state.Asset != asset || (viewer != subject && state.Visibility != "connections") {
 		return fail(404, "Profile soundtrack unavailable.")
 	}
+	tag := s.profileSoundtrackVisibilityReceipt(r,viewer,subject,state)
+	requested := r.Header.Values("X-Anuxeve-Audio-Review")
+	if len(requested)>1 || (len(requested)==1 &&
+		(tag=="" || !hmac.Equal([]byte(requested[0]),[]byte(tag)))) {
+		return fail(404,"Profile soundtrack unavailable.")
+	}
+	deadline,err:=nativePaidBenefitUntil(ctx,tx,subject,false)
+	if err!=nil{return err}
+	if !deadline.After(time.Now()){return fail(404,"Profile soundtrack unavailable.")}
 	var wav []byte
 	if err = tx.QueryRowContext(ctx, "SELECT payload FROM native_profile_soundtracks WHERE account_id=$1 AND asset_id=$2", subject, asset).Scan(&wav); err != nil { return err }
 	if err = tx.Commit(); err != nil { return err }
-	respondProfileAudio(w,r,viewer,subject,asset,"profile-soundtrack",wav)
+	remaining:=min(int64(6000),time.Until(deadline).Milliseconds())
+	if remaining<=0{return fail(404,"Profile soundtrack unavailable.")}
+	respondProfileAudioLease(w,r,viewer,subject,asset,"profile-soundtrack",wav,remaining,tag)
 	return nil
 }
