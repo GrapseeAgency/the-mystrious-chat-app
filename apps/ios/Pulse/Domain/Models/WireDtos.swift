@@ -1353,6 +1353,7 @@ public struct WireStageState: Codable, Hashable, Sendable {
     public let hands: [WireStagePerson]?
     public let listeners: [WireStagePerson]?
     public let listenerCount: Int?
+    public var hostReview: String? = nil
 
     public var speakerList: [WireStagePerson] { speakers ?? [] }
     public var handList: [WireStagePerson] { hands ?? [] }

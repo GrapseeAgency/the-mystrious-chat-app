@@ -158,7 +158,8 @@ struct StageView: View {
     }
 
     private var emptyHostCard: some View {
-        VStack(spacing: 8) {
+        let reviewed = model.stage.state?.hostReview
+        return VStack(spacing: 8) {
             Image(systemName: "crown")
                 .font(.title3)
                 .foregroundStyle(PulseTheme.textTertiary)
@@ -167,7 +168,7 @@ struct StageView: View {
                 .foregroundStyle(PulseTheme.textSecondary)
             Button {
                 PulseHaptics.tap()
-                model.claimHost()
+                model.claimHost(review: reviewed)
             } label: {
                 Text("Claim host")
                     .font(.subheadline.weight(.semibold))

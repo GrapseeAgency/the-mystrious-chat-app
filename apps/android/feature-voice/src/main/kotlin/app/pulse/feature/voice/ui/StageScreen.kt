@@ -185,7 +185,7 @@ private fun StageRoster(
         // auto-promotion (ST-7).
         if (state.canClaimHost) {
             Button(
-                onClick = vm::claimHost,
+                onClick = { vm.claimHost(state.hostReview) },
                 modifier = Modifier.fillMaxWidth().height(48.dp).semantics { contentDescription = "Claim the empty host seat" },
             ) {
                 Icon(PulseIcons.Star, contentDescription = null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onPrimary)

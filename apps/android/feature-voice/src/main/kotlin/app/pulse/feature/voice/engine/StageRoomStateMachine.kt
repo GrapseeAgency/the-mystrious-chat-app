@@ -36,6 +36,7 @@ class StageRoomStateMachine(
         val status: Status = Status.IDLE,
         val conversationId: String = "",
         val host: StagePersonDto? = null,
+        val hostReview: String? = null,
         val speakers: List<StagePersonDto> = emptyList(),
         val hands: List<StagePersonDto> = emptyList(),
         val listeners: List<StagePersonDto> = emptyList(),
@@ -118,6 +119,7 @@ class StageRoomStateMachine(
         var next = current.copy(
             status = Status.JOINED,
             host = room.host,
+            hostReview = room.hostReview,
             speakers = room.speakers,
             hands = room.hands,
             listeners = room.listeners,

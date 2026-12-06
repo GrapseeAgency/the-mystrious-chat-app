@@ -5,6 +5,7 @@ struct GoRoomAck: Decodable, Sendable {
     let ownerId, conversationId, attempt, instance, event: String
     let active: Bool
     let voicePlaneVersion: Int?
+    let stageHostReviewVersion: Int?
 }
 
 struct GoRoomPage: Sendable, Decodable {
@@ -24,10 +25,13 @@ struct GoRoomPage: Sendable, Decodable {
         let host: Peer?
         let hands, listeners, speakers: [Peer]
         let listenerCount: Int
+        let hostReview: String?
         var raw: [String: Any] {
-            ["conversationId": conversationId, "host": host.map { $0.raw as Any } ?? NSNull(),
+            var values: [String: Any] = ["conversationId": conversationId, "host": host.map { $0.raw as Any } ?? NSNull(),
              "hands": hands.map(\.raw), "listeners": listeners.map(\.raw), "speakers": speakers.map(\.raw),
              "listenerCount": listenerCount]
+            if let hostReview { values["hostReview"] = hostReview }
+            return values
         }
     }
     struct Player: Sendable, Decodable, Equatable {
@@ -72,6 +76,7 @@ struct GoRoomPage: Sendable, Decodable {
             let all = ([stage.host].compactMap { $0 } + stage.speakers + stage.listeners)
             guard !stageEnded, stage.conversationId == room, all.count <= 20,
                   all.contains(where: { $0.id == owner }), Set(all.map(\.id)).count == all.count,
+                  stage.hostReview.map({ stage.host == nil && validStageReview($0) }) ?? true,
                   stage.listenerCount == stage.listeners.count, stage.hands.count <= stage.listeners.count,
                   stage.hands.allSatisfy({ hand in stage.listeners.contains(where: {
                       $0.id == hand.id && $0.moderationProof == hand.moderationProof
@@ -116,6 +121,7 @@ final class PulseGoRoomRelay {
         var order = 0
         var voicePlaneVersion = false
         var confirmedStagePlane = false
+        var reviewedStageHost = false
         var mediaSequence = 0
         var wanted: [String: [String: Any]] = [:]
         var rejoins = 0
@@ -142,7 +148,7 @@ final class PulseGoRoomRelay {
     private let connection: (Bool) -> Void
     private let emit: (PulseSocketClient.Signal) -> Void
     private let transmitDenied: (String) -> Void
-    private let moderationUnconfirmed: (String, Bool) -> Void
+    private let moderationUnconfirmed: (String, String) -> Void
     private let roomUnavailable: (String) -> Void
     private var active: Seat?
     private var controls: [Intent] = []
@@ -156,7 +162,7 @@ final class PulseGoRoomRelay {
     init(client: PulseAPIClient, current: @escaping () -> Bool, foreground: @escaping () -> Bool,
          connection: @escaping (Bool) -> Void, emit: @escaping (PulseSocketClient.Signal) -> Void,
          transmitDenied: @escaping (String) -> Void, roomUnavailable: @escaping (String) -> Void,
-         moderationUnconfirmed: @escaping (String, Bool) -> Void) {
+         moderationUnconfirmed: @escaping (String, String) -> Void) {
         self.client = client
         self.current = current
         self.foreground = foreground
@@ -187,7 +193,7 @@ final class PulseGoRoomRelay {
             lastPress = UUID()
             controls.removeAll {
                 ($0.event == "voice:ptt" && $0.fields["on"] as? Bool == true) ||
-                $0.event == "stage:approve" || $0.event == "stage:mute" || $0.event == "stage:end"
+                $0.event == "stage:approve" || $0.event == "stage:mute" || $0.event == "stage:end" || $0.event == "stage:claim"
             }
             audio.removeAll()
             reader?.cancel(); reader = nil
@@ -242,7 +248,7 @@ final class PulseGoRoomRelay {
             guard let plane = raw["plane"] as? String, ["voice", "stage"].contains(plane) else { return }
             fields["plane"] = plane
         case "stage:join":
-            fields["asHost"] = raw["asHost"] as? Bool ?? false
+            if raw["restore"] as? Bool == true { fields["restore"] = true }
             active?.gate = 0
             audio.removeAll()
         case "stage:hand":
@@ -251,17 +257,23 @@ final class PulseGoRoomRelay {
         case "stage:approve", "stage:mute":
             guard let target = raw["targetUserId"] as? String, validIdentity(target),
                   let proof = raw["moderationProof"] as? String, validStageReview(proof) else {
-                if canUse { moderationUnconfirmed(room, false) }
+                if canUse { moderationUnconfirmed(room, event) }
                 return
             }
             fields["target"] = target
             fields["moderationProof"] = proof
         case "stage:end":
             guard let proof = raw["moderationProof"] as? String, validStageReview(proof) else {
-                if canUse { moderationUnconfirmed(room, true) }
+                if canUse { moderationUnconfirmed(room, event) }
                 return
             }
             fields["moderationProof"] = proof
+        case "stage:claim":
+            guard let proof = raw["hostReview"] as? String, validStageReview(proof) else {
+                if canUse { moderationUnconfirmed(room, event) }
+                return
+            }
+            fields["hostReview"] = proof
         case "space:move":
             guard let x = raw["x"] as? Double, let y = raw["y"] as? Double, x.isFinite, y.isFinite else { return }
             fields = ["x": min(1, max(0, x)), "y": min(1, max(0, y))]
@@ -282,9 +294,9 @@ final class PulseGoRoomRelay {
             if controls.count >= 32 { return }
         }
         var intent = Intent(room: room, event: event, fields: fields, press: press)
-        if event == "stage:approve" || event == "stage:mute" || event == "stage:end" {
+        if ["stage:approve", "stage:mute", "stage:end", "stage:claim"].contains(event) {
             guard let seat = active, seat.room == room, seat.instance != nil else {
-                moderationUnconfirmed(room, event == "stage:end")
+                moderationUnconfirmed(room, event)
                 return
             }
             intent.reviewedSeat = seat
@@ -328,13 +340,19 @@ final class PulseGoRoomRelay {
         guard let seat = active, seat.room == work.room else { return }
         if let reviewed = work.reviewedSeat, let at = work.reviewedAt,
            reviewed !== seat || ProcessInfo.processInfo.systemUptime - at > 4 {
-            moderationUnconfirmed(work.room, work.event == "stage:end")
+            moderationUnconfirmed(work.room, work.event)
             return
         }
         if joins { seat.wanted[kind] = work.fields }
         if leaves {
             seat.wanted[kind] = nil
             if work.event == "stage:leave" { seat.wanted["voice"] = nil }
+        }
+        let restoringStage = work.event == "stage:join" && work.fields["restore"] as? Bool == true
+        if restoringStage && (seat.instance == nil || !seat.confirmedStagePlane) {
+            readiness(false)
+            roomUnavailable(work.room)
+            return
         }
         if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press != lastPress { return }
         if work.event == "voice:join", (work.fields["plane"] as? String == "stage") != seat.confirmedStagePlane { return }
@@ -343,12 +361,14 @@ final class PulseGoRoomRelay {
         let order = seat.order
         var wireFields = work.fields
         if work.event == "voice:join" && !seat.voicePlaneVersion { wireFields.removeValue(forKey: "plane") }
+        if restoringStage && !seat.reviewedStageHost { wireFields.removeValue(forKey: "restore") }
         do {
             let reply = try await client.goRoomCommand(room: work.room, attempt: seat.attempt, instance: seat.instance,
                 name: work.event, order: order, fields: wireFields)
             guard !Task.isCancelled, current(), !stopped, active === seat else { return }
             seat.instance = reply.instance
             seat.voicePlaneVersion = seat.voicePlaneVersion || reply.voicePlaneVersion == 1
+            seat.reviewedStageHost = seat.reviewedStageHost || reply.stageHostReviewVersion == 1
             if work.event == "stage:join" { seat.confirmedStagePlane = true }
             if work.event == "stage:leave" { seat.confirmedStagePlane = false }
             if work.event == "voice:ptt", work.press == lastPress, work.fields["on"] as? Bool == true, canUse {
@@ -362,8 +382,8 @@ final class PulseGoRoomRelay {
         } catch {
             guard !Task.isCancelled, current(), !stopped, active === seat else { return }
             let status = (error as? PulseAPIClient.Failure)?.status
-            if canUse && (work.event == "stage:approve" || work.event == "stage:mute" || work.event == "stage:end") {
-                moderationUnconfirmed(work.room, work.event == "stage:end")
+            if canUse && ["stage:approve", "stage:mute", "stage:end", "stage:claim"].contains(work.event) {
+                moderationUnconfirmed(work.room, work.event)
             }
             if work.event == "voice:ptt", work.fields["on"] as? Bool == true, work.press == lastPress {
                 transmitDenied(work.room)
@@ -402,7 +422,10 @@ final class PulseGoRoomRelay {
             try? await Task.sleep(nanoseconds: UInt64(seat?.rejoins ?? 1) * 500_000_000)
             guard let self, let seat, self.canUse, self.active === seat, !Task.isCancelled else { return }
             for mode in ["stage", "voice", "space"] {
-                if let fields = seat.wanted[mode] { self.controls.append(Intent(room: seat.room, event: mode + ":join", fields: fields, press: nil)) }
+                if var fields = seat.wanted[mode] {
+                    if mode == "stage" { fields["restore"] = true }
+                    self.controls.append(Intent(room: seat.room, event: mode + ":join", fields: fields, press: nil))
+                }
             }
             self.startWriter()
         }

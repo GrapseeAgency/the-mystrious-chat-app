@@ -175,6 +175,7 @@ data class StageRoomState(
     val hands: List<StagePersonDto>,
     val listeners: List<StagePersonDto>,
     val listenerCount: Int,
+    val hostReview: String? = null,
 )
 
 /** One spatial player of space:state (positions normalized 0..1). */
@@ -246,6 +247,7 @@ fun parseStageRoomState(element: JsonElement?): StageRoomState? {
         hands = hands,
         listeners = listeners,
         listenerCount = count,
+        hostReview = stringField(state, "hostReview")?.takeIf(::validStageModerationProof),
     )
 }
 

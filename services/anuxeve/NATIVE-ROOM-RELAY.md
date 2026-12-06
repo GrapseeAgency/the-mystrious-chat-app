@@ -13,7 +13,9 @@ host. Demotion closes a speaker's transmit gate and retires buffered media
 from that speaker generation, even if the same seat is promoted again. The receiving roster and
 audio frames are scoped to the exact participant incarnation. Expiry,
 authorization failure, network loss and process restart do not re-arm a mic.
-Rejoining fetches a fresh roster rather than playing missed audio. Ordinary
+Rejoining fetches a fresh roster rather than playing missed audio. Restoring a native Stage retains only an already
+owned seat. Claim host is an explicit action bound to the vacancy and the
+requester's current Stage admission; a reconnect does not fill a vacancy. Ordinary
 voice and stage audio are different planes: crossing the stage boundary first
 retires the current audio generation, and a separate join must name the new
 plane once the signed relay acknowledges support. Leaving a stage cannot

@@ -154,7 +154,7 @@ sealed interface PulseEvent {
     /** A signed room transport did not accept this device's PTT admission. */
     data class VoiceTransmitDenied(val conversationId: String) : PulseEvent
     data class LiveRoomUnavailable(val conversationId: String) : PulseEvent
-    data class StageModerationUnconfirmed(val conversationId: String, val ending: Boolean = false) : PulseEvent
+    data class StageModerationUnconfirmed(val conversationId: String, val ending: Boolean = false, val claiming: Boolean = false) : PulseEvent
     /** S→C voice:chunk - one 250ms PCM frame from a peer (never from self). */
     data class VoiceChunk(val payload: VoiceChunkPayload) : PulseEvent
     /** S→C voice:transcript - an ephemeral live caption. */
@@ -1309,6 +1309,10 @@ interface PulseRepository {
     suspend fun emitVoiceTranscript(conversationId: String, userId: String, text: String)
     /** stage:join - asHost:true ONLY for the claim-host path (first joiner is server-assigned). */
     suspend fun emitStageJoin(conversationId: String, user: PulseVoiceUser, asHost: Boolean)
+    suspend fun restoreStage(conversationId: String, user: PulseVoiceUser, wasHost: Boolean) =
+        emitStageJoin(conversationId, user, asHost = wasHost)
+    suspend fun claimReviewedStageHost(conversationId: String, user: PulseVoiceUser, review: String?) =
+        emitStageJoin(conversationId, user, asHost = true)
     suspend fun emitStageHand(conversationId: String, userId: String, raised: Boolean)
     suspend fun emitStageApprove(conversationId: String, byUserId: String, targetUserId: String)
     suspend fun emitStageMute(conversationId: String, byUserId: String, targetUserId: String)

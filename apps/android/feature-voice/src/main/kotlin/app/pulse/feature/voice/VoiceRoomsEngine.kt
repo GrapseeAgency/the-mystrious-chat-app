@@ -155,10 +155,13 @@ class VoiceRoomsEngine @Inject constructor(
                         _audioIssue.value = "Talking wasn't confirmed. Release and press again when connected."
                     }
                     is PulseEvent.StageModerationUnconfirmed -> if (stageMachine.state.value.conversationId == event.conversationId &&
-                        stageMachine.state.value.isHost) {
+                        (stageMachine.state.value.isHost || event.claiming)) {
                         if (event.ending) clearStageEnd()
-                        _audioIssue.value = if (event.ending) "Ending wasn't confirmed. Review the current stage."
-                            else "Stage change not confirmed. Review the current roster before trying again."
+                        _audioIssue.value = when {
+                            event.ending -> "Ending wasn't confirmed. Review the current stage."
+                            event.claiming -> "The host seat wasn't confirmed. Review the current stage."
+                            else -> "Stage change not confirmed. Review the current roster before trying again."
+                        }
                     }
                     is PulseEvent.LiveRoomUnavailable -> {
                         val cid = event.conversationId
@@ -535,14 +538,16 @@ class VoiceRoomsEngine @Inject constructor(
     }
 
     /** ST-7: the host seat is empty and I am joined - claim it via asHost:true. */
-    fun claimHost() {
+    fun claimHost(review: String?) {
         val s = stageMachine.state.value
-        if (!s.canClaimHost) return
+        if (!s.canClaimHost || s.hostReview != review) return
         val cid = s.conversationId
         val api = sessionRepo; val epoch = sessionEpoch; val ticket = audioGeneration; val me = identity
         scope.launch {
-            if (!ownsStage(api, epoch, ticket, cid) || !stageMachine.state.value.canClaimHost) return@launch
-            runCatching { api.emitStageJoin(cid, me, asHost = true) }
+            val current = stageMachine.state.value
+            if (!ownsStage(api, epoch, ticket, cid) || !current.canClaimHost || current.hostReview != review) return@launch
+            _audioIssue.value = null
+            runCatching { api.claimReviewedStageHost(cid, me, review) }
         }
     }
 
@@ -756,7 +761,7 @@ class VoiceRoomsEngine @Inject constructor(
                     val epoch = sessionEpoch
                     scope.launch {
                         if (!ownsStage(api, epoch, ticket, effect.conversationId)) return@launch
-                        runCatching { api.emitStageJoin(effect.conversationId, me, asHost = effect.asHost) }
+                        runCatching { api.restoreStage(effect.conversationId, me, wasHost = effect.asHost) }
                         if (ownsStage(api, epoch, ticket, effect.conversationId)) runCatching { api.emitScopedRoomVoiceJoin(effect.conversationId, me, stage = true) }
                     }
                 }
@@ -812,7 +817,7 @@ class VoiceRoomsEngine @Inject constructor(
             val epoch = sessionEpoch
             scope.launch {
                 if (!ownsStage(api, epoch, ticket, stage.conversationId)) return@launch
-                runCatching { api.emitStageJoin(stage.conversationId, me, asHost = stage.wasHost) }
+                runCatching { api.restoreStage(stage.conversationId, me, wasHost = stage.wasHost) }
                 if (ownsStage(api, epoch, ticket, stage.conversationId)) runCatching { api.emitScopedRoomVoiceJoin(stage.conversationId, me, stage = true) }
             }
         }

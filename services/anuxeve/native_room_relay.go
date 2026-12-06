@@ -44,6 +44,7 @@ type nativeRelayRoom struct {
  seats map[string]*nativeRelaySeat
  host string
  hadHost bool
+ hostVacancy uint64
  cursor, revision uint64
  events []nativeRelayEvent
  notify chan struct{}
@@ -78,6 +79,8 @@ type nativeRelayCommand struct {
  Target string `json:"target,omitempty"`
  ModerationProof string `json:"moderationProof,omitempty"`
  Host bool `json:"asHost,omitempty"`
+ Restore bool `json:"restore,omitempty"`
+ HostReview string `json:"hostReview,omitempty"`
  On *bool `json:"on,omitempty"`
  Order uint64 `json:"order,omitempty"`
  Gate uint64 `json:"gate,omitempty"`
@@ -103,7 +106,7 @@ func (h *nativeRoomRelay) retireLocked(p *nativeRelaySeat, now time.Time){
  if h.seats[p.owner]==p{delete(h.seats,p.owner)}
  if r:=h.rooms[p.room];r!=nil{
   delete(r.seats,p.owner)
-  if r.host==p.owner{r.host=""}
+  if r.host==p.owner{r.host="";r.hostVacancy++}
   r.signal()
   if len(r.seats)==0{delete(h.rooms,r.id)}
  }
@@ -147,6 +150,11 @@ func (r *nativeRelayRoom) fanout(p *nativeRelaySeat, kind string, payload map[st
 func (p *nativeRelaySeat) stageReview() string {
  return p.publicID+":"+strconv.FormatUint(p.stageRevision,10)
 }
+func (r *nativeRelayRoom) vacancyReview(p *nativeRelaySeat) string {
+ // A space membership may keep the seat alive after leaving a stage, so
+ // the same public ID must not carry an old vacancy review into a new admission.
+ return hashToken(p.stageReview())[:32]+":"+strconv.FormatUint(r.hostVacancy,10)
+}
 func nativeRelayJoin(event string)bool{return event=="voice:join"||event=="stage:join"||event=="space:join"}
 func relayCoordinate(v *float64)bool{return v!=nil&&!math.IsNaN(*v)&&!math.IsInf(*v,0)&&*v>=0&&*v<=1}
 
@@ -155,10 +163,16 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
  if h.instance==""||h.instance!=lease.instance||h.pid!=lease.pid{return "",false,fail(503,"Live rooms are temporarily unavailable.")}
  h.pruneLocked(now)
  if c.Instance!=""&&c.Instance!=h.instance{return "",false,fail(410,"Live room service restarted.")}
+ if c.Restore&&c.Event!="stage:join"||c.HostReview!=""&&(c.Event!="stage:claim"||len(c.HostReview)>49){
+  return "",false,fail(400,"Invalid stage host review.")
+ }
  if c.Plane!=""&&(c.Event!="voice:join"||!oneOf(c.Plane,"voice","stage")){
   return "",false,fail(400,"Invalid live audio plane.")
  }
  p:=h.seats[owner]
+ if c.Restore&&(p==nil||!p.stage||p.stageEnded){
+  return "",false,fail(410,"Stage attendance ended. Join it again explicitly.")
+ }
  if p!=nil&&(p.room!=room||p.attempt!=c.Attempt||p.session!=session){
   // No ambiguous retry can silently replace a current seat. Clients leave
   // before switching; an uncertain or disconnected old seat expires.
@@ -231,13 +245,19 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
    p.stage=true;p.voice=false;p.speaker=false;p.talking=false;p.gate=0;p.talkAt=time.Time{}
    p.voiceGeneration++;p.stageRevision++
   }
-  if r.host==""&&(!r.hadHost||c.Host){r.host=owner;r.hadHost=true;p.hand=time.Time{};p.stageRevision++}
+  if !c.Restore&&r.host==""&&!r.hadHost{r.host=owner;r.hadHost=true;r.hostVacancy++;p.hand=time.Time{};p.stageRevision++}
+ case "stage:claim":
+  if !p.stage||p.stageEnded||r.host!=""||!r.hadHost||
+   c.HostReview!=r.vacancyReview(p){
+   return "",false,fail(409,"The vacant host seat changed. Review the stage.")
+  }
+  r.host=owner;r.hostVacancy++;p.hand=time.Time{};p.stageRevision++
  case "stage:leave":
   if !p.stage {changed=false;break}
   // Release stage audio atomically. Only a separate explicit ordinary join
   // can enter the other plane, even if the client's leave sequence is interrupted.
   p.voice=false;p.voiceGeneration++;p.stageRevision++
-  if r.host==owner{r.host=""}
+  if r.host==owner{r.host="";r.hostVacancy++}
   p.stage,p.speaker,p.talking,p.stageEnded,p.gate=false,false,false,false,0
   p.hand,p.talkAt=time.Time{},time.Time{}
  case "stage:hand":
@@ -269,7 +289,7 @@ func(h *nativeRoomRelay) apply(room,owner,session string,lease nativeRelayLease,
    peer.stageEnded=true;peer.talking,peer.speaker,peer.gate=false,false,0
    peer.hand=time.Time{};peer.stageRevision++
   }}
-  r.host="";r.hadHost=false
+  r.host="";r.hadHost=false;r.hostVacancy++
  case "space:join":
   p.space=true
  case "space:leave":
@@ -325,7 +345,7 @@ func (s *server) nativeRoomRelayIntent(w http.ResponseWriter,r *http.Request)err
   return fail(400,"Invalid live room operation.")
  }
  instance,active,err:=s.roomRelay.apply(room,owner,session,lease,c,time.Now());if err!=nil{return err}
- respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active,"voicePlaneVersion":1})
+ respond(w,200,map[string]any{"version":1,"ownerId":owner,"conversationId":room,"attempt":c.Attempt,"instance":instance,"event":c.Event,"order":c.Order,"active":active,"voicePlaneVersion":1,"stageHostReviewVersion":1})
  return nil
 }
 
@@ -454,7 +474,9 @@ func (h *nativeRoomRelay) feedProjection(p *nativeRelaySeat,after uint64,fromNow
  }
  var stage any
  if p.stage&&!p.stageEnded{
-  stage=map[string]any{"conversationId":p.room,"host":host,"speakers":speakers,"listeners":listeners,"hands":hands,"listenerCount":len(listeners)}
+  state:=map[string]any{"conversationId":p.room,"host":host,"speakers":speakers,"listeners":listeners,"hands":hands,"listenerCount":len(listeners)}
+  if r.host==""&&r.hadHost{state["hostReview"]=r.vacancyReview(p)}
+  stage=state
  }
  events:=make([]nativeRelayEvent,0,12)
  next:=r.cursor

@@ -57,7 +57,7 @@ class VoiceRoomsViewModel @Inject constructor(
     // stage
 
     fun joinStage(conversationId: String) = engine.joinStage(conversationId)
-    fun claimHost() = engine.claimHost()
+    fun claimHost(review: String?) = engine.claimHost(review)
     fun raiseHand() = engine.raiseHand()
     fun approveHand(target: app.pulse.protocol.StagePersonDto) = engine.approveHand(target)
     fun demote(target: app.pulse.protocol.StagePersonDto) = engine.demote(target)

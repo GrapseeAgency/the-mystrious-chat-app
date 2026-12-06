@@ -9273,8 +9273,21 @@ class PulseRepositoryImpl constructor(
 
     override suspend fun emitStageJoin(conversationId: String, user: PulseVoiceUser, asHost: Boolean) {
         if (user.id != viewerId) return
-        if (!dispatchGoRoom(conversationId, "stage:join", buildJsonObject { put("asHost", asHost) }))
-            socket.emitStageJoin(conversationId, user, asHost)
+        if (!dispatchGoRoom(conversationId, "stage:join")) socket.emitStageJoin(conversationId, user, asHost)
+    }
+
+    override suspend fun restoreStage(conversationId: String, user: PulseVoiceUser, wasHost: Boolean) {
+        if (user.id != viewerId) return
+        if (!dispatchGoRoom(conversationId, "stage:join", buildJsonObject { put("restore", true) })) {
+            socket.emitStageJoin(conversationId, user, wasHost)
+        }
+    }
+
+    override suspend fun claimReviewedStageHost(conversationId: String, user: PulseVoiceUser, review: String?) {
+        if (user.id != viewerId) return
+        if (!dispatchGoRoom(conversationId, "stage:claim", buildJsonObject {
+                review?.takeIf { app.pulse.protocol.validStageModerationProof(it) }?.let { put("hostReview", it) }
+            })) socket.emitStageJoin(conversationId, user, asHost = true)
     }
 
     override suspend fun emitStageHand(conversationId: String, userId: String, raised: Boolean) {

@@ -689,10 +689,11 @@ public final class VoiceRoomSessionModel: ObservableObject {
         emitRoom(.stageEnd, payload)
     }
 
-    func stageChangeUnconfirmed(room: String, ending: Bool) {
-        guard ownsSession, stage.conversationId == room, stage.isHost else { return }
+    func stageChangeUnconfirmed(room: String, ending: Bool, claiming: Bool = false) {
+        guard ownsSession, stage.conversationId == room, stage.isHost || claiming else { return }
         if ending { clearStageEnd() }
         session.toasts.show(ending ? "Ending wasn't confirmed. Review the current stage."
+            : claiming ? "The host seat wasn't confirmed. Review the current stage."
             : "Stage change not confirmed. Review the current roster before trying again.")
     }
 
@@ -702,23 +703,25 @@ public final class VoiceRoomSessionModel: ObservableObject {
         stageEndPending = false
     }
 
-    /// ST-7 - the host seat is empty: claim it with an asHost re-join.
-    public func claimHost() {
-        guard stage.canClaimHost, let conversationId = stage.conversationId else { return }
-        stage.wasHost = true
-        emitStageJoin(asHost: true)
+    /// Host claim is separate from restoring attendance in a native stage.
+    public func claimHost(review: String?) {
+        guard ownsSession, stage.canClaimHost, let conversationId = stage.conversationId,
+              stage.state?.hostReview == review else { return }
+        if session.roomCaptionsUseDeviceRecognition {
+            guard let review else { stageChangeUnconfirmed(room: conversationId, ending: false, claiming: true); return }
+            session.emitRoomSignal(event: "stage:claim", payload: ["conversationId": conversationId, "hostReview": review])
+        } else {
+            emitStageJoin(asHost: true)
+        }
     }
 
-    private func emitStageJoin(asHost: Bool) {
+    private func emitStageJoin(asHost: Bool, restore: Bool = false) {
         guard let conversationId = stage.conversationId else { return }
-        emitRoom(.stageJoin, VoiceRoomWire.stageJoin(
-            conversationId: conversationId,
-            userId: viewerId,
-            name: viewerName,
-            username: viewerUsername,
-            color: viewerColor,
-            asHost: asHost,
-        ))
+        let native = session.roomCaptionsUseDeviceRecognition
+        var payload = VoiceRoomWire.stageJoin(conversationId: conversationId, userId: viewerId, name: viewerName,
+            username: viewerUsername, color: viewerColor, asHost: native ? false : asHost)
+        if native && restore { payload["restore"] = true }
+        emitRoom(.stageJoin, payload)
     }
 
     /// stage:ended - full local teardown + surface close + toast (ST-5).
@@ -908,7 +911,7 @@ public final class VoiceRoomSessionModel: ObservableObject {
             space.noteConnected()
             // Re-join on every successful (re)connect.
             if stage.joined {
-                emitStageJoin(asHost: stage.wasHost) // remembered role (ST-8)
+                emitStageJoin(asHost: stage.wasHost, restore: true) // remembered role (ST-8)
                 if let conversationId = stage.conversationId { emitVoiceJoin(conversationId: conversationId) }
             } else if voice.userJoinedVoice, let conversationId = voice.conversationId {
                 emitVoiceJoin(conversationId: conversationId)

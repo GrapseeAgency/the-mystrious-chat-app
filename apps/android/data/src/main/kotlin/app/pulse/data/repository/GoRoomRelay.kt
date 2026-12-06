@@ -47,6 +47,7 @@ internal class GoRoomRelay(
         var order = 0L
         var voicePlaneVersion = false
         var confirmedStagePlane = false
+        var reviewedStageHost = false
         var mediaSequence = 0L
         var wanted = linkedMapOf<String, JsonObject>()
         var rejoin = 0
@@ -81,12 +82,13 @@ internal class GoRoomRelay(
         if (press != null || event == "voice:leave" || event == "stage:leave" || event == "stage:end") {
             active?.takeIf { it.room == room }?.gate = 0
         }
-        val stage = if (event in setOf("stage:approve", "stage:mute", "stage:end")) {
+        val stage = if (event in setOf("stage:approve", "stage:mute", "stage:end", "stage:claim")) {
             val seat = active
-            val proof = (fields["moderationProof"] as? kotlinx.serialization.json.JsonPrimitive)?.content
+            val claiming = event == "stage:claim"
+            val proof = (fields[if (claiming) "hostReview" else "moderationProof"] as? kotlinx.serialization.json.JsonPrimitive)?.content
             if (seat == null || seat.room != room || seat.instance == null ||
                 proof == null || !app.pulse.protocol.validStageModerationProof(proof)) {
-                deliver(PulseEvent.StageModerationUnconfirmed(room, ending = event == "stage:end"))
+                deliver(PulseEvent.StageModerationUnconfirmed(room, ending = event == "stage:end", claiming = claiming))
                 return
             }
             ReviewedStageIntent(seat, System.nanoTime())
@@ -107,16 +109,24 @@ internal class GoRoomRelay(
                 (fields["plane"]?.jsonPrimitive?.content == "stage") != seat.confirmedStagePlane) {
                 return PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION, "The live audio plane has not changed yet.")
             }
+            val restoringStage = event == "stage:join" && fields["restore"]?.jsonPrimitive?.content == "true"
+            if (restoringStage && (seat.instance == null || !seat.confirmedStagePlane)) {
+                return PulseResult.Failure(PulseResult.Failure.Kind.NOT_FOUND, "Stage attendance ended. Join it again.", status = 404)
+            }
             val order = ++seat.order
             val isPtt = event == "voice:ptt"
             if (isPtt) seat.gate = 0L
             else if (event == "voice:leave" || event == "stage:leave") seat.gate = 0L
-            val wireFields = if (event == "voice:join" && !seat.voicePlaneVersion)
-                JsonObject(fields - "plane") else fields
+            val wireFields = when {
+                event == "voice:join" && !seat.voicePlaneVersion -> JsonObject(fields - "plane")
+                restoringStage && !seat.reviewedStageHost -> JsonObject(fields - "restore")
+                else -> fields
+            }
             val result = api.goRoomCommand(seat.room, owner, seat.attempt, seat.instance, event, order, wireFields)
             if (current() && active === seat && result is PulseResult.Success) {
                 seat.instance = result.value.instance
                 seat.voicePlaneVersion = seat.voicePlaneVersion || result.value.voicePlaneVersion == 1
+                seat.reviewedStageHost = seat.reviewedStageHost || result.value.stageHostReviewVersion == 1
                 if (event == "stage:join") seat.confirmedStagePlane = true
                 if (event == "stage:leave") seat.confirmedStagePlane = false
                 if (isPtt && available() && press == latestPress.get() && fields["on"]?.jsonPrimitive?.content == "true") seat.gate = order
@@ -171,7 +181,7 @@ internal class GoRoomRelay(
                         if (!available() && work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true") continue
                         if (work.stage != null && (work.stage.seat !== seat ||
                                 System.nanoTime() - work.stage.acceptedAt > 4_000_000_000L)) {
-                            deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end"))
+                            deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end", claiming = work.name == "stage:claim"))
                             continue
                         }
                         if (joining) {
@@ -197,7 +207,7 @@ internal class GoRoomRelay(
                                 } else if ((!hadInstance || reader?.isActive != true) && available()) startReader(seat)
                             }
                             is PulseResult.Failure -> {
-                                if (work.stage != null) deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end"))
+                                if (work.stage != null) deliver(PulseEvent.StageModerationUnconfirmed(work.room, ending = work.name == "stage:end", claiming = work.name == "stage:claim"))
                                 if (work.name == "voice:ptt" && work.fields["on"]?.jsonPrimitive?.content == "true" &&
                                     work.press == latestPress.get()) deliver(PulseEvent.VoiceTransmitDenied(seat.room))
                                 if (!hadInstance || response.status in setOf(401, 404, 410)) {
@@ -228,7 +238,8 @@ internal class GoRoomRelay(
                         // receiver. A recovered stage never resumes transmitting.
                         var failure: PulseResult.Failure? = null
                         for (kind in listOf("stage", "voice", "space")) {
-                            val fields = seat.wanted[kind] ?: continue
+                            val wanted = seat.wanted[kind] ?: continue
+                            val fields = if (kind == "stage") JsonObject(wanted + ("restore" to kotlinx.serialization.json.JsonPrimitive(true))) else wanted
                             when (val response = send(seat, "$kind:join", fields)) {
                                 is PulseResult.Success -> Unit
                                 is PulseResult.Failure -> { failure = response; break }
