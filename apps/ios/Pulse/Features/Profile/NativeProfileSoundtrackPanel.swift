@@ -445,6 +445,10 @@ private struct NativeProfileTrackPanel: View {
     @State private var draft = ""
     @State private var shared = false
     @State private var error: String?
+    @State private var confirmingRemoval = false
+    @State private var notice: String?
+    private enum Edit { case save, keepPrivate, remove }
+    private var candidate: ProfileTrackReceipt.Track? { ProfileTrackReceipt.Track.normalize(draft) }
     @State private var action: Task<Void, Never>?
     @State private var fence = UUID()
     @State private var presentationGeneration = UUID()
@@ -454,12 +458,13 @@ private struct NativeProfileTrackPanel: View {
     }
 
     private func active(_ scope: PulseProfileSignedScope) -> Bool {
-        !Task.isCancelled && phase == .active && signed == scope
+        !Task.isCancelled && phase == .active && session.isForeground && signed == scope
     }
 
     var body: some View {
         Group {
-            if phase == .active, let scope = signed, receiptScope == scope, let receipt, receipt.settings?.canLink != false || receipt.track != nil {
+            if phase == .active, session.isForeground, let scope = signed, receiptScope == scope, let receipt,
+               receipt.settings?.canLink != false || receipt.track != nil || notice != nil {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Profile track").font(.headline)
                     if let track = receipt.track, receipt.settings?.canLink != false {
@@ -468,11 +473,15 @@ private struct NativeProfileTrackPanel: View {
                         }
                         .disabled(action != nil)
                     }
-                    if let settings = receipt.settings {
+                    if let settings = receipt.settings, settings.canLink || receipt.track != nil {
                         Button(receipt.track == nil ? "Add a track" : (settings.canLink ? "Edit track" : "Manage track")) {
+                            guard active(scope), self.receipt?.settings == settings,
+                                  self.receipt?.track == receipt.track else { return }
                             draft = receipt.track?.url?.absoluteString ?? ""
                             shared = settings.visibility == "connections"
                             error = nil
+                            notice = nil
+                            confirmingRemoval = false
                             reviewed = settings
                         }
                         .disabled(action != nil)
@@ -481,15 +490,18 @@ private struct NativeProfileTrackPanel: View {
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
+                    if reviewed == nil, let notice { Text(notice).font(.caption) }
                     if reviewed == nil, let error { Text(error).font(.caption).foregroundStyle(.red) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .sheet(isPresented: Binding(get: { reviewed != nil }, set: { if !$0 { reviewed = nil } })) {
+                .sheet(isPresented: Binding(get: { reviewed != nil }, set: { if !$0 { reviewed = nil; confirmingRemoval = false } })) {
                     editor(scope)
                 }
+            } else if phase == .active, session.isForeground, receiptScope == signed, let error {
+                Text(error).font(.caption).foregroundStyle(.red)
             }
         }
-        .task(id: "\(presentationGeneration):\(phase)") {
+        .task(id: "\(presentationGeneration):\(phase):\(session.isForeground)") {
             guard let scope = signed, active(scope) else { return }
             let api = session.api
             while active(scope) {
@@ -499,7 +511,10 @@ private struct NativeProfileTrackPanel: View {
                     let fresh = try? await api.profileTrack(subject: subject)
                     guard active(scope) else { return }
                     if action == nil, fence == reviewedFence {
-                        if fresh?.settings?.revision != reviewed?.revision { reviewed = nil }
+                        if reviewed != nil, fresh?.settings != reviewed {
+                            reviewed = nil; confirmingRemoval = false
+                        }
+                        if fresh?.settings?.revision != receipt?.settings?.revision { notice = nil }
                         adopt(fresh, scope: scope, began: began)
                     }
                 }
@@ -517,6 +532,7 @@ private struct NativeProfileTrackPanel: View {
         }
         .onChange(of: signed) { _, _ in reset(); presentationGeneration = UUID() }
         .onChange(of: phase) { _, next in if next != .active { reset() } }
+        .onChange(of: session.isForeground) { _, active in if !active { reset() } }
         .onDisappear { reset() }
     }
 
@@ -534,16 +550,32 @@ private struct NativeProfileTrackPanel: View {
                     .textContentType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    Toggle("Share with connections", isOn: $shared)
+                    .disabled(confirmingRemoval)
+                    if !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        if let candidate { Text("\(candidate.serviceName) · link tracking parameters removed").font(.footnote) }
+                        else { Text("Use a direct Spotify track or YouTube video link.").font(.footnote).foregroundStyle(.red) }
+                    }
+                    Toggle("Share with connections", isOn: $shared).disabled(candidate == nil || confirmingRemoval)
                     Text("Only you can see it unless you share it. The track opens in its own service and never plays automatically.")
                         .font(.footnote)
                     } else {
-                        Text("This track is hidden. You can still remove it.")
+                        Text("Membership no longer includes this track. You can keep it private or remove it.")
                     }
                     if let error { Text(error).foregroundStyle(.red) }
                 }
                 if receipt?.track != nil {
-                    Button("Remove track", role: .destructive) { save(scope, remove: true) }
+                    Section("Manage saved track") {
+                        if reviewed?.visibility == "connections", !confirmingRemoval {
+                            Button("Keep saved, stop sharing") { save(scope, edit: .keepPrivate) }
+                        }
+                        if confirmingRemoval {
+                            Text("Remove this saved link from your Anuxeve profile?")
+                            Button("Yes, remove track", role: .destructive) { save(scope, edit: .remove) }
+                            Button("Keep track") { confirmingRemoval = false }
+                        } else {
+                            Button("Remove track…", role: .destructive) { confirmingRemoval = true }
+                        }
+                    }
                 }
             }
             .disabled(action != nil)
@@ -551,11 +583,11 @@ private struct NativeProfileTrackPanel: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { reviewed = nil }.disabled(action != nil)
+                    Button("Cancel") { reviewed = nil; confirmingRemoval = false }.disabled(action != nil)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save(scope, remove: false) }
-                        .disabled(action != nil || reviewed?.canLink != true || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button("Save") { save(scope, edit: .save) }
+                        .disabled(action != nil || reviewed?.canLink != true || candidate == nil || confirmingRemoval)
                 }
             }
         }
@@ -564,7 +596,9 @@ private struct NativeProfileTrackPanel: View {
 
     private func adopt(_ value: ProfileTrackReceipt?, scope: PulseProfileSignedScope, began: TimeInterval) {
         let own = session.viewer?.id == subject
-        let until = value.map { began + Double($0.displayForMillis ?? 12_000) / 1_000 } ?? 0
+        let until = value.flatMap { reviewed in
+            reviewed.visibilityReceipt == nil ? nil : reviewed.displayForMillis
+        }.map { began + Double($0) / 1_000 } ?? 0
         receiptUntil = own ? 0 : until
         receipt = own || until > ProcessInfo.processInfo.systemUptime ? value : nil
         receiptScope = scope
@@ -572,13 +606,14 @@ private struct NativeProfileTrackPanel: View {
 
     private func open(_ track: ProfileTrackReceipt.Track, from original: ProfileTrackReceipt, scope: PulseProfileSignedScope) {
         guard active(scope), action == nil,
-              original.settings != nil || receiptUntil > ProcessInfo.processInfo.systemUptime else { return }
+              original.settings != nil || (original.visibilityReceipt != nil && receiptUntil > ProcessInfo.processInfo.systemUptime) else { return }
         let api = session.api
         let operation = UUID()
         fence = operation
         error = nil
         action = Task { @MainActor in
             defer { if fence == operation { action = nil } }
+            guard active(scope), fence == operation else { return }
             let began = ProcessInfo.processInfo.systemUptime
             let fresh = try? await api.profileTrack(subject: subject)
             guard active(scope), fence == operation else { return }
@@ -595,39 +630,58 @@ private struct NativeProfileTrackPanel: View {
         }
     }
 
-    private func save(_ scope: PulseProfileSignedScope, remove: Bool) {
-        guard active(scope), let review = reviewed, action == nil, session.viewer?.id == subject else { return }
+    private func save(_ scope: PulseProfileSignedScope, edit: Edit) {
+        guard active(scope), let review = reviewed, let original = receipt, original.settings == review,
+              action == nil, session.viewer?.id == subject else { return }
+        let expected: ProfileTrackReceipt.Track?
+        switch edit {
+        case .save:
+            guard review.canLink, !confirmingRemoval, let candidate else { return }
+            expected = candidate
+        case .keepPrivate:
+            guard review.visibility == "connections", let track = original.track else { return }
+            expected = track
+        case .remove:
+            guard confirmingRemoval, original.track != nil else { return }
+            expected = nil
+        }
         let api = session.api
-        let submitted = remove ? "" : draft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard remove || !submitted.isEmpty else { return }
-        let publish = shared && !remove
+        let publish = edit == .save && shared
+        let visibility = publish ? "connections" : "private"
         let operation = UUID()
         fence = operation
         error = nil
+        notice = nil
+        func settle(_ saved: ProfileTrackReceipt) {
+            receipt = saved
+            reviewed = nil
+            confirmingRemoval = false
+            error = nil
+            switch edit {
+            case .keepPrivate: notice = "Track kept. Only you can see it."
+            case .remove: notice = "Track removed."
+            case .save: notice = publish ? "Shared with connections." : "Saved for you only."
+            }
+        }
         action = Task { @MainActor in
             defer { if fence == operation { action = nil } }
+            guard active(scope), fence == operation else { return }
             do {
-                let saved = try await api.saveProfileTrack(url: submitted, shared: publish, revision: review.revision)
+                let saved = try await api.saveProfileTrack(url: expected?.url?.absoluteString ?? "", shared: publish, revision: review.revision)
                 guard active(scope), fence == operation else { return }
-                receipt = saved
-                reviewed = nil
+                settle(saved)
             } catch is CancellationError { return }
             catch let failure {
                 let fresh = try? await api.profileTrack(subject: subject)
                 guard active(scope), fence == operation else { return }
-                receipt = fresh
-                let expected = remove ? nil : ProfileTrackReceipt.Track.normalize(submitted)
-                let desiredVisibility = publish ? "connections" : "private"
-                if (remove || expected != nil), let settings = fresh?.settings,
+                if let fresh, let settings = fresh.settings,
                    (review.revision...(review.revision + 1)).contains(settings.revision),
-                   fresh?.track == expected, settings.visibility == desiredVisibility {
-                    // The signed read proves the requested profile state
-                    // even if the original response was lost.
-                    reviewed = nil
-                    error = nil
+                   fresh.track == expected, settings.visibility == visibility {
+                    settle(fresh)
                 } else {
+                    receipt = fresh
                     error = (failure as? PulseAPIClient.Failure)?.message ?? "The change wasn’t confirmed."
-                    if fresh?.settings?.revision != review.revision { reviewed = nil }
+                    if fresh?.settings != review { reviewed = nil; confirmingRemoval = false }
                 }
             }
         }
@@ -643,6 +697,8 @@ private struct NativeProfileTrackPanel: View {
         reviewed = nil
         draft = ""
         shared = false
+        confirmingRemoval = false
+        notice = nil
         error = nil
     }
 }
