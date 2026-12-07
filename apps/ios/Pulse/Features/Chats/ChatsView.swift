@@ -384,6 +384,7 @@ struct ChatsView: View {
                     prefs: prefs,
                     onGoProfile: onGoProfile,
                     onGoContacts: onGoContacts,
+                    onNewChat: { newChatOpen = true },
                     // R3-A item 9 - the phone menu item opens the real
                     // call-history page (Call is a dock tab now too).
                     onPhone: {
@@ -932,6 +933,7 @@ private struct ChatsHeaderBar: View {
     @ObservedObject var prefs: PulsePrefs
     let onGoProfile: () -> Void
     let onGoContacts: () -> Void
+    let onNewChat: () -> Void
     let onPhone: () -> Void
     let onStories: () -> Void
     let onNotifications: () -> Void
@@ -944,8 +946,7 @@ private struct ChatsHeaderBar: View {
     var body: some View {
         VStack(spacing: 0) {
             // PULSE EMBER header (EMB-I): large white title left, glass
-            // circle cluster right (search, camera = new chat, ellipsis =
-            // the same actions the old chrome hosted). Zero emoji.
+            // Circle cluster right: search, notifications and more actions.
             HStack(spacing: 10) {
                 Text("Chats")
                     .font(.system(size: 30, weight: .bold))
@@ -971,6 +972,12 @@ private struct ChatsHeaderBar: View {
                 .accessibilityValue(session.incomingSparkCount > 0 ? "\(session.incomingSparkCount) pending requests" : "")
 
                 Menu {
+                    Button {
+                        PulseHaptics.tap()
+                        onNewChat()
+                    } label: {
+                        Label("New chat", systemImage: "square.and.pencil")
+                    }
                     Button {
                         PulseHaptics.tap()
                         onGoContacts()
