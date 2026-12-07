@@ -436,7 +436,7 @@ struct MirrorRootView: View {
     @ViewBuilder private var panel: some View {
         switch tab {
         case 5:
-            StoriesView(session: session, embedded: true)
+            Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity).accessibilityHidden(true)
         case 4:
             CallsHistoryView(session: session, onOpenConversation: { room in
                 activate(.chats)

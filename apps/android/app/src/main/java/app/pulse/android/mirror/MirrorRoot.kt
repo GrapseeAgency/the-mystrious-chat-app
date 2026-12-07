@@ -202,7 +202,6 @@ internal fun MirrorRoot(
     var restorationSettled by rememberSaveable { mutableStateOf(false) }
 
     var stories by remember(viewerId) { mutableStateOf<List<StoryGroup>>(emptyList()) }
-    var storiesLoadConfirmed by remember(viewerId) { mutableStateOf<Boolean?>(null) }
     var folders by remember(viewerId) { mutableStateOf<List<MirrorFolderChip>>(emptyList()) }
     val storyScope = androidx.compose.runtime.rememberCoroutineScope()
     val storyReads = remember(viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
@@ -416,7 +415,6 @@ internal fun MirrorRoot(
                     val feed = account.stories()
                     currentCoroutineContext().ensureActive()
                     if (storyTicket != null && storyReads.isCurrent(storyTicket)) {
-                        storiesLoadConfirmed = feed.isSuccess
                         feed.getOrNull()?.let { stories = it }
                         if ((feed.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.kind in setOf("AUTH", "FORBIDDEN", "NOT_FOUND")) stories = emptyList()
                     }
@@ -705,7 +703,7 @@ internal fun MirrorRoot(
                 }
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
-                AnimatedContent(
+                if (!updatesOpen) AnimatedContent(
                     targetState = tab,
                     transitionSpec = {
                         val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
@@ -819,46 +817,6 @@ internal fun MirrorRoot(
                     )
                 }
 
-                if (updatesOpen) {
-                    MirrorSubPageScaffold(
-                        title = "Updates", subtitle = "Stories", onClose = { updatesOpen = false },
-                        onRefresh = { inboxRetry++ },
-                    ) {
-                        androidx.compose.foundation.lazy.LazyColumn(
-                            modifier = Modifier.fillMaxWidth(),
-                            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, bottom = 104.dp),
-                        ) {
-                            item {
-                                androidx.compose.material3.TextButton(onClick = { composerOpen = true }) {
-                                    androidx.compose.material3.Text("Add story")
-                                }
-                            }
-                            if (otherGroups.isEmpty()) item {
-                                val state = when (storiesLoadConfirmed) {
-                                    null -> "Loading stories…"
-                                    false -> "Couldn’t refresh stories. Tap Refresh to try again."
-                                    true -> "No stories from your connections yet."
-                                }
-                                androidx.compose.material3.Text(state, Modifier.padding(vertical = 8.dp), color = BotanicalChrome.text)
-                            }
-                            items(cards.size) { index ->
-                                val card = cards[index]
-                                androidx.compose.foundation.layout.Row(
-                                    Modifier.fillMaxWidth().padding(vertical = 7.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    MirrorStoryCardCell(card) { openStoryCard(card) }
-                                    androidx.compose.material3.TextButton(onClick = { openStoryCard(card) }) {
-                                        androidx.compose.material3.Text(
-                                            if (card.isYou) "My status" else card.name,
-                                            color = BotanicalChrome.text,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
                 if (openRoom == null) MirrorDock(
                     activeTab = tab,
                     unread = activeConversations.sumOf { it.badgeUnreadCount },

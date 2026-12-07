@@ -7,7 +7,6 @@ import SwiftUI
 /// live). Empty / failed / loading states are honest and distinct.
 struct StoriesView: View {
     @ObservedObject var session: PulseSession
-    var embedded = false
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -88,10 +87,10 @@ struct StoriesView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Text(embedded ? "Updates" : "Stories").font(.headline)
+                    Text("Stories").font(.headline)
                 }
-                if !embedded {
-                    ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { dismiss() }
                 }
             }
         }
