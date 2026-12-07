@@ -408,16 +408,17 @@ struct MirrorRootView: View {
     @State private var nativeRoute: MirrorNativeRoomRoute?
     @State private var homeSheet: MirrorHomeSheet?
     @State private var dockSheet: MirrorDockSheet?
-    @State private var storyComposerOpen = false
     @State private var searchRequested = false
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.colorScheme) private var scheme
 
-    private var activeTab: PulseTab {
+    private var activeTab: PulseTab? {
         switch tab {
         case 1: return .contacts
         case 2: return .hub
         case 3: return .profile
+        case 4: return .calls
+        case 5: return nil
         default: return .chats
         }
     }
@@ -428,28 +429,19 @@ struct MirrorRootView: View {
         case .contacts: tab = 1
         case .hub: tab = 2
         case .profile: tab = 3
-        case .calls: dockSheet = .calls
+        case .calls: tab = 4
         }
-    }
-
-    private func compose() {
-        tab = 0
-        homeSheet = .newChat
-    }
-
-    private var dockContext: PulseDockContext {
-        PulseDockContext(
-            unread: model.totalUnread, dark: scheme == .dark,
-            reduceMotion: systemReduceMotion || prefs.reducedMotion || prefs.animationIntensity == .still,
-            onTab: activate, onCompose: compose, onSettings: { dockSheet = .settings },
-            onSearch: { activate(.chats); searchRequested = true }, onCalls: { dockSheet = .calls },
-            onSaved: { dockSheet = .saved }, onStories: { dockSheet = .stories },
-            onHub: { activate(.hub) }, incomingSparks: session.incomingSparkCount, iconStyle: prefs.dockIconStyle
-        )
     }
 
     @ViewBuilder private var panel: some View {
         switch tab {
+        case 5:
+            StoriesView(session: session, embedded: true)
+        case 4:
+            CallsHistoryView(session: session, onOpenConversation: { room in
+                activate(.chats)
+                session.pendingLinkedRoomId = room
+            }, embedded: true)
         case 3:
             MirrorProfileView(model: model, session: session, prefs: prefs,
                 onSettings: { dockSheet = .settings }, onSaved: { dockSheet = .saved },
@@ -471,55 +463,16 @@ struct MirrorRootView: View {
             MirrorHomeView(model: model, session: session, activeSheet: $homeSheet,
                 searchRequested: $searchRequested, onOpen: { openRow = $0 },
                 onStories: { dockSheet = .stories },
-                onNewStory: {
-                    if session.stories != nil { storyComposerOpen = true }
-                    else { dockSheet = .stories }
-                })
-        }
-    }
-
-    @ViewBuilder private var alternateDock: some View {
-        switch prefs.navStyle {
-        case .capsule: EmptyView()
-        case .floatingTop: FloatingTopDock(context: dockContext, active: activeTab)
-        case .floatingDock: FloatingDockDock(context: dockContext, active: activeTab)
-        case .pill: PillNavDock(context: dockContext, active: activeTab)
-        case .bottomBar: BottomBarDock(context: dockContext, active: activeTab)
-        case .tabBar: TabBarDock(context: dockContext, active: activeTab)
-        case .floatingTabBar: FloatingTabBarDock(context: dockContext, active: activeTab)
-        case .commandBar: CommandBarDock(context: dockContext, active: activeTab)
-        case .rail: RailDock(context: dockContext, active: activeTab)
-        case .island: IslandDock(context: dockContext, active: activeTab)
-        case .radial: RadialDock(context: dockContext, active: activeTab)
-        case .gesture: GestureDock(context: dockContext, active: activeTab)
-        case .contextualDock: ContextualDock(context: dockContext, active: activeTab)
+                onNotifications: { activate(.hub) })
         }
     }
 
     private var shell: some View {
         VStack(spacing: 0) {
-            if prefs.navStyle.zone == .top { alternateDock }
-            HStack(spacing: 0) {
-                if prefs.navStyle.zone == .side { alternateDock }
-                VStack(spacing: 0) {
-                    panel
-                    Spacer(minLength: 0)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            if prefs.navStyle == .capsule {
-                MirrorDock(tab: $tab, unread: model.totalUnread, incomingSparks: session.incomingSparkCount,
-                    iconStyle: prefs.dockIconStyle, onFab: compose)
-            } else if prefs.navStyle == .radial {
-                Color.clear.frame(height: 68)
-            } else if prefs.navStyle.zone == .bottom || prefs.navStyle.zone == .overlay {
-                alternateDock
-            }
+            panel.frame(maxWidth: .infinity, maxHeight: .infinity)
+            MirrorDock(active: activeTab, unread: model.totalUnread, onTab: activate, onUpdates: { tab = 5 })
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .bottom) {
-            if prefs.navStyle == .radial { alternateDock }
-        }
     }
 
     var body: some View {
@@ -573,15 +526,6 @@ struct MirrorRootView: View {
                 StoriesView(session: session)
             }
         }
-        .fullScreenCover(isPresented: $storyComposerOpen) {
-            if let stories = session.stories {
-                StoryComposerView(session: session, stories: stories, onPublished: {
-                    storyComposerOpen = false
-                }, onClose: { storyComposerOpen = false })
-            } else {
-                StoriesView(session: session)
-            }
-        }
         .onReceive(session.$pendingOpenRoom) { request in
             guard let request, session.ready, session.viewer?.id != nil else { return }
             let jump = session.pendingJumpMessageId
@@ -589,7 +533,6 @@ struct MirrorRootView: View {
             session.consumePendingJumpMessageId()
             dockSheet = nil
             homeSheet = nil
-            storyComposerOpen = false
             openRow = nil
             tab = 0
             nativeRoute = MirrorNativeRoomRoute(conversation: request, jump: jump)
@@ -609,7 +552,7 @@ struct MirrorHomeView: View {
     @Binding var searchRequested: Bool
     let onOpen: (MirrorViewModel.MirrorRow) -> Void
     let onStories: () -> Void
-    let onNewStory: () -> Void
+    let onNotifications: () -> Void
 
     // R64 - live filters (web rails), search, kebab menu, row long-press
     @State private var chip: Int = 0
@@ -673,13 +616,19 @@ struct MirrorHomeView: View {
                         }
                         Button {
                             PulseHaptics.tap()
-                            onNewStory()
+                            onNotifications()
                         } label: {
-                            Image(systemName: "camera").font(.system(size: 20)).foregroundColor(MirrorArt.text)
+                            Image(systemName: "bell").font(.system(size: 20)).foregroundColor(MirrorArt.text)
                                 .frame(width: 44, height: 44)
+                                .overlay(alignment: .topTrailing) {
+                                    if session.incomingSparkCount > 0 {
+                                        Circle().fill(MirrorArt.badgeTop).frame(width: 7, height: 7).padding(6)
+                                    }
+                                }
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Add story")
+                        .accessibilityLabel("Notifications")
+                        .accessibilityValue(session.incomingSparkCount > 0 ? "\(session.incomingSparkCount) pending requests" : "")
                         Button {
                             kebabOpen = true
                         } label: {
@@ -1976,37 +1925,45 @@ enum MirrorSince {
 // MARK: - Dock
 
 struct MirrorDock: View {
-    @Binding var tab: Int
+    let active: PulseTab?
     let unread: Int
-    let incomingSparks: Int
-    let iconStyle: PulseDockIconStyle
-    let onFab: () -> Void
-    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-    private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
+    let onTab: (PulseTab) -> Void
+    let onUpdates: () -> Void
+
+    private let calls = PulseNavDestination(tab: .calls, label: "Calls", icon: "phone", filled: "phone.fill")
+    private let updates = PulseNavDestination(tab: .hub, label: "Updates", icon: "globe.americas", filled: "globe.americas")
+    private let stops: [Color] = [Color(red: 0.98, green: 0.62, blue: 0.35), Color(red: 0.95, green: 0.39, blue: 0.16)]
 
     var body: some View {
         HStack(spacing: 10) {
             HStack(spacing: 0) {
-                MirrorDockItem(destination: PulseNavDestinations.chats, style:iconStyle,label:"Home",active:tab==0,badge:unread){tab=0}
-                MirrorDockItem(destination: PulseNavDestinations.contacts, style:iconStyle,label:"Explore",active:tab==1,badge:0){tab=1}
-                Button(action:onFab){
-                    Image(systemName: "plus").font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(seasonal ? PulseTheme.emberChrome : MirrorArt.text)
-                        .frame(width: 48, height: 48)
-                        .background(Circle().fill(seasonal ? PulseTheme.emberGlowTop : MirrorArt.glass7))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("New chat")
-                MirrorDockItem(destination: PulseNavDestinations.hub, style:iconStyle,label:"Alerts",active:tab==2,badge:incomingSparks){tab=2}
-                MirrorDockItem(destination: PulseNavDestinations.profile, style: iconStyle, label: "Profile", active: tab == 3, badge: 0) { tab = 3 }
+                MirrorDockItem(destination: PulseNavDestinations.chats, style: .classic, label: "Chats",
+                               active: active == .chats, badge: unread) { onTab(.chats) }
+                MirrorDockItem(destination: calls, style: .classic, label: "Calls",
+                               active: active == .calls, badge: 0) { onTab(.calls) }
+                MirrorDockItem(destination: updates, style: .classic, label: "Updates",
+                               active: active == nil, badge: 0, orbit: true, action: onUpdates)
+                MirrorDockItem(destination: PulseNavDestinations.contacts, style: .classic, label: "Explore",
+                               active: active == .contacts, badge: 0) { onTab(.contacts) }
             }
-            .frame(height: 64)
-            .background(MirrorArt.panel)
-            .clipShape(Capsule())
+            .frame(minHeight: 58)
+            .background(MirrorArt.panel, in: Capsule())
+            .overlay { Capsule().strokeBorder(MirrorArt.hairline, lineWidth: 1).allowsHitTesting(false) }
 
-
+            Button { onTab(.profile) } label: {
+                Image(systemName: "person.crop.circle")
+                    .font(.system(size: 24, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 50, height: 50)
+                    .background(LinearGradient(colors: stops, startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Profile")
+            .accessibilityAddTraits(active == .profile ? .isSelected : [])
         }
-        .padding(.horizontal, 10).padding(.bottom, 10)
+        .frame(maxWidth: 400)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
     }
 }
 
@@ -2016,31 +1973,36 @@ struct MirrorDockItem: View {
     let label: String
     let active: Bool
     let badge: Int
+    var orbit = false
     let action: () -> Void
-    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     var body: some View {
         Button(action: action) {
             VStack(spacing: 3) {
                 ZStack(alignment: .topTrailing) {
-                    Image(systemName: destination.artboardSymbol(style))
-                        .font(.system(size: 20)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
+                    let ink = active ? MirrorArt.text : MirrorArt.dim
+                    if orbit {
+                        ZStack {
+                            Circle().strokeBorder(ink, lineWidth: 1.5).frame(width: 16, height: 16)
+                            Ellipse().strokeBorder(ink, lineWidth: 1.4).frame(width: 24, height: 8)
+                                .rotationEffect(.degrees(-32))
+                        }
+                        .frame(width: 24, height: 22)
+                    } else {
+                        Image(systemName: destination.artboardSymbol(style))
+                            .font(.system(size: 20)).foregroundColor(ink)
+                    }
                     if badge > 0 {
-                        Text(badge > 9 ? "9+" : "\(badge)")
+                        Text(badge > 99 ? "99+" : "\(badge)")
                             .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
-                            .frame(width: 18, height: 18).background(LinearGradient(colors: [MirrorArt.badgeTop, MirrorArt.badgeDeep], startPoint: .leading, endPoint: .trailing))
+                            .padding(.horizontal, 3).frame(minWidth: 16, minHeight: 16).background(LinearGradient(colors: [MirrorArt.badgeTop, MirrorArt.badgeDeep], startPoint: .leading, endPoint: .trailing))
                             .clipShape(Circle())
                             .offset(x: 7, y: -4)
                     }
                 }
-                Text(label).font(.system(size: 10, weight: .medium)).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
+                Text(label).font(.caption2.weight(active ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.75).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if active && botanicalTheme.seasonalAppearance != nil {
-                    Capsule().fill(PulseTheme.emberGlowTop.opacity(0.10))
-                }
-            }
+            .frame(maxWidth: .infinity, minHeight: 54)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -109,6 +109,7 @@ internal data class MirrorStoryCard(
     val badge: Int,
     val hasPhoto: Boolean,
     val background: String,
+    val authorId: String? = null,
 )
 
 /** One folder chip view model - shaped from the domain FolderSummary. */
@@ -241,7 +242,8 @@ internal fun MirrorHome(
     onSearchQuery: (String) -> Unit,
     onCloseSearch: () -> Unit,
     onOpenSearch: () -> Unit,
-    onCamera: () -> Unit,
+    onNotifications: () -> Unit,
+    pendingRequests: Int,
     onKebab: () -> Unit,
     filter: MirrorFilter,
     onFilter: (MirrorFilter) -> Unit,
@@ -382,7 +384,14 @@ internal fun MirrorHome(
                                 .padding(start = 4.dp),
                         )
                         MirrorHeaderIconButton("LSearch", "Search chats and messages", onOpenSearch)
-                        MirrorHeaderIconButton("LCamera", "Open story camera", onCamera)
+                        Box {
+                            val label = if (pendingRequests > 0) "Notifications, $pendingRequests pending requests" else "Notifications"
+                            MirrorHeaderIconButton("LBell", label, onNotifications)
+                            if (pendingRequests > 0) Box(
+                                Modifier.align(Alignment.TopEnd).padding(5.dp).size(7.dp)
+                                    .clip(CircleShape).background(Color(0xFFEF575B)),
+                            )
+                        }
                         MirrorHeaderIconButton("LKebab", "More options", onKebab)
                     }
 
@@ -692,7 +701,7 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
  * web renders when a story has no photo; red count badge top-right.
  */
 @Composable
-private fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
+internal fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
     Column(
         Modifier
             .width(56.dp)

@@ -71,7 +71,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import app.pulse.android.SessionViewModel
-import app.pulse.protocol.PulseNavStyle
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.sync.miniChatPreview
 import app.pulse.domain.model.Message
@@ -202,14 +201,8 @@ internal fun MirrorRoot(
     var savedNavOwner by rememberSaveable { mutableStateOf<String?>(null) }
     var restorationSettled by rememberSaveable { mutableStateOf(false) }
 
-    // R76 - launcher tab shortcuts switch tabs cold or warm, then self-consume.
-    LaunchedEffect(tabRequest) {
-        val request = tabRequest ?: return@LaunchedEffect
-        roomOpenRequest = null
-        tab = request
-        onConsumeTabRequest()
-    }
     var stories by remember(viewerId) { mutableStateOf<List<StoryGroup>>(emptyList()) }
+    var storiesLoadConfirmed by remember(viewerId) { mutableStateOf<Boolean?>(null) }
     var folders by remember(viewerId) { mutableStateOf<List<MirrorFolderChip>>(emptyList()) }
     val storyScope = androidx.compose.runtime.rememberCoroutineScope()
     val storyReads = remember(viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
@@ -218,8 +211,6 @@ internal fun MirrorRoot(
     // (web chats-tab.tsx:795 applies the persisted listFilter on load).
     var filter by remember { mutableStateOf(MirrorFilter.All) }
     var filterSeeded by remember { mutableStateOf(false) }
-    val navStyle by session.navStyle.collectAsStateWithLifecycle()
-    val dockIconStyle by app.pulse.ui.DockIconSettings.observe()
     val savedListFilter by session.chatsListFilter.collectAsStateWithLifecycle()
     // R74 - web prefs.reducedMotion: gates the full-screen message effects
     val reducedMotion by session.reducedMotion.collectAsStateWithLifecycle()
@@ -252,6 +243,15 @@ internal fun MirrorRoot(
     // the open room (web startPipChat/closePipChat).
     var pipFor by remember(viewerId, sparkEpoch) { mutableStateOf<Conversation?>(null) }
     var callsOpen by remember { mutableStateOf(false) }
+    var updatesOpen by rememberSaveable(viewerId) { mutableStateOf(false) }
+    LaunchedEffect(tabRequest) {
+        val request = tabRequest ?: return@LaunchedEffect
+        roomOpenRequest = null
+        callsOpen = false
+        updatesOpen = false
+        tab = request
+        onConsumeTabRequest()
+    }
     var channelsOpen by remember { mutableStateOf(false) }
     var newChatOpen by remember { mutableStateOf(false) }
     var composerOpen by remember { mutableStateOf(false) }
@@ -284,6 +284,8 @@ internal fun MirrorRoot(
         when (action) {
             "new_message" -> newChatOpen = true
             "search" -> {
+                callsOpen = false
+                updatesOpen = false
                 tab = MirrorTab.Chats
                 searching = true
             }
@@ -326,8 +328,9 @@ internal fun MirrorRoot(
             composerOpen -> composerOpen = false
             groupOpen -> groupOpen = false
             joinOpen -> joinOpen = false
-            callsOpen -> callsOpen = false
             channelsOpen -> channelsOpen = false
+            callsOpen -> callsOpen = false
+            updatesOpen -> updatesOpen = false
             searching -> {
                 searching = false
                 searchQuery = ""
@@ -413,6 +416,7 @@ internal fun MirrorRoot(
                     val feed = account.stories()
                     currentCoroutineContext().ensureActive()
                     if (storyTicket != null && storyReads.isCurrent(storyTicket)) {
+                        storiesLoadConfirmed = feed.isSuccess
                         feed.getOrNull()?.let { stories = it }
                         if ((feed.exceptionOrNull() as? app.pulse.domain.model.PulseApiException)?.kind in setOf("AUTH", "FORBIDDEN", "NOT_FOUND")) stories = emptyList()
                     }
@@ -688,22 +692,21 @@ internal fun MirrorRoot(
                                 badge = if (g.allSeen) 0 else g.stories.size,
                                 hasPhoto = g.stories.any { it.imagePath != null },
                                 background = g.stories.firstOrNull()?.background ?: g.user?.color ?: "emerald",
+                                authorId = g.user?.id,
                             ),
                         )
                     }
+                }
+                fun openStoryCard(card: MirrorStoryCard) {
+                    val group = if (card.isYou) myGroup else card.authorId?.let { id ->
+                        otherGroups.firstOrNull { it.user?.id == id }
+                    }
+                    if (group != null) viewingStory = group else if (card.isYou) composerOpen = true
                 }
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
                 AnimatedContent(
                     targetState = tab,
-                    modifier = when {
-                        openRoom != null -> Modifier
-                        navStyle.inTopDock -> Modifier.statusBarsPadding().padding(top = 55.dp)
-                        navStyle == PulseNavStyle.RAIL -> Modifier.padding(start = 70.dp)
-                        // Existing bottom lists already reserve the dock inside
-                        // scrolling content, preserving the capsule underlay.
-                        else -> Modifier
-                    },
                     transitionSpec = {
                         val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
                         (
@@ -732,7 +735,8 @@ internal fun MirrorRoot(
                                 searchQuery = ""
                             },
                             onOpenSearch = { searching = true },
-                            onCamera = { composerOpen = true },
+                            onNotifications = { callsOpen = false; updatesOpen = false; tab = MirrorTab.Hub },
+                            pendingRequests = incomingSparks,
                             onKebab = { kebabOpen = true },
                             // R72 - server message search rides the same repository
                             repository = repository,
@@ -754,14 +758,7 @@ internal fun MirrorRoot(
                             },
                             activeFolderId = activeFolderId,
                             onFolder = { activeFolderId = it },
-                            onStory = { card ->
-                                val group = if (card.isYou) myGroup else otherGroups.firstOrNull { it.user?.name == card.label }
-                                if (group != null) {
-                                    viewingStory = group
-                                } else if (card.isYou) {
-                                    composerOpen = true
-                                }
-                            },
+                            onStory = ::openStoryCard,
                             onOpenConversation = { row -> openById(row.id) },
                             onRowOptions = { row -> conversations.firstOrNull { it.id == row.id }?.let { rowOptions = it } },
                             typingIds = typers.map { it.conversationId }.toSet(),
@@ -822,45 +819,63 @@ internal fun MirrorRoot(
                     )
                 }
 
-                if (openRoom == null) MirrorVariableDock(
-                    style = navStyle,
-                    iconStyle = dockIconStyle,
-                    active = tab,
+                if (updatesOpen) {
+                    MirrorSubPageScaffold(
+                        title = "Updates", subtitle = "Stories", onClose = { updatesOpen = false },
+                        onRefresh = { inboxRetry++ },
+                    ) {
+                        androidx.compose.foundation.lazy.LazyColumn(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, bottom = 104.dp),
+                        ) {
+                            item {
+                                androidx.compose.material3.TextButton(onClick = { composerOpen = true }) {
+                                    androidx.compose.material3.Text("Add story")
+                                }
+                            }
+                            if (otherGroups.isEmpty()) item {
+                                val state = when (storiesLoadConfirmed) {
+                                    null -> "Loading stories…"
+                                    false -> "Couldn’t refresh stories. Tap Refresh to try again."
+                                    true -> "No stories from your connections yet."
+                                }
+                                androidx.compose.material3.Text(state, Modifier.padding(vertical = 8.dp), color = BotanicalChrome.text)
+                            }
+                            items(cards.size) { index ->
+                                val card = cards[index]
+                                androidx.compose.foundation.layout.Row(
+                                    Modifier.fillMaxWidth().padding(vertical = 7.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    MirrorStoryCardCell(card) { openStoryCard(card) }
+                                    androidx.compose.material3.TextButton(onClick = { openStoryCard(card) }) {
+                                        androidx.compose.material3.Text(
+                                            if (card.isYou) "My status" else card.name,
+                                            color = BotanicalChrome.text,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (openRoom == null) MirrorDock(
+                    activeTab = tab,
                     unread = activeConversations.sumOf { it.badgeUnreadCount },
-                    sparks = incomingSparks,
-                    // R90 - a dock tab press dismisses the calls/channels
-                    // sub-pages: on web the dock floats above the sub-page and
-                    // every slot navigates; before this round the sub-page
-                    // swallowed the shell and trapped the user on the calls
-                    // page (the report's fatal-mistake complaint). R92 - the archived
-                    // and mentions sub-pages ride the same contract (web dock slots
-                    // navigate away from every hash sub-page).
+                    callsSelected = callsOpen,
+                    updatesSelected = updatesOpen,
                     onTab = {
                         roomOpenRequest = null
                         tab = it
                         callsOpen = false
+                        updatesOpen = false
                         channelsOpen = false
                         archivedOpen = false
                         mentionsOpen = false
                     },
-                    // web: the Calls slot opens the zinc-900 calls sub-page, tab stays
-                    onCalls = { callsOpen = true },
-                    onCompose = { newChatOpen = true },
-                    onSearch = {
-                        roomOpenRequest = null
-                        callsOpen = false
-                        channelsOpen = false
-                        archivedOpen = false
-                        mentionsOpen = false
-                        tab = MirrorTab.Chats
-                        searching = true
-                    },
-                    onSettings = { settingsOpen = true },
-                    modifier = Modifier.align(when {
-                        navStyle.inTopDock -> Alignment.TopCenter
-                        navStyle == PulseNavStyle.RAIL -> Alignment.CenterStart
-                        else -> Alignment.BottomCenter
-                    }),
+                    onCalls = { updatesOpen = false; channelsOpen = false; archivedOpen = false; mentionsOpen = false; callsOpen = true },
+                    onUpdates = { callsOpen = false; channelsOpen = false; archivedOpen = false; mentionsOpen = false; updatesOpen = true },
+                    modifier = Modifier.align(Alignment.BottomCenter),
                 )
 
                 // R69 - the web mini chat window floats over everything
@@ -899,7 +914,7 @@ internal fun MirrorRoot(
                         onJoinCode = { joinOpen = true },
                         // web kebab Contacts -> '#/contacts' (the contacts TAB)
                         onContacts = { tab = MirrorTab.Contacts },
-                        onCalls = { callsOpen = true },
+                        onCalls = { updatesOpen = false; callsOpen = true },
                         onArchived = { archivedOpen = true },
                         onNoteToSelf = { viewerId?.let { openPersonalChat(it) } },
                         onMentions = { mentionsOpen = true },

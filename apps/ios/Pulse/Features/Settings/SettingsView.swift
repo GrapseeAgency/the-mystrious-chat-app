@@ -512,30 +512,12 @@ struct SettingsView: View {
             }
             .padding(.vertical, 4)
 
-            // R4-A item 3 - the navigation architectures (web
-            // nav-registry.ts:51-63; label + hint strings VERBATIM,
-            // `pulse.navStyle.v2` parity key). R14 5-b - the registry is
-            // 13/13; the five ex-desktop idioms render as honest mobile
-            // adaptations (NavDockStyles.swift). Label cards like the
-            // design-language grid; live previews not required.
             VStack(alignment: .leading, spacing: 8) {
-                SettingsDockIconSwatches(
-                    selection: Binding(get: { prefs.dockIconStyle }, set: prefs.setDockIconStyle),
-                    artboard: mirrorAudit,
-                    commandBar: prefs.navStyle == .commandBar
-                )
-                Text("Navigation style")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Text("How the app's dock is laid out - currently \(prefs.navStyle.label).")
-                    .font(.system(size: 11.5))
-                    .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                    .fixedSize(horizontal: false, vertical: true)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
-                    ForEach(PulseNavStyle.allCases, id: \.self) { style in
-                        navStyleCard(style)
-                    }
-                }
+                Text("Navigation")
+                    .font(.subheadline.weight(.semibold))
+                Text("Chats, Calls, Updates and Explore are in the capsule. Profile is the separate button.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
             .padding(.vertical, 4)
 

@@ -28,12 +28,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -59,33 +61,41 @@ internal fun MirrorDock(
     unread: Int,
     onTab: (MirrorTab) -> Unit,
     onCalls: () -> Unit,
-    onFab: () -> Unit,
+    onUpdates: () -> Unit,
+    callsSelected: Boolean = false,
+    updatesSelected: Boolean = false,
     modifier: Modifier = Modifier,
-    incomingSparks: Int = 0,
-    iconStyle: DockIconStyle = DockIconStyle.CLASSIC,
 ) {
+    val inCapsule = !callsSelected && !updatesSelected
     Row(
-        modifier.navigationBarsPadding().padding(horizontal=8.dp,vertical=8.dp)
-            .widthIn(max=480.dp).fillMaxWidth().clip(CircleShape).background(BotanicalChrome.panel)
-            .border(1.dp,BotanicalChrome.border,CircleShape).padding(4.dp),
-        verticalAlignment=Alignment.CenterVertically,
-    ){
-        MirrorDockItem(MirrorTab.Chats,"Home",activeTab==MirrorTab.Chats,unread,onTab,Modifier.weight(1f),iconStyle)
-        MirrorDockItem(MirrorTab.Contacts,"Explore",activeTab==MirrorTab.Contacts,0,onTab,Modifier.weight(1f),iconStyle)
-        Box(Modifier.weight(1f),contentAlignment=Alignment.Center){
-            Box(Modifier.size(48.dp).clip(CircleShape).background(BotanicalChrome.fab)
-                .mirrorPressClick(onClick=onFab),contentAlignment=Alignment.Center){
-                val classic = app.pulse.ui.LocalPulseUiTheme.current == app.pulse.ui.PulseUiTheme.GLASS
-                MirrorLucideIcon(
-                    "LPlus",
-                    tint = if (classic) Color(0xFF21160F) else Color.White,
-                    modifier = Modifier.size(24.dp),
-                    description = "New chat",
-                )
-            }
+        modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)
+            .widthIn(max = 400.dp).fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.weight(1f).clip(CircleShape).background(BotanicalChrome.panel)
+                .border(1.dp, BotanicalChrome.border, CircleShape).padding(horizontal = 5.dp, vertical = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MirrorDockItem(MirrorTab.Chats, "Chats", inCapsule && activeTab == MirrorTab.Chats, unread,
+                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
+            MirrorDockItem(MirrorTab.Chats, "Calls", callsSelected, 0, { onCalls() },
+                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "PPhone")
+            MirrorDockItem(MirrorTab.Chats, "Updates", updatesSelected, 0, { onUpdates() },
+                Modifier.weight(1f), DockIconStyle.CLASSIC, glyph = "LOrbit")
+            MirrorDockItem(MirrorTab.Contacts, "Explore", inCapsule && activeTab == MirrorTab.Contacts, 0,
+                onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
         }
-        MirrorDockItem(MirrorTab.Hub,"Alerts",activeTab==MirrorTab.Hub,incomingSparks,onTab,Modifier.weight(1f),iconStyle)
-        MirrorDockItem(MirrorTab.Profile,"Profile",activeTab==MirrorTab.Profile,0,onTab,Modifier.weight(1f),iconStyle)
+        Box(
+            Modifier.size(50.dp).clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Color(0xFFFA9D5A), Color(0xFFF36429))))
+                .semantics { role = Role.Tab; contentDescription = "Profile"; selected = inCapsule && activeTab == MirrorTab.Profile }
+                .mirrorPressClick(onClick = { onTab(MirrorTab.Profile) }),
+            contentAlignment = Alignment.Center,
+        ) {
+            MirrorPhosphorIcon("PProfile", tint = Color.White, modifier = Modifier.size(24.dp))
+        }
     }
 }
 
@@ -114,6 +124,7 @@ private fun MirrorDockItem(
     onTab: (MirrorTab) -> Unit,
     modifier:Modifier=Modifier,
     iconStyle: DockIconStyle,
+    glyph: String? = null,
 ) {
     val tint by animateColorAsState(
         // R94 - web DockTab truth (nav-router.tsx:426/429): active =
@@ -143,7 +154,6 @@ private fun MirrorDockItem(
         modifier
             .heightIn(min = 54.dp)
             .clip(CircleShape)
-            .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
             .semantics {
                 selected = active
                 role = Role.Tab
@@ -156,7 +166,11 @@ private fun MirrorDockItem(
             Box {
                 val art = Modifier.offset(y = iconLift).size(22.dp)
                     .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
-                MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
+                when (glyph) {
+                    "PPhone" -> MirrorPhosphorIcon(glyph, tint = tint, modifier = art)
+                    "LOrbit" -> MirrorLucideIcon(glyph, tint = tint, modifier = art)
+                    else -> MirrorCapsuleNavigationGlyph(tab, iconStyle, tint, art)
+                }
                 // web badge pop: scale 0.4 -> 1 (bouncy) on appear, swap on change
                 androidx.compose.animation.AnimatedVisibility(
                     visible = badge > 0,

@@ -20,6 +20,7 @@ struct CallsHistoryView: View {
     /// R2-D - web calls-page.tsx `onOpenConversation(item.conversationId)`
     /// parity: the consumer closes the sheet and routes into the chat.
     var onOpenConversation: ((String) -> Void)? = nil
+    var embedded = false
 
     @State private var loading = true
     @State private var refreshTicket = UUID()
@@ -73,8 +74,8 @@ struct CallsHistoryView: View {
             .navigationTitle("Calls")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Done") { dismiss() }
+                if !embedded {
+                    ToolbarItem(placement: .cancellationAction) { Button("Done") { dismiss() } }
                 }
             }
             .refreshable { await refresh() }

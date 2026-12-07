@@ -324,7 +324,6 @@ internal fun MirrorSettingsScreen(
     val textSizeSaveFailed by session.textSizeSaveFailed.collectAsState()
     val photoDownloadSaveFailed by session.photoDownloadSaveFailed.collectAsState()
     val motionSaveFailed by session.motionSaveFailed.collectAsState()
-    val navStyle by session.navStyle.collectAsState()
     val darkOverride by session.darkOverride.collectAsState()
     val draftSnapshots by repository.observeDrafts().collectAsState(initial = null)
     val drafts = draftSnapshots?.filterValues { it.isNotBlank() }
@@ -540,7 +539,6 @@ internal fun MirrorSettingsScreen(
                             appearanceSaveFailed = appearanceSaveFailed,
                             animationIntensity=animationIntensity,motionSaveFailed=motionSaveFailed,
                             onIntensity=session::setAnimationIntensity,
-                            navStyle = navStyle,
                             fxMode = prefs.fxWebglMode,
                             onColorMode = { value -> session.setDarkOverride(value) },
                             onFxMode = { savePrefs(WirePulsePrefs(fxWebglMode = it)) },
@@ -627,24 +625,7 @@ internal fun MirrorSettingsScreen(
                 },
                 onDismiss = { pickerMenu = null },
             )
-            "nav-style" -> MirrorSettingsMenu(
-                title = "Navigation style",
-                width = 288.dp,
-                rows = NAV_STYLES.map { (id, meta) ->
-                    MirrorSettingsMenuRow(
-                        meta.second,
-                        meta.first,
-                        if (navStyle == id) "check" else meta.third,
-                        id.id,
-                    )
-                },
-                footnote = null,
-                onPick = { id ->
-                    NAV_STYLES.firstOrNull { it.first.id == id }?.let { session.setNavStyle(it.first) }
-                    pickerMenu = null
-                },
-                onDismiss = { pickerMenu = null },
-            )
+
         }
     }
 }
@@ -1433,7 +1414,6 @@ private fun AppearanceSection(
     animationIntensity:String,
     motionSaveFailed:Boolean,
     onIntensity:(String)->Unit,
-    navStyle: PulseNavStyle,
     fxMode: String,
     onColorMode: (String) -> Unit,
     onFxMode: (String) -> Unit,
@@ -1443,17 +1423,6 @@ private fun AppearanceSection(
     onRestoreAppearance: () -> Unit,
 ) {
     val themeMeta = UI_THEMES.firstOrNull { it.first == uiTheme } ?: UI_THEMES[0]
-    val navMeta = NAV_STYLES.firstOrNull { it.first == navStyle } ?: NAV_STYLES[0]
-    val iconContext = LocalContext.current
-    val iconStyle by app.pulse.ui.DockIconSettings.observe()
-
-    SettingsGroup("Icon styles") {
-        SettingsPickerBlock("LCircleEllipsis", "Navigation icons", "Change the tab symbols without changing what they open.") {
-            SettingsDockIconSwatches(iconStyle, capsule = navStyle == PulseNavStyle.CAPSULE) {
-                app.pulse.ui.DockIconSettings.choose(iconContext, it)
-            }
-        }
-    }
     SettingsGroup("Color mode") {
         SettingsPickerBlock(
             glyph = when (darkOverride) {
@@ -1510,16 +1479,7 @@ private fun AppearanceSection(
     }
 
     SettingsGroup("Navigation") {
-        SettingsPickerRow(
-            glyph = navMeta.second.third,
-            title = "Navigation style",
-            caption = "${NAV_HINTS[navMeta.first]} - ${navMeta.second.third} zone",
-            value = navMeta.second.first,
-            onClick = { onMenu("nav-style") },
-        )
-        SettingsFooterNote(
-            "Thirteen architectures are available - switching applies to the shell navigation immediately.",
-        )
+        SettingsFooterNote("Chats, Calls, Updates and Explore are in the capsule. Profile is the separate button.")
     }
 
     SettingsGroup("Ambient field") {

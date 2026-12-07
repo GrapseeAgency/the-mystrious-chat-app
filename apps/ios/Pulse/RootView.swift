@@ -43,7 +43,6 @@ struct RootView: View {
     // R4-A item 3 - the mirrored navigation style. prefs owns the persisted
     // value; RootView mirrors it on attach + onChange (the uiTheme pattern)
     // and the dock switch renders the matching layout renderer.
-    @State private var navStyle: PulseNavStyle = .capsule
     // Dock nav surfaces - every dock button now opens something real.
     @State private var newChatOpen = false
     @State private var settingsOpen = false
@@ -51,6 +50,7 @@ struct RootView: View {
     // R3-A item 9 - the dock More menu carries a Calls row that opens the
     // real call-history page (same surface the chats header hosts).
     @State private var callsOpen = false
+    @State private var updatesOpen = false
     // Wave 2 - dock More → Saved opens the real saved library (spec §1 row 14);
     // the old create-self-chat detour is gone.
     @State private var savedLibraryOpen = false
@@ -232,7 +232,6 @@ struct RootView: View {
             appLock.onEmergencyDisable = { prefs.setAppLockEnabled(false) }
             // R4-A item 3 - mirror the nav style on attach (onChange below
             // keeps the mirror live after Appearance picks).
-            navStyle = prefs.navStyle
             // System Reduce Motion AND the in-app reducedMotion pref both calm
             // the ambient particles (the prefs toggle PATCHes to the server).
             session.particles.reduceMotionDisabled = quietDecorations
@@ -297,11 +296,6 @@ struct RootView: View {
         .onChange(of: prefs.uiTheme) { _, theme in
             PulseTheme.activeUiTheme = theme
         }
-        // R4-A item 3 - RootView mirrors prefs.navStyle on change so every
-        // dock channel (bottom/top/leading) re-renders with the pick.
-        .onChange(of: prefs.navStyle) { _, style in
-            navStyle = style
-        }
         .onChange(of:quietDecorations,initial:true){_,quiet in
             session.particles.reduceMotionDisabled=quiet
         }
@@ -334,6 +328,7 @@ struct RootView: View {
         // exact pulse://room path (fetch detail → Chats tab → open room).
         .onDisappear { session.setShellReadObscured(true); cancelLinkedRoom() }
         .onChange(of: session.sessionGeneration) { _, _ in
+            updatesOpen = false
             cancelLinkedRoom()
             // Section 14 item 4 - every ROOT presentation retires with the
             // session that presented it. The tab panels already rebuild under
@@ -394,50 +389,55 @@ struct RootView: View {
     /// reduced motion → fade only.
     private var tabPanels: some View {
         ZStack {
-            switch tab {
-            case .chats:
-                ChatsView(
-                    session: session,
-                    prefs: prefs,
-                    onGoContacts: { switchTab(.contacts) },
-                    onGoProfile: { switchTab(.profile) },
-                    // R25 - the dock More menu lives in the chats header now.
-                    onGoSaved: { savedLibraryOpen = true },
-                    onGoStories: { storiesOpen = true },
-                    onGoSettings: { settingsOpen = true },
-                    isActive: tab == .chats,
-                )
-                .transition(panelTransition)
-            case .calls:
-                // Reference dock: Call is a real tab now (was a More sheet).
-                CallsHistoryView(session: session, onOpenConversation: { conversationId in
-                    switchTab(.chats)
-                    session.pendingLinkedRoomId = conversationId
-                })
-                .transition(panelTransition)
-            case .hub:
-                AnuxeveNotificationsView(session:session,onOpenRoom:{room in
-                    switchTab(.chats);session.requestOpenRoom(room)
-                }).id(session.sessionGeneration).transition(panelTransition)
-            case .contacts:
-                ContactsView(session: session, onOpenRoom: { conversation in
-                    guard tab == .contacts else { return }
-                    switchTab(.chats)
-                    session.requestOpenRoom(conversation)
-                })
-                .transition(panelTransition)
-            case .profile:
-                ProfileView(
-                    session: session,
-                    prefs: prefs,
-                    // R39 - the profile corner menu hands off to the real
-                    // Hub tab and the Settings sheet (web ProfileMoreMenu).
-                    onOpenHub: { switchTab(.hub) },
-                    onOpenSettings: { settingsOpen = true },
-                    showStoryAudienceEditor: !settingsOpen,
-                )
-                    .id(session.sessionGeneration)
+            if updatesOpen {
+                StoriesView(session: session, embedded: true)
+            } else {
+                switch tab {
+                case .chats:
+                    ChatsView(
+                        session: session,
+                        prefs: prefs,
+                        onGoContacts: { switchTab(.contacts) },
+                        onGoProfile: { switchTab(.profile) },
+                        // R25 - the dock More menu lives in the chats header now.
+                        onGoSaved: { savedLibraryOpen = true },
+                        onGoStories: { storiesOpen = true },
+                        onGoNotifications: { switchTab(.hub) },
+                        onGoSettings: { settingsOpen = true },
+                        isActive: tab == .chats,
+                    )
                     .transition(panelTransition)
+                case .calls:
+                    // Reference dock: Call is a real tab now (was a More sheet).
+                    CallsHistoryView(session: session, onOpenConversation: { conversationId in
+                        switchTab(.chats)
+                        session.pendingLinkedRoomId = conversationId
+                    }, embedded: true)
+                    .transition(panelTransition)
+                case .hub:
+                    AnuxeveNotificationsView(session:session,onOpenRoom:{room in
+                        switchTab(.chats);session.requestOpenRoom(room)
+                    }).id(session.sessionGeneration).transition(panelTransition)
+                case .contacts:
+                    ContactsView(session: session, onOpenRoom: { conversation in
+                        guard tab == .contacts else { return }
+                        switchTab(.chats)
+                        session.requestOpenRoom(conversation)
+                    })
+                    .transition(panelTransition)
+                case .profile:
+                    ProfileView(
+                        session: session,
+                        prefs: prefs,
+                        // R39 - the profile corner menu hands off to the real
+                        // Hub tab and the Settings sheet (web ProfileMoreMenu).
+                        onOpenHub: { switchTab(.hub) },
+                        onOpenSettings: { settingsOpen = true },
+                        showStoryAudienceEditor: !settingsOpen,
+                    )
+                        .id(session.sessionGeneration)
+                        .transition(panelTransition)
+                }
             }
         }
         // R14 5-b - edge-swipe tab switching (web main-shell.tsx :337-377):
@@ -458,10 +458,10 @@ struct RootView: View {
     private var edgeSwipeGesture: some Gesture {
         DragGesture(minimumDistance: 50)
             .onEnded { value in
-                guard !reduceMotion, !session.roomVisible, !appLock.needsLock else { return }
+                guard !reduceMotion, !updatesOpen, !session.roomVisible, !appLock.needsLock else { return }
                 guard abs(value.translation.height) < 45,
                       abs(value.translation.width) > 60 else { return }
-                let order:[PulseTab] = [.chats,.contacts,.hub,.profile]
+                let order:[PulseTab] = [.chats,.calls,.contacts,.profile]
                 guard let index = order.firstIndex(of: tab) else { return }
                 let next = value.translation.width < 0 ? index + 1 : index - 1
                 guard order.indices.contains(next) else { return }
@@ -553,43 +553,15 @@ struct RootView: View {
                     .id(session.sessionGeneration)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                // Reserve the dock's footprint so lists always clear it
-                // (zero while a chat room owns the screen - dock hidden;
-                // zero for top/side styles - they reserve their own
-                // R4-A channels below).
-                Color.clear.frame(height: dockBottomReserve)
-            }
-            // R4-A item 3 - the floating-top channel: the glass bar lives
-            // IN the top inset so every screen (lists, room chrome) clears
-            // it through the same mechanism the bottom dock reserve uses.
-            // Zero while a room owns the screen.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if !session.roomVisible, navStyle.zone == .top {
-                    topDock
-                        .transition(.move(edge: .top).combined(with: .opacity))
-                } else {
-                    Color.clear.frame(height: 0)
-                }
-            }
-            // R4-A item 3 - the rail channel: a persistent left rail; all
-            // content insets right of it. Zero while a room owns the screen
-            // (dock auto-hide in room, unchanged).
-            .safeAreaInset(edge: .leading, spacing: 0) {
-                if !session.roomVisible, navStyle.zone == .side {
-                    RailDock(context: dockContext, active: tab)
-                        .transition(.move(edge: .leading).combined(with: .opacity))
-                } else {
-                    Color.clear.frame(width: 0, height: 0)
-                }
-            }
-            .overlay(alignment: .bottom) {
                 if !session.roomVisible {
-                    bottomDock
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                    MirrorDock(active: updatesOpen ? nil : tab, unread: session.dockUnreadCount,
+                               onTab: switchTab, onUpdates: {
+                        session.noteRoomNavigationIntent()
+                        cancelLinkedRoom()
+                        updatesOpen = true
+                    })
                 }
             }
-            .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: session.roomVisible)
-            .animation(reduceMotion ? nil : .pulse(.pulseSoft, reduceMotion: reduceMotion), value: navStyle)
             .overlay {
                 ToastHostView(center: session.toasts)
             }
@@ -705,15 +677,6 @@ struct RootView: View {
                     openLinkedRoom(conversationId)
                 },
             )
-            // R4-A item 3 - the PiP host rides the SAME nav channels: panes
-            // keep their internal top/bottom reserves but must also clear
-            // the floating-top bar and the rail.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                Color.clear.frame(height: pipTopReserve)
-            }
-            .safeAreaInset(edge: .leading, spacing: 0) {
-                Color.clear.frame(width: pipLeadingReserve)
-            }
         }
     }
 
@@ -745,118 +708,12 @@ struct RootView: View {
     }
 
     private func switchTab(_ target: PulseTab) {
+        updatesOpen = false
         session.noteRoomNavigationIntent()
         cancelLinkedRoom()
         guard target != tab else { return }
         navDirection = target.rawValue > tab.rawValue ? 1 : -1
         tab = target
-    }
-
-    // ── R4-A item 3 - nav-style geometry + dock dispatch ────
-
-    /// The shared dock state/actions - every style renderer consumes THIS
-    /// (web TabProps + onContextAction parity); RootView keeps owning the
-    /// sheets and bridges behind every closure.
-    private var dockContext: PulseDockContext {
-        PulseDockContext(
-            unread: session.dockUnreadCount,
-            dark: isDark,
-            reduceMotion: reduceMotion,
-            onTab: { switchTab($0) },
-            onCompose: { newChatOpen = true },
-            onSettings: { settingsOpen = true },
-            onSearch: { session.requestChatsSearch() },
-            onCalls: { callsOpen = true },
-            onSaved: { savedLibraryOpen = true },
-            onStories: { storiesOpen = true },
-            // R50-c - Hub joins the dock menu (tab jump, same as the dock tab).
-            onHub: { switchTab(.hub) },
-            incomingSparks: session.incomingSparkCount,
-            iconStyle: prefs.dockIconStyle,
-        )
-    }
-
-    /// Bottom-zone styles reserve the dock's footprint; floating-top and rail
-    /// reserve nothing at the bottom - they occupy their own top/leading
-    /// channels instead. Radial is the overlay FAB: it floats above the
-    /// bottom edge, so the SAME footprint applies. EMB-I - the reserve is
-    /// the list contentPadding: content slides behind the floating pill and
-    /// rests ~96pt clear of the screen bottom (dock 64 + float 14 + air).
-    private var dockBottomReserve: CGFloat {
-        if session.roomVisible { return 0 }
-        switch navStyle.zone {
-        case .bottom, .overlay: return 96
-        default: return 0
-        }
-    }
-
-    /// PiP clearances - mirror the visible nav channels so panes never
-    /// slide under the floating-top bar or the rail.
-    private var pipTopReserve: CGFloat {
-        (!session.roomVisible && navStyle.zone == .top) ? PulseDockMetrics.topBarHeight : 0
-    }
-
-    private var pipLeadingReserve: CGFloat {
-        (!session.roomVisible && navStyle.zone == .side) ? PulseDockMetrics.railWidth : 0
-    }
-
-    /// R14 5-b - the top-zone channel dispatch: the floating-top bar stays
-    /// byte-as-is; the command-bar strip joins it (both live in the top
-    /// inset so every screen clears them through the same mechanism).
-    @ViewBuilder
-    private var topDock: some View {
-        switch navStyle {
-        case .commandBar:
-            CommandBarDock(context: dockContext, active: tab)
-        default:
-            FloatingTopDock(context: dockContext, active: tab)
-        }
-    }
-
-    /// The bottom-zone dock host - capsule stays byte-as-is (brief), the
-    /// other bottom styles are the R4-A renderers over the shared context.
-    /// R14 5-b - floating-dock / radial / gesture / contextual-dock join as
-    /// the honest mobile adaptations of the remaining web idioms.
-    @ViewBuilder
-    private var bottomDock: some View {
-        switch navStyle {
-        case .capsule:
-            CapsuleDock(
-                session: session,
-                dark: isDark,
-                reduceMotion: reduceMotion,
-                iconStyle: prefs.dockIconStyle,
-                tab: tab,
-                onTab: { switchTab($0) },
-                onCompose: { newChatOpen = true },
-                onSettings: { settingsOpen = true },
-                onSaved: { savedLibraryOpen = true },
-                onStories: { storiesOpen = true },
-                onCalls: { callsOpen = true },
-                onHub: { switchTab(.hub) },
-            )
-        case .floatingTop, .commandBar, .rail:
-            // Top/side styles render in their own inset channels.
-            Color.clear.frame(height: 0)
-        case .floatingDock:
-            FloatingDockDock(context: dockContext, active: tab)
-        case .pill:
-            PillNavDock(context: dockContext, active: tab)
-        case .bottomBar:
-            BottomBarDock(context: dockContext, active: tab)
-        case .tabBar:
-            TabBarDock(context: dockContext, active: tab)
-        case .floatingTabBar:
-            FloatingTabBarDock(context: dockContext, active: tab)
-        case .island:
-            IslandDock(context: dockContext, active: tab)
-        case .radial:
-            RadialDock(context: dockContext, active: tab)
-        case .gesture:
-            GestureDock(context: dockContext, active: tab)
-        case .contextualDock:
-            ContextualDock(context: dockContext, active: tab)
-        }
     }
 
     // ── Wave 6 deep links (F-DL) ─────────────────────────────

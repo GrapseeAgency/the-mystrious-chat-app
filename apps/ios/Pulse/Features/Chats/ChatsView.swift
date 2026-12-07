@@ -89,6 +89,7 @@ struct ChatsView: View {
     // R25 - the dock More menu lives in the chats header now.
     var onGoSaved: () -> Void = {}
     var onGoStories: () -> Void = {}
+    var onGoNotifications: () -> Void = {}
     var onGoSettings: () -> Void = {}
     /// Whether this tab is the visible one (dock-level tab switch).
     var isActive: Bool = true
@@ -395,6 +396,7 @@ struct ChatsView: View {
                         PulseHaptics.tap()
                         onGoStories()
                     },
+                    onNotifications: onGoNotifications,
                     onSaved: { onGoSaved() },
                     onSettings: { onGoSettings() },
                     onStartSearch: {
@@ -932,6 +934,7 @@ private struct ChatsHeaderBar: View {
     let onGoContacts: () -> Void
     let onPhone: () -> Void
     let onStories: () -> Void
+    let onNotifications: () -> Void
     let onSaved: () -> Void
     let onSettings: () -> Void
     let onStartSearch: () -> Void
@@ -955,10 +958,17 @@ private struct ChatsHeaderBar: View {
                 }
                 .accessibilityLabel("Start searching")
 
-                EmberGlassCircleButton(systemImage: "camera") {
-                    onStories()
+                EmberGlassCircleButton(systemImage: "bell") {
+                    PulseHaptics.tap()
+                    onNotifications()
                 }
-                .accessibilityLabel("New story")
+                .overlay(alignment: .topTrailing) {
+                    if session.incomingSparkCount > 0 {
+                        Circle().fill(.red).frame(width: 7, height: 7).padding(6).allowsHitTesting(false)
+                    }
+                }
+                .accessibilityLabel("Notifications")
+                .accessibilityValue(session.incomingSparkCount > 0 ? "\(session.incomingSparkCount) pending requests" : "")
 
                 Menu {
                     Button {

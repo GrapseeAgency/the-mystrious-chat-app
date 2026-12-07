@@ -88,10 +88,11 @@ internal fun MirrorVariableDock(
     onSearch: () -> Unit,
     onSettings: () -> Unit,
     onCalls: () -> Unit,
+    onUpdates: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     if (style == PulseNavStyle.CAPSULE) {
-        MirrorDock(active, unread, onTab, onCalls, onCompose, modifier, sparks, iconStyle)
+        MirrorDock(active, unread, onTab, onCalls, onUpdates = onUpdates, modifier = modifier)
         return
     }
     val current = destinations.first { it.tab == active }
