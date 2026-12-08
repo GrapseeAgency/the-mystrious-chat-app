@@ -8,10 +8,10 @@ class PairedCaptureChecks(unittest.TestCase):
     def setUp(self):
         self.case = {"request_id": "case", "evaluation_unit": "unit", "timestamp": "2026-12-01T00:00:00Z",
                      "language": "bn", "tenure": "new", "judgments": {"a": 4, "b": 0}, "forbidden": []}
-        self.pair = {"schema": "updates-reranker-pair-v1", "featureVersion": "updates-features-v1",
-                     "authors": {"a": "alice", "b": "betty"},
+        self.pair = {"schema": "updates-reranker-pair-v2", "featureVersion": "updates-features-v1",
+                     "authors": {"a": "alice", "b": "betty"}, "candidateArtifactSHA256": "a" * 64,
                      "baseline": {"rankVersion": "hybrid-v4", "candidates": ["a", "b"], "ranking": ["b", "a"]},
-                     "candidate": {"rankVersion": "learned-v4-hash", "candidates": ["a", "b"], "ranking": ["a", "b"]}}
+                     "candidate": {"rankVersion": "learned-v4-" + "a" * 16, "candidates": ["a", "b"], "ranking": ["a", "b"]}}
 
     def test_preserves_labels_and_ignores_missing_latency(self):
         output, _ = make_row(self.case, self.pair)
@@ -26,5 +26,10 @@ class PairedCaptureChecks(unittest.TestCase):
 
     def test_capture_cannot_smuggle_extra_features_or_body(self):
         self.pair["features"] = {"a": [1]}
+        with self.assertRaises(ValueError):
+            make_row(self.case, self.pair)
+
+    def test_full_digest_must_agree_with_candidate_version(self):
+        self.pair["candidateArtifactSHA256"] = "b" * 64
         with self.assertRaises(ValueError):
             make_row(self.case, self.pair)

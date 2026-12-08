@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compare two measured Updates rankings on one frozen set. No fabricated labels."""
 import argparse
+import hashlib
 from collections import defaultdict
 from datetime import datetime
 import json
-from updates_rank_gate import METRICS, LANGUAGE, OPAQUE, assess, paired, load_policy, read_json
+from updates_rank_gate import METRICS, LANGUAGE, OPAQUE, assess, paired, load_policy, read_json, verify_evidence
 from math import isfinite, log2
 from statistics import mean
 
@@ -89,14 +90,16 @@ def aggregate(values):
     return out
 
 
-def evaluate(path, holdout_start, holdout_end=None, policy=None):
+def evaluate(path, holdout_start, holdout_end=None, policy=None, evidence_inputs=None):
     seen = set()
     cohorts = defaultdict(lambda: {"baseline": [], "candidate": []})
-    with open(path, encoding="utf-8") as f:
-        for line_index, line in enumerate(iter(lambda: f.readline(500_001), ""), 1):
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for line_index, line in enumerate(iter(lambda: f.readline(500_001), b""), 1):
             require(line_index <= MAX_ROWS, "too many rows for a single bounded evaluation")
             require(len(line) <= 500_000, f"row {line_index} too large")
-            row = read_json(line)
+            digest.update(line)
+            row = read_json(line.decode("utf-8"))
             request = row["request_id"]
             stamp = datetime.fromisoformat(row["timestamp"])
             require(isinstance(request, str) and OPAQUE.fullmatch(request) and request not in seen,
@@ -138,7 +141,12 @@ def evaluate(path, holdout_start, holdout_end=None, policy=None):
             if candidate[k] is not None and baseline[k] is not None
         }
     if policy is not None:
+        require(evidence_inputs is not None and holdout_end is not None, "promotion requires full evidence binding")
+        receipt, artifact, reviewed_policy_sha = evidence_inputs
+        bound = verify_evidence(receipt, artifact, digest.hexdigest(), len(seen), reviewed_policy_sha,
+                                holdout_start, holdout_end)
         report["promotion"] = assess(report, cohorts, policy)
+        report["promotion"]["evidence"] = bound
     else:
         for name, sides in report.items():
             sides["paired"] = paired(cohorts[name])
@@ -151,6 +159,9 @@ def main():
     ap.add_argument("--holdout-start", required=True, help="ISO-8601 UTC training cutoff; inclusive")
     ap.add_argument("--holdout-end", help="ISO-8601 exclusive end; required for promotion assessment")
     ap.add_argument("--promotion-policy", help="Explicit thresholds and required language inventory")
+    ap.add_argument("--policy-sha256", help="SHA-256 previously recorded when the policy was reviewed")
+    ap.add_argument("--holdout-receipt", help="Receipt from the private holdout assembler")
+    ap.add_argument("--candidate-artifact", help="Exact candidate model used for the paired captures")
     args = ap.parse_args()
     try:
         cutoff = datetime.fromisoformat(args.holdout_start)
@@ -158,8 +169,15 @@ def main():
         end = datetime.fromisoformat(args.holdout_end) if args.holdout_end else None
         require(end is None or (end.tzinfo is not None and end > cutoff), "invalid holdout end")
         require(not args.promotion_policy or end is not None, "promotion assessment requires a frozen end")
-        policy = load_policy(args.promotion_policy) if args.promotion_policy else None
-        report = evaluate(args.input_jsonl, cutoff, end, policy)
+        evidence_args = (args.policy_sha256, args.holdout_receipt, args.candidate_artifact)
+        if args.promotion_policy:
+            require(all(evidence_args), "promotion requires a reviewed policy digest, holdout receipt, and candidate artifact")
+            policy, policy_sha = load_policy(args.promotion_policy, args.policy_sha256)
+            evidence = (args.holdout_receipt, args.candidate_artifact, policy_sha)
+        else:
+            require(not any(evidence_args), "evidence flags require a promotion policy")
+            policy, evidence = None, None
+        report = evaluate(args.input_jsonl, cutoff, end, policy, evidence)
     except (ValueError, TypeError, KeyError, OSError) as exc:
         ap.exit(2, f"Invalid evaluation input: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))

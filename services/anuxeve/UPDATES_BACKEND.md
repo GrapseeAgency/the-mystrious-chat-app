@@ -182,3 +182,24 @@ retrieval order, unsupported fields, and existing output files. It writes
 a private output plus a receipt with the SHA-256 and model versions, not
 the underlying IDs or labels. Use that output with the existing evaluator.
 A paired reranker capture cannot establish improvement in candidate retrieval.
+
+### Bind the artifacts reviewed
+
+Paired capture v2 includes the candidate artifact's full SHA-256. Preserve the
+assembler's JSON receipt privately (redirect its standard output to the
+receipt file). For promotion assessment, additionally pass the exact reviewed
+policy digest, holdout receipt, and candidate artifact:
+
+```sh
+python tools/evaluate_updates_rank.py HOLDOUT.jsonl \
+  --holdout-start START_ISO_UTC --holdout-end END_ISO_UTC \
+  --promotion-policy POLICY.json --policy-sha256 REVIEWED_SHA256 \
+  --holdout-receipt RECEIPT.json --candidate-artifact MODEL.json
+```
+
+The evaluator hashes the holdout bytes as it reads them and refuses altered
+holdout bytes, inconsistent capture versions, different model bytes, and
+policy edits after review. A qualifying report includes the exact digests and
+holdout interval. This is artifact identity, not proof of human judgment
+provenance or authorization. Never commit any private holdout, archive,
+or policy with sensitive notes. The tool still cannot activate a model.

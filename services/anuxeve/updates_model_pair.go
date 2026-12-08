@@ -64,7 +64,8 @@ func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, s
 	// No timing here: reusing retrieval makes a pair excellent ranking
 	// evidence but not two measurements of actual request latency.
 	return json.NewEncoder(out).Encode(map[string]any{
-		"schema": "updates-reranker-pair-v1", "featureVersion": updatesFeatureVersion, "authors": authors,
+		"schema": "updates-reranker-pair-v2", "featureVersion": updatesFeatureVersion, "authors": authors,
+		"candidateArtifactSHA256": model.payloadSHA,
 		"baseline":  updatesCapturedArm{updatesRankVersion, ids, baselineRanking},
 		"candidate": updatesCapturedArm{version, ids, candidateRanking},
 	})

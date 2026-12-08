@@ -1,5 +1,7 @@
 """Conservative, offline eligibility report. Not a serving or rollout control."""
 from collections import defaultdict
+import hashlib
+import hmac
 import json
 from math import sqrt
 import re
@@ -8,6 +10,11 @@ from statistics import mean, NormalDist
 METRICS = ("ndcg10", "recall100", "recall_pool", "bpref", "judged_coverage10", "unique_authors10", "slot_fill10")
 LANGUAGE = re.compile(r"mixed|[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}")
 OPAQUE = re.compile(r"[A-Za-z0-9_-]{1,128}")
+SHA256 = re.compile(r"[a-f0-9]{64}")
+
+
+def is_digest(value):
+    return isinstance(value, str) and SHA256.fullmatch(value) is not None
 
 
 def require(condition, message):
@@ -53,11 +60,19 @@ def paired(sides, z=1.959963984540054):
     return result
 
 
-def load_policy(path):
-    with open(path, encoding="utf-8") as f:
-        raw = f.read(20_001)
-    require(len(raw) <= 20_000, "promotion policy is oversized")
-    p = read_json(raw)
+def read_bounded(path, limit):
+    with open(path, "rb") as handle:
+        data = handle.read(limit + 1)
+    require(0 < len(data) <= limit, "empty or oversized evidence artifact")
+    return data
+
+
+def load_policy(path, expected_sha256):
+    raw = read_bounded(path, 20_000)
+    actual = hashlib.sha256(raw).hexdigest()
+    require(is_digest(expected_sha256) and hmac.compare_digest(actual, expected_sha256),
+            "policy does not match the reviewed digest")
+    p = read_json(raw.decode("utf-8"))
     numeric = {"min_units": (30, 50_000), "min_latency_samples": (30, 50_000), "min_privacy_fixture_units": (1, 50_000),
                "min_judgment_coverage": (0.5, 1), "max_p95_ms": (1, 30_000),
                "max_p95_delta_ms": (0, 10_000), "overall_ndcg_gain": (0, 1)}
@@ -75,7 +90,36 @@ def load_policy(path):
     require(isinstance(drops, dict) and set(drops) == set(METRICS), "every metric needs an explicit tolerance")
     require(all(type(v) in (int, float) and 0 <= v <= (10 if k == "unique_authors10" else 1)
                 for k, v in drops.items()), "invalid allowed drop")
-    return p
+    return p, actual
+
+
+def verify_evidence(receipt_path, artifact_path, actual_holdout_sha, case_count, policy_sha, start, end):
+    receipt = read_json(read_bounded(receipt_path, 4096).decode("utf-8"))
+    require(isinstance(receipt, dict) and set(receipt) == {
+        "schema", "cases", "holdout_sha256", "feature_version", "baseline_version",
+        "candidate_version", "candidate_artifact_sha256",
+    } and receipt["schema"] == "updates-holdout-receipt-v2", "invalid holdout receipt")
+    require(type(receipt["cases"]) is int and receipt["cases"] == case_count
+            and is_digest(receipt["holdout_sha256"])
+            and hmac.compare_digest(receipt["holdout_sha256"], actual_holdout_sha), "holdout does not match capture receipt")
+    artifact = read_bounded(artifact_path, 16_384)
+    model_sha = hashlib.sha256(artifact).hexdigest()
+    require(is_digest(receipt["candidate_artifact_sha256"]) and hmac.compare_digest(receipt["candidate_artifact_sha256"], model_sha)
+            and receipt["candidate_version"] == "learned-v4-" + model_sha[:16], "candidate artifact does not match capture receipt")
+    model = read_json(artifact.decode("utf-8"))
+    require(isinstance(model, dict) and set(model) == {"schema", "beneficial", "unwanted"}
+            and model["schema"] == receipt["feature_version"] == "updates-features-v1", "incompatible candidate artifact")
+    for name in ("beneficial", "unwanted"):
+        weights = model[name]
+        require(isinstance(weights, list) and len(weights) == 8
+                and all(type(w) in (float, int) and -20 <= w <= 20 for w in weights), "invalid candidate weights")
+    baseline = receipt["baseline_version"]
+    require(isinstance(baseline, str) and baseline == "hybrid-v4", "unexpected paired baseline version")
+    return {"schema": "updates-ranking-review-evidence-v1", "holdout_sha256": actual_holdout_sha,
+            "policy_sha256": policy_sha, "candidate_artifact_sha256": model_sha,
+            "feature_version": receipt["feature_version"], "baseline_version": baseline,
+            "candidate_version": receipt["candidate_version"], "cases": case_count,
+            "holdout_start": start.isoformat(), "holdout_end": end.isoformat()}
 
 
 def assess(report, raw_cohorts, policy):

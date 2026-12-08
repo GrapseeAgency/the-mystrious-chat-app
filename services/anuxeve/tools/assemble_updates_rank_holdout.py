@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from evaluate_updates_rank import ids, metric
-from updates_rank_gate import LANGUAGE, OPAQUE, read_json, require
+from updates_rank_gate import LANGUAGE, OPAQUE, is_digest, read_json, require
 
 MAX_ROWS = 50_000
 MAX_LINE_BYTES = 500_000
@@ -61,8 +61,9 @@ def load_cases(path):
 
 
 def make_row(case, pair):
-    require(isinstance(pair, dict) and set(pair) == {"schema", "featureVersion", "authors", "baseline", "candidate"}
-            and pair["schema"] == "updates-reranker-pair-v1" and identifier(pair["featureVersion"]),
+    require(isinstance(pair, dict) and set(pair) == {"schema", "featureVersion", "authors", "baseline", "candidate", "candidateArtifactSHA256"}
+            and pair["schema"] == "updates-reranker-pair-v2" and identifier(pair["featureVersion"])
+            and is_digest(pair["candidateArtifactSHA256"]),
             "invalid paired-capture format")
     authors = pair["authors"]
     require(isinstance(authors, dict) and all(identifier(k) and identifier(v) for k, v in authors.items()),
@@ -84,7 +85,9 @@ def make_row(case, pair):
     require(output["baseline"]["candidates"] == output["candidate"]["candidates"],
             "reranker comparisons must preserve retrieval order")
     require(versions[0] != versions[1], "no candidate ranker was applied")
-    return output, (pair["featureVersion"], *versions)
+    model_digest = pair["candidateArtifactSHA256"]
+    require(versions[1] == "learned-v4-" + model_digest[:16], "candidate version does not match its full digest")
+    return output, (pair["featureVersion"], *versions, model_digest)
 
 
 def assemble(judgments, captures, destination):
@@ -115,7 +118,10 @@ def assemble(judgments, captures, destination):
     finally:
         if temporary is not None:
             os.unlink(temporary)
-    return {"cases": count, "sha256": digest.hexdigest(), "versions": versions}
+    feature, baseline, candidate, model_digest = versions
+    return {"schema": "updates-holdout-receipt-v2", "cases": count, "holdout_sha256": digest.hexdigest(),
+            "feature_version": feature, "baseline_version": baseline, "candidate_version": candidate,
+            "candidate_artifact_sha256": model_digest}
 
 
 def main():

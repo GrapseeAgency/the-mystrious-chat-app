@@ -55,6 +55,7 @@ type updatesLinearRankModel struct {
 	Beneficial []float64 `json:"beneficial"`
 	Unwanted   []float64 `json:"unwanted"`
 	payloadID  string
+	payloadSHA string
 }
 
 func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
@@ -85,7 +86,8 @@ func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
 		!validUpdatesWeights(m.Beneficial) || !validUpdatesWeights(m.Unwanted) {
 		return nil
 	}
-	m.payloadID = "learned-v4-" + hex.EncodeToString(sum[:])[:16]
+	m.payloadSHA = hex.EncodeToString(sum[:])
+	m.payloadID = "learned-v4-" + m.payloadSHA[:16]
 	return &m
 }
 func validUpdatesWeights(w []float64) bool {
