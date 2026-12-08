@@ -343,6 +343,23 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
+	// A previously accepted action is the reporter's own receipt, even if
+	// they can no longer see the target. New reports still require access.
+	var existingReason, existingDetails string
+	err = tx.QueryRowContext(ctx, "SELECT reason,details FROM update_reports WHERE reporter_id=$1 AND post_id=$2", owner, id).Scan(&existingReason, &existingDetails)
+	if err == nil {
+		if existingReason != in.Reason || existingDetails != in.Details {
+			return fail(409, "You already reported this update.")
+		}
+		if err = tx.Commit(); err != nil {
+			return err
+		}
+		respond(w, 202, json.RawMessage(`{"received":true}`))
+		return nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
 	// Serialize intake with the operator decision and deletion for this post.
 	var locked string
 	if err = tx.QueryRowContext(ctx, "SELECT id FROM update_posts WHERE id=$1 FOR SHARE", id).Scan(&locked); errors.Is(err, sql.ErrNoRows) {
@@ -357,37 +374,41 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if !allowed {
 		return fail(404, "Update unavailable.")
 	}
-	var existingReason, existingDetails string
-	inserted := false
-	err = tx.QueryRowContext(ctx, "SELECT reason,details FROM update_reports WHERE reporter_id=$1 AND post_id=$2", owner, id).Scan(&existingReason, &existingDetails)
-	if err == nil {
-		if existingReason != in.Reason || existingDetails != in.Details {
-			return fail(409, "You already reported this update.")
-		}
-	} else if errors.Is(err, sql.ErrNoRows) {
-		var capped bool
-		if err = tx.QueryRowContext(ctx, "SELECT count(*)>=40 FROM update_reports WHERE reporter_id=$1 AND submitted_at>now()-interval '1 day'", owner).Scan(&capped); err != nil {
-			return err
-		}
-		if capped {
-			return fail(429, "Report limit reached.")
-		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO update_reports(reporter_id,post_id,reason,details) VALUES($1,$2,$3,$4)", owner, id, in.Reason, in.Details)
-		inserted = err == nil
-	}
-	if err != nil {
+	var capped bool
+	if err = tx.QueryRowContext(ctx, "SELECT count(*)>=40 FROM update_reports WHERE reporter_id=$1 AND submitted_at>now()-interval '1 day'", owner).Scan(&capped); err != nil {
 		return err
 	}
-	if inserted {
-		if err = observeUpdatesOutcome(ctx, tx, owner, id, "report"); err != nil {
-			return err
-		}
+	if capped {
+		return fail(429, "Report limit reached.")
+	}
+	if _, err = tx.ExecContext(ctx, "INSERT INTO update_reports(reporter_id,post_id,reason,details) VALUES($1,$2,$3,$4)", owner, id, in.Reason, in.Details); err != nil {
+		return err
+	}
+	if err = observeUpdatesOutcome(ctx, tx, owner, id, "report"); err != nil {
+		return err
 	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
 	respond(w, 202, json.RawMessage(`{"received":true}`))
 	return nil
+}
+
+func (s *server) updatesReportReceipt(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	post := r.PathValue("post")
+	if !nativeCursorID.MatchString(post) {
+		return fail(404, "Report unavailable.")
+	}
+	// Deliberately no source post, reporter directory, operator identity,
+	// report discussion, or moderation outcome in a receipt.
+	return s.updatesTimedSurface(w, r, owner, `SELECT jsonb_build_object('postId',post_id,
+ 'status',CASE WHEN reviewed_at IS NULL THEN 'received' ELSE 'reviewed' END,
+ 'submittedAt',submitted_at,'reviewedAt',reviewed_at)
+ FROM update_reports WHERE reporter_id=$1 AND post_id=$2`, post)
 }
 
 func (s *server) updatesRelationshipsRead(w http.ResponseWriter, r *http.Request) error {

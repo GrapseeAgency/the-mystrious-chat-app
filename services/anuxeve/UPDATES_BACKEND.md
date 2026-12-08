@@ -24,7 +24,8 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
 | GET /posts/{id}/replies | Visible direct replies, newest first, with a chronological cursor. |
 | PUT /posts/{id}/signals/{signal} | Set a private Nod, save, hide, or not-interested flag. Body is `{"enabled":true}` or `false`. No public Nod totals. |
-| POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`; duplicate identical submissions are safe. Use the existing account-report and block APIs for actions against authors. |
+| POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`. Exact retries acknowledge the original report, even if the post is no longer visible. Use the existing account-report and block APIs for actions against authors. |
+| GET /posts/{id}/report | Read the caller's own receipt while retained. Only receipt status and timestamps are returned; `reviewed` does not imply a particular moderation action. |
 
 ## Author text changes (backend only)
 
