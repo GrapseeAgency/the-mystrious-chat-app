@@ -18,12 +18,17 @@ const updatesFeedProjection = updatesProjection + ` || jsonb_build_object(
    AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
   ORDER BY rp.seq DESC LIMIT 1))`
 
-func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
+func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result error) {
+	begin := time.Now()
+	mode := r.URL.Query().Get("mode")
+	defer func() {
+		s.updatesTelemetry.feed(mode, w.Header().Get("X-Anuxeve-Feed-Snapshot") == "reused", result, time.Since(begin))
+	}()
+
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
 		return err
 	}
-	mode := r.URL.Query().Get("mode")
 	if mode == "following" || mode == "saved" {
 		before, err := updatesBefore(r)
 		if err != nil {

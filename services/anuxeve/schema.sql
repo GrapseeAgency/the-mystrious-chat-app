@@ -2902,4 +2902,102 @@ CREATE TRIGGER update_reset_embedding_epoch AFTER INSERT OR UPDATE OF model ON u
  FOR EACH ROW EXECUTE FUNCTION update_reset_embedding_epoch();
 ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS preference_revision bigint NOT NULL DEFAULT -1;
 CREATE INDEX IF NOT EXISTS update_feed_pages_reuse ON update_feed_pages(viewer_id,preference_revision,expires_at DESC);
+CREATE TABLE IF NOT EXISTS update_document_jobs (
+ post_id text PRIMARY KEY REFERENCES update_posts(id) ON DELETE CASCADE,
+ enqueued_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ available_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ lease_token text, lease_until timestamptz,
+ attempts smallint NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 10),
+ CHECK((lease_token IS NULL)=(lease_until IS NULL))
+);
+CREATE INDEX IF NOT EXISTS update_document_jobs_ready ON update_document_jobs(available_at,post_id);
+CREATE TABLE IF NOT EXISTS update_document_rebuild (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),
+ next_before bigint NOT NULL,
+ done boolean NOT NULL DEFAULT false
+);
+CREATE TABLE IF NOT EXISTS update_document_author_jobs (
+ author_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ next_before bigint NOT NULL,
+ enqueued_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS update_document_author_jobs_age ON update_document_author_jobs(enqueued_at,author_id);
+
+CREATE OR REPLACE FUNCTION update_index_post_change()
+RETURNS trigger LANGUAGE plpgsql AS $updates_lexical$
+BEGIN
+ IF NEW.deleted_at IS NOT NULL OR NEW.held_at IS NOT NULL OR NEW.audience<>'public'
+   OR NEW.kind NOT IN ('post','quote') THEN
+  IF TG_OP='UPDATE' THEN
+   DELETE FROM update_discovery_docs WHERE post_id=NEW.id;
+   DELETE FROM update_document_jobs WHERE post_id=NEW.id;
+  END IF;
+  RETURN NULL;
+ END IF;
+ IF TG_OP='UPDATE' THEN
+  IF (OLD.body,OLD.language) IS DISTINCT FROM (NEW.body,NEW.language) THEN
+   DELETE FROM update_discovery_docs WHERE post_id=NEW.id;
+  END IF;
+ END IF;
+ IF EXISTS(SELECT 1 FROM accounts a WHERE a.id=NEW.author_id AND NOT a.private_account)
+   AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests a WHERE a.owner_id=NEW.author_id AND a.processing_started_at IS NOT NULL) THEN
+  INSERT INTO update_document_jobs(post_id) VALUES(NEW.id)
+   ON CONFLICT(post_id) DO UPDATE SET enqueued_at=clock_timestamp(),available_at=clock_timestamp(),
+    lease_token=NULL,lease_until=NULL,attempts=0;
+ END IF;
+ RETURN NULL;
+END $updates_lexical$;
+DROP TRIGGER IF EXISTS update_index_post_change ON update_posts;
+CREATE TRIGGER update_index_post_change AFTER INSERT OR UPDATE OF audience,deleted_at,held_at,body,language ON update_posts
+ FOR EACH ROW EXECUTE FUNCTION update_index_post_change();
+
+CREATE OR REPLACE FUNCTION update_index_account_change()
+RETURNS trigger LANGUAGE plpgsql AS $updates_lexical$
+BEGIN
+ IF NEW.private_account THEN
+  DELETE FROM update_discovery_docs WHERE author_id=NEW.id;
+  DELETE FROM update_document_author_jobs WHERE author_id=NEW.id;
+  UPDATE update_feed_preferences SET share_public_follow_graph=false,rank_revision=rank_revision+1
+   WHERE viewer_id=NEW.id AND share_public_follow_graph;
+ ELSE
+  INSERT INTO update_document_author_jobs(author_id,next_before) VALUES(NEW.id,9223372036854775807)
+  ON CONFLICT(author_id) DO UPDATE SET next_before=excluded.next_before,enqueued_at=clock_timestamp();
+ END IF;
+ RETURN NULL;
+END $updates_lexical$;
+CREATE OR REPLACE FUNCTION update_withdraw_discovery_on_erasure()
+RETURNS trigger LANGUAGE plpgsql AS $updates_lexical$
+BEGIN
+ IF OLD.processing_started_at IS NULL AND NEW.processing_started_at IS NOT NULL THEN
+  DELETE FROM update_discovery_docs WHERE author_id=NEW.owner_id;
+  DELETE FROM update_document_author_jobs WHERE author_id=NEW.owner_id;
+ END IF;
+ RETURN NULL;
+END $updates_lexical$;
+DROP TRIGGER IF EXISTS update_withdraw_discovery_on_erasure ON native_account_deletion_requests;
+CREATE TRIGGER update_withdraw_discovery_on_erasure AFTER UPDATE OF processing_started_at ON native_account_deletion_requests
+ FOR EACH ROW EXECUTE FUNCTION update_withdraw_discovery_on_erasure();
+CREATE OR REPLACE FUNCTION update_index_description_change()
+RETURNS trigger LANGUAGE plpgsql AS $updates_lexical$
+DECLARE target text;
+BEGIN
+ IF TG_OP='DELETE' THEN target:=OLD.post_id; ELSE target:=NEW.post_id; END IF;
+ IF target IS NULL THEN RETURN NULL; END IF;
+ IF TG_OP='UPDATE' THEN
+  IF (OLD.post_id,OLD.description) IS NOT DISTINCT FROM (NEW.post_id,NEW.description) THEN RETURN NULL; END IF;
+ END IF;
+ IF EXISTS(SELECT 1 FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  WHERE p.id=target AND p.audience='public' AND p.kind IN ('post','quote') AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests r WHERE r.owner_id=p.author_id AND r.processing_started_at IS NOT NULL)) THEN
+  DELETE FROM update_discovery_docs WHERE post_id=target;
+  INSERT INTO update_document_jobs(post_id) VALUES(target)
+   ON CONFLICT(post_id) DO UPDATE SET enqueued_at=clock_timestamp(),available_at=clock_timestamp(),
+    lease_token=NULL,lease_until=NULL,attempts=0;
+ END IF;
+ RETURN NULL;
+END $updates_lexical$;
+DROP TRIGGER IF EXISTS update_index_description_change ON update_media;
+CREATE TRIGGER update_index_description_change AFTER INSERT OR DELETE OR UPDATE OF description,post_id ON update_media
+ FOR EACH ROW EXECUTE FUNCTION update_index_description_change();
+CREATE INDEX IF NOT EXISTS update_discovery_publication_age ON update_discovery_docs(published_at,post_id);
 COMMIT;

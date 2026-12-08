@@ -29,6 +29,7 @@ type server struct {
  updatesEnabled bool
  updatesRankSlots chan struct{}
  updatesReuseSlots chan struct{}
+ updatesTelemetry *updatesServiceTelemetry
  updatesGraphEnabled bool
  updatesANNEnabled bool
  updatesEmbedder *updatesEmbedder
@@ -716,9 +717,10 @@ func main(){
   err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
     AND to_regprocedure('update_refresh_discovery(text)') IS NOT NULL
     AND to_regprocedure('update_recommendation_clear(text,text)') IS NOT NULL
+    AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('update_posts') AND tgname='update_index_post_change' AND NOT tgisinternal AND tgenabled<>'D')
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
-      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes','update_embedding_runtime','update_embedding_jobs','update_embedding_repair']) AS required(name) WHERE to_regclass(required.name) IS NULL)
+      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes','update_embedding_runtime','update_embedding_jobs','update_embedding_repair','update_document_jobs','update_document_rebuild','update_document_author_jobs']) AS required(name) WHERE to_regclass(required.name) IS NULL)
     AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')
     AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_follows') AND attname='followed_at' AND NOT attisdropped)
     AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_feed_pages') AND attname='preference_revision' AND NOT attisdropped)
@@ -728,6 +730,7 @@ func main(){
    s.updatesVideoSlots=make(chan struct{},1)
    s.updatesRankSlots=make(chan struct{},3)
    s.updatesReuseSlots=make(chan struct{},4)
+   if os.Getenv("ANUXEVE_UPDATES_SERVING_METRICS")=="true"{s.updatesTelemetry=&updatesServiceTelemetry{}}
    s.updatesGraphEnabled=os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED")=="true"
    s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
    s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
@@ -767,7 +770,7 @@ func main(){
  go s.runNativeGroupCallExpiry(stop)
  go s.runNativeRingQueueExpiry(stop)
  go s.maintenance(stop)
- if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
+ if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);if s.updatesTelemetry!=nil{go s.reportUpdatesServiceTelemetry(stop)};if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
  if err=httpServer.ListenAndServe();!errors.Is(err,http.ErrServerClosed){log.Fatal("HTTP server failed")}

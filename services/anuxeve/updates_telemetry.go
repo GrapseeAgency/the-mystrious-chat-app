@@ -1,0 +1,115 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log"
+	"net/http"
+	"sync/atomic"
+	"time"
+)
+
+// Operational metrics intentionally have no viewer, post, text, token, IP,
+// preference, or raw query labels. This is separate from opt-in feed feedback.
+type updatesTiming struct {
+	buckets [8]atomic.Uint64
+}
+
+var updatesTimingMS = [...]int64{25, 50, 100, 250, 500, 1000, 2000}
+
+func (t *updatesTiming) record(elapsed time.Duration) {
+	i := len(updatesTimingMS)
+	for j, b := range updatesTimingMS {
+		if elapsed.Milliseconds() <= b {
+			i = j
+			break
+		}
+	}
+	t.buckets[i].Add(1)
+}
+func (t *updatesTiming) drain() (counts [8]uint64) {
+	for i := range counts {
+		counts[i] = t.buckets[i].Swap(0)
+	}
+	return counts
+}
+
+type updatesServiceTelemetry struct {
+	forYou, following, saved                                                updatesTiming
+	semantic, ranking, materialize                                          updatesTiming
+	newSnapshot, reusedSnapshot, fallbackRank, limited, settingRace, failed atomic.Uint64
+}
+
+func (t *updatesServiceTelemetry) feed(mode string, reused bool, err error, elapsed time.Duration) {
+	if t == nil {
+		return
+	}
+	switch mode {
+	case "following":
+		t.following.record(elapsed)
+	case "saved":
+		t.saved.record(elapsed)
+	case "", "for-you":
+		t.forYou.record(elapsed)
+	default:
+		return
+	}
+	if reused && err == nil {
+		t.reusedSnapshot.Add(1)
+	}
+	if err == nil {
+		return
+	}
+	var api apiError
+	if errors.As(err, &api) {
+		switch api.Status {
+		case http.StatusServiceUnavailable, http.StatusTooManyRequests:
+			t.limited.Add(1)
+		case http.StatusConflict:
+			t.settingRace.Add(1)
+		default:
+			if api.Status >= 500 {
+				t.failed.Add(1)
+			}
+		}
+	} else if !errors.Is(err, context.Canceled) {
+		t.failed.Add(1)
+	}
+}
+
+func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
+	t := s.updatesTelemetry
+	if t == nil {
+		return
+	}
+	ticker := time.NewTicker(time.Minute)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			first, following, saved := t.forYou.drain(), t.following.drain(), t.saved.drain()
+			stats := map[string]any{
+				"intervalSeconds": 60, "latencyUpperBoundsMs": updatesTimingMS, "forYou": first, "following": following, "saved": saved,
+				"semantic": t.semantic.drain(), "rank": t.ranking.drain(), "persist": t.materialize.drain(),
+				"newSnapshots": t.newSnapshot.Swap(0), "reusedSnapshots": t.reusedSnapshot.Swap(0),
+				"rankingFallbacks": t.fallbackRank.Swap(0), "overloadOrRateLimit": t.limited.Swap(0),
+				"settingsRevisionConflicts": t.settingRace.Swap(0), "errors": t.failed.Swap(0),
+			}
+			anyRequests := false
+			for i := range first {
+				if first[i]+following[i]+saved[i] > 0 {
+					anyRequests = true
+					break
+				}
+			}
+			if anyRequests {
+				if raw, err := json.Marshal(stats); err == nil {
+					log.Printf("updates_serving %s", raw)
+				}
+			}
+		}
+	}
+}

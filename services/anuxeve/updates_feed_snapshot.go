@@ -58,7 +58,11 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 	}
 	semantic := "{}"
 	if s.updatesEmbedder != nil {
+		started := time.Now()
 		semantic = s.updatesSemanticIDs(ctx, owner)
+		if s.updatesTelemetry != nil {
+			s.updatesTelemetry.semantic.record(time.Since(started))
+		}
 	}
 	read, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
@@ -75,6 +79,7 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 	if rankedEpoch != epoch {
 		semantic = "{}"
 	}
+	rankedAt := time.Now()
 	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, s.updatesGraphEnabled)
 	if err != nil {
 		if updatesSQLTimeout(err) || errors.Is(err, context.DeadlineExceeded) || errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -82,6 +87,12 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 			return s.reuseUpdatesFeedSnapshot(w, r, owner)
 		}
 		return "", err
+	}
+	if t := s.updatesTelemetry; t != nil {
+		t.ranking.record(time.Since(rankedAt))
+		if version == updatesFallbackVersion {
+			t.fallbackRank.Add(1)
+		}
 	}
 	if model := s.updatesRankModelFor(owner); version == updatesRankVersion && model != nil {
 		version = model.apply(candidates)
@@ -117,6 +128,7 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 		return "", err
 	}
 	// Serialize only the small persistence window and require the same preferences.
+	persistAt := time.Now()
 	write, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return "", err
@@ -146,6 +158,10 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 	}
 	if err = write.Commit(); err != nil {
 		return "", err
+	}
+	if t := s.updatesTelemetry; t != nil {
+		t.materialize.record(time.Since(persistAt))
+		t.newSnapshot.Add(1)
 	}
 	return id, nil
 }

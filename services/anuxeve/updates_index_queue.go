@@ -212,6 +212,9 @@ func reportUpdatesEmbeddingStatus(ctx context.Context, db *sql.DB, out io.Writer
 	var report json.RawMessage
 	err := db.QueryRowContext(ctx, `SELECT jsonb_build_object(
   'activeModel',(SELECT model FROM update_embedding_runtime WHERE singleton),
+  'documentQueued',(SELECT count(*) FROM update_document_jobs),
+  'documentOldestSeconds',(SELECT coalesce(extract(epoch FROM (now()-min(enqueued_at)))::bigint,0) FROM update_document_jobs),
+  'authorRebuilds',(SELECT count(*) FROM update_document_author_jobs),
   'queued',count(*),
   'ready',count(*) FILTER(WHERE available_at<=now() AND (lease_until IS NULL OR lease_until<=now())),
   'leased',count(*) FILTER(WHERE lease_until>now()),

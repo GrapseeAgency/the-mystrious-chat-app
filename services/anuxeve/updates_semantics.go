@@ -94,55 +94,6 @@ func (e *updatesEmbedder) embeddings(ctx context.Context, input []string) ([][]f
 	return body.Vectors, nil
 }
 
-func (s *server) runUpdatesIndex(ctx context.Context) {
-	ticker := time.NewTicker(45 * time.Second)
-	defer ticker.Stop()
-	for {
-		turn, cancel := context.WithTimeout(ctx, 9*time.Second)
-		s.updateDiscoveryIndex(turn)
-		cancel()
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-		}
-	}
-}
-
-func (s *server) updateDiscoveryIndex(ctx context.Context) {
-	// Repair missing entries after rollout or an account/post becoming public.
-	// Skip captionless media; until there's text, recent discovery still covers it.
-	rows, err := s.db.QueryContext(ctx, `SELECT p.id FROM update_posts p JOIN accounts a ON a.id=p.author_id
-   WHERE p.kind IN ('post','quote') AND p.audience='public' AND NOT a.private_account
-   AND p.deleted_at IS NULL AND p.held_at IS NULL AND p.created_at>now()-interval '90 days'
-   AND NOT EXISTS(SELECT 1 FROM update_discovery_docs d WHERE d.post_id=p.id)
-   AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests r WHERE r.owner_id=p.author_id AND r.processing_started_at IS NOT NULL)
-   AND (btrim(p.body)<>'' OR EXISTS(SELECT 1 FROM update_media m WHERE m.post_id=p.id AND btrim(m.description)<>''))
-   ORDER BY p.seq DESC LIMIT 24`)
-	if err != nil {
-		return
-	}
-	var ids []string
-	for rows.Next() {
-		var id string
-		if rows.Scan(&id) != nil {
-			rows.Close()
-			return
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
-	if err != nil {
-		return
-	}
-	for _, id := range ids {
-		if _, err = s.db.ExecContext(ctx, "SELECT update_refresh_discovery($1)", id); err != nil {
-			return
-		}
-	}
-}
-
 func (s *server) embedUpdatesTopics(ctx context.Context, e *updatesEmbedder) {
 	rows, err := s.db.QueryContext(ctx, `SELECT t.slug,t.label||' '||coalesce(string_agg(a.term,' ' ORDER BY a.term),'')
   FROM update_topics t LEFT JOIN update_topic_aliases a ON a.topic=t.slug
