@@ -218,17 +218,21 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	if err := tx.QueryRowContext(ctx, "SELECT to_regclass('update_posts') IS NOT NULL").Scan(&exists); err != nil || !exists {
 		return 0, false, err
 	}
+	const needsScrub = `(p.deleted_at IS NULL OR p.body<>'' OR p.language IS NOT NULL
+  OR EXISTS(SELECT 1 FROM update_post_topics t WHERE t.post_id=p.id))`
 	var n int64
 	err := tx.QueryRowContext(ctx, `WITH scrubbed AS (
-  UPDATE update_posts SET body='',deleted_at=coalesce(deleted_at,clock_timestamp())
-  WHERE id IN (SELECT id FROM update_posts WHERE author_id=$1 AND (deleted_at IS NULL OR body<>'')
-    ORDER BY seq LIMIT 64 FOR UPDATE) RETURNING id
+  UPDATE update_posts SET body='',language=NULL,deleted_at=coalesce(deleted_at,clock_timestamp())
+  WHERE id IN (SELECT p.id FROM update_posts p WHERE p.author_id=$1 AND `+needsScrub+`
+    ORDER BY p.seq LIMIT 64 FOR UPDATE) RETURNING id
+ ), removed_topics AS (
+  DELETE FROM update_post_topics t USING scrubbed s WHERE t.post_id=s.id
  ) SELECT count(*) FROM scrubbed`, owner).Scan(&n)
 	if err != nil {
 		return 0, false, err
 	}
 	var remain bool
-	if err = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM update_posts WHERE author_id=$1 AND (deleted_at IS NULL OR body<>''))", owner).Scan(&remain); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.author_id=$1 AND `+needsScrub+`)`, owner).Scan(&remain); err != nil {
 		return 0, false, err
 	}
 	for _, q := range []string{

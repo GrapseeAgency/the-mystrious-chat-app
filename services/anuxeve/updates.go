@@ -361,7 +361,7 @@ func (s *server) updatesPost(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	var found string
-	err = tx.QueryRowContext(ctx, `UPDATE update_posts SET deleted_at=coalesce(deleted_at,clock_timestamp()),body=''
+	err = tx.QueryRowContext(ctx, `UPDATE update_posts SET deleted_at=coalesce(deleted_at,clock_timestamp()),body='',language=NULL
   WHERE id=$2 AND author_id=$1 RETURNING id`, owner, id).Scan(&found)
 	if errors.Is(err, sql.ErrNoRows) {
 		return fail(404, "Update unavailable.")
@@ -369,8 +369,13 @@ func (s *server) updatesPost(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if _, err = tx.ExecContext(ctx, "DELETE FROM update_media WHERE post_id=$1", id); err != nil {
-		return err
+	for _, q := range []string{
+		"DELETE FROM update_media WHERE post_id=$1",
+		"DELETE FROM update_post_topics WHERE post_id=$1",
+	} {
+		if _, err = tx.ExecContext(ctx, q, found); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err

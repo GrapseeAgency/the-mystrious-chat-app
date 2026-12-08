@@ -20,7 +20,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | POST /media | JPEG, PNG, or MP4 request body (10 MiB max), with `Content-Type` and `Idempotency-Key`. Stage and return a media ID. An exact available retry returns the existing ID without decoding the upload again; it is still request-limited. Unpublished uploads expire after one day. |
 | GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video GETs. HEAD uses the same visibility rules and returns metadata without fetching attachment bytes ([HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-head)). Use `variant=poster` for the generated thumbnail. |
 | POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics` and `language` tag. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
-| GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text and attached media and withdraws the post from projections. |
+| GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text, attached media, language and topics, and withdraws the post from projections. References to the deleted post remain unavailable rather than being reassigned. |
 | GET, PUT /posts/{id}/text | Current visible text and edit revision; author-only revisioned text replacement where enabled. |
 | PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
 | GET /posts/{id}/replies | Visible direct replies, newest first, with a chronological cursor. |
@@ -69,7 +69,7 @@ received and authored activity in bounded batches, including references
 to retained post tombstones. No interaction is visible to an account
 that was not its recipient.
 
-Account erasure also drains staged and published uploads owned by the account, including attachments left on older deleted placeholders. It removes originals and posters in bounded batches and does not treat locked attachment rows as erased. Other authors’ uploads are not selected.
+Account erasure also drains staged and published uploads owned by the account, including attachments left on older deleted placeholders. It removes originals and posters in bounded batches and does not treat locked attachment rows as erased. Other authors’ uploads are not selected. Post cleanup removes leftover assigned language and topics from older placeholders while preserving moderation records and references.
 
 Account erasure also scans for remaining appeal statements on the account's own posts, including older deleted placeholders. The sweep is bounded, runs even when appeals are off, and does not close cases belonging to other authors or remove staff decision records.
 
