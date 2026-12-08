@@ -86,6 +86,8 @@ For You blends followed authors, explicit and behavior-derived categories, and r
 
 Following and Saved can resume around a post with `GET /feed?mode=following&anchor=POST` (or `mode=saved`). Do not combine an anchor with a page cursor. The result contains the eligible anchor, up to 10 eligible newer items and up to 19 older items in normal chronological order. `anchorIndex` is zero-based; use `nextBefore` to continue older. A missing or now-ineligible anchor returns the same 404, and clients can then request their previous chronological cursor or explicitly refresh the feed. The backend never makes a previously visible anchor visible again merely to restore scroll position.
 
+A feed item can include at most one visible direct reply by a followed author. Its preview carries a bounded text snippet, an explicit truncation marker and its own attachment count, so a photo-only reply is not mistaken for an empty reply. It never embeds reply media IDs or bytes. Muted authors and hidden replies are still excluded, and opening the reply requires a fresh ordinary post read.
+
 Direct author timelines are chronological and reuse the post, ancestor,
 reference, and media visibility rules. Unavailable authors have the same
 404 for missing, blocked, deleted, and private accounts without accepted

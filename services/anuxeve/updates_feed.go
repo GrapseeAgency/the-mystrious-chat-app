@@ -11,12 +11,17 @@ import (
 )
 
 const updatesFeedProjection = updatesProjection + ` || jsonb_build_object(
- 'followedReply',(SELECT jsonb_build_object('id',rp.id,'body',left(rp.body,240),'authorId',ra.id,'name',ra.name)
-  FROM update_posts rp JOIN update_follows rf ON rf.viewer_id=$1 AND rf.author_id=rp.author_id
-  JOIN accounts ra ON ra.id=rp.author_id WHERE rp.parent_id=p.id AND update_visible($1,rp.id)
-   AND NOT EXISTS(SELECT 1 FROM update_mutes rm WHERE rm.viewer_id=$1 AND rm.author_id=rp.author_id)
-   AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
-  ORDER BY rp.seq DESC LIMIT 1))`
+ 'followedReply',(SELECT jsonb_build_object('id',preview.id,'body',left(preview.body,240),
+   'hasMoreText',char_length(preview.body)>240,'authorId',preview.author_id,'name',preview.name,
+   'mediaCount',(SELECT count(*) FROM update_media rm WHERE rm.post_id=preview.id))
+  FROM LATERAL (
+   SELECT rp.id,rp.body,rp.author_id,ra.name
+   FROM update_posts rp JOIN update_follows rf ON rf.viewer_id=$1 AND rf.author_id=rp.author_id
+   JOIN accounts ra ON ra.id=rp.author_id WHERE rp.parent_id=p.id AND update_visible($1,rp.id)
+    AND NOT EXISTS(SELECT 1 FROM update_mutes rm WHERE rm.viewer_id=$1 AND rm.author_id=rp.author_id)
+    AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
+   ORDER BY rp.seq DESC LIMIT 1
+  ) preview))`
 
 const updatesFollowingEligible = `p.kind<>'reply' AND (p.author_id=$1 OR EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id)) AND ` + updatesFeedEligible
 
