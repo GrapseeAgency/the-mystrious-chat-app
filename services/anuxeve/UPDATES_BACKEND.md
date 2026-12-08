@@ -69,6 +69,8 @@ received and authored activity in bounded batches, including references
 to retained post tombstones. No interaction is visible to an account
 that was not its recipient.
 
+Account erasure also drains staged and published uploads owned by the account, including attachments left on older deleted placeholders. It removes originals and posters in bounded batches and does not treat locked attachment rows as erased. Other authors’ uploads are not selected.
+
 Account erasure also scans for remaining appeal statements on the account's own posts, including older deleted placeholders. The sweep is bounded, runs even when appeals are off, and does not close cases belonging to other authors or remove staff decision records.
 
 ### Optional case attachment review

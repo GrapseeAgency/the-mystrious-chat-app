@@ -223,8 +223,7 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
   UPDATE update_posts SET body='',deleted_at=coalesce(deleted_at,clock_timestamp())
   WHERE id IN (SELECT id FROM update_posts WHERE author_id=$1 AND (deleted_at IS NULL OR body<>'')
     ORDER BY seq LIMIT 64 FOR UPDATE) RETURNING id
- ), removed_media AS (DELETE FROM update_media m USING scrubbed s WHERE m.post_id=s.id)
- SELECT count(*) FROM scrubbed`, owner).Scan(&n)
+ ) SELECT count(*) FROM scrubbed`, owner).Scan(&n)
 	if err != nil {
 		return 0, false, err
 	}
@@ -243,11 +242,14 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 		"DELETE FROM update_mutes WHERE viewer_id=$1 OR author_id=$1",
 		"DELETE FROM update_signals WHERE viewer_id=$1",
 		"DELETE FROM update_reports WHERE reporter_id=$1",
-		"DELETE FROM update_media WHERE owner_id=$1 AND post_id IS NULL",
 	} {
 		if _, err = tx.ExecContext(ctx, q, owner); err != nil {
 			return 0, false, err
 		}
+	}
+	mediaRemaining, err := eraseUpdatesMediaBatch(ctx, tx, owner)
+	if err != nil {
+		return 0, false, err
 	}
 	activityRemaining, err := eraseUpdatesActivityBatch(ctx, tx, owner)
 	if err != nil {
@@ -257,7 +259,24 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	if err != nil {
 		return 0, false, err
 	}
-	return n, remain || activityRemaining || appealsRemaining, nil
+	return n, remain || mediaRemaining || activityRemaining || appealsRemaining, nil
+}
+
+// Sweep by immutable attachment owner, not by the rows that changed this
+// turn. Older retained tombstones can already have empty bodies while their
+// original media (and derived poster) is still on disk.
+func eraseUpdatesMediaBatch(ctx context.Context, tx *sql.Tx, owner string) (bool, error) {
+	if _, err := tx.ExecContext(ctx, `WITH picked AS (
+ SELECT id FROM update_media WHERE owner_id=$1 ORDER BY client_id
+ LIMIT 64 FOR UPDATE SKIP LOCKED
+ ) DELETE FROM update_media m USING picked p WHERE m.id=p.id`, owner); err != nil {
+		return false, err
+	}
+	var remain bool
+	// An attachment skipped due to another transaction still counts as
+	// outstanding. The erasure caller must keep new writes fenced.
+	err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_media WHERE owner_id=$1)`, owner).Scan(&remain)
+	return remain, err
 }
 
 // Post-deletion triggers clean up new tombstones. This separate bounded sweep
