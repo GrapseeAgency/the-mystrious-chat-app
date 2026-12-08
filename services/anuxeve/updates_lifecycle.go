@@ -5,35 +5,65 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"time"
 	"unicode/utf8"
 )
 
-func (s *server) pruneUpdates(ctx context.Context) {
-	for _, q := range []string{
-		`DELETE FROM update_discovery_docs WHERE post_id IN(
-   SELECT d.post_id FROM update_discovery_docs d WHERE d.published_at<=now()-interval '90 days'
-    ORDER BY d.published_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`,
-
-		`DELETE FROM update_document_jobs WHERE post_id IN(
-   SELECT j.post_id FROM update_document_jobs j JOIN update_posts p ON p.id=j.post_id
-    WHERE p.created_at<=now()-interval '90 days' ORDER BY p.seq LIMIT 1000 FOR UPDATE OF j SKIP LOCKED)`,
-
-		`DELETE FROM update_embedding_jobs WHERE post_id IN(
-   SELECT j.post_id FROM update_embedding_jobs j JOIN update_discovery_docs d ON d.post_id=j.post_id
-   WHERE d.published_at<=now()-interval '30 days' ORDER BY d.published_at LIMIT 1000 FOR UPDATE OF j SKIP LOCKED)`,
-
-		`DELETE FROM update_feed_impressions WHERE (viewer_id,snapshot_id,position) IN(SELECT viewer_id,snapshot_id,position FROM update_feed_impressions
-    WHERE shown_at<now()-interval '30 days' ORDER BY shown_at LIMIT 2500 FOR UPDATE SKIP LOCKED)`,
-		`DELETE FROM update_feed_pages WHERE id IN (SELECT id FROM update_feed_pages WHERE expires_at<now()
-   ORDER BY expires_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`,
-		`DELETE FROM update_media WHERE id IN (SELECT id FROM update_media WHERE post_id IS NULL AND created_at<now()-interval '1 day'
-   ORDER BY created_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`,
-	} {
-		if _, err := s.db.ExecContext(ctx, q); err != nil {
+// Give Updates its own maintenance clock so slow social cleanup cannot
+// exhaust the shared account, chat, or call maintenance deadline.
+func (s *server) runUpdatesRetention(ctx context.Context) {
+	ticker := time.NewTicker(time.Hour)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
 			return
+		case <-ticker.C:
+			s.pruneUpdates(ctx)
 		}
+	}
+}
+
+func (s *server) pruneUpdates(ctx context.Context) {
+	tasks := []struct {
+		name  string
+		query string
+	}{
+		{"discovery", `DELETE FROM update_discovery_docs WHERE post_id IN(
+   SELECT d.post_id FROM update_discovery_docs d WHERE d.published_at<=now()-interval '90 days'
+    ORDER BY d.published_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`},
+		{"document-jobs", `DELETE FROM update_document_jobs WHERE post_id IN(
+   SELECT j.post_id FROM update_document_jobs j JOIN update_posts p ON p.id=j.post_id
+    WHERE p.created_at<=now()-interval '90 days' ORDER BY p.seq LIMIT 1000 FOR UPDATE OF j SKIP LOCKED)`},
+		{"embedding-jobs", `DELETE FROM update_embedding_jobs WHERE post_id IN(
+   SELECT j.post_id FROM update_embedding_jobs j JOIN update_discovery_docs d ON d.post_id=j.post_id
+   WHERE d.published_at<=now()-interval '30 days' ORDER BY d.published_at LIMIT 1000 FOR UPDATE OF j SKIP LOCKED)`},
+		{"impressions", `DELETE FROM update_feed_impressions WHERE (viewer_id,snapshot_id,position) IN(SELECT viewer_id,snapshot_id,position FROM update_feed_impressions
+    WHERE shown_at<now()-interval '30 days' ORDER BY shown_at LIMIT 2500 FOR UPDATE SKIP LOCKED)`},
+		{"unpublished-media", `DELETE FROM update_media WHERE id IN (SELECT id FROM update_media WHERE post_id IS NULL AND created_at<now()-interval '1 day'
+   ORDER BY created_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`},
+	}
+	for _, task := range tasks {
+		s.runUpdatesRetentionStep(ctx, task.name, func(work context.Context) error {
+			_, err := s.db.ExecContext(work, task.query)
+			return err
+		})
+	}
+	s.runUpdatesRetentionStep(ctx, "withdrawn-photo-signatures", s.pruneUpdatesPhotoSignatures)
+	s.runUpdatesRetentionStep(ctx, "private-activity", s.pruneUpdatesActivity)
+}
+
+func (s *server) runUpdatesRetentionStep(ctx context.Context, name string, prune func(context.Context) error) {
+	if ctx.Err() != nil {
+		return
+	}
+	work, cancel := context.WithTimeout(ctx, time.Second)
+	defer cancel()
+	if err := prune(work); err != nil && ctx.Err() == nil {
+		// Only static task names; DB errors could include private detail.
+		log.Printf("Updates retention step %s did not finish", name)
 	}
 }
 
@@ -270,14 +300,15 @@ func eraseUpdatesActivityBatch(ctx context.Context, tx *sql.Tx, owner string) (b
 	return more, err
 }
 
-func (s *server) pruneUpdatesActivity(ctx context.Context) {
+func (s *server) pruneUpdatesActivity(ctx context.Context) error {
 	if !s.updatesActivitySchema {
-		return
+		return nil
 	}
 	work, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
 	defer cancel()
-	_, _ = s.db.ExecContext(work, `WITH expired AS (
+	_, err := s.db.ExecContext(work, `WITH expired AS (
  SELECT event_post_id FROM update_account_activity WHERE created_at<=now()-interval '30 days'
  ORDER BY created_at,event_post_id LIMIT 512 FOR UPDATE SKIP LOCKED
  ) DELETE FROM update_account_activity a USING expired e WHERE a.event_post_id=e.event_post_id`)
+	return err
 }

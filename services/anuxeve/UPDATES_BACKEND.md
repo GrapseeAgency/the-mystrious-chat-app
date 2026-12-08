@@ -106,6 +106,8 @@ Public references behind this architecture: [X For You source](https://github.co
 
 Report intake and author appeals use durable queues but do not substitute for staffing or proactive screening. MP4 uploads require ffmpeg/ffprobe (included in the container), are limited to 45 seconds, and are normalized into a bounded H.264 MP4 with a generated authenticated poster. Adaptive streaming renditions are not part of this initial media tier. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
 
+Updates retention runs separately from account, message, and call maintenance. Slow or unavailable cleanup for one table does not stop other retention steps. The worker uses bounded batches and separate deadlines and logs only the step name on failure. Feed snapshot expiration remains on its dedicated sweep. These workers run only when the Updates backend is enabled; this does not enable any optional feature or establish a deletion deadline.
+
 ## Operator review
 
 On an authorized operator host (not over an app HTTP request), use the backend binary with its approved database role:

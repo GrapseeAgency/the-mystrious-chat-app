@@ -797,7 +797,7 @@ func main(){
  go s.runNativeGroupCallExpiry(stop)
  go s.runNativeRingQueueExpiry(stop)
  go s.maintenance(stop)
- if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);if s.updatesTelemetry!=nil{go s.reportUpdatesServiceTelemetry(stop)};if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
+ if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);go s.runUpdatesRetention(stop);if s.updatesTelemetry!=nil{go s.reportUpdatesServiceTelemetry(stop)};if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
  if err=httpServer.ListenAndServe();!errors.Is(err,http.ErrServerClosed){log.Fatal("HTTP server failed")}
@@ -822,11 +822,6 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
    _,_ = s.db.ExecContext(c,"UPDATE direct_calls SET state=\x27expired\x27,offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN (\x27ringing\x27,\x27active\x27) AND expires_at<=now()")
    _ = s.expireNativeUploads(c)
-   if s.updatesEnabled{
-    s.pruneUpdatesPhotoSignatures(c)
-    s.pruneUpdatesActivity(c)
-    s.pruneUpdates(c)
-   }
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_story_personal_seen v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
