@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"database/sql"
 	"encoding/hex"
@@ -74,6 +75,16 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	}
 	h := sha256.Sum256(raw)
 	digest := hex.EncodeToString(h[:])
+	// Exact retries should not need a decoder or video slot. A new
+	// upload still rechecks under the write transaction before inserting.
+	prior, err := s.lookupUpdatesUploadReplay(r, owner, client, kind, digest)
+	if err != nil {
+		return err
+	}
+	if prior != "" {
+		respond(w, http.StatusOK, map[string]any{"id": prior, "mime": kind, "replayed": true})
+		return nil
+	}
 	var clean, poster, photo []byte
 	var durationMS int
 	if kind == "video/mp4" {
@@ -101,25 +112,16 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
-	var prior, priorKind, priorHash string
-	var active bool
-	err = tx.QueryRowContext(ctx, `SELECT id,mime,input_digest,(post_id IS NOT NULL OR created_at>now()-interval '1 day')
-  FROM update_media WHERE owner_id=$1 AND client_id=$2`, owner, client).Scan(&prior, &priorKind, &priorHash, &active)
-	if err == nil {
-		if priorKind != kind || priorHash != digest {
-			return fail(409, "Upload identity already used.")
-		}
-		if !active {
-			return fail(410, "Upload expired. Use a new upload identity.")
-		}
+	prior, err = updatesUploadReplay(ctx, tx, owner, client, kind, digest)
+	if err != nil {
+		return err
+	}
+	if prior != "" {
 		if err = tx.Commit(); err != nil {
 			return err
 		}
-		respond(w, 200, map[string]any{"id": prior, "mime": kind, "replayed": true})
+		respond(w, http.StatusOK, map[string]any{"id": prior, "mime": kind, "replayed": true})
 		return nil
-	}
-	if !errors.Is(err, sql.ErrNoRows) {
-		return err
 	}
 	if _, err = tx.ExecContext(ctx, `DELETE FROM update_media WHERE id IN (
   SELECT id FROM update_media WHERE post_id IS NULL AND created_at<=now()-interval '1 day'
@@ -167,6 +169,43 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	return nil
 }
 
+func (s *server) lookupUpdatesUploadReplay(r *http.Request, owner, client, kind, digest string) (string, error) {
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return "", err
+	}
+	defer tx.Rollback()
+	if err = validSession(ctx, tx, r, owner); err != nil {
+		return "", err
+	}
+	id, err := updatesUploadReplay(ctx, tx, owner, client, kind, digest)
+	if err != nil {
+		return "", err
+	}
+	return id, tx.Commit()
+}
+
+func updatesUploadReplay(ctx context.Context, tx *sql.Tx, owner, client, kind, digest string) (string, error) {
+	var id, savedKind, savedDigest string
+	var active bool
+	err := tx.QueryRowContext(ctx, `SELECT id,mime,input_digest,(post_id IS NOT NULL OR created_at>now()-interval '1 day')
+ FROM update_media WHERE owner_id=$1 AND client_id=$2`, owner, client).Scan(&id, &savedKind, &savedDigest, &active)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	if savedKind != kind || savedDigest != digest {
+		return "", fail(409, "Upload identity already used.")
+	}
+	if !active {
+		return "", fail(410, "Upload expired. Use a new upload identity.")
+	}
+	return id, nil
+}
+
 func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
@@ -186,11 +225,19 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 		return err
 	}
 	var data []byte
+	var size int64
 	var kind string
 	preview := r.URL.Query().Get("variant") == "poster"
-	err = tx.QueryRowContext(ctx, `SELECT CASE WHEN $3 THEN 'image/jpeg' ELSE mime END, CASE WHEN $3 THEN poster ELSE data END
- FROM update_media WHERE id=$2 AND (NOT $3 OR poster IS NOT NULL) AND
-  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`, owner, id, preview).Scan(&kind, &data)
+	const mediaReadable = ` FROM update_media WHERE id=$2 AND (NOT $3 OR poster IS NOT NULL) AND
+  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`
+	const mediaKind = `SELECT CASE WHEN $3 THEN 'image/jpeg' ELSE mime END, `
+	if r.Method == http.MethodHead {
+		err = tx.QueryRowContext(ctx, mediaKind+`CASE WHEN $3 THEN octet_length(poster) ELSE octet_length(data) END`+mediaReadable,
+			owner, id, preview).Scan(&kind, &size)
+	} else {
+		err = tx.QueryRowContext(ctx, mediaKind+`CASE WHEN $3 THEN poster ELSE data END`+mediaReadable,
+			owner, id, preview).Scan(&kind, &data)
+	}
 	if errors.Is(err, sql.ErrNoRows) {
 		return fail(404, "Attachment unavailable.")
 	}
@@ -203,6 +250,15 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 	w.Header().Set("Content-Type", kind)
-	http.ServeContent(w, r, "update."+nativeMediaExt(kind), time.Time{}, bytes.NewReader(data))
+	name := "update." + nativeMediaExt(kind)
+	if r.Method == http.MethodHead {
+		// HEAD needs length and the normal response headers but no body.
+		// Range is defined for GET, not for a metadata request.
+		meta := r.Clone(ctx)
+		meta.Header.Del("Range")
+		http.ServeContent(w, meta, name, time.Time{}, io.NewSectionReader(bytes.NewReader(nil), 0, size))
+		return nil
+	}
+	http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(data))
 	return nil
 }
