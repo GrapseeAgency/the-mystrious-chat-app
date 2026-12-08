@@ -40,7 +40,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
    JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
    WHERE x.topic=i.topic AND p.audience='public' AND p.kind IN ('post','quote')
     AND p.deleted_at IS NULL AND p.held_at IS NULL AND p.created_at>now()-interval '30 days'
-    AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 18
+    AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 18
   ) t
  ), topical AS (
   SELECT id,'topic' AS origin FROM topic_pool GROUP BY id ORDER BY max(seq) DESC LIMIT 200
@@ -49,11 +49,11 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '7 days' AND p.author_id<>$1 AND NOT EXISTS(
     SELECT 1 FROM update_follows reach WHERE reach.author_id=p.author_id OFFSET 19 LIMIT 1)
-   AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 75
+   AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 75
  ), recent AS (
   SELECT p.id,'public' AS origin FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE p.audience='public' AND p.kind IN ('post','quote') AND p.deleted_at IS NULL AND p.held_at IS NULL
-   AND p.created_at>now()-interval '30 days' AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 220
+   AND p.created_at>now()-interval '30 days' AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 220
  ), lexical AS (
   SELECT d.post_id AS id,'lexical' AS origin
   FROM preferred i JOIN update_topic_aliases alias ON alias.topic=i.topic
@@ -61,7 +61,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
     SELECT d.post_id,d.seq FROM update_discovery_docs d JOIN update_posts p ON p.id=d.post_id
      JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
     WHERE d.terms @@ phraseto_tsquery('simple',alias.term) AND p.audience='public'
-     AND d.published_at>now()-interval '30 days' AND ` + updatesFeedEligible + `
+     AND d.published_at>now()-interval '30 days' AND ` + updatesDiscoveryEligible + `
     ORDER BY d.seq DESC LIMIT 9
    ) d
   GROUP BY d.post_id ORDER BY max(d.seq) DESC LIMIT 100
@@ -69,7 +69,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   SELECT * FROM followed UNION ALL SELECT * FROM topical UNION ALL SELECT * FROM fresh UNION ALL SELECT * FROM recent UNION ALL SELECT * FROM lexical
   UNION ALL SELECT p.id,'meaning' AS origin FROM unnest($2::text[]) AS semantic(id)
     JOIN update_posts p ON p.id=semantic.id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-    WHERE p.audience='public' AND p.kind IN ('post','quote') AND ` + updatesFeedEligible + `
+    WHERE p.audience='public' AND p.kind IN ('post','quote') AND ` + updatesDiscoveryEligible + `
  ), candidates AS (
   SELECT id,bool_or(origin='following') AS in_network,bool_or(origin='new-author') AS emerging,
    bool_or(origin='meaning') AS semantic,bool_or(origin='lexical') AS term_match FROM sources GROUP BY id

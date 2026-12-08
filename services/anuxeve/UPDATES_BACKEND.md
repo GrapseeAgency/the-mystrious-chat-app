@@ -71,3 +71,7 @@ Embedding inference is outside the feed request. Results are written only if the
 - The feature order in `updates-features-v1` is freshness, followed-source, semantic-source, lexical-source, language match, normalized topic affinity, and emerging-author candidate. Choose comparative holdout examples with adequate judging coverage rather than imputing all unknown posts as negatives.
 - `ANUXEVE_UPDATES_RANK_MODEL` and `ANUXEVE_UPDATES_RANK_SHA256` activate a **separately approved** artifact. Missing files, bad digests, incompatible features, or malformed coefficients fall back to the deterministic engine. Rank revision travels with the snapshot. The model cannot change access or remove diversity rules. Approve only after cohort and latency review; the code ships no model trained on invented data.
 - Notifications are not ranked by this engine. Graph clustering, a larger learned sequence model, and automatic video transcription are intentionally deferred. Materialize options only when there are data and evaluation wins to justify them.
+
+### Recommendation-only spam screening
+
+A bounded public-content check temporarily removes exact normalized, link-bearing campaigns from discovery when repeated across distinct author IDs in a short window. It applies before discovery-source limits and is rechecked on persisted For You pages and their measurement claims. It does not remove the post, automatically penalize an account, interfere with Following, or replace operator review. It is intentionally conservative and does not claim to detect every form of abuse.

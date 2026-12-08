@@ -273,7 +273,7 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 	}
 	rows, err = tx.QueryContext(budget, `SELECT d.post_id,to_json(d.vector),d.seq FROM update_discovery_docs d
   JOIN update_posts p ON p.id=d.post_id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-  WHERE d.model=$2 AND d.published_at>now()-interval '30 days' AND p.audience='public' AND `+updatesFeedEligible+`
+  WHERE d.model=$2 AND d.published_at>now()-interval '30 days' AND p.audience='public' AND `+updatesDiscoveryEligible+`
   ORDER BY d.seq DESC LIMIT 600`, owner, e.model)
 	if err != nil {
 		return "{}"

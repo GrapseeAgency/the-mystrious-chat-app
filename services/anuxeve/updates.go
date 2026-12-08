@@ -75,6 +75,13 @@ const updatesFeedEligible = updatesReadable + ` AND NOT EXISTS(
  m.author_id=p.author_id OR m.author_id=(SELECT o.author_id FROM update_posts o WHERE o.id=p.original_id)))
  AND NOT EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND (x.post_id=p.id OR x.post_id=p.original_id) AND x.kind IN ('hide','not-interested'))`
 
+const updatesDiscoveryEligible = updatesFeedEligible +
+	` AND update_recommendation_clear(coalesce(p.original_id,p.id),$1)
+  AND update_recommendation_clear(p.id,$1)`
+const updatesSnapshotEligible = updatesFeedEligible +
+	` AND ((EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id))
+  OR (update_recommendation_clear(coalesce(p.original_id,p.id),$1) AND update_recommendation_clear(p.id,$1)))`
+
 func (s *server) updatesResponse(w http.ResponseWriter, r *http.Request, owner, query string, args ...any) error {
 	tx, err := s.db.BeginTx(r.Context(), &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {

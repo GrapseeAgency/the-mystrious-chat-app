@@ -62,7 +62,7 @@ func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
   WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '30 hours' AND
    ($2='' OR split_part(p.language,'-',1)=split_part($2,'-',1))
-   AND `+updatesFeedEligible+` ORDER BY p.seq DESC LIMIT 3000
+   AND `+updatesDiscoveryEligible+` ORDER BY p.seq DESC LIMIT 3000
  ), topic_counts AS (
   SELECT pt.topic,count(DISTINCT d.author_id) FILTER(WHERE d.created_at>now()-interval '6 hours') AS active,
    count(DISTINCT d.author_id) FILTER(WHERE d.created_at<=now()-interval '6 hours') AS earlier

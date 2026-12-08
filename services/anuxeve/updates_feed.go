@@ -128,7 +128,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
  ), pg AS (
   SELECT e.pos,`+updatesFeedProjection+` AS item FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
    JOIN update_posts p ON p.id=e.id JOIN accounts a ON a.id=p.author_id
-   WHERE e.pos>$3 AND `+updatesFeedEligible+` ORDER BY e.pos LIMIT 31
+   WHERE e.pos>$3 AND `+updatesSnapshotEligible+` ORDER BY e.pos LIMIT 31
  ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
  'measureSlots',CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences
   WHERE viewer_id=$1 AND learn_from_activity AND record_feed_impressions)

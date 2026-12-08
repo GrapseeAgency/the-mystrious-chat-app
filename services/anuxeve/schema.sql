@@ -2817,4 +2817,25 @@ CREATE TABLE IF NOT EXISTS update_feed_outcomes(
  PRIMARY KEY(viewer_id,snapshot_id,position,action),
  FOREIGN KEY(viewer_id,snapshot_id,position) REFERENCES update_feed_impressions(viewer_id,snapshot_id,position) ON DELETE CASCADE
 );
+-- Conservative recommendation-only screening. Matching campaigns do not
+-- delete posts, block accounts, or change their authoritative audience.
+ALTER TABLE update_discovery_docs ADD COLUMN IF NOT EXISTS campaign_key text
+ GENERATED ALWAYS AS (CASE WHEN char_length(document)>=80 AND document ~* 'https?://'
+  THEN md5(btrim(regexp_replace(lower(document),'[[:space:]]+',' ','g'))) END) STORED;
+CREATE INDEX IF NOT EXISTS update_discovery_campaign_recent
+ ON update_discovery_docs(campaign_key,published_at DESC) WHERE campaign_key IS NOT NULL;
+CREATE OR REPLACE FUNCTION update_recommendation_clear(target text, viewer text)
+RETURNS boolean LANGUAGE sql STABLE AS $updates_campaign$
+ SELECT NOT EXISTS(
+  SELECT 1 FROM update_discovery_docs x WHERE x.post_id=target
+   AND x.campaign_key IS NOT NULL AND x.published_at>now()-interval '30 minutes' AND (
+    SELECT count(DISTINCT candidate.author_id) FROM (
+      SELECT d.author_id FROM update_discovery_docs d JOIN accounts a ON a.id=d.author_id AND NOT a.private_account
+       JOIN update_posts p ON p.id=d.post_id AND p.audience='public' AND p.held_at IS NULL AND p.deleted_at IS NULL
+      WHERE d.campaign_key=x.campaign_key AND d.published_at>now()-interval '30 minutes'
+       AND update_visible(viewer,d.post_id) ORDER BY d.published_at DESC,d.post_id LIMIT 80
+    ) candidate
+   )>=4
+ )
+$updates_campaign$;
 COMMIT;

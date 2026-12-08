@@ -119,7 +119,7 @@ func (s *server) updatesObserveFeed(w http.ResponseWriter, r *http.Request) erro
 		_, err = tx.ExecContext(ctx, `INSERT INTO update_feed_impressions(viewer_id,post_id,snapshot_id,position,rank_version)
    SELECT $1,p.id,s.id,$3,s.rank_version FROM update_feed_pages s
     JOIN update_posts p ON p.id=s.ids[$3::int]
-   WHERE s.viewer_id=$1 AND s.id=$2 AND s.expires_at>now() AND p.id=$4 AND `+updatesFeedEligible+`
+   WHERE s.viewer_id=$1 AND s.id=$2 AND s.expires_at>now() AND p.id=$4 AND `+updatesSnapshotEligible+`
    ON CONFLICT DO NOTHING`, owner, in.Snapshot, c.Position, c.PostID)
 		if err != nil {
 			return err

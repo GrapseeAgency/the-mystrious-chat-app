@@ -704,6 +704,7 @@ func main(){
   c,cancel:=context.WithTimeout(context.Background(),3*time.Second)
   err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
     AND to_regprocedure('update_refresh_discovery(text)') IS NOT NULL
+    AND to_regprocedure('update_recommendation_clear(text,text)') IS NOT NULL
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
       'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes']) AS required(name) WHERE to_regclass(required.name) IS NULL)
