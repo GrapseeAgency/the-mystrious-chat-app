@@ -30,6 +30,7 @@ func updatesCleanMedia(kind string, raw []byte, signature bool) ([]byte, []byte,
 	}
 	var encoded bytes.Buffer
 	if kind == "image/jpeg" {
+		img = updatesOrientPhoto(img, updatesJPEGOrientation(raw))
 		err = jpeg.Encode(&encoded, img, &jpeg.Options{Quality: 94})
 	} else {
 		err = png.Encode(&encoded, img)
