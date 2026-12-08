@@ -22,6 +22,11 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def matching_artifact_version(baseline, candidate, digest):
+    return (isinstance(baseline, str) and baseline in {"hybrid-v4", "hybrid-v5"}
+            and is_digest(digest) and candidate == "learned-" + baseline.split("-", 1)[1] + "-" + digest[:16])
+
+
 def distinct_json(pairs):
     out = {}
     for key, value in pairs:
@@ -105,7 +110,8 @@ def verify_evidence(receipt_path, artifact_path, actual_holdout_sha, case_count,
     artifact = read_bounded(artifact_path, 16_384)
     model_sha = hashlib.sha256(artifact).hexdigest()
     require(is_digest(receipt["candidate_artifact_sha256"]) and hmac.compare_digest(receipt["candidate_artifact_sha256"], model_sha)
-            and receipt["candidate_version"] == "learned-v4-" + model_sha[:16], "candidate artifact does not match capture receipt")
+            and matching_artifact_version(receipt["baseline_version"], receipt["candidate_version"], model_sha),
+            "candidate artifact does not match capture receipt")
     model = read_json(artifact.decode("utf-8"))
     require(isinstance(model, dict) and set(model) == {"schema", "beneficial", "unwanted"}
             and model["schema"] == receipt["feature_version"] == "updates-features-v1", "incompatible candidate artifact")
@@ -114,7 +120,6 @@ def verify_evidence(receipt_path, artifact_path, actual_holdout_sha, case_count,
         require(isinstance(weights, list) and len(weights) == 8
                 and all(type(w) in (float, int) and -20 <= w <= 20 for w in weights), "invalid candidate weights")
     baseline = receipt["baseline_version"]
-    require(isinstance(baseline, str) and baseline == "hybrid-v4", "unexpected paired baseline version")
     return {"schema": "updates-ranking-review-evidence-v1", "holdout_sha256": actual_holdout_sha,
             "policy_sha256": policy_sha, "candidate_artifact_sha256": model_sha,
             "feature_version": receipt["feature_version"], "baseline_version": baseline,

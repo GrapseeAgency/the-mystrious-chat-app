@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 from evaluate_updates_rank import ids, metric
-from updates_rank_gate import LANGUAGE, OPAQUE, is_digest, read_json, require
+from updates_rank_gate import LANGUAGE, OPAQUE, is_digest, matching_artifact_version, read_json, require
 
 MAX_ROWS = 50_000
 MAX_LINE_BYTES = 500_000
@@ -86,7 +86,7 @@ def make_row(case, pair):
             "reranker comparisons must preserve retrieval order")
     require(versions[0] != versions[1], "no candidate ranker was applied")
     model_digest = pair["candidateArtifactSHA256"]
-    require(versions[1] == "learned-v4-" + model_digest[:16], "candidate version does not match its full digest")
+    require(matching_artifact_version(versions[0], versions[1], model_digest), "candidate version does not match its ranker and digest")
     return output, (pair["featureVersion"], *versions, model_digest)
 
 

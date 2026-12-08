@@ -87,7 +87,7 @@ func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
 		return nil
 	}
 	m.payloadSHA = hex.EncodeToString(sum[:])
-	m.payloadID = "learned-v4-" + m.payloadSHA[:16]
+	m.payloadID = "learned-" + strings.TrimPrefix(updatesRankVersion, "hybrid-") + "-" + m.payloadSHA[:16]
 	return &m
 }
 func validUpdatesWeights(w []float64) bool {

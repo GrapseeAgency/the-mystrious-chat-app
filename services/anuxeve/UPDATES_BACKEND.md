@@ -224,3 +224,18 @@ before jitter, then resets after a healthy turn. The author and legacy repair
 cursors have separate deadlines. The operator status distinguishes ready,
 leased, and retried lexical jobs; aggregate serving logs expose batch,
 retry, and repair signals even when there is no feed traffic.
+
+### Repeated public media (hybrid v5)
+
+The rich For You ranker uses the already-stored upload SHA-256 to softly
+demote repeated, byte-identical single attachments after first selection in
+the same slate. It looks at no more than two attachment metadata rows per
+candidate. It does not hash media at request time, log digests, compare
+private or connections-only posts, score albums, or remove a post. Following,
+Saved, search, and the narrow fallback are unchanged. The v4 and v5 paired
+evidence formats both remain readable; model and baseline versions must match.
+
+This does not recognize cropped or re-encoded files. [Meta PDQ](https://github.com/meta/ThreatExchange/tree/main/pdq)
+and [vPDQ](https://github.com/meta/ThreatExchange/tree/main/vpdq) are reference
+implementations for evaluating that next step on an independently judged
+set before applying any perceptual threshold. Neither is a dependency.

@@ -7,7 +7,7 @@ import (
 	"math"
 )
 
-const updatesRankVersion = "hybrid-v4"
+const updatesRankVersion = "hybrid-v5"
 
 const updatesCandidateRows = `
 WITH explicit_topics AS (
@@ -99,8 +99,14 @@ WITH explicit_topics AS (
    WHERE pt.post_id=coalesce(o.id,p.id) AND EXISTS(SELECT 1 FROM update_topics active WHERE active.slug=pt.topic AND active.enabled)),'[]'::jsonb),
   c.emerging,
   (f.freshness*6+f.network*2.5+f.meaning*1.1+f.lexical*0.8+f.language_match*1.4+f.topic_affinity+c.fusion)::double precision,
-  jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask
- FROM candidates c JOIN update_posts p ON p.id=c.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
+  jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask,
+  CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN
+   coalesce((SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
+     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END
+    FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
+   ELSE '' END
+ FROM candidates c JOIN update_posts p ON p.id=c.id JOIN accounts rank_author ON rank_author.id=p.author_id
+ LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  CROSS JOIN LATERAL (
  SELECT exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0) AS freshness,
   c.in_network::int AS network,c.semantic::int AS meaning,c.term_match::int AS lexical,
@@ -119,6 +125,7 @@ type updatesCandidate struct {
 	topics                                    []string
 	emerging                                  bool
 	originMask                                uint8
+	mediaKey                                  string
 	features                                  []float64
 	vector                                    []float64
 	score                                     float64
@@ -139,7 +146,7 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 		var c updatesCandidate
 		var topics, features []byte
 		var originMask int32
-		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features, &originMask); err != nil {
+		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features, &originMask, &c.mediaKey); err != nil {
 			return nil, err
 		}
 		if err := json.Unmarshal(topics, &c.topics); err != nil {
@@ -163,6 +170,7 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 	result := make([]string, 0, limit)
 	seenItem := map[string]bool{}
 	seenText := map[string]bool{}
+	seenMedia := map[string]bool{}
 	authorTotal := map[string]int{}
 	authors, topics := map[string]int{}, map[string]int{}
 	maxSimilarity := make([]float64, len(candidates))
@@ -202,6 +210,9 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 			if len(result) < 60 && maxSimilarity[i] > 0.82 {
 				penalty += math.Min(2.0, 9.0*(maxSimilarity[i]-0.82))
 			}
+			if c.mediaKey != "" && seenMedia[c.mediaKey] {
+				penalty += 5
+			}
 			adjusted := c.score - penalty - 0.42*float64(maxTopic)
 			if pick < 0 || adjusted > pickScore || adjusted == pickScore && c.seq > candidates[pick].seq {
 				pick, pickScore = i, adjusted
@@ -221,6 +232,9 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 		seenItem[c.canonical] = true
 		if c.fingerprint != "" {
 			seenText[c.fingerprint] = true
+		}
+		if c.mediaKey != "" {
+			seenMedia[c.mediaKey] = true
 		}
 		authors[c.author]++
 		authorTotal[c.author]++
