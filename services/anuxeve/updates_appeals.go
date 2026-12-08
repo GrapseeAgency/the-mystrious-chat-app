@@ -234,10 +234,7 @@ func runUpdatesAppeals(ctx context.Context, db *sql.DB, args []string, out io.Wr
 		if _, err = tx.ExecContext(ctx, "UPDATE update_posts SET held_at=NULL WHERE id=$1", post); err != nil {
 			return errors.New("could not release the moderation hold")
 		}
-		if _, err = tx.ExecContext(ctx, `UPDATE update_reports SET reviewed_at=clock_timestamp()
- WHERE post_id=$1 AND reviewed_at IS NULL`, post); err != nil {
-			return errors.New("could not close the reviewed reports")
-		}
+		// An appeal decides the hold, not uninspected individual reports.
 		if _, err = tx.ExecContext(ctx, `INSERT INTO update_review_audit(post_id,actor,database_role,decision,reason,latest_report)
  VALUES($1,$2,current_user,'restore',$3,$4)`, post, operator, reason, args[2]); err != nil {
 			return errors.New("could not audit the restored post")

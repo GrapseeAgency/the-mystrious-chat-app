@@ -12,6 +12,15 @@ import (
 	"unicode/utf8"
 )
 
+// Keep the inspection and decision statements on the same bounded set. The
+// exact ordered versions also detect removal of a pending report by erasure.
+const updatesPendingReports = `SELECT report_version,reason,details,submitted_at
+ FROM update_reports WHERE post_id=$1 AND reviewed_at IS NULL
+ ORDER BY report_version DESC LIMIT 50`
+
+const updatesPendingSelection = `coalesce((SELECT string_agg(report_version::text,',' ORDER BY report_version DESC)
+ FROM (` + updatesPendingReports + `) pending),'-')`
+
 // Operator-only entry point: there is no HTTP route for review or authority
 // derived from a user-controlled author, account, or session field.
 func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
@@ -71,10 +80,17 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
    'decisionVersion',concat(
     coalesce((SELECT max(report_version)::text FROM update_reports WHERE post_id=p.id),'0'),':',
     coalesce(to_jsonb(p)->>'edit_revision','0'),':',
-    coalesce((SELECT max(id)::text FROM update_review_audit WHERE post_id=p.id),'0')),
-   'reports',coalesce((SELECT jsonb_agg(jsonb_build_object('reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,
-     'reviewedAt',r.reviewed_at) ORDER BY r.report_version DESC) FROM
-      (SELECT * FROM update_reports WHERE post_id=p.id ORDER BY report_version DESC LIMIT 50) r),'[]'::jsonb))
+    coalesce((SELECT max(id)::text FROM update_review_audit WHERE post_id=p.id),'0'),':',
+    `+updatesPendingSelection+`),
+   'reports',coalesce((SELECT jsonb_agg(jsonb_build_object('version',r.report_version::text,
+     'reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,'reviewedAt',NULL::timestamptz)
+     ORDER BY r.report_version DESC) FROM (`+updatesPendingReports+`) r),'[]'::jsonb),
+   'hasMorePending',EXISTS(SELECT 1 FROM update_reports WHERE post_id=$1 AND reviewed_at IS NULL OFFSET 50),
+   'recentReviewedReports',coalesce((SELECT jsonb_agg(jsonb_build_object('version',r.report_version::text,
+     'reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,'reviewedAt',r.reviewed_at)
+     ORDER BY r.report_version DESC) FROM (SELECT report_version,reason,details,submitted_at,reviewed_at
+      FROM update_reports WHERE post_id=$1 AND reviewed_at IS NOT NULL
+      ORDER BY report_version DESC LIMIT 50) r),'[]'::jsonb))
    FROM update_posts p WHERE p.id=$1 AND EXISTS(SELECT 1 FROM update_reports WHERE post_id=p.id)`, args[1]).Scan(&raw)
 		if errors.Is(err, sql.ErrNoRows) {
 			return errors.New("updates report not found")
@@ -87,12 +103,15 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		if len(args) != 6 || !nativeCursorID.MatchString(args[1]) || !oneOf(args[3], "hold", "restore", "dismiss") {
 			return errors.New("provide POST DECISION_VERSION hold|restore|dismiss OPERATOR REASON")
 		}
+		if len(args[2]) > 1100 {
+			return errors.New("inspect the reported post before deciding")
+		}
 		version := strings.Split(args[2], ":")
-		if len(version) != 1 && len(version) != 3 {
+		if len(version) != 4 {
 			return errors.New("inspect the reported post before deciding")
 		}
 		wanted := [3]int64{}
-		for i, part := range version {
+		for i, part := range version[:3] {
 			value, err := strconv.ParseInt(part, 10, 64)
 			if err != nil || value < 0 || i == 0 && value < 1 {
 				return errors.New("inspect the reported post before deciding")
@@ -114,15 +133,20 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 			return errors.New("reported post unavailable")
 		}
 		var actual [3]int64
+		var inspected string
 		if err = tx.QueryRowContext(ctx, `SELECT
   coalesce((SELECT max(report_version) FROM update_reports WHERE post_id=p.id),0),
   coalesce((to_jsonb(p)->>'edit_revision')::bigint,0),
-  coalesce((SELECT max(id) FROM update_review_audit WHERE post_id=p.id),0)
- FROM update_posts p WHERE p.id=$1`, args[1]).Scan(&actual[0], &actual[1], &actual[2]); err != nil {
+  coalesce((SELECT max(id) FROM update_review_audit WHERE post_id=p.id),0),
+  `+updatesPendingSelection+`
+ FROM update_posts p WHERE p.id=$1`, args[1]).Scan(&actual[0], &actual[1], &actual[2], &inspected); err != nil {
 			return errors.New("could not verify moderation decision version")
 		}
-		if actual != wanted {
+		if actual != wanted || inspected != version[3] {
 			return errors.New("reports, post text, or prior decisions changed; inspect the post again")
+		}
+		if args[3] != "restore" && inspected == "-" {
+			return errors.New("no pending reports in the inspected batch")
 		}
 		switch args[3] {
 		case "hold":
@@ -153,8 +177,18 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		if err != nil {
 			return errors.New("could not change Updates moderation state")
 		}
-		if _, err = tx.ExecContext(ctx, `UPDATE update_reports SET reviewed_at=clock_timestamp() WHERE post_id=$1 AND reviewed_at IS NULL`, args[1]); err != nil {
-			return errors.New("could not mark reports reviewed")
+		closed := int64(0)
+		if args[3] != "restore" {
+			result, updateErr := tx.ExecContext(ctx, `UPDATE update_reports SET reviewed_at=clock_timestamp()
+ WHERE post_id=$1 AND reviewed_at IS NULL
+ AND report_version=ANY(string_to_array($2,',')::bigint[])`, args[1], inspected)
+			if updateErr != nil {
+				return errors.New("could not mark inspected reports reviewed")
+			}
+			closed, err = result.RowsAffected()
+			if err != nil || closed != int64(strings.Count(inspected, ",")+1) {
+				return errors.New("inspected reports changed; inspect the post again")
+			}
 		}
 		if _, err = tx.ExecContext(ctx, `INSERT INTO update_review_audit(post_id,actor,database_role,decision,reason,latest_report)
    VALUES($1,$2,current_user,$3,$4,$5)`, args[1], operator, args[3], reason, strconv.FormatInt(wanted[0], 10)); err != nil {
@@ -163,7 +197,7 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		if err = tx.Commit(); err != nil {
 			return errors.New("Updates review not confirmed")
 		}
-		return enc.Encode(map[string]any{"postId": args[1], "decision": args[3], "reportVersion": strconv.FormatInt(wanted[0], 10), "decisionVersion": args[2]})
+		return enc.Encode(map[string]any{"postId": args[1], "decision": args[3], "reportVersion": strconv.FormatInt(wanted[0], 10), "decisionVersion": args[2], "reportsClosed": closed})
 	}
 	return errors.New("unknown Updates moderation command")
 }

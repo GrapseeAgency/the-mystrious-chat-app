@@ -90,8 +90,8 @@ Report intake and author appeals use durable queues but do not substitute for st
 On an authorized operator host (not over an app HTTP request), use the backend binary with its approved database role:
 
 - `updates-moderation pending [after-post-id]`: bounded queue of posts with open reports.
-- `updates-moderation inspect POST`: see the reported text, reasons, and a revision to review.
-- `updates-moderation decide POST DECISION_VERSION hold|restore|dismiss OPERATOR "reason"`: pass the exact `decisionVersion` from inspection. Report changes, text edits, or intervening decisions invalidate the inspected version. Holding a post withdraws it and its media, replies, and reference previews on the next read. Restoring never restores deleted posts and still checks current audience.
+- `updates-moderation inspect POST`: see the reported text and up to 50 pending reports with their reasons and versions. Recent reviewed reports are shown separately for context and are never included in the decision. If `hasMorePending` is true, inspect again after deciding the current batch.
+- `updates-moderation decide POST DECISION_VERSION hold|restore|dismiss OPERATOR "reason"`: pass the exact `decisionVersion` from inspection. Report changes, text edits, or intervening decisions invalidate the inspected version. Holding a post withdraws it and its media, replies, and reference previews on the next read. Hold and dismiss close only the exact inspected pending batch; the result reports how many were closed. Restore changes the hold without closing pending reports. It never restores deleted posts and still checks current audience. An accepted appeal likewise releases only the hold.
 
 Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening and operator staffing are separate rollout dependencies.
 
