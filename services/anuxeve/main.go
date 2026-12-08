@@ -6,6 +6,7 @@ import (
  "embed"
  "encoding/json"
  "errors"
+ "fmt"
  "io"
  "log"
  "net/http"
@@ -653,6 +654,13 @@ func main(){
  db.SetMaxOpenConns(16);db.SetMaxIdleConns(4);db.SetConnMaxLifetime(15*time.Minute)
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second)
  if err=db.PingContext(ctx);err!=nil{cancel();log.Fatal("database unavailable")}
+ if len(os.Args)>1&&os.Args[1]=="updates-moderation"{
+  cancel()
+  ops,stop:=context.WithTimeout(context.Background(),10*time.Second)
+  defer stop()
+  if err:=runUpdatesModeration(ops,db,os.Args[2:],os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="migrate"{
   schema,err:=migrations.ReadFile("schema.sql");if err!=nil{cancel();log.Fatal("migration unavailable")}
   // pgx's simple protocol supports the explicit transactional SQL batch.

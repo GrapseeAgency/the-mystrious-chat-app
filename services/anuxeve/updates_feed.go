@@ -358,6 +358,13 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
+	// Serialize intake with the operator decision and deletion for this post.
+	var locked string
+	if err = tx.QueryRowContext(ctx, "SELECT id FROM update_posts WHERE id=$1 FOR SHARE", id).Scan(&locked); errors.Is(err, sql.ErrNoRows) {
+		return fail(404, "Update unavailable.")
+	} else if err != nil {
+		return err
+	}
 	var allowed bool
 	if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.id=$2 AND p.author_id<>$1 AND `+updatesReadable+`)`, owner, id).Scan(&allowed); err != nil {
 		return err

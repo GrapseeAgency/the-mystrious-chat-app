@@ -32,4 +32,14 @@ Public references behind this architecture: [X For You source](https://github.co
 
 ## Release gaps
 
-Report intake writes to a durable queue but does not substitute for reviewer access, decisions, appeals, or proactive screening. The MP4 path validates and strips common container metadata; it does not yet supply transcodes, posters, or duration/codec guarantees. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
+Report intake writes to a durable queue but does not substitute for staffing, appeals, or proactive screening. The MP4 path validates and strips common container metadata; it does not yet supply transcodes, posters, or duration/codec guarantees. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
+
+## Operator review
+
+On an authorized operator host (not over an app HTTP request), use the backend binary with its approved database role:
+
+- `updates-moderation pending [after-post-id]`: bounded queue of posts with open reports.
+- `updates-moderation inspect POST`: see the reported text, reasons, and a revision to review.
+- `updates-moderation decide POST REPORT_VERSION hold|restore|dismiss OPERATOR "reason"`: review under a lock and append an audit record. A report arriving after inspection invalidates the decision. Holding a post withdraws it and its media, replies, and reference previews on the next read. Restoring never restores deleted posts and still checks current audience.
+
+Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening, operator staffing, and appeals are separate rollout dependencies.

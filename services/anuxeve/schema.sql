@@ -2674,4 +2674,18 @@ RETURNS boolean LANGUAGE sql STABLE AS $$
   AND (depth<8 OR parent_id IS NULL) AND update_author_audience(viewer,author_id,audience)),false) FROM lineage
 $$;
 
+ALTER TABLE update_reports ADD COLUMN IF NOT EXISTS report_version bigint GENERATED ALWAYS AS IDENTITY;
+CREATE UNIQUE INDEX IF NOT EXISTS update_reports_review_version ON update_reports(report_version);
+CREATE INDEX IF NOT EXISTS update_reports_post_review ON update_reports(post_id,report_version DESC);
+CREATE TABLE IF NOT EXISTS update_review_audit (
+ id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ post_id text NOT NULL REFERENCES update_posts(id) ON DELETE CASCADE,
+ actor text NOT NULL,
+ database_role text NOT NULL,
+ decision text NOT NULL CHECK(decision IN ('hold','restore','dismiss')),
+ reason text NOT NULL CHECK(char_length(reason) BETWEEN 1 AND 500),
+ latest_report text,
+ reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS update_review_audit_scope ON update_review_audit(post_id,id DESC);
 COMMIT;

@@ -1,0 +1,136 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"io"
+	"strconv"
+	"strings"
+	"time"
+	"unicode/utf8"
+)
+
+// Operator-only entry point: there is no HTTP route for review or authority
+// derived from a user-controlled author, account, or session field.
+func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
+	if len(args) == 0 {
+		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST REPORT_VERSION DECISION OPERATOR REASON")
+	}
+	enc := json.NewEncoder(out)
+	switch args[0] {
+	case "pending":
+		if len(args) > 2 || len(args) == 2 && !nativeCursorID.MatchString(args[1]) {
+			return errors.New("invalid queue cursor")
+		}
+		after := ""
+		if len(args) == 2 {
+			after = args[1]
+		}
+		rows, err := db.QueryContext(ctx, `SELECT r.post_id,count(*),min(r.submitted_at),max(r.submitted_at),p.held_at IS NOT NULL
+   FROM update_reports r JOIN update_posts p ON p.id=r.post_id WHERE r.reviewed_at IS NULL
+    AND r.post_id COLLATE "C">$1 COLLATE "C"
+   GROUP BY r.post_id,p.held_at ORDER BY r.post_id COLLATE "C" LIMIT 51`, after)
+		if err != nil {
+			return errors.New("could not read Updates moderation queue")
+		}
+		defer rows.Close()
+		entries := make([]map[string]any, 0, 50)
+		next := ""
+		for rows.Next() {
+			var id string
+			var count int
+			var first, last time.Time
+			var held bool
+			if err = rows.Scan(&id, &count, &first, &last, &held); err != nil {
+				return errors.New("invalid Updates moderation queue row")
+			}
+			if len(entries) == 50 {
+				next = entries[len(entries)-1]["postId"].(string)
+				break
+			}
+			entries = append(entries, map[string]any{"postId": id, "pendingReports": count, "firstReportAt": first,
+				"latestReportAt": last, "held": held})
+		}
+		if rows.Err() != nil {
+			return errors.New("could not finish reading Updates moderation queue")
+		}
+		return enc.Encode(map[string]any{"items": entries, "next": next})
+	case "inspect":
+		if len(args) != 2 || !nativeCursorID.MatchString(args[1]) {
+			return errors.New("invalid moderation target")
+		}
+		var raw json.RawMessage
+		err := db.QueryRowContext(ctx, `SELECT jsonb_build_object(
+   'postId',p.id,'body',p.body,'kind',p.kind,'audience',p.audience,'deleted',p.deleted_at IS NOT NULL,'held',p.held_at IS NOT NULL,
+   'reportVersion',coalesce((SELECT max(report_version)::text FROM update_reports WHERE post_id=p.id),'0'),
+   'reports',coalesce((SELECT jsonb_agg(jsonb_build_object('reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,
+     'reviewedAt',r.reviewed_at) ORDER BY r.report_version DESC) FROM
+      (SELECT * FROM update_reports WHERE post_id=p.id ORDER BY report_version DESC LIMIT 50) r),'[]'::jsonb))
+   FROM update_posts p WHERE p.id=$1 AND EXISTS(SELECT 1 FROM update_reports WHERE post_id=p.id)`, args[1]).Scan(&raw)
+		if errors.Is(err, sql.ErrNoRows) {
+			return errors.New("updates report not found")
+		}
+		if err != nil {
+			return errors.New("could not inspect Updates report")
+		}
+		return enc.Encode(raw)
+	case "decide":
+		if len(args) != 6 || !nativeCursorID.MatchString(args[1]) || !oneOf(args[3], "hold", "restore", "dismiss") {
+			return errors.New("provide POST REPORT_VERSION hold|restore|dismiss OPERATOR REASON")
+		}
+		expected, err := strconv.ParseInt(args[2], 10, 64)
+		if err != nil || expected < 1 {
+			return errors.New("inspect the reported post before deciding")
+		}
+		operator, reason := strings.TrimSpace(args[4]), strings.TrimSpace(args[5])
+		if operator == "" || utf8.RuneCountInString(operator) > 128 || reason == "" || utf8.RuneCountInString(reason) > 500 {
+			return errors.New("provide an operator and bounded review reason")
+		}
+		tx, err := db.BeginTx(ctx, nil)
+		if err != nil {
+			return errors.New("could not open Updates review")
+		}
+		defer tx.Rollback()
+		var held, deleted bool
+		err = tx.QueryRowContext(ctx, `SELECT held_at IS NOT NULL,deleted_at IS NOT NULL FROM update_posts WHERE id=$1 FOR UPDATE`, args[1]).Scan(&held, &deleted)
+		if err != nil {
+			return errors.New("reported post unavailable")
+		}
+		var actual int64
+		if err = tx.QueryRowContext(ctx, `SELECT coalesce(max(report_version),0) FROM update_reports WHERE post_id=$1`, args[1]).Scan(&actual); err != nil {
+			return errors.New("could not verify report version")
+		}
+		if actual != expected {
+			return errors.New("reports changed; inspect the post again")
+		}
+		switch args[3] {
+		case "hold":
+			if deleted {
+				return errors.New("cannot hold a deleted post")
+			}
+			_, err = tx.ExecContext(ctx, `UPDATE update_posts SET held_at=coalesce(held_at,clock_timestamp()) WHERE id=$1`, args[1])
+		case "restore":
+			if deleted || !held {
+				return errors.New("only a held, non-deleted post can be restored")
+			}
+			_, err = tx.ExecContext(ctx, `UPDATE update_posts SET held_at=NULL WHERE id=$1`, args[1])
+		}
+		if err != nil {
+			return errors.New("could not change Updates moderation state")
+		}
+		if _, err = tx.ExecContext(ctx, `UPDATE update_reports SET reviewed_at=clock_timestamp() WHERE post_id=$1 AND reviewed_at IS NULL`, args[1]); err != nil {
+			return errors.New("could not mark reports reviewed")
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO update_review_audit(post_id,actor,database_role,decision,reason,latest_report)
+   VALUES($1,$2,current_user,$3,$4,$5)`, args[1], operator, args[3], reason, args[2]); err != nil {
+			return errors.New("could not audit the Updates review")
+		}
+		if err = tx.Commit(); err != nil {
+			return errors.New("Updates review not confirmed")
+		}
+		return enc.Encode(map[string]any{"postId": args[1], "decision": args[3], "reportVersion": args[2]})
+	}
+	return errors.New("unknown Updates moderation command")
+}

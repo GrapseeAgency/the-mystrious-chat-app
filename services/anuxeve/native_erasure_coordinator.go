@@ -8,10 +8,10 @@ import (
 )
 
 const (
-	nativeErasureIsolate = "isolate"
-	nativeErasureChat    = "chat"
-	nativeErasurePublic  = "public"
-	nativeErasureProfile = "profile"
+	nativeErasureIsolate   = "isolate"
+	nativeErasureChat      = "chat"
+	nativeErasurePublic    = "public"
+	nativeErasureProfile   = "profile"
 	nativeErasureWorkspace = "workspace"
 
 	nativeErasureDrained  = "phase_drained"
@@ -33,11 +33,11 @@ type nativeErasureStepScope struct {
 }
 
 type nativeErasureCursor struct {
-	isolationRecorded, processingStarted         bool
-	chatDrained, publicDrained, profileDrained, workspaceDrained bool
+	isolationRecorded, processingStarted                             bool
+	chatDrained, publicDrained, profileDrained, workspaceDrained     bool
 	chatDeferred, publicDeferred, profileDeferred, workspaceDeferred bool
-	publicReviewed, profileReviewed, workspaceReviewed bool
-	lastPhase                                    string
+	publicReviewed, profileReviewed, workspaceReviewed               bool
+	lastPhase                                                        string
 }
 
 func (c nativeErasureCursor) choose(reconsiderDeferred bool) nativeErasureStepResult {
@@ -183,8 +183,8 @@ func (s *server) performNativeErasurePhase(ctx context.Context, scope nativeEras
 		return nativeErasureDrained, err
 	case nativeErasureChat:
 		out, err := s.eraseNativeAccountContentBatch(ctx, scope.owner, scope.operation)
-		return nativeErasurePhaseOutcome(out.MessagesRemain || out.ArchiveRemains,
-			out.MessagesRedacted > 0 || out.AvatarRemoved || out.ArchiveRemoved > 0), err
+		return nativeErasurePhaseOutcome(out.MessagesRemain || out.ArchiveRemains || out.UpdatesRemain,
+			out.MessagesRedacted > 0 || out.AvatarRemoved || out.ArchiveRemoved > 0 || out.UpdatesRedacted > 0), err
 	case nativeErasurePublic:
 		out, err := s.eraseNativePublicContentBatch(ctx, scope.owner, scope.operation)
 		return nativeErasurePhaseOutcome(out.PublicPostsRemain || out.StoriesRemain,

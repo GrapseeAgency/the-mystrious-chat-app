@@ -148,3 +148,42 @@ func (s *server) updatesRestrict(w http.ResponseWriter, r *http.Request) error {
 	w.WriteHeader(204)
 	return nil
 }
+
+// Called only from the existing authorized, session-fenced erasure primitive.
+// A pre-Updates schema has nothing to erase. Preserve other authors' rows:
+// readers see an unavailable original, and never an erased parent payload.
+func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (int64, bool, error) {
+	var exists bool
+	if err := tx.QueryRowContext(ctx, "SELECT to_regclass('update_posts') IS NOT NULL").Scan(&exists); err != nil || !exists {
+		return 0, false, err
+	}
+	var n int64
+	err := tx.QueryRowContext(ctx, `WITH scrubbed AS (
+  UPDATE update_posts SET body='',deleted_at=coalesce(deleted_at,clock_timestamp())
+  WHERE id IN (SELECT id FROM update_posts WHERE author_id=$1 AND (deleted_at IS NULL OR body<>'')
+    ORDER BY seq LIMIT 64 FOR UPDATE) RETURNING id
+ ), removed_media AS (DELETE FROM update_media m USING scrubbed s WHERE m.post_id=s.id)
+ SELECT count(*) FROM scrubbed`, owner).Scan(&n)
+	if err != nil {
+		return 0, false, err
+	}
+	var remain bool
+	if err = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM update_posts WHERE author_id=$1 AND (deleted_at IS NULL OR body<>''))", owner).Scan(&remain); err != nil {
+		return 0, false, err
+	}
+	for _, q := range []string{
+		"DELETE FROM update_drafts WHERE owner_id=$1",
+		"DELETE FROM update_feed_pages WHERE viewer_id=$1",
+		"DELETE FROM update_interests WHERE viewer_id=$1",
+		"DELETE FROM update_follows WHERE viewer_id=$1 OR author_id=$1",
+		"DELETE FROM update_mutes WHERE viewer_id=$1 OR author_id=$1",
+		"DELETE FROM update_signals WHERE viewer_id=$1",
+		"DELETE FROM update_reports WHERE reporter_id=$1",
+		"DELETE FROM update_media WHERE owner_id=$1 AND post_id IS NULL",
+	} {
+		if _, err = tx.ExecContext(ctx, q, owner); err != nil {
+			return 0, false, err
+		}
+	}
+	return n, remain, nil
+}

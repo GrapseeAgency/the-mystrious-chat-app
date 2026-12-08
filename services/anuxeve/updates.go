@@ -48,7 +48,10 @@ func (s *server) updatesActor(w http.ResponseWriter, r *http.Request) (string, e
 const updatesProjection = `jsonb_build_object(
  'id',p.id,'kind',p.kind,'audience',p.audience,'body',p.body,'createdAt',p.created_at,
  'parentId',p.parent_id,'author',jsonb_build_object('id',a.id,'name',a.name,'username',a.username),
- 'original', (SELECT jsonb_build_object('id',o.id,'body',left(o.body,400),'author',jsonb_build_object('id',oa.id,'name',oa.name,'username',oa.username))
+ 'original', (SELECT jsonb_build_object('id',o.id,'body',CASE WHEN p.kind='repost' THEN o.body ELSE left(o.body,400) END,
+   'author',jsonb_build_object('id',oa.id,'name',oa.name,'username',oa.username),
+   'media',CASE WHEN p.kind='repost' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description) ORDER BY m.ordinal)
+    FROM update_media m WHERE m.post_id=o.id),'[]'::jsonb) ELSE '[]'::jsonb END)
   FROM update_posts o JOIN accounts oa ON oa.id=o.author_id WHERE o.id=p.original_id AND update_visible($1,o.id)),
  'originalUnavailable', p.kind IN ('quote','repost') AND NOT coalesce(update_visible($1,p.original_id),false),
  'media',coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description) ORDER BY m.ordinal)
