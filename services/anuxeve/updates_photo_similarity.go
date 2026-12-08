@@ -8,10 +8,11 @@ import (
 	"math/bits"
 )
 
-const updatesPhotoSignatureSize = 21
+const updatesPhotoSignatureSize = 37
 
 type updatesPhotoSignature struct {
 	horizontal, vertical uint64
+	wideDown, wideAcross uint64
 	aspect               uint16
 	red, green, blue     uint8
 }
@@ -20,7 +21,7 @@ func updatesPhotoReady(ctx context.Context, db *sql.DB) bool {
 	var ready bool
 	err := db.QueryRowContext(ctx, `SELECT EXISTS(
 		SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_media')
-		AND attname='photo_signature_v2' AND atttypid='bytea'::regtype AND NOT attisdropped)`).Scan(&ready)
+		AND attname='photo_signature_v3' AND atttypid='bytea'::regtype AND NOT attisdropped)`).Scan(&ready)
 	return err == nil && ready
 }
 
@@ -106,6 +107,10 @@ func makeUpdatesPhotoSignature(img image.Image) []byte {
 		}
 	}
 	if hEdges < 16 || vEdges < 16 || !updatesPhotoBitsInformative(horizontal) || !updatesPhotoBitsInformative(vertical) {
+		horizontal, vertical = 0, 0
+	}
+	wideDown, wideAcross := updatesPhotoWideSignature(grid)
+	if horizontal == 0 && wideDown == 0 {
 		return nil
 	}
 	out := make([]byte, updatesPhotoSignatureSize)
@@ -113,7 +118,48 @@ func makeUpdatesPhotoSignature(img image.Image) []byte {
 	binary.BigEndian.PutUint64(out[8:16], vertical)
 	binary.BigEndian.PutUint16(out[16:18], uint16((1024*w+h/2)/h))
 	out[18], out[19], out[20] = uint8(red/(81*area)), uint8(green/(81*area)), uint8(blue/(81*area))
+	binary.BigEndian.PutUint64(out[21:29], wideDown)
+	binary.BigEndian.PutUint64(out[29:37], wideAcross)
 	return out
+}
+
+// Long-baseline comparisons recover texture whose local gradients are too
+// weak after pooling. Require contrast in each quadrant of both comparisons
+// so a single prominent patch cannot supply the whole backup signature.
+func updatesPhotoWideSignature(grid [9][9]int) (uint64, uint64) {
+	var down, across uint64
+	var quadrant [4][2]int
+	for y := 0; y < 8; y++ {
+		for x := 0; x < 8; x++ {
+			q := (y/4)*2 + x/4
+			dstX, dstY := (x+3)%9, (y+3)%9
+			dd := grid[dstY][x] - grid[y][x]
+			da := grid[y][dstX] - grid[y][x]
+			down <<= 1
+			across <<= 1
+			if dd > 3 {
+				down |= 1
+			}
+			if da > 3 {
+				across |= 1
+			}
+			if dd > 16 || dd < -16 {
+				quadrant[q][0]++
+			}
+			if da > 16 || da < -16 {
+				quadrant[q][1]++
+			}
+		}
+	}
+	for _, q := range quadrant {
+		if q[0] < 4 || q[1] < 4 {
+			return 0, 0
+		}
+	}
+	if !updatesPhotoBitsInformative(down) || !updatesPhotoBitsInformative(across) {
+		return 0, 0
+	}
+	return down, across
 }
 
 func updatesPhotoBitsInformative(v uint64) bool {
@@ -128,12 +174,20 @@ func parseUpdatesPhotoSignature(raw []byte) updatesPhotoSignature {
 	s := updatesPhotoSignature{
 		horizontal: binary.BigEndian.Uint64(raw[:8]),
 		vertical:   binary.BigEndian.Uint64(raw[8:16]),
+		wideDown:   binary.BigEndian.Uint64(raw[21:29]),
+		wideAcross: binary.BigEndian.Uint64(raw[29:37]),
 		aspect:     binary.BigEndian.Uint16(raw[16:18]),
 		red:        raw[18],
 		green:      raw[19],
 		blue:       raw[20],
 	}
-	if s.aspect < 256 || s.aspect > 4096 || !updatesPhotoBitsInformative(s.horizontal) || !updatesPhotoBitsInformative(s.vertical) {
+	if !updatesPhotoBitsInformative(s.horizontal) || !updatesPhotoBitsInformative(s.vertical) {
+		s.horizontal, s.vertical = 0, 0
+	}
+	if !updatesPhotoBitsInformative(s.wideDown) || !updatesPhotoBitsInformative(s.wideAcross) {
+		s.wideDown, s.wideAcross = 0, 0
+	}
+	if s.aspect < 256 || s.aspect > 4096 || (s.horizontal == 0 && s.wideDown == 0) {
 		return updatesPhotoSignature{}
 	}
 	return s
@@ -151,6 +205,22 @@ func (s updatesPhotoSignature) closeTo(t updatesPhotoSignature) bool {
 			return false
 		}
 	}
-	h, v := bits.OnesCount64(s.horizontal^t.horizontal), bits.OnesCount64(s.vertical^t.vertical)
-	return h <= 5 && v <= 5 && h+v <= 8
+	if s.horizontal != 0 && t.horizontal != 0 {
+		h, v := bits.OnesCount64(s.horizontal^t.horizontal), bits.OnesCount64(s.vertical^t.vertical)
+		return h <= 5 && v <= 5 && h+v <= 8
+	}
+	if s.wideDown == 0 || t.wideDown == 0 {
+		return false
+	}
+	for _, c := range [3][2]uint8{{s.red, t.red}, {s.green, t.green}, {s.blue, t.blue}} {
+		if max(c[0], c[1])-min(c[0], c[1]) > 6 {
+			return false
+		}
+	}
+	w := int(min(s.aspect, t.aspect))
+	if (int(max(s.aspect, t.aspect))-w)*100 > w {
+		return false
+	}
+	down, across := bits.OnesCount64(s.wideDown^t.wideDown), bits.OnesCount64(s.wideAcross^t.wideAcross)
+	return down <= 2 && across <= 2 && down+across <= 3
 }

@@ -30,6 +30,8 @@ type updatesPhotoReviewImage struct {
 }
 
 type updatesPhotoReviewResult struct {
+	BackupTrueMatches  int      `json:"backup_true_matches"`
+	BackupFalseMatches int      `json:"backup_false_matches"`
 	TrueMatches       int      `json:"true_matches"`
 	MissedMatches     int      `json:"missed_matches"`
 	AbstainedMatches  int      `json:"abstained_matches"`
@@ -41,18 +43,24 @@ type updatesPhotoReviewResult struct {
 	ScoredFalseRate   *float64 `json:"false_match_rate_among_scored_distinct"`
 }
 
-func (s *updatesPhotoReviewResult) record(same, scored, match bool) {
+func (s *updatesPhotoReviewResult) record(same, scored, match, backup bool) {
 	switch {
 	case same && !scored:
 		s.AbstainedMatches++
 	case same && match:
 		s.TrueMatches++
+		if backup {
+			s.BackupTrueMatches++
+		}
 	case same:
 		s.MissedMatches++
 	case !scored:
 		s.AbstainedDistinct++
 	case match:
 		s.FalseMatches++
+		if backup {
+			s.BackupFalseMatches++
+		}
 	default:
 		s.TrueNonMatches++
 	}
@@ -180,11 +188,12 @@ func reviewUpdatesPhotos(root string, pairs io.Reader, out io.Writer) error {
 		evidence.Write([]byte(label + "," + cohort + "\n"))
 		scored := left.signature.aspect != 0 && right.signature.aspect != 0
 		match := scored && left.signature.closeTo(right.signature)
-		all.record(label == "same", scored, match)
+		backup := left.signature.horizontal == 0 || right.signature.horizontal == 0
+		all.record(label == "same", scored, match, backup)
 		if cohorts[cohort] == nil {
 			cohorts[cohort] = &updatesPhotoReviewResult{}
 		}
-		cohorts[cohort].record(label == "same", scored, match)
+		cohorts[cohort].record(label == "same", scored, match, backup)
 	}
 	if err := scan.Err(); err != nil {
 		return errors.New("could not read the bounded photo-pair manifest")
@@ -208,7 +217,7 @@ func reviewUpdatesPhotos(root string, pairs io.Reader, out io.Writer) error {
 		byCohort = append(byCohort, cohortResult{group, cohorts[group]})
 	}
 	return json.NewEncoder(out).Encode(map[string]any{
-		"schema": "anuxeve-updates-photo-review-v1", "rank_version": updatesPhotoRankVersion,
+		"schema": "anuxeve-updates-photo-review-v2", "rank_version": updatesPhotoRankVersion,
 		"ordered_study_sha256": hex.EncodeToString(evidence.Sum(nil)),
 		"pairs": len(seen), "overall": all, "by_cohort": byCohort,
 	})

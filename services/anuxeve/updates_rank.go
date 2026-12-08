@@ -9,7 +9,7 @@ import (
 )
 
 const updatesRankVersion = "hybrid-v5"
-const updatesPhotoRankVersion = "hybrid-v7"
+const updatesPhotoRankVersion = "hybrid-v8"
 
 func updatesRichVersion(photo bool) string {
 	if photo {
@@ -139,9 +139,9 @@ const updatesMediaPhotoRankSQL = `CASE WHEN p.kind='post' AND p.audience='public
     FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
    ELSE '' END,
   CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN (
-   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v2,'hex')) FILTER (
-    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v2)=21),'hex') END
-   FROM (SELECT m.mime,m.photo_signature_v2 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
+   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v3,'hex')) FILTER (
+    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37),'hex') END
+   FROM (SELECT m.mime,m.photo_signature_v3 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
   ) END`
 
 var updatesPhotoCandidateRows = strings.Replace(updatesCandidateRows, updatesMediaExactRankSQL, updatesMediaPhotoRankSQL, 1)
@@ -204,7 +204,7 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 	seenItem := map[string]bool{}
 	seenText := map[string]bool{}
 	seenMedia := map[string]bool{}
-	seenPhotoMatch := make([]bool, len(candidates))
+	seenPhotoPenalty := make([]float64, len(candidates))
 	authorTotal := map[string]int{}
 	authors, topics := map[string]int{}, map[string]int{}
 	maxSimilarity := make([]float64, len(candidates))
@@ -246,8 +246,8 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 			}
 			if c.mediaKey != "" && seenMedia[c.mediaKey] {
 				penalty += 5
-			} else if seenPhotoMatch[i] {
-				penalty += 2
+			} else {
+				penalty += seenPhotoPenalty[i]
 			}
 			adjusted := c.score - penalty - 0.42*float64(maxTopic)
 			if pick < 0 || adjusted > pickScore || adjusted == pickScore && c.seq > candidates[pick].seq {
@@ -265,7 +265,7 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 			pick = explore
 		}
 		c := candidates[pick]
-		alreadyRepeated := seenPhotoMatch[pick] || (c.mediaKey != "" && seenMedia[c.mediaKey])
+		alreadyRepeated := seenPhotoPenalty[pick] > 0 || (c.mediaKey != "" && seenMedia[c.mediaKey])
 		seenItem[c.canonical] = true
 		if c.fingerprint != "" {
 			seenText[c.fingerprint] = true
@@ -276,8 +276,12 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 		// Only the first representative penalizes close photos; do not chain weak matches.
 		if c.photo.aspect != 0 && !alreadyRepeated {
 			for i, next := range candidates {
-				if !seenPhotoMatch[i] && !seenItem[next.canonical] && c.photo.closeTo(next.photo) {
-					seenPhotoMatch[i] = true
+				if seenPhotoPenalty[i] < 2 && !seenItem[next.canonical] && c.photo.closeTo(next.photo) {
+					weight := 2.0
+					if c.photo.horizontal == 0 || next.photo.horizontal == 0 {
+						weight = 1.0
+					}
+					seenPhotoPenalty[i] = max(seenPhotoPenalty[i], weight)
 				}
 			}
 		}

@@ -244,18 +244,24 @@ set before applying any perceptual threshold. Neither is a dependency.
 
 Exact media reupload handling remains enabled in the rich For You ranker
 (`hybrid-v5`). The first-party, dependency-free photo signal
-(`hybrid-v7` and the matching learned revision) is off by default.
+(`hybrid-v8` and the matching learned revision) is off by default.
 `ANUXEVE_UPDATES_PHOTO_SIMILARITY=true` requires the additive
-`update_media.photo_signature_v2` column. Missing schema leaves ordinary
+`update_media.photo_signature_v3` column. Missing schema leaves ordinary
 Updates and exact reupload handling available. Evaluation capture refuses a
-requested v7 run if that column is missing. V7 pools area within bounded tiles\n before comparing gradients, while keeping the same aspect, color, and bit\n distance cutoffs. It does not compare legacy v1 signatures against v2.
+requested v8 run if that column is missing. V8 keeps the primary V7 area
+pooled gradients and only uses a long-baseline backup when either valid
+primary is missing. The backup requires contrast spread through all four
+quadrants and tighter shape, color, and bit distance cutoffs. It never
+overrides disagreement between two valid primary signatures, and it does
+not read legacy v1 or v2 signatures.
 
 When explicitly enabled, each new JPEG or PNG may carry a short internal
 signature in its attachment row, even while pending. It is never exposed in
 API responses or evidence exports and is removed with the attachment.
 Serving only reads it from an eligible public original by a non-private
 author with exactly one photo. It reads metadata, not image bytes. A close
-photo to an already selected representative gets a bounded penalty; a
+photo to an already selected representative gets a bounded penalty (1 point
+for a backup match, 2 for a primary match); a
 near-match never removes a post, widens its audience, or changes Following.
 Existing uploads without a signature still get exact reupload handling.
 No backfill, video similarity, or crop/rotation identification is included.
@@ -285,7 +291,8 @@ subdirectories or symlinks. Do not run on production media or identifiers.
 The command exercises the same upload signature and matching logic without
 a database or network. It rejects exact-byte and repeated/reversed pairs
 even if aliases are renamed. Its aggregate report separates abstentions
-from scored errors, includes misses and false matches by cohort, and gives
+from scored errors, includes misses and false matches by cohort and backup
+match attribution, and gives
 an ordered study digest for comparison. A missing denominator is null,
 not zero. Repeated photos across different pairs can correlate the errors,
 so report independent source coverage separately and do not interpret
@@ -348,3 +355,11 @@ This is a separate-source engineering holdout, not a release holdout:
 the subjects are limited to desert, stream equipment, reefs, and snow;
 there are no portraits, screenshots, memes, or representative uploads.
 It cannot establish serving cost or confer authority to enable the flag.
+
+On the 126-pair same-input comparison, v6→v7 caught 7/12→10/12
+resizes, 10/12→10/12 JPEG re-encodes, and 11/12→10/12 format changes.
+Both produced zero false matches, on 55→45 scored distinct pairs out of
+66 (11→21 abstained). The ordered study SHA-256 was
+`6b33105efb6b57412765166c70770483652ebd48cb83344b598c61853dbaf838`.
+V8 is intended to address abstention and has not been evaluated here.
+The observed v6/v7 results do not establish V8 accuracy or safe rollout.

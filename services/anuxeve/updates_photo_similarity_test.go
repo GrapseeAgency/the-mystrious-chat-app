@@ -56,9 +56,9 @@ func TestUpdatesPhotoDiversityDoesNotRemovePosts(t *testing.T) {
 	if err != nil || !slices.Equal(got, []string{"first", "other", "repeat"}) {
 		t.Fatalf("near-repeat must move down but remain eligible: %v, %v", got, err)
 	}
-	if strings.Contains(updatesCandidateRows, "photo_signature_v2") ||
-		strings.Contains(updatesFallbackRows, "photo_signature_v2") ||
-		!strings.Contains(updatesPhotoCandidateRows, "photo_signature_v2") {
+	if strings.Contains(updatesCandidateRows, "photo_signature_v3") ||
+		strings.Contains(updatesFallbackRows, "photo_signature_v3") ||
+		!strings.Contains(updatesPhotoCandidateRows, "photo_signature_v3") {
 		t.Fatal("signature columns must only be accessed by the opted-in rich lane")
 	}
 }
@@ -121,5 +121,32 @@ func TestUpdatesPhotoBinsConserveAreaAndStayBounded(t *testing.T) {
 				t.Fatalf("lost area or exceeded cap: width %d bin %d weight=%d samples=%d", width, index, n, len(bin))
 			}
 		}
+	}
+}
+
+func TestUpdatesPhotoBackupDoesNotOverridePrimaryDecline(t *testing.T) {
+	const a uint64 = 0xAA55AA55AA55AA55
+	const b uint64 = 0x55AA55AA55AA55AA
+	first := updatesPhotoSignature{horizontal: a, vertical: a, wideDown: a, wideAcross: b, aspect: 1024}
+	decline := updatesPhotoSignature{horizontal: b, vertical: b, wideDown: a, wideAcross: b, aspect: 1024}
+	if first.closeTo(decline) {
+		t.Fatal("backup overrode a meaningful disagreement")
+	}
+	decline.horizontal, decline.vertical = 0, 0
+	if !first.closeTo(decline) {
+		t.Fatal("identical backup signatures did not recover a missing primary")
+	}
+	decline.wideAcross ^= 7
+	if first.closeTo(decline) {
+		t.Fatal("backup accepted excessive disagreement in one direction")
+	}
+	decline.wideAcross = b
+	decline.aspect = 1040
+	if first.closeTo(decline) {
+		t.Fatal("backup must use the narrower shape tolerance")
+	}
+	decline.aspect, decline.red = 1024, 7
+	if first.closeTo(decline) {
+		t.Fatal("backup must use the narrower color tolerance")
 	}
 }

@@ -149,7 +149,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	insert := "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0))"
 	params := []any{id, owner, client, digest, kind, clean, poster, durationMS}
 	if len(photo) != 0 {
-		insert = "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms,photo_signature_v2) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0),$9)"
+		insert = "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms,photo_signature_v3) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0),$9)"
 		params = append(params, photo)
 	}
 	if _, err = tx.ExecContext(ctx, insert, params...); err != nil {
