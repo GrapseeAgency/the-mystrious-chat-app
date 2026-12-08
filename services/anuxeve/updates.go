@@ -45,6 +45,10 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"POST " + updatesPath + "/media", s.updatesUpload},
 		{"GET " + updatesPath + "/media/{media}", s.updatesReadMedia},
 	}
+	if s.updatesActivityEnabled {
+		route(m, "GET "+updatesPath+"/activity", s.updatesAccountActivity)
+		route(m, "PUT "+updatesPath+"/activity/{event}/read", s.updatesReadActivity)
+	}
 	if s.updatesAppealsEnabled {
 		route(m, "GET "+updatesPath+"/moderation", s.updatesModerationCases)
 		route(m, "GET "+updatesPath+"/posts/{post}/appeal/{hold}", s.updatesModerationAppeal)
@@ -288,6 +292,11 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 
 	if in.DraftRevision != nil {
 		if _, err = tx.ExecContext(ctx, "UPDATE update_drafts SET revision=revision+1,payload=NULL,changed_at=now() WHERE owner_id=$1", owner); err != nil {
+			return err
+		}
+	}
+	if target != "" && s.updatesActivityEnabled {
+		if err = enqueueUpdatesActivity(ctx, tx, id, target); err != nil {
 			return err
 		}
 	}

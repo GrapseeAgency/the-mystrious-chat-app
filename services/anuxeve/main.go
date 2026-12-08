@@ -28,6 +28,7 @@ var migrations embed.FS
 type server struct {
  updatesEnabled bool
  updatesAppealsEnabled bool
+ updatesActivitySchema, updatesActivityEnabled bool
  updatesPhotoSimilarity bool
  updatesRankSlots chan struct{}
  updatesRankOwners updatesRankOwners
@@ -741,6 +742,9 @@ func main(){
     s.updatesAppealsEnabled=updatesAppealsReady(check,db);done()
     if !s.updatesAppealsEnabled{log.Print("Updates appeals unavailable until the additive schema is ready")}
    }
+   checkActivity,finishActivityCheck:=context.WithTimeout(context.Background(),time.Second)
+   s.updatesActivitySchema=updatesActivityReady(checkActivity,db);finishActivityCheck()
+   s.updatesActivityEnabled=s.updatesActivitySchema&&os.Getenv("ANUXEVE_UPDATES_ACTIVITY_ENABLED")=="true"
    s.updatesVideoSlots=make(chan struct{},1)
    s.updatesRankSlots=make(chan struct{},3)
    s.updatesReuseSlots=make(chan struct{},4)
@@ -816,6 +820,7 @@ func (s *server) maintenance(ctx context.Context){
    _ = s.expireNativeUploads(c)
    if s.updatesEnabled{
     s.pruneUpdatesPhotoSignatures(c)
+    s.pruneUpdatesActivity(c)
     s.pruneUpdates(c)
    }
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")

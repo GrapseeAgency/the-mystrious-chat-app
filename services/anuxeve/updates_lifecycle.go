@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"time"
 	"unicode/utf8"
 )
 
@@ -207,4 +208,16 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 		}
 	}
 	return n, remain, nil
+}
+
+func (s *server) pruneUpdatesActivity(ctx context.Context) {
+	if !s.updatesActivitySchema {
+		return
+	}
+	work, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
+	defer cancel()
+	_, _ = s.db.ExecContext(work, `WITH expired AS (
+ SELECT event_post_id FROM update_account_activity WHERE created_at<=now()-interval '30 days'
+ ORDER BY created_at,event_post_id LIMIT 512 FOR UPDATE SKIP LOCKED
+ ) DELETE FROM update_account_activity a USING expired e WHERE a.event_post_id=e.event_post_id`)
 }

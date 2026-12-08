@@ -2596,6 +2596,22 @@ CREATE INDEX IF NOT EXISTS update_posts_timeline ON update_posts(seq DESC) WHERE
 CREATE INDEX IF NOT EXISTS update_posts_public_timeline ON update_posts(seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply' AND audience='public';
 CREATE INDEX IF NOT EXISTS update_posts_thread ON update_posts(parent_id,seq DESC);
 CREATE INDEX IF NOT EXISTS update_posts_original ON update_posts(original_id);
+CREATE TABLE IF NOT EXISTS update_account_activity (
+ event_post_id text PRIMARY KEY REFERENCES update_posts(id) ON DELETE CASCADE,
+ subject_post_id text NOT NULL REFERENCES update_posts(id) ON DELETE CASCADE,
+ -- Recipient is the immutable author of the subject; cascading through the
+ -- subject avoids acquiring another account row during post publication.
+ recipient_id text NOT NULL,
+ seq bigint GENERATED ALWAYS AS IDENTITY UNIQUE,
+ kind text NOT NULL CHECK(kind IN ('reply','quote','repost')),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ read_at timestamptz,
+ CHECK(event_post_id<>subject_post_id)
+);
+CREATE INDEX IF NOT EXISTS update_account_activity_recipient ON update_account_activity(recipient_id,seq DESC);
+CREATE INDEX IF NOT EXISTS update_account_activity_unread ON update_account_activity(recipient_id,seq DESC) WHERE read_at IS NULL;
+CREATE INDEX IF NOT EXISTS update_account_activity_subject ON update_account_activity(subject_post_id);
+CREATE INDEX IF NOT EXISTS update_account_activity_expiry ON update_account_activity(created_at,event_post_id);
 CREATE UNIQUE INDEX IF NOT EXISTS update_posts_unique_repost ON update_posts(author_id,original_id) WHERE kind='repost' AND deleted_at IS NULL;
 CREATE TABLE IF NOT EXISTS update_post_topics (
  post_id text REFERENCES update_posts(id) ON DELETE CASCADE,

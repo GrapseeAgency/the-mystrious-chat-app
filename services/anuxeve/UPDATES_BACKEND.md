@@ -24,6 +24,27 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | PUT /posts/{id}/signals/{signal} | Set a private Nod, save, hide, or not-interested flag. Body is `{"enabled":true}` or `false`. No public Nod totals. |
 | POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`; duplicate identical submissions are safe. Use the existing account-report and block APIs for actions against authors. |
 
+## Direct social activity (backend only)
+
+`ANUXEVE_UPDATES_ACTIVITY_ENABLED=true` enables the private activity API and
+new entries after the additive schema is present. Publishing a visible
+reply, quote or repost stores at most one reference for the affected
+post's author in the same transaction. It does not notify the author of
+their own actions, expose Nods or saves, send push, or backfill old posts.
+
+- `GET /activity?unread=true&before=CURSOR`: chronological activity addressed
+  to the current account. Both query parameters are optional. Reuse
+  `nextBefore` with the same filters. Entries contain IDs, kind, actor,
+  timestamp, and read state, not post text or attachment bytes.
+- `PUT /activity/{eventId}/read`: set that entry as read idempotently.
+  Fetching a page does not mark it read or count as feed exposure.
+
+Each read and acknowledgement rechecks the referenced posts, account
+privacy, current blocks, and hold/deletion state. No event is served after
+30 days. Bounded cleanup runs while Updates maintenance is enabled even if
+this feature is subsequently switched off. No interaction is visible to
+an account that was not its recipient.
+
 ## Ranking and visibility
 
 For You blends followed authors, explicit and behavior-derived categories, and recent public posts. It ranks by freshness, topic match and follow affinity, reduces repetition by author, and never uses raw global engagement counts as a proxy for relevance. Signals age out of affinity calculation; suppressed posts and muted authors are checked at read time. Following does not use this ranking. A ranked snapshot stores IDs only. A later page independently checks the current audience and does not return a quote's protected original excerpt or a repost whose original is no longer visible.
