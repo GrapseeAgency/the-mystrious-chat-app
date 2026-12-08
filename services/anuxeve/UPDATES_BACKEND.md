@@ -83,6 +83,8 @@ This operator-host capability is not part of the normal schema migration or app 
 
 For You blends followed authors, explicit and behavior-derived categories, and recent public posts. It ranks by freshness, topic match and follow affinity, reduces repetition by author, and never uses raw global engagement counts as a proxy for relevance. Signals age out of affinity calculation; suppressed posts and muted authors are checked at read time. Following does not use this ranking. A ranked snapshot stores IDs only. A later page independently checks the current audience and does not return a quote's protected original excerpt or a repost whose original is no longer visible.
 
+Following and Saved can resume around a post with `GET /feed?mode=following&anchor=POST` (or `mode=saved`). Do not combine an anchor with a page cursor. The result contains the eligible anchor, up to 10 eligible newer items and up to 19 older items in normal chronological order. `anchorIndex` is zero-based; use `nextBefore` to continue older. A missing or now-ineligible anchor returns the same 404, and clients can then request their previous chronological cursor or explicitly refresh the feed. The backend never makes a previously visible anchor visible again merely to restore scroll position.
+
 Direct author timelines are chronological and reuse the post, ancestor,
 reference, and media visibility rules. Unavailable authors have the same
 404 for missing, blocked, deleted, and private accounts without accepted

@@ -30,13 +30,21 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return err
 	}
 	if mode == "following" || mode == "saved" {
-		before, err := updatesBefore(r)
-		if err != nil {
-			return err
-		}
 		predicate := `p.kind<>'reply' AND (p.author_id=$1 OR EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id)) AND ` + updatesFeedEligible
 		if mode == "saved" {
 			predicate = `EXISTS(SELECT 1 FROM update_signals f WHERE f.viewer_id=$1 AND f.post_id=p.id AND f.kind='save') AND ` + updatesReadable
+		}
+		if r.URL.Query().Has("anchor") {
+			anchor := r.URL.Query().Get("anchor")
+			if !nativeCursorID.MatchString(anchor) || r.URL.Query().Has("before") ||
+				r.URL.Query().Has("snapshot") || r.URL.Query().Has("after") {
+				return fail(400, "Choose an update anchor without a page cursor.")
+			}
+			return s.updatesChronologicalAnchor(w, r, owner, mode, anchor, predicate)
+		}
+		before, err := updatesBefore(r)
+		if err != nil {
+			return err
 		}
 		return s.updatesTimedSurface(w, r, owner, `WITH pg AS (
    SELECT p.seq,`+updatesFeedProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
@@ -44,6 +52,9 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
   ) SELECT jsonb_build_object('mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
    (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) visible),'[]'::jsonb),
    'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT seq::text FROM pg ORDER BY seq DESC OFFSET 29 LIMIT 1) END)`, before, mode)
+	}
+	if r.URL.Query().Has("anchor") {
+		return fail(400, "Only Following and Saved support an update anchor.")
 	}
 	if mode != "" && mode != "for-you" {
 		return fail(400, "Unknown feed mode.")
@@ -97,6 +108,31 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return updatesFeedBusy(w)
 	}
 	return err
+}
+
+// Reload the immediate neighborhood of a known visible update, not the top
+// of the feed. Both its anchor and neighbors use the normal feed rules.
+func (s *server) updatesChronologicalAnchor(w http.ResponseWriter, r *http.Request, owner, mode, anchor, predicate string) error {
+	return s.updatesTimedSurface(w, r, owner, `WITH anchored AS MATERIALIZED (
+ SELECT p.seq FROM update_posts p WHERE p.id=$2 AND `+predicate+`
+ ), newer AS MATERIALIZED (
+ SELECT p.id,p.seq FROM update_posts p WHERE p.seq>(SELECT seq FROM anchored) AND `+predicate+`
+ ORDER BY p.seq LIMIT 10
+ ), older AS MATERIALIZED (
+ SELECT p.id,p.seq FROM update_posts p WHERE p.seq<=(SELECT seq FROM anchored) AND `+predicate+`
+ ORDER BY p.seq DESC LIMIT 21
+ ), chosen AS (
+ SELECT id,seq FROM newer UNION ALL
+ SELECT id,seq FROM (SELECT id,seq FROM older ORDER BY seq DESC LIMIT 20) page_older
+ ), projected AS (
+ SELECT chosen.seq,`+updatesFeedProjection+` AS item FROM chosen
+ JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
+ )
+ SELECT jsonb_build_object('mode',$3::text,'anchorId',$2::text,
+ 'anchorIndex',(SELECT count(*) FROM newer),
+ 'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM projected),'[]'::jsonb),
+ 'nextBefore',CASE WHEN (SELECT count(*) FROM older)>20
+  THEN (SELECT min(seq)::text FROM chosen) END) FROM anchored`, anchor, mode)
 }
 
 func (s *server) updatesTopics(w http.ResponseWriter, r *http.Request) error {
