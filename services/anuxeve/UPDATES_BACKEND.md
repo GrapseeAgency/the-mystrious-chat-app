@@ -244,11 +244,11 @@ set before applying any perceptual threshold. Neither is a dependency.
 
 Exact media reupload handling remains enabled in the rich For You ranker
 (`hybrid-v5`). The first-party, dependency-free photo signal
-(`hybrid-v6` and the matching learned revision) is off by default.
+(`hybrid-v7` and the matching learned revision) is off by default.
 `ANUXEVE_UPDATES_PHOTO_SIMILARITY=true` requires the additive
-`update_media.photo_signature_v1` column. Missing schema leaves ordinary
+`update_media.photo_signature_v2` column. Missing schema leaves ordinary
 Updates and exact reupload handling available. Evaluation capture refuses a
-requested v6 run if that column is missing.
+requested v7 run if that column is missing. V7 pools area within bounded tiles\n before comparing gradients, while keeping the same aspect, color, and bit\n distance cutoffs. It does not compare legacy v1 signatures against v2.
 
 When explicitly enabled, each new JPEG or PNG may carry a short internal
 signature in its attachment row, even while pending. It is never exposed in
@@ -312,3 +312,12 @@ behavior. The saved material receipt is not a matcher result. Eight
 originals with reused source photos are useful for engineering diagnosis,
 not independent evidence of feed-wide false-match rates. This pilot must
 not be reused as the release holdout after tuning on it.
+
+The one authorised baseline run used `hybrid-v6` at
+`16c81fa3725b26bb744c3f743e952c4b43b7a6cd`. It found
+4/8 resize matches, 8/8 JPEG re-encodes, 8/8 format changes and 0/28
+false matches (including 0/5 same-family lookalikes). Crops and rotations
+both matched 0/8. Ordered study SHA-256:
+`a698f4178ce7d92f86b130fee4f0bccd6a1a557046a58789411c9cb620fbb196`.
+These are v6 results, not claims about v7 or production traffic. V7 is
+a candidate change motivated by that failure and is still off by default.

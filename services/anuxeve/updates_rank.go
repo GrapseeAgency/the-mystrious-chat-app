@@ -9,7 +9,7 @@ import (
 )
 
 const updatesRankVersion = "hybrid-v5"
-const updatesPhotoRankVersion = "hybrid-v6"
+const updatesPhotoRankVersion = "hybrid-v7"
 
 func updatesRichVersion(photo bool) string {
 	if photo {
@@ -139,9 +139,9 @@ const updatesMediaPhotoRankSQL = `CASE WHEN p.kind='post' AND p.audience='public
     FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
    ELSE '' END,
   CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN (
-   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v1,'hex')) FILTER (
-    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v1)=21),'hex') END
-   FROM (SELECT m.mime,m.photo_signature_v1 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
+   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v2,'hex')) FILTER (
+    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v2)=21),'hex') END
+   FROM (SELECT m.mime,m.photo_signature_v2 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
   ) END`
 
 var updatesPhotoCandidateRows = strings.Replace(updatesCandidateRows, updatesMediaExactRankSQL, updatesMediaPhotoRankSQL, 1)

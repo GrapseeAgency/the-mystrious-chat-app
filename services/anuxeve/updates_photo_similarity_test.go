@@ -56,9 +56,9 @@ func TestUpdatesPhotoDiversityDoesNotRemovePosts(t *testing.T) {
 	if err != nil || !slices.Equal(got, []string{"first", "other", "repeat"}) {
 		t.Fatalf("near-repeat must move down but remain eligible: %v, %v", got, err)
 	}
-	if strings.Contains(updatesCandidateRows, "photo_signature_v1") ||
-		strings.Contains(updatesFallbackRows, "photo_signature_v1") ||
-		!strings.Contains(updatesPhotoCandidateRows, "photo_signature_v1") {
+	if strings.Contains(updatesCandidateRows, "photo_signature_v2") ||
+		strings.Contains(updatesFallbackRows, "photo_signature_v2") ||
+		!strings.Contains(updatesPhotoCandidateRows, "photo_signature_v2") {
 		t.Fatal("signature columns must only be accessed by the opted-in rich lane")
 	}
 }
@@ -102,5 +102,24 @@ func TestUpdatesPhotoReviewRejectsAliasesAndReportsAbstentions(t *testing.T) {
 	dupe := manifest + "same,resize,resized.png,alias.png\n"
 	if err := reviewUpdatesPhotos(root, strings.NewReader(dupe), &out); err == nil || !strings.Contains(err.Error(), "duplicate pair") || out.Len() != 0 {
 		t.Fatalf("duplicate evidence must be rejected before output: %v", err)
+	}
+}
+
+func TestUpdatesPhotoBinsConserveAreaAndStayBounded(t *testing.T) {
+	for _, width := range []int{36, 119, 223, 6000} {
+		for index, bin := range updatesPhotoAxis(width, -11) {
+			start, end := index*width, (index+1)*width
+			n := 0
+			for _, sample := range bin {
+				at := sample.at + 11
+				if sample.weight <= 0 || at < start/9 || at >= (end+8)/9 {
+					t.Fatalf("out-of-bounds sample: width %d bin %d %+v", width, index, sample)
+				}
+				n += sample.weight
+			}
+			if len(bin) > updatesPhotoBinSamples || n != width {
+				t.Fatalf("lost area or exceeded cap: width %d bin %d weight=%d samples=%d", width, index, n, len(bin))
+			}
+		}
 	}
 }

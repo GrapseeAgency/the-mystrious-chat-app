@@ -23,7 +23,7 @@ def require(condition, message):
 
 
 def matching_artifact_version(baseline, candidate, digest):
-    return (isinstance(baseline, str) and baseline in {"hybrid-v4", "hybrid-v5", "hybrid-v6"}
+    return (isinstance(baseline, str) and baseline in {"hybrid-v4", "hybrid-v5", "hybrid-v6", "hybrid-v7"}
             and is_digest(digest) and candidate == "learned-" + baseline.split("-", 1)[1] + "-" + digest[:16])
 
 

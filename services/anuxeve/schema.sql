@@ -2699,6 +2699,8 @@ CREATE TABLE IF NOT EXISTS update_feed_preferences (
 ALTER TABLE update_signals ADD COLUMN IF NOT EXISTS learning_eligible boolean NOT NULL DEFAULT true;
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v1 bytea
  CHECK(photo_signature_v1 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v1)=21));
+ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v2 bytea
+ CHECK(photo_signature_v2 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v2)=21));
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS poster bytea CHECK(octet_length(poster) BETWEEN 1 AND 262144);
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS duration_ms integer CHECK(duration_ms BETWEEN 1 AND 45250);
 ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS rank_version text NOT NULL DEFAULT 'rules-v1';

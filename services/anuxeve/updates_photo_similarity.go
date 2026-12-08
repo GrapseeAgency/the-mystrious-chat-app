@@ -20,38 +20,65 @@ func updatesPhotoReady(ctx context.Context, db *sql.DB) bool {
 	var ready bool
 	err := db.QueryRowContext(ctx, `SELECT EXISTS(
 		SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_media')
-		AND attname='photo_signature_v1' AND atttypid='bytea'::regtype AND NOT attisdropped)`).Scan(&ready)
+		AND attname='photo_signature_v2' AND atttypid='bytea'::regtype AND NOT attisdropped)`).Scan(&ready)
 	return err == nil && ready
 }
 
-// Compare the full frame at low resolution; this intentionally does not
-// attempt to identify crops, rotations, or recolored versions.
+type updatesPhotoSample struct {
+	at, weight int
+}
+
+const updatesPhotoBinSamples = 32
+
+// Coordinates use ninths of a source pixel, so adjacent bins share a precise
+// boundary even when neither dimension is divisible by nine.
+func updatesPhotoAxis(length, origin int) [9][]updatesPhotoSample {
+	var bins [9][]updatesPhotoSample
+	for i := range bins {
+		start, end := i*length, (i+1)*length
+		first, last := start/9, (end+8)/9
+		step := (last - first + updatesPhotoBinSamples - 1) / updatesPhotoBinSamples
+		for x := first; x < last; x += step {
+			lo, hi := max(start, x*9), min(end, (x+step)*9)
+			bins[i] = append(bins[i], updatesPhotoSample{origin + (lo+hi-1)/18, hi - lo})
+		}
+	}
+	return bins
+}
+
+// Pool each tile by area before comparing its gradients. The per-axis cap
+// keeps work bounded even for large photos; smaller tiles use every pixel.
 func makeUpdatesPhotoSignature(img image.Image) []byte {
 	b := img.Bounds()
 	w, h := b.Dx(), b.Dy()
-	if w < 36 || h < 36 || w > 4*h || h > 4*w {
+	if w < 36 || h < 36 || w > 6000 || h > 6000 || int64(w)*int64(h) > 16000000 ||
+		w > 4*h || h > 4*w {
 		return nil
 	}
+	xAxis, yAxis := updatesPhotoAxis(w, b.Min.X), updatesPhotoAxis(h, b.Min.Y)
+	area := uint64(w) * uint64(h)
 	var grid [9][9]int
-	var red, green, blue uint32
+	var red, green, blue uint64
 	lo, hi := 255, 0
 	for y := range grid {
 		for x := range grid[y] {
-			var luma uint32
-			for dy := 0; dy < 4; dy++ {
-				for dx := 0; dx < 4; dx++ {
-					r, g, bl, a := img.At(b.Min.X+((x*4+dx)*2+1)*w/72, b.Min.Y+((y*4+dy)*2+1)*h/72).RGBA()
+			var tr, tg, tb uint64
+			for _, row := range yAxis[y] {
+				for _, col := range xAxis[x] {
+					r, g, bl, a := img.At(col.at, row.at).RGBA()
 					if a != 65535 {
 						return nil
 					}
-					r, g, bl = r>>8, g>>8, bl>>8
-					red, green, blue = red+r, green+g, blue+bl
-					luma += 77*r + 150*g + 29*bl
+					weight := uint64(col.weight) * uint64(row.weight)
+					tr += uint64(r>>8) * weight
+					tg += uint64(g>>8) * weight
+					tb += uint64(bl>>8) * weight
 				}
 			}
-			v := int((luma + 2048) / 4096)
-			grid[y][x] = v
+			red, green, blue = red+tr, green+tg, blue+tb
+			v := int((77*tr + 150*tg + 29*tb + 128*area) / (256 * area))
 			lo, hi = min(lo, v), max(hi, v)
+			grid[y][x] = v
 		}
 	}
 	if hi-lo < 40 {
@@ -85,7 +112,7 @@ func makeUpdatesPhotoSignature(img image.Image) []byte {
 	binary.BigEndian.PutUint64(out[:8], horizontal)
 	binary.BigEndian.PutUint64(out[8:16], vertical)
 	binary.BigEndian.PutUint16(out[16:18], uint16((1024*w+h/2)/h))
-	out[18], out[19], out[20] = uint8(red/1296), uint8(green/1296), uint8(blue/1296)
+	out[18], out[19], out[20] = uint8(red/(81*area)), uint8(green/(81*area)), uint8(blue/(81*area))
 	return out
 }
 
@@ -119,8 +146,8 @@ func (s updatesPhotoSignature) closeTo(t updatesPhotoSignature) bool {
 	if (int(max(s.aspect, t.aspect))-int(min(s.aspect, t.aspect)))*100 > int(min(s.aspect, t.aspect))*3 {
 		return false
 	}
-	for _, c := range [3][2]uint8{{s.red, t.red},{s.green, t.green},{s.blue, t.blue}} {
-		if max(c[0],c[1])-min(c[0],c[1]) > 10 {
+	for _, c := range [3][2]uint8{{s.red, t.red}, {s.green, t.green}, {s.blue, t.blue}} {
+		if max(c[0], c[1])-min(c[0], c[1]) > 10 {
 			return false
 		}
 	}
