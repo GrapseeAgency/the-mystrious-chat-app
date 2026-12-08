@@ -688,6 +688,12 @@ func main(){
   if err:=reportUpdatesEmbeddingStatus(ops,db,os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
   return
  }
+ if len(os.Args)==2&&os.Args[1]=="updates-schema-status"{
+  cancel()
+  ops,stop:=context.WithTimeout(context.Background(),6*time.Second);defer stop()
+  if err:=reportUpdatesSchemaStatus(ops,db,os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
+  return
+ }
  if len(os.Args)>1&&os.Args[1]=="updates-moderation"{
   cancel()
   ops,stop:=context.WithTimeout(context.Background(),10*time.Second)
@@ -725,17 +731,8 @@ func main(){
  s.legal=legal
  if os.Getenv("ANUXEVE_UPDATES_ENABLED")=="true"{
   c,cancel:=context.WithTimeout(context.Background(),3*time.Second)
-  err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
-    AND to_regprocedure('update_refresh_discovery(text)') IS NOT NULL
-    AND to_regprocedure('update_recommendation_clear(text,text)') IS NOT NULL
-    AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('update_posts') AND tgname='update_index_post_change' AND NOT tgisinternal AND tgenabled<>'D')
-    AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
-      'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
-      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes','update_embedding_runtime','update_embedding_jobs','update_embedding_repair','update_document_jobs','update_document_rebuild','update_document_author_jobs']) AS required(name) WHERE to_regclass(required.name) IS NULL)
-    AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')
-    AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_follows') AND attname='followed_at' AND NOT attisdropped)
-    AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_feed_pages') AND attname='preference_revision' AND NOT attisdropped)
-    AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_feed_preferences') AND attname='share_public_follow_graph' AND NOT attisdropped)`).Scan(&s.updatesEnabled)
+  ready,err:=updatesSchemaReady(c,db)
+  s.updatesEnabled=err==nil&&ready
   cancel()
   if s.updatesEnabled{
    if os.Getenv("ANUXEVE_UPDATES_APPEALS_ENABLED")=="true"{

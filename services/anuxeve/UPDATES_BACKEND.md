@@ -108,6 +108,10 @@ Report intake and author appeals use durable queues but do not substitute for st
 
 Updates retention runs separately from account, message, and call maintenance. Slow or unavailable cleanup for one table does not stop other retention steps. The worker uses bounded batches and separate deadlines and logs only the step name on failure. Feed snapshot expiration remains on its dedicated sweep. These workers run only when the Updates backend is enabled; this does not enable any optional feature or establish a deletion deadline.
 
+## Schema status
+
+On an approved operator host and role, `updates-schema-status` runs only catalog checks and emits readiness booleans. The base result uses the same required columns, functions, and normal-write trigger check as service startup. An optional false result means its prerequisites could not be confirmed. This command does not read account or post rows, start workers, enable flags, check individual reviewer grants, or establish launch readiness.
+
 ## Operator review
 
 On an authorized operator host (not over an app HTTP request), use the backend binary with its approved database role:
