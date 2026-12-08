@@ -11,6 +11,10 @@ import (
 
 func (s *server) pruneUpdates(ctx context.Context) {
 	for _, q := range []string{
+		`DELETE FROM update_embedding_jobs WHERE post_id IN(
+   SELECT j.post_id FROM update_embedding_jobs j JOIN update_discovery_docs d ON d.post_id=j.post_id
+   WHERE d.published_at<=now()-interval '30 days' ORDER BY d.published_at LIMIT 1000 FOR UPDATE OF j SKIP LOCKED)`,
+
 		`DELETE FROM update_feed_impressions WHERE (viewer_id,snapshot_id,position) IN(SELECT viewer_id,snapshot_id,position FROM update_feed_impressions
     WHERE shown_at<now()-interval '30 days' ORDER BY shown_at LIMIT 2500 FOR UPDATE SKIP LOCKED)`,
 		`DELETE FROM update_feed_pages WHERE id IN (SELECT id FROM update_feed_pages WHERE expires_at<now()

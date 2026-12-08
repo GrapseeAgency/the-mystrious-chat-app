@@ -94,10 +94,8 @@ func (e *updatesEmbedder) embeddings(ctx context.Context, input []string) ([][]f
 	return body.Vectors, nil
 }
 
-type updatesEmbeddingDoc struct{ id, document string }
-
 func (s *server) runUpdatesIndex(ctx context.Context) {
-	ticker := time.NewTicker(10 * time.Second)
+	ticker := time.NewTicker(45 * time.Second)
 	defer ticker.Stop()
 	for {
 		turn, cancel := context.WithTimeout(ctx, 9*time.Second)
@@ -116,7 +114,7 @@ func (s *server) updateDiscoveryIndex(ctx context.Context) {
 	// Skip captionless media; until there's text, recent discovery still covers it.
 	rows, err := s.db.QueryContext(ctx, `SELECT p.id FROM update_posts p JOIN accounts a ON a.id=p.author_id
    WHERE p.kind IN ('post','quote') AND p.audience='public' AND NOT a.private_account
-   AND p.deleted_at IS NULL AND p.held_at IS NULL AND p.created_at>now()-interval '30 days'
+   AND p.deleted_at IS NULL AND p.held_at IS NULL AND p.created_at>now()-interval '90 days'
    AND NOT EXISTS(SELECT 1 FROM update_discovery_docs d WHERE d.post_id=p.id)
    AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests r WHERE r.owner_id=p.author_id AND r.processing_started_at IS NOT NULL)
    AND (btrim(p.body)<>'' OR EXISTS(SELECT 1 FROM update_media m WHERE m.post_id=p.id AND btrim(m.description)<>''))
@@ -143,62 +141,18 @@ func (s *server) updateDiscoveryIndex(ctx context.Context) {
 			return
 		}
 	}
-	e := s.updatesEmbedder
-	if e == nil {
-		return
-	}
-	rows, err = s.db.QueryContext(ctx, `SELECT d.post_id,d.document FROM update_discovery_docs d
-  JOIN update_posts p ON p.id=d.post_id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-  WHERE d.model IS DISTINCT FROM $1 AND p.audience='public' AND p.deleted_at IS NULL AND p.held_at IS NULL
-  AND d.published_at>now()-interval '30 days' ORDER BY d.seq DESC LIMIT 12`, e.model)
-	if err != nil {
-		return
-	}
-	var batch []updatesEmbeddingDoc
-	var input []string
-	for rows.Next() {
-		var d updatesEmbeddingDoc
-		if rows.Scan(&d.id, &d.document) != nil {
-			rows.Close()
-			return
-		}
-		batch = append(batch, d)
-		input = append(input, "passage: "+d.document)
-	}
-	err = rows.Err()
-	rows.Close()
-	if err != nil {
-		return
-	}
-	if len(batch) > 0 {
-		v, err := e.embeddings(ctx, input)
-		if err != nil {
-			return
-		}
-		for i, d := range batch {
-			raw, err := json.Marshal(v[i])
-			if err != nil {
-				return
-			}
-			// Compare exact text after inference. Deletions/restrictions remove the row,
-			// so a late job can never reinsert a post or overwrite a newer document.
-			_, err = s.db.ExecContext(ctx, `UPDATE update_discovery_docs SET vector=ARRAY(
-    SELECT jsonb_array_elements_text($3::jsonb)::real),model=$4,embedded_at=now()
-    WHERE post_id=$1 AND document=$2`, d.id, d.document, string(raw), e.model)
-			if err != nil {
-				return
-			}
-		}
-	}
-	rows, err = s.db.QueryContext(ctx, `SELECT t.slug,t.label||' '||coalesce(string_agg(a.term,' ' ORDER BY a.term),'')
+}
+
+func (s *server) embedUpdatesTopics(ctx context.Context, e *updatesEmbedder) {
+	rows, err := s.db.QueryContext(ctx, `SELECT t.slug,t.label||' '||coalesce(string_agg(a.term,' ' ORDER BY a.term),'')
   FROM update_topics t LEFT JOIN update_topic_aliases a ON a.topic=t.slug
-  WHERE t.enabled AND NOT EXISTS(SELECT 1 FROM update_topic_vectors v WHERE v.topic=t.slug AND v.model=$1)
+  WHERE t.enabled AND EXISTS(SELECT 1 FROM update_embedding_runtime WHERE singleton AND model=$1)
+  AND NOT EXISTS(SELECT 1 FROM update_topic_vectors v WHERE v.topic=t.slug AND v.model=$1)
   GROUP BY t.slug,t.label ORDER BY t.slug LIMIT 12`, e.model)
 	if err != nil {
 		return
 	}
-	ids = nil
-	input = nil
+	var ids, input []string
 	for rows.Next() {
 		var id, label string
 		if rows.Scan(&id, &label) != nil {
@@ -223,7 +177,8 @@ func (s *server) updateDiscoveryIndex(ctx context.Context) {
 			return
 		}
 		_, err = s.db.ExecContext(ctx, `INSERT INTO update_topic_vectors(topic,model,vector)
- VALUES($1,$2,ARRAY(SELECT jsonb_array_elements_text($3::jsonb)::real)) ON CONFLICT DO NOTHING`, id, e.model, string(raw))
+ SELECT $1,$2,ARRAY(SELECT jsonb_array_elements_text($3::jsonb)::real)
+ WHERE EXISTS(SELECT 1 FROM update_embedding_runtime WHERE singleton AND model=$2) ON CONFLICT DO NOTHING`, id, e.model, string(raw))
 		if err != nil {
 			return
 		}
@@ -243,6 +198,10 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 		return "{}"
 	}
 	defer tx.Rollback()
+	var active bool
+	if err = tx.QueryRowContext(budget, "SELECT EXISTS(SELECT 1 FROM update_embedding_runtime WHERE singleton AND model=$1)", e.model).Scan(&active); err != nil || !active {
+		return "{}"
+	}
 	rows, err := tx.QueryContext(budget, `SELECT to_json(seed.vector) FROM (
   (SELECT t.vector,1 AS position FROM update_interests i JOIN update_topic_vectors t ON t.topic=i.topic
    WHERE i.viewer_id=$1 AND t.model=$2 AND EXISTS(SELECT 1 FROM update_topics x WHERE x.slug=i.topic AND x.enabled) ORDER BY i.topic LIMIT 8)

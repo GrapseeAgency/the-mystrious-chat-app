@@ -2852,4 +2852,54 @@ BEGIN
  END IF;
  RETURN NULL;
 END $update_index$;
+-- Public semantic processing uses a restart-safe, coalescing work queue.
+-- No document text or vectors are duplicated into queue records.
+CREATE TABLE IF NOT EXISTS update_embedding_runtime (
+ singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),
+ model text NOT NULL CHECK(model ~ '^[a-zA-Z0-9_-]{1,128}$'),
+ activated_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE TABLE IF NOT EXISTS update_embedding_jobs (
+ post_id text PRIMARY KEY REFERENCES update_discovery_docs(post_id) ON DELETE CASCADE,
+ enqueued_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ available_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ lease_token text,
+ lease_until timestamptz,
+ attempts smallint NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 12),
+ CHECK((lease_token IS NULL)=(lease_until IS NULL))
+);
+CREATE INDEX IF NOT EXISTS update_embedding_jobs_ready ON update_embedding_jobs(available_at,post_id);
+CREATE TABLE IF NOT EXISTS update_embedding_repair (
+ model text PRIMARY KEY,
+ next_before bigint NOT NULL,
+ done boolean NOT NULL DEFAULT false
+);
+CREATE OR REPLACE FUNCTION update_enqueue_embedding()
+RETURNS trigger LANGUAGE plpgsql AS $updates_queue$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  IF OLD.document IS NOT DISTINCT FROM NEW.document THEN RETURN NULL; END IF;
+ END IF;
+ INSERT INTO update_embedding_jobs(post_id) VALUES(NEW.post_id)
+ ON CONFLICT(post_id) DO UPDATE SET enqueued_at=clock_timestamp(),
+  available_at=clock_timestamp(),lease_token=NULL,lease_until=NULL,attempts=0;
+ RETURN NULL;
+END $updates_queue$;
+DROP TRIGGER IF EXISTS update_enqueue_embedding ON update_discovery_docs;
+CREATE TRIGGER update_enqueue_embedding AFTER INSERT OR UPDATE OF document ON update_discovery_docs
+ FOR EACH ROW EXECUTE FUNCTION update_enqueue_embedding();
+CREATE OR REPLACE FUNCTION update_reset_embedding_epoch()
+RETURNS trigger LANGUAGE plpgsql AS $updates_queue$
+BEGIN
+ IF TG_OP='UPDATE' THEN
+  IF NEW.model=OLD.model THEN RETURN NULL; END IF;
+ END IF;
+ DELETE FROM update_embedding_repair WHERE model=NEW.model;
+ RETURN NULL;
+END $updates_queue$;
+DROP TRIGGER IF EXISTS update_reset_embedding_epoch ON update_embedding_runtime;
+CREATE TRIGGER update_reset_embedding_epoch AFTER INSERT OR UPDATE OF model ON update_embedding_runtime
+ FOR EACH ROW EXECUTE FUNCTION update_reset_embedding_epoch();
+ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS preference_revision bigint NOT NULL DEFAULT -1;
+CREATE INDEX IF NOT EXISTS update_feed_pages_reuse ON update_feed_pages(viewer_id,preference_revision,expires_at DESC);
 COMMIT;

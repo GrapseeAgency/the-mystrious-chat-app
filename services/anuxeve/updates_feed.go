@@ -58,74 +58,11 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 		if r.URL.Query().Has("after") {
 			return fail(400, "Snapshot required.")
 		}
-		if err = s.throttle(r.Context(), "updates-feed-refresh", owner, 12, time.Minute); err != nil {
-			return err
-		}
-		id, err = randomHex(18)
+		id, err = s.newUpdatesFeedSnapshot(w, r, owner)
 		if err != nil {
 			return err
 		}
-		ctx := r.Context()
-		semantic := "{}"
-		var rankRevision int64
-		if s.updatesEmbedder != nil {
-			if e := s.db.QueryRowContext(ctx, "SELECT coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)", owner).Scan(&rankRevision); e == nil {
-				semantic = s.updatesSemanticIDs(ctx, owner)
-			}
-		}
-		tx, err := s.db.BeginTx(ctx, nil)
-		if err != nil {
-			return err
-		}
-		defer tx.Rollback()
-		if err = lockAccounts(ctx, tx, owner); err != nil {
-			return err
-		}
-		if err = validSession(ctx, tx, r, owner); err != nil {
-			return err
-		}
-		// Per-viewer and expiry limits cap durable snapshot storage. Pages recheck current permissions.
-		if _, err = tx.ExecContext(ctx, `DELETE FROM update_feed_pages WHERE viewer_id=$1 AND (
-    expires_at<=now() OR id IN (SELECT id FROM update_feed_pages WHERE viewer_id=$1 ORDER BY expires_at DESC,id OFFSET 4))`, owner); err != nil {
-			return err
-		}
-		if _, err = tx.ExecContext(ctx, `DELETE FROM update_feed_pages WHERE id IN
-    (SELECT id FROM update_feed_pages WHERE expires_at<now() ORDER BY expires_at LIMIT 64 FOR UPDATE SKIP LOCKED)`); err != nil {
-			return err
-		}
-		if semantic != "{}" {
-			var current int64
-			if err = tx.QueryRowContext(ctx, "SELECT coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)", owner).Scan(&current); err != nil {
-				return err
-			}
-			if current != rankRevision {
-				semantic = "{}"
-			}
-		}
-		candidates, version, err := loadUpdatesCandidatesAvailable(ctx, tx, owner, semantic, s.updatesGraphEnabled)
-		if err != nil {
-			return err
-		}
-		if model := s.updatesRankModelFor(owner); version == updatesRankVersion && model != nil {
-			version = model.apply(candidates)
-		}
-		if version != updatesFallbackVersion && semantic != "{}" && s.updatesEmbedder != nil {
-			if err = attachUpdatesDiversityVectors(ctx, tx, owner, s.updatesEmbedder.model, candidates); err != nil {
-				return err
-			}
-		}
-		selected, err := json.Marshal(selectUpdatesSlate(candidates, 300))
-		if err != nil {
-			return err
-		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_pages(viewer_id,id,ids,expires_at,rank_version)
-    SELECT $1,$2,ARRAY(SELECT jsonb_array_elements_text($3::jsonb)),now()+interval '20 minutes',$4`,
-			owner, id, string(selected), version); err != nil {
-			return err
-		}
-		if err = tx.Commit(); err != nil {
-			return err
-		}
+
 	}
 	return s.updatesResponse(w, r, owner, `WITH snap AS (
   SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
