@@ -337,6 +337,14 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 	}
 	var added sql.Result
 	if *in.Enabled {
+		// Match report intake: lock the direct target before evaluating
+		// visibility on a fresh statement. Removals need no target access.
+		var locked string
+		if err = tx.QueryRowContext(ctx, "SELECT id FROM update_posts WHERE id=$1 FOR SHARE", id).Scan(&locked); errors.Is(err, sql.ErrNoRows) {
+			return fail(404, "Update unavailable.")
+		} else if err != nil {
+			return err
+		}
 		var visible bool
 		if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.id=$2 AND `+updatesReadable+`)`, owner, id).Scan(&visible); err != nil {
 			return err

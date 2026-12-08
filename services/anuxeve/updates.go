@@ -244,13 +244,21 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 	}
 	if target != "" {
 		var kind string
-		var visible bool
-		err = tx.QueryRowContext(ctx, "SELECT kind,update_visible($1,id) FROM update_posts WHERE id=$2 FOR SHARE", owner, target).Scan(&kind, &visible)
-		if errors.Is(err, sql.ErrNoRows) || err == nil && !visible {
+		err = tx.QueryRowContext(ctx, "SELECT kind FROM update_posts WHERE id=$1 FOR SHARE", target).Scan(&kind)
+		if errors.Is(err, sql.ErrNoRows) {
 			return fail(404, "Update unavailable.")
 		}
 		if err != nil {
 			return err
+		}
+		// A separate statement takes a fresh snapshot after any row-lock
+		// wait, so visibility reflects a hold or audience change that just committed.
+		var visible bool
+		if err = tx.QueryRowContext(ctx, "SELECT update_visible($1,$2)", owner, target).Scan(&visible); err != nil {
+			return err
+		}
+		if !visible {
+			return fail(404, "Update unavailable.")
 		}
 		// Responses attach directly to a visible post; repost wrappers never become a reference chain.
 		if kind == "reply" || kind == "repost" || ((in.Kind == "quote" || in.Kind == "repost") && kind == "quote") {
