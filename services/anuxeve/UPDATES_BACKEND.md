@@ -35,6 +35,7 @@ The additive schema enables a private non-cacheable text and revision read
 for viewers who can see the post. Enable author writes with
 `ANUXEVE_UPDATES_EDITING_ENABLED=true`. A write takes
 `{"expectedRevision":0,"body":"Corrected text"}` and rejects stale revisions.
+Instead of or alongside `body`, authors can pass `mediaDescriptions` with up to eight distinct `id` and `description` entries belonging to the same post. An empty description explicitly clears it; omitted attachments retain their descriptions. The regular post read returns the updated descriptions. A description change advances the same revision and obeys the same moderation and visibility checks, with no file changes.
 It cannot change audience, authorship, refs, attachment bytes, publish
 timestamp, or the original publish retry key. A held or deleted post, a
 straight repost, or an update with an unresolved report cannot be edited.

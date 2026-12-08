@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strings"
@@ -14,6 +15,11 @@ func updatesTextReady(ctx context.Context, db *sql.DB) bool {
 	var ready bool
 	return db.QueryRowContext(ctx, `SELECT count(*)=2 FROM pg_attribute
  WHERE attrelid=to_regclass('update_posts') AND attname IN ('edit_revision','edited_at') AND NOT attisdropped`).Scan(&ready) == nil && ready
+}
+
+type updatesAttachmentDescriptionPatch struct {
+	ID          string  `json:"id"`
+	Description *string `json:"description"`
 }
 
 func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
@@ -31,18 +37,35 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
  'owned',p.author_id=$1) FROM update_posts p WHERE p.id=$2 AND `+updatesReadable, post)
 	}
 	var in struct {
-		ExpectedRevision *int64  `json:"expectedRevision"`
-		Body             *string `json:"body"`
+		ExpectedRevision  *int64                              `json:"expectedRevision"`
+		Body              *string                             `json:"body"`
+		MediaDescriptions []updatesAttachmentDescriptionPatch `json:"mediaDescriptions"`
 	}
 	if err = decode(w, r, &in); err != nil {
 		return err
 	}
-	if in.ExpectedRevision == nil || *in.ExpectedRevision < 0 || in.Body == nil {
-		return fail(400, "Supply the current revision and new text.")
+	if in.ExpectedRevision == nil || *in.ExpectedRevision < 0 ||
+		in.Body == nil && len(in.MediaDescriptions) == 0 {
+		return fail(400, "Supply the current revision and text or attachment descriptions.")
 	}
-	body := strings.TrimSpace(*in.Body)
-	if utf8.RuneCountInString(body) > 5000 || strings.ContainsRune(body, 0) {
-		return fail(400, "Invalid update text.")
+	if len(in.MediaDescriptions) > 8 {
+		return fail(400, "Provide at most eight attachment descriptions.")
+	}
+	var body string
+	if in.Body != nil {
+		body = strings.TrimSpace(*in.Body)
+		if utf8.RuneCountInString(body) > 5000 || strings.ContainsRune(body, 0) {
+			return fail(400, "Invalid update text.")
+		}
+	}
+	byID := make(map[string]string, len(in.MediaDescriptions))
+	for _, patch := range in.MediaDescriptions {
+		_, duplicate := byID[patch.ID]
+		if duplicate || !nativeCursorID.MatchString(patch.ID) || patch.Description == nil ||
+			utf8.RuneCountInString(*patch.Description) > 1000 || strings.ContainsRune(*patch.Description, 0) {
+			return fail(400, "Invalid attachment description.")
+		}
+		byID[patch.ID] = *patch.Description
 	}
 	ctx := r.Context()
 	tx, err := s.db.BeginTx(ctx, nil)
@@ -89,10 +112,17 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	if *in.ExpectedRevision != revision {
 		return fail(409, "Update text changed. Refresh before editing.")
 	}
+	if in.Body == nil {
+		body = current
+	}
 	if body == "" && !media {
 		return fail(400, "An update needs text or an attachment.")
 	}
-	if body != current {
+	descriptionsChanged, err := updateUpdatesAttachmentDescriptions(ctx, tx, owner, post, byID)
+	if err != nil {
+		return err
+	}
+	if body != current || descriptionsChanged {
 		err = tx.QueryRowContext(ctx, `UPDATE update_posts SET body=$2,edit_revision=edit_revision+1,edited_at=clock_timestamp()
  WHERE id=$1 RETURNING edit_revision,edited_at`, post, body).Scan(&revision, &editedAt)
 		if err != nil {
@@ -104,4 +134,31 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	}
 	respond(w, 200, map[string]any{"postId": post, "body": body, "revision": revision, "editedAt": editedAt, "owned": true})
 	return nil
+}
+
+func updateUpdatesAttachmentDescriptions(ctx context.Context, tx *sql.Tx, owner, post string, byID map[string]string) (bool, error) {
+	if len(byID) == 0 {
+		return false, nil
+	}
+	raw, err := json.Marshal(byID)
+	if err != nil {
+		return false, err
+	}
+	var matches, changed int
+	err = tx.QueryRowContext(ctx, `WITH patch AS MATERIALIZED (
+ SELECT key AS id,value AS description FROM jsonb_each_text($2::jsonb)
+ ), matching AS MATERIALIZED (
+ SELECT m.id,p.description FROM patch p JOIN update_media m ON m.id=p.id WHERE m.post_id=$1 AND m.owner_id=$3
+ ), updated AS (
+ UPDATE update_media m SET description=p.description FROM matching p
+ WHERE m.id=p.id AND m.post_id=$1 AND m.owner_id=$3 AND m.description IS DISTINCT FROM p.description
+  AND (SELECT count(*) FROM matching)=(SELECT count(*) FROM patch) RETURNING 1
+ ) SELECT (SELECT count(*) FROM matching),(SELECT count(*) FROM updated)`, post, string(raw), owner).Scan(&matches, &changed)
+	if err != nil {
+		return false, err
+	}
+	if matches != len(byID) {
+		return false, fail(409, "An attachment is unavailable on this update.")
+	}
+	return changed > 0, nil
 }
