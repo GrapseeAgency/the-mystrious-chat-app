@@ -158,3 +158,27 @@ daily quota to eligible new receipts in one statement; duplicates do not
 consume quota, and an over-budget batch writes nothing. Following, Saved,
 search, trends, and ranked replies have bounded projection queries.
 Search without any indexable positive term does not scan the discovery corpus.
+
+### Capture the same retrieval pool for both rerankers
+
+On a named disposable cluster (`cluster_name=anuxeve-updates-rank-lab`),
+`updates-rank-capture --pair EVALUATION_ACCOUNT_ID` loads a digest-checked
+candidate artifact. It reads one candidate pool and produces both final
+slates, with a shared retrieval order. It exports opaque post/author IDs,
+not account IDs, content, or derived features. Use only approved frozen
+evaluation data with opaque case identifiers. The legacy single-arm capture
+continues to support retrieval comparisons and feature export.
+
+Wrap each paired capture as `{"request_id":"opaque-case","pair":{...}}`.
+Put the separate human-judgment cases in JSONL with `request_id`,
+`evaluation_unit`, `timestamp`, `language`, `tenure`, `judgments`, and
+`forbidden`. To assess latency, add `latency_ms` with matched independently
+measured `baseline` and `candidate` request latencies. Pair-capture time is
+not serving latency and is never substituted for it.
+
+Run `python tools/assemble_updates_rank_holdout.py JUDGMENTS.jsonl CAPTURES.jsonl HOLDOUT.jsonl`.
+It rejects missing/duplicated cases, mixed model versions, mismatched
+retrieval order, unsupported fields, and existing output files. It writes
+a private output plus a receipt with the SHA-256 and model versions, not
+the underlying IDs or labels. Use that output with the existing evaluator.
+A paired reranker capture cannot establish improvement in candidate retrieval.

@@ -142,15 +142,35 @@ func permittedUpdatesEvalDSN(dsn string) bool {
 	return ip != nil && ip.IsLoopback()
 }
 func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []string, out io.Writer) error {
+	pair := len(args) == 2 && args[0] == "--pair"
+	if pair {
+		args = args[1:]
+	}
 	if !permittedUpdatesEvalDSN(dsn) || len(args) != 1 || !nativeCursorID.MatchString(args[0]) {
 		return errors.New("use a designated isolated rank evaluation database and evaluation account")
 	}
 	start := time.Now()
+	var model *updatesLinearRankModel
+	if pair {
+		model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
+		if model == nil {
+			return errors.New("paired capture requires a valid candidate model and exact digest")
+		}
+	}
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
+	if pair {
+		var cluster string
+		if err = tx.QueryRowContext(ctx, "SELECT current_setting('cluster_name')").Scan(&cluster); err != nil {
+			return err
+		}
+		if cluster != "anuxeve-updates-rank-lab" {
+			return errors.New("paired capture requires the anuxeve-updates-rank-lab cluster")
+		}
+	}
 	var present bool
 	if err = tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM accounts WHERE id=$1)", args[0]).Scan(&present); err != nil {
 		return err
@@ -170,7 +190,10 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 	if err != nil {
 		return err
 	}
-	model := loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
+	if pair {
+		return captureUpdatesPair(ctx, tx, args[0], semanticModel, semantics, rows, model, out)
+	}
+	model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
 	version := updatesRankVersion
 	if model != nil {
 		version = model.apply(rows)
