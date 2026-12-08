@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"math/rand/v2"
 	"time"
 )
 
@@ -153,32 +154,76 @@ func (s *server) runUpdatesDocumentBatch(ctx context.Context) error {
 		} else {
 			_ = tx.Rollback()
 		}
-		if err != nil && ctx.Err() == nil {
-			_, _ = s.db.ExecContext(ctx, `UPDATE update_document_jobs SET lease_token=NULL,lease_until=NULL,
+		if err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			if _, retryErr := s.db.ExecContext(ctx, `UPDATE update_document_jobs SET lease_token=NULL,lease_until=NULL,
     attempts=least(10,attempts+1),available_at=clock_timestamp()+make_interval(secs=>least(60,2*power(2,least(5,attempts)))::double precision)
-    WHERE post_id=$1 AND lease_token=$2`, id, token)
+    WHERE post_id=$1 AND lease_token=$2`, id, token); retryErr != nil {
+				return retryErr
+			}
+			if t := s.updatesTelemetry; t != nil {
+				t.documentRetries.Add(1)
+			}
 		}
 	}
 	return nil
 }
 
+const updatesDocumentPoll = 4 * time.Second
+const updatesDocumentMaxPoll = 48 * time.Second
+
+func nextUpdatesDocumentPoll(previous time.Duration, failed bool) time.Duration {
+	if !failed {
+		return updatesDocumentPoll
+	}
+	return min(max(previous, updatesDocumentPoll)*2, updatesDocumentMaxPoll)
+}
+
 func (s *server) runUpdatesIndex(ctx context.Context) {
-	ticker := time.NewTicker(4 * time.Second)
-	defer ticker.Stop()
-	for turn := 0; ; turn++ {
+	delay := updatesDocumentPoll
+	var nextRepair time.Time
+	for ctx.Err() == nil {
 		batch, cancel := context.WithTimeout(ctx, 3*time.Second)
-		_ = s.runUpdatesDocumentBatch(batch)
+		err := s.runUpdatesDocumentBatch(batch)
 		cancel()
-		if turn%4 == 0 {
-			repair, stop := context.WithTimeout(ctx, 2*time.Second)
-			_ = s.repairUpdatesDocuments(repair)
-			_ = s.repairUpdatesAuthorDocuments(repair)
-			stop()
+		if ctx.Err() != nil {
+			return
 		}
+		t := s.updatesTelemetry
+		if err != nil && t != nil {
+			t.documentBatchErrors.Add(1)
+		}
+		delay = nextUpdatesDocumentPoll(delay, err != nil)
+		if err == nil && !time.Now().Before(nextRepair) {
+			// A blocked legacy repair must not consume the author-repair budget.
+			// Repair remains sequential so one primary transaction is used at a time.
+			author, stopAuthor := context.WithTimeout(ctx, 900*time.Millisecond)
+			authorErr := s.repairUpdatesAuthorDocuments(author)
+			stopAuthor()
+			corpus, stopCorpus := context.WithTimeout(ctx, 900*time.Millisecond)
+			corpusErr := s.repairUpdatesDocuments(corpus)
+			stopCorpus()
+			if t != nil && ctx.Err() == nil {
+				if authorErr != nil {
+					t.documentAuthorRepairErrors.Add(1)
+				}
+				if corpusErr != nil {
+					t.documentCorpusRepairErrors.Add(1)
+				}
+			}
+			nextRepair = time.Now().Add(16 * time.Second)
+		}
+		// Schedule from completion rather than catching up with pending ticks.
+		// Per-replica jitter avoids synchronized attempts after database recovery.
+		jitter := time.Duration(rand.Int64N(int64(delay / 4)))
+		timer := time.NewTimer(delay + jitter)
 		select {
 		case <-ctx.Done():
+			timer.Stop()
 			return
-		case <-ticker.C:
+		case <-timer.C:
 		}
 	}
 }

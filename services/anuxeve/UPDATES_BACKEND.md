@@ -217,3 +217,10 @@ as well as projection. Opt-in aggregate logs report admitted discovery
 latency, shed requests, and timeouts independently. These are starting limits,
 not measured multi-replica capacity. See [AWS Builders' Library on load shedding](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)
 and [Google SRE on avoiding cascading failures](https://sre.google/sre-book/addressing-cascading-failures/).
+
+The lexical worker now waits after each turn, adding a randomized offset.
+A failed batch backs off from a four-second baseline to a 48-second cap
+before jitter, then resets after a healthy turn. The author and legacy repair
+cursors have separate deadlines. The operator status distinguishes ready,
+leased, and retried lexical jobs; aggregate serving logs expose batch,
+retry, and repair signals even when there is no feed traffic.

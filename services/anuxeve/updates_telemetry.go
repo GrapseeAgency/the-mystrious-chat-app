@@ -39,6 +39,8 @@ type updatesServiceTelemetry struct {
 	funnel                                                                 updatesFunnelTelemetry
 	discovery                                                              updatesTiming
 	discoveryShed, discoveryTimeout                                        atomic.Uint64
+	documentBatchErrors, documentRetries                                   atomic.Uint64
+	documentAuthorRepairErrors, documentCorpusRepairErrors                  atomic.Uint64
 	forYou, following, saved                                                updatesTiming
 	semantic, ranking, materialize                                          updatesTiming
 	newSnapshot, reusedSnapshot, fallbackRank, limited, settingRace, failed atomic.Uint64
@@ -96,7 +98,11 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			first, following, saved := t.forYou.drain(), t.following.drain(), t.saved.drain()
 			discovery := t.discovery.drain()
 			discoveryShed, discoveryTimeout := t.discoveryShed.Swap(0), t.discoveryTimeout.Swap(0)
+			documentErrors, documentRetries := t.documentBatchErrors.Swap(0), t.documentRetries.Swap(0)
+			authorErrors, corpusErrors := t.documentAuthorRepairErrors.Swap(0), t.documentCorpusRepairErrors.Swap(0)
 			stats := map[string]any{
+				"documentBatchErrors": documentErrors, "documentRetries": documentRetries,
+				"documentAuthorRepairErrors": authorErrors, "documentCorpusRepairErrors": corpusErrors,
 				"intervalSeconds": 60, "latencyUpperBoundsMs": updatesTimingMS, "forYou": first, "following": following, "saved": saved,
 				"discovery": discovery, "discoveryShed": discoveryShed, "discoveryTimeout": discoveryTimeout,
 				"semantic": t.semantic.drain(), "rank": t.ranking.drain(), "persist": t.materialize.drain(),
@@ -107,7 +113,8 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			if funnel := t.funnel.take(); len(funnel) != 0 {
 				stats["rankFunnel"] = funnel
 			}
-			anyRequests := discoveryShed != 0 || discoveryTimeout != 0
+			anyRequests := discoveryShed != 0 || discoveryTimeout != 0 ||
+				documentErrors != 0 || documentRetries != 0 || authorErrors != 0 || corpusErrors != 0
 			for i := range first {
 				if first[i]+following[i]+saved[i]+discovery[i] > 0 {
 					anyRequests = true
