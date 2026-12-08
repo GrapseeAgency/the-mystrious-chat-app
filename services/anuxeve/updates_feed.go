@@ -60,13 +60,18 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
    (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) visible),'[]'::jsonb),
    'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT seq::text FROM pg ORDER BY seq DESC OFFSET 29 LIMIT 1) END)`, before, mode)
 	}
-	if r.URL.Query().Has("anchor") {
-		return fail(400, "Only Following and Saved support an update anchor.")
-	}
 	if mode != "" && mode != "for-you" {
 		return fail(400, "Unknown feed mode.")
 	}
 	id := r.URL.Query().Get("snapshot")
+	if r.URL.Query().Has("anchor") {
+		anchor := r.URL.Query().Get("anchor")
+		if !nativeCursorID.MatchString(anchor) || !nativeCursorID.MatchString(id) ||
+			r.URL.Query().Has("after") || r.URL.Query().Has("before") {
+			return fail(400, "Choose an update anchor and its snapshot without a page cursor.")
+		}
+		return s.updatesRankedAnchor(w, r, owner, id, anchor)
+	}
 	var after int64
 	projectionBudget := 850 * time.Millisecond
 	reused := false
@@ -97,16 +102,20 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 	err = s.updatesProjectWithBudget(w, r, owner, projectionBudget, `WITH snap AS (
   SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
   AND preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
- ), pg AS (
-  SELECT e.pos,`+updatesFeedProjection+` AS item FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
-   JOIN update_posts p ON p.id=e.id JOIN accounts a ON a.id=p.author_id
+ ), pg AS MATERIALIZED (
+  SELECT e.id,e.pos FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
+   JOIN update_posts p ON p.id=e.id
    WHERE e.pos>$3 AND `+updatesSnapshotEligible+` ORDER BY e.pos LIMIT 31
+ ), shown AS MATERIALIZED (
+  SELECT visible.pos,`+updatesFeedProjection+` AS item
+  FROM (SELECT id,pos FROM pg ORDER BY pos LIMIT 30) visible
+  JOIN update_posts p ON p.id=visible.id JOIN accounts a ON a.id=p.author_id
  ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
  'measureSlots',CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences
   WHERE viewer_id=$1 AND learn_from_activity AND record_feed_impressions)
  THEN (SELECT jsonb_agg(jsonb_build_object('postId',item->>'id','position',pos) ORDER BY pos)
-   FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) measured) END,
- 'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) visible),'[]'::jsonb),
+   FROM shown) END,
+ 'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM shown),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pos FROM pg ORDER BY pos OFFSET 29 LIMIT 1) END)
  FROM snap`, id, after)
 	var api apiError
@@ -115,6 +124,39 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return updatesFeedBusy(w)
 	}
 	return err
+}
+
+// Resume within the exact ranked snapshot without reranking, extending its
+// lifetime, or returning measurement slots for items the reader already saw.
+func (s *server) updatesRankedAnchor(w http.ResponseWriter, r *http.Request, owner, snapshot, anchor string) error {
+	return s.updatesTimedSurface(w, r, owner, `WITH snap AS MATERIALIZED (
+ SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
+ AND preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
+ ), entries AS MATERIALIZED (
+ SELECT e.id,e.pos FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
+ ), anchored AS MATERIALIZED (
+ SELECT e.id,e.pos FROM entries e JOIN update_posts p ON p.id=e.id
+ WHERE e.id=$3 AND `+updatesSnapshotEligible+` ORDER BY e.pos LIMIT 1
+ ), preceding AS MATERIALIZED (
+ SELECT e.id,e.pos FROM entries e JOIN update_posts p ON p.id=e.id
+ WHERE e.pos<(SELECT pos FROM anchored) AND `+updatesSnapshotEligible+`
+ ORDER BY e.pos DESC LIMIT 10
+ ), following AS MATERIALIZED (
+ SELECT e.id,e.pos FROM entries e JOIN update_posts p ON p.id=e.id
+ WHERE e.pos>(SELECT pos FROM anchored) AND `+updatesSnapshotEligible+`
+ ORDER BY e.pos LIMIT 20
+ ), chosen AS MATERIALIZED (
+ SELECT id,pos FROM preceding UNION ALL SELECT id,pos FROM anchored UNION ALL
+ SELECT id,pos FROM (SELECT id,pos FROM following ORDER BY pos LIMIT 19) trailing
+ ), projected AS (
+ SELECT chosen.pos,`+updatesFeedProjection+` AS item FROM chosen
+ JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
+ )
+ SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
+ 'anchorId',anchored.id,'anchorIndex',(SELECT count(*) FROM preceding),
+ 'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM projected),'[]'::jsonb),
+ 'nextAfter',CASE WHEN (SELECT count(*) FROM following)>19 THEN (SELECT max(pos) FROM chosen) END)
+ FROM anchored CROSS JOIN snap`, snapshot, anchor)
 }
 
 // Following can signal that new posts are waiting without replacing the feed
