@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
-	"errors"
+	"encoding/json"
 	"net/http"
 )
 
@@ -58,6 +58,22 @@ func (s *server) updatesAccountActivity(w http.ResponseWriter, r *http.Request) 
   'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT min(seq)::text FROM shown) END)`, before)
 }
 
+// Use the same live eligibility predicate as the page and acknowledgement.
+// Count only to the display cap plus one; never include hidden activity.
+func (s *server) updatesActivityUnread(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	return s.updatesTimedSurface(w, r, owner, `SELECT jsonb_build_object(
+ 'count',least(total,99),'hasMore',total>99) FROM (
+ SELECT count(*) AS total FROM (
+  SELECT 1 FROM update_account_activity a WHERE a.read_at IS NULL AND `+updatesActivityVisible+`
+  ORDER BY a.seq DESC LIMIT 100
+ ) capped
+ ) unread`)
+}
+
 func (s *server) updatesReadActivity(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
@@ -67,30 +83,82 @@ func (s *server) updatesReadActivity(w http.ResponseWriter, r *http.Request) err
 	if !nativeCursorID.MatchString(event) {
 		return fail(404, "Updates activity unavailable.")
 	}
-	ctx := r.Context()
-	tx, err := s.db.BeginTx(ctx, nil)
+	read, err := s.acknowledgeUpdatesActivity(r, owner, []string{event})
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback()
-	if err = lockAccounts(ctx, tx, owner); err != nil {
-		return err
-	}
-	if err = validSession(ctx, tx, r, owner); err != nil {
-		return err
-	}
-	var found string
-	err = tx.QueryRowContext(ctx, `UPDATE update_account_activity a SET read_at=coalesce(a.read_at,clock_timestamp())
- WHERE a.event_post_id=$2 AND `+updatesActivityVisible+` RETURNING a.event_post_id`, owner, event).Scan(&found)
-	if errors.Is(err, sql.ErrNoRows) {
+	if len(read) != 1 {
 		return fail(404, "Updates activity unavailable.")
-	}
-	if err != nil {
-		return err
-	}
-	if err = tx.Commit(); err != nil {
-		return err
 	}
 	w.WriteHeader(http.StatusNoContent)
 	return nil
+}
+
+func (s *server) updatesReadActivityBatch(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	var in struct {
+		Events []string `json:"eventIds"`
+	}
+	if err = decode(w, r, &in); err != nil {
+		return err
+	}
+	if len(in.Events) == 0 || len(in.Events) > 30 {
+		return fail(400, "Provide one to 30 activity IDs.")
+	}
+	seen := make(map[string]struct{}, len(in.Events))
+	for _, id := range in.Events {
+		if _, duplicate := seen[id]; duplicate || !nativeCursorID.MatchString(id) {
+			return fail(400, "Provide distinct valid activity IDs.")
+		}
+		seen[id] = struct{}{}
+	}
+	read, err := s.acknowledgeUpdatesActivity(r, owner, in.Events)
+	if err != nil {
+		return err
+	}
+	respond(w, http.StatusOK, map[string]any{"readEventIds": read})
+	return nil
+}
+
+// An older client can acknowledge the exact events it saw without marking
+// activity that arrived later or activity it can no longer read.
+func (s *server) acknowledgeUpdatesActivity(r *http.Request, owner string, events []string) ([]string, error) {
+	requested, err := json.Marshal(events)
+	if err != nil {
+		return nil, err
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
+	if err = lockAccounts(ctx, tx, owner); err != nil {
+		return nil, err
+	}
+	if err = validSession(ctx, tx, r, owner); err != nil {
+		return nil, err
+	}
+	var raw []byte
+	err = tx.QueryRowContext(ctx, `WITH marked AS (
+ UPDATE update_account_activity a SET read_at=coalesce(a.read_at,clock_timestamp())
+ WHERE a.event_post_id IN (SELECT jsonb_array_elements_text($2::jsonb))
+   AND `+updatesActivityVisible+` RETURNING a.event_post_id
+ )
+ SELECT coalesce(jsonb_agg(event_post_id ORDER BY event_post_id COLLATE "C"),'[]'::jsonb) FROM marked`,
+		owner, string(requested)).Scan(&raw)
+	if err != nil {
+		return nil, err
+	}
+	var read []string
+	if err = json.Unmarshal(raw, &read); err != nil {
+		return nil, err
+	}
+	if err = tx.Commit(); err != nil {
+		return nil, err
+	}
+	return read, nil
 }

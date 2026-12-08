@@ -56,6 +56,8 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 	}
 	if s.updatesActivityEnabled {
 		route(m, "GET "+updatesPath+"/activity", s.updatesAccountActivity)
+		route(m, "GET "+updatesPath+"/activity/unread", s.updatesActivityUnread)
+		route(m, "PUT "+updatesPath+"/activity/read", s.updatesReadActivityBatch)
 		route(m, "PUT "+updatesPath+"/activity/{event}/read", s.updatesReadActivity)
 	}
 	if s.updatesAppealsEnabled {

@@ -57,6 +57,9 @@ their own actions, expose Nods or saves, send push, or backfill old posts.
 - `PUT /activity/{eventId}/read`: set that entry as read idempotently.
   Fetching a page does not mark it read or count as feed exposure.
 
+- `GET /activity/unread`: returns `count` capped at 99 and `hasMore` when more than 99 eligible events are unread. Hidden or expired events do not affect the count.
+- `PUT /activity/read`: provide `{"eventIds":[...]}` with one to 30 distinct IDs already shown to the client. Returns `readEventIds` for current visible events addressed to the caller. Unavailable IDs are omitted; retries keep the first read timestamp and never acknowledge later arrivals.
+
 Each read and acknowledgement rechecks the referenced posts, account
 privacy, current blocks, and hold/deletion state. No event is served after
 30 days. Bounded cleanup runs while Updates maintenance is enabled even if
