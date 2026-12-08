@@ -1,0 +1,77 @@
+{
+  "schema": "anuxeve-updates-photo-pilot-sources-v1",
+  "assets": [
+    {
+      "id": "lava-drone",
+      "source_page": "https://www.usgs.gov/media/images/kilauea-volcano-drone-over-lava-channel",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/multimediaFile-2353.jpg?itok=MyIZ4j2O",
+      "credit": "USGS Hawaiian Volcano Observatory",
+      "rights": "US public domain",
+      "family": "lava",
+      "sha256": "3286fbd305d45da265e0df5ddb55416c034842692a21d4c185c4e0714f706eec"
+    },
+    {
+      "id": "lava-overflow",
+      "source_page": "https://www.usgs.gov/media/images/kilauea-volcano-channel-overflow",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/multimediaFile-2327.jpg",
+      "credit": "USGS and DOI Office of Aviation Services",
+      "rights": "US public domain",
+      "family": "lava",
+      "sha256": "56fd18f6f5fe7d39cdb3d17cc524bde47a9822bfedf91782b211f7e1ed6f6450"
+    },
+    {
+      "id": "coyote-nps",
+      "source_page": "https://www.usgs.gov/media/images/coyote",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/coyote%208.png?itok=Mu7Mz2Tf",
+      "credit": "Brad Sutton/National Park Service",
+      "rights": "US public domain",
+      "family": "coyote",
+      "sha256": "ae419a29eea4e1fd6b42d7f67b32691671b06f09be7ba9994237db4905e89d1e"
+    },
+    {
+      "id": "coyote-usgs",
+      "source_page": "https://www.usgs.gov/media/images/coyote-canis-latrans",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/Management_ParksProtectedAreas_NationalParks_00012.jpg?itok=F8g08s-o",
+      "credit": "John J. Mosesso/USGS",
+      "rights": "US public domain",
+      "family": "coyote",
+      "sha256": "d6ac25a0ecf78a0f0c9c5634b0a4c849bc4d7262cdd713549d6fb3c07b0794d2"
+    },
+    {
+      "id": "marsh-amelia",
+      "source_page": "https://www.usgs.gov/media/images/salt-marsh",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/Biomes_WaterWetlands_Wetlands_00040.jpg",
+      "credit": "Randolph Femmer/USGS",
+      "rights": "US public domain",
+      "family": "marsh",
+      "sha256": "35e26e254c98876bc19a3932d345dd140ee9dd6c76415fa841d6e1c6b36b2e50"
+    },
+    {
+      "id": "marsh-mayport",
+      "source_page": "https://www.usgs.gov/media/images/salt-marsh-near-naval-station-mayport-jacksonville-florida",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/Salt%20marsh%20near%20Naval%20Station%20Mayport%20in%20Jacksonville%2C%20Florida..jpg?itok=UZX3j49u",
+      "credit": "USGS St. Petersburg Coastal and Marine Science Center",
+      "rights": "US public domain",
+      "family": "marsh",
+      "sha256": "d7016544088e7551422c8d4a81db5a95fc555984e9061d3a7fa2635e069dbd67"
+    },
+    {
+      "id": "squirrel",
+      "source_page": "https://www.usgs.gov/media/images/grey-squirrel-sciurus-carolinensis",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/grey-squirrelsciurus-carolinensis-1517649302tPi.jpg?itok=GUGoNIfy",
+      "credit": "George Hodan (CC0)",
+      "rights": "CC0-1.0",
+      "family": "squirrel",
+      "sha256": "36fa49e2cc81113b2ab63781637114113aab44e21a939a3fef1ecf1d11487dc7"
+    },
+    {
+      "id": "marsh-connecticut",
+      "source_page": "https://www.usgs.gov/media/images/salt-marsh-ponding-coastal-connecticut-1",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/CT_marsh5.jpg?itok=i7GBKiUD",
+      "credit": "USGS Woods Hole Coastal and Marine Science Center",
+      "rights": "US public domain",
+      "family": "marsh",
+      "sha256": "303ab1b2271c438f3fd28fba2878217623dd2f9dc53485ca37581f1beca7fd33"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "anuxeve-updates-photo-pilot-material-v1",
+  "pairs": 68,
+  "originals": 8,
+  "source_manifest_sha256": "cc0cbd31e9ad01d3ba72b3039a773a29cea317b1b124a0f919536ddfe08d9e18",
+  "pairs_sha256": "2860e5ef3461a08daee22573320520e51d35b56b06f4546becb8725017bb041c",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "6.2",
+  "material_sha256": "4612c514000b3303a3cecd1564589884d0889d78a12506deaa61e389cbe2ddcb",
+  "purpose": "development pilot only; no population or rollout inference"
+}

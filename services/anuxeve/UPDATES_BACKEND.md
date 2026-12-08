@@ -291,3 +291,24 @@ not zero. Repeated photos across different pairs can correlate the errors,
 so report independent source coverage separately and do not interpret
 the observed rates as population-level guarantees. This is not a latency
 measurement or permission to enable the feature.
+
+#### Public-photo development pilot
+
+`tools/updates_photo_pilot_sources.json` records eight rights-cleared
+images, their credits, public source pages, exact asset URLs, and SHA-256
+digests. Save each listed image to a trusted local directory as
+`<id>.source`. With Pillow already available in the study workspace:
+
+```sh
+python3 tools/prepare_updates_photo_pilot.py PINNED_SOURCES NEW_PILOT
+ANUXEVE_UPDATES_EVAL=isolated ./anuxeve updates-photo-review NEW_PILOT/photos < NEW_PILOT/pairs.csv
+```
+
+Only the first command prepares material. It records encoder versions,
+removes metadata, and creates 40 controlled positive pairs plus 28 distinct
+pairs. Five distinct pairs deliberately use the same subject family as
+harder negatives. Crop and rotation are diagnostic, not supported
+behavior. The saved material receipt is not a matcher result. Eight
+originals with reused source photos are useful for engineering diagnosis,
+not independent evidence of feed-wide false-match rates. This pilot must
+not be reused as the release holdout after tuning on it.
