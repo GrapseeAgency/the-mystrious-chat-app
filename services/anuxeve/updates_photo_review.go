@@ -66,6 +66,32 @@ func (s *updatesPhotoReviewResult) record(same, scored, match, backup bool) {
 	}
 }
 
+type updatesPhotoReviewPair struct {
+	PrimaryOnly   updatesPhotoReviewResult `json:"primary_only"`
+	WithBackup    updatesPhotoReviewResult `json:"with_backup"`
+	DecidedSame   int                      `json:"same_pairs_newly_scored"`
+	DecidedOthers int                      `json:"distinct_pairs_newly_scored"`
+}
+
+func (s *updatesPhotoReviewPair) record(same bool, left, right updatesPhotoSignature) {
+	mode := left.comparison(right)
+	match := left.closeTo(right)
+	s.PrimaryOnly.record(same, mode == updatesPhotoPrimary, match && mode == updatesPhotoPrimary, false)
+	s.WithBackup.record(same, mode != updatesPhotoUnscored, match, mode == updatesPhotoBackup)
+	if mode == updatesPhotoBackup {
+		if same {
+			s.DecidedSame++
+		} else {
+			s.DecidedOthers++
+		}
+	}
+}
+
+func (s *updatesPhotoReviewPair) rates() {
+	s.PrimaryOnly.rates()
+	s.WithBackup.rates()
+}
+
 func updatesPhotoReviewRatio(n, d int) *float64 {
 	if d == 0 {
 		return nil
@@ -123,8 +149,8 @@ func reviewUpdatesPhotos(root string, pairs io.Reader, out io.Writer) error {
 	if err != nil || !info.IsDir() {
 		return errors.New("a local study asset directory is required")
 	}
-	all := &updatesPhotoReviewResult{}
-	cohorts := make(map[string]*updatesPhotoReviewResult)
+	all := &updatesPhotoReviewPair{}
+	cohorts := make(map[string]*updatesPhotoReviewPair)
 	files := make(map[string]updatesPhotoReviewImage)
 	seen := make(map[[2][sha256.Size]byte]struct{})
 	evidence := sha256.New()
@@ -186,20 +212,17 @@ func reviewUpdatesPhotos(root string, pairs io.Reader, out io.Writer) error {
 		evidence.Write(key[0][:])
 		evidence.Write(key[1][:])
 		evidence.Write([]byte(label + "," + cohort + "\n"))
-		scored := left.signature.aspect != 0 && right.signature.aspect != 0
-		match := scored && left.signature.closeTo(right.signature)
-		backup := left.signature.horizontal == 0 || right.signature.horizontal == 0
-		all.record(label == "same", scored, match, backup)
+		all.record(label == "same", left.signature, right.signature)
 		if cohorts[cohort] == nil {
-			cohorts[cohort] = &updatesPhotoReviewResult{}
+			cohorts[cohort] = &updatesPhotoReviewPair{}
 		}
-		cohorts[cohort].record(label == "same", scored, match, backup)
+		cohorts[cohort].record(label == "same", left.signature, right.signature)
 	}
 	if err := scan.Err(); err != nil {
 		return errors.New("could not read the bounded photo-pair manifest")
 	}
 	all.rates()
-	if all.MatchRecall == nil || all.FalseMatchRate == nil {
+	if all.WithBackup.MatchRecall == nil || all.WithBackup.FalseMatchRate == nil {
 		return errors.New("the study must include both same-photo and distinct-photo pairs")
 	}
 	groups := make([]string, 0, len(cohorts))
@@ -211,14 +234,15 @@ func reviewUpdatesPhotos(root string, pairs io.Reader, out io.Writer) error {
 	type cohortResult struct {
 		Cohort string                    `json:"cohort"`
 		Counts *updatesPhotoReviewResult `json:"result"`
+		Paired *updatesPhotoReviewPair   `json:"paired"`
 	}
 	byCohort := make([]cohortResult, 0, len(cohorts))
 	for _, group := range groups {
-		byCohort = append(byCohort, cohortResult{group, cohorts[group]})
+		byCohort = append(byCohort, cohortResult{group, &cohorts[group].WithBackup, cohorts[group]})
 	}
 	return json.NewEncoder(out).Encode(map[string]any{
-		"schema": "anuxeve-updates-photo-review-v2", "rank_version": updatesPhotoRankVersion,
+		"schema": "anuxeve-updates-photo-review-v3", "rank_version": updatesPhotoRankVersion,
 		"ordered_study_sha256": hex.EncodeToString(evidence.Sum(nil)),
-		"pairs": len(seen), "overall": all, "by_cohort": byCohort,
+		"pairs": len(seen), "overall": &all.WithBackup, "paired": all, "by_cohort": byCohort,
 	})
 }

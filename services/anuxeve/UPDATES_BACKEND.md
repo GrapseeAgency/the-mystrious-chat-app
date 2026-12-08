@@ -363,3 +363,15 @@ Both produced zero false matches, on 55→45 scored distinct pairs out of
 `6b33105efb6b57412765166c70770483652ebd48cb83344b598c61853dbaf838`.
 V8 is intended to address abstention and has not been evaluated here.
 The observed v6/v7 results do not establish V8 accuracy or safe rollout.
+
+### Measuring what the backup changes
+
+The offline review's v3 report compares primary-only and primary-with-
+backup decisions for the same pair and emits only aggregate counts.
+The existing overall and per-cohort result fields describe the full
+matcher; new paired fields show the control and count which previously
+skipped pairs actually got a decision. Two signatures without a shared
+comparison mode count as an abstention, not a correct rejection.
+Any additional false match attributed to backup must be reported, even
+if the new matcher scores more pairs. The study digest remains based on
+the input photos and labels, independent of the report format.

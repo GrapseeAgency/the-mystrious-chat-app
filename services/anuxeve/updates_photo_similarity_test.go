@@ -150,3 +150,26 @@ func TestUpdatesPhotoBackupDoesNotOverridePrimaryDecline(t *testing.T) {
 		t.Fatal("backup must use the narrower color tolerance")
 	}
 }
+
+func TestUpdatesPhotoReviewMeasuresOnlyComparableSignatures(t *testing.T) {
+	const a uint64 = 0xAA55AA55AA55AA55
+	const b uint64 = 0x55AA55AA55AA55AA
+	primary := updatesPhotoSignature{horizontal: a, vertical: a, aspect: 1024}
+	backup := updatesPhotoSignature{wideDown: a, wideAcross: b, aspect: 1024}
+
+	var review updatesPhotoReviewPair
+	review.record(false, primary, backup)
+	if review.PrimaryOnly.AbstainedDistinct != 1 || review.WithBackup.AbstainedDistinct != 1 ||
+		review.WithBackup.TrueNonMatches != 0 || review.DecidedOthers != 0 {
+		t.Fatalf("incompatible signatures were counted as a decision: %+v", review)
+	}
+
+	both := primary
+	both.wideDown, both.wideAcross = a, b
+	review.record(true, both, backup)
+	review.record(false, both, backup)
+	if review.PrimaryOnly.AbstainedMatches != 1 || review.WithBackup.BackupTrueMatches != 1 ||
+		review.WithBackup.BackupFalseMatches != 1 || review.DecidedSame != 1 || review.DecidedOthers != 1 {
+		t.Fatalf("new backup decisions were not attributed accurately: %+v", review)
+	}
+}

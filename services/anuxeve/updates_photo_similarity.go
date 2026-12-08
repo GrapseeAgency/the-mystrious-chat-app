@@ -193,8 +193,30 @@ func parseUpdatesPhotoSignature(raw []byte) updatesPhotoSignature {
 	return s
 }
 
-func (s updatesPhotoSignature) closeTo(t updatesPhotoSignature) bool {
+type updatesPhotoComparison uint8
+
+const (
+	updatesPhotoUnscored updatesPhotoComparison = iota
+	updatesPhotoPrimary
+	updatesPhotoBackup
+)
+
+func (s updatesPhotoSignature) comparison(t updatesPhotoSignature) updatesPhotoComparison {
 	if s.aspect == 0 || t.aspect == 0 {
+		return updatesPhotoUnscored
+	}
+	if s.horizontal != 0 && t.horizontal != 0 {
+		return updatesPhotoPrimary
+	}
+	if s.wideDown != 0 && t.wideDown != 0 {
+		return updatesPhotoBackup
+	}
+	return updatesPhotoUnscored
+}
+
+func (s updatesPhotoSignature) closeTo(t updatesPhotoSignature) bool {
+	mode := s.comparison(t)
+	if mode == updatesPhotoUnscored {
 		return false
 	}
 	if (int(max(s.aspect, t.aspect))-int(min(s.aspect, t.aspect)))*100 > int(min(s.aspect, t.aspect))*3 {
@@ -205,12 +227,9 @@ func (s updatesPhotoSignature) closeTo(t updatesPhotoSignature) bool {
 			return false
 		}
 	}
-	if s.horizontal != 0 && t.horizontal != 0 {
+	if mode == updatesPhotoPrimary {
 		h, v := bits.OnesCount64(s.horizontal^t.horizontal), bits.OnesCount64(s.vertical^t.vertical)
 		return h <= 5 && v <= 5 && h+v <= 8
-	}
-	if s.wideDown == 0 || t.wideDown == 0 {
-		return false
 	}
 	for _, c := range [3][2]uint8{{s.red, t.red}, {s.green, t.green}, {s.blue, t.blue}} {
 		if max(c[0], c[1])-min(c[0], c[1]) > 6 {
