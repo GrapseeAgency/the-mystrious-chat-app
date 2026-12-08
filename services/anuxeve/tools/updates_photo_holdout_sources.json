@@ -1,0 +1,114 @@
+{
+  "schema": "anuxeve-updates-photo-holdout-sources-v1",
+  "excludes_pilot_sha256": "cc0cbd31e9ad01d3ba72b3039a773a29cea317b1b124a0f919536ddfe08d9e18",
+  "assets": [
+    {
+      "id": "cactus-a",
+      "family": "desert",
+      "source_page": "https://www.usgs.gov/media/images/saguaro-cactus",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/Arizona_Saguaro_Jun_1979_001.jpg?itok=mgfeIkoV",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "3d46e6352f062dda38b8ccccb52733b77f3aef53a64f322266f562216057ff45"
+    },
+    {
+      "id": "cactus-b",
+      "family": "desert",
+      "source_page": "https://www.usgs.gov/media/images/saguaro-cacti-a-rocky-slope-sonoran-desert-az",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/Saguaros_on_rocky_slopes_SonoranDesert_AZ_1.12.2011_photo_by_DanielWinkler_SBSC_USGS.JPG?itok=4pMkLSLU",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "76d40000cdd9a774a07d7e3373f0301274943d75b5f2dbfa1986684d1b51206f"
+    },
+    {
+      "id": "cactus-c",
+      "family": "desert",
+      "source_page": "https://www.usgs.gov/media/images/saguaro-national-park-1",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/Saguaro%202%20desert%20scrub%20biome.jpg?itok=5S0_8yOW",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "9933b0b5ce357ab5e8d9e96894b7135c67999bbcd6da5f1253a95be325e86529"
+    },
+    {
+      "id": "stream-a",
+      "family": "stream",
+      "source_page": "https://www.usgs.gov/media/images/flooded-streamgage-0",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/DSCN2210_web.jpg?itok=8T4nbFtD",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "984cf655a7e792fea8c63cafcae8c706909430b389278d4a97ce6f74fd663c14"
+    },
+    {
+      "id": "stream-b",
+      "family": "stream",
+      "source_page": "https://www.usgs.gov/media/images/durand-streamgage-mounted-bridge",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/Durand%20streamgage%20mounted%20to%20bridge%20-%20looking%20downstream.JPG?itok=dSQ5DYwG",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "48204d138819d4a66f9831a403c56c9a0912b5fdcab43b6e11a4c30a0bc66384"
+    },
+    {
+      "id": "stream-c",
+      "family": "stream",
+      "source_page": "https://www.usgs.gov/media/images/flood-waters-surround-a-maine-streamgage",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/Maine%20Flood%201.jpg?itok=7g-coi2z",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "03fbb9225444668e14b2d2d748ba1a8beb3fd17109c2cdbad1db39b487ddecda"
+    },
+    {
+      "id": "reef-a",
+      "family": "reef",
+      "source_page": "https://www.usgs.gov/media/images/coral-reef-1",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/WP_banner_image_NEW.jpg?itok=SR2S-MuP",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "a0d3b8385a55c810612f5429395ede3d650a09ba156b8c960cd90f3a44daa561"
+    },
+    {
+      "id": "reef-b",
+      "family": "reef",
+      "source_page": "https://www.usgs.gov/media/images/coral-seafloor-west-coast-maui",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/media/images/WestMauiCoralPhoto.jpg?itok=Aei4FvF4",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "ee95f0cabd30d2a7e148a9a55148a016bc7be6088467181fbbd12597db91e265"
+    },
+    {
+      "id": "reef-c",
+      "family": "reef",
+      "source_page": "https://www.usgs.gov/media/images/usgs-scuba-diver-coral-reef-dry-tortugas-national-park-fl-usa",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/Elkhorn%20in%20Dry%20Tortugas%20NP_05_2019.JPG?itok=QGy8sxHp",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "16cc5c7b345561e910bf5ff600c9bdf12dcd883fea1bc37e8a0510e45c8f2e52"
+    },
+    {
+      "id": "snow-a",
+      "family": "snow",
+      "source_page": "https://www.usgs.gov/media/images/view-a-snow-covered-mount-shasta-ca-photo-taken-june-2017",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/vhp_img3338.jpg?itok=yIsEFxpV",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "a9f6bc1d10aae5c1eb58d2218307e6679cbad09b739f437e430ef3e21d66d6de"
+    },
+    {
+      "id": "snow-b",
+      "family": "snow",
+      "source_page": "https://www.usgs.gov/media/images/wasatch-mountains-seen-ogden-valley",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/OgdenValley.jpg?itok=4W5PEqxH",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "e78aab8679af279fe5fa9223b8a228f0c1ca19df2fc537ce957a495409700aa1"
+    },
+    {
+      "id": "snow-c",
+      "family": "snow",
+      "source_page": "https://www.usgs.gov/media/images/alaska-panorama-snow-capped-mountains",
+      "image_url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/medium/public/thumbnails/image/Alaska%20Panorama%2C%20Snow%20Capped%20Mountains%20%28Shawn%20Carter%29.JPG?itok=SQcXfVGs",
+      "credit": "U.S. Geological Survey media gallery",
+      "rights": "US public domain",
+      "sha256": "c3eeab0defca3fa0801c46b63d1ca813a11800a6af26273a1f49d0434ccae240"
+    }
+  ]
+}

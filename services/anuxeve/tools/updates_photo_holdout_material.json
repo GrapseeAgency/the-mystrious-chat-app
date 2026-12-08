@@ -1,0 +1,11 @@
+{
+  "schema": "anuxeve-updates-photo-holdout-material-v1",
+  "pairs": 126,
+  "originals": 12,
+  "source_manifest_sha256": "27c6e18a923768c812777e182c810c2d3b03309c1a6586d516cd278258466711",
+  "pairs_sha256": "aaea0d11913b62f80452abab0c2e9bd59f7e3ee10db9ddec0af3772d978ce2a1",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "6.2",
+  "material_sha256": "a623fcb35bb5ed012282b76c7a19779bd1527f98fac45490ccdd1d93bc15050c",
+  "purpose": "separate photo-source holdout; no population or rollout inference"
+}

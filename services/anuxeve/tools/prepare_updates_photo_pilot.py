@@ -18,10 +18,23 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def prepare(source, destination):
-    lock = json.loads(SETUP.read_text(encoding="utf-8"))
-    if lock["schema"] != "anuxeve-updates-photo-pilot-sources-v1":
+def prepare(source, destination, source_lock=SETUP):
+    source_bytes = source_lock.read_bytes()
+    lock = json.loads(source_bytes)
+    pilot_schema = "anuxeve-updates-photo-pilot-sources-v1"
+    holdout_schema = "anuxeve-updates-photo-holdout-sources-v1"
+    if lock["schema"] not in {pilot_schema, holdout_schema}:
         raise ValueError("unsupported source list")
+    is_holdout = lock["schema"] == holdout_schema
+    if is_holdout:
+        pilot_bytes = SETUP.read_bytes()
+        if lock["excludes_pilot_sha256"] != sha(pilot_bytes):
+            raise ValueError("holdout must reference the pinned development pilot")
+        baseline = json.loads(pilot_bytes)["assets"]
+        for key in ("source_page", "image_url", "sha256"):
+            holdout = [entry[key] for entry in lock["assets"]]
+            if len(set(holdout)) != len(holdout) or set(holdout) & {entry[key] for entry in baseline}:
+                raise ValueError("holdout reuses a pilot or holdout source: " + key)
     assets = lock["assets"]
     decoded = {}
     for entry in assets:
@@ -31,7 +44,7 @@ def prepare(source, destination):
         if len(raw) > LIMIT or sha(raw) != entry["sha256"]:
             raise ValueError("source digest does not match: " + tag)
         with Image.open(BytesIO(raw)) as img:
-            if img.format not in {"JPEG", "PNG"} or min(img.size) < 100 or img.width * img.height > 16_000_000:
+            if img.format not in {"JPEG", "PNG"} or min(img.size) < (72 if is_holdout else 100) or img.width * img.height > 16_000_000:
                 raise ValueError("unexpected source dimensions or format: " + tag)
             frame = ImageOps.exif_transpose(img).convert("RGBA")
             rgb = Image.new("RGB", frame.size, (245, 245, 245))
@@ -91,18 +104,19 @@ def prepare(source, destination):
             writer.writerow(("label", "cohort", "left", "right"))
             writer.writerows(pairs)
         receipt = {
-            "schema": "anuxeve-updates-photo-pilot-material-v1",
+            "schema": "anuxeve-updates-photo-holdout-material-v1" if is_holdout else "anuxeve-updates-photo-pilot-material-v1",
             "pairs": len(pairs),
             "originals": len(assets),
-            "source_manifest_sha256": sha(SETUP.read_bytes()),
+            "source_manifest_sha256": sha(source_bytes),
             "pairs_sha256": sha((path / "pairs.csv").read_bytes()),
             "pillow_version": pillow_version,
             "jpeg_version": features.version_codec("jpg"),
             "material_sha256": sha(json.dumps(image_digests, sort_keys=True).encode()),
-            "purpose": "development pilot only; no population or rollout inference",
+            "purpose": ("separate photo-source holdout; no population or rollout inference" if is_holdout
+                        else "development pilot only; no population or rollout inference"),
         }
         (path / "material.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        (path / "sources.json").write_text(SETUP.read_text(encoding="utf-8"), encoding="utf-8")
+        (path / "sources.json").write_text(source_bytes.decode("utf-8"), encoding="utf-8")
         path.rename(destination)
 
 
@@ -110,5 +124,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory with pinned <id>.source objects")
     parser.add_argument("destination", type=Path, help="new directory in a trusted local workspace")
+    parser.add_argument("--source-lock", type=Path, default=SETUP, help="pinned pilot or holdout source list")
     args = parser.parse_args()
-    prepare(args.source, args.destination)
+    prepare(args.source, args.destination, args.source_lock)

@@ -321,3 +321,30 @@ both matched 0/8. Ordered study SHA-256:
 `a698f4178ce7d92f86b130fee4f0bccd6a1a557046a58789411c9cb620fbb196`.
 These are v6 results, not claims about v7 or production traffic. V7 is
 a candidate change motivated by that failure and is still off by default.
+
+#### Frozen public-photo comparison set
+
+The 12 source photos in `tools/updates_photo_holdout_sources.json`
+were selected and sealed without matcher results. None of their source
+pages, URLs, or source digests is in the eight-photo development pilot.
+The generator enforces that separation. The new material receipt pins
+126 pairs: 60 controlled positives (12 per transform), 12 distinct
+same-subject pairs, and 54 distinct cross-subject pairs.
+
+```sh
+python3 tools/prepare_updates_photo_pilot.py PINNED_FRESH_SOURCES NEW_HOLDOUT \
+  --source-lock tools/updates_photo_holdout_sources.json
+```
+
+Save each referenced asset under its `<id>.source` name first, just as
+for the pilot. Compare v6 at `16c81fa3725b26bb744c3f743e952c4b43b7a6cd`
+against v7 with the same prepared photos and pair manifest. Require equal
+`ordered_study_sha256` and 126 observations in both reports. Compare
+resize recall and distinct same-subject false matches first, then
+re-encoding and format changes; keep crop and rotation separate.
+Do not select an arm based on observed aggregate recall that mixes
+supported full-frame changes with those diagnostic categories.
+This is a separate-source engineering holdout, not a release holdout:
+the subjects are limited to desert, stream equipment, reefs, and snow;
+there are no portraits, screenshots, memes, or representative uploads.
+It cannot establish serving cost or confer authority to enable the flag.
