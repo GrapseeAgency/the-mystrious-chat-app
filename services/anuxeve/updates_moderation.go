@@ -25,7 +25,7 @@ const updatesPendingSelection = `coalesce((SELECT string_agg(report_version::tex
 // derived from a user-controlled author, account, or session field.
 func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST DECISION_VERSION DECISION OPERATOR REASON | list-media | export-media")
+		return errors.New("updates-moderation: pending [cursor] | inspect POST | decide POST DECISION_VERSION DECISION OPERATOR REASON | list-media | export-media")
 	}
 	if args[0] == "list-media" {
 		return listUpdatesCaseMedia(ctx, db, args, out)
@@ -39,24 +39,71 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 	enc := json.NewEncoder(out)
 	switch args[0] {
 	case "pending":
-		if len(args) > 2 || len(args) == 2 && !nativeCursorID.MatchString(args[1]) {
+		if len(args) > 2 {
 			return errors.New("invalid queue cursor")
 		}
-		after := ""
+		var afterTime any
+		var afterID string
+		var legacy bool
 		if len(args) == 2 {
-			after = args[1]
+			stamp, id, hasTime := strings.Cut(args[1], "|")
+			if hasTime {
+				at, err := time.Parse(time.RFC3339Nano, stamp)
+				if err != nil || !nativeCursorID.MatchString(id) {
+					return errors.New("invalid queue cursor")
+				}
+				afterTime, afterID = at, id
+			} else {
+				if !nativeCursorID.MatchString(stamp) {
+					return errors.New("invalid queue cursor")
+				}
+				legacy, afterID = true, stamp
+			}
 		}
-		rows, err := db.QueryContext(ctx, `SELECT r.post_id,count(*),min(r.submitted_at),max(r.submitted_at),p.held_at IS NOT NULL
-   FROM update_reports r JOIN update_posts p ON p.id=r.post_id WHERE r.reviewed_at IS NULL
-    AND r.post_id COLLATE "C">$1 COLLATE "C"
-   GROUP BY r.post_id,p.held_at ORDER BY r.post_id COLLATE "C" LIMIT 51`, after)
+		// Prioritize the oldest open report on each post. Only count reports
+		// for the selected page, not for every post in the pending queue.
+		query := `WITH firsts AS MATERIALIZED (
+ SELECT r.post_id,r.submitted_at
+ FROM update_reports r WHERE r.reviewed_at IS NULL
+  AND ($1::timestamptz IS NULL OR (r.submitted_at,r.post_id COLLATE "C")>($1,$2::text COLLATE "C"))
+  AND NOT EXISTS (
+   SELECT 1 FROM update_reports older WHERE older.post_id=r.post_id AND older.reviewed_at IS NULL
+    AND (older.submitted_at,older.report_version)<(r.submitted_at,r.report_version)
+  )
+ ORDER BY r.submitted_at,r.post_id COLLATE "C" LIMIT 51
+ )
+ SELECT f.post_id,q.total,f.submitted_at,q.latest,p.held_at IS NOT NULL
+ FROM firsts f JOIN update_posts p ON p.id=f.post_id
+ CROSS JOIN LATERAL (
+  SELECT count(*) AS total,max(r.submitted_at) AS latest FROM update_reports r
+  WHERE r.post_id=f.post_id AND r.reviewed_at IS NULL
+ ) q ORDER BY f.submitted_at,f.post_id COLLATE "C"`
+		params := []any{afterTime, afterID}
+		if legacy {
+			// Finish any already-started old-style page sequence without
+			// silently changing its sort order mid-session.
+			query = `SELECT r.post_id,count(*),min(r.submitted_at),max(r.submitted_at),p.held_at IS NOT NULL
+ FROM update_reports r JOIN update_posts p ON p.id=r.post_id
+ WHERE r.reviewed_at IS NULL AND r.post_id COLLATE "C">$1 COLLATE "C"
+ GROUP BY r.post_id,p.held_at ORDER BY r.post_id COLLATE "C" LIMIT 51`
+			params = []any{afterID}
+		}
+		rows, err := db.QueryContext(ctx, query, params...)
 		if err != nil {
 			return errors.New("could not read Updates moderation queue")
 		}
 		defer rows.Close()
 		entries := make([]map[string]any, 0, 50)
-		next := ""
+		var next, lastID string
+		var lastFirst time.Time
 		for rows.Next() {
+			if len(entries) == 50 {
+				next = lastID
+				if !legacy {
+					next = lastFirst.UTC().Format(time.RFC3339Nano) + "|" + lastID
+				}
+				break
+			}
 			var id string
 			var count int
 			var first, last time.Time
@@ -64,12 +111,9 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 			if err = rows.Scan(&id, &count, &first, &last, &held); err != nil {
 				return errors.New("invalid Updates moderation queue row")
 			}
-			if len(entries) == 50 {
-				next = entries[len(entries)-1]["postId"].(string)
-				break
-			}
 			entries = append(entries, map[string]any{"postId": id, "pendingReports": count, "firstReportAt": first,
 				"latestReportAt": last, "held": held})
+			lastFirst, lastID = first, id
 		}
 		if rows.Err() != nil {
 			return errors.New("could not finish reading Updates moderation queue")
