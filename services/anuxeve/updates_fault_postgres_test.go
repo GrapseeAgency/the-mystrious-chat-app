@@ -465,7 +465,7 @@ func TestUpdatesPostgresFaultRecovery(t *testing.T) {
 				if strings.Contains(b, target) || strings.Contains(b, "faultmedia") || strings.Contains(b, "faultlab privacy withdrawal") {
 					m.err = errors.New("withdrawn content surfaced")
 				}
-				if c != expect && !(i%len(paths) == 4 && c == 503 && h.Get("Retry-After") != "") {
+				if c != expect && !((i%len(paths) == 3 || i%len(paths) == 4) && c == 503 && h.Get("Retry-After") != "") {
 					m.err = fmt.Errorf("unexpected status %d for path index %d: %s", c, i%len(paths), b)
 				}
 				if i%len(paths) == 4 && c == 200 && h.Get("X-Anuxeve-Feed-Snapshot") != "reused" {
@@ -489,6 +489,10 @@ func TestUpdatesPostgresFaultRecovery(t *testing.T) {
 			case <-time.After(10 * time.Second):
 				t.Fatal("concurrent read stalled")
 			}
+		}
+		searchAfterLoad := requireFaultHTTP(t, mux, "GET", updatesPath+"/search?q=privacy+withdrawal", viewer, "", 200)
+		if strings.Contains(searchAfterLoad, target) || strings.Contains(searchAfterLoad, "faultlab privacy withdrawal") {
+			t.Fatal("withdrawn content surfaced after the discovery lane recovered")
 		}
 		sort.Slice(times, func(i, j int) bool { return times[i] < times[j] })
 		t.Logf("requests=%d overload_503=%d local_p95=%s", n, shed, times[(95*n+99)/100-1].Round(time.Millisecond))

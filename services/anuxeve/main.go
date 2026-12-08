@@ -29,6 +29,7 @@ type server struct {
  updatesEnabled bool
  updatesRankSlots chan struct{}
  updatesRankOwners updatesRankOwners
+ updatesDiscoveryLane updatesDiscoveryLane
  updatesReuseSlots chan struct{}
  updatesTelemetry *updatesServiceTelemetry
  updatesGraphEnabled bool

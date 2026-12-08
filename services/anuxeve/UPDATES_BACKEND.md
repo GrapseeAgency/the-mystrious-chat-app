@@ -208,3 +208,12 @@ Fresh and cursor-based For You projections have the same 850 ms read budget
 as the secondary feed surfaces. Reused projections retain their 300 ms budget
 and hold the reuse slot until delivery. A time-budget failure becomes a
 retryable 503, not a missing cursor or an authentication error.
+
+Search, trends, and ranked reply reads share a separate per-process discovery
+lane: two concurrent operations, at most one per viewer. They shed work
+without queuing, with a retryable 503, and never occupy the For You ranking
+or reuse slots. The 850 ms budget includes the search/trend rate-limit lookup
+as well as projection. Opt-in aggregate logs report admitted discovery
+latency, shed requests, and timeouts independently. These are starting limits,
+not measured multi-replica capacity. See [AWS Builders' Library on load shedding](https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/)
+and [Google SRE on avoiding cascading failures](https://sre.google/sre-book/addressing-cascading-failures/).

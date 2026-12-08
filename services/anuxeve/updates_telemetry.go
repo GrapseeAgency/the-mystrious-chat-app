@@ -37,6 +37,8 @@ func (t *updatesTiming) drain() (counts [8]uint64) {
 
 type updatesServiceTelemetry struct {
 	funnel                                                                 updatesFunnelTelemetry
+	discovery                                                              updatesTiming
+	discoveryShed, discoveryTimeout                                        atomic.Uint64
 	forYou, following, saved                                                updatesTiming
 	semantic, ranking, materialize                                          updatesTiming
 	newSnapshot, reusedSnapshot, fallbackRank, limited, settingRace, failed atomic.Uint64
@@ -92,8 +94,11 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			return
 		case <-ticker.C:
 			first, following, saved := t.forYou.drain(), t.following.drain(), t.saved.drain()
+			discovery := t.discovery.drain()
+			discoveryShed, discoveryTimeout := t.discoveryShed.Swap(0), t.discoveryTimeout.Swap(0)
 			stats := map[string]any{
 				"intervalSeconds": 60, "latencyUpperBoundsMs": updatesTimingMS, "forYou": first, "following": following, "saved": saved,
+				"discovery": discovery, "discoveryShed": discoveryShed, "discoveryTimeout": discoveryTimeout,
 				"semantic": t.semantic.drain(), "rank": t.ranking.drain(), "persist": t.materialize.drain(),
 				"newSnapshots": t.newSnapshot.Swap(0), "reusedSnapshots": t.reusedSnapshot.Swap(0),
 				"rankingFallbacks": t.fallbackRank.Swap(0), "overloadOrRateLimit": t.limited.Swap(0),
@@ -102,9 +107,9 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			if funnel := t.funnel.take(); len(funnel) != 0 {
 				stats["rankFunnel"] = funnel
 			}
-			anyRequests := false
+			anyRequests := discoveryShed != 0 || discoveryTimeout != 0
 			for i := range first {
-				if first[i]+following[i]+saved[i] > 0 {
+				if first[i]+following[i]+saved[i]+discovery[i] > 0 {
 					anyRequests = true
 					break
 				}

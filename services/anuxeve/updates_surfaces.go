@@ -43,14 +43,15 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 	if utf8.RuneCountInString(q) < 2 || utf8.RuneCountInString(q) > 100 {
 		return fail(400, "Enter a search phrase from 2 to 100 characters.")
 	}
-	if err = s.throttle(r.Context(), "updates-search", owner, 40, time.Minute); err != nil {
-		return err
-	}
 	cursorRank, before, err := updatesPriorityCursor(r, 1000000)
 	if err != nil {
 		return err
 	}
-	return s.updatesTimedSurface(w, r, owner, `WITH terms AS (
+	return s.withUpdatesDiscovery(w, r, owner, func(r *http.Request) error {
+		if err := s.throttle(r.Context(), "updates-search", owner, 40, time.Minute); err != nil {
+			return err
+		}
+		return s.updatesResponse(w, r, owner, `WITH terms AS (
   SELECT query FROM (SELECT websearch_to_tsquery('simple',$2) AS query) parsed
   WHERE querytree(query) NOT IN ('','T')
  ), matched AS (
@@ -68,6 +69,7 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
  ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY quality DESC,seq DESC) FROM shown),'[]'::jsonb),
    'next',CASE WHEN (SELECT count(*) FROM page)>30 THEN (SELECT quality::text||':'||seq::text
     FROM shown ORDER BY quality,seq LIMIT 1) END)`, q, cursorRank, before)
+	})
 }
 
 // Topic trends are counts of distinct eligible public authors, never raw likes
@@ -77,14 +79,15 @@ func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if err = s.throttle(r.Context(), "updates-trends", owner, 12, time.Minute); err != nil {
-		return err
-	}
 	lang := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("language")))
 	if lang != "" && !updatesLanguageRE.MatchString(lang) {
 		return fail(400, "Use a valid language tag.")
 	}
-	return s.updatesTimedSurface(w, r, owner, `WITH recent_docs AS (
+	return s.withUpdatesDiscovery(w, r, owner, func(r *http.Request) error {
+		if err := s.throttle(r.Context(), "updates-trends", owner, 12, time.Minute); err != nil {
+			return err
+		}
+		return s.updatesResponse(w, r, owner, `WITH recent_docs AS (
   SELECT p.id,p.author_id,p.created_at FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '30 hours' AND
@@ -99,6 +102,7 @@ func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
   FROM topic_counts tc JOIN update_topics t ON t.slug=tc.topic AND t.enabled
   WHERE tc.active>=5 AND tc.active>tc.earlier/4.0 ORDER BY acceleration DESC,tc.active DESC,t.slug LIMIT 15
  ) SELECT coalesce(jsonb_agg(jsonb_build_object('topic',slug,'label',label) ORDER BY acceleration DESC,active DESC,slug),'[]'::jsonb) FROM picked`, lang)
+	})
 }
 
 func updatesPriorityCursor(r *http.Request, max int) (int, int64, error) {
@@ -124,7 +128,8 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
 		return err
 	}
 	root := r.PathValue("post")
-	return s.updatesTimedSurface(w, r, owner, `WITH scored AS (
+	return s.withUpdatesDiscovery(w, r, owner, func(r *http.Request) error {
+		return s.updatesResponse(w, r, owner, `WITH scored AS (
   SELECT p.id,p.seq,CASE WHEN p.author_id=root.author_id THEN 3 WHEN EXISTS(
    SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2
    WHEN p.author_id=$1 THEN 1 ELSE 0 END AS priority
@@ -138,4 +143,5 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
  ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY priority DESC,seq DESC) FROM shown),'[]'::jsonb),
   'next',CASE WHEN (SELECT count(*) FROM page)>30 THEN (SELECT priority::text||':'||seq::text FROM shown ORDER BY priority,seq LIMIT 1) END)
  WHERE update_visible($1,$2) AND EXISTS(SELECT 1 FROM update_posts WHERE id=$2 AND kind NOT IN ('repost','reply'))`, root, rank, seq)
+	})
 }
