@@ -10,6 +10,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | GET /feed?mode=for-you | Start a fresh ranked snapshot by omitting the cursor. Continue with `snapshot` and `after=nextAfter`. Expired snapshots return 404; restart explicitly. |
 | GET /feed?mode=saved | Private saved items; the same chronological cursor as Following. Visibility is checked again. |
 | GET /topics | Available interest category IDs and labels. |
+| GET /authors/{author}/posts | Author's chronological `posts` (default), `replies`, or authored `media` via `kind`. Pass `nextBefore` back as `before` for the same author and kind. |
 | GET, PUT /interests | Read or replace the current account's category IDs. PUT accepts `{"topics":["music"]}` and invalidates existing ranked snapshots. |
 | GET, PUT /preferences | Set explicit language tags and whether activity affects recommendations. Accepts `{"languages":["en","bn"],"learnFromActivity":false,"resetLearning":true}`. Reset does not remove saved posts, Nods, or exact hides. |
 | PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. |
@@ -26,6 +27,14 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 ## Ranking and visibility
 
 For You blends followed authors, explicit and behavior-derived categories, and recent public posts. It ranks by freshness, topic match and follow affinity, reduces repetition by author, and never uses raw global engagement counts as a proxy for relevance. Signals age out of affinity calculation; suppressed posts and muted authors are checked at read time. Following does not use this ranking. A ranked snapshot stores IDs only. A later page independently checks the current audience and does not return a quote's protected original excerpt or a repost whose original is no longer visible.
+
+Direct author timelines are chronological and reuse the post, ancestor,
+reference, and media visibility rules. Unavailable authors have the same
+404 for missing, blocked, deleted, and private accounts without accepted
+access. A timeline includes only the viewer's own following/mute state for
+that author. Exact hides apply; mute does not prevent intentional browsing.
+The media view shows only attachments posted by that author, not reposted
+media. This request does not record feed impressions or change recommendations.
 
 A signed-in viewer can read the author's Connections posts only through an accepted connection; follows and engagement confer no permission. Public posts from private accounts are likewise limited to accepted connections. Two-way blocks apply both when reading a post and at its reference/attachment boundaries. The same policy filters a followed person's inline reply. The database source of truth for these decisions is shared with the existing Anuxeve account and connection tables.
 

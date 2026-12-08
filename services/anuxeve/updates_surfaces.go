@@ -145,3 +145,56 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
  WHERE update_visible($1,$2) AND EXISTS(SELECT 1 FROM update_posts WHERE id=$2 AND kind NOT IN ('repost','reply'))`, root, rank, seq)
 	})
 }
+
+func (s *server) updatesAuthorTimeline(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	author := r.PathValue("author")
+	if !nativeCursorID.MatchString(author) {
+		return fail(404, "Updates timeline unavailable.")
+	}
+	before, err := updatesBefore(r)
+	if err != nil {
+		return err
+	}
+	var filter string
+	kind := r.URL.Query().Get("kind")
+	switch kind {
+	case "", "posts":
+		kind = "posts"
+		filter = "p.kind<>'reply'"
+	case "replies":
+		filter = "p.kind='reply'"
+	case "media":
+		filter = "p.kind IN ('post','quote') AND EXISTS (SELECT 1 FROM update_media m WHERE m.post_id=p.id)"
+	default:
+		return fail(400, "Unknown Updates timeline kind.")
+	}
+	if err = s.throttle(r.Context(), "updates-author-timeline", owner, 60, time.Minute); err != nil {
+		return err
+	}
+	// Intentional direct browsing is not a recommendation. Keep ordinary
+	// visibility and exact hides, but do not apply interest or mute ranking.
+	return s.updatesTimedSurface(w, r, owner, `WITH subject AS MATERIALIZED (
+ SELECT a.id FROM accounts a WHERE a.id=$2 AND update_author_audience($1,a.id,'public')
+ ), page_window AS MATERIALIZED (
+ SELECT p.id,p.seq FROM subject u JOIN update_posts p ON p.author_id=u.id
+ WHERE p.seq<$3 AND p.held_at IS NULL AND p.deleted_at IS NULL AND `+filter+`
+  AND `+updatesReadable+`
+  AND NOT EXISTS (SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND x.kind='hide'
+   AND (x.post_id=p.id OR x.post_id=p.original_id))
+ ORDER BY p.seq DESC LIMIT 31
+ ), shown AS (
+ SELECT q.seq,`+updatesProjection+` AS item
+ FROM (SELECT id,seq FROM page_window ORDER BY seq DESC LIMIT 30) q
+ JOIN update_posts p ON p.id=q.id JOIN accounts a ON a.id=p.author_id
+ ) SELECT jsonb_build_object(
+ 'authorId',u.id,'kind',$4::text,
+ 'following',EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=u.id),
+ 'muted',EXISTS(SELECT 1 FROM update_mutes m WHERE m.viewer_id=$1 AND m.author_id=u.id),
+ 'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM shown),'[]'::jsonb),
+ 'nextBefore',CASE WHEN (SELECT count(*) FROM page_window)>30 THEN (SELECT min(seq)::text FROM shown) END)
+ FROM subject u`, author, before, kind)
+}

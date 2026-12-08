@@ -2590,6 +2590,8 @@ CREATE TABLE IF NOT EXISTS update_posts (
  CHECK(kind IN ('quote','repost') OR original_id IS NULL)
 );
 CREATE INDEX IF NOT EXISTS update_posts_author_timeline ON update_posts(author_id,seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';
+CREATE INDEX IF NOT EXISTS update_posts_author_reply_timeline ON update_posts(author_id,seq DESC)
+ WHERE deleted_at IS NULL AND held_at IS NULL AND kind='reply';
 CREATE INDEX IF NOT EXISTS update_posts_timeline ON update_posts(seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';
 CREATE INDEX IF NOT EXISTS update_posts_public_timeline ON update_posts(seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply' AND audience='public';
 CREATE INDEX IF NOT EXISTS update_posts_thread ON update_posts(parent_id,seq DESC);
