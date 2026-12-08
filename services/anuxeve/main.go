@@ -28,6 +28,7 @@ var migrations embed.FS
 type server struct {
  updatesEnabled bool
  updatesEmbedder *updatesEmbedder
+ updatesRankModel *updatesLinearRankModel
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
@@ -652,10 +653,18 @@ func main(){
  }
  dsn:=os.Getenv("DATABASE_URL")
  if dsn==""{log.Fatal("DATABASE_URL required")}
+ if len(os.Args)>1&&os.Args[1]=="updates-rank-capture"&&!permittedUpdatesEvalDSN(dsn){log.Fatal("Use a designated isolated rank evaluation database")}
  db,err:=sql.Open("pgx",dsn);if err!=nil{log.Fatal("database configuration invalid")};defer db.Close()
  db.SetMaxOpenConns(16);db.SetMaxIdleConns(4);db.SetConnMaxLifetime(15*time.Minute)
  ctx,cancel:=context.WithTimeout(context.Background(),30*time.Second)
  if err=db.PingContext(ctx);err!=nil{cancel();log.Fatal("database unavailable")}
+ if len(os.Args)>1&&os.Args[1]=="updates-rank-capture"{
+  cancel()
+  ops,stop:=context.WithTimeout(context.Background(),10*time.Second)
+  defer stop()
+  if err:=captureUpdatesRank(ops,db,dsn,os.Args[2:],os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
+  return
+ }
  if len(os.Args)>1&&os.Args[1]=="updates-moderation"{
   cancel()
   ops,stop:=context.WithTimeout(context.Background(),10*time.Second)
@@ -702,6 +711,7 @@ func main(){
   cancel()
   if s.updatesEnabled{
    s.updatesVideoSlots=make(chan struct{},1)
+   s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
   }
   if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}

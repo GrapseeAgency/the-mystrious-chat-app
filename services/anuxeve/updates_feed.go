@@ -106,13 +106,17 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return err
 		}
+		version := updatesRankVersion
+		if s.updatesRankModel != nil {
+			version = s.updatesRankModel.apply(candidates)
+		}
 		selected, err := json.Marshal(selectUpdatesSlate(candidates, 300))
 		if err != nil {
 			return err
 		}
 		if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_pages(viewer_id,id,ids,expires_at,rank_version)
     SELECT $1,$2,ARRAY(SELECT jsonb_array_elements_text($3::jsonb)),now()+interval '20 minutes',$4`,
-			owner, id, string(selected), updatesRankVersion); err != nil {
+			owner, id, string(selected), version); err != nil {
 			return err
 		}
 		if err = tx.Commit(); err != nil {

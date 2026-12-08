@@ -80,17 +80,19 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   coalesce((SELECT jsonb_agg(pt.topic ORDER BY pt.topic) FROM update_post_topics pt
    WHERE pt.post_id=coalesce(o.id,p.id)),'[]'::jsonb),
   c.emerging,
-  (6*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0)
-   + CASE WHEN c.in_network THEN 2.5 ELSE 0 END
-   + CASE WHEN c.semantic THEN 2.4 ELSE 0 END
-   + CASE WHEN c.term_match THEN 1.8 ELSE 0 END
-   + CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences pf,unnest(pf.languages) lg(tag)
-    WHERE pf.viewer_id=$1 AND split_part(coalesce(o.language,p.language),'-',1)=split_part(lg.tag,'-',1)) THEN 1.4 ELSE 0 END
-   + coalesce((SELECT greatest(-5,least(7,sum(coalesce(af.affinity,0)
-      + CASE WHEN et.topic IS NOT NULL THEN 2.5 ELSE 0 END))) FROM update_post_topics pt
-    LEFT JOIN affinities af ON af.topic=pt.topic LEFT JOIN explicit_topics et ON et.topic=pt.topic
-    WHERE pt.post_id=coalesce(o.id,p.id)),0))::double precision
+  (f.freshness*6+f.network*2.5+f.meaning*2.4+f.lexical*1.8+f.language_match*1.4+f.topic_affinity)::double precision,
+  jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int)
  FROM candidates c JOIN update_posts p ON p.id=c.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
+ CROSS JOIN LATERAL (
+ SELECT exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0) AS freshness,
+  c.in_network::int AS network,c.semantic::int AS meaning,c.term_match::int AS lexical,
+  (EXISTS(SELECT 1 FROM update_feed_preferences pf,unnest(pf.languages) lg(tag)
+    WHERE pf.viewer_id=$1 AND split_part(coalesce(o.language,p.language),'-',1)=split_part(lg.tag,'-',1)))::int AS language_match,
+  coalesce((SELECT greatest(-5,least(7,sum(coalesce(af.affinity,0)
+      + CASE WHEN et.topic IS NOT NULL THEN 2.5 ELSE 0 END))) FROM update_post_topics pt
+     LEFT JOIN affinities af ON af.topic=pt.topic LEFT JOIN explicit_topics et ON et.topic=pt.topic
+     WHERE pt.post_id=coalesce(o.id,p.id)),0)::double precision AS topic_affinity
+ ) f
  WHERE ` + updatesFeedEligible
 
 type updatesCandidate struct {
@@ -98,6 +100,7 @@ type updatesCandidate struct {
 	seq                                       int64
 	topics                                    []string
 	emerging                                  bool
+	features                                  []float64
 	score                                     float64
 }
 
@@ -110,11 +113,14 @@ func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray
 	out := make([]updatesCandidate, 0, 320)
 	for rows.Next() {
 		var c updatesCandidate
-		var topics []byte
-		if err = rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score); err != nil {
+		var topics, features []byte
+		if err = rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features); err != nil {
 			return nil, err
 		}
 		if err = json.Unmarshal(topics, &c.topics); err != nil {
+			return nil, err
+		}
+		if err = json.Unmarshal(features, &c.features); err != nil {
 			return nil, err
 		}
 		out = append(out, c)

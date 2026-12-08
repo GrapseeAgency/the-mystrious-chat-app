@@ -17,7 +17,7 @@ def require(condition, message):
 
 def ids(record, key):
     value = record.get(key)
-    require(isinstance(value, list) and len(value) <= 300, f"invalid {key}")
+    require(isinstance(value, list) and len(value) <= (1200 if key == "candidates" else 300), f"invalid {key}")
     require(all(isinstance(x, str) and 0 < len(x) <= 128 for x in value), f"invalid IDs in {key}")
     require(len(set(value)) == len(value), f"duplicate IDs in {key}")
     return value
