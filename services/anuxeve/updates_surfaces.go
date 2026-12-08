@@ -129,12 +129,13 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
 	}
 	root := r.PathValue("post")
 	return s.withUpdatesDiscovery(w, r, owner, func(r *http.Request) error {
-		return s.updatesResponse(w, r, owner, `WITH scored AS (
+		return s.updatesResponse(w, r, owner, `WITH root AS MATERIALIZED (`+updatesReplyRoot+`
+ ), scored AS (
   SELECT p.id,p.seq,CASE WHEN p.author_id=root.author_id THEN 3 WHEN EXISTS(
    SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2
    WHEN p.author_id=$1 THEN 1 ELSE 0 END AS priority
-  FROM update_posts p JOIN update_posts root ON root.id=p.parent_id
-  WHERE p.parent_id=$2 AND `+updatesFeedEligible+`
+  FROM root JOIN update_posts p ON p.parent_id=root.id
+  WHERE `+updatesFeedEligible+`
  ), page AS (
   SELECT * FROM scored WHERE (priority,seq)<($3,$4) ORDER BY priority DESC,seq DESC LIMIT 31
  ), shown AS (
@@ -142,7 +143,7 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
    JOIN accounts a ON a.id=p.author_id ORDER BY page.priority DESC,page.seq DESC LIMIT 30
  ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY priority DESC,seq DESC) FROM shown),'[]'::jsonb),
   'next',CASE WHEN (SELECT count(*) FROM page)>30 THEN (SELECT priority::text||':'||seq::text FROM shown ORDER BY priority,seq LIMIT 1) END)
- WHERE update_visible($1,$2) AND EXISTS(SELECT 1 FROM update_posts WHERE id=$2 AND kind NOT IN ('repost','reply'))`, root, rank, seq)
+ FROM root`, root, rank, seq)
 	})
 }
 
