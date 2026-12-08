@@ -2697,4 +2697,6 @@ CREATE TABLE IF NOT EXISTS update_feed_preferences (
  learning_reset_at timestamptz NOT NULL DEFAULT '-infinity'
 );
 ALTER TABLE update_signals ADD COLUMN IF NOT EXISTS learning_eligible boolean NOT NULL DEFAULT true;
+ALTER TABLE update_media ADD COLUMN IF NOT EXISTS poster bytea CHECK(octet_length(poster) BETWEEN 1 AND 262144);
+ALTER TABLE update_media ADD COLUMN IF NOT EXISTS duration_ms integer CHECK(duration_ms BETWEEN 1 AND 45250);
 COMMIT;

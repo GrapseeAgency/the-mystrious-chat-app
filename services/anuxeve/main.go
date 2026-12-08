@@ -27,6 +27,7 @@ var migrations embed.FS
 
 type server struct {
  updatesEnabled bool
+ updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
@@ -694,8 +695,10 @@ func main(){
   err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
-      'update_drafts','update_feed_preferences']) AS required(name) WHERE to_regclass(required.name) IS NULL)`).Scan(&s.updatesEnabled)
+      'update_drafts','update_feed_preferences']) AS required(name) WHERE to_regclass(required.name) IS NULL)
+    AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')`).Scan(&s.updatesEnabled)
   cancel()
+  if s.updatesEnabled{s.updatesVideoSlots=make(chan struct{},1)}
   if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}
  }
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"

@@ -15,7 +15,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. |
 | GET, PUT /draft | An account's current draft. PUT takes `expectedRevision` and a draft, or null to discard. A stale writer receives 409. |
 | POST /media | JPEG, PNG, or MP4 request body (10 MiB max), with `Content-Type` and `Idempotency-Key`. Stage and return a media ID. Unpublished uploads expire after one day. |
-| GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. |
+| GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. Use `variant=poster` for the generated thumbnail. |
 | POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics` and `language` tag. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
 | GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text and attached media and withdraws the post from projections. |
 | PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
@@ -33,7 +33,7 @@ Public references behind this architecture: [X For You source](https://github.co
 
 ## Release gaps
 
-Report intake writes to a durable queue but does not substitute for staffing, appeals, or proactive screening. The MP4 path validates and strips common container metadata; it does not yet supply transcodes, posters, or duration/codec guarantees. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
+Report intake writes to a durable queue but does not substitute for staffing, appeals, or proactive screening. MP4 uploads require ffmpeg/ffprobe (included in the container), are limited to 45 seconds, and are normalized into a bounded H.264 MP4 with a generated authenticated poster. Adaptive streaming renditions are not part of this initial media tier. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
 
 ## Operator review
 

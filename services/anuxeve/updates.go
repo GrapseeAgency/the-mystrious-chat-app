@@ -55,11 +55,11 @@ const updatesProjection = `jsonb_build_object(
  'parentId',p.parent_id,'language',p.language,'author',jsonb_build_object('id',a.id,'name',a.name,'username',a.username),
  'original', (SELECT jsonb_build_object('id',o.id,'body',CASE WHEN p.kind='repost' THEN o.body ELSE left(o.body,400) END,
    'author',jsonb_build_object('id',oa.id,'name',oa.name,'username',oa.username),
-   'media',CASE WHEN p.kind='repost' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description) ORDER BY m.ordinal)
+   'media',CASE WHEN p.kind='repost' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description,'hasPoster',m.poster IS NOT NULL,'durationMs',m.duration_ms) ORDER BY m.ordinal)
     FROM update_media m WHERE m.post_id=o.id),'[]'::jsonb) ELSE '[]'::jsonb END)
   FROM update_posts o JOIN accounts oa ON oa.id=o.author_id WHERE o.id=p.original_id AND update_visible($1,o.id)),
  'originalUnavailable', p.kind IN ('quote','repost') AND NOT coalesce(update_visible($1,p.original_id),false),
- 'media',coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description) ORDER BY m.ordinal)
+ 'media',coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description,'hasPoster',m.poster IS NOT NULL,'durationMs',m.duration_ms) ORDER BY m.ordinal)
    FROM update_media m WHERE m.post_id=p.id),'[]'::jsonb),
  'topics',coalesce((SELECT jsonb_agg(t.topic ORDER BY t.topic) FROM update_post_topics t WHERE t.post_id=p.id),'[]'::jsonb),
  'nodded',EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND x.post_id=p.id AND x.kind='nod'),

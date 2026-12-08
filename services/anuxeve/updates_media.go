@@ -19,13 +19,6 @@ func updatesCleanMedia(kind string, raw []byte) ([]byte, error) {
 	if !validNativeMedia(kind, raw) {
 		return nil, fail(415, "Invalid media.")
 	}
-	if kind == "video/mp4" {
-		data, err := stripStoryMP4UserMetadata(raw)
-		if err != nil {
-			return nil, fail(415, "Unsupported MP4 video.")
-		}
-		return data, nil
-	}
 	cfg, _, err := image.DecodeConfig(bytes.NewReader(raw))
 	if err != nil || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 6000 || cfg.Height > 6000 || int64(cfg.Width)*int64(cfg.Height) > 16000000 {
 		return nil, fail(415, "Unsupported photo dimensions.")
@@ -77,7 +70,19 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	}
 	h := sha256.Sum256(raw)
 	digest := hex.EncodeToString(h[:])
-	clean, err := updatesCleanMedia(kind, raw)
+	var clean, poster []byte
+	var durationMS int
+	if kind == "video/mp4" {
+		select {
+		case s.updatesVideoSlots <- struct{}{}:
+			defer func() { <-s.updatesVideoSlots }()
+		default:
+			return fail(429, "Video processing capacity busy.")
+		}
+		clean, poster, durationMS, err = processUpdatesVideo(ctx, raw)
+	} else {
+		clean, err = updatesCleanMedia(kind, raw)
+	}
 	if err != nil {
 		return err
 	}
@@ -130,19 +135,19 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if q.RemainingBytes != nil && int64(len(clean)) > *q.RemainingBytes {
+	if q.RemainingBytes != nil && int64(len(clean)+len(poster)) > *q.RemainingBytes {
 		return fail(429, "Daily upload allowance exhausted.")
 	}
 	id, err := randomHex(18)
 	if err != nil {
 		return err
 	}
-	if _, err = tx.ExecContext(ctx, "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data) VALUES($1,$2,$3,$4,$5,$6)", id, owner, client, digest, kind, clean); err != nil {
+	if _, err = tx.ExecContext(ctx, "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0))", id, owner, client, digest, kind, clean, poster, durationMS); err != nil {
 		return err
 	}
 	if _, err = tx.ExecContext(ctx, `INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3)
   ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes`,
-		owner, now.Format("2006-01-02"), len(clean)); err != nil {
+		owner, now.Format("2006-01-02"), len(clean)+len(poster)); err != nil {
 		return err
 	}
 	if err = tx.Commit(); err != nil {
@@ -172,8 +177,10 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 	}
 	var data []byte
 	var kind string
-	err = tx.QueryRowContext(ctx, `SELECT mime,data FROM update_media WHERE id=$2 AND
-  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`, owner, id).Scan(&kind, &data)
+	preview := r.URL.Query().Get("variant") == "poster"
+	err = tx.QueryRowContext(ctx, `SELECT CASE WHEN $3 THEN 'image/jpeg' ELSE mime END, CASE WHEN $3 THEN poster ELSE data END
+ FROM update_media WHERE id=$2 AND (NOT $3 OR poster IS NOT NULL) AND
+  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`, owner, id, preview).Scan(&kind, &data)
 	if errors.Is(err, sql.ErrNoRows) {
 		return fail(404, "Attachment unavailable.")
 	}
