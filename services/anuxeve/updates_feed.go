@@ -389,3 +389,30 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	respond(w, 202, json.RawMessage(`{"received":true}`))
 	return nil
 }
+
+func (s *server) updatesRelationshipsRead(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	after := r.URL.Query().Get("after")
+	if after != "" && !nativeCursorID.MatchString(after) {
+		return fail(400, "Invalid relationship cursor.")
+	}
+	table := "update_follows"
+	if r.URL.Path == updatesPath+"/mutes" {
+		table = "update_mutes"
+	}
+	// This is an account's own manage list, not an author or follower
+	// directory. A withheld target has no profile details in the response.
+	return s.updatesTimedSurface(w, r, owner, `WITH page AS MATERIALIZED (
+ SELECT author_id FROM `+table+` WHERE viewer_id=$1 AND author_id>$2 ORDER BY author_id LIMIT 51
+ ), visible AS (
+ SELECT p.author_id,jsonb_build_object('authorId',p.author_id,'profile',
+  (SELECT jsonb_build_object('id',a.id,'name',a.name,'username',a.username)
+   FROM accounts a WHERE a.id=p.author_id AND update_author_audience($1,a.id,'public'))) AS item
+ FROM (SELECT author_id FROM page ORDER BY author_id LIMIT 50) p
+ ) SELECT jsonb_build_object(
+  'items',coalesce((SELECT jsonb_agg(item ORDER BY author_id) FROM visible),'[]'::jsonb),
+  'nextAfter',CASE WHEN (SELECT count(*) FROM page)>50 THEN (SELECT max(author_id) FROM visible) END)`, after)
+}

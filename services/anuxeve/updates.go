@@ -31,6 +31,8 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"GET " + updatesPath + "/preferences", s.updatesPreferences},
 		{"PUT " + updatesPath + "/preferences", s.updatesPreferences},
 		{"PUT " + updatesPath + "/interests", s.updatesInterests},
+		{"GET " + updatesPath + "/following", s.updatesRelationshipsRead},
+		{"GET " + updatesPath + "/mutes", s.updatesRelationshipsRead},
 		{"PUT " + updatesPath + "/following/{peer}", s.updatesRelationship},
 		{"PUT " + updatesPath + "/mutes/{peer}", s.updatesRelationship},
 		{"POST " + updatesPath + "/posts", s.updatesCreate},
