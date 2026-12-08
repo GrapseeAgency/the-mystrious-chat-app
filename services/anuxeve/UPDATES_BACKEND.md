@@ -203,3 +203,8 @@ policy edits after review. A qualifying report includes the exact digests and
 holdout interval. This is artifact identity, not proof of human judgment
 provenance or authorization. Never commit any private holdout, archive,
 or policy with sensitive notes. The tool still cannot activate a model.
+
+Fresh and cursor-based For You projections have the same 850 ms read budget
+as the secondary feed surfaces. Reused projections retain their 300 ms budget
+and hold the reuse slot until delivery. A time-budget failure becomes a
+retryable 503, not a missing cursor or an authentication error.

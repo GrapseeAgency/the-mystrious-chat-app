@@ -10,19 +10,28 @@ import (
 	"unicode/utf8"
 )
 
-// Secondary read surfaces must not wait indefinitely on ranking dependencies.
+// All feed projections are bounded, including fresh and continuation pages.
 func (s *server) updatesTimedSurface(w http.ResponseWriter, r *http.Request, owner, query string, args ...any) error {
-	ctx, cancel := context.WithTimeout(r.Context(), 850*time.Millisecond)
+	return s.updatesProjectWithBudget(w, r, owner, 850*time.Millisecond, query, args...)
+}
+
+func (s *server) updatesProjectWithBudget(w http.ResponseWriter, r *http.Request, owner string, budget time.Duration, query string, args ...any) error {
+	ctx, cancel := context.WithTimeout(r.Context(), budget)
 	defer cancel()
 	err := s.updatesResponse(w, r.WithContext(ctx), owner, query, args...)
-	if err != nil && r.Context().Err() == nil {
-		var api apiError
-		if !errors.As(err, &api) && (errors.Is(ctx.Err(), context.DeadlineExceeded) || updatesSQLTimeout(err)) {
-			w.Header().Set("Retry-After", "2")
-			return fail(http.StatusServiceUnavailable, "Updates is busy. Try again in a moment.")
-		}
+	if updatesProjectionTimedOut(r.Context(), ctx, err) {
+		return updatesFeedBusy(w)
 	}
 	return err
+}
+
+func updatesProjectionTimedOut(parent, projection context.Context, err error) bool {
+	if err == nil || parent.Err() != nil {
+		return false
+	}
+	var api apiError
+	return !errors.As(err, &api) && (errors.Is(projection.Err(), context.DeadlineExceeded) ||
+		errors.Is(err, context.DeadlineExceeded) || updatesSQLTimeout(err))
 }
 
 func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
