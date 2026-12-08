@@ -25,6 +25,7 @@ import (
 var migrations embed.FS
 
 type server struct {
+ updatesEnabled bool
  accountDeletionIntake bool
  accountDeletionOrigin string
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
@@ -272,6 +273,7 @@ func route(m *http.ServeMux,pattern string,h endpoint){
 }
 func (s *server) routes() http.Handler{
  m:=http.NewServeMux()
+ if s.updatesEnabled{s.registerUpdates(m)}
  route(m,"GET /legal",s.nativeLegalPage)
  route(m,"GET /legal/account-deletion",s.publicAccountDeletion)
  route(m,"POST /legal/account-deletion",s.publicAccountDeletion)
@@ -679,6 +681,15 @@ func main(){
  legal,legalErr:=loadConfiguredNativeLegalRelease(time.Now())
  if legalErr!=nil{log.Print("Approved Terms & Policies are unavailable")}
  s.legal=legal
+ if os.Getenv("ANUXEVE_UPDATES_ENABLED")=="true"{
+  c,cancel:=context.WithTimeout(context.Background(),3*time.Second)
+  err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
+    AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
+      'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
+      'update_drafts']) AS required(name) WHERE to_regclass(required.name) IS NULL)`).Scan(&s.updatesEnabled)
+  cancel()
+  if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}
+ }
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"
  s.accountDeletionOrigin=deletionPublicOrigin(os.Getenv("ANUXEVE_ACCOUNT_DELETION_PUBLIC_ORIGIN"))
  address:=os.Getenv("ANUXEVE_LISTEN");if strings.TrimSpace(address)==""{address="127.0.0.1:8080"}
@@ -730,6 +741,7 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
    _,_ = s.db.ExecContext(c,"UPDATE direct_calls SET state=\x27expired\x27,offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN (\x27ringing\x27,\x27active\x27) AND expires_at<=now()")
    _ = s.expireNativeUploads(c)
+   if s.updatesEnabled{s.pruneUpdates(c)}
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_story_personal_seen v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")

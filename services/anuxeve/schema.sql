@@ -2550,4 +2550,128 @@ CREATE TRIGGER anuxeve_guard_group_archive_text BEFORE INSERT OR UPDATE ON nativ
 DROP TRIGGER IF EXISTS anuxeve_fence_group_archive_owner ON native_group_archive_text;
 CREATE TRIGGER anuxeve_fence_group_archive_owner BEFORE INSERT ON native_group_archive_text
  FOR EACH ROW EXECUTE FUNCTION anuxeve_fence_group_archive_owner();
+
+CREATE TABLE IF NOT EXISTS update_topics (
+ slug text PRIMARY KEY CHECK(slug ~ '^[a-z0-9-]{1,48}$'),
+ label text NOT NULL,
+ enabled boolean NOT NULL DEFAULT true
+);
+INSERT INTO update_topics(slug,label) VALUES
+ ('art-design','Art & design'),('technology','Technology'),('music','Music'),
+ ('photography','Photography'),('science','Science'),('books','Books'),
+ ('food','Food'),('sports','Sports'),('travel','Travel'),('city-life','City life')
+ ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS update_interests (
+ viewer_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ topic text REFERENCES update_topics(slug),
+ PRIMARY KEY(viewer_id,topic)
+);
+CREATE TABLE IF NOT EXISTS update_follows (
+ viewer_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ author_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ PRIMARY KEY(viewer_id,author_id), CHECK(viewer_id<>author_id)
+);
+CREATE TABLE IF NOT EXISTS update_posts (
+ id text PRIMARY KEY,
+ seq bigint GENERATED ALWAYS AS IDENTITY UNIQUE,
+ author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ audience text NOT NULL CHECK(audience IN ('public','connections')),
+ kind text NOT NULL CHECK(kind IN ('post','reply','quote','repost')),
+ parent_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ original_id text REFERENCES update_posts(id) ON DELETE SET NULL,
+ body text NOT NULL CHECK(char_length(body)<=5000),
+ client_id text NOT NULL,
+ intent_hash text NOT NULL,
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ deleted_at timestamptz,
+ held_at timestamptz,
+ UNIQUE(author_id,client_id),
+ CHECK((kind='reply')=(parent_id IS NOT NULL)),
+ CHECK(kind IN ('quote','repost') OR original_id IS NULL)
+);
+CREATE INDEX IF NOT EXISTS update_posts_author_timeline ON update_posts(author_id,seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';
+CREATE INDEX IF NOT EXISTS update_posts_timeline ON update_posts(seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';
+CREATE INDEX IF NOT EXISTS update_posts_public_timeline ON update_posts(seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply' AND audience='public';
+CREATE INDEX IF NOT EXISTS update_posts_thread ON update_posts(parent_id,seq DESC);
+CREATE INDEX IF NOT EXISTS update_posts_original ON update_posts(original_id);
+CREATE UNIQUE INDEX IF NOT EXISTS update_posts_unique_repost ON update_posts(author_id,original_id) WHERE kind='repost' AND deleted_at IS NULL;
+CREATE TABLE IF NOT EXISTS update_post_topics (
+ post_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ topic text REFERENCES update_topics(slug), PRIMARY KEY(post_id,topic)
+);
+CREATE INDEX IF NOT EXISTS update_post_topics_retrieval ON update_post_topics(topic,post_id);
+CREATE TABLE IF NOT EXISTS update_media (
+ id text PRIMARY KEY,
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ post_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ ordinal smallint CHECK(ordinal BETWEEN 0 AND 7),
+ description text NOT NULL DEFAULT '' CHECK(char_length(description)<=1000),
+ client_id text NOT NULL,
+ input_digest text NOT NULL,
+ mime text NOT NULL CHECK(mime IN ('image/png','image/jpeg','video/mp4')),
+ data bytea NOT NULL CHECK(octet_length(data) BETWEEN 1 AND 12582912),
+ created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ UNIQUE(owner_id,client_id), UNIQUE(post_id,ordinal), CHECK((post_id IS NULL)=(ordinal IS NULL))
+);
+CREATE INDEX IF NOT EXISTS update_media_pending ON update_media(owner_id,created_at) WHERE post_id IS NULL;
+CREATE TABLE IF NOT EXISTS update_signals (
+ viewer_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ post_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ kind text CHECK(kind IN ('nod','save','hide','not-interested')),
+ changed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(viewer_id,post_id,kind)
+);
+CREATE INDEX IF NOT EXISTS update_signals_affinity ON update_signals(viewer_id,changed_at DESC);
+CREATE TABLE IF NOT EXISTS update_mutes (
+ viewer_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ author_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ PRIMARY KEY(viewer_id,author_id), CHECK(viewer_id<>author_id)
+);
+CREATE TABLE IF NOT EXISTS update_reports (
+ reporter_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ post_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ reason text NOT NULL CHECK(reason IN ('spam','harassment','inappropriate','scam','other')),
+ details text NOT NULL CHECK(char_length(details)<=500),
+ submitted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ reviewed_at timestamptz,
+ PRIMARY KEY(reporter_id,post_id)
+);
+CREATE INDEX IF NOT EXISTS update_reports_queue ON update_reports(submitted_at) WHERE reviewed_at IS NULL;
+CREATE TABLE IF NOT EXISTS update_feed_pages (
+ id text PRIMARY KEY,
+ viewer_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ ids text[] NOT NULL CHECK(cardinality(ids)<=300),
+ expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS update_feed_pages_expiry ON update_feed_pages(expires_at);
+CREATE INDEX IF NOT EXISTS update_feed_pages_viewer ON update_feed_pages(viewer_id,expires_at);
+CREATE INDEX IF NOT EXISTS update_media_pending_expiry ON update_media(created_at,id) WHERE post_id IS NULL;
+CREATE INDEX IF NOT EXISTS update_posts_recent_author ON update_posts(author_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS update_drafts (
+ owner_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ revision bigint NOT NULL CHECK(revision>0),
+ payload jsonb,
+ changed_at timestamptz NOT NULL DEFAULT now()
+);
+-- This predicate is deliberately shared by feeds, replies, originals, and byte access.
+CREATE OR REPLACE FUNCTION update_author_audience(viewer text, author text, audience text)
+RETURNS boolean LANGUAGE sql STABLE AS $$
+ SELECT NOT EXISTS (SELECT 1 FROM native_account_deletion_requests d WHERE d.owner_id=author AND d.processing_started_at IS NOT NULL)
+ AND (viewer=author OR (
+ NOT EXISTS (SELECT 1 FROM blocks WHERE (blocker=viewer AND blocked=author) OR (blocker=author AND blocked=viewer))
+ AND ((audience='public' AND EXISTS(SELECT 1 FROM accounts WHERE id=author AND NOT private_account))
+ OR EXISTS(SELECT 1 FROM connections WHERE low_id=least(viewer COLLATE "C",author COLLATE "C")
+  AND high_id=greatest(viewer COLLATE "C",author COLLATE "C") AND state='accepted'))))
+$$;
+CREATE OR REPLACE FUNCTION update_visible(viewer text, target text)
+RETURNS boolean LANGUAGE sql STABLE AS $$
+ WITH RECURSIVE lineage AS (
+  SELECT id,parent_id,author_id,audience,deleted_at,held_at,0 depth FROM update_posts WHERE id=target
+  UNION ALL SELECT p.id,p.parent_id,p.author_id,p.audience,p.deleted_at,p.held_at,l.depth+1
+   FROM update_posts p JOIN lineage l ON p.id=l.parent_id WHERE l.depth<8
+ )
+ SELECT coalesce(bool_and(deleted_at IS NULL AND held_at IS NULL
+  AND (depth<8 OR parent_id IS NULL) AND update_author_audience(viewer,author_id,audience)),false) FROM lineage
+$$;
+
 COMMIT;

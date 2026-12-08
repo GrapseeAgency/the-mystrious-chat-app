@@ -1,0 +1,191 @@
+package main
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"database/sql"
+	"encoding/hex"
+	"errors"
+	"image"
+	"image/jpeg"
+	"image/png"
+	"io"
+	"mime"
+	"net/http"
+	"time"
+)
+
+func updatesCleanMedia(kind string, raw []byte) ([]byte, error) {
+	if !validNativeMedia(kind, raw) {
+		return nil, fail(415, "Invalid media.")
+	}
+	if kind == "video/mp4" {
+		data, err := stripStoryMP4UserMetadata(raw)
+		if err != nil {
+			return nil, fail(415, "Unsupported MP4 video.")
+		}
+		return data, nil
+	}
+	cfg, _, err := image.DecodeConfig(bytes.NewReader(raw))
+	if err != nil || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 6000 || cfg.Height > 6000 || int64(cfg.Width)*int64(cfg.Height) > 16000000 {
+		return nil, fail(415, "Unsupported photo dimensions.")
+	}
+	img, _, err := image.Decode(bytes.NewReader(raw))
+	if err != nil {
+		return nil, fail(415, "Invalid photo.")
+	}
+	var encoded bytes.Buffer
+	if kind == "image/jpeg" {
+		err = jpeg.Encode(&encoded, img, &jpeg.Options{Quality: 94})
+	} else {
+		err = png.Encode(&encoded, img)
+	}
+	if err != nil {
+		return nil, err
+	}
+	if encoded.Len() > perFileLimit {
+		return nil, fail(413, "Processed photo exceeds the attachment limit.")
+	}
+	return encoded.Bytes(), nil
+}
+func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	kind, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if err != nil || !oneOf(kind, "image/jpeg", "image/png", "video/mp4") {
+		return fail(415, "Use JPEG, PNG, or MP4.")
+	}
+	client := r.Header.Get("Idempotency-Key")
+	if !clientIDRE.MatchString(client) {
+		return fail(400, "Supply an upload identity.")
+	}
+	ctx := r.Context()
+	if err = s.throttle(ctx, "updates-media", owner, 20, time.Minute); err != nil {
+		return err
+	}
+	select {
+	case s.uploads <- struct{}{}:
+		defer func() { <-s.uploads }()
+	default:
+		return fail(429, "Upload capacity busy.")
+	}
+	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, perFileLimit))
+	if err != nil || len(raw) == 0 {
+		return fail(413, "Empty upload or attachment limit exceeded.")
+	}
+	h := sha256.Sum256(raw)
+	digest := hex.EncodeToString(h[:])
+	clean, err := updatesCleanMedia(kind, raw)
+	if err != nil {
+		return err
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = lockAccounts(ctx, tx, owner); err != nil {
+		return err
+	}
+	if err = validSession(ctx, tx, r, owner); err != nil {
+		return err
+	}
+	var prior, priorKind, priorHash string
+	var active bool
+	err = tx.QueryRowContext(ctx, `SELECT id,mime,input_digest,(post_id IS NOT NULL OR created_at>now()-interval '1 day')
+  FROM update_media WHERE owner_id=$1 AND client_id=$2`, owner, client).Scan(&prior, &priorKind, &priorHash, &active)
+	if err == nil {
+		if priorKind != kind || priorHash != digest {
+			return fail(409, "Upload identity already used.")
+		}
+		if !active {
+			return fail(410, "Upload expired. Use a new upload identity.")
+		}
+		if err = tx.Commit(); err != nil {
+			return err
+		}
+		respond(w, 200, map[string]any{"id": prior, "mime": kind, "replayed": true})
+		return nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return err
+	}
+	if _, err = tx.ExecContext(ctx, `DELETE FROM update_media WHERE id IN (
+  SELECT id FROM update_media WHERE post_id IS NULL AND created_at<=now()-interval '1 day'
+  ORDER BY created_at LIMIT 32 FOR UPDATE SKIP LOCKED)`); err != nil {
+		return err
+	}
+	var full bool
+	if err = tx.QueryRowContext(ctx, `SELECT count(*)>=24 FROM update_media WHERE owner_id=$1 AND post_id IS NULL
+  AND created_at>now()-interval '1 day'`, owner).Scan(&full); err != nil {
+		return err
+	}
+	if full {
+		return fail(429, "Too many unpublished attachments.")
+	}
+	now := time.Now().UTC()
+	q, err := quotaAt(ctx, tx, owner, now)
+	if err != nil {
+		return err
+	}
+	if q.RemainingBytes != nil && int64(len(clean)) > *q.RemainingBytes {
+		return fail(429, "Daily upload allowance exhausted.")
+	}
+	id, err := randomHex(18)
+	if err != nil {
+		return err
+	}
+	if _, err = tx.ExecContext(ctx, "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data) VALUES($1,$2,$3,$4,$5,$6)", id, owner, client, digest, kind, clean); err != nil {
+		return err
+	}
+	if _, err = tx.ExecContext(ctx, `INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3)
+  ON CONFLICT(account_id,day_utc) DO UPDATE SET bytes=upload_accounting.bytes+excluded.bytes`,
+		owner, now.Format("2006-01-02"), len(clean)); err != nil {
+		return err
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	respond(w, 201, map[string]any{"id": id, "mime": kind, "replayed": false})
+	return nil
+}
+
+func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	id := r.PathValue("media")
+	if !nativeCursorID.MatchString(id) {
+		return fail(404, "Attachment unavailable.")
+	}
+	ctx := r.Context()
+	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = validSession(ctx, tx, r, owner); err != nil {
+		return err
+	}
+	var data []byte
+	var kind string
+	err = tx.QueryRowContext(ctx, `SELECT mime,data FROM update_media WHERE id=$2 AND
+  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`, owner, id).Scan(&kind, &data)
+	if errors.Is(err, sql.ErrNoRows) {
+		return fail(404, "Attachment unavailable.")
+	}
+	if err != nil {
+		return err
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	w.Header().Set("X-Content-Type-Options", "nosniff")
+	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
+	w.Header().Set("Content-Type", kind)
+	http.ServeContent(w, r, "update."+nativeMediaExt(kind), time.Time{}, bytes.NewReader(data))
+	return nil
+}

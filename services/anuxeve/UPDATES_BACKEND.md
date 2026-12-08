@@ -1,0 +1,35 @@
+# Updates API (backend only)
+
+The API is separate from Stories and does not change the navigation or client UI. It is off by default. Set `ANUXEVE_UPDATES_ENABLED=true` only after the additive schema is present and the environment is approved for rollout. If the schema predicate or required tables are unavailable, the routes remain off and all unrelated APIs start normally.
+
+Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer session. Responses are private and not cacheable by intermediaries. A client must not keep Connections-only content for offline reading, because access may change while it is disconnected.
+
+| Method and suffix | Contract |
+| --- | --- |
+| GET /feed?mode=following | Newest visible posts from followed authors plus the signed-in author. Pass back `nextBefore` as `before`. |
+| GET /feed?mode=for-you | Start a fresh ranked snapshot by omitting the cursor. Continue with `snapshot` and `after=nextAfter`. Expired snapshots return 404; restart explicitly. |
+| GET /feed?mode=saved | Private saved items; the same chronological cursor as Following. Visibility is checked again. |
+| GET /topics | Available interest category IDs and labels. |
+| GET, PUT /interests | Read or replace the current account's category IDs. PUT accepts `{"topics":["music"]}` and invalidates existing ranked snapshots. |
+| PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. |
+| GET, PUT /draft | An account's current draft. PUT takes `expectedRevision` and a draft, or null to discard. A stale writer receives 409. |
+| POST /media | JPEG, PNG, or MP4 request body (10 MiB max), with `Content-Type` and `Idempotency-Key`. Stage and return a media ID. Unpublished uploads expire after one day. |
+| GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. |
+| POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics`. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
+| GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text and attached media and withdraws the post from projections. |
+| PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
+| GET /posts/{id}/replies | Visible direct replies, newest first, with a chronological cursor. |
+| PUT /posts/{id}/signals/{signal} | Set a private Nod, save, hide, or not-interested flag. Body is `{"enabled":true}` or `false`. No public Nod totals. |
+| POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`; duplicate identical submissions are safe. Use the existing account-report and block APIs for actions against authors. |
+
+## Ranking and visibility
+
+For You blends followed authors, explicit and behavior-derived categories, and recent public posts. It ranks by freshness, topic match and follow affinity, reduces repetition by author, and never uses raw global engagement counts as a proxy for relevance. Signals age out of affinity calculation; suppressed posts and muted authors are checked at read time. Following does not use this ranking. A ranked snapshot stores IDs only. A later page independently checks the current audience and does not return a quote's protected original excerpt or a repost whose original is no longer visible.
+
+A signed-in viewer can read the author's Connections posts only through an accepted connection; follows and engagement confer no permission. Public posts from private accounts are likewise limited to accepted connections. Two-way blocks apply both when reading a post and at its reference/attachment boundaries. The same policy filters a followed person's inline reply. The database source of truth for these decisions is shared with the existing Anuxeve account and connection tables.
+
+Public references behind this architecture: [X For You source](https://github.com/xai-org/x-algorithm) and [LinkedIn Feed engineering](https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed). This implementation is Anuxeve-specific deterministic ranking, not a reproduction of their models.
+
+## Release gaps
+
+Report intake writes to a durable queue but does not substitute for reviewer access, decisions, appeals, or proactive screening. The MP4 path validates and strips common container metadata; it does not yet supply transcodes, posters, or duration/codec guarantees. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
