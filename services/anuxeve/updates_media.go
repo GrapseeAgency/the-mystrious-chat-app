@@ -89,13 +89,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	var clean, poster, photo []byte
 	var durationMS int
 	if kind == "video/mp4" {
-		select {
-		case s.updatesVideoSlots <- struct{}{}:
-			defer func() { <-s.updatesVideoSlots }()
-		default:
-			return fail(429, "Video processing capacity busy.")
-		}
-		clean, poster, durationMS, err = processUpdatesVideo(ctx, raw)
+		clean, poster, durationMS, err = s.processUpdatesVideoUpload(ctx, raw)
 	} else {
 		clean, photo, err = updatesCleanMedia(kind, raw, s.updatesPhotoSimilarity)
 	}
@@ -125,8 +119,8 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 		return nil
 	}
 	if _, err = tx.ExecContext(ctx, `DELETE FROM update_media WHERE id IN (
-  SELECT id FROM update_media WHERE post_id IS NULL AND created_at<=now()-interval '1 day'
-  ORDER BY created_at LIMIT 32 FOR UPDATE SKIP LOCKED)`); err != nil {
+  SELECT id FROM update_media WHERE owner_id=$1 AND post_id IS NULL AND created_at<=now()-interval '1 day'
+  ORDER BY created_at,id LIMIT 32 FOR UPDATE SKIP LOCKED)`, owner); err != nil {
 		return err
 	}
 	var full bool
@@ -168,6 +162,17 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	}
 	respond(w, 201, map[string]any{"id": id, "mime": kind, "replayed": false})
 	return nil
+}
+
+// The video slot protects ffmpeg, not time spent waiting on the database.
+func (s *server) processUpdatesVideoUpload(ctx context.Context, raw []byte) ([]byte, []byte, int, error) {
+	select {
+	case s.updatesVideoSlots <- struct{}{}:
+		defer func() { <-s.updatesVideoSlots }()
+		return processUpdatesVideo(ctx, raw)
+	default:
+		return nil, nil, 0, fail(429, "Video processing capacity busy.")
+	}
 }
 
 func (s *server) lookupUpdatesUploadReplay(r *http.Request, owner, client, kind, digest string) (string, error) {
