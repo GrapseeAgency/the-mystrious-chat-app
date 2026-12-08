@@ -1,0 +1,14 @@
+{
+  "schema": "anuxeve-updates-photo-synthetic-stress-v1",
+  "purpose": "fictional stress fixtures, correlated by template; not a launch holdout",
+  "originals": 48,
+  "template_pairs": 24,
+  "photos": 288,
+  "pairs": 270,
+  "pairs_sha256": "9c60bae10e8668f8d408fc39a4891813016a4bccada92051a7015f6eff016d32",
+  "material_sha256": "2c0c6472627f5f11867e0bf8e6af4a970753ad7f9d4670da9c56cf8f1d1eb041",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "6.2",
+  "freetype_version": "2.14.3",
+  "zlib_version": "1.3.1"
+}
