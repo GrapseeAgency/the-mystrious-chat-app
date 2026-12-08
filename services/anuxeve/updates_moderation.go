@@ -18,6 +18,9 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 	if len(args) == 0 {
 		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST REPORT_VERSION DECISION OPERATOR REASON")
 	}
+	if oneOf(args[0], "pending-appeals", "inspect-appeal", "decide-appeal") {
+		return runUpdatesAppeals(ctx, db, args, out)
+	}
 	enc := json.NewEncoder(out)
 	switch args[0] {
 	case "pending":
@@ -114,6 +117,20 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		case "restore":
 			if deleted || !held {
 				return errors.New("only a held, non-deleted post can be restored")
+			}
+			var hasAppeals bool
+			if err = tx.QueryRowContext(ctx, `SELECT to_regclass('update_moderation_appeals') IS NOT NULL`).Scan(&hasAppeals); err != nil {
+				return errors.New("could not verify appeal availability")
+			}
+			if hasAppeals {
+				var pending bool
+				if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_moderation_appeals
+ WHERE post_id=$1 AND status='pending')`, args[1]).Scan(&pending); err != nil {
+					return errors.New("could not check for a pending appeal")
+				}
+				if pending {
+					return errors.New("resolve the pending appeal with decide-appeal")
+				}
 			}
 			_, err = tx.ExecContext(ctx, `UPDATE update_posts SET held_at=NULL WHERE id=$1`, args[1])
 		}

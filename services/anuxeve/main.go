@@ -27,6 +27,7 @@ var migrations embed.FS
 
 type server struct {
  updatesEnabled bool
+ updatesAppealsEnabled bool
  updatesPhotoSimilarity bool
  updatesRankSlots chan struct{}
  updatesRankOwners updatesRankOwners
@@ -735,6 +736,11 @@ func main(){
     AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_feed_preferences') AND attname='share_public_follow_graph' AND NOT attisdropped)`).Scan(&s.updatesEnabled)
   cancel()
   if s.updatesEnabled{
+   if os.Getenv("ANUXEVE_UPDATES_APPEALS_ENABLED")=="true"{
+    check,done:=context.WithTimeout(context.Background(),time.Second)
+    s.updatesAppealsEnabled=updatesAppealsReady(check,db);done()
+    if !s.updatesAppealsEnabled{log.Print("Updates appeals unavailable until the additive schema is ready")}
+   }
    s.updatesVideoSlots=make(chan struct{},1)
    s.updatesRankSlots=make(chan struct{},3)
    s.updatesReuseSlots=make(chan struct{},4)

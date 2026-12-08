@@ -44,6 +44,11 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"POST " + updatesPath + "/media", s.updatesUpload},
 		{"GET " + updatesPath + "/media/{media}", s.updatesReadMedia},
 	}
+	if s.updatesAppealsEnabled {
+		route(m, "GET "+updatesPath+"/moderation", s.updatesModerationCases)
+		route(m, "GET "+updatesPath+"/posts/{post}/appeal/{hold}", s.updatesModerationAppeal)
+		route(m, "PUT "+updatesPath+"/posts/{post}/appeal/{hold}", s.updatesModerationAppeal)
+	}
 	for _, e := range endpoints {
 		route(m, e.pattern, e.handler)
 	}

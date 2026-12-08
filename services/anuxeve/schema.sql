@@ -2688,6 +2688,44 @@ CREATE TABLE IF NOT EXISTS update_review_audit (
  reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS update_review_audit_scope ON update_review_audit(post_id,id DESC);
+CREATE INDEX IF NOT EXISTS update_review_audit_hold_scope ON update_review_audit(post_id,id) WHERE decision='hold';
+CREATE INDEX IF NOT EXISTS update_review_audit_restore_scope ON update_review_audit(post_id,id DESC) WHERE decision='restore';
+CREATE INDEX IF NOT EXISTS update_posts_held_author ON update_posts(author_id,seq DESC)
+ WHERE held_at IS NOT NULL AND deleted_at IS NULL;
+CREATE TABLE IF NOT EXISTS update_moderation_appeals (
+ hold_id bigint PRIMARY KEY REFERENCES update_review_audit(id) ON DELETE CASCADE,
+ post_id text NOT NULL REFERENCES update_posts(id) ON DELETE CASCADE,
+ statement text NOT NULL CHECK(char_length(statement) BETWEEN 1 AND 1000),
+ status text NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','denied','closed')),
+ submitted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ resolved_at timestamptz,
+ resolved_actor text CHECK(char_length(resolved_actor) BETWEEN 1 AND 128),
+ resolved_role text,
+ resolution_reason text CHECK(char_length(resolution_reason) BETWEEN 1 AND 500),
+ CHECK((status='pending')=(resolved_at IS NULL)),
+ CHECK(((status IN ('accepted','denied')) AND resolved_actor IS NOT NULL AND resolved_role IS NOT NULL AND resolution_reason IS NOT NULL)
+  OR ((status IN ('pending','closed')) AND resolved_actor IS NULL AND resolved_role IS NULL AND resolution_reason IS NULL))
+);
+CREATE INDEX IF NOT EXISTS update_moderation_appeals_post ON update_moderation_appeals(post_id,hold_id);
+CREATE INDEX IF NOT EXISTS update_moderation_appeals_pending ON update_moderation_appeals(hold_id) WHERE status='pending';
+
+-- The post row is the common lock for review, appeal and deletion. A post
+-- deletion must not leave the author's appeal statement behind.
+CREATE OR REPLACE FUNCTION update_close_moderation_appeals() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+ IF OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL THEN
+  DELETE FROM update_moderation_appeals WHERE post_id=NEW.id;
+ ELSIF OLD.held_at IS NOT NULL AND NEW.held_at IS NULL THEN
+  UPDATE update_moderation_appeals SET status='closed',resolved_at=clock_timestamp()
+  WHERE post_id=NEW.id AND status='pending';
+ END IF;
+ RETURN NEW;
+END;
+$;
+DROP TRIGGER IF EXISTS update_close_moderation_appeals ON update_posts;
+CREATE TRIGGER update_close_moderation_appeals AFTER UPDATE OF held_at,deleted_at ON update_posts
+ FOR EACH ROW WHEN (OLD.held_at IS DISTINCT FROM NEW.held_at OR OLD.deleted_at IS DISTINCT FROM NEW.deleted_at)
+ EXECUTE FUNCTION update_close_moderation_appeals();
 ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS language text
  CHECK(language IS NULL OR language ~ '^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$');
 CREATE TABLE IF NOT EXISTS update_feed_preferences (

@@ -33,7 +33,7 @@ Public references behind this architecture: [X For You source](https://github.co
 
 ## Release gaps
 
-Report intake writes to a durable queue but does not substitute for staffing, appeals, or proactive screening. MP4 uploads require ffmpeg/ffprobe (included in the container), are limited to 45 seconds, and are normalized into a bounded H.264 MP4 with a generated authenticated poster. Adaptive streaming renditions are not part of this initial media tier. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
+Report intake and author appeals use durable queues but do not substitute for staffing or proactive screening. MP4 uploads require ffmpeg/ffprobe (included in the container), are limited to 45 seconds, and are normalized into a bounded H.264 MP4 with a generated authenticated poster. Adaptive streaming renditions are not part of this initial media tier. Client integration and production rollout are separate. Keep the flag off until the operational and review paths are ready.
 
 ## Operator review
 
@@ -43,7 +43,35 @@ On an authorized operator host (not over an app HTTP request), use the backend b
 - `updates-moderation inspect POST`: see the reported text, reasons, and a revision to review.
 - `updates-moderation decide POST REPORT_VERSION hold|restore|dismiss OPERATOR "reason"`: review under a lock and append an audit record. A report arriving after inspection invalidates the decision. Holding a post withdraws it and its media, replies, and reference previews on the next read. Restoring never restores deleted posts and still checks current audience.
 
-Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening, operator staffing, and appeals are separate rollout dependencies.
+Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening and operator staffing are separate rollout dependencies.
+
+### Author appeals (backend only)
+
+Opt in with `ANUXEVE_UPDATES_APPEALS_ENABLED=true` after the additive schema,
+operator staffing and private review access are ready. An older database
+leaves the appeal routes unavailable without disabling Updates.
+
+- `GET /moderation?before=CURSOR`: current holds on the requesting author's
+  posts only. Use the opaque `nextBefore` value from the response.
+- `GET /posts/{post}/appeal/{holdVersion}`: status of that specific case, even
+  after restoration. Author only. No reported content, reporter details,
+  staff identity, private report text, or internal review reasons are exposed.
+- `PUT /posts/{post}/appeal/{holdVersion}` with `{"statement":"…"}`: file one
+  appeal per current hold. Identical retries return the same case, including
+  its latest status; a different statement for the case returns 409.
+  There is no appeal for a deleted post or a case that is not the current hold.
+
+The existing operator-only `updates-moderation` entry point adds
+`pending-appeals [after-hold-version]`, `inspect-appeal HOLD_VERSION`, and
+`decide-appeal HOLD_VERSION REPORT_VERSION accept|deny OPERATOR "reason"`.
+Review the inspected statement and current report version. Decisions serialize
+against post changes and reject a superseded hold or changed reports. Accept
+releases only the moderation hold, not audience, blocking, or parent/repost
+checks, and records the restoration in the review audit. Deny leaves the hold
+in place. A pending appeal must be resolved explicitly rather than restored
+via the ordinary operator action. Fallback database-side closure handles an
+external hold release. Post or account deletion removes the appeal statement.
+No push, UI, automatic moderation, or deployment is enabled by this change.
 
 ## Recommendation engine v2
 
