@@ -14,12 +14,41 @@ import (
 	"net/url"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 )
 
 const updatesRankFeatures = 7
 const updatesFeatureVersion = "updates-features-v1"
+
+type updatesRankRollout struct {
+	id    string
+	basis uint64
+}
+
+func parseUpdatesRankRollout(id, basis string) updatesRankRollout {
+	n, err := strconv.ParseUint(basis, 10, 16)
+	if err != nil || n > 10000 || !nativeCursorID.MatchString(id) {
+		return updatesRankRollout{}
+	}
+	return updatesRankRollout{id: id, basis: n}
+}
+func (s *server) updatesRankModelFor(owner string) *updatesLinearRankModel {
+	rollout := s.updatesModelRollout
+	if s.updatesRankModel == nil || rollout.basis == 0 {
+		return nil
+	}
+	hash := s.digest("updates-rank-rollout-v1", rollout.id, owner)
+	if len(hash) < 16 {
+		return nil
+	}
+	n, err := strconv.ParseUint(hash[:16], 16, 64)
+	if err != nil || n%10000 >= rollout.basis {
+		return nil
+	}
+	return s.updatesRankModel
+}
 
 type updatesLinearRankModel struct {
 	Schema     string    `json:"schema"`
@@ -56,7 +85,7 @@ func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
 		!validUpdatesWeights(m.Beneficial) || !validUpdatesWeights(m.Unwanted) {
 		return nil
 	}
-	m.payloadID = "learned-" + hex.EncodeToString(sum[:])[:16]
+	m.payloadID = "learned-v3-" + hex.EncodeToString(sum[:])[:16]
 	return &m
 }
 func validUpdatesWeights(w []float64) bool {
@@ -130,22 +159,29 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 		return errors.New("designated evaluation account missing")
 	}
 	semantics := "{}"
+	semanticModel := ""
 	if modelID := os.Getenv("ANUXEVE_UPDATES_EVAL_SEMANTIC_MODEL"); nativeCursorID.MatchString(modelID) {
 		// Stored vectors only; replay never contacts an inference endpoint.
-		service := &server{db: db, updatesEmbedder: &updatesEmbedder{model: modelID}}
+		service := &server{db: db, updatesEmbedder: &updatesEmbedder{model: modelID}, updatesANNEnabled: os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED") == "true" && updatesANNReady(ctx, db)}
+		semanticModel = modelID
 		semantics = service.updatesSemanticIDs(ctx, args[0])
 	}
-	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics)
+	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics, os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED") == "true")
 	if err != nil {
-		return err
-	}
-	if err = tx.Commit(); err != nil {
 		return err
 	}
 	model := loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
 	version := updatesRankVersion
 	if model != nil {
 		version = model.apply(rows)
+	}
+	if semantics != "{}" {
+		if err = attachUpdatesDiversityVectors(ctx, tx, args[0], semanticModel, rows); err != nil {
+			return err
+		}
+	}
+	if err = tx.Commit(); err != nil {
+		return err
 	}
 	ranking := selectUpdatesSlate(rows, 300)
 	sort.Slice(rows, func(i, j int) bool {

@@ -102,13 +102,17 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 				semantic = "{}"
 			}
 		}
-		candidates, err := loadUpdatesCandidates(ctx, tx, owner, semantic)
+		candidates, version, err := loadUpdatesCandidatesAvailable(ctx, tx, owner, semantic, s.updatesGraphEnabled)
 		if err != nil {
 			return err
 		}
-		version := updatesRankVersion
-		if s.updatesRankModel != nil {
-			version = s.updatesRankModel.apply(candidates)
+		if model := s.updatesRankModelFor(owner); version == updatesRankVersion && model != nil {
+			version = model.apply(candidates)
+		}
+		if version != updatesFallbackVersion && semantic != "{}" && s.updatesEmbedder != nil {
+			if err = attachUpdatesDiversityVectors(ctx, tx, owner, s.updatesEmbedder.model, candidates); err != nil {
+				return err
+			}
 		}
 		selected, err := json.Marshal(selectUpdatesSlate(candidates, 300))
 		if err != nil {

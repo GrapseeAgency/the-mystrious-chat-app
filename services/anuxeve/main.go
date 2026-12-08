@@ -27,8 +27,11 @@ var migrations embed.FS
 
 type server struct {
  updatesEnabled bool
+ updatesGraphEnabled bool
+ updatesANNEnabled bool
  updatesEmbedder *updatesEmbedder
  updatesRankModel *updatesLinearRankModel
+ updatesModelRollout updatesRankRollout
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
@@ -708,12 +711,21 @@ func main(){
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
       'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes']) AS required(name) WHERE to_regclass(required.name) IS NULL)
-    AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')`).Scan(&s.updatesEnabled)
+    AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')
+    AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_follows') AND attname='followed_at' AND NOT attisdropped)
+    AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_feed_preferences') AND attname='share_public_follow_graph' AND NOT attisdropped)`).Scan(&s.updatesEnabled)
   cancel()
   if s.updatesEnabled{
    s.updatesVideoSlots=make(chan struct{},1)
+   s.updatesGraphEnabled=os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED")=="true"
    s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
+   s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
+   if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{
+    check,done:=context.WithTimeout(context.Background(),2*time.Second)
+    s.updatesANNEnabled=updatesANNReady(check,db);done()
+    if !s.updatesANNEnabled{log.Print("Updates ANN unavailable; bounded semantic fallback remains enabled")}
+   }
   }
   if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}
  }

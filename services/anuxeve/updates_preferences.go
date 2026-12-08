@@ -12,14 +12,15 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	}
 	if r.Method == "GET" {
 		return s.updatesResponse(w, r, owner, `SELECT coalesce((SELECT jsonb_build_object(
-  'languages',languages,'learnFromActivity',learn_from_activity,'recordFeedImpressions',record_feed_impressions) FROM update_feed_preferences WHERE viewer_id=$1),
-  '{"languages":[],"learnFromActivity":true,"recordFeedImpressions":false}'::jsonb)`)
+  'languages',languages,'learnFromActivity',learn_from_activity,'recordFeedImpressions',record_feed_impressions,'sharePublicFollowsForDiscovery',share_public_follow_graph) FROM update_feed_preferences WHERE viewer_id=$1),
+  '{"languages":[],"learnFromActivity":true,"recordFeedImpressions":false,"sharePublicFollowsForDiscovery":false}'::jsonb)`)
 	}
 	var in struct {
 		Languages         *[]string `json:"languages"`
 		LearnFromActivity *bool     `json:"learnFromActivity"`
 		Reset             bool      `json:"resetLearning"`
 		RecordImpressions *bool     `json:"recordFeedImpressions"`
+		ShareGraph        *bool     `json:"sharePublicFollowsForDiscovery"`
 	}
 	if err = decode(w, r, &in); err != nil {
 		return err
@@ -61,10 +62,11 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner); err != nil {
 		return err
 	}
-	var recording bool
+	var recording, shareGraph bool
 	if err = tx.QueryRowContext(ctx, `UPDATE update_feed_preferences SET record_feed_impressions=
-  CASE WHEN NOT learn_from_activity THEN false ELSE coalesce($2::boolean,record_feed_impressions) END
-  WHERE viewer_id=$1 RETURNING record_feed_impressions`, owner, in.RecordImpressions).Scan(&recording); err != nil {
+  CASE WHEN NOT learn_from_activity THEN false ELSE coalesce($2::boolean,record_feed_impressions) END,share_public_follow_graph=CASE WHEN EXISTS(SELECT 1 FROM accounts a WHERE a.id=$1 AND NOT a.private_account)
+   THEN coalesce($3::boolean,share_public_follow_graph) ELSE false END
+  WHERE viewer_id=$1 RETURNING record_feed_impressions,share_public_follow_graph`, owner, in.RecordImpressions, in.ShareGraph).Scan(&recording, &shareGraph); err != nil {
 		return err
 	}
 	if !recording || in.Reset {
@@ -75,6 +77,6 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"languages": chosen, "learnFromActivity": *in.LearnFromActivity, "recordFeedImpressions": recording})
+	respond(w, 200, map[string]any{"languages": chosen, "learnFromActivity": *in.LearnFromActivity, "recordFeedImpressions": recording, "sharePublicFollowsForDiscovery": shareGraph})
 	return nil
 }

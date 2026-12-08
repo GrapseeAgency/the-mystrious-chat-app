@@ -7,7 +7,7 @@ import (
 	"math"
 )
 
-const updatesRankVersion = "blend-v2"
+const updatesRankVersion = "hybrid-v3"
 
 const updatesCandidateRows = `
 WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
@@ -28,7 +28,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
    UNION ALL SELECT topic,affinity FROM affinities WHERE affinity>0.5
   ) p GROUP BY topic ORDER BY priority DESC,topic LIMIT 25
  ), followed AS (
-  SELECT sub.id,'following' AS origin FROM update_follows f
+  SELECT sub.id,sub.seq,'following' AS origin,0::double precision AS strength FROM update_follows f
   CROSS JOIN LATERAL (SELECT p.id,p.seq FROM update_posts p WHERE p.author_id=f.author_id
    AND p.kind<>'reply' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND ` + updatesFeedEligible + `
@@ -43,19 +43,19 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
     AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 18
   ) t
  ), topical AS (
-  SELECT id,'topic' AS origin FROM topic_pool GROUP BY id ORDER BY max(seq) DESC LIMIT 200
+  SELECT id,max(seq) AS seq,'topic' AS origin,count(*)::double precision AS strength FROM topic_pool GROUP BY id ORDER BY max(seq) DESC LIMIT 200
  ), fresh AS (
-  SELECT p.id,'new-author' AS origin FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  SELECT p.id,p.seq,'new-author' AS origin,0::double precision AS strength FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '7 days' AND p.author_id<>$1 AND NOT EXISTS(
     SELECT 1 FROM update_follows reach WHERE reach.author_id=p.author_id OFFSET 19 LIMIT 1)
    AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 75
  ), recent AS (
-  SELECT p.id,'public' AS origin FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  SELECT p.id,p.seq,'public' AS origin,0::double precision AS strength FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE p.audience='public' AND p.kind IN ('post','quote') AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '30 days' AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 220
  ), lexical AS (
-  SELECT d.post_id AS id,'lexical' AS origin
+  SELECT d.post_id AS id,max(d.seq) AS seq,'lexical' AS origin,count(*)::double precision AS strength
   FROM preferred i JOIN update_topic_aliases alias ON alias.topic=i.topic
    CROSS JOIN LATERAL (
     SELECT d.post_id,d.seq FROM update_discovery_docs d JOIN update_posts p ON p.id=d.post_id
@@ -65,14 +65,24 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
     ORDER BY d.seq DESC LIMIT 9
    ) d
   GROUP BY d.post_id ORDER BY max(d.seq) DESC LIMIT 100
- ), sources AS (
+ ), ` + updatesGraphSource + `
+ sources AS (
   SELECT * FROM followed UNION ALL SELECT * FROM topical UNION ALL SELECT * FROM fresh UNION ALL SELECT * FROM recent UNION ALL SELECT * FROM lexical
-  UNION ALL SELECT p.id,'meaning' AS origin FROM unnest($2::text[]) AS semantic(id)
+  UNION ALL SELECT id,seq,'graph' AS origin,weight AS strength FROM graph_posts
+  UNION ALL SELECT p.id,p.seq,'meaning' AS origin,-semantic.pos::double precision AS strength
+    FROM unnest($2::text[]) WITH ORDINALITY AS semantic(id,pos)
     JOIN update_posts p ON p.id=semantic.id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
     WHERE p.audience='public' AND p.kind IN ('post','quote') AND ` + updatesDiscoveryEligible + `
+ ), source_rank AS (
+  SELECT id,origin,row_number() OVER (PARTITION BY origin ORDER BY strength DESC,seq DESC,id) AS place
+   FROM sources
  ), candidates AS (
   SELECT id,bool_or(origin='following') AS in_network,bool_or(origin='new-author') AS emerging,
-   bool_or(origin='meaning') AS semantic,bool_or(origin='lexical') AS term_match FROM sources GROUP BY id
+   bool_or(origin='meaning') AS semantic,bool_or(origin='lexical') AS term_match,
+   least(3.0,sum((CASE origin WHEN 'meaning' THEN 65.0 WHEN 'graph' THEN 52.0
+    WHEN 'topic' THEN 48.0 WHEN 'following' THEN 48.0 WHEN 'lexical' THEN 40.0
+    WHEN 'new-author' THEN 28.0 ELSE 14.0 END)/(32+place))) AS fusion
+  FROM source_rank GROUP BY id
  )
  SELECT p.id,p.author_id,coalesce(o.author_id,p.author_id),p.seq,
   CASE WHEN p.kind='repost' THEN p.original_id ELSE p.id END,
@@ -80,7 +90,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   coalesce((SELECT jsonb_agg(pt.topic ORDER BY pt.topic) FROM update_post_topics pt
    WHERE pt.post_id=coalesce(o.id,p.id)),'[]'::jsonb),
   c.emerging,
-  (f.freshness*6+f.network*2.5+f.meaning*2.4+f.lexical*1.8+f.language_match*1.4+f.topic_affinity)::double precision,
+  (f.freshness*6+f.network*2.5+f.meaning*1.1+f.lexical*0.8+f.language_match*1.4+f.topic_affinity+c.fusion)::double precision,
   jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int)
  FROM candidates c JOIN update_posts p ON p.id=c.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  CROSS JOIN LATERAL (
@@ -101,14 +111,19 @@ type updatesCandidate struct {
 	topics                                    []string
 	emerging                                  bool
 	features                                  []float64
+	vector                                    []float64
 	score                                     float64
 }
 
-func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray string) ([]updatesCandidate, error) {
-	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray)
+func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray string, graph bool) ([]updatesCandidate, error) {
+	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray, graph)
 	if err != nil {
 		return nil, err
 	}
+	return scanUpdatesCandidates(rows)
+}
+
+func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 	defer rows.Close()
 	out := make([]updatesCandidate, 0, 320)
 	for rows.Next() {
@@ -139,12 +154,14 @@ func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
 	seenText := map[string]bool{}
 	authorTotal := map[string]int{}
 	authors, topics := map[string]int{}, map[string]int{}
+	maxSimilarity := make([]float64, len(candidates))
 	previousAuthor := ""
 	for len(result) < limit {
 		pageSlot := len(result) % 30
 		if pageSlot == 0 {
 			clear(authors)
 			clear(topics)
+			clear(maxSimilarity)
 		}
 		pick := -1
 		pickScore := math.Inf(-1)
@@ -167,6 +184,9 @@ func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
 				if topics[t] > maxTopic {
 					maxTopic = topics[t]
 				}
+			}
+			if len(result) < 60 && maxSimilarity[i] > 0.82 {
+				penalty += math.Min(2.0, 9.0*(maxSimilarity[i]-0.82))
 			}
 			adjusted := c.score - penalty - 0.42*float64(maxTopic)
 			if pick < 0 || adjusted > pickScore || adjusted == pickScore && c.seq > candidates[pick].seq {
@@ -195,6 +215,9 @@ func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
 		}
 		for _, t := range c.topics {
 			topics[t]++
+		}
+		if len(result) < 60 {
+			updatesMaxSimilarity(c.vector, candidates, maxSimilarity)
 		}
 		previousAuthor = c.author
 		result = append(result, c.id)

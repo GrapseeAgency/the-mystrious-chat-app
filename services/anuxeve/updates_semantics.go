@@ -271,26 +271,53 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 	if err != nil || len(seeds) == 0 {
 		return "{}"
 	}
+	var approximate []updatesSemanticHit
+	if s.updatesANNEnabled {
+		var priorTimeout string
+		if err = tx.QueryRowContext(budget, "SELECT current_setting('statement_timeout')").Scan(&priorTimeout); err != nil {
+			return "{}"
+		}
+		if _, attempt := tx.ExecContext(budget, "SAVEPOINT updates_ann_optional"); attempt != nil {
+			return "{}"
+		}
+		_, failure := tx.ExecContext(budget, "SET LOCAL statement_timeout = '140ms'")
+		if failure == nil {
+			approximate, failure = updatesANNHits(budget, tx, owner, e.model, seeds)
+		}
+		if failure != nil {
+			approximate = nil
+			if _, failure = tx.ExecContext(budget, "ROLLBACK TO SAVEPOINT updates_ann_optional"); failure != nil {
+				return "{}"
+			}
+		}
+		if _, failure = tx.ExecContext(budget, "RELEASE SAVEPOINT updates_ann_optional"); failure != nil {
+			return "{}"
+		}
+		if _, failure = tx.ExecContext(budget, "SELECT set_config('statement_timeout',$1,true)", priorTimeout); failure != nil {
+			return "{}"
+		}
+		if len(approximate) >= 24 {
+			if tx.Commit() != nil {
+				return "{}"
+			}
+			return updatesSemanticArray(approximate)
+		}
+	}
 	rows, err = tx.QueryContext(budget, `SELECT d.post_id,to_json(d.vector),d.seq FROM update_discovery_docs d
   JOIN update_posts p ON p.id=d.post_id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE d.model=$2 AND d.published_at>now()-interval '30 days' AND p.audience='public' AND `+updatesDiscoveryEligible+`
   ORDER BY d.seq DESC LIMIT 600`, owner, e.model)
 	if err != nil {
-		return "{}"
+		return updatesSemanticArray(approximate)
 	}
 	defer rows.Close()
-	type match struct {
-		id    string
-		seq   int64
-		score float64
-	}
-	hits := make([]match, 0, 120)
+	hits := append(make([]updatesSemanticHit, 0, 120), approximate...)
 	for rows.Next() {
-		var m match
+		var m updatesSemanticHit
 		var raw []byte
 		var v []float64
 		if rows.Scan(&m.id, &raw, &m.seq) != nil || json.Unmarshal(raw, &v) != nil || !normalizeUpdatesVector(v) {
-			return "{}"
+			return updatesSemanticArray(approximate)
 		}
 		if len(m.id) != 36 || !nativeCursorID.MatchString(m.id) {
 			continue
@@ -311,24 +338,34 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 		}
 	}
 	if rows.Err() != nil {
-		return "{}"
+		return updatesSemanticArray(approximate)
 	}
 	rows.Close()
 	if tx.Commit() != nil {
-		return "{}"
+		return updatesSemanticArray(approximate)
 	}
+	return updatesSemanticArray(hits)
+}
+func updatesSemanticArray(hits []updatesSemanticHit) string {
 	sort.Slice(hits, func(i, j int) bool {
 		if hits[i].score == hits[j].score {
+			if hits[i].seq == hits[j].seq {
+				return hits[i].id < hits[j].id
+			}
 			return hits[i].seq > hits[j].seq
 		}
 		return hits[i].score > hits[j].score
 	})
 	out := make([]string, 0, 90)
+	seen := map[string]bool{}
 	for _, h := range hits {
 		if len(out) == 90 {
 			break
 		}
-		out = append(out, h.id)
+		if !seen[h.id] {
+			out = append(out, h.id)
+			seen[h.id] = true
+		}
 	}
 	return "{" + strings.Join(out, ",") + "}"
 }

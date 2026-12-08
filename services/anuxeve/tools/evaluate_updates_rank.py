@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime
 import json
+import re
 from math import isfinite, log2
 from statistics import mean
 
@@ -90,7 +91,7 @@ def evaluate(path, holdout_start):
                     "forbidden items cannot be positively judged")
             language = row["language"]
             tenure = row["tenure"]
-            require(language in ("bn", "en", "mixed", "other") and tenure in ("new", "established"),
+            require(isinstance(language,str) and (language=="mixed" or re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}",language)) and tenure in ("new", "established"),
                     "a real language and account-tenure cohort is required")
             for name in ("baseline", "candidate"):
                 result = metric(row[name], judgments, forbidden, authors)

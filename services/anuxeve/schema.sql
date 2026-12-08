@@ -2838,4 +2838,18 @@ RETURNS boolean LANGUAGE sql STABLE AS $updates_campaign$
    )>=4
  )
 $updates_campaign$;
+ALTER TABLE update_follows ADD COLUMN IF NOT EXISTS followed_at timestamptz NOT NULL DEFAULT clock_timestamp();
+CREATE INDEX IF NOT EXISTS update_follows_graph_by_author ON update_follows(author_id,followed_at DESC,viewer_id);
+CREATE INDEX IF NOT EXISTS update_follows_graph_by_viewer ON update_follows(viewer_id,followed_at DESC,author_id);
+ALTER TABLE update_feed_preferences ADD COLUMN IF NOT EXISTS share_public_follow_graph boolean NOT NULL DEFAULT false;
+CREATE OR REPLACE FUNCTION update_index_account_change()
+RETURNS trigger LANGUAGE plpgsql AS $update_index$
+BEGIN
+ IF NEW.private_account THEN
+  DELETE FROM update_discovery_docs WHERE author_id=NEW.id;
+  UPDATE update_feed_preferences SET share_public_follow_graph=false,rank_revision=rank_revision+1
+   WHERE viewer_id=NEW.id AND share_public_follow_graph;
+ END IF;
+ RETURN NULL;
+END $update_index$;
 COMMIT;
