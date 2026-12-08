@@ -211,7 +211,33 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	if err != nil {
 		return 0, false, err
 	}
-	return n, remain || activityRemaining, nil
+	appealsRemaining, err := eraseUpdatesAppealsBatch(ctx, tx, owner)
+	if err != nil {
+		return 0, false, err
+	}
+	return n, remain || activityRemaining || appealsRemaining, nil
+}
+
+// Post-deletion triggers clean up new tombstones. This separate bounded sweep
+// also removes authored statements left on older tombstones, regardless of
+// whether appeals are enabled. Staff decisions and other authors' records are
+// not removed by this sweep.
+func eraseUpdatesAppealsBatch(ctx context.Context, tx *sql.Tx, owner string) (bool, error) {
+	var exists bool
+	if err := tx.QueryRowContext(ctx, "SELECT to_regclass('update_moderation_appeals') IS NOT NULL").Scan(&exists); err != nil || !exists {
+		return false, err
+	}
+	if _, err := tx.ExecContext(ctx, `WITH picked AS (
+ SELECT a.hold_id FROM update_posts p JOIN update_moderation_appeals a ON a.post_id=p.id
+ WHERE p.author_id=$1 ORDER BY p.seq,a.hold_id LIMIT 64 FOR UPDATE OF a SKIP LOCKED
+ ) DELETE FROM update_moderation_appeals a USING picked p WHERE a.hold_id=p.hold_id`, owner); err != nil {
+		return false, err
+	}
+	var more bool
+	err := tx.QueryRowContext(ctx, `SELECT EXISTS(
+ SELECT 1 FROM update_posts p JOIN update_moderation_appeals a ON a.post_id=p.id WHERE p.author_id=$1
+ )`, owner).Scan(&more)
+	return more, err
 }
 
 // An account's retained activity must be removed even when the activity

@@ -68,6 +68,8 @@ received and authored activity in bounded batches, including references
 to retained post tombstones. No interaction is visible to an account
 that was not its recipient.
 
+Account erasure also scans for remaining appeal statements on the account's own posts, including older deleted placeholders. The sweep is bounded, runs even when appeals are off, and does not close cases belonging to other authors or remove staff decision records.
+
 ### Optional case attachment review
 
 This operator-host capability is not part of the normal schema migration or app API. Apply `optional/updates_moderation_media.sql` only after operational approval, after the base schema in the `public` schema is current, using a trusted deployment owner. First provision the NOLOGIN role `anuxeve_updates_media_reviewer`; grant membership only to individually authenticated operator accounts, never the app or pooled/shared reviewer logins. Reviewers need only execute permission on the guarded function, not table grants, ownership, or elevated roles. The audit table is readable only by deployment owners or separately authorized auditors.
