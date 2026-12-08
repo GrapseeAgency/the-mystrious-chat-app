@@ -14,7 +14,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | GET, PUT /interests | Read or replace the current account's category IDs. PUT accepts `{"topics":["music"]}` and invalidates existing ranked snapshots. |
 | GET, PUT /preferences | Set explicit language tags and whether activity affects recommendations. Accepts `{"languages":["en","bn"],"learnFromActivity":false,"resetLearning":true}`. Reset does not remove saved posts, Nods, or exact hides. |
 | GET /following, /mutes | The signed-in account's own relationship settings. Pass `nextAfter` as `after`. Unavailable targets retain only the ID needed to undo the setting; withheld profile metadata is null. |
-| PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. |
+| PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. Creating a mute requires a currently visible target; an existing mute is still retryable or removable after access changes. |
 | GET, PUT /draft | An account's current draft. PUT takes `expectedRevision` and a draft, or null to discard. A stale writer receives 409. |
 | POST /media | JPEG, PNG, or MP4 request body (10 MiB max), with `Content-Type` and `Idempotency-Key`. Stage and return a media ID. Unpublished uploads expire after one day. |
 | GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. Use `variant=poster` for the generated thumbnail. |

@@ -265,8 +265,27 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 				return fail(409, "Following limit reached.")
 			}
 		} else {
+			// A retry may acknowledge the viewer's own existing setting.
+			// Creating a new mute must not distinguish an unavailable
+			// account from a nonexistent one through a foreign-key error.
+			var already, visible bool
+			if err = tx.QueryRowContext(ctx, `SELECT
+ EXISTS(SELECT 1 FROM update_mutes WHERE viewer_id=$1 AND author_id=$2),
+ update_author_audience($1,$2,'public')`, owner, peer).Scan(&already, &visible); err != nil {
+				return err
+			}
+			if already {
+				if err = tx.Commit(); err != nil {
+					return err
+				}
+				w.WriteHeader(http.StatusNoContent)
+				return nil
+			}
+			if !visible {
+				return fail(404, "Account unavailable.")
+			}
 			var capped bool
-			if err = tx.QueryRowContext(ctx, "SELECT count(*)>=5000 AND NOT coalesce(bool_or(author_id=$2),false) FROM update_mutes WHERE viewer_id=$1", owner, peer).Scan(&capped); err != nil {
+			if err = tx.QueryRowContext(ctx, "SELECT count(*)>=5000 FROM update_mutes WHERE viewer_id=$1", owner).Scan(&capped); err != nil {
 				return err
 			}
 			if capped {
