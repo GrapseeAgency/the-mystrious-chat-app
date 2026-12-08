@@ -2688,4 +2688,13 @@ CREATE TABLE IF NOT EXISTS update_review_audit (
  reviewed_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS update_review_audit_scope ON update_review_audit(post_id,id DESC);
+ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS language text
+ CHECK(language IS NULL OR language ~ '^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$');
+CREATE TABLE IF NOT EXISTS update_feed_preferences (
+ viewer_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ languages text[] NOT NULL DEFAULT ARRAY[]::text[] CHECK(cardinality(languages)<=8),
+ learn_from_activity boolean NOT NULL DEFAULT true,
+ learning_reset_at timestamptz NOT NULL DEFAULT '-infinity'
+);
+ALTER TABLE update_signals ADD COLUMN IF NOT EXISTS learning_eligible boolean NOT NULL DEFAULT true;
 COMMIT;

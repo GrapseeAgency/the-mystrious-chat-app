@@ -37,6 +37,7 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		Draft            *struct {
 			Body     string              `json:"body"`
 			Audience string              `json:"audience"`
+			Language string              `json:"language,omitempty"`
 			Media    []updatesMediaInput `json:"media"`
 			Topics   []string            `json:"topics"`
 		} `json:"draft"`
@@ -48,6 +49,9 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		return fail(400, "Draft revision required.")
 	}
 	if d := in.Draft; d != nil {
+		if d.Language != "" && !updatesLanguageRE.MatchString(d.Language) {
+			return fail(400, "Use a valid language tag.")
+		}
 		if utf8.RuneCountInString(d.Body) > 5000 || !oneOf(d.Audience, "", "public", "connections") || len(d.Media) > 8 || len(d.Topics) > 5 {
 			return fail(400, "Invalid draft.")
 		}
@@ -175,6 +179,7 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 		"DELETE FROM update_drafts WHERE owner_id=$1",
 		"DELETE FROM update_feed_pages WHERE viewer_id=$1",
 		"DELETE FROM update_interests WHERE viewer_id=$1",
+		"DELETE FROM update_feed_preferences WHERE viewer_id=$1",
 		"DELETE FROM update_follows WHERE viewer_id=$1 OR author_id=$1",
 		"DELETE FROM update_mutes WHERE viewer_id=$1 OR author_id=$1",
 		"DELETE FROM update_signals WHERE viewer_id=$1",

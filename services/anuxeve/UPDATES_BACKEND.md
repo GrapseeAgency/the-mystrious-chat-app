@@ -11,11 +11,12 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | GET /feed?mode=saved | Private saved items; the same chronological cursor as Following. Visibility is checked again. |
 | GET /topics | Available interest category IDs and labels. |
 | GET, PUT /interests | Read or replace the current account's category IDs. PUT accepts `{"topics":["music"]}` and invalidates existing ranked snapshots. |
+| GET, PUT /preferences | Set explicit language tags and whether activity affects recommendations. Accepts `{"languages":["en","bn"],"learnFromActivity":false,"resetLearning":true}`. Reset does not remove saved posts, Nods, or exact hides. |
 | PUT /following/{peer}, /mutes/{peer} | Set the named relationship with `{"enabled":true}` or `false`. Follows do not grant Connections access. |
 | GET, PUT /draft | An account's current draft. PUT takes `expectedRevision` and a draft, or null to discard. A stale writer receives 409. |
 | POST /media | JPEG, PNG, or MP4 request body (10 MiB max), with `Content-Type` and `Idempotency-Key`. Stage and return a media ID. Unpublished uploads expire after one day. |
 | GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. |
-| POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics`. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
+| POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics` and `language` tag. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
 | GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text and attached media and withdraws the post from projections. |
 | PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
 | GET /posts/{id}/replies | Visible direct replies, newest first, with a chronological cursor. |

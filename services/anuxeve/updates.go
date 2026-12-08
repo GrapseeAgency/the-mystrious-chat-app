@@ -6,12 +6,15 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode/utf8"
 )
 
 const updatesPath = "/api/v2/updates"
+
+var updatesLanguageRE = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$`)
 
 func (s *server) registerUpdates(m *http.ServeMux) {
 	endpoints := []struct {
@@ -21,6 +24,8 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"GET " + updatesPath + "/feed", s.updatesFeed},
 		{"GET " + updatesPath + "/topics", s.updatesTopics},
 		{"GET " + updatesPath + "/interests", s.updatesInterests},
+		{"GET " + updatesPath + "/preferences", s.updatesPreferences},
+		{"PUT " + updatesPath + "/preferences", s.updatesPreferences},
 		{"PUT " + updatesPath + "/interests", s.updatesInterests},
 		{"PUT " + updatesPath + "/following/{peer}", s.updatesRelationship},
 		{"PUT " + updatesPath + "/mutes/{peer}", s.updatesRelationship},
@@ -47,7 +52,7 @@ func (s *server) updatesActor(w http.ResponseWriter, r *http.Request) (string, e
 
 const updatesProjection = `jsonb_build_object(
  'id',p.id,'kind',p.kind,'audience',p.audience,'body',p.body,'createdAt',p.created_at,
- 'parentId',p.parent_id,'author',jsonb_build_object('id',a.id,'name',a.name,'username',a.username),
+ 'parentId',p.parent_id,'language',p.language,'author',jsonb_build_object('id',a.id,'name',a.name,'username',a.username),
  'original', (SELECT jsonb_build_object('id',o.id,'body',CASE WHEN p.kind='repost' THEN o.body ELSE left(o.body,400) END,
    'author',jsonb_build_object('id',oa.id,'name',oa.name,'username',oa.username),
    'media',CASE WHEN p.kind='repost' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description) ORDER BY m.ordinal)
@@ -65,7 +70,7 @@ const updatesReadable = `update_visible($1,p.id) AND (p.kind<>'repost' OR update
 const updatesFeedEligible = updatesReadable + ` AND NOT EXISTS(
  SELECT 1 FROM update_mutes m WHERE m.viewer_id=$1 AND (
  m.author_id=p.author_id OR m.author_id=(SELECT o.author_id FROM update_posts o WHERE o.id=p.original_id)))
- AND NOT EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND x.post_id=p.id AND x.kind IN ('hide','not-interested'))`
+ AND NOT EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND (x.post_id=p.id OR x.post_id=p.original_id) AND x.kind IN ('hide','not-interested'))`
 
 func (s *server) updatesResponse(w http.ResponseWriter, r *http.Request, owner, query string, args ...any) error {
 	tx, err := s.db.BeginTx(r.Context(), &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
@@ -104,6 +109,7 @@ type updatesPostInput struct {
 	OriginalID    string              `json:"originalId"`
 	Media         []updatesMediaInput `json:"media"`
 	Topics        []string            `json:"topics"`
+	Language      string              `json:"language,omitempty"`
 	DraftRevision *int64              `json:"draftRevision,omitempty"`
 }
 
@@ -127,6 +133,10 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	in.Body = strings.TrimSpace(in.Body)
+	in.Language = strings.ToLower(strings.TrimSpace(in.Language))
+	if in.Language != "" && !updatesLanguageRE.MatchString(in.Language) {
+		return fail(400, "Use a valid language tag.")
+	}
 	if in.Kind == "" {
 		in.Kind = "post"
 	}
@@ -223,8 +233,8 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO update_posts(id,author_id,audience,kind,parent_id,original_id,body,client_id,intent_hash)
-  VALUES($1,$2,$3,$4,nullif($5,''),nullif($6,''),$7,$8,$9)`, id, owner, in.Audience, in.Kind, in.ParentID, in.OriginalID, in.Body, in.ClientID, hash)
+	_, err = tx.ExecContext(ctx, `INSERT INTO update_posts(id,author_id,audience,kind,parent_id,original_id,body,client_id,intent_hash,language)
+  VALUES($1,$2,$3,$4,nullif($5,''),nullif($6,''),$7,$8,$9,nullif($10,''))`, id, owner, in.Audience, in.Kind, in.ParentID, in.OriginalID, in.Body, in.ClientID, hash, in.Language)
 	if err != nil {
 		return err
 	}

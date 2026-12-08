@@ -22,8 +22,11 @@ const updatesRankedIDs = `
 WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
  signals AS MATERIALIZED (
   SELECT x.kind,x.post_id,exp(-extract(epoch FROM (now()-x.changed_at))/864000.0) AS age_weight
-  FROM update_signals x WHERE x.viewer_id=$1 AND x.kind IN ('nod','save','not-interested')
-   AND x.changed_at>now()-interval '30 days' AND update_visible($1,x.post_id)
+  FROM update_signals x WHERE x.viewer_id=$1 AND x.kind IN ('nod','save','not-interested') AND x.learning_eligible
+   AND x.changed_at>greatest(now()-interval '30 days',
+    coalesce((SELECT learning_reset_at FROM update_feed_preferences WHERE viewer_id=$1),'-infinity'))
+   AND coalesce((SELECT learn_from_activity FROM update_feed_preferences WHERE viewer_id=$1),true)
+   AND update_visible($1,x.post_id)
   ORDER BY x.changed_at DESC LIMIT 400
  ), affinities AS (
   SELECT t.topic, greatest(-4,least(4,sum(s.age_weight * CASE s.kind WHEN 'not-interested' THEN -1.7 WHEN 'save' THEN 1.3 ELSE 0.8 END))) AS affinity
@@ -49,6 +52,8 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   SELECT p.id,p.author_id,p.seq,
    (6*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0)
     +CASE WHEN EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2.5 ELSE 0 END
+    +CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences pf,unnest(pf.languages) lg(tag)
+       WHERE pf.viewer_id=$1 AND (p.language=lg.tag OR split_part(p.language,'-',1)=split_part(lg.tag,'-',1))) THEN 1.4 ELSE 0 END
     +coalesce((SELECT greatest(-5,least(7,sum(coalesce(af.affinity,0)
       +CASE WHEN et.topic IS NOT NULL THEN 2.5 ELSE 0 END)))
      FROM update_post_topics pt LEFT JOIN affinities af ON af.topic=pt.topic
@@ -317,7 +322,9 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 		if !visible {
 			return fail(404, "Update unavailable.")
 		}
-		_, err = tx.ExecContext(ctx, `INSERT INTO update_signals(viewer_id,post_id,kind) VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, owner, id, kind)
+		_, err = tx.ExecContext(ctx, `INSERT INTO update_signals(viewer_id,post_id,kind,learning_eligible)
+ SELECT $1,$2,$3,coalesce((SELECT learn_from_activity FROM update_feed_preferences WHERE viewer_id=$1),true)
+ ON CONFLICT DO NOTHING`, owner, id, kind)
 	} else {
 		_, err = tx.ExecContext(ctx, `DELETE FROM update_signals WHERE viewer_id=$1 AND post_id=$2 AND kind=$3`, owner, id, kind)
 	}
