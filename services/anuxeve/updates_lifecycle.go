@@ -73,9 +73,21 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if r.Method == "GET" {
-		return s.updatesResponse(w, r, owner, `SELECT coalesce(
-  (SELECT jsonb_build_object('revision',revision,'draft',payload) FROM update_drafts WHERE owner_id=$1),
-  '{"revision":0,"draft":null}'::jsonb)`)
+		return s.updatesResponse(w, r, owner, `SELECT coalesce((
+  SELECT jsonb_build_object('revision',d.revision,'draft',d.payload,
+   'unavailableMediaIds',coalesce((
+    SELECT jsonb_agg(missing.id ORDER BY missing.first_pos) FROM (
+     SELECT item.value->>'id' AS id,min(item.pos) AS first_pos
+     FROM jsonb_array_elements(CASE WHEN jsonb_typeof(d.payload->'media')='array'
+      THEN d.payload->'media' ELSE '[]'::jsonb END) WITH ORDINALITY item(value,pos)
+     WHERE item.value->>'id' IS NOT NULL
+      AND NOT EXISTS(SELECT 1 FROM update_media m WHERE m.id=item.value->>'id'
+       AND m.owner_id=$1 AND m.post_id IS NULL AND m.created_at>now()-interval '1 day')
+     GROUP BY item.value->>'id'
+    ) missing
+   ),'[]'::jsonb))
+  FROM update_drafts d WHERE d.owner_id=$1
+ ),'{"revision":0,"draft":null,"unavailableMediaIds":[]}'::jsonb)`)
 	}
 	var in struct {
 		ExpectedRevision *int64 `json:"expectedRevision"`
