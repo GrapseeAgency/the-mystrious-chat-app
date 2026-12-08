@@ -1,0 +1,90 @@
+{
+  "schema": "anuxeve-updates-photo-contemporary-sources-v1",
+  "excludes_source_manifests_sha256": {
+    "updates_photo_pilot_sources.json": "cc0cbd31e9ad01d3ba72b3039a773a29cea317b1b124a0f919536ddfe08d9e18",
+    "updates_photo_holdout_sources.json": "27c6e18a923768c812777e182c810c2d3b03309c1a6586d516cd278258466711",
+    "updates_photo_archive_sources.json": "ca5fda10e5cd83ddd0baee71ae423a4cb1353547ac43d945da8d894a3edb2428"
+  },
+  "assets": [
+    {
+      "id": "eclipse-a",
+      "source_cluster": "nasa-total-eclipses",
+      "source_page": "https://science.nasa.gov/image-detail/amf-nhq202404080101/",
+      "image_url": "https://images-assets.nasa.gov/image/NHQ202404080101/NHQ202404080101~large.jpg",
+      "credit": "NASA / Keegan Barber",
+      "rights": "NASA informational use",
+      "rights_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "80495afcb5879f6b9baf6dced235d7d0ab2a252b91678fdf690b633f1b536fd8"
+    },
+    {
+      "id": "eclipse-2017",
+      "source_cluster": "nasa-total-eclipses",
+      "source_page": "https://science.nasa.gov/image-detail/amf-2b64d4a2-08b9-4a5e-97f5-f7a27ea723c5/",
+      "image_url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/daily-moon-guide/events/20027_Total_Solar_Eclipse_list_image.jpg?w=1024&fit=clip",
+      "credit": "NASA / Aubrey Gemignani",
+      "rights": "NASA informational use",
+      "rights_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "sha256": "d8ae33338da99ac97a73b9168565e23d945ba1848b5f35ad2096de793a90d1f0"
+    },
+    {
+      "id": "lighthouse-a",
+      "source_cluster": "nps-point-reyes-lighthouse",
+      "source_page": "https://npgallery.nps.gov/AssetDetail/cefdc897-899a-4776-93c2-56c580553332",
+      "image_url": "https://npgallery.nps.gov/GetAsset/cefdc897-899a-4776-93c2-56c580553332/proxylores.jpg",
+      "credit": "NPS Photo / Anela Ramos Kopshever",
+      "rights": "Public domain per NPS item advisory",
+      "rights_url": "https://npgallery.nps.gov/AssetDetail/cefdc897-899a-4776-93c2-56c580553332",
+      "sha256": "3fd3c0962e0f9ff4b10553985e866e18e2d4344a4d94ed32a88a41ea5c8662ab"
+    },
+    {
+      "id": "lighthouse-b",
+      "source_cluster": "nps-point-reyes-lighthouse",
+      "source_page": "https://npgallery.nps.gov/AssetDetail/3d0a37ab-9b32-4644-931c-7d145c90b995",
+      "image_url": "https://npgallery.nps.gov/GetAsset/3d0a37ab-9b32-4644-931c-7d145c90b995/original.jpg",
+      "credit": "NPS Photo",
+      "rights": "Public domain per NPS item advisory",
+      "rights_url": "https://npgallery.nps.gov/AssetDetail/3d0a37ab-9b32-4644-931c-7d145c90b995",
+      "sha256": "3ed6d08ef759b52e32a07938d5fd6a5ec5e240edd3d3cf7dd01a6419c5f419dd"
+    },
+    {
+      "id": "gimp-layers",
+      "source_cluster": "gimp-3-manual-dialogs",
+      "source_page": "https://docs.gimp.org/3.0/en/gimp-dialogs-structure.html",
+      "image_url": "https://docs.gimp.org/3.0/en/images/dialogs/layer-dialog.png",
+      "credit": "GIMP Documentation Team",
+      "rights": "GFDL 1.2 or later; local study material only",
+      "rights_url": "https://docs.gimp.org/3.0/en/",
+      "sha256": "15aa4d646f885164b0f2b17ac8caf4b0a6f8fd5584e7b195dbe941d6508cd217"
+    },
+    {
+      "id": "gimp-channels",
+      "source_cluster": "gimp-3-manual-dialogs",
+      "source_page": "https://docs.gimp.org/3.0/en/gimp-channel-dialog.html",
+      "image_url": "https://docs.gimp.org/3.0/en/images/dialogs/channels-dialog.png",
+      "credit": "GIMP Documentation Team",
+      "rights": "GFDL 1.2 or later; local study material only",
+      "rights_url": "https://docs.gimp.org/3.0/en/",
+      "sha256": "970faffd8d657ac366c10be3e77f1defc64ba7e7d9798a2267e311cef47e2044"
+    }
+  ],
+  "distinct_pairs": [
+    {
+      "left": "eclipse-a",
+      "right": "eclipse-2017",
+      "cohort": "low-detail",
+      "basis": "Different solar eclipses, photographed in Dallas in 2024 and Madras in 2017; both are centered dark discs against a sparse background."
+    },
+    {
+      "left": "lighthouse-a",
+      "right": "lighthouse-b",
+      "cohort": "lookalike",
+      "basis": "Same lighthouse, separately photographed at sunset in January 2020 and from a different angle in October 2019."
+    },
+    {
+      "left": "gimp-layers",
+      "right": "gimp-channels",
+      "cohort": "screenshot",
+      "basis": "Separate screenshots of the Layers and Channels dialogs with shared chrome and visibly distinct contents."
+    }
+  ]
+}

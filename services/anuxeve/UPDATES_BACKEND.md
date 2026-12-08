@@ -338,6 +338,27 @@ and rejects repeated source URLs or byte hashes. Only use this frozen set
 when the receipt matches. No matcher score, rollout decision, or production
 media is part of this archive.
 
+#### Contemporary public photo and screenshot comparisons
+
+`tools/updates_photo_contemporary_sources.json` pins six public sources
+across three clusters: separate NASA eclipse captures, separate NPS
+photographs of the same lighthouse, and different GIMP dialogs with similar
+chrome. Each distinct pair was checked against its source and visually
+labelled without the matcher. The manifest records credit and usage terms;
+no source images or generated derivatives are stored in the repository.
+
+```sh
+python3 tools/prepare_updates_photo_pilot.py SOURCES NEW_CONTEMPORARY \
+  --source-lock tools/updates_photo_contemporary_sources.json
+cmp tools/updates_photo_contemporary_material.json NEW_CONTEMPORARY/material.json
+```
+
+The 33 pairs include three labelled distinct comparisons and five
+transformations of each original. Keep each cluster together when
+splitting results. The two photographs or screenshots within a cluster
+and their derivatives are correlated. This is a diagnostic extension,
+not a representative estimate or release gate on its own.
+
 #### Fictional screenshot and low-detail stress set
 
 `tools/prepare_updates_photo_stress.py` produces 288 local images and 270

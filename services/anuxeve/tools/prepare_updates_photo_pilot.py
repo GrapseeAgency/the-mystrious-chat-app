@@ -24,18 +24,23 @@ def prepare(source, destination, source_lock=SETUP):
     pilot_schema = "anuxeve-updates-photo-pilot-sources-v1"
     holdout_schema = "anuxeve-updates-photo-holdout-sources-v1"
     archive_schema = "anuxeve-updates-photo-archive-sources-v1"
-    if lock["schema"] not in {pilot_schema, holdout_schema, archive_schema}:
+    contemporary_schema = "anuxeve-updates-photo-contemporary-sources-v1"
+    if lock["schema"] not in {pilot_schema, holdout_schema, archive_schema, contemporary_schema}:
         raise ValueError("unsupported source list")
     is_holdout = lock["schema"] == holdout_schema
     is_archive = lock["schema"] == archive_schema
+    is_contemporary = lock["schema"] == contemporary_schema
+    explicitly_labelled = is_archive or is_contemporary
     baselines = []
     if is_holdout:
         baselines.append((SETUP, lock["excludes_pilot_sha256"]))
-    elif is_archive:
+    elif explicitly_labelled:
         expected = lock["excludes_source_manifests_sha256"]
         prior = (SETUP, SETUP.with_name("updates_photo_holdout_sources.json"))
+        if is_contemporary:
+            prior += (SETUP.with_name("updates_photo_archive_sources.json"),)
         if set(expected) != {path.name for path in prior}:
-            raise ValueError("archive must reference both earlier public sets")
+            raise ValueError("study must reference every earlier public source set")
         baselines.extend((path, expected[path.name]) for path in prior)
     baseline_assets = []
     for baseline, pinned_digest in baselines:
@@ -49,20 +54,28 @@ def prepare(source, destination, source_lock=SETUP):
             if len(set(entries)) != len(entries) or set(entries) & {entry[key] for entry in baseline_assets}:
                 raise ValueError("study reuses a baseline or study source: " + key)
     assets = lock["assets"]
-    archive_pairs = []
-    if is_archive:
+    labelled_pairs = []
+    if explicitly_labelled:
         ids = {entry["id"] for entry in assets}
+        allowed_cohorts = {"lookalike", "low-detail"}
+        clusters = {}
+        if is_contemporary:
+            allowed_cohorts.add("screenshot")
+            clusters = {entry["id"]: entry["source_cluster"] for entry in assets}
+            if any(not isinstance(cluster, str) or not cluster.strip() for cluster in clusters.values()):
+                raise ValueError("every contemporary original needs a source cluster")
         seen_pairs = set()
         for pair in lock["distinct_pairs"]:
             left, right, cohort = pair["left"], pair["right"], pair["cohort"]
             key = frozenset((left, right))
             if (len(key) != 2 or not key <= ids or key in seen_pairs
-                    or cohort not in {"lookalike", "low-detail"} or not pair["basis"].strip()):
-                raise ValueError("invalid or repeated independently labelled archive pair")
+                    or cohort not in allowed_cohorts or not pair["basis"].strip()
+                    or (is_contemporary and clusters[left] != clusters[right])):
+                raise ValueError("invalid or repeated independently labelled pair")
             seen_pairs.add(key)
-            archive_pairs.append(("distinct", cohort, left + ".jpg", right + ".jpg"))
-        if not archive_pairs or set().union(*seen_pairs) != ids:
-            raise ValueError("every archive original must belong to a labelled pair")
+            labelled_pairs.append(("distinct", cohort, left + ".jpg", right + ".jpg"))
+        if not labelled_pairs or set().union(*seen_pairs) != ids:
+            raise ValueError("every explicitly labelled original must belong to a labelled pair")
     decoded = {}
     for entry in assets:
         tag = entry["id"]
@@ -126,8 +139,8 @@ def prepare(source, destination, source_lock=SETUP):
                 name = emit(f"{tag}_{cohort}.{ext}", frame.copy(), quality)
                 pairs.append(("same", cohort, base, name))
 
-        if is_archive:
-            pairs.extend(archive_pairs)
+        if explicitly_labelled:
+            pairs.extend(labelled_pairs)
         else:
             for left, right in combinations(assets, 2):
                 cohort = "lookalike" if left["family"] == right["family"] else "unrelated"
@@ -146,7 +159,8 @@ def prepare(source, destination, source_lock=SETUP):
             "pillow_version": pillow_version,
             "jpeg_version": features.version_codec("jpg"),
             "material_sha256": sha(json.dumps(image_digests, sort_keys=True).encode()),
-            "purpose": ("correlated archival stress material; no population or rollout inference" if is_archive
+            "purpose": ("multi-source contemporary stress material; no population or rollout inference" if is_contemporary
+                        else "correlated archival stress material; no population or rollout inference" if is_archive
                         else "separate photo-source holdout; no population or rollout inference" if is_holdout
                         else "development pilot only; no population or rollout inference"),
         }
@@ -159,6 +173,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory with pinned <id>.source objects")
     parser.add_argument("destination", type=Path, help="new directory in a trusted local workspace")
-    parser.add_argument("--source-lock", type=Path, default=SETUP, help="pinned pilot, holdout or archive source list")
+    parser.add_argument("--source-lock", type=Path, default=SETUP, help="pinned public photo study source list")
     args = parser.parse_args()
     prepare(args.source, args.destination, args.source_lock)

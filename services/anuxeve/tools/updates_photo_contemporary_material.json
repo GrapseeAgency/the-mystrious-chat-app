@@ -1,0 +1,11 @@
+{
+  "schema": "anuxeve-updates-photo-contemporary-material-v1",
+  "pairs": 33,
+  "originals": 6,
+  "source_manifest_sha256": "55965a3cff76ede1ee7679fdd64b0146fda6d9091468df737cc9d120c672686a",
+  "pairs_sha256": "808dcca0cfff8c62fcbcb16af7347b190e55ed086a21d4a36b42f2b997f1cacd",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "6.2",
+  "material_sha256": "c9ee7f164af93fd9e18767d666252bff6ea95e882f7d5d3353eb9f2a183d6a62",
+  "purpose": "multi-source contemporary stress material; no population or rollout inference"
+}
