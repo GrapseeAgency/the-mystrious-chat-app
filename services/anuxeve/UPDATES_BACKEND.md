@@ -88,6 +88,8 @@ Following and Saved can resume around a post with `GET /feed?mode=following&anch
 
 For You can resume within an existing ranked snapshot with `GET /feed?mode=for-you&snapshot=SNAPSHOT&anchor=POST`. Do not send `before` or `after` with an anchor. The same valid snapshot returns the anchor, up to 10 preceding visible items and up to 19 following visible items in the original ranked order. `anchorIndex` is zero-based; use `nextAfter` to continue. A missing or ineligible anchor, expired snapshot, or previous preference revision returns the same 404. The request does not rerank, extend snapshot lifetime, or issue impression slots. The client should recover its previous cursor or explicitly refresh if the anchor is unavailable.
 
+Visible authors in Updates carry the current display name, canonical avatar reference when present, and fallback color. The avatar reference uses the existing authenticated profile-media path, not an Updates copy. Missing avatar references are null. The same author summary is returned by a visible direct author timeline even when it contains no posts. Unavailable posts, original references and accounts do not disclose an author summary.
+
 A feed item can include at most one visible direct reply by a followed author. Its preview carries a bounded text snippet, an explicit truncation marker and its own attachment count, so a photo-only reply is not mistaken for an empty reply. It never embeds reply media IDs or bytes. Muted authors and hidden replies are still excluded, and opening the reply requires a fresh ordinary post read.
 
 Direct author timelines are chronological and reuse the post, ancestor,

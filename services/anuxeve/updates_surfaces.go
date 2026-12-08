@@ -178,7 +178,8 @@ func (s *server) updatesAuthorTimeline(w http.ResponseWriter, r *http.Request) e
 	// Intentional direct browsing is not a recommendation. Keep ordinary
 	// visibility and exact hides, but do not apply interest or mute ranking.
 	return s.updatesTimedSurface(w, r, owner, `WITH subject AS MATERIALIZED (
- SELECT a.id FROM accounts a WHERE a.id=$2 AND update_author_audience($1,a.id,'public')
+ SELECT a.id,`+updatesAuthorProjection+` AS profile FROM accounts a
+ WHERE a.id=$2 AND update_author_audience($1,a.id,'public')
  ), page_window AS MATERIALIZED (
  SELECT p.id,p.seq FROM subject u JOIN update_posts p ON p.author_id=u.id
  WHERE p.seq<$3 AND p.held_at IS NULL AND p.deleted_at IS NULL AND `+filter+`
@@ -191,7 +192,7 @@ func (s *server) updatesAuthorTimeline(w http.ResponseWriter, r *http.Request) e
  FROM (SELECT id,seq FROM page_window ORDER BY seq DESC LIMIT 30) q
  JOIN update_posts p ON p.id=q.id JOIN accounts a ON a.id=p.author_id
  ) SELECT jsonb_build_object(
- 'authorId',u.id,'kind',$4::text,
+ 'authorId',u.id,'author',u.profile,'kind',$4::text,
  'following',EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=u.id),
  'muted',EXISTS(SELECT 1 FROM update_mutes m WHERE m.viewer_id=$1 AND m.author_id=u.id),
  'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM shown),'[]'::jsonb),
