@@ -1,4 +1,4 @@
-"""Prepare the public-photo development pilot; never runs the matcher."""
+"""Prepare pinned public-photo studies; never runs the matcher."""
 import argparse
 import csv
 import hashlib
@@ -23,22 +23,53 @@ def prepare(source, destination, source_lock=SETUP):
     lock = json.loads(source_bytes)
     pilot_schema = "anuxeve-updates-photo-pilot-sources-v1"
     holdout_schema = "anuxeve-updates-photo-holdout-sources-v1"
-    if lock["schema"] not in {pilot_schema, holdout_schema}:
+    archive_schema = "anuxeve-updates-photo-archive-sources-v1"
+    if lock["schema"] not in {pilot_schema, holdout_schema, archive_schema}:
         raise ValueError("unsupported source list")
     is_holdout = lock["schema"] == holdout_schema
+    is_archive = lock["schema"] == archive_schema
+    baselines = []
     if is_holdout:
-        pilot_bytes = SETUP.read_bytes()
-        if lock["excludes_pilot_sha256"] != sha(pilot_bytes):
-            raise ValueError("holdout must reference the pinned development pilot")
-        baseline = json.loads(pilot_bytes)["assets"]
+        baselines.append((SETUP, lock["excludes_pilot_sha256"]))
+    elif is_archive:
+        expected = lock["excludes_source_manifests_sha256"]
+        prior = (SETUP, SETUP.with_name("updates_photo_holdout_sources.json"))
+        if set(expected) != {path.name for path in prior}:
+            raise ValueError("archive must reference both earlier public sets")
+        baselines.extend((path, expected[path.name]) for path in prior)
+    baseline_assets = []
+    for baseline, pinned_digest in baselines:
+        raw = baseline.read_bytes()
+        if sha(raw) != pinned_digest:
+            raise ValueError("baseline manifest digest differs: " + baseline.name)
+        baseline_assets.extend(json.loads(raw)["assets"])
+    if baselines:
         for key in ("source_page", "image_url", "sha256"):
-            holdout = [entry[key] for entry in lock["assets"]]
-            if len(set(holdout)) != len(holdout) or set(holdout) & {entry[key] for entry in baseline}:
-                raise ValueError("holdout reuses a pilot or holdout source: " + key)
+            entries = [entry[key] for entry in lock["assets"]]
+            if len(set(entries)) != len(entries) or set(entries) & {entry[key] for entry in baseline_assets}:
+                raise ValueError("study reuses a baseline or study source: " + key)
     assets = lock["assets"]
+    archive_pairs = []
+    if is_archive:
+        ids = {entry["id"] for entry in assets}
+        seen_pairs = set()
+        for pair in lock["distinct_pairs"]:
+            left, right, cohort = pair["left"], pair["right"], pair["cohort"]
+            key = frozenset((left, right))
+            if (len(key) != 2 or not key <= ids or key in seen_pairs
+                    or cohort not in {"lookalike", "low-detail"} or not pair["basis"].strip()):
+                raise ValueError("invalid or repeated independently labelled archive pair")
+            seen_pairs.add(key)
+            archive_pairs.append(("distinct", cohort, left + ".jpg", right + ".jpg"))
+        if not archive_pairs or set().union(*seen_pairs) != ids:
+            raise ValueError("every archive original must belong to a labelled pair")
     decoded = {}
     for entry in assets:
         tag = entry["id"]
+        if (not isinstance(tag, str) or not 1 <= len(tag) <= 80
+                or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-" for c in tag)
+                or tag in decoded):
+            raise ValueError("invalid or repeated asset identifier")
         with (source / (tag + ".source")).open("rb") as f:
             raw = f.read(LIMIT + 1)
         if len(raw) > LIMIT or sha(raw) != entry["sha256"]:
@@ -95,16 +126,19 @@ def prepare(source, destination, source_lock=SETUP):
                 name = emit(f"{tag}_{cohort}.{ext}", frame.copy(), quality)
                 pairs.append(("same", cohort, base, name))
 
-        for left, right in combinations(assets, 2):
-            cohort = "lookalike" if left["family"] == right["family"] else "unrelated"
-            pairs.append(("distinct", cohort, left["id"] + ".jpg", right["id"] + ".jpg"))
+        if is_archive:
+            pairs.extend(archive_pairs)
+        else:
+            for left, right in combinations(assets, 2):
+                cohort = "lookalike" if left["family"] == right["family"] else "unrelated"
+                pairs.append(("distinct", cohort, left["id"] + ".jpg", right["id"] + ".jpg"))
 
         with (path / "pairs.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(("label", "cohort", "left", "right"))
             writer.writerows(pairs)
         receipt = {
-            "schema": "anuxeve-updates-photo-holdout-material-v1" if is_holdout else "anuxeve-updates-photo-pilot-material-v1",
+            "schema": lock["schema"].replace("-sources-", "-material-"),
             "pairs": len(pairs),
             "originals": len(assets),
             "source_manifest_sha256": sha(source_bytes),
@@ -112,7 +146,8 @@ def prepare(source, destination, source_lock=SETUP):
             "pillow_version": pillow_version,
             "jpeg_version": features.version_codec("jpg"),
             "material_sha256": sha(json.dumps(image_digests, sort_keys=True).encode()),
-            "purpose": ("separate photo-source holdout; no population or rollout inference" if is_holdout
+            "purpose": ("correlated archival stress material; no population or rollout inference" if is_archive
+                        else "separate photo-source holdout; no population or rollout inference" if is_holdout
                         else "development pilot only; no population or rollout inference"),
         }
         (path / "material.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
@@ -124,6 +159,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="directory with pinned <id>.source objects")
     parser.add_argument("destination", type=Path, help="new directory in a trusted local workspace")
-    parser.add_argument("--source-lock", type=Path, default=SETUP, help="pinned pilot or holdout source list")
+    parser.add_argument("--source-lock", type=Path, default=SETUP, help="pinned pilot, holdout or archive source list")
     args = parser.parse_args()
     prepare(args.source, args.destination, args.source_lock)

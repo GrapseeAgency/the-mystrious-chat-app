@@ -313,6 +313,31 @@ so report independent source coverage separately and do not interpret
 the observed rates as population-level guarantees. This is not a latency
 measurement or permission to enable the feature.
 
+#### Independently labelled archival hard negatives
+
+`tools/updates_photo_archive_sources.json` pins four Library of Congress
+Wright Brothers photographs by catalog item, exact JPEG URL, byte digest,
+credit, and rights advisory. Two explicitly labelled distinct-exposure
+comparisons cover a same-glider lookalike and two flights against sparse
+backgrounds. Only these catalog- and visually reviewed negatives are emitted,
+along with five transformations per original. All four belong to one
+archival source cluster. Keep them together in any split; this is
+correlated diagnostic material, not a new representative holdout.
+
+Save the pinned JPEGs as `SOURCES/<id>.source` before preparing the local
+material. The preparer does not fetch images or execute the matcher.
+
+```sh
+python3 tools/prepare_updates_photo_pilot.py SOURCES NEW_ARCHIVE \
+  --source-lock tools/updates_photo_archive_sources.json
+cmp tools/updates_photo_archive_material.json NEW_ARCHIVE/material.json
+```
+
+The source manifest excludes the earlier USGS pilot and holdout by digest
+and rejects repeated source URLs or byte hashes. Only use this frozen set
+when the receipt matches. No matcher score, rollout decision, or production
+media is part of this archive.
+
 #### Fictional screenshot and low-detail stress set
 
 `tools/prepare_updates_photo_stress.py` produces 288 local images and 270

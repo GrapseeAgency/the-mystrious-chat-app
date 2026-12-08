@@ -1,0 +1,63 @@
+{
+  "schema": "anuxeve-updates-photo-archive-sources-v1",
+  "excludes_source_manifests_sha256": {
+    "updates_photo_pilot_sources.json": "cc0cbd31e9ad01d3ba72b3039a773a29cea317b1b124a0f919536ddfe08d9e18",
+    "updates_photo_holdout_sources.json": "27c6e18a923768c812777e182c810c2d3b03309c1a6586d516cd278258466711"
+  },
+  "assets": [
+    {
+      "id": "wright-00571",
+      "family": "glider",
+      "source_cluster": "loc-wright-brothers",
+      "source_page": "https://www.loc.gov/item/2001696466/",
+      "image_url": "https://tile.loc.gov/storage-services/service/pnp/ppprs/00500/00571v.jpg",
+      "credit": "Library of Congress, Prints and Photographs Division, Wright Brothers Negatives",
+      "rights": "Library of Congress item advisory: no known restrictions on publication",
+      "sha256": "05b8d2bb027607f5f55071afafb343b12b6b958378b2e796532233019755f989"
+    },
+    {
+      "id": "wright-00580",
+      "family": "glider",
+      "source_cluster": "loc-wright-brothers",
+      "source_page": "https://www.loc.gov/item/2001696475/",
+      "image_url": "https://tile.loc.gov/storage-services/service/pnp/ppprs/00500/00580v.jpg",
+      "credit": "Library of Congress, Prints and Photographs Division, Wright Brothers Negatives",
+      "rights": "Library of Congress item advisory: no known restrictions on publication",
+      "sha256": "fe149510c3f699db5a3a38ee9bdd7253c6cb5a1e9168864cb148acb5526a2b68"
+    },
+    {
+      "id": "wright-00626",
+      "family": "flights",
+      "source_cluster": "loc-wright-brothers",
+      "source_page": "https://www.loc.gov/item/00652085/",
+      "image_url": "https://tile.loc.gov/storage-services/service/pnp/ppprs/00600/00626v.jpg",
+      "credit": "Library of Congress, Prints and Photographs Division, Wright Brothers Negatives",
+      "rights": "Library of Congress item advisory: no known restrictions on publication",
+      "sha256": "5021d6cd61d28e64caf4f235194bf2ea115022d7cb0e24c036e957610d8ae763"
+    },
+    {
+      "id": "wright-00628",
+      "family": "flights",
+      "source_cluster": "loc-wright-brothers",
+      "source_page": "https://www.loc.gov/item/2001696558/",
+      "image_url": "https://tile.loc.gov/storage-services/service/pnp/ppprs/00600/00628v.jpg",
+      "credit": "Library of Congress, Prints and Photographs Division, Wright Brothers Negatives",
+      "rights": "Library of Congress item advisory: no known restrictions on publication",
+      "sha256": "87b9ec5584268a4b33c997f843427823d1a68522f4d5a9260eb1a8301469566b"
+    }
+  ],
+  "distinct_pairs": [
+    {
+      "left": "wright-00571",
+      "right": "wright-00580",
+      "cohort": "lookalike",
+      "basis": "Separate captures of the 1901 glider flown as a kite; the glider tilt and positions of the people differ."
+    },
+    {
+      "left": "wright-00626",
+      "right": "wright-00628",
+      "cohort": "low-detail",
+      "basis": "First and third powered flights at Kitty Hawk on December 17, 1903; spare sky and ground dominate both photographs."
+    }
+  ]
+}

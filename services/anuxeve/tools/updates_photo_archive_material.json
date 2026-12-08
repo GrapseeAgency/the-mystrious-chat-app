@@ -1,0 +1,11 @@
+{
+  "schema": "anuxeve-updates-photo-archive-material-v1",
+  "pairs": 22,
+  "originals": 4,
+  "source_manifest_sha256": "ca5fda10e5cd83ddd0baee71ae423a4cb1353547ac43d945da8d894a3edb2428",
+  "pairs_sha256": "ff0e4fd3988edd1f84d9cf3e3a3e951e403f90a6e9dee734db7a4a0425a3384d",
+  "pillow_version": "13.0.0",
+  "jpeg_version": "6.2",
+  "material_sha256": "8b0a7892b4b1d0c218f7d309607e8ec5a26b5ccf29352953a1c9df542c354905",
+  "purpose": "correlated archival stress material; no population or rollout inference"
+}
