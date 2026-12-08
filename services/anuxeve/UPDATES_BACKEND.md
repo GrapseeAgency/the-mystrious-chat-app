@@ -259,11 +259,17 @@ signature in its attachment row while pending. At publication the deferred
 trigger clears it for restricted audiences, private authors, held posts,
 replies, quotes, and multi-attachment posts. It is never exposed in API
 responses or evidence exports and is removed with the attachment. This is
-not a retroactive purge of attachments uploaded by older releases.
+not a deletion of the attachment itself.
 Eligible publication stamps the author's photo privacy epoch. Going private
-increments that epoch on the account row without scanning the author's
-posts. Going public again cannot re-enable an old signature. An unstamped or
-stale signature is ignored, not re-stamped or physically erased by this guard.
+increments that epoch and queues cleanup atomically without scanning the
+author's posts. Going public again cannot re-enable an old signature.
+Maintenance clears up to 128 revoked signatures for one queued account and
+64 unstamped legacy signatures per pass. It skips writes already in progress
+and retains unfinished queue entries. It runs even with the photo-ranking
+flag off while Updates maintenance is enabled. Ranking ignores those
+signatures immediately; physical metadata cleanup is eventual, not a
+deadline guarantee. Pending uploads, current-epoch signatures, attachment
+bytes, and exact digests stay untouched.
 Exact byte deduplication remains independent. Serving only reads the
 near-match signature from an eligible public original by a non-private
 author with exactly one photo, fetching both rank keys in one bounded lookup,

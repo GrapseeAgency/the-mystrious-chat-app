@@ -808,7 +808,10 @@ func (s *server) maintenance(ctx context.Context){
    _,_ = s.db.ExecContext(c,"WITH expired AS (UPDATE messages SET body=\x27Expired message\x27,deleted_at=now(),file_name=NULL,media_type=NULL,media_size=NULL WHERE expires_at<=now() AND deleted_at IS NULL RETURNING id) DELETE FROM message_media a USING expired e WHERE a.message_id=e.id")
    _,_ = s.db.ExecContext(c,"UPDATE direct_calls SET state=\x27expired\x27,offer=NULL,answer=NULL,ended_at=now(),revision=revision+1 WHERE state IN (\x27ringing\x27,\x27active\x27) AND expires_at<=now()")
    _ = s.expireNativeUploads(c)
-   if s.updatesEnabled{s.pruneUpdates(c)}
+   if s.updatesEnabled{
+    s.pruneUpdatesPhotoSignatures(c)
+    s.pruneUpdates(c)
+   }
    _,_ = s.db.ExecContext(c,"DELETE FROM story_media m USING stories s WHERE m.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM story_views v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")
    _,_ = s.db.ExecContext(c,"DELETE FROM native_story_personal_seen v USING stories s WHERE v.story_id=s.id AND s.expires_at<=now()")

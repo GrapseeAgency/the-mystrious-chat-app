@@ -2706,10 +2706,26 @@ ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v3 bytea
 ALTER TABLE accounts ADD COLUMN IF NOT EXISTS updates_photo_epoch bigint NOT NULL DEFAULT 0;
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_epoch bigint;
 
+CREATE TABLE IF NOT EXISTS update_photo_cleanup_jobs (
+ owner_id text PRIMARY KEY REFERENCES accounts(id) ON DELETE CASCADE,
+ withdrawn_before_epoch bigint NOT NULL CHECK(withdrawn_before_epoch>0),
+ queued_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS update_photo_cleanup_jobs_queue ON update_photo_cleanup_jobs(queued_at,owner_id);
+CREATE INDEX IF NOT EXISTS update_media_withdrawn_photo_epoch ON update_media(owner_id,photo_signature_epoch,id)
+ WHERE post_id IS NOT NULL AND photo_signature_epoch IS NOT NULL;
+CREATE INDEX IF NOT EXISTS update_media_unstamped_photo_signature ON update_media(id)
+ WHERE post_id IS NOT NULL AND photo_signature_epoch IS NULL AND
+ (photo_signature_v1 IS NOT NULL OR photo_signature_v2 IS NOT NULL OR photo_signature_v3 IS NOT NULL);
+
 -- Withdraw old signatures immediately without scanning or locking an author's posts.
 CREATE OR REPLACE FUNCTION update_advance_photo_privacy_epoch() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  NEW.updates_photo_epoch := OLD.updates_photo_epoch + 1;
+ INSERT INTO update_photo_cleanup_jobs(owner_id,withdrawn_before_epoch)
+ VALUES(OLD.id,NEW.updates_photo_epoch)
+ ON CONFLICT(owner_id) DO UPDATE
+ SET withdrawn_before_epoch=excluded.withdrawn_before_epoch, queued_at=clock_timestamp();
  RETURN NEW;
 END;
 $$;
@@ -2728,7 +2744,9 @@ BEGIN
  FROM update_posts p JOIN accounts a ON a.id=p.author_id
  WHERE p.id=NEW.post_id AND p.kind='post' AND p.audience='public'
   AND p.deleted_at IS NULL AND p.held_at IS NULL AND NOT a.private_account
-  AND NOT EXISTS (SELECT 1 FROM update_media sibling WHERE sibling.post_id=p.id AND sibling.id<>NEW.id);
+  AND NOT EXISTS (SELECT 1 FROM update_media sibling WHERE sibling.post_id=p.id AND sibling.id<>NEW.id)
+ -- Serialize the stamp with a privacy transition so cleanup cannot pass a late stamp.
+ FOR SHARE OF a;
 
  UPDATE update_media SET photo_signature_v1=NULL,photo_signature_v2=NULL,
   photo_signature_v3=CASE WHEN publication_epoch IS NOT NULL THEN photo_signature_v3 END,
@@ -2743,6 +2761,49 @@ CREATE CONSTRAINT TRIGGER update_media_prune_nonpublic_photo_signature
  FOR EACH ROW WHEN (NEW.post_id IS NOT NULL AND (NEW.photo_signature_v1 IS NOT NULL
   OR NEW.photo_signature_v2 IS NOT NULL OR NEW.photo_signature_v3 IS NOT NULL))
  EXECUTE FUNCTION update_prune_nonpublic_photo_signature();
+
+-- Ranking excludes these values before cleanup runs. Clear only internal metadata.
+CREATE OR REPLACE FUNCTION update_clear_withdrawn_photo_signatures() RETURNS void LANGUAGE plpgsql AS $$
+DECLARE job update_photo_cleanup_jobs%ROWTYPE;
+BEGIN
+ SELECT * INTO job FROM update_photo_cleanup_jobs
+ ORDER BY queued_at,owner_id LIMIT 1 FOR UPDATE SKIP LOCKED;
+ IF FOUND THEN
+  WITH picked AS (
+   SELECT id FROM update_media
+   WHERE owner_id=job.owner_id AND post_id IS NOT NULL AND photo_signature_epoch IS NOT NULL
+    AND photo_signature_epoch<job.withdrawn_before_epoch
+   ORDER BY photo_signature_epoch,id LIMIT 128 FOR UPDATE SKIP LOCKED
+  )
+  UPDATE update_media m SET photo_signature_v1=NULL,photo_signature_v2=NULL,
+   photo_signature_v3=NULL,photo_signature_epoch=NULL
+  FROM picked WHERE m.id=picked.id;
+
+  -- A skipped row can still need cleanup. Rotate unfinished work to the back.
+  IF EXISTS (
+   SELECT 1 FROM update_media
+   WHERE owner_id=job.owner_id AND post_id IS NOT NULL AND photo_signature_epoch IS NOT NULL
+    AND photo_signature_epoch<job.withdrawn_before_epoch
+  ) THEN
+   UPDATE update_photo_cleanup_jobs SET queued_at=clock_timestamp() WHERE owner_id=job.owner_id;
+  ELSE
+   DELETE FROM update_photo_cleanup_jobs WHERE owner_id=job.owner_id;
+  END IF;
+ END IF;
+
+ -- Publications from before the epoch guard were never stamped. Do not touch
+ -- pending uploads: their publication trigger will decide whether to retain them.
+ WITH legacy AS (
+  SELECT id FROM update_media
+  WHERE post_id IS NOT NULL AND photo_signature_epoch IS NULL AND
+   (photo_signature_v1 IS NOT NULL OR photo_signature_v2 IS NOT NULL OR photo_signature_v3 IS NOT NULL)
+  ORDER BY id LIMIT 64 FOR UPDATE SKIP LOCKED
+ )
+ UPDATE update_media m SET photo_signature_v1=NULL,photo_signature_v2=NULL,photo_signature_v3=NULL
+ FROM legacy WHERE m.id=legacy.id;
+END;
+$$;
+
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS poster bytea CHECK(octet_length(poster) BETWEEN 1 AND 262144);
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS duration_ms integer CHECK(duration_ms BETWEEN 1 AND 45250);
 ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS rank_version text NOT NULL DEFAULT 'rules-v1';
