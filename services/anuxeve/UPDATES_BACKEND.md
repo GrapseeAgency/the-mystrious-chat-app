@@ -65,6 +65,15 @@ received and authored activity in bounded batches, including references
 to retained post tombstones. No interaction is visible to an account
 that was not its recipient.
 
+### Optional case attachment review
+
+This operator-host capability is not part of the normal schema migration or app API. Apply `optional/updates_moderation_media.sql` only after operational approval, after the base schema in the `public` schema is current, using a trusted deployment owner. First provision the NOLOGIN role `anuxeve_updates_media_reviewer`; grant membership only to individually authenticated operator accounts, never the app or pooled/shared reviewer logins. Reviewers need only execute permission on the guarded function, not table grants, ownership, or elevated roles. The audit table is readable only by deployment owners or separately authorized auditors.
+
+- `updates-moderation list-media report|appeal POST CASE_VERSION` lists direct attachments for an exact pending report or active pending appeal. Use the report's `version` from inspection or the appeal's `holdVersion`. It returns no file bytes.
+- `updates-moderation export-media report|appeal POST CASE_VERSION MEDIA original|poster OUTPUT "reason"` writes one attachment to a new mode-0600 file in a private reviewer directory. Nothing is overwritten or streamed to standard output. Use a short case reason without personal details. Poster succeeds only when present.
+- The database records the authenticated login, case, attachment, variant and reason before a separate transaction can disclose bytes. The same login may redeem the exact authorization for at most one minute, with current case and erasure checks each time. An authorization cannot be redeemed inside the transaction that issued it; redemption checks [PostgreSQL transaction status](https://www.postgresql.org/docs/16/functions-info.html). Removing the attachment cascades to its authorization records. Exported local copies must follow approved moderator retention and deletion rules; don't forward them.
+- This does not alter normal audience, hold, block, or deletion behavior. No reviewer roles or tool access are activated by the application.
+
 ## Ranking and visibility
 
 For You blends followed authors, explicit and behavior-derived categories, and recent public posts. It ranks by freshness, topic match and follow affinity, reduces repetition by author, and never uses raw global engagement counts as a proxy for relevance. Signals age out of affinity calculation; suppressed posts and muted authors are checked at read time. Following does not use this ranking. A ranked snapshot stores IDs only. A later page independently checks the current audience and does not return a quote's protected original excerpt or a repost whose original is no longer visible.

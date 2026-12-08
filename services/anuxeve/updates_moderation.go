@@ -25,7 +25,13 @@ const updatesPendingSelection = `coalesce((SELECT string_agg(report_version::tex
 // derived from a user-controlled author, account, or session field.
 func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST DECISION_VERSION DECISION OPERATOR REASON")
+		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST DECISION_VERSION DECISION OPERATOR REASON | list-media | export-media")
+	}
+	if args[0] == "list-media" {
+		return listUpdatesCaseMedia(ctx, db, args, out)
+	}
+	if args[0] == "export-media" {
+		return exportUpdatesCaseMedia(ctx, db, args, out)
 	}
 	if oneOf(args[0], "pending-appeals", "inspect-appeal", "decide-appeal") {
 		return runUpdatesAppeals(ctx, db, args, out)
