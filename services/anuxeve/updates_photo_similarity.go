@@ -24,7 +24,13 @@ func updatesPhotoReady(ctx context.Context, db *sql.DB) bool {
 		AND attname='photo_signature_v3' AND atttypid='bytea'::regtype AND NOT attisdropped)
 		AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('update_media')
 		AND tgname='update_media_prune_nonpublic_photo_signature' AND tgenabled IN ('O','A')
-		AND tgdeferrable AND tginitdeferred AND NOT tgisinternal)`).Scan(&ready)
+		AND tgdeferrable AND tginitdeferred AND NOT tgisinternal)
+		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_media')
+		AND attname='photo_signature_epoch' AND atttypid='bigint'::regtype AND NOT attisdropped)
+		AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('accounts')
+		AND attname='updates_photo_epoch' AND atttypid='bigint'::regtype AND attnotnull AND NOT attisdropped)
+		AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('accounts')
+		AND tgname='update_account_photo_privacy_epoch' AND tgenabled IN ('O','A') AND NOT tgisinternal)`).Scan(&ready)
 	return err == nil && ready
 }
 

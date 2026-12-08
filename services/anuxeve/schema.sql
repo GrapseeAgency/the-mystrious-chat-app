@@ -2703,19 +2703,37 @@ ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v2 bytea
  CHECK(photo_signature_v2 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v2)=21));
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v3 bytea
  CHECK(photo_signature_v3 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37));
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS updates_photo_epoch bigint NOT NULL DEFAULT 0;
+ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_epoch bigint;
+
+-- Withdraw old signatures immediately without scanning or locking an author's posts.
+CREATE OR REPLACE FUNCTION update_advance_photo_privacy_epoch() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ NEW.updates_photo_epoch := OLD.updates_photo_epoch + 1;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS update_account_photo_privacy_epoch ON accounts;
+CREATE TRIGGER update_account_photo_privacy_epoch
+ BEFORE UPDATE OF private_account ON accounts
+ FOR EACH ROW WHEN (NOT OLD.private_account AND NEW.private_account)
+ EXECUTE FUNCTION update_advance_photo_privacy_epoch();
+
 -- Pending images may carry a fingerprint while their audience is unknown.
 -- On publication, retain it only for an eligible original with one attachment.
 CREATE OR REPLACE FUNCTION update_prune_nonpublic_photo_signature() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE publication_epoch bigint;
 BEGIN
- IF NOT EXISTS (
-  SELECT 1 FROM update_posts p JOIN accounts a ON a.id=p.author_id
-  WHERE p.id=NEW.post_id AND p.kind='post' AND p.audience='public'
-   AND p.deleted_at IS NULL AND p.held_at IS NULL AND NOT a.private_account
-   AND NOT EXISTS (SELECT 1 FROM update_media sibling WHERE sibling.post_id=p.id AND sibling.id<>NEW.id)
- ) THEN
-  UPDATE update_media SET photo_signature_v1=NULL,photo_signature_v2=NULL,photo_signature_v3=NULL
-   WHERE id=NEW.id AND post_id=NEW.post_id;
- END IF;
+ SELECT a.updates_photo_epoch INTO publication_epoch
+ FROM update_posts p JOIN accounts a ON a.id=p.author_id
+ WHERE p.id=NEW.post_id AND p.kind='post' AND p.audience='public'
+  AND p.deleted_at IS NULL AND p.held_at IS NULL AND NOT a.private_account
+  AND NOT EXISTS (SELECT 1 FROM update_media sibling WHERE sibling.post_id=p.id AND sibling.id<>NEW.id);
+
+ UPDATE update_media SET photo_signature_v1=NULL,photo_signature_v2=NULL,
+  photo_signature_v3=CASE WHEN publication_epoch IS NOT NULL THEN photo_signature_v3 END,
+  photo_signature_epoch=CASE WHEN photo_signature_v3 IS NOT NULL THEN publication_epoch END
+ WHERE id=NEW.id AND post_id=NEW.post_id;
  RETURN NULL;
 END;
 $$;

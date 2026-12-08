@@ -142,7 +142,10 @@ const updatesMediaPhotoJoinSQL = `CROSS JOIN LATERAL (
    CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v3,'hex')) FILTER(
      WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37),'hex') END AS photo_signature
   FROM (
-   SELECT m.mime,m.input_digest,m.photo_signature_v3 FROM update_media m
+   SELECT m.mime,m.input_digest,
+    CASE WHEN m.photo_signature_epoch=rank_author.updates_photo_epoch
+     THEN m.photo_signature_v3 END AS photo_signature_v3
+   FROM update_media m
    WHERE m.post_id=p.id AND p.kind='post' AND p.audience='public' AND NOT rank_author.private_account
    ORDER BY m.ordinal LIMIT 2
   ) attached
