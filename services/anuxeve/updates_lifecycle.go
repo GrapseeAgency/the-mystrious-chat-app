@@ -8,7 +8,6 @@ import (
 	"log"
 	"net/http"
 	"time"
-	"unicode/utf8"
 )
 
 // Give Updates its own maintenance clock so slow social cleanup cannot
@@ -109,13 +108,9 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		if d.Language != "" && !updatesLanguageRE.MatchString(d.Language) {
 			return fail(400, "Use a valid language tag.")
 		}
-		if utf8.RuneCountInString(d.Body) > 5000 || !oneOf(d.Audience, "", "public", "connections") || len(d.Media) > 8 || len(d.Topics) > 5 {
+		if !updatesTextWithin(d.Body, 5000) || !oneOf(d.Audience, "", "public", "connections") || len(d.Media) > 8 || len(d.Topics) > 5 ||
+			!validUpdatesAttachmentList(d.Media) || !validUpdatesTopicList(d.Topics) {
 			return fail(400, "Invalid draft.")
-		}
-		for _, m := range d.Media {
-			if !nativeCursorID.MatchString(m.ID) || utf8.RuneCountInString(m.Description) > 1000 {
-				return fail(400, "Invalid draft attachment.")
-			}
 		}
 	}
 	ctx := r.Context()

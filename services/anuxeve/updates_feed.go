@@ -231,7 +231,7 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 	if err = decode(w, r, &in); err != nil {
 		return err
 	}
-	if in.Topics == nil || len(*in.Topics) > 25 {
+	if in.Topics == nil || len(*in.Topics) > 25 || !validUpdatesTopicList(*in.Topics) {
 		return fail(400, "Provide up to 25 interest categories.")
 	}
 	ctx := r.Context()
@@ -464,7 +464,7 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if err = decode(w, r, &in); err != nil {
 		return err
 	}
-	if !nativeCursorID.MatchString(id) || !oneOf(in.Reason, "spam", "harassment", "inappropriate", "scam", "other") || len([]rune(in.Details)) > 500 {
+	if !nativeCursorID.MatchString(id) || !oneOf(in.Reason, "spam", "harassment", "inappropriate", "scam", "other") || !updatesTextWithin(in.Details, 500) {
 		return fail(400, "Invalid report.")
 	}
 	ctx := r.Context()

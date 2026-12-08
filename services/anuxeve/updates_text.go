@@ -8,7 +8,6 @@ import (
 	"net/http"
 	"strings"
 	"time"
-	"unicode/utf8"
 )
 
 func updatesTextReady(ctx context.Context, db *sql.DB) bool {
@@ -54,7 +53,7 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	var body string
 	if in.Body != nil {
 		body = strings.TrimSpace(*in.Body)
-		if utf8.RuneCountInString(body) > 5000 || strings.ContainsRune(body, 0) {
+		if !updatesTextWithin(body, 5000) {
 			return fail(400, "Invalid update text.")
 		}
 	}
@@ -62,7 +61,7 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	for _, patch := range in.MediaDescriptions {
 		_, duplicate := byID[patch.ID]
 		if duplicate || !nativeCursorID.MatchString(patch.ID) || patch.Description == nil ||
-			utf8.RuneCountInString(*patch.Description) > 1000 || strings.ContainsRune(*patch.Description, 0) {
+			!updatesTextWithin(*patch.Description, 1000) {
 			return fail(400, "Invalid attachment description.")
 		}
 		byID[patch.ID] = *patch.Description

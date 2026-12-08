@@ -14,6 +14,24 @@ import (
 
 const updatesPath = "/api/v2/updates"
 
+var updatesTopicRE = regexp.MustCompile(`^[a-z0-9-]{1,48}package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"regexp"
+	"strconv"
+	"strings"
+	"unicode/utf8"
+)
+
+const updatesPath = "/api/v2/updates"
+
+)
+
 var updatesLanguageRE = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$`)
 
 func (s *server) registerUpdates(m *http.ServeMux) {
@@ -156,6 +174,30 @@ type updatesPostInput struct {
 	DraftRevision *int64              `json:"draftRevision,omitempty"`
 }
 
+func updatesTextWithin(text string, max int) bool {
+	return !strings.ContainsRune(text, 0) && utf8.RuneCountInString(text) <= max
+}
+
+func validUpdatesAttachmentList(media []updatesMediaInput) bool {
+	seen := make(map[string]bool, len(media))
+	for _, m := range media {
+		if !nativeCursorID.MatchString(m.ID) || seen[m.ID] || !updatesTextWithin(m.Description, 1000) {
+			return false
+		}
+		seen[m.ID] = true
+	}
+	return true
+}
+
+func validUpdatesTopicList(topics []string) bool {
+	for _, topic := range topics {
+		if !updatesTopicRE.MatchString(topic) {
+			return false
+		}
+	}
+	return true
+}
+
 func updatesTopicCheck(ctx context.Context, tx *sql.Tx, id string) error {
 	var ok bool
 	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM update_topics WHERE slug=$1 AND enabled)", id).Scan(&ok); err != nil {
@@ -184,7 +226,8 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		in.Kind = "post"
 	}
 	if !clientIDRE.MatchString(in.ClientID) || !oneOf(in.Audience, "public", "connections") ||
-		!oneOf(in.Kind, "post", "reply", "quote", "repost") || utf8.RuneCountInString(in.Body) > 5000 || len(in.Media) > 8 || len(in.Topics) > 5 ||
+		!oneOf(in.Kind, "post", "reply", "quote", "repost") || !updatesTextWithin(in.Body, 5000) || len(in.Media) > 8 || len(in.Topics) > 5 ||
+		!validUpdatesAttachmentList(in.Media) || !validUpdatesTopicList(in.Topics) ||
 		((in.Kind == "reply") != (in.ParentID != "")) || ((in.Kind == "quote" || in.Kind == "repost") != (in.OriginalID != "")) ||
 		(in.Kind == "repost" && (in.Body != "" || len(in.Media) > 0 || len(in.Topics) > 0)) ||
 		(in.Kind != "repost" && in.Body == "" && len(in.Media) == 0) {
@@ -290,9 +333,6 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	for ordinal, m := range in.Media {
-		if !nativeCursorID.MatchString(m.ID) || utf8.RuneCountInString(m.Description) > 1000 {
-			return fail(400, "Invalid media description or ID.")
-		}
 		result, err := tx.ExecContext(ctx, `UPDATE update_media SET post_id=$1,ordinal=$2,description=$3
    WHERE id=$4 AND owner_id=$5 AND post_id IS NULL AND created_at>now()-interval '1 day'`, id, ordinal, m.Description, m.ID, owner)
 		if err != nil {
