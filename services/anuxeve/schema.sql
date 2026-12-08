@@ -2796,4 +2796,25 @@ CREATE TRIGGER update_index_account_change AFTER UPDATE OF private_account ON ac
  EXECUTE FUNCTION update_index_account_change();
 
 ALTER TABLE update_feed_preferences ADD COLUMN IF NOT EXISTS rank_revision bigint NOT NULL DEFAULT 0;
+ALTER TABLE update_feed_preferences ADD COLUMN IF NOT EXISTS record_feed_impressions boolean NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS update_feed_impressions (
+ viewer_id text REFERENCES accounts(id) ON DELETE CASCADE,
+ post_id text REFERENCES update_posts(id) ON DELETE CASCADE,
+ snapshot_id text NOT NULL,
+ position smallint NOT NULL CHECK(position BETWEEN 1 AND 300),
+ rank_version text NOT NULL,
+ shown_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(viewer_id,snapshot_id,position)
+);
+CREATE INDEX IF NOT EXISTS update_feed_impressions_expiry ON update_feed_impressions(shown_at);
+CREATE INDEX IF NOT EXISTS update_feed_impressions_attribution ON update_feed_impressions(viewer_id,post_id,shown_at DESC);
+CREATE TABLE IF NOT EXISTS update_feed_outcomes(
+ viewer_id text NOT NULL,
+ snapshot_id text NOT NULL,
+ position smallint NOT NULL,
+ action text CHECK(action IN ('nod','save','reply','repost','hide','not-interested','report')),
+ observed_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(viewer_id,snapshot_id,position,action),
+ FOREIGN KEY(viewer_id,snapshot_id,position) REFERENCES update_feed_impressions(viewer_id,snapshot_id,position) ON DELETE CASCADE
+);
 COMMIT;

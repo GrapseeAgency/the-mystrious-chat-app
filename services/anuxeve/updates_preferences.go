@@ -12,13 +12,14 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	}
 	if r.Method == "GET" {
 		return s.updatesResponse(w, r, owner, `SELECT coalesce((SELECT jsonb_build_object(
-  'languages',languages,'learnFromActivity',learn_from_activity) FROM update_feed_preferences WHERE viewer_id=$1),
-  '{"languages":[],"learnFromActivity":true}'::jsonb)`)
+  'languages',languages,'learnFromActivity',learn_from_activity,'recordFeedImpressions',record_feed_impressions) FROM update_feed_preferences WHERE viewer_id=$1),
+  '{"languages":[],"learnFromActivity":true,"recordFeedImpressions":false}'::jsonb)`)
 	}
 	var in struct {
 		Languages         *[]string `json:"languages"`
 		LearnFromActivity *bool     `json:"learnFromActivity"`
 		Reset             bool      `json:"resetLearning"`
+		RecordImpressions *bool     `json:"recordFeedImpressions"`
 	}
 	if err = decode(w, r, &in); err != nil {
 		return err
@@ -60,9 +61,20 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner); err != nil {
 		return err
 	}
+	var recording bool
+	if err = tx.QueryRowContext(ctx, `UPDATE update_feed_preferences SET record_feed_impressions=
+  CASE WHEN NOT learn_from_activity THEN false ELSE coalesce($2::boolean,record_feed_impressions) END
+  WHERE viewer_id=$1 RETURNING record_feed_impressions`, owner, in.RecordImpressions).Scan(&recording); err != nil {
+		return err
+	}
+	if !recording || in.Reset {
+		if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_impressions WHERE viewer_id=$1", owner); err != nil {
+			return err
+		}
+	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"languages": chosen, "learnFromActivity": *in.LearnFromActivity})
+	respond(w, 200, map[string]any{"languages": chosen, "learnFromActivity": *in.LearnFromActivity, "recordFeedImpressions": recording})
 	return nil
 }

@@ -697,7 +697,7 @@ func main(){
     AND to_regprocedure('update_refresh_discovery(text)') IS NOT NULL
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
-      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors']) AS required(name) WHERE to_regclass(required.name) IS NULL)
+      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors','update_feed_impressions','update_feed_outcomes']) AS required(name) WHERE to_regclass(required.name) IS NULL)
     AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')`).Scan(&s.updatesEnabled)
   cancel()
   if s.updatesEnabled{

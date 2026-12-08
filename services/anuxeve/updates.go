@@ -22,7 +22,10 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		handler endpoint
 	}{
 		{"GET " + updatesPath + "/feed", s.updatesFeed},
+		{"POST " + updatesPath + "/feed/impressions", s.updatesObserveFeed},
 		{"GET " + updatesPath + "/topics", s.updatesTopics},
+		{"GET " + updatesPath + "/search", s.updatesSearch},
+		{"GET " + updatesPath + "/trends", s.updatesTrends},
 		{"GET " + updatesPath + "/interests", s.updatesInterests},
 		{"GET " + updatesPath + "/preferences", s.updatesPreferences},
 		{"PUT " + updatesPath + "/preferences", s.updatesPreferences},
@@ -91,6 +94,12 @@ func (s *server) updatesResponse(w http.ResponseWriter, r *http.Request, owner, 
 	}
 	if err = tx.Commit(); err != nil {
 		return err
+	}
+	if r.URL.Path == updatesPath+"/feed" {
+		raw, err = s.signUpdatesFeed(owner, raw)
+		if err != nil {
+			return err
+		}
 	}
 	respond(w, 200, raw)
 	return nil
@@ -273,6 +282,11 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	if target != "" && oneOf(in.Kind, "reply", "repost") {
+		if err = observeUpdatesOutcome(ctx, tx, owner, target, in.Kind); err != nil {
+			return err
+		}
+	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
@@ -339,13 +353,19 @@ func (s *server) updatesReplies(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	if r.URL.Query().Get("order") == "relevant" {
+		return s.updatesRelevantReplies(w, r, owner)
+	}
+	if order := r.URL.Query().Get("order"); order != "" && order != "latest" {
+		return fail(400, "Unknown reply order.")
+	}
 	before, err := updatesBefore(r)
 	if err != nil {
 		return err
 	}
 	return s.updatesResponse(w, r, owner, `WITH pg AS (
  SELECT p.seq,`+updatesProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
-  WHERE p.parent_id=$2 AND p.seq<$3 AND `+updatesReadable+` ORDER BY p.seq DESC LIMIT 31
+  WHERE p.parent_id=$2 AND p.seq<$3 AND `+updatesFeedEligible+` ORDER BY p.seq DESC LIMIT 31
  ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) shown),'[]'::jsonb),
  'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT seq::text FROM pg ORDER BY seq DESC OFFSET 29 LIMIT 1) END)
  WHERE update_visible($1,$2) AND EXISTS(SELECT 1 FROM update_posts WHERE id=$2 AND kind NOT IN ('repost','reply'))`, r.PathValue("post"), before)

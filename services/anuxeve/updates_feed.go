@@ -126,6 +126,10 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
    JOIN update_posts p ON p.id=e.id JOIN accounts a ON a.id=p.author_id
    WHERE e.pos>$3 AND `+updatesFeedEligible+` ORDER BY e.pos LIMIT 31
  ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
+ 'measureSlots',CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences
+  WHERE viewer_id=$1 AND learn_from_activity AND record_feed_impressions)
+ THEN (SELECT jsonb_agg(jsonb_build_object('postId',item->>'id','position',pos) ORDER BY pos)
+   FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) measured) END,
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) visible),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pos FROM pg ORDER BY pos OFFSET 29 LIMIT 1) END)
  FROM snap`, id, after)
@@ -295,6 +299,7 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
+	var added sql.Result
 	if *in.Enabled {
 		var visible bool
 		if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.id=$2 AND `+updatesReadable+`)`, owner, id).Scan(&visible); err != nil {
@@ -303,7 +308,7 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 		if !visible {
 			return fail(404, "Update unavailable.")
 		}
-		_, err = tx.ExecContext(ctx, `INSERT INTO update_signals(viewer_id,post_id,kind,learning_eligible)
+		added, err = tx.ExecContext(ctx, `INSERT INTO update_signals(viewer_id,post_id,kind,learning_eligible)
  SELECT $1,$2,$3,coalesce((SELECT learn_from_activity FROM update_feed_preferences WHERE viewer_id=$1),true)
  ON CONFLICT DO NOTHING`, owner, id, kind)
 	} else {
@@ -311,6 +316,17 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 	}
 	if err != nil {
 		return err
+	}
+	if added != nil {
+		n, e := added.RowsAffected()
+		if e != nil {
+			return e
+		}
+		if n > 0 {
+			if err = observeUpdatesOutcome(ctx, tx, owner, id, kind); err != nil {
+				return err
+			}
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err
@@ -361,6 +377,7 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 		return fail(404, "Update unavailable.")
 	}
 	var existingReason, existingDetails string
+	inserted := false
 	err = tx.QueryRowContext(ctx, "SELECT reason,details FROM update_reports WHERE reporter_id=$1 AND post_id=$2", owner, id).Scan(&existingReason, &existingDetails)
 	if err == nil {
 		if existingReason != in.Reason || existingDetails != in.Details {
@@ -375,9 +392,15 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 			return fail(429, "Report limit reached.")
 		}
 		_, err = tx.ExecContext(ctx, "INSERT INTO update_reports(reporter_id,post_id,reason,details) VALUES($1,$2,$3,$4)", owner, id, in.Reason, in.Details)
+		inserted = err == nil
 	}
 	if err != nil {
 		return err
+	}
+	if inserted {
+		if err = observeUpdatesOutcome(ctx, tx, owner, id, "report"); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err

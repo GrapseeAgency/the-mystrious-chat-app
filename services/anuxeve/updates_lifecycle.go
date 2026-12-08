@@ -11,6 +11,8 @@ import (
 
 func (s *server) pruneUpdates(ctx context.Context) {
 	for _, q := range []string{
+		`DELETE FROM update_feed_impressions WHERE (viewer_id,snapshot_id,position) IN(SELECT viewer_id,snapshot_id,position FROM update_feed_impressions
+    WHERE shown_at<now()-interval '30 days' ORDER BY shown_at LIMIT 2500 FOR UPDATE SKIP LOCKED)`,
 		`DELETE FROM update_feed_pages WHERE id IN (SELECT id FROM update_feed_pages WHERE expires_at<now()
    ORDER BY expires_at LIMIT 1000 FOR UPDATE SKIP LOCKED)`,
 		`DELETE FROM update_media WHERE id IN (SELECT id FROM update_media WHERE post_id IS NULL AND created_at<now()-interval '1 day'
@@ -178,6 +180,7 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	for _, q := range []string{
 		"DELETE FROM update_drafts WHERE owner_id=$1",
 		"DELETE FROM update_feed_pages WHERE viewer_id=$1",
+		"DELETE FROM update_feed_impressions WHERE viewer_id=$1 OR post_id IN(SELECT id FROM update_posts WHERE author_id=$1)",
 		"DELETE FROM update_discovery_docs WHERE author_id=$1",
 		"DELETE FROM update_interests WHERE viewer_id=$1",
 		"DELETE FROM update_feed_preferences WHERE viewer_id=$1",
