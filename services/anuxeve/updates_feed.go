@@ -18,54 +18,6 @@ const updatesFeedProjection = updatesProjection + ` || jsonb_build_object(
    AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
   ORDER BY rp.seq DESC LIMIT 1))`
 
-const updatesRankedIDs = `
-WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
- signals AS MATERIALIZED (
-  SELECT x.kind,x.post_id,exp(-extract(epoch FROM (now()-x.changed_at))/864000.0) AS age_weight
-  FROM update_signals x WHERE x.viewer_id=$1 AND x.kind IN ('nod','save','not-interested') AND x.learning_eligible
-   AND x.changed_at>greatest(now()-interval '30 days',
-    coalesce((SELECT learning_reset_at FROM update_feed_preferences WHERE viewer_id=$1),'-infinity'))
-   AND coalesce((SELECT learn_from_activity FROM update_feed_preferences WHERE viewer_id=$1),true)
-   AND update_visible($1,x.post_id)
-  ORDER BY x.changed_at DESC LIMIT 400
- ), affinities AS (
-  SELECT t.topic, greatest(-4,least(4,sum(s.age_weight * CASE s.kind WHEN 'not-interested' THEN -1.7 WHEN 'save' THEN 1.3 ELSE 0.8 END))) AS affinity
-  FROM signals s JOIN update_post_topics t ON t.post_id=s.post_id GROUP BY t.topic
- ), preferred AS (
-  SELECT topic FROM explicit_topics UNION SELECT topic FROM affinities WHERE affinity>0.5
- ), followed AS (
-  SELECT p.id FROM update_follows f
-  CROSS JOIN LATERAL (SELECT up.id,up.seq FROM update_posts up WHERE up.author_id=f.author_id
-   AND up.kind<>'reply' AND up.deleted_at IS NULL AND up.held_at IS NULL ORDER BY up.seq DESC LIMIT 12) p
-  WHERE f.viewer_id=$1 ORDER BY p.seq DESC LIMIT 250
- ), topical AS (
-  SELECT t.post_id AS id FROM preferred i JOIN update_post_topics t ON t.topic=i.topic
-  JOIN update_posts p ON p.id=t.post_id
-  WHERE p.audience='public' AND p.kind IN ('post','quote') AND p.deleted_at IS NULL AND p.held_at IS NULL
-   AND p.created_at>now()-interval '21 days' ORDER BY p.seq DESC LIMIT 450
- ), recent AS (
-  SELECT id FROM update_posts WHERE audience='public' AND kind IN ('post','quote') AND deleted_at IS NULL AND held_at IS NULL
-   AND created_at>now()-interval '7 days' ORDER BY seq DESC LIMIT 250
- ), candidates AS (
-  SELECT id FROM followed UNION SELECT id FROM topical UNION SELECT id FROM recent
- ), scored AS (
-  SELECT p.id,p.author_id,p.seq,
-   (6*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0)
-    +CASE WHEN EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2.5 ELSE 0 END
-    +CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences pf,unnest(pf.languages) lg(tag)
-       WHERE pf.viewer_id=$1 AND (p.language=lg.tag OR split_part(p.language,'-',1)=split_part(lg.tag,'-',1))) THEN 1.4 ELSE 0 END
-    +coalesce((SELECT greatest(-5,least(7,sum(coalesce(af.affinity,0)
-      +CASE WHEN et.topic IS NOT NULL THEN 2.5 ELSE 0 END)))
-     FROM update_post_topics pt LEFT JOIN affinities af ON af.topic=pt.topic
-     LEFT JOIN explicit_topics et ON et.topic=pt.topic WHERE pt.post_id=p.id),0)) AS score
-  FROM candidates c JOIN update_posts p ON p.id=c.id WHERE ` + updatesFeedEligible + `
- ), spread AS (
-  SELECT *,row_number() OVER (PARTITION BY author_id ORDER BY score DESC,seq DESC) AS author_place FROM scored
- ), picked AS (
-  SELECT id,seq,score-1.4*(author_place-1) AS final_score
-  FROM spread WHERE author_place<=12 ORDER BY final_score DESC,seq DESC LIMIT 300
- ) SELECT coalesce(array_agg(id ORDER BY final_score DESC,seq DESC),ARRAY[]::text[]) FROM picked`
-
 func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
@@ -114,6 +66,13 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 		ctx := r.Context()
+		semantic := "{}"
+		var rankRevision int64
+		if s.updatesEmbedder != nil {
+			if e := s.db.QueryRowContext(ctx, "SELECT coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)", owner).Scan(&rankRevision); e == nil {
+				semantic = s.updatesSemanticIDs(ctx, owner)
+			}
+		}
 		tx, err := s.db.BeginTx(ctx, nil)
 		if err != nil {
 			return err
@@ -134,8 +93,26 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
     (SELECT id FROM update_feed_pages WHERE expires_at<now() ORDER BY expires_at LIMIT 64 FOR UPDATE SKIP LOCKED)`); err != nil {
 			return err
 		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_pages(viewer_id,id,ids,expires_at)
-   SELECT $1,$2,(`+updatesRankedIDs+`),now()+interval '20 minutes'`, owner, id); err != nil {
+		if semantic != "{}" {
+			var current int64
+			if err = tx.QueryRowContext(ctx, "SELECT coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)", owner).Scan(&current); err != nil {
+				return err
+			}
+			if current != rankRevision {
+				semantic = "{}"
+			}
+		}
+		candidates, err := loadUpdatesCandidates(ctx, tx, owner, semantic)
+		if err != nil {
+			return err
+		}
+		selected, err := json.Marshal(selectUpdatesSlate(candidates, 300))
+		if err != nil {
+			return err
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_pages(viewer_id,id,ids,expires_at,rank_version)
+    SELECT $1,$2,ARRAY(SELECT jsonb_array_elements_text($3::jsonb)),now()+interval '20 minutes',$4`,
+			owner, id, string(selected), updatesRankVersion); err != nil {
 			return err
 		}
 		if err = tx.Commit(); err != nil {
@@ -143,12 +120,12 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	return s.updatesResponse(w, r, owner, `WITH snap AS (
-  SELECT ids FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
+  SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
  ), pg AS (
   SELECT e.pos,`+updatesFeedProjection+` AS item FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
    JOIN update_posts p ON p.id=e.id JOIN accounts a ON a.id=p.author_id
    WHERE e.pos>$3 AND `+updatesFeedEligible+` ORDER BY e.pos LIMIT 31
- ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,
+ ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) visible),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pos FROM pg ORDER BY pos OFFSET 29 LIMIT 1) END)
  FROM snap`, id, after)
@@ -202,6 +179,10 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 		if _, err = tx.ExecContext(ctx, "INSERT INTO update_interests(viewer_id,topic) VALUES($1,$2) ON CONFLICT DO NOTHING", owner, t); err != nil {
 			return err
 		}
+	}
+	if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,rank_revision) VALUES($1,1)
+  ON CONFLICT(viewer_id) DO UPDATE SET rank_revision=update_feed_preferences.rank_revision+1`, owner); err != nil {
+		return err
 	}
 	if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner); err != nil {
 		return err

@@ -50,10 +50,10 @@ func (s *server) updatesPreferences(w http.ResponseWriter, r *http.Request) erro
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
-	_, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,languages,learn_from_activity,learning_reset_at)
- VALUES($1,coalesce(string_to_array(nullif($2,''),','),ARRAY[]::text[]),$3,CASE WHEN $4 OR NOT $3 THEN clock_timestamp() ELSE '-infinity' END)
+	_, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,languages,learn_from_activity,learning_reset_at,rank_revision)
+ VALUES($1,coalesce(string_to_array(nullif($2,''),','),ARRAY[]::text[]),$3,CASE WHEN $4 OR NOT $3 THEN clock_timestamp() ELSE '-infinity' END,1)
  ON CONFLICT(viewer_id) DO UPDATE SET languages=excluded.languages,learn_from_activity=excluded.learn_from_activity,
- learning_reset_at=greatest(update_feed_preferences.learning_reset_at,excluded.learning_reset_at)`, owner, strings.Join(chosen, ","), *in.LearnFromActivity, in.Reset)
+ rank_revision=update_feed_preferences.rank_revision+1,learning_reset_at=greatest(update_feed_preferences.learning_reset_at,excluded.learning_reset_at)`, owner, strings.Join(chosen, ","), *in.LearnFromActivity, in.Reset)
 	if err != nil {
 		return err
 	}

@@ -27,6 +27,7 @@ var migrations embed.FS
 
 type server struct {
  updatesEnabled bool
+ updatesEmbedder *updatesEmbedder
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
@@ -693,12 +694,16 @@ func main(){
  if os.Getenv("ANUXEVE_UPDATES_ENABLED")=="true"{
   c,cancel:=context.WithTimeout(context.Background(),3*time.Second)
   err:=db.QueryRowContext(c,`SELECT to_regprocedure('update_visible(text,text)') IS NOT NULL
+    AND to_regprocedure('update_refresh_discovery(text)') IS NOT NULL
     AND NOT EXISTS(SELECT 1 FROM unnest(ARRAY['update_posts','update_media','update_topics','update_interests',
       'update_post_topics','update_follows','update_mutes','update_signals','update_reports','update_feed_pages',
-      'update_drafts','update_feed_preferences']) AS required(name) WHERE to_regclass(required.name) IS NULL)
+      'update_drafts','update_feed_preferences','update_discovery_docs','update_topic_aliases','update_topic_vectors']) AS required(name) WHERE to_regclass(required.name) IS NULL)
     AND EXISTS(SELECT 1 FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='update_media' AND column_name='poster')`).Scan(&s.updatesEnabled)
   cancel()
-  if s.updatesEnabled{s.updatesVideoSlots=make(chan struct{},1)}
+  if s.updatesEnabled{
+   s.updatesVideoSlots=make(chan struct{},1)
+   s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
+  }
   if err!=nil||!s.updatesEnabled{log.Print("Updates unavailable until its schema is ready")}
  }
  s.accountDeletionIntake=os.Getenv("ANUXEVE_ACCOUNT_DELETION_INTAKE")=="true"
@@ -728,6 +733,7 @@ func main(){
  go s.runNativeGroupCallExpiry(stop)
  go s.runNativeRingQueueExpiry(stop)
  go s.maintenance(stop)
+ if s.updatesEnabled{go s.runUpdatesIndex(stop)}
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")
  if err=httpServer.ListenAndServe();!errors.Is(err,http.ErrServerClosed){log.Fatal("HTTP server failed")}

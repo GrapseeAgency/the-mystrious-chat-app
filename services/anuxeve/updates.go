@@ -263,6 +263,11 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	if in.Audience == "public" && oneOf(in.Kind, "post", "quote") {
+		if _, err = tx.ExecContext(ctx, "SELECT update_refresh_discovery($1)", id); err != nil {
+			return err
+		}
+	}
 	if in.DraftRevision != nil {
 		if _, err = tx.ExecContext(ctx, "UPDATE update_drafts SET revision=revision+1,payload=NULL,changed_at=now() WHERE owner_id=$1", owner); err != nil {
 			return err

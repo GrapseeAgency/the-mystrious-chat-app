@@ -178,6 +178,7 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	for _, q := range []string{
 		"DELETE FROM update_drafts WHERE owner_id=$1",
 		"DELETE FROM update_feed_pages WHERE viewer_id=$1",
+		"DELETE FROM update_discovery_docs WHERE author_id=$1",
 		"DELETE FROM update_interests WHERE viewer_id=$1",
 		"DELETE FROM update_feed_preferences WHERE viewer_id=$1",
 		"DELETE FROM update_follows WHERE viewer_id=$1 OR author_id=$1",

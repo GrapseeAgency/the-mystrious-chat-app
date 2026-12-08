@@ -1,0 +1,197 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"math"
+)
+
+const updatesRankVersion = "blend-v2"
+
+const updatesCandidateRows = `
+WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
+ signals AS MATERIALIZED (
+  SELECT x.kind,x.post_id,exp(-extract(epoch FROM (now()-x.changed_at))/864000.0) AS age_weight
+  FROM update_signals x WHERE x.viewer_id=$1 AND x.kind IN ('nod','save','not-interested') AND x.learning_eligible
+   AND x.changed_at>greatest(now()-interval '30 days',
+    coalesce((SELECT learning_reset_at FROM update_feed_preferences WHERE viewer_id=$1),'-infinity'))
+   AND coalesce((SELECT learn_from_activity FROM update_feed_preferences WHERE viewer_id=$1),true)
+   AND update_visible($1,x.post_id)
+  ORDER BY x.changed_at DESC,x.post_id,x.kind LIMIT 400
+ ), affinities AS (
+  SELECT t.topic, greatest(-4,least(4,sum(s.age_weight * CASE s.kind WHEN 'not-interested' THEN -1.7 WHEN 'save' THEN 1.3 ELSE 0.8 END))) AS affinity
+  FROM signals s JOIN update_post_topics t ON t.post_id=s.post_id GROUP BY t.topic
+ ), preferred AS (
+  SELECT topic,max(priority) AS priority FROM (
+   SELECT topic,5::double precision AS priority FROM explicit_topics
+   UNION ALL SELECT topic,affinity FROM affinities WHERE affinity>0.5
+  ) p GROUP BY topic ORDER BY priority DESC,topic LIMIT 25
+ ), followed AS (
+  SELECT sub.id,'following' AS origin FROM update_follows f
+  CROSS JOIN LATERAL (SELECT p.id,p.seq FROM update_posts p WHERE p.author_id=f.author_id
+   AND p.kind<>'reply' AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND ` + updatesFeedEligible + `
+   ORDER BY p.seq DESC LIMIT 10) sub
+  WHERE f.viewer_id=$1 ORDER BY sub.seq DESC LIMIT 160
+ ), topic_pool AS (
+  SELECT t.id,t.seq,i.topic FROM preferred i CROSS JOIN LATERAL (
+   SELECT p.id,p.seq FROM update_post_topics x JOIN update_posts p ON p.id=x.post_id
+   JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+   WHERE x.topic=i.topic AND p.audience='public' AND p.kind IN ('post','quote')
+    AND p.deleted_at IS NULL AND p.held_at IS NULL AND p.created_at>now()-interval '30 days'
+    AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 18
+  ) t
+ ), topical AS (
+  SELECT id,'topic' AS origin FROM topic_pool GROUP BY id ORDER BY max(seq) DESC LIMIT 200
+ ), fresh AS (
+  SELECT p.id,'new-author' AS origin FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND p.created_at>now()-interval '7 days' AND p.author_id<>$1 AND NOT EXISTS(
+    SELECT 1 FROM update_follows reach WHERE reach.author_id=p.author_id OFFSET 19 LIMIT 1)
+   AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 75
+ ), recent AS (
+  SELECT p.id,'public' AS origin FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  WHERE p.audience='public' AND p.kind IN ('post','quote') AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND p.created_at>now()-interval '30 days' AND ` + updatesFeedEligible + ` ORDER BY p.seq DESC LIMIT 220
+ ), lexical AS (
+  SELECT d.post_id AS id,'lexical' AS origin
+  FROM preferred i JOIN update_topic_aliases alias ON alias.topic=i.topic
+   CROSS JOIN LATERAL (
+    SELECT d.post_id,d.seq FROM update_discovery_docs d JOIN update_posts p ON p.id=d.post_id
+     JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+    WHERE d.terms @@ phraseto_tsquery('simple',alias.term) AND p.audience='public'
+     AND d.published_at>now()-interval '30 days' AND ` + updatesFeedEligible + `
+    ORDER BY d.seq DESC LIMIT 9
+   ) d
+  GROUP BY d.post_id ORDER BY max(d.seq) DESC LIMIT 100
+ ), sources AS (
+  SELECT * FROM followed UNION ALL SELECT * FROM topical UNION ALL SELECT * FROM fresh UNION ALL SELECT * FROM recent UNION ALL SELECT * FROM lexical
+  UNION ALL SELECT p.id,'meaning' AS origin FROM unnest($2::text[]) AS semantic(id)
+    JOIN update_posts p ON p.id=semantic.id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+    WHERE p.audience='public' AND p.kind IN ('post','quote') AND ` + updatesFeedEligible + `
+ ), candidates AS (
+  SELECT id,bool_or(origin='following') AS in_network,bool_or(origin='new-author') AS emerging,
+   bool_or(origin='meaning') AS semantic,bool_or(origin='lexical') AS term_match FROM sources GROUP BY id
+ )
+ SELECT p.id,p.author_id,coalesce(o.author_id,p.author_id),p.seq,
+  CASE WHEN p.kind='repost' THEN p.original_id ELSE p.id END,
+  CASE WHEN char_length(coalesce(o.body,p.body))>=60 THEN md5(trim(regexp_replace(lower(coalesce(o.body,p.body)),'[[:space:]]+',' ','g'))) ELSE '' END,
+  coalesce((SELECT jsonb_agg(pt.topic ORDER BY pt.topic) FROM update_post_topics pt
+   WHERE pt.post_id=coalesce(o.id,p.id)),'[]'::jsonb),
+  c.emerging,
+  (6*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0)
+   + CASE WHEN c.in_network THEN 2.5 ELSE 0 END
+   + CASE WHEN c.semantic THEN 2.4 ELSE 0 END
+   + CASE WHEN c.term_match THEN 1.8 ELSE 0 END
+   + CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences pf,unnest(pf.languages) lg(tag)
+    WHERE pf.viewer_id=$1 AND split_part(coalesce(o.language,p.language),'-',1)=split_part(lg.tag,'-',1)) THEN 1.4 ELSE 0 END
+   + coalesce((SELECT greatest(-5,least(7,sum(coalesce(af.affinity,0)
+      + CASE WHEN et.topic IS NOT NULL THEN 2.5 ELSE 0 END))) FROM update_post_topics pt
+    LEFT JOIN affinities af ON af.topic=pt.topic LEFT JOIN explicit_topics et ON et.topic=pt.topic
+    WHERE pt.post_id=coalesce(o.id,p.id)),0))::double precision
+ FROM candidates c JOIN update_posts p ON p.id=c.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
+ WHERE ` + updatesFeedEligible
+
+type updatesCandidate struct {
+	id, actor, author, canonical, fingerprint string
+	seq                                       int64
+	topics                                    []string
+	emerging                                  bool
+	score                                     float64
+}
+
+func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray string) ([]updatesCandidate, error) {
+	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make([]updatesCandidate, 0, 320)
+	for rows.Next() {
+		var c updatesCandidate
+		var topics []byte
+		if err = rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score); err != nil {
+			return nil, err
+		}
+		if err = json.Unmarshal(topics, &c.topics); err != nil {
+			return nil, err
+		}
+		out = append(out, c)
+	}
+	return out, rows.Err()
+}
+
+// Page selection is deterministic, limits repeats from both the reposter and
+// original author, and never uses diversity as a replacement for eligibility.
+func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
+	if limit > 300 {
+		limit = 300
+	}
+	result := make([]string, 0, limit)
+	seenItem := map[string]bool{}
+	seenText := map[string]bool{}
+	authorTotal := map[string]int{}
+	authors, topics := map[string]int{}, map[string]int{}
+	previousAuthor := ""
+	for len(result) < limit {
+		pageSlot := len(result) % 30
+		if pageSlot == 0 {
+			clear(authors)
+			clear(topics)
+		}
+		pick := -1
+		pickScore := math.Inf(-1)
+		explore := -1
+		exploreScore := math.Inf(-1)
+		for i, c := range candidates {
+			if seenItem[c.canonical] || c.fingerprint != "" && seenText[c.fingerprint] || math.IsNaN(c.score) || math.IsInf(c.score, 0) {
+				continue
+			}
+			// Penalize repetition instead of dropping every remaining candidate when inventory is thin.
+			penalty := float64(authors[c.author])*1.25 + float64(authorTotal[c.author])*0.13
+			if c.actor != c.author {
+				penalty += float64(authors[c.actor]) * 0.55
+			}
+			if c.author == previousAuthor {
+				penalty += 1.35
+			}
+			maxTopic := 0
+			for _, t := range c.topics {
+				if topics[t] > maxTopic {
+					maxTopic = topics[t]
+				}
+			}
+			adjusted := c.score - penalty - 0.42*float64(maxTopic)
+			if pick < 0 || adjusted > pickScore || adjusted == pickScore && c.seq > candidates[pick].seq {
+				pick, pickScore = i, adjusted
+			}
+			if c.emerging && authors[c.author] == 0 && (explore < 0 || adjusted > exploreScore || adjusted == exploreScore && c.seq > candidates[explore].seq) {
+				explore, exploreScore = i, adjusted
+			}
+		}
+		if pick < 0 {
+			break
+		}
+		// A limited fresh-creator slot is only used if its best candidate remains competitive.
+		if (pageSlot == 6 || pageSlot == 17) && explore >= 0 && exploreScore >= pickScore-1.6 {
+			pick = explore
+		}
+		c := candidates[pick]
+		seenItem[c.canonical] = true
+		if c.fingerprint != "" {
+			seenText[c.fingerprint] = true
+		}
+		authors[c.author]++
+		authorTotal[c.author]++
+		if c.actor != c.author {
+			authors[c.actor]++
+		}
+		for _, t := range c.topics {
+			topics[t]++
+		}
+		previousAuthor = c.author
+		result = append(result, c.id)
+	}
+	return result
+}

@@ -2699,4 +2699,101 @@ CREATE TABLE IF NOT EXISTS update_feed_preferences (
 ALTER TABLE update_signals ADD COLUMN IF NOT EXISTS learning_eligible boolean NOT NULL DEFAULT true;
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS poster bytea CHECK(octet_length(poster) BETWEEN 1 AND 262144);
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS duration_ms integer CHECK(duration_ms BETWEEN 1 AND 45250);
+ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS rank_version text NOT NULL DEFAULT 'rules-v1';
+CREATE INDEX IF NOT EXISTS update_follows_author_reach ON update_follows(author_id,viewer_id);
+-- The public discovery corpus is separate from the source-of-truth post tables.
+-- It has no audience grants, and every candidate is re-authorized before serving.
+CREATE TABLE IF NOT EXISTS update_discovery_docs (
+ post_id text PRIMARY KEY REFERENCES update_posts(id) ON DELETE CASCADE,
+ author_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ seq bigint NOT NULL,
+ language text,
+ published_at timestamptz NOT NULL,
+ document text NOT NULL CHECK(char_length(document)<=9000),
+ terms tsvector GENERATED ALWAYS AS (to_tsvector('simple',document)) STORED,
+ vector real[],
+ model text,
+ embedded_at timestamptz,
+ CHECK((vector IS NULL)=(model IS NULL)),
+ CHECK(vector IS NULL OR (array_ndims(vector)=1 AND cardinality(vector)=384))
+);
+CREATE INDEX IF NOT EXISTS update_discovery_docs_author ON update_discovery_docs(author_id);
+CREATE INDEX IF NOT EXISTS update_discovery_docs_terms ON update_discovery_docs USING gin(terms);
+CREATE INDEX IF NOT EXISTS update_discovery_docs_recent ON update_discovery_docs(seq DESC);
+CREATE INDEX IF NOT EXISTS update_discovery_docs_model ON update_discovery_docs(model,seq DESC) WHERE vector IS NOT NULL;
+CREATE TABLE IF NOT EXISTS update_topic_aliases(
+ topic text REFERENCES update_topics(slug),
+ term text CHECK(char_length(term) BETWEEN 2 AND 96),
+ PRIMARY KEY(topic,term)
+);
+INSERT INTO update_topic_aliases(topic,term) VALUES
+ ('photography','film photography'),('photography','camera'),('photography','darkroom'),('photography','ফটোগ্রাফি'),('photography','ছবি তোলা'),
+ ('art-design','typography'),('art-design','illustration'),('art-design','graphic design'),('art-design','চিত্রকলা'),('art-design','নকশা'),
+ ('technology','software'),('technology','programming'),('technology','কম্পিউটার'),('technology','প্রযুক্তি'),
+ ('science','physics'),('science','biology'),('science','বিজ্ঞান'),('science','পদার্থবিজ্ঞান'),
+ ('music','song'),('music','concert'),('music','সংগীত'),('music','গান'),
+ ('books','novel'),('books','book'),('books','বই'),('books','উপন্যাস'),
+ ('food','recipe'),('food','cooking'),('food','রান্না'),('food','খাবার'),
+ ('sports','cricket'),('sports','football'),('sports','ক্রিকেট'),('sports','ফুটবল'),
+ ('travel','travel'),('travel','journey'),('travel','ভ্রমণ'),('travel','ভ্রমণকাহিনি'),
+ ('city-life','street life'),('city-life','neighbourhood'),('city-life','নগরজীবন'),('city-life','শহর')
+ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS update_topic_vectors(
+ topic text REFERENCES update_topics(slug) ON DELETE CASCADE,
+ model text,
+ vector real[] NOT NULL CHECK(array_ndims(vector)=1 AND cardinality(vector)=384),
+ PRIMARY KEY(topic,model)
+);
+
+CREATE OR REPLACE FUNCTION update_refresh_discovery(target text)
+RETURNS void LANGUAGE plpgsql AS $update_index$
+DECLARE source record;
+ subject text;
+BEGIN
+ SELECT a.id INTO subject FROM accounts a JOIN update_posts p ON p.author_id=a.id WHERE p.id=target FOR SHARE OF a;
+ SELECT p.id,p.author_id,p.seq,p.language,p.created_at,
+   left(concat_ws(' ',p.body,(SELECT string_agg(m.description,' ' ORDER BY m.ordinal) FROM update_media m WHERE m.post_id=p.id)),9000) AS document
+ INTO source
+ FROM update_posts p JOIN accounts a ON a.id=p.author_id
+ WHERE p.id=target AND p.kind IN ('post','quote') AND p.audience='public' AND NOT a.private_account
+   AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests d WHERE d.owner_id=p.author_id AND d.processing_started_at IS NOT NULL)
+ FOR SHARE OF p;
+ IF NOT FOUND OR btrim(source.document)='' THEN
+  DELETE FROM update_discovery_docs WHERE post_id=target;
+  RETURN;
+ END IF;
+ INSERT INTO update_discovery_docs(post_id,author_id,seq,language,published_at,document)
+ VALUES(source.id,source.author_id,source.seq,source.language,source.created_at,source.document)
+ ON CONFLICT(post_id) DO UPDATE SET document=excluded.document,language=excluded.language,
+ vector=CASE WHEN update_discovery_docs.document=excluded.document THEN update_discovery_docs.vector END,
+ model=CASE WHEN update_discovery_docs.document=excluded.document THEN update_discovery_docs.model END,
+ embedded_at=CASE WHEN update_discovery_docs.document=excluded.document THEN update_discovery_docs.embedded_at END
+ WHERE (update_discovery_docs.document,update_discovery_docs.language) IS DISTINCT FROM (excluded.document,excluded.language);
+END $update_index$;
+CREATE OR REPLACE FUNCTION update_index_post_change()
+RETURNS trigger LANGUAGE plpgsql AS $update_index$
+BEGIN
+ -- Write paths already hold the required account/post locks. Changes that revoke
+ -- eligibility withdraw the index entry immediately in the same transaction.
+ IF NEW.deleted_at IS NOT NULL OR NEW.held_at IS NOT NULL OR NEW.audience<>'public' THEN
+  DELETE FROM update_discovery_docs WHERE post_id=NEW.id;
+ END IF;
+ RETURN NULL;
+END $update_index$;
+DROP TRIGGER IF EXISTS update_index_post_change ON update_posts;
+CREATE TRIGGER update_index_post_change AFTER UPDATE OF audience,deleted_at,held_at ON update_posts
+ FOR EACH ROW EXECUTE FUNCTION update_index_post_change();
+CREATE OR REPLACE FUNCTION update_index_account_change()
+RETURNS trigger LANGUAGE plpgsql AS $update_index$
+BEGIN
+ IF NEW.private_account THEN DELETE FROM update_discovery_docs WHERE author_id=NEW.id; END IF;
+ RETURN NULL;
+END $update_index$;
+DROP TRIGGER IF EXISTS update_index_account_change ON accounts;
+CREATE TRIGGER update_index_account_change AFTER UPDATE OF private_account ON accounts
+ FOR EACH ROW WHEN (OLD.private_account IS DISTINCT FROM NEW.private_account)
+ EXECUTE FUNCTION update_index_account_change();
+
+ALTER TABLE update_feed_preferences ADD COLUMN IF NOT EXISTS rank_revision bigint NOT NULL DEFAULT 0;
 COMMIT;
