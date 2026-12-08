@@ -112,3 +112,49 @@ go test -mod=readonly -count=1 -timeout=100s -run '^TestUpdatesPostgresFaultReco
 ```
 
 A real subprocess is killed after it acquires an embedding lease. With the real-lease flag it waits out the full lease; the fast path advances only the synthetic fixture's expiry. The case exercises a slow loopback inference endpoint, a locked rich-ranking table, and an audience change during inference. It then exercises 80 concurrent authenticated reads across the old snapshot, direct post, media, search, and overloaded refresh endpoints. The reported latency is a local fault-lab observation, not a production capacity claim.
+
+## Offline release evidence
+
+The offline comparator accepts an optional `--holdout-end` (exclusive). With
+`--promotion-policy policy.json`, it requires both holdout bounds and a stable,
+pseudonymous `evaluation_unit` for all requests by the same evaluation viewer.
+Do not derive that identifier from a raw email, phone number, or public handle.
+Freeze policy before inspecting results. Its keys are `languages` (the explicit
+required language inventory), `min_units`, `min_judgment_coverage`,
+`min_latency_samples`, `min_privacy_fixture_units`, `max_p95_ms`, `max_p95_delta_ms`, `overall_ndcg_gain`,
+and `allowed_drops` (each of `ndcg10`, `recall100`, `recall_pool`, `bpref`,
+`judged_coverage10`, `unique_authors10`, and `slot_fill10`). Tolerances use the
+metric's own units. The policy does not assume which 36 languages are approved.
+
+The report requires overall, each tenure, each policy language, and each
+language/tenure intersection. It averages paired quality differences within
+evaluation units, then gives units equal weight. It applies conservative
+multiple-comparison-adjusted normal bounds across required quality checks;
+these are approximations and do not correct biased labels, selection on the
+holdout, or dependence across units. Latency uses the same requests on both
+sides. Pool recall separates candidate coverage from order; bpref provides a
+second ranking measure for incomplete human judgments. Re-review input
+representativeness before opening any canary. See [NIST on incomplete judgments](https://trec.nist.gov/pubs/trec20/appendices/measures.pdf)
+and [Microsoft's experimentation guardrails](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/).
+
+Exit 1 indicates forbidden candidates or selected posts on either side, 2
+indicates invalid input, 3 indicates insufficient release evidence, and 0 with
+the policy only means eligible for manual review. This tool never changes
+server settings. It does not replace a real relevance corpus, runtime
+guardrail evidence, or approval. Keep judgments and recapture data in an
+authorized private environment; do not commit them to the repository.
+
+Hybrid v4 ignores disabled topics during keyword retrieval, scoring, and
+diversity. The rich SQL and vector diversity recheck the active embedding
+revision in their own consistent read, closing the gap between separate
+semantic retrieval and ranking reads. ANN never raises a stricter operator
+budget. Repeating the same rank preferences preserves existing cursors;
+changed languages, changed learning state, or explicit reset still invalidate
+them. Existing access controls always apply.
+
+Identical interest sets also preserve cursors. Impression receipts verify the
+whole batch before writing, recheck the snapshot revision, and apply the
+daily quota to eligible new receipts in one statement; duplicates do not
+consume quota, and an over-budget batch writes nothing. Following, Saved,
+search, trends, and ranked replies have bounded projection queries.
+Search without any indexable positive term does not scan the discovery corpus.

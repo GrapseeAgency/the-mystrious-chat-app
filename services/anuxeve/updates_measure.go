@@ -105,25 +105,40 @@ func (s *server) updatesObserveFeed(w http.ResponseWriter, r *http.Request) erro
 	if err != nil {
 		return err
 	}
+	// Verify every proof before storing anything. Do not send proofs to PostgreSQL.
+	for i, c := range in.Claims {
+		if subtle.ConstantTimeCompare([]byte(c.Proof), []byte(s.updatesImpressionProof(owner, in.Snapshot, version, c))) != 1 {
+			return fail(400, "Invalid impression proof.")
+		}
+		in.Claims[i].Proof = ""
+	}
+	claims, err := json.Marshal(in.Claims)
+	if err != nil {
+		return err
+	}
 	var capped bool
-	if err = tx.QueryRowContext(ctx, `SELECT count(*)>=3000 FROM update_feed_impressions WHERE viewer_id=$1 AND shown_at>now()-interval '1 day'`, owner).Scan(&capped); err != nil {
+	err = tx.QueryRowContext(ctx, `WITH submitted AS (
+  SELECT "postId" AS post_id, position FROM jsonb_to_recordset($3::jsonb) AS c("postId" text,position int)
+ ), eligible AS MATERIALIZED (
+  SELECT p.id AS post_id,s.id AS snapshot_id,c.position,s.rank_version
+  FROM update_feed_pages s CROSS JOIN submitted c JOIN update_posts p ON p.id=c.post_id
+  WHERE s.viewer_id=$1 AND s.id=$2 AND s.expires_at>now() AND p.id=s.ids[c.position]
+   AND s.preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
+   AND NOT EXISTS(SELECT 1 FROM update_feed_impressions prior WHERE prior.viewer_id=$1 AND prior.snapshot_id=s.id AND prior.position=c.position)
+   AND `+updatesSnapshotEligible+`
+ ), quota AS (
+  SELECT (SELECT count(*) FROM eligible)>greatest(0,3000-(SELECT count(*) FROM update_feed_impressions
+   WHERE viewer_id=$1 AND shown_at>now()-interval '1 day')) AS blocked
+ ), inserted AS (
+  INSERT INTO update_feed_impressions(viewer_id,post_id,snapshot_id,position,rank_version)
+  SELECT $1,post_id,snapshot_id,position,rank_version FROM eligible WHERE NOT (SELECT blocked FROM quota)
+  ON CONFLICT DO NOTHING RETURNING 1
+ ) SELECT blocked FROM quota`, owner, in.Snapshot, string(claims)).Scan(&capped)
+	if err != nil {
 		return err
 	}
 	if capped {
 		return fail(429, "Impression allowance exceeded.")
-	}
-	for _, c := range in.Claims {
-		if subtle.ConstantTimeCompare([]byte(c.Proof), []byte(s.updatesImpressionProof(owner, in.Snapshot, version, c))) != 1 {
-			return fail(400, "Invalid impression proof.")
-		}
-		_, err = tx.ExecContext(ctx, `INSERT INTO update_feed_impressions(viewer_id,post_id,snapshot_id,position,rank_version)
-   SELECT $1,p.id,s.id,$3,s.rank_version FROM update_feed_pages s
-    JOIN update_posts p ON p.id=s.ids[$3::int]
-   WHERE s.viewer_id=$1 AND s.id=$2 AND s.expires_at>now() AND p.id=$4 AND `+updatesSnapshotEligible+`
-   ON CONFLICT DO NOTHING`, owner, in.Snapshot, c.Position, c.PostID)
-		if err != nil {
-			return err
-		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err

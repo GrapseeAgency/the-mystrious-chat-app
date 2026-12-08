@@ -40,7 +40,8 @@ func attachUpdatesDiversityVectors(ctx context.Context, tx *sql.Tx, owner, model
 	v, err := tx.QueryContext(ctx, `SELECT d.post_id,to_json(d.vector) FROM update_discovery_docs d
   JOIN update_posts p ON p.id=d.post_id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   JOIN jsonb_array_elements_text($3::jsonb) expected(id) ON expected.id=d.post_id
-  WHERE d.model=$2 AND d.vector IS NOT NULL AND p.audience='public' AND `+updatesDiscoveryEligible, owner, model, string(payload))
+  WHERE d.model=$2 AND EXISTS(SELECT 1 FROM update_embedding_runtime WHERE singleton AND model=$2)
+   AND d.vector IS NOT NULL AND p.audience='public' AND `+updatesDiscoveryEligible, owner, model, string(payload))
 	if err != nil {
 		return err
 	}

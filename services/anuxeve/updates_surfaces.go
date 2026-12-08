@@ -1,12 +1,29 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
 )
+
+// Secondary read surfaces must not wait indefinitely on ranking dependencies.
+func (s *server) updatesTimedSurface(w http.ResponseWriter, r *http.Request, owner, query string, args ...any) error {
+	ctx, cancel := context.WithTimeout(r.Context(), 850*time.Millisecond)
+	defer cancel()
+	err := s.updatesResponse(w, r.WithContext(ctx), owner, query, args...)
+	if err != nil && r.Context().Err() == nil {
+		var api apiError
+		if !errors.As(err, &api) && (errors.Is(ctx.Err(), context.DeadlineExceeded) || updatesSQLTimeout(err)) {
+			w.Header().Set("Retry-After", "2")
+			return fail(http.StatusServiceUnavailable, "Updates is busy. Try again in a moment.")
+		}
+	}
+	return err
+}
 
 func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
@@ -24,8 +41,9 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	return s.updatesResponse(w, r, owner, `WITH terms AS (
-  SELECT websearch_to_tsquery('simple',$2) AS query
+	return s.updatesTimedSurface(w, r, owner, `WITH terms AS (
+  SELECT query FROM (SELECT websearch_to_tsquery('simple',$2) AS query) parsed
+  WHERE querytree(query) NOT IN ('','T')
  ), matched AS (
   SELECT p.id,p.seq,floor(1000000*ts_rank_cd(d.terms,t.query,32))::int AS quality
   FROM terms t JOIN update_discovery_docs d ON d.terms @@ t.query
@@ -57,7 +75,7 @@ func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
 	if lang != "" && !updatesLanguageRE.MatchString(lang) {
 		return fail(400, "Use a valid language tag.")
 	}
-	return s.updatesResponse(w, r, owner, `WITH recent_docs AS (
+	return s.updatesTimedSurface(w, r, owner, `WITH recent_docs AS (
   SELECT p.id,p.author_id,p.created_at FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
   WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
    AND p.created_at>now()-interval '30 hours' AND
@@ -97,7 +115,7 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
 		return err
 	}
 	root := r.PathValue("post")
-	return s.updatesResponse(w, r, owner, `WITH scored AS (
+	return s.updatesTimedSurface(w, r, owner, `WITH scored AS (
   SELECT p.id,p.seq,CASE WHEN p.author_id=root.author_id THEN 3 WHEN EXISTS(
    SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2
    WHEN p.author_id=$1 THEN 1 ELSE 0 END AS priority

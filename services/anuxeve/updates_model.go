@@ -85,7 +85,7 @@ func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
 		!validUpdatesWeights(m.Beneficial) || !validUpdatesWeights(m.Unwanted) {
 		return nil
 	}
-	m.payloadID = "learned-v3-" + hex.EncodeToString(sum[:])[:16]
+	m.payloadID = "learned-v4-" + hex.EncodeToString(sum[:])[:16]
 	return &m
 }
 func validUpdatesWeights(w []float64) bool {
@@ -166,7 +166,7 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 		semanticModel = modelID
 		semantics = service.updatesSemanticIDs(ctx, args[0])
 	}
-	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics, os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED") == "true")
+	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics, semanticModel, os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED") == "true")
 	if err != nil {
 		return err
 	}
@@ -183,7 +183,10 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	ranking := selectUpdatesSlate(rows, 300)
+	ranking, err := selectUpdatesSlate(ctx, rows, 300)
+	if err != nil {
+		return err
+	}
 	sort.Slice(rows, func(i, j int) bool {
 		if rows[i].score == rows[j].score {
 			return rows[i].seq > rows[j].seq

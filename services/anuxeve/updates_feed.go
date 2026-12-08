@@ -39,7 +39,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		if mode == "saved" {
 			predicate = `EXISTS(SELECT 1 FROM update_signals f WHERE f.viewer_id=$1 AND f.post_id=p.id AND f.kind='save') AND ` + updatesReadable
 		}
-		return s.updatesResponse(w, r, owner, `WITH pg AS (
+		return s.updatesTimedSurface(w, r, owner, `WITH pg AS (
    SELECT p.seq,`+updatesFeedProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
    WHERE p.seq<$2 AND `+predicate+` ORDER BY p.seq DESC LIMIT 31
   ) SELECT jsonb_build_object('mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
@@ -139,23 +139,40 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
-	if _, err = tx.ExecContext(ctx, "DELETE FROM update_interests WHERE viewer_id=$1", owner); err != nil {
+	requested, err := json.Marshal(*in.Topics)
+	if err != nil {
 		return err
 	}
-	for _, t := range *in.Topics {
-		if err = updatesTopicCheck(ctx, tx, t); err != nil {
-			return err
-		}
-		if _, err = tx.ExecContext(ctx, "INSERT INTO update_interests(viewer_id,topic) VALUES($1,$2) ON CONFLICT DO NOTHING", owner, t); err != nil {
-			return err
-		}
+	var valid, changed bool
+	if err = tx.QueryRowContext(ctx, `WITH wanted AS (
+  SELECT DISTINCT topic FROM jsonb_array_elements_text($2::jsonb) AS input(topic)
+ ), existing AS (
+  SELECT topic FROM update_interests WHERE viewer_id=$1
+ ) SELECT NOT EXISTS(SELECT 1 FROM wanted w WHERE NOT EXISTS(
+  SELECT 1 FROM update_topics t WHERE t.slug=w.topic AND t.enabled)),
+  EXISTS((SELECT topic FROM wanted EXCEPT SELECT topic FROM existing)
+  UNION ALL (SELECT topic FROM existing EXCEPT SELECT topic FROM wanted))`, owner, string(requested)).Scan(&valid, &changed); err != nil {
+		return err
 	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,rank_revision) VALUES($1,1)
+	if !valid {
+		return fail(400, "Choose available interest categories.")
+	}
+	if changed {
+		if _, err = tx.ExecContext(ctx, `DELETE FROM update_interests WHERE viewer_id=$1
+  AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements_text($2::jsonb) AS input(topic) WHERE input.topic=update_interests.topic)`, owner, string(requested)); err != nil {
+			return err
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO update_interests(viewer_id,topic)
+  SELECT $1,topic FROM jsonb_array_elements_text($2::jsonb) AS input(topic) ON CONFLICT DO NOTHING`, owner, string(requested)); err != nil {
+			return err
+		}
+		if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,rank_revision) VALUES($1,1)
   ON CONFLICT(viewer_id) DO UPDATE SET rank_revision=update_feed_preferences.rank_revision+1`, owner); err != nil {
-		return err
-	}
-	if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner); err != nil {
-		return err
+			return err
+		}
+		if _, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err

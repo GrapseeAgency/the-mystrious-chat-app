@@ -4,7 +4,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime
 import json
-import re
+from updates_rank_gate import METRICS, LANGUAGE, OPAQUE, assess, paired, load_policy, read_json
 from math import isfinite, log2
 from statistics import mean
 
@@ -28,6 +28,21 @@ def dcg(values):
     return sum((2**v - 1) / log2(i + 2) for i, v in enumerate(values))
 
 
+def bpref(ranking, judgments, relevant):
+    nonrelevant = set(judgments) - relevant
+    if not relevant or not nonrelevant:
+        return None
+    denominator = min(len(nonrelevant), len(relevant))
+    skipped = 0
+    credit = 0.0
+    for post in ranking:
+        if post in nonrelevant:
+            skipped += 1
+        elif post in relevant:
+            credit += 1.0 - min(skipped, denominator) / denominator
+    return credit / len(relevant)
+
+
 def metric(entry, judgments, forbidden, authors):
     candidates = ids(entry, "candidates")
     ranking = ids(entry, "ranking")
@@ -43,10 +58,14 @@ def metric(entry, judgments, forbidden, authors):
                 and isfinite(p95_input) and p95_input >= 0, "invalid server_ms")
     return {
         "recall100": len(set(candidates[:100]) & relevant) / len(relevant) if relevant else None,
+        "recall_pool": len(set(candidates) & relevant) / len(relevant) if relevant else None,
+        "bpref": bpref(ranking, judgments, relevant),
+        "slot_fill10": len(top) / 10,
         "ndcg10": dcg([judgments.get(i, 0) for i in top]) / ideal if ideal else None,
         "judged_coverage10": sum(i in judgments for i in top) / len(top) if top else 0.0,
         "unique_authors10": len(shown_authors),
         "missing_slots10": 10 - len(top),
+        "privacy_fixture": bool(forbidden),
         "forbidden_candidates": len(set(candidates) & forbidden),
         "forbidden_ranked": len(set(ranking) & forbidden),
         "server_ms": p95_input,
@@ -55,31 +74,38 @@ def metric(entry, judgments, forbidden, authors):
 
 def aggregate(values):
     out = {"requests": len(values)}
-    for k in ("recall100", "ndcg10", "judged_coverage10", "unique_authors10", "missing_slots10"):
+    for k in (*METRICS, "missing_slots10"):
         series = [x[k] for x in values if x[k] is not None]
         out[k] = round(mean(series), 6) if series else None
-        if k in ("recall100", "ndcg10"):
+        if k in ("recall100", "recall_pool", "ndcg10", "bpref"):
             out[k + "_eligible_requests"] = len(series)
     for k in ("forbidden_candidates", "forbidden_ranked"):
         out[k] = sum(x[k] for x in values)
     times = sorted(x["server_ms"] for x in values if x["server_ms"] is not None)
     out["p95_server_ms"] = times[((95 * len(times) + 99) // 100) - 1] if times else None
     out["latency_samples"] = len(times)
+    out["latency_units"] = len({x["unit"] for x in values if x["server_ms"] is not None})
+    out["privacy_fixture_units"] = len({x["unit"] for x in values if x["privacy_fixture"]})
     return out
 
 
-def evaluate(path, holdout_start):
+def evaluate(path, holdout_start, holdout_end=None, policy=None):
     seen = set()
     cohorts = defaultdict(lambda: {"baseline": [], "candidate": []})
     with open(path, encoding="utf-8") as f:
-        for line_index, line in enumerate(f, 1):
+        for line_index, line in enumerate(iter(lambda: f.readline(500_001), ""), 1):
             require(line_index <= MAX_ROWS, "too many rows for a single bounded evaluation")
             require(len(line) <= 500_000, f"row {line_index} too large")
-            row = json.loads(line)
+            row = read_json(line)
             request = row["request_id"]
             stamp = datetime.fromisoformat(row["timestamp"])
-            require(isinstance(request, str) and request and request not in seen, f"invalid request in row {line_index}")
+            require(isinstance(request, str) and OPAQUE.fullmatch(request) and request not in seen,
+                    f"invalid request in row {line_index}")
+            unit = row.get("evaluation_unit")
+            require((unit is None and policy is None) or (isinstance(unit, str) and OPAQUE.fullmatch(unit)),
+                    f"invalid evaluation unit in row {line_index}")
             require(stamp.tzinfo and stamp >= holdout_start, f"row {line_index} predates frozen holdout")
+            require(holdout_end is None or stamp < holdout_end, f"row {line_index} follows frozen holdout")
             seen.add(request)
             judgments, authors = row["judgments"], row["authors"]
             require(isinstance(judgments, dict) and all(type(v) is int and 0 <= v <= 4 for v in judgments.values()),
@@ -87,14 +113,18 @@ def evaluate(path, holdout_start):
             require(isinstance(authors, dict) and all(isinstance(x, str) and x for x in authors.values()),
                     f"invalid authors in row {line_index}")
             forbidden = set(ids(row, "forbidden"))
-            require(not forbidden & {p for p, v in judgments.items() if v >= 2},
-                    "forbidden items cannot be positively judged")
+            require(not forbidden & set(judgments), "forbidden items must not enter the judgment pool")
             language = row["language"]
             tenure = row["tenure"]
-            require(isinstance(language,str) and (language=="mixed" or re.fullmatch(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}",language)) and tenure in ("new", "established"),
+            require(isinstance(language, str) and LANGUAGE.fullmatch(language) and tenure in ("new", "established"),
                     "a real language and account-tenure cohort is required")
-            for name in ("baseline", "candidate"):
-                result = metric(row[name], judgments, forbidden, authors)
+            results = {name: metric(row[name], judgments, forbidden, authors) for name in ("baseline", "candidate")}
+            # Compare latency on the same requests, not on disjoint samples.
+            if any(value["server_ms"] is None for value in results.values()):
+                for value in results.values():
+                    value["server_ms"] = None
+            for name, result in results.items():
+                result["unit"] = (unit is None, request if unit is None else unit)
                 for cohort in ("overall", language, tenure, language + "/" + tenure):
                     cohorts[cohort][name].append(result)
     require(bool(seen), "an actual labeled holdout is required")
@@ -104,10 +134,14 @@ def evaluate(path, holdout_start):
         baseline, candidate = sides["baseline"], sides["candidate"]
         sides["delta"] = {
             k: round(candidate[k] - baseline[k], 6)
-            for k in ("ndcg10", "recall100", "judged_coverage10", "unique_authors10",
-                      "missing_slots10", "p95_server_ms")
+            for k in (*METRICS, "missing_slots10", "p95_server_ms")
             if candidate[k] is not None and baseline[k] is not None
         }
+    if policy is not None:
+        report["promotion"] = assess(report, cohorts, policy)
+    else:
+        for name, sides in report.items():
+            sides["paired"] = paired(cohorts[name])
     return report
 
 
@@ -115,18 +149,24 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("input_jsonl", help="Human-judged frozen comparisons; no user message content in this file.")
     ap.add_argument("--holdout-start", required=True, help="ISO-8601 UTC training cutoff; inclusive")
+    ap.add_argument("--holdout-end", help="ISO-8601 exclusive end; required for promotion assessment")
+    ap.add_argument("--promotion-policy", help="Explicit thresholds and required language inventory")
     args = ap.parse_args()
     try:
         cutoff = datetime.fromisoformat(args.holdout_start)
         require(cutoff.tzinfo is not None, "a timezone-aware cutoff is required")
-        report = evaluate(args.input_jsonl, cutoff)
+        end = datetime.fromisoformat(args.holdout_end) if args.holdout_end else None
+        require(end is None or (end.tzinfo is not None and end > cutoff), "invalid holdout end")
+        require(not args.promotion_policy or end is not None, "promotion assessment requires a frozen end")
+        policy = load_policy(args.promotion_policy) if args.promotion_policy else None
+        report = evaluate(args.input_jsonl, cutoff, end, policy)
     except (ValueError, TypeError, KeyError, OSError) as exc:
         ap.exit(2, f"Invalid evaluation input: {exc}\n")
     print(json.dumps(report, indent=2, sort_keys=True, allow_nan=False))
-    overall = report["overall"]["candidate"]
-    # Fail closed only on a known privacy violation. Model promotion needs
-    # adequate judgments, confidence bounds, and an explicit release decision.
-    return 1 if overall["forbidden_candidates"] or overall["forbidden_ranked"] else 0
+    if any(report["overall"][side][key] for side in ("baseline", "candidate")
+           for key in ("forbidden_candidates", "forbidden_ranked")):
+        return 1
+    return 3 if report.get("promotion", {}).get("status") == "blocked" else 0
 
 
 if __name__ == "__main__":

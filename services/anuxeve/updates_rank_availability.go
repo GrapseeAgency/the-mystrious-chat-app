@@ -58,7 +58,7 @@ func restoreUpdatesStatement(ctx context.Context, tx *sql.Tx, prior string) erro
 	return err
 }
 
-func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, semantic string, graph bool) ([]updatesCandidate, string, error) {
+func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, semantic, semanticModel string, graph bool) ([]updatesCandidate, string, error) {
 	if _, err := tx.ExecContext(ctx, "SAVEPOINT updates_rank_budget"); err != nil {
 		return nil, "", err
 	}
@@ -66,7 +66,7 @@ func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, sema
 	if err != nil {
 		return nil, "", err
 	}
-	rows, err := loadUpdatesCandidates(ctx, tx, owner, semantic, graph)
+	rows, err := loadUpdatesCandidates(ctx, tx, owner, semantic, semanticModel, graph)
 	if err == nil {
 		if _, err = tx.ExecContext(ctx, "RELEASE SAVEPOINT updates_rank_budget"); err != nil {
 			return nil, "", err

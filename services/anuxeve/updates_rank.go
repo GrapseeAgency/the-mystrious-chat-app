@@ -7,10 +7,13 @@ import (
 	"math"
 )
 
-const updatesRankVersion = "hybrid-v3"
+const updatesRankVersion = "hybrid-v4"
 
 const updatesCandidateRows = `
-WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
+WITH explicit_topics AS (
+  SELECT i.topic FROM update_interests i JOIN update_topics active ON active.slug=i.topic AND active.enabled
+  WHERE i.viewer_id=$1
+ ),
  signals AS MATERIALIZED (
   SELECT x.kind,x.post_id,exp(-extract(epoch FROM (now()-x.changed_at))/864000.0) AS age_weight
   FROM update_signals x WHERE x.viewer_id=$1 AND x.kind IN ('nod','save','not-interested') AND x.learning_eligible
@@ -21,7 +24,8 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   ORDER BY x.changed_at DESC,x.post_id,x.kind LIMIT 400
  ), affinities AS (
   SELECT t.topic, greatest(-4,least(4,sum(s.age_weight * CASE s.kind WHEN 'not-interested' THEN -1.7 WHEN 'save' THEN 1.3 ELSE 0.8 END))) AS affinity
-  FROM signals s JOIN update_post_topics t ON t.post_id=s.post_id GROUP BY t.topic
+  FROM signals s JOIN update_post_topics t ON t.post_id=s.post_id
+  JOIN update_topics active ON active.slug=t.topic AND active.enabled GROUP BY t.topic
  ), preferred AS (
   SELECT topic,max(priority) AS priority FROM (
    SELECT topic,5::double precision AS priority FROM explicit_topics
@@ -72,7 +76,9 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   UNION ALL SELECT p.id,p.seq,'meaning' AS origin,-semantic.pos::double precision AS strength
     FROM unnest($2::text[]) WITH ORDINALITY AS semantic(id,pos)
     JOIN update_posts p ON p.id=semantic.id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-    WHERE p.audience='public' AND p.kind IN ('post','quote') AND ` + updatesDiscoveryEligible + `
+    WHERE p.audience='public' AND p.kind IN ('post','quote')
+     AND EXISTS(SELECT 1 FROM update_embedding_runtime WHERE singleton AND model=$4)
+     AND ` + updatesDiscoveryEligible + `
  ), source_rank AS (
   SELECT id,origin,row_number() OVER (PARTITION BY origin ORDER BY strength DESC,seq DESC,id) AS place
    FROM sources
@@ -90,7 +96,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
   CASE WHEN p.kind='repost' THEN p.original_id ELSE p.id END,
   CASE WHEN char_length(coalesce(o.body,p.body))>=60 THEN md5(trim(regexp_replace(lower(coalesce(o.body,p.body)),'[[:space:]]+',' ','g'))) ELSE '' END,
   coalesce((SELECT jsonb_agg(pt.topic ORDER BY pt.topic) FROM update_post_topics pt
-   WHERE pt.post_id=coalesce(o.id,p.id)),'[]'::jsonb),
+   WHERE pt.post_id=coalesce(o.id,p.id) AND EXISTS(SELECT 1 FROM update_topics active WHERE active.slug=pt.topic AND active.enabled)),'[]'::jsonb),
   c.emerging,
   (f.freshness*6+f.network*2.5+f.meaning*1.1+f.lexical*0.8+f.language_match*1.4+f.topic_affinity+c.fusion)::double precision,
   jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask
@@ -118,8 +124,8 @@ type updatesCandidate struct {
 	score                                     float64
 }
 
-func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray string, graph bool) ([]updatesCandidate, error) {
-	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray, graph)
+func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray, semanticModel string, graph bool) ([]updatesCandidate, error) {
+	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray, graph, semanticModel)
 	if err != nil {
 		return nil, err
 	}
@@ -150,7 +156,7 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 
 // Page selection is deterministic, limits repeats from both the reposter and
 // original author, and never uses diversity as a replacement for eligibility.
-func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
+func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limit int) ([]string, error) {
 	if limit > 300 {
 		limit = 300
 	}
@@ -162,6 +168,9 @@ func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
 	maxSimilarity := make([]float64, len(candidates))
 	previousAuthor := ""
 	for len(result) < limit {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		pageSlot := len(result) % 30
 		if pageSlot == 0 {
 			clear(authors)
@@ -227,5 +236,5 @@ func selectUpdatesSlate(candidates []updatesCandidate, limit int) []string {
 		previousAuthor = c.author
 		result = append(result, c.id)
 	}
-	return result
+	return result, ctx.Err()
 }

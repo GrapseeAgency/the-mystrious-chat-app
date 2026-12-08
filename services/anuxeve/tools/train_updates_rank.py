@@ -6,6 +6,7 @@ import hashlib
 import json
 from math import exp, isfinite, sqrt
 from pathlib import Path
+from updates_rank_gate import OPAQUE, read_json
 
 DIM = 7
 SCHEMA = "updates-features-v1"
@@ -14,15 +15,16 @@ SCHEMA = "updates-features-v1"
 def rows(path, cutoff):
     seen = set()
     with path.open(encoding="utf-8") as stream:
-        for num, line in enumerate(stream, 1):
+        for num, line in enumerate(iter(lambda: stream.readline(30_001), ""), 1):
             if num > 100_000 or len(line) > 30_000:
                 raise ValueError("training input exceeds workload limit")
-            row = json.loads(line)
+            row = read_json(line)
             stamp = datetime.fromisoformat(row["timestamp"])
             key = (row["request_id"], row["post_id"])
             x = row["features"]
-            if (not stamp.tzinfo or stamp >= cutoff or key in seen or row["featureVersion"] != SCHEMA
-                    or len(x) != DIM or any(type(a) not in (float, int) or not isfinite(a) or not 0 <= a <= 1 for a in x)
+            if (not all(isinstance(item, str) and OPAQUE.fullmatch(item) for item in key)
+                    or not stamp.tzinfo or stamp >= cutoff or key in seen or row["featureVersion"] != SCHEMA
+                    or not isinstance(x, list) or len(x) != DIM or any(type(a) not in (float, int) or not isfinite(a) or not 0 <= a <= 1 for a in x)
                     or row["source"] not in ("human-judgment", "opted-in-impression")
                     or (row["source"] == "opted-in-impression" and row.get("actually_seen") is not True)
                     or any(type(row[k]) is not bool for k in ("beneficial", "unwanted"))):

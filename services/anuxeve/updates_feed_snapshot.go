@@ -112,9 +112,10 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	if err := s.db.QueryRowContext(ctx, updatesPreferenceRevision, owner).Scan(&epoch); err != nil {
 		return "", err
 	}
-	semantic := "{}"
+	semantic, semanticModel := "{}", ""
 	if s.updatesEmbedder != nil {
 		started := time.Now()
+		semanticModel = s.updatesEmbedder.model
 		semantic = s.updatesSemanticIDs(ctx, owner)
 		if s.updatesTelemetry != nil {
 			s.updatesTelemetry.semantic.record(time.Since(started))
@@ -136,7 +137,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 		semantic = "{}"
 	}
 	rankedAt := time.Now()
-	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, s.updatesGraphEnabled)
+	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, semanticModel, s.updatesGraphEnabled)
 	if err != nil {
 		return "", err
 	}
@@ -149,7 +150,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	if model := s.updatesRankModelFor(owner); version == updatesRankVersion && model != nil {
 		version = model.apply(candidates)
 	}
-	if version != updatesFallbackVersion && semantic != "{}" && s.updatesEmbedder != nil {
+	if version != updatesFallbackVersion && semantic != "{}" && semanticModel != "" {
 		// A bounded optional refinement must not throw away an otherwise safe slate.
 		if _, err = read.ExecContext(ctx, "SAVEPOINT updates_diversity_optional"); err != nil {
 			return "", err
@@ -158,7 +159,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 		if err != nil {
 			return "", err
 		}
-		err = attachUpdatesDiversityVectors(ctx, read, owner, s.updatesEmbedder.model, candidates)
+		err = attachUpdatesDiversityVectors(ctx, read, owner, semanticModel, candidates)
 		if err != nil {
 			if _, err = read.ExecContext(ctx, "ROLLBACK TO SAVEPOINT updates_diversity_optional"); err != nil {
 				return "", err
@@ -176,7 +177,10 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	if err = read.Commit(); err != nil {
 		return "", err
 	}
-	slate := selectUpdatesSlate(candidates, 300)
+	slate, err := selectUpdatesSlate(ctx, candidates, 300)
+	if err != nil {
+		return "", err
+	}
 	payload, err := json.Marshal(slate)
 	if err != nil {
 		return "", err

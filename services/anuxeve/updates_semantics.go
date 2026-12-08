@@ -183,14 +183,10 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 	}
 	var approximate []updatesSemanticHit
 	if s.updatesANNEnabled {
-		var priorTimeout string
-		if err = tx.QueryRowContext(budget, "SELECT current_setting('statement_timeout')").Scan(&priorTimeout); err != nil {
-			return "{}"
-		}
 		if _, attempt := tx.ExecContext(budget, "SAVEPOINT updates_ann_optional"); attempt != nil {
 			return "{}"
 		}
-		_, failure := tx.ExecContext(budget, "SET LOCAL statement_timeout = '140ms'")
+		priorTimeout, failure := limitUpdatesStatement(budget, tx, 140)
 		if failure == nil {
 			approximate, failure = updatesANNHits(budget, tx, owner, e.model, seeds)
 		}
@@ -199,11 +195,10 @@ func (s *server) updatesSemanticIDs(ctx context.Context, owner string) string {
 			if _, failure = tx.ExecContext(budget, "ROLLBACK TO SAVEPOINT updates_ann_optional"); failure != nil {
 				return "{}"
 			}
-		}
-		if _, failure = tx.ExecContext(budget, "RELEASE SAVEPOINT updates_ann_optional"); failure != nil {
+		} else if failure = restoreUpdatesStatement(budget, tx, priorTimeout); failure != nil {
 			return "{}"
 		}
-		if _, failure = tx.ExecContext(budget, "SELECT set_config('statement_timeout',$1,true)", priorTimeout); failure != nil {
+		if _, failure = tx.ExecContext(budget, "RELEASE SAVEPOINT updates_ann_optional"); failure != nil {
 			return "{}"
 		}
 		if len(approximate) >= 24 {
