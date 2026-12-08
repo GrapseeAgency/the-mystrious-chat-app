@@ -47,6 +47,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"POST " + updatesPath + "/posts/{post}/report", s.updatesReport},
 		{"GET " + updatesPath + "/posts/{post}/report", s.updatesReportReceipt},
 		{"POST " + updatesPath + "/media", s.updatesUpload},
+		{"POST " + updatesPath + "/media/metadata", s.updatesMediaMetadata},
 		{"GET " + updatesPath + "/media/{media}", s.updatesReadMedia},
 	}
 	if s.updatesTextSchema {

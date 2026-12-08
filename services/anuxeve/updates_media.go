@@ -234,8 +234,7 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 	var size int64
 	var kind string
 	preview := r.URL.Query().Get("variant") == "poster"
-	const mediaReadable = ` FROM update_media WHERE id=$2 AND (NOT $3 OR poster IS NOT NULL) AND
-  ((post_id IS NULL AND owner_id=$1 AND created_at>now()-interval '1 day') OR update_visible($1,post_id))`
+	const mediaReadable = ` FROM update_media m WHERE m.id=$2 AND (NOT $3 OR m.poster IS NOT NULL) AND ` + updatesMediaReadable
 	const mediaKind = `SELECT CASE WHEN $3 THEN 'image/jpeg' ELSE mime END, `
 	if r.Method == http.MethodHead {
 		err = tx.QueryRowContext(ctx, mediaKind+`CASE WHEN $3 THEN octet_length(poster) ELSE octet_length(data) END`+mediaReadable,
