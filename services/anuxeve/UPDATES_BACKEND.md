@@ -19,10 +19,26 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | GET /media/{id} | Owner preview for unpublished media; otherwise a fresh visibility decision on the attached post. Ranges are supported for video. Use `variant=poster` for the generated thumbnail. |
 | POST /posts | `clientId`, explicit `audience` (public or connections), `kind` (post, reply, quote, repost), `body`, optional `media` items with `id` and `description`, optional category `topics` and `language` tag. `parentId` for a reply, `originalId` for quote/repost. A matching `draftRevision` clears the draft on commit. |
 | GET, DELETE /posts/{id} | Read if visible; or author-only deletion. Deletion scrubs text and attached media and withdraws the post from projections. |
+| GET, PUT /posts/{id}/text | Current visible text and edit revision; author-only revisioned text replacement where enabled. |
 | PUT /posts/{id}/restrict | Author can narrow the audience to Connections. It never widens a post. |
 | GET /posts/{id}/replies | Visible direct replies, newest first, with a chronological cursor. |
 | PUT /posts/{id}/signals/{signal} | Set a private Nod, save, hide, or not-interested flag. Body is `{"enabled":true}` or `false`. No public Nod totals. |
 | POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`; duplicate identical submissions are safe. Use the existing account-report and block APIs for actions against authors. |
+
+## Author text changes (backend only)
+
+The additive schema enables a private non-cacheable text and revision read
+for viewers who can see the post. Enable author writes with
+`ANUXEVE_UPDATES_EDITING_ENABLED=true`. A write takes
+`{"expectedRevision":0,"body":"Corrected text"}` and rejects stale revisions.
+It cannot change audience, authorship, refs, attachment bytes, publish
+timestamp, or the original publish retry key. A held or deleted post, a
+straight repost, or an update with an unresolved report cannot be edited.
+A no-op at the current revision does not produce a new revision. The
+existing index trigger withdraws the old text from discovery and queues
+fresh indexing under the same transaction. Previous text is not retained
+by this feature. Revision reads remain available if author writes are
+later disabled.
 
 ## Direct social activity (backend only)
 
@@ -71,7 +87,7 @@ On an authorized operator host (not over an app HTTP request), use the backend b
 
 - `updates-moderation pending [after-post-id]`: bounded queue of posts with open reports.
 - `updates-moderation inspect POST`: see the reported text, reasons, and a revision to review.
-- `updates-moderation decide POST REPORT_VERSION hold|restore|dismiss OPERATOR "reason"`: review under a lock and append an audit record. A report arriving after inspection invalidates the decision. Holding a post withdraws it and its media, replies, and reference previews on the next read. Restoring never restores deleted posts and still checks current audience.
+- `updates-moderation decide POST DECISION_VERSION hold|restore|dismiss OPERATOR "reason"`: pass the exact `decisionVersion` from inspection. Report changes, text edits, or intervening decisions invalidate the inspected version. Holding a post withdraws it and its media, replies, and reference previews on the next read. Restoring never restores deleted posts and still checks current audience.
 
 Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening and operator staffing are separate rollout dependencies.
 

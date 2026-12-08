@@ -2589,6 +2589,8 @@ CREATE TABLE IF NOT EXISTS update_posts (
  CHECK((kind='reply')=(parent_id IS NOT NULL)),
  CHECK(kind IN ('quote','repost') OR original_id IS NULL)
 );
+ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS edit_revision bigint NOT NULL DEFAULT 0 CHECK(edit_revision>=0);
+ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS edited_at timestamptz;
 CREATE INDEX IF NOT EXISTS update_posts_author_timeline ON update_posts(author_id,seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';
 CREATE INDEX IF NOT EXISTS update_posts_author_reply_timeline ON update_posts(author_id,seq DESC)
  WHERE deleted_at IS NULL AND held_at IS NULL AND kind='reply';

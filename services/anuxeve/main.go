@@ -29,6 +29,7 @@ type server struct {
  updatesEnabled bool
  updatesAppealsEnabled bool
  updatesActivitySchema, updatesActivityEnabled bool
+ updatesTextSchema, updatesTextEnabled bool
  updatesPhotoSimilarity bool
  updatesRankSlots chan struct{}
  updatesRankOwners updatesRankOwners
@@ -745,6 +746,9 @@ func main(){
    checkActivity,finishActivityCheck:=context.WithTimeout(context.Background(),time.Second)
    s.updatesActivitySchema=updatesActivityReady(checkActivity,db);finishActivityCheck()
    s.updatesActivityEnabled=s.updatesActivitySchema&&os.Getenv("ANUXEVE_UPDATES_ACTIVITY_ENABLED")=="true"
+   checkText,finishTextCheck:=context.WithTimeout(context.Background(),time.Second)
+   s.updatesTextSchema=updatesTextReady(checkText,db);finishTextCheck()
+   s.updatesTextEnabled=s.updatesTextSchema&&os.Getenv("ANUXEVE_UPDATES_EDITING_ENABLED")=="true"
    s.updatesVideoSlots=make(chan struct{},1)
    s.updatesRankSlots=make(chan struct{},3)
    s.updatesReuseSlots=make(chan struct{},4)

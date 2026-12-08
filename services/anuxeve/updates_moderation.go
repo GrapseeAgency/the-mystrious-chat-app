@@ -16,7 +16,7 @@ import (
 // derived from a user-controlled author, account, or session field.
 func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
 	if len(args) == 0 {
-		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST REPORT_VERSION DECISION OPERATOR REASON")
+		return errors.New("updates-moderation: pending [after-post-id] | inspect POST | decide POST DECISION_VERSION DECISION OPERATOR REASON")
 	}
 	if oneOf(args[0], "pending-appeals", "inspect-appeal", "decide-appeal") {
 		return runUpdatesAppeals(ctx, db, args, out)
@@ -68,6 +68,10 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		err := db.QueryRowContext(ctx, `SELECT jsonb_build_object(
    'postId',p.id,'body',p.body,'kind',p.kind,'audience',p.audience,'deleted',p.deleted_at IS NOT NULL,'held',p.held_at IS NOT NULL,
    'reportVersion',coalesce((SELECT max(report_version)::text FROM update_reports WHERE post_id=p.id),'0'),
+   'decisionVersion',concat(
+    coalesce((SELECT max(report_version)::text FROM update_reports WHERE post_id=p.id),'0'),':',
+    coalesce(to_jsonb(p)->>'edit_revision','0'),':',
+    coalesce((SELECT max(id)::text FROM update_review_audit WHERE post_id=p.id),'0')),
    'reports',coalesce((SELECT jsonb_agg(jsonb_build_object('reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,
      'reviewedAt',r.reviewed_at) ORDER BY r.report_version DESC) FROM
       (SELECT * FROM update_reports WHERE post_id=p.id ORDER BY report_version DESC LIMIT 50) r),'[]'::jsonb))
@@ -81,11 +85,19 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		return enc.Encode(raw)
 	case "decide":
 		if len(args) != 6 || !nativeCursorID.MatchString(args[1]) || !oneOf(args[3], "hold", "restore", "dismiss") {
-			return errors.New("provide POST REPORT_VERSION hold|restore|dismiss OPERATOR REASON")
+			return errors.New("provide POST DECISION_VERSION hold|restore|dismiss OPERATOR REASON")
 		}
-		expected, err := strconv.ParseInt(args[2], 10, 64)
-		if err != nil || expected < 1 {
+		version := strings.Split(args[2], ":")
+		if len(version) != 1 && len(version) != 3 {
 			return errors.New("inspect the reported post before deciding")
+		}
+		wanted := [3]int64{}
+		for i, part := range version {
+			value, err := strconv.ParseInt(part, 10, 64)
+			if err != nil || value < 0 || i == 0 && value < 1 {
+				return errors.New("inspect the reported post before deciding")
+			}
+			wanted[i] = value
 		}
 		operator, reason := strings.TrimSpace(args[4]), strings.TrimSpace(args[5])
 		if operator == "" || utf8.RuneCountInString(operator) > 128 || reason == "" || utf8.RuneCountInString(reason) > 500 {
@@ -101,12 +113,16 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		if err != nil {
 			return errors.New("reported post unavailable")
 		}
-		var actual int64
-		if err = tx.QueryRowContext(ctx, `SELECT coalesce(max(report_version),0) FROM update_reports WHERE post_id=$1`, args[1]).Scan(&actual); err != nil {
-			return errors.New("could not verify report version")
+		var actual [3]int64
+		if err = tx.QueryRowContext(ctx, `SELECT
+  coalesce((SELECT max(report_version) FROM update_reports WHERE post_id=p.id),0),
+  coalesce((to_jsonb(p)->>'edit_revision')::bigint,0),
+  coalesce((SELECT max(id) FROM update_review_audit WHERE post_id=p.id),0)
+ FROM update_posts p WHERE p.id=$1`, args[1]).Scan(&actual[0], &actual[1], &actual[2]); err != nil {
+			return errors.New("could not verify moderation decision version")
 		}
-		if actual != expected {
-			return errors.New("reports changed; inspect the post again")
+		if actual != wanted {
+			return errors.New("reports, post text, or prior decisions changed; inspect the post again")
 		}
 		switch args[3] {
 		case "hold":
@@ -141,13 +157,13 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 			return errors.New("could not mark reports reviewed")
 		}
 		if _, err = tx.ExecContext(ctx, `INSERT INTO update_review_audit(post_id,actor,database_role,decision,reason,latest_report)
-   VALUES($1,$2,current_user,$3,$4,$5)`, args[1], operator, args[3], reason, args[2]); err != nil {
+   VALUES($1,$2,current_user,$3,$4,$5)`, args[1], operator, args[3], reason, strconv.FormatInt(wanted[0], 10)); err != nil {
 			return errors.New("could not audit the Updates review")
 		}
 		if err = tx.Commit(); err != nil {
 			return errors.New("Updates review not confirmed")
 		}
-		return enc.Encode(map[string]any{"postId": args[1], "decision": args[3], "reportVersion": args[2]})
+		return enc.Encode(map[string]any{"postId": args[1], "decision": args[3], "reportVersion": strconv.FormatInt(wanted[0], 10), "decisionVersion": args[2]})
 	}
 	return errors.New("unknown Updates moderation command")
 }

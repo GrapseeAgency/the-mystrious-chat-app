@@ -45,6 +45,12 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"POST " + updatesPath + "/media", s.updatesUpload},
 		{"GET " + updatesPath + "/media/{media}", s.updatesReadMedia},
 	}
+	if s.updatesTextSchema {
+		route(m, "GET "+updatesPath+"/posts/{post}/text", s.updatesPostText)
+		if s.updatesTextEnabled {
+			route(m, "PUT "+updatesPath+"/posts/{post}/text", s.updatesPostText)
+		}
+	}
 	if s.updatesActivityEnabled {
 		route(m, "GET "+updatesPath+"/activity", s.updatesAccountActivity)
 		route(m, "PUT "+updatesPath+"/activity/{event}/read", s.updatesReadActivity)
