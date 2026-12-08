@@ -147,7 +147,7 @@ func (s *server) nativePlayBillingNotice(w http.ResponseWriter, r *http.Request)
 		w.WriteHeader(http.StatusNoContent)
 		return nil
 	}
-	if !playBillingToken.MatchString(reference) {
+	if !validPlayBillingToken(reference) {
 		return fail(http.StatusBadRequest, "Store notice has no valid subscription reference.")
 	}
 	evidence := s.billing.seal.evidenceKey("play", envelope.Package, reference)

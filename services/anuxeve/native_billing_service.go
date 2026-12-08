@@ -303,7 +303,7 @@ func (s *server) nativeStoreClaim(w http.ResponseWriter, r *http.Request) error 
 	}
 	if !oneOf(input.Provider, "play", "apple") || !connectionOperationID.MatchString(input.Nonce) ||
 		(input.Provider == "apple" && !appleBillingNumber.MatchString(input.Reference)) ||
-		(input.Provider == "play" && !playBillingToken.MatchString(input.Reference)) {
+		(input.Provider == "play" && !validPlayBillingToken(input.Reference)) {
 		return fail(http.StatusBadRequest, "The store purchase reference did not match this request.")
 	}
 	offers, _ := s.billing.catalog(input.Provider, owner)

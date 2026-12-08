@@ -28,10 +28,14 @@ var (
 	playBillingProduct = regexp.MustCompile(`^[a-z0-9][a-z0-9_.-]{0,148}$`)
 	playBillingPlan    = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,62}$`)
 	playBillingBinding = regexp.MustCompile(`^[a-f0-9]{64}$`)
-	playBillingToken   = regexp.MustCompile(`^[A-Za-z0-9._~+=-]{16,2048}$`)
+	playBillingToken   = regexp.MustCompile(`^[A-Za-z0-9._~+=-]+$`)
 	errPlayUnverified  = errors.New("Google Play could not verify this subscription")
 	errPlayUnavailable = errors.New("Google Play verification is temporarily unavailable")
 )
+
+func validPlayBillingToken(token string) bool {
+	return len(token) >= 16 && len(token) <= 2048 && playBillingToken.MatchString(token)
+}
 
 type playProductPlan struct {
 	Product string
@@ -180,7 +184,7 @@ type verifiedPlaySubscription struct {
 // window. No purchase acknowledgement or membership grant occurs in this call.
 func (v *playBillingVerifier) subscription(ctx context.Context, binding, purchaseToken string) (verifiedPlaySubscription, error) {
 	var zero verifiedPlaySubscription
-	if !playBillingBinding.MatchString(binding) || !playBillingToken.MatchString(purchaseToken) {
+	if !playBillingBinding.MatchString(binding) || !validPlayBillingToken(purchaseToken) {
 		return zero, errPlayUnverified
 	}
 	bearer, err := v.bearer(ctx)
@@ -215,7 +219,7 @@ func (v *playBillingVerifier) reviewSubscription(reply playSubscriptionReply, bi
 	if !playBillingBinding.MatchString(binding) ||
 		subtle.ConstantTimeCompare([]byte(binding), []byte(reply.External.Account)) != 1 ||
 		(len(reply.Test) > 0 && string(reply.Test) != "null") ||
-		(reply.Linked != "" && (reply.Linked == purchaseToken || !playBillingToken.MatchString(reply.Linked))) ||
+		(reply.Linked != "" && (reply.Linked == purchaseToken || !validPlayBillingToken(reply.Linked))) ||
 		!oneOf(reply.Ack, "ACKNOWLEDGEMENT_STATE_PENDING", "ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED") {
 		return zero, errPlayUnverified
 	}
@@ -262,7 +266,7 @@ func (v *playBillingVerifier) reviewSubscription(reply playSubscriptionReply, bi
 // Only call after the verified account binding and pending observation were
 // durably recorded. Never use an arbitrary client product ID.
 func (v *playBillingVerifier) acknowledge(ctx context.Context, purchaseToken string, reviewed verifiedPlaySubscription) error {
-	if !reviewed.Eligible || reviewed.Acknowledged || !playBillingToken.MatchString(purchaseToken) ||
+	if !reviewed.Eligible || reviewed.Acknowledged || !validPlayBillingToken(purchaseToken) ||
 		v.products[[2]string{reviewed.Product, reviewed.BasePlan}] != reviewed.Tier {
 		return errPlayUnverified
 	}

@@ -48,7 +48,7 @@ func inspectUpdatesVideo(ctx context.Context, path string) (float64, updatesVide
 		switch st.Kind {
 		case "video":
 			videos++
-			if st.Cover != 0 || st.Width < 2 || st.Height < 2 || st.Width > 3840 || st.Height > 3840 || int64(st.Width)*int64(st.Height) > 8294400 ||
+			if st.Disposition.Cover != 0 || st.Width < 2 || st.Height < 2 || st.Width > 3840 || st.Height > 3840 || int64(st.Width)*int64(st.Height) > 8294400 ||
 				!oneOf(st.Codec, "h264", "hevc", "av1", "mpeg4") {
 				return 0, info, errors.New("unsupported video track")
 			}

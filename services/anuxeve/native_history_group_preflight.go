@@ -135,7 +135,7 @@ const historyGroupTargetSQL = `
   count(*) FILTER (WHERE unavailable),count(*) FILTER (WHERE blocked),
   count(*) FILTER (WHERE existing),count(*) FILTER (WHERE retired) FROM flags`
 
-func inspectNativeHistoryGroups(ctx context.Context, db *sql.DB, name string, groups []historyGroupCandidate, report nativeHistoryGroupReport) nativeHistoryGroupReport {
+func inspectNativeHistoryGroups(ctx context.Context, db *sql.DB, name string, groups []historyGroupCandidate, report historyGroupReport) historyGroupReport {
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		report.Problem = "readonly_target_unavailable"
@@ -186,7 +186,7 @@ func inspectNativeHistoryGroups(ctx context.Context, db *sql.DB, name string, gr
 }
 
 func writeNativeHistoryGroupPreflight(input io.Reader, output io.Writer) int {
-	report := nativeHistoryGroupReport{Version: 1, Status: "not_checked"}
+	report := historyGroupReport{Version: 1, Status: "not_checked"}
 	groups, err := readReviewedHistoryGroups(input, os.Getenv("ANUXEVE_HISTORY_SOURCE_SHA256"),
 		os.Getenv("ANUXEVE_HISTORY_OWNER_MAP_SHA256"), os.Getenv("ANUXEVE_HISTORY_SOURCE_NAMESPACE"),
 		os.Getenv("ANUXEVE_HISTORY_GROUP_PLAN_SHA256"))

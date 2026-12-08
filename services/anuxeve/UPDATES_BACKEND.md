@@ -100,3 +100,15 @@ Public post publication, caption changes, and moderation restores now enqueue a 
 A bounded legacy keyset cursor and per-author rescan cursor replace repeated whole-corpus repair scans. Reopening a public account enqueues an author cursor rather than touching every post in the privacy request. Document work leases and retries are independent of embedding leases, and queue metrics expose document backlog age and author-rescan count. The search corpus is capped at a 90-day age with bounded background pruning. This follows the [transactional outbox contract](https://learn.microsoft.com/en-us/power-platform/architecture/reference-architectures/transactional-outbox-pattern) and keeps PostgreSQL authoritative for visibility.
 
 Set `ANUXEVE_UPDATES_SERVING_METRICS=true` for one-minute aggregate operational logs. Fixed latency buckets cover For You, Following, Saved, semantic retrieval, ranking and snapshot persistence; counters distinguish new versus reused snapshots, ranking fallbacks, capacity/rate-limit responses, revision races, and errors. The logs contain no account/post IDs, search text, IPs or cursor tokens. Compare capacity, freshness and errors before increasing admission or model-rollout limits; these logs are not interest-learning data.
+
+## Disposable fault exercise
+
+The Go PostgreSQL integration case intentionally requires a loopback-only disposable PostgreSQL cluster named `anuxeve-updates-fault-lab` (set `cluster_name` when starting it). Do not use a port-forward, shared instance, or production credentials. The fixture creates a randomly named temporary database, applies the authoritative schema twice, loads only synthetic posts and sessions, and drops only the database it created.
+
+```sh
+ANUXEVE_UPDATES_FAULT_LAB_DSN='postgres://lab@127.0.0.1:55981/postgres?sslmode=disable' \
+ANUXEVE_UPDATES_FAULT_REAL_LEASE=1 \
+go test -mod=readonly -count=1 -timeout=100s -run '^TestUpdatesPostgresFaultRecovery$' -v .
+```
+
+A real subprocess is killed after it acquires an embedding lease. With the real-lease flag it waits out the full lease; the fast path advances only the synthetic fixture's expiry. The case exercises a slow loopback inference endpoint, a locked rich-ranking table, and an audience change during inference. It then exercises 80 concurrent authenticated reads across the old snapshot, direct post, media, search, and overloaded refresh endpoints. The reported latency is a local fault-lab observation, not a production capacity claim.

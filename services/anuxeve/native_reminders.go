@@ -41,7 +41,7 @@ func nativeRemindersReady(ctx context.Context, tx *sql.Tx) error {
 	return nil
 }
 
-const nativeReminderProjection = `SELECT n.id,n.room_id,n.message_id,n.note,n.remind_at,n.fired_at,n.created_at,
+var nativeReminderProjection = `SELECT n.id,n.room_id,n.message_id,n.note,n.remind_at,n.fired_at,n.created_at,
  coalesce(r.group_name,a.name,'Chat'),r.group_name IS NOT NULL,
  scope.allowed,CASE WHEN NOT scope.allowed OR n.message_id IS NULL THEN NULL ELSE EXISTS(
  SELECT 1 FROM messages m WHERE m.id=n.message_id AND m.room_id=r.id AND `+nativeLiveOrdinaryAttachment+`

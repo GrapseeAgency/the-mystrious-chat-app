@@ -129,13 +129,13 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 	for rows.Next() {
 		var c updatesCandidate
 		var topics, features []byte
-		if err = rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features); err != nil {
+		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features); err != nil {
 			return nil, err
 		}
-		if err = json.Unmarshal(topics, &c.topics); err != nil {
+		if err := json.Unmarshal(topics, &c.topics); err != nil {
 			return nil, err
 		}
-		if err = json.Unmarshal(features, &c.features); err != nil {
+		if err := json.Unmarshal(features, &c.features); err != nil {
 			return nil, err
 		}
 		out = append(out, c)
