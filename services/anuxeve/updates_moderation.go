@@ -16,9 +16,9 @@ import (
 // exact ordered versions also detect removal of a pending report by erasure.
 const updatesPendingReports = `SELECT report_version,reason,details,submitted_at
  FROM update_reports WHERE post_id=$1 AND reviewed_at IS NULL
- ORDER BY report_version DESC LIMIT 50`
+ ORDER BY submitted_at,report_version LIMIT 50`
 
-const updatesPendingSelection = `coalesce((SELECT string_agg(report_version::text,',' ORDER BY report_version DESC)
+const updatesPendingSelection = `coalesce((SELECT string_agg(report_version::text,',' ORDER BY submitted_at,report_version)
  FROM (` + updatesPendingReports + `) pending),'-')`
 
 // Operator-only entry point: there is no HTTP route for review or authority
@@ -72,7 +72,7 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
   )
  ORDER BY r.submitted_at,r.post_id COLLATE "C" LIMIT 51
  )
- SELECT f.post_id,q.total,f.submitted_at,q.latest,p.held_at IS NOT NULL
+ SELECT f.post_id,q.total,f.submitted_at,q.latest,p.held_at IS NOT NULL,p.deleted_at IS NOT NULL
  FROM firsts f JOIN update_posts p ON p.id=f.post_id
  CROSS JOIN LATERAL (
   SELECT count(*) AS total,max(r.submitted_at) AS latest FROM update_reports r
@@ -82,10 +82,10 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 		if legacy {
 			// Finish any already-started old-style page sequence without
 			// silently changing its sort order mid-session.
-			query = `SELECT r.post_id,count(*),min(r.submitted_at),max(r.submitted_at),p.held_at IS NOT NULL
+			query = `SELECT r.post_id,count(*),min(r.submitted_at),max(r.submitted_at),p.held_at IS NOT NULL,p.deleted_at IS NOT NULL
  FROM update_reports r JOIN update_posts p ON p.id=r.post_id
  WHERE r.reviewed_at IS NULL AND r.post_id COLLATE "C">$1 COLLATE "C"
- GROUP BY r.post_id,p.held_at ORDER BY r.post_id COLLATE "C" LIMIT 51`
+ GROUP BY r.post_id,p.held_at,p.deleted_at ORDER BY r.post_id COLLATE "C" LIMIT 51`
 			params = []any{afterID}
 		}
 		rows, err := db.QueryContext(ctx, query, params...)
@@ -107,12 +107,12 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
 			var id string
 			var count int
 			var first, last time.Time
-			var held bool
-			if err = rows.Scan(&id, &count, &first, &last, &held); err != nil {
+			var held, deleted bool
+			if err = rows.Scan(&id, &count, &first, &last, &held, &deleted); err != nil {
 				return errors.New("invalid Updates moderation queue row")
 			}
 			entries = append(entries, map[string]any{"postId": id, "pendingReports": count, "firstReportAt": first,
-				"latestReportAt": last, "held": held})
+				"latestReportAt": last, "held": held, "deleted": deleted})
 			lastFirst, lastID = first, id
 		}
 		if rows.Err() != nil {
@@ -134,7 +134,7 @@ func runUpdatesModeration(ctx context.Context, db *sql.DB, args []string, out io
     `+updatesPendingSelection+`),
    'reports',coalesce((SELECT jsonb_agg(jsonb_build_object('version',r.report_version::text,
      'reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,'reviewedAt',NULL::timestamptz)
-     ORDER BY r.report_version DESC) FROM (`+updatesPendingReports+`) r),'[]'::jsonb),
+     ORDER BY r.submitted_at,r.report_version) FROM (`+updatesPendingReports+`) r),'[]'::jsonb),
    'hasMorePending',EXISTS(SELECT 1 FROM update_reports WHERE post_id=$1 AND reviewed_at IS NULL OFFSET 50),
    'recentReviewedReports',coalesce((SELECT jsonb_agg(jsonb_build_object('version',r.report_version::text,
      'reason',r.reason,'details',r.details,'submittedAt',r.submitted_at,'reviewedAt',r.reviewed_at)
