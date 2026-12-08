@@ -22,6 +22,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		handler endpoint
 	}{
 		{"GET " + updatesPath + "/feed", s.updatesFeed},
+		{"GET " + updatesPath + "/feed/freshness", s.updatesFollowingFreshness},
 		{"POST " + updatesPath + "/feed/impressions", s.updatesObserveFeed},
 		{"GET " + updatesPath + "/topics", s.updatesTopics},
 		{"GET " + updatesPath + "/authors/{author}/posts", s.updatesAuthorTimeline},

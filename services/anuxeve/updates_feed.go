@@ -18,6 +18,8 @@ const updatesFeedProjection = updatesProjection + ` || jsonb_build_object(
    AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
   ORDER BY rp.seq DESC LIMIT 1))`
 
+const updatesFollowingEligible = `p.kind<>'reply' AND (p.author_id=$1 OR EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id)) AND ` + updatesFeedEligible
+
 func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result error) {
 	begin := time.Now()
 	mode := r.URL.Query().Get("mode")
@@ -30,7 +32,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return err
 	}
 	if mode == "following" || mode == "saved" {
-		predicate := `p.kind<>'reply' AND (p.author_id=$1 OR EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id)) AND ` + updatesFeedEligible
+		predicate := updatesFollowingEligible
 		if mode == "saved" {
 			predicate = `EXISTS(SELECT 1 FROM update_signals f WHERE f.viewer_id=$1 AND f.post_id=p.id AND f.kind='save') AND ` + updatesReadable
 		}
@@ -108,6 +110,28 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return updatesFeedBusy(w)
 	}
 	return err
+}
+
+// Following can signal that new posts are waiting without replacing the feed
+// under someone who is reading. It does not generate ranking or impression data.
+func (s *server) updatesFollowingFreshness(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	head := r.URL.Query().Get("head")
+	if r.URL.Query().Has("head") && !nativeCursorID.MatchString(head) {
+		return fail(400, "Choose a valid Following head.")
+	}
+	return s.updatesTimedSurface(w, r, owner, `WITH baseline AS MATERIALIZED (
+ SELECT p.seq FROM update_posts p WHERE p.id=$2 AND `+updatesFollowingEligible+`
+ UNION ALL SELECT 0::bigint WHERE $2=''
+ ), newer AS (
+ SELECT p.seq FROM update_posts p WHERE p.seq>(SELECT seq FROM baseline) AND `+updatesFollowingEligible+`
+ ORDER BY p.seq DESC LIMIT 100
+ ), tally AS (SELECT count(*) AS total FROM newer)
+ SELECT jsonb_build_object('count',least(tally.total,99),'hasMore',tally.total>99)
+ FROM baseline CROSS JOIN tally`, head)
 }
 
 // Reload the immediate neighborhood of a known visible update, not the top

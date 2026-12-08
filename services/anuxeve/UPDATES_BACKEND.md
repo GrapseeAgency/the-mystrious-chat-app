@@ -7,6 +7,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | Method and suffix | Contract |
 | --- | --- |
 | GET /feed?mode=following | Newest visible posts from followed authors plus the signed-in author. Pass back `nextBefore` as `before`. |
+| GET /feed/freshness?head=POST | Count newer, currently visible Following posts without moving the feed. `count` caps at 99 and `hasMore` indicates additional posts. Pass the first post of the last loaded Following page; omit `head` only after an empty feed. A missing or no-longer-eligible head returns 404. This does not change or rank a feed. |
 | GET /feed?mode=for-you | Start a fresh ranked snapshot by omitting the cursor. Continue with `snapshot` and `after=nextAfter`. Expired snapshots return 404; restart explicitly. |
 | GET /feed?mode=saved | Private saved items; the same chronological cursor as Following. Visibility is checked again. |
 | GET /topics | Available interest category IDs and labels. |
