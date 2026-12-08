@@ -24,7 +24,7 @@ WITH network AS (
  CASE WHEN p.kind='repost' THEN p.original_id ELSE p.id END,
  CASE WHEN char_length(coalesce(o.body,p.body))>=60 THEN md5(trim(regexp_replace(lower(coalesce(o.body,p.body)),'[[:space:]]+',' ','g'))) ELSE '' END,
  '[]'::jsonb,false,
- ((5+picked.network*2)*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0))::double precision,'[]'::jsonb,picked.origin_mask,''::text
+ ((5+picked.network*2)*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0))::double precision,'[]'::jsonb,picked.origin_mask,''::text,NULL::bytea
  FROM picked JOIN update_posts p ON p.id=picked.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  WHERE ` + updatesSnapshotEligible
 
@@ -58,7 +58,7 @@ func restoreUpdatesStatement(ctx context.Context, tx *sql.Tx, prior string) erro
 	return err
 }
 
-func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, semantic, semanticModel string, graph bool) ([]updatesCandidate, string, error) {
+func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, semantic, semanticModel string, graph, photo bool) ([]updatesCandidate, string, error) {
 	if _, err := tx.ExecContext(ctx, "SAVEPOINT updates_rank_budget"); err != nil {
 		return nil, "", err
 	}
@@ -66,7 +66,7 @@ func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, sema
 	if err != nil {
 		return nil, "", err
 	}
-	rows, err := loadUpdatesCandidates(ctx, tx, owner, semantic, semanticModel, graph)
+	rows, err := loadUpdatesCandidates(ctx, tx, owner, semantic, semanticModel, graph, photo)
 	if err == nil {
 		if _, err = tx.ExecContext(ctx, "RELEASE SAVEPOINT updates_rank_budget"); err != nil {
 			return nil, "", err
@@ -74,7 +74,7 @@ func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, sema
 		if err = restoreUpdatesStatement(ctx, tx, previous); err != nil {
 			return nil, "", err
 		}
-		return rows, updatesRankVersion, nil
+		return rows, updatesRichVersion(photo), nil
 	}
 	if ctx.Err() != nil || !updatesSQLTimeout(err) {
 		return nil, "", err

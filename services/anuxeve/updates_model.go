@@ -58,7 +58,7 @@ type updatesLinearRankModel struct {
 	payloadSHA string
 }
 
-func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
+func loadUpdatesLinearRankModel(path, digest, baselineVersion string) *updatesLinearRankModel {
 	if path == "" || len(digest) != 64 {
 		return nil
 	}
@@ -87,7 +87,7 @@ func loadUpdatesLinearRankModel(path, digest string) *updatesLinearRankModel {
 		return nil
 	}
 	m.payloadSHA = hex.EncodeToString(sum[:])
-	m.payloadID = "learned-" + strings.TrimPrefix(updatesRankVersion, "hybrid-") + "-" + m.payloadSHA[:16]
+	m.payloadID = "learned-" + strings.TrimPrefix(baselineVersion, "hybrid-") + "-" + m.payloadSHA[:16]
 	return &m
 }
 func validUpdatesWeights(w []float64) bool {
@@ -108,18 +108,18 @@ func updatesPredict(w, v []float64) float64 {
 	}
 	return 1 / (1 + math.Exp(-z))
 }
-func (m *updatesLinearRankModel) apply(rows []updatesCandidate) string {
+func (m *updatesLinearRankModel) apply(rows []updatesCandidate, baselineVersion string) string {
 	if len(rows) == 0 {
-		return updatesRankVersion
+		return baselineVersion
 	}
 	// Do not mix versions in the same snapshot if any feature record is invalid.
 	for _, c := range rows {
 		if len(c.features) != updatesRankFeatures {
-			return updatesRankVersion
+			return baselineVersion
 		}
 		for _, v := range c.features {
 			if math.IsNaN(v) || math.IsInf(v, 0) || v < 0 || v > 1 {
-				return updatesRankVersion
+				return baselineVersion
 			}
 		}
 	}
@@ -152,12 +152,17 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 		return errors.New("use a designated isolated rank evaluation database and evaluation account")
 	}
 	start := time.Now()
+	photo := os.Getenv("ANUXEVE_UPDATES_PHOTO_SIMILARITY") == "true"
+	baselineVersion := updatesRichVersion(photo)
 	var model *updatesLinearRankModel
 	if pair {
-		model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
+		model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"), baselineVersion)
 		if model == nil {
 			return errors.New("paired capture requires a valid candidate model and exact digest")
 		}
+	}
+	if photo && !updatesPhotoReady(ctx, db) {
+		return errors.New("photo similarity schema unavailable in evaluation database")
 	}
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
@@ -188,17 +193,17 @@ func captureUpdatesRank(ctx context.Context, db *sql.DB, dsn string, args []stri
 		semanticModel = modelID
 		semantics = service.updatesSemanticIDs(ctx, args[0])
 	}
-	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics, semanticModel, os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED") == "true")
+	rows, err := loadUpdatesCandidates(ctx, tx, args[0], semantics, semanticModel, os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED") == "true", photo)
 	if err != nil {
 		return err
 	}
 	if pair {
-		return captureUpdatesPair(ctx, tx, args[0], semanticModel, semantics, rows, model, out)
+		return captureUpdatesPair(ctx, tx, args[0], semanticModel, semantics, rows, model, baselineVersion, out)
 	}
-	model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
-	version := updatesRankVersion
+	model = loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"), os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"), baselineVersion)
+	version := baselineVersion
 	if model != nil {
-		version = model.apply(rows)
+		version = model.apply(rows, baselineVersion)
 	}
 	if semantics != "{}" {
 		if err = attachUpdatesDiversityVectors(ctx, tx, args[0], semanticModel, rows); err != nil {

@@ -239,3 +239,29 @@ This does not recognize cropped or re-encoded files. [Meta PDQ](https://github.c
 and [vPDQ](https://github.com/meta/ThreatExchange/tree/main/vpdq) are reference
 implementations for evaluating that next step on an independently judged
 set before applying any perceptual threshold. Neither is a dependency.
+
+### Optional near-duplicate photo ranking
+
+Exact media reupload handling remains enabled in the rich For You ranker
+(`hybrid-v5`). The first-party, dependency-free photo signal
+(`hybrid-v6` and the matching learned revision) is off by default.
+`ANUXEVE_UPDATES_PHOTO_SIMILARITY=true` requires the additive
+`update_media.photo_signature_v1` column. Missing schema leaves ordinary
+Updates and exact reupload handling available. Evaluation capture refuses a
+requested v6 run if that column is missing.
+
+When explicitly enabled, each new JPEG or PNG may carry a short internal
+signature in its attachment row, even while pending. It is never exposed in
+API responses or evidence exports and is removed with the attachment.
+Serving only reads it from an eligible public original by a non-private
+author with exactly one photo. It reads metadata, not image bytes. A close
+photo to an already selected representative gets a bounded penalty; a
+near-match never removes a post, widens its audience, or changes Following.
+Existing uploads without a signature still get exact reupload handling.
+No backfill, video similarity, or crop/rotation identification is included.
+
+Keep the flag off until a rights-cleared comparison measures misses on
+resized/re-encoded photos and false matches among unrelated lookalikes
+(e.g., memes, screenshots, portraits, and low-detail images), along with
+serving cost. It is a full-frame diversity heuristic, not Meta PDQ, a
+moderation action, or an originality/ownership verdict.

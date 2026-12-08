@@ -18,7 +18,7 @@ type updatesCapturedArm struct {
 // Pair only the reranker: both arms see one retrieved set in the baseline
 // retrieval order. Running two independent requests would introduce data,
 // freshness, and retrieval drift into the difference.
-func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, semantics string, rows []updatesCandidate, model *updatesLinearRankModel, out io.Writer) error {
+func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, semantics string, rows []updatesCandidate, model *updatesLinearRankModel, baselineVersion string, out io.Writer) error {
 	if len(rows) == 0 {
 		return errors.New("paired capture requires at least one eligible candidate")
 	}
@@ -35,7 +35,7 @@ func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, s
 		authors[row.id] = row.author
 	}
 	candidate := append([]updatesCandidate(nil), rows...)
-	version := model.apply(candidate)
+	version := model.apply(candidate, baselineVersion)
 	if version != model.payloadID {
 		return errors.New("paired capture candidate did not apply")
 	}
@@ -66,7 +66,7 @@ func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, s
 	return json.NewEncoder(out).Encode(map[string]any{
 		"schema": "updates-reranker-pair-v2", "featureVersion": updatesFeatureVersion, "authors": authors,
 		"candidateArtifactSHA256": model.payloadSHA,
-		"baseline":  updatesCapturedArm{updatesRankVersion, ids, baselineRanking},
+		"baseline":  updatesCapturedArm{baselineVersion, ids, baselineRanking},
 		"candidate": updatesCapturedArm{version, ids, candidateRanking},
 	})
 }

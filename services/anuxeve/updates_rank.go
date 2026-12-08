@@ -5,9 +5,19 @@ import (
 	"database/sql"
 	"encoding/json"
 	"math"
+	"strings"
 )
 
 const updatesRankVersion = "hybrid-v5"
+const updatesPhotoRankVersion = "hybrid-v6"
+
+func updatesRichVersion(photo bool) string {
+	if photo {
+		return updatesPhotoRankVersion
+	}
+	return updatesRankVersion
+}
+
 
 const updatesCandidateRows = `
 WITH explicit_topics AS (
@@ -100,11 +110,7 @@ WITH explicit_topics AS (
   c.emerging,
   (f.freshness*6+f.network*2.5+f.meaning*1.1+f.lexical*0.8+f.language_match*1.4+f.topic_affinity+c.fusion)::double precision,
   jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask,
-  CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN
-   coalesce((SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
-     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END
-    FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
-   ELSE '' END
+  ` + updatesMediaExactRankSQL + `
  FROM candidates c JOIN update_posts p ON p.id=c.id JOIN accounts rank_author ON rank_author.id=p.author_id
  LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  CROSS JOIN LATERAL (
@@ -119,6 +125,27 @@ WITH explicit_topics AS (
  ) f
  WHERE ` + updatesFeedEligible
 
+
+const updatesMediaExactRankSQL = `CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN
+   coalesce((SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
+     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END
+    FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
+   ELSE '' END,
+  NULL::bytea`
+
+const updatesMediaPhotoRankSQL = `CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN
+   coalesce((SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
+     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END
+    FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
+   ELSE '' END,
+  CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN (
+   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v1,'hex')) FILTER (
+    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v1)=21),'hex') END
+   FROM (SELECT m.mime,m.photo_signature_v1 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
+  ) END`
+
+var updatesPhotoCandidateRows = strings.Replace(updatesCandidateRows, updatesMediaExactRankSQL, updatesMediaPhotoRankSQL, 1)
+
 type updatesCandidate struct {
 	id, actor, author, canonical, fingerprint string
 	seq                                       int64
@@ -126,13 +153,18 @@ type updatesCandidate struct {
 	emerging                                  bool
 	originMask                                uint8
 	mediaKey                                  string
+	photo                                     updatesPhotoSignature
 	features                                  []float64
 	vector                                    []float64
 	score                                     float64
 }
 
-func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray, semanticModel string, graph bool) ([]updatesCandidate, error) {
-	rows, err := tx.QueryContext(ctx, updatesCandidateRows, owner, semanticArray, graph, semanticModel)
+func loadUpdatesCandidates(ctx context.Context, tx *sql.Tx, owner, semanticArray, semanticModel string, graph, photo bool) ([]updatesCandidate, error) {
+	query := updatesCandidateRows
+	if photo {
+		query = updatesPhotoCandidateRows
+	}
+	rows, err := tx.QueryContext(ctx, query, owner, semanticArray, graph, semanticModel)
 	if err != nil {
 		return nil, err
 	}
@@ -144,9 +176,9 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 	out := make([]updatesCandidate, 0, 320)
 	for rows.Next() {
 		var c updatesCandidate
-		var topics, features []byte
+		var topics, features, photo []byte
 		var originMask int32
-		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features, &originMask, &c.mediaKey); err != nil {
+		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features, &originMask, &c.mediaKey, &photo); err != nil {
 			return nil, err
 		}
 		if err := json.Unmarshal(topics, &c.topics); err != nil {
@@ -156,6 +188,7 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 			return nil, err
 		}
 		c.originMask = uint8(originMask)
+		c.photo = parseUpdatesPhotoSignature(photo)
 		out = append(out, c)
 	}
 	return out, rows.Err()
@@ -171,6 +204,7 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 	seenItem := map[string]bool{}
 	seenText := map[string]bool{}
 	seenMedia := map[string]bool{}
+	seenPhotoMatch := make([]bool, len(candidates))
 	authorTotal := map[string]int{}
 	authors, topics := map[string]int{}, map[string]int{}
 	maxSimilarity := make([]float64, len(candidates))
@@ -212,6 +246,8 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 			}
 			if c.mediaKey != "" && seenMedia[c.mediaKey] {
 				penalty += 5
+			} else if seenPhotoMatch[i] {
+				penalty += 2
 			}
 			adjusted := c.score - penalty - 0.42*float64(maxTopic)
 			if pick < 0 || adjusted > pickScore || adjusted == pickScore && c.seq > candidates[pick].seq {
@@ -229,12 +265,21 @@ func selectUpdatesSlate(ctx context.Context, candidates []updatesCandidate, limi
 			pick = explore
 		}
 		c := candidates[pick]
+		alreadyRepeated := seenPhotoMatch[pick] || (c.mediaKey != "" && seenMedia[c.mediaKey])
 		seenItem[c.canonical] = true
 		if c.fingerprint != "" {
 			seenText[c.fingerprint] = true
 		}
 		if c.mediaKey != "" {
 			seenMedia[c.mediaKey] = true
+		}
+		// Only the first representative penalizes close photos; do not chain weak matches.
+		if c.photo.aspect != 0 && !alreadyRepeated {
+			for i, next := range candidates {
+				if !seenPhotoMatch[i] && !seenItem[next.canonical] && c.photo.closeTo(next.photo) {
+					seenPhotoMatch[i] = true
+				}
+			}
 		}
 		authors[c.author]++
 		authorTotal[c.author]++

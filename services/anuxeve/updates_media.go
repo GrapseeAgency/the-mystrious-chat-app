@@ -15,17 +15,17 @@ import (
 	"time"
 )
 
-func updatesCleanMedia(kind string, raw []byte) ([]byte, error) {
+func updatesCleanMedia(kind string, raw []byte, signature bool) ([]byte, []byte, error) {
 	if !validNativeMedia(kind, raw) {
-		return nil, fail(415, "Invalid media.")
+		return nil, nil, fail(415, "Invalid media.")
 	}
 	cfg, _, err := image.DecodeConfig(bytes.NewReader(raw))
 	if err != nil || cfg.Width < 1 || cfg.Height < 1 || cfg.Width > 6000 || cfg.Height > 6000 || int64(cfg.Width)*int64(cfg.Height) > 16000000 {
-		return nil, fail(415, "Unsupported photo dimensions.")
+		return nil, nil, fail(415, "Unsupported photo dimensions.")
 	}
 	img, _, err := image.Decode(bytes.NewReader(raw))
 	if err != nil {
-		return nil, fail(415, "Invalid photo.")
+		return nil, nil, fail(415, "Invalid photo.")
 	}
 	var encoded bytes.Buffer
 	if kind == "image/jpeg" {
@@ -34,12 +34,16 @@ func updatesCleanMedia(kind string, raw []byte) ([]byte, error) {
 		err = png.Encode(&encoded, img)
 	}
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if encoded.Len() > perFileLimit {
-		return nil, fail(413, "Processed photo exceeds the attachment limit.")
+		return nil, nil, fail(413, "Processed photo exceeds the attachment limit.")
 	}
-	return encoded.Bytes(), nil
+	var photo []byte
+	if signature {
+		photo = makeUpdatesPhotoSignature(img)
+	}
+	return encoded.Bytes(), photo, nil
 }
 func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
@@ -70,7 +74,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	}
 	h := sha256.Sum256(raw)
 	digest := hex.EncodeToString(h[:])
-	var clean, poster []byte
+	var clean, poster, photo []byte
 	var durationMS int
 	if kind == "video/mp4" {
 		select {
@@ -81,7 +85,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 		}
 		clean, poster, durationMS, err = processUpdatesVideo(ctx, raw)
 	} else {
-		clean, err = updatesCleanMedia(kind, raw)
+		clean, photo, err = updatesCleanMedia(kind, raw, s.updatesPhotoSimilarity)
 	}
 	if err != nil {
 		return err
@@ -142,7 +146,13 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	if _, err = tx.ExecContext(ctx, "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0))", id, owner, client, digest, kind, clean, poster, durationMS); err != nil {
+	insert := "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0))"
+	params := []any{id, owner, client, digest, kind, clean, poster, durationMS}
+	if len(photo) != 0 {
+		insert = "INSERT INTO update_media(id,owner_id,client_id,input_digest,mime,data,poster,duration_ms,photo_signature_v1) VALUES($1,$2,$3,$4,$5,$6,$7,nullif($8,0),$9)"
+		params = append(params, photo)
+	}
+	if _, err = tx.ExecContext(ctx, insert, params...); err != nil {
 		return err
 	}
 	if _, err = tx.ExecContext(ctx, `INSERT INTO upload_accounting(account_id,day_utc,bytes) VALUES($1,$2::date,$3)

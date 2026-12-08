@@ -27,6 +27,7 @@ var migrations embed.FS
 
 type server struct {
  updatesEnabled bool
+ updatesPhotoSimilarity bool
  updatesRankSlots chan struct{}
  updatesRankOwners updatesRankOwners
  updatesDiscoveryLane updatesDiscoveryLane
@@ -734,7 +735,12 @@ func main(){
    s.updatesReuseSlots=make(chan struct{},4)
    if os.Getenv("ANUXEVE_UPDATES_SERVING_METRICS")=="true"{s.updatesTelemetry=&updatesServiceTelemetry{}}
    s.updatesGraphEnabled=os.Getenv("ANUXEVE_UPDATES_GRAPH_ENABLED")=="true"
-   s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"))
+   if os.Getenv("ANUXEVE_UPDATES_PHOTO_SIMILARITY")=="true"{
+    check,done:=context.WithTimeout(context.Background(),time.Second)
+    s.updatesPhotoSimilarity=updatesPhotoReady(check,db);done()
+    if !s.updatesPhotoSimilarity{log.Print("Updates photo similarity unavailable; exact reupload handling remains enabled")}
+   }
+   s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"),updatesRichVersion(s.updatesPhotoSimilarity))
    s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
    if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{

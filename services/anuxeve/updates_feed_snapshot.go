@@ -137,7 +137,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 		semantic = "{}"
 	}
 	rankedAt := time.Now()
-	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, semanticModel, s.updatesGraphEnabled)
+	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, semanticModel, s.updatesGraphEnabled, s.updatesPhotoSimilarity)
 	if err != nil {
 		return "", err
 	}
@@ -147,8 +147,8 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 			t.fallbackRank.Add(1)
 		}
 	}
-	if model := s.updatesRankModelFor(owner); version == updatesRankVersion && model != nil {
-		version = model.apply(candidates)
+	if model := s.updatesRankModelFor(owner); version != updatesFallbackVersion && model != nil {
+		version = model.apply(candidates, version)
 	}
 	if version != updatesFallbackVersion && semantic != "{}" && semanticModel != "" {
 		// A bounded optional refinement must not throw away an otherwise safe slate.
