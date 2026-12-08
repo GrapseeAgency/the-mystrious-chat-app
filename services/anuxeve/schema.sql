@@ -2731,7 +2731,7 @@ CREATE INDEX IF NOT EXISTS update_moderation_appeals_pending ON update_moderatio
 
 -- The post row is the common lock for review, appeal and deletion. A post
 -- deletion must not leave the author's appeal statement behind.
-CREATE OR REPLACE FUNCTION update_close_moderation_appeals() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE OR REPLACE FUNCTION update_close_moderation_appeals() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF OLD.deleted_at IS NULL AND NEW.deleted_at IS NOT NULL THEN
   DELETE FROM update_moderation_appeals WHERE post_id=NEW.id;
@@ -2741,7 +2741,7 @@ BEGIN
  END IF;
  RETURN NEW;
 END;
-$;
+$$;
 DROP TRIGGER IF EXISTS update_close_moderation_appeals ON update_posts;
 CREATE TRIGGER update_close_moderation_appeals AFTER UPDATE OF held_at,deleted_at ON update_posts
  FOR EACH ROW WHEN (OLD.held_at IS DISTINCT FROM NEW.held_at OR OLD.deleted_at IS DISTINCT FROM NEW.deleted_at)
