@@ -112,7 +112,7 @@ WITH explicit_topics AS (
   jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask,
   ` + updatesMediaExactRankSQL + `
  FROM candidates c JOIN update_posts p ON p.id=c.id JOIN accounts rank_author ON rank_author.id=p.author_id
- LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
+ ` + updatesOriginalRankJoinSQL + `
  CROSS JOIN LATERAL (
  SELECT exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0) AS freshness,
   c.in_network::int AS network,c.semantic::int AS meaning,c.term_match::int AS lexical,
@@ -133,18 +133,25 @@ const updatesMediaExactRankSQL = `CASE WHEN p.kind='post' AND p.audience='public
    ELSE '' END,
   NULL::bytea`
 
-const updatesMediaPhotoRankSQL = `CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN
-   coalesce((SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
-     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END
-    FROM (SELECT m.mime,m.input_digest FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached),'')
-   ELSE '' END,
-  CASE WHEN p.kind='post' AND p.audience='public' AND NOT rank_author.private_account THEN (
-   SELECT CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v3,'hex')) FILTER (
-    WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37),'hex') END
-   FROM (SELECT m.mime,m.photo_signature_v3 FROM update_media m WHERE m.post_id=p.id ORDER BY m.ordinal LIMIT 2) attached
-  ) END`
+const updatesOriginalRankJoinSQL = `LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'`
+const updatesMediaPhotoRankSQL = `coalesce(photo_meta.exact_digest,''),photo_meta.photo_signature`
 
-var updatesPhotoCandidateRows = strings.Replace(updatesCandidateRows, updatesMediaExactRankSQL, updatesMediaPhotoRankSQL, 1)
+const updatesMediaPhotoJoinSQL = `CROSS JOIN LATERAL (
+  SELECT CASE WHEN count(*)=1 THEN min(input_digest) FILTER(
+     WHERE mime IN ('image/jpeg','image/png','video/mp4') AND input_digest ~ '^[0-9a-f]{64}$') END AS exact_digest,
+   CASE WHEN count(*)=1 THEN decode(min(encode(photo_signature_v3,'hex')) FILTER(
+     WHERE mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37),'hex') END AS photo_signature
+  FROM (
+   SELECT m.mime,m.input_digest,m.photo_signature_v3 FROM update_media m
+   WHERE m.post_id=p.id AND p.kind='post' AND p.audience='public' AND NOT rank_author.private_account
+   ORDER BY m.ordinal LIMIT 2
+  ) attached
+ ) photo_meta`
+
+var updatesPhotoCandidateRows = strings.Replace(
+	strings.Replace(updatesCandidateRows, updatesMediaExactRankSQL, updatesMediaPhotoRankSQL, 1),
+	updatesOriginalRankJoinSQL, updatesMediaPhotoJoinSQL+"\n "+updatesOriginalRankJoinSQL, 1,
+)
 
 type updatesCandidate struct {
 	id, actor, author, canonical, fingerprint string

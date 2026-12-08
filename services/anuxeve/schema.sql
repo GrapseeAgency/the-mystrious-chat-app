@@ -2703,6 +2703,28 @@ ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v2 bytea
  CHECK(photo_signature_v2 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v2)=21));
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS photo_signature_v3 bytea
  CHECK(photo_signature_v3 IS NULL OR (mime IN ('image/jpeg','image/png') AND octet_length(photo_signature_v3)=37));
+-- Pending images may carry a fingerprint while their audience is unknown.
+-- On publication, retain it only for an eligible original with one attachment.
+CREATE OR REPLACE FUNCTION update_prune_nonpublic_photo_signature() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NOT EXISTS (
+  SELECT 1 FROM update_posts p JOIN accounts a ON a.id=p.author_id
+  WHERE p.id=NEW.post_id AND p.kind='post' AND p.audience='public'
+   AND p.deleted_at IS NULL AND p.held_at IS NULL AND NOT a.private_account
+   AND NOT EXISTS (SELECT 1 FROM update_media sibling WHERE sibling.post_id=p.id AND sibling.id<>NEW.id)
+ ) THEN
+  UPDATE update_media SET photo_signature_v1=NULL,photo_signature_v2=NULL,photo_signature_v3=NULL
+   WHERE id=NEW.id AND post_id=NEW.post_id;
+ END IF;
+ RETURN NULL;
+END;
+$$;
+DROP TRIGGER IF EXISTS update_media_prune_nonpublic_photo_signature ON update_media;
+CREATE CONSTRAINT TRIGGER update_media_prune_nonpublic_photo_signature
+ AFTER UPDATE OF post_id ON update_media DEFERRABLE INITIALLY DEFERRED
+ FOR EACH ROW WHEN (NEW.post_id IS NOT NULL AND (NEW.photo_signature_v1 IS NOT NULL
+  OR NEW.photo_signature_v2 IS NOT NULL OR NEW.photo_signature_v3 IS NOT NULL))
+ EXECUTE FUNCTION update_prune_nonpublic_photo_signature();
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS poster bytea CHECK(octet_length(poster) BETWEEN 1 AND 262144);
 ALTER TABLE update_media ADD COLUMN IF NOT EXISTS duration_ms integer CHECK(duration_ms BETWEEN 1 AND 45250);
 ALTER TABLE update_feed_pages ADD COLUMN IF NOT EXISTS rank_version text NOT NULL DEFAULT 'rules-v1';

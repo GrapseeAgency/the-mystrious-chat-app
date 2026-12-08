@@ -21,7 +21,10 @@ func updatesPhotoReady(ctx context.Context, db *sql.DB) bool {
 	var ready bool
 	err := db.QueryRowContext(ctx, `SELECT EXISTS(
 		SELECT 1 FROM pg_attribute WHERE attrelid=to_regclass('update_media')
-		AND attname='photo_signature_v3' AND atttypid='bytea'::regtype AND NOT attisdropped)`).Scan(&ready)
+		AND attname='photo_signature_v3' AND atttypid='bytea'::regtype AND NOT attisdropped)
+		AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid=to_regclass('update_media')
+		AND tgname='update_media_prune_nonpublic_photo_signature' AND tgenabled IN ('O','A')
+		AND tgdeferrable AND tginitdeferred AND NOT tgisinternal)`).Scan(&ready)
 	return err == nil && ready
 }
 

@@ -246,7 +246,8 @@ Exact media reupload handling remains enabled in the rich For You ranker
 (`hybrid-v5`). The first-party, dependency-free photo signal
 (`hybrid-v8` and the matching learned revision) is off by default.
 `ANUXEVE_UPDATES_PHOTO_SIMILARITY=true` requires the additive
-`update_media.photo_signature_v3` column. Missing schema leaves ordinary
+`update_media.photo_signature_v3` column and its deferred publication
+cleanup trigger. Missing schema leaves ordinary
 Updates and exact reupload handling available. Evaluation capture refuses a
 requested v8 run if that column is missing. V8 keeps the primary V7 area
 pooled gradients and only uses a long-baseline backup when either valid
@@ -256,10 +257,13 @@ overrides disagreement between two valid primary signatures, and it does
 not read legacy v1 or v2 signatures.
 
 When explicitly enabled, each new JPEG or PNG may carry a short internal
-signature in its attachment row, even while pending. It is never exposed in
-API responses or evidence exports and is removed with the attachment.
+signature in its attachment row while pending. At publication the deferred
+trigger clears it for restricted audiences, private authors, held posts,
+replies, quotes, and multi-attachment posts. It is never exposed in API
+responses or evidence exports and is removed with the attachment. This is
+not a retroactive purge of attachments uploaded by older releases.
 Serving only reads it from an eligible public original by a non-private
-author with exactly one photo. It reads metadata, not image bytes. A close
+author with exactly one photo. It reads both exact and near-match metadata in one bounded lookup, not image bytes. A close
 photo to an already selected representative gets a bounded penalty (1 point
 for a backup match, 2 for a primary match); a
 near-match never removes a post, widens its audience, or changes Following.
