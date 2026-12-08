@@ -36,6 +36,7 @@ func (t *updatesTiming) drain() (counts [8]uint64) {
 }
 
 type updatesServiceTelemetry struct {
+	funnel                                                                 updatesFunnelTelemetry
 	forYou, following, saved                                                updatesTiming
 	semantic, ranking, materialize                                          updatesTiming
 	newSnapshot, reusedSnapshot, fallbackRank, limited, settingRace, failed atomic.Uint64
@@ -98,6 +99,9 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 				"rankingFallbacks": t.fallbackRank.Swap(0), "overloadOrRateLimit": t.limited.Swap(0),
 				"settingsRevisionConflicts": t.settingRace.Swap(0), "errors": t.failed.Swap(0),
 			}
+			if funnel := t.funnel.take(); len(funnel) != 0 {
+				stats["rankFunnel"] = funnel
+			}
 			anyRequests := false
 			for i := range first {
 				if first[i]+following[i]+saved[i] > 0 {
@@ -105,7 +109,7 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 					break
 				}
 			}
-			if anyRequests {
+			if anyRequests || stats["rankFunnel"] != nil {
 				if raw, err := json.Marshal(stats); err == nil {
 					log.Printf("updates_serving %s", raw)
 				}

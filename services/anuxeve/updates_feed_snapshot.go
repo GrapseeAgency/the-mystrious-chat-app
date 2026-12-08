@@ -176,7 +176,8 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	if err = read.Commit(); err != nil {
 		return "", err
 	}
-	payload, err := json.Marshal(selectUpdatesSlate(candidates, 300))
+	slate := selectUpdatesSlate(candidates, 300)
+	payload, err := json.Marshal(slate)
 	if err != nil {
 		return "", err
 	}
@@ -219,6 +220,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	if t := s.updatesTelemetry; t != nil {
 		t.materialize.record(time.Since(persistAt))
 		t.newSnapshot.Add(1)
+		t.funnel.record(candidates, slate, version == updatesFallbackVersion)
 	}
 	return id, nil
 }

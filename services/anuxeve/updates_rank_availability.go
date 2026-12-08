@@ -19,12 +19,12 @@ WITH network AS (
  WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
  AND p.created_at>now()-interval '14 days' AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 100
 ), picked AS (
- SELECT id,max(network) AS network FROM (SELECT * FROM network UNION ALL SELECT * FROM recent) x GROUP BY id
+ SELECT id,max(network) AS network, bit_or(CASE network WHEN 1 THEN 1 ELSE 8 END) AS origin_mask FROM (SELECT * FROM network UNION ALL SELECT * FROM recent) x GROUP BY id
 ) SELECT p.id,p.author_id,coalesce(o.author_id,p.author_id),p.seq,
  CASE WHEN p.kind='repost' THEN p.original_id ELSE p.id END,
  CASE WHEN char_length(coalesce(o.body,p.body))>=60 THEN md5(trim(regexp_replace(lower(coalesce(o.body,p.body)),'[[:space:]]+',' ','g'))) ELSE '' END,
  '[]'::jsonb,false,
- ((5+picked.network*2)*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0))::double precision,'[]'::jsonb
+ ((5+picked.network*2)*exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0))::double precision,'[]'::jsonb,picked.origin_mask
  FROM picked JOIN update_posts p ON p.id=picked.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  WHERE ` + updatesSnapshotEligible
 

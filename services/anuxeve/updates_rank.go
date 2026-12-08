@@ -79,6 +79,8 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
  ), candidates AS (
   SELECT id,bool_or(origin='following') AS in_network,bool_or(origin='new-author') AS emerging,
    bool_or(origin='meaning') AS semantic,bool_or(origin='lexical') AS term_match,
+   bit_or(CASE origin WHEN 'following' THEN 1 WHEN 'topic' THEN 2 WHEN 'new-author' THEN 4
+    WHEN 'public' THEN 8 WHEN 'lexical' THEN 16 WHEN 'graph' THEN 32 WHEN 'meaning' THEN 64 ELSE 0 END) AS origin_mask,
    least(3.0,sum((CASE origin WHEN 'meaning' THEN 65.0 WHEN 'graph' THEN 52.0
     WHEN 'topic' THEN 48.0 WHEN 'following' THEN 48.0 WHEN 'lexical' THEN 40.0
     WHEN 'new-author' THEN 28.0 ELSE 14.0 END)/(32+place))) AS fusion
@@ -91,7 +93,7 @@ WITH explicit_topics AS (SELECT topic FROM update_interests WHERE viewer_id=$1),
    WHERE pt.post_id=coalesce(o.id,p.id)),'[]'::jsonb),
   c.emerging,
   (f.freshness*6+f.network*2.5+f.meaning*1.1+f.lexical*0.8+f.language_match*1.4+f.topic_affinity+c.fusion)::double precision,
-  jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int)
+  jsonb_build_array(f.freshness,f.network,f.meaning,f.lexical,f.language_match,(f.topic_affinity+5)/12.0,c.emerging::int),c.origin_mask
  FROM candidates c JOIN update_posts p ON p.id=c.id LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
  CROSS JOIN LATERAL (
  SELECT exp(-greatest(0,extract(epoch FROM (now()-p.created_at)))/259200.0) AS freshness,
@@ -110,6 +112,7 @@ type updatesCandidate struct {
 	seq                                       int64
 	topics                                    []string
 	emerging                                  bool
+	originMask                                uint8
 	features                                  []float64
 	vector                                    []float64
 	score                                     float64
@@ -129,7 +132,8 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 	for rows.Next() {
 		var c updatesCandidate
 		var topics, features []byte
-		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features); err != nil {
+		var originMask int32
+		if err := rows.Scan(&c.id, &c.actor, &c.author, &c.seq, &c.canonical, &c.fingerprint, &topics, &c.emerging, &c.score, &features, &originMask); err != nil {
 			return nil, err
 		}
 		if err := json.Unmarshal(topics, &c.topics); err != nil {
@@ -138,6 +142,7 @@ func scanUpdatesCandidates(rows *sql.Rows) ([]updatesCandidate, error) {
 		if err := json.Unmarshal(features, &c.features); err != nil {
 			return nil, err
 		}
+		c.originMask = uint8(originMask)
 		out = append(out, c)
 	}
 	return out, rows.Err()
