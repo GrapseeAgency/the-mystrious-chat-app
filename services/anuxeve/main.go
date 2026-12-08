@@ -615,6 +615,11 @@ func (s *server) health(w http.ResponseWriter,r *http.Request)error{
  respond(w,200,map[string]any{"ok":true,"service":"anuxeve-go","database":"up","nativeVideoStoriesVersion":1});return nil
 }
 func main(){
+ if len(os.Args)>1&&os.Args[1]=="updates-photo-review"{
+  if len(os.Args)!=3||os.Getenv("ANUXEVE_UPDATES_EVAL")!="isolated"{log.Fatal("updates-photo-review requires an isolated local study asset directory")}
+  if err:=reviewUpdatesPhotos(os.Args[2],os.Stdin,os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
+  return
+ }
  if len(os.Args)==2&&os.Args[1]=="policy-readiness"{
   if !writeNativePolicyReadiness(os.Stdout,time.Now()){os.Exit(1)}
   return

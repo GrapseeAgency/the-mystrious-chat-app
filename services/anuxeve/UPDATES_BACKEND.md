@@ -265,3 +265,29 @@ resized/re-encoded photos and false matches among unrelated lookalikes
 (e.g., memes, screenshots, portraits, and low-detail images), along with
 serving cost. It is a full-frame diversity heuristic, not Meta PDQ, a
 moderation action, or an originality/ownership verdict.
+
+#### Offline similarity review
+
+From a trusted local workspace with rights-cleared study images, use:
+
+```sh
+ANUXEVE_UPDATES_EVAL=isolated ./anuxeve updates-photo-review STUDY_ASSETS < pairs.csv
+```
+
+The CSV is deliberately restricted to four unquoted fields with the exact
+header `label,cohort,left,right`. Labels are `same` (visually the same
+photo, different bytes) or `distinct`. Use one of `resize`,
+`jpeg-reencode`, `format-change`, `crop`, `rotation`, `lookalike`,
+`screenshot`, `low-detail`, `unrelated`, or `other` as the cohort.
+Names are simple JPEG/PNG filenames under STUDY_ASSETS, with no
+subdirectories or symlinks. Do not run on production media or identifiers.
+
+The command exercises the same upload signature and matching logic without
+a database or network. It rejects exact-byte and repeated/reversed pairs
+even if aliases are renamed. Its aggregate report separates abstentions
+from scored errors, includes misses and false matches by cohort, and gives
+an ordered study digest for comparison. A missing denominator is null,
+not zero. Repeated photos across different pairs can correlate the errors,
+so report independent source coverage separately and do not interpret
+the observed rates as population-level guarantees. This is not a latency
+measurement or permission to enable the feature.

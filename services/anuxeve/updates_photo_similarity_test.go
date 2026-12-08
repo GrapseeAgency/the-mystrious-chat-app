@@ -1,6 +1,11 @@
 package main
 
 import (
+	"bytes"
+	"encoding/json"
+	"image/png"
+	"os"
+	"path/filepath"
 	"context"
 	"image"
 	"image/color"
@@ -55,5 +60,47 @@ func TestUpdatesPhotoDiversityDoesNotRemovePosts(t *testing.T) {
 		strings.Contains(updatesFallbackRows, "photo_signature_v1") ||
 		!strings.Contains(updatesPhotoCandidateRows, "photo_signature_v1") {
 		t.Fatal("signature columns must only be accessed by the opted-in rich lane")
+	}
+}
+
+func TestUpdatesPhotoReviewRejectsAliasesAndReportsAbstentions(t *testing.T) {
+	root := t.TempDir()
+	save := func(name string, img image.Image) {
+		t.Helper()
+		var content bytes.Buffer
+		if err := png.Encode(&content, img); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(root, name), content.Bytes(), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	save("original.png", updatesPhotoFixture(8, 0))
+	save("alias.png", updatesPhotoFixture(8, 0))
+	save("resized.png", updatesPhotoFixture(12, 0))
+	save("flat.png", image.NewGray(image.Rect(0, 0, 72, 72)))
+	manifest := "label,cohort,left,right\nsame,resize,original.png,resized.png\ndistinct,low-detail,original.png,flat.png\n"
+	var out bytes.Buffer
+	if err := reviewUpdatesPhotos(root, strings.NewReader(manifest), &out); err != nil {
+		t.Fatal(err)
+	}
+	var report struct {
+		Overall updatesPhotoReviewResult `json:"overall"`
+		Pairs   int                      `json:"pairs"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &report); err != nil {
+		t.Fatal(err)
+	}
+	if report.Pairs != 2 || report.Overall.TrueMatches != 1 || report.Overall.AbstainedDistinct != 1 ||
+		report.Overall.ScoredFalseRate != nil || report.Overall.FalseMatchRate == nil || *report.Overall.FalseMatchRate != 0 {
+		t.Fatalf("unexpected evidence: %s", out.String())
+	}
+	if strings.Contains(out.String(), "original.png") {
+		t.Fatal("report disclosed filenames")
+	}
+	out.Reset()
+	dupe := manifest + "same,resize,resized.png,alias.png\n"
+	if err := reviewUpdatesPhotos(root, strings.NewReader(dupe), &out); err == nil || !strings.Contains(err.Error(), "duplicate pair") || out.Len() != 0 {
+		t.Fatalf("duplicate evidence must be rejected before output: %v", err)
 	}
 }
