@@ -60,8 +60,10 @@ their own actions, expose Nods or saves, send push, or backfill old posts.
 Each read and acknowledgement rechecks the referenced posts, account
 privacy, current blocks, and hold/deletion state. No event is served after
 30 days. Bounded cleanup runs while Updates maintenance is enabled even if
-this feature is subsequently switched off. No interaction is visible to
-an account that was not its recipient.
+this feature is subsequently switched off. Account erasure also removes
+received and authored activity in bounded batches, including references
+to retained post tombstones. No interaction is visible to an account
+that was not its recipient.
 
 ## Ranking and visibility
 

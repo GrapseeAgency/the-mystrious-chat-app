@@ -207,7 +207,41 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 			return 0, false, err
 		}
 	}
-	return n, remain, nil
+	activityRemaining, err := eraseUpdatesActivityBatch(ctx, tx, owner)
+	if err != nil {
+		return 0, false, err
+	}
+	return n, remain || activityRemaining, nil
+}
+
+// An account's retained activity must be removed even when the activity
+// feature is disabled. Soft-deleted post rows can remain as tombstones.
+func eraseUpdatesActivityBatch(ctx context.Context, tx *sql.Tx, owner string) (bool, error) {
+	var exists bool
+	if err := tx.QueryRowContext(ctx, "SELECT to_regclass('update_account_activity') IS NOT NULL").Scan(&exists); err != nil || !exists {
+		return false, err
+	}
+	for _, q := range []string{
+		`WITH picked AS (
+ SELECT a.event_post_id FROM update_account_activity a WHERE a.recipient_id=$1
+ ORDER BY a.seq LIMIT 128 FOR UPDATE OF a SKIP LOCKED
+ ) DELETE FROM update_account_activity a USING picked p WHERE a.event_post_id=p.event_post_id`,
+		`WITH picked AS (
+ SELECT a.event_post_id FROM update_posts p JOIN update_account_activity a ON a.event_post_id=p.id
+ WHERE p.author_id=$1 ORDER BY p.created_at DESC,p.id LIMIT 128 FOR UPDATE OF a SKIP LOCKED
+ ) DELETE FROM update_account_activity a USING picked p WHERE a.event_post_id=p.event_post_id`,
+	} {
+		if _, err := tx.ExecContext(ctx, q, owner); err != nil {
+			return false, err
+		}
+	}
+	// Skipping locked rows avoids cross-account deadlocks but is not
+	// evidence of completion. Confirm both sides before ending this phase.
+	var more bool
+	err := tx.QueryRowContext(ctx, `SELECT
+ EXISTS(SELECT 1 FROM update_account_activity WHERE recipient_id=$1) OR
+ EXISTS(SELECT 1 FROM update_posts p JOIN update_account_activity a ON a.event_post_id=p.id WHERE p.author_id=$1)`, owner).Scan(&more)
+	return more, err
 }
 
 func (s *server) pruneUpdatesActivity(ctx context.Context) {
