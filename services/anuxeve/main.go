@@ -28,6 +28,7 @@ var migrations embed.FS
 type server struct {
  updatesEnabled bool
  updatesRankSlots chan struct{}
+ updatesRankOwners updatesRankOwners
  updatesReuseSlots chan struct{}
  updatesTelemetry *updatesServiceTelemetry
  updatesGraphEnabled bool

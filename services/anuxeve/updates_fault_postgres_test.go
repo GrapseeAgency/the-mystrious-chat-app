@@ -319,6 +319,56 @@ func TestUpdatesPostgresFaultRecovery(t *testing.T) {
 		}
 	})
 
+	t.Run("duplicate_refresh_reuses_without_taking_rank_slots", func(t *testing.T) {
+		const owner = "fault_viewer"
+		if !s.updatesRankOwners.try(s.updatesRankSlots, owner) {
+			t.Fatal("could not reserve the viewer's first ranking slot")
+		}
+		defer s.updatesRankOwners.release(s.updatesRankSlots, owner)
+		if s.updatesRankOwners.try(s.updatesRankSlots, owner) {
+			t.Fatal("one viewer acquired two ranking slots")
+		}
+		code, _, headers := faultHTTP(mux, "GET", updatesPath+"/feed?mode=for-you", viewer, "")
+		if code != 200 || headers.Get("X-Anuxeve-Feed-Snapshot") != "reused" {
+			t.Fatalf("duplicate did not reuse its snapshot: %d %v", code, headers)
+		}
+		if len(s.updatesRankSlots) != 1 || len(s.updatesReuseSlots) != 0 {
+			t.Fatal("duplicate did not leave both capacity lanes in the expected state")
+		}
+		code, _, headers = faultHTTP(mux, "GET", updatesPath+"/feed?mode=for-you", author, "")
+		if code != 200 || headers.Get("X-Anuxeve-Feed-Snapshot") != "" {
+			t.Fatalf("another viewer could not rank independently: %d %v", code, headers)
+		}
+	})
+
+	t.Run("statement_caps_never_raise_operator_limit", func(t *testing.T) {
+		ctx := context.Background()
+		tx, err := db.BeginTx(ctx, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer tx.Rollback()
+		for _, tc := range []struct{ operator, want string }{{"600ms", "300ms"}, {"90ms", "90ms"}} {
+			if _, err = tx.ExecContext(ctx, "SELECT set_config('statement_timeout',$1,true)", tc.operator); err != nil {
+				t.Fatal(err)
+			}
+			prior, err := limitUpdatesStatement(ctx, tx, 300)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var got string
+			if err = tx.QueryRowContext(ctx, "SHOW statement_timeout").Scan(&got); err != nil || got != tc.want {
+				t.Fatalf("operator %s: got %s, want %s, err=%v", tc.operator, got, tc.want, err)
+			}
+			if err = restoreUpdatesStatement(ctx, tx, prior); err != nil {
+				t.Fatal(err)
+			}
+			if err = tx.QueryRowContext(ctx, "SHOW statement_timeout").Scan(&got); err != nil || got != tc.operator {
+				t.Fatalf("operator limit not restored: got %s, want %s, err=%v", got, tc.operator, err)
+			}
+		}
+	})
+
 	t.Run("privacy_change_during_inference_and_load", func(t *testing.T) {
 		target := faultPublish(t, mux, author, "faultlab privacy withdrawal previously public")
 		faultExec(t, db, `INSERT INTO update_media(id,owner_id,post_id,ordinal,description,client_id,input_digest,mime,data)

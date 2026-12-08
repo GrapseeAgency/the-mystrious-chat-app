@@ -6,19 +6,58 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"sync"
 	"time"
 )
 
 const updatesPreferenceRevision = `SELECT coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)`
 
-func (s *server) reuseUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, owner string) (string, error) {
+// Rank ownership is local to a server instance. The map cannot grow beyond
+// the global slot count; failed admissions never create an entry.
+type updatesRankOwners struct {
+	mu     sync.Mutex
+	active map[string]struct{}
+}
+
+func (g *updatesRankOwners) try(slots chan struct{}, owner string) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if _, exists := g.active[owner]; exists {
+		return false
+	}
+	select {
+	case slots <- struct{}{}:
+		if g.active == nil {
+			g.active = make(map[string]struct{}, cap(slots))
+		}
+		g.active[owner] = struct{}{}
+		return true
+	default:
+		return false
+	}
+}
+
+func (g *updatesRankOwners) release(slots chan struct{}, owner string) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	delete(g.active, owner)
+	<-slots
+}
+
+func updatesFeedBusy(w http.ResponseWriter) error {
+	w.Header().Set("Retry-After", "2")
+	return fail(http.StatusServiceUnavailable, "Feed is busy. Try again in a moment.")
+}
+
+// A successful outcome transfers the reuse slot to the caller, which holds
+// it through page projection rather than merely through the cheap ID lookup.
+func (s *server) reuseUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, owner string) (string, func(), error) {
 	select {
 	case s.updatesReuseSlots <- struct{}{}:
-		defer func() { <-s.updatesReuseSlots }()
 	default:
-		w.Header().Set("Retry-After", "2")
-		return "", fail(http.StatusServiceUnavailable, "Feed is busy. Try again in a moment.")
+		return "", nil, updatesFeedBusy(w)
 	}
+	release := func() { <-s.updatesReuseSlots }
 	ctx, cancel := context.WithTimeout(r.Context(), 250*time.Millisecond)
 	defer cancel()
 	var id string
@@ -26,30 +65,47 @@ func (s *server) reuseUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request
   WHERE viewer_id=$1 AND p.expires_at>now()
    AND p.preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
   ORDER BY p.expires_at DESC,id LIMIT 1`, owner).Scan(&id)
-	if errors.Is(err, sql.ErrNoRows) || errors.Is(err, context.DeadlineExceeded) || updatesSQLTimeout(err) {
-		w.Header().Set("Retry-After", "2")
-		return "", fail(http.StatusServiceUnavailable, "Feed is busy. Try again in a moment.")
-	}
 	if err != nil {
-		return "", err
+		release()
+		if errors.Is(err, sql.ErrNoRows) || errors.Is(err, context.DeadlineExceeded) || updatesSQLTimeout(err) {
+			return "", nil, updatesFeedBusy(w)
+		}
+		return "", nil, err
 	}
-	// Serving still uses the normal bearer/session and post-by-post visibility checks.
 	w.Header().Set("X-Anuxeve-Feed-Snapshot", "reused")
-	return id, nil
+	return id, release, nil
 }
 
-func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, owner string) (string, error) {
-	select {
-	case s.updatesRankSlots <- struct{}{}:
-		defer func() { <-s.updatesRankSlots }()
-	default:
+func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, owner string) (string, func(), error) {
+	if !s.updatesRankOwners.try(s.updatesRankSlots, owner) {
 		return s.reuseUpdatesFeedSnapshot(w, r, owner)
 	}
-	if err := s.throttle(r.Context(), "updates-feed-refresh", owner, 12, time.Minute); err != nil {
+	// Release both the slot and any open transaction before trying the cheaper lane.
+	id, err := func() (string, error) {
+		defer s.updatesRankOwners.release(s.updatesRankSlots, owner)
+		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+		defer cancel()
+		id, err := s.rankAndStoreUpdatesSnapshot(ctx, r, owner)
+		if err != nil && r.Context().Err() == nil && errors.Is(ctx.Err(), context.DeadlineExceeded) {
+			// database/sql may report ErrTxDone after context-driven rollback.
+			// Explicit policy or client errors still take precedence.
+			var api apiError
+			if !errors.As(err, &api) {
+				return "", context.DeadlineExceeded
+			}
+		}
+		return id, err
+	}()
+	if err != nil && r.Context().Err() == nil && (errors.Is(err, context.DeadlineExceeded) || updatesSQLTimeout(err)) {
+		return s.reuseUpdatesFeedSnapshot(w, r, owner)
+	}
+	return id, nil, err
+}
+
+func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Request, owner string) (string, error) {
+	if err := s.throttle(ctx, "updates-feed-refresh", owner, 12, time.Minute); err != nil {
 		return "", err
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
-	defer cancel()
 	// Read the epoch before optional retrieval, then check it inside the consistent
 	// ranking snapshot. No account row lock is held by ranking or inference.
 	var epoch int64
@@ -82,10 +138,6 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 	rankedAt := time.Now()
 	candidates, version, err := loadUpdatesCandidatesAvailable(ctx, read, owner, semantic, s.updatesGraphEnabled)
 	if err != nil {
-		if updatesSQLTimeout(err) || errors.Is(err, context.DeadlineExceeded) || errors.Is(ctx.Err(), context.DeadlineExceeded) {
-			_ = read.Rollback()
-			return s.reuseUpdatesFeedSnapshot(w, r, owner)
-		}
 		return "", err
 	}
 	if t := s.updatesTelemetry; t != nil {
@@ -102,15 +154,20 @@ func (s *server) newUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request, 
 		if _, err = read.ExecContext(ctx, "SAVEPOINT updates_diversity_optional"); err != nil {
 			return "", err
 		}
+		previous, err := limitUpdatesStatement(ctx, read, 120)
+		if err != nil {
+			return "", err
+		}
 		err = attachUpdatesDiversityVectors(ctx, read, owner, s.updatesEmbedder.model, candidates)
 		if err != nil {
 			if _, err = read.ExecContext(ctx, "ROLLBACK TO SAVEPOINT updates_diversity_optional"); err != nil {
-				_ = read.Rollback()
-				return s.reuseUpdatesFeedSnapshot(w, r, owner)
+				return "", err
 			}
 			for i := range candidates {
 				candidates[i].vector = nil
 			}
+		} else if err = restoreUpdatesStatement(ctx, read, previous); err != nil {
+			return "", err
 		}
 		if _, err = read.ExecContext(ctx, "RELEASE SAVEPOINT updates_diversity_optional"); err != nil {
 			return "", err

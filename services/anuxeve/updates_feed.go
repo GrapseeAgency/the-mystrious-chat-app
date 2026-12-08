@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -63,14 +64,21 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		if r.URL.Query().Has("after") {
 			return fail(400, "Snapshot required.")
 		}
-		id, err = s.newUpdatesFeedSnapshot(w, r, owner)
+		var releaseReuse func()
+		id, releaseReuse, err = s.newUpdatesFeedSnapshot(w, r, owner)
 		if err != nil {
 			return err
 		}
-
+		if releaseReuse != nil {
+			defer releaseReuse()
+			ctx, cancel := context.WithTimeout(r.Context(), 300*time.Millisecond)
+			defer cancel()
+			r = r.WithContext(ctx)
+		}
 	}
-	return s.updatesResponse(w, r, owner, `WITH snap AS (
+	err = s.updatesResponse(w, r, owner, `WITH snap AS (
   SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
+  AND preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
  ), pg AS (
   SELECT e.pos,`+updatesFeedProjection+` AS item FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
    JOIN update_posts p ON p.id=e.id JOIN accounts a ON a.id=p.author_id
@@ -83,6 +91,14 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM (SELECT * FROM pg ORDER BY pos LIMIT 30) visible),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pos FROM pg ORDER BY pos OFFSET 29 LIMIT 1) END)
  FROM snap`, id, after)
+	if err != nil && w.Header().Get("X-Anuxeve-Feed-Snapshot") == "reused" {
+		var api apiError
+		if errors.Is(r.Context().Err(), context.DeadlineExceeded) || updatesSQLTimeout(err) ||
+			(errors.As(err, &api) && api.Status == http.StatusNotFound) {
+			return updatesFeedBusy(w)
+		}
+	}
+	return err
 }
 
 func (s *server) updatesTopics(w http.ResponseWriter, r *http.Request) error {

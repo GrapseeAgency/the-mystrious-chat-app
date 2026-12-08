@@ -33,40 +33,46 @@ func updatesSQLTimeout(err error) bool {
 	return errors.As(err, &pg) && pg.SQLState() == "57014"
 }
 
-func updatesCandidateBudget(ctx context.Context, tx *sql.Tx, prior string) (bool, error) {
-	// Respect a stricter operator budget rather than silently overriding it.
+// A stage may only tighten an operator's existing statement budget.
+func limitUpdatesStatement(ctx context.Context, tx *sql.Tx, milliseconds int) (string, error) {
+	var prior string
 	var current float64
-	if err := tx.QueryRowContext(ctx, `SELECT extract(epoch FROM $1::interval)*1000`, prior).Scan(&current); err != nil {
-		return false, err
+	if err := tx.QueryRowContext(ctx, `SELECT current_setting('statement_timeout'),
+        extract(epoch FROM current_setting('statement_timeout')::interval)*1000`).Scan(&prior, &current); err != nil {
+		return "", err
 	}
-	return current == 0 || current > 850, nil
+	if current > 0 && current <= float64(milliseconds) {
+		return "", nil
+	}
+	if _, err := tx.ExecContext(ctx, `SELECT set_config('statement_timeout',$1::integer::text || 'ms',true)`, milliseconds); err != nil {
+		return "", err
+	}
+	return prior, nil
 }
+
+func restoreUpdatesStatement(ctx context.Context, tx *sql.Tx, prior string) error {
+	if prior == "" {
+		return nil
+	}
+	_, err := tx.ExecContext(ctx, "SELECT set_config('statement_timeout',$1,true)", prior)
+	return err
+}
+
 func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, semantic string, graph bool) ([]updatesCandidate, string, error) {
-	var previous string
-	if err := tx.QueryRowContext(ctx, "SELECT current_setting('statement_timeout')").Scan(&previous); err != nil {
+	if _, err := tx.ExecContext(ctx, "SAVEPOINT updates_rank_budget"); err != nil {
 		return nil, "", err
 	}
-	set, err := updatesCandidateBudget(ctx, tx, previous)
+	previous, err := limitUpdatesStatement(ctx, tx, 850)
 	if err != nil {
 		return nil, "", err
-	}
-	if _, err = tx.ExecContext(ctx, "SAVEPOINT updates_rank_budget"); err != nil {
-		return nil, "", err
-	}
-	if set {
-		if _, err = tx.ExecContext(ctx, "SET LOCAL statement_timeout='850ms'"); err != nil {
-			return nil, "", err
-		}
 	}
 	rows, err := loadUpdatesCandidates(ctx, tx, owner, semantic, graph)
 	if err == nil {
 		if _, err = tx.ExecContext(ctx, "RELEASE SAVEPOINT updates_rank_budget"); err != nil {
 			return nil, "", err
 		}
-		if set {
-			if _, err = tx.ExecContext(ctx, "SELECT set_config('statement_timeout',$1,true)", previous); err != nil {
-				return nil, "", err
-			}
+		if err = restoreUpdatesStatement(ctx, tx, previous); err != nil {
+			return nil, "", err
 		}
 		return rows, updatesRankVersion, nil
 	}
@@ -82,10 +88,9 @@ func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, sema
 	if _, err = tx.ExecContext(ctx, "SAVEPOINT updates_rank_fallback"); err != nil {
 		return nil, "", err
 	}
-	if set {
-		if _, err = tx.ExecContext(ctx, "SET LOCAL statement_timeout='300ms'"); err != nil {
-			return nil, "", err
-		}
+	previous, err = limitUpdatesStatement(ctx, tx, 300)
+	if err != nil {
+		return nil, "", err
 	}
 	dbRows, err := tx.QueryContext(ctx, updatesFallbackRows, owner)
 	if err != nil {
@@ -98,10 +103,8 @@ func loadUpdatesCandidatesAvailable(ctx context.Context, tx *sql.Tx, owner, sema
 	if _, err = tx.ExecContext(ctx, "RELEASE SAVEPOINT updates_rank_fallback"); err != nil {
 		return nil, "", err
 	}
-	if set {
-		if _, err = tx.ExecContext(ctx, "SELECT set_config('statement_timeout',$1,true)", previous); err != nil {
-			return nil, "", err
-		}
+	if err = restoreUpdatesStatement(ctx, tx, previous); err != nil {
+		return nil, "", err
 	}
 	return rows, updatesFallbackVersion, nil
 }
