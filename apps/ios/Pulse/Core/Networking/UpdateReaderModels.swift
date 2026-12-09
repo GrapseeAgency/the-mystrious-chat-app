@@ -35,7 +35,7 @@ struct UpdateReplyHint: Decodable { let id, name, body: String; let mediaCount: 
 struct UpdateNote: Decodable, Identifiable {
     let id, kind, audience, body, createdAt: String
     let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?
-    let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?
+    let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?;let parentId:String?
 }
 private extension UpdateNote {
     var allowedProjection:Bool {
@@ -112,6 +112,46 @@ struct UpdateInterests:Decodable{
     }
 }
 
+struct UpdateActivityEvent:Decodable,Identifiable {
+    let eventId,subjectId,kind,createdAt:String
+    let readAt:String?,actor:UpdateAuthor
+    var id:String{eventId}
+    var actionLabel:String{switch kind{case "reply":return "replied to your update";case "quote":return "quoted your update";default:return "reposted your update"}}
+    func valid(_ owner:String)->Bool{
+        eventId.updateIdentifier && subjectId.updateIdentifier && eventId != subjectId && actor.id.updateIdentifier && actor.id != owner &&
+        !actor.name.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && ["reply","quote","repost"].contains(kind) &&
+        !createdAt.isEmpty && readAt?.isEmpty != true
+    }
+}
+struct UpdateActivityWindow:Decodable {
+    let viewerId:String,unreadOnly:Bool,requestedBefore:String?,items:[UpdateActivityEvent],nextBefore:String?
+    func checked(_ owner:String,unread:Bool,before:String?)throws->Self{
+        guard !owner.isEmpty,viewerId==owner,unreadOnly==unread,requestedBefore==before,items.count<=30,
+              Set(items.map(\.id)).count==items.count,items.allSatisfy({$0.valid(owner) && (!unread || $0.readAt==nil)}),
+              nextBefore.map({n in items.count==30 && Int64(n).map({$0>0 && $0<(before.flatMap(Int64.init) ?? Int64.max)})==true}) != false else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"Activity could not be confirmed.")
+        };return self
+    }
+}
+struct UpdateActivityDetail:Decodable{
+    let viewerId,eventId,subjectId:String
+    let event,subject:UpdateNote
+    func checked(_ owner:String,item:UpdateActivityEvent)throws->Self{
+        guard item.valid(owner),viewerId==owner,eventId==item.id,subjectId==item.subjectId,event.id==eventId,subject.id==subjectId,
+              subject.author.id==owner,event.author.id==item.actor.id,event.kind==item.kind,event.allowedProjection,subject.allowedProjection,
+              ["post","quote"].contains(subject.kind),(event.kind=="reply" ? event.parentId==subjectId : (event.original?.id==subjectId && !event.originalUnavailable)) else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"This activity is unavailable.")
+        };return self
+    }
+}
+struct UpdateActivityReceipt:Decodable{
+    let viewerId:String,requestedEventIds,readEventIds:[String]
+    func checked(_ owner:String,requested:[String])throws->[String]{
+        guard viewerId==owner,requestedEventIds==requested,Array(Set(readEventIds)).sorted()==readEventIds,Set(requested).isSuperset(of:readEventIds) else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"Activity read confirmation unavailable.")
+        };return readEventIds
+    }
+}
 struct UpdateDiscussion: Decodable {
     let viewerId,rootId:String
     let items:[UpdateNote]; let nextBefore:String?

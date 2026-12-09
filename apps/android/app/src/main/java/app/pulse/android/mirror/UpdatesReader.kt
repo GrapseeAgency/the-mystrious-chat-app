@@ -103,6 +103,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
     var interests by remember { mutableStateOf(false) }
     var controls by remember { mutableStateOf(false) }
+    var activity by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
     var showFreshness by remember { mutableStateOf(false) }
     var lastFailed by remember { mutableStateOf<UpdateWindow?>(null) }
@@ -312,7 +313,8 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     }
     report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
     if(controls)UpdatesRankControlsDialog(reader,onClose={controls=false},onChanged={controls=false;refreshRankingChoices()})
-    if (interests) ReaderInterests(reader,onClose={interests=false},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
+    if(activity)UpdatesActivityDialog(reader,onClose={activity=false})
+    if (interests) ReaderInterests(reader,onClose={interests=false},openActivity={interests=false;activity=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
         val id=list.layoutInfo.visibleItemsInfo.firstOrNull{visible->rows.any{it.id==visible.key}}?.key as? String
         val allowed=id!=null && (lane!=UpdateLane.ForYou || snapshot!=null)
         interests=false;openSaved(if(allowed) UpdateWindow(lane,snapshot=snapshot,anchor=id) else UpdateWindow(lane))
@@ -412,7 +414,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
     }
 }
 @Composable
-private fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
+internal fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
     var selectedID by remember{mutableStateOf<String?>(null)}
     if(items.isEmpty())return
     val index=items.indexOfFirst{it.id==selectedID}.takeIf{it>=0} ?: 0
@@ -629,7 +631,7 @@ private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSen
 }
 
 @Composable
-private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit) {
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit,openActivity:()->Unit) {
     val scope=rememberCoroutineScope()
     var loaded by remember(reader){mutableStateOf<UpdateInterests?>(null)}
     var selected by remember(reader){mutableStateOf(emptySet<String>())}
@@ -667,6 +669,7 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
     LaunchedEffect(reader){load()}
     AlertDialog(onDismissRequest={close()},title={Text("Feed preferences")},text={
         Column {
+            TextButton(enabled=!busy && !dirty,onClick=openActivity){Text("Activity on your updates")}
             TextButton(enabled=!busy && !dirty,onClick=openSaved){Text("Open saved updates")}
             TextButton(enabled=!busy && !dirty,onClick=openControls){Text("Ranking and privacy")}
             if(dirty)Text("Save or cancel your interest changes before opening another page.",style=MaterialTheme.typography.bodySmall)

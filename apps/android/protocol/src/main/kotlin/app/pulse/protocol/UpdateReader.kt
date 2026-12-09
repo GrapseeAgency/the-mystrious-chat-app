@@ -32,7 +32,7 @@ data class UpdateWindow(
 @Serializable data class UpdateNote(val id: String, val kind: String, val audience: String, val body: String,
     val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
     val originalUnavailable: Boolean = false, val media: List<UpdateAttachment> = emptyList(), val nodded: Boolean,
-    val saved: Boolean, val followedReply: UpdateReplyHint? = null)
+    val saved: Boolean, val followedReply: UpdateReplyHint? = null, val parentId:String?=null)
 private fun UpdateNote.allowedProjection():Boolean {
     fun mediaOK(items:List<UpdateAttachment>)=items.size<=8 && items.map{it.id}.distinct().size==items.size &&
         items.all{updateID.matches(it.id) && it.mime in setOf("image/jpeg","image/png","video/mp4")}
@@ -98,6 +98,33 @@ private val updateTopicSlug=Regex("[a-z0-9-]{1,48}")
     }
 }
 
+@Serializable data class UpdateActivityEvent(val eventId:String,val subjectId:String,val kind:String,val createdAt:String,val readAt:String?=null,val actor:UpdateAuthor){
+    fun valid(owner:String)=updateID.matches(eventId) && updateID.matches(subjectId) && eventId!=subjectId && updateID.matches(actor.id) &&
+        actor.id!=owner && actor.name.isNotBlank() && kind in setOf("reply","quote","repost") && createdAt.isNotBlank() && readAt?.isBlank()!=true
+    val actionLabel:String get()=when(kind){"reply"->"replied to your update";"quote"->"quoted your update";else->"reposted your update"}
+}
+@Serializable data class UpdateActivityWindow(val viewerId:String,val unreadOnly:Boolean,val requestedBefore:String?=null,val items:List<UpdateActivityEvent>,val nextBefore:String?=null){
+    fun checked(owner:String,unread:Boolean,before:String?):UpdateActivityWindow {
+        require(owner.isNotBlank() && viewerId==owner && unreadOnly==unread && requestedBefore==before && items.size<=30 &&
+            items.map{it.eventId}.distinct().size==items.size && items.all{it.valid(owner) && (!unread || it.readAt==null)} &&
+            (nextBefore==null || (items.size==30 && nextBefore.toLongOrNull()?.let{it>0 && it<(before?.toLongOrNull()?:Long.MAX_VALUE)}==true)))
+        return this
+    }
+}
+@Serializable data class UpdateActivityDetail(val viewerId:String,val eventId:String,val subjectId:String,val event:UpdateNote,val subject:UpdateNote){
+    fun checked(owner:String,from:UpdateActivityEvent):UpdateActivityDetail {
+        require(from.valid(owner) && viewerId==owner && eventId==from.eventId && subjectId==from.subjectId && event.id==eventId &&
+            subject.id==subjectId && subject.author.id==owner && event.author.id==from.actor.id && event.kind==from.kind &&
+            event.allowedProjection() && subject.allowedProjection() && subject.kind in setOf("post","quote") &&
+            (if(event.kind=="reply")event.parentId==subjectId else event.original?.id==subjectId && !event.originalUnavailable))
+        return this
+    }
+}
+@Serializable data class UpdateActivityReceipt(val viewerId:String,val requestedEventIds:List<String>,val readEventIds:List<String>){
+    fun checked(owner:String,requested:List<String>):List<String>{
+        require(viewerId==owner && requested==requestedEventIds && readEventIds==readEventIds.distinct().sorted() && requested.containsAll(readEventIds));return readEventIds
+    }
+}
 @Serializable data class UpdateDiscussion(val viewerId:String,val rootId:String,val items:List<UpdateNote>,val nextBefore:String?=null) {
     fun checked(owner:String,root:String,before:String?):UpdateDiscussion{
         require(viewerId==owner && rootId==root && items.size<=30 && items.map{it.id}.distinct().size==items.size)

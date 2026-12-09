@@ -233,6 +233,23 @@ public struct PulseAPIClient: Sendable {
         guard proof.topics==sorted,proof.revision==expected.revision+(expected.topics==sorted ? 0 : 1) else{throw Failure(kind:.validation,message:"Interest changes were not confirmed.")}
         return proof
     }
+    func readUpdateActivity(unread:Bool,before:String?)async throws->UpdateActivityWindow {
+        guard before.map({n in Int64(n).map({$0>0 && String($0)==n})==true}) != false else{throw Failure(kind:.validation,message:"Invalid activity cursor.")}
+        let path="/api/v2/updates/activity?receipt=1&unread="+(unread ? "true" : "false")+(before.map{"&before="+$0} ?? "")
+        let result:UpdateActivityWindow=try await signedFreshRead(path)
+        return try result.checked(userId,unread:unread,before:before)
+    }
+    func readUpdateActivityDetail(_ item:UpdateActivityEvent)async throws->UpdateActivityDetail {
+        guard item.valid(userId) else{throw Failure(kind:.validation,message:"Activity unavailable.")}
+        let result:UpdateActivityDetail=try await signedFreshRead("/api/v2/updates/activity/"+item.id)
+        return try result.checked(userId,item:item)
+    }
+    func markUpdateActivityRead(_ ids:Set<String>)async throws->[String] {
+        let ordered=ids.sorted()
+        guard (1...30).contains(ordered.count),ordered.allSatisfy(Self.validUpdateId) else{throw Failure(kind:.validation,message:"Choose up to thirty activity events.")}
+        let bytes=try await updatesPut("/api/v2/updates/activity/read?receipt=1",["eventIds":ordered])
+        return try decoder.decode(UpdateActivityReceipt.self,from:bytes).checked(userId,requested:ordered)
+    }
     func updateDiscussion(root:String,before:String?) async throws -> UpdateDiscussion {
         guard Self.validUpdateId(root),before.map({(Int64($0) ?? 0)>0}) != false else{throw Failure(kind:.validation,message:"Replies unavailable.")}
         let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))

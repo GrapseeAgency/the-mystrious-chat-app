@@ -495,6 +495,55 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       } finally { rmSync(folder,{recursive:true,force:true}); }
     });
 
+    await t.test('private activity pages and detail recheck access; only explicitly selected visible events are acknowledged', async()=>{
+      const owner=await account('activity_owner'),actors=await Promise.all([0,1,2,3].map(i=>account('activity_voice_'+i)));
+      const subject=await publish(owner,'The owner’s activity subject'),events=[];
+      await action(actors[0],subject.id,'nod');await action(actors[0],subject.id,'save');
+      assert.deepEqual((await call(owner,'GET','/activity?receipt=1')).items,[]); // neither private acknowledgement exposes its actor
+      for(let i=0;i<32;i++){
+        const actor=actors[i%actors.length];
+        const row=await publish(actor,'Reply '+i,{kind:'reply',parentId:subject.id});events.push({id:row.id,actor});
+      }
+      const page=(a,unread,before)=>call(a,'GET',link('/activity',{receipt:'1',unread:String(unread),...(before?{before}:{})}));
+      const first=await page(owner,true),second=await page(owner,true,first.nextBefore);
+      assert.equal(first.viewerId,owner.id);assert.equal(first.unreadOnly,true);assert.equal(first.requestedBefore,null);
+      assert.equal(first.items.length,30);assert.equal(second.items.length,2);assert.equal(second.requestedBefore,first.nextBefore);
+      assert.equal(new Set([...first.items,...second.items].map(x=>x.eventId)).size,32);
+      assert.deepEqual((await page(outsider,false)).items,[]);
+      const last=events.at(-1),beforeDetail=(await call(owner,'GET','/activity/unread')).count;
+      const detail=await call(owner,'GET','/activity/'+last.id);
+      assert.equal(detail.viewerId,owner.id);assert.equal(detail.event.id,last.id);assert.equal(detail.event.author.id,last.actor.id);
+      assert.equal(detail.subject.id,subject.id);assert.equal(detail.subject.author.id,owner.id);assert.equal(detail.event.parentId,subject.id);
+      assert.equal((await call(owner,'GET','/activity/unread')).count,beforeDetail);
+      await call(outsider,'GET','/activity/'+last.id,undefined,404);
+      const later=await publish(actors[1],'After first page',{kind:'quote',originalId:subject.id});
+      const quoteDetail=await call(owner,'GET','/activity/'+later.id);assert.equal(quoteDetail.event.original.id,subject.id);
+      const repost=await publish(actors[2],'',{kind:'repost',originalId:subject.id});
+      assert.equal((await call(owner,'GET','/activity/'+repost.id)).event.original.id,subject.id);
+      await call(owner,'PUT','/mutes/'+last.actor.id,{enabled:true},204);
+      assert.ok((await page(owner,false)).items.every(e=>e.actor.id!==last.actor.id));
+      await call(owner,'GET','/activity/'+last.id,undefined,404);
+      const selected=[events[0].id,last.id],proof=await call(owner,'PUT','/activity/read?receipt=1',{eventIds:selected});
+      assert.deepEqual(proof,{viewerId:owner.id,requestedEventIds:[...selected].sort(),readEventIds:[events[0].id]});
+      let visible=await page(owner,true);assert.ok(visible.items.some(e=>e.eventId===later.id));assert.ok(!visible.items.some(e=>e.eventId===events[0].id));
+      const denied=await call(outsider,'PUT','/activity/read?receipt=1',{eventIds:[later.id]});assert.deepEqual(denied.readEventIds,[]);
+      const seen=(await page(owner,false)).items.find(e=>e.eventId===events[0].id).readAt;
+      await call(owner,'PUT','/activity/read?receipt=1',{eventIds:[events[0].id]});
+      assert.equal((await page(owner,false)).items.find(e=>e.eventId===events[0].id).readAt,seen);
+      await action(owner,later.id,'hide');await call(owner,'GET','/activity/'+later.id,undefined,404);
+      assert.ok(!(await page(owner,false)).items.some(e=>e.eventId===later.id));
+      await action(owner,later.id,'hide',false);
+      await request('POST','/api/v2/blocks/'+actors[2].id,{actor:owner,expected:200});
+      await call(owner,'GET','/activity/'+repost.id,undefined,404);
+      await request('DELETE','/api/v2/blocks/'+actors[2].id,{actor:owner,expected:200});
+      await call(actors[1],'PUT','/posts/'+later.id+'/restrict',undefined,204);
+      await call(owner,'GET','/activity/'+later.id,undefined,404);
+      assert.ok(!(await page(owner,true)).items.some(e=>e.eventId===later.id));
+      await call(owner,'DELETE','/posts/'+subject.id,undefined,204);
+      assert.deepEqual((await page(owner,false)).items,[]);assert.equal((await call(owner,'GET','/activity/unread')).count,0);
+      const after=await call(owner,'PUT','/activity/read?receipt=1',{eventIds:[events[0].id]});assert.deepEqual(after.readEventIds,[]);
+    });
+
     await t.test('replies, followed preview, private activity, and mutual block', async () => {
       const subject = await publish(camera, 'original for the discussion');
       const reply = await publish(books, 'followed reader reply', { kind: 'reply', parentId: subject.id });

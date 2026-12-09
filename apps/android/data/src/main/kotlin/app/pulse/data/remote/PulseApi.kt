@@ -495,6 +495,25 @@ class PulseApi(
         }}
     }
 
+    suspend fun readUpdateActivity(owner:String,unread:Boolean,before:String?):PulseResult<app.pulse.protocol.UpdateActivityWindow>{
+        require(before==null || before.toLongOrNull()?.let{it>0 && it.toString()==before}==true)
+        return get("/api/v2/updates/activity?receipt=1&unread="+unread+(before?.let{"&before="+it}?:""),fresh=true){
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityWindow.serializer(),it).checked(owner,unread,before)
+        }
+    }
+    suspend fun readUpdateActivityDetail(owner:String,item:app.pulse.protocol.UpdateActivityEvent):PulseResult<app.pulse.protocol.UpdateActivityDetail>{
+        require(item.valid(owner))
+        return get("/api/v2/updates/activity/"+item.eventId,fresh=true){
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityDetail.serializer(),it).checked(owner,item)
+        }
+    }
+    suspend fun markUpdateActivityRead(owner:String,ids:Set<String>):PulseResult<List<String>>{
+        val ordered=ids.sorted()
+        require(ordered.size in 1..30 && ordered.all{Regex("[A-Za-z0-9_-]{1,128}").matches(it)})
+        return put("/api/v2/updates/activity/read?receipt=1",buildJsonObject{put("eventIds",JsonArray(ordered.map(::JsonPrimitive)))}){
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityReceipt.serializer(),it).checked(owner,ordered)
+        }
+    }
     suspend fun updateDiscussion(owner:String, root:String, before:String?):PulseResult<app.pulse.protocol.UpdateDiscussion> {
         require(Regex("[A-Za-z0-9_-]{1,128}").matches(root) && (before==null || before.toLongOrNull()?.let{it>0}==true))
         return get("/api/v2/updates/posts/$root/replies?order=latest" + (before?.let{"&before=$it"} ?: ""),fresh=true) {

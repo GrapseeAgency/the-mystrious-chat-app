@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"net/http"
+	"sort"
 )
 
 func updatesActivityReady(ctx context.Context, db *sql.DB) bool {
@@ -27,8 +28,14 @@ func enqueueUpdatesActivity(ctx context.Context, tx *sql.Tx, action, subject str
 }
 
 const updatesActivityVisible = `a.recipient_id=$1 AND a.created_at>now()-interval '30 days'
- AND EXISTS (SELECT 1 FROM update_posts subject WHERE subject.id=a.subject_post_id AND subject.author_id=$1)
- AND update_visible($1,a.subject_post_id) AND update_visible($1,a.event_post_id)`
+ AND EXISTS (SELECT 1 FROM update_posts e JOIN update_posts subject ON subject.id=a.subject_post_id
+ WHERE e.id=a.event_post_id AND e.kind=a.kind AND subject.author_id=$1 AND e.author_id<>$1
+ AND ((e.kind='reply' AND e.parent_id=subject.id) OR (e.kind IN ('quote','repost') AND e.original_id=subject.id))
+ AND NOT EXISTS(SELECT 1 FROM update_mutes m WHERE m.viewer_id=$1 AND
+  (m.author_id=e.author_id OR m.author_id IN (SELECT ref.author_id FROM update_posts ref WHERE ref.id IN (e.original_id,subject.original_id))))
+ AND NOT EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND x.kind='hide'
+  AND x.post_id IN (e.id,subject.id,e.original_id,subject.original_id))
+ AND update_visible($1,subject.id) AND update_visible($1,e.id))`
 
 func (s *server) updatesAccountActivity(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
@@ -55,7 +62,29 @@ func (s *server) updatesAccountActivity(w http.ResponseWriter, r *http.Request) 
  WHERE a.seq<$2 AND `+updatesActivityVisible+filter+` ORDER BY a.seq DESC LIMIT 31
  ), shown AS (SELECT * FROM pg ORDER BY seq DESC LIMIT 30)
  SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM shown),'[]'::jsonb),
-  'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT min(seq)::text FROM shown) END)`, before)
+  'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT min(seq)::text FROM shown) END)
+ || CASE WHEN $3::boolean THEN jsonb_build_object('viewerId',$1::text,'unreadOnly',$4::boolean,
+ 'requestedBefore',nullif($5::text,'')) ELSE '{}'::jsonb END`, before, r.URL.Query().Get("receipt") == "1", filter != "", r.URL.Query().Get("before"))
+}
+
+// An event link rechecks the signed recipient, the actual event/subject relationship,
+// filters and audience in one fresh snapshot. Opening is read-only.
+func (s *server) updatesActivityDetail(w http.ResponseWriter, r *http.Request) error {
+	owner, err := s.updatesActor(w, r)
+	if err != nil {
+		return err
+	}
+	id := r.PathValue("event")
+	if !nativeCursorID.MatchString(id) {
+		return fail(404, "Updates activity unavailable.")
+	}
+	return s.updatesTimedSurface(w, r, owner, `WITH chosen AS MATERIALIZED (
+ SELECT a.event_post_id,a.subject_post_id FROM update_account_activity a WHERE a.event_post_id=$2 AND `+updatesActivityVisible+`
+ ) SELECT jsonb_build_object('viewerId',$1::text,'eventId',c.event_post_id,'subjectId',c.subject_post_id,'event',e.item,'subject',s.item)
+ FROM chosen c CROSS JOIN LATERAL (SELECT `+updatesProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
+ WHERE p.id=c.event_post_id AND `+updatesReadable+`) e
+ CROSS JOIN LATERAL (SELECT `+updatesProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
+ WHERE p.id=c.subject_post_id AND `+updatesReadable+`) s`, id)
 }
 
 // Use the same live eligibility predicate as the page and acknowledgement.
@@ -118,6 +147,11 @@ func (s *server) updatesReadActivityBatch(w http.ResponseWriter, r *http.Request
 	read, err := s.acknowledgeUpdatesActivity(r, owner, in.Events)
 	if err != nil {
 		return err
+	}
+	if r.URL.Query().Get("receipt") == "1" {
+		sort.Strings(in.Events)
+		respond(w, http.StatusOK, map[string]any{"viewerId": owner, "requestedEventIds": in.Events, "readEventIds": read})
+		return nil
 	}
 	respond(w, http.StatusOK, map[string]any{"readEventIds": read})
 	return nil
