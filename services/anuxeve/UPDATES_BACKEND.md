@@ -300,7 +300,7 @@ It rejects missing/duplicated cases, mixed model versions, mismatched
 retrieval order, unsupported fields, and existing output files. It writes
 a private output plus a receipt with the SHA-256 and model versions, not
 the underlying IDs or labels. Use that output with the existing evaluator.
-A paired reranker capture cannot establish improvement in candidate retrieval.
+A paired reranker capture cannot establish improvement in candidate retrieval. V3 paired captures do include the fixed retrieval source masks from the shared pool. After assembly the evaluator reports, by cohort, judged relevant items missed in retrieval versus retrieved but outside either arm's top ten, and eligible, relevant, and exclusively relevant candidate totals by source. Attribution can overlap; the report includes counts, not post or viewer identities. V2 captures still work without this diagnostic. These are observations against the independently judged inventory, not a label-free quality signal or a replacement for separately comparing retrieval variants.
 
 ### Bind the artifacts reviewed
 

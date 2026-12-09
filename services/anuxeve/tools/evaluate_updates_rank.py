@@ -2,7 +2,7 @@
 """Compare two measured Updates rankings on one frozen set. No fabricated labels."""
 import argparse
 import hashlib
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 import json
 from updates_rank_gate import METRICS, LANGUAGE, OPAQUE, assess, paired, load_policy, read_json, verify_evidence
@@ -23,6 +23,39 @@ def ids(record, key):
     require(all(isinstance(x, str) and 0 < len(x) <= 128 for x in value), f"invalid IDs in {key}")
     require(len(set(value)) == len(value), f"duplicate IDs in {key}")
     return value
+
+
+RETRIEVAL_SOURCES = ("following", "topic", "newAuthor", "recentPublic", "lexical", "graph", "semantic")
+
+
+def validate_origins(masks, candidates):
+    require(isinstance(masks, dict) and set(masks) == set(candidates)
+            and all(type(mask) is int and 0 < mask < 1 << len(RETRIEVAL_SOURCES) for mask in masks.values()),
+            "retrieval origin masks must cover exactly the eligible candidates")
+    return masks
+
+
+def retrieval_diagnostic(row, judgments):
+    pool = ids(row["baseline"], "candidates")
+    require(pool == ids(row["candidate"], "candidates"), "source attribution requires shared retrieval order")
+    masks = validate_origins(row["origin_masks"], pool)
+    relevant = {post for post, grade in judgments.items() if grade >= 2}
+    found = relevant & masks.keys()
+    baseline = set(ids(row["baseline"], "ranking")[:10])
+    candidate = set(ids(row["candidate"], "ranking")[:10])
+    totals = Counter(requests=1, judged_relevant=len(relevant), missed_in_retrieval=len(relevant - found),
+                     retrieved_relevant=len(found), retrieved_but_not_baseline_top10=len(found - baseline),
+                     retrieved_but_not_candidate_top10=len(found - candidate))
+    sources = {}
+    for offset, source in enumerate(RETRIEVAL_SOURCES):
+        bit = 1 << offset
+        available = {post for post, mask in masks.items() if mask & bit}
+        helpful = available & relevant
+        sources[source] = Counter(eligible=len(available), relevant=len(helpful),
+                                  exclusive_relevant=sum(masks[post] == bit for post in helpful),
+                                  baseline_top10_relevant=len(helpful & baseline),
+                                  candidate_top10_relevant=len(helpful & candidate))
+    return totals, sources
 
 
 def dcg(values):
@@ -93,6 +126,8 @@ def aggregate(values):
 def evaluate(path, holdout_start, holdout_end=None, policy=None, evidence_inputs=None):
     seen = set()
     cohorts = defaultdict(lambda: {"baseline": [], "candidate": []})
+    diagnostic_counts = defaultdict(Counter)
+    diagnostic_sources = defaultdict(lambda: defaultdict(Counter))
     digest = hashlib.sha256()
     with open(path, "rb") as f:
         for line_index, line in enumerate(iter(lambda: f.readline(500_001), b""), 1):
@@ -126,9 +161,16 @@ def evaluate(path, holdout_start, holdout_end=None, policy=None, evidence_inputs
             if any(value["server_ms"] is None for value in results.values()):
                 for value in results.values():
                     value["server_ms"] = None
+            cohort_keys = ("overall", language, tenure, language + "/" + tenure)
+            if "origin_masks" in row:
+                totals, sources = retrieval_diagnostic(row, judgments)
+                for cohort in cohort_keys:
+                    diagnostic_counts[cohort].update(totals)
+                    for source, values in sources.items():
+                        diagnostic_sources[cohort][source].update(values)
             for name, result in results.items():
                 result["unit"] = (unit is None, request if unit is None else unit)
-                for cohort in ("overall", language, tenure, language + "/" + tenure):
+                for cohort in cohort_keys:
                     cohorts[cohort][name].append(result)
     require(bool(seen), "an actual labeled holdout is required")
     report = {key: {name: aggregate(rows) for name, rows in sides.items()}
@@ -150,6 +192,11 @@ def evaluate(path, holdout_start, holdout_end=None, policy=None, evidence_inputs
     else:
         for name, sides in report.items():
             sides["paired"] = paired(cohorts[name])
+    if diagnostic_counts:
+        report["retrievalDiagnostics"] = {
+            cohort: {"totals": dict(totals), "sources": dict(diagnostic_sources[cohort])}
+            for cohort, totals in sorted(diagnostic_counts.items())
+        }
     return report
 
 

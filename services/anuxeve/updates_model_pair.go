@@ -30,9 +30,11 @@ func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, s
 	})
 	ids := make([]string, 0, len(rows))
 	authors := make(map[string]string, len(rows))
+	origins := make(map[string]uint8, len(rows))
 	for _, row := range rows {
 		ids = append(ids, row.id)
 		authors[row.id] = row.author
+		origins[row.id] = row.originMask
 	}
 	candidate := append([]updatesCandidate(nil), rows...)
 	version := model.apply(candidate, baselineVersion)
@@ -64,7 +66,8 @@ func captureUpdatesPair(ctx context.Context, tx *sql.Tx, owner, semanticModel, s
 	// No timing here: reusing retrieval makes a pair excellent ranking
 	// evidence but not two measurements of actual request latency.
 	return json.NewEncoder(out).Encode(map[string]any{
-		"schema": "updates-reranker-pair-v2", "featureVersion": updatesFeatureVersion, "authors": authors,
+		"schema": "updates-reranker-pair-v3", "featureVersion": updatesFeatureVersion, "authors": authors,
+		"originMasks": origins,
 		"candidateArtifactSHA256": model.payloadSHA,
 		"baseline":  updatesCapturedArm{baselineVersion, ids, baselineRanking},
 		"candidate": updatesCapturedArm{version, ids, candidateRanking},

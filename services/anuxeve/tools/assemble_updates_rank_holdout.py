@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from evaluate_updates_rank import ids, metric
+from evaluate_updates_rank import ids, metric, validate_origins
 from updates_rank_gate import LANGUAGE, OPAQUE, is_digest, matching_artifact_version, read_json, require
 
 MAX_ROWS = 50_000
@@ -61,9 +61,12 @@ def load_cases(path):
 
 
 def make_row(case, pair):
-    require(isinstance(pair, dict) and set(pair) == {"schema", "featureVersion", "authors", "baseline", "candidate", "candidateArtifactSHA256"}
-            and pair["schema"] == "updates-reranker-pair-v2" and identifier(pair["featureVersion"])
-            and is_digest(pair["candidateArtifactSHA256"]),
+    fields = {"schema", "featureVersion", "authors", "baseline", "candidate", "candidateArtifactSHA256"}
+    require(isinstance(pair, dict), "invalid paired-capture format")
+    schema = pair.get("schema")
+    require((schema == "updates-reranker-pair-v2" and set(pair) == fields
+             or schema == "updates-reranker-pair-v3" and set(pair) == fields | {"originMasks"})
+            and identifier(pair["featureVersion"]) and is_digest(pair["candidateArtifactSHA256"]),
             "invalid paired-capture format")
     authors = pair["authors"]
     require(isinstance(authors, dict) and all(identifier(k) and identifier(v) for k, v in authors.items()),
@@ -85,6 +88,8 @@ def make_row(case, pair):
     require(output["baseline"]["candidates"] == output["candidate"]["candidates"],
             "reranker comparisons must preserve retrieval order")
     require(versions[0] != versions[1], "no candidate ranker was applied")
+    if schema == "updates-reranker-pair-v3":
+        output["origin_masks"] = validate_origins(pair["originMasks"], output["baseline"]["candidates"])
     model_digest = pair["candidateArtifactSHA256"]
     require(matching_artifact_version(versions[0], versions[1], model_digest), "candidate version does not match its ranker and digest")
     return output, (pair["featureVersion"], *versions, model_digest)
