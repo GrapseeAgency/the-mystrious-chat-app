@@ -686,6 +686,14 @@ rejections; it must not be counted as a successful no-change comparison.
 These operator diagnostics do not contain matched controls or independent
 safety checks and cannot substitute for staging observations.
 
+For completed comparisons, `decisions` counts the final order once:
+baseline, blended, exposure-only, cue-only, or cold diversity. The
+separate `guardRejections` counts the first failing guard for each
+examined order, once per guard per comparison. A job can have multiple
+rejected alternatives and still find a valid change, so these totals
+are not preference, engagement, or failure rates. Counter labels are
+fixed; the totals do not expose reader, post, or topic identities.
+
 ### Reproducible viewport audit
 
 The isolated ranking audit covers 320 deterministic fictional feeds:

@@ -292,7 +292,8 @@ func TestUpdatesCombinedCueFallbackPreservesPreferredLanguage(t *testing.T) {
 		t.Fatal("fixture must reproduce preferred-language loss in the blended arm")
 	}
 	out, err := updatesCombinedSlate(ctx, first, rows, input)
-	if err != nil || !slices.Contains(out.ids[:5], "card10") || !slices.Contains(out.ids[:5], "card0") ||
+	if err != nil || out.decision.path != combinedCueFallback ||
+		out.decision.rejected&(1<<combinedGuardLanguage) == 0 || !slices.Contains(out.ids[:5], "card10") || !slices.Contains(out.ids[:5], "card0") ||
 		!updatesCombinedKeepsQuality(first, out.ids, rows, input.Exposure, langs) {
 		t.Fatalf("no safe cue fallback found: %v (%v)", out.ids, err)
 	}

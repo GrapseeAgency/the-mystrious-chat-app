@@ -132,9 +132,49 @@ func (s *server) loadUpdatesCombined(ctx context.Context, owner, sessionHash str
 	return in, nil
 }
 
+type updatesCombinedPath uint8
+
+const (
+	combinedBaseline updatesCombinedPath = iota
+	combinedContextual
+	combinedExposure
+	combinedCueFallback
+	combinedColdDiversity
+)
+
+var combinedPathNames = [...]string{"baseline", "blended", "exposureOnly", "cueOnly", "coldDiversity"}
+
+type updatesCombinedGuard uint8
+
+const (
+	combinedGuardOK updatesCombinedGuard = iota
+	combinedGuardInventory
+	combinedGuardRepeat
+	combinedGuardLanguage
+	combinedGuardCreator
+	combinedGuardTopic
+	combinedGuardFollows
+)
+
+var combinedGuardNames = [...]string{"", "inventory", "repeat", "language", "creator", "topic", "following"}
+
+type updatesCombinedDecision struct {
+	path     updatesCombinedPath
+	rejected uint16
+}
+
+func (d *updatesCombinedDecision) allow(reason updatesCombinedGuard) bool {
+	if reason == combinedGuardOK {
+		return true
+	}
+	d.rejected |= 1 << reason
+	return false
+}
+
 type updatesCombinedPage struct {
 	ids                       []string
 	topicsBefore, topicsAfter int
+	decision                  updatesCombinedDecision
 }
 
 // An equal number of preferred-language posts can still erase one of
@@ -154,25 +194,43 @@ func updatesCombinedKeepsLanguages(first, next []string, preferred map[string]st
 }
 
 func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, recent map[string]int, preferred map[string]string) bool {
-	if len(first) != len(next) || updatesExposureCount(next, recent) > updatesExposureCount(first, recent) {
-		return false
+	return updatesCombinedQualityGuard(first, next, rows, recent, preferred) == combinedGuardOK
+}
+
+func updatesCombinedQualityGuard(first, next []string, rows []updatesCandidate, recent map[string]int,
+	preferred map[string]string) updatesCombinedGuard {
+	if len(first) != len(next) {
+		return combinedGuardInventory
 	}
 	early := min(len(first), updatesColdStartViewport)
-	if updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) ||
-		!updatesCombinedKeepsLanguages(first[:early], next[:early], preferred) ||
+	if updatesExposureCount(next, recent) > updatesExposureCount(first, recent) ||
+		updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) {
+		return combinedGuardRepeat
+	}
+	if !updatesCombinedKeepsLanguages(first[:early], next[:early], preferred) ||
 		!updatesCombinedKeepsLanguages(first, next, preferred) {
-		return false
+		return combinedGuardLanguage
 	}
 	old, ok := updatesExposureQuality(first, rows)
 	newer, complete := updatesExposureQuality(next, rows)
-	// Whole-page counts alone can hide a single creator crowding the
-	// first view. For reposts, also cap concentration by the posting actor.
-	return ok && complete && newer.earlyLanguage >= old.earlyLanguage && newer.language >= old.language &&
-		newer.earlyAuthors >= old.earlyAuthors && newer.authors >= old.authors &&
-		newer.earlyAuthorPeak <= old.earlyAuthorPeak && newer.authorPeak <= old.authorPeak &&
-		newer.earlyActorPeak <= old.earlyActorPeak && newer.actorPeak <= old.actorPeak &&
-		newer.earlyTopicPeak <= old.earlyTopicPeak && newer.topicPeak <= old.topicPeak &&
-		(!old.earlyFollowing || newer.earlyFollowing) && (!old.following || newer.following)
+	if !ok || !complete {
+		return combinedGuardInventory
+	}
+	if newer.earlyLanguage < old.earlyLanguage || newer.language < old.language {
+		return combinedGuardLanguage
+	}
+	if newer.earlyAuthors < old.earlyAuthors || newer.authors < old.authors ||
+		newer.earlyAuthorPeak > old.earlyAuthorPeak || newer.authorPeak > old.authorPeak ||
+		newer.earlyActorPeak > old.earlyActorPeak || newer.actorPeak > old.actorPeak {
+		return combinedGuardCreator
+	}
+	if newer.earlyTopicPeak > old.earlyTopicPeak || newer.topicPeak > old.topicPeak {
+		return combinedGuardTopic
+	}
+	if old.earlyFollowing && !newer.earlyFollowing || old.following && !newer.following {
+		return combinedGuardFollows
+	}
+	return combinedGuardOK
 }
 
 func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {
@@ -220,6 +278,14 @@ func updatesCombinedCueImproves(first, next []string, original, lifted []updates
 // or pushes additional seen posts into the first five or first ten.
 func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCandidate, in updatesCombinedInput) (updatesCombinedPage, error) {
 	out := updatesCombinedPage{ids: first}
+	guard := func(order []string) bool {
+		return out.decision.allow(updatesCombinedQualityGuard(first, order, rows, in.Exposure, in.Eligible))
+	}
+	use := func(order []string, path updatesCombinedPath) {
+		if !slices.Equal(out.ids, order) {
+			out.ids, out.decision.path = order, path
+		}
+	}
 	var lifted []updatesCandidate
 	if !in.Cold && in.hasCues() {
 		lifted = updatesRankWithUnicodeCues(rows, in.Cues)
@@ -228,8 +294,12 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		if err != nil {
 			return out, err
 		}
-		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
-			out.ids = next
+		if guard(next) {
+			path := combinedContextual
+			if len(in.Exposure) == 0 {
+				path = combinedCueFallback
+			}
+			use(next, path)
 			return out, nil
 		}
 	}
@@ -239,9 +309,12 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		if err != nil {
 			return out, err
 		}
-		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) &&
-			(!in.Cold || updatesCombinedTopicCount(next, rows) >= updatesCombinedTopicCount(first, rows)) {
-			out.ids = next
+		if guard(next) {
+			if in.Cold && updatesCombinedTopicCount(next, rows) < updatesCombinedTopicCount(first, rows) {
+				out.decision.allow(combinedGuardTopic)
+			} else {
+				use(next, combinedExposure)
+			}
 		}
 	}
 	if len(lifted) > 0 && len(in.Exposure) > 0 && slices.Equal(first, out.ids) {
@@ -250,19 +323,17 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 			return out, err
 		}
 		if updatesCombinedCueImproves(first, next, rows, lifted) &&
-			updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
-			out.ids = next
+			guard(next) {
+			use(next, combinedCueFallback)
 		}
 	}
 	if in.Cold {
 		out.topicsBefore = updatesCombinedTopicCount(first, rows)
-		next, err := updatesColdStartGuarded(ctx, out.ids, rows, func(order []string) bool {
-			return updatesCombinedKeepsQuality(first, order, rows, in.Exposure, in.Eligible)
-		})
+		next, err := updatesColdStartGuarded(ctx, out.ids, rows, guard)
 		if err != nil {
 			return out, err
 		}
-		out.ids = next
+		use(next, combinedColdDiversity)
 		out.topicsAfter = updatesCombinedTopicCount(out.ids, rows)
 	}
 	return out, nil

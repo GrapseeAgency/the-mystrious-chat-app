@@ -240,12 +240,19 @@ func TestUpdatesCombinedShadowPoolIsolation(t *testing.T) {
 func TestUpdatesCombinedOperationsBuckets(t *testing.T) {
 	shadow := newUpdatesRankShadow("100")
 	for range 19 {
-		shadow.recordCombinedCompletion(75 * time.Millisecond)
+		shadow.recordCombinedCompletion(75*time.Millisecond, updatesCombinedDecision{})
 	}
-	shadow.recordCombinedCompletion(75*time.Millisecond + time.Nanosecond)
+	decision := updatesCombinedDecision{path: combinedCueFallback}
+	decision.allow(combinedGuardLanguage)
+	decision.allow(combinedGuardLanguage)
+	shadow.recordCombinedCompletion(75*time.Millisecond+time.Nanosecond, decision)
 	out := shadow.takeCombinedOperations()
 	if out == nil || out.Completed != 20 || out.Latency[5] != 19 || out.Latency[6] != 1 {
 		t.Fatalf("75ms boundary was rounded in the wrong direction: %+v", out)
+	}
+	if out.Decisions["baseline"] != 19 || out.Decisions["cueOnly"] != 1 ||
+		out.GuardRejections["language"] != 1 {
+		t.Fatalf("incorrect decision accounting: %+v", out)
 	}
 	if shadow.takeCombinedOperations() != nil {
 		t.Fatal("completed outcomes were double-counted")

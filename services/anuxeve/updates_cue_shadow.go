@@ -167,7 +167,7 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 			}
 			shadow.recordComparison(first, out.ids, verified, out.topicsBefore, out.topicsAfter,
 				updatesExposureCount(first, input.Exposure), updatesExposureCount(out.ids, input.Exposure))
-			shadow.recordCombinedCompletion(time.Since(asOf))
+			shadow.recordCombinedCompletion(time.Since(asOf), out.decision)
 			return
 		}
 		if s.cueShadowVariant() == updatesRepeatExposureV1 {

@@ -139,7 +139,7 @@ func seedFeedCase(t *testing.T, db *sql.DB, mux *http.ServeMux, i, cohort int) (
 	return key, cards, denied
 }
 
-func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant string, material, captures *bytes.Buffer) (bool, int) {
+func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant string, material, captures *bytes.Buffer, decisions, guards map[string]int) (bool, int) {
 	t.Helper()
 	db, dsn := openUpdatesFaultDB(t)
 	server := &server{db: db, secret: []byte("fixture-feed-case-lab-key"), updatesEnabled: true,
@@ -247,6 +247,12 @@ func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant stri
 				t.Fatalf("combined comparison did not preserve required safeguards: %v", err)
 			}
 			other = out.ids
+			decisions[combinedPathNames[out.decision.path]]++
+			for n := 1; n < len(combinedGuardNames); n++ {
+				if out.decision.rejected&(1<<n) != 0 {
+					guards[combinedGuardNames[n]]++
+				}
+			}
 		}
 	} else {
 		hydrate := make([]string, 0, min(len(rows), updatesCueDocumentLimit))
@@ -330,10 +336,11 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 	var material, captures bytes.Buffer
 	var changed, total int
 	changedByCohort := map[string]int{}
+	decisions, guards := map[string]int{}, map[string]int{}
 	for n := range feedCaseThemes {
 		for c, cohort := range feedCaseCohorts {
 			t.Run(fmt.Sprintf("%02d_%s", n, cohort), func(t *testing.T) {
-				diff, count := captureFeedCase(t, n, c, false, variant, &material, &captures)
+				diff, count := captureFeedCase(t, n, c, false, variant, &material, &captures, decisions, guards)
 				if diff {
 					changed++
 					changedByCohort[cohort]++
@@ -344,7 +351,7 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 	}
 	for c, cohort := range feedCaseCohorts {
 		t.Run("control_"+cohort, func(t *testing.T) {
-			diff, _ := captureFeedCase(t, c, c, true, variant, &material, &captures)
+			diff, _ := captureFeedCase(t, c, c, true, variant, &material, &captures, decisions, guards)
 			if diff {
 				t.Fatal("designated control must show the same order")
 			}
@@ -370,5 +377,8 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 		}
 	}
 	ok = true
+	if variant == updatesCombinedV1 {
+		t.Logf("combined lab decisions: %v; guard rejections: %v", decisions, guards)
+	}
 	t.Logf("feed-case lab (%s): %d measured scenarios, %d changed orders, %d controls, %d eligible candidate occurrences; changed by cohort: %v", variant, len(feedCaseThemes)*len(feedCaseCohorts), changed, len(feedCaseCohorts), total, changedByCohort)
 }

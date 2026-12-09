@@ -144,20 +144,30 @@ func (s *updatesRankShadow) recordComparison(baseline, candidate []string, rows 
 // A separate operational summary counts terminal outcomes even when there
 // are no successful comparisons. It carries no profile or content labels.
 type updatesCombinedOperations struct {
-	Completed uint64    `json:"completed"`
-	NoInput   uint64    `json:"noInput"`
-	Saturated uint64    `json:"saturated"`
-	TimedOut  uint64    `json:"timedOut"`
-	Failed    uint64    `json:"failed"`
-	Latency   [9]uint64 `json:"completedLatency"`
+	Completed       uint64            `json:"completed"`
+	NoInput         uint64            `json:"noInput"`
+	Saturated       uint64            `json:"saturated"`
+	TimedOut        uint64            `json:"timedOut"`
+	Failed          uint64            `json:"failed"`
+	Latency         [9]uint64         `json:"completedLatency"`
+	Decisions       map[string]uint64 `json:"decisions,omitempty"`
+	GuardRejections map[string]uint64 `json:"guardRejections,omitempty"`
+	paths           [len(combinedPathNames)]uint64
+	guards          [len(combinedGuardNames)]uint64
 }
 
 var updatesCombinedLatencyMS = [...]int64{5, 10, 20, 40, 60, 75, 90, 120}
 
-func (s *updatesRankShadow) recordCombinedCompletion(elapsed time.Duration) {
+func (s *updatesRankShadow) recordCombinedCompletion(elapsed time.Duration, decision updatesCombinedDecision) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.combined.Completed++
+	s.combined.paths[decision.path]++
+	for n := 1; n < len(s.combined.guards); n++ {
+		if decision.rejected&(1<<n) != 0 {
+			s.combined.guards[n]++
+		}
+	}
 	i := len(updatesCombinedLatencyMS)
 	for j, upper := range updatesCombinedLatencyMS {
 		if elapsed <= time.Duration(upper)*time.Millisecond {
@@ -188,6 +198,18 @@ func (s *updatesRankShadow) takeCombinedOperations() *updatesCombinedOperations 
 	s.combined = updatesCombinedOperations{}
 	if out.Completed+out.NoInput+out.Saturated+out.TimedOut+out.Failed < 20 {
 		return nil
+	}
+	out.Decisions = make(map[string]uint64)
+	out.GuardRejections = make(map[string]uint64)
+	for n, label := range combinedPathNames {
+		if out.paths[n] > 0 {
+			out.Decisions[label] = out.paths[n]
+		}
+	}
+	for n, label := range combinedGuardNames {
+		if out.guards[n] > 0 {
+			out.GuardRejections[label] = out.guards[n]
+		}
 	}
 	return &out
 }
