@@ -1186,6 +1186,18 @@ private struct StarlinkCanvas: View {
     @State private var drawn: Topology?
     @State private var progress: Double = 1
 
+    private let chart: StarMapLayout.Chart
+
+    init(graph: StarlinkGraph, openable: Set<String>, pending: String?, mayTrace: @escaping () -> Bool,
+         onSelect: @escaping (String) -> Void) {
+        self.graph = graph
+        self.openable = openable
+        self.pending = pending
+        self.mayTrace = mayTrace
+        self.onSelect = onSelect
+        self.chart = StarMapLayout.place(root: graph.storyId, ids: graph.nodes.map(\.id), edges: graph.edges)
+    }
+
     private struct Topology: Hashable {
         let anchor: String
         let nodes: [String]
@@ -1210,19 +1222,10 @@ private struct StarlinkCanvas: View {
 
     private func points(_ size: CGSize) -> [String: CGPoint] {
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
-        let satellites = graph.nodes.filter { $0.id != graph.storyId }
-        let outerCount = satellites.count <= 10 ? satellites.count : min(14, (satellites.count * 2 + 2) / 3)
-        let radius = min(size.width, size.height) * 0.38
-        var positions = [graph.storyId: center]
-        for (index, node) in satellites.enumerated() {
-            let outer = index < outerCount
-            let count = outer ? outerCount : satellites.count - outerCount
-            let slot = outer ? Double(index) : Double(index - outerCount) + 0.5
-            let angle = 2 * Double.pi * slot / Double(count) - Double.pi / 2
-            let r = radius * (outer ? 1 : 0.57)
-            positions[node.id] = CGPoint(x: center.x + CGFloat(cos(angle)) * r, y: center.y + CGFloat(sin(angle)) * r)
+        let scale = min(size.width, size.height) * 0.45 / 1000
+        return chart.points.mapValues { p in
+            CGPoint(x: center.x + CGFloat(p.x) * scale, y: center.y + CGFloat(p.y) * scale)
         }
-        return positions
     }
 
     private func phase(_ time: Double, _ start: Double, _ span: Double) -> Double {
@@ -1250,7 +1253,6 @@ private struct StarlinkCanvas: View {
         GeometryReader { geo in
             Canvas { context, size in
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                let orbit = min(size.width, size.height) * 0.38
                 let brass = Color(red: 0.89, green: 0.72, blue: 0.49)
                 let glacial = Color(red: 0.81, green: 0.87, blue: 0.96)
                 context.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(
@@ -1258,18 +1260,10 @@ private struct StarlinkCanvas: View {
                                       Color(red: 0.07, green: 0.10, blue: 0.16),
                                       Color(red: 0.04, green: 0.06, blue: 0.11)]),
                     center: center, startRadius: 0, endRadius: max(size.width, size.height) * 0.67))
-                for scale in [CGFloat(0.57), CGFloat(1)] {
-                    context.stroke(circle(center, orbit * scale), with: .color(glacial.opacity(0.18)), lineWidth: 0.75)
-                }
                 let positions = points(size)
-                let edges = graph.edges.sorted { a, b in
-                    a.lowId == b.lowId ? a.highId < b.highId : a.lowId < b.lowId
-                }
-                for (i, edge) in edges.enumerated() {
-                    let startsAtAnchor = edge.highId == graph.storyId
-                    guard let a = positions[startsAtAnchor ? edge.highId : edge.lowId],
-                          let b = positions[startsAtAnchor ? edge.lowId : edge.highId] else { continue }
-                    let draw = phase(time, 0.20 + 0.11 * Double(i) / Double(max(1, edges.count - 1)), 0.55)
+                for (i, edge) in chart.strokes.enumerated() {
+                    guard let a = positions[edge.from], let b = positions[edge.to] else { continue }
+                    let draw = phase(time, 0.14 + 0.26 * Double(i) / Double(max(1, chart.strokes.count - 1)), 0.53)
                     guard draw > 0 else { continue }
                     let end = CGPoint(x: a.x + (b.x - a.x) * CGFloat(draw), y: a.y + (b.y - a.y) * CGFloat(draw))
                     var path = Path()
@@ -1312,7 +1306,7 @@ private struct StarlinkCanvas: View {
                 onSelect(nearest.key)
             })
         }
-        .frame(height: 248)
+        .frame(height: graph.nodes.count > 12 ? 308 : 248)
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .accessibilityLabel("Constellation of \(graph.nodes.count) stories. Accessible story actions are listed below.")
         .task(id: Run(topology: topology, still: still, event: request)) {

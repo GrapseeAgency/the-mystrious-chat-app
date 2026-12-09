@@ -2,6 +2,10 @@
 
 The existing idempotent text-message transport supports two additional effect identifiers: explosive and magic. The former renders recipient-controlled movable decorative letters and preserves the complete readable text; the latter provides a tap or horizontal-swipe cover/reveal. Neither creates a secret, encrypted, expiring, or access-controlled message. Older clients still display the original text. These effects are a presentation choice, not encryption. In the native Go-backed experience, covered content is not used as a search match, generic clipboard action or export excerpt. Older clients or separately saved copies are not retroactively changed. The interaction is intentionally local to the receiving client and is not an automatic full-screen animation. Reduced-motion users retain a static alternative. The web composer refuses offline effects rather than silently dropping the selected effect. Complete parity on every alternate renderer remains separate work.
 
+## Frosted Magic cover
+
+The native Magic control appears as a sealed, translucent strip of fluted glass with an indistinct metal mark under it. Its artwork is fixed: neither the text itself nor the number or script of its characters influences a covered frame. Screen readers hear the reveal control, not the art or the hidden body. Choosing tap, swipe, opt-in shake or opt-in blow opens the original. The existing still option opens immediately; increased contrast removes the decorative strip. The same plate appears in the native practice surface without recording audio or motion.
+
 ## Native shake reveal
 
 On Android and iOS, a covered Magic message can listen for a shake when its reader explicitly enables that action. Only one message at a time can be armed. The listener stops after eight seconds, on reveal or cancel, when the message leaves the view, or when the app loses foreground activity. The device processes accelerometer samples locally and does not record, store, or send them. Tap and swipe remain available without sensors. The web experience is unchanged, and neither motion nor audio reveal adds access control.

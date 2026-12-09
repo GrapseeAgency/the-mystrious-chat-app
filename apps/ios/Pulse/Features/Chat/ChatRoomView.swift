@@ -8105,6 +8105,7 @@ struct AnuxeveInteractiveMessage: View {
                                 .frame(width: 37, height: 37)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
+                                MagicFrostInk(progress: aperture)
                                 Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
                                 Text(opening ? "Opening…" : showSwipe ? "Swipe across or tap to read" : "Tap to read")
                                     .font(.caption)

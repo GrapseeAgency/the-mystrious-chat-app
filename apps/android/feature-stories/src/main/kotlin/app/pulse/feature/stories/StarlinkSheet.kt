@@ -35,8 +35,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.currentCoroutineContext
-import kotlin.math.cos
-import kotlin.math.sin
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -271,22 +269,10 @@ fun StoryConstellationSheet(
     }
 }
 
-private fun starPositions(graph: StarlinkGraph, size: Size): Map<String, Offset> {
-    val center = Offset(size.width / 2, size.height / 2)
-    val satellites = graph.nodes.filterNot { it.id == graph.storyId }
-    val outerCount = if (satellites.size <= 10) satellites.size else minOf(14, (satellites.size * 2 + 2) / 3)
-    val radius = minOf(size.width, size.height) * .38f
-    return buildMap {
-        put(graph.storyId, center)
-        satellites.forEachIndexed { index, node ->
-            val outer = index < outerCount
-            val count = if (outer) outerCount else satellites.size - outerCount
-            val slot = if (outer) index.toDouble() else index - outerCount + .5
-            val angle = 2 * Math.PI * slot / count - Math.PI / 2
-            val r = radius * if (outer) 1f else .57f
-            put(node.id, Offset(center.x + cos(angle).toFloat() * r, center.y + sin(angle).toFloat() * r))
-        }
-    }
+private fun starPositions(chart: StarMapLayout.Chart, size: Size): Map<String, Offset> {
+    val center = Offset(size.width * .5f, size.height * .5f)
+    val scale = minOf(size.width, size.height) * .45f / 1000f
+    return chart.points.mapValues { (_, p) -> center + Offset(p.x * scale, p.y * scale) }
 }
 
 private fun revealPhase(frame: Float, start: Float, span: Float): Float {
@@ -312,6 +298,7 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val topology = g.nodes.map { it.id } to g.edges.toSet()
+    val chart = remember(g.storyId, topology) { StarMapLayout.place(g.storyId, topology.first, g.edges) }
     // A network refresh may alter the data, but never starts a fresh performance.
     val time = remember(g.storyId, topology, traceRequest, reduced) {
         Animatable(if (traceRequest == 0 || reduced) 1f else 0f)
@@ -327,12 +314,12 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
         }
     }
     Canvas(
-        Modifier.fillMaxWidth().height(248.dp).clip(RoundedCornerShape(20.dp))
+        Modifier.fillMaxWidth().height(if (g.nodes.size > 12) 308.dp else 248.dp).clip(RoundedCornerShape(20.dp))
             .semantics { contentDescription = "Constellation of ${g.nodes.size} stories. Accessible story actions are listed below." }
-            .pointerInput(g.storyId, topology, available, enabled) {
+            .pointerInput(chart, available, enabled, time) {
                 if (!enabled || available.isEmpty()) return@pointerInput
                 detectTapGestures { hit ->
-                    val nodes = starPositions(g, Size(size.width.toFloat(), size.height.toFloat()))
+                    val nodes = starPositions(chart, Size(size.width.toFloat(), size.height.toFloat()))
                     val nearest = nodes.minByOrNull { (_, center) -> (center - hit).getDistanceSquared() }
                     val touchRadius = 24.dp.toPx()
                     if (nearest != null && nearest.key in available &&
@@ -345,20 +332,14 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
     ) {
         val t = time.value
         val center = Offset(size.width * .5f, size.height * .5f)
-        val orbit = minOf(size.width, size.height) * .38f
         val brass = Color(0xFFE3B77E)
         drawRect(Brush.radialGradient(listOf(Color(0xFF273047), Color(0xFF121A2A), Color(0xFF0B101C)),
             center = center, radius = maxOf(size.width, size.height) * .67f))
-        for (scale in listOf(.57f, 1f)) {
-            drawCircle(Color(0xFF91A9C6).copy(alpha = .18f), orbit * scale, center, style = Stroke(.75.dp.toPx()))
-        }
-        val positions = starPositions(g, size)
-        g.edges.sortedWith(compareBy({ it.lowId }, { it.highId })).forEachIndexed { i, edge ->
-            val startsAtAnchor = edge.highId == g.storyId
-            val a = positions[if (startsAtAnchor) edge.highId else edge.lowId]
-            val b = positions[if (startsAtAnchor) edge.lowId else edge.highId]
-            if (a == null || b == null) return@forEachIndexed
-            val draw = revealPhase(t, .20f + .11f * i / maxOf(1, g.edges.size - 1), .55f)
+        val positions = starPositions(chart, size)
+        chart.strokes.forEachIndexed { i, edge ->
+            val a = positions[edge.from] ?: return@forEachIndexed
+            val b = positions[edge.to] ?: return@forEachIndexed
+            val draw = revealPhase(t, .14f + .26f * i / maxOf(1, chart.strokes.size - 1), .53f)
             if (draw <= 0f) return@forEachIndexed
             val end = a + (b - a) * draw
             drawLine(brass.copy(alpha = .16f * draw), a, end, 4.dp.toPx(), StrokeCap.Round)
@@ -366,7 +347,7 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
                 StrokeCap.Round, alpha = draw * .9f)
         }
         g.nodes.forEachIndexed { i, node ->
-            val p = positions.getValue(node.id)
+            val p = positions[node.id] ?: return@forEachIndexed
             val anchor = node.id == g.storyId
             val linked = g.linked(g.storyId, node.id)
             val light = when {

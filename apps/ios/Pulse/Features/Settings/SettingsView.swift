@@ -3347,6 +3347,7 @@ private struct SettingsPracticeEtching: View {
                 }
             }
             .opacity(revealed ? 0 : 1)
+            if !revealed { MagicFrostInk(progress: 0) }
         }
         .overlay(frame.strokeBorder(ink.opacity(0.31), lineWidth: 1))
         .clipShape(frame)

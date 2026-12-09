@@ -13,3 +13,9 @@ Three.js 0.185.1 (MIT, see Three-MIT-License.txt). The studio shader, geometry,
 palette and choreography were authored for Anuxeve; no external artwork,
 texture, font or animation library is bundled. The app consumes the transparent
 atlas and matching still only. Source: tools/artwork/whisperline.
+
+Frosted Nib — original Anuxeve Magic Gesture artwork. A fixed hand-shaped
+metal ligament and silver filament sit beneath a real fluted glass mesh.
+Created from scratch and rendered offline in Blender Cycles; no text, fonts,
+incoming messages, external textures or external meshes are used. Android
+and iOS bundle the same transparent plate. Source: scripts/native/art/magic-frost-study.py.

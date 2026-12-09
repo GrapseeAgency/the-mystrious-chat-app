@@ -4,6 +4,11 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
+import app.pulse.ui.LocalPulseHighContrast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -89,7 +94,8 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 MagicAperture(color, aperture.value, Modifier.size(37.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    MagicFrostInk(aperture.value)
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
                         fontWeight = FontWeight.SemiBold)
                     Text(if (opening) "Opening…" else if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
@@ -108,6 +114,21 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 .clickable(role = Role.Button) { revealed = false }.padding(vertical = 12.dp))
         }
     }
+}
+
+/** Identical optical plate for every language, author, and note length. A
+ * text-blur filter would still put the private body into the render tree. */
+@Composable
+private fun MagicFrostInk(progress: Float) {
+    if (LocalPulseHighContrast.current) return
+    Image(
+        painterResource(app.pulse.ui.R.drawable.magic_frost_ink),
+        contentDescription = null,
+        modifier = Modifier.widthIn(max = 148.dp).fillMaxWidth().aspectRatio(660f / 108f)
+            .alpha(1f - .45f * progress.coerceIn(0f, 1f)),
+        contentScale = ContentScale.Fit,
+        alignment = Alignment.CenterStart,
+    )
 }
 
 /** Original vector iris. The covered composition never receives the message body. */
@@ -244,17 +265,20 @@ fun MagicGestureSwipePractice(modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MagicAperture(accent, if (revealed) 1f else aperture.value, Modifier.size(35.dp))
-            Text(
-                when {
-                    revealed -> "Revealed · Tap to reset"
-                    opening -> "Opening…"
-                    current == PracticeGesture.SWIPE -> "Swipe at your chosen strength, or tap to reveal"
-                    current == PracticeGesture.TAP -> "Tap to reveal"
-                    else -> action
-                },
-                color = ink,
-                fontSize = 13.sp,
-            )
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (!revealed) MagicFrostInk(aperture.value)
+                Text(
+                    when {
+                        revealed -> "Revealed · Tap to reset"
+                        opening -> "Opening…"
+                        current == PracticeGesture.SWIPE -> "Swipe at your chosen strength, or tap to reveal"
+                        current == PracticeGesture.TAP -> "Tap to reveal"
+                        else -> action
+                    },
+                    color = ink,
+                    fontSize = 13.sp,
+                )
+            }
         }
     }
 }

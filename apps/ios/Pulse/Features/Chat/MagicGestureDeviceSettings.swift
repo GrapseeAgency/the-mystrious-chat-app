@@ -64,6 +64,27 @@ extension View {
     }
 }
 
+/// A fixed physical study rather than a blur applied to real text: the
+/// original body never enters the covered render or accessibility layout.
+struct MagicFrostInk: View {
+    let progress: Double
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    init(progress: Double) { self.progress = progress }
+
+    var body: some View {
+        if !raised && contrast != .increased {
+            Image(decorative: "MagicFrostInk")
+                .renderingMode(.original)
+                .resizable().scaledToFit()
+                .frame(maxWidth: 148, maxHeight: 25, alignment: .leading)
+                .opacity(1 - 0.45 * min(1, max(0, progress)))
+                .accessibilityHidden(true).allowsHitTesting(false)
+        }
+    }
+}
+
 struct MagicGestureSwipePractice: View {
     @AppStorage(MagicGestureDeviceSettings.swipe) private var swipe = true
     @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityValue = "standard"
