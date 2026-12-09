@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -32,6 +32,12 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.abs
@@ -701,42 +707,63 @@ private fun playBurstHaptics(context: Context, kind: PulseFx.BurstKind): Boolean
  */
 @Composable
 fun ParticleBurstHost(modifier: Modifier = Modifier, reducedMotion: Boolean) {
-    val particles = remember { mutableStateListOf<P>() }
+    val window = LocalWindowInfo.current
+    if (reducedMotion || !window.isWindowFocused) return
     val view = LocalView.current
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val particles = remember(lifecycle, view) { mutableListOf<P>() }
+    var revision by remember(lifecycle, view) { mutableIntStateOf(0) }
     var canvasW by remember { mutableFloatStateOf(0f) }
     var canvasH by remember { mutableFloatStateOf(0f) }
 
-    LaunchedEffect(Unit) {
-        PulseFx.bursts.collect { burst ->
-            if (reducedMotion) return@collect
-            if (!playBurstHaptics(context, burst.kind)) {
-                view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-            }
-            repeat(burst.count.coerceIn(1, 400)) {
-                particles.add(makeParticle(burst.kind, canvasW, canvasH))
-            }
-        }
-    }
-
-    // The physics loop runs only while particles exist - zero idle cost.
-    LaunchedEffect(particles.size) {
-        if (particles.isEmpty()) return@LaunchedEffect
-        var last = withFrameNanos { it }
-        while (particles.isNotEmpty()) {
-            withFrameNanos { now ->
-                val dt = ((now - last) / 1_000_000_000f).coerceAtMost(0.05f)
-                last = now
-                stepParticles(particles, dt, canvasW, canvasH)
+    // The bus has no replay. Ending this collection must also retire its world:
+    // old bursts do not emit haptics or reappear when returning to the app.
+    LaunchedEffect(lifecycle, view, context) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var animation: Job? = null
+            fun mayDraw() = view.hasWindowFocus() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                !app.pulse.ui.PulseMotionGate.quiet
+            try {
+                PulseFx.bursts.collect { burst ->
+                    if (!mayDraw() || canvasW <= 0f || canvasH <= 0f || burst.count <= 0) return@collect
+                    val count = burst.count.coerceAtMost(400)
+                    val excess = particles.size + count - 400
+                    if (excess > 0) particles.subList(0, excess).clear()
+                    if (!playBurstHaptics(context, burst.kind)) {
+                        view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                    }
+                    repeat(count) { particles.add(makeParticle(burst.kind, canvasW, canvasH)) }
+                    revision++
+                    if (animation?.isActive != true) animation = launch {
+                        var previous = withFrameNanos { it }
+                        while (particles.isNotEmpty()) {
+                            withFrameNanos { now ->
+                                if (!mayDraw()) particles.clear() else {
+                                    val dt = ((now - previous) / 1_000_000_000f).coerceIn(0f, 0.05f)
+                                    stepParticles(particles, dt, canvasW, canvasH)
+                                }
+                                previous = now
+                                revision++
+                            }
+                        }
+                    }
+                }
+            } finally {
+                animation?.cancel()
+                particles.clear()
+                revision++
             }
         }
     }
 
     Canvas(
-        modifier
-            .fillMaxSize()
-            .onSizeChanged { canvasW = it.width.toFloat(); canvasH = it.height.toFloat() },
+        modifier.fillMaxSize().onSizeChanged { canvasW = it.width.toFloat(); canvasH = it.height.toFloat() },
     ) {
-        particles.forEach { drawParticle(it) }
+        // P holds mutable physics, not snapshot fields. Observe the frame here,
+        // not in composition, so movement invalidates this draw pass only.
+        @Suppress("UNUSED_VARIABLE") val frame = revision
+        if (view.hasWindowFocus() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            !app.pulse.ui.PulseMotionGate.quiet) particles.forEach { drawParticle(it) }
     }
 }

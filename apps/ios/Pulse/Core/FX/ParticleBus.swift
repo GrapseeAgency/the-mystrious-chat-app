@@ -31,16 +31,18 @@ public final class ParticleBus: ObservableObject {
     private var particles: [Particle] = []
     private let epoch = Date()
     private let cap = 400
+    private var activePresenters: Set<UUID> = []
 
     public var epochDate: Date { epoch }
 
     /// Fire a celebration burst. center is 0..1 x/y (web defaults x 0.5, y 0.6).
     public func fire(kind: Kind, count: Int = 80, center: CGPoint = CGPoint(x: 0.5, y: 0.6)) {
-        guard !reduceMotionDisabled else { return }
+        guard !reduceMotionDisabled, !activePresenters.isEmpty, count > 0 else { return }
+        let admitted = min(count, cap)
         let now = Date().timeIntervalSince(epoch)
         var fresh: [Particle] = []
-        fresh.reserveCapacity(count)
-        for index in 0..<count {
+        fresh.reserveCapacity(admitted)
+        for index in 0..<admitted {
             let angle = Double.random(in: 0..<(2 * .pi))
             let speed = Double.random(in: 0.28...0.95)
             let spread = kind == .confetti ? 0.55 : 0.9
@@ -62,11 +64,25 @@ public final class ParticleBus: ObservableObject {
         if particles.count > cap {
             particles.removeFirst(particles.count - cap)
         }
-        hasAliveParticles = true
+        if !hasAliveParticles { hasAliveParticles = true }
     }
 
     /// Flag the bus can consult to skip bursts entirely (reduce motion).
-    public var reduceMotionDisabled = false
+    public var reduceMotionDisabled = false {
+        didSet { if reduceMotionDisabled { discard() } }
+    }
+
+    fileprivate func present(_ id: UUID, active: Bool) {
+        if active { activePresenters.insert(id) } else {
+            activePresenters.remove(id)
+            if activePresenters.isEmpty { discard() }
+        }
+    }
+
+    private func discard() {
+        particles.removeAll(keepingCapacity: true)
+        if hasAliveParticles { hasAliveParticles = false }
+    }
 
     /// Particles still alive at `now` (and lazily retires dead ones).
     /// The published idle flip is deferred off the view-update pass.
@@ -75,7 +91,7 @@ public final class ParticleBus: ObservableObject {
         particles = alive
         if alive.isEmpty && hasAliveParticles {
             Task { @MainActor in
-                self.hasAliveParticles = false
+                if self.particles.isEmpty && self.hasAliveParticles { self.hasAliveParticles = false }
             }
         }
         return alive
@@ -106,6 +122,12 @@ public final class ParticleBus: ObservableObject {
 public struct ParticleOverlayView: View {
     @ObservedObject var bus: ParticleBus
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
+    @State private var presenter = UUID()
+
+    private var mayPresent: Bool { phase == .active && !reduceMotion && !appReduced && intensity == .standard }
 
     public init(bus: ParticleBus) {
         self.bus = bus
@@ -113,7 +135,7 @@ public struct ParticleOverlayView: View {
 
     public var body: some View {
         Group {
-            if reduceMotion {
+            if !mayPresent {
                 EmptyView()
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / 45.0, paused: !bus.hasAliveParticles)) { timeline in
@@ -123,6 +145,8 @@ public struct ParticleOverlayView: View {
                 }
             }
         }
+        .onChange(of: mayPresent, initial: true) { _, active in bus.present(presenter, active: active) }
+        .onDisappear { bus.present(presenter, active: false) }
         .allowsHitTesting(false)
         .ignoresSafeArea()
         .accessibilityHidden(true)
