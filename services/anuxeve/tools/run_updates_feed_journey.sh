@@ -44,9 +44,9 @@ started=1
 export ANUXEVE_UPDATES_FAULT_LAB_DSN="postgres://lab@127.0.0.1:$port/postgres?sslmode=disable"
 export ANUXEVE_UPDATES_RUN_NODE_JOURNEY=1
 result=0
-pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres)$'
+pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesCueShadowWindowPostgres)$'
 if [[ -n "${ANUXEVE_UPDATES_EXTERNAL_CASES:-}" ]]; then
-  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
+  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesCueShadowWindowPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
 fi
 "$go_bin" test -mod=readonly -count=1 -timeout=110s -run "$pattern" -v . || result=$?
 leftover=$("$pgbin/psql" -XAt "$ANUXEVE_UPDATES_FAULT_LAB_DSN" \

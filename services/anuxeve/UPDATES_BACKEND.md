@@ -370,6 +370,17 @@ counts are logged after the existing sparse-window threshold; no cue text,
 post text or identifiers are logged. Agreement is not relevance evidence
 and does not trigger promotion.
 
+The disposable journey also exercises one complete shadow metrics window:
+24 selected comparisons over real synthetic signed-in feed snapshots, with
+three topic profiles and 48 public posts. This deliberately bypasses random
+sample selection using a fixture key; it is not a measurement of live
+admission rates. In the cloud lab all 24 completed without timeouts, 160 of
+240 combined top-ten slots overlapped, no list was identical in order, and
+both arms averaged six distinct authors. A forced occupied slot was dropped
+without queuing. No extra feed pages or measurements were stored, the sparse
+report was suppressed, and the cluster was removed. These are diagnostics,
+not evidence of relevance or production latency.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With
