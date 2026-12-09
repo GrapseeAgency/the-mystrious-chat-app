@@ -1,0 +1,72 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from build_updates_blind_review import digest, encode, make_review, score_review, write_bundle
+
+
+def fixture(*, controls=False):
+    items = ["private_post_one", "private_post_two", "unused_post"]
+    material = encode({"request_id": "private_request", "cohort": "new-reader",
+                       "intent": "Find book posts with a clear practical takeaway.",
+                       "source_class": "fictional-review",
+                       "cards": {i: {"text": text, "attribution": "Fictional lab material"}
+                                 for i, text in zip(items, ["Book idea", "Review notes", "Unused"])}})
+    def arm(name, ranking):
+        return {"rankVersion": name, "candidates": items, "ranking": ranking}
+    capture = encode({"request_id": "private_request", "pair": {"schema": "updates-cue-review-pair-v1",
+                       "baseline": arm("hybrid-v5", items[:2]),
+                       "candidate": arm("experimental-secret", (items[:2] if controls else items[:2][::-1]))}})
+    return material, capture
+
+
+class BlindReviewTest(unittest.TestCase):
+    def test_packet_blinding_and_balanced_key(self):
+        packet, key, template = make_review(*fixture())
+        content = json.loads(packet)["cases"][0]
+        for value in (b"private_request", b"private_post", b"unused_post", b"experimental-secret", b"hybrid-v5", b"Unused"):
+            self.assertNotIn(value, packet)
+        self.assertEqual(set(content["A"]), set(content["B"]))
+        self.assertNotEqual(content["A"], content["B"])
+        self.assertEqual(set(key["cases"][content["case"]][side] for side in ("A", "B")), {"baseline", "candidate"})
+        self.assertEqual(template["choices"], {content["case"]: None})
+
+    def test_scoring(self):
+        for control in (False, True):
+            packet, key, template = make_review(*fixture(controls=control))
+            case, sides = next(iter(key["cases"].items()))
+            selected = next(side for side in ("A", "B") if sides[side] == "candidate")
+            row = encode(dict(template, reviewer_code="assigned_editor", choices={case: selected}))
+            raw_key = encode(key)
+            report = score_review(packet, raw_key, digest(raw_key), [row])
+            self.assertTrue(report["diagnostic_only"])
+            if control:
+                self.assertEqual(report["votes"], {})
+                self.assertEqual(report["control_disagreements"], 1)
+            else:
+                self.assertEqual(report["votes"], {"candidate": 1})
+                self.assertEqual(report["case_leads_excluding_controls"], {"candidate": 1})
+            with self.assertRaises(ValueError):
+                score_review(packet, raw_key, digest(raw_key), [row, row])
+            with self.assertRaises(ValueError):
+                score_review(packet + b" ", raw_key, digest(raw_key), [row])
+            with self.assertRaises(ValueError):
+                score_review(packet, raw_key + b" ", digest(raw_key), [row])
+            with self.assertRaises(ValueError):
+                score_review(packet, raw_key, digest(raw_key), [encode(dict(template, reviewer_code="assigned_editor"))])
+
+    def test_output_restricts_key_and_refuses_overwrite(self):
+        packet, key, template = make_review(*fixture())
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "bundle"
+            write_bundle(root, packet, key, template)
+            self.assertEqual((root / "custodian/key.json").stat().st_mode & 0o777, 0o600)
+            self.assertEqual((root / "reviewer/packet.json").read_bytes(), packet)
+            self.assertFalse((root / "reviewer/key.json").exists())
+            with self.assertRaises(FileExistsError):
+                write_bundle(root, packet, key, template)
+
+
+if __name__ == "__main__":
+    unittest.main()
