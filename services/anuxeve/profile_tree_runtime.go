@@ -18,11 +18,18 @@ import (
 func (s *server) profileTreeRoutes(m *http.ServeMux) {
 	route(m, "GET /api/anuxeve/profile-tree/enrollment", s.profileTreeEnrollment)
 	route(m, "PUT /api/anuxeve/profile-tree/enrollment", s.profileTreeEnrollment)
+	route(m, "GET /api/anuxeve/profile-tree/sources/updates", s.profileTreePostSource)
+	route(m, "PUT /api/anuxeve/profile-tree/sources/updates", s.profileTreePostSource)
 	if s.profileTreeEnabled {
 		route(m, "GET /api/anuxeve/profile-tree/v1/{subject}", s.profileTreeRead)
 	}
 }
-func profileTreeSchemaReady(ctx context.Context, db *sql.DB) (bool, error) {
+
+type treeCatalogReader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+func profileTreeSchemaReady(ctx context.Context, db treeCatalogReader) (bool, error) {
 	const schema = `SELECT NOT EXISTS (SELECT 1 FROM unnest(ARRAY['clock','phenology','consent','display_grant','pause_window','stream','input_day','credited','checkpoint','rebuild','scrub_key']) t(name)
  WHERE to_regclass('profile_tree_v1.'||name) IS NULL)
  AND NOT EXISTS(SELECT 1 FROM (VALUES ('stories','profile_tree_story','capture'),('messages','profile_tree_message','capture'),

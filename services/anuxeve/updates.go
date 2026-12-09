@@ -316,7 +316,8 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	_, err = tx.ExecContext(ctx, `INSERT INTO update_posts(id,author_id,audience,kind,parent_id,original_id,body,client_id,intent_hash,language)
-  VALUES($1,$2,$3,$4,nullif($5,''),nullif($6,''),$7,$8,$9,nullif($10,''))`, id, owner, in.Audience, in.Kind, in.ParentID, in.OriginalID, in.Body, in.ClientID, hash, in.Language)
+  SELECT $1,$2,$3,$4,nullif($5,''),nullif($6,''),$7,$8,$9,nullif($10,'')
+  FROM (SELECT CASE WHEN $4::text='post' THEN set_config('anuxeve.tree_publish', $1, true) END) authenticated_create`, id, owner, in.Audience, in.Kind, in.ParentID, in.OriginalID, in.Body, in.ClientID, hash, in.Language)
 	if err != nil {
 		var state interface{ SQLState() string }
 		if errors.As(err, &state) && state.SQLState() == "PU001" { return fail(http.StatusConflict,"This publication was cancelled.") }

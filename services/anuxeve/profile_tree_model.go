@@ -40,7 +40,7 @@ type profileTreeState struct {
 	BudBreaks     int               `json:"budBreaks"`
 	Stems         []profileTreeStem `json:"stems"`
 }
-type profileTreeInput struct{ Stories, Friends, Messages int }
+type profileTreeInput struct{ Stories, Friends, Messages, Posts int }
 
 func profileTreeNew() profileTreeState {
 	return profileTreeState{Version: profileTreeModel, Season: "winter", SinceStory: -1, Vitality: 55, Stems: []profileTreeStem{{Parent: -1, Length: 12, Radius: 3, Dormant: true}}}
@@ -104,7 +104,7 @@ func (t profileTreeState) validate() error {
 // Frame rates do not advance simulation. One day closes once on the server; only bounded,
 // first-commit activity categories, the previous organism and explicit scene season enter it.
 func (t *profileTreeState) advance(key []byte, season string, in profileTreeInput) error {
-	if !profileTreeSeason(season) || len(key) < 16 || in.Stories < 0 || in.Stories > 8 || in.Friends < 0 || in.Friends > 8 || in.Messages < 0 || in.Messages > 8 {
+	if !profileTreeSeason(season) || len(key) < 16 || in.Stories < 0 || in.Stories > 8 || in.Friends < 0 || in.Friends > 8 || in.Messages < 0 || in.Messages > 8 || in.Posts < 0 || in.Posts > 8 {
 		return errors.New("invalid growth input")
 	}
 	t.Day++
@@ -121,7 +121,7 @@ func (t *profileTreeState) advance(key []byte, season string, in profileTreeInpu
 		canopyLimit = max(16, 64-(t.SinceStory-28))
 	}
 	// Versioned visual response parameters; not measured botany, a species specification, or a purchase incentive.
-	fuel := min(8, 2*in.Stories+in.Friends+in.Messages)
+	fuel := min(8, 2*in.Stories+in.Friends+in.Messages+in.Posts)
 	if fuel == 0 {
 		t.Vitality = max(0, t.Vitality-2)
 	} else {

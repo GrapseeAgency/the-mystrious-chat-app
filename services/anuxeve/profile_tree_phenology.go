@@ -72,9 +72,9 @@ const treeImprovingAfter = 3
 const treeRecoveredAfter = 7
 
 func treeWarm(s string) bool                { return s == "spring" || s == "summer" }
-func treeOccupied(in profileTreeInput) bool { return in.Stories+in.Friends+in.Messages > 0 }
+func treeOccupied(in profileTreeInput) bool { return in.Stories+in.Friends+in.Messages+in.Posts > 0 }
 func treeBoundInput(in profileTreeInput) bool {
-	return in.Stories >= 0 && in.Stories <= 8 && in.Friends >= 0 && in.Friends <= 8 && in.Messages >= 0 && in.Messages <= 8
+	return in.Stories >= 0 && in.Stories <= 8 && in.Friends >= 0 && in.Friends <= 8 && in.Messages >= 0 && in.Messages <= 8 && in.Posts >= 0 && in.Posts <= 8
 }
 func (p *treePhenology) observe(season string, complete bool, in profileTreeInput) {
 	// Unknown time breaks evidence for a consecutive interval, but does NOT deplete or revive vigor.

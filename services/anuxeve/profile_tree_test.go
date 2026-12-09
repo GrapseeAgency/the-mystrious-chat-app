@@ -890,6 +890,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 			}
 		}
 	}
+	t.Run("Updates original publication source", func(t *testing.T) { exerciseTreePostSource(t, ctx, db) })
 	exec("ALTER TABLE public.native_account_deletion_requests DISABLE TRIGGER profile_tree_scrub")
 	if ok, e := profileTreeSchemaReady(ctx, db); e != nil || ok {
 		t.Fatal("missing erasure safeguard not detected", e)

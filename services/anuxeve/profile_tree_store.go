@@ -21,7 +21,7 @@ func profileTreeClosedPage(ctx context.Context, tx *sql.Tx, owner string, base, 
 	rows, err := tx.QueryContext(ctx, `SELECT p.day,p.season,
    EXISTS(SELECT 1 FROM profile_tree_v1.pause_window z WHERE z.generation>(SELECT gate_at_planting FROM profile_tree_v1.stream WHERE owner=$1) AND p.day BETWEEN z.first_day AND z.last_day),
    coalesce(sum(d.units) FILTER(WHERE d.kind='story'),0),coalesce(sum(d.units) FILTER(WHERE d.kind='friend'),0),
-   coalesce(sum(d.units) FILTER(WHERE d.kind='message'),0)
+   coalesce(sum(d.units) FILTER(WHERE d.kind='message'),0),coalesce(sum(d.units) FILTER(WHERE d.kind='post'),0)
    FROM profile_tree_v1.phenology p LEFT JOIN profile_tree_v1.input_day d ON d.owner=$1 AND d.day=p.day
    WHERE p.day>$2 AND p.day<=$3 GROUP BY p.day,p.season ORDER BY p.day`, owner, base, end)
 	if err != nil {
@@ -32,7 +32,7 @@ func profileTreeClosedPage(ctx context.Context, tx *sql.Tx, owner string, base, 
 	for rows.Next() {
 		var d treeClosedDay
 		var interrupted bool
-		if err = rows.Scan(&d.day, &d.season, &interrupted, &d.input.Stories, &d.input.Friends, &d.input.Messages); err != nil {
+		if err = rows.Scan(&d.day, &d.season, &interrupted, &d.input.Stories, &d.input.Friends, &d.input.Messages, &d.input.Posts); err != nil {
 			return err
 		}
 		if d.day != next {
@@ -61,6 +61,11 @@ func profileTreeApplyClosedDay(t *profileTreeState, key []byte, d treeClosedDay)
 func profileTreeReduce(ctx context.Context, tx *sql.Tx, owner string, key []byte, planted, base, end int, t profileTreeState) (profileTreeState, error) {
 	if end < base || base < planted-1 || t.Day != base-planted+1 {
 		return t, errors.New("bad Tree cursor")
+	}
+	// Older projectors must not save a checkpoint or partial repair that omits post days.
+	// This transaction-local protocol marker never survives the connection returning to its pool.
+	if _, err := tx.ExecContext(ctx, "SET LOCAL anuxeve.tree_inputs = 'post-v1'"); err != nil {
+		return t, err
 	}
 	err := profileTreeClosedPage(ctx, tx, owner, base, end, func(d treeClosedDay) error { return profileTreeApplyClosedDay(&t, key, d) })
 	return t, err
@@ -221,6 +226,8 @@ func profileTreeEnterVisitor(ctx context.Context, tx *sql.Tx) error {
  AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_auth_members m WHERE m.member=r.oid))
  AND NOT EXISTS (SELECT 1 FROM unnest(ARRAY['stream','input_day','checkpoint','rebuild','credited','consent','scrub_key']) t(n)
  WHERE has_any_column_privilege(current_user,'profile_tree_v1.'||t.n,'SELECT'))
+ AND NOT EXISTS (SELECT 1 FROM unnest(ARRAY['profile_tree_v1.post_source','public.update_posts']) r(n)
+ WHERE has_any_column_privilege(current_user,to_regclass(r.n),'SELECT'))
  AND NOT has_any_column_privilege(current_user,'public.messages','SELECT')
  AND NOT EXISTS (SELECT 1 FROM (VALUES
  ('accounts',ARRAY['id']),('sessions',ARRAY['account_id','token_hash','expires_at','revoked_at']),
@@ -286,6 +293,7 @@ func (s *server) profileTreeRead(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	var f profileTreeFrame
+	var projectedStories, projectedResidents []string
 	if viewer == subject {
 		var key, raw, sum []byte
 		var planted int
@@ -320,14 +328,13 @@ func (s *server) profileTreeRead(w http.ResponseWriter, r *http.Request) error {
 		if e != nil {
 			return e
 		}
-		friends, birdAnchors, e := profileTreeReadMarks(ctx, tx, `WITH own AS (SELECT high_id AS peer FROM connections WHERE low_id=$1 AND state='accepted'
-  UNION ALL SELECT low_id AS peer FROM connections WHERE high_id=$1 AND state='accepted')
-  SELECT peer,coalesce(c.anchor,0) FROM own LEFT JOIN profile_tree_v1.credited c ON c.owner=$1 AND c.kind='friend' AND c.peer_tag=profile_tree_v1.scrub_tag(peer) WHERE NOT EXISTS(SELECT 1 FROM blocks WHERE (blocker=$1 AND blocked=peer) OR (blocker=peer AND blocked=$1))
-   AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests WHERE owner_id=peer AND processing_started_at IS NOT NULL)
-   ORDER BY peer COLLATE "C" LIMIT 32`, viewer)
+		friends, birdAnchors, e := profileTreeReadMarks(ctx, tx, `WITH own AS MATERIALIZED (`+profileTreeCurrentResidents+`)
+  SELECT peer,coalesce(c.anchor,0) FROM own LEFT JOIN profile_tree_v1.credited c ON c.owner=$1 AND c.kind='friend' AND c.peer_tag=profile_tree_v1.scrub_tag(peer)
+   ORDER BY peer COLLATE "C"`, viewer)
 		if e != nil {
 			return e
 		}
+		projectedStories, projectedResidents = stories, friends
 		f = t.frame(profileTreeDigest(key, "owner-render"), stories, friends, true, flowerAnchors, birdAnchors)
 	} else {
 		// No access to stream, checkpoints, historical credits, past visible events, private inputs, or hidden owner seed.
@@ -410,6 +417,7 @@ func (s *server) profileTreeRead(w http.ResponseWriter, r *http.Request) error {
 			return errors.New("missing public season window")
 		}
 		// Only their already-authorized connection is represented. Never project the subject's whole bird family.
+		projectedStories = ids
 		f = t.frame(key, ids, []string{"your-current-connection"}, false)
 	}
 	ttl, e := profileTreeFrameTTL(ctx, tx, viewer, subject, hashToken(bearer(r)))
@@ -419,6 +427,9 @@ func (s *server) profileTreeRead(w http.ResponseWriter, r *http.Request) error {
 	commitStart := time.Now()
 	if e = tx.Commit(); e != nil {
 		return e
+	}
+	if err = profileTreeConfirmGrants(ctx, s.db, viewer, subject, hashToken(bearer(r)), salt, projectedStories, projectedResidents); err != nil {
+		return err
 	}
 	// An old frame never crosses a login boundary, even if the same person signs back in.
 	ttl -= time.Since(commitStart).Milliseconds() + 1

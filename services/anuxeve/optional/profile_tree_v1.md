@@ -43,3 +43,5 @@ Interpolate matched, **currently authorized** keys in local space; solve childre
 This is a versioned juvenile model with a 384-wood-organ ceiling. It is **not** a mature-species model or a biological/visual realism certification. Production enablement, approved consent and retention policy, load/failure thresholds, privileges, an independently approved seasonal calendar, native client integration, foreground invalidation, real-device performance, motion accessibility and visual sign-off are separate gates. Do not apply the optional schema to a shared database as part of a source merge.
 
 An optional, separate [private phenology v2 audit](profile_tree_phenology_v2.md) can replay approved owner day receipts without altering this v1 contract or exposing any new viewer field.
+
+The separately opt-in [authored Updates activity source and resident grant contract](profile_tree_activity_sources.md) adds capped original publications to owner-only growth. Its installation does not enroll anyone or backfill any social activity.
