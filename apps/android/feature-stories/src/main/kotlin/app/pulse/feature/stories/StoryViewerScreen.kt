@@ -11,8 +11,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,7 +34,10 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.getValue
@@ -54,8 +55,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.semantics
@@ -185,6 +184,22 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val state by machine.state.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    // Local to this exact signed viewer. No persistence or account-wide playback changes.
+    var readerPaused by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var lastGranted by remember(machine) { mutableStateOf<String?>(null) }
+    var bodyContact by remember(machine) { mutableStateOf(false) }
+    fun interruptReading() {
+        readerPaused = true
+        audioPrivacy.silence()
+        machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
+    }
+    DisposableEffect(lifecycle, machine) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE && machine.state.value.current != null) interruptReading()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
 
     var deleting by remember { mutableStateOf(false) }
     var deleteError by remember { mutableStateOf<String?>(null) }
@@ -222,8 +237,13 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         }, resolve = { id, author ->
             storiesVm.storyPresentationLease(id, author, requireNotNull(playbackSession))
         })
-    LaunchedEffect(access.isCurrent) {
-        if (!access.isCurrent) {
+    LaunchedEffect(state.current?.story?.id, access.isCurrent) {
+        val id = state.current?.story?.id
+        if (access.isCurrent) lastGranted = id
+        else {
+            // Initial access checks and deliberately changing stories are not interruptions.
+            if (id != null && lastGranted == id) interruptReading()
+            lastGranted = null
             videoReadyId = null; viewersOpen = false; viewersTarget = null
             constellationTarget = null; confirmDelete = false; deleteTarget = null
         }
@@ -237,7 +257,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     val textReady=storyTextFrameReady(textStory?.id, access.isCurrent&&!blocked&&phase.isAtLeast(Lifecycle.State.RESUMED)){
         access.currentNow()&&machine.state.value.current?.story?.id==textStory?.id
     }
-    val autoBlocked = blocked || waitingForPhoto || !access.isCurrent || (textStory != null && !textReady)
+    val autoBlocked = readerPaused || blocked || waitingForPhoto || !access.isCurrent || (textStory != null && !textReady)
     val displayedId = state.current?.story?.takeIf { story ->
         !blocked && access.isCurrent && phase.isAtLeast(Lifecycle.State.RESUMED) && when {
             story.isVideo || story.kind == "video" -> videoReadyId == story.id
@@ -272,14 +292,25 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
             }
         }
     }
-    // Foreground + modal gate is independent of the hold gesture gate.
-    LaunchedEffect(machine, lifecycle, autoBlocked) {
+    val clockAllowed by rememberUpdatedState<() -> Boolean> {
+        !readerPaused && !blocked && access.currentNow() && !waitingForPhoto && (textStory == null || textReady) &&
+            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    }
+    // Frame, lifecycle and explicit reading gates are independent of a temporary finger hold.
+    LaunchedEffect(machine, lifecycle, state.current?.story?.id, autoBlocked) {
+        val tickStory = state.current?.story?.id
         machine.on(StoryViewerInput.PlaybackBlocked(true, SystemClock.elapsedRealtime()))
         if (autoBlocked) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (!clockAllowed()) return@repeatOnLifecycle
             machine.on(StoryViewerInput.PlaybackBlocked(false, SystemClock.elapsedRealtime()))
             try {
                 while (isActive) {
+                    if (!clockAllowed()) {
+                        if (tickStory != null && machine.state.value.current?.story?.id == tickStory &&
+                            lastGranted == tickStory && !access.currentNow()) interruptReading()
+                        break
+                    }
                     val visible=machine.state.value.current?.story
                     if (visible?.isVideo != true && visible?.kind != "video") {
                         machine.on(StoryViewerInput.Tick(SystemClock.elapsedRealtime()))
@@ -331,81 +362,42 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         return
     }
 
-    // Drag-down dismiss visuals (>110px or >550px/s - machine constants).
-    val dragY = remember { Animatable(0f) }
-    val velocityTracker = remember { VelocityTracker() }
-
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(StageBlack)
-            .graphicsLayer {
-                translationY = dragY.value
-                alpha = 1f - (dragY.value / 600f).coerceIn(0f, 0.5f)
-            }
-            // Tap zones: left 32% width = previous, rest = next. Press ≥240ms
-            // pauses (release resumes); a drag release is NOT a tap.
-            .pointerInput(current?.story?.id) {
-                detectTapGestures(
-                    onPress = { offset ->
-                        var holding = false
-                        val holdJob = scope.launch {
-                            delay(StoryViewerStateMachine.State.HOLD_THRESHOLD_MS)
-                            holding = true
-                            machine.on(StoryViewerInput.HoldStart(SystemClock.elapsedRealtime()))
-                        }
-                        var released = false
-                        try {
-                            released = tryAwaitRelease()
-                        } finally {
-                            holdJob.cancel()
-                            if (holding) {
-                                machine.on(StoryViewerInput.HoldEnd(SystemClock.elapsedRealtime()))
-                            } else if (!released || viewersOpen || constellationTarget!=null || confirmDelete || dragY.value > 0.5f) {
-                                // drag release - never a zone tap
-                            } else if (offset.x < size.width * 0.32f) {
-                                machine.on(StoryViewerInput.TapPrev)
-                            } else {
-                                machine.on(StoryViewerInput.TapNext)
-                            }
-                        }
-                    },
-                )
-            }
-            .pointerInput(current?.story?.id) {
-                detectVerticalDragGestures(
-                    onDragStart = { machine.on(StoryViewerInput.HoldStart(SystemClock.elapsedRealtime())) },
-                    onVerticalDrag = { change, amount ->
-                        velocityTracker.addPosition(change.uptimeMillis, change.position)
-                        scope.launch { dragY.snapTo((dragY.value + amount).coerceAtLeast(0f)) }
-                    },
-                    onDragEnd = {
-                        val velocityY = velocityTracker.calculateVelocity().y
-                        velocityTracker.resetTracking()
-                        machine.on(StoryViewerInput.HoldEnd(SystemClock.elapsedRealtime()))
-                        val shouldDismiss = dragY.value > StoryViewerStateMachine.State.DISMISS_DISTANCE_PX ||
-                            velocityY > StoryViewerStateMachine.State.DISMISS_VELOCITY_PXPS
-                        if (shouldDismiss) {
-                            machine.on(StoryViewerInput.DragDismiss)
-                        } else {
-                            scope.launch { dragY.animateTo(0f, spring(stiffness = 380f)) }
-                        }
-                    },
-                    onDragCancel = {
-                        velocityTracker.resetTracking()
-                        machine.on(StoryViewerInput.HoldEnd(SystemClock.elapsedRealtime()))
-                        scope.launch { dragY.animateTo(0f, spring(stiffness = 380f)) }
-                    },
-                )
-            },
-    ) {
+    var dragY by remember(current?.story?.id) { mutableFloatStateOf(0f) }
+    var recoil by remember(current?.story?.id) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    DisposableEffect(current?.story?.id) { onDispose { recoil?.cancel() } }
+    LaunchedEffect(phase, readerPaused, blocked, reduced) {
+        if (!phase.isAtLeast(Lifecycle.State.RESUMED) || readerPaused || blocked || reduced) {
+            recoil?.cancel(); dragY = 0f
+        }
+    }
+    val exactBody by rememberUpdatedState<(String) -> Boolean> { id ->
+        !blocked && access.currentNow() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+            machine.state.value.current?.story?.id == id
+    }
+    val bodyGestures = Modifier.storyReadingTouch(current?.story?.id, !readerPaused && !blocked && access.isCurrent, scope,
+        exact = { current != null && exactBody(current.story.id) },
+        contact = { active -> bodyContact = active; if (active) { recoil?.cancel(); dragY = 0f } },
+        hold = { down -> machine.on(if (down) StoryViewerInput.HoldStart(SystemClock.elapsedRealtime())
+                                    else StoryViewerInput.HoldEnd(SystemClock.elapsedRealtime())) },
+        move = { y -> dragY = y },
+        settle = {
+            recoil?.cancel()
+            if (reduced || readerPaused || current == null || !exactBody(current.story.id)) dragY = 0f
+            else recoil = scope.launch { androidx.compose.animation.core.animate(dragY, 0f, animationSpec = spring(stiffness = 380f)) { value, _ -> dragY = value } }
+        },
+        dismiss = { if (current != null && exactBody(current.story.id)) machine.on(StoryViewerInput.DragDismiss) },
+        step = { forward -> if (current != null && exactBody(current.story.id)) machine.on(if (forward) StoryViewerInput.TapNext else StoryViewerInput.TapPrev) })
+    Box(Modifier.fillMaxSize().background(StageBlack).graphicsLayer {
+        translationY = dragY; alpha = 1f - (dragY / 600f).coerceIn(0f, .5f)
+    }) {
+      Box(Modifier.fillMaxSize().then(bodyGestures)) {
         when {
             current == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Color.White.copy(alpha = 0.6f))
             }
 
             current.story.isVideo && playbackSession != null -> androidx.compose.runtime.key(current.story.id) {
-                VideoStoryStage(current.story, lifecycle, state.paused || blocked, audioPrivacy=audioPrivacy,
+                VideoStoryStage(current.story, lifecycle, readerPaused || state.paused || blocked, audioPrivacy=audioPrivacy,
                     owns = { access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
                         machine.state.value.current?.story?.id == current.story.id },
                     load = {
@@ -420,7 +412,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                         }
                     }, onFinish = {
                         if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
-                            machine.state.value.current?.story?.id == current.story.id && !blocked) {
+                            machine.state.value.current?.story?.id == current.story.id && !blocked && !readerPaused && !machine.state.value.paused) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     })
@@ -461,6 +453,8 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                 caption = current.story.caption,
             )
         }
+
+      }
 
         if (current != null) {
             Column(
@@ -528,10 +522,33 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                     },
                     onClose = onClose,
                 )
-                if (displayedId == current.story.id && !current.story.isVideo && current.story.kind!="video") androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music,audioPrivacy=audioPrivacy) }
+                if (!blocked && phase.isAtLeast(Lifecycle.State.RESUMED)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (readerPaused || displayedId == current.story.id) {
+                            val expected = readerPaused
+                            StoryReadingControl(paused = expected, enabled = !bodyContact, onChoose = {
+                                if (!bodyContact && readerPaused == expected && exactBody(current.story.id) &&
+                                    (expected || displayedId == current.story.id)) {
+                                    if (!expected) interruptReading() else readerPaused = false
+                                }
+                            })
+                        }
+                        if (readerPaused) {
+                            StoryReadingStep(forward = false, enabled = !bodyContact && (state.linkedOnly != null || state.index > 0)) {
+                                if (readerPaused && !bodyContact && exactBody(current.story.id)) machine.on(StoryViewerInput.TapPrev)
+                            }
+                            StoryReadingStep(forward = true, enabled = !bodyContact) {
+                                if (readerPaused && !bodyContact && exactBody(current.story.id)) machine.on(StoryViewerInput.TapNext)
+                            }
+                        }
+                        if (!readerPaused && displayedId == current.story.id && !current.story.isVideo && current.story.kind != "video") {
+                            androidx.compose.runtime.key(current.story.id) { StoryMusicPreview(current.story.music, audioPrivacy = audioPrivacy) }
+                        }
+                    }
+                }
             }
 
-            if (state.paused && !waitingForPhoto) {
+            if (state.paused && !readerPaused && !waitingForPhoto) {
                 Text(
                     if (deleting) "Deleting…" else "Paused",
                     color = Color.White,

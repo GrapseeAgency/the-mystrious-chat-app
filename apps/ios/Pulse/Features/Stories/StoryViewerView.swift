@@ -34,6 +34,10 @@ struct StoryViewerView: View {
     @State private var viewersCursor: String?
     @State private var deleteStoryId: String?
     @State private var holdTask: Task<Void, Never>?
+    @State private var readerPaused = false
+    @State private var lastGrantedTarget: PresentationTarget?
+    @State private var gestureStory: String?
+    @GestureState private var bodyContact = false
     @State private var videoProgress: Double = 0
     @State private var videoReadyID: String?
     @State private var textReadyID: String?
@@ -49,6 +53,7 @@ struct StoryViewerView: View {
     private struct PresentationTarget:Equatable {
         let story:String,author:String,account:UUID
     }
+    private struct ReaderClockID: Equatable { let target: PresentationTarget?; let blocked: Bool }
     private struct PresentationGrant:Equatable {
         let target:PresentationTarget
         let deadline:Int64
@@ -189,7 +194,7 @@ struct StoryViewerView: View {
             current.story.kind != "video" && !needsPhoto(current) && textReadyID != current.id
         } ?? false
     }
-    private var autoPlaybackBlocked: Bool { playbackBlocked || waitingForPhoto || waitingForText }
+    private var autoPlaybackBlocked: Bool { readerPaused || playbackBlocked || waitingForPhoto || waitingForText }
     private var displayedStoryID: String? {
         guard !playbackBlocked, let story = machine.state.current else { return nil }
         if story.story.kind == "video" { return videoReadyID == story.id ? story.id : nil }
@@ -215,18 +220,37 @@ struct StoryViewerView: View {
     @State private var confirmDelete = false
     /// Vertical drag offset (visual only; the machine owns dismissal truth).
     @State private var dragY: CGFloat = 0
-    @State private var dragStart = Date.distantPast
+    @State private var dragBegan: Int64?
+    @State private var gestureCancelled = false
     @State private var dragging = false
     @State private var holdStarted = false
+
+    private func interruptReading() {
+        readerPaused = true
+        audioPrivacy.silence()
+        machine.setPlaybackBlocked(true, nowMs: playbackNow)
+    }
+
+    private func abandonBodyGesture() {
+        holdTask?.cancel(); holdTask = nil
+        if holdStarted { machine.holdEnd(nowMs: playbackNow) }
+        gestureStory = nil; holdStarted = false
+        dragging = false; dragY = 0; dragBegan = nil; gestureCancelled = false
+    }
 
     var body: some View {
         ZStack {
             Color.black.ignoresSafeArea()
 
             if presentationCurrent, let current = machine.state.current {
-                stage(for: current)
-                    .offset(y: dragY)
-                    .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
+                GeometryReader { geo in
+                    stage(for: current)
+                        .frame(width: geo.size.width, height: geo.size.height)
+                        .contentShape(Rectangle())
+                        .gesture(viewerGesture(for: current.id, width: geo.size.width), including: readerPaused ? .subviews : .all)
+                }
+                .offset(y: dragY)
+                .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
 
                 VStack(spacing: 0) {
                     header(for: current)
@@ -236,7 +260,7 @@ struct StoryViewerView: View {
                 }
                 .offset(y: dragY)
 
-                if machine.state.paused && !dragging && !waitingForPhoto {
+                if machine.state.paused && !readerPaused && !dragging && !waitingForPhoto {
                     Text("Paused")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.white)
@@ -272,8 +296,15 @@ struct StoryViewerView: View {
             guard !Task.isCancelled,presentationGrant==grant else{return}
             presentationGrant=nil;presentationStatus = .retry
         }
+        .onChange(of: presentationGrant) { _, grant in
+            if presentationCurrent { lastGrantedTarget = grant?.target }
+        }
         .onChange(of:presentationCurrent) { _, allowed in
-            if !allowed {
+            if allowed { lastGrantedTarget = presentationTarget }
+            else {
+                if let reviewed = lastGrantedTarget, reviewed == presentationTarget { interruptReading() }
+                lastGrantedTarget = nil
+                abandonBodyGesture()
                 videoReadyID=nil;resetPhoto();viewersOpen=false;viewersStoryId=nil;viewersCursor=nil
                 constellation=nil;confirmDelete=false;deleteStoryId=nil
             }
@@ -286,7 +317,7 @@ struct StoryViewerView: View {
                 }.buttonStyle(.plain).padding(20)
             }
         }
-        .gesture(viewerGesture)
+        .onChange(of: bodyContact) { _, down in if !down && gestureStory != nil { abandonBodyGesture() } }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             while !Task.isCancelled && session.sessionGeneration == ownerEpoch {
@@ -296,10 +327,17 @@ struct StoryViewerView: View {
                 do { try await Task.sleep(nanoseconds: 1_000_000_000) } catch { break }
             }
         }
-        .task(id: autoPlaybackBlocked) {
+        .task(id: ReaderClockID(target: presentationTarget, blocked: autoPlaybackBlocked)) {
             machine.setPlaybackBlocked(autoPlaybackBlocked, nowMs: playbackNow)
             guard !autoPlaybackBlocked else { return }
+            let playingTarget = presentationTarget
             while !Task.isCancelled {
+                guard !readerPaused, !autoPlaybackBlocked, playingTarget == presentationTarget else {
+                    if let playingTarget, playingTarget == presentationTarget, playingTarget == lastGrantedTarget, !presentationCurrent {
+                        interruptReading()
+                    }
+                    return
+                }
                 if machine.state.current?.story.kind != "video" {
                     machine.tick(nowMs: playbackNow)
                 }
@@ -307,6 +345,7 @@ struct StoryViewerView: View {
             }
         }
         .onChange(of: machine.state.current?.id) { _, id in
+            abandonBodyGesture()
             videoProgress = 0; videoReadyID = nil; textReadyID = nil; resetPhoto()
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
@@ -314,17 +353,16 @@ struct StoryViewerView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active {
                 presentationGrant=nil;receiptReview=nil
-                holdTask?.cancel()
-                holdStarted = false
-                dragging = false
-                dragStart = .distantPast
-                dragY = 0
-                machine.holdEnd(nowMs: playbackNow)
+                if machine.state.current != nil { interruptReading() }
+                abandonBodyGesture()
                 machine.leaveOffFeedStory()
             }
             machine.setPlaybackBlocked(autoPlaybackBlocked, nowMs: playbackNow)
         }
-        .onChange(of:playbackBlocked){_,blocked in if blocked{resetPhoto();textReadyID=nil}}
+        .onChange(of:playbackBlocked){_,blocked in if blocked{abandonBodyGesture();resetPhoto();textReadyID=nil}}
+        .onChange(of: session.isForeground) { _, foreground in
+            if !foreground && machine.state.current != nil { interruptReading(); abandonBodyGesture() }
+        }
         .task(id: markTaskId) {
             guard !playbackBlocked,let mark=machine.state.pendingMark,let active=machine.state.current,
                   mark.storyId==active.id else{return}
@@ -353,7 +391,7 @@ struct StoryViewerView: View {
         .onDisappear {
             railStarted = nil; railStoryID = nil
             operations.stop()
-            holdTask?.cancel()
+            abandonBodyGesture()
             machine.setPlaybackBlocked(true, nowMs: playbackNow)
             stories.stopPolling()
         }
@@ -383,7 +421,7 @@ struct StoryViewerView: View {
             ZStack(alignment: .bottom) {
                 if let path = current.story.videoPath {
                     let api = ownerAPI
-                    StoryVideoStage(storyID: current.id, paused: playbackBlocked || machine.state.paused,
+                    StoryVideoStage(storyID: current.id, paused: readerPaused || playbackBlocked || machine.state.paused,
                                     soundtrack: current.story.music, videoSticker: current.story.videoSticker,
                                     videoFilter: current.story.videoFilter,audioPrivacy:audioPrivacy,
                                     load: {
@@ -400,7 +438,8 @@ struct StoryViewerView: View {
                         videoProgress = fraction
                         if playing { videoReadyID = current.id }
                     } onFinish: {
-                        guard ownsPresentation, machine.state.current?.id == current.id, !playbackBlocked else { return }
+                        guard ownsPresentation, machine.state.current?.id == current.id, !playbackBlocked,
+                              !readerPaused, !machine.state.paused else { return }
                         machine.tapNext()
                     }
                     .id(current.id)
@@ -493,7 +532,6 @@ struct StoryViewerView: View {
     private func header(for current: StoryViewerMachine.FlatStory) -> some View {
         VStack(spacing: 10) {
             bars(for: current)
-            if displayedStoryID == current.id && current.story.kind != "video" { StoryMusicPreview(track:current.story.music,audioPrivacy:audioPrivacy).id(current.id) }
             HStack(spacing: 10) {
                 RowAvatar(name: current.userName, colorName: current.userColor, size: 34)
                 VStack(alignment: .leading, spacing: 1) {
@@ -602,6 +640,33 @@ struct StoryViewerView: View {
                     .accessibilityLabel("Close stories")
                 }
             }
+            if !playbackBlocked {
+                HStack(spacing: 10) {
+                    if readerPaused || displayedStoryID == current.id {
+                        let expected = readerPaused
+                        StoryReadingControl(paused: expected, enabled: !bodyContact && gestureStory == nil) {
+                            guard !bodyContact, gestureStory == nil, readerPaused == expected, !playbackBlocked,
+                                  machine.state.current?.id == current.id, expected || displayedStoryID == current.id else { return }
+                            if expected { readerPaused = false }
+                            else { interruptReading() }
+                        }
+                    }
+                    if readerPaused {
+                        StoryReadingStep(forward: false, enabled: !bodyContact && (machine.state.linkedOnly != nil || machine.state.index > 0)) {
+                            guard readerPaused, !bodyContact, gestureStory == nil, !playbackBlocked, machine.state.current?.id == current.id else { return }
+                            machine.tapPrev()
+                        }
+                        StoryReadingStep(forward: true, enabled: !bodyContact) {
+                            guard readerPaused, !bodyContact, gestureStory == nil, !playbackBlocked, machine.state.current?.id == current.id else { return }
+                            machine.tapNext()
+                        }
+                    }
+                    if !readerPaused && displayedStoryID == current.id && current.story.kind != "video" {
+                        StoryMusicPreview(track: current.story.music, audioPrivacy: audioPrivacy).id(current.id)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
         }
     }
 
@@ -641,22 +706,23 @@ struct StoryViewerView: View {
     /// Tap zones (left 32% = prev, else next) + hold ≥240ms pause + vertical
     /// drag-down dismiss. A drag release is never a tap; a hold pause RESUMES
     /// from elapsed (the machine preserves it).
-    private var viewerGesture: some Gesture {
+    private func viewerGesture(for id: String, width: CGFloat) -> some Gesture {
         DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            .updating($bodyContact) { _, down, _ in down = true }
             .onChanged { value in
-                // First frame of the press = hold-detection clock start.
-                guard !playbackBlocked else { return }
-                if dragStart == .distantPast {
-                    dragStart = Date()
+                guard !readerPaused, !playbackBlocked, !gestureCancelled, machine.state.current?.id == id else { return }
+                if dragBegan == nil {
+                    gestureStory = id
+                    dragBegan = playbackNow
                     holdTask?.cancel()
                     holdTask = Task { @MainActor in
                         do { try await Task.sleep(nanoseconds: 240_000_000) } catch { return }
-                        guard !Task.isCancelled, !playbackBlocked else { return }
+                        guard !Task.isCancelled, !readerPaused, !playbackBlocked, !holdStarted, !dragging, !gestureCancelled, gestureStory == id, machine.state.current?.id == id else { return }
                         holdStarted = true
                         machine.holdStart(nowMs: playbackNow)
                     }
                 }
-                let heldMs = Int64(Date().timeIntervalSince(dragStart) * 1000)
+                let heldMs = max(0, playbackNow - (dragBegan ?? playbackNow))
                 let t = value.translation
 
                 if !dragging {
@@ -667,6 +733,10 @@ struct StoryViewerView: View {
                             holdStarted = true
                             machine.holdStart(nowMs: playbackNow)
                         }
+                    } else if abs(t.width) > 12 || t.height < -12 {
+                        holdTask?.cancel(); gestureCancelled = true
+                        if holdStarted { machine.holdEnd(nowMs: playbackNow); holdStarted = false }
+                        return
                     } else if heldMs >= StoryViewerMachine.holdThresholdMs {
                         // press-and-hold ≥240ms = pause (web hold timer).
                         if !holdStarted {
@@ -681,16 +751,16 @@ struct StoryViewerView: View {
             }
             .onEnded { value in
                 holdTask?.cancel()
-                guard dragStart != .distantPast, !playbackBlocked else {
-                    machine.holdEnd(nowMs: playbackNow)
-                    dragStart = .distantPast
-                    return
+                guard gestureStory == id, machine.state.current?.id == id,
+                      dragBegan != nil, !gestureCancelled, !readerPaused, !playbackBlocked else {
+                    abandonBodyGesture(); return
                 }
-                let heldMs = Int64(Date().timeIntervalSince(dragStart) * 1000)
+                let heldMs = max(0, playbackNow - (dragBegan ?? playbackNow))
                 defer {
+                    gestureStory = nil
                     dragging = false
                     holdStarted = false
-                    dragStart = .distantPast
+                    dragBegan = nil; gestureCancelled = false
                     dragY = 0
                 }
                 if dragging {
@@ -702,11 +772,12 @@ struct StoryViewerView: View {
                     }
                     return // a drag release is never a zone tap
                 }
-                machine.holdEnd(nowMs: playbackNow)
+                if holdStarted { machine.holdEnd(nowMs: playbackNow) }
                 if heldMs >= StoryViewerMachine.holdThresholdMs {
                     return // pure pause - release resumes, never a zone tap
                 }
-                if value.startLocation.x < UIScreen.main.bounds.width * 0.32 {
+                guard abs(value.translation.width) <= 12, abs(value.translation.height) <= 12 else { return }
+                if value.startLocation.x < width * 0.32 {
                     machine.tapPrev()
                 } else {
                     machine.tapNext()
