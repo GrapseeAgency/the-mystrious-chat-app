@@ -30,7 +30,7 @@ share_args=()
 if [[ -n "${ANUXEVE_POSTGRES_SHAREDIR:-}" ]]; then
   share_args=(-L "$ANUXEVE_POSTGRES_SHAREDIR")
 fi
-"$pgbin/initdb" -D "$tmp/cluster" -A trust -U lab --no-locale "${share_args[@]}" >"$tmp/init.log" 2>&1 || {
+"$pgbin/initdb" -D "$tmp/cluster" -A trust -U lab --no-locale --encoding=UTF8 "${share_args[@]}" >"$tmp/init.log" 2>&1 || {
   tail -30 "$tmp/init.log" >&2
   exit 2
 }
@@ -44,9 +44,9 @@ started=1
 export ANUXEVE_UPDATES_FAULT_LAB_DSN="postgres://lab@127.0.0.1:$port/postgres?sslmode=disable"
 export ANUXEVE_UPDATES_RUN_NODE_JOURNEY=1
 result=0
-pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesCueShadowWindowPostgres)$'
+pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesUnicodeCueShadowPostgres|TestUpdatesCueShadowWindowPostgres)$'
 if [[ -n "${ANUXEVE_UPDATES_EXTERNAL_CASES:-}" ]]; then
-  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesCueShadowWindowPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
+  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesUnicodeCueShadowPostgres|TestUpdatesCueShadowWindowPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
 fi
 timeout=110s
 if [[ -n "${ANUXEVE_UPDATES_FEED_CASE_LAB_DIR:-}" ]]; then

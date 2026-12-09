@@ -43,6 +43,7 @@ type server struct {
  updatesModelRollout updatesRankRollout
  updatesRankShadow *updatesRankShadow
  updatesCueShadow *updatesRankShadow
+ updatesCueShadowVariant string
  updatesRankPermit *updatesRankPermit
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
@@ -763,7 +764,7 @@ func main(){
    s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
    s.updatesRankPermit=newUpdatesRankPermit(os.Getenv("ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE"),s.updatesModelRollout.id,s.updatesRankModel)
    if s.updatesTelemetry!=nil&&s.updatesRankModel!=nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.updatesRankShadow=newUpdatesRankShadow(os.Getenv("ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS"))}
-   if s.updatesTelemetry!=nil&&s.updatesRankShadow==nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.updatesCueShadow=newUpdatesRankShadow(os.Getenv("ANUXEVE_UPDATES_CUE_SHADOW_BASIS_POINTS"))}
+   if s.updatesTelemetry!=nil&&s.updatesRankShadow==nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.configureUpdatesCueShadow(os.Getenv("ANUXEVE_UPDATES_CUE_SHADOW_BASIS_POINTS"),os.Getenv("ANUXEVE_UPDATES_CUE_SHADOW_VARIANT"))}
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
    if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{
     check,done:=context.WithTimeout(context.Background(),2*time.Second)

@@ -485,6 +485,38 @@ or reviewers were truly independent, and not a staged-traffic or safety
 gate. A passing result only allows manual review of the evidence; it never
 enables a release. Synthetic rule tests are not completed editorial reviews.
 
+## Unicode topic cues (optional shadow only)
+
+The legacy cohort still uses ASCII cue words. The separate
+`cue-unicode-v3` arm preserves that score and adds bounded evidence from
+non-ASCII aliases of a viewer's enabled explicit topics. It compares
+case-folded, canonically normalized full words and phrases; multi-character
+CJK aliases can match literally inside unspaced text. It does not translate
+aliases, insert missing locale aliases, or segment all unspaced scripts.
+At most 12 explicit aliases are read in topic-interleaved order, with at
+most three distinct matching aliases contributing 1.25 points each. It
+reads only the same 96 previously retrieved candidates and the same bounded
+eligible public-original text. The same session, preference revision, and
+measurement opt-in checks apply. Only the aggregate shadow counters and a
+static version label are emitted.
+
+To select it for an authorized shadow exercise, use
+`ANUXEVE_UPDATES_CUE_SHADOW_VARIANT=cue-unicode-v3` alongside the existing
+positive shadow basis. The variant alone does not enable sampling and cannot
+select a served ranker. Unknown variants disable cue shadow; leaving it
+unset keeps existing v1 behavior. Production flags have not been changed.
+Pinned offline replay accepts this candidate version plus an ordered
+`unicode_terms` list within the same 12-alias limit.
+
+The disposable UTF-8 database verified the exact rank change on five
+constructed fixtures (Spanish, Arabic, Russian, Japanese and Bengali).
+In each, the legacy cue reader returned no term, the Unicode arm matched the
+eligible expected post, and a blocked lookalike never entered hydration.
+All five shadow comparisons completed; opt-out blocked further reads and
+the shadow stored zero snapshots and impressions. These checks establish
+mechanics and access behavior, not multilingual relevance or 36-language
+coverage. Independent feed judgments remain required.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate

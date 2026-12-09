@@ -118,6 +118,7 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			}
 			if cue := s.updatesCueShadow.take(); cue != nil {
 				stats["rankCueShadow"] = cue
+				stats["rankCueShadowVariant"] = s.cueShadowVariant()
 			}
 			anyRequests := discoveryShed != 0 || discoveryTimeout != 0 ||
 				documentErrors != 0 || documentRetries != 0 || authorErrors != 0 || corpusErrors != 0

@@ -38,15 +38,16 @@ type cueReplayPost struct {
 }
 
 type cueReplayCase struct {
-	ID      string          `json:"request_id"`
-	Unit    string          `json:"evaluation_unit"`
-	Cohort  string          `json:"cohort"`
-	Intent  string          `json:"intent"`
-	Source  string          `json:"source_class"`
-	Check   bool            `json:"is_control"`
-	Variant string          `json:"candidate_version"`
-	Cues    []string        `json:"terms"`
-	Pool    []cueReplayPost `json:"pool"`
+	ID          string          `json:"request_id"`
+	Unit        string          `json:"evaluation_unit"`
+	Cohort      string          `json:"cohort"`
+	Intent      string          `json:"intent"`
+	Source      string          `json:"source_class"`
+	Check       bool            `json:"is_control"`
+	Variant     string          `json:"candidate_version"`
+	Cues        []string        `json:"terms"`
+	UnicodeCues []string        `json:"unicode_terms"`
+	Pool        []cueReplayPost `json:"pool"`
 }
 
 type cueReplayCard struct {
@@ -64,8 +65,11 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	if variant == "" {
 		variant = updatesCueSpecificityV1
 	}
-	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 {
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 {
 		return nil, nil, errors.New("unrecognized offline candidate version")
+	}
+	if len(row.UnicodeCues) > updatesUnicodeAliasRead || (len(row.UnicodeCues) > 0 && variant != updatesCueUnicodeV3) {
+		return nil, nil, errors.New("Unicode aliases require the Unicode variant and must fit its budget")
 	}
 	if !cueReplayID.MatchString(row.ID) || !cueReplayID.MatchString(row.Unit) ||
 		!slices.Contains([]string{"new-reader", "following-heavy", "topic-led", "sparse-topic", "mixed-interests"}, row.Cohort) ||
@@ -122,9 +126,12 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 			docs[p.id] = string(body[:min(len(body), 1500)])
 		}
 		var ranked []updatesCandidate
-		if variant == updatesCueGuardedV2 {
+		switch variant {
+		case updatesCueUnicodeV3:
+			ranked = updatesRankWithUnicodeCues(pool, updatesCueInput{Terms: row.Cues, UnicodeTerms: row.UnicodeCues, Documents: docs})
+		case updatesCueGuardedV2:
 			ranked = updatesRankWithGuardedCues(pool, docs, row.Cues)
-		} else {
+		default:
 			ranked = updatesRankWithSpecificity(pool, docs, row.Cues)
 		}
 		other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
@@ -262,6 +269,23 @@ func TestCueReviewReplayRankAndControls(t *testing.T) {
 	if _, _, err := renderCueReviewReplay(context.Background(), raw); err == nil {
 		t.Fatal("unknown rank version was accepted")
 	}
+	row.Variant = updatesCueUnicodeV3
+	row.UnicodeCues = []string{"写真"}
+	row.Pool[1].Text = "夜の写真を見ました"
+	closeScore := 4.0
+	row.Pool[1].RuleScore = &closeScore
+	raw, _ = json.Marshal(row)
+	_, data, err = renderCueReviewReplay(context.Background(), raw)
+	if err != nil || json.Unmarshal(data, &cap) != nil || cap.Pair.Candidate.Version != updatesCueUnicodeV3 ||
+		!slices.Equal(cap.Pair.Candidate.Ranking, []string{"post2", "post1"}) {
+		t.Fatal("offline Unicode variant did not reorder the same approved candidates")
+	}
+	row.Variant = updatesCueSpecificityV1
+	raw, _ = json.Marshal(row)
+	if _, _, err := renderCueReviewReplay(context.Background(), raw); err == nil {
+		t.Fatal("legacy candidate should not silently ignore specified Unicode aliases")
+	}
+	row.UnicodeCues = nil
 	row.Variant = ""
 	row.Check = true
 	raw, _ = json.Marshal(row)

@@ -12,8 +12,27 @@ import (
 const updatesCueDocumentLimit = 96
 
 type updatesCueInput struct {
-	Terms     []string          `json:"terms"`
-	Documents map[string]string `json:"documents"`
+	Terms        []string          `json:"terms"`
+	UnicodeTerms []string          `json:"unicodeTerms"`
+	Documents    map[string]string `json:"documents"`
+}
+
+func (s *server) configureUpdatesCueShadow(basis, variant string) {
+	s.updatesCueShadow, s.updatesCueShadowVariant = nil, ""
+	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 {
+		return
+	}
+	s.updatesCueShadow = newUpdatesRankShadow(basis)
+	if s.updatesCueShadow != nil {
+		s.updatesCueShadowVariant = variant
+	}
+}
+
+func (s *server) cueShadowVariant() string {
+	if s.updatesCueShadowVariant == updatesCueUnicodeV3 {
+		return updatesCueUnicodeV3
+	}
+	return updatesCueSpecificityV1
 }
 
 // A single consistent read rechecks session, preference epoch, measurement
@@ -38,16 +57,30 @@ func (s *server) loadUpdatesCueInput(ctx context.Context, owner, sessionHash str
  JOIN update_topics t ON t.slug=i.topic AND t.enabled
  JOIN update_topic_aliases a ON a.topic=i.topic
  WHERE a.term ~ '^[a-z][a-z0-9]{3,31}$' ORDER BY a.term LIMIT 3
+ ), unicode_cues AS MATERIALIZED (
+ SELECT DISTINCT ON (bucket.term) bucket.term,i.topic,bucket.n
+ FROM viewer v JOIN update_interests i ON i.viewer_id=v.viewer_id
+ JOIN update_topics t ON t.slug=i.topic AND t.enabled
+ CROSS JOIN LATERAL (
+  SELECT pre.term,row_number() OVER (ORDER BY pre.term COLLATE "C") AS n FROM
+   (SELECT candidate.term FROM update_topic_aliases candidate WHERE candidate.topic=t.slug
+     AND octet_length(candidate.term)>char_length(candidate.term) AND char_length(candidate.term)<=48
+     ORDER BY candidate.term COLLATE "C" LIMIT 4) pre
+ ) bucket
+ WHERE $5::boolean ORDER BY bucket.term,bucket.n,i.topic
+ ), bounded_unicode AS MATERIALIZED (
+ SELECT term,n,topic FROM unicode_cues ORDER BY n,topic,term COLLATE "C" LIMIT $6
  ), docs AS (
  SELECT p.id,left(p.body,1500) AS body
  FROM viewer v JOIN update_posts p ON p.id IN (SELECT jsonb_array_elements_text($4::jsonb))
  JOIN accounts a ON a.id=p.author_id
- WHERE EXISTS(SELECT 1 FROM cues) AND p.kind='post' AND p.audience='public' AND NOT a.private_account
+ WHERE (EXISTS(SELECT 1 FROM cues) OR EXISTS(SELECT 1 FROM bounded_unicode)) AND p.kind='post' AND p.audience='public' AND NOT a.private_account
  AND `+updatesDiscoveryEligible+`
  ) SELECT jsonb_build_object(
   'terms',coalesce((SELECT jsonb_agg(term ORDER BY term) FROM cues),'[]'::jsonb),
+  'unicodeTerms',coalesce((SELECT jsonb_agg(term ORDER BY n,topic,term COLLATE "C") FROM bounded_unicode),'[]'::jsonb),
   'documents',coalesce((SELECT jsonb_object_agg(id,body) FROM docs),'{}'::jsonb))`,
-		owner, sessionHash, epoch, string(b)).Scan(&raw)
+		owner, sessionHash, epoch, string(b), s.cueShadowVariant() == updatesCueUnicodeV3, updatesUnicodeAliasRead).Scan(&raw)
 	if err != nil {
 		return out, err
 	}
@@ -98,10 +131,15 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 			shadow.unfinished()
 			return
 		}
-		if len(input.Terms) == 0 || len(input.Documents) == 0 {
+		if (len(input.Terms) == 0 && len(input.UnicodeTerms) == 0) || len(input.Documents) == 0 {
 			return
 		}
-		ranked := updatesRankWithSpecificity(candidates, input.Documents, input.Terms)
+		var ranked []updatesCandidate
+		if s.cueShadowVariant() == updatesCueUnicodeV3 {
+			ranked = updatesRankWithUnicodeCues(candidates, input)
+		} else {
+			ranked = updatesRankWithSpecificity(candidates, input.Documents, input.Terms)
+		}
 		result, err := selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
 		if err != nil {
 			shadow.unfinished()
