@@ -116,9 +116,14 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	raw, err := io.ReadAll(io.LimitReader(f, 12<<20))
-	if err != nil {
-		t.Fatal(err)
+	const maxBytes = 12 << 20
+	raw, err := io.ReadAll(io.LimitReader(f, maxBytes+1))
+	if err != nil || len(raw) == 0 || len(raw) > maxBytes {
+		t.Fatal("invalid external case file size or read")
+	}
+	inputSHA := fmt.Sprintf("%x", sha256.Sum256(raw))
+	if expected := os.Getenv("ANUXEVE_UPDATES_EXTERNAL_CASES_SHA256"); expected != "" && expected != inputSHA {
+		t.Fatal("external rank manifest checksum mismatch; refusing to score it")
 	}
 	var cases []externalRankCase
 	if err = json.Unmarshal(raw, &cases); err != nil || len(cases) < 1 || len(cases) > 80 {
@@ -203,7 +208,7 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.SpecificityRR10 /= float64(s.SpecificityCases)
 		}
 	}
-	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
+	b, err := json.Marshal(map[string]any{"inputSHA256": inputSHA, "rulesVersion": updatesRankVersion,
 		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "guardedCueVersion": updatesCueGuardedV2, "combinedProxyVersion": updatesCombinedV1, "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)

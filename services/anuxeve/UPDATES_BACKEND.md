@@ -720,21 +720,26 @@ The external duplicate-question sandbox can compare the current combined
 scorer with the rules on exactly the same SQL candidate pool and cues.
 It reports paired wins/losses, top-ten target hits, and mean reciprocal
 rank at ten. It uses the same bounded comparison inventory and text limit.
-Run it only with the approved local benchmark file. The historical
-30-case equal-cue manifest has SHA-256
+Run it only with the approved local benchmark file. Set
+`ANUXEVE_UPDATES_EXTERNAL_CASES_SHA256` to its frozen digest for a
+reproducible run. The harness rejects a different digest before scoring;
+an unpinned custom file is only diagnostic. The historical 30-case
+equal-cue manifest has SHA-256
 `e4ff4a82c45b6d7b19045bc9e84df2548d7d6732ae04dff2588a4df603767eb1`.
 This is a related-post relevance check; it has no independently judged
 whole-feed usefulness, real follows, language preferences, or user
 exposure history. Results do not authorize release.
 
-On the pinned 30-case manifest, the combined scorer before adding the
-bounded tail fallback found a
-known match in the top ten in 10 cases versus 8 for rules on the same
-pool. Mean reciprocal rank was 0.209 versus 0.113 (4 paired rank wins,
-1 loss, 25 ties). The simpler cue-specificity arm reached 15 top-ten
-hits and 0.393 on this same narrow proxy. The combined candidate is
-therefore not the best arm on this benchmark, and these results support
-neither dropping the safeguards nor promoting a different live ranker.
+On the pinned 30-case manifest, the combined scorer with the bounded
+tail fallback found a known match in the top ten in 11 cases, up from
+10 before the fallback and versus 8 for rules on the same pool. Mean
+reciprocal rank was 0.212 versus 0.113 (5 paired rank wins, 1 loss,
+24 ties). The simpler cue-specificity arm reached 15 top-ten hits
+and 0.393 on this same narrow proxy. The combined candidate is not the
+best arm on this benchmark. The end-to-end sandbox checks establish
+mechanics and safeguards, not that people prefer the resulting feed.
+Independent whole-feed judgments and staging verification remain
+release requirements; a sandbox pass cannot supply either.
 
 ## Combined candidate: evidence gate for manual review
 
