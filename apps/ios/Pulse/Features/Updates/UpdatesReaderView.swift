@@ -10,15 +10,19 @@ struct UpdatesReaderView: View {
     @Environment(\.scenePhase) private var scene
     @State private var lane: UpdateLane = .forYou
     @State private var places: [UpdateLane: UpdateWindow] = [:]
+    @State private var returns:[UpdateLane:[UpdateWindow]]=[:]
     @State private var savedReturn:UpdateWindow?
     @State private var restoring:UpdateWindow?
     @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
     @State private var change:UpdateReaderChange?
     var body: some View {
+        let displayedLane=lane,displayedEpoch=session.sessionGeneration
         Group {
             if scene == .active && session.isForeground && session.ready && session.ownsForegroundSignIn(session.api, epoch: session.sessionGeneration) {
-                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change,initial:restoring,
+                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change,initial:restoring,entry:returns[displayedLane] ?? [],keepEntry:{ids in
+                        if lane==displayedLane && session.sessionGeneration==displayedEpoch{returns[displayedLane]=ids.isEmpty ? nil : ids}
+                    },
                     didRestore:{restoring=nil},openPreferences:{at in preferenceOrigin=at;sheet = .interests},leaveSaved:{
                         restoring=savedReturn;savedReturn=nil;lane=restoring?.lane ?? .forYou
                     })
@@ -32,8 +36,8 @@ struct UpdatesReaderView: View {
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
             case .follow(let target): UpdatesFollowView(session:session,target:target,onClose:finishGraph)
             case .activity: UpdatesActivityView(session:session)
-            case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
-            case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
+            case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
+            case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
@@ -44,7 +48,7 @@ struct UpdatesReaderView: View {
             })
             case .owner(let target): UpdateOwnerSheet(session:session,target:target,onClose:{refresh in
                 sheet=target.returnTo.map{UpdateSheet.discussion($0)}
-                if refresh{places[lane]=nil;change=UpdateReaderChange(kind:"owner")}
+                if refresh{places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")}
             })
             case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
             }
@@ -53,11 +57,11 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             if case .compose?=sheet {} else{sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;sheet=nil;change=nil }
     }
     private func finishGraph(_ refresh:Bool){
         sheet=nil
-        if refresh {places[.forYou]=nil;places[.following]=nil;savedReturn=savedReturn.map{UpdateWindow(lane:$0.lane)};change=UpdateReaderChange(kind:"follow")}
+        if refresh {places[.forYou]=nil;places[.following]=nil;returns[.forYou]=nil;returns[.following]=nil;savedReturn=savedReturn.map{UpdateWindow(lane:$0.lane)};change=UpdateReaderChange(kind:"follow")}
     }
 }
 private struct UpdateReaderChange:Equatable {let kind:String;let nonce=UUID()}
@@ -86,6 +90,7 @@ private struct UpdatesLaneView: View {
     @Binding var sheet:UpdateSheet?
     let change:UpdateReaderChange?
     let initial:UpdateWindow?
+    let entry:[UpdateWindow],keepEntry:([UpdateWindow])->Void
     let didRestore:()->Void,openPreferences:(UpdateWindow)->Void,leaveSaved:()->Void
     @State private var topVisible:String?
     @State private var rows: [UpdateNote] = []
@@ -188,25 +193,61 @@ private struct UpdatesLaneView: View {
                   message:Text(change.block ? "This applies across Anuxeve, not just Updates." : "Their posts and related feed items won’t appear in Updates."),
                   primaryButton:.destructive(Text(change.block ? "Block account" : "Mute author")){applyAuthor(change)},
                   secondaryButton:.cancel())
-        }.task { let position=initial.flatMap{$0.lane==lane ? $0 : nil};load(position ?? UpdateWindow(lane:lane),append:false);didRestore() }
+        }.task {
+            let first=initial.flatMap{$0.lane==lane ? $0 : nil}
+            var hops=[UpdateWindow]()
+            if let first{hops.append(first)}
+            if first==nil || first?.anchor != nil{
+                for candidate in entry where candidate.lane==lane && candidate.anchor != nil && !hops.contains(candidate) && hops.count<2{hops.append(candidate)}
+                hops.append(UpdateWindow(lane:lane))
+            }
+            load(hops[0],append:false,recovery:Array(hops.dropFirst()));didRestore()
+        }.task(id:(loaded && !busy && !acting ? "visible:" : "waiting:")+(snapshot ?? "")+":"+(topVisible ?? "")){
+            guard loaded,!busy,!acting,topVisible != nil else{return}
+            do{try await Task.sleep(nanoseconds:160_000_000)}catch{return}
+            let ids=nearby()
+            if !Task.isCancelled,!ids.isEmpty{keepEntry(ids)}
+        }
         .task(id:(loaded ? "yes:" : "no:")+(rows.first?.id ?? "")) {
             guard lane == .following,loaded else{return}
             let head=rows.first?.id ?? "",client=session.api,epoch=session.sessionGeneration
             while !Task.isCancelled {
                 do { try await Task.sleep(nanoseconds:45_000_000_000) } catch {return}
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),(rows.first?.id ?? "")==head else{return}
-                if busy || acting || failed != nil {continue}
+                if busy || acting || failed != nil || sheet != nil || authorAction != nil {continue}
+                let checkedTicket=ticket
                 do {let proof=try await client.updatesWaiting(head:head)
-                    if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),(rows.first?.id ?? "")==head {waiting=proof}
-                } catch {if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),
-                           [401,403,404,410].contains((error as? PulseAPIClient.Failure)?.status ?? 0) {
-                    rows=[];next=nil;snapshot=nil;loaded=false;waiting=nil;failed=UpdateWindow(lane:lane);self.error="This reading window has changed.";return
-                }}
+                    if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch),checkedTicket==ticket,!busy,!acting,sheet==nil,(rows.first?.id ?? "")==head {waiting=proof}
+                } catch {
+                    guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+                    if checkedTicket != ticket || busy || acting || sheet != nil || (rows.first?.id ?? "") != head{continue}
+                    let status=(error as? PulseAPIClient.Failure)?.status ?? 0
+                    if [404,410].contains(status),!head.isEmpty{
+                        let hops=nearby(excluding:head)+[UpdateWindow(lane:lane)]
+                        if place?.anchor==head{setPlace(nil)}
+                        keepEntry([]);waiting=nil
+                        load(hops[0],append:false,recovery:Array(hops.dropFirst()));return
+                    }else if [401,403,404,410].contains(status){
+                        rows=[];next=nil;snapshot=nil;loaded=false;waiting=nil;keepEntry([]);failed=UpdateWindow(lane:lane);self.error="This reading window has changed.";return
+                    }
+                }
             }
         }
         .onDisappear { ticket=UUID();job?.cancel() }
     }
-    private func load(_ window: UpdateWindow,append: Bool) {
+    // Account- and lane-scoped in-memory hints only, never stored as viewing history.
+    private func nearby(excluding withheld:String?=nil)->[UpdateWindow]{
+        guard !rows.isEmpty,lane != .forYou || snapshot != nil else{return []}
+        let i=topVisible.flatMap{id in rows.firstIndex{$0.id==id}} ?? 0
+        var ids=[UpdateWindow]()
+        for j in [i,i+1,i-1,i+2] where rows.indices.contains(j) && rows[j].id != withheld{
+            let w=UpdateWindow(lane:lane,snapshot:snapshot,anchor:rows[j].id)
+            if !ids.contains(w){ids.append(w)}
+            if ids.count==2{break}
+        }
+        return ids
+    }
+    private func load(_ window: UpdateWindow,append: Bool,recovery:[UpdateWindow]=[]) {
         guard !busy && !acting else {return}
         let id=UUID(),client=session.api,epoch=session.sessionGeneration
         guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
@@ -224,10 +265,13 @@ private struct UpdatesLaneView: View {
             } catch {
                 guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
                 let status=(error as? PulseAPIClient.Failure)?.status ?? 0
-                if [401,403,404,410].contains(status) || (append && status==409) {
+                if [401,403,404,410].contains(status) || ((append || window.anchor != nil) && status==409) {
                     rows=[];next=nil;snapshot=nil;loaded=false
-                    if window.anchor != nil,initial==window{busy=false;load(UpdateWindow(lane:lane),append:false);return}
-                    if window.anchor != nil {setPlace(nil)}
+                    if place==window{setPlace(nil)}
+                    keepEntry([])
+                    if [404,409,410].contains(status),!append,window.anchor != nil,let fallback=recovery.first{
+                        busy=false;load(fallback,append:false,recovery:Array(recovery.dropFirst()));return
+                    }
                     self.error=(append || window.anchor != nil) ? "That reading window is no longer available. Open a fresh page." : "Updates isn’t available on this account or server."
                     failed=UpdateWindow(lane:lane)
                 } else {self.error="Couldn’t refresh Updates. Try again.";failed=window}

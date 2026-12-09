@@ -44,6 +44,7 @@ import app.pulse.domain.repository.PulseRepository
 import app.pulse.protocol.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import java.util.UUID
 
@@ -59,6 +60,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     fun leaveSaved(){val prior=savedReturn;savedReturn=null;restoring=prior;lane=prior?.lane ?: UpdateLane.ForYou}
     androidx.activity.compose.BackHandler(enabled=lane==UpdateLane.Saved && foreground){leaveSaved()}
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
+    val returnWindows=remember(viewer,repository.attachmentSessionKey()){mutableStateMapOf<UpdateLane,List<UpdateWindow>>()}
     var composeTarget by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
@@ -72,11 +74,17 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Updates needs a signed-in connection.") }
         return
     }
-    key(reader, lane) {
+    val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
+    key(reader, displayedLane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
             compose={composeTarget=it},published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
-            didRestore={restoring=null},invalidateForYou={places.remove(UpdateLane.ForYou)},invalidateFollows={
-                places.remove(UpdateLane.ForYou);places.remove(UpdateLane.Following);savedReturn=savedReturn?.let{UpdateWindow(it.lane)}
+            entry=returnWindows[displayedLane].orEmpty(),keepEntry={
+                if(displayedKey!=null && lane==displayedLane && reader.attachmentSessionKey()==displayedKey){
+                    if(it.isEmpty())returnWindows.remove(displayedLane) else returnWindows[displayedLane]=it
+                }
+            },
+            didRestore={restoring=null},invalidateForYou={places.remove(UpdateLane.ForYou);returnWindows.remove(UpdateLane.ForYou)},invalidateFollows={
+                places.remove(UpdateLane.ForYou);places.remove(UpdateLane.Following);returnWindows.remove(UpdateLane.ForYou);returnWindows.remove(UpdateLane.Following);savedReturn=savedReturn?.let{UpdateWindow(it.lane)}
             },openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
     }
 }
@@ -87,7 +95,7 @@ private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,entry:List<UpdateWindow>,keepEntry:(List<UpdateWindow>)->Unit,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -112,11 +120,18 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
     var showFreshness by remember { mutableStateOf(false) }
     var lastFailed by remember { mutableStateOf<UpdateWindow?>(null) }
-    fun load(request: UpdateWindow, append: Boolean) {
+    // Keep only presently mounted IDs in RAM. This is not a bookmark, exposure log or disk history.
+    fun nearby(exclude:String?=null):List<UpdateWindow>{
+        if(rows.isEmpty() || (lane==UpdateLane.ForYou && snapshot==null))return emptyList()
+        val index=list.firstVisibleItemIndex.coerceIn(rows.indices)
+        return listOf(index,index+1,index-1,index+2).mapNotNull{rows.getOrNull(it)?.id}.filter{it!=exclude}.distinct().take(2)
+            .map{UpdateWindow(lane,snapshot=snapshot,anchor=it)}
+    }
+    fun load(request: UpdateWindow, append: Boolean,recovery:List<UpdateWindow> = emptyList()) {
         if (busy || mutating) return
         busy = true; message = null; lastFailed = null
         val ticket = ++epoch
-        if (!append) { rows = emptyList(); next = null; snapshot = null; updated = false }
+        if (!append) { rows = emptyList(); next = null; snapshot = null; updated = false;waiting=null;showFreshness=false }
         scope.launch {
             val result = reader.readUpdates(request)
             if (epoch != ticket || reader.attachmentSessionKey() == null) return@launch
@@ -129,10 +144,13 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 else if (!append && rows.isNotEmpty()) scope.launch { list.scrollToItem(0) }
             }.onFailure { failure ->
                 val status = (failure as? PulseApiException)?.status
-                if (status in setOf(401,403,404,410) || (append && status == 409)) {
+                if (status in setOf(401,403,404,410) || ((append || request.anchor!=null) && status == 409)) {
                     rows = emptyList(); next = null; snapshot = null; updated = false
-                    if(request.anchor!=null && initial==request){load(UpdateWindow(lane),false);return@onFailure}
-                    if (request.anchor != null) setPlace(null)
+                    if(place==request)setPlace(null)
+                    keepEntry(emptyList())
+                    if(status in setOf(404,409,410) && !append && request.anchor!=null && recovery.isNotEmpty()){
+                        load(recovery.first(),false,recovery.drop(1));return@onFailure
+                    }
                     message = if (request.anchor != null || append) "That reading window is no longer available. Open a fresh page." else "Updates isn’t available on this account or server."
                     lastFailed = UpdateWindow(lane)
                 } else { lastFailed = request; message = "Couldn’t refresh Updates. Try again." }
@@ -201,23 +219,43 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             }.onFailure { authorControl=null;message="The account action was not confirmed." }
         }
     }
-    LaunchedEffect(Unit) { load(initial ?: UpdateWindow(lane), false);didRestore() }
+    LaunchedEffect(Unit) {
+        val fallback=UpdateWindow(lane)
+        val hops=if(initial!=null && initial.anchor==null)listOf(initial) else
+            (listOfNotNull(initial)+entry.filter{it.lane==lane && it.anchor!=null}).distinct().take(2)+fallback
+        load(hops.first(),false,hops.drop(1));didRestore()
+    }
+    val retain by rememberUpdatedState(keepEntry)
+    LaunchedEffect(reader,lane){
+        snapshotFlow{if(updated && !busy && !mutating)nearby() else emptyList()}.collectLatest{ids->
+            if(ids.isNotEmpty()){delay(160);retain(ids)}
+        }
+    }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
     LaunchedEffect(nearEnd, next, lastFailed, busy, mutating) {
         if (nearEnd && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
     }
     val head=rows.firstOrNull()?.id.orEmpty()
-    val canReadNow by rememberUpdatedState(!busy && !mutating && lastFailed==null)
+    val canReadNow by rememberUpdatedState(!busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
+        authorControl==null && reviewFollow==null && !interests && !controls && !activity && !search && !relationships)
     LaunchedEffect(lane,head,updated) {
         if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
         while(true) {
             delay(45_000)
             if(!canReadNow) continue
+            val checkedEpoch=epoch
             val r=reader.updatesWaiting(head)
             if(reader.attachmentSessionKey()==null) return@LaunchedEffect
+            if(!canReadNow || epoch!=checkedEpoch || rows.firstOrNull()?.id.orEmpty()!=head)continue
             r.onSuccess{waiting=it;showFreshness=it.count>0}.onFailure {
-                if((it as? PulseApiException)?.status in setOf(401,403,404,410)){
-                    rows=emptyList();next=null;snapshot=null;updated=false;waiting=null;showFreshness=false
+                val status=(it as? PulseApiException)?.status
+                if(status in setOf(404,410) && head.isNotEmpty()){
+                    val hops=nearby(exclude=head)+UpdateWindow(lane)
+                    if(place?.anchor==head)setPlace(null)
+                    keepEntry(emptyList());waiting=null;showFreshness=false
+                    load(hops.first(),false,hops.drop(1))
+                }else if(status in setOf(401,403,404,410)){
+                    rows=emptyList();next=null;snapshot=null;updated=false;waiting=null;showFreshness=false;keepEntry(emptyList())
                     message="This reading window has changed.";lastFailed=UpdateWindow(lane)
                 }
             }

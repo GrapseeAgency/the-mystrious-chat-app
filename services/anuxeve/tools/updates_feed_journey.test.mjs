@@ -410,6 +410,25 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.ok(!rowIDs(await feed(reader,'saved')).includes(withdrawing.id));
     });
 
+    await t.test('a removed Following head never gets resurrected; active readers can return around another eligible post',async()=>{
+      const who=await account('window_reader'),writer=await account('window_writer'),other=await account('window_bystander');
+      await call(who,'PUT','/following/'+writer.id,{enabled:true},204);
+      const batch=[];for(let i=0;i<7;i++)batch.push(await publish(writer,'continuation fixture '+i));
+      const old=await feed(who,'following'),head=old.items[0].id,visible=old.items[3].id,neighbor=old.items[4].id;
+      assert.equal((await call(who,'GET',link('/feed/freshness',{head}))).count,0);
+      await call(writer,'PUT','/posts/'+head+'/restrict',undefined,204);
+      await call(who,'GET',link('/feed/freshness',{head}),undefined,404);
+      const kept=await feed(who,'following',{anchor:visible});assert.equal(kept.items[kept.anchorIndex].id,visible);assert.ok(!rowIDs(kept).includes(head));
+      await call(writer,'PUT','/posts/'+visible+'/restrict',undefined,204);
+      await call(who,'GET',link('/feed',{mode:'following',anchor:visible}),undefined,404);
+      const adjacent=await feed(who,'following',{anchor:neighbor});assert.equal(adjacent.items[adjacent.anchorIndex].id,neighbor);
+      assert.ok(adjacent.items.every(x=>x.id!==head && x.id!==visible));
+      await call(other,'GET',link('/feed',{mode:'following',anchor:neighbor}),undefined,404);
+      await call(who,'PUT','/mutes/'+writer.id,{enabled:true},204);
+      await call(who,'GET',link('/feed',{mode:'following',anchor:neighbor}),undefined,404);
+      const fresh=await feed(who,'following');assert.deepEqual(fresh.items,[]);
+    });
+
     await t.test('scroll Following chronologically, then resume at the exact post', async () => {
       const { pages, seen } = await scroll(viewer, 'following');
       assert.ok(pages.length > 1);
@@ -448,8 +467,9 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const anchor = await feed(viewer, 'for-you', { snapshot: first.snapshot, anchor: chosen.id });
       assert.equal(anchor.items[anchor.anchorIndex].id, chosen.id);
       await call(outsider, 'GET', link('/feed', { mode: 'for-you', snapshot: first.snapshot, after: 0 }), undefined, 404);
-      const creator = authors.find(author => author.id === chosen.author.id);
-      assert.ok(creator, 'expected an actual seeded author');
+      const creator = receipts.find(receipt => receipt.id === chosen.id)?.actor;
+      assert.ok(creator, 'ranked post must have a real fixture publication receipt');
+      assert.equal(creator.id, chosen.author.id, 'ranked attribution must match its actual publisher');
       await call(creator, 'PUT', '/posts/' + chosen.id + '/restrict', undefined, 204);
       const replay = await feed(viewer, 'for-you', { snapshot: first.snapshot, after: 0 });
       assert.equal(rowIDs(replay).includes(chosen.id), false);
