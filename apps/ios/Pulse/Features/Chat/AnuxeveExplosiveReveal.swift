@@ -23,6 +23,9 @@ struct AnuxeveExplosiveReveal: View {
     @State private var glyphPage: [Character] = []
     @State private var orders: [Int: [Int]] = [:]
     @State private var flightStart: TimeInterval?
+    @State private var strokeAt: TimeInterval?
+    @Environment(\.pulseRaisedContrast) private var raised
+    private var mayStamp: Bool { active && !reduced && intensity == .standard && !raised }
 
     init(content: String, mine: Bool) {
         self.content = content
@@ -60,6 +63,7 @@ struct AnuxeveExplosiveReveal: View {
                     ? "\(order.count - available.count) of \(order.count) gathered" : "Letters settling")
                     .font(.caption)
                 if available.isEmpty {
+                    if !raised && !order.isEmpty { ExplosiveTypeLock(strokeAt:strokeAt, mayMove:mayStamp) }
                     Text(String(page)).font(.body).lineSpacing(3).textSelection(.enabled)
                 } else {
                     TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
@@ -68,9 +72,11 @@ struct AnuxeveExplosiveReveal: View {
                             min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / flightDuration))
                         } ?? 1
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
-                                             active: active, gentle: intensity == .gentle) { index in
+                                             active: active, gentle: intensity == .gentle, strokeAt:strokeAt, mayStamp:mayStamp) { index in
                             guard active, pageIndex == renderedPage, pass == renderedPass, !reading else { return }
-                            gatheredByPage[renderedPage, default: []].insert(index)
+                            if gatheredByPage[renderedPage, default: []].insert(index).inserted {
+                                strokeAt = mayStamp ? ProcessInfo.processInfo.systemUptime : nil
+                            }
                         }
                         .id("\(renderedPass):\(renderedPage)")
                     }
@@ -107,7 +113,7 @@ struct AnuxeveExplosiveReveal: View {
     }
 
     private func closeInteraction() {
-        pass &+= 1; flightStart = nil; opened = false; reading = mine; pageIndex = 0
+        pass &+= 1; flightStart = nil; strokeAt = nil; opened = false; reading = mine; pageIndex = 0
         indexedText = nil; gatheredByPage.removeAll(); orders.removeAll(); pageStart.removeAll(); glyphPage.removeAll()
     }
 
@@ -144,6 +150,7 @@ struct AnuxeveExplosiveReveal: View {
             pageIndex = 0; glyphPage.removeAll(); return
         }
         pageIndex = index
+        strokeAt = nil
         let page = Array(indexedText[pageStart[index]..<pageStart[index + 1]])
         glyphPage = page
         if orders[index] == nil {
@@ -179,7 +186,10 @@ private struct ExplosiveLetterField: View {
     let fraction: Double
     let active: Bool
     let gentle: Bool
+    let strokeAt: TimeInterval?
+    let mayStamp: Bool
     let gather: (Int) -> Void
+    @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var textSize
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
@@ -198,8 +208,18 @@ private struct ExplosiveLetterField: View {
                     .accessibilityHidden(true)
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.primary.opacity(0.055))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(0.28)))
-                    .overlay(Text("COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised ? 1 : 0.28), lineWidth: raised ? 2 : 1))
+                    .overlay {
+                        ViewThatFits(in: .horizontal) {
+                            if !raised && !textSize.isAccessibilitySize {
+                                HStack(spacing:6) {
+                                    ExplosiveTypeLock(strokeAt:strokeAt,mayMove:mayStamp)
+                                    trayLabel
+                                }.fixedSize(horizontal:true,vertical:false)
+                            }
+                            trayLabel
+                        }
+                    }
                     .frame(width: tray.width, height: tray.height)
                     .position(x: tray.midX, y: tray.midY)
                     .allowsHitTesting(false)
@@ -227,6 +247,10 @@ private struct ExplosiveLetterField: View {
             .coordinateSpace(name: "anuxeve-letter-tray")
         }
         .frame(height: trayTop + trayHeight)
+    }
+
+    private var trayLabel:some View {
+        Text("COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3)
     }
 
     private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {

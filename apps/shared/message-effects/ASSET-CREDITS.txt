@@ -19,3 +19,9 @@ metal ligament and silver filament sit beneath a real fluted glass mesh.
 Created from scratch and rendered offline in Blender Cycles; no text, fonts,
 incoming messages, external textures or external meshes are used. Android
 and iOS bundle the same transparent plate. Source: scripts/native/art/magic-frost-study.py.
+
+Impression Lock — original letterpress chase, toothed bronze thumbwheel and
+sliding jaw. Two transparent plates keep the message glyphs native. A single
+hand-picked letter can produce a twelve-pose impression and spring return.
+Rendered offline in Blender Cycles; no external assets, fonts, message text,
+stock animation, or network input. Source: scripts/native/art/explosive-type-lock.py.

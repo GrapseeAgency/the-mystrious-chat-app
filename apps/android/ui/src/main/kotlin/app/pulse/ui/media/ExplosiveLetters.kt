@@ -128,6 +128,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
+    var strokeAt by remember(id, content, pass, pageIndex) { mutableStateOf<Long?>(null) }
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
     var scatterSeed by remember(id, content) { androidx.compose.runtime.mutableIntStateOf(0) }
     DisposableEffect(lifecycle, id, content, mine) {
         val observer = LifecycleEventObserver { _, _ ->
@@ -153,8 +155,11 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     val assembled = activeSlots.all { it in gathered }
     val ready = !motion || playback >= 1f
     fun gather(index: Int) {
-        if (active && opened && !reading && ready && index in activeSlots)
-            progress = progress + (pageIndex to (progress[pageIndex].orEmpty() + index))
+        val prior = progress[pageIndex].orEmpty()
+        if (active && opened && !reading && ready && index in activeSlots && index !in prior) {
+            progress = progress + (pageIndex to (prior + index))
+            strokeAt = if (motion && !gentle && !raised) android.os.SystemClock.elapsedRealtime() else null
+        }
     }
     fun open() {
         if (!active) return
@@ -218,6 +223,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 if (assembled) {
+                    if (!raised && activeSlots.isNotEmpty())
+                        ExplosiveTypeLock(strokeAt, motion && !gentle, Modifier.width(38.dp).height(32.dp))
                     SelectionContainer {
                         Text(page.joinToString(""), color = color, fontSize = 17.sp, lineHeight = 23.sp)
                     }
@@ -226,7 +233,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     val renderedPass = pass
                     androidx.compose.runtime.key(id, content, renderedPage, renderedPass) {
                         ExplosiveLetterField(page, activeSlots, gathered, if (motion) playback else 1f,
-                            active && ready, gentle, color) { index ->
+                            active && ready, gentle, color, strokeAt, motion && !gentle) { index ->
                             if (pageIndex == renderedPage && pass == renderedPass && !reading) gather(index)
                         }
                     }
@@ -261,7 +268,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
 @Composable
 private fun ExplosiveLetterField(
     page: List<String>, order: List<Int>, gathered: Set<Int>, playback: Float,
-    ready: Boolean, gentle: Boolean, color: Color, gather: (Int) -> Unit,
+    ready: Boolean, gentle: Boolean, color: Color, strokeAt: Long?, mayStamp: Boolean, gather: (Int) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val columns = (maxWidth.value / (48f * scale)).toInt().coerceIn(1, 4)
@@ -276,15 +283,20 @@ private fun ExplosiveLetterField(
     val trayTopPx = with(density) { trayTop.toPx() }
     val trayBottomPx = with(density) { (trayTop + 48.dp).toPx() }
     val fieldWidthPx = widthPx * columns
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
+    val hasArtSpace = !raised && maxWidth >= 154.dp * scale
     val currentGather by rememberUpdatedState(gather)
     Box(Modifier.fillMaxWidth().height(trayTop + 48.dp)) {
         ExplosiveStage(color, playback, gentle, Modifier.matchParentSize())
         Box(Modifier.absoluteOffset(y = trayTop).fillMaxWidth().height(48.dp)
-            .border(1.dp, color.copy(alpha = .28f), RoundedCornerShape(10.dp))
+            .border(if (raised) 2.dp else 1.dp, color.copy(alpha = if (raised) 1f else .28f), RoundedCornerShape(10.dp))
             .background(color.copy(alpha = .055f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center) {
-            Text("COLLECT LETTERS", color = color.copy(alpha = .9f), fontSize = 10.sp,
-                letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (hasArtSpace) ExplosiveTypeLock(strokeAt, mayStamp, Modifier.width(38.dp).height(32.dp))
+                Text("COLLECT LETTERS", color = color.copy(alpha = if (raised) 1f else .9f), fontSize = 10.sp,
+                    letterSpacing = 1.3.sp, fontWeight = FontWeight.SemiBold)
+            }
         }
         for ((destination, index) in order.withIndex()) if (index !in gathered) {
             androidx.compose.runtime.key(index) {
