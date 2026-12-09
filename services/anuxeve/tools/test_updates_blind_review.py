@@ -6,11 +6,11 @@ import unittest
 from build_updates_blind_review import digest, encode, make_review, score_review, write_bundle
 
 
-def fixture(*, controls=False, identical=False):
+def fixture(*, controls=False, identical=False, diagnostic=False):
     items = ["private_post_one", "private_post_two", "unused_post"]
     material = encode({"request_id": "private_request", "cohort": "new-reader",
                        "intent": "Find book posts with a clear practical takeaway.",
-                       "source_class": "fictional-review", "is_control": controls,
+                       "source_class": "fictional-review", "is_control": controls, "fixture_only": diagnostic,
                        "cards": {i: {"text": text, "attribution": "Fictional lab material"}
                                  for i, text in zip(items, ["Book idea", "Review notes", "Unused"])}})
     def arm(name, ranking):
@@ -31,6 +31,11 @@ class BlindReviewTest(unittest.TestCase):
         self.assertNotEqual(content["A"], content["B"])
         self.assertEqual(set(key["cases"][content["case"]][side] for side in ("A", "B")), {"baseline", "candidate"})
         self.assertEqual(template["choices"], {content["case"]: None})
+
+    def test_fixture_only_label_stays_in_custodian_key(self):
+        packet, key, _ = make_review(*fixture(diagnostic=True))
+        self.assertNotIn(b"fixture_only", packet)
+        self.assertTrue(next(iter(key["cases"].values()))["fixture_only"])
 
     def test_scoring(self):
         for control in (False, True):

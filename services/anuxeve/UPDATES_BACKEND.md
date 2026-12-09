@@ -412,6 +412,31 @@ response passed in the cloud lab; no human opinions were solicited or
 collected. Real relevance evidence still requires multiple independent
 reviewers and an approved, representative set of feed cases.
 
+To replay actual retrieval rather than supply rule scores by hand, set
+`ANUXEVE_UPDATES_FEED_CASE_LAB_DIR` to a new private path before starting
+`tools/run_updates_feed_journey.sh`. The test-only scenario runner publishes
+authored fictional posts through the app routes in a fresh disposable
+database per scenario. It covers cold start, following-heavy, explicit
+topics, sparse-topic inventory, and mixed interests/languages. It compares the
+replayed rule order with the authenticated first page, uses the exact same
+eligible candidates for both scorers, and rejects blocked, held and
+connections-only fixture posts from the comparison and export. It writes
+private material and paired-capture files for the same blind packet builder.
+These recurring fictional themes are correlated and do not stand in for user
+judgments. The capture marks them fixture-only and preregistration rejects
+any packet containing that marker. This path is never enabled on the live
+server and makes no claim about production feed quality.
+
+The disposable run covered 40 scenarios and five identical-order controls.
+The baseline matched all 45 authenticated first pages. Across the 40
+measured scenarios the two scorers shared 544 eligible candidate occurrences
+and differed in 15 first-page orderings (seven topic-led and eight
+mixed-interest). Cold-start, following-heavy, and sparse cases were unchanged
+in this fixture. The 45 blocked, 45 held, and 45 connections-only posts never
+entered the shared candidate pools. No extra page or impression was stored,
+the diagnostic packet was rejected for acceptance, and all lab databases
+were removed. These are behavior checks, not preference votes.
+
 For offline paired scoring from reviewed public-original material, run
 `tools/run_updates_cue_review_replay.sh MANIFEST SHA256 PRIVATE_OUTPUT`.
 Each JSONL row is a bounded scenario with `request_id`, `evaluation_unit`,

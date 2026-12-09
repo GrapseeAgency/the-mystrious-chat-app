@@ -48,7 +48,12 @@ pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueSh
 if [[ -n "${ANUXEVE_UPDATES_EXTERNAL_CASES:-}" ]]; then
   pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesCueShadowPostgres|TestUpdatesCueShadowWindowPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
 fi
-"$go_bin" test -mod=readonly -count=1 -timeout=110s -run "$pattern" -v . || result=$?
+timeout=110s
+if [[ -n "${ANUXEVE_UPDATES_FEED_CASE_LAB_DIR:-}" ]]; then
+  pattern="${pattern%\)\$}|TestUpdatesFeedCaseReplayPostgres)$"
+  timeout=200s
+fi
+"$go_bin" test -mod=readonly -count=1 -timeout="$timeout" -run "$pattern" -v . || result=$?
 leftover=$("$pgbin/psql" -XAt "$ANUXEVE_UPDATES_FAULT_LAB_DSN" \
   -c "SELECT count(*) FROM pg_database WHERE datname LIKE 'updates_fault_%'")
 if [[ "$leftover" != "0" ]]; then

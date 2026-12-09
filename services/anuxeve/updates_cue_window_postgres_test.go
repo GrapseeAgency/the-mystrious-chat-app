@@ -189,7 +189,7 @@ func exportCueReviewCase(t *testing.T, ctx context.Context, s *server, owner, ke
 	}
 	request := fmt.Sprintf("cue_review_lab_%d", profile)
 	sample := map[string]any{"request_id": request, "cohort": "topic-led",
-		"intent": "Find a useful post about " + topic + ".", "source_class": "fictional-review", "cards": cards}
+		"intent": "Find a useful post about " + topic + ".", "source_class": "fictional-review", "fixture_only": true, "cards": cards}
 	capture := map[string]any{"request_id": request, "pair": map[string]any{
 		"schema":    "updates-cue-review-pair-v1",
 		"baseline":  updatesCapturedArm{Version: page.RankVersion, Candidates: ids, Ranking: baseline},

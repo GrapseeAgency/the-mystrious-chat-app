@@ -40,6 +40,7 @@ def create_plan(packet_raw, key_raw, reviewer_codes, expected_key_digest):
     cohorts, units = defaultdict(set), {}
     controls = 0
     for case, entry in key["cases"].items():
+        require(not entry.get("fixture_only", False), "diagnostic lab fixtures cannot enter acceptance review")
         require(type(entry.get("matched_control")) is bool and type(entry.get("identical_order")) is bool
                 and (not entry["matched_control"] or entry["identical_order"]), "invalid control metadata")
         if entry["matched_control"]:

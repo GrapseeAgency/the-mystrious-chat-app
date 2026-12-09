@@ -59,13 +59,14 @@ def rows(raw):
 def load_material(raw):
     cases = {}
     for row in rows(raw):
-        require(set(row) - {"evaluation_unit", "is_control"} == {"request_id", "cohort", "intent", "source_class", "cards"}
+        require(set(row) - {"evaluation_unit", "is_control", "fixture_only"} == {"request_id", "cohort", "intent", "source_class", "cards"}
                 and opaque(row["request_id"]) and row["request_id"] not in cases,
                 "invalid review material shape")
         require(row["cohort"] in COHORTS and row["source_class"] in SOURCES and text_ok(row["intent"], 600),
                 "case must use approved non-live material and a supported cohort")
         require("evaluation_unit" not in row or opaque(row["evaluation_unit"]), "invalid evaluation unit")
         require("is_control" not in row or type(row["is_control"]) is bool, "invalid designated control flag")
+        require("fixture_only" not in row or type(row["fixture_only"]) is bool, "invalid fixture-only flag")
         cards = row["cards"]
         require(isinstance(cards, dict) and 1 <= len(cards) <= 300, "invalid card inventory")
         for key, card in cards.items():
@@ -123,6 +124,8 @@ def make_review(material_raw, capture_raw):
         mapping[case_id] = {"A": "baseline" if left is baseline else "candidate",
                             "B": "baseline" if right is baseline else "candidate",
                             "cohort": sample["cohort"], "matched_control": control, "identical_order": identical}
+        if sample.get("fixture_only", False):
+            mapping[case_id]["fixture_only"] = True
         if "evaluation_unit" in sample:
             mapping[case_id]["evaluation_unit"] = sample["evaluation_unit"]
     require(not samples and bool(review), "not every approved case has a capture")

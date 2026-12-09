@@ -4,7 +4,7 @@ from build_updates_blind_review import COHORTS, digest, encode
 from updates_blind_review_prereg import assess, create_plan, sign_p
 
 
-def examples(*, shrink=False, cohort_condition=False, controls_fail=False, natural_agreement=False):
+def examples(*, shrink=False, cohort_condition=False, controls_fail=False, natural_agreement=False, diagnostic=False):
     mapping = {}
     for cohort in sorted(COHORTS):
         for i in range(12):
@@ -14,6 +14,8 @@ def examples(*, shrink=False, cohort_condition=False, controls_fail=False, natur
     for i in range(5):
         mapping[f"control-{i}"] = {"cohort": "new-reader", "matched_control": True, "identical_order": True,
                                    "A": "baseline", "B": "candidate"}
+    if diagnostic:
+        next(iter(mapping.values()))["fixture_only"] = True
     packet = encode({"schema": "updates-blind-review-v1", "cases": [{"case": case} for case in mapping]})
     key = encode({"schema": "updates-blind-review-key-v1", "packet_sha256": digest(packet),
                   "control_protocol": "predesignated-v1", "versions": ["rule", "candidate"], "cases": mapping})
@@ -49,6 +51,11 @@ class TestBlindPlan(unittest.TestCase):
         result = self.check_batch(natural_agreement=True)
         self.assertEqual(result["unit_outcomes"], {"candidate": 55, "no_clear_preference": 5})
         self.assertAlmostEqual(result["candidate_unit_win_share"], 55 / 60)
+
+    def test_pipeline_fixtures_cannot_be_used_for_acceptance(self):
+        packet, key, roster, _ = examples(diagnostic=True)
+        with self.assertRaisesRegex(ValueError, "diagnostic lab fixtures"):
+            create_plan(packet, key, roster, digest(key))
 
     def test_repeated_cases_cannot_fake_independence(self):
         packet, key, roster, _ = examples(shrink=True)
