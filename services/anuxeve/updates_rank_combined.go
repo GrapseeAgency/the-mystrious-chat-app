@@ -170,7 +170,8 @@ func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, 
 	return ok && complete && newer.earlyLanguage >= old.earlyLanguage && newer.language >= old.language &&
 		newer.earlyAuthors >= old.earlyAuthors && newer.authors >= old.authors &&
 		newer.earlyAuthorPeak <= old.earlyAuthorPeak && newer.authorPeak <= old.authorPeak &&
-		newer.earlyActorPeak <= old.earlyActorPeak && newer.actorPeak <= old.actorPeak
+		newer.earlyActorPeak <= old.earlyActorPeak && newer.actorPeak <= old.actorPeak &&
+		newer.earlyTopicPeak <= old.earlyTopicPeak && newer.topicPeak <= old.topicPeak
 }
 
 func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {

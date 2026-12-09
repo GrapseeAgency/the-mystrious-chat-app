@@ -601,8 +601,10 @@ worsen matching-language coverage or repeat exposure in the first five
 or ten, drop a represented preferred base language from either viewport,
 reduce distinct original authors in either viewport, or concentrate
 more posts from one original author or posting account in either view.
-This includes reposts of different authors by the same account.
-The language guard uses the actual
+This includes reposts of different authors by the same account. A
+single classified topic also cannot take more slots than the baseline's
+most common topic at either depth. Unclassified posts do not count as one
+topic. The language guard uses the actual
 post language and explicit preferences, not guessed languages from text.
 For cold-start comparisons it checks up to two bounded swaps, in
 the existing first ten. If the first possible topic gain would lose a
@@ -665,6 +667,16 @@ and publishes completed duration buckets with exact upper bounds
 rejections; it must not be counted as a successful no-change comparison.
 These operator diagnostics do not contain matched controls or independent
 safety checks and cannot substitute for staging observations.
+
+### Reproducible viewport audit
+
+The isolated ranking audit covers 320 deterministic fictional feeds:
+64 per reader profile with pools of 7 to 300 before the 96-candidate
+comparison cap. It independently checks that the emitted first five
+and first ten contain eligible, unique items and do not raise repeat
+exposure, author/reposter concentration, or topic concentration, or
+drop a preferred language. This is not a measure of human preference,
+retrieval quality on live feeds, or staging capacity.
 
 ## Combined candidate: evidence gate for manual review
 

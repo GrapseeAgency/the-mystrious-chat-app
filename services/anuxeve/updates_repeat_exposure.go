@@ -119,6 +119,7 @@ type updatesExposureSlateQuality struct {
 	authors, earlyAuthors       int
 	authorPeak, earlyAuthorPeak int
 	actorPeak, earlyActorPeak   int
+	topicPeak, earlyTopicPeak   int
 }
 
 func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExposureSlateQuality, bool) {
@@ -128,6 +129,7 @@ func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExp
 		lookup[row.id] = row
 	}
 	authors, actors := make(map[string]int, len(order)), make(map[string]int, len(order))
+	topics := make(map[string]int, len(order))
 	seen := make(map[string]bool, len(order))
 	for i, id := range order {
 		row, ok := lookup[id]
@@ -149,10 +151,15 @@ func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExp
 		actors[actor]++
 		quality.authorPeak = max(quality.authorPeak, authors[row.author])
 		quality.actorPeak = max(quality.actorPeak, actors[actor])
+		if topic := coldStartTopic(row); topic != "" {
+			topics[topic]++
+			quality.topicPeak = max(quality.topicPeak, topics[topic])
+		}
 		if i < updatesColdStartViewport {
 			quality.earlyAuthors = len(authors)
 			quality.earlyAuthorPeak = quality.authorPeak
 			quality.earlyActorPeak = quality.actorPeak
+			quality.earlyTopicPeak = quality.topicPeak
 		}
 	}
 	quality.authors = len(authors)
