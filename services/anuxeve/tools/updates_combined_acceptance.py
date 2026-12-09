@@ -51,10 +51,11 @@ def hash_artifact(path):
     return h.hexdigest()
 
 
-def checked_stage(stage, binding, now):
+def checked_stage(stage, binding, now, *, diagnostic_only=False):
     require_keys(stage, {"schema", "origin", "environment", "source_commit", "artifact_sha256",
                          "baseline", "candidate", "windows", "rollback"}, "staging report")
-    require(stage["origin"] == "approved-staging" and all(
+    expected_origin = "disposable-sandbox" if diagnostic_only else "approved-staging"
+    require(stage["origin"] == expected_origin and all(
         stage[k] == binding[k] for k in ("environment", "source_commit", "artifact_sha256", "baseline", "candidate")),
         "staging report does not describe the approved staging artifact")
     rollback = stage["rollback"]

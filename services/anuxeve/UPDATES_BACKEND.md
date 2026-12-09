@@ -651,6 +651,55 @@ and reports marked sandbox cannot substitute for independent evidence.
 The test fixtures exercise both paths; no real staging receipt or
 human preference was collected by implementing this gate.
 
+### Assemble the operations report from aggregate observations
+
+Run `python3 tools/collect_updates_combined_staging.py --observations-sha256
+CUSTODIAN_SHA OBSERVATIONS BINARY > STAGING` offline. It checks the
+independently supplied export digest and actual binary, reconstructs
+nearest-rank p95, reconciles every attempt, and emits the report consumed
+by the manual gate. Exit 0 means the operations checks passed on an
+export marked approved staging, 1 means blocked or sandbox-only, and 2
+means malformed or mismatched inputs (no report). This command never
+starts traffic, contacts staging, creates a permit, or changes a flag.
+
+The `updates-combined-operations-observations-v1` JSON export carries the
+same identity, windows, and cohort keys as the staging report. The
+authorized observations custodian must retain the source observations
+privately, approve the environment and exact artifact, and use one frozen
+assignment and matched baseline-only control for the same window, load
+profile, and cohort. Record arms at assignment, not after latency or
+the outcome is known. Use only isolated, authorized accounts and approved
+content. The aggregate JSON contains no per-request records, account or
+post IDs, tokens, preference content, raw log lines, or network labels.
+
+Each cohort cell contains:
+
+- `selected`: count of comparison-arm assignments, before admission;
+  `outcomes`: mutually exclusive counts for `completed`, `no_change`,
+  `saturated`, `timed_out`, and `failed`. Keep a refused or missing
+  expected result in `failed`; `no_change` is only an observed successful
+  comparison that kept the baseline. Use an independently checked
+  opt-in cohort; test the separate opt-out behavior in rollback probes.
+- `shadow_us`, `control_us`, `sampled_us`: maps from positive integer
+  microseconds (decimal JSON keys) to counts. The first records completed
+  or confirmed no-change comparison time; the other two record all
+  matched control and assigned sampled baseline requests, respectively.
+  A completed request must not be dropped from the latency distribution.
+  A failed control or sampled feed request counts as a served-order
+  violation, never an apparent latency improvement.
+- `safety`: the `forbidden_candidates`, `candidate_writes`, and
+  `served_order_changes` checks, with `checked` and `violations` counts
+  for each. A check must cover every assignment, including failed or
+  saturated work. Missing observations are not inferred to be zero.
+  The top-level `rollback` uses the same two counters for each standard
+  rollback probe; an unobserved probe is not a pass.
+
+Keep diagnostic exports labeled `disposable-sandbox`. Runtime summary logs
+are not a staging export: they lack matching controls, per-cohort exact
+latencies, and the independent safety observations. The collector checks
+accounting, not provenance, actual traffic assignment, or reviewer
+independence; these must still be verified by the operator and reviewer.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate
