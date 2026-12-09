@@ -42,6 +42,7 @@ type server struct {
  updatesRankModel *updatesLinearRankModel
  updatesModelRollout updatesRankRollout
  updatesRankShadow *updatesRankShadow
+ updatesRankPermit *updatesRankPermit
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
@@ -759,6 +760,7 @@ func main(){
    }
    s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"),updatesRichVersion(s.updatesPhotoSimilarity))
    s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
+   s.updatesRankPermit=newUpdatesRankPermit(os.Getenv("ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE"),s.updatesModelRollout.id,s.updatesRankModel)
    if s.updatesTelemetry!=nil&&s.updatesRankModel!=nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.updatesRankShadow=newUpdatesRankShadow(os.Getenv("ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS"))}
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
    if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{
@@ -796,6 +798,7 @@ func main(){
  go s.runNativeGroupCallExpiry(stop)
  go s.runNativeRingQueueExpiry(stop)
  go s.maintenance(stop)
+ if s.updatesRankPermit!=nil{go s.updatesRankPermit.run(stop)}
  if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);go s.runUpdatesRetention(stop);if s.updatesTelemetry!=nil{go s.reportUpdatesServiceTelemetry(stop)};if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
  go func(){<-stop.Done();ctx,cancel:=context.WithTimeout(context.Background(),10*time.Second);defer cancel();_ = httpServer.Shutdown(ctx)}()
  log.Print("Anuxeve migration target listening")

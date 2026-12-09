@@ -104,6 +104,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 	err = s.updatesProjectWithBudget(w, r, owner, projectionBudget, `WITH snap AS (
   SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
   AND preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
+  AND ($4::text IS NULL OR rank_version NOT LIKE 'learned-%' OR rank_version=$4)
  ), pg AS MATERIALIZED (
   SELECT e.id,e.pos FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
    JOIN update_posts p ON p.id=e.id
@@ -119,7 +120,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
    FROM shown) END,
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM shown),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pos FROM pg ORDER BY pos OFFSET 29 LIMIT 1) END)
- FROM snap`, id, after)
+ FROM snap`, id, after, s.updatesPermittedVersion(owner))
 	var api apiError
 	if reused && errors.As(err, &api) && api.Status == http.StatusNotFound {
 		// Reuse is opportunistic, not a client-supplied cursor lookup.
@@ -134,6 +135,7 @@ func (s *server) updatesRankedAnchor(w http.ResponseWriter, r *http.Request, own
 	return s.updatesTimedSurface(w, r, owner, `WITH snap AS MATERIALIZED (
  SELECT ids,rank_version FROM update_feed_pages WHERE id=$2 AND viewer_id=$1 AND expires_at>now()
  AND preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
+  AND ($4::text IS NULL OR rank_version NOT LIKE 'learned-%' OR rank_version=$4)
  ), entries AS MATERIALIZED (
  SELECT e.id,e.pos FROM snap CROSS JOIN LATERAL unnest(snap.ids) WITH ORDINALITY e(id,pos)
  ), anchored AS MATERIALIZED (
@@ -158,7 +160,7 @@ func (s *server) updatesRankedAnchor(w http.ResponseWriter, r *http.Request, own
  'anchorId',anchored.id,'anchorIndex',(SELECT count(*) FROM preceding),
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM projected),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM following)>19 THEN (SELECT max(pos) FROM chosen) END)
- FROM anchored CROSS JOIN snap`, snapshot, anchor)
+ FROM anchored CROSS JOIN snap`, snapshot, anchor, s.updatesPermittedVersion(owner))
 }
 
 // Following can signal that new posts are waiting without replacing the feed

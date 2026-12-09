@@ -36,7 +36,8 @@ func parseUpdatesRankRollout(id, basis string) updatesRankRollout {
 }
 func (s *server) updatesRankModelFor(owner string) *updatesLinearRankModel {
 	rollout := s.updatesModelRollout
-	if s.updatesRankModel == nil || rollout.basis == 0 {
+	if s.updatesRankModel == nil || rollout.basis == 0 ||
+		s.updatesRankPermit != nil && !s.updatesRankPermit.allowed() {
 		return nil
 	}
 	hash := s.digest("updates-rank-rollout-v1", rollout.id, owner)

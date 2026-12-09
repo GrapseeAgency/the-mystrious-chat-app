@@ -97,7 +97,7 @@ func (s *server) updatesObserveFeed(w http.ResponseWriter, r *http.Request) erro
 		w.WriteHeader(http.StatusNoContent)
 		return nil
 	}
-	err = tx.QueryRowContext(ctx, `SELECT rank_version FROM update_feed_pages WHERE viewer_id=$1 AND id=$2 AND expires_at>now()`, owner, in.Snapshot).Scan(&version)
+	err = tx.QueryRowContext(ctx, `SELECT rank_version FROM update_feed_pages WHERE viewer_id=$1 AND id=$2 AND expires_at>now() AND ($3::text IS NULL OR rank_version NOT LIKE 'learned-%' OR rank_version=$3)`, owner, in.Snapshot, s.updatesPermittedVersion(owner)).Scan(&version)
 	if err == sql.ErrNoRows {
 		w.WriteHeader(http.StatusNoContent)
 		return nil

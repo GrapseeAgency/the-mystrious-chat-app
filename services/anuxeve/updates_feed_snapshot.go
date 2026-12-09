@@ -64,7 +64,8 @@ func (s *server) reuseUpdatesFeedSnapshot(w http.ResponseWriter, r *http.Request
 	err := s.db.QueryRowContext(ctx, `SELECT id FROM update_feed_pages p
   WHERE viewer_id=$1 AND p.expires_at>now()
    AND p.preference_revision=coalesce((SELECT rank_revision FROM update_feed_preferences WHERE viewer_id=$1),0)
-  ORDER BY p.expires_at DESC,id LIMIT 1`, owner).Scan(&id)
+   AND ($2::text IS NULL OR rank_version NOT LIKE 'learned-%' OR rank_version=$2)
+  ORDER BY p.expires_at DESC,id LIMIT 1`, owner, s.updatesPermittedVersion(owner)).Scan(&id)
 	if err != nil {
 		release()
 		if errors.Is(err, sql.ErrNoRows) || errors.Is(err, context.DeadlineExceeded) || updatesSQLTimeout(err) {
@@ -205,6 +206,10 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 	var current int64
 	if err = write.QueryRowContext(ctx, updatesPreferenceRevision, owner).Scan(&current); err != nil {
 		return "", err
+	}
+	if s.updatesRankPermit != nil && s.updatesRankModel != nil &&
+		version == s.updatesRankModel.payloadID && !s.updatesRankPermit.allowed() {
+		return "", fail(http.StatusConflict, "Feed ranking changed. Refresh the feed.")
 	}
 	if current != rankedEpoch {
 		return "", fail(http.StatusConflict, "Feed settings changed. Refresh the feed.")
