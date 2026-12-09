@@ -345,6 +345,26 @@ interface PulseRepository {
         Result.failure(UnsupportedOperationException("Remote sign-out unavailable"))
 
 
+    /** One authenticated account/gateway capability for the entire Updates reader. */
+    fun boundUpdateReader(): PulseRepository? = null
+    suspend fun readUpdates(window: app.pulse.protocol.UpdateWindow): Result<app.pulse.protocol.UpdatePage> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun updatesWaiting(head:String): Result<app.pulse.protocol.UpdateFreshness> =
+        Result.failure(IllegalStateException("Freshness unavailable."))
+    suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun writeUpdateInterests(topics: Set<String>): Result<Unit> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
+        Result.failure(IllegalStateException("Replies unavailable."))
+    suspend fun updateReport(post:String,reason:String):Result<Unit> = Result.failure(IllegalStateException("Report unavailable."))
+    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget = app.pulse.protocol.UpdateTarget()): Result<String> =
+        Result.failure(IllegalStateException("Updates is unavailable."))
+
     fun boundNativeCommunities(): PulseRepository? = null
     suspend fun nativeCommunityIndex(after: String): Result<app.pulse.protocol.NativeCommunityIndex> =
         Result.failure(IllegalStateException("Communities unavailable."))

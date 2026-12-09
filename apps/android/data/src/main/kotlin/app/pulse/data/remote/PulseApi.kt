@@ -141,6 +141,7 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.contentType
 import io.ktor.http.isSuccess
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -415,6 +416,78 @@ class PulseApi(
 
     // Only an explicit service marker selects the new transport. An
     // unreachable gateway is unknown, not proof that it is the old relay.
+    suspend fun readUpdates(owner: String, window: app.pulse.protocol.UpdateWindow): PulseResult<app.pulse.protocol.UpdatePage> =
+        get("/api/v2/updates/feed?" + window.query(), fresh = true) {
+            PulseJson.decodeFromString(app.pulse.protocol.UpdatePage.serializer(), it).checked(owner, window)
+        }
+
+    suspend fun updatesWaiting(owner:String,head:String): PulseResult<app.pulse.protocol.UpdateFreshness> {
+        require(head.isEmpty() || Regex("[A-Za-z0-9_-]{1,128}").matches(head))
+        return get("/api/v2/updates/feed/freshness"+(if(head.isEmpty()) "" else "?head="+head),fresh=true) {
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateFreshness.serializer(),it).also { proof ->
+                require(proof.viewerId==owner && proof.head==head && proof.count in 0..99 && (!proof.hasMore || proof.count==99))
+            }
+        }
+    }
+    suspend fun markUpdate(owner: String, postId: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): PulseResult<Unit> {
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(postId))
+        return put("/api/v2/updates/posts/$postId/signals/${signal.wire}?receipt=1", buildJsonObject { put("enabled", enabled) }) { raw ->
+            val proof = PulseJson.decodeFromString(app.pulse.protocol.UpdateSignalReceipt.serializer(), raw)
+            require(proof.viewerId == owner && proof.postId == postId && proof.signal == signal.wire && proof.enabled == enabled)
+        }
+    }
+
+    suspend fun updatePicture(id: String, mime: String, poster: Boolean): PulseResult<ByteArray> {
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(id))
+        val type = if (poster && mime == "video/mp4") "image/jpeg" else mime
+        require(type == "image/jpeg" || type == "image/png")
+        val path = "/api/v2/updates/media/$id" + (if (poster) "?variant=poster" else "")
+        return downloadStoryBytes(path, setOf(type)) { headers ->
+            headers["X-Anuxeve-Update-Media"] == id
+        }
+    }
+
+    suspend fun readUpdateInterests(): PulseResult<app.pulse.protocol.UpdateInterests> {
+        val catalog = get("/api/v2/updates/topics", fresh = true) { raw ->
+            PulseJson.decodeFromString(kotlinx.serialization.builtins.ListSerializer(app.pulse.protocol.UpdateTopic.serializer()),raw)
+        }
+        val topics = when (catalog) { is PulseResult.Success -> catalog.value; is PulseResult.Failure -> return catalog }
+        return get("/api/v2/updates/interests", fresh = true) { raw ->
+            val selected = PulseJson.parseToJsonElement(raw).jsonArray.map { it.jsonPrimitive.content }.toSet()
+            app.pulse.protocol.UpdateInterests(topics, selected)
+        }
+    }
+
+    suspend fun writeUpdateInterests(topics: Set<String>): PulseResult<Unit> {
+        require(topics.size <= 25 && topics.all { Regex("[a-z0-9-]{1,48}").matches(it) })
+        return put("/api/v2/updates/interests", buildJsonObject { put("topics", kotlinx.serialization.json.JsonArray(topics.sorted().map(::JsonPrimitive))) })
+    }
+
+    suspend fun updateDiscussion(owner:String, root:String, before:String?):PulseResult<app.pulse.protocol.UpdateDiscussion> {
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(root) && (before==null || before.toLongOrNull()?.let{it>0}==true))
+        return get("/api/v2/updates/posts/$root/replies?order=latest" + (before?.let{"&before=$it"} ?: ""),fresh=true) {
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateDiscussion.serializer(),it).checked(owner,root,before)
+        }
+    }
+    suspend fun updateReport(postId:String,reason:String):PulseResult<Unit>{
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(postId) && reason in setOf("spam","harassment","inappropriate","scam","other"))
+        return post("/api/v2/updates/posts/$postId/report",buildJsonObject{put("reason",reason);put("details","")}){raw->
+            require(PulseJson.parseToJsonElement(raw).jsonObject["received"]==JsonPrimitive(true))
+        }
+    }
+
+    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget): PulseResult<String> {
+        require(audience in setOf("public","connections"))
+        require(target.valid())
+        return post("/api/v2/updates/posts", buildJsonObject {
+            put("clientId",clientId); put("body",body); put("kind",target.kind.wire); put("audience",audience)
+            if (target.kind == app.pulse.protocol.UpdatePublicationKind.Reply) put("parentId",requireNotNull(target.id))
+            else if(target.id != null) put("originalId",requireNotNull(target.id))
+        }) { raw -> PulseJson.decodeFromString(app.pulse.protocol.UpdatePublication.serializer(),raw).id.also {
+            require(Regex("[A-Za-z0-9_-]{1,128}").matches(it))
+        } }
+    }
+
     suspend fun anuxeveGoBackend():Boolean? {
         if(gateway().isBlank())return null
         val probe = http.config { followRedirects = false }

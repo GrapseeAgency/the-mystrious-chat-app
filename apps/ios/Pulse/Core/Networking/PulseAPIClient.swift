@@ -187,6 +187,89 @@ public struct PulseAPIClient: Sendable {
         return try decoder.decode(T.self, from: data)
     }
 
+    func updatesPage(_ window: UpdateWindow) async throws -> UpdatePage {
+        let page: UpdatePage = try await signedFreshRead(try window.path())
+        return try page.checked(for: userId, request: window)
+    }
+    func updatesWaiting(head:String) async throws -> UpdateFreshness {
+        guard head.isEmpty || Self.validUpdateId(head) else{throw Failure(kind:.validation,message:"Following head unavailable.")}
+        let proof:UpdateFreshness=try await signedFreshRead("/api/v2/updates/feed/freshness"+(head.isEmpty ? "" : "?head="+head))
+        guard proof.viewerId==userId,proof.head==head,(0...99).contains(proof.count),!proof.hasMore || proof.count==99 else{
+            throw Failure(kind:.validation,message:"Freshness could not be confirmed.")
+        }
+        return proof
+    }
+    func markUpdate(_ id: String, signal: UpdateSignal, enabled: Bool) async throws {
+        guard !userId.isEmpty, authToken?.isEmpty == false, Self.validUpdateId(id) else {
+            throw Failure(kind: .auth, message: "Return to the signed-in feed.")
+        }
+        let data = try await updatesPut("/api/v2/updates/posts/\(id)/signals/\(signal.rawValue)?receipt=1", ["enabled": enabled])
+        let proof = try decoder.decode(UpdateSignalReceipt.self, from: data)
+        guard proof.viewerId == userId, proof.postId == id, proof.signal == signal.rawValue, proof.enabled == enabled else {
+            throw Failure(kind: .validation, message: "Update action was not confirmed.")
+        }
+    }
+    static func validUpdateId(_ id: String) -> Bool {
+        (1...128).contains(id.utf8.count) && id.utf8.allSatisfy { (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95 }
+    }
+    private func updatesPut(_ path: String, _ body: [String: Any]) async throws -> Data {
+        guard !userId.isEmpty, authToken?.isEmpty == false else { throw Failure(kind: .auth, message: "Sign in again.") }
+        var r = URLRequest(url: url(path), cachePolicy: .reloadIgnoringLocalCacheData)
+        r.httpMethod = "PUT"; r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        r.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control"); r.httpBody = try JSONSerialization.data(withJSONObject: body)
+        return try await send(r, rejectsRedirects: true)
+    }
+    func readUpdateInterests() async throws -> ([UpdateTopic], Set<String>) {
+        async let catalog: [UpdateTopic] = signedFreshRead("/api/v2/updates/topics")
+        async let ids: [String] = signedFreshRead("/api/v2/updates/interests")
+        let (available, selected) = try await (catalog, ids)
+        return (available, Set(selected))
+    }
+    func writeUpdateInterests(_ selected: Set<String>) async throws {
+        guard selected.count <= 25, selected.allSatisfy({$0.range(of: #"^[a-z0-9-]{1,48}$"#, options: .regularExpression) != nil}) else {
+            throw Failure(kind: .validation, message: "Choose up to 25 available topics.")
+        }
+        _ = try await updatesPut("/api/v2/updates/interests", ["topics":selected.sorted()])
+    }
+    func updateDiscussion(root:String,before:String?) async throws -> UpdateDiscussion {
+        guard Self.validUpdateId(root),before.map({(Int64($0) ?? 0)>0}) != false else{throw Failure(kind:.validation,message:"Replies unavailable.")}
+        let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))
+        return try result.checked(owner:userId,root:root,before:before)
+    }
+    func updateReport(post:String,reason:String) async throws{
+        guard !userId.isEmpty,authToken?.isEmpty==false,Self.validUpdateId(post),["spam","harassment","inappropriate","scam","other"].contains(reason) else{
+            throw Failure(kind:.validation,message:"Report unavailable.")
+        }
+        let raw=try await postRaw("/api/v2/updates/posts/\(post)/report",body:["reason":reason,"details":""],rejectsRedirects:true)
+        struct Receipt:Decodable{let received:Bool}
+        guard try decoder.decode(Receipt.self,from:raw).received else{throw Failure(kind:.validation,message:"Report not confirmed.")}
+    }
+    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post)) async throws -> String {
+        guard !userId.isEmpty, authToken?.isEmpty == false, ["public","connections"].contains(audience) else {
+            throw Failure(kind: .validation, message: "Review the audience before publishing.")
+        }
+        var fields=["clientId":clientId,"body":body,"kind":target.kind.rawValue,"audience":audience]
+        if target.kind != .post {
+            guard let id=target.post,Self.validUpdateId(id) else{throw Failure(kind:.validation,message:"Update unavailable.")}
+            fields[target.kind == .reply ? "parentId" : "originalId"]=id
+        }
+        let raw = try await postRaw("/api/v2/updates/posts",body:fields,rejectsRedirects:true)
+        let receipt = try decoder.decode(UpdatePublication.self,from:raw)
+        guard Self.validUpdateId(receipt.id) else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
+        return receipt.id
+    }
+    func updatePicture(_ media: UpdateAttachment) async throws -> Data {
+        guard !userId.isEmpty, let token = authToken, !token.isEmpty, Self.validUpdateId(media.id),
+              ["image/jpeg","image/png"].contains(media.mime) || (media.mime == "video/mp4" && media.hasPoster) else {
+            throw Failure(kind: .validation, message: "Picture is unavailable.")
+        }
+        let poster = media.mime == "video/mp4"
+        let address = url("/api/v2/updates/media/\(media.id)" + (poster ? "?variant=poster" : ""))
+        return try await downloadProtectedPhoto(address,token:token) { response in
+            response.mimeType == (poster ? "image/jpeg" : media.mime) && response.value(forHTTPHeaderField: "X-Anuxeve-Update-Media") == media.id
+        }
+    }
+
     func nativeVideoQualityLeaseMillis(voice: Bool = false) async throws -> Int64 {
         struct Receipt: Decodable {
             let version: Int

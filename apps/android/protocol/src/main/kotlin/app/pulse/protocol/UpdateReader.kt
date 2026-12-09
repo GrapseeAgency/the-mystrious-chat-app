@@ -1,0 +1,76 @@
+package app.pulse.protocol
+
+import kotlinx.serialization.Serializable
+
+// An Updates screen never persists post bodies or mixes two ranking snapshots.
+private val updateID = Regex("[A-Za-z0-9_-]{1,128}")
+enum class UpdateLane(val wire: String) { ForYou("for-you"), Following("following") }
+
+data class UpdateWindow(
+    val lane: UpdateLane, val snapshot: String? = null, val after: Int? = null,
+    val before: String? = null, val anchor: String? = null,
+) {
+    fun query(): String {
+        require(snapshot == null || updateID.matches(snapshot))
+        require(anchor == null || updateID.matches(anchor))
+        require(before == null || (before.toLongOrNull()?.let { it > 0 } == true && before.all(Char::isDigit)))
+        require(after == null || after in 0..300)
+        require(anchor == null || (before == null && after == null))
+        require(if (lane == UpdateLane.ForYou) before == null && (snapshot == null) == (after == null && anchor == null)
+                else snapshot == null && after == null)
+        return buildString {
+            append("mode=").append(lane.wire)
+            snapshot?.let { append("&snapshot=").append(it) }; after?.let { append("&after=").append(it) }
+            before?.let { append("&before=").append(it) }; anchor?.let { append("&anchor=").append(it) }
+        }
+    }
+}
+@Serializable data class UpdateAuthor(val id: String, val name: String, val username: String? = null, val avatar:String?=null)
+@Serializable data class UpdateAttachment(val id: String, val mime: String, val description: String = "", val hasPoster: Boolean = false)
+@Serializable data class UpdateOriginal(val id: String, val body: String, val audience:String?=null, val createdAt:String?=null, val author: UpdateAuthor, val media: List<UpdateAttachment> = emptyList())
+@Serializable data class UpdateReplyHint(val id: String, val name: String, val body: String, val mediaCount: Int = 0)
+@Serializable data class UpdateNote(val id: String, val kind: String, val audience: String, val body: String,
+    val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
+    val originalUnavailable: Boolean = false, val media: List<UpdateAttachment> = emptyList(), val nodded: Boolean,
+    val saved: Boolean, val followedReply: UpdateReplyHint? = null)
+@Serializable data class UpdatePage(val viewerId: String, val mode: String, val items: List<UpdateNote>,
+    val snapshot: String? = null, val nextAfter: Int? = null, val nextBefore: String? = null, val anchorId: String? = null,
+    val anchorIndex: Int? = null) {
+    fun checked(owner: String, request: UpdateWindow): UpdatePage {
+        require(owner.isNotBlank() && viewerId == owner && mode == request.lane.wire && items.size <= 30)
+        require(items.all { updateID.matches(it.id) && it.audience in setOf("public","connections") } &&
+            items.map { it.id }.distinct().size == items.size)
+        require(if (request.lane == UpdateLane.ForYou) snapshot != null && updateID.matches(snapshot) &&
+            (request.snapshot == null || request.snapshot == snapshot) && nextBefore == null &&
+            (nextAfter == null || nextAfter in ((request.after ?: 0)+1)..300)
+            else snapshot == null && nextAfter == null && (nextBefore == null || (nextBefore.toLongOrNull()?.let { it > 0 && it < (request.before?.toLongOrNull() ?: Long.MAX_VALUE) } == true)))
+        require(if (request.anchor == null) anchorId == null && anchorIndex == null
+            else anchorId == request.anchor && anchorIndex != null && items.getOrNull(anchorIndex)?.id == anchorId)
+        return this
+    }
+    fun continuation(lane: UpdateLane): UpdateWindow? = when (lane) {
+        UpdateLane.ForYou -> nextAfter?.let { UpdateWindow(lane,snapshot=snapshot,after=it) }
+        UpdateLane.Following -> nextBefore?.let { UpdateWindow(lane,before=it) }
+    }
+}
+
+enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), NotInterested("not-interested") }
+@Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
+@Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)
+@Serializable data class UpdateTopic(val id: String, val label: String)
+data class UpdateInterests(val catalog: List<UpdateTopic>, val selected: Set<String>)
+
+@Serializable data class UpdateDiscussion(val viewerId:String,val rootId:String,val items:List<UpdateNote>,val nextBefore:String?=null) {
+    fun checked(owner:String,root:String,before:String?):UpdateDiscussion{
+        require(viewerId==owner && rootId==root && items.size<=30 && items.map{it.id}.distinct().size==items.size)
+        require(items.all{it.kind=="reply" && updateID.matches(it.id)})
+        require(nextBefore==null || (nextBefore.toLongOrNull()?.let{it>0 && it<(before?.toLongOrNull()?:Long.MAX_VALUE)}==true))
+        return this
+    }
+}
+enum class UpdatePublicationKind(val wire:String){Post("post"),Reply("reply"),Quote("quote"),Repost("repost")}
+data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Post,val id:String?=null){
+    fun valid() = if(kind==UpdatePublicationKind.Post) id==null else id!=null && updateID.matches(id)
+}
+
+@Serializable data class UpdatePublication(val id: String, val replayed: Boolean)

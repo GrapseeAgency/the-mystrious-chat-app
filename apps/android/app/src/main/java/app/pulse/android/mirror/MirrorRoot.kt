@@ -703,7 +703,9 @@ internal fun MirrorRoot(
                 }
                 // R73 - web tab slide (main-shell.tsx:425-488): direction-aware
                 // ±24px slide + fade, 0.22s swift-out, AnimatePresence custom=dir.
-                if (!updatesOpen) AnimatedContent(
+                if (updatesOpen) androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
+                    UpdatesReader(repository, viewerId.orEmpty())
+                } else AnimatedContent(
                     targetState = tab,
                     transitionSpec = {
                         val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1

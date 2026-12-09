@@ -85,7 +85,7 @@ const updatesAuthorProjection = `jsonb_build_object(
 const updatesProjection = `jsonb_build_object(
  'id',p.id,'kind',p.kind,'audience',p.audience,'body',p.body,'createdAt',p.created_at,
  'parentId',p.parent_id,'language',p.language,'author',` + updatesAuthorProjection + `,
- 'original', (SELECT jsonb_build_object('id',o.id,'body',CASE WHEN p.kind='repost' THEN o.body ELSE left(o.body,400) END,
+ 'original', (SELECT jsonb_build_object('id',o.id,'audience',o.audience,'createdAt',o.created_at,'body',CASE WHEN p.kind='repost' THEN o.body ELSE left(o.body,400) END,
    'author',` + updatesAuthorProjection + `,
    'media',CASE WHEN p.kind='repost' THEN coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'mime',m.mime,'description',m.description,'hasPoster',m.poster IS NOT NULL,'durationMs',m.duration_ms) ORDER BY m.ordinal)
     FROM update_media m WHERE m.post_id=o.id),'[]'::jsonb) ELSE '[]'::jsonb END)
@@ -452,6 +452,7 @@ func (s *server) updatesReplies(w http.ResponseWriter, r *http.Request) error {
  FROM (SELECT seq,id FROM page_window ORDER BY seq DESC LIMIT 30) chosen
  JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
  ) SELECT jsonb_build_object(
+ 'viewerId',$1::text,'rootId',$2::text,
  'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM shown),'[]'::jsonb),
  'nextBefore',CASE WHEN (SELECT count(*) FROM page_window)>30 THEN (SELECT min(seq)::text FROM shown) END)
  FROM root`, root, before)

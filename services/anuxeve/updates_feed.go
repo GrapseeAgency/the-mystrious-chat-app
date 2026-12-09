@@ -58,7 +58,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 		return s.updatesTimedSurface(w, r, owner, `WITH pg AS (
    SELECT p.seq,`+updatesFeedProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
    WHERE p.seq<$2 AND `+predicate+` ORDER BY p.seq DESC LIMIT 31
-  ) SELECT jsonb_build_object('mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
+  ) SELECT jsonb_build_object('viewerId',$1::text,'mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
    (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) visible),'[]'::jsonb),
    'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pg.seq::text FROM pg ORDER BY pg.seq DESC OFFSET 29 LIMIT 1) END)`, before, mode)
 	}
@@ -113,7 +113,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
   SELECT visible.pos,`+updatesFeedProjection+` AS item
   FROM (SELECT id,pos FROM pg ORDER BY pos LIMIT 30) visible
   JOIN update_posts p ON p.id=visible.id JOIN accounts a ON a.id=p.author_id
- ) SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
+ ) SELECT jsonb_build_object('viewerId',$1::text,'mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
  'measureSlots',CASE WHEN EXISTS(SELECT 1 FROM update_feed_preferences
   WHERE viewer_id=$1 AND learn_from_activity AND record_feed_impressions)
  THEN (SELECT jsonb_agg(jsonb_build_object('postId',item->>'id','position',pos) ORDER BY pos)
@@ -156,7 +156,7 @@ func (s *server) updatesRankedAnchor(w http.ResponseWriter, r *http.Request, own
  SELECT chosen.pos,`+updatesFeedProjection+` AS item FROM chosen
  JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
  )
- SELECT jsonb_build_object('mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
+ SELECT jsonb_build_object('viewerId',$1::text,'mode','for-you','snapshot',$2::text,'rankVersion',snap.rank_version,
  'anchorId',anchored.id,'anchorIndex',(SELECT count(*) FROM preceding),
  'items',coalesce((SELECT jsonb_agg(item ORDER BY pos) FROM projected),'[]'::jsonb),
  'nextAfter',CASE WHEN (SELECT count(*) FROM following)>19 THEN (SELECT max(pos) FROM chosen) END)
@@ -181,7 +181,7 @@ func (s *server) updatesFollowingFreshness(w http.ResponseWriter, r *http.Reques
  SELECT p.seq FROM update_posts p WHERE p.seq>(SELECT seq FROM baseline) AND `+updatesFollowingEligible+`
  ORDER BY p.seq DESC LIMIT 100
  ), tally AS (SELECT count(*) AS total FROM newer)
- SELECT jsonb_build_object('count',least(tally.total,99),'hasMore',tally.total>99)
+ SELECT jsonb_build_object('viewerId',$1::text,'head',$2::text,'count',least(tally.total,99),'hasMore',tally.total>99)
  FROM baseline CROSS JOIN tally`, head)
 }
 
@@ -203,7 +203,7 @@ func (s *server) updatesChronologicalAnchor(w http.ResponseWriter, r *http.Reque
  SELECT chosen.seq,`+updatesFeedProjection+` AS item FROM chosen
  JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
  )
- SELECT jsonb_build_object('mode',$3::text,'anchorId',$2::text,
+ SELECT jsonb_build_object('viewerId',$1::text,'mode',$3::text,'anchorId',$2::text,
  'anchorIndex',(SELECT count(*) FROM newer),
  'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM projected),'[]'::jsonb),
  'nextBefore',CASE WHEN (SELECT count(*) FROM older)>20
@@ -450,7 +450,11 @@ func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	w.WriteHeader(204)
+	if r.URL.Query().Get("receipt") == "1" {
+		respond(w, http.StatusOK, map[string]any{"viewerId": owner, "postId": id, "signal": kind, "enabled": *in.Enabled})
+	} else {
+		w.WriteHeader(http.StatusNoContent)
+	}
 	return nil
 }
 func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {

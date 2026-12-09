@@ -252,6 +252,7 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 	if err = tx.Commit(); err != nil {
 		return err
 	}
+	w.Header().Set("X-Anuxeve-Update-Media", id)
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 	w.Header().Set("Content-Type", kind)

@@ -1,0 +1,447 @@
+package app.pulse.android.mirror
+
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import app.pulse.domain.model.PulseApiException
+import app.pulse.domain.repository.PulseRepository
+import app.pulse.protocol.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.UUID
+
+/** A voluntary reading place is not a save, a Nod or an impression. Store only opaque
+ * pointers in memory; never persist the caption, media or an unvalidated old page. */
+@Composable
+internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
+    val foreground = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    var lane by remember(viewer) { mutableStateOf(UpdateLane.ForYou) }
+    val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
+    if (!foreground) return
+    val reader = remember(viewer, repository, repository.attachmentSessionKey(), foreground) { repository.boundUpdateReader() }
+    if (reader == null || reader.attachmentSessionKey() == null) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Updates needs a signed-in connection.") }
+        return
+    }
+    key(reader, lane) {
+        ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p })
+    }
+}
+
+@Composable
+private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val list = rememberLazyListState()
+    var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
+    var next by remember { mutableStateOf<UpdateWindow?>(null) }
+    var snapshot by remember { mutableStateOf<String?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var mutating by remember { mutableStateOf(false) }
+    var epoch by remember { mutableIntStateOf(0) }
+    var updated by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf<String?>(null) }
+    var composeTarget by remember { mutableStateOf<UpdateTarget?>(null) }
+    var discussion by remember { mutableStateOf<String?>(null) }
+    var report by remember { mutableStateOf<String?>(null) }
+    var interests by remember { mutableStateOf(false) }
+    var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
+    var showFreshness by remember { mutableStateOf(false) }
+    var lastFailed by remember { mutableStateOf<UpdateWindow?>(null) }
+    fun load(request: UpdateWindow, append: Boolean) {
+        if (busy || mutating) return
+        busy = true; message = null; lastFailed = null
+        val ticket = ++epoch
+        if (!append) { rows = emptyList(); next = null; snapshot = null; updated = false }
+        scope.launch {
+            val result = reader.readUpdates(request)
+            if (epoch != ticket || reader.attachmentSessionKey() == null) return@launch
+            busy = false
+            result.onSuccess { page ->
+                rows = if (append) (rows + page.items).distinctBy { it.id } else page.items
+                snapshot = page.snapshot; next = page.continuation(lane); updated = true
+                if (!append) { waiting=null; showFreshness=false }
+                if (request.anchor != null) scope.launch { list.scrollToItem(page.anchorIndex ?: 0) }
+                else if (!append && rows.isNotEmpty()) scope.launch { list.scrollToItem(0) }
+            }.onFailure { failure ->
+                val status = (failure as? PulseApiException)?.status
+                if (status in setOf(401,403,404,410) || (append && status == 409)) {
+                    rows = emptyList(); next = null; snapshot = null; updated = false
+                    if (request.anchor != null) setPlace(null)
+                    message = if (request.anchor != null || append) "That reading window is no longer available. Open a fresh page." else "Updates isn’t available on this account or server."
+                    lastFailed = UpdateWindow(lane)
+                } else { lastFailed = request; message = "Couldn’t refresh Updates. Try again." }
+            }
+        }
+    }
+    fun act(note: UpdateNote, signal: UpdateSignal, enabled: Boolean) {
+        if (busy || mutating) return
+        mutating = true; message = null
+        scope.launch {
+            val result = reader.markUpdate(note.id,signal,enabled)
+            if (reader.attachmentSessionKey() == null) return@launch
+            mutating = false
+            result.onSuccess {
+                rows = when (signal) {
+                    UpdateSignal.NotInterested -> rows.filterNot { it.id == note.id || it.original?.id == note.id }
+                    else -> rows.map { if (it.id != note.id) it else if (signal == UpdateSignal.Nod) it.copy(nodded=enabled) else it.copy(saved=enabled) }
+                }
+            }.onFailure {
+                if ((it as? PulseApiException)?.status in setOf(401,403,404,410)) {
+                    rows=emptyList(); next=null; snapshot=null; updated=false; lastFailed=UpdateWindow(lane)
+                }
+                message = "Couldn’t confirm that action. Refresh to check."
+            }
+        }
+    }
+    LaunchedEffect(Unit) { load(UpdateWindow(lane), false) }
+    val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
+    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating) {
+        if (nearEnd && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
+    }
+    val head=rows.firstOrNull()?.id.orEmpty()
+    val canReadNow by rememberUpdatedState(!busy && !mutating && lastFailed==null)
+    LaunchedEffect(lane,head,updated) {
+        if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
+        while(true) {
+            delay(45_000)
+            if(!canReadNow) continue
+            val r=reader.updatesWaiting(head)
+            if(reader.attachmentSessionKey()==null) return@LaunchedEffect
+            r.onSuccess{waiting=it;showFreshness=it.count>0}.onFailure {
+                if((it as? PulseApiException)?.status in setOf(401,403,404,410)){
+                    rows=emptyList();next=null;snapshot=null;updated=false;waiting=null;showFreshness=false
+                    message="This reading window has changed.";lastFailed=UpdateWindow(lane)
+                }
+            }
+        }
+    }
+    val quiet=MaterialTheme.colorScheme.onSurfaceVariant
+    BoxWithConstraints(Modifier.fillMaxSize().background(if(isSystemInDarkTheme()) Color(0xFF161517) else MaterialTheme.colorScheme.surface)
+        .statusBarsPadding().padding(bottom=90.dp)) {
+        val textInset=if(maxWidth<390.dp) 18.dp else 20.dp
+        val mediaInset=if(maxWidth<390.dp) 12.dp else 16.dp
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().heightIn(min=44.dp).padding(horizontal=mediaInset)) {
+                Row(Modifier.align(Alignment.Center).clearAndSetSemantics { contentDescription="Anuxeve Updates" },verticalAlignment=Alignment.Top) {
+                    Text("A",fontFamily=FontFamily.Serif,fontSize=27.sp,lineHeight=30.sp)
+                    Canvas(Modifier.padding(top=3.dp).size(6.dp)){val shape=Path().apply{
+                        moveTo(size.width*.5f,0f);quadraticBezierTo(size.width*.57f,size.height*.44f,size.width,size.height*.5f)
+                        quadraticBezierTo(size.width*.57f,size.height*.55f,size.width*.5f,size.height)
+                        quadraticBezierTo(size.width*.43f,size.height*.55f,0f,size.height*.5f)
+                        quadraticBezierTo(size.width*.43f,size.height*.44f,size.width*.5f,0f);close()};drawPath(shape,quiet)}
+                }
+                IconButton(onClick={interests=true},enabled=!busy&&!mutating,modifier=Modifier.align(Alignment.CenterEnd).semantics{contentDescription="Feed preferences"}){
+                    Canvas(Modifier.size(17.dp)){val s=size.width;val w=1.15.dp.toPx()
+                        for((y,x) in listOf(.31f to .65f,.69f to .35f)){
+                            drawLine(quiet,Offset(0f,s*y),Offset(s*x-s*.14f,s*y),w)
+                            drawLine(quiet,Offset(s*x+s*.14f,s*y),Offset(s,s*y),w)
+                            drawCircle(quiet,s*.115f,Offset(s*x,s*y),style=Stroke(w))
+                        }}
+                }
+            }
+            Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth().padding(horizontal=textInset)) {
+                UpdateLane.values().forEach { item ->
+                    Column(Modifier.clickable { if(item!=lane)switch(item) }.heightIn(min=44.dp)
+                        .padding(end=18.dp).semantics { selected=item==lane },horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
+                        Text(if(item==UpdateLane.ForYou) "For You" else "Following",style=MaterialTheme.typography.labelLarge,
+                            color=if(item==lane) MaterialTheme.colorScheme.onSurface else quiet)
+                        Box(Modifier.padding(top=3.dp).size(3.dp).background(if(item==lane) postmarkCopper() else Color.Transparent,CircleShape))
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick={load(UpdateWindow(lane),false)},enabled=!busy&&!mutating,modifier=Modifier.semantics{contentDescription="Refresh feed"}){
+                    MirrorLucideIcon("LRefreshCw",quiet,Modifier.size(15.dp))
+                }
+            }
+            if(showFreshness && (waiting?.count ?: 0)>0) Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.Center){
+                val n=waiting!!.count
+                TextButton(onClick={load(UpdateWindow(lane),false)},enabled=!busy&&!mutating){
+                    Text(if(waiting!!.hasMore) "99+ new posts" else if(n==1) "1 new post" else "$n new posts")
+                }
+            }
+            if (place != null) Row(verticalAlignment=Alignment.CenterVertically) {
+                TextButton(onClick={load(place,false)},enabled=!busy && !mutating) { Text("Return to my place") }
+                TextButton(onClick={setPlace(null)}) { Text("Clear") }
+            }
+            if(message != null) Row(verticalAlignment=Alignment.CenterVertically) {
+                Text(message!!,Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                lastFailed?.let { failed -> TextButton(onClick={load(failed,rows.isNotEmpty() && failed == next)},enabled=!busy && !mutating){Text("Retry")} }
+            }
+            if (busy && rows.isEmpty()) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if(updated && rows.isEmpty() && message == null) Text(if(lane==UpdateLane.Following) "No posts from people you follow yet." else "No eligible updates yet.",Modifier.padding(vertical=24.dp))
+            LazyColumn(state=list,contentPadding=PaddingValues(bottom=70.dp)) {
+                items(rows,key={it.id}) { note ->
+                    ReaderNote(reader,note,textInset,mediaInset,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
+                        setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
+                    },act={s,e->act(note,s,e)},reply={discussion=it},compose={composeTarget=it},report={report=it})
+                }
+                if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+            }
+        }
+        SmallFloatingActionButton(onClick={composeTarget=UpdateTarget()},shape=CircleShape,
+            containerColor=MaterialTheme.colorScheme.surfaceContainerHigh,modifier=Modifier.align(Alignment.BottomEnd).padding(end=15.dp,bottom=4.dp)
+            .semantics { contentDescription="Write an update" }) {
+            MirrorPhosphorIcon("PPencilSimpleBold",tint=MaterialTheme.colorScheme.onSurface,modifier=Modifier.size(22.dp))
+        }
+    }
+    composeTarget?.let { target -> ReaderComposer(reader,target,onClose={composeTarget=null},onPosted={
+        composeTarget=null
+        if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else { message="Published."; if(rows.isEmpty())load(UpdateWindow(lane),false) }
+    }) }
+    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;composeTarget=UpdateTarget(UpdatePublicationKind.Reply,id)}) }
+    report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
+    if (interests) ReaderInterests(reader,onClose={interests=false},onSaved={interests=false;setPlace(null);load(UpdateWindow(lane),false)})
+}
+
+@Composable
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit) {
+    var more by remember(n.id) { mutableStateOf(false) }
+    var menu by remember(n.id) { mutableStateOf(false) }
+    val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
+    HorizontalDivider(modifier=Modifier.padding(horizontal=textInset),color=MaterialTheme.colorScheme.outlineVariant.copy(alpha=.55f))
+    Column(Modifier.fillMaxWidth().padding(top=5.dp,bottom=5.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
+        if(accented) Text("Saved reading position",style=MaterialTheme.typography.labelSmall)
+        if(n.kind=="repost") Text(n.author.name+" reposted",style=MaterialTheme.typography.labelSmall)
+        Row(verticalAlignment=Alignment.CenterVertically) {
+            val author=if(n.kind=="repost") n.original?.author ?: n.author else n.author
+            ReaderAvatar(reader,author);Spacer(Modifier.width(6.dp))
+            Text(author.name,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f),maxLines=2,overflow=TextOverflow.Ellipsis)
+            val authorDate=if(n.kind=="repost")n.original?.createdAt else n.createdAt
+            val authorAudience=if(n.kind=="repost")n.original?.audience else n.audience
+            val published=remember(authorDate){runCatching { java.time.OffsetDateTime.parse(authorDate).toInstant() }.getOrNull()}
+            val time=published?.let { android.text.format.DateUtils.getRelativeTimeSpanString(it.toEpochMilli(),System.currentTimeMillis(),60_000L,android.text.format.DateUtils.FORMAT_ABBREV_RELATIVE).toString()+" · " }.orEmpty()
+            Text(time + when(authorAudience){"public"->"Public";"connections"->"Connections";else->""},style=MaterialTheme.typography.labelSmall,modifier=Modifier.widthIn(max=148.dp),maxLines=2,overflow=TextOverflow.Ellipsis)
+            Box { IconButton(onClick={menu=true},enabled=canAct,modifier=Modifier.semantics{contentDescription="More update actions"}){
+                MirrorLucideIcon("LEllipsis",quiet,Modifier.size(14.dp)) }
+                DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
+                    DropdownMenuItem(text={Text("Keep my place")},onClick={menu=false;mark()})
+                    DropdownMenuItem(text={Text(if(n.saved)"Unsave" else "Save privately")},onClick={menu=false;act(UpdateSignal.Save,!n.saved)})
+                    if(n.author.id != reader.viewerId) DropdownMenuItem(text={Text("Report update")},onClick={menu=false;report(n.id)})
+                    DropdownMenuItem(text={Text("Not interested")},onClick={menu=false;act(UpdateSignal.NotInterested,true)})
+                }
+            }
+            PostmarkFold(n.nodded)
+        }
+        }
+        val media=if(n.kind=="repost") n.original?.media.orEmpty() else n.media
+        if(media.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal=mediaInset)){ ReaderMedia(reader,media) }
+        Column(Modifier.fillMaxWidth().padding(horizontal=textInset)) {
+        val body = if(n.kind=="repost") n.original?.body.orEmpty() else n.body
+        val end = if(body.codePointCount(0,body.length)>220) body.offsetByCodePoints(0,220) else body.length
+        if(body.isNotEmpty()) Text(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge)
+        if(end<body.length) TextButton(onClick={more=!more}){Text(if(more)"Show less" else "Read more")}
+        if(n.kind=="quote") {
+            n.original?.let { Text(it.author.name,fontWeight=FontWeight.Bold);Text(it.body) }
+                ?: Text("Original unavailable",style=MaterialTheme.typography.bodySmall)
+        }
+
+        Row(modifier=Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+        val root=if(n.kind=="repost")n.original?.id else n.id
+        var repostMenu by remember(n.id){mutableStateOf(false)}
+        if(root!=null && n.kind!="reply"){
+            TextButton(onClick={reply(root)},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){
+                MirrorLucideIcon("LMessageCircle",quiet,Modifier.size(14.dp));Spacer(Modifier.width(4.dp));Text("Replies",color=quiet,style=MaterialTheme.typography.labelMedium)}
+            if(n.kind!="quote")Box{
+                TextButton(onClick={repostMenu=true},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){
+                    MirrorLucideIcon("LRepeat",quiet,Modifier.size(14.dp));Spacer(Modifier.width(4.dp));Text("Repost",color=quiet,style=MaterialTheme.typography.labelMedium)}
+                DropdownMenu(expanded=repostMenu,onDismissRequest={repostMenu=false}){
+                    DropdownMenuItem(text={Text("Repost")},onClick={repostMenu=false;compose(UpdateTarget(UpdatePublicationKind.Repost,root))})
+                    DropdownMenuItem(text={Text("Quote")},onClick={repostMenu=false;compose(UpdateTarget(UpdatePublicationKind.Quote,root))})
+                }
+            }
+        };Spacer(Modifier.width(8.dp))
+        TextButton(onClick={act(UpdateSignal.Nod,!n.nodded)},enabled=canAct,modifier=Modifier
+            .semantics { stateDescription=if(n.nodded)"Privately nodded" else "Not nodded" }) {
+            Text(if(n.nodded)"Nodded" else "Nod",color=if(n.nodded)primary else quiet)
+            Spacer(Modifier.width(5.dp));Canvas(Modifier.size(14.dp)) {val s=size.width;val c=if(n.nodded) primary else quiet
+                val path=Path().apply {moveTo(.09f*s,.46f*s);quadraticBezierTo(.34f*s,.44f*s,.47f*s,.66f*s);lineTo(.91f*s,.16f*s)}
+                drawPath(path,c,style=Stroke(1.25.dp.toPx()));drawLine(c,Offset(.22f*s,.82f*s),Offset(.60f*s,.82f*s),1.dp.toPx())}
+        }}
+        n.followedReply?.let { r->
+            Row(Modifier.padding(bottom=8.dp),verticalAlignment=Alignment.Top){
+                MirrorLucideIcon("LCornerDownRight",quiet,Modifier.padding(top=3.dp).size(13.dp));Spacer(Modifier.width(7.dp))
+                Column {
+                    Row{Text(r.name,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelMedium); Text(" replied",style=MaterialTheme.typography.labelMedium,color=quiet)}
+                    Text(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""},style=MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        }
+    }
+}
+@Composable private fun postmarkCopper()=if(isSystemInDarkTheme()) Color(0xFFD9A17D) else Color(0xFF8B4928)
+@Composable private fun PostmarkFold(active:Boolean) {
+    val c=if(active)postmarkCopper() else MaterialTheme.colorScheme.outline.copy(alpha=.5f)
+    Canvas(Modifier.size(15.dp).clearAndSetSemantics {}) {
+        val s=size.width;val p=Path().apply{moveTo(0f,0f);lineTo(s*.22f,0f);lineTo(s,s*.79f);lineTo(s,s);lineTo(s*.9f,s*.79f);
+            lineTo(s*.52f,s*.79f);quadraticBezierTo(s*.22f,s*.79f,s*.22f,s*.52f);lineTo(s*.22f,0f)}
+        if(active)drawPath(p,c.copy(alpha=.32f));drawPath(p,c,style=Stroke(.8.dp.toPx()))
+    }
+}
+@Composable
+private fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
+    var index by remember(items.map{it.id}){mutableIntStateOf(0)}
+    val media=items[index]; val poster=media.mime=="video/mp4"
+    var attempt by remember(media.id){mutableIntStateOf(0)}
+    var failed by remember(media.id,attempt){mutableStateOf(false)}
+    val picture by produceState<Pair<String,androidx.compose.ui.graphics.ImageBitmap>?>(null,reader,media.id,attempt) {
+        value=null
+        if(poster && !media.hasPoster){failed=true;return@produceState}
+        val bytes=reader.updatePicture(media.id,media.mime,poster).getOrNull()
+        val image=bytes?.let { withContext(Dispatchers.Default) {
+            val opt=BitmapFactory.Options().apply{inJustDecodeBounds=true}
+            BitmapFactory.decodeByteArray(it,0,it.size,opt)
+            if(opt.outWidth !in 1..6000 || opt.outHeight !in 1..6000 || opt.outWidth.toLong()*opt.outHeight>16_000_000L) null
+            else { var sample=1;while(maxOf(opt.outWidth,opt.outHeight)/sample>1500) sample*=2
+                BitmapFactory.decodeByteArray(it,0,it.size,BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap() }
+        } }
+        if(reader.attachmentSessionKey()!=null){value=image?.let { media.id to it };failed=image==null}
+    }
+    val bitmap=picture?.takeIf{it.first==media.id}?.second
+    bitmap?.let { img -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFF101012))
+        .aspectRatio((img.width.toFloat()/img.height).coerceAtLeast(.82f)),contentAlignment=Alignment.Center){
+        Image(img,contentDescription=media.description.ifBlank{if(poster)"Video preview" else "Photo"},modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
+    } }
+    if(bitmap==null) { if(failed) TextButton(onClick={attempt++}){Text("Picture unavailable · Retry")} else LinearProgressIndicator(Modifier.fillMaxWidth()) }
+    if(poster) Text("Video preview",style=MaterialTheme.typography.labelSmall)
+    if(items.size>1) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.End) {
+        TextButton(enabled=index>0,onClick={index--}){Text("Previous",style=MaterialTheme.typography.labelSmall)}
+        Text("%02d / %02d".format(index+1,items.size),Modifier.clip(RoundedCornerShape(5.dp))
+            .background(postmarkCopper().copy(alpha=.16f)).padding(horizontal=7.dp,vertical=3.dp),style=MaterialTheme.typography.labelSmall)
+        TextButton(enabled=index+1<items.size,onClick={index++}){Text("Next",style=MaterialTheme.typography.labelSmall)}
+    }
+}
+
+@Composable
+private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
+    val mediaKey=a.id+":"+(a.avatar?:"")
+    val current by produceState<Pair<String,androidx.compose.ui.graphics.ImageBitmap>?>(null,reader,mediaKey){
+        value=null
+        val path=a.avatar ?: return@produceState
+        val b=reader.readProfileAvatar(a.id,path).getOrNull()?:return@produceState
+        val bm=withContext(Dispatchers.Default){
+            val bounds=BitmapFactory.Options().apply{inJustDecodeBounds=true};BitmapFactory.decodeByteArray(b,0,b.size,bounds)
+            if(bounds.outWidth<1 || bounds.outHeight<1 || bounds.outWidth.toLong()*bounds.outHeight>16_000_000L) null
+            else{var sample=1;while(maxOf(bounds.outWidth,bounds.outHeight)/sample>80)sample*=2
+                BitmapFactory.decodeByteArray(b,0,b.size,BitmapFactory.Options().apply{inSampleSize=sample})?.asImageBitmap()}
+        }
+        if(reader.attachmentSessionKey()!=null)value=bm?.let{mediaKey to it}
+    }
+    Box(Modifier.size(18.dp).clip(androidx.compose.foundation.shape.CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),contentAlignment=Alignment.Center){
+        current?.takeIf{it.first==mediaKey}?.second?.let{Image(it,null,Modifier.fillMaxSize(),contentScale=ContentScale.Crop)}
+            ?: Text(a.name.trim().take(1).uppercase(),style=MaterialTheme.typography.labelSmall)
+    }
+}
+
+@Composable
+private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit,onReply:()->Unit){
+    val scope=rememberCoroutineScope();var rows by remember{mutableStateOf(emptyList<UpdateNote>())};var next by remember{mutableStateOf<String?>(null)}
+    var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)};var loaded by remember{mutableStateOf(false)}
+    fun load(before:String?){
+        if(busy)return
+        busy=true;error=null
+        scope.launch{
+            val r=reader.updateDiscussion(root,before)
+            if(reader.attachmentSessionKey()==null)return@launch
+            r.onSuccess{p->rows=if(before==null)p.items else (rows+p.items).distinctBy{it.id};next=p.nextBefore;loaded=true}
+                .onFailure{e->if((e as? PulseApiException)?.status in setOf(401,403,404,410)){rows=emptyList();next=null};error="Replies are unavailable."}
+            busy=false
+        }
+    }
+    LaunchedEffect(root){load(null)}
+    AlertDialog(onDismissRequest=onClose,title={Text("Replies")},text={
+        Column{if(busy)LinearProgressIndicator()
+            error?.let{Text(it);TextButton(onClick={load(next)}){Text("Retry")}}
+            if(loaded && rows.isEmpty() && error==null) Text("No replies yet.")
+            LazyColumn{items(rows,key={it.id}){item->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
+                Text(item.author.name,fontWeight=FontWeight.Bold);if(item.body.isNotEmpty())Text(item.body)
+                if(item.media.isNotEmpty())ReaderMedia(reader,item.media);HorizontalDivider()
+            }};next?.let{before->item{TextButton(enabled=!busy,onClick={load(before)}){Text("Older replies")}}}}
+        }
+    },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(onClick=onReply){Text("Write a reply")}})
+}
+
+@Composable
+private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSent:()->Unit){
+    val scope=rememberCoroutineScope();var value by remember{mutableStateOf("spam")};var busy by remember{mutableStateOf(false)}
+    var error by remember{mutableStateOf<String?>(null)}
+    AlertDialog(onDismissRequest={if(!busy)onClose()},title={Text("Report update")},text={
+        Column{listOf("spam","harassment","inappropriate","scam","other").forEach{reason->Row(verticalAlignment=Alignment.CenterVertically){
+            RadioButton(selected=value==reason,onClick={value=reason},enabled=!busy);Text(reason.replaceFirstChar(Char::uppercase))
+        }};error?.let{Text(it)}}
+    },dismissButton={TextButton(onClick=onClose,enabled=!busy){Text("Cancel")}},confirmButton={
+        TextButton(enabled=!busy,onClick={busy=true;scope.launch{
+            reader.updateReport(id,value).onSuccess{onSent()}.onFailure{error="Report was not confirmed."};busy=false
+        }}){Text("Send report")}
+    })
+}
+
+@Composable
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit) {
+    val scope=rememberCoroutineScope();var catalog by remember{mutableStateOf<List<UpdateTopic>?>(null)}
+    var selected by remember{mutableStateOf(emptySet<String>())}; var problem by remember{mutableStateOf<String?>(null)}
+    var retry by remember{mutableIntStateOf(0)};var saving by remember{mutableStateOf(false)}
+    LaunchedEffect(reader,retry){reader.readUpdateInterests().onSuccess{catalog=it.catalog;selected=it.selected;problem=null}.onFailure{problem="Topics are unavailable."}}
+    AlertDialog(onDismissRequest={if(!saving)onClose()},title={Text("Your interests")},text={
+        Column { problem?.let{Text(it)};if(catalog==null){if(problem==null)LinearProgressIndicator()else TextButton(onClick={retry++}){Text("Retry")}}
+            LazyColumn { items(catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
+                Checkbox(checked=t.id in selected,onCheckedChange={yes->selected=if(yes)selected+t.id else selected-t.id},
+                    enabled=!saving && (t.id in selected || selected.size<25));Text(t.label)
+            } } }
+        }
+    },dismissButton={TextButton(onClick=onClose,enabled=!saving){Text("Cancel")}},confirmButton={
+        TextButton(enabled=!saving && catalog!=null,onClick={saving=true;scope.launch{reader.writeUpdateInterests(selected).onSuccess{onSaved()}.onFailure{problem="Changes were not confirmed."};saving=false}}){Text("Save interests")}
+    })
+}
+@Composable
+private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,onClose:()->Unit,onPosted:()->Unit) {
+    val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
+    var frozen by remember{mutableStateOf(false)};var working by remember{mutableStateOf(false)}
+    val client=remember{UUID.randomUUID().toString()};var error by remember{mutableStateOf<String?>(null)}
+    AlertDialog(onDismissRequest={if(!working)onClose()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
+        Column{if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen)
+            Row{listOf("connections","public").forEach{a->TextButton(enabled=!frozen,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
+            error?.let{Text(it)}
+        }
+    },dismissButton={TextButton(onClick=onClose,enabled=!working){Text("Close")}},confirmButton={
+        TextButton(enabled=!working && (body.isNotBlank() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
+            working=true;frozen=true
+            scope.launch{reader.publishTextUpdate(client,body,audience,target).onSuccess{onPosted()}.onFailure{error="Publication wasn’t confirmed. Retry sends the same update."};working=false}
+        }){Text(if(frozen)"Retry" else if(target.kind==UpdatePublicationKind.Repost)"Repost" else "Post")}
+    })
+}

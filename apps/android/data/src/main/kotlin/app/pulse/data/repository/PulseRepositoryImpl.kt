@@ -11521,6 +11521,32 @@ class PulseRepositoryImpl constructor(
     private fun <T> membershipUnavailable(): Result<T> =
         Result.failure(IllegalStateException("Reopen membership on the original signed-in gateway."))
 
+    override fun boundUpdateReader(): PulseRepository? {
+        val signed = captureSignedGateway() ?: return null
+        val owner = signed.account.owner
+        fun active() = foregroundProcess() && signedGatewayCurrent(signed)
+        suspend fun <T> use(request: suspend (PulseApi) -> PulseResult<T>): Result<T> {
+            if (!active()) return Result.failure(IllegalStateException("Updates session changed."))
+            val reply = inSignedGateway(signed) { bound ->
+                if (active()) request(bound) else PulseResult.Failure(PulseResult.Failure.Kind.FORBIDDEN, "Updates session changed.")
+            }
+            return if (active()) signedGatewayResult(reply) else Result.failure(IllegalStateException("Updates session changed."))
+        }
+        return object : PulseRepository by this@PulseRepositoryImpl {
+            override fun attachmentSessionKey(): String? = signed.account.epoch.takeIf { active() }
+            override suspend fun readUpdates(window: app.pulse.protocol.UpdateWindow): Result<app.pulse.protocol.UpdatePage> = use { it.readUpdates(owner, window) }
+            override suspend fun updatesWaiting(head:String) = use { it.updatesWaiting(owner,head) }
+            override suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> = use { it.markUpdate(owner, post, signal, enabled) }
+            override suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> = use { it.updatePicture(id, mime, poster) }
+            override suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> = use { it.readUpdateInterests() }
+            override suspend fun writeUpdateInterests(topics: Set<String>): Result<Unit> = use { it.writeUpdateInterests(topics) }
+            override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
+            override suspend fun updateReport(post:String,reason:String) = use{it.updateReport(post,reason)}
+            override suspend fun readProfileAvatar(subject:String?,path:String) = use{it.downloadReviewedProfileAvatar(owner,subject,path)}
+            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target) }
+        }
+    }
+
     override fun boundNativeCommunities(): PulseRepository? {
         val signed = captureSignedGateway() ?: return null
         val owner = signed.account.owner

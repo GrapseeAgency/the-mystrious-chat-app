@@ -390,7 +390,7 @@ struct RootView: View {
     private var tabPanels: some View {
         ZStack {
             if updatesOpen {
-                Color.clear.frame(maxWidth: .infinity, maxHeight: .infinity).accessibilityHidden(true)
+                UpdatesReaderView(session: session).id(session.sessionGeneration)
             } else {
                 switch tab {
                 case .chats:

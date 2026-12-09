@@ -1,0 +1,85 @@
+import Foundation
+
+enum UpdateLane: String, CaseIterable, Identifiable {
+    case forYou = "for-you", following
+    var id: Self { self }
+    var label: String { self == .forYou ? "For You" : "Following" }
+}
+private extension String {
+    var updateIdentifier: Bool {
+        !isEmpty && utf8.count <= 128 && utf8.allSatisfy {
+            (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95
+        }
+    }
+}
+struct UpdateWindow: Equatable {
+    let lane: UpdateLane
+    var snapshot: String? = nil, after: Int? = nil, before: String? = nil, anchor: String? = nil
+    func path() throws -> String {
+        guard snapshot?.updateIdentifier != false, anchor?.updateIdentifier != false,
+              before.map({ s in !s.isEmpty && s.utf8.allSatisfy { (48...57).contains($0) } && (Int64(s) ?? 0) > 0 }) != false,
+              after.map({(0...300).contains($0)}) != false,
+              anchor == nil || (after == nil && before == nil),
+              lane == .forYou ? (before == nil && (snapshot == nil) == (after == nil && anchor == nil)) : (snapshot == nil && after == nil)
+        else { throw PulseAPIClient.Failure(kind: .validation, message: "Reading position is invalid.") }
+        var p = "/api/v2/updates/feed?mode=" + lane.rawValue
+        if let snapshot { p += "&snapshot=" + snapshot }; if let after { p += "&after=" + String(after) }
+        if let before { p += "&before=" + before }; if let anchor { p += "&anchor=" + anchor }
+        return p
+    }
+}
+struct UpdateAuthor: Decodable { let id, name: String; let username: String?; let avatar:String? }
+struct UpdateAttachment: Decodable, Identifiable { let id, mime, description: String; let hasPoster: Bool }
+struct UpdateOriginal: Decodable { let id, body: String; let audience,createdAt:String?; let author: UpdateAuthor; let media: [UpdateAttachment] }
+struct UpdateReplyHint: Decodable { let id, name, body: String; let mediaCount: Int }
+struct UpdateNote: Decodable, Identifiable {
+    let id, kind, audience, body, createdAt: String
+    let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?
+    let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?
+}
+struct UpdatePage: Decodable {
+    let viewerId, mode: String; let items: [UpdateNote]; let snapshot, nextBefore, anchorId: String?
+    let nextAfter, anchorIndex: Int?
+    func checked(for owner: String, request: UpdateWindow) throws -> Self {
+        let firstBefore = request.before.flatMap(Int64.init) ?? Int64.max
+        guard !owner.isEmpty, viewerId == owner, mode == request.lane.rawValue, items.count <= 30,
+              Set(items.map(\.id)).count == items.count, items.allSatisfy({ $0.id.updateIdentifier && ["public","connections"].contains($0.audience) }),
+              request.lane == .forYou ? (snapshot?.updateIdentifier == true && (request.snapshot == nil || snapshot == request.snapshot) && nextBefore == nil &&
+                    nextAfter.map({$0 > (request.after ?? 0) && $0 <= 300}) != false) :
+                    (snapshot == nil && nextAfter == nil && nextBefore.map({ s in Int64(s).map({ $0 > 0 && $0 < firstBefore }) == true }) != false),
+              request.anchor == nil ? (anchorId == nil && anchorIndex == nil) :
+                    (anchorId == request.anchor && anchorIndex.map({ items.indices.contains($0) && items[$0].id == anchorId }) == true)
+        else { throw PulseAPIClient.Failure(kind: .validation, message: "Reading position could not be confirmed.") }
+        return self
+    }
+    var continuation: UpdateWindow? {
+        if mode == "for-you", let nextAfter, let snapshot { return UpdateWindow(lane: .forYou, snapshot: snapshot, after: nextAfter) }
+        if mode == "following", let nextBefore { return UpdateWindow(lane: .following, before: nextBefore) }
+        return nil
+    }
+}
+enum UpdateSignal: String { case nod, save, notInterested = "not-interested" }
+struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
+struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }
+struct UpdateTopic: Decodable, Identifiable { let id, label: String }
+
+struct UpdateDiscussion: Decodable {
+    let viewerId,rootId:String
+    let items:[UpdateNote]; let nextBefore:String?
+    func checked(owner:String,root:String,before:String?) throws -> Self {
+        guard viewerId==owner,rootId==root,items.count<=30,Set(items.map(\.id)).count==items.count,
+              items.allSatisfy({$0.kind=="reply" && $0.id.updateIdentifier}),
+              nextBefore.map({num in Int64(num).map({$0>0 && $0<(before.flatMap(Int64.init) ?? Int64.max)})==true}) != false else {
+            throw PulseAPIClient.Failure(kind:.validation,message:"Replies could not be confirmed.")
+        }
+        return self
+    }
+}
+enum UpdatePublicationKind:String {case post,reply,quote,repost}
+struct UpdateTarget: Identifiable, Equatable {
+    let kind:UpdatePublicationKind; var post:String?=nil
+    var id:String {kind.rawValue+":"+(post ?? "")}
+    var title:String {switch kind{case .post:return "Write an update";case .reply:return "Reply";case .quote:return "Quote update";case .repost:return "Repost"}}
+}
+
+struct UpdatePublication: Decodable { let id: String; let replayed: Bool }

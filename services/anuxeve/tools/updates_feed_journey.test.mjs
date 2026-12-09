@@ -63,8 +63,10 @@ async function publish(actor, body, fields = {}) {
   return { id: receipt.id, payload };
 }
 
-function feed(actor, mode, query = {}) {
-  return call(actor, 'GET', link('/feed', { mode, ...query }), undefined, 200, mode);
+async function feed(actor, mode, query = {}) {
+  const page = await call(actor, 'GET', link('/feed', { mode, ...query }), undefined, 200, mode);
+  assert.equal(page.viewerId, actor.id, 'feed continuation and anchored pages bind to this account');
+  return page;
 }
 
 async function scroll(actor, mode) {
@@ -167,6 +169,15 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const resumed = await feed(viewer, 'following', { anchor });
       assert.equal(resumed.items[resumed.anchorIndex].id, anchor);
       assert.ok(resumed.anchorIndex <= 10);
+      const visibleHead = pages[0].items[0].id;
+      const waiting = h => call(viewer, 'GET', link('/feed/freshness', { head: h }));
+      assert.deepEqual(await waiting(visibleHead), { viewerId: viewer.id, head: visibleHead, count: 0, hasMore: false });
+      await publish(camera, 'Restricted while reading', { audience: 'connections' });
+      assert.equal((await waiting(visibleHead)).count, 0);
+      const fresh = await publish(camera, 'An eligible new post while reading');
+      assert.equal((await waiting(visibleHead)).count, 1);
+      assert.equal(pages[0].items[0].id, visibleHead);
+      assert.equal((await feed(viewer, 'following')).items[0].id, fresh.id);
       assert.ok(!rowIDs(resumed).includes(restricted.id));
     });
 
@@ -194,7 +205,9 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.ok(cold.items.length > 0);
       assert.equal(rowIDs(cold).includes(restricted.id), false);
       const post = await publish(books, 'editable author message');
-      await action(viewer, post.id, 'nod');
+      const nodProof = await call(viewer, 'PUT', '/posts/' + post.id + '/signals/nod?receipt=1', { enabled: true });
+      assert.deepEqual(nodProof, {viewerId: viewer.id, postId: post.id, signal: 'nod', enabled: true});
+      await action(viewer, post.id, 'nod'); // legacy callers still receive 204
       await action(viewer, post.id, 'save');
       const seenByOther = await call(outsider, 'GET', '/posts/' + post.id);
       assert.equal(seenByOther.nodded, false);
@@ -262,6 +275,7 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
         method: 'HEAD', headers: { Authorization: 'Bearer ' + viewer.token }, signal: AbortSignal.timeout(7000),
       });
       assert.equal(head.status, 200);
+      assert.equal(head.headers.get('X-Anuxeve-Update-Media'), media.id);
       assert.equal(Number(head.headers.get('content-length')), staged.items[0].byteLength);
       assert.equal(await head.text(), '');
       const edited = await call(camera, 'PUT', '/posts/' + post.id + '/text', {
@@ -278,7 +292,13 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const subject = await publish(camera, 'original for the discussion');
       const reply = await publish(books, 'followed reader reply', { kind: 'reply', parentId: subject.id });
       const quote = await publish(viewer, 'quote with a separate caption', { kind: 'quote', originalId: subject.id });
+      const projectedSource = (await call(viewer, 'GET', '/posts/' + quote.id)).original;
+      const originalSource = await call(viewer, 'GET', '/posts/' + subject.id);
+      assert.equal(projectedSource.id, subject.id);
+      assert.equal(projectedSource.audience, originalSource.audience);
+      assert.equal(projectedSource.createdAt, originalSource.createdAt);
       const latest = await call(viewer, 'GET', '/posts/' + subject.id + '/replies');
+      assert.equal(latest.viewerId, viewer.id); assert.equal(latest.rootId, subject.id);
       assert.deepEqual(rowIDs(latest), [reply.id]);
       const relevant = await call(viewer, 'GET', '/posts/' + subject.id + '/replies?order=relevant');
       assert.deepEqual(rowIDs(relevant), [reply.id]);
