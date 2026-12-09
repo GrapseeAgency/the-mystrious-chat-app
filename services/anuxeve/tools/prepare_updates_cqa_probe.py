@@ -46,7 +46,7 @@ def hash_order(*parts):
     return hashlib.sha256("\0".join(parts).encode()).digest()
 
 
-def domain_cases(root, manifest, domain, case_count, skip_usable):
+def domain_cases(root, manifest, domain, case_count, skip_usable, retrieval_probe):
     query_file = verified_input(root, manifest, domain, "queries")
     qrels_file = verified_input(root, manifest, domain, "qrels")
     corpus_file = verified_input(root, manifest, domain, "corpus")
@@ -82,13 +82,16 @@ def domain_cases(root, manifest, domain, case_count, skip_usable):
         available = set(candidates) - relevant - {key}
         # Half deliberately difficult topical distractors, half fixed same-domain
         # distractors. Unjudged documents are never declared irrelevant.
-        hard = sorted(available, key=lambda cid: (-len(candidates[cid][1] & cue_terms), hash_order(key, cid)))[:32]
-        rest = sorted(available - set(hard), key=lambda cid: hash_order("random", key, cid))[:32]
+        hard_count, random_count = (64, 216) if retrieval_probe else (32, 32)
+        hard = sorted(available, key=lambda cid: (-len(candidates[cid][1] & cue_terms), hash_order(key, cid)))[:hard_count]
+        rest = sorted(available - set(hard), key=lambda cid: hash_order("random", key, cid))[:random_count]
         ordered = sorted(set(hard) | set(rest) | relevant, key=lambda cid: hash_order("order", key, cid))
         row = {"domain": domain, "aliases": aliases, "items": [
             {"text": candidates[cid][0], "matched": cid in relevant} for cid in ordered
         ]}
-        if skip_usable:
+        if retrieval_probe:
+            row["retrievalProbe"] = True
+        elif skip_usable:
             row["queryTerms"] = sorted(cue_terms, key=lambda t: (counts[t], t))[:16]
         results.append(row)
         if len(results) == case_count:
@@ -103,18 +106,21 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--cases-per-domain", type=int, default=12, choices=range(1, 25))
-    parser.add_argument("--skip-usable", type=int, default=0, choices=(0, 12),
+    parser.add_argument("--skip-usable", type=int, default=0, choices=(0, 12, 28),
                         help="Use disjoint query groups after the fixed first experiment")
+    parser.add_argument("--retrieval-probe", action="store_true")
     args = parser.parse_args()
+    if args.retrieval_probe and (args.skip_usable != 28 or args.cases_per_domain > 12):
+        parser.error("the retrieval probe needs its frozen disjoint slice and at most 12 groups per domain")
     manifest_bytes = (args.inputs / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     data, provenance = [], {}
     for domain in DOMAINS:
-        cases, qrel_sha = domain_cases(args.inputs, manifest, domain, args.cases_per_domain, args.skip_usable)
+        cases, qrel_sha = domain_cases(args.inputs, manifest, domain, args.cases_per_domain, args.skip_usable, args.retrieval_probe)
         data.extend(cases)
         provenance[domain] = qrel_sha
     payload = (json.dumps(data, separators=(",", ":"), ensure_ascii=True) + "\n").encode()
-    if len(payload) >= 4 << 20:
+    if len(payload) >= (12 if args.retrieval_probe else 4) << 20:
         raise ValueError("Preparation would exceed the Go harness limit")
     with args.destination.open("xb") as f:
         f.write(payload)

@@ -17,28 +17,36 @@ import (
 )
 
 type externalRankCase struct {
-	Domain     string
-	Aliases    []string
-	QueryTerms []string
-	Items      []struct {
+	Domain         string
+	Aliases        []string
+	QueryTerms     []string
+	RetrievalProbe bool
+	Items          []struct {
 		Text    string
 		Matched bool
 	}
 }
 
 type externalRankTotals struct {
-	Cases              int
-	KnownTargets       int
-	RetrievedTargets   int
-	RulesTop10Hits     int
-	CandidateTop10Hits int
-	RulesRR10          float64
-	CandidateRR10      float64
-	SpecificityCases   int
-	SpecificityHits    int
-	SpecificityRR10    float64
-	SpecificityWins    int
-	SpecificityLosses  int
+	Cases                  int
+	KnownTargets           int
+	RetrievedTargets       int
+	RulesTop10Hits         int
+	CandidateTop10Hits     int
+	RulesRR10              float64
+	CandidateRR10          float64
+	SpecificityCases       int
+	SpecificityHits        int
+	SpecificityRR10        float64
+	SpecificityWins        int
+	SpecificityLosses      int
+	RetrievalCases         int
+	BaselineLexicalTargets int
+	ProbeLexicalTargets    int
+	BaselinePoolTargets    int
+	ProbePoolTargets       int
+	ProbeTop10Hits         int
+	ProbeRR10              float64
 }
 
 func externalRankPlace(ids []string, target map[string]bool) float64 {
@@ -65,7 +73,7 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer f.Close()
-	raw, err := io.ReadAll(io.LimitReader(f, 4<<20))
+	raw, err := io.ReadAll(io.LimitReader(f, 12<<20))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -83,7 +91,7 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 	}
 	stats := map[string]*externalRankTotals{}
 	for n, one := range cases {
-		if len(one.Items) < 20 || len(one.Items) > 120 || len(one.Aliases) == 0 || len(one.Aliases) > 3 {
+		if len(one.Items) < 20 || len(one.Items) > 320 || !one.RetrievalProbe && len(one.Items) > 120 || len(one.Aliases) == 0 || len(one.Aliases) > 3 {
 			t.Fatal("invalid case shape")
 		}
 		f := runExternalRankCase(t, db, n, one, model)
@@ -104,17 +112,27 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.SpecificityRR10 += f.SpecificityRR10
 			s.SpecificityWins += f.SpecificityWins
 			s.SpecificityLosses += f.SpecificityLosses
+			s.RetrievalCases += f.RetrievalCases
+			s.BaselineLexicalTargets += f.BaselineLexicalTargets
+			s.ProbeLexicalTargets += f.ProbeLexicalTargets
+			s.BaselinePoolTargets += f.BaselinePoolTargets
+			s.ProbePoolTargets += f.ProbePoolTargets
+			s.ProbeTop10Hits += f.ProbeTop10Hits
+			s.ProbeRR10 += f.ProbeRR10
 		}
 	}
 	for _, s := range stats {
 		s.RulesRR10 /= float64(s.Cases)
 		s.CandidateRR10 /= float64(s.Cases)
+		if s.RetrievalCases != 0 {
+			s.ProbeRR10 /= float64(s.RetrievalCases)
+		}
 		if s.SpecificityCases != 0 {
 			s.SpecificityRR10 /= float64(s.SpecificityCases)
 		}
 	}
 	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
-		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "byDomain": stats})
+		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -196,6 +214,29 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 	alternative, err := selectUpdatesSlate(ctx, candidate, 10)
 	if err != nil {
 		t.Fatal(err)
+	}
+	if one.RetrievalProbe {
+		out.RetrievalCases = 1
+		out.BaselineLexicalTargets = externalLexicalTargets(rows, target)
+		out.BaselinePoolTargets = out.RetrievedTargets
+		added, err := loadExternalLexicalProbe(ctx, tx)
+		if err != nil {
+			t.Fatalf("case %d alternative retrieval: %v", n, err)
+		}
+		for _, row := range added {
+			if target[row.id] {
+				out.ProbePoolTargets++
+			}
+		}
+		out.ProbeLexicalTargets = externalLexicalTargets(added, target)
+		probe, err := selectUpdatesSlate(ctx, added, 10)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out.ProbeRR10 = externalRankPlace(probe, target)
+		if out.ProbeRR10 > 0 {
+			out.ProbeTop10Hits = 1
+		}
 	}
 	out.RulesRR10 = externalRankPlace(control, target)
 	out.CandidateRR10 = externalRankPlace(alternative, target)
