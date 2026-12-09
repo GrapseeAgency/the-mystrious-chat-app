@@ -98,7 +98,9 @@ internal fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
             }
         }
     }
-    DisposableEffect(lifecycle, id, content) {
+    // A preference change replaces the remembered cue. Bind the observer to
+    // that same generation so backgrounding cancels the currently playing note.
+    DisposableEffect(lifecycle, id, content, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
             if (!active) cue = null
