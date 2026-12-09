@@ -25,7 +25,8 @@ class PrivateNoteTest {
     }
     @Test fun onlyAnExactLiveInteractionMayArmAndOpaqueMetadataStaysCovered() {
         for (kind in listOf("magic", "explosive", "emoji_burst", "whisperline")) {
-            val accepted = note.copy(payload = """{"effect":"$kind"}""")
+            val accepted = note.copy(body = if (kind == "emoji_burst") "Prism" else note.body,
+                payload = """{"effect":"$kind"}""")
             assertNull(accepted.unavailableInteraction(100))
             for (withheld in listOf(accepted.copy(id = "local_1"), accepted.copy(authorId = "mask_retired"),
                 accepted.copy(deletedAt = "now"), accepted.copy(viewOnce = true), accepted.copy(filePath = "/file"),
@@ -39,4 +40,22 @@ class PrivateNoteTest {
         }
         assertNull(note.copy(payload = null, body = "long ".repeat(1000)).unavailableInteraction(100))
     }
+    @Test fun incompatibleCarriersCannotActivateAnInteractionOrExposeAnOrdinaryFallback() {
+        for (marker in listOf("whisperline", "magic", "explosive", "emoji_burst")) {
+            val normal = note.copy(body = if (marker == "emoji_burst") "Drift" else note.body,
+                payload = """{"effect":"$marker"}""")
+            for (mixed in listOf(normal.copy(kind = Message.Kind.IMAGE), normal.copy(kind = Message.Kind.SYSTEM),
+                normal.copy(poll = PollInfo("p", "Question")), normal.copy(authorId = "system"),
+                normal.copy(conversationId = ""))) {
+                assertNotNull(mixed.unavailableInteraction(100))
+                assertFalse(mixed.mayPresentWhisperline("room", 100))
+                assertFalse(mixed.mayPrepareForward(100))
+            }
+        }
+        assertNotNull(note.copy(body = "ordinary caption", payload = """{"effect":"emoji_burst"}""").unavailableInteraction(100))
+        assertNull(PulseWave7Logic.interactionPreview("location", """{"lat":1,"lng":2}"""))
+        assertNull(PulseWave7Logic.interactionPreview("sticker", "x".repeat(4_096)))
+        assertNull(PulseWave7Logic.interactionPreview("image", """{"effect":"unrelated"}"""))
+    }
+
 }

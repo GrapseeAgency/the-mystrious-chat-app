@@ -29,12 +29,13 @@ final class WhisperlinePresentationTests: XCTestCase {
         let now = Date(timeIntervalSince1970: 40)
         for kind in ["magic", "explosive", PulseEmojiBurstStyle.wire, "whisperline"] {
             let valid = "{\"effect\":\"\(kind)\"}"
-            XCTAssertNil(try note(["payload": valid]).unavailableInteraction(now: now))
+            let content = kind == PulseEmojiBurstStyle.wire ? "Prism" : "private note"
+            XCTAssertNil(try note(["payload": valid, "content": content]).unavailableInteraction(now: now))
             let variants: [[String: Any]] = [["id": "local_1"], ["senderId": "mask_retired"], ["anon": true],
                 ["viewOnce": true], ["expiresAt": "1970-01-01T00:00:40Z"], ["deletedAt": "2026-12-09T00:00:01Z"],
                 ["filePath": "/file"], ["payload": "{\"effect\":\"\(kind)\",\"extra\":1}"]]
             for variant in variants {
-                let fields = ["payload": valid as Any].merging(variant, uniquingKeysWith: { _, new in new })
+                let fields = ["payload": valid as Any, "content": content as Any].merging(variant, uniquingKeysWith: { _, new in new })
                 XCTAssertNotNil(try note(fields).unavailableInteraction(now: now))
             }
         }
@@ -43,4 +44,24 @@ final class WhisperlinePresentationTests: XCTestCase {
             XCTAssertEqual(WireChatMessage.interactionPreview(kind: "text", payload: opaque), "Message details unavailable")
         }
     }
+    func testContradictoryCarriersCannotActivateAnInteractionAndOrdinaryMediaKeepsItsOwnFormat() throws {
+        let now = Date(timeIntervalSince1970: 40)
+        let variants: [[String: Any]] = [["kind": "image"], ["kind": "system"], ["senderId": "system"],
+            ["poll": ["id": "p", "question": "Question"]], ["conversationId": ""]]
+        for marker in ["whisperline", "magic", "explosive", PulseEmojiBurstStyle.wire] {
+            let valid = "{\"effect\":\"\(marker)\"}"
+            for variant in variants {
+                let fields: [String: Any] = ["payload": valid, "content": marker == PulseEmojiBurstStyle.wire ? "Drift" : "note"]
+                let mixed = try note(fields.merging(variant, uniquingKeysWith: { _, new in new }))
+                XCTAssertNotNil(mixed.unavailableInteraction(now: now))
+                XCTAssertFalse(mixed.mayPresentWhisperline(inPrivateConversation: "room", now: now))
+                XCTAssertFalse(mixed.mayPrepareForward(now: now))
+            }
+        }
+        XCTAssertNotNil(try note(["payload": #"{"effect":"emoji_burst"}"#, "content": "ordinary caption"]).unavailableInteraction(now: now))
+        XCTAssertNil(WireChatMessage.interactionPreview(kind: "location", payload: #"{"lat":1,"lng":2}"#))
+        XCTAssertNil(WireChatMessage.interactionPreview(kind: "sticker", payload: String(repeating: "x", count: 4096)))
+        XCTAssertNil(WireChatMessage.interactionPreview(kind: "image", payload: #"{"effect":"unrelated"}"#))
+    }
+
 }

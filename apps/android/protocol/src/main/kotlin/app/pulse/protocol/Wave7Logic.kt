@@ -168,11 +168,14 @@ object PulseWave7Logic {
     /** Reading a label must not enable an interaction. An uninspectable text payload has
      * no right to disclose the body as a plain fallback; ordinary long text has no payload. */
     fun declaredInteraction(kind: String, raw: String?): String? {
-        if (!kind.equals("text", ignoreCase = true) || raw.isNullOrEmpty()) return null
-        if (raw.length > 2048) return "unreadable"
-        val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return "unreadable"
+        if (raw.isNullOrEmpty()) return null
+        // Non-text kinds have their own payload formats. Preserve those unless they positively
+        // declare one of our four text-only interactions, in which case the row is contradictory.
+        val opaque = if (kind.equals("text", ignoreCase = true)) "unreadable" else null
+        if (raw.length > 2048 || raw.toByteArray(Charsets.UTF_8).size > 2048) return opaque
+        val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return opaque
         val value = root["effect"] ?: return null
-        val marker = (value as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return "unreadable"
+        val marker = (value as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return opaque
         return when (marker) { "magic", "whisperline", "explosive", "emoji_burst" -> marker; else -> null }
     }
 

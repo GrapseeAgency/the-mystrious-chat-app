@@ -97,7 +97,8 @@ extension WireChatMessage {
     }
 
     func confirmsInteraction(_ effect: String) -> Bool {
-        kind == "text" && deletedAt == nil && viewOnce != true && mask == nil &&
+        kind == "text" && !conversationId.isEmpty && !senderId.isEmpty && senderId != "system" &&
+            poll == nil && deletedAt == nil && viewOnce != true && mask == nil &&
             imagePath == nil && filePath == nil && audioPath == nil && fileName == nil &&
             Self.receiptBoundEffect(payload) == effect
     }
@@ -110,13 +111,16 @@ extension WireChatMessage {
     }
 
     static func declaredInteraction(kind: String, payload: String?) -> String? {
-        guard kind == "text", let payload, !payload.isEmpty else { return nil }
-        guard payload.utf8.count <= 2048 else { return "unreadable" }
+        guard let payload, !payload.isEmpty else { return nil }
+        // Ordinary attachments have independent payload formats. Only a positive, recognized
+        // text-only marker on such rows conflicts with that kind.
+        let opaque: String? = kind == "text" ? "unreadable" : nil
+        guard payload.utf8.count <= 2048 else { return opaque }
         guard let shape = (try? JSONSerialization.jsonObject(with: Data(payload.utf8))) as? [String: Any] else {
-            return "unreadable"
+            return opaque
         }
         guard let value = shape["effect"] else { return nil }
-        guard let marker = value as? String else { return "unreadable" }
+        guard let marker = value as? String else { return opaque }
         return ["whisperline", "magic", "explosive", PulseEmojiBurstStyle.wire].contains(marker) ? marker : nil
     }
 

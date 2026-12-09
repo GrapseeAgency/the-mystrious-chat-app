@@ -3887,7 +3887,12 @@ private fun MessageRow(
     val system = message.kind == Message.Kind.SYSTEM || message.authorId == "system"
 
     Column(modifier = modifier.fillMaxWidth().roomDeliveryInk(deliveryCue), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
-        if (system) {
+        // A mixed protected row must not mount a poll, attachment, system label or its actions.
+        if (!message.isDeleted) message.unavailableInteraction()?.let {
+            Text(it, style = MaterialTheme.typography.bodySmall)
+            return@Column
+        }
+        if (system && !message.isDeleted) {
             // EMB: system rows are centered 11sp white 40% on the backdrop.
             Box(
                 Modifier.fillMaxWidth(),

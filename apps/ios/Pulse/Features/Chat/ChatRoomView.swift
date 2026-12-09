@@ -3703,7 +3703,11 @@ struct BubbleView: View {
 
     var body: some View {
         VStack(alignment: mine ? .trailing : .leading, spacing: 2) {
-            if isSystem {
+            // Block contradictory protected rows before system content, queued media, polls,
+            // lightboxes, quotes, or gesture handlers can be mounted for them.
+            if !isDeleted, let unavailable = message.unavailableInteraction() {
+                Text(unavailable).font(.footnote)
+            } else if isSystem && !isDeleted {
                 CapsuleLabel(message.content)
                     .padding(.vertical, 4)
             } else {
@@ -3876,8 +3880,7 @@ struct BubbleView: View {
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
                 let effect = WireChatMessage.receiptBoundEffect(message.payload)
-                if let unavailable = message.unavailableInteraction() { Text(unavailable).font(.footnote) }
-                else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                     if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
                         AnuxeveWhisperlineView(content: message.content)
                             .id(message.id + ":" + (message.editedAt ?? ""))
