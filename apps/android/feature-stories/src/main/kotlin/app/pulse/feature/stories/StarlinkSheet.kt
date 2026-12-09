@@ -31,6 +31,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.pulse.protocol.StarlinkGraph
@@ -212,18 +214,78 @@ fun StoryConstellationSheet(
                 })
                 val destinations=g.nodes.filter{it.id!=storyId && (it.id in available || g.linked(storyId,it.id))}.map{it.id}.toSet()
                 val topology = g.nodes.map { it.id } to g.edges.toSet()
-                androidx.compose.runtime.key(g.storyId, ownerFence, candidateCursor, topology) {
+                androidx.compose.runtime.key(g.storyId, ownerFence, g.canEdit, candidateCursor, topology) {
                     var trace by remember { androidx.compose.runtime.mutableIntStateOf(0) }
                     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
-                    val controls = !reduced && !busy && opening == null && g.edges.isNotEmpty()
+                    val chart = remember { StarMapLayout.place(g.storyId, topology.first, g.edges) }
+                    var selected by remember { mutableStateOf<String?>(null) }
+                    var sightAt by remember { mutableStateOf<Long?>(null) }
+                    val enabled = !busy && opening == null
+                    val raised = LocalPulseHighContrast.current
+                    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
+                    val focus = selected?.takeIf { enabled && it in chart.points }
+                    val route = remember(chart, focus) { focus?.let { StarMapLayout.route(chart, g.storyId, it) }.orEmpty() }
+                    val controls = focus == null && !reduced && enabled && g.edges.isNotEmpty()
                     val gestures by app.pulse.ui.media.MagicGestureDeviceSettings.observe()
-                    fun mayTrace(): Boolean {
+                    fun samePage(): Boolean {
                         val fresh = freshGraph() ?: return false
-                        return controls && fresh.storyId == g.storyId && fresh.candidateCursor == candidateCursor &&
+                        return !busy && opening == null && fresh.storyId == g.storyId && fresh.viewerId == g.viewerId &&
+                            fresh.canEdit == g.canEdit && fresh.candidateCursor == candidateCursor &&
                             fresh.nodes.map { it.id } == topology.first && fresh.edges.toSet() == topology.second
                     }
-                    StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening == null,
-                        traceRequest = if (controls) trace else 0, onOpen = { open(it) })
+                    fun mayTrace() = controls && samePage()
+                    fun inspect(id: String) {
+                        if (!samePage() || id !in chart.points || selected == id) return
+                        trace = 0
+                        selected = id
+                        sightAt = if (reduced || raised) null else monotonic()
+                    }
+                    // A grant, page or topology change disposes the enclosing key. Quiet mode never
+                    // replays an old selection when it is switched off again.
+                    LaunchedEffect(enabled, reduced, raised, gentle) {
+                        if (!enabled) selected = null
+                        if (!enabled || reduced || raised) sightAt = null
+                    }
+                    if (chart.points.size > 1) TextButton(enabled = enabled, onClick = {
+                        if (focus != null) { selected = null; sightAt = null }
+                        else {
+                            val first = topology.first.firstOrNull { it != g.storyId && g.linked(g.storyId, it) }
+                                ?: topology.first.firstOrNull { it != g.storyId }
+                            if (first != null) inspect(first)
+                        }
+                    }) { Text(if (focus == null) "Inspect links" else "Close inspection") }
+                    StarlinkCanvas(g, chart = chart, available = destinations, pending = opening, enabled = enabled,
+                        traceRequest = if (controls) trace else 0, focus = focus, route = route,
+                        sightAt = if (reduced || raised) null else sightAt, onInspect = { inspect(it) }, onOpen = { open(it) })
+                    if (focus != null) {
+                        val n = g.nodes.indexOfFirst { it.id == focus }
+                        val node = g.nodes[n]
+                        val title = "Star ${n + 1} of ${g.nodes.size}: ${node.label}"
+                        val ordinals = route.map { topology.first.indexOf(it) + 1 }
+                        fun summary(spoken: Boolean) = when {
+                            focus == g.storyId -> "This is the current story."
+                            route.isEmpty() -> "No visible path from the current story on this page."
+                            spoken -> "Route on this page: " + ordinals.joinToString(", ") { "star $it" }
+                            else -> "Route on this page: " + ordinals.joinToString(" → ")
+                        }
+                        Column(Modifier.clearAndSetSemantics {
+                            liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                            contentDescription = "$title. ${summary(true)}"
+                        }) {
+                            Text(title, style = MaterialTheme.typography.titleSmall)
+                            Text(summary(false), style = MaterialTheme.typography.bodyMedium)
+                        }
+                        Text("Tap a star or use the controls to inspect it without opening it.", style = MaterialTheme.typography.bodySmall)
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            OutlinedButton(onClick = { g.nodes.getOrNull(n - 1)?.let { inspect(it.id) } },
+                                enabled = n > 0, modifier = Modifier.weight(1f)) { Text("Previous star") }
+                            OutlinedButton(onClick = { g.nodes.getOrNull(n + 1)?.let { inspect(it.id) } },
+                                enabled = n + 1 < g.nodes.size, modifier = Modifier.weight(1f)) { Text("Next star") }
+                        }
+                        if (focus in destinations) TextButton(onClick = {
+                            if (samePage()) { selected = null; sightAt = null; open(focus) }
+                        }) { Text("Open selected story") }
+                    }
                     if (g.nodes.any { node -> node.id != g.storyId && g.edges.none { it.lowId == node.id || it.highId == node.id } }) {
                         Text("Outlined stars have no visible links on this page.", style = MaterialTheme.typography.bodySmall)
                     }
@@ -276,12 +338,6 @@ fun StoryConstellationSheet(
     }
 }
 
-private fun starPositions(chart: StarMapLayout.Chart, size: Size): Map<String, Offset> {
-    val center = Offset(size.width * .5f, size.height * .5f)
-    val scale = minOf(size.width, size.height) * .45f / 1000f
-    return chart.points.mapValues { (_, p) -> center + Offset(p.x * scale, p.y * scale) }
-}
-
 private fun revealPhase(frame: Float, start: Float, span: Float): Float {
     val t = ((frame - start) / span).coerceIn(0f, 1f)
     return t * t * (3 - 2 * t)
@@ -300,12 +356,14 @@ private fun starFacet(center: Offset, radius: Float) = Path().apply {
 }
 
 @Composable
-private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: String?, enabled: Boolean, traceRequest: Int, onOpen: (String) -> Unit) {
+private fun StarlinkCanvas(g: StarlinkGraph, chart: StarMapLayout.Chart, available: Set<String>, pending: String?,
+                           enabled: Boolean, traceRequest: Int, focus: String?, route: List<String>, sightAt: Long?,
+                           onInspect: (String) -> Unit, onOpen: (String) -> Unit) {
+    val inspectStar by rememberUpdatedState(onInspect)
     val openStory by rememberUpdatedState(onOpen)
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val topology = g.nodes.map { it.id } to g.edges.toSet()
-    val chart = remember(g.storyId, topology) { StarMapLayout.place(g.storyId, topology.first, g.edges) }
     val connected = remember(chart) { chart.strokes.flatMap { listOf(it.from, it.to) }.toSet() }
     val theme = LocalPulseUiTheme.current
     val raised = LocalPulseHighContrast.current
@@ -328,23 +386,24 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
             isFakeBoldText = true
         }
     }
-    Canvas(
+    Box(
         Modifier.fillMaxWidth().height(if (g.nodes.size > 12) 308.dp else 248.dp).clip(RoundedCornerShape(20.dp)).then(chartSurface)
             .semantics { contentDescription = "Constellation of ${g.nodes.size} stories. Accessible story actions are listed below." }
-            .pointerInput(chart, available, enabled, time) {
-                if (!enabled || available.isEmpty()) return@pointerInput
+            .pointerInput(chart, available, enabled, time, focus) {
+                if (!enabled || (available.isEmpty() && focus == null)) return@pointerInput
                 detectTapGestures { hit ->
                     val nodes = starPositions(chart, Size(size.width.toFloat(), size.height.toFloat()))
-                    val nearest = nodes.minByOrNull { (_, center) -> (center - hit).getDistanceSquared() }
-                    val touchRadius = 24.dp.toPx()
-                    if (nearest != null && nearest.key in available &&
-                        (nearest.value - hit).getDistanceSquared() <= touchRadius * touchRadius &&
-                        time.value >= .55f) {
-                        openStory(nearest.key)
-                    }
+                    val hits = nodes.map { (id, point) -> id to (point - hit).getDistance() }.sortedBy { it.second }
+                    val first = hits.firstOrNull() ?: return@detectTapGestures
+                    // An ambiguous overlap never opens a neighboring story. Numbered controls do not guess.
+                    if (first.second > 24.dp.toPx() || hits.getOrNull(1)?.let { it.second - first.second < 2.dp.toPx() } == true)
+                        return@detectTapGestures
+                    if (focus != null) inspectStar(first.first)
+                    else if (first.first in available && time.value >= .55f) openStory(first.first)
                 }
             },
     ) {
+      Canvas(Modifier.matchParentSize()) {
         val t = time.value
         val center = Offset(size.width * .5f, size.height * .5f)
         when {
@@ -364,6 +423,7 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
             drawLine(Brush.linearGradient(listOf(brass, lineInk), a, b), a, end, (if (raised) 2.dp else 1.1.dp).toPx(),
                 StrokeCap.Round, alpha = draw * .9f)
         }
+        engraveSightRoute(route, positions, raised)
         g.nodes.forEachIndexed { i, node ->
             val p = positions[node.id] ?: return@forEachIndexed
             val anchor = node.id == g.storyId
@@ -399,5 +459,7 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
                 canvas.nativeCanvas.drawText((i + 1).toString(), p.x, p.y + r + 12.dp.toPx(), numeral)
             }
         }
+      }
+      if (focus != null) StarlinkSightPlate(chart, focus, route, sightAt, gentle, raised, Modifier.matchParentSize())
     }
 }

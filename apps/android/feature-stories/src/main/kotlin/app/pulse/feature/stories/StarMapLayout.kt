@@ -8,6 +8,30 @@ internal object StarMapLayout {
     data class Point(val x: Int, val y: Int)
     data class Stroke(val from: String, val to: String)
     data class Chart(val points: Map<String, Point>, val strokes: List<Stroke>)
+    /** A shortest route of *shown strokes*. Isolated and unknown stars never acquire a guessed link. */
+    fun route(chart: Chart, root: String, target: String): List<String> {
+        if (root !in chart.points || target !in chart.points) return emptyList()
+        val previous = mutableMapOf(root to root)
+        val queue = ArrayDeque<String>().apply { addLast(root) }
+        // Canonical chart-stroke order also breaks ties between equivalent shortest routes on iOS.
+        val neighbors = chart.points.keys.associateWith { mutableListOf<String>() }
+        for ((a, b) in chart.strokes) {
+            neighbors.getValue(a).add(b)
+            neighbors.getValue(b).add(a)
+        }
+        while (queue.isNotEmpty() && target !in previous) {
+            val from = queue.removeFirst()
+            for (next in neighbors.getValue(from)) if (next !in previous) {
+                previous[next] = from
+                queue.addLast(next)
+            }
+        }
+        if (target !in previous) return emptyList()
+        val reverse = mutableListOf(target)
+        while (reverse.last() != root) reverse.add(previous.getValue(reverse.last()))
+        return reverse.asReversed()
+    }
+
     private val empty = Chart(emptyMap(), emptyList())
     private val origin = Point(0, 0)
 

@@ -641,8 +641,8 @@ private fun ViewerHeader(
                     Icon(PulseIcons.Trash, contentDescription = "Delete status", tint = Color.White, modifier = Modifier.size(20.dp))
                 }
             }
-            HeaderIconButton(onClick = onOpenStarlink) {
-                Text("✧",color=Color(0xFFF2DBA0),fontSize=24.sp,modifier=Modifier.semantics{contentDescription="Starlink constellation"})
+            androidx.compose.material3.IconButton(onClick = onOpenStarlink) {
+                StarlinkEntryMark(app.pulse.ui.LocalPulseHighContrast.current, Modifier.size(24.dp))
             }
             HeaderIconButton(onClick = onClose) {
                 Icon(PulseIcons.X, contentDescription = "Close stories", tint = Color.White, modifier = Modifier.size(22.dp))

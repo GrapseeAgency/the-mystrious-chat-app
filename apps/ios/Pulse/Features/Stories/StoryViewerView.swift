@@ -587,9 +587,8 @@ struct StoryViewerView: View {
                     Button {
                         constellation=StarlinkTarget(id:current.id,author:current.userId)
                     } label: {
-                        Image(systemName:"sparkles").font(.system(size:16,weight:.semibold))
-                            .foregroundStyle(Color(red:0.95,green:0.86,blue:0.63))
-                            .frame(width:38,height:44)
+                        StarlinkEntryMark().frame(width: 24, height: 24)
+                            .frame(width: 44, height: 44).contentShape(Rectangle())
                     }.accessibilityLabel("Starlink constellation")
                     Button {
                         onClose()
@@ -1041,7 +1040,8 @@ private struct StarlinkSheet:View {
                         StarlinkCanvas(graph:g, openable: busy ? [] : destinations, pending:opening,
                             mayTrace: {
                                 guard !busy, opening == nil, let fresh = freshGraph else { return false }
-                                return fresh.storyId == g.storyId && fresh.candidateCursor == g.candidateCursor &&
+                                return fresh.storyId == g.storyId && fresh.viewerId == g.viewerId && fresh.canEdit == g.canEdit &&
+                                    fresh.candidateCursor == g.candidateCursor &&
                                     fresh.nodes.map(\.id) == g.nodes.map(\.id) && Set(fresh.edges) == Set(g.edges)
                             }, onSelect:open)
                         if g.nodes.contains(where: { node in
@@ -1194,6 +1194,8 @@ private struct StarlinkCanvas: View {
     @State private var drawn: Topology?
     @State private var progress: Double = 1
 
+    @State private var choice: Choice?
+    @State private var litAt: ContinuousClock.Instant?
     private let chart: StarMapLayout.Chart
     private let connected: Set<String>
 
@@ -1211,6 +1213,9 @@ private struct StarlinkCanvas: View {
 
     private struct Topology: Hashable {
         let anchor: String
+        let viewer: String
+        let page: String?
+        let editable: Bool
         let nodes: [String]
         let edges: Set<StarlinkEdge>
     }
@@ -1220,12 +1225,72 @@ private struct StarlinkCanvas: View {
         let event: UUID?
     }
     private var topology: Topology {
-        Topology(anchor: graph.storyId, nodes: graph.nodes.map(\.id), edges: Set(graph.edges))
+        Topology(anchor: graph.storyId, viewer: graph.viewerId, page: graph.candidateCursor,
+                 editable: graph.canEdit, nodes: graph.nodes.map(\.id), edges: Set(graph.edges))
     }
+    private struct Choice: Equatable { let id: String; let page: Topology }
+    private var focus: String? {
+        guard let choice, choice.page == topology, chart.points[choice.id] != nil, mayTrace() else { return nil }
+        return choice.id
+    }
+    private func closeInspection() { choice = nil; litAt = nil }
+    private func inspect(_ id: String) {
+        guard mayTrace(), chart.points[id] != nil, focus != id else { return }
+        request = nil; progress = 1
+        choice = Choice(id: id, page: topology)
+        litAt = still || appRaised || contrast == .increased ? nil : ContinuousClock().now
+    }
+    private func routeText(_ route: [String], focus: String, spoken: Bool = false) -> String {
+        if focus == graph.storyId { return "This is the current story." }
+        guard !route.isEmpty else { return "No visible path from the current story on this page." }
+        let keys = Dictionary(uniqueKeysWithValues: graph.nodes.enumerated().map { ($0.element.id, $0.offset + 1) })
+        let terms = route.compactMap { keys[$0] }.map { spoken ? "star \($0)" : String($0) }
+        return "Route on this page: " + terms.joined(separator: spoken ? ", " : " → ")
+    }
+    @ViewBuilder
+    private func readout(_ selected: String, route: [String]) -> some View {
+        if let n = graph.nodes.firstIndex(where: { $0.id == selected }) {
+            let title = "Star \(n + 1) of \(graph.nodes.count): \(graph.nodes[n].label)"
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title).font(.subheadline.weight(.semibold))
+                Text(routeText(route, focus: selected)).font(.subheadline)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(title)
+            .accessibilityValue(routeText(route, focus: selected, spoken: true))
+            .accessibilityAdjustableAction { direction in
+                if direction == .increment, n + 1 < graph.nodes.count { inspect(graph.nodes[n + 1].id) }
+                if direction == .decrement, n > 0 { inspect(graph.nodes[n - 1].id) }
+            }
+            Text("Tap a star or use the controls to inspect it without opening it.").font(.caption)
+            ViewThatFits(in: .horizontal) {
+                HStack { stepButtons(at: n) }
+                VStack(alignment: .leading) { stepButtons(at: n) }
+            }
+            if openable.contains(selected) {
+                Button("Open selected story") {
+                    guard mayTrace(), focus == selected, openable.contains(selected) else { return }
+                    closeInspection(); onSelect(selected)
+                }.frame(minHeight: 44)
+            }
+        }
+    }
+    @ViewBuilder
+    private func stepButtons(at n: Int) -> some View {
+        Button {
+            if n > 0 { inspect(graph.nodes[n - 1].id) }
+        } label: { Text("Previous star").frame(minHeight: 44) }
+        .buttonStyle(.bordered).disabled(n == 0)
+        Button {
+            if n + 1 < graph.nodes.count { inspect(graph.nodes[n + 1].id) }
+        } label: { Text("Next star").frame(minHeight: 44) }
+        .buttonStyle(.bordered).disabled(n + 1 >= graph.nodes.count)
+    }
+
     private var still: Bool { systemReducedMotion || appReducedMotion || intensity == .still }
     private var revealed: Double { still || request == nil || drawn != topology ? 1 : progress }
     private func trace() {
-        guard !still, mayTrace() else { return }
+        guard !still, focus == nil, mayTrace() else { return }
         drawn = topology
         progress = 0
         request = UUID()
@@ -1261,11 +1326,20 @@ private struct StarlinkCanvas: View {
     var body: some View {
         let topology = topology
         let time = revealed
+        let selected = focus
+        let route = selected.map { StarMapLayout.route(chart, from: graph.storyId, to: $0) } ?? []
         let raised = appRaised || contrast == .increased
         let seasonal = theme.seasonalAppearance != nil
         let brass: Color = raised ? .white : seasonal ? PulseUiTheme.tokens(for: theme, dark: true).accent.color
                                                        : Color(red: 0.89, green: 0.72, blue: 0.49)
         let glacial: Color = (raised || seasonal) ? Color(white: 0.98) : Color(red: 0.81, green: 0.87, blue: 0.96)
+        if chart.points.count > 1 {
+            Button(selected == nil ? "Inspect links" : "Close inspection") {
+                if selected != nil { closeInspection() }
+                else if let first = graph.nodes.first(where: { $0.id != graph.storyId && graph.linked(graph.storyId, $0.id) })
+                    ?? graph.nodes.first(where: { $0.id != graph.storyId }) { inspect(first.id) }
+            }.disabled(!mayTrace()).frame(minHeight: 44)
+        }
         GeometryReader { geo in
             Canvas { context, size in
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -1298,6 +1372,7 @@ private struct StarlinkCanvas: View {
                         Gradient(colors: [brass.opacity(0.9 * draw), glacial.opacity(0.9 * draw)]),
                         startPoint: a, endPoint: b), style: StrokeStyle(lineWidth: raised ? 2 : 1.1, lineCap: .round))
                 }
+                StarlinkSightInk.engrave(route, points: positions, raised: raised, into: context)
                 for (i, node) in graph.nodes.enumerated() {
                     guard let p = positions[node.id] else { continue }
                     let anchor = node.id == graph.storyId
@@ -1325,16 +1400,23 @@ private struct StarlinkCanvas: View {
                         at: CGPoint(x: p.x, y: p.y + radius + 9))
                 }
             }
+            .overlay {
+                if let selected {
+                    StarlinkSightPlate(chart: chart, focus: selected, route: route,
+                        started: still || raised ? nil : litAt, gentle: intensity == .gentle, raised: raised)
+                }
+            }
             .contentShape(Rectangle())
             .gesture(SpatialTapGesture().onEnded { tap in
-                let distance: (CGPoint) -> CGFloat = { point in
-                    let dx = tap.location.x - point.x, dy = tap.location.y - point.y
-                    return dx * dx + dy * dy
-                }
-                // Include unavailable stars when finding the nearest glyph.
-                guard time >= 0.55, let nearest = points(geo.size).min(by: { distance($0.value) < distance($1.value) }),
-                      distance(nearest.value) <= 24 * 24, openable.contains(nearest.key) else { return }
-                onSelect(nearest.key)
+                guard mayTrace() else { return }
+                let hits = points(geo.size).map { id, p in
+                    (id: id, distance: hypot(tap.location.x - p.x, tap.location.y - p.y))
+                }.sorted { $0.distance < $1.distance }
+                // Include unavailable stars. If two targets are effectively tied, do not guess.
+                guard let nearest = hits.first, nearest.distance <= 24,
+                      hits.count < 2 || hits[1].distance - nearest.distance >= 2 else { return }
+                if selected != nil { inspect(nearest.id) }
+                else if time >= 0.55 && openable.contains(nearest.id) { onSelect(nearest.id) }
             })
         }
         .frame(height: graph.nodes.count > 12 ? 308 : 248)
@@ -1356,7 +1438,20 @@ private struct StarlinkCanvas: View {
                 do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
             }
         }
-        if !still && !graph.edges.isEmpty && mayTrace() {
+        .onChange(of: topology) { _, _ in closeInspection() }
+        .onChange(of: mayTrace()) { _, allowed in if !allowed { closeInspection() } }
+        .onChange(of: still || raised) { _, quiet in if quiet { litAt = nil } }
+        .onChange(of: intensity) { _, _ in litAt = nil }
+        .onDisappear { closeInspection() }
+        .task(id: litAt) {
+            guard let start = litAt else { return }
+            let length = intensity == .gentle ? 400 : 1560
+            do { try await ContinuousClock().sleep(until: start.advanced(by: .milliseconds(length)), tolerance: .zero) }
+            catch { return }
+            if !Task.isCancelled && litAt == start { litAt = nil }
+        }
+        if let selected { readout(selected, route: route) }
+        if selected == nil && !still && !graph.edges.isEmpty && mayTrace() {
             Button("Trace connections", action: trace).frame(minHeight: 44)
             if canUseShake {
                 AnuxeveShakeReveal(sensitivity: MagicGestureSensitivity(rawValue: sensitivityRaw) ?? .standard,

@@ -8,6 +8,32 @@ enum StarMapLayout {
     }
     struct Stroke: Equatable { let from: String, to: String }
     struct Chart: Equatable { let points: [String: Point], strokes: [Stroke] }
+    /// A shortest route on the shown page, never an assertion of access or an inferred edge.
+    static func route(_ chart: Chart, from root: String, to target: String) -> [String] {
+        guard chart.points[root] != nil, chart.points[target] != nil else { return [] }
+        var neighbors = [String: [String]]()
+        for stroke in chart.strokes {
+            neighbors[stroke.from, default: []].append(stroke.to)
+            neighbors[stroke.to, default: []].append(stroke.from)
+        }
+        var previous = [root: root], queue = [root], index = 0
+        while index < queue.count && previous[target] == nil {
+            let node = queue[index]
+            index += 1
+            for next in neighbors[node] ?? [] where previous[next] == nil {
+                previous[next] = node
+                queue.append(next)
+            }
+        }
+        guard previous[target] != nil else { return [] }
+        var reverse = [target]
+        while let last = reverse.last, last != root {
+            guard let parent = previous[last] else { return [] }
+            reverse.append(parent)
+        }
+        return Array(reverse.reversed())
+    }
+
     private static let empty = Chart(points: [:], strokes: [])
     private static let origin = Point(0, 0)
     // Same staggered sky plate, scoring and tie-breaking as Android.
