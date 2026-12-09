@@ -61,38 +61,46 @@ import kotlin.math.sin
 
 private const val EXPLOSIVE_PAGE_LENGTH = 12
 
-private fun splitExplosiveText(value: String): List<String> {
-    val offsets = mutableListOf<Int>()
-    if (Build.VERSION.SDK_INT >= 24) {
-        val iterator = android.icu.text.BreakIterator.getCharacterInstance(Locale.ROOT)
-        iterator.setText(value)
-        offsets += iterator.first()
-        while (true) {
-            val next = iterator.next()
-            if (next == android.icu.text.BreakIterator.DONE) break
-            offsets += next
-        }
-    } else {
-        val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
-        iterator.setText(value)
-        offsets += iterator.first()
-        while (true) {
-            val next = iterator.next()
-            if (next == BreakIterator.DONE) break
-            offsets += next
+/** Index only UTF-16 boundaries on opening. No split strings or tile orders for unvisited pages. */
+private class ExplosiveGlyphWindow(val text: String, private val breaks: IntArray) {
+    val pageCount = (breaks.size - 1 + EXPLOSIVE_PAGE_LENGTH - 1) / EXPLOSIVE_PAGE_LENGTH
+    fun page(index: Int): List<String> {
+        if (index !in 0 until pageCount) return emptyList()
+        val from = index * EXPLOSIVE_PAGE_LENGTH
+        return List(minOf(EXPLOSIVE_PAGE_LENGTH, breaks.lastIndex - from)) { i ->
+            text.substring(breaks[from + i], breaks[from + i + 1])
         }
     }
-    return offsets.zipWithNext { start, end -> value.substring(start, end) }
+
+    companion object {
+        fun open(value: String): ExplosiveGlyphWindow {
+            val offsets = IntArray(value.length + 1)
+            var count = 0
+            if (Build.VERSION.SDK_INT >= 24) {
+                val iterator = android.icu.text.BreakIterator.getCharacterInstance(Locale.ROOT)
+                iterator.setText(value)
+                var next = iterator.first()
+                while (next != android.icu.text.BreakIterator.DONE) { offsets[count++] = next; next = iterator.next() }
+            } else {
+                val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
+                iterator.setText(value)
+                var next = iterator.first()
+                while (next != BreakIterator.DONE) { offsets[count++] = next; next = iterator.next() }
+            }
+            return ExplosiveGlyphWindow(value, offsets.copyOf(count))
+        }
+    }
 }
 
-/** Sattolo shuffle leaves no grapheme fixed for pages containing more than one. */
-private fun scatteredSlots(ordered: List<Int>): List<Int> = ordered.toMutableList().apply {
-    for (i in lastIndex downTo 1) {
-        val j = kotlin.random.Random.nextInt(i)
-        val swap = this[i]
-        this[i] = this[j]
-        this[j] = swap
+/** Sattolo shuffle: one cycle, stable when revisiting a page in this explicit opening. */
+private fun scatteredSlots(page: List<String>, seed: Int): List<Int> {
+    val slots = page.indices.filter { i -> page[i].any { !it.isWhitespace() } }.toMutableList()
+    val random = kotlin.random.Random(seed)
+    for (i in slots.lastIndex downTo 1) {
+        val j = random.nextInt(i)
+        val swap = slots[i]; slots[i] = slots[j]; slots[j] = swap
     }
+    return slots
 }
 
 private data class FlightPose(val progress: Float, val bow: Float, val tilt: Float)
@@ -120,6 +128,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
+    var scatterSeed by remember(id, content) { androidx.compose.runtime.mutableIntStateOf(0) }
     DisposableEffect(lifecycle, id, content, mine) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
@@ -131,30 +140,39 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    val pages = remember(id, content) { splitExplosiveText(content).chunked(EXPLOSIVE_PAGE_LENGTH) }
-    val order = remember(id, content, pages, pass) {
-        pages.map { page -> scatteredSlots(page.indices.filter { i -> page[i].any { !it.isWhitespace() } }) }
+    // Historical, covered, backgrounded and plain-reading rows do not segment text or draw random orders.
+    val window = remember(id, content, active, opened, reading) {
+        if (active && opened && !reading) ExplosiveGlyphWindow.open(content) else null
     }
-    val page = pages.getOrNull(pageIndex).orEmpty()
-    val activeSlots = order.getOrNull(pageIndex).orEmpty()
+    val pageCount = window?.pageCount ?: 0
+    val page = remember(window, pageIndex) { window?.page(pageIndex).orEmpty() }
+    val activeSlots = remember(window, pageIndex, scatterSeed) {
+        if (window == null) emptyList() else scatteredSlots(page, scatterSeed xor (pageIndex * 73_244_475))
+    }
     val gathered = progress[pageIndex].orEmpty()
     val assembled = activeSlots.all { it in gathered }
     val ready = !motion || playback >= 1f
     fun gather(index: Int) {
-        if (active && ready) progress = progress + (pageIndex to (progress[pageIndex].orEmpty() + index))
+        if (active && opened && !reading && ready && index in activeSlots)
+            progress = progress + (pageIndex to (progress[pageIndex].orEmpty() + index))
     }
     fun open() {
         if (!active) return
         pass += 1
+        scatterSeed = kotlin.random.Random.nextInt()
         playback = if (motion) 0f else 1f
         opened = true
         reading = false
         pageIndex = 0
         progress = emptyMap()
     }
-    fun pageBy(delta: Int) {
+    fun readPlain() {
         if (!active) return
-        pageIndex = (pageIndex + delta).coerceIn(0, pages.lastIndex.coerceAtLeast(0))
+        playback = 1f; opened = false; reading = true; pass += 1; pageIndex = 0; progress = emptyMap()
+    }
+    fun pageBy(delta: Int) {
+        if (!active || !opened || reading) return
+        pageIndex = (pageIndex + delta).coerceIn(0, (pageCount - 1).coerceAtLeast(0))
         // Page navigation reads like turning a page, not replaying the opening.
         playback = 1f
     }
@@ -182,9 +200,9 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
             !opened -> {
                 if (motion) {
                     ExplosiveAction("Open explosive message", color) { open() }
-                    ExplosiveAction("Read without animation", color) { playback = 1f; reading = true }
+                    ExplosiveAction("Read without animation", color) { readPlain() }
                 } else {
-                    ExplosiveAction("Read message", color) { playback = 1f; reading = true }
+                    ExplosiveAction("Read message", color) { readPlain() }
                     ExplosiveAction("Gather letters without motion", color) { open() }
                 }
             }
@@ -218,22 +236,23 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     if (ready) {
                         Text("Tap a letter or drag it to the tray.", color = color, fontSize = 12.sp)
                         ExplosiveAction("Gather the rest of this page", color) {
-                            if (active) progress = progress + (pageIndex to activeSlots.toSet())
+                            if (active && opened && !reading && ready && pageIndex == renderedPage && pass == renderedPass)
+                                progress = progress + (renderedPage to activeSlots.toSet())
                         }
                     }
                 }
-                if (pages.size > 1) {
+                if (pageCount > 1) {
                     BoxWithConstraints(Modifier.fillMaxWidth()) {
                         val pager: @Composable () -> Unit = {
                             if (pageIndex > 0) ExplosiveAction("Back", color) { pageBy(-1) }
-                            Text("${pageIndex + 1} / ${pages.size}", color = color, fontSize = 12.sp)
-                            if (pageIndex + 1 < pages.size) ExplosiveAction("Next", color) { pageBy(1) }
+                            Text("${pageIndex + 1} / $pageCount", color = color, fontSize = 12.sp)
+                            if (pageIndex + 1 < pageCount) ExplosiveAction("Next", color) { pageBy(1) }
                         }
                         if (maxWidth < 180.dp * LocalDensity.current.fontScale) Column { pager() }
                         else Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { pager() }
                     }
                 }
-                ExplosiveAction("Read full message", color) { playback = 1f; reading = true }
+                ExplosiveAction("Read full message", color) { readPlain() }
             }
         }
     }

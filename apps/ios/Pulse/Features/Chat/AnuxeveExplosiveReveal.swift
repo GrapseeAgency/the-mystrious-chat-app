@@ -18,8 +18,10 @@ struct AnuxeveExplosiveReveal: View {
     @State private var pageIndex = 0
     @State private var pass = 0
     @State private var gatheredByPage: [Int: Set<Int>] = [:]
-    @State private var pages: [[Character]] = []
-    @State private var orderByPage: [[Int]] = []
+    @State private var indexedText: String?
+    @State private var pageStart: [String.Index] = []
+    @State private var glyphPage: [Character] = []
+    @State private var orders: [Int: [Int]] = [:]
     @State private var flightStart: TimeInterval?
 
     init(content: String, mine: Bool) {
@@ -30,7 +32,7 @@ struct AnuxeveExplosiveReveal: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if !active {
+            if !active || (opened && indexedText != content) {
                 Text("Explosive letters").font(.footnote)
             } else if reading {
                 Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
@@ -44,12 +46,12 @@ struct AnuxeveExplosiveReveal: View {
                     action("Read without animation") { flightStart = nil; reading = true }
                 }
             } else {
-                let allPages = pages
+                let pageCount = max(0, pageStart.count - 1)
                 let renderedPage = pageIndex
                 let renderedPass = pass
-                let page = allPages.indices.contains(pageIndex) ? allPages[pageIndex] : []
+                let page = glyphPage
                 let gathered = gatheredByPage[pageIndex] ?? []
-                let order = orderByPage.indices.contains(pageIndex) ? orderByPage[pageIndex] : []
+                let order = orders[pageIndex] ?? []
                 let available = order.filter { !gathered.contains($0) }
                 Text("EXPLOSIVE LETTERS")
                     .font(.caption2.weight(.semibold)).tracking(1.9)
@@ -83,13 +85,13 @@ struct AnuxeveExplosiveReveal: View {
                         }
                     }
                 }
-                if allPages.count > 1 {
+                if pageCount > 1 {
                     ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 10) { pager(allPages.count) }
-                        VStack(alignment: .leading, spacing: 3) { pager(allPages.count) }
+                        HStack(spacing: 10) { pager(pageCount) }
+                        VStack(alignment: .leading, spacing: 3) { pager(pageCount) }
                     }
                 }
-                action("Read full message") { flightStart = nil; reading = true }
+                action("Read full message") { closeInteraction(); reading = true }
             }
         }
         .task(id: flightStart) {
@@ -100,43 +102,59 @@ struct AnuxeveExplosiveReveal: View {
         .onChange(of: reduced) { _, reduced in if reduced { flightStart = nil } }
         .onChange(of: intensity) { _, _ in flightStart = nil }
         .onChange(of: phase) { _, phase in if phase != .active { closeInteraction() } }
+        .onChange(of: content) { _, _ in closeInteraction() }
         .onDisappear { closeInteraction() }
     }
 
     private func closeInteraction() {
         pass &+= 1; flightStart = nil; opened = false; reading = mine; pageIndex = 0
-        gatheredByPage.removeAll(); orderByPage.removeAll(); pages.removeAll()
+        indexedText = nil; gatheredByPage.removeAll(); orders.removeAll(); pageStart.removeAll(); glyphPage.removeAll()
     }
 
     private func open() {
         guard active else { return }
-        // Segment grapheme clusters once per explicit opening, not on every touch.
-        let glyphs = Array(content)
-        pages = stride(from: 0, to: glyphs.count, by: 12).map {
-            Array(glyphs[$0..<min($0 + 12, glyphs.count)])
+        // Keep boundaries, not copies of every unvisited glyph and permutation. This runs
+        // only for an explicit scattering gesture; reading the plain text never starts it.
+        var start = content.startIndex
+        var boundaries = [start]
+        while start != content.endIndex {
+            start = content.index(start, offsetBy: 12, limitedBy: content.endIndex) ?? content.endIndex
+            boundaries.append(start)
         }
+        indexedText = content
+        pageStart = boundaries
         pass &+= 1
-        pageIndex = 0
         gatheredByPage.removeAll()
-        orderByPage = pages.map { page in
-            var slots = page.indices.filter { !page[$0].isWhitespace }
-            if slots.count > 1 {
-                for i in stride(from: slots.count - 1, through: 1, by: -1) {
-                    slots.swapAt(i, Int.random(in: 0..<i))
-                }
-            }
-            return slots
-        }
+        orders.removeAll()
+        showPage(0)
         reading = false
         opened = true
         flightStart = reduced ? nil : ProcessInfo.processInfo.systemUptime
     }
 
     private func changePage(by delta: Int) {
-        guard active else { return }
-        pageIndex = min(max(0, pageIndex + delta), max(0, pages.count - 1))
+        guard active, opened, !reading, indexedText == content else { return }
+        showPage(min(max(0, pageIndex + delta), max(0, pageStart.count - 2)))
         // Only an explicit opening scatters the letters.
         flightStart = nil
+    }
+
+    private func showPage(_ index: Int) {
+        guard let indexedText, indexedText == content, index >= 0, index + 1 < pageStart.count else {
+            pageIndex = 0; glyphPage.removeAll(); return
+        }
+        pageIndex = index
+        let page = Array(indexedText[pageStart[index]..<pageStart[index + 1]])
+        glyphPage = page
+        if orders[index] == nil {
+            var slots = page.indices.filter { !page[$0].isWhitespace }
+            if slots.count > 1 {
+                for i in stride(from: slots.count - 1, through: 1, by: -1) {
+                    slots.swapAt(i, Int.random(in: 0..<i))
+                }
+            }
+            orders[index] = slots
+        }
     }
 
     @ViewBuilder private func pager(_ count: Int) -> some View {
