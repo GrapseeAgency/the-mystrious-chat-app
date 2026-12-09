@@ -10,19 +10,27 @@ struct UpdatesReaderView: View {
     @Environment(\.scenePhase) private var scene
     @State private var lane: UpdateLane = .forYou
     @State private var places: [UpdateLane: UpdateWindow] = [:]
+    @State private var savedReturn:UpdateWindow?
+    @State private var restoring:UpdateWindow?
+    @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
     @State private var change:UpdateReaderChange?
     var body: some View {
         Group {
             if scene == .active && session.isForeground && session.ready && session.ownsForegroundSignIn(session.api, epoch: session.sessionGeneration) {
-                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change)
+                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change,initial:restoring,
+                    didRestore:{restoring=nil},openPreferences:{at in preferenceOrigin=at;sheet = .interests},leaveSaved:{
+                        restoring=savedReturn;savedReturn=nil;lane=restoring?.lane ?? .forYou
+                    })
                     .id(lane)
             } else {
                 Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
             }
         }.sheet(item:$sheet){chosen in
             switch chosen {
-            case .interests: UpdateInterestsSheet(session:session,onSaved:{sheet=nil;places[lane]=nil;change=UpdateReaderChange(kind:"interests")})
+            case .interests: UpdateInterestsSheet(session:session,onSaved:{sheet=nil;preferenceOrigin=nil;places[lane]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
+                savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
+            })
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
                 if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
@@ -40,11 +48,11 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             if case .compose?=sheet {} else{sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];lane = .forYou;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;sheet=nil;change=nil }
     }
 }
 private struct UpdateReaderChange:Equatable {let kind:String;let nonce=UUID()}
-private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil}
+private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil;var restoreEnabled:Bool=false}
 private struct UpdateAuthorAction: Identifiable {
     let author:UpdateAuthor; let block:Bool
     var id:String{author.id+(block ? ":block" : ":mute")}
@@ -68,6 +76,9 @@ private struct UpdatesLaneView: View {
     let setPlace: (UpdateWindow?) -> Void
     @Binding var sheet:UpdateSheet?
     let change:UpdateReaderChange?
+    let initial:UpdateWindow?
+    let didRestore:()->Void,openPreferences:(UpdateWindow)->Void,leaveSaved:()->Void
+    @State private var topVisible:String?
     @State private var rows: [UpdateNote] = []
     @State private var next: UpdateWindow?
     @State private var snapshot: String?
@@ -91,15 +102,20 @@ private struct UpdatesLaneView: View {
                 HStack(alignment:.top,spacing:0){Text("A").font(.system(size:27,weight:.regular,design:.serif))
                     Image(systemName:"sparkle").font(.system(size:6)).padding(.top,5)}
                     .frame(maxWidth:.infinity).accessibilityElement(children:.ignore).accessibilityLabel("Anuxeve Updates")
-                Button {sheet = .interests} label:{Image(systemName:"slider.horizontal.3").font(.callout).frame(width:44,height:44)}
-                    .accessibilityLabel("Feed preferences")
+                if lane != .saved{Button {
+                    let shown=rows.contains{$0.id==topVisible}
+                    openPreferences(shown && (lane != .forYou || snapshot != nil) ? UpdateWindow(lane:lane,snapshot:snapshot,anchor:topVisible) : UpdateWindow(lane:lane))
+                } label:{Image(systemName:"slider.horizontal.3").font(.callout).frame(width:44,height:44)}
+                    .accessibilityLabel("Feed preferences")}
             }.buttonStyle(.plain).padding(.horizontal,mediaInset)
             HStack(spacing:18) {
-                ForEach(UpdateLane.allCases) { l in
+                if lane == .saved{Button("Back to feed",action:leaveSaved);Text("Saved updates").font(.subheadline)}
+                else{ForEach([UpdateLane.forYou,.following]) { l in
                     Button {if lane != l {select(l)}} label:{
                         VStack(spacing:3){Text(l.label).font(.subheadline);Circle().fill(l==lane ? PostmarkInk.copper(scheme) : Color.clear).frame(width:3,height:3)}
                     }.foregroundStyle(l == lane ? Color.primary : Color.secondary)
                         .frame(minHeight:44).accessibilityAddTraits(l == lane ? [.isSelected] : [])
+                }
                 }
                 Spacer()
                 Button("Refresh",systemImage:"arrow.clockwise"){load(UpdateWindow(lane:lane),append:false)}.labelStyle(.iconOnly)
@@ -119,14 +135,14 @@ private struct UpdatesLaneView: View {
             }
             if busy && rows.isEmpty { ProgressView().frame(maxWidth:.infinity) }
             if loaded && rows.isEmpty && error == nil {
-                Text(lane == .following ? "No posts from people you follow yet." : "No eligible updates yet.")
+                Text(lane == .saved ? "No saved updates you can read yet." : lane == .following ? "No posts from people you follow yet." : "No eligible updates yet.")
                     .foregroundStyle(.secondary).padding(.horizontal,22).padding(.vertical,18)
             }
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing:0) {
                         ForEach(rows) { note in
-                            UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,kept:place?.anchor == note.id, enabled:!busy && !acting,
+                            UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,library:lane == .saved,kept:place?.anchor == note.id, enabled:!busy && !acting,
                                 keep:{ setPlace(UpdateWindow(lane:lane,snapshot:snapshot,anchor:note.id)) },
                                 act:{ signal, enabled in action(note,signal,enabled) },open:{sheet=$0},onAuthor:{authorAction=$0})
                                 .id(note.id)
@@ -136,16 +152,16 @@ private struct UpdatesLaneView: View {
                                 .onAppear { if !busy && !acting {load(next,append:true)} }
                         }
                         if busy && !rows.isEmpty { ProgressView().padding() }
-                    }.padding(.bottom,64)
-                }.onChange(of: scrollTo) { _, id in
+                    }.scrollTargetLayout().padding(.bottom,64)
+                }.scrollPosition(id:$topVisible,anchor:.top).onChange(of: scrollTo) { _, id in
                     guard let id else { return }
                     Task { @MainActor in await Task.yield();proxy.scrollTo(id,anchor:.top);scrollTo=nil }
                 }
             }
         }.background(scheme == .dark ? Color(red:0.086,green:0.082,blue:0.09) : Color(uiColor:.systemBackground))
         }.overlay(alignment:.bottomTrailing){
-            Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
-                .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)
+            if lane != .saved{Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
+                .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)}
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
             if fresh.kind=="owner"{ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)}
@@ -157,7 +173,7 @@ private struct UpdatesLaneView: View {
                   message:Text(change.block ? "This applies across Anuxeve, not just Updates." : "Their posts and related feed items won’t appear in Updates."),
                   primaryButton:.destructive(Text(change.block ? "Block account" : "Mute author")){applyAuthor(change)},
                   secondaryButton:.cancel())
-        }.task { load(UpdateWindow(lane:lane),append:false) }
+        }.task { let position=initial.flatMap{$0.lane==lane ? $0 : nil};load(position ?? UpdateWindow(lane:lane),append:false);didRestore() }
         .task(id:(loaded ? "yes:" : "no:")+(rows.first?.id ?? "")) {
             guard lane == .following,loaded else{return}
             let head=rows.first?.id ?? "",client=session.api,epoch=session.sessionGeneration
@@ -194,7 +210,9 @@ private struct UpdatesLaneView: View {
                 guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
                 let status=(error as? PulseAPIClient.Failure)?.status ?? 0
                 if [401,403,404,410].contains(status) || (append && status==409) {
-                    rows=[];next=nil;snapshot=nil;loaded=false;if window.anchor != nil {setPlace(nil)}
+                    rows=[];next=nil;snapshot=nil;loaded=false
+                    if window.anchor != nil,initial==window{busy=false;load(UpdateWindow(lane:lane),append:false);return}
+                    if window.anchor != nil {setPlace(nil)}
                     self.error=(append || window.anchor != nil) ? "That reading window is no longer available. Open a fresh page." : "Updates isn’t available on this account or server."
                     failed=UpdateWindow(lane:lane)
                 } else {self.error="Couldn’t refresh Updates. Try again.";failed=window}
@@ -208,7 +226,7 @@ private struct UpdatesLaneView: View {
         ticket=id;acting=true
         job=Task{@MainActor in
             do{
-                if let sig=step.signal{try await c.markUpdate(step.id,signal:sig,enabled:false)}
+                if let sig=step.signal{try await c.markUpdate(step.id,signal:sig,enabled:step.restoreEnabled)}
                 else{try await c.muteUpdateAuthor(step.id,enabled:false)}
                 guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 acting=false;undo=nil;load(UpdateWindow(lane:lane),append:false)
@@ -245,7 +263,10 @@ private struct UpdatesLaneView: View {
                     if place?.anchor==note.id{setPlace(nil)}
                     self.error=(signal == .hide) ? "Post hidden." : "Feedback saved."
                 }
-                else if let index=rows.firstIndex(where:{$0.id==note.id}) {
+                else if lane == .saved,signal == .save,!enabled{
+                    rows.removeAll{$0.id==note.id};undo=UpdateFeedback(id:note.id,signal:.save,restoreEnabled:true)
+                    if place?.anchor==note.id{setPlace(nil)};self.error="Removed from saved updates."
+                }else if let index=rows.firstIndex(where:{$0.id==note.id}) {
                     undo=nil
                     if signal == .nod {rows[index].nodded=enabled} else {rows[index].saved=enabled}
                 }
@@ -283,7 +304,7 @@ private struct UpdateArticle: View {
     @ObservedObject var session: PulseSession
     let textInset,mediaInset:CGFloat
     @Environment(\.colorScheme) private var scheme
-    let kept, enabled: Bool
+    let library, kept, enabled: Bool
     let keep: () -> Void
     let act: (UpdateSignal,Bool) -> Void
     let open: (UpdateSheet) -> Void
@@ -306,16 +327,16 @@ private struct UpdateArticle: View {
                 Menu {
                     Button("Keep my place",systemImage:"bookmark"){keep()}
                     Button(note.saved ? "Unsave" : "Save privately"){act(.save,!note.saved)}
-                    Button("Hide post"){act(.hide,true)}
+                    if !library{Button("Hide post"){act(.hide,true)}}
                     if author.id != session.api.userId {
-                        Button("Mute "+author.name){onAuthor(UpdateAuthorAction(author:author,block:false))}
+                        if !library{Button("Mute "+author.name){onAuthor(UpdateAuthorAction(author:author,block:false))}}
                         Button("Block "+author.name){onAuthor(UpdateAuthorAction(author:author,block:true))}
                     }
                     if note.author.id==session.api.userId{Button(note.kind=="repost" ? "Manage your repost" : "Manage your update"){
                         open(.owner(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))
                     }}
                     if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id))}}
-                    Button("Not interested"){act(.notInterested,true)}
+                    if !library{Button("Not interested"){act(.notInterested,true)}}
                 } label:{Image(systemName:"ellipsis").font(.footnote).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
                 UpdateFold(active:note.nodded)
             }
@@ -761,15 +782,18 @@ private struct UpdateReportSheet:View{
 
 private struct UpdateInterestsSheet: View {
     @ObservedObject var session:PulseSession
-    let onSaved:()->Void
+    let onSaved:()->Void,openSaved:()->Void
     @Environment(\.dismiss) var dismiss
     @State private var catalog:[UpdateTopic]?
     @State private var selected=Set<String>()
+    @State private var stored=Set<String>()
     @State private var error:String?
     @State private var retry=0
     @State private var busy=false
     @State private var write:Task<Void,Never>?
     var body:some View{NavigationStack{List{
+        Section{Button("Open saved updates",action:openSaved).disabled(busy || selected != stored)
+            if selected != stored{Text("Save or cancel your interest changes before opening saved updates.").font(.footnote)}}
         if let error{Text(error)}
         if let catalog {
             ForEach(catalog){topic in Button{
@@ -777,7 +801,7 @@ private struct UpdateInterestsSheet: View {
             }label:{HStack{Text(topic.label);Spacer();if selected.contains(topic.id){Image(systemName:"checkmark")}}}
                 .disabled(busy || (!selected.contains(topic.id) && selected.count==25)).accessibilityAddTraits(selected.contains(topic.id) ? [.isSelected]:[]) }
         }else if error != nil {Button("Retry"){retry+=1}}else{ProgressView()}
-    }.navigationTitle("Your interests").toolbar{
+    }.navigationTitle("Feed preferences").toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}.disabled(busy)}
         ToolbarItem(placement:.confirmationAction){Button("Save"){
             let client=session.api,epoch=session.sessionGeneration;guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
@@ -789,7 +813,7 @@ private struct UpdateInterestsSheet: View {
         let client=session.api,epoch=session.sessionGeneration
         do{let result=try await client.readUpdateInterests()
             guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            catalog=result.0;selected=result.1;error=nil
+            catalog=result.0;selected=result.1;stored=result.1;error=nil
         }catch{if !Task.isCancelled{self.error="Topics are unavailable."}}
     }}
 }

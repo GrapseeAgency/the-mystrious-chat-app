@@ -1,9 +1,9 @@
 import Foundation
 
 enum UpdateLane: String, CaseIterable, Identifiable {
-    case forYou = "for-you", following
+    case forYou = "for-you", following, saved
     var id: Self { self }
-    var label: String { self == .forYou ? "For You" : "Following" }
+    var label: String {switch self {case .forYou:return "For You";case .following:return "Following";case .saved:return "Saved updates"}}
 }
 private extension String {
     var updateIdentifier: Bool {
@@ -56,7 +56,7 @@ struct UpdatePage: Decodable {
     func checked(for owner: String, request: UpdateWindow) throws -> Self {
         let firstBefore = request.before.flatMap(Int64.init) ?? Int64.max
         guard !owner.isEmpty, viewerId == owner, mode == request.lane.rawValue, items.count <= 30,
-              Set(items.map(\.id)).count == items.count, items.allSatisfy({$0.allowedProjection}),
+              Set(items.map(\.id)).count == items.count, items.allSatisfy({$0.allowedProjection && (request.lane != .saved || $0.saved)}),
               request.lane == .forYou ? (snapshot?.updateIdentifier == true && (request.snapshot == nil || snapshot == request.snapshot) && nextBefore == nil &&
                     nextAfter.map({$0 > (request.after ?? 0) && $0 <= 300}) != false) :
                     (snapshot == nil && nextAfter == nil && nextBefore.map({ s in Int64(s).map({ $0 > 0 && $0 < firstBefore }) == true }) != false),
@@ -67,7 +67,7 @@ struct UpdatePage: Decodable {
     }
     var continuation: UpdateWindow? {
         if mode == "for-you", let nextAfter, let snapshot { return UpdateWindow(lane: .forYou, snapshot: snapshot, after: nextAfter) }
-        if mode == "following", let nextBefore { return UpdateWindow(lane: .following, before: nextBefore) }
+        if (mode == "following" || mode == "saved"), let nextBefore { return UpdateWindow(lane: mode=="saved" ? .saved : .following, before: nextBefore) }
         return nil
     }
 }

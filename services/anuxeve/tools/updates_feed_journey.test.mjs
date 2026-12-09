@@ -163,6 +163,29 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(viewer, 'PUT', '/preferences', { languages: ['en'], learnFromActivity: false });
     });
 
+    await t.test('private saved collection pages, returns to its anchor, and rechecks removal and access', async()=>{
+      const reader=await account('saved_reader');
+      assert.deepEqual((await feed(reader,'saved')).items,[]);
+      for(const id of inventory.slice(0,32)) await action(reader,id,'save');
+      const {pages,seen}=await scroll(reader,'saved');
+      assert.equal(seen.size,32);assert.ok(pages.length>1);
+      assert.ok(pages.every(p=>p.items.every(i=>i.saved===true)));
+      const anchor=pages[1].items[0].id;
+      assert.deepEqual((await feed(outsider,'saved')).items,[]);
+      await call(outsider,'GET',link('/feed',{mode:'saved',anchor}),undefined,404);
+      let page=await feed(reader,'saved',{anchor});
+      assert.equal(page.items[page.anchorIndex].id,anchor);
+      await action(reader,anchor,'save',false);
+      await call(reader,'GET',link('/feed',{mode:'saved',anchor}),undefined,404);
+      await action(reader,anchor,'save');page=await feed(reader,'saved',{anchor});
+      assert.equal(page.items[page.anchorIndex].id,anchor);
+      const withdrawing=await publish(books,'Saved only until eligibility changes');
+      await action(reader,withdrawing.id,'save');
+      await call(books,'PUT','/posts/'+withdrawing.id+'/restrict',undefined,204);
+      await call(reader,'GET',link('/feed',{mode:'saved',anchor:withdrawing.id}),undefined,404);
+      assert.ok(!rowIDs(await feed(reader,'saved')).includes(withdrawing.id));
+    });
+
     await t.test('scroll Following chronologically, then resume at the exact post', async () => {
       const { pages, seen } = await scroll(viewer, 'following');
       assert.ok(pages.length > 1);

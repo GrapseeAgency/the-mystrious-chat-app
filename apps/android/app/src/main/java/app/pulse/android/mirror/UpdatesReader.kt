@@ -54,6 +54,10 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsState()
     val foreground = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     var lane by remember(viewer) { mutableStateOf(UpdateLane.ForYou) }
+    var savedReturn by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
+    var restoring by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateWindow?>(null)}
+    fun leaveSaved(){val prior=savedReturn;savedReturn=null;restoring=prior;lane=prior?.lane ?: UpdateLane.ForYou}
+    androidx.activity.compose.BackHandler(enabled=lane==UpdateLane.Saved && foreground){leaveSaved()}
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
     var composeTarget by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
@@ -70,17 +74,18 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     }
     key(reader, lane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
-            compose={composeTarget=it},published=published,onConsumed={published=null})
+            compose={composeTarget=it},published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
+            didRestore={restoring=null},openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
     }
 }
 
-private data class FeedFeedback(val id:String,val type:UpdateSignal?=null)
+private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
 private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean,val returnTo:String?=null)
 private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -119,6 +124,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 val status = (failure as? PulseApiException)?.status
                 if (status in setOf(401,403,404,410) || (append && status == 409)) {
                     rows = emptyList(); next = null; snapshot = null; updated = false
+                    if(request.anchor!=null && initial==request){load(UpdateWindow(lane),false);return@onFailure}
                     if (request.anchor != null) setPlace(null)
                     message = if (request.anchor != null || append) "That reading window is no longer available. Open a fresh page." else "Updates isn’t available on this account or server."
                     lastFailed = UpdateWindow(lane)
@@ -138,6 +144,9 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                     undo=FeedFeedback(note.id,signal)
                     message=if(signal==UpdateSignal.Hide)"Post hidden." else "Feedback saved."
                     if(place?.anchor==note.id)setPlace(null)
+                } else if(lane==UpdateLane.Saved && signal==UpdateSignal.Save && !enabled){
+                    undo=FeedFeedback(note.id,UpdateSignal.Save,true);message="Removed from saved updates."
+                    rows=rows.filterNot{it.id==note.id};if(place?.anchor==note.id)setPlace(null)
                 } else undo=null
                 rows = when (signal) {
                     UpdateSignal.Hide,UpdateSignal.NotInterested -> rows.filterNot { it.id == note.id || it.original?.id == note.id }
@@ -155,7 +164,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         if(busy || mutating)return
         mutating=true
         scope.launch {
-            val result=step.type?.let{reader.markUpdate(step.id,it,false)} ?: reader.muteUpdateAuthor(step.id,false)
+            val result=step.type?.let{reader.markUpdate(step.id,it,step.restoreEnabled)} ?: reader.muteUpdateAuthor(step.id,false)
             if(reader.attachmentSessionKey()==null)return@launch
             mutating=false
             result.onSuccess { undo=null;load(UpdateWindow(lane),false) }
@@ -178,7 +187,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             }.onFailure { authorControl=null;message="The account action was not confirmed." }
         }
     }
-    LaunchedEffect(Unit) { load(UpdateWindow(lane), false) }
+    LaunchedEffect(Unit) { load(initial ?: UpdateWindow(lane), false);didRestore() }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
     LaunchedEffect(nearEnd, next, lastFailed, busy, mutating) {
         if (nearEnd && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
@@ -215,7 +224,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                         quadraticBezierTo(size.width*.43f,size.height*.55f,0f,size.height*.5f)
                         quadraticBezierTo(size.width*.43f,size.height*.44f,size.width*.5f,0f);close()};drawPath(shape,quiet)}
                 }
-                IconButton(onClick={interests=true},enabled=!busy&&!mutating,modifier=Modifier.align(Alignment.CenterEnd).semantics{contentDescription="Feed preferences"}){
+                if(lane!=UpdateLane.Saved) IconButton(onClick={interests=true},enabled=!busy&&!mutating,modifier=Modifier.align(Alignment.CenterEnd).semantics{contentDescription="Feed preferences"}){
                     Canvas(Modifier.size(17.dp)){val s=size.width;val w=1.15.dp.toPx()
                         for((y,x) in listOf(.31f to .65f,.69f to .35f)){
                             drawLine(quiet,Offset(0f,s*y),Offset(s*x-s*.14f,s*y),w)
@@ -225,7 +234,9 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 }
             }
             Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.fillMaxWidth().padding(horizontal=textInset)) {
-                UpdateLane.values().forEach { item ->
+                if(lane==UpdateLane.Saved){
+                    TextButton(onClick=leaveSaved){Text("Back to feed")};Text("Saved updates",style=MaterialTheme.typography.labelLarge)
+                }else listOf(UpdateLane.ForYou,UpdateLane.Following).forEach { item ->
                     Column(Modifier.clickable { if(item!=lane)switch(item) }.heightIn(min=44.dp)
                         .padding(end=18.dp).semantics { selected=item==lane },horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.Center) {
                         Text(if(item==UpdateLane.ForYou) "For You" else "Following",style=MaterialTheme.typography.labelLarge,
@@ -254,17 +265,17 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 lastFailed?.let { failed -> TextButton(onClick={load(failed,rows.isNotEmpty() && failed == next)},enabled=!busy && !mutating){Text("Retry")} }
             }
             if (busy && rows.isEmpty()) LinearProgressIndicator(Modifier.fillMaxWidth())
-            if(updated && rows.isEmpty() && message == null) Text(if(lane==UpdateLane.Following) "No posts from people you follow yet." else "No eligible updates yet.",Modifier.padding(vertical=24.dp))
+            if(updated && rows.isEmpty() && message == null) Text(when(lane){UpdateLane.Saved->"No saved updates you can read yet.";UpdateLane.Following->"No posts from people you follow yet.";UpdateLane.ForYou->"No eligible updates yet."},Modifier.padding(vertical=24.dp))
             LazyColumn(state=list,contentPadding=PaddingValues(bottom=70.dp)) {
                 items(rows,key={it.id}) { note ->
-                    ReaderNote(reader,note,textInset,mediaInset,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
+                    ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
                     },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
         }
-        SmallFloatingActionButton(onClick={compose(UpdateTarget())},shape=CircleShape,
+        if(lane!=UpdateLane.Saved) SmallFloatingActionButton(onClick={compose(UpdateTarget())},shape=CircleShape,
             containerColor=MaterialTheme.colorScheme.surfaceContainerHigh,modifier=Modifier.align(Alignment.BottomEnd).padding(end=15.dp,bottom=4.dp)
             .semantics { contentDescription="Write an update" }) {
             MirrorPhosphorIcon("PPencilSimpleBold",tint=MaterialTheme.colorScheme.onSurface,modifier=Modifier.size(22.dp))
@@ -292,11 +303,15 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             confirmButton={TextButton(onClick={applyAuthor(c)},enabled=!busy&&!mutating){Text(if(c.block)"Block account" else "Mute author")}})
     }
     report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
-    if (interests) ReaderInterests(reader,onClose={interests=false},onSaved={interests=false;setPlace(null);load(UpdateWindow(lane),false)})
+    if (interests) ReaderInterests(reader,onClose={interests=false},onSaved={interests=false;setPlace(null);load(UpdateWindow(lane),false)},openSaved={
+        val id=list.layoutInfo.visibleItemsInfo.firstOrNull{visible->rows.any{it.id==visible.key}}?.key as? String
+        val allowed=id!=null && (lane!=UpdateLane.ForYou || snapshot!=null)
+        interests=false;openSaved(if(allowed) UpdateWindow(lane,snapshot=snapshot,anchor=id) else UpdateWindow(lane))
+    })
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,manage:(OwnerTarget)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,manage:(OwnerTarget)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -319,14 +334,14 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                 DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
                     DropdownMenuItem(text={Text("Keep my place")},onClick={menu=false;mark()})
                     DropdownMenuItem(text={Text(if(n.saved)"Unsave" else "Save privately")},onClick={menu=false;act(UpdateSignal.Save,!n.saved)})
-                    DropdownMenuItem(text={Text("Hide post")},onClick={menu=false;act(UpdateSignal.Hide,true)})
+                    if(!library) DropdownMenuItem(text={Text("Hide post")},onClick={menu=false;act(UpdateSignal.Hide,true)})
                     if(author.id!=reader.viewerId){
-                        DropdownMenuItem(text={Text("Mute "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,false))})
+                        if(!library) DropdownMenuItem(text={Text("Mute "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,false))})
                         DropdownMenuItem(text={Text("Block "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,true))})
                     }
                     if(n.author.id==reader.viewerId) DropdownMenuItem(text={Text(if(n.kind=="repost")"Manage your repost" else "Manage your update")},onClick={menu=false;manage(OwnerTarget(n.id,n.kind,n.audience=="public"))})
                     if(n.author.id != reader.viewerId) DropdownMenuItem(text={Text("Report update")},onClick={menu=false;report(n.id)})
-                    DropdownMenuItem(text={Text("Not interested")},onClick={menu=false;act(UpdateSignal.NotInterested,true)})
+                    if(!library) DropdownMenuItem(text={Text("Not interested")},onClick={menu=false;act(UpdateSignal.NotInterested,true)})
                 }
             }
             PostmarkFold(n.nodded)
@@ -605,13 +620,18 @@ private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSen
 }
 
 @Composable
-private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit) {
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit) {
     val scope=rememberCoroutineScope();var catalog by remember{mutableStateOf<List<UpdateTopic>?>(null)}
     var selected by remember{mutableStateOf(emptySet<String>())}; var problem by remember{mutableStateOf<String?>(null)}
     var retry by remember{mutableIntStateOf(0)};var saving by remember{mutableStateOf(false)}
-    LaunchedEffect(reader,retry){reader.readUpdateInterests().onSuccess{catalog=it.catalog;selected=it.selected;problem=null}.onFailure{problem="Topics are unavailable."}}
-    AlertDialog(onDismissRequest={if(!saving)onClose()},title={Text("Your interests")},text={
-        Column { problem?.let{Text(it)};if(catalog==null){if(problem==null)LinearProgressIndicator()else TextButton(onClick={retry++}){Text("Retry")}}
+    var stored by remember{mutableStateOf(emptySet<String>())}
+    LaunchedEffect(reader,retry){reader.readUpdateInterests().onSuccess{catalog=it.catalog;stored=it.selected;selected=it.selected;problem=null}.onFailure{problem="Topics are unavailable."}}
+    AlertDialog(onDismissRequest={if(!saving)onClose()},title={Text("Feed preferences")},text={
+        Column {
+            TextButton(enabled=!saving && selected==stored,onClick=openSaved){Text("Open saved updates")}
+            if(selected!=stored)Text("Save or cancel your interest changes before opening saved updates.",style=MaterialTheme.typography.bodySmall)
+            Text("Your interests",style=MaterialTheme.typography.labelLarge)
+            problem?.let{Text(it)};if(catalog==null){if(problem==null)LinearProgressIndicator()else TextButton(onClick={retry++}){Text("Retry")}}
             LazyColumn { items(catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
                 Checkbox(checked=t.id in selected,onCheckedChange={yes->selected=if(yes)selected+t.id else selected-t.id},
                     enabled=!saving && (t.id in selected || selected.size<25));Text(t.label)

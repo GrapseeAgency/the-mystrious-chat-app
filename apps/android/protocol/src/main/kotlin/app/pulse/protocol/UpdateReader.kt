@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 // An Updates screen never persists post bodies or mixes two ranking snapshots.
 private val updateID = Regex("[A-Za-z0-9_-]{1,128}")
-enum class UpdateLane(val wire: String) { ForYou("for-you"), Following("following") }
+enum class UpdateLane(val wire: String) { ForYou("for-you"), Following("following"), Saved("saved") }
 
 data class UpdateWindow(
     val lane: UpdateLane, val snapshot: String? = null, val after: Int? = null,
@@ -49,7 +49,7 @@ private fun UpdateNote.allowedProjection():Boolean {
     val anchorIndex: Int? = null) {
     fun checked(owner: String, request: UpdateWindow): UpdatePage {
         require(owner.isNotBlank() && viewerId == owner && mode == request.lane.wire && items.size <= 30)
-        require(items.all { it.allowedProjection() } &&
+        require(items.all { it.allowedProjection() && (request.lane!=UpdateLane.Saved || it.saved) } &&
             items.map { it.id }.distinct().size == items.size)
         require(if (request.lane == UpdateLane.ForYou) snapshot != null && updateID.matches(snapshot) &&
             (request.snapshot == null || request.snapshot == snapshot) && nextBefore == null &&
@@ -61,7 +61,7 @@ private fun UpdateNote.allowedProjection():Boolean {
     }
     fun continuation(lane: UpdateLane): UpdateWindow? = when (lane) {
         UpdateLane.ForYou -> nextAfter?.let { UpdateWindow(lane,snapshot=snapshot,after=it) }
-        UpdateLane.Following -> nextBefore?.let { UpdateWindow(lane,before=it) }
+        UpdateLane.Following,UpdateLane.Saved -> nextBefore?.let { UpdateWindow(lane,before=it) }
     }
 }
 
