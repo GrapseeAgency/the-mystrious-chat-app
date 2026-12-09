@@ -1416,6 +1416,7 @@ struct StoryVideoStage: View {
     let videoFilter: String?
     @ObservedObject var audioPrivacy:StoryAudioPrivacy
     var muted = false
+    var allowsExternalPlayback = true
     let load: () async throws -> URL
     let onProgress: (Double, Bool) -> Void
     let onFinish: () -> Void
@@ -1516,6 +1517,7 @@ struct StoryVideoStage: View {
                 try Task.checkCancellation()
                 let engine = AVPlayer(playerItem: item)
                 engine.actionAtItemEnd = .pause
+                engine.allowsExternalPlayback = allowsExternalPlayback
                 engine.isMuted = true
                 drawablePlayer = nil
                 displayedPlayer = nil

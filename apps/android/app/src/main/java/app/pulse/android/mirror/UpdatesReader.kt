@@ -4,6 +4,11 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.net.Uri
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,14 +55,22 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     val foreground = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     var lane by remember(viewer) { mutableStateOf(UpdateLane.ForYou) }
     val places = remember(viewer, repository.attachmentSessionKey()) { mutableStateMapOf<UpdateLane, UpdateWindow>() }
-    if (!foreground) return
-    val reader = remember(viewer, repository, repository.attachmentSessionKey(), foreground) { repository.boundUpdateReader() }
+    var composeTarget by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
+    var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
+    val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
+    LaunchedEffect(appContext){withContext(Dispatchers.IO){UpdateMovieFiles.prepare(appContext.cacheDir)}}
+    val reader = remember(viewer, repository, repository.attachmentSessionKey()) { repository.boundUpdateReader() }
+    if(reader!=null) composeTarget?.let{ target->
+        key(viewer,target){ReaderComposer(reader,target,foreground,onClose={composeTarget=null},onPosted={published=target;composeTarget=null})}
+    }
+    if(!foreground)return
     if (reader == null || reader.attachmentSessionKey() == null) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Updates needs a signed-in connection.") }
         return
     }
     key(reader, lane) {
-        ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p })
+        ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
+            compose={composeTarget=it},published=published,onConsumed={published=null})
     }
 }
 
@@ -65,7 +78,7 @@ private data class FeedFeedback(val id:String,val type:UpdateSignal?=null)
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -76,7 +89,6 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var epoch by remember { mutableIntStateOf(0) }
     var updated by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
-    var composeTarget by remember { mutableStateOf<UpdateTarget?>(null) }
     var discussion by remember { mutableStateOf<String?>(null) }
     var report by remember { mutableStateOf<String?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
@@ -244,22 +256,21 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={discussion=it},compose={composeTarget=it},report={report=it},authorAction={authorControl=it})
+                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
         }
-        SmallFloatingActionButton(onClick={composeTarget=UpdateTarget()},shape=CircleShape,
+        SmallFloatingActionButton(onClick={compose(UpdateTarget())},shape=CircleShape,
             containerColor=MaterialTheme.colorScheme.surfaceContainerHigh,modifier=Modifier.align(Alignment.BottomEnd).padding(end=15.dp,bottom=4.dp)
             .semantics { contentDescription="Write an update" }) {
             MirrorPhosphorIcon("PPencilSimpleBold",tint=MaterialTheme.colorScheme.onSurface,modifier=Modifier.size(22.dp))
         }
     }
-    composeTarget?.let { target -> ReaderComposer(reader,target,onClose={composeTarget=null},onPosted={
-        composeTarget=null
-        if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else { message="Published."; if(rows.isEmpty())load(UpdateWindow(lane),false) }
-    }) }
-    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;composeTarget=UpdateTarget(UpdatePublicationKind.Reply,id)}) }
+    LaunchedEffect(published){
+        published?.let{target->if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else message="Published.";onConsumed()}
+    }
+    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;compose(UpdateTarget(UpdatePublicationKind.Reply,id))}) }
     authorControl?.let { c->
         AlertDialog(onDismissRequest={if(!mutating)authorControl=null},
             title={Text((if(c.block)"Block " else "Mute ")+c.author.name+"?")},
@@ -364,8 +375,13 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
 }
 @Composable
 private fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
-    var index by remember(items.map{it.id}){mutableIntStateOf(0)}
-    val media=items[index]; val poster=media.mime=="video/mp4"
+    var selectedID by remember{mutableStateOf<String?>(null)}
+    if(items.isEmpty())return
+    val index=items.indexOfFirst{it.id==selectedID}.takeIf{it>=0} ?: 0
+    val media=items[index]
+    LaunchedEffect(media.id){selectedID=media.id}
+    val poster=media.mime=="video/mp4"
+    var viewing by remember(media.id){mutableStateOf(false)}
     var attempt by remember(media.id){mutableIntStateOf(0)}
     var failed by remember(media.id,attempt){mutableStateOf(false)}
     val picture by produceState<Pair<String,androidx.compose.ui.graphics.ImageBitmap>?>(null,reader,media.id,attempt) {
@@ -382,17 +398,65 @@ private fun ReaderMedia(reader:PulseRepository,items:List<UpdateAttachment>) {
         if(reader.attachmentSessionKey()!=null){value=image?.let { media.id to it };failed=image==null}
     }
     val bitmap=picture?.takeIf{it.first==media.id}?.second
-    bitmap?.let { img -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0xFF101012))
-        .aspectRatio((img.width.toFloat()/img.height).coerceAtLeast(.82f)),contentAlignment=Alignment.Center){
-        Image(img,contentDescription=media.description.ifBlank{if(poster)"Video preview" else "Photo"},modifier=Modifier.fillMaxSize(),contentScale=ContentScale.Fit)
-    } }
+    bitmap?.let { img -> Image(img,contentDescription=media.description.ifBlank{if(poster)"Video preview" else "Photo"},
+        modifier=Modifier.fillMaxWidth().aspectRatio(img.width.toFloat()/img.height).clip(RoundedCornerShape(8.dp)),contentScale=ContentScale.Fit) }
     if(bitmap==null) { if(failed) TextButton(onClick={attempt++}){Text("Picture unavailable · Retry")} else LinearProgressIndicator(Modifier.fillMaxWidth()) }
-    if(poster) Text("Video preview",style=MaterialTheme.typography.labelSmall)
+    if(poster) {
+        TextButton(onClick={viewing=true}){Text("Play video")}
+        if(viewing) UpdateMovieDialog(reader,media.id,onClose={viewing=false})
+    }
     if(items.size>1) Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.End) {
-        TextButton(enabled=index>0,onClick={index--}){Text("Previous",style=MaterialTheme.typography.labelSmall)}
+        TextButton(enabled=index>0,onClick={items.getOrNull(index-1)?.let{selectedID=it.id}}){Text("Previous",style=MaterialTheme.typography.labelSmall)}
         Text("%02d / %02d".format(index+1,items.size),Modifier.clip(RoundedCornerShape(5.dp))
             .background(postmarkCopper().copy(alpha=.16f)).padding(horizontal=7.dp,vertical=3.dp),style=MaterialTheme.typography.labelSmall)
-        TextButton(enabled=index+1<items.size,onClick={index++}){Text("Next",style=MaterialTheme.typography.labelSmall)}
+        TextButton(enabled=index+1<items.size,onClick={items.getOrNull(index+1)?.let{selectedID=it.id}}){Text("Next",style=MaterialTheme.typography.labelSmall)}
+    }
+}
+
+/** App-private playback files survive only an abnormal exit. Sweep prior processes on the
+ * next reader entry; don't disturb another reader or movie open in this process. */
+private object UpdateMovieFiles {
+    private val session=UUID.randomUUID().toString()
+    private val filename=Regex("anuxeve-update-[a-f0-9-]{36}\\.[a-zA-Z0-9-]+\\.mp4")
+    private var initialized=false
+    @Synchronized fun prepare(dir:java.io.File){
+        if(initialized)return
+        dir.listFiles()?.forEach { f->if(f.isFile && (filename.matches(f.name) && !f.name.startsWith("anuxeve-update-"+session+"."))) f.delete() }
+        initialized=true
+    }
+    fun create(dir:java.io.File):java.io.File {prepare(dir);return java.io.File.createTempFile("anuxeve-update-"+session+".",".mp4",dir)}
+}
+@Composable private fun UpdateMovieDialog(reader:PulseRepository,id:String,onClose:()->Unit){
+    val context=androidx.compose.ui.platform.LocalContext.current
+    var paused by remember(id){mutableStateOf(false)}
+    var revoked by remember(id){mutableStateOf(false)}
+    LaunchedEffect(reader,id){
+        while(!revoked){
+            delay(10_000)
+            if(reader.attachmentSessionKey()==null || reader.reviewUpdateMovie(id).isFailure) revoked=true
+        }
+    }
+    androidx.compose.ui.window.Dialog(onDismissRequest=onClose){
+        Surface(shape=RoundedCornerShape(12.dp)){
+            Column(Modifier.fillMaxWidth().padding(12.dp)){
+                if(revoked) Text("This video is no longer available.")
+                else Box(Modifier.fillMaxWidth().heightIn(max=460.dp).aspectRatio(.83f)){
+                    app.pulse.feature.stories.VerifiedLocalVideoStage(identity="updates:"+id,paused=paused,
+                        owns={!revoked && reader.attachmentSessionKey()!=null},load={
+                            var temp:java.io.File?=null
+                            try{
+                                val bytes=reader.updateMovie(id).getOrThrow()
+                                withContext(Dispatchers.IO){
+                                    val file=UpdateMovieFiles.create(context.cacheDir)
+                                    temp=file;file.writeBytes(bytes);file.absolutePath
+                                }.also {check(reader.attachmentSessionKey()!=null && !revoked)}
+                            }catch(e:Exception){temp?.delete();throw e}
+                        },onFinish=onClose)
+                }
+                Row { if(!revoked)TextButton(onClick={paused=!paused}){Text(if(paused)"Resume" else "Pause")}
+                    Spacer(Modifier.weight(1f));TextButton(onClick=onClose){Text("Close video")} }
+            }
+        }
     }
 }
 
@@ -477,20 +541,70 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
         TextButton(enabled=!saving && catalog!=null,onClick={saving=true;scope.launch{reader.writeUpdateInterests(selected).onSuccess{onSaved()}.onFailure{problem="Changes were not confirmed."};saving=false}}){Text("Save interests")}
     })
 }
+private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<ByteArray,String>{
+    require(uri.scheme=="content")
+    val output=java.io.ByteArrayOutputStream()
+    context.contentResolver.openInputStream(uri)?.use{input->
+        val buffer=ByteArray(32768)
+        while(true){val n=input.read(buffer);if(n<0)break;require(n>0 && output.size()+n<=10*1024*1024);output.write(buffer,0,n)}
+    }?:error("Selection unavailable.")
+    val b=output.toByteArray();require(b.size>=12)
+    val mime=when{
+        b[0]==0xff.toByte() && b[1]==0xd8.toByte() && b[2]==0xff.toByte()->"image/jpeg"
+        b.take(8)==listOf<Byte>(0x89.toByte(),0x50,0x4e,0x47,0xd,0xa,0x1a,0xa)->"image/png"
+        String(b,4,4,Charsets.US_ASCII)=="ftyp"->"video/mp4"
+        else->error("Choose JPEG, PNG or MP4.")
+    };return b to mime
+}
 @Composable
-private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,onClose:()->Unit,onPosted:()->Unit) {
+private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,onClose:()->Unit,onPosted:()->Unit) {
     val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
     var frozen by remember{mutableStateOf(false)};var working by remember{mutableStateOf(false)}
     val client=remember{UUID.randomUUID().toString()};var error by remember{mutableStateOf<String?>(null)}
+    val context=androidx.compose.ui.platform.LocalContext.current
+    var media by remember{mutableStateOf(emptyList<UpdateAttachmentInput>())}
+    var queue by remember{mutableStateOf(emptyList<Pair<Uri,String>>())}
+    var stageRetry by remember{mutableIntStateOf(0)}
+    var stageFailed by remember{mutableStateOf(false)}
+    val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
+        if(uris.size>8-media.size)error="Choose no more than "+(8-media.size)+" additional attachments."
+        else {queue=uris.distinct().map{it to UUID.randomUUID().toString()};stageFailed=false;error=null}
+    }
+    LaunchedEffect(foreground,queue.firstOrNull(),stageRetry){
+        if(!foreground || stageFailed || reader.attachmentSessionKey()==null)return@LaunchedEffect
+        val selection=queue.firstOrNull()?:return@LaunchedEffect
+        try {
+            val (bytes,mime)=withContext(Dispatchers.IO){readUpdateSelection(context,selection.first)}
+            val id=reader.uploadUpdateAttachment(bytes,mime,selection.second).getOrThrow()
+            if(reader.attachmentSessionKey()==null)return@LaunchedEffect
+            if(media.none{it.id==id})media=media+UpdateAttachmentInput(id)
+            queue=queue.drop(1);error=null
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){
+            stageFailed=true;error="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."
+        }
+    }
+    if(!foreground)return
     AlertDialog(onDismissRequest={if(!working)onClose()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
-        Column{if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen)
+        Column(Modifier.verticalScroll(rememberScrollState())){if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen)
+            if(target.kind!=UpdatePublicationKind.Repost){
+                TextButton(enabled=!working && !frozen && queue.isEmpty() && media.size<8,onClick={picker.launch(arrayOf("image/jpeg","image/png","video/mp4"))}){Text("Add photos or video")}
+                media.forEachIndexed{i,m->key(m.id){
+                    OutlinedTextField(m.description,{v->if(v.codePointCount(0,v.length)<=1000)media=media.map{if(it.id==m.id)it.copy(description=v)else it}},
+                        label={Text("Description for attachment "+(i+1))},enabled=!frozen)
+                    Row{TextButton(enabled=!frozen,onClick={media=media.filterNot{it.id==m.id}}){Text("Remove")}
+                        if(i>0)TextButton(enabled=!frozen,onClick={media=media.toMutableList().apply{add(i-1,removeAt(i))}}){Text("Move earlier")}}
+                }}
+                if(queue.isNotEmpty()){Text(if(stageFailed)"Upload paused." else "Uploading · "+queue.size+" remaining")
+                    if(stageFailed)Row{TextButton(onClick={stageFailed=false;stageRetry++}){Text("Retry attachment")}
+                        TextButton(onClick={queue=queue.drop(1);stageFailed=false;error=null}){Text("Remove attachment")}} }
+            }
             Row{listOf("connections","public").forEach{a->TextButton(enabled=!frozen,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
             error?.let{Text(it)}
         }
     },dismissButton={TextButton(onClick=onClose,enabled=!working){Text("Close")}},confirmButton={
-        TextButton(enabled=!working && (body.isNotBlank() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
+        TextButton(enabled=!working && queue.isEmpty() && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
             working=true;frozen=true
-            scope.launch{reader.publishTextUpdate(client,body,audience,target).onSuccess{onPosted()}.onFailure{error="Publication wasn’t confirmed. Retry sends the same update."};working=false}
+            scope.launch{reader.publishTextUpdate(client,body,audience,target,media).onSuccess{onPosted()}.onFailure{error="Publication wasn’t confirmed. Retry sends the same update."};working=false}
         }){Text(if(frozen)"Retry" else if(target.kind==UpdatePublicationKind.Repost)"Repost" else "Post")}
     })
 }

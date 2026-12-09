@@ -11542,13 +11542,16 @@ class PulseRepositoryImpl constructor(
                 if(author==owner || !Regex("[A-Za-z0-9_-]{1,128}").matches(author))return Result.failure(IllegalArgumentException("Choose a different account."))
                 return use{it.blockUser(author,owner)}.mapCatching{check(it.blocked)}
             }
-            override suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> = use { it.updatePicture(id, mime, poster) }
+            override suspend fun reviewUpdateMovie(id:String)=use{it.reviewUpdateMovie(owner,id)}
+            override suspend fun updateMovie(id:String):Result<ByteArray> = use{it.updateMovie(owner,id)}
+            override suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> = use { it.updatePicture(owner,id,mime,poster) }
             override suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> = use { it.readUpdateInterests() }
             override suspend fun writeUpdateInterests(topics: Set<String>): Result<Unit> = use { it.writeUpdateInterests(topics) }
             override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
             override suspend fun updateReport(post:String,reason:String) = use{it.updateReport(owner,post,reason)}
             override suspend fun readProfileAvatar(subject:String?,path:String) = use{it.downloadReviewedProfileAvatar(owner,subject,path)}
-            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target) }
+            override suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String)=use{it.uploadUpdateAttachment(owner,bytes,mime,key)}
+            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target,media) }
         }
     }
 

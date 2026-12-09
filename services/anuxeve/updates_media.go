@@ -83,7 +83,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if prior != "" {
-		respond(w, http.StatusOK, map[string]any{"id": prior, "mime": kind, "replayed": true})
+		writeUpdatesUpload(w, r, owner, client, kind, prior, digest, true)
 		return nil
 	}
 	var clean, poster, photo []byte
@@ -115,7 +115,7 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 		if err = tx.Commit(); err != nil {
 			return err
 		}
-		respond(w, http.StatusOK, map[string]any{"id": prior, "mime": kind, "replayed": true})
+		writeUpdatesUpload(w, r, owner, client, kind, prior, digest, true)
 		return nil
 	}
 	if _, err = tx.ExecContext(ctx, `DELETE FROM update_media WHERE id IN (
@@ -160,8 +160,21 @@ func (s *server) updatesUpload(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 201, map[string]any{"id": id, "mime": kind, "replayed": false})
+	writeUpdatesUpload(w, r, owner, client, kind, id, digest, false)
 	return nil
+}
+func writeUpdatesUpload(w http.ResponseWriter, r *http.Request, owner, client, kind, id, digest string, replayed bool) {
+	value := map[string]any{"id": id, "mime": kind, "replayed": replayed}
+	if r.URL.Query().Get("receipt") == "1" {
+		value["viewerId"] = owner
+		value["clientId"] = client
+		value["inputSha256"] = digest
+	}
+	status := http.StatusCreated
+	if replayed {
+		status = http.StatusOK
+	}
+	respond(w, status, value)
 }
 
 // The video slot protects ffmpeg, not time spent waiting on the database.
@@ -253,6 +266,12 @@ func (s *server) updatesReadMedia(w http.ResponseWriter, r *http.Request) error 
 		return err
 	}
 	w.Header().Set("X-Anuxeve-Update-Media", id)
+	w.Header().Set("X-Anuxeve-Update-Viewer", owner)
+	if preview {
+		w.Header().Set("X-Anuxeve-Update-Variant", "poster")
+	} else {
+		w.Header().Set("X-Anuxeve-Update-Variant", "original")
+	}
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 	w.Header().Set("Content-Type", kind)

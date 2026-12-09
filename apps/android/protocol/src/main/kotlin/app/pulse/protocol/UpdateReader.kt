@@ -85,4 +85,6 @@ data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Pos
     fun valid() = if(kind==UpdatePublicationKind.Post) id==null else id!=null && updateID.matches(id)
 }
 
+@Serializable data class UpdateAttachmentInput(val id:String,val description:String="")
+@Serializable data class UpdateUploadProof(val id:String,val mime:String,val viewerId:String,val clientId:String,val inputSha256:String)
 @Serializable data class UpdatePublication(val id: String, val replayed: Boolean)

@@ -355,6 +355,8 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun muteUpdateAuthor(author:String,enabled:Boolean):Result<Unit> = Result.failure(IllegalStateException("Updates mute unavailable."))
     suspend fun blockUpdateAuthor(author:String):Result<Unit> = Result.failure(IllegalStateException("Block unavailable."))
+    suspend fun reviewUpdateMovie(id:String):Result<Unit> = Result.failure(IllegalStateException("Updates video unavailable."))
+    suspend fun updateMovie(id:String):Result<ByteArray> = Result.failure(IllegalStateException("Updates video unavailable."))
     suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> =
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> =
@@ -364,7 +366,9 @@ interface PulseRepository {
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))
     suspend fun updateReport(post:String,reason:String):Result<Unit> = Result.failure(IllegalStateException("Report unavailable."))
-    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget = app.pulse.protocol.UpdateTarget()): Result<String> =
+    suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String):Result<String> = Result.failure(IllegalStateException("Upload unavailable."))
+    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget = app.pulse.protocol.UpdateTarget(),
+        media:List<app.pulse.protocol.UpdateAttachmentInput> = emptyList()): Result<String> =
         Result.failure(IllegalStateException("Updates is unavailable."))
 
     fun boundNativeCommunities(): PulseRepository? = null

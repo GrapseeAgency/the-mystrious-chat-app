@@ -33,7 +33,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	}
 	s := &server{db: db, secret: []byte(lab), updatesEnabled: true, updatesTextSchema: true, updatesTextEnabled: true,
 		updatesActivitySchema: true, updatesActivityEnabled: true, updatesRankSlots: make(chan struct{}, 3),
-		updatesReuseSlots: make(chan struct{}, 4), uploads: make(chan struct{}, 4)}
+		updatesReuseSlots: make(chan struct{}, 4), updatesVideoSlots: make(chan struct{}, 1), uploads: make(chan struct{}, 4)}
 	m := http.NewServeMux()
 	s.registerUpdates(m)
 	route(m, "POST /api/v2/blocks/{peer}", s.block)

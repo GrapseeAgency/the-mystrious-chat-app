@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { test } from 'node:test';
 import { deflateSync } from 'node:zlib';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const lab = new URL(process.env.ANUXEVE_UPDATES_HTTP_LAB ?? 'http://invalid');
 const labKey = process.env.ANUXEVE_UPDATES_HTTP_LAB_KEY;
@@ -265,8 +269,12 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const bytes = pngFixture();
       const upload = { actor: camera, body: bytes, expected: 201,
         extraHeaders: { 'Content-Type': 'image/png', 'Idempotency-Key': uuid() } };
-      const media = await request('POST', root + '/media', upload);
-      const replay = await request('POST', root + '/media', { ...upload, expected: 200 });
+      const media = await request('POST', root + '/media?receipt=1', upload);
+      assert.equal(media.viewerId,camera.id);assert.equal(media.mime,'image/png');
+      assert.equal(media.clientId,upload.extraHeaders['Idempotency-Key']);
+      assert.equal(media.inputSha256,createHash('sha256').update(bytes).digest('hex'));
+      const replay = await request('POST', root + '/media?receipt=1', { ...upload, expected: 200 });
+      assert.deepEqual(replay,{...media,replayed:true});
       assert.equal(replay.id, media.id);
       assert.equal(replay.replayed, true);
       assert.deepEqual((await call(viewer, 'POST', '/media/metadata', { mediaIds: [media.id] })).items, []);
@@ -291,6 +299,8 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       });
       assert.equal(head.status, 200);
       assert.equal(head.headers.get('X-Anuxeve-Update-Media'), media.id);
+      assert.equal(head.headers.get('X-Anuxeve-Update-Viewer'), viewer.id);
+      assert.equal(head.headers.get('X-Anuxeve-Update-Variant'), 'original');
       assert.equal(Number(head.headers.get('content-length')), staged.items[0].byteLength);
       assert.equal(await head.text(), '');
       const edited = await call(camera, 'PUT', '/posts/' + post.id + '/text', {
@@ -301,6 +311,35 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(camera, 'PUT', '/posts/' + post.id + '/restrict', undefined, 204);
       assert.deepEqual((await call(viewer, 'POST', '/media/metadata', { mediaIds: [media.id] })).items, []);
       await call(viewer, 'HEAD', '/media/' + media.id, undefined, 404);
+    });
+
+    await t.test('explicit playback reads the current original; a withdrawn movie cannot renew', async () => {
+      const folder = mkdtempSync(join(tmpdir(),'updates-movie-fixture-'));
+      try {
+        const file=join(folder,'sample.mp4');
+        execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-f','lavfi','-i','color=c=navy:s=96x64:r=12',
+          '-t','1','-an','-threads','1','-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',file],{timeout:8000});
+        const media=await request('POST',root+'/media',{actor:camera,body:readFileSync(file),expected:201,
+          extraHeaders:{'Content-Type':'video/mp4','Idempotency-Key':uuid()}});
+        const post=await publish(camera,'A sandbox movie',{media:[{id:media.id,description:'Solid blue clip'}]});
+        for (const [variant,type] of [['original','video/mp4'],['poster','image/jpeg']]) {
+          const address=new URL(root+'/media/'+media.id+(variant==='poster'?'?variant=poster':''),lab);
+          const read = method => fetch(address,{method,headers:{Authorization:'Bearer '+viewer.token},redirect:'error',signal:AbortSignal.timeout(7000)});
+          const head=await read('HEAD'),loaded=await read('GET');
+          for(const response of [head,loaded]){
+            assert.equal(response.status,200);
+            assert.equal(response.headers.get('content-type'),type);
+            assert.equal(response.headers.get('X-Anuxeve-Update-Media'),media.id);
+            assert.equal(response.headers.get('X-Anuxeve-Update-Viewer'),viewer.id);
+            assert.equal(response.headers.get('X-Anuxeve-Update-Variant'),variant);
+          }
+          assert.ok(Number(head.headers.get('content-length'))>0);
+          assert.equal((await loaded.arrayBuffer()).byteLength,Number(head.headers.get('content-length')));
+        }
+        await call(camera,'PUT','/posts/'+post.id+'/restrict',undefined,204);
+        await call(viewer,'HEAD','/media/'+media.id,undefined,404);
+        await call(viewer,'HEAD','/media/'+media.id+'?variant=poster',undefined,404);
+      } finally { rmSync(folder,{recursive:true,force:true}); }
     });
 
     await t.test('replies, followed preview, private activity, and mutual block', async () => {

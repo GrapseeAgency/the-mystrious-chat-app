@@ -857,6 +857,16 @@ fun StoryComposerVideoPreview(
     }
 }
 
+/** Share the existing lifecycle-, audio-focus- and private-file-aware renderer without
+ * creating a Story, recording a view, or publishing anything from an Updates reader. */
+@Composable
+fun VerifiedLocalVideoStage(identity:String,paused:Boolean,owns:()->Boolean,load:suspend ()->String,onFinish:()->Unit) {
+    StoryVideoPlayback(identity=identity,caption="",music=null,sticker=null,videoFilter=null,
+        lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle,paused=paused,muted=false,
+        showCaption=false,showSoundtrackControl=false,soundtrackAudible=false,owns=owns,load=load,
+        onProgress={_,_->},onFinish=onFinish)
+}
+
 @Composable
 private fun StoryVideoPlayback(
     identity: String,

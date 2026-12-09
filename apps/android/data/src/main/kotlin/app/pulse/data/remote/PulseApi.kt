@@ -444,13 +444,35 @@ class PulseApi(
             require(proof.viewerId==owner && proof.authorId==author && proof.relationship=="mute" && proof.enabled==enabled)
         }
     }
-    suspend fun updatePicture(id: String, mime: String, poster: Boolean): PulseResult<ByteArray> {
+    suspend fun reviewUpdateMovie(owner:String,id:String):PulseResult<Unit>{
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(id))
+        if(gateway().isBlank())return offlineFailure
+        return try{
+            val r=http.head(url("/api/v2/updates/media/"+id)){
+                authHeader();header(HttpHeaders.CacheControl,"no-cache, no-store");timeout{requestTimeoutMillis=4500}
+            }
+            if(r.status.value!=200) failureOf(r.status.value,"",r.headers[HttpHeaders.RetryAfter],r.headers[HttpHeaders.Date])
+            else if(r.headers["X-Anuxeve-Update-Viewer"]!=owner || r.headers["X-Anuxeve-Update-Media"]!=id || r.headers["X-Anuxeve-Update-Variant"]!="original" ||
+                r.headers[HttpHeaders.ContentType]?.substringBefore(';')!="video/mp4") PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Video unavailable.")
+            else PulseResult.Success(Unit)
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){offlineFailure}
+    }
+    suspend fun updateMovie(owner:String,id:String): PulseResult<ByteArray> {
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(id))
+        return downloadStoryBytes("/api/v2/updates/media/"+id,setOf("video/mp4"),
+            confirmsBody={h,b-> h[HttpHeaders.ContentLength]?.toIntOrNull()==b.size}) { h->
+            h["X-Anuxeve-Update-Media"]==id && h["X-Anuxeve-Update-Viewer"]==owner && h["X-Anuxeve-Update-Variant"]=="original" &&
+                h[HttpHeaders.ContentLength]?.toIntOrNull()?.let{it in 1..(10*1024*1024)}==true
+        }
+    }
+    suspend fun updatePicture(owner:String,id: String, mime: String, poster: Boolean): PulseResult<ByteArray> {
         require(Regex("[A-Za-z0-9_-]{1,128}").matches(id))
         val type = if (poster && mime == "video/mp4") "image/jpeg" else mime
         require(type == "image/jpeg" || type == "image/png")
         val path = "/api/v2/updates/media/$id" + (if (poster) "?variant=poster" else "")
         return downloadStoryBytes(path, setOf(type)) { headers ->
-            headers["X-Anuxeve-Update-Media"] == id
+            headers["X-Anuxeve-Update-Media"]==id && headers["X-Anuxeve-Update-Viewer"]==owner &&
+                headers["X-Anuxeve-Update-Variant"]==(if(poster)"poster" else "original")
         }
     }
 
@@ -484,10 +506,28 @@ class PulseApi(
         }
     }
 
-    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget): PulseResult<String> {
+    suspend fun uploadUpdateAttachment(owner:String,bytes:ByteArray,mime:String,key:String):PulseResult<String>{
+        require(bytes.size in 1..(10*1024*1024) && mime in setOf("image/jpeg","image/png","video/mp4") && Regex("[A-Za-z0-9_-]{16,96}").matches(key))
+        val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it.toInt() and 255)}
+        return try{
+            val r=http.post(url("/api/v2/updates/media?receipt=1")){
+                authHeader();header("Idempotency-Key",key);header(HttpHeaders.ContentType,mime);header(HttpHeaders.CacheControl,"no-cache, no-store")
+                timeout{requestTimeoutMillis=35_000};setBody(bytes)
+            }
+            if(r.status.value !in setOf(200,201)) failureOf(r.status.value,"",r.headers[HttpHeaders.RetryAfter],r.headers[HttpHeaders.Date])
+            else{
+                val p=PulseJson.decodeFromString(app.pulse.protocol.UpdateUploadProof.serializer(),r.bodyAsText())
+                if(p.viewerId==owner && p.clientId==key && p.mime==mime && p.inputSha256==digest && Regex("[A-Za-z0-9_-]{1,128}").matches(p.id))
+                    PulseResult.Success(p.id) else PulseResult.Failure(PulseResult.Failure.Kind.VALIDATION,"Upload was not confirmed.")
+            }
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){offlineFailure}
+    }
+    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>): PulseResult<String> {
         require(audience in setOf("public","connections"))
-        require(target.valid())
+        require(target.valid() && (target.kind!=app.pulse.protocol.UpdatePublicationKind.Repost || media.isEmpty()) &&
+            media.size<=8 && media.distinctBy{it.id}.size==media.size && media.all{Regex("[A-Za-z0-9_-]{1,128}").matches(it.id) && it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description})
         return post("/api/v2/updates/posts", buildJsonObject {
+            put("media",kotlinx.serialization.json.JsonArray(media.map{m->buildJsonObject{put("id",m.id);put("description",m.description)}}))
             put("clientId",clientId); put("body",body); put("kind",target.kind.wire); put("audience",audience)
             if (target.kind == app.pulse.protocol.UpdatePublicationKind.Reply) put("parentId",requireNotNull(target.id))
             else if(target.id != null) put("originalId",requireNotNull(target.id))

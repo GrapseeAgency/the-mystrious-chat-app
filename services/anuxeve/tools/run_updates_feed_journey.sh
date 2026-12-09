@@ -13,7 +13,9 @@ for executable in "$pgbin/initdb" "$pgbin/pg_ctl" "$pgbin/psql"; do
     exit 2
   fi
 done
-command -v node >/dev/null
+for tool in node ffmpeg ffprobe; do
+  command -v "$tool" >/dev/null || { echo "$tool is required for the isolated feed and video journey." >&2; exit 2; }
+done
 command -v "$go_bin" >/dev/null
 tmp=$(mktemp -d)
 started=0

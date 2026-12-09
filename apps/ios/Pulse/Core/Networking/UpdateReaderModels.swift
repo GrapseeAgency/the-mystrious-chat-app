@@ -96,4 +96,6 @@ struct UpdateTarget: Identifiable, Equatable {
     var title:String {switch kind{case .post:return "Write an update";case .reply:return "Reply";case .quote:return "Quote update";case .repost:return "Repost"}}
 }
 
+struct UpdateAttachmentInput:Codable,Identifiable,Equatable {let id:String;var description:String=""}
+struct UpdateUploadProof:Decodable {let id,mime,viewerId,clientId,inputSha256:String}
 struct UpdatePublication: Decodable { let id: String; let replayed: Bool }

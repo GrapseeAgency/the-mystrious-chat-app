@@ -245,11 +245,28 @@ public struct PulseAPIClient: Sendable {
         let receipt=try decoder.decode(Receipt.self,from:raw)
         guard receipt.received,receipt.viewerId==userId,receipt.postId==post else{throw Failure(kind:.validation,message:"Report not confirmed.")}
     }
-    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post)) async throws -> String {
+    func uploadUpdateAttachment(bytes:Data,mime:String,key:String) async throws -> String {
+        guard !userId.isEmpty,authToken?.isEmpty==false,(1...10*1024*1024).contains(bytes.count),["image/jpeg","image/png","video/mp4"].contains(mime),
+              Self.validUpdateId(key) else{throw Failure(kind:.validation,message:"Choose JPEG, PNG or MP4 up to 10 MiB.")}
+        let hash=SHA256.hash(data:bytes).map{String(format:"%02x",$0)}.joined()
+        var r=URLRequest(url:url("/api/v2/updates/media?receipt=1"),cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:35)
+        r.httpMethod="POST";r.httpBody=bytes;r.setValue(mime,forHTTPHeaderField:"Content-Type");r.setValue(key,forHTTPHeaderField:"Idempotency-Key")
+        r.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        let data=try await send(r,timeoutCap:35,rejectsRedirects:true)
+        let p=try decoder.decode(UpdateUploadProof.self,from:data)
+        guard p.viewerId==userId,p.clientId==key,p.mime==mime,p.inputSha256==hash,Self.validUpdateId(p.id) else{
+            throw Failure(kind:.validation,message:"Upload was not confirmed.")
+        }
+        return p.id
+    }
+    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post),media:[UpdateAttachmentInput]=[]) async throws -> String {
         guard !userId.isEmpty, authToken?.isEmpty == false, ["public","connections"].contains(audience) else {
             throw Failure(kind: .validation, message: "Review the audience before publishing.")
         }
-        var fields=["clientId":clientId,"body":body,"kind":target.kind.rawValue,"audience":audience]
+        guard media.count<=8,Set(media.map(\.id)).count==media.count,media.allSatisfy({Self.validUpdateId($0.id) && $0.description.unicodeScalars.count<=1000 && !$0.description.utf8.contains(0)}),
+              target.kind != .repost || media.isEmpty else{throw Failure(kind:.validation,message:"Review the attachments.")}
+        var fields:[String:Any]=["clientId":clientId,"body":body,"kind":target.kind.rawValue,"audience":audience,
+            "media":media.map{["id":$0.id,"description":$0.description]}]
         if target.kind != .post {
             guard let id=target.post,Self.validUpdateId(id) else{throw Failure(kind:.validation,message:"Update unavailable.")}
             fields[target.kind == .reply ? "parentId" : "originalId"]=id
@@ -265,6 +282,41 @@ public struct PulseAPIClient: Sendable {
         let p=try decoder.decode(UpdateRelationReceipt.self,from:d)
         guard p.viewerId==userId,p.authorId==author,p.relationship=="mute",p.enabled==enabled else{throw Failure(kind:.validation,message:"Mute change not confirmed.")}
     }
+    // Files are private to active playback, never general feed caches. Recover leftovers
+    // from an interrupted process without removing another sheet's active movie.
+    private static let updatesMovieProcess:String = {
+        let owner=UUID().uuidString.lowercased(),base=FileManager.default.temporaryDirectory
+        let pattern=#"^anuxeve-update-[a-f0-9-]{36}\.[a-f0-9-]{36}\.mp4$"#
+        if let files=try? FileManager.default.contentsOfDirectory(at:base,includingPropertiesForKeys:nil){
+            for f in files where f.lastPathComponent.range(of:pattern,options:.regularExpression) != nil {try? FileManager.default.removeItem(at:f)}
+        }
+        return owner
+    }()
+    static func prepareUpdatesMovieFiles(){_ = updatesMovieProcess}
+    func reviewUpdateMovie(_ id:String)async throws{
+        guard Self.validUpdateId(id),!userId.isEmpty,let token=authToken,!token.isEmpty else{throw Failure(kind:.validation,message:"Video is unavailable.")}
+        let address=url("/api/v2/updates/media/"+id)
+        var request=URLRequest(url:address,cachePolicy:.reloadIgnoringLocalCacheData,timeoutInterval:4.5)
+        request.httpMethod="HEAD";request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        let (_,raw)=try await Self.protectedStoryMediaSession.data(for:Self.authorized(request,token:token),delegate:SignedGatewayNoRedirect())
+        guard let r=raw as? HTTPURLResponse,r.url==address,r.statusCode==200,r.mimeType=="video/mp4",
+              r.value(forHTTPHeaderField:"X-Anuxeve-Update-Viewer")==userId,r.value(forHTTPHeaderField:"X-Anuxeve-Update-Media")==id,
+              r.value(forHTTPHeaderField:"X-Anuxeve-Update-Variant")=="original" else{throw Failure(kind:.validation,message:"Video is no longer available.")}
+    }
+    func updateMovieFile(_ id:String) async throws -> URL {
+        guard Self.validUpdateId(id),!userId.isEmpty,let token=authToken,!token.isEmpty else{throw Failure(kind:.validation,message:"Video is unavailable.")}
+        var length:Int64 = 0
+        let bytes=try await downloadProtectedPhoto(url("/api/v2/updates/media/"+id),token:token,mediaTypes:["video/mp4"]) { r in
+            length=r.expectedContentLength
+            return (1...10*1024*1024).contains(length) && r.value(forHTTPHeaderField:"X-Anuxeve-Update-Viewer")==userId &&
+                r.value(forHTTPHeaderField:"X-Anuxeve-Update-Media")==id && r.value(forHTTPHeaderField:"X-Anuxeve-Update-Variant")=="original"
+        }
+        try Task.checkCancellation()
+        guard bytes.count==Int(length) else{throw Failure(kind:.validation,message:"Video was incomplete.")}
+        let file=FileManager.default.temporaryDirectory.appendingPathComponent("anuxeve-update-"+Self.updatesMovieProcess+"."+UUID().uuidString.lowercased()+".mp4")
+        do {try bytes.write(to:file,options:[.atomic,.completeFileProtection]);try Task.checkCancellation();return file}
+        catch{try? FileManager.default.removeItem(at:file);throw error}
+    }
     func updatePicture(_ media: UpdateAttachment) async throws -> Data {
         guard !userId.isEmpty, let token = authToken, !token.isEmpty, Self.validUpdateId(media.id),
               ["image/jpeg","image/png"].contains(media.mime) || (media.mime == "video/mp4" && media.hasPoster) else {
@@ -273,7 +325,8 @@ public struct PulseAPIClient: Sendable {
         let poster = media.mime == "video/mp4"
         let address = url("/api/v2/updates/media/\(media.id)" + (poster ? "?variant=poster" : ""))
         return try await downloadProtectedPhoto(address,token:token) { response in
-            response.mimeType == (poster ? "image/jpeg" : media.mime) && response.value(forHTTPHeaderField: "X-Anuxeve-Update-Media") == media.id
+            response.mimeType == (poster ? "image/jpeg" : media.mime) && response.value(forHTTPHeaderField:"X-Anuxeve-Update-Media")==media.id && response.value(forHTTPHeaderField:"X-Anuxeve-Update-Viewer")==userId &&
+                response.value(forHTTPHeaderField:"X-Anuxeve-Update-Variant")==(poster ? "poster" : "original")
         }
     }
 
@@ -4505,7 +4558,7 @@ public struct PulseAPIClient: Sendable {
     }
 
     private func downloadProtectedPhoto(_ address: URL, token: String, unmetered: Bool = false, oneTimeGrant: String? = nil,
-                                        confirms: (HTTPURLResponse) -> Bool = { _ in true }) async throws -> Data {
+                                        mediaTypes:Set<String> = ["image/jpeg","image/png","image/webp"], confirms: (HTTPURLResponse) -> Bool = { _ in true }) async throws -> Data {
         let limit = 10 * 1024 * 1024
         var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
         request.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control")
@@ -4514,7 +4567,6 @@ public struct PulseAPIClient: Sendable {
             request.allowsExpensiveNetworkAccess = false
             request.allowsConstrainedNetworkAccess = false
         }
-        let mediaTypes: Set<String> = ["image/jpeg", "image/png", "image/webp"]
         let (bytes, response) = try await Self.protectedStoryMediaSession.bytes(
             for: Self.authorized(request, token: token), delegate: SignedGatewayNoRedirect()
         )

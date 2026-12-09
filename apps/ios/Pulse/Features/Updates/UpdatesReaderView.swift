@@ -1,6 +1,7 @@
 import SwiftUI
 import ImageIO
 import UIKit
+import UniformTypeIdentifiers
 
 /// No cached feed content survives a foreground or signed-account boundary. Only the
 /// explicitly kept, opaque reading position may live across lane switches in this view.
@@ -9,17 +10,34 @@ struct UpdatesReaderView: View {
     @Environment(\.scenePhase) private var scene
     @State private var lane: UpdateLane = .forYou
     @State private var places: [UpdateLane: UpdateWindow] = [:]
+    @State private var sheet:UpdateSheet?
+    @State private var change:UpdateReaderChange?
     var body: some View {
         Group {
             if scene == .active && session.isForeground && session.ready && session.ownsForegroundSignIn(session.api, epoch: session.sessionGeneration) {
-                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 })
+                UpdatesLaneView(session: session, lane: lane, select: { lane = $0 }, place: places[lane], setPlace: { places[lane] = $0 },sheet:$sheet,change:change)
                     .id(lane)
             } else {
                 Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
             }
-        }.onChange(of: session.sessionGeneration) { _, _ in places = [:]; lane = .forYou }
+        }.sheet(item:$sheet){chosen in
+            switch chosen {
+            case .interests: UpdateInterestsSheet(session:session,onSaved:{sheet=nil;places[lane]=nil;change=UpdateReaderChange(kind:"interests")})
+            case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
+                if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
+            })
+            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))})
+            case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
+            }
+        }.task { await Task.detached(priority:.utility){PulseAPIClient.prepareUpdatesMovieFiles()}.value }
+        .onChange(of:scene){_,state in
+            guard state != .active else{return}
+            if case .compose?=sheet {} else{sheet=nil}
+        }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];lane = .forYou;sheet=nil;change=nil }
     }
 }
+private struct UpdateReaderChange:Equatable {let kind:String;let nonce=UUID()}
 private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil}
 private struct UpdateAuthorAction: Identifiable {
     let author:UpdateAuthor; let block:Bool
@@ -37,6 +55,8 @@ private struct UpdatesLaneView: View {
     let select: (UpdateLane) -> Void
     let place: UpdateWindow?
     let setPlace: (UpdateWindow?) -> Void
+    @Binding var sheet:UpdateSheet?
+    let change:UpdateReaderChange?
     @State private var rows: [UpdateNote] = []
     @State private var next: UpdateWindow?
     @State private var snapshot: String?
@@ -46,7 +66,6 @@ private struct UpdatesLaneView: View {
     @State private var acting = false
     @State private var loaded = false
     @State private var error: String?
-    @State private var sheet: UpdateSheet?
     @State private var job: Task<Void, Never>?
     @State private var ticket = UUID()
     @State private var waiting: UpdateFreshness?
@@ -116,15 +135,11 @@ private struct UpdatesLaneView: View {
         }.overlay(alignment:.bottomTrailing){
             Button { sheet = .compose(UpdateTarget(kind:.post)) } label:{Image(systemName:"pencil").font(.title3).frame(width:48,height:48).background(.regularMaterial,in:Circle())}
                 .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)
-        }.sheet(item:$sheet) { chosen in
-            switch chosen {
-            case .interests: UpdateInterestsSheet(session:session,onSaved:{sheet=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)})
-            case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
-                if target.kind == .reply,let root=target.post{sheet = .discussion(root)}else{sheet=nil;error="Published.";if rows.isEmpty{load(UpdateWindow(lane:lane),append:false)}}
-            })
-            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))})
-            case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;error="Report received."})
-            }
+        }.onChange(of:change){_,fresh in
+            guard let fresh else{return}
+            if fresh.kind=="interests"{load(UpdateWindow(lane:lane),append:false)}
+            else if fresh.kind=="published"{error="Published."}
+            else if fresh.kind=="report"{error="Report received."}
         }.alert(item:$authorAction) { change in
             Alert(title:Text((change.block ? "Block " : "Mute ")+change.author.name+"?"),
                   message:Text(change.block ? "This applies across Anuxeve, not just Updates." : "Their posts and related feed items won’t appear in Updates."),
@@ -291,7 +306,7 @@ private struct UpdateArticle: View {
             }
             }.padding(.horizontal,textInset)
             let media = note.kind=="repost" ? note.original?.media ?? [] : note.media
-            if !media.isEmpty {UpdateImages(session:session,items:media).id(media.map(\.id)).padding(.horizontal,mediaInset)}
+            if !media.isEmpty {UpdateImages(session:session,items:media).padding(.horizontal,mediaInset)}
             VStack(alignment:.leading,spacing:4) {
             let bodyText = note.kind == "repost" ? note.original?.body ?? "" : note.body
             if !bodyText.isEmpty {
@@ -334,29 +349,37 @@ private struct UpdateArticle: View {
 private struct UpdateImages: View {
     @ObservedObject var session: PulseSession
     let items:[UpdateAttachment]
-    @State private var index=0
+    @State private var selectedID:String?
     @State private var retry=0
     @State private var failed=false
     @State private var image: UIImage?
     @State private var imageID: String?
+    @State private var playing:UpdateAttachment?
     var body: some View {
+        let index=items.firstIndex(where:{$0.id==selectedID}) ?? 0
+        if items.indices.contains(index){
         let m=items[index]
         VStack(alignment:.leading,spacing:4){
-            if imageID==m.id, let image{
-                Color(red:0.06,green:0.06,blue:0.07).aspectRatio(max(0.82,image.size.width/max(1,image.size.height)),contentMode:.fit)
-                    .overlay{Image(uiImage:image).resizable().scaledToFit()}
-                    .clipShape(RoundedRectangle(cornerRadius:8)).accessibilityElement(children:.ignore).accessibilityLabel(m.description.isEmpty ? "Update media" : m.description)
+            if imageID==session.sessionGeneration.uuidString+":"+m.id, let image{
+                Image(uiImage:image).resizable().scaledToFit()
+                    .frame(maxWidth:.infinity).clipShape(RoundedRectangle(cornerRadius:8)).accessibilityLabel(m.description.isEmpty ? "Update media" : m.description)
             }
             else if failed {Button("Picture unavailable · Retry"){retry+=1}}
             else{ProgressView().accessibilityLabel("Loading picture")}
-            if m.mime=="video/mp4"{Text("Video preview").font(.caption)}
-            if items.count>1 {HStack(spacing:9){Spacer();Button("Previous"){index-=1}.disabled(index==0)
+            if m.mime=="video/mp4"{Button("Play video",systemImage:"play.fill"){playing=m}.font(.subheadline)}
+            if items.count>1 {HStack(spacing:9){Spacer();Button("Previous"){if items.indices.contains(index-1){selectedID=items[index-1].id}}.disabled(index==0)
                 Text(String(format:"%02d / %02d",index+1,items.count)).monospacedDigit().padding(.horizontal,7).padding(.vertical,3)
                     .background(.secondary.opacity(0.15),in:RoundedRectangle(cornerRadius:5))
-                Button("Next"){index+=1}.disabled(index+1==items.count)}.font(.caption).frame(minHeight:44)}
-        }.task(id:"\(m.id):\(retry)") {
+                Button("Next"){if items.indices.contains(index+1){selectedID=items[index+1].id}}.disabled(index+1>=items.count)}.font(.caption).frame(minHeight:44)}
+        }.sheet(item:$playing){chosen in
+            if items.contains(where:{$0.id==chosen.id && $0.mime=="video/mp4"}){
+                UpdateMovieSheet(session:session,id:chosen.id).id(session.sessionGeneration.uuidString+":"+chosen.id)
+            }
+        }.onChange(of:items.map(\.id)){_,ids in if let p=playing,!ids.contains(p.id){playing=nil} }
+        .onChange(of:session.sessionGeneration){_,_ in playing=nil;image=nil;imageID=nil}
+        .task(id:"\(session.sessionGeneration):\(m.id):\(retry)") {
             let client=session.api,epoch=session.sessionGeneration
-            image=nil;imageID=nil;failed=false
+            selectedID=m.id;image=nil;imageID=nil;failed=false
             do {
                 let data=try await client.updatePicture(m)
                 let thumb=await Task.detached(priority:.utility){ () -> CGImage? in
@@ -365,10 +388,59 @@ private struct UpdateImages: View {
                     return CGImageSourceCreateThumbnailAtIndex(source,0,opts)
                 }.value
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-                if let thumb{image=UIImage(cgImage:thumb);imageID=m.id}else{failed=true}
+                if let thumb{image=UIImage(cgImage:thumb);imageID=epoch.uuidString+":"+m.id}else{failed=true}
             } catch {if !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch){failed=true}}
         }
+        }
     }
+}
+private struct UpdateMovieSheet:View{
+    @ObservedObject var session:PulseSession
+    let id:String
+    @Environment(\.dismiss) private var dismiss
+    @StateObject private var audio=StoryAudioPrivacy()
+    @State private var paused=false
+    @State private var revoked=false
+    var body:some View{
+        NavigationStack{
+            Group {
+                if revoked{Text("This video is no longer available.")}
+                else{StoryVideoStage(storyID:"updates:"+id,paused:paused,soundtrack:nil,videoSticker:nil,videoFilter:nil,
+                     audioPrivacy:audio,allowsExternalPlayback:false,load:{
+                        let c=session.api,e=session.sessionGeneration
+                        guard session.ownsForegroundSignIn(c,epoch:e) else{throw CancellationError()}
+                        let file=try await c.updateMovieFile(id)
+                        guard !Task.isCancelled,!revoked,session.ownsForegroundSignIn(c,epoch:e) else{try? FileManager.default.removeItem(at:file);throw CancellationError()}
+                        return file
+                     },onProgress:{_,_ in},onFinish:{dismiss()}).accessibilityLabel("Video update")}
+            }.navigationTitle("Video").navigationBarTitleDisplayMode(.inline).toolbar{
+                ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}}
+                ToolbarItem(placement:.primaryAction){Button(paused ? "Resume" : "Pause"){paused.toggle()}.disabled(revoked)}
+            }.modifier(StoryAudioProtection(privacy:audio))
+        }.task(id:id){
+            let c=session.api,e=session.sessionGeneration
+            while !Task.isCancelled && !revoked {
+                do{try await Task.sleep(nanoseconds:10_000_000_000);try Task.checkCancellation()
+                    guard session.ownsForegroundSignIn(c,epoch:e) else{revoked=true;return}
+                    try await c.reviewUpdateMovie(id)
+                }catch{if !Task.isCancelled{revoked=true};return}
+            }
+        }
+    }
+}
+private struct UpdateChosenFile:Identifiable,Sendable {let url:URL;let id=UUID().uuidString}
+private func readUpdateSelection(_ file:URL)throws->(Data,String) {
+    let bad=PulseAPIClient.Failure(kind:.validation,message:"Choose a JPEG, PNG or MP4 file up to 10 MiB.")
+    guard file.isFileURL else{throw bad}
+    let access=file.startAccessingSecurityScopedResource();defer{if access{file.stopAccessingSecurityScopedResource()}}
+    let f=try FileHandle(forReadingFrom:file);defer{try? f.close()}
+    var data=Data()
+    while let part=try f.read(upToCount:32*1024),!part.isEmpty {try Task.checkCancellation();guard part.count+data.count<=10*1024*1024 else{throw bad};data.append(part)}
+    guard data.count>=12 else{throw bad}
+    if data.starts(with:[0xff,0xd8,0xff]){return (data,"image/jpeg")}
+    if data.starts(with:[0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a]){return(data,"image/png")}
+    if Array(data[4..<8])==Array("ftyp".utf8){return(data,"video/mp4")}
+    throw bad
 }
 private struct UpdateTextComposer: View {
     let target:UpdateTarget
@@ -382,22 +454,62 @@ private struct UpdateTextComposer: View {
     @State private var busy=false
     @State private var problem:String?
     @State private var submission:Task<Void,Never>?
+    @Environment(\.scenePhase) private var phase
+    @State private var selecting=false
+    @State private var attachments:[UpdateAttachmentInput]=[]
+    @State private var queue:[UpdateChosenFile]=[]
+    @State private var stageFailed=false
+    @State private var retry=UUID()
     var body:some View{
         NavigationStack {Form{
             if target.kind != .repost {TextField("What would you like to share?",text:$bodyText,axis:.vertical).lineLimit(3...10).disabled(frozen)}
+            if target.kind != .repost{
+                Button("Add photos or video",systemImage:"photo.on.rectangle"){selecting=true}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
+                ForEach(attachments){item in
+                    VStack(alignment:.leading){
+                        let index=attachments.firstIndex(where:{$0.id==item.id}) ?? 0
+                        TextField("Description for attachment "+String(index+1),text:Binding(get:{attachments.first(where:{$0.id==item.id})?.description ?? ""},
+                            set:{v in if v.unicodeScalars.count<=1000,let i=attachments.firstIndex(where:{$0.id==item.id}){attachments[i].description=v}})).disabled(frozen)
+                        HStack{Button("Remove"){attachments.removeAll{$0.id==item.id}}.disabled(frozen)
+                            if index>0{Button("Move earlier"){if let i=attachments.firstIndex(where:{$0.id==item.id}),i>0{attachments.swapAt(i,i-1)}}.disabled(frozen)}}
+                    }
+                }
+                if !queue.isEmpty{Text(stageFailed ? "Upload paused." : "Uploading · "+String(queue.count)+" remaining")
+                    if stageFailed{Button("Retry attachment"){stageFailed=false;retry=UUID()}
+                        Button("Remove attachment"){queue.removeFirst();stageFailed=false;retry=UUID();problem=nil}}}
+            }
             Picker("Audience",selection:$audience){Text("Connections").tag("connections");Text("Public").tag("public")}.disabled(frozen)
             if let problem{Text(problem)}
         }.navigationTitle(target.title).toolbar{
             ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}.disabled(busy)}
-            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || (target.kind != .repost && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
-        }}.interactiveDismissDisabled(busy).onDisappear{submission?.cancel()}
+            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !queue.isEmpty || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
+        }}.interactiveDismissDisabled(busy).privacySensitive()
+        .opacity(phase == .background ? 0 : 1).onDisappear{submission?.cancel()}
+        .fileImporter(isPresented:$selecting,allowedContentTypes:[.jpeg,.png,.mpeg4Movie],allowsMultipleSelection:true){ result in
+            guard case .success(let urls)=result else{return}
+            guard !frozen,queue.isEmpty,urls.count<=8-attachments.count else{problem="Choose up to eight attachments.";return}
+            queue=urls.map{UpdateChosenFile(url:$0)};stageFailed=false;problem=nil
+        }.task(id:(queue.first?.id ?? "")+retry.uuidString+(phase == .active ? "active":"inactive")){
+            guard phase == .active,!stageFailed,let chosen=queue.first else{return}
+            let c=session.api,e=session.sessionGeneration
+            guard session.ownsForegroundSignIn(c,epoch:e) else{return}
+            do{
+                let (bytes,mime)=try await Task.detached(priority:.utility){try readUpdateSelection(chosen.url)}.value
+                try Task.checkCancellation()
+                guard session.ownsForegroundSignIn(c,epoch:e) else{return}
+                let id=try await c.uploadUpdateAttachment(bytes:bytes,mime:mime,key:chosen.id)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e),queue.first?.id==chosen.id else{return}
+                if !attachments.contains(where:{$0.id==id}){attachments.append(UpdateAttachmentInput(id:id))}
+                queue.removeFirst();problem=nil
+            }catch{if !Task.isCancelled{stageFailed=true;problem="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."}}
+        }
     }
     private func submit(){
         let client=session.api,epoch=session.sessionGeneration
         guard !busy,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
         frozen=true;busy=true
         submission=Task{@MainActor in defer{busy=false}
-            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target)
+            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onPosted()
             }catch{if !Task.isCancelled {problem="Publication wasn’t confirmed. Retry sends the same update."}}
         }
@@ -409,7 +521,7 @@ private struct UpdateAvatar: View {
     let author: UpdateAuthor
     @State private var photo: UIImage?
     @State private var photoKey: String?
-    private var mediaKey:String{author.id+":"+(author.avatar ?? "")}
+    private var mediaKey:String{session.sessionGeneration.uuidString+":"+author.id+":"+(author.avatar ?? "")}
     var body: some View {
         ZStack {
             Circle().fill(.secondary.opacity(0.18))
