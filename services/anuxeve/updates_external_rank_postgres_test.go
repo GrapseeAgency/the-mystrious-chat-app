@@ -48,6 +48,10 @@ type externalRankTotals struct {
 	ProbeRR10              float64
 	EqualCueCases          int
 	EqualCueOnRulesHits    int
+	GuardedCueHits         int
+	GuardedCueRR10         float64
+	GuardedCueWins         int
+	GuardedCueLosses       int
 	EqualCueOnProbeHits    int
 	EqualCueOnRulesRR10    float64
 	EqualCueOnProbeRR10    float64
@@ -128,6 +132,10 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.ProbeRR10 += f.ProbeRR10
 			s.EqualCueCases += f.EqualCueCases
 			s.EqualCueOnRulesHits += f.EqualCueOnRulesHits
+			s.GuardedCueHits += f.GuardedCueHits
+			s.GuardedCueRR10 += f.GuardedCueRR10
+			s.GuardedCueWins += f.GuardedCueWins
+			s.GuardedCueLosses += f.GuardedCueLosses
 			s.EqualCueOnProbeHits += f.EqualCueOnProbeHits
 			s.EqualCueOnRulesRR10 += f.EqualCueOnRulesRR10
 			s.EqualCueOnProbeRR10 += f.EqualCueOnProbeRR10
@@ -144,6 +152,7 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 		}
 		if s.EqualCueCases != 0 {
 			s.EqualCueOnRulesRR10 /= float64(s.EqualCueCases)
+			s.GuardedCueRR10 /= float64(s.EqualCueCases)
 			s.EqualCueOnProbeRR10 /= float64(s.EqualCueCases)
 		}
 		if s.SpecificityCases != 0 {
@@ -151,7 +160,7 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 		}
 	}
 	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
-		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "byDomain": stats})
+		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "guardedCueVersion": updatesCueGuardedV2, "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,6 +277,19 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 				t.Fatal(cueErr)
 			}
 			out.EqualCueOnRulesRR10 = externalRankPlace(baselineCue, target)
+			guarded, guardErr := selectUpdatesSlate(ctx, updatesRankWithGuardedCues(rows, documents, one.Aliases), 10)
+			if guardErr != nil {
+				t.Fatal(guardErr)
+			}
+			out.GuardedCueRR10 = externalRankPlace(guarded, target)
+			if out.GuardedCueRR10 > 0 {
+				out.GuardedCueHits = 1
+			}
+			if out.GuardedCueRR10 > out.EqualCueOnRulesRR10 {
+				out.GuardedCueWins = 1
+			} else if out.GuardedCueRR10 < out.EqualCueOnRulesRR10 {
+				out.GuardedCueLosses = 1
+			}
 			out.EqualCueOnProbeRR10 = externalRankPlace(probeCue, target)
 			if out.EqualCueOnRulesRR10 > 0 {
 				out.EqualCueOnRulesHits = 1

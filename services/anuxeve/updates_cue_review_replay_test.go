@@ -38,14 +38,15 @@ type cueReplayPost struct {
 }
 
 type cueReplayCase struct {
-	ID     string          `json:"request_id"`
-	Unit   string          `json:"evaluation_unit"`
-	Cohort string          `json:"cohort"`
-	Intent string          `json:"intent"`
-	Source string          `json:"source_class"`
-	Check  bool            `json:"is_control"`
-	Cues   []string        `json:"terms"`
-	Pool   []cueReplayPost `json:"pool"`
+	ID      string          `json:"request_id"`
+	Unit    string          `json:"evaluation_unit"`
+	Cohort  string          `json:"cohort"`
+	Intent  string          `json:"intent"`
+	Source  string          `json:"source_class"`
+	Check   bool            `json:"is_control"`
+	Variant string          `json:"candidate_version"`
+	Cues    []string        `json:"terms"`
+	Pool    []cueReplayPost `json:"pool"`
 }
 
 type cueReplayCard struct {
@@ -59,6 +60,13 @@ func cueReplayText(s string, limit int) bool {
 }
 
 func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[string]any, error) {
+	variant := row.Variant
+	if variant == "" {
+		variant = updatesCueSpecificityV1
+	}
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 {
+		return nil, nil, errors.New("unrecognized offline candidate version")
+	}
 	if !cueReplayID.MatchString(row.ID) || !cueReplayID.MatchString(row.Unit) ||
 		!slices.Contains([]string{"new-reader", "following-heavy", "topic-led", "sparse-topic", "mixed-interests"}, row.Cohort) ||
 		!slices.Contains([]string{"licensed-public", "fictional-review"}, row.Source) ||
@@ -113,7 +121,13 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 			body := []rune(cards[p.id].Text)
 			docs[p.id] = string(body[:min(len(body), 1500)])
 		}
-		other, err = selectUpdatesSlate(ctx, updatesRankWithSpecificity(pool, docs, row.Cues), updatesRankShadowDepth)
+		var ranked []updatesCandidate
+		if variant == updatesCueGuardedV2 {
+			ranked = updatesRankWithGuardedCues(pool, docs, row.Cues)
+		} else {
+			ranked = updatesRankWithSpecificity(pool, docs, row.Cues)
+		}
+		other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -128,7 +142,7 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 		"intent": row.Intent, "source_class": row.Source, "is_control": row.Check, "cards": shown}
 	capture := map[string]any{"request_id": row.ID, "pair": map[string]any{"schema": "updates-cue-review-pair-v1",
 		"baseline":  updatesCapturedArm{Version: updatesRichVersion(false), Candidates: ids, Ranking: baseline},
-		"candidate": updatesCapturedArm{Version: "cue-specificity-v1", Candidates: ids, Ranking: other}}}
+		"candidate": updatesCapturedArm{Version: variant, Candidates: ids, Ranking: other}}}
 	return material, capture, nil
 }
 
@@ -236,6 +250,19 @@ func TestCueReviewReplayRankAndControls(t *testing.T) {
 	if _, _, err := renderCueReviewReplay(context.Background(), duplicate); err == nil {
 		t.Fatal("duplicate scenario was accepted")
 	}
+	row.Variant = updatesCueGuardedV2
+	raw, _ = json.Marshal(row)
+	_, data, err = renderCueReviewReplay(context.Background(), raw)
+	if err != nil || json.Unmarshal(data, &cap) != nil || cap.Pair.Candidate.Version != updatesCueGuardedV2 ||
+		!slices.Equal(cap.Pair.Baseline.Ranking, cap.Pair.Candidate.Ranking) {
+		t.Fatal("the guarded arm must keep a four-point prior ahead of one cue")
+	}
+	row.Variant = "unknown-experiment"
+	raw, _ = json.Marshal(row)
+	if _, _, err := renderCueReviewReplay(context.Background(), raw); err == nil {
+		t.Fatal("unknown rank version was accepted")
+	}
+	row.Variant = ""
 	row.Check = true
 	raw, _ = json.Marshal(row)
 	_, data, err = renderCueReviewReplay(context.Background(), raw)

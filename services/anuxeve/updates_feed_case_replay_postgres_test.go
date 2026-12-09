@@ -139,7 +139,7 @@ func seedFeedCase(t *testing.T, db *sql.DB, mux *http.ServeMux, i, cohort int) (
 	return key, cards, denied
 }
 
-func captureFeedCase(t *testing.T, theme, cohort int, control bool, material, captures *bytes.Buffer) (bool, int) {
+func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant string, material, captures *bytes.Buffer) (bool, int) {
 	t.Helper()
 	db, _ := openUpdatesFaultDB(t)
 	server := &server{db: db, secret: []byte("fixture-feed-case-lab-key"), updatesEnabled: true,
@@ -214,7 +214,13 @@ func captureFeedCase(t *testing.T, theme, cohort int, control bool, material, ca
 	}
 	other := want
 	if !control {
-		other, err = selectUpdatesSlate(ctx, updatesRankWithSpecificity(rows, in.Documents, in.Terms), updatesRankShadowDepth)
+		var ranked []updatesCandidate
+		if variant == updatesCueGuardedV2 {
+			ranked = updatesRankWithGuardedCues(rows, in.Documents, in.Terms)
+		} else {
+			ranked = updatesRankWithSpecificity(rows, in.Documents, in.Terms)
+		}
+		other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -244,7 +250,7 @@ func captureFeedCase(t *testing.T, theme, cohort int, control bool, material, ca
 		"intent": intent, "source_class": "fictional-review", "fixture_only": true, "is_control": control, "cards": approved}
 	c := map[string]any{"request_id": request, "pair": map[string]any{"schema": "updates-cue-review-pair-v1",
 		"baseline":  updatesCapturedArm{Version: version, Candidates: ids, Ranking: want},
-		"candidate": updatesCapturedArm{Version: "cue-specificity-v1", Candidates: ids, Ranking: other}}}
+		"candidate": updatesCapturedArm{Version: variant, Candidates: ids, Ranking: other}}}
 	if err := json.NewEncoder(material).Encode(m); err != nil {
 		t.Fatal(err)
 	}
@@ -264,13 +270,20 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 	if os.Getenv(updatesFaultLab) == "" {
 		t.Fatal("run in the disposable PostgreSQL lab")
 	}
+	variant := os.Getenv("ANUXEVE_FEED_CASE_CUE_VARIANT")
+	if variant == "" {
+		variant = updatesCueSpecificityV1
+	}
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 {
+		t.Fatal("unknown lab-only candidate version")
+	}
 	var material, captures bytes.Buffer
 	var changed, total int
 	changedByCohort := map[string]int{}
 	for n := range feedCaseThemes {
 		for c, cohort := range feedCaseCohorts {
 			t.Run(fmt.Sprintf("%02d_%s", n, cohort), func(t *testing.T) {
-				diff, count := captureFeedCase(t, n, c, false, &material, &captures)
+				diff, count := captureFeedCase(t, n, c, false, variant, &material, &captures)
 				if diff {
 					changed++
 					changedByCohort[cohort]++
@@ -281,7 +294,7 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 	}
 	for c, cohort := range feedCaseCohorts {
 		t.Run("control_"+cohort, func(t *testing.T) {
-			diff, _ := captureFeedCase(t, c, c, true, &material, &captures)
+			diff, _ := captureFeedCase(t, c, c, true, variant, &material, &captures)
 			if diff {
 				t.Fatal("designated control must show the same order")
 			}
@@ -307,5 +320,5 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 		}
 	}
 	ok = true
-	t.Logf("feed-case lab: %d measured scenarios, %d changed orders, %d controls, %d eligible candidate occurrences; changed by cohort: %v", len(feedCaseThemes)*len(feedCaseCohorts), changed, len(feedCaseCohorts), total, changedByCohort)
+	t.Logf("feed-case lab (%s): %d measured scenarios, %d changed orders, %d controls, %d eligible candidate occurrences; changed by cohort: %v", variant, len(feedCaseThemes)*len(feedCaseCohorts), changed, len(feedCaseCohorts), total, changedByCohort)
 }

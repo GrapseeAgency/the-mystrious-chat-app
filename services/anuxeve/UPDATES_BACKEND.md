@@ -485,6 +485,38 @@ or reviewers were truly independent, and not a staged-traffic or safety
 gate. A passing result only allows manual review of the evidence; it never
 enables a release. Synthetic rule tests are not completed editorial reviews.
 
+## Guarded cue scoring experiment (offline only)
+
+`cue-guarded-v2` is an alternate scorer for the existing shared candidate
+pool. It counts each of up to three explicit cue words at most once per
+hydrated post, uses complete Unicode word boundaries for those exact
+ASCII aliases, and caps lift at 1.25 per cue. Repetition cannot add weight.
+The scoring layer does not change privacy, visibility, deduplication, or
+author diversity, and it leaves candidates without approved text alone.
+It is not a multilingual retrieval system or a general spam detector.
+
+To try it in the real-route sandbox, set
+`ANUXEVE_FEED_CASE_CUE_VARIANT=cue-guarded-v2` in the optional scenario
+runner above. Pinned post-retrieval replay accepts
+`"candidate_version":"cue-guarded-v2"` on each input scenario.
+Unknown versions fail closed; existing replay continues to default to v1.
+The candidate version is private to the review key, not displayed to the
+reviewers. No production selection, shadow choice, or permit is changed.
+
+On the previously frozen 30 equal-cue duplicate-question cases, rule
+ranking found known matches in the top ten on 8 cases and each cue arm on
+15. Guarded reciprocal rank@10 was 0.2988 versus 0.3934 for v1 (3 paired
+improvements and 6 losses against v1, 21 ties), so do not replace v1 with
+this variant. Both experiments used the same baseline candidate pool and
+cue inputs. This historical proxy supplies approved benchmark documents
+to both arms; it does not model shadow hydration coverage, production feed
+preferences or independent user ratings.
+
+In the actual-route 45-scenario sandbox all 135 restricted fixture posts
+stayed out, cleanup passed, and the 40 measured baseline orders matched
+the corresponding v1 run. The guarded arm ordered 15 of those pages
+differently from the v1 candidate; that is not evidence of preference.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With
