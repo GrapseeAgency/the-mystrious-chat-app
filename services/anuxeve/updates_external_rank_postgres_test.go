@@ -21,6 +21,7 @@ type externalRankCase struct {
 	Aliases        []string
 	QueryTerms     []string
 	RetrievalProbe bool
+	EqualCueProbe  bool
 	Items          []struct {
 		Text    string
 		Matched bool
@@ -47,6 +48,14 @@ type externalRankTotals struct {
 	ProbePoolTargets       int
 	ProbeTop10Hits         int
 	ProbeRR10              float64
+	EqualCueCases          int
+	EqualCueOnRulesHits    int
+	EqualCueOnProbeHits    int
+	EqualCueOnRulesRR10    float64
+	EqualCueOnProbeRR10    float64
+	EqualCueOnProbeWins    int
+	EqualCueOnProbeLosses  int
+	RecoveredTopTenTargets int
 }
 
 func externalRankPlace(ids []string, target map[string]bool) float64 {
@@ -119,6 +128,14 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.ProbePoolTargets += f.ProbePoolTargets
 			s.ProbeTop10Hits += f.ProbeTop10Hits
 			s.ProbeRR10 += f.ProbeRR10
+			s.EqualCueCases += f.EqualCueCases
+			s.EqualCueOnRulesHits += f.EqualCueOnRulesHits
+			s.EqualCueOnProbeHits += f.EqualCueOnProbeHits
+			s.EqualCueOnRulesRR10 += f.EqualCueOnRulesRR10
+			s.EqualCueOnProbeRR10 += f.EqualCueOnProbeRR10
+			s.EqualCueOnProbeWins += f.EqualCueOnProbeWins
+			s.EqualCueOnProbeLosses += f.EqualCueOnProbeLosses
+			s.RecoveredTopTenTargets += f.RecoveredTopTenTargets
 		}
 	}
 	for _, s := range stats {
@@ -127,12 +144,16 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 		if s.RetrievalCases != 0 {
 			s.ProbeRR10 /= float64(s.RetrievalCases)
 		}
+		if s.EqualCueCases != 0 {
+			s.EqualCueOnRulesRR10 /= float64(s.EqualCueCases)
+			s.EqualCueOnProbeRR10 /= float64(s.EqualCueCases)
+		}
 		if s.SpecificityCases != 0 {
 			s.SpecificityRR10 /= float64(s.SpecificityCases)
 		}
 	}
 	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
-		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "byDomain": stats})
+		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -236,6 +257,43 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 		out.ProbeRR10 = externalRankPlace(probe, target)
 		if out.ProbeRR10 > 0 {
 			out.ProbeTop10Hits = 1
+		}
+		if one.EqualCueProbe {
+			out.EqualCueCases = 1
+			var cueErr error
+			baselineCue, cueErr := selectUpdatesSlate(ctx, externalRankWithSpecificity(rows, documents, one.Aliases), 10)
+			if cueErr != nil {
+				t.Fatal(cueErr)
+			}
+			probeCue, cueErr := selectUpdatesSlate(ctx, externalRankWithSpecificity(added, documents, one.Aliases), 10)
+			if cueErr != nil {
+				t.Fatal(cueErr)
+			}
+			out.EqualCueOnRulesRR10 = externalRankPlace(baselineCue, target)
+			out.EqualCueOnProbeRR10 = externalRankPlace(probeCue, target)
+			if out.EqualCueOnRulesRR10 > 0 {
+				out.EqualCueOnRulesHits = 1
+			}
+			if out.EqualCueOnProbeRR10 > 0 {
+				out.EqualCueOnProbeHits = 1
+			}
+			if baseline := externalRankPlace(control, target); out.EqualCueOnProbeRR10 > baseline {
+				out.EqualCueOnProbeWins = 1
+			} else if out.EqualCueOnProbeRR10 < baseline {
+				out.EqualCueOnProbeLosses = 1
+			}
+			nowRecovered := make(map[string]bool, len(target))
+			for id := range target {
+				nowRecovered[id] = true
+			}
+			for _, row := range rows {
+				delete(nowRecovered, row.id)
+			}
+			for _, id := range probeCue {
+				if nowRecovered[id] {
+					out.RecoveredTopTenTargets++
+				}
+			}
 		}
 	}
 	out.RulesRR10 = externalRankPlace(control, target)

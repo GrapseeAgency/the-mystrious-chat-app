@@ -91,6 +91,8 @@ def domain_cases(root, manifest, domain, case_count, skip_usable, retrieval_prob
         ]}
         if retrieval_probe:
             row["retrievalProbe"] = True
+            if skip_usable == 38:
+                row["equalCueProbe"] = True
         elif skip_usable:
             row["queryTerms"] = sorted(cue_terms, key=lambda t: (counts[t], t))[:16]
         results.append(row)
@@ -106,11 +108,11 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--cases-per-domain", type=int, default=12, choices=range(1, 25))
-    parser.add_argument("--skip-usable", type=int, default=0, choices=(0, 12, 28),
+    parser.add_argument("--skip-usable", type=int, default=0, choices=(0, 12, 28, 38),
                         help="Use disjoint query groups after the fixed first experiment")
     parser.add_argument("--retrieval-probe", action="store_true")
     args = parser.parse_args()
-    if args.retrieval_probe and (args.skip_usable != 28 or args.cases_per_domain > 12):
+    if args.retrieval_probe and (args.skip_usable not in (28, 38) or args.cases_per_domain > 12):
         parser.error("the retrieval probe needs its frozen disjoint slice and at most 12 groups per domain")
     manifest_bytes = (args.inputs / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
