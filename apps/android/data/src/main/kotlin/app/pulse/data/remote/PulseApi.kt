@@ -443,6 +443,12 @@ class PulseApi(
         }
     }
 
+    suspend fun searchPublicUpdates(owner:String,request:app.pulse.protocol.UpdateSearchRequest):PulseResult<app.pulse.protocol.UpdateSearchPage>{
+        require(request.valid())
+        return post("/api/v2/updates/search/review",buildJsonObject{
+            put("query",request.query);put("requestId",request.requestId);put("cursor",request.cursor);put("openId",request.openId)
+        },timeoutMillis=6000){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateSearchPage.serializer(),raw).checked(owner,request)}
+    }
     suspend fun readUpdateManaged(owner:String,kind:app.pulse.protocol.UpdateRelationKind,after:String?,revision:Long?):PulseResult<app.pulse.protocol.UpdateManagedPage>{
         require((after==null)==(revision==null) && (after==null || Regex("[A-Za-z0-9_-]{1,128}").matches(after)) && (revision==null || revision>=0))
         val suffix=if(after==null)"" else "&after="+after+"&revision="+revision

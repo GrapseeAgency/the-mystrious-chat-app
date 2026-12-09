@@ -65,6 +65,24 @@ internal fun UpdateNote.allowedProjection():Boolean {
     }
 }
 
+private val updateSearchContinuation = Regex("s1\\.[0-9]{1,19}\\.[0-9]{1,7}\\.[0-9]{1,19}\\.[0-9a-f]{64}")
+data class UpdateSearchRequest(val query:String,val requestId:String,val cursor:String="",val openId:String=""){
+    fun valid()=query==query.trim() && query.codePointCount(0,query.length) in 2..100 && '\u0000' !in query &&
+        Regex("[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}").matches(requestId) &&
+        (cursor.isEmpty() || updateSearchContinuation.matches(cursor)) && (openId.isEmpty() || (cursor.isEmpty() && updateID.matches(openId)))
+}
+@Serializable data class UpdateSearchPage(val viewerId:String,val requestId:String,val requestedCursor:String,val openId:String,
+    val items:List<UpdateNote>,val next:String?=null){
+    fun checked(owner:String,r:UpdateSearchRequest):UpdateSearchPage{
+        require(r.valid() && owner.isNotEmpty() && viewerId==owner && requestId==r.requestId && requestedCursor==r.cursor && openId==r.openId)
+        require(items.size<=30 && items.map{it.id}.distinct().size==items.size && items.all{it.allowedProjection() && it.kind in setOf("post","quote") &&
+            it.audience=="public" && (it.original==null || it.original.audience=="public")})
+        require((next==null || (items.size==30 && updateSearchContinuation.matches(next) && next!=requestedCursor)) &&
+            (openId.isEmpty() || (next==null && items.singleOrNull()?.id==openId)))
+        return this
+    }
+}
+
 enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), Hide("hide"), NotInterested("not-interested") }
 @Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
 @Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)

@@ -29,6 +29,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"GET " + updatesPath + "/topics", s.updatesTopics},
 		{"GET " + updatesPath + "/authors/{author}/posts", s.updatesAuthorTimeline},
 		{"GET " + updatesPath + "/search", s.updatesSearch},
+		{"POST " + updatesPath + "/search/review", s.updatesSearchReview},
 		{"GET " + updatesPath + "/trends", s.updatesTrends},
 		{"GET " + updatesPath + "/interests", s.updatesInterests},
 		{"GET " + updatesPath + "/preferences", s.updatesPreferences},

@@ -28,11 +28,12 @@ struct UpdatesReaderView: View {
             }
         }.sheet(item:$sheet){chosen in
             switch chosen {
+            case .search: UpdatesPublicSearchView(session:session,onClose:{sheet=nil})
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
             case .follow(let target): UpdatesFollowView(session:session,target:target,onClose:finishGraph)
             case .activity: UpdatesActivityView(session:session)
             case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
-            case .interests: UpdateInterestsSheet(session:session,openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
+            case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
@@ -71,8 +72,8 @@ private struct UpdateOwnerTarget {
     var returnTo:String?=nil
 }
 private enum UpdateSheet: Identifiable {
-    case interests, controls, activity, managed, follow(UpdateFollowTarget), compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -862,7 +863,7 @@ private struct UpdateReportSheet:View{
 
 private struct UpdateInterestsSheet: View {
     @ObservedObject var session:PulseSession
-    let openRelationships:()->Void,openActivity:()->Void,openControls:()->Void,onSaved:()->Void,openSaved:()->Void
+    let openSearch:()->Void,openRelationships:()->Void,openActivity:()->Void,openControls:()->Void,onSaved:()->Void,openSaved:()->Void
     @Environment(\.dismiss) var dismiss
     @State private var value:UpdateInterests?
     @State private var selected=Set<String>()
@@ -873,7 +874,8 @@ private struct UpdateInterestsSheet: View {
     private enum InterestReviewAction {case reload,discard}
     private var dirty:Bool{value.map{Set($0.review.topics) != selected} ?? false}
     var body:some View{NavigationStack{List{
-        Section{Button("Following and muted accounts",action:openRelationships).disabled(busy || dirty)
+        Section{Button("Search public updates",action:openSearch).disabled(busy || dirty)
+            Button("Following and muted accounts",action:openRelationships).disabled(busy || dirty)
             Button("Activity on your updates",action:openActivity).disabled(busy || dirty)
             Button("Open saved updates",action:openSaved).disabled(busy || dirty)
             Button("Ranking and privacy",action:openControls).disabled(busy || dirty)

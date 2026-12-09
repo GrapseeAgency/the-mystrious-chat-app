@@ -71,6 +71,25 @@ struct UpdatePage: Decodable {
         return nil
     }
 }
+struct UpdateSearchRequest {
+    let query,requestId:String;var cursor="",openId=""
+    static func cursorOK(_ s:String)->Bool{s.utf8.count<=160 && s.range(of:#"^s1\.[0-9]{1,19}\.[0-9]{1,7}\.[0-9]{1,19}\.[0-9a-f]{64}$"#,options:.regularExpression) != nil}
+    var valid:Bool{query.trimmingCharacters(in:.whitespacesAndNewlines)==query && (2...100).contains(query.unicodeScalars.count) &&
+        !query.unicodeScalars.contains(where:{$0.value==0}) && UUID(uuidString:requestId) != nil &&
+        (cursor.isEmpty || Self.cursorOK(cursor)) && (openId.isEmpty || (cursor.isEmpty && openId.updateIdentifier))}
+}
+struct UpdateSearchPage:Decodable{
+    let viewerId,requestId,requestedCursor,openId:String;let items:[UpdateNote];let next:String?
+    func checked(_ owner:String,_ r:UpdateSearchRequest)throws->Self{
+        guard r.valid,!owner.isEmpty,viewerId==owner,requestId==r.requestId,requestedCursor==r.cursor,openId==r.openId,
+              items.count<=30,Set(items.map(\.id)).count==items.count,items.allSatisfy({$0.allowedProjection && ["post","quote"].contains($0.kind) &&
+                $0.audience=="public" && ($0.original==nil || $0.original?.audience=="public")}),
+              next.map({items.count==30 && $0 != requestedCursor && UpdateSearchRequest.cursorOK($0)}) != false,
+              openId.isEmpty || (next==nil && items.count==1 && items.first?.id==openId)
+        else{throw PulseAPIClient.Failure(kind:.validation,message:"This search result could not be confirmed.")}
+        return self
+    }
+}
 enum UpdateSignal: String { case nod, save, hide, notInterested = "not-interested" }
 struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
 struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }

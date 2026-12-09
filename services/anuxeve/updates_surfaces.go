@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf8"
 )
 
 // All feed projections are bounded, including fresh and continuation pages.
@@ -40,7 +39,7 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	q := strings.TrimSpace(r.URL.Query().Get("q"))
-	if utf8.RuneCountInString(q) < 2 || utf8.RuneCountInString(q) > 100 {
+	if !validUpdatesSearchPhrase(q) {
 		return fail(400, "Enter a search phrase from 2 to 100 characters.")
 	}
 	cursorRank, before, err := updatesPriorityCursor(r, 1000000)
@@ -51,24 +50,7 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 		if err := s.throttle(r.Context(), "updates-search", owner, 40, time.Minute); err != nil {
 			return err
 		}
-		return s.updatesResponse(w, r, owner, `WITH terms AS (
-  SELECT query FROM (SELECT websearch_to_tsquery('simple',$2) AS query) parsed
-  WHERE querytree(query) NOT IN ('','T')
- ), matched AS (
-  SELECT p.id,p.seq,floor(1000000*ts_rank_cd(d.terms,t.query,32))::int AS quality
-  FROM terms t JOIN update_discovery_docs d ON d.terms @@ t.query
-  JOIN update_posts p ON p.id=d.post_id JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-  WHERE numnode(t.query)>0 AND p.audience='public' AND p.kind IN ('post','quote')
-   AND d.published_at>now()-interval '90 days' AND `+updatesFeedEligible+`
- ), page AS (
-  SELECT id,seq,quality FROM matched WHERE (quality,seq)<($3,$4)
-   ORDER BY quality DESC,seq DESC LIMIT 31
- ), shown AS (
-  SELECT page.quality,page.seq,`+updatesProjection+` AS item FROM page JOIN update_posts p ON p.id=page.id
-  JOIN accounts a ON a.id=p.author_id ORDER BY page.quality DESC,page.seq DESC LIMIT 30
- ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY quality DESC,seq DESC) FROM shown),'[]'::jsonb),
-   'next',CASE WHEN (SELECT count(*) FROM page)>30 THEN (SELECT quality::text||':'||seq::text
-    FROM shown ORDER BY quality,seq LIMIT 1) END)`, q, cursorRank, before)
+		return s.updatesResponse(w, r, owner, updatesPublicSearchSQL, q, cursorRank, before, int64(0), "")
 	})
 }
 

@@ -278,6 +278,53 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await request('DELETE','/api/v2/blocks/'+target.id,{actor:reader,expected:200});
     });
 
+    await t.test('public search binds its window, rechecks the exact result, and cannot match withdrawn text or expose private originals',async()=>{
+      const reader=await account('search_reader'), other=await account('search_peer'), writer=await account('search_writer');
+      const search=(who,payload,status=200)=>call(who,'POST','/search/review',payload,status);
+      const index=()=>request('POST','/__updates_lab/refresh-index',{expected:204,fixture:true});
+      const base={query:'demo subject',requestId:randomUUID()};
+      await request('POST',root+'/search/review',{body:base,expected:401});
+      const hidden=await publish(writer,'lapis iris hidden',{audience:'connections'});
+      const subject=await publish(writer,'lapis iris note');
+      const quote=await publish(writer,'lapis iris quotation',{kind:'quote',originalId:subject.id});
+      const multilingual=await publish(writer,'bosque frío de invierno');
+      const priv=await account('search_private',true);const privateNote=await publish(priv,'lapis iris private profile');
+      await index();
+      const a=await search(reader,base);
+      assert.equal(a.viewerId,reader.id);assert.equal(a.requestId,base.requestId);assert.equal(a.requestedCursor,'');assert.equal(a.openId,'');
+      assert.equal(a.items.length,30);assert.match(a.next,/^s1\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9a-f]{64}$/);
+      assert.ok(!a.next.includes(base.query) && !a.next.includes(reader.id));
+      const b=await search(reader,{...base,cursor:a.next});assert.equal(b.requestedCursor,a.next);assert.equal(b.next,null);
+      assert.deepEqual(new Set([...a.items,...b.items].map(x=>x.id)),new Set(inventory));
+      const after=await publish(writer,'demo subject newly published');await index();
+      assert.ok(!(await search(reader,{...base,cursor:a.next})).items.some(x=>x.id===after.id));
+      await search(other,{...base,cursor:a.next},409);await search(reader,{...base,query:'different',cursor:a.next},409);
+      await search(reader,{...base,requestId:randomUUID(),cursor:a.next},409);
+      await search(reader,{...base,cursor:a.next.slice(0,-1)+(a.next.endsWith('f')?'0':'f')},409);
+      await search(reader,{...base,openId:subject.id,cursor:a.next},400);
+      await search(reader,{...base,query:'a\u0000b'},400);await search(reader,{...base,query:'x'},400);
+      assert.deepEqual((await search(reader,{...base,query:'-absent'})).items,[]);
+      const spanish=await search(reader,{query:'frío invierno',requestId:randomUUID()});assert.deepEqual(rowIDs(spanish),[multilingual.id]);
+      const find={query:'lapis iris',requestId:randomUUID()};
+      const ids=page=>new Set(page.items.map(x=>x.id));
+      assert.deepEqual(ids(await search(reader,find)),new Set([subject.id,quote.id]));
+      for(const id of [hidden.id,privateNote.id])await search(reader,{...find,openId:id},404);
+      assert.deepEqual(ids(await search(reader,{...find,openId:subject.id})),new Set([subject.id]));
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:true},204);
+      await search(reader,{...find,openId:subject.id},404);assert.deepEqual((await search(reader,find)).items,[]);
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:false},204);
+      await action(reader,subject.id,'hide');await search(reader,{...find,openId:subject.id},404);await action(reader,subject.id,'hide',false);
+      await call(writer,'PUT','/posts/'+subject.id+'/text',{expectedRevision:0,body:'new caption no earlier terms'});
+      await search(reader,{...find,openId:subject.id},404);
+      assert.deepEqual(ids(await call(reader,'GET','/search?q=lapis%20iris')),new Set([quote.id]));
+      await index();assert.equal((await search(reader,{...find,query:'earlier terms',openId:subject.id})).items[0].body,'new caption no earlier terms');
+      await call(writer,'PUT','/posts/'+subject.id+'/restrict',undefined,204);
+      const ownQuote=(await search(writer,{...find,openId:quote.id})).items[0];
+      assert.equal(ownQuote.original,null);assert.equal(ownQuote.originalUnavailable,true);
+      await request('POST','/api/v2/blocks/'+writer.id,{actor:reader,expected:200});
+      await search(reader,{...find,openId:quote.id},404);
+    });
+
     await t.test('interest choices are owner-bound, reviewed together with the catalog and safe across concurrent editors',async()=>{
       const actor=await account('review_topics'),peer=await account('other_topics'),route='/interests?receipt=1';
       const {catalog,review:first}=await call(actor,'GET',route),other=(await call(peer,'GET',route)).review;
@@ -532,10 +579,16 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.equal(head.headers.get('X-Anuxeve-Update-Variant'), 'original');
       assert.equal(Number(head.headers.get('content-length')), staged.items[0].byteLength);
       assert.equal(await head.text(), '');
+      const altSearch={query:'first description',requestId:randomUUID(),openId:post.id};
+      await request('POST','/__updates_lab/refresh-index',{expected:204,fixture:true});
+      assert.equal((await call(viewer,'POST','/search/review',altSearch)).items[0].id,post.id);
       const edited = await call(camera, 'PUT', '/posts/' + post.id + '/text', {
         expectedRevision: 0, mediaDescriptions: [{ id: media.id, description: 'Accessible photo description' }],
       });
       assert.equal(edited.revision, 1);
+      await call(viewer,'POST','/search/review',altSearch,404);
+      await request('POST','/__updates_lab/refresh-index',{expected:204,fixture:true});
+      assert.equal((await call(viewer,'POST','/search/review',{...altSearch,query:'accessible photo'})).items[0].id,post.id);
       assert.equal((await call(viewer, 'GET', '/posts/' + post.id)).media[0].description, 'Accessible photo description');
       const editor='/posts/'+post.id+'/text?editor=1';
       const state=await call(camera,'GET',editor);

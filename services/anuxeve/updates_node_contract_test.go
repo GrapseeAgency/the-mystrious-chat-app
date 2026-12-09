@@ -15,7 +15,8 @@ import (
 var updatesLabName = regexp.MustCompile("^demo_[a-z0-9_]{1,22}$")
 
 // Test-only bridge. The real Updates and block handlers receive every social
-// operation; this one local route merely creates synthetic accounts and sessions.
+// operation; fixture-only routes create synthetic sessions or drain pending
+// index work without exposing a test surface in the deployed server.
 func TestUpdatesNodeJourney(t *testing.T) {
 	if os.Getenv("ANUXEVE_UPDATES_RUN_NODE_JOURNEY") != "1" {
 		t.Skip("explicit disposable journey not requested")
@@ -71,6 +72,28 @@ func TestUpdatesNodeJourney(t *testing.T) {
 		}
 		respond(w, 201, map[string]string{"id": id, "token": key})
 	})
+	m.HandleFunc("POST /__updates_lab/refresh-index", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-Updates-Lab") != lab {
+			w.WriteHeader(404)
+			return
+		}
+		for i := 0; i < 20; i++ {
+			var pending bool
+			if e := db.QueryRowContext(r.Context(), "SELECT EXISTS(SELECT 1 FROM update_document_jobs)").Scan(&pending); e != nil {
+				w.WriteHeader(500)
+				return
+			}
+			if !pending {
+				w.WriteHeader(204)
+				return
+			}
+			if e := s.runUpdatesDocumentBatch(r.Context()); e != nil {
+				w.WriteHeader(500)
+				return
+			}
+		}
+		w.WriteHeader(503)
+	})
 	httpLab := httptest.NewServer(m)
 	defer httpLab.Close()
 	ctx, cancel := context.WithTimeout(context.Background(), 80*time.Second)
@@ -82,6 +105,34 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	if err != nil {
 		t.Fatalf("JavaScript HTTP journey failed: %v", err)
 	}
+	t.Run("search continuations expire and cannot move between requests or viewers", func(t *testing.T) {
+		now := time.Now().UTC()
+		req := updatesSearchRequest{Query: "cold forest", Request: "00000000-0000-4000-8000-000000000901"}
+		point := updatesSearchPoint{created: now.UnixMicro(), rank: 4321, seq: 81}
+		req.Cursor = s.searchPageToken("alice", req, point)
+		if got, e := s.searchPoint("alice", req, now.Add(14*time.Minute)); e != nil || got != point {
+			t.Fatalf("lost valid cursor: %v", e)
+		}
+		other := req
+		other.Query = "winter forest"
+		for _, trial := range []struct {
+			viewer string
+			r      updatesSearchRequest
+			at     time.Time
+		}{
+			{"alice", req, now.Add(16 * time.Minute)}, {"alice", req, now.Add(-10 * time.Second)}, {"bob", req, now}, {"alice", other, now},
+		} {
+			if _, e := s.searchPoint(trial.viewer, trial.r, trial.at); e == nil {
+				t.Fatal("accepted wrong or expired cursor")
+			}
+		}
+	})
+	t.Run("explicit public search never creates a ranking page or impression", func(t *testing.T) {
+		var n int
+		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)", "demo_search_reader").Scan(&n); e != nil || n != 0 {
+			t.Fatalf("rank records: %d, %v", n, e)
+		}
+	})
 	t.Run("reviewed interests survive retirement and never overwrite an unobserved category", func(t *testing.T) {
 		const owner = "demo_topic_retirement"
 		key := faultAccount(t, db, owner)

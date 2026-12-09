@@ -369,6 +369,14 @@ public struct PulseAPIClient: Sendable {
         try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }
+    func searchPublicUpdates(_ input:UpdateSearchRequest)async throws->UpdateSearchPage{
+        guard input.valid,!userId.isEmpty,authToken?.isEmpty==false else{throw Failure(kind:.validation,message:"Open a signed-in search first.")}
+        var r=URLRequest(url:url("/api/v2/updates/search/review"),cachePolicy:.reloadIgnoringLocalCacheData)
+        r.httpMethod="POST";r.setValue("application/json",forHTTPHeaderField:"Content-Type");r.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        r.httpBody=try JSONEncoder().encode(["query":input.query,"requestId":input.requestId,"cursor":input.cursor,"openId":input.openId])
+        let raw=try await send(r,timeoutCap:6,rejectsRedirects:true)
+        return try decoder.decode(UpdateSearchPage.self,from:raw).checked(userId,input)
+    }
     func readUpdateManaged(kind:UpdateRelationKind,after:String?,revision:Int64?)async throws->UpdateManagedPage{
         guard (after==nil)==(revision==nil),after.map(Self.validUpdateId) != false,revision.map({$0>=0}) != false else{throw Failure(kind:.validation,message:"Invalid relationship cursor.")}
         let suffix=(after.flatMap{a in revision.map{"&after="+a+"&revision="+String($0)}} ?? "")
