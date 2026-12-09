@@ -330,6 +330,10 @@ interface PulseRepository {
     /** Capture the account receiver before launching feature-owned asynchronous work. */
     fun boundToCurrentAccount(): PulseRepository = this
 
+    /** The caller supplies a thread-safe revision for this foreground appearance and its access scope.
+     * Retire it on navigation, block, hide or sharing change, even if the same profile is revisited. */
+    fun boundProfileTree(subject: String, surfaceRevision: () -> java.util.UUID?): ProfileTreeAccess? = null
+
     /** Freeze a Story draft's account, gateway and credential for all composer operations. */
     fun boundStoryComposer(): PulseRepository? = null
 

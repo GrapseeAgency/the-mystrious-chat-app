@@ -8117,6 +8117,18 @@ class PulseRepositoryImpl constructor(
         return SignedGatewayBinding(account, credential).takeIf(::signedGatewayCurrent)
     }
 
+    override fun boundProfileTree(
+        subject: String, surfaceRevision: () -> java.util.UUID?,
+    ): app.pulse.domain.repository.ProfileTreeAccess? {
+        val binding = captureSignedGateway() ?: return null
+        val revision = surfaceRevision() ?: return null
+        val application = context.applicationContext as? android.app.Application ?: return null
+        fun current() = goLiveMode && signedGatewayCurrent(binding) && foregroundProcess() && surfaceRevision() == revision
+        return app.pulse.data.remote.NativeProfileTreeAccess.open(
+            application, binding.account.gateway, binding.account.owner, subject, binding.credential, ::current,
+        )
+    }
+
     override fun boundStoryComposer(): PulseRepository? {
         val binding = captureSignedGateway() ?: return null
         val account = binding.account

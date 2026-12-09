@@ -29,6 +29,8 @@ internal class AccountRepositoryRouter(
 ) {
     private val active = MutableStateFlow(initial)
     private val transitionLock = Any()
+    // A repeated A -> B -> A selection must not resurrect a still-authenticated Tree handle for A.
+    @Volatile private var treeSelection = Any()
 
     @Suppress("UNCHECKED_CAST")
     val repository: PulseRepository = Proxy.newProxyInstance(
@@ -38,15 +40,23 @@ internal class AccountRepositoryRouter(
             "equals" -> proxy === args?.firstOrNull()
             "hashCode" -> System.identityHashCode(proxy)
             "toString" -> "AccountScopedPulseRepository"
-            "start" -> synchronized(transitionLock) { active.value = startAccount(args!![0] as String); null }
+            "start" -> synchronized(transitionLock) { treeSelection = Any(); active.value = startAccount(args!![0] as String); null }
             "startBackgroundIfIdle" -> synchronized(transitionLock) {
                 val owner = args!![0] as String
                 val selected = active.value.viewerId
-                if (selected == null) { active.value = startAccount(owner); true }
+                if (selected == null) { treeSelection = Any(); active.value = startAccount(owner); true }
                 else selected == owner
             }
-            "stop" -> synchronized(transitionLock) { active.value = stopAccount(); null }
+            "stop" -> synchronized(transitionLock) { treeSelection = Any(); active.value = stopAccount(); null }
             "observeAccountRepository" -> active.asStateFlow()
+            "boundProfileTree" -> {
+                val (target, selection) = synchronized(transitionLock) { active.value to treeSelection }
+                val subject = args!![0] as String
+                val revision = args[1] as () -> java.util.UUID?
+                target.boundProfileTree(subject) {
+                    if (treeSelection !== selection || active.value !== target) null else revision()
+                }
+            }
             else -> if (method.returnType == Flow::class.java) {
                 flow {
                     var initial = true
