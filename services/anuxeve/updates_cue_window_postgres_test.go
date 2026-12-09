@@ -1,11 +1,15 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -24,6 +28,8 @@ func TestUpdatesCueShadowWindowPostgres(t *testing.T) {
 	topics := []string{"cuebooks", "cuelens", "cuemusic"}
 	terms := []string{"novel", "lenses", "melody"}
 	viewers := make([]string, len(topics))
+	var reviewMaterial, reviewCaptures bytes.Buffer
+	fixtureDir := os.Getenv("ANUXEVE_UPDATES_CUE_REVIEW_LAB_DIR")
 	for i, topic := range topics {
 		owner := fmt.Sprintf("cue_window_viewer%d", i)
 		viewers[i] = faultAccount(t, db, owner)
@@ -88,6 +94,10 @@ func TestUpdatesCueShadowWindowPostgres(t *testing.T) {
 			selectedKey := fmt.Sprintf("%016x", uint64(num)*10000) + page.Snapshot[16:]
 			shadow.tryUpdatesCueShadow(request, owner, epoch, selectedKey, page.RankVersion, candidates, baseline)
 			waitCueWindowJob(t, shadow.updatesCueShadow, num+1)
+			if fixtureDir != "" && n == 0 {
+				exportCueReviewCase(t, ctx, shadow, owner, key, epoch, i, terms[i], page, candidates, baseline, &reviewMaterial, &reviewCaptures)
+			}
+
 			faultCount(t, db, before, "SELECT count(*) FROM update_feed_pages")
 			if num == 0 {
 				// One sample must not emit a sparse operational report. Check
@@ -100,6 +110,21 @@ func TestUpdatesCueShadowWindowPostgres(t *testing.T) {
 				shadow.updatesCueShadow.slot <- struct{}{}
 				shadow.tryUpdatesCueShadow(request, owner, epoch, selectedKey, page.RankVersion, candidates, baseline)
 				<-shadow.updatesCueShadow.slot
+			}
+		}
+	}
+	if fixtureDir != "" {
+		if err := os.Mkdir(fixtureDir, 0700); err != nil {
+			t.Fatal(err)
+		}
+		for _, file := range []struct {
+			name string
+			data []byte
+		}{
+			{"material.jsonl", reviewMaterial.Bytes()}, {"captures.jsonl", reviewCaptures.Bytes()},
+		} {
+			if err := os.WriteFile(filepath.Join(fixtureDir, file.name), file.data, 0600); err != nil {
+				t.Fatal(err)
 			}
 		}
 	}
@@ -132,4 +157,48 @@ func waitCueWindowJob(t *testing.T, shadow *updatesRankShadow, want int) {
 		time.Sleep(5 * time.Millisecond)
 	}
 	t.Fatalf("shadow job %d never completed", want)
+}
+
+// Test-only export for explicitly synthetic material. The production shadow
+// path continues to emit aggregate counts and cannot write a review packet.
+func exportCueReviewCase(t *testing.T, ctx context.Context, s *server, owner, key string, epoch int64,
+	profile int, topic string, page permitJourneyPage, rows []updatesCandidate, baseline []string,
+	material, captures *bytes.Buffer,
+) {
+	t.Helper()
+	ids := make([]string, 0, len(rows))
+	for _, row := range rows {
+		ids = append(ids, row.id)
+	}
+	input, err := s.loadUpdatesCueInput(ctx, owner, hashToken(key), epoch, ids)
+	if err != nil || len(input.Terms) == 0 {
+		t.Fatalf("synthetic cue fixture not available: %v", err)
+	}
+	candidate, err := selectUpdatesSlate(ctx, updatesRankWithSpecificity(rows, input.Documents, input.Terms), 10)
+	if err != nil {
+		t.Fatal(err)
+	}
+	baseline = baseline[:min(len(baseline), 10)]
+	cards := make(map[string]map[string]string)
+	for _, id := range append(append([]string(nil), baseline...), candidate...) {
+		text, ok := input.Documents[id]
+		if !ok {
+			t.Fatal("shown post does not have approved synthetic fixture text")
+		}
+		cards[id] = map[string]string{"text": text, "attribution": "Fictional Anuxeve sandbox fixture"}
+	}
+	request := fmt.Sprintf("cue_review_lab_%d", profile)
+	sample := map[string]any{"request_id": request, "cohort": "topic-led",
+		"intent": "Find a useful post about " + topic + ".", "source_class": "fictional-review", "cards": cards}
+	capture := map[string]any{"request_id": request, "pair": map[string]any{
+		"schema":    "updates-cue-review-pair-v1",
+		"baseline":  updatesCapturedArm{Version: page.RankVersion, Candidates: ids, Ranking: baseline},
+		"candidate": updatesCapturedArm{Version: "cue-specificity-v1", Candidates: ids, Ranking: candidate},
+	}}
+	if err := json.NewEncoder(material).Encode(sample); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.NewEncoder(captures).Encode(capture); err != nil {
+		t.Fatal(err)
+	}
 }

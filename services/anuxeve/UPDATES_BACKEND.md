@@ -381,6 +381,36 @@ without queuing. No extra feed pages or measurements were stored, the sparse
 report was suppressed, and the cluster was removed. These are diagnostics,
 not evidence of relevance or production latency.
 
+## Offline blinded feed review
+
+`tools/build_updates_blind_review.py make MATERIAL CAPTURES PRIVATE_OUTPUT`
+builds a packet from approved licensed-public or fictional-review materials.
+Each material JSONL row supplies a private request ID, one fixed review cohort,
+a viewer intent, and approved post cards with attribution. The private capture
+must use the exact same ordered candidate pool for both versions. The packet
+randomizes case order and which arm is A or B, and shows neutral case and card
+aliases, not source IDs or ranking versions. The reviewer folder has only the
+packet and blank response; never send its sibling custodian folder. No
+external sharing is automatic, and any source text must be approved for that
+specific audience. Do not export live or private user data.
+
+Store the emitted key SHA-256 separately before collecting responses.
+`score PACKET KEY RESPONSES... --key-sha256 APPROVED_DIGEST` verifies both
+digests, checks complete responses with distinct assigned reviewer codes, and
+reports totals and case-level outcomes. An identical-order case catches
+review inconsistency but does not count for either ranker. Distinct codes do
+not prove different people or independent sampling. This tool cannot promote
+a ranker and does not replace the existing holdout and safety gates.
+
+For a sandbox plumbing exercise, set `ANUXEVE_UPDATES_CUE_REVIEW_LAB_DIR` to
+a new private path when running the disposable journey. Its Go fixture writes
+only three explicitly fictional cases with the actual rules and cue scoring
+orders. The production worker still emits aggregate counts only and cannot
+export a reviewer packet. The three-case packet and an explicitly synthetic
+response passed in the cloud lab; no human opinions were solicited or
+collected. Real relevance evidence still requires multiple independent
+reviewers and an approved, representative set of feed cases.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With
