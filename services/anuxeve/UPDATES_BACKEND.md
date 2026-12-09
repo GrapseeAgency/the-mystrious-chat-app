@@ -224,6 +224,10 @@ go test -mod=readonly -count=1 -timeout=100s -run '^TestUpdatesPostgresFaultReco
 
 A real subprocess is killed after it acquires an embedding lease. With the real-lease flag it waits out the full lease; the fast path advances only the synthetic fixture's expiry. The case exercises a slow loopback inference endpoint, a locked rich-ranking table, and an audience change during inference. It then exercises 80 concurrent authenticated reads across the old snapshot, direct post, media, search, and overloaded refresh endpoints. The reported latency is a local fault-lab observation, not a production capacity claim.
 
+## Optional shadow comparison
+
+Shadow is off by default. It requires serving metrics, an exact-digest candidate artifact, zero live model rollout, and photo similarity off. Set `ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS` to 1–100 only in an approved environment. A fresh, persisted rules snapshot can be sampled; nothing about the candidate is exposed to the viewer or written to the feed. The comparison reuses the candidate set and vector hydration already in memory, does no additional reads, and has a 40 ms budget and one concurrent job per process without queuing. The only output is an aggregate first-ten comparison, with sparse windows suppressed. It measures disagreement and mix, not quality, traffic latency, or readiness to promote a model.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With

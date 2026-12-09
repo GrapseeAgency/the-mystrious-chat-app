@@ -113,6 +113,9 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			if funnel := t.funnel.take(); len(funnel) != 0 {
 				stats["rankFunnel"] = funnel
 			}
+			if shadow := s.updatesRankShadow.take(); shadow != nil {
+				stats["rankShadow"] = shadow
+			}
 			anyRequests := discoveryShed != 0 || discoveryTimeout != 0 ||
 				documentErrors != 0 || documentRetries != 0 || authorErrors != 0 || corpusErrors != 0
 			for i := range first {
@@ -121,7 +124,7 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 					break
 				}
 			}
-			if anyRequests || stats["rankFunnel"] != nil {
+			if anyRequests || stats["rankFunnel"] != nil || stats["rankShadow"] != nil {
 				if raw, err := json.Marshal(stats); err == nil {
 					log.Printf("updates_serving %s", raw)
 				}

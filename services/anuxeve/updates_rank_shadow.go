@@ -1,0 +1,134 @@
+package main
+
+import (
+	"context"
+	"strconv"
+	"sync"
+	"time"
+)
+
+const updatesRankShadowDepth = 10
+
+type updatesRankShadowResult struct {
+	Completed        int `json:"completed"`
+	TopTenOverlap    int `json:"topTenOverlapSum"`
+	Identical        int `json:"identicalOrder"`
+	ShortCandidate   int `json:"shortCandidate"`
+	BaselineAuthors  int `json:"baselineDistinctAuthorsSum"`
+	CandidateAuthors int `json:"candidateDistinctAuthorsSum"`
+	Unfinished       int `json:"unfinished"`
+	Saturated        int `json:"saturated"`
+}
+
+type updatesRankShadow struct {
+	basis uint64
+	slot  chan struct{}
+	mu    sync.Mutex
+	stats updatesRankShadowResult
+}
+
+// Shadow evaluation is strictly separate from live traffic exposed to a model.
+// An absent or invalid sample rate fails closed; even an operator cannot
+// enable more than one percent on a replica with this path.
+func newUpdatesRankShadow(raw string) *updatesRankShadow {
+	basis, err := strconv.ParseUint(raw, 10, 16)
+	if err != nil || basis < 1 || basis > 100 {
+		return nil
+	}
+	return &updatesRankShadow{basis: basis, slot: make(chan struct{}, 1)}
+}
+
+func (s *server) tryUpdatesRankShadow(snapshot, version string, rows []updatesCandidate, baseline []string) {
+	shadow, model := s.updatesRankShadow, s.updatesRankModel
+	if shadow == nil || model == nil || s.updatesPhotoSimilarity ||
+		s.updatesModelRollout.basis != 0 || version != updatesRichVersion(false) ||
+		len(snapshot) < 16 || len(rows) == 0 || len(baseline) == 0 {
+		return
+	}
+	// The committed snapshot ID is already uniformly random; it need
+	// not be retained, sent to a worker, or written to metrics.
+	sample, err := strconv.ParseUint(snapshot[:16], 16, 64)
+	if err != nil || sample%10000 >= shadow.basis {
+		return
+	}
+	select {
+	case shadow.slot <- struct{}{}:
+	default:
+		shadow.mu.Lock()
+		shadow.stats.Saturated++
+		shadow.mu.Unlock()
+		return
+	}
+	// Copy the score-bearing structs. Nested slices are immutable; no
+	// extra fetch or hydration occurs, and the candidate cannot affect serving.
+	candidates := append([]updatesCandidate(nil), rows...)
+	first := append([]string(nil), baseline[:min(len(baseline), updatesRankShadowDepth)]...)
+	go func() {
+		defer func() { <-shadow.slot }()
+		ctx, cancel := context.WithTimeout(context.Background(), 40*time.Millisecond)
+		defer cancel()
+		if model.apply(candidates, version) != model.payloadID {
+			shadow.unfinished()
+			return
+		}
+		slate, err := selectUpdatesSlate(ctx, candidates, updatesRankShadowDepth)
+		if err != nil {
+			shadow.unfinished()
+			return
+		}
+		shadow.record(first, slate, candidates)
+	}()
+}
+
+func (s *updatesRankShadow) unfinished() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.stats.Unfinished++
+}
+
+func (s *updatesRankShadow) record(baseline, candidate []string, rows []updatesCandidate) {
+	baseIDs := make(map[string]bool, len(baseline))
+	baselineAuthors, candidateAuthors := make(map[string]bool), make(map[string]bool)
+	authors := make(map[string]string, len(rows))
+	for _, row := range rows {
+		authors[row.id] = row.author
+	}
+	for _, id := range baseline {
+		baseIDs[id] = true
+		baselineAuthors[authors[id]] = true
+	}
+	overlap, identical := 0, len(baseline) == len(candidate)
+	for i, id := range candidate {
+		if baseIDs[id] {
+			overlap++
+		}
+		candidateAuthors[authors[id]] = true
+		identical = identical && baseline[i] == id
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.stats.Completed++
+	s.stats.TopTenOverlap += overlap
+	s.stats.BaselineAuthors += len(baselineAuthors)
+	s.stats.CandidateAuthors += len(candidateAuthors)
+	if identical {
+		s.stats.Identical++
+	}
+	if len(candidate) < len(baseline) {
+		s.stats.ShortCandidate++
+	}
+}
+
+func (s *updatesRankShadow) take() *updatesRankShadowResult {
+	if s == nil {
+		return nil
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := s.stats
+	s.stats = updatesRankShadowResult{}
+	if out.Completed < 20 {
+		return nil
+	}
+	return &out
+}

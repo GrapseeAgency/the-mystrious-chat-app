@@ -41,6 +41,7 @@ type server struct {
  updatesEmbedder *updatesEmbedder
  updatesRankModel *updatesLinearRankModel
  updatesModelRollout updatesRankRollout
+ updatesRankShadow *updatesRankShadow
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
@@ -758,6 +759,7 @@ func main(){
    }
    s.updatesRankModel=loadUpdatesLinearRankModel(os.Getenv("ANUXEVE_UPDATES_RANK_MODEL"),os.Getenv("ANUXEVE_UPDATES_RANK_SHA256"),updatesRichVersion(s.updatesPhotoSimilarity))
    s.updatesModelRollout=parseUpdatesRankRollout(os.Getenv("ANUXEVE_UPDATES_MODEL_ROLLOUT_ID"),os.Getenv("ANUXEVE_UPDATES_MODEL_BASIS_POINTS"))
+   if s.updatesTelemetry!=nil&&s.updatesRankModel!=nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.updatesRankShadow=newUpdatesRankShadow(os.Getenv("ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS"))}
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
    if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{
     check,done:=context.WithTimeout(context.Background(),2*time.Second)
