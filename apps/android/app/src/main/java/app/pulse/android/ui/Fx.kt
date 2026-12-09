@@ -701,6 +701,19 @@ private fun playBurstHaptics(context: Context, kind: PulseFx.BurstKind): Boolean
     }.getOrDefault(false)
 }
 
+/** The waveform and its fallback obey the same app and Android haptic choices. */
+internal fun playPresentedBurstHaptic(view: android.view.View, kind: PulseFx.BurstKind) {
+    if (!view.isShown || !view.hasWindowFocus() || !view.isHapticFeedbackEnabled ||
+        !app.pulse.ui.PulseHapticsGate.enabled || app.pulse.ui.PulseMotionGate.quiet) return
+    val enabled = runCatching {
+        android.provider.Settings.System.getInt(view.context.contentResolver,
+            android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0
+    }.getOrDefault(false)
+    if (enabled && !playBurstHaptics(view.context, kind)) {
+        view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+    }
+}
+
 /**
  * Fullscreen burst overlay - listens to [PulseFx.bursts], animates only while
  * particles are alive (zero idle cost, web parity), pointer-transparent.
@@ -730,9 +743,7 @@ fun ParticleBurstHost(modifier: Modifier = Modifier, reducedMotion: Boolean) {
                     val count = burst.count.coerceAtMost(400)
                     val excess = particles.size + count - 400
                     if (excess > 0) particles.subList(0, excess).clear()
-                    if (!playBurstHaptics(context, burst.kind)) {
-                        view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-                    }
+                    playPresentedBurstHaptic(view, burst.kind)
                     repeat(count) { particles.add(makeParticle(burst.kind, canvasW, canvasH)) }
                     revision++
                     if (animation?.isActive != true) animation = launch {

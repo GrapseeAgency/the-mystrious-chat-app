@@ -100,7 +100,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -156,7 +155,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import app.pulse.core.PulseEndpoints
-import app.pulse.core.fx.PulseFx
 import app.pulse.domain.model.ConvTheme
 import app.pulse.domain.model.ConversationMember
 import app.pulse.domain.model.LocationPayload
@@ -631,16 +629,9 @@ internal fun MirrorRoom(
     val gameScope = rememberCoroutineScope()
     var gameJob by remember(repository, groupId, viewerId, gameOwner) { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     DisposableEffect(repository, groupId, viewerId, gameOwner) { onDispose { gameJob?.cancel() } }
-    // full-screen message effects (confetti/lasers/echo/sparkles) - one
-    // canvas, queue capped at 3, nonce per run (web L1460-1512). All per-room
-    // state keys on groupId so a room switch never replays the old history.
-    var activeEffect by remember { mutableStateOf<MirrorActiveEffect?>(null) }
-    val effectQueue = remember { mutableStateListOf<MirrorActiveEffect>() }
-    val effectNonce = remember { androidx.compose.runtime.mutableLongStateOf(0L) }
-    val seenEffectIds = remember(groupId, activeTopicId) { HashSet<String>() }
-    // live bubble geometry for the effect origin (web querySelector data-mid)
-    val bubbleRects: SnapshotStateMap<String, Rect> = androidx.compose.runtime.mutableStateMapOf()
-    var effectsHostRect by remember { mutableStateOf(Rect.Zero) }
+    val roomEffects = remember(repository, mediaSession, viewerId, groupId, activeTopicId) {
+        MirrorRoomCelebrations(groupId, activeTopicId, viewerId)
+    }
     // menu badges, fetched live each time the menu opens (web queries)
     var pinnedCount by remember { mutableStateOf(0) }
     var upcomingReminders by remember { mutableStateOf(0) }
@@ -775,12 +766,13 @@ internal fun MirrorRoom(
     val latestEntries = androidx.compose.runtime.rememberUpdatedState(entries)
     val nativeReadMenus = app.pulse.ui.rememberNativeReadMenus()
     val nativeMenuRevision = nativeReadMenus.value.revision
-    val readObscured = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
+    val roomCovered = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
         menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
         safetyOpen || scheduleOpen || viewOnceGrant != null || ordinaryPhoto != null || muteStripOpen || ttlStripOpen ||
-        activeEffect != null || quoteFocus != null
+        quoteFocus != null
+    val readObscured = roomCovered || roomEffects.active != null
     val readWindow = androidx.compose.ui.platform.LocalWindowInfo.current
     val windowFocused = readWindow.isWindowFocused
     val readRows = androidx.compose.runtime.rememberUpdatedState(visibleMessages)
@@ -1363,72 +1355,37 @@ internal fun MirrorRoom(
         slowModeSecondsLeft = 0
     }
 
-    // R74 - effect trigger (web triggerEffectFor L1464): full-screen particle
-    // companion from the composer position + the per-message canvas layer
-    // anchored at the bubble, queue capped at 3, nonce per run.
-    val decorativeMotionSuppressed=app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current
-    fun triggerEffectFor(messageId: String, effect: MirrorMessageEffect) {
-        if (decorativeMotionSuppressed || reducedMotion || effect == MirrorMessageEffect.EXPLOSIVE ||
-            effect == MirrorMessageEffect.MAGIC || effect == MirrorMessageEffect.EMOJI_BURST || effect == MirrorMessageEffect.WHISPERLINE) return
-        when (effect) {
-            MirrorMessageEffect.CONFETTI -> PulseFx.fire(PulseFx.BurstKind.CONFETTI, 90)
-            MirrorMessageEffect.SPARKLES -> PulseFx.fire(PulseFx.BurstKind.STARS, 90)
-            else -> PulseFx.fire(PulseFx.BurstKind.BURST, 90)
-        }
-        val host = effectsHostRect
-        val bubble = bubbleRects[messageId]
-        val origin = if (host.width > 0f && host.height > 0f && bubble != null) {
-            MirrorEffectOrigin(
-                x = ((bubble.center.x - host.left) / host.width).coerceIn(0.03f, 0.97f),
-                y = ((bubble.center.y - host.top) / host.height).coerceIn(0.03f, 0.97f),
-            )
-        } else {
-            MirrorEffectOrigin(0.5f, 0.62f)
-        }
-        if (activeEffect == null) {
-            effectNonce.longValue += 1L
-            activeEffect = MirrorActiveEffect(effect, origin, effectNonce.longValue)
-        } else if (effectQueue.size < 3) {
-            effectQueue.add(MirrorActiveEffect(effect, origin, 0L))
-        }
-    }
-
-    fun handleEffectDone() {
-        activeEffect = null
-        if (effectQueue.isNotEmpty()) {
-            val next = effectQueue.removeAt(0)
-            effectNonce.longValue += 1L
-            activeEffect = MirrorActiveEffect(next.effect, next.origin, effectNonce.longValue)
-        }
-    }
-
-    // R74 - fire payload effects for messages appended to the tail of the
-    // cache (web L1519-1541): seed silently on first load, never replay
-    // history, exactly-once per id.
-    LaunchedEffect(visibleMessages) {
-        if (visibleMessages.isEmpty()) return@LaunchedEffect
-        val tailId = visibleMessages.last().id
-        if (seenEffectIds.isEmpty()) {
-            // first load or room switch - seed, never replay
-            visibleMessages.forEach { seenEffectIds.add(it.id) }
-            return@LaunchedEffect
-        }
-        if (!seenEffectIds.contains(tailId)) {
-            for (m in visibleMessages.reversed()) {
-                if (seenEffectIds.contains(m.id)) break
-                seenEffectIds.add(m.id)
-                val payload = m.payload?.let { raw ->
-                    runCatching { Json.decodeFromString(EffectPayloadDto.serializer(), raw) }.getOrNull()
+    val quietEffects = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current ||
+        app.pulse.ui.PulseMotionGate.quiet || reducedMotion
+    val atEffectTail by remember(listState) { androidx.compose.runtime.derivedStateOf {
+        val layout = listState.layoutInfo
+        val last = layout.visibleItemsInfo.lastOrNull()?.index
+        last != null && layout.totalItemsCount - last <= 3
+    } }
+    val effectRoomOpen = mediaSession != null && readingEnabled && readConnected && windowFocused && atEffectTail &&
+        !roomCovered && !expressionMenuOpen && !maskOpen && maskReveal == null && !quietEffects &&
+        foreground.isAtLeast(Lifecycle.State.RESUMED)
+    fun effectOwnerCurrent() = effectRoomOpen && repository.viewerId == viewerId &&
+        repository.attachmentSessionKey() == mediaSession && readWindow.isWindowFocused &&
+        readerLifecycle.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+        !nativeReadMenus.value.obscured && nativeReadMenus.value.revision == nativeMenuRevision
+    LaunchedEffect(roomEffects, effectRoomOpen, nativeMenuRevision, readerLifecycle) {
+        if (!effectRoomOpen) return@LaunchedEffect
+        readerLifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (!effectOwnerCurrent()) return@repeatOnLifecycle
+            roomEffects.enter(readRows.value)
+            try {
+                kotlinx.coroutines.coroutineScope {
+                    launch {
+                        androidx.compose.runtime.snapshotFlow { readRows.value }.collect { rows ->
+                            if (effectOwnerCurrent()) roomEffects.observe(rows)
+                        }
+                    }
+                    repository.boundToCurrentAccount().events().collect { event ->
+                        if (effectOwnerCurrent()) roomEffects.event(event, readRows.value)
+                    }
                 }
-                val effect = MirrorMessageEffect.parse(payload?.effect)
-                if (payload != null && effect != null) {
-                    triggerEffectFor(m.id, effect)
-                }
-            }
-        }
-        if (seenEffectIds.size > 400) {
-            seenEffectIds.clear()
-            visibleMessages.forEach { seenEffectIds.add(it.id) }
+            } finally { roomEffects.leave() }
         }
     }
 
@@ -1558,6 +1515,8 @@ internal fun MirrorRoom(
         // R74 - web consumes the armed effect at submit time (chat-room L3137:
         // "const armedEffect = pendingEffect; if (!== null) setPendingEffect(null)")
         val effectTarget = pendingEffect
+        val effectVisit = roomEffects.visit
+        val effectSubmitAt = android.os.SystemClock.elapsedRealtime()
         if (effectTarget != null && !isLiteralNote) pendingEffect = null
         val anonTarget = anonNext && isGroup && effectTarget == null
         stopTyping()
@@ -1601,7 +1560,10 @@ internal fun MirrorRoom(
             CoroutineScope(Dispatchers.Main).launch completion@ {
                 if (!roomActionsLive.get() || repository.attachmentSessionKey() != actionEpoch) return@completion
                 sending = false
-                outcome.onSuccess {
+                outcome.onSuccess { receipt ->
+                    if (effectTarget != null && effectOwnerCurrent()) {
+                        roomEffects.submitted(effectVisit, effectSubmitAt, effectTarget, receipt.message, readRows.value)
+                    }
                     val ownsSubmittedDraft = composerDraft.revision == submittedRevision
                     composerDraft.clearIfUnchanged(submittedRevision, notify = false)
                     if (replyTo?.id == replyTarget?.id) replyTo = null
@@ -2795,7 +2757,7 @@ internal fun MirrorRoom(
                                     onReply = {
                                         replyTo = if (entry.message.viewOnce) entry.message.copy(body = "View-once message", imagePath = null) else entry.message
                                     },
-                                    registerRect = { rect -> bubbleRects[entry.message.id] = rect },
+                                    registerRect = { rect -> roomEffects.position(entry.message.id, rect) },
                                     repository = repository,
                                     onRematch = {
                                         CoroutineScope(Dispatchers.IO).launch {
@@ -4137,12 +4099,11 @@ internal fun MirrorRoom(
     Box(
         Modifier
             .fillMaxSize()
-            .onGloballyPositioned { effectsHostRect = it.boundsInRoot() },
+            .onGloballyPositioned { roomEffects.bounds(it.boundsInRoot()) },
     ) {
-        MirrorMessageEffectsLayer(
-            active = activeEffect,
-            onDone = { handleEffectDone() },
-        )
+        if (effectRoomOpen && effectOwnerCurrent()) roomEffects.visible(visibleMessages)?.let { run ->
+            MirrorMessageEffectsLayer(active = run, onDone = { roomEffects.finished(run.nonce, readRows.value) })
+        }
     }
 }
 

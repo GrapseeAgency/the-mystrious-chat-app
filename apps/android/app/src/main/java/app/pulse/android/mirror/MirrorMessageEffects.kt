@@ -150,13 +150,22 @@ fun MirrorMessageEffectsLayer(
     onDone: () -> Unit,
 ) {
     if (active == null) return
+    val view = androidx.compose.ui.platform.LocalView.current
     val world = remember(active.nonce) { active } // stable key per run
     val starPath = remember { Path() }
     var frame by remember(active.nonce) { mutableStateOf(0L) }
 
     // one frame loop per effect run, auto-stops at the web duration (web L302)
     LaunchedEffect(active.nonce) {
-        val start = System.nanoTime()
+        val feedback = when (world.effect) {
+            MirrorMessageEffect.CONFETTI -> app.pulse.core.fx.PulseFx.BurstKind.CONFETTI
+            MirrorMessageEffect.SPARKLES -> app.pulse.core.fx.PulseFx.BurstKind.STARS
+            MirrorMessageEffect.LASERS -> app.pulse.core.fx.PulseFx.BurstKind.BURST
+            MirrorMessageEffect.ECHO -> app.pulse.core.fx.PulseFx.BurstKind.HEARTS
+            else -> null
+        }
+        if (feedback != null) app.pulse.android.ui.playPresentedBurstHaptic(view, feedback)
+        val start = withFrameNanos { it }
         val durationNs = EFFECT_DURATION_MS[world.effect]!! * 1_000_000L
         while (true) {
             withFrameNanos { now -> frame = now - start }
