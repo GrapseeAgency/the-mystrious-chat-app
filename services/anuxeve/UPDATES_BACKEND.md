@@ -273,6 +273,31 @@ was 0.0947 for the rules and 0.0997 for the experimental ranker. The result
 does not justify promotion. A representative, independently judged home-feed
 holdout, real cohort coverage, and load evidence remain separate requirements.
 
+### A separate query-specificity probe
+
+For a disjoint set of query groups, prepare with `--skip-usable 12 --cases-per-domain 16`.
+The first 12 usable groups in each domain remain reserved for the original
+comparison; corpus documents can overlap between groups. Inputs and source
+checksums stay pinned. This second probe only adds a diagnostic arm with
+length-normalized BM25 over up to 16 words from the explicit query cue.
+It does not read judgments, gather any live queries, alter candidate retrieval,
+or change the deployed ranker.
+
+On 48 later query groups, the rules put a known duplicate in the top ten
+on 18/48, the earlier extra-keyword arm on 24/48, and the specificity arm
+on 25/48. Mean reciprocal rank at ten was 0.1238, 0.1417, and 0.3927.
+Against the rules, the specificity arm improved the rank of the first
+known match on 23 groups and worsened it on seven. Top-ten hits on
+Programmers fell from 9/16 under the rules to 8/16 under specificity.
+The input SHA-256 was
+`58090e7a907efe6a6e9f7f57e71a4e679ba62645cc54ab672274364c6b56efa1`.
+
+The arms share a pool, but the specificity arm uses a richer explicit
+cue than the live rules, which see the coarse topic and its capped aliases.
+Known duplicates are put in the proxy inventory by construction. This is
+evidence for improving specific-topic intent, not proof of open retrieval,
+general home-feed relevance, or grounds for promotion.
+
 ## Optional live ranker permit
 
 For an approved model rollout, `ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE` names an operator-controlled local file, never in user-writable storage. It contains the exact rollout ID and full approved model SHA-256 on separate newline-terminated lines. Change it atomically on every replica. The service checks once a second; missing or incorrect content fails closed and approval expires after three seconds if checks stall. Removing it prevents new learned snapshots and withdraws learned pages from continuation, resume, reuse, and impression receipts. Readers can refresh into the rules feed; already-admitted requests may finish. Following and Saved are unaffected. No HTTP administration or direct configuration change occurs. Leaving the path unset preserves the previous behavior; the permit does not activate a rollout by itself.

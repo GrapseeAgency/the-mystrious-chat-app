@@ -46,7 +46,7 @@ def hash_order(*parts):
     return hashlib.sha256("\0".join(parts).encode()).digest()
 
 
-def domain_cases(root, manifest, domain, case_count):
+def domain_cases(root, manifest, domain, case_count, skip_usable):
     query_file = verified_input(root, manifest, domain, "queries")
     qrels_file = verified_input(root, manifest, domain, "qrels")
     corpus_file = verified_input(root, manifest, domain, "corpus")
@@ -67,12 +67,16 @@ def domain_cases(root, manifest, domain, case_count):
         candidates[str(row["_id"])] = post, terms
     keys = sorted(judgments, key=lambda key: hash_order("anuxeve-public-probe-v1", domain, key))
     results = []
+    usable = 0
     for key in keys:
         if key not in queries or len(judgments[key]) > 12 or not judgments[key] <= candidates.keys():
             continue
         cue_terms = tokens(clean(queries[key]))
         aliases = sorted((term for term in cue_terms if counts[term] >= 2), key=lambda t: (counts[t], t))[:3]
         if not aliases:
+            continue
+        if usable < skip_usable:
+            usable += 1
             continue
         relevant = judgments[key]
         available = set(candidates) - relevant - {key}
@@ -81,9 +85,12 @@ def domain_cases(root, manifest, domain, case_count):
         hard = sorted(available, key=lambda cid: (-len(candidates[cid][1] & cue_terms), hash_order(key, cid)))[:32]
         rest = sorted(available - set(hard), key=lambda cid: hash_order("random", key, cid))[:32]
         ordered = sorted(set(hard) | set(rest) | relevant, key=lambda cid: hash_order("order", key, cid))
-        results.append({"domain": domain, "aliases": aliases, "items": [
+        row = {"domain": domain, "aliases": aliases, "items": [
             {"text": candidates[cid][0], "matched": cid in relevant} for cid in ordered
-        ]})
+        ]}
+        if skip_usable:
+            row["queryTerms"] = sorted(cue_terms, key=lambda t: (counts[t], t))[:16]
+        results.append(row)
         if len(results) == case_count:
             break
     if len(results) != case_count:
@@ -96,12 +103,14 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--cases-per-domain", type=int, default=12, choices=range(1, 25))
+    parser.add_argument("--skip-usable", type=int, default=0, choices=(0, 12),
+                        help="Use disjoint query groups after the fixed first experiment")
     args = parser.parse_args()
     manifest_bytes = (args.inputs / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     data, provenance = [], {}
     for domain in DOMAINS:
-        cases, qrel_sha = domain_cases(args.inputs, manifest, domain, args.cases_per_domain)
+        cases, qrel_sha = domain_cases(args.inputs, manifest, domain, args.cases_per_domain, args.skip_usable)
         data.extend(cases)
         provenance[domain] = qrel_sha
     payload = (json.dumps(data, separators=(",", ":"), ensure_ascii=True) + "\n").encode()

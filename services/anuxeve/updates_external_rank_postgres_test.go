@@ -8,16 +8,19 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
 )
 
 type externalRankCase struct {
-	Domain  string
-	Aliases []string
-	Items   []struct {
+	Domain     string
+	Aliases    []string
+	QueryTerms []string
+	Items      []struct {
 		Text    string
 		Matched bool
 	}
@@ -31,6 +34,11 @@ type externalRankTotals struct {
 	CandidateTop10Hits int
 	RulesRR10          float64
 	CandidateRR10      float64
+	SpecificityCases   int
+	SpecificityHits    int
+	SpecificityRR10    float64
+	SpecificityWins    int
+	SpecificityLosses  int
 }
 
 func externalRankPlace(ids []string, target map[string]bool) float64 {
@@ -91,14 +99,22 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.CandidateTop10Hits += f.CandidateTop10Hits
 			s.RulesRR10 += f.RulesRR10
 			s.CandidateRR10 += f.CandidateRR10
+			s.SpecificityCases += f.SpecificityCases
+			s.SpecificityHits += f.SpecificityHits
+			s.SpecificityRR10 += f.SpecificityRR10
+			s.SpecificityWins += f.SpecificityWins
+			s.SpecificityLosses += f.SpecificityLosses
 		}
 	}
 	for _, s := range stats {
 		s.RulesRR10 /= float64(s.Cases)
 		s.CandidateRR10 /= float64(s.Cases)
+		if s.SpecificityCases != 0 {
+			s.SpecificityRR10 /= float64(s.SpecificityCases)
+		}
 	}
 	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
-		"experimentalVersion": model.payloadID, "byDomain": stats})
+		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -136,6 +152,7 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 		exec("INSERT INTO update_topic_aliases(topic,term) VALUES($1,$2) ON CONFLICT DO NOTHING", topic, alias)
 	}
 	target := map[string]bool{}
+	documents := make(map[string]string, len(one.Items))
 	for i, item := range one.Items {
 		if item.Text == "" || !updatesTextWithin(item.Text, 1800) {
 			t.Fatal("invalid case document")
@@ -146,6 +163,7 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 		exec("INSERT INTO update_posts(id,author_id,audience,kind,body,client_id,intent_hash,language,created_at) VALUES($1,$2,'public','post',$3,$1,$1,'en',now()-interval '1 minute')", id, author, item.Text)
 		exec("INSERT INTO update_post_topics(post_id,topic) VALUES($1,$2)", id, topic)
 		exec("SELECT update_refresh_discovery($1)", id)
+		documents[id] = item.Text
 		if item.Matched {
 			target[id] = true
 		}
@@ -186,6 +204,89 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 	}
 	if out.CandidateRR10 > 0 {
 		out.CandidateTop10Hits = 1
+	}
+	if len(one.QueryTerms) > 0 {
+		if len(one.QueryTerms) > 16 {
+			t.Fatal("too many independent query cues")
+		}
+		seenTerms := make(map[string]bool, len(one.QueryTerms))
+		for _, term := range one.QueryTerms {
+			if len(term) > 32 || term != externalRankWord.FindString(term) || seenTerms[term] {
+				t.Fatal("invalid independent query cue")
+			}
+			seenTerms[term] = true
+		}
+		detailed := externalRankWithSpecificity(rows, documents, one.QueryTerms)
+		slate, err := selectUpdatesSlate(ctx, detailed, 10)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out.SpecificityCases = 1
+		out.SpecificityRR10 = externalRankPlace(slate, target)
+		if out.SpecificityRR10 > 0 {
+			out.SpecificityHits = 1
+		}
+		if out.SpecificityRR10 > out.RulesRR10 {
+			out.SpecificityWins = 1
+		} else if out.SpecificityRR10 < out.RulesRR10 {
+			out.SpecificityLosses = 1
+		}
+	}
+	return out
+}
+
+var externalRankWord = regexp.MustCompile(`[a-z][a-z0-9]{3,31}`)
+
+// Diagnostic only: rank by the specificity of a frozen text cue, not by a
+// user's behavior. No grades or production inputs reach this calculation.
+func externalRankWithSpecificity(rows []updatesCandidate, documents map[string]string, terms []string) []updatesCandidate {
+	out := append([]updatesCandidate(nil), rows...)
+	available := make(map[string]bool, len(terms))
+	for _, term := range terms {
+		available[term] = true
+	}
+	df := make(map[string]int, len(terms))
+	counts := make([]map[string]int, len(rows))
+	lengths := make([]int, len(rows))
+	total := 0
+	for i, row := range rows {
+		words := externalRankWord.FindAllString(strings.ToLower(documents[row.id]), -1)
+		lengths[i] = len(words)
+		total += len(words)
+		counts[i] = make(map[string]int, len(terms))
+		for _, word := range words {
+			if available[word] {
+				if counts[i][word] == 0 {
+					df[word]++
+				}
+				counts[i][word]++
+			}
+		}
+	}
+	avg := float64(total) / float64(max(1, len(rows)))
+	if avg == 0 {
+		return out
+	}
+	raw := make([]float64, len(rows))
+	var peak float64
+	const k, b = 1.2, 0.75
+	for i := range rows {
+		norm := k * (1 - b + b*float64(lengths[i])/avg)
+		for _, term := range terms {
+			tf := float64(counts[i][term])
+			if tf == 0 {
+				continue
+			}
+			present := float64(df[term])
+			idf := math.Log1p((float64(len(rows)) - present + 0.5) / (present + 0.5))
+			raw[i] += idf * tf * (k + 1) / (tf + norm)
+		}
+		peak = max(peak, raw[i])
+	}
+	if peak > 0 {
+		for i := range out {
+			out[i].score += 7.5 * raw[i] / peak
+		}
 	}
 	return out
 }
