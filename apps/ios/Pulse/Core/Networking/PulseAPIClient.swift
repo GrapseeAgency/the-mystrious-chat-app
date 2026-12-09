@@ -245,6 +245,30 @@ public struct PulseAPIClient: Sendable {
         let receipt=try decoder.decode(Receipt.self,from:raw)
         guard receipt.received,receipt.viewerId==userId,receipt.postId==post else{throw Failure(kind:.validation,message:"Report not confirmed.")}
     }
+    func readOwnedUpdate(post:String)async throws->UpdateOwnerEdit{
+        guard Self.validUpdateId(post) else{throw Failure(kind:.validation,message:"Update unavailable.")}
+        let edit:UpdateOwnerEdit=try await signedFreshRead("/api/v2/updates/posts/"+post+"/text?editor=1")
+        return try edit.checked(owner:userId,post:post)
+    }
+    func writeOwnedUpdate(post:String,expected:Int64,body:String,media:[UpdateAttachmentInput])async throws->UpdateOwnerEdit{
+        let text=body.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard Self.validUpdateId(post),expected>=0,expected<Int64.max,(!text.isEmpty || !media.isEmpty),
+              UpdateDraftData(body:text,audience:"",media:media).valid else{throw Failure(kind:.validation,message:"Review the caption and attachment descriptions.")}
+        let list=media.map{["id":$0.id,"description":$0.description]}
+        let data=try await updatesPut("/api/v2/updates/posts/"+post+"/text?editor=1",["expectedRevision":expected,"body":text,"mediaDescriptions":list])
+        let value=try decoder.decode(UpdateOwnerEdit.self,from:data).checked(owner:userId,post:post)
+        guard value.body==text,value.media==media,(expected...expected+1).contains(value.revision) else{throw Failure(kind:.validation,message:"Update edit not confirmed.")};return value
+    }
+    func changeOwnedUpdate(post:String,action:UpdateOwnerAction)async throws{
+        guard Self.validUpdateId(post),!userId.isEmpty,authToken?.isEmpty==false else{throw Failure(kind:.validation,message:"Update unavailable.")}
+        let path="/api/v2/updates/posts/"+post
+        let data:Data
+        switch action{case .restrict:data=try await updatesPut(path+"/restrict?receipt=1",[:])
+        case .delete:data=try await deleteRaw(path+"?receipt=1",body:[:],rejectsRedirects:true)}
+        struct Proof:Decodable{let postId,viewerId,action:String}
+        let proof=try decoder.decode(Proof.self,from:data)
+        guard proof.viewerId==userId,proof.postId==post,proof.action==action.rawValue else{throw Failure(kind:.validation,message:"Update action not confirmed.")}
+    }
     func readUpdateDraft()async throws -> UpdateDraftWindow{
         let draft:UpdateDraftWindow=try await signedFreshRead("/api/v2/updates/draft")
         return try draft.checked(userId)

@@ -148,6 +148,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
@@ -506,6 +507,27 @@ class PulseApi(
         }
     }
 
+    suspend fun readOwnedUpdate(owner:String,post:String):PulseResult<app.pulse.protocol.UpdateOwnerEdit>{
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(post))
+        return get("/api/v2/updates/posts/$post/text?editor=1",fresh=true){PulseJson.decodeFromString(app.pulse.protocol.UpdateOwnerEdit.serializer(),it).checked(owner,post)}
+    }
+    suspend fun writeOwnedUpdate(owner:String,post:String,expected:Long,body:String,media:List<app.pulse.protocol.UpdateAttachmentInput>):PulseResult<app.pulse.protocol.UpdateOwnerEdit>{
+        val text=body.trim()
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(post) && expected in 0 until Long.MAX_VALUE && (text.isNotEmpty() || media.isNotEmpty()) &&
+            app.pulse.protocol.UpdateDraftData(body=text,media=media).valid())
+        return put("/api/v2/updates/posts/$post/text?editor=1",buildJsonObject {
+            put("expectedRevision",expected);put("body",text);put("mediaDescriptions",buildJsonArray{media.forEach{add(buildJsonObject{put("id",it.id);put("description",it.description)})}})
+        }){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateOwnerEdit.serializer(),raw).checked(owner,post).also{require(it.body==text && it.media==media && it.revision in expected..(expected+1))}}
+    }
+    suspend fun changeOwnedUpdate(owner:String,post:String,action:app.pulse.protocol.UpdateOwnerAction):PulseResult<Unit>{
+        require(Regex("[A-Za-z0-9_-]{1,128}").matches(post))
+        val readReceipt:(String)->Unit={raw->val obj=PulseJson.parseToJsonElement(raw).jsonObject
+            require(obj["viewerId"]==JsonPrimitive(owner) && obj["postId"]==JsonPrimitive(post) && obj["action"]==JsonPrimitive(action.wire))}
+        return when(action){
+            app.pulse.protocol.UpdateOwnerAction.Restrict->put("/api/v2/updates/posts/$post/restrict?receipt=1",buildJsonObject{},readReceipt)
+            app.pulse.protocol.UpdateOwnerAction.Delete->deleteAt("/api/v2/updates/posts/$post?receipt=1",readReceipt)
+        }
+    }
     suspend fun readUpdateDraft(owner:String):PulseResult<app.pulse.protocol.UpdateDraftWindow> =
         get("/api/v2/updates/draft",fresh=true){PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),it).checked(owner)}
     suspend fun writeUpdateDraft(owner:String,expected:Long,data:app.pulse.protocol.UpdateDraftData):PulseResult<app.pulse.protocol.UpdateDraftWindow>{

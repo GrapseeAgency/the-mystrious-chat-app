@@ -75,6 +75,8 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
 }
 
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null)
+private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean,val returnTo:String?=null)
+private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
@@ -90,6 +92,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var updated by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var discussion by remember { mutableStateOf<String?>(null) }
+    var manage by remember { mutableStateOf<OwnerTarget?>(null) }
     var report by remember { mutableStateOf<String?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
@@ -256,7 +259,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it})
+                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -270,7 +273,17 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     LaunchedEffect(published){
         published?.let{target->if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else message="Published.";onConsumed()}
     }
-    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;compose(UpdateTarget(UpdatePublicationKind.Reply,id))}) }
+    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;compose(UpdateTarget(UpdatePublicationKind.Reply,id))},onManage={item->discussion=null;manage=OwnerTarget(item.id,item.kind,item.audience=="public",id)}) }
+    manage?.let { target->
+        key(target.id){ReaderOwnerEditor(reader,target){refresh->
+            manage=null
+            if(refresh){
+                ++epoch;busy=false;mutating=false;undo=null;waiting=null;showFreshness=false;setPlace(null)
+                load(UpdateWindow(lane),false)
+            }
+            target.returnTo?.let{discussion=it}
+        }}
+    }
     authorControl?.let { c->
         AlertDialog(onDismissRequest={if(!mutating)authorControl=null},
             title={Text((if(c.block)"Block " else "Mute ")+c.author.name+"?")},
@@ -283,7 +296,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,manage:(OwnerTarget)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -311,6 +324,7 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                         DropdownMenuItem(text={Text("Mute "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,false))})
                         DropdownMenuItem(text={Text("Block "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,true))})
                     }
+                    if(n.author.id==reader.viewerId) DropdownMenuItem(text={Text(if(n.kind=="repost")"Manage your repost" else "Manage your update")},onClick={menu=false;manage(OwnerTarget(n.id,n.kind,n.audience=="public"))})
                     if(n.author.id != reader.viewerId) DropdownMenuItem(text={Text("Report update")},onClick={menu=false;report(n.id)})
                     DropdownMenuItem(text={Text("Not interested")},onClick={menu=false;act(UpdateSignal.NotInterested,true)})
                 }
@@ -482,7 +496,7 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 }
 
 @Composable
-private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit,onReply:()->Unit){
+private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit){
     val scope=rememberCoroutineScope();var rows by remember{mutableStateOf(emptyList<UpdateNote>())};var next by remember{mutableStateOf<String?>(null)}
     var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)};var loaded by remember{mutableStateOf(false)}
     fun load(before:String?){
@@ -503,10 +517,76 @@ private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit
             if(loaded && rows.isEmpty() && error==null) Text("No replies yet.")
             LazyColumn{items(rows,key={it.id}){item->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
                 Text(item.author.name,fontWeight=FontWeight.Bold);if(item.body.isNotEmpty())Text(item.body)
-                if(item.media.isNotEmpty())ReaderMedia(reader,item.media);HorizontalDivider()
+                if(item.media.isNotEmpty())ReaderMedia(reader,item.media)
+                if(item.author.id==reader.viewerId) TextButton(onClick={onManage(item)}){Text("Manage your reply")}
+                HorizontalDivider()
             }};next?.let{before->item{TextButton(enabled=!busy,onClick={load(before)}){Text("Older replies")}}}}
         }
     },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(onClick=onReply){Text("Write a reply")}})
+}
+
+@Composable
+private fun ReaderOwnerEditor(reader:PulseRepository,target:OwnerTarget,onClose:(Boolean)->Unit){
+    val scope=rememberCoroutineScope()
+    var state by remember{mutableStateOf<UpdateOwnerEdit?>(null)}
+    var body by remember{mutableStateOf("")};var media by remember{mutableStateOf(emptyList<UpdateAttachmentInput>())}
+    var busy by remember{mutableStateOf(false)};var touched by remember{mutableStateOf(false)}
+    var problem by remember{mutableStateOf<String?>(null)};var confirm by remember{mutableStateOf<OwnerConfirm?>(null)}
+    val dirty=state?.let{body!=it.body || media!=it.media}==true
+    fun close(){if(dirty)confirm=OwnerConfirm.Discard else onClose(touched)}
+    fun reload(){
+        if(busy || target.kind=="repost" || reader.attachmentSessionKey()==null)return
+        busy=true
+        scope.launch {
+            val result=reader.readOwnedUpdate(target.id)
+            if(reader.attachmentSessionKey()==null)return@launch
+            result.onSuccess{state=it;body=it.body;media=it.media;problem=null}
+                .onFailure{problem="Couldn’t load the current version. Existing edits were not replaced."}
+            busy=false
+        }
+    }
+    fun commit(action:UpdateOwnerAction?){
+        val old=state
+        if(busy || reader.attachmentSessionKey()==null || (action==null && (old==null || !dirty)))return
+        busy=true;touched=true;problem=null
+        scope.launch{
+            val result=if(action==null)reader.writeOwnedUpdate(target.id,requireNotNull(old).revision,body,media).map{Unit}
+                else reader.changeOwnedUpdate(target.id,action)
+            if(reader.attachmentSessionKey()==null)return@launch
+            busy=false
+            result.onSuccess{onClose(true)}.onFailure{e->
+                problem=if((e as? PulseApiException)?.status==409) "This update changed or can’t be edited. Your changes are still here. Load the latest version when you’re ready."
+                    else "The action wasn’t confirmed. Reload before retrying; your edits are still here."
+            }
+        }
+    }
+    LaunchedEffect(target.id){reload()}
+    confirm?.let{c->AlertDialog(onDismissRequest={confirm=null},
+        title={Text(when(c){OwnerConfirm.Discard->"Discard unsaved edits?";OwnerConfirm.Reload->"Replace these edits?";OwnerConfirm.Restrict->"Limit your update to Connections?";OwnerConfirm.Delete->if(target.kind=="repost")"Delete your repost?" else "Delete your update?"})},
+        text={Text(when(c){OwnerConfirm.Discard->"The unsaved caption and descriptions will not be kept.";OwnerConfirm.Reload->"Your changes are only replaced if the current version loads successfully.";OwnerConfirm.Restrict->"People outside your connections will lose access. This cannot be switched back to Public here."
+            OwnerConfirm.Delete->if(target.kind=="repost")"This only removes your repost, not the original." else "Your update and its attachments will be removed. This can’t be undone."})},
+        dismissButton={TextButton(onClick={confirm=null}){Text("Cancel")}},confirmButton={TextButton(onClick={
+            confirm=null;when(c){OwnerConfirm.Discard->onClose(touched);OwnerConfirm.Reload->reload();OwnerConfirm.Restrict->commit(UpdateOwnerAction.Restrict);OwnerConfirm.Delete->commit(UpdateOwnerAction.Delete)}
+        }){Text(when(c){OwnerConfirm.Discard->"Discard";OwnerConfirm.Reload->"Load current version";OwnerConfirm.Restrict->"Limit audience";OwnerConfirm.Delete->"Delete"})}})
+        return
+    }
+    AlertDialog(onDismissRequest={if(!busy)close()},title={Text(if(target.kind=="repost")"Your repost" else "Your update")},text={
+        Column(Modifier.verticalScroll(rememberScrollState())){
+            if(busy) LinearProgressIndicator()
+            if(target.kind!="repost"){
+                if(state!=null){
+                    OutlinedTextField(value=body,onValueChange={body=it},label={Text("Caption")},enabled=!busy)
+                    media.forEachIndexed{i,m->key(m.id){OutlinedTextField(value=m.description,onValueChange={v->media=media.map{if(it.id==m.id)it.copy(description=v) else it}},
+                        label={Text("Description · attachment "+(i+1))},enabled=!busy)}}
+                }
+                TextButton(enabled=!busy,onClick={if(dirty)confirm=OwnerConfirm.Reload else reload()}){Text("Load current version")}
+            }
+            if(target.isPublic)TextButton(enabled=!busy,onClick={confirm=OwnerConfirm.Restrict}){Text("Limit to Connections")}
+            TextButton(enabled=!busy,onClick={confirm=OwnerConfirm.Delete}){Text(if(target.kind=="repost")"Delete repost" else "Delete update")}
+            problem?.let{Text(it)}
+        }
+    },dismissButton={TextButton(enabled=!busy,onClick={close()}){Text("Close")}},
+    confirmButton={if(target.kind!="repost")TextButton(enabled=!busy && dirty && (body.isNotBlank() || media.isNotEmpty()) && UpdateDraftData(body=body,media=media).valid(),onClick={commit(null)}){Text("Save changes")}})
 }
 
 @Composable

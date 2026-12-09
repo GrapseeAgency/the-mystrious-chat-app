@@ -26,7 +26,13 @@ struct UpdatesReaderView: View {
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
                 if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
-            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))})
+            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))},onManage:{ note in
+                sheet = .owner(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public",returnTo:root))
+            })
+            case .owner(let target): UpdateOwnerSheet(session:session,target:target,onClose:{refresh in
+                sheet=target.returnTo.map{UpdateSheet.discussion($0)}
+                if refresh{places[lane]=nil;change=UpdateReaderChange(kind:"owner")}
+            })
             case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
             }
         }.task { await Task.detached(priority:.utility){PulseAPIClient.prepareUpdatesMovieFiles()}.value }
@@ -43,9 +49,14 @@ private struct UpdateAuthorAction: Identifiable {
     let author:UpdateAuthor; let block:Bool
     var id:String{author.id+(block ? ":block" : ":mute")}
 }
+private struct UpdateOwnerTarget {
+    let id,kind:String
+    let isPublic:Bool
+    var returnTo:String?=nil
+}
 private enum UpdateSheet: Identifiable {
-    case interests, compose(UpdateTarget), discussion(String), report(String)
-    var id:String {switch self {case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p}}
+    case interests, compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -137,7 +148,8 @@ private struct UpdatesLaneView: View {
                 .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
-            if fresh.kind=="interests"{load(UpdateWindow(lane:lane),append:false)}
+            if fresh.kind=="owner"{ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)}
+            else if fresh.kind=="interests"{load(UpdateWindow(lane:lane),append:false)}
             else if fresh.kind=="published"{error="Published."}
             else if fresh.kind=="report"{error="Report received."}
         }.alert(item:$authorAction) { change in
@@ -299,6 +311,9 @@ private struct UpdateArticle: View {
                         Button("Mute "+author.name){onAuthor(UpdateAuthorAction(author:author,block:false))}
                         Button("Block "+author.name){onAuthor(UpdateAuthorAction(author:author,block:true))}
                     }
+                    if note.author.id==session.api.userId{Button(note.kind=="repost" ? "Manage your repost" : "Manage your update"){
+                        open(.owner(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))
+                    }}
                     if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id))}}
                     Button("Not interested"){act(.notInterested,true)}
                 } label:{Image(systemName:"ellipsis").font(.footnote).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
@@ -594,7 +609,7 @@ private struct UpdateAvatar: View {
 }
 private struct UpdateDiscussionSheet:View{
     @ObservedObject var session:PulseSession
-    let root:String,onReply:()->Void
+    let root:String,onReply:()->Void,onManage:(UpdateNote)->Void
     @Environment(\.dismiss) var dismiss
     @State private var rows:[UpdateNote]=[]
     @State private var next:String?
@@ -611,6 +626,7 @@ private struct UpdateDiscussionSheet:View{
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
+                if note.author.id==session.api.userId{Button("Manage your reply"){onManage(note)}}
             }}
             if let next{Button("Older replies"){load(next)}.disabled(busy)}
         }.navigationTitle("Replies").toolbar{
@@ -637,6 +653,88 @@ private struct UpdateDiscussionSheet:View{
         }
     }
 }
+private enum UpdateOwnerConfirm {case reload,restrict,delete,discard}
+private struct UpdateOwnerSheet:View{
+    @ObservedObject var session:PulseSession
+    let target:UpdateOwnerTarget,onClose:(Bool)->Void
+    @State private var baseline:UpdateOwnerEdit?
+    @State private var bodyText=""
+    @State private var media:[UpdateAttachmentInput]=[]
+    @State private var busy=false
+    @State private var touched=false
+    @State private var confirm:UpdateOwnerConfirm?
+    @State private var message:String?
+    @State private var work:Task<Void,Never>?
+    private var dirty:Bool{baseline.map{$0.body != bodyText || $0.media != media} ?? false}
+    var body:some View{NavigationStack{Form{
+        if busy{ProgressView()}
+        if target.kind != "repost"{
+            if baseline != nil{
+                Section("Caption"){TextField("Caption",text:$bodyText,axis:.vertical).lineLimit(2...10)}
+                if !media.isEmpty{Section("Attachment descriptions"){
+                    ForEach(media){row in
+                        let label="Description · attachment "+String((media.firstIndex(where:{$0.id==row.id}) ?? 0)+1)
+                        TextField(label,text:Binding(get:{media.first(where:{$0.id==row.id})?.description ?? ""},
+                            set:{value in if let i=media.firstIndex(where:{$0.id==row.id}){media[i].description=value}}),axis:.vertical)
+                    }
+                }}
+            }
+            Button("Load current version"){if dirty{confirm = .reload}else{reload()}}
+        }
+        Section("Manage"){
+            if target.isPublic{Button("Limit to Connections"){confirm = .restrict}}
+            Button(target.kind=="repost" ? "Delete repost" : "Delete update",role:.destructive){confirm = .delete}
+        }
+        if let message{Text(message)}
+    }.disabled(busy).navigationTitle(target.kind=="repost" ? "Your repost" : "Your update")
+     .toolbar{ToolbarItem(placement:.cancellationAction){Button("Close"){if dirty{confirm = .discard}else{onClose(touched)}}.disabled(busy)}
+        if target.kind != "repost"{ToolbarItem(placement:.confirmationAction){Button("Save changes"){commit(nil)}
+            .disabled(busy || !dirty || (bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty && media.isEmpty) || !UpdateDraftData(body:bodyText,audience:"",media:media).valid)}}
+     }}.interactiveDismissDisabled(busy || dirty || touched)
+      .confirmationDialog("Confirm change",isPresented:Binding(get:{confirm != nil},set:{if !$0{confirm=nil}}),titleVisibility:.visible,presenting:confirm){choice in
+        switch choice{
+        case .discard:Button("Discard unsaved edits",role:.destructive){onClose(touched)}
+        case .reload:Button("Replace edits with current version"){reload()}
+        case .restrict:Button("Limit audience to Connections"){commit(.restrict)}
+        case .delete:Button(target.kind=="repost" ? "Delete this repost" : "Delete this update",role:.destructive){commit(.delete)}
+        }
+        Button("Cancel",role:.cancel){}
+      }message:{choice in
+        switch choice{
+        case .discard:Text("The unsaved caption and descriptions will not be kept.")
+        case .reload:Text("Your changes are only replaced if the current version loads successfully.")
+        case .restrict:Text("People outside your connections will lose access. This cannot be switched back to Public here.")
+        case .delete:Text(target.kind=="repost" ? "This only removes your repost, not the original." : "Your update and its attachments will be removed. This can’t be undone.")
+        }
+      }.task{reload()}.onDisappear{work?.cancel()}
+    }
+    private func reload(){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,target.kind != "repost",session.ownsForegroundSignIn(c,epoch:e) else{return}
+        busy=true;work=Task{@MainActor in defer{busy=false}
+            do{let value=try await c.readOwnedUpdate(post:target.id)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                baseline=value;bodyText=value.body;media=value.media;message=nil
+            }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){message="Couldn’t load the current version. Existing edits were not replaced."}}
+        }
+    }
+    private func commit(_ change:UpdateOwnerAction?){
+        let c=session.api,e=session.sessionGeneration,old=baseline
+        guard !busy,session.ownsForegroundSignIn(c,epoch:e),change != nil || (old != nil && dirty) else{return}
+        busy=true;touched=true;message=nil;work=Task{@MainActor in defer{busy=false}
+            do{
+                if let change{try await c.changeOwnedUpdate(post:target.id,action:change)}
+                else if let old{_ = try await c.writeOwnedUpdate(post:target.id,expected:old.revision,body:bodyText,media:media)}
+                else{return}
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                onClose(true)
+            }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){
+                message=(error as? PulseAPIClient.Failure)?.status==409 ? "This update changed or can’t be edited. Your changes are still here." : "The action wasn’t confirmed. Reload before retrying; your edits are still here."
+            }}
+        }
+    }
+}
+
 private struct UpdateReportSheet:View{
     @ObservedObject var session:PulseSession
     let post:String,onSent:()->Void

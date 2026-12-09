@@ -201,8 +201,17 @@ func (s *server) updatesRestrict(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	w.WriteHeader(204)
+	updatesOwnerActionResponse(w, r, owner, found, "restrict")
 	return nil
+}
+
+// The receipt is opt-in and issued only after a successful ownership-checked commit.
+func updatesOwnerActionResponse(w http.ResponseWriter, r *http.Request, owner, post, action string) {
+	if r.URL.Query().Get("receipt") == "1" {
+		respond(w, http.StatusOK, map[string]any{"viewerId": owner, "postId": post, "action": action})
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
 }
 
 // Called only from the existing authorized, session-fenced erasure primitive.

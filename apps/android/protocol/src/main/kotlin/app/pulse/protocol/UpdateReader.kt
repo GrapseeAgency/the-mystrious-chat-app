@@ -100,6 +100,13 @@ data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Pos
     fun checked(owner:String):UpdateDraftWindow{require(viewerId==owner && revision>=0 && draft?.valid()!=false &&
         unavailableMediaIds.size<=8 && unavailableMediaIds.all{id->draft?.media?.any{it.id==id}==true});return this}
 }
+@Serializable data class UpdateOwnerEdit(val viewerId:String,val postId:String,val body:String,val revision:Long,val media:List<UpdateAttachmentInput>){
+    fun checked(owner:String,post:String):UpdateOwnerEdit {
+        require(owner.isNotBlank() && viewerId==owner && postId==post && updateID.matches(post) && revision>=0 &&
+            UpdateDraftData(body=body,media=media).valid());return this
+    }
+}
+enum class UpdateOwnerAction(val wire:String){Restrict("restrict"),Delete("delete")}
 data class UpdateDraftSettings(val revision:Long?=null,val language:String?=null,val topics:List<String> = emptyList())
 @Serializable data class UpdateUploadProof(val id:String,val mime:String,val viewerId:String,val clientId:String,val inputSha256:String)
 @Serializable data class UpdatePublication(val id: String, val replayed: Boolean)

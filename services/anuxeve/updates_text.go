@@ -21,6 +21,13 @@ type updatesAttachmentDescriptionPatch struct {
 	Description *string `json:"description"`
 }
 
+// A single statement reads the owner's caption, description order and their shared revision.
+// It never traverses another author's original, even for a quote.
+const updatesOwnerEditor = `SELECT jsonb_build_object('viewerId',$1::text,'postId',p.id,'body',p.body,
+ 'revision',p.edit_revision,'media',coalesce((SELECT jsonb_agg(jsonb_build_object('id',m.id,'description',m.description)
+ ORDER BY m.ordinal,m.id) FROM update_media m WHERE m.post_id=p.id AND m.owner_id=$1),'[]'::jsonb))
+ FROM update_posts p WHERE p.id=$2 AND p.author_id=$1 AND p.kind<>'repost' AND ` + updatesReadable
+
 func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
@@ -30,7 +37,11 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 	if !nativeCursorID.MatchString(post) {
 		return fail(404, "Update unavailable.")
 	}
+	editor := r.URL.Query().Get("editor") == "1"
 	if r.Method == http.MethodGet {
+		if editor {
+			return s.updatesTimedSurface(w, r, owner, updatesOwnerEditor, post)
+		}
 		return s.updatesTimedSurface(w, r, owner, `SELECT jsonb_build_object(
  'postId',p.id,'body',p.body,'revision',p.edit_revision,'editedAt',p.edited_at,
  'owned',p.author_id=$1) FROM update_posts p WHERE p.id=$2 AND `+updatesReadable, post)
@@ -128,8 +139,18 @@ func (s *server) updatesPostText(w http.ResponseWriter, r *http.Request) error {
 			return err
 		}
 	}
+	var proof json.RawMessage
+	if editor {
+		if err = tx.QueryRowContext(ctx, updatesOwnerEditor, owner, post).Scan(&proof); err != nil {
+			return err
+		}
+	}
 	if err = tx.Commit(); err != nil {
 		return err
+	}
+	if editor {
+		respond(w, 200, proof)
+		return nil
 	}
 	respond(w, 200, map[string]any{"postId": post, "body": body, "revision": revision, "editedAt": editedAt, "owned": true})
 	return nil

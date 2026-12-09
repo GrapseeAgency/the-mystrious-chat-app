@@ -247,6 +247,29 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await action(viewer, post.id, 'save', false);
     });
 
+    await t.test('author controls bind to the exact owner and post; deleting a repost preserves its original', async () => {
+      const owned=await publish(books,'First caption');
+      const path='/posts/'+owned.id,editor=path+'/text?editor=1';
+      await call(viewer,'GET',editor,undefined,404);
+      assert.deepEqual(await call(books,'GET',editor),{viewerId:books.id,postId:owned.id,body:'First caption',revision:0,media:[]});
+      const changed=await call(books,'PUT',editor,{expectedRevision:0,body:'  Edited caption  '});
+      assert.deepEqual(changed,{viewerId:books.id,postId:owned.id,body:'Edited caption',revision:1,media:[]});
+      await call(books,'PUT',editor,{expectedRevision:0,body:'stale'},409);
+      assert.deepEqual(await call(books,'PUT',editor,{expectedRevision:1,body:'Edited caption'}),changed);
+      const repost=await publish(camera,'',{kind:'repost',originalId:owned.id});
+      await call(camera,'GET','/posts/'+repost.id+'/text?editor=1',undefined,404);
+      await call(books,'DELETE','/posts/'+repost.id+'?receipt=1',undefined,404);
+      const receipt={viewerId:camera.id,postId:repost.id,action:'delete'};
+      assert.deepEqual(await call(camera,'DELETE','/posts/'+repost.id+'?receipt=1'),receipt);
+      assert.deepEqual(await call(camera,'DELETE','/posts/'+repost.id+'?receipt=1'),receipt);
+      assert.equal((await call(viewer,'GET',path)).body,'Edited caption');
+      await call(viewer,'PUT',path+'/restrict?receipt=1',undefined,404);
+      assert.deepEqual(await call(books,'PUT',path+'/restrict?receipt=1'),{viewerId:books.id,postId:owned.id,action:'restrict'});
+      await call(outsider,'GET',path,undefined,404);
+      await call(books,'DELETE',path,undefined,204);
+      await call(books,'GET',editor,undefined,404);
+    });
+
     await t.test('reset one viewer without disturbing another viewer or chronological Following', async () => {
       const first = await feed(viewer, 'for-you');
       const other = await feed(outsider, 'for-you');
@@ -314,6 +337,11 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       });
       assert.equal(edited.revision, 1);
       assert.equal((await call(viewer, 'GET', '/posts/' + post.id)).media[0].description, 'Accessible photo description');
+      const editor='/posts/'+post.id+'/text?editor=1';
+      const state=await call(camera,'GET',editor);
+      assert.deepEqual(state.media,[{id:media.id,description:'Accessible photo description'}]);
+      const final=await call(camera,'PUT',editor,{expectedRevision:state.revision,mediaDescriptions:[{id:media.id,description:'Revised accessible description'}]});
+      assert.equal(final.revision,state.revision+1); assert.deepEqual(final.media,[{id:media.id,description:'Revised accessible description'}]);
       await call(camera, 'PUT', '/posts/' + post.id + '/restrict', undefined, 204);
       assert.deepEqual((await call(viewer, 'POST', '/media/metadata', { mediaIds: [media.id] })).items, []);
       await call(viewer, 'HEAD', '/media/' + media.id, undefined, 404);

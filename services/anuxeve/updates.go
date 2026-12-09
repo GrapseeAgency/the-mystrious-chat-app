@@ -405,7 +405,7 @@ func (s *server) updatesPost(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	w.WriteHeader(204)
+	updatesOwnerActionResponse(w, r, owner, found, "delete")
 	return nil
 }
 

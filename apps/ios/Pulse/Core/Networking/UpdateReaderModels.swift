@@ -115,6 +115,15 @@ struct UpdateDraftWindow:Decodable{
         return self
     }
 }
+struct UpdateOwnerEdit:Decodable {
+    let viewerId,postId,body:String;let revision:Int64;let media:[UpdateAttachmentInput]
+    func checked(owner:String,post:String)throws->Self{
+        guard !owner.isEmpty,viewerId==owner,postId==post,post.updateIdentifier,revision>=0,
+              UpdateDraftData(body:body,audience:"",media:media).valid else{throw PulseAPIClient.Failure(kind:.validation,message:"Update editor not confirmed.")}
+        return self
+    }
+}
+enum UpdateOwnerAction:String {case restrict,delete}
 struct UpdateDraftSettings{var revision:Int64?=nil;var language:String?=nil;var topics:[String]=[]}
 struct UpdateUploadProof:Decodable {let id,mime,viewerId,clientId,inputSha256:String}
 struct UpdatePublication: Decodable { let id: String; let replayed: Bool }
