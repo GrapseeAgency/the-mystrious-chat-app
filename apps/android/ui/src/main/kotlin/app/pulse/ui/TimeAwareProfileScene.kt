@@ -17,6 +17,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
@@ -47,14 +51,19 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
     val resumed = lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
     val reduceMotion = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
+    val raisedContrast = LocalPulseHighContrast.current
+    val cirrus = if (raisedContrast) null else ImageBitmap.imageResource(R.drawable.profile_cirrus)
     val context = LocalContext.current
     var phaseOfDay by remember { mutableStateOf(ProfileDayPhase.forHour(java.time.LocalTime.now().hour)) }
     var systemClockChange by remember { mutableStateOf(0L) }
     var frameSeconds by remember { mutableStateOf(0.0) }
     var onScreen by remember { mutableStateOf(false) }
+    var openingUsed by rememberSaveable { mutableStateOf(false) }
+    var openingAge by remember { mutableStateOf<Double?>(null) }
 
-    DisposableEffect(context, resumed) {
-        if (!resumed) return@DisposableEffect onDispose {}
+    val visibleClock = resumed && onScreen
+    DisposableEffect(context, visibleClock) {
+        if (!visibleClock) return@DisposableEffect onDispose {}
         val clockChanges = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 if (intent?.action?.let(profileClockActions::contains) == true) systemClockChange++
@@ -64,8 +73,8 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         ContextCompat.registerReceiver(context, clockChanges, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
         onDispose { context.unregisterReceiver(clockChanges) }
     }
-    LaunchedEffect(resumed, systemClockChange) {
-        if (!resumed) return@LaunchedEffect
+    LaunchedEffect(visibleClock, systemClockChange) {
+        if (!visibleClock) return@LaunchedEffect
         while (true) {
             val now = java.time.ZonedDateTime.now()
             phaseOfDay = ProfileDayPhase.forHour(now.hour)
@@ -73,11 +82,20 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         }
     }
     val animate = allowsMotion && !reduceMotion && resumed && onScreen
-    LaunchedEffect(animate) {
+    LaunchedEffect(animate, gentle, allowsMotion, reduceMotion, raisedContrast) {
+        openingAge = null
+        if (!allowsMotion || reduceMotion || raisedContrast) openingUsed = true
         if (!animate) return@LaunchedEffect
+        val claimOpening = !openingUsed
+        openingUsed = true
+        if (claimOpening) openingAge = 0.0
+        val carried = frameSeconds
+        val rate = if (gentle) .52 else 1.0
         val start = withFrameNanos { it }
         while (true) {
-            frameSeconds = withFrameNanos { (it - start) / 1_000_000_000.0 }
+            val elapsed = withFrameNanos { (it - start) / 1_000_000_000.0 }
+            frameSeconds = carried + elapsed * rate
+            if (claimOpening && openingAge != null) openingAge = elapsed.takeIf { it < 1.15 }
             kotlinx.coroutines.delay(40)
         }
     }
@@ -88,7 +106,8 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
         ProfileDayPhase.Night -> listOf(Color(0xFF101B36), Color(0xFF344765), Color(0xFF34465A), Color(0xFF192C3E), Color(0xFFE8ECDC))
     }
     val night = phaseOfDay == ProfileDayPhase.Night
-    val panning = interactive && resumed && !reduceMotion && theme != "classic"
+    val tone = remember(phaseOfDay) { ColorFilter.tint(scene[4]) }
+    val panning = interactive && animate && theme != "classic"
     var pan by remember(theme, panning) { mutableStateOf(0f) }
     val semantics = Modifier.semantics {
         contentDescription = if (panning) "Interactive profile scene" else "Profile scene"
@@ -118,7 +137,8 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             translationX = size.width * pan
         }
     }) {
-        val phase = if (animate) frameSeconds * (if (gentle) 0.52 else 1.0) else 0.0
+        val phase = if (animate) frameSeconds else 0.0
+        val opening = if (animate) profileOpeningLift(openingAge) * (if (gentle) .45f else 1f) else 0f
         drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(scene.take(2)))
         val tint = when (atmosphere) {
             "mist" -> Color(0xFFB9D5E3).copy(alpha = .33f)
@@ -137,6 +157,7 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             ProfileDayPhase.Night -> Offset(w * .675f + scale * 3f * kotlin.math.sin(phase * .38).toFloat(),
                 h * .235f + scale * 2f * kotlin.math.sin(phase * .59).toFloat())
         }
+        if (cirrus != null) drawProfileHalo(center, scale, scene[4], night, opening)
         if (night) {
             listOf(.067f to .14f, .15f to .30f, .24f to .11f, .35f to .25f, .43f to .10f, .52f to .36f, .77f to .15f, .87f to .32f, .94f to .09f).forEachIndexed { index, (x, y) ->
                 val alpha = if (!animate) .78f else .63f + .23f * kotlin.math.sin(phase * 1.20 + index * 1.61).toFloat()
@@ -150,7 +171,6 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
             }
             drawPath(moon, scene[4])
         } else {
-            drawCircle(scene[4].copy(alpha = .14f), 29f * scale, center)
             drawCircle(scene[4], 17f * scale, center)
             val birds = androidx.compose.ui.graphics.Path().apply {
                 listOf(.106f to .26f, .272f to .364f).forEachIndexed { i, (x, y) ->
@@ -165,9 +185,9 @@ fun TimeAwareProfileScene(theme: String = "classic", allowsMotion: Boolean = tru
                 }
             }
             drawPath(birds, scene[3].copy(alpha=.7f), style=androidx.compose.ui.graphics.drawscope.Stroke(width=1.4f*scale, cap=androidx.compose.ui.graphics.StrokeCap.Round))
-            drawLine(Color.White.copy(alpha=.26f), Offset(w*.76f,h*.38f),Offset(w*.92f,h*.38f),3f*scale,androidx.compose.ui.graphics.StrokeCap.Round)
-            drawLine(Color.White.copy(alpha=.26f), Offset(w*.80f,h*.42f),Offset(w*.96f,h*.42f),3f*scale,androidx.compose.ui.graphics.StrokeCap.Round)
         }
+        // Painter order: sky and halo, celestial body, translucent cloud, opaque landscape.
+        if (cirrus != null) drawProfileCirrus(cirrus, tone, night, phase, opening)
         val hills = androidx.compose.ui.graphics.Path().apply {
             moveTo(0f,h*.795f); quadraticBezierTo(w*.13f,h*.50f,w*.283f,h*.697f)
             quadraticBezierTo(w*.43f,h*.88f,w*.583f,h*.659f)

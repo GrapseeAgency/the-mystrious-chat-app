@@ -1096,6 +1096,11 @@ struct AnuxeveProfileScene: View {
     @State private var sceneDate = Date()
     @State private var clockRevision = 0
     @State private var sceneVisible = false
+    @State private var sceneWidth: CGFloat = 0
+    @State private var motion = ProfileSkyMotion()
+    @Environment(\.pulseRaisedContrast) private var raisedContrast
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     private enum DayPhase: Equatable {
         case morning, daylight, dusk, night
@@ -1128,6 +1133,7 @@ struct AnuxeveProfileScene: View {
     }
 
     private struct SceneClockKey: Hashable { let active: Bool; let revision: Int }
+    private struct MotionKey: Equatable { let active: Bool, skipOpening: Bool, gentle: Bool }
 
 
     private var panning: Bool {
@@ -1147,6 +1153,11 @@ struct AnuxeveProfileScene: View {
         let moving = drag
         let dayPart = DayPhase.at(sceneDate)
         let clockKey = SceneClockKey(active: scenePhase == .active && sceneVisible, revision: clockRevision)
+        let animated = allowsMotion && sceneMotion
+        let softLight = !raisedContrast && systemContrast != .increased && !reduceTransparency
+        let playback = MotionKey(active: animated,
+                                 skipOpening: !allowsMotion || reduceMotion || PulseMotion.reduceMotion || intensity == .still || !softLight,
+                                 gentle: intensity == .gentle)
         Group {
             let palette: [UInt32] = {
                 switch dayPart {
@@ -1157,8 +1168,6 @@ struct AnuxeveProfileScene: View {
                 }
             }()
             let night = dayPart == .night
-            let animated = allowsMotion && sceneMotion
-            let rate = intensity == .gentle ? 0.52 : 1.0
             ZStack {
                 LinearGradient(colors: [color(palette[0]), color(palette[1])], startPoint: .top, endPoint: .bottom)
                 if atmosphere != "natural" {
@@ -1167,8 +1176,9 @@ struct AnuxeveProfileScene: View {
                         : color(0xFF645A9E).opacity(0.36)
                     LinearGradient(colors: [tone, .clear], startPoint: .top, endPoint: .bottom)
                 }
-                TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { frame in
-                  let phase = animated ? frame.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 640) * rate : 0
+                TimelineView(.animation(minimumInterval: 1.0 / 24, paused: !animated)) { _ in
+                  let sample = motion.sample(moving: animated, at: ContinuousClock().now)
+                  let phase = sample.phase
                   Canvas { context, size in
                     let w = size.width, h = size.height, scale = min(w/360, h/132)
                     func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x*w, y: y*h) }
@@ -1187,6 +1197,9 @@ struct AnuxeveProfileScene: View {
                         Path(ellipseIn: CGRect(x: center.x-radius*scale, y: center.y-radius*scale, width: radius*2*scale, height: radius*2*scale))
                     }
                     let light = color(palette[4])
+                    if softLight {
+                        ProfileSkyLight.halo(context, center: center, unit: scale, color: light, night: night, opening: sample.opening)
+                    }
                     if night {
                         for (index, star) in [(0.067,0.14),(0.15,0.30),(0.24,0.11),(0.35,0.25),(0.43,0.10),(0.52,0.36),(0.77,0.15),(0.87,0.32),(0.94,0.09)].enumerated() {
                             let alpha = animated ? 0.63 + 0.23 * sin(phase * 1.20 + Double(index) * 1.61) : 0.78
@@ -1199,7 +1212,6 @@ struct AnuxeveProfileScene: View {
                         moon.closeSubpath()
                         context.fill(moon, with: .color(light))
                     } else {
-                        context.fill(circle(center,29), with: .color(light.opacity(0.14)))
                         context.fill(circle(center,17), with: .color(light))
                         var birds = Path()
                         for (index, bird) in [(0.106,0.26),(0.272,0.364)].enumerated() {
@@ -1213,10 +1225,9 @@ struct AnuxeveProfileScene: View {
                             birds.addQuadCurve(to:pt(x + 0.055,y),control:pt(x + 0.028,y - wing))
                         }
                         context.stroke(birds, with:.color(color(palette[3]).opacity(0.7)), style:StrokeStyle(lineWidth:1.4*scale,lineCap:.round))
-                        var clouds = Path()
-                        clouds.move(to:pt(0.76,0.38)); clouds.addLine(to:pt(0.92,0.38))
-                        clouds.move(to:pt(0.80,0.42)); clouds.addLine(to:pt(0.96,0.42))
-                        context.stroke(clouds,with:.color(.white.opacity(0.26)),style:StrokeStyle(lineWidth:3*scale,lineCap:.round))
+                    }
+                    if softLight {
+                        ProfileSkyLight.cirrus(context, size: size, tone: light, night: night, phase: phase, opening: sample.opening)
                     }
                     var hills = Path()
                     hills.move(to:pt(0,0.795)); hills.addQuadCurve(to:pt(0.283,0.697),control:pt(0.13,0.50)); hills.addQuadCurve(to:pt(0.583,0.659),control:pt(0.43,0.88)); hills.addQuadCurve(to:pt(1,0.674),control:pt(0.78,0.49)); hills.addLine(to:pt(1,1)); hills.addLine(to:pt(0,1)); hills.closeSubpath()
@@ -1251,7 +1262,14 @@ struct AnuxeveProfileScene: View {
         } action: { visible in
             sceneVisible = visible
         }
-        .onDisappear { sceneVisible = false }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { sceneWidth = $0 }
+        .onChange(of: playback, initial: true) { _, next in
+            motion.update(active: next.active, skipOpening: next.skipOpening, gentle: next.gentle, at: ContinuousClock().now)
+        }
+        .onDisappear {
+            sceneVisible = false
+            motion.update(active: false, skipOpening: false, gentle: playback.gentle, at: ContinuousClock().now)
+        }
         .task(id: clockKey) {
             guard clockKey.active else { return }
             while !Task.isCancelled {
@@ -1277,7 +1295,7 @@ struct AnuxeveProfileScene: View {
             }
             .onEnded { value in
                 if panning && abs(value.translation.width) > abs(value.translation.height) * 1.3 {
-                    pan = min(0.04, max(-0.04, pan + value.translation.width / 1600))
+                    pan = min(0.04, max(-0.04, pan + value.translation.width / max(1, sceneWidth) * 0.22))
                 }
             })
         .accessibilityElement(children: .ignore)

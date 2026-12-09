@@ -664,8 +664,44 @@ struct AnuxeveExplorePanel: View {
     @State private var retry=0
     @State private var browseRetry=0
     @State private var saveIntent:AnuxeveDiscoveryPreference?
+    private enum SearchField: Hashable { case person, region }
+    @FocusState private var searchFocus: SearchField?
+    private var allowsRegionQuery: Bool { confirmed?.visibility == "global" && supportsRegionFilter }
+    private var needle: String { input.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var draftedRegion: String? {
+        let region = regionInput.trimmingCharacters(in: .whitespacesAndNewlines)
+        return allowsRegionQuery && !region.isEmpty ? region : nil
+    }
+    private var searchMatches: Bool {
+        guard needle.utf8.elementsEqual(query.utf8) else { return false }
+        switch (draftedRegion, allowsRegionQuery ? regionQuery : nil) {
+        case (nil, nil): return true
+        case let (draft?, applied?): return draft.utf8.elementsEqual(applied.utf8)
+        default: return false
+        }
+    }
+    private var canEditSearch: Bool {
+        opened && currentSettings && scenePhase == .active && saveIntent == nil &&
+            (confirmed?.visibility == "global" || confirmed?.visibility == "region")
+    }
+    private func invalidateSelection() {
+        page = nil; pageIdentity = nil; pageError = nil
+        profileTap = nil; profileError = nil; profileErrorQuery = nil
+    }
+    private func submitSearch() {
+        guard canEditSearch, !searchMatches, exploreSearchIssue(needle) == nil else { return }
+        let submitted = needle, broad = draftedRegion
+        invalidateSelection()
+        input = submitted; query = submitted; regionInput = broad ?? ""; regionQuery = broad
+        after = ""; browseRetry += 1; searchFocus = nil
+    }
+    private func clearSearch() {
+        guard canEditSearch else { return }
+        invalidateSelection(); input = ""; query = ""; regionInput = ""; regionQuery = nil
+        after = ""; browseRetry += 1; searchFocus = nil
+    }
     private var browseKey:ExploreQuery?{
-        guard opened,scenePhase == .active,currentSettings,saveIntent==nil,let pref=confirmed,pref.visibility != "off" else{return nil}
+        guard searchMatches,opened,scenePhase == .active,currentSettings,saveIntent==nil,let pref=confirmed,pref.visibility != "off" else{return nil}
         return ExploreQuery(epoch:session.sessionGeneration,scope:pref.visibility,text:query,after:after,
             revision:pref.revision,retry:browseRetry,region:pref.visibility=="global" && supportsRegionFilter ? regionQuery : nil,
             proofRevision:requiresProof ? pref.revision : nil)
@@ -748,19 +784,35 @@ struct AnuxeveExplorePanel: View {
                                 }
                                 .id(scopeGeneration)
                             }
-                            TextField("Name or username",text:$input).textFieldStyle(.roundedBorder)
-                            if confirmed?.visibility=="global" && supportsRegionFilter {
-                                TextField("Search in a province or state",text:$regionInput).textFieldStyle(.roundedBorder)
+                            let fieldIssue = exploreSearchIssue(needle)
+                            TextField("Name or @username", text: Binding(get: { input }, set: { value in
+                                input = value
+                                if !searchMatches { invalidateSelection() }
+                            }))
+                                .textInputAutocapitalization(.never).autocorrectionDisabled()
+                                .textFieldStyle(.roundedBorder).focused($searchFocus, equals: .person)
+                                .submitLabel(.search).onSubmit { submitSearch() }
+                            if allowsRegionQuery {
+                                TextField("Search in a province or state", text: Binding(get: { regionInput }, set: { value in
+                                    regionInput = String(value.prefix(64))
+                                    if !searchMatches { invalidateSelection() }
+                                }))
+                                    .textFieldStyle(.roundedBorder).focused($searchFocus, equals: .region)
+                                    .submitLabel(.search).onSubmit { submitSearch() }
                             }
+                            Text(fieldIssue ?? (searchMatches ? "Start with @ to search usernames only." : "Press Search to see matches."))
+                                .font(.caption).foregroundStyle(.secondary)
                             controls {
-                                Button("Search"){
-                                    after="";query=String(input.prefix(32))
-                                    let broad=String(regionInput.prefix(64)).trimmingCharacters(in:.whitespacesAndNewlines)
-                                    regionQuery=confirmed?.visibility=="global" && supportsRegionFilter && !broad.isEmpty ? broad : nil
-                                    browseRetry+=1
+                                searchAction("Search", action: submitSearch).disabled(searchMatches || fieldIssue != nil || saveIntent != nil)
+                                if !input.isEmpty || !query.isEmpty || draftedRegion != nil || regionQuery != nil {
+                                    searchAction("Clear search", action: clearSearch).disabled(saveIntent != nil)
                                 }
-                                if regionQuery != nil { Button("Clear region filter"){regionInput="";regionQuery=nil;after=""} }
                             }.buttonStyle(.borderless)
+                            if allowsRegionQuery && regionQuery != nil {
+                                searchAction("Clear region filter") {
+                                    invalidateSelection(); regionInput = ""; regionQuery = nil; after = ""
+                                }.buttonStyle(.borderless).disabled(saveIntent != nil)
+                            }
                             if let profileTap, profileTap.query == browseKey { ProgressView("Confirming profile…") }
                             if let profileError, profileErrorQuery == browseKey { Text(profileError).font(.caption) }
                             if browseKey != nil,pageIdentity==browseKey,let pageError{
@@ -790,9 +842,6 @@ struct AnuxeveExplorePanel: View {
                                 if page.people.isEmpty && featured.isEmpty{
                                     Text(!after.isEmpty ? "No more people on this page." :
                                         (!query.isEmpty || regionQuery != nil ? "No people match these filters." : "No people are available in this view yet.")).font(.caption)
-                                    if after.isEmpty && (!query.isEmpty || regionQuery != nil){
-                                        Button("Clear search filters"){input="";query="";regionInput="";regionQuery=nil;browseRetry+=1}
-                                    }
                                 }
                                 ForEach(page.people.filter{!featuredIDs.contains($0.id)}){p in
                                     Button{
@@ -801,7 +850,10 @@ struct AnuxeveExplorePanel: View {
                                         HStack{
                                             PulseAvatar(name:p.name,color:PulseTheme.color(named:p.color),photoURL:PulseTheme.photoURL(p.avatar),size:36)
                                             VStack(alignment:.leading){Text(p.name);if let username=p.username{Text("@"+username).font(.caption).foregroundStyle(.secondary)}}
-                                            Spacer();Image(systemName:"chevron.right").font(.caption)
+                                            Spacer()
+                                            ExploreProfileIndexMark(checking: profileTap.map {
+                                                $0.query == request && $0.peer == p.id && !$0.spotlight
+                                            } ?? false)
                                         }
                                         .frame(minHeight:44)
                                         .contentShape(Rectangle())
@@ -857,6 +909,11 @@ struct AnuxeveExplorePanel: View {
             scopeGeneration = UUID()
             resetExplore()
             opened = false
+        }
+    }
+    private func searchAction(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
         }
     }
     @ViewBuilder private var visibilityOptions:some View{
