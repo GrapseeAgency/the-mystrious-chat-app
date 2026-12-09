@@ -269,3 +269,39 @@ func TestUpdatesCombinedColdStartFindsSafeAlternative(t *testing.T) {
 		t.Fatal("bounded alternative selection ignored the deadline")
 	}
 }
+
+func TestUpdatesCombinedCueFallbackPreservesPreferredLanguage(t *testing.T) {
+	ctx := context.Background()
+	var rows []updatesCandidate
+	langs := make(map[string]string)
+	for i := 0; i < 12; i++ {
+		id := fmt.Sprintf("card%d", i)
+		rows = append(rows, updatesCandidate{id: id, actor: id, author: id, canonical: id,
+			score: 10 - float64(i)/10, seq: int64(12 - i), features: []float64{0, 0, 0, 0, 1}})
+		langs[id] = "en"
+	}
+	langs["card0"] = "es"
+	first, err := selectUpdatesSlate(ctx, rows, updatesRankShadowDepth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input := updatesCombinedInput{Eligible: langs, Exposure: map[string]int{"card0": 9},
+		Cues: updatesCueInput{UnicodeTerms: []string{"café"}, Documents: map[string]string{"card10": "A café near the library."}}}
+	blended, err := selectUpdatesSlate(ctx, updatesRankWithExposure(updatesRankWithUnicodeCues(rows, input.Cues), input.Exposure), updatesRankShadowDepth)
+	if err != nil || updatesCombinedKeepsQuality(first, blended, rows, input.Exposure, langs) {
+		t.Fatal("fixture must reproduce preferred-language loss in the blended arm")
+	}
+	out, err := updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || !slices.Contains(out.ids[:5], "card10") || !slices.Contains(out.ids[:5], "card0") ||
+		!updatesCombinedKeepsQuality(first, out.ids, rows, input.Exposure, langs) {
+		t.Fatalf("no safe cue fallback found: %v (%v)", out.ids, err)
+	}
+
+	// A high cue score cannot let a previously seen outside item replace a
+	// fresh one, even if preferred-language coverage would be preserved.
+	input.Exposure["card10"] = 1
+	out, err = updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || slices.Contains(out.ids, "card10") {
+		t.Fatal("cue-only fallback increased visible repeats")
+	}
+}

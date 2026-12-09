@@ -607,11 +607,13 @@ preferred language or put a recently seen post in the first five, it
 tries the other allowed swaps rather than abandoning the whole change.
 The first two positions entering this diversity pass stay fixed; it
 does not add posts, expand the pool, or make more database reads.
-On regression it
-tries the narrower exposure
-change before retaining the baseline. Cold-start diversity may reorder
-a bounded page only without undoing those protections. Aggregate counts
-remain separate by named comparison variant.
+If the blended arm fails a guard, it tries the narrower exposure change.
+If that cannot change the page safely, it can accept a cue-only order
+that visibly improves cue coverage in the top five or ten without
+losing coverage at either depth, and passes the same language, repeat,
+and author guards. It does not fetch extra candidates or recalculate cue
+scores. Otherwise it retains the baseline. Aggregate counts remain
+separate by named comparison variant.
 
 The pinned blind replay accepts `"candidate_version":"combined-guarded-v1"`
 with the existing cue fields and `language_match`, plus optional capped

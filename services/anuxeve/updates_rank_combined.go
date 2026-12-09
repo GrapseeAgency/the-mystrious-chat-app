@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"slices"
 	"time"
 )
 
@@ -181,13 +182,41 @@ func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {
 	return len(seen)
 }
 
+// Require measurable cue coverage before accepting a cue-only fallback.
+// A reordered slate caused merely by narrowing the shared pool is not a win.
+func updatesCombinedCueImproves(first, next []string, original, lifted []updatesCandidate) bool {
+	if len(first) != len(next) || len(original) != len(lifted) {
+		return false
+	}
+	improved := make(map[string]bool)
+	for i, row := range original {
+		if row.id == lifted[i].id && lifted[i].score > row.score {
+			improved[row.id] = true
+		}
+	}
+	count := func(order []string) int {
+		n := 0
+		for _, id := range order {
+			if improved[id] {
+				n++
+			}
+		}
+		return n
+	}
+	depth := min(len(first), updatesColdStartViewport)
+	early, total := count(next[:depth])-count(first[:depth]), count(next)-count(first)
+	return early >= 0 && total >= 0 && (early > 0 || total > 0)
+}
+
 // Explicit topic cues and recent exposure compete in the same candidate
 // scores. Do not accept a rerank that loses language or creator coverage,
 // or pushes additional seen posts into the first five or first ten.
 func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCandidate, in updatesCombinedInput) (updatesCombinedPage, error) {
 	out := updatesCombinedPage{ids: first}
+	var lifted []updatesCandidate
 	if !in.Cold && in.hasCues() {
-		ranked := updatesRankWithExposure(updatesRankWithUnicodeCues(rows, in.Cues), in.Exposure)
+		lifted = updatesRankWithUnicodeCues(rows, in.Cues)
+		ranked := updatesRankWithExposure(lifted, in.Exposure)
 		next, err := selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
 		if err != nil {
 			return out, err
@@ -205,6 +234,16 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		}
 		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) &&
 			(!in.Cold || updatesCombinedTopicCount(next, rows) >= updatesCombinedTopicCount(first, rows)) {
+			out.ids = next
+		}
+	}
+	if len(lifted) > 0 && len(in.Exposure) > 0 && slices.Equal(first, out.ids) {
+		next, err := selectUpdatesSlate(ctx, lifted, updatesRankShadowDepth)
+		if err != nil {
+			return out, err
+		}
+		if updatesCombinedCueImproves(first, next, rows, lifted) &&
+			updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
 			out.ids = next
 		}
 	}
