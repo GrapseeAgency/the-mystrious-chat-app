@@ -49,6 +49,23 @@ class BlindReviewTest(unittest.TestCase):
                     other_capture["pair"]["sourceCommit"] = variant
                 make_review(material + encode(other_material), encode(pinned) + encode(other_capture))
 
+    def test_candidate_side_balanced_over_changed_pairs_by_cohort_and_total(self):
+        material, captures = [], []
+        cohorts = ("new-reader", "topic-led", "mixed-interests", "following-heavy", "sparse-topic")
+        for index, (cohort, count) in enumerate(zip(cohorts, (15, 13, 11, 10, 11))):
+            for number in range(count):
+                req = f"case-{index}-{number}"
+                m, c = fixture()
+                material.append(encode(dict(json.loads(m), request_id=req, cohort=cohort)))
+                captures.append(encode(dict(json.loads(c), request_id=req)))
+        packet, key, _ = make_review(b"".join(material), b"".join(captures))
+        sides = [sum(row["A"] == "candidate" for row in key["cases"].values() if row["cohort"] == cohort)
+                 for cohort in cohorts]
+        for position, count in zip(sides, (15, 13, 11, 10, 11)):
+            self.assertLessEqual(abs(position - (count - position)), 1)
+        self.assertEqual(sum(sides), 30)
+        self.assertNotIn(b"cohort", packet)
+
     def test_fixture_only_label_stays_in_custodian_key(self):
         packet, key, _ = make_review(*fixture(diagnostic=True))
         self.assertNotIn(b"fixture_only", packet)

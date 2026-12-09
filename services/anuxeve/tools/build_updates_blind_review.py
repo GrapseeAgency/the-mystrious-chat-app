@@ -93,6 +93,7 @@ def make_review(material_raw, capture_raw):
     review, mapping = [], {}
     fixed_versions = None
     replay_commit = None
+    paired = []
     for capture in rows(capture_raw):
         require(set(capture) == {"request_id", "pair"} and capture["request_id"] in samples, "unmatched or repeated capture")
         sample = samples.pop(capture["request_id"])
@@ -119,10 +120,34 @@ def make_review(material_raw, capture_raw):
         control = sample.get("is_control", False)
         identical = baseline == candidate
         require(not control or identical, "designated control must show identical orders")
+        paired.append((sample, baseline, candidate, control, identical))
+    require(not samples and bool(paired), "not every approved case has a capture")
+
+    # Balance which side shows the candidate across measured, changed
+    # pairings. Identical pairs cannot contribute to a side difference.
+    group_indices = defaultdict(list)
+    for i, (sample, _, _, _, identical) in enumerate(paired):
+        if not identical:
+            group_indices[sample["cohort"]].append(i)
+    rng = secrets.SystemRandom()
+    groups = list(group_indices.values())
+    rng.shuffle(groups)
+    odd_side = bool(secrets.randbelow(2))
+    candidate_left = set()
+    for group in groups:
+        rng.shuffle(group)
+        left_count = len(group) // 2
+        if len(group) % 2:
+            left_count += odd_side
+            odd_side = not odd_side
+        candidate_left.update(group[:left_count])
+
+    for i, (sample, baseline, candidate, control, identical) in enumerate(paired):
         case_id = secrets.token_hex(12)
         shown = sorted(set(baseline) | set(candidate))
         card_ids = {item: secrets.token_hex(8) for item in shown}
-        left, right = (baseline, candidate) if secrets.randbelow(2) == 0 else (candidate, baseline)
+        reverse = bool(secrets.randbelow(2)) if identical else i in candidate_left
+        left, right = (candidate, baseline) if reverse else (baseline, candidate)
         # A card has a neutral alias; nothing in the review packet encodes an
         # account, snapshot, version, input ID, score or candidate origin.
         card_set = {card_ids[item]: sample["cards"][item] for item in shown}
@@ -135,8 +160,7 @@ def make_review(material_raw, capture_raw):
             mapping[case_id]["fixture_only"] = True
         if "evaluation_unit" in sample:
             mapping[case_id]["evaluation_unit"] = sample["evaluation_unit"]
-    require(not samples and bool(review), "not every approved case has a capture")
-    secrets.SystemRandom().shuffle(review)
+    rng.shuffle(review)
     packet = encode({"schema": "updates-blind-review-v1", "cases": review})
     key = {"schema": "updates-blind-review-key-v1", "packet_sha256": digest(packet),
            "control_protocol": "predesignated-v1", "material_sha256": digest(material_raw), "capture_sha256": digest(capture_raw),

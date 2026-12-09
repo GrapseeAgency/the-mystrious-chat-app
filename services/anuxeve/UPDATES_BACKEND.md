@@ -780,6 +780,12 @@ only after every case is answered. Give reviewers the same instructions
 and ask them to return only the completed JSON ballot independently.
 Keep the custodian key and blind assignment separate.
 
+For non-identical pairs, the bundle randomizes which side is which
+while keeping A/B assignments balanced within each cohort and across
+the entire packet (at most one apart). This prevents a consistent
+preference for the first panel from favoring either ranker. Identical
+orders remain neutral; only the predesignated controls are excluded.
+
 The gate recomputes the blind result from the full frozen roster. It
 also requires at least three recent, non-overlapping 20-minute
 staging windows, at least 100 attempts per required cohort per window,
