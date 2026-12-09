@@ -149,9 +149,22 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 	faultCount(t, db, 2, "SELECT count(*) FROM update_feed_pages")
 	faultCount(t, db, 3, "SELECT count(*) FROM update_feed_impressions")
 	faultExec(t, db, "UPDATE update_posts SET audience='connections' WHERE id=$1", target)
-	if read(epoch).Cues.Documents[target] != "" {
-		t.Fatal("combined hydration ignored withdrawal")
+	withdrawn := read(epoch)
+	verified := withdrawn.verifiedRows(first, rows)
+	if withdrawn.Cues.Documents[target] != "" || withdrawn.Eligible[target] ||
+		len(verified) != len(rows)-1 {
+		t.Fatal("combined scoring pool or hydration ignored withdrawal")
 	}
+	safe, err := updatesCombinedSlate(ctx, first, verified, withdrawn)
+	if err != nil || slices.Contains(safe.ids, target) {
+		t.Fatal("post withdrawn after materialization entered the experimental slate")
+	}
+	// Moderating an already served post invalidates the paired comparison.
+	faultExec(t, db, "UPDATE update_posts SET audience='connections' WHERE id=$1", first[0])
+	if stale := read(epoch); len(stale.verifiedRows(first, rows)) != 0 || stale.hasCues() || len(stale.Exposure) != 0 {
+		t.Fatal("stale baseline was compared or read more inputs")
+	}
+	faultExec(t, db, "UPDATE update_posts SET audience='public' WHERE id=$1", first[0])
 	faultExec(t, db, "DELETE FROM update_interests WHERE viewer_id=$1", owner)
 	if cold := read(epoch); !cold.Cold || cold.hasCues() || len(cold.Exposure) != 3 {
 		t.Fatal("cold cohort must skip body hydration but may use opt-in repeat count")

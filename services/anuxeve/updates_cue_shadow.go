@@ -152,19 +152,20 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 				shadow.recordCombinedError(ctx, err)
 				return
 			}
-			if !input.Cold && !input.hasCues() && len(input.Exposure) == 0 {
+			verified := input.verifiedRows(first, candidates)
+			if len(verified) == 0 || (!input.Cold && !input.hasCues() && len(input.Exposure) == 0) {
 				shadow.mu.Lock()
 				shadow.combined.NoInput++
 				shadow.mu.Unlock()
 				return
 			}
-			out, err := updatesCombinedSlate(ctx, first, candidates, input)
+			out, err := updatesCombinedSlate(ctx, first, verified, input)
 			if err != nil {
 				shadow.unfinished()
 				shadow.recordCombinedError(ctx, err)
 				return
 			}
-			shadow.recordComparison(first, out.ids, candidates, out.topicsBefore, out.topicsAfter,
+			shadow.recordComparison(first, out.ids, verified, out.topicsBefore, out.topicsAfter,
 				updatesExposureCount(first, input.Exposure), updatesExposureCount(out.ids, input.Exposure))
 			shadow.recordCombinedCompletion(time.Since(asOf))
 			return

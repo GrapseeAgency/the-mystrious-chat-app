@@ -578,6 +578,15 @@ do not hydrate text. All existing session, consent, audience, and reset
 checks apply. This variant is unselected by default and does not serve
 or persist candidate pages.
 
+All candidates the combined worker can reorder are rechecked in that
+transaction, not only the posts that supply text or impression signals.
+The worker can score at most 96 verified candidates. It excludes posts
+that violate current snapshot eligibility (including mute, hide,
+visibility and recommendation rules) and skips the comparison if any
+already-served baseline item is no longer eligible in that database
+snapshot. This preserves the original control instead of quietly
+substituting a different baseline. The served route is unchanged.
+
 When selected, combined shadow uses a separate pool with one connection
 per replica, not a checkout from the serving pool. Budget one extra DB
 connection per enabled replica. A missing or shared comparison pool

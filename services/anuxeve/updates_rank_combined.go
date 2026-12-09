@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"time"
 )
@@ -31,10 +32,55 @@ type updatesCombinedInput struct {
 	Cold     bool
 	Cues     updatesCueInput
 	Exposure map[string]int
+	Eligible map[string]bool
 }
 
 func (in updatesCombinedInput) hasCues() bool {
 	return (len(in.Cues.Terms) > 0 || len(in.Cues.UnicodeTerms) > 0) && len(in.Cues.Documents) > 0
+}
+
+// Keep the scoring universe inside the bounded transaction view. A stale
+// served baseline invalidates the comparison rather than changing its arm.
+func (in updatesCombinedInput) verifiedRows(first []string, rows []updatesCandidate) []updatesCandidate {
+	for _, id := range first {
+		if !in.Eligible[id] {
+			return nil
+		}
+	}
+	verified := make([]updatesCandidate, 0, len(in.Eligible))
+	for _, row := range rows {
+		if in.Eligible[row.id] {
+			verified = append(verified, row)
+		}
+	}
+	return verified
+}
+
+func readUpdatesCombinedEligibility(ctx context.Context, read updatesShadowReader, owner, sessionHash string,
+	epoch int64, pool []string) (map[string]bool, error) {
+	if len(pool) == 0 || len(pool) > updatesExposureReadCap {
+		return nil, nil
+	}
+	ids, err := json.Marshal(pool)
+	if err != nil {
+		return nil, err
+	}
+	var raw []byte
+	err = read.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
+ SELECT f.viewer_id FROM update_feed_preferences f
+ WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
+   AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2
+         AND revoked_at IS NULL AND expires_at>now())
+ )
+ SELECT coalesce(jsonb_object_agg(p.id,true),'{}'::jsonb)
+ FROM viewer v JOIN update_posts p ON p.id IN (SELECT jsonb_array_elements_text($4::jsonb))
+ WHERE `+updatesSnapshotEligible, owner, sessionHash, epoch, string(ids)).Scan(&raw)
+	if err != nil {
+		return nil, err
+	}
+	var eligible map[string]bool
+	err = json.Unmarshal(raw, &eligible)
+	return eligible, err
 }
 
 // Reuse the variant readers under one database snapshot. They all recheck
@@ -51,6 +97,15 @@ func (s *server) loadUpdatesCombined(ctx context.Context, owner, sessionHash str
 		return in, err
 	}
 	defer read.Rollback()
+	in.Eligible, err = readUpdatesCombinedEligibility(ctx, read, owner, sessionHash, epoch, pool)
+	if err != nil {
+		return updatesCombinedInput{}, err
+	}
+	for _, id := range first {
+		if !in.Eligible[id] {
+			return updatesCombinedInput{}, nil
+		}
+	}
 	in.Cold, err = readUpdatesColdStart(ctx, read, owner, sessionHash, epoch, first)
 	if err != nil {
 		return updatesCombinedInput{}, err
