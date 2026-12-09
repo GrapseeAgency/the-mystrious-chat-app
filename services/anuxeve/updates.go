@@ -14,23 +14,7 @@ import (
 
 const updatesPath = "/api/v2/updates"
 
-var updatesTopicRE = regexp.MustCompile(`^[a-z0-9-]{1,48}package main
-
-import (
-	"context"
-	"database/sql"
-	"encoding/json"
-	"errors"
-	"net/http"
-	"regexp"
-	"strconv"
-	"strings"
-	"unicode/utf8"
-)
-
-const updatesPath = "/api/v2/updates"
-
-)
+var updatesTopicRE = regexp.MustCompile(`^[a-z0-9-]{1,48}$`)
 
 var updatesLanguageRE = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$`)
 
@@ -96,7 +80,7 @@ func (s *server) updatesActor(w http.ResponseWriter, r *http.Request) (string, e
 
 const updatesAuthorProjection = `jsonb_build_object(
  'id',a.id,'name',a.name,'username',a.username,'color',a.color,
- 'avatar',CASE WHEN a.avatar_path ~ '^/api/uploads/[A-Za-z0-9_-]{1,96}[.](jpg|png|webp) THEN a.avatar_path END)`
+ 'avatar',CASE WHEN a.avatar_path ~ '^/api/uploads/[A-Za-z0-9_-]{1,96}[.](jpg|png|webp)$' THEN a.avatar_path END)`
 
 const updatesProjection = `jsonb_build_object(
  'id',p.id,'kind',p.kind,'audience',p.audience,'body',p.body,'createdAt',p.created_at,
