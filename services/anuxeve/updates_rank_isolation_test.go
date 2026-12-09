@@ -203,6 +203,17 @@ func TestUpdatesCombinedShadowPoolIsolation(t *testing.T) {
 	if out.Completed != 0 || out.Unfinished != 1 || out.Saturated != saturated || len(s.updatesCueShadow.slot) != 0 {
 		t.Fatalf("shadow did not drop, time out and release without queuing: %+v", out)
 	}
+	if s.updatesCueShadow.take() != nil {
+		t.Fatal("comparison quality telemetry must suppress a window with zero completions")
+	}
+	operations := s.updatesCueShadow.takeCombinedOperations()
+	if operations == nil || operations.TimedOut != 1 || operations.Saturated != saturated ||
+		operations.Failed != 0 || operations.NoInput != 0 || operations.Completed != 0 {
+		t.Fatalf("failure-only window was lost or misclassified: %+v", operations)
+	}
+	if s.updatesCueShadow.takeCombinedOperations() != nil {
+		t.Fatal("operations window was reported twice")
+	}
 	if err := lock.Rollback(); err != nil {
 		t.Fatal(err)
 	}
@@ -224,4 +235,19 @@ func TestUpdatesCombinedShadowPoolIsolation(t *testing.T) {
 	faultCount(t, db, 2*readerCount, "SELECT count(*) FROM update_feed_pages")
 	faultCount(t, db, 0, "SELECT count(*) FROM update_feed_impressions")
 	t.Logf("shadow pressure: %d dropped attempts, one deadline, one recovery, zero extra writes", out.Saturated)
+}
+
+func TestUpdatesCombinedOperationsBuckets(t *testing.T) {
+	shadow := newUpdatesRankShadow("100")
+	for range 19 {
+		shadow.recordCombinedCompletion(75 * time.Millisecond)
+	}
+	shadow.recordCombinedCompletion(75*time.Millisecond + time.Nanosecond)
+	out := shadow.takeCombinedOperations()
+	if out == nil || out.Completed != 20 || out.Latency[5] != 19 || out.Latency[6] != 1 {
+		t.Fatalf("75ms boundary was rounded in the wrong direction: %+v", out)
+	}
+	if shadow.takeCombinedOperations() != nil {
+		t.Fatal("completed outcomes were double-counted")
+	}
 }

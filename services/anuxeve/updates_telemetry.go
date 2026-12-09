@@ -120,6 +120,10 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 				stats["rankCueShadow"] = cue
 				stats["rankCueShadowVariant"] = s.cueShadowVariant()
 			}
+			if ops := s.updatesCueShadow.takeCombinedOperations(); ops != nil {
+				stats["rankCombinedOperations"] = ops
+				stats["rankCombinedLatencyUpperBoundsMs"] = updatesCombinedLatencyMS
+			}
 			anyRequests := discoveryShed != 0 || discoveryTimeout != 0 ||
 				documentErrors != 0 || documentRetries != 0 || authorErrors != 0 || corpusErrors != 0
 			for i := range first {
@@ -128,7 +132,7 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 					break
 				}
 			}
-			if anyRequests || stats["rankFunnel"] != nil || stats["rankShadow"] != nil || stats["rankCueShadow"] != nil {
+			if anyRequests || stats["rankFunnel"] != nil || stats["rankShadow"] != nil || stats["rankCueShadow"] != nil || stats["rankCombinedOperations"] != nil {
 				if raw, err := json.Marshal(stats); err == nil {
 					log.Printf("updates_serving %s", raw)
 				}

@@ -106,11 +106,15 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 	if err != nil || sample%10000 >= shadow.basis {
 		return
 	}
+	combined := s.cueShadowVariant() == updatesCombinedV1
 	select {
 	case shadow.slot <- struct{}{}:
 	default:
 		shadow.mu.Lock()
 		shadow.stats.Saturated++
+		if combined {
+			shadow.combined.Saturated++
+		}
 		shadow.mu.Unlock()
 		return
 	}
@@ -140,23 +144,29 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 			}
 			return candidates[i].seq > candidates[j].seq
 		})
-		if s.cueShadowVariant() == updatesCombinedV1 {
+		if combined {
 			pool := updatesExposurePool(first, candidates)
 			input, err := s.loadUpdatesCombined(ctx, owner, sessionHash, epoch, snapshot, asOf, first, pool)
 			if err != nil {
 				shadow.unfinished()
+				shadow.recordCombinedError(ctx, err)
 				return
 			}
 			if !input.Cold && !input.hasCues() && len(input.Exposure) == 0 {
+				shadow.mu.Lock()
+				shadow.combined.NoInput++
+				shadow.mu.Unlock()
 				return
 			}
 			out, err := updatesCombinedSlate(ctx, first, candidates, input)
 			if err != nil {
 				shadow.unfinished()
+				shadow.recordCombinedError(ctx, err)
 				return
 			}
 			shadow.recordComparison(first, out.ids, candidates, out.topicsBefore, out.topicsAfter,
 				updatesExposureCount(first, input.Exposure), updatesExposureCount(out.ids, input.Exposure))
+			shadow.recordCombinedCompletion(time.Since(asOf))
 			return
 		}
 		if s.cueShadowVariant() == updatesRepeatExposureV1 {

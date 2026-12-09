@@ -622,6 +622,17 @@ lock release. The harness verified no extra pages or impressions and
 removed the database. This is a controlled failure-mode check, not a
 throughput claim or an approved staging window.
 
+`rankCombinedOperations` reports coarse, unlabeled terminal outcome counts
+at the normal one-minute telemetry interval when at least 20 attempts
+terminate. It is independent from the ranking-quality summary, so a
+failure-only interval does not disappear for lack of successful results.
+It distinguishes saturation, deadlines, other errors, and no-input skips,
+and publishes completed duration buckets with exact upper bounds
+(including 75 ms). No-input combines unavailable signals and access/consent
+rejections; it must not be counted as a successful no-change comparison.
+These operator diagnostics do not contain matched controls or independent
+safety checks and cannot substitute for staging observations.
+
 ## Combined candidate: evidence gate for manual review
 
 `tools/updates_combined_acceptance.py --binding-sha256 REVIEWED_SHA

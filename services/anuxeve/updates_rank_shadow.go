@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"strconv"
 	"sync"
 	"time"
@@ -25,10 +26,11 @@ type updatesRankShadowResult struct {
 }
 
 type updatesRankShadow struct {
-	basis uint64
-	slot  chan struct{}
-	mu    sync.Mutex
-	stats updatesRankShadowResult
+	basis    uint64
+	slot     chan struct{}
+	mu       sync.Mutex
+	stats    updatesRankShadowResult
+	combined updatesCombinedOperations
 }
 
 // Shadow evaluation is strictly separate from live traffic exposed to a model.
@@ -137,6 +139,57 @@ func (s *updatesRankShadow) recordComparison(baseline, candidate []string, rows 
 	if len(candidate) < len(baseline) {
 		s.stats.ShortCandidate++
 	}
+}
+
+// A separate operational summary counts terminal outcomes even when there
+// are no successful comparisons. It carries no profile or content labels.
+type updatesCombinedOperations struct {
+	Completed uint64    `json:"completed"`
+	NoInput   uint64    `json:"noInput"`
+	Saturated uint64    `json:"saturated"`
+	TimedOut  uint64    `json:"timedOut"`
+	Failed    uint64    `json:"failed"`
+	Latency   [9]uint64 `json:"completedLatency"`
+}
+
+var updatesCombinedLatencyMS = [...]int64{5, 10, 20, 40, 60, 75, 90, 120}
+
+func (s *updatesRankShadow) recordCombinedCompletion(elapsed time.Duration) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.combined.Completed++
+	i := len(updatesCombinedLatencyMS)
+	for j, upper := range updatesCombinedLatencyMS {
+		if elapsed <= time.Duration(upper)*time.Millisecond {
+			i = j
+			break
+		}
+	}
+	s.combined.Latency[i]++
+}
+
+func (s *updatesRankShadow) recordCombinedError(ctx context.Context, err error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if errors.Is(err, context.DeadlineExceeded) || ctx.Err() == context.DeadlineExceeded {
+		s.combined.TimedOut++
+	} else {
+		s.combined.Failed++
+	}
+}
+
+func (s *updatesRankShadow) takeCombinedOperations() *updatesCombinedOperations {
+	if s == nil {
+		return nil
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := s.combined
+	s.combined = updatesCombinedOperations{}
+	if out.Completed+out.NoInput+out.Saturated+out.TimedOut+out.Failed < 20 {
+		return nil
+	}
+	return &out
 }
 
 func (s *updatesRankShadow) take() *updatesRankShadowResult {
