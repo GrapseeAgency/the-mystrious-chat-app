@@ -54,11 +54,13 @@ func reportUpdatesSchemaStatus(ctx context.Context, db *sql.DB, w io.Writer) err
 		AppealsSchemaReady  bool `json:"appealsSchemaReady"`
 		EditingSchemaReady  bool `json:"editingSchemaReady"`
 		PhotoSchemaReady    bool `json:"photoSchemaReady"`
+		PublicationCancellationReady bool `json:"publicationCancellationReady"`
 	}{
 		RouteSchemaReady:    routes,
 		ActivitySchemaReady: routes && check(updatesActivityReady),
 		AppealsSchemaReady:  routes && check(updatesAppealsReady),
 		EditingSchemaReady:  routes && check(updatesTextReady),
 		PhotoSchemaReady:    routes && check(updatesPhotoReady),
+		PublicationCancellationReady: routes && check(updatesPublicationReady),
 	})
 }

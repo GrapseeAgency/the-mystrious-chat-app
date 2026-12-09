@@ -297,7 +297,15 @@ public struct PulseAPIClient: Sendable {
         }
         return p.id
     }
-    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post),media:[UpdateAttachmentInput]=[],draft:UpdateDraftSettings=UpdateDraftSettings()) async throws -> String {
+    func updatePublicationStatus(key:String,cancel:Bool=false)async throws->UpdateSendState{
+        guard Self.validUpdateId(key),key.utf8.count>=16 else{throw Failure(kind:.validation,message:"Invalid publication receipt.")}
+        let path="/api/v2/updates/publication-receipts/"+key
+        let r:UpdatePublicationStatus
+        if cancel{r=try decoder.decode(UpdatePublicationStatus.self,from:await updatesPut(path+"/cancel",[:]))}
+        else{r=try await signedFreshRead(path)}
+        guard r.viewerId==userId,r.clientId==key,(!cancel || r.state != .notObserved) else{throw Failure(kind:.validation,message:"Publication receipt not confirmed.")};return r.state
+    }
+    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post),media:[UpdateAttachmentInput]=[],draft:UpdateDraftSettings=UpdateDraftSettings(),stillAuthorized:@MainActor @Sendable ()->Bool) async throws -> String {
         guard !userId.isEmpty, authToken?.isEmpty == false, ["public","connections"].contains(audience) else {
             throw Failure(kind: .validation, message: "Review the audience before publishing.")
         }
@@ -311,9 +319,14 @@ public struct PulseAPIClient: Sendable {
             guard let id=target.post,Self.validUpdateId(id) else{throw Failure(kind:.validation,message:"Update unavailable.")}
             fields[target.kind == .reply ? "parentId" : "originalId"]=id
         }
-        let raw = try await postRaw("/api/v2/updates/posts",body:fields,rejectsRedirects:true)
+        let journal=UpdatePublicationJournal.shared
+        try await journal.reserve(owner:userId,gateway:baseURL,key:clientId)
+        try Task.checkCancellation()
+        guard await stillAuthorized() else{throw Failure(kind:.auth,message:"Updates session changed.")}
+        let raw = try await postRaw("/api/v2/updates/posts?receipt=1",body:fields,rejectsRedirects:true)
         let receipt = try decoder.decode(UpdatePublication.self,from:raw)
-        guard Self.validUpdateId(receipt.id) else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
+        guard Self.validUpdateId(receipt.id),receipt.viewerId==userId,receipt.clientId==clientId else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
+        try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }
     func muteUpdateAuthor(_ author:String,enabled:Bool)async throws {

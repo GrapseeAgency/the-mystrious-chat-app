@@ -81,4 +81,38 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	if err != nil {
 		t.Fatalf("JavaScript HTTP journey failed: %v", err)
 	}
+	t.Run("publication receipts fail closed without the guard and erase in owner-only batches", func(t *testing.T) {
+		tx, e := db.BeginTx(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer tx.Rollback()
+		// This transaction rolls back entirely in the disposable fixture.
+		if _, e = tx.ExecContext(ctx, `ALTER TABLE update_posts DISABLE TRIGGER update_guard_publication_decision`); e != nil {
+			t.Fatal(e)
+		}
+		if failure, ok := updatesPublicationWritesAllowed(ctx, tx, "00000000-0000-4000-8000-000000000001").(apiError); !ok || failure.Status != http.StatusServiceUnavailable {
+			t.Fatal("native publication did not fail closed")
+		}
+		if _, e = tx.ExecContext(ctx, `INSERT INTO update_publication_operations(owner_id,client_id,state)
+ SELECT 'demo_send_journal','00000000-0000-4000-8000-'||lpad(i::text,12,'0'),'cancelled' FROM generate_series(1,70) i`); e != nil {
+			t.Fatal(e)
+		}
+		count := func(owner string) int {
+			var n int
+			if e := tx.QueryRowContext(ctx, "SELECT count(*) FROM update_publication_operations WHERE owner_id=$1", owner).Scan(&n); e != nil {
+				t.Fatal(e)
+			}
+			return n
+		}
+		start, other := count("demo_send_journal"), count("demo_outsider")
+		remaining, e := eraseUpdatesPublicationDecisions(ctx, tx, "demo_send_journal")
+		if e != nil || !remaining || start-count("demo_send_journal") != 64 || count("demo_outsider") != other {
+			t.Fatal("first receipt-erasure batch or owner fence failed", e)
+		}
+		remaining, e = eraseUpdatesPublicationDecisions(ctx, tx, "demo_send_journal")
+		if e != nil || remaining || count("demo_send_journal") != 0 || count("demo_outsider") != other {
+			t.Fatal("final receipt-erasure batch failed", e)
+		}
+	})
 }

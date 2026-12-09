@@ -39,6 +39,8 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"PUT " + updatesPath + "/following/{peer}", s.updatesRelationship},
 		{"PUT " + updatesPath + "/mutes/{peer}", s.updatesRelationship},
 		{"POST " + updatesPath + "/posts", s.updatesCreate},
+		{"GET " + updatesPath + "/publication-receipts/{client}", s.updatesPublicationStatus},
+		{"PUT " + updatesPath + "/publication-receipts/{client}/cancel", s.updatesPublicationStatus},
 		{"GET " + updatesPath + "/draft", s.updatesDraft},
 		{"PUT " + updatesPath + "/draft", s.updatesDraft},
 		{"PUT " + updatesPath + "/posts/{post}/restrict", s.updatesRestrict},
@@ -248,12 +250,13 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		if err = tx.Commit(); err != nil {
 			return err
 		}
-		respond(w, 200, map[string]any{"id": existing, "replayed": true})
+		updatesPublishResponse(w, r, http.StatusOK, owner, in.ClientID, existing, true)
 		return nil
 	}
 	if !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
+	if err=updatesPublicationWritesAllowed(ctx,tx,in.ClientID);err!=nil{return err}
 	if in.DraftRevision != nil {
 		var rev int64
 		err = tx.QueryRowContext(ctx, "SELECT revision FROM update_drafts WHERE owner_id=$1 AND payload IS NOT NULL", owner).Scan(&rev)
@@ -314,6 +317,8 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 	_, err = tx.ExecContext(ctx, `INSERT INTO update_posts(id,author_id,audience,kind,parent_id,original_id,body,client_id,intent_hash,language)
   VALUES($1,$2,$3,$4,nullif($5,''),nullif($6,''),$7,$8,$9,nullif($10,''))`, id, owner, in.Audience, in.Kind, in.ParentID, in.OriginalID, in.Body, in.ClientID, hash, in.Language)
 	if err != nil {
+		var state interface{ SQLState() string }
+		if errors.As(err, &state) && state.SQLState() == "PU001" { return fail(http.StatusConflict,"This publication was cancelled.") }
 		return err
 	}
 	for ordinal, m := range in.Media {
@@ -357,8 +362,16 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 201, map[string]any{"id": id, "replayed": false})
+	updatesPublishResponse(w, r, http.StatusCreated, owner, in.ClientID, id, false)
 	return nil
+}
+
+func updatesPublishResponse(w http.ResponseWriter, r *http.Request, code int, owner, client, post string, replay bool) {
+	out := map[string]any{"id": post, "replayed": replay}
+	if r.URL.Query().Get("receipt") == "1" {
+		out["viewerId"], out["clientId"] = owner, client
+	}
+	respond(w, code, out)
 }
 
 func (s *server) updatesPost(w http.ResponseWriter, r *http.Request) error {

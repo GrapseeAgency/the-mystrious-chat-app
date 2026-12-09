@@ -660,7 +660,7 @@ private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<By
 private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground:Boolean,onClose:()->Unit,onPosted:()->Unit) {
     val scope=rememberCoroutineScope();var body by remember{mutableStateOf("")};var audience by remember{mutableStateOf("connections")}
     var frozen by remember{mutableStateOf(false)};var working by remember{mutableStateOf(false)}
-    val client=remember{UUID.randomUUID().toString()};var error by remember{mutableStateOf<String?>(null)}
+    var client by remember{mutableStateOf(UUID.randomUUID().toString())};var error by remember{mutableStateOf<String?>(null)}
     val context=androidx.compose.ui.platform.LocalContext.current
     var media by remember{mutableStateOf(emptyList<UpdateAttachmentInput>())}
     var queue by remember{mutableStateOf(emptyList<Pair<Uri,String>>())}
@@ -671,6 +671,52 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var draftTopics by remember{mutableStateOf(emptyList<String>())}
     var missing by remember{mutableStateOf(emptySet<String>())}
     var confirmRestore by remember{mutableStateOf(false)}
+    var receiptKey by remember{mutableStateOf<String?>(null)}
+    var receiptState by remember{mutableStateOf<UpdateSendState?>(null)}
+    var journalReady by remember{mutableStateOf(false)}
+    var probe by remember{mutableIntStateOf(0)}
+    var confirmCancelSend by remember{mutableStateOf(false)}
+    var receiptNote by remember{mutableStateOf<String?>(null)}
+    LaunchedEffect(reader,foreground,probe){
+        if(!foreground)return@LaunchedEffect
+        journalReady=false
+        val saved=reader.pendingUpdatePublication()
+        if(reader.attachmentSessionKey()==null)return@LaunchedEffect
+        if(saved.isFailure){receiptNote="The device’s send receipt couldn’t be read. Nothing new has been submitted.";return@LaunchedEffect}
+        val prior=saved.getOrNull();receiptKey=prior;receiptState=null;receiptNote=null
+        if(prior!=null){
+            val check=reader.checkUpdatePublication(prior)
+            if(reader.attachmentSessionKey()==null)return@LaunchedEffect
+            receiptState=check.getOrNull()
+            receiptNote=when(receiptState){UpdateSendState.Committed->"The server recorded your earlier publication."
+                UpdateSendState.Cancelled->"Your earlier send was cancelled before publication."
+                UpdateSendState.NotObserved->"The server hasn’t seen this send yet. Check again or cancel it safely."
+                null->"The server couldn’t confirm your earlier publication."}
+            if(prior!=client)frozen=false
+        }
+        journalReady=true
+    }
+    fun resolveReceipt(cancel:Boolean=false){
+        val prior=receiptKey ?: return
+        if(working || receiptState==null || (cancel != (receiptState==UpdateSendState.NotObserved)) || reader.attachmentSessionKey()==null)return
+        working=true
+        scope.launch{
+            try{
+                val state=reader.checkUpdatePublication(prior,cancel).getOrThrow()
+                if(reader.attachmentSessionKey()==null)return@launch
+                if(state==UpdateSendState.NotObserved)throw IllegalStateException("Send is still unconfirmed.")
+                if(state==UpdateSendState.Committed && receiptState!=UpdateSendState.Committed){receiptState=state;receiptNote="Your earlier publication was recorded before cancellation. It has not been deleted.";return@launch}
+                reader.clearUpdatePublication(prior).getOrThrow()
+                if(reader.attachmentSessionKey()==null)return@launch
+                receiptKey=null;receiptState=null;receiptNote=null;journalReady=true
+                if(state==UpdateSendState.Committed && prior==client){onPosted()}else{
+                    if(prior==client){client=UUID.randomUUID().toString();frozen=false}
+                    error=if(state==UpdateSendState.Committed)"Earlier publication confirmed. This editor hasn’t posted anything." else "The server confirmed cancellation. Nothing new was posted."
+                }
+            }catch(_:Exception){receiptNote="The receipt could not be resolved. Nothing new was sent."}
+            finally{working=false}
+        }
+    }
     fun restoreDraft(){
         if(working || frozen || queue.isNotEmpty())return
         working=true
@@ -716,12 +762,22 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         }
     }
     if(!foreground)return
+    if(confirmCancelSend)AlertDialog(onDismissRequest={confirmCancelSend=false},title={Text("Cancel the unconfirmed send?")},
+        text={Text("If the server already published it, the post stays. Otherwise this prevents that send from publishing later.")},
+        dismissButton={TextButton(onClick={confirmCancelSend=false}){Text("Keep receipt")}},
+        confirmButton={TextButton(onClick={confirmCancelSend=false;resolveReceipt(true)}){Text("Cancel pending send")}})
     if(confirmRestore)AlertDialog(onDismissRequest={confirmRestore=false},title={Text("Replace your current editor?")},
         text={Text("Your unsaved changes will be replaced only if the saved draft is retrieved successfully.")},
         dismissButton={TextButton(onClick={confirmRestore=false}){Text("Keep editing")}},
         confirmButton={TextButton(onClick={confirmRestore=false;restoreDraft()}){Text("Load saved draft")}})
     AlertDialog(onDismissRequest={if(!working)onClose()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
-        Column(Modifier.verticalScroll(rememberScrollState())){if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen&&!working)
+        Column(Modifier.verticalScroll(rememberScrollState())){
+            receiptNote?.let{note->Text(note)
+                TextButton(enabled=!working,onClick={probe++}){Text("Check send status")}
+                if(receiptKey!=null && receiptState in setOf(UpdateSendState.Committed,UpdateSendState.Cancelled))TextButton(enabled=!working,onClick={resolveReceipt()}){Text("Acknowledge receipt")}
+                if(receiptKey!=null && receiptState==UpdateSendState.NotObserved)TextButton(enabled=!working,onClick={confirmCancelSend=true}){Text("Cancel pending send")}
+            }
+            if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen&&!working)
             if(target.kind==UpdatePublicationKind.Post){
                 Row{TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={if(body.isNotEmpty() || media.isNotEmpty())confirmRestore=true else restoreDraft()}){Text("Load saved draft")}
                     TextButton(enabled=!working&&!frozen&&queue.isEmpty() && media.none{it.id in missing},onClick={saveDraft()}){Text("Save draft")}}
@@ -743,11 +799,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             error?.let{Text(it)}
         }
     },dismissButton={TextButton(onClick=onClose,enabled=!working){Text("Close")}},confirmButton={
-        TextButton(enabled=!working && queue.isEmpty() && media.none{it.id in missing} && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
+        TextButton(enabled=!working && journalReady && (receiptKey==null || (receiptKey==client && receiptState !in setOf(UpdateSendState.Committed,UpdateSendState.Cancelled))) && queue.isEmpty() && media.none{it.id in missing} && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
             working=true;frozen=true
             scope.launch{reader.publishTextUpdate(client,body,audience,target,media,UpdateDraftSettings(draftRevision,draftLanguage,draftTopics)).onSuccess{onPosted()}.onFailure{
                 if((it as? PulseApiException)?.status==409 && it.message?.contains("Draft changed")==true){frozen=false;error="Draft changed on another device. Your edits are intact."}
                 else error="Publication wasn’t confirmed. Retry sends the same update."
+                probe++
             };working=false}
         }){Text(if(frozen)"Retry" else if(target.kind==UpdatePublicationKind.Repost)"Repost" else "Post")}
     })

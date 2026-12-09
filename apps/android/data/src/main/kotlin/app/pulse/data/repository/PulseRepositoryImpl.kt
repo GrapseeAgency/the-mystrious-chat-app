@@ -11537,6 +11537,16 @@ class PulseRepositoryImpl constructor(
         val signed = captureSignedGateway() ?: return null
         val owner = signed.account.owner
         fun active() = foregroundProcess() && signedGatewayCurrent(signed)
+        // Only a UUID is retained, in a dedicated, excluded-from-backup namespace, never a post or auth token.
+        suspend fun <T> journal(action:(GlobalSendJournal)->T):Result<T> = try{
+            val value=withContext(Dispatchers.IO){
+                check(active())
+                val key=owner.length.toString()+":"+owner+signed.account.gateway
+                val digest=java.security.MessageDigest.getInstance("SHA-256").digest(key.encodeToByteArray()).joinToString(""){"%02x".format(it.toInt() and 255)}
+                val result=action(GlobalSendJournal(java.io.File(context.noBackupFilesDir,"updates-publication-v1/$digest.id")))
+                check(active());result
+            };Result.success(value)
+        }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(e:Exception){Result.failure(e)}
         suspend fun <T> use(request: suspend (PulseApi) -> PulseResult<T>): Result<T> {
             if (!active()) return Result.failure(IllegalStateException("Updates session changed."))
             val reply = inSignedGateway(signed) { bound ->
@@ -11565,10 +11575,19 @@ class PulseRepositoryImpl constructor(
             override suspend fun readOwnedUpdate(post:String)=use{it.readOwnedUpdate(owner,post)}
             override suspend fun writeOwnedUpdate(post:String,expected:Long,body:String,media:List<app.pulse.protocol.UpdateAttachmentInput>)=use{it.writeOwnedUpdate(owner,post,expected,body,media)}
             override suspend fun changeOwnedUpdate(post:String,action:app.pulse.protocol.UpdateOwnerAction)=use{it.changeOwnedUpdate(owner,post,action)}
+            override suspend fun pendingUpdatePublication()=journal{it.pending()}
+            override suspend fun checkUpdatePublication(key:String,cancel:Boolean)=use{it.readUpdatePublicationStatus(owner,key,cancel)}
+            override suspend fun clearUpdatePublication(key:String)=journal{it.remove(key)}
             override suspend fun readUpdateDraft()=use{it.readUpdateDraft(owner)}
             override suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData)=use{it.writeUpdateDraft(owner,expected,data)}
             override suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String)=use{it.uploadUpdateAttachment(owner,bytes,mime,key)}
-            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target,media,draft) }
+            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): Result<String> {
+                val reserve=journal{it.record(clientId)}
+                reserve.exceptionOrNull()?.let{return Result.failure(it)}
+                val reply=use { it.publishTextUpdate(owner,clientId,body,audience,target,media,draft) }
+                if(reply.isSuccess)journal{it.remove(clientId)}
+                return reply
+            }
         }
     }
 

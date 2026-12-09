@@ -556,11 +556,18 @@ class PulseApi(
             }
         }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){offlineFailure}
     }
-    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): PulseResult<String> {
+    suspend fun readUpdatePublicationStatus(owner:String,key:String,cancel:Boolean=false):PulseResult<app.pulse.protocol.UpdateSendState>{
+        require(Regex("[A-Za-z0-9_-]{16,128}").matches(key))
+        val path="/api/v2/updates/publication-receipts/$key"
+        val decode:(String)->app.pulse.protocol.UpdateSendState={raw->PulseJson.decodeFromString(app.pulse.protocol.UpdatePublicationStatus.serializer(),raw).checked(owner,key)
+            .also{require(!cancel || it!=app.pulse.protocol.UpdateSendState.NotObserved)}}
+        return if(cancel)put(path+"/cancel",buildJsonObject{},decode) else get(path,fresh=true,parse=decode)
+    }
+    suspend fun publishTextUpdate(owner:String,clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): PulseResult<String> {
         require(audience in setOf("public","connections"))
         require(target.valid() && (target.kind!=app.pulse.protocol.UpdatePublicationKind.Repost || media.isEmpty()) &&
             media.size<=8 && media.distinctBy{it.id}.size==media.size && media.all{Regex("[A-Za-z0-9_-]{1,128}").matches(it.id) && it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description})
-        return post("/api/v2/updates/posts", buildJsonObject {
+        return post("/api/v2/updates/posts?receipt=1", buildJsonObject {
             draft.revision?.let{require(target.kind==app.pulse.protocol.UpdatePublicationKind.Post && it>0);put("draftRevision",it)}
             draft.language?.takeIf{it.isNotEmpty()}?.let{put("language",it)}
             if(draft.topics.isNotEmpty())put("topics",kotlinx.serialization.json.JsonArray(draft.topics.map(::JsonPrimitive)))
@@ -568,9 +575,9 @@ class PulseApi(
             put("clientId",clientId); put("body",body); put("kind",target.kind.wire); put("audience",audience)
             if (target.kind == app.pulse.protocol.UpdatePublicationKind.Reply) put("parentId",requireNotNull(target.id))
             else if(target.id != null) put("originalId",requireNotNull(target.id))
-        }) { raw -> PulseJson.decodeFromString(app.pulse.protocol.UpdatePublication.serializer(),raw).id.also {
-            require(Regex("[A-Za-z0-9_-]{1,128}").matches(it))
-        } }
+        }) { raw -> PulseJson.decodeFromString(app.pulse.protocol.UpdatePublication.serializer(),raw).also {
+            require(it.viewerId==owner && it.clientId==clientId && Regex("[A-Za-z0-9_-]{1,128}").matches(it.id))
+        }.id }
     }
 
     suspend fun anuxeveGoBackend():Boolean? {

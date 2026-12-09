@@ -2589,6 +2589,32 @@ CREATE TABLE IF NOT EXISTS update_posts (
  CHECK((kind='reply')=(parent_id IS NOT NULL)),
  CHECK(kind IN ('quote','repost') OR original_id IS NULL)
 );
+-- A mobile publication UUID has one terminal decision per account. A unique row
+-- fences even a delayed older writer whose session began before the cancellation.
+CREATE TABLE IF NOT EXISTS update_publication_operations(
+ owner_id text NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ client_id text NOT NULL CHECK(client_id ~ '^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$'),
+ state text NOT NULL CHECK(state IN ('committed','cancelled')),
+ settled_at timestamptz NOT NULL DEFAULT clock_timestamp(),PRIMARY KEY(owner_id,client_id)
+);
+CREATE INDEX IF NOT EXISTS update_publication_cancel_rate_idx ON update_publication_operations(owner_id,settled_at) WHERE state='cancelled';
+CREATE OR REPLACE FUNCTION update_guard_publication_decision() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NEW.client_id !~ '^[0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}$' THEN RETURN NEW; END IF;
+ PERFORM 1 FROM accounts WHERE id=NEW.author_id FOR UPDATE;
+ INSERT INTO update_publication_operations(owner_id,client_id,state) VALUES(NEW.author_id,NEW.client_id,'committed')
+ ON CONFLICT(owner_id,client_id) DO NOTHING;
+ IF NOT FOUND THEN
+  IF EXISTS(SELECT 1 FROM update_publication_operations WHERE owner_id=NEW.author_id AND client_id=NEW.client_id AND state='cancelled') THEN
+   RAISE EXCEPTION USING ERRCODE='PU001',MESSAGE='Publication cancelled';
+  END IF;
+  RAISE unique_violation USING MESSAGE='Publication identity already settled';
+ END IF;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS update_guard_publication_decision ON update_posts;
+CREATE TRIGGER update_guard_publication_decision BEFORE INSERT ON update_posts FOR EACH ROW EXECUTE FUNCTION update_guard_publication_decision();
 ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS edit_revision bigint NOT NULL DEFAULT 0 CHECK(edit_revision>=0);
 ALTER TABLE update_posts ADD COLUMN IF NOT EXISTS edited_at timestamptz;
 CREATE INDEX IF NOT EXISTS update_posts_author_timeline ON update_posts(author_id,seq DESC) WHERE deleted_at IS NULL AND held_at IS NULL AND kind<>'reply';

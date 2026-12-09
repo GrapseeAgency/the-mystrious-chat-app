@@ -267,7 +267,9 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 	if err != nil {
 		return 0, false, err
 	}
-	return n, remain || mediaRemaining || activityRemaining || appealsRemaining, nil
+	receiptsRemaining, err := eraseUpdatesPublicationDecisions(ctx, tx, owner)
+	if err != nil { return 0, false, err }
+	return n, remain || mediaRemaining || activityRemaining || appealsRemaining || receiptsRemaining, nil
 }
 
 // Sweep by immutable attachment owner, not by the rows that changed this

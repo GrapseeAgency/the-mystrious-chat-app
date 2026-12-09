@@ -163,6 +163,40 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(viewer, 'PUT', '/preferences', { languages: ['en'], learnFromActivity: false });
     });
 
+    await t.test('publication recovery can check a lost acknowledgement without publishing or disclosing a post', async()=>{
+      const owner=await account('send_journal'),key=randomUUID(),route='/publication-receipts/'+key;
+      const expected=state=>({viewerId:owner.id,clientId:key,state});
+      assert.deepEqual(await call(owner,'GET',route),expected('notObserved'));
+      const payload={clientId:key,audience:'public',kind:'post',body:'This is not part of a recovery response.'};
+      const confirmation=await call(owner,'POST','/posts?receipt=1',payload,201);
+      assert.deepEqual(confirmation,{viewerId:owner.id,clientId:key,id:confirmation.id,replayed:false});
+      receipts.push({actor:owner,id:confirmation.id});
+      assert.deepEqual(await call(owner,'GET',route),expected('committed'));
+      assert.deepEqual(await call(outsider,'GET',route),{viewerId:outsider.id,clientId:key,state:'notObserved'});
+      const outsiderCancel={viewerId:outsider.id,clientId:key,state:'cancelled'};
+      assert.deepEqual(await call(outsider,'PUT',route+'/cancel'),outsiderCancel);
+      assert.deepEqual(await call(outsider,'PUT',route+'/cancel'),outsiderCancel);
+      await call(outsider,'POST','/posts?receipt=1',payload,409);
+      await call(outsider,'POST','/posts',payload,409); // even a pre-receipt client cannot insert the cancelled identity
+      assert.deepEqual(await call(owner,'PUT',route+'/cancel'),expected('committed'));
+      assert.deepEqual(await call(owner,'POST','/posts?receipt=1',payload),{...confirmation,replayed:true});
+      await call(owner,'DELETE','/posts/'+confirmation.id,undefined,204);
+      assert.deepEqual(await call(owner,'GET',route),expected('committed'));
+      assert.deepEqual(await call(owner,'PUT',route+'/cancel'),expected('committed'));
+      await call(outsider,'GET','/posts/'+confirmation.id,undefined,404);
+      const racingKey=randomUUID(),raceRoute='/publication-receipts/'+racingKey;
+      const [attempt,decision]=await Promise.all([
+        fetch(new URL(root+'/posts?receipt=1',lab),{method:'POST',headers:{Authorization:'Bearer '+owner.token,'Content-Type':'application/json'},
+          body:JSON.stringify({...payload,clientId:racingKey}),redirect:'error',signal:AbortSignal.timeout(7000)}),
+        call(owner,'PUT',raceRoute+'/cancel')
+      ]);
+      assert.ok(['committed','cancelled'].includes(decision.state));assert.equal(decision.viewerId,owner.id);assert.equal(decision.clientId,racingKey);
+      const attemptBody=await attempt.json();
+      if(decision.state==='committed'){assert.equal(attempt.status,201);assert.equal(attemptBody.clientId,racingKey);receipts.push({actor:owner,id:attemptBody.id});}
+      else{assert.equal(attempt.status,409);await call(owner,'POST','/posts?receipt=1',{...payload,clientId:racingKey},409);}
+      assert.deepEqual(await call(owner,'GET',raceRoute),decision);
+    });
+
     await t.test('private saved collection pages, returns to its anchor, and rechecks removal and access', async()=>{
       const reader=await account('saved_reader');
       assert.deepEqual((await feed(reader,'saved')).items,[]);

@@ -497,12 +497,23 @@ private struct UpdateTextComposer: View {
     @State private var draftTopics:[String]=[]
     @State private var missing:Set<String>=[]
     @State private var confirmRestore=false
+    @State private var receiptKey:String?
+    @State private var receiptState:UpdateSendState?
+    @State private var receiptNote:String?
+    @State private var journalReady=false
+    @State private var probe=UUID()
+    @State private var confirmCancelSend=false
     @State private var attachments:[UpdateAttachmentInput]=[]
     @State private var queue:[UpdateChosenFile]=[]
     @State private var stageFailed=false
     @State private var retry=UUID()
     var body:some View{
         NavigationStack {Form{
+            if let receiptNote{Section("Publication receipt"){
+                Text(receiptNote);Button("Check send status"){probe=UUID()}
+                if receiptKey != nil,receiptState == .committed || receiptState == .cancelled {Button("Acknowledge receipt"){resolveReceipt()}}
+                if receiptKey != nil,receiptState == .notObserved {Button("Cancel pending send",role:.destructive){confirmCancelSend=true}}
+            }}
             if target.kind != .repost {TextField("What would you like to share?",text:$bodyText,axis:.vertical).lineLimit(3...10).disabled(frozen)}
             if target.kind == .post {
                 Button("Load saved draft"){if bodyText.isEmpty && attachments.isEmpty {readDraft()}else{confirmRestore=true}}
@@ -529,9 +540,13 @@ private struct UpdateTextComposer: View {
             if let problem{Text(problem)}
         }.navigationTitle(target.title).toolbar{
             ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}.disabled(busy)}
-            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}) || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
+            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !journalReady || (receiptKey != nil && (receiptKey != key || receiptState == .committed || receiptState == .cancelled)) || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}) || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
         }}.disabled(busy).interactiveDismissDisabled(busy).privacySensitive()
-        .opacity(phase == .background ? 0 : 1).onDisappear{submission?.cancel()}
+        .opacity(phase == .active ? 1 : 0).onDisappear{submission?.cancel()}
+        .task(id:probe.uuidString+(phase == .active ? "-active":"-idle")){await checkPriorReceipt()}
+        .confirmationDialog("Cancel the unconfirmed send?",isPresented:$confirmCancelSend,titleVisibility:.visible){
+            Button("Cancel pending send",role:.destructive){resolveReceipt(cancel:true)};Button("Keep receipt",role:.cancel){}
+        }message:{Text("If the server already published it, the post stays. Otherwise this prevents that send from publishing later.")}
         .alert("Replace your current editor?",isPresented:$confirmRestore){
             Button("Keep editing",role:.cancel){}
             Button("Load saved draft",action:readDraft)
@@ -588,17 +603,64 @@ private struct UpdateTextComposer: View {
             }catch{if !Task.isCancelled{problem="Draft wasn’t confirmed. Your local edits are still here."}}
         }
     }
+    @MainActor private func checkPriorReceipt()async{
+        let c=session.api,e=session.sessionGeneration
+        guard phase == .active,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        journalReady=false
+        do{
+            let prior=try await UpdatePublicationJournal.shared.pending(owner:c.userId,gateway:c.baseURL)
+            guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+            receiptKey=prior;receiptState=nil;receiptNote=nil
+            if let prior{
+                if prior != key{frozen=false}
+                do{
+                    let value=try await c.updatePublicationStatus(key:prior)
+                    guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                    receiptState=value
+                    switch value{case .committed:receiptNote="The server recorded your earlier publication."
+                    case .cancelled:receiptNote="Your earlier send was cancelled before publication."
+                    case .notObserved:receiptNote="The server hasn’t seen this send yet. Check again or cancel it safely."}
+                }catch{
+                    guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                    receiptNote="The server couldn’t confirm your earlier publication."
+                }
+            }
+            journalReady=true
+        }catch{
+            guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+            receiptNote="The device’s send receipt couldn’t be read. Nothing new has been submitted."
+        }
+    }
+    private func resolveReceipt(cancel:Bool=false){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,let prior=receiptKey,receiptState != nil,cancel==(receiptState == .notObserved),session.ownsForegroundSignIn(c,epoch:e) else{return}
+        busy=true;submission=Task{@MainActor in defer{busy=false}
+            do{
+                let state=try await c.updatePublicationStatus(key:prior,cancel:cancel)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                guard state != .notObserved else{receiptNote="The server hasn’t settled that send yet.";return}
+                if state == .committed,receiptState != .committed{receiptState=state;receiptNote="Your earlier publication was recorded before cancellation. It has not been deleted.";return}
+                try await UpdatePublicationJournal.shared.clear(owner:c.userId,gateway:c.baseURL,key:prior)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                receiptKey=nil;receiptState=nil;receiptNote=nil;journalReady=true
+                if state == .committed,prior==key{onPosted()}else{
+                    if prior==key{key=UUID().uuidString;frozen=false}
+                    problem=state == .committed ? "Earlier publication confirmed. This editor hasn’t posted anything." : "The server confirmed cancellation. Nothing new was posted."
+                }
+            }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){receiptNote="The receipt could not be resolved. Nothing new was sent."}}
+        }
+    }
     private func submit(){
         let client=session.api,epoch=session.sessionGeneration
-        guard !busy,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+        guard !busy,journalReady,(receiptKey==nil || (receiptKey==key && receiptState != .committed && receiptState != .cancelled)),session.ownsForegroundSignIn(client,epoch:epoch) else{return}
         frozen=true;busy=true
         submission=Task{@MainActor in defer{busy=false}
-            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics))
+            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics),stillAuthorized:{session.ownsForegroundSignIn(client,epoch:epoch)})
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onPosted()
             }catch{if !Task.isCancelled {
                 let f=error as? PulseAPIClient.Failure
                 if f?.status == 409, f?.message?.contains("Draft changed")==true{frozen=false;problem="Draft changed on another device. Your edits are intact."}
-                else{problem="Publication wasn’t confirmed. Retry sends the same update."}
+                else{problem="Publication wasn’t confirmed. Retry sends the same update."};probe=UUID()
             }}
         }
     }
