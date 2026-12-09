@@ -321,6 +321,29 @@ do not establish open-corpus recall, personalized-feed quality, or latency at
 production scale. The lab separately asserts exclusion of private, blocked,
 held, and Connections-only posts.
 
+### Same-cue scoring after retrieval
+
+Prepare with `--skip-usable 38 --cases-per-domain 10 --retrieval-probe` to
+reserve a fresh 30-query-group slice. Both retrieval strategies and cue
+scorers receive exactly the same three explicit topic cues. Compare
+production-style scoring and fixed BM25 cue scoring on each pool; scoring
+never fetches or inserts additional candidates. This is an isolated
+diagnostic and never changes served recommendations.
+
+On input SHA-256
+`e4ff4a82c45b6d7b19045bc9e84df2548d7d6732ae04dff2588a4df603767eb1`,
+the top ten included at least one known match on 8/30 for current retrieval
+and current scoring, 8/30 for alternate retrieval alone, 15/30 for
+same-cue scoring on the current pool, and 16/30 when combined. Mean
+reciprocal rank at ten was 0.1128, 0.1061, 0.3934, and 0.3798, respectively.
+The combined arm improved the first known match on 13 cases and worsened
+it on three versus the current rules, and moved one newly recovered known
+target into the top ten. The equal-cue scorer on the existing pool is the
+simpler candidate to study next: the larger pool added one hit but moved
+some first matches down. The corpus is still a related-post proxy with
+known positives seeded into the inventory; it does not prove general
+home-feed quality and is not promotion evidence on its own.
+
 ## Optional live ranker permit
 
 For an approved model rollout, `ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE` names an operator-controlled local file, never in user-writable storage. It contains the exact rollout ID and full approved model SHA-256 on separate newline-terminated lines. Change it atomically on every replica. The service checks once a second; missing or incorrect content fails closed and approval expires after three seconds if checks stall. Removing it prevents new learned snapshots and withdraws learned pages from continuation, resume, reuse, and impression receipts. Readers can refresh into the rules feed; already-admitted requests may finish. Following and Saved are unaffected. No HTTP administration or direct configuration change occurs. Leaving the path unset preserves the previous behavior; the permit does not activate a rollout by itself.
