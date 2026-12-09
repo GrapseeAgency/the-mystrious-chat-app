@@ -97,7 +97,6 @@ enum class PhotoFilter(val label:String) {
 }
 
 enum class PhotoSticker(val label:String){NONE("None"),STAR("Star"),HEART("Heart"),MOON("Moon")}
-data class StickerPlacement(val x:Float=1f,val y:Float=1f,val size:Float=.09f)
 
 suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSticker,placement:StickerPlacement):String = withContext(Dispatchers.Default) {
     if(filter==PhotoFilter.ORIGINAL&&sticker==PhotoSticker.NONE)return@withContext source
@@ -116,11 +115,10 @@ suspend fun renderStoryFilter(source:String, filter:PhotoFilter, sticker:PhotoSt
             BitmapCanvas(result).drawBitmap(original,0f,0f,Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply{colorFilter=ColorMatrixColorFilter(matrix)})
             if(sticker!=PhotoSticker.NONE){
                 val canvas=BitmapCanvas(result)
-                val radius=minOf(result.width,result.height)*placement.size.coerceIn(.04f,.18f)
-                val margin=radius*1.35f
+                val stamp = placement.project(result.width.toFloat(), result.height.toFloat())
                 canvas.save()
-                canvas.translate(margin+(result.width-2*margin)*placement.x.coerceIn(0f,1f),margin+(result.height-2*margin)*placement.y.coerceIn(0f,1f))
-                canvas.scale(radius,radius)
+                canvas.translate(stamp.x, stamp.y)
+                canvas.scale(stamp.radius, stamp.radius)
                 val paint=Paint(Paint.ANTI_ALIAS_FLAG)
                 paint.color=0xDD172638.toInt();canvas.drawCircle(0f,0f,1f,paint)
                 paint.color=when(sticker){PhotoSticker.HEART->0xFFF0A0AE.toInt();PhotoSticker.MOON->0xFFF0E8CB.toInt();else->0xFFFFD37E.toInt()}
@@ -577,6 +575,14 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
                     }
                     if(photoSticker!=PhotoSticker.NONE){
+                        originalPhoto?.let { source ->
+                            StoryStickerPlacementEditor(source, photoFilter, photoSticker, placementDraft,
+                                enabled = !cs.posting && !cs.uploading) { next ->
+                                if (originalPhoto == source && session != null && storiesVm.acceptsComposer(session) &&
+                                    !cs.uploading && !cs.posting && cs.mode == ComposerState.Mode.PHOTO &&
+                                    lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) placementDraft = next
+                            }
+                        }
                         val enabled=!cs.uploading&&!cs.posting
                         Column(Modifier.fillMaxWidth()){
                             Text("Sticker placement")

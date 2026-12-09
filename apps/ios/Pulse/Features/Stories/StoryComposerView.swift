@@ -209,6 +209,19 @@ struct StoryComposerView: View {
                             if photoSticker != .none{
                                 VStack(alignment:.leading,spacing:4){
                                     Text("Sticker placement").font(.caption.bold())
+                                    if let source = originalPhoto, let draft = draftPhoto, let scope = draftScope {
+                                        let filter = photoFilter
+                                        StoryStickerPlacementEditor(sticker: photoSticker.rawValue, placement: placementDraft,
+                                            enabled: scenePhase == .active && !cs.posting && !cs.uploading && !pickerPresent,
+                                            loadUnstampedPhoto: { try StoryPhotoFilter.render(source, filter, .none, .init()) },
+                                            move: { next in
+                                                guard draftScope == scope, draftPhoto?.uploadKey == draft.uploadKey,
+                                                      cs.mode == .photo, scenePhase == .active, !pickerPresent,
+                                                      !cs.posting, !cs.uploading else { return }
+                                                placementDraft = next
+                                            })
+                                            .id(draft.uploadKey)
+                                    }
                                     HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
                                     HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
                                     HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
@@ -969,7 +982,6 @@ private struct PickedStoryMP4: Transferable, Sendable {
     }
 }
 
-private struct StoryStickerPlacement:Equatable,Sendable{var x:Double=1,y:Double=1,size:Double=0.09}
 private enum StoryPhotoSticker:String,CaseIterable,Sendable{case none,star,heart,moon}
 private enum StoryPhotoFilter:String,CaseIterable,Sendable {
     case original,warm,cool,mono
@@ -999,10 +1011,11 @@ private enum StoryPhotoFilter:String,CaseIterable,Sendable {
         let context=CIContext(options:[.workingColorSpace:colorSpace,.outputColorSpace:colorSpace])
         if sticker == .none{return try context.jpegRepresentation(of:output,colorSpace:colorSpace,options:[CIImageRepresentationOption(rawValue:kCGImageDestinationLossyCompressionQuality as String):0.82])}
         guard let cg=context.createCGImage(output,from:output.extent),let bitmap=CGContext(data:nil,width:cg.width,height:cg.height,bitsPerComponent:8,bytesPerRow:0,space:colorSpace,bitmapInfo:CGImageAlphaInfo.noneSkipLast.rawValue) else{throw CocoaError(.fileWriteUnknown)}
-        let w=CGFloat(cg.width),h=CGFloat(cg.height),r=min(w,h)*CGFloat(min(0.18,max(0.04,placement.size)))
-        let margin=r*1.35
+        let w = CGFloat(cg.width), h = CGFloat(cg.height)
+        let stamp = placement.project(in: CGSize(width: w, height: h))
         bitmap.draw(cg,in:CGRect(x:0,y:0,width:w,height:h))
-        bitmap.translateBy(x:margin+(w-2*margin)*CGFloat(min(1,max(0,placement.x))),y:h-margin-(h-2*margin)*CGFloat(min(1,max(0,placement.y))));bitmap.scaleBy(x:r,y:-r)
+        bitmap.translateBy(x: stamp.center.x, y: h - stamp.center.y)
+        bitmap.scaleBy(x: stamp.radius, y: -stamp.radius)
         bitmap.setFillColor(red:0.09,green:0.15,blue:0.22,alpha:0.87)
         bitmap.fillEllipse(in:CGRect(x:-1,y:-1,width:2,height:2))
         let shape=CGMutablePath()

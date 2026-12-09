@@ -1153,6 +1153,13 @@ private fun MirrorOwnedStoryComposer(repository: PulseRepository, account: Pulse
                     }
                 }
                 if (photoSticker != PhotoSticker.NONE) {
+                    originalPhoto?.let { source ->
+                        app.pulse.feature.stories.StoryStickerPlacementEditor(source, photoFilter, photoSticker,
+                            placementDraft, enabled = enabled && pickerOwner == null) { next ->
+                            if (ownsDraft() && pickerOwner == null && originalPhoto == source &&
+                                cs.mode == ComposerState.Mode.PHOTO && !cs.posting && !cs.uploading) placementDraft = next
+                        }
+                    }
                     listOf(
                         Triple("Horizontal position", placementDraft.x, 0f..1f),
                         Triple("Vertical position", placementDraft.y, 0f..1f),
