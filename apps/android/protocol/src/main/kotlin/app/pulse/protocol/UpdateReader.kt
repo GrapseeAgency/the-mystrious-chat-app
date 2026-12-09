@@ -33,12 +33,23 @@ data class UpdateWindow(
     val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
     val originalUnavailable: Boolean = false, val media: List<UpdateAttachment> = emptyList(), val nodded: Boolean,
     val saved: Boolean, val followedReply: UpdateReplyHint? = null)
+private fun UpdateNote.allowedProjection():Boolean {
+    fun mediaOK(items:List<UpdateAttachment>)=items.size<=8 && items.map{it.id}.distinct().size==items.size &&
+        items.all{updateID.matches(it.id) && it.mime in setOf("image/jpeg","image/png","video/mp4")}
+    return updateID.matches(id) && updateID.matches(author.id) && audience in setOf("public","connections") &&
+        mediaOK(media) && when(kind){
+            "post","reply"->original==null && !originalUnavailable
+            "quote","repost"->if(originalUnavailable) kind=="quote" && original==null
+                else original!=null && original.id!=id && updateID.matches(original.id) && updateID.matches(original.author.id) && mediaOK(original.media)
+            else->false
+        }
+}
 @Serializable data class UpdatePage(val viewerId: String, val mode: String, val items: List<UpdateNote>,
     val snapshot: String? = null, val nextAfter: Int? = null, val nextBefore: String? = null, val anchorId: String? = null,
     val anchorIndex: Int? = null) {
     fun checked(owner: String, request: UpdateWindow): UpdatePage {
         require(owner.isNotBlank() && viewerId == owner && mode == request.lane.wire && items.size <= 30)
-        require(items.all { updateID.matches(it.id) && it.audience in setOf("public","connections") } &&
+        require(items.all { it.allowedProjection() } &&
             items.map { it.id }.distinct().size == items.size)
         require(if (request.lane == UpdateLane.ForYou) snapshot != null && updateID.matches(snapshot) &&
             (request.snapshot == null || request.snapshot == snapshot) && nextBefore == null &&
@@ -54,16 +65,17 @@ data class UpdateWindow(
     }
 }
 
-enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), NotInterested("not-interested") }
+enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), Hide("hide"), NotInterested("not-interested") }
 @Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
 @Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)
+@Serializable data class UpdateRelationReceipt(val viewerId:String,val authorId:String,val relationship:String,val enabled:Boolean)
 @Serializable data class UpdateTopic(val id: String, val label: String)
 data class UpdateInterests(val catalog: List<UpdateTopic>, val selected: Set<String>)
 
 @Serializable data class UpdateDiscussion(val viewerId:String,val rootId:String,val items:List<UpdateNote>,val nextBefore:String?=null) {
     fun checked(owner:String,root:String,before:String?):UpdateDiscussion{
         require(viewerId==owner && rootId==root && items.size<=30 && items.map{it.id}.distinct().size==items.size)
-        require(items.all{it.kind=="reply" && updateID.matches(it.id)})
+        require(items.all{it.kind=="reply" && it.allowedProjection()})
         require(nextBefore==null || (nextBefore.toLongOrNull()?.let{it>0 && it<(before?.toLongOrNull()?:Long.MAX_VALUE)}==true))
         return this
     }

@@ -169,6 +169,11 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const resumed = await feed(viewer, 'following', { anchor });
       assert.equal(resumed.items[resumed.anchorIndex].id, anchor);
       assert.ok(resumed.anchorIndex <= 10);
+      const mute = (enabled) => call(viewer,'PUT','/mutes/'+books.id+'?receipt=1',{enabled});
+      for (const enabled of [true,true,false]) {
+        assert.deepEqual(await mute(enabled),{viewerId:viewer.id,authorId:books.id,relationship:'mute',enabled});
+        if (enabled) assert.ok(!(await feed(viewer,'following')).items.some(p=>p.author.id===books.id));
+      }
       const visibleHead = pages[0].items[0].id;
       const waiting = h => call(viewer, 'GET', link('/feed/freshness', { head: h }));
       assert.deepEqual(await waiting(visibleHead), { viewerId: viewer.id, head: visibleHead, count: 0, hasMore: false });
@@ -218,7 +223,17 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       const edited = await call(books, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 0, body: 'updated author message' });
       assert.equal(edited.revision, 1);
       await call(books, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 0, body: 'stale editor' }, 409);
+      for (const signal of ['hide', 'not-interested']) {
+        for (const enabled of [true,false]) {
+          const p=await call(viewer,'PUT','/posts/'+post.id+'/signals/'+signal+'?receipt=1',{enabled});
+          assert.deepEqual(p,{viewerId:viewer.id,postId:post.id,signal,enabled});
+          assert.equal(rowIDs(await feed(viewer,'following')).includes(post.id),!enabled);
+        }
+      }
       const report = { reason: 'other', details: 'disposable reviewer fixture' };
+      const sent = await call(viewer, 'POST', '/posts/' + post.id + '/report?receipt=1', report, 202);
+      assert.deepEqual(sent,{viewerId:viewer.id,postId:post.id,received:true});
+      assert.deepEqual(await call(viewer,'POST','/posts/'+post.id+'/report?receipt=1',report,202),sent);
       await call(viewer, 'POST', '/posts/' + post.id + '/report', report, 202);
       await call(viewer, 'POST', '/posts/' + post.id + '/report', report, 202);
       const receipt = await call(viewer, 'GET', '/posts/' + post.id + '/report');
@@ -313,6 +328,9 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await request('POST', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
       await call(viewer, 'GET', '/posts/' + subject.id, undefined, 404);
       await call(camera, 'GET', '/posts/' + quote.id, undefined, 404);
+      const hiddenSource=await call(viewer,'GET','/posts/'+quote.id);
+      assert.equal(hiddenSource.originalUnavailable,true);
+      assert.equal(hiddenSource.original,null);
       await call(viewer, 'GET', '/posts/' + reply.id, undefined, 404);
       await request('DELETE', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
     });

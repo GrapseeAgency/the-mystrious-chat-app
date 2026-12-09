@@ -240,9 +240,10 @@ public struct PulseAPIClient: Sendable {
         guard !userId.isEmpty,authToken?.isEmpty==false,Self.validUpdateId(post),["spam","harassment","inappropriate","scam","other"].contains(reason) else{
             throw Failure(kind:.validation,message:"Report unavailable.")
         }
-        let raw=try await postRaw("/api/v2/updates/posts/\(post)/report",body:["reason":reason,"details":""],rejectsRedirects:true)
-        struct Receipt:Decodable{let received:Bool}
-        guard try decoder.decode(Receipt.self,from:raw).received else{throw Failure(kind:.validation,message:"Report not confirmed.")}
+        let raw=try await postRaw("/api/v2/updates/posts/\(post)/report?receipt=1",body:["reason":reason,"details":""],rejectsRedirects:true)
+        struct Receipt:Decodable{let received:Bool;let viewerId,postId:String}
+        let receipt=try decoder.decode(Receipt.self,from:raw)
+        guard receipt.received,receipt.viewerId==userId,receipt.postId==post else{throw Failure(kind:.validation,message:"Report not confirmed.")}
     }
     func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post)) async throws -> String {
         guard !userId.isEmpty, authToken?.isEmpty == false, ["public","connections"].contains(audience) else {
@@ -257,6 +258,12 @@ public struct PulseAPIClient: Sendable {
         let receipt = try decoder.decode(UpdatePublication.self,from:raw)
         guard Self.validUpdateId(receipt.id) else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
         return receipt.id
+    }
+    func muteUpdateAuthor(_ author:String,enabled:Bool)async throws {
+        guard author != userId,Self.validUpdateId(author) else{throw Failure(kind:.validation,message:"Choose another account.")}
+        let d=try await updatesPut("/api/v2/updates/mutes/"+author+"?receipt=1",["enabled":enabled])
+        let p=try decoder.decode(UpdateRelationReceipt.self,from:d)
+        guard p.viewerId==userId,p.authorId==author,p.relationship=="mute",p.enabled==enabled else{throw Failure(kind:.validation,message:"Mute change not confirmed.")}
     }
     func updatePicture(_ media: UpdateAttachment) async throws -> Data {
         guard !userId.isEmpty, let token = authToken, !token.isEmpty, Self.validUpdateId(media.id),

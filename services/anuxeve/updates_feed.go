@@ -353,7 +353,7 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 				if err = tx.Commit(); err != nil {
 					return err
 				}
-				w.WriteHeader(http.StatusNoContent)
+				writeUpdatesRelationAck(w, r, owner, peer, true, true)
 				return nil
 			}
 			if !visible {
@@ -377,8 +377,21 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	w.WriteHeader(204)
+	writeUpdatesRelationAck(w, r, owner, peer, *in.Enabled, table == "update_mutes")
 	return nil
+}
+
+// Old clients keep their 204. Native clients can require a scoped post-commit receipt.
+func writeUpdatesRelationAck(w http.ResponseWriter, r *http.Request, owner, peer string, enabled, muted bool) {
+	if r.URL.Query().Get("receipt") != "1" {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	kind := "following"
+	if muted {
+		kind = "mute"
+	}
+	respond(w, http.StatusOK, map[string]any{"viewerId": owner, "authorId": peer, "relationship": kind, "enabled": enabled})
 }
 func (s *server) updatesSignal(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
@@ -496,7 +509,7 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 		if err = tx.Commit(); err != nil {
 			return err
 		}
-		respond(w, 202, json.RawMessage(`{"received":true}`))
+		writeUpdatesReportAck(w, r, owner, id)
 		return nil
 	}
 	if !errors.Is(err, sql.ErrNoRows) {
@@ -532,8 +545,16 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 202, json.RawMessage(`{"received":true}`))
+	writeUpdatesReportAck(w, r, owner, id)
 	return nil
+}
+
+func writeUpdatesReportAck(w http.ResponseWriter, r *http.Request, owner, id string) {
+	if r.URL.Query().Get("receipt") == "1" {
+		respond(w, http.StatusAccepted, map[string]any{"received": true, "viewerId": owner, "postId": id})
+		return
+	}
+	respond(w, http.StatusAccepted, json.RawMessage(`{"received":true}`))
 }
 
 func (s *server) updatesReportReceipt(w http.ResponseWriter, r *http.Request) error {

@@ -37,13 +37,26 @@ struct UpdateNote: Decodable, Identifiable {
     let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?
     let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?
 }
+private extension UpdateNote {
+    var allowedProjection:Bool {
+        func checkedMedia(_ rows:[UpdateAttachment])->Bool { rows.count<=8 && Set(rows.map(\.id)).count==rows.count &&
+            rows.allSatisfy{$0.id.updateIdentifier && ["image/jpeg","image/png","video/mp4"].contains($0.mime)} }
+        guard id.updateIdentifier,author.id.updateIdentifier,["public","connections"].contains(audience),checkedMedia(media) else{return false}
+        switch kind {
+        case "post","reply": return original==nil && !originalUnavailable
+        case "quote","repost": if originalUnavailable{return kind=="quote" && original==nil}
+            guard let o=original else{return false};return o.id != id && o.id.updateIdentifier && o.author.id.updateIdentifier && checkedMedia(o.media)
+        default:return false
+        }
+    }
+}
 struct UpdatePage: Decodable {
     let viewerId, mode: String; let items: [UpdateNote]; let snapshot, nextBefore, anchorId: String?
     let nextAfter, anchorIndex: Int?
     func checked(for owner: String, request: UpdateWindow) throws -> Self {
         let firstBefore = request.before.flatMap(Int64.init) ?? Int64.max
         guard !owner.isEmpty, viewerId == owner, mode == request.lane.rawValue, items.count <= 30,
-              Set(items.map(\.id)).count == items.count, items.allSatisfy({ $0.id.updateIdentifier && ["public","connections"].contains($0.audience) }),
+              Set(items.map(\.id)).count == items.count, items.allSatisfy({$0.allowedProjection}),
               request.lane == .forYou ? (snapshot?.updateIdentifier == true && (request.snapshot == nil || snapshot == request.snapshot) && nextBefore == nil &&
                     nextAfter.map({$0 > (request.after ?? 0) && $0 <= 300}) != false) :
                     (snapshot == nil && nextAfter == nil && nextBefore.map({ s in Int64(s).map({ $0 > 0 && $0 < firstBefore }) == true }) != false),
@@ -58,9 +71,10 @@ struct UpdatePage: Decodable {
         return nil
     }
 }
-enum UpdateSignal: String { case nod, save, notInterested = "not-interested" }
+enum UpdateSignal: String { case nod, save, hide, notInterested = "not-interested" }
 struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
 struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }
+struct UpdateRelationReceipt:Decodable {let viewerId,authorId,relationship:String;let enabled:Bool}
 struct UpdateTopic: Decodable, Identifiable { let id, label: String }
 
 struct UpdateDiscussion: Decodable {
@@ -68,7 +82,7 @@ struct UpdateDiscussion: Decodable {
     let items:[UpdateNote]; let nextBefore:String?
     func checked(owner:String,root:String,before:String?) throws -> Self {
         guard viewerId==owner,rootId==root,items.count<=30,Set(items.map(\.id)).count==items.count,
-              items.allSatisfy({$0.kind=="reply" && $0.id.updateIdentifier}),
+              items.allSatisfy({$0.kind=="reply" && $0.allowedProjection}),
               nextBefore.map({num in Int64(num).map({$0>0 && $0<(before.flatMap(Int64.init) ?? Int64.max)})==true}) != false else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Replies could not be confirmed.")
         }

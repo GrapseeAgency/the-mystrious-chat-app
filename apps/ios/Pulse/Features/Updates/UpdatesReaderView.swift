@@ -20,6 +20,11 @@ struct UpdatesReaderView: View {
         }.onChange(of: session.sessionGeneration) { _, _ in places = [:]; lane = .forYou }
     }
 }
+private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil}
+private struct UpdateAuthorAction: Identifiable {
+    let author:UpdateAuthor; let block:Bool
+    var id:String{author.id+(block ? ":block" : ":mute")}
+}
 private enum UpdateSheet: Identifiable {
     case interests, compose(UpdateTarget), discussion(String), report(String)
     var id:String {switch self {case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p}}
@@ -45,6 +50,8 @@ private struct UpdatesLaneView: View {
     @State private var job: Task<Void, Never>?
     @State private var ticket = UUID()
     @State private var waiting: UpdateFreshness?
+    @State private var undo:UpdateFeedback?
+    @State private var authorAction:UpdateAuthorAction?
     var body: some View {
         GeometryReader { frame in
         let textInset:CGFloat=frame.size.width<390 ? 18 : 20
@@ -77,7 +84,7 @@ private struct UpdatesLaneView: View {
                     .font(.subheadline).padding(.horizontal,22)
             }
             if let error {
-                HStack { Text(error);Spacer();if let failed {Button("Retry"){load(failed,append: !rows.isEmpty && failed == next)}} }
+                HStack { Text(error);Spacer();if let undo {Button("Undo"){undoFeedback(undo)}.disabled(busy || acting)};if let failed {Button("Retry"){load(failed,append: !rows.isEmpty && failed == next)}} }
                     .font(.footnote).padding(.horizontal,22)
             }
             if busy && rows.isEmpty { ProgressView().frame(maxWidth:.infinity) }
@@ -91,7 +98,7 @@ private struct UpdatesLaneView: View {
                         ForEach(rows) { note in
                             UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,kept:place?.anchor == note.id, enabled:!busy && !acting,
                                 keep:{ setPlace(UpdateWindow(lane:lane,snapshot:snapshot,anchor:note.id)) },
-                                act:{ signal, enabled in action(note,signal,enabled) }, open:{sheet=$0})
+                                act:{ signal, enabled in action(note,signal,enabled) },open:{sheet=$0},onAuthor:{authorAction=$0})
                                 .id(note.id)
                         }
                         if let next, failed == nil {
@@ -118,6 +125,11 @@ private struct UpdatesLaneView: View {
             case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))})
             case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;error="Report received."})
             }
+        }.alert(item:$authorAction) { change in
+            Alert(title:Text((change.block ? "Block " : "Mute ")+change.author.name+"?"),
+                  message:Text(change.block ? "This applies across Anuxeve, not just Updates." : "Their posts and related feed items won’t appear in Updates."),
+                  primaryButton:.destructive(Text(change.block ? "Block account" : "Mute author")){applyAuthor(change)},
+                  secondaryButton:.cancel())
         }.task { load(UpdateWindow(lane:lane),append:false) }
         .task(id:(loaded ? "yes:" : "no:")+(rows.first?.id ?? "")) {
             guard lane == .following,loaded else{return}
@@ -162,6 +174,35 @@ private struct UpdatesLaneView: View {
             }
         }
     }
+    private func undoFeedback(_ step:UpdateFeedback) {
+        guard !busy && !acting else{return}
+        let c=session.api,e=session.sessionGeneration,id=UUID()
+        guard session.ownsForegroundSignIn(c,epoch:e) else{return}
+        ticket=id;acting=true
+        job=Task{@MainActor in
+            do{
+                if let sig=step.signal{try await c.markUpdate(step.id,signal:sig,enabled:false)}
+                else{try await c.muteUpdateAuthor(step.id,enabled:false)}
+                guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                acting=false;undo=nil;load(UpdateWindow(lane:lane),append:false)
+            }catch{if !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(c,epoch:e){acting=false;self.error="Undo was not confirmed."}}
+        }
+    }
+    private func applyAuthor(_ change:UpdateAuthorAction) {
+        guard !busy && !acting else{return}
+        let c=session.api,e=session.sessionGeneration,id=UUID()
+        guard session.ownsForegroundSignIn(c,epoch:e) else{return}
+        ticket=id;acting=true
+        job=Task{@MainActor in
+            do{
+                if change.block {try await c.block(userId:change.author.id)} else {try await c.muteUpdateAuthor(change.author.id,enabled:true)}
+                guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                acting=false;setPlace(nil);load(UpdateWindow(lane:lane),append:false)
+                undo=change.block ? nil : UpdateFeedback(id:change.author.id)
+                self.error=change.block ? "Account blocked." : "Author muted in Updates."
+            }catch{if !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(c,epoch:e){acting=false;self.error="The account action was not confirmed."}}
+        }
+    }
     private func action(_ note: UpdateNote,_ signal: UpdateSignal,_ enabled: Bool){
         guard !busy && !acting else{return}
         let client=session.api,epoch=session.sessionGeneration,id=UUID()
@@ -172,8 +213,13 @@ private struct UpdatesLaneView: View {
             do {
                 try await client.markUpdate(note.id,signal:signal,enabled:enabled)
                 guard !Task.isCancelled,ticket==id,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-                if signal == .notInterested {rows.removeAll{$0.id==note.id || $0.original?.id==note.id}}
+                if signal == .notInterested || signal == .hide {
+                    rows.removeAll{$0.id==note.id || $0.original?.id==note.id};undo=UpdateFeedback(id:note.id,signal:signal)
+                    if place?.anchor==note.id{setPlace(nil)}
+                    self.error=(signal == .hide) ? "Post hidden." : "Feedback saved."
+                }
                 else if let index=rows.firstIndex(where:{$0.id==note.id}) {
+                    undo=nil
                     if signal == .nod {rows[index].nodded=enabled} else {rows[index].saved=enabled}
                 }
             } catch {
@@ -214,6 +260,7 @@ private struct UpdateArticle: View {
     let keep: () -> Void
     let act: (UpdateSignal,Bool) -> Void
     let open: (UpdateSheet) -> Void
+    let onAuthor:(UpdateAuthorAction)->Void
     @State private var expanded = false
     var body: some View {
         VStack(alignment:.leading,spacing:5){
@@ -232,6 +279,11 @@ private struct UpdateArticle: View {
                 Menu {
                     Button("Keep my place",systemImage:"bookmark"){keep()}
                     Button(note.saved ? "Unsave" : "Save privately"){act(.save,!note.saved)}
+                    Button("Hide post"){act(.hide,true)}
+                    if author.id != session.api.userId {
+                        Button("Mute "+author.name){onAuthor(UpdateAuthorAction(author:author,block:false))}
+                        Button("Block "+author.name){onAuthor(UpdateAuthorAction(author:author,block:true))}
+                    }
                     if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id))}}
                     Button("Not interested"){act(.notInterested,true)}
                 } label:{Image(systemName:"ellipsis").font(.footnote).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
@@ -425,12 +477,12 @@ private struct UpdateReportSheet:View{
     @ObservedObject var session:PulseSession
     let post:String,onSent:()->Void
     @Environment(\.dismiss) var dismiss
-    @State private var reason="spam"
+    @State private var reason=""
     @State private var busy=false
     @State private var message:String?
     @State private var work:Task<Void,Never>?
     var body:some View{NavigationStack{Form{
-        Picker("Reason",selection:$reason){ForEach(["spam","harassment","inappropriate","scam","other"],id:\.self){r in Text(r.capitalized).tag(r)}}.disabled(busy)
+        Picker("Reason",selection:$reason){Text("Choose a reason").tag("");ForEach(["spam","harassment","inappropriate","scam","other"],id:\.self){r in Text(r.capitalized).tag(r)}}.disabled(busy)
         if let message{Text(message)}
     }.navigationTitle("Report update").toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}.disabled(busy)}
@@ -441,7 +493,7 @@ private struct UpdateReportSheet:View{
                     guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onSent()
                 }catch{if !Task.isCancelled{message="Report was not confirmed."}}
             }
-        }.disabled(busy)}
+        }.disabled(busy || reason.isEmpty)}
     }}.interactiveDismissDisabled(busy).onDisappear{work?.cancel()}}
 }
 

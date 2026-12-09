@@ -353,6 +353,8 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Freshness unavailable."))
     suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> =
         Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun muteUpdateAuthor(author:String,enabled:Boolean):Result<Unit> = Result.failure(IllegalStateException("Updates mute unavailable."))
+    suspend fun blockUpdateAuthor(author:String):Result<Unit> = Result.failure(IllegalStateException("Block unavailable."))
     suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> =
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> =

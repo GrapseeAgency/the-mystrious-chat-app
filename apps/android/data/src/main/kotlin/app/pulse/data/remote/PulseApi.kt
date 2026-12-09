@@ -437,6 +437,13 @@ class PulseApi(
         }
     }
 
+    suspend fun muteUpdateAuthor(owner:String,author:String,enabled:Boolean):PulseResult<Unit> {
+        require(author!=owner && Regex("[A-Za-z0-9_-]{1,128}").matches(author))
+        return put("/api/v2/updates/mutes/$author?receipt=1",buildJsonObject{put("enabled",enabled)}) {
+            val proof=PulseJson.decodeFromString(app.pulse.protocol.UpdateRelationReceipt.serializer(),it)
+            require(proof.viewerId==owner && proof.authorId==author && proof.relationship=="mute" && proof.enabled==enabled)
+        }
+    }
     suspend fun updatePicture(id: String, mime: String, poster: Boolean): PulseResult<ByteArray> {
         require(Regex("[A-Za-z0-9_-]{1,128}").matches(id))
         val type = if (poster && mime == "video/mp4") "image/jpeg" else mime
@@ -469,10 +476,11 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateDiscussion.serializer(),it).checked(owner,root,before)
         }
     }
-    suspend fun updateReport(postId:String,reason:String):PulseResult<Unit>{
+    suspend fun updateReport(owner:String,postId:String,reason:String):PulseResult<Unit>{
         require(Regex("[A-Za-z0-9_-]{1,128}").matches(postId) && reason in setOf("spam","harassment","inappropriate","scam","other"))
-        return post("/api/v2/updates/posts/$postId/report",buildJsonObject{put("reason",reason);put("details","")}){raw->
-            require(PulseJson.parseToJsonElement(raw).jsonObject["received"]==JsonPrimitive(true))
+        return post("/api/v2/updates/posts/$postId/report?receipt=1",buildJsonObject{put("reason",reason);put("details","")}){raw->
+            val p=PulseJson.parseToJsonElement(raw).jsonObject
+            require(p["received"]==JsonPrimitive(true) && p["viewerId"]==JsonPrimitive(owner) && p["postId"]==JsonPrimitive(postId))
         }
     }
 

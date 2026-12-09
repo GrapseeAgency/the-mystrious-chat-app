@@ -61,6 +61,8 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     }
 }
 
+private data class FeedFeedback(val id:String,val type:UpdateSignal?=null)
+private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
                        place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit) {
@@ -77,6 +79,8 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var composeTarget by remember { mutableStateOf<UpdateTarget?>(null) }
     var discussion by remember { mutableStateOf<String?>(null) }
     var report by remember { mutableStateOf<String?>(null) }
+    var undo by remember { mutableStateOf<FeedFeedback?>(null) }
+    var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
     var interests by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
     var showFreshness by remember { mutableStateOf(false) }
@@ -115,8 +119,13 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             if (reader.attachmentSessionKey() == null) return@launch
             mutating = false
             result.onSuccess {
+                if(signal==UpdateSignal.Hide || signal==UpdateSignal.NotInterested){
+                    undo=FeedFeedback(note.id,signal)
+                    message=if(signal==UpdateSignal.Hide)"Post hidden." else "Feedback saved."
+                    if(place?.anchor==note.id)setPlace(null)
+                } else undo=null
                 rows = when (signal) {
-                    UpdateSignal.NotInterested -> rows.filterNot { it.id == note.id || it.original?.id == note.id }
+                    UpdateSignal.Hide,UpdateSignal.NotInterested -> rows.filterNot { it.id == note.id || it.original?.id == note.id }
                     else -> rows.map { if (it.id != note.id) it else if (signal == UpdateSignal.Nod) it.copy(nodded=enabled) else it.copy(saved=enabled) }
                 }
             }.onFailure {
@@ -125,6 +134,33 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 }
                 message = "Couldn’t confirm that action. Refresh to check."
             }
+        }
+    }
+    fun undoFeedback(step:FeedFeedback) {
+        if(busy || mutating)return
+        mutating=true
+        scope.launch {
+            val result=step.type?.let{reader.markUpdate(step.id,it,false)} ?: reader.muteUpdateAuthor(step.id,false)
+            if(reader.attachmentSessionKey()==null)return@launch
+            mutating=false
+            result.onSuccess { undo=null;load(UpdateWindow(lane),false) }
+                .onFailure { message="Undo was not confirmed." }
+        }
+    }
+    fun applyAuthor(control:AuthorControl) {
+        if(busy || mutating)return
+        mutating=true
+        scope.launch {
+            val result=if(control.block) reader.blockUpdateAuthor(control.author.id) else reader.muteUpdateAuthor(control.author.id,true)
+            if(reader.attachmentSessionKey()==null)return@launch
+            mutating=false
+            result.onSuccess {
+                authorControl=null;setPlace(null)
+                // Reload under the new relationship. No saved caption, child reply or quote is resurrected.
+                load(UpdateWindow(lane),false)
+                undo=if(control.block)null else FeedFeedback(control.author.id)
+                message=if(control.block)"Account blocked." else "Author muted in Updates."
+            }.onFailure { authorControl=null;message="The account action was not confirmed." }
         }
     }
     LaunchedEffect(Unit) { load(UpdateWindow(lane), false) }
@@ -199,6 +235,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             }
             if(message != null) Row(verticalAlignment=Alignment.CenterVertically) {
                 Text(message!!,Modifier.weight(1f),style=MaterialTheme.typography.bodySmall)
+                undo?.let { step->TextButton(onClick={undoFeedback(step)},enabled=!busy&&!mutating){Text("Undo")} }
                 lastFailed?.let { failed -> TextButton(onClick={load(failed,rows.isNotEmpty() && failed == next)},enabled=!busy && !mutating){Text("Retry")} }
             }
             if (busy && rows.isEmpty()) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -207,7 +244,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={discussion=it},compose={composeTarget=it},report={report=it})
+                    },act={s,e->act(note,s,e)},reply={discussion=it},compose={composeTarget=it},report={report=it},authorAction={authorControl=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -223,12 +260,19 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else { message="Published."; if(rows.isEmpty())load(UpdateWindow(lane),false) }
     }) }
     discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;composeTarget=UpdateTarget(UpdatePublicationKind.Reply,id)}) }
+    authorControl?.let { c->
+        AlertDialog(onDismissRequest={if(!mutating)authorControl=null},
+            title={Text((if(c.block)"Block " else "Mute ")+c.author.name+"?")},
+            text={Text(if(c.block)"This applies across Anuxeve, not just Updates." else "Their posts and related feed items won’t appear in Updates.")},
+            dismissButton={TextButton(onClick={authorControl=null},enabled=!mutating){Text("Cancel")}},
+            confirmButton={TextButton(onClick={applyAuthor(c)},enabled=!busy&&!mutating){Text(if(c.block)"Block account" else "Mute author")}})
+    }
     report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
     if (interests) ReaderInterests(reader,onClose={interests=false},onSaved={interests=false;setPlace(null);load(UpdateWindow(lane),false)})
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -251,6 +295,11 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                 DropdownMenu(expanded=menu,onDismissRequest={menu=false}) {
                     DropdownMenuItem(text={Text("Keep my place")},onClick={menu=false;mark()})
                     DropdownMenuItem(text={Text(if(n.saved)"Unsave" else "Save privately")},onClick={menu=false;act(UpdateSignal.Save,!n.saved)})
+                    DropdownMenuItem(text={Text("Hide post")},onClick={menu=false;act(UpdateSignal.Hide,true)})
+                    if(author.id!=reader.viewerId){
+                        DropdownMenuItem(text={Text("Mute "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,false))})
+                        DropdownMenuItem(text={Text("Block "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,true))})
+                    }
                     if(n.author.id != reader.viewerId) DropdownMenuItem(text={Text("Report update")},onClick={menu=false;report(n.id)})
                     DropdownMenuItem(text={Text("Not interested")},onClick={menu=false;act(UpdateSignal.NotInterested,true)})
                 }
@@ -398,14 +447,14 @@ private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit
 
 @Composable
 private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSent:()->Unit){
-    val scope=rememberCoroutineScope();var value by remember{mutableStateOf("spam")};var busy by remember{mutableStateOf(false)}
+    val scope=rememberCoroutineScope();var value by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)}
     var error by remember{mutableStateOf<String?>(null)}
     AlertDialog(onDismissRequest={if(!busy)onClose()},title={Text("Report update")},text={
         Column{listOf("spam","harassment","inappropriate","scam","other").forEach{reason->Row(verticalAlignment=Alignment.CenterVertically){
             RadioButton(selected=value==reason,onClick={value=reason},enabled=!busy);Text(reason.replaceFirstChar(Char::uppercase))
         }};error?.let{Text(it)}}
     },dismissButton={TextButton(onClick=onClose,enabled=!busy){Text("Cancel")}},confirmButton={
-        TextButton(enabled=!busy,onClick={busy=true;scope.launch{
+        TextButton(enabled=!busy && value.isNotEmpty(),onClick={busy=true;scope.launch{
             reader.updateReport(id,value).onSuccess{onSent()}.onFailure{error="Report was not confirmed."};busy=false
         }}){Text("Send report")}
     })
