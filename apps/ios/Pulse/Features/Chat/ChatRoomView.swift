@@ -8063,8 +8063,8 @@ struct PulseEmojiBurstBubble: View {
     }
 }
 
-/// Visual-only reveal and recipient-controlled letter play. Plain message
-/// data remains readable on old clients and through normal copy/search.
+/// The covered view receives only the original art. A visual cover is not encryption;
+/// the canonical carrier and the separate detached-preview policy decide where it may appear.
 struct AnuxeveInteractiveMessage: View {
     let content: String
     let magic: Bool
@@ -8083,11 +8083,22 @@ struct AnuxeveInteractiveMessage: View {
     @State private var openingRequest: UUID?
     private var opening: Bool { openingRequest != nil }
     @State private var aperture: Double = 0
+    @State private var swipeTravel: Double = 0
+    @State private var ignoreTapUntil: TimeInterval = 0
+    private var trackingAperture: Double { reduced ? 0 : swipeTravel * (intensity == .gentle ? 0.18 : 0.66) }
+    private var shownAperture: Double { opening ? aperture : trackingAperture }
+    private func trackSwipe(_ fraction: Double) {
+        // SwiftUI's button and simultaneous drag can both finish on a release.
+        // An abandoned swipe must not fall through to the tap alternative.
+        if fraction > 0 || swipeTravel > 0 { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.20 }
+        swipeTravel = fraction
+    }
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
 
     private func reveal() {
         guard revealPhase == .active, !opening, !revealed else { return }
         revealSource = content
+        aperture = trackingAperture
         if reduced { revealed = true } else { openingRequest = UUID() }
     }
 
@@ -8095,22 +8106,24 @@ struct AnuxeveInteractiveMessage: View {
         revealSource = nil
         revealed = false
         openingRequest = nil
-        aperture = 0
+        aperture = 0; swipeTravel = 0; ignoreTapUntil = 0
     }
 
     var body: some View {
         if magic {
             VStack(alignment: .leading, spacing: 8) {
                 if !revealed || revealSource != content || revealPhase != .active {
-                    Button(action: reveal) {
+                    Button {
+                        if swipeTravel == 0, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { reveal() }
+                    } label: {
                         HStack(spacing: 12) {
-                            MagicApertureMark(progress: aperture)
+                            MagicApertureMark(progress: shownAperture)
                                 .frame(width: 37, height: 37)
                                 .accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 4) {
-                                MagicFrostInk(progress: aperture)
+                                MagicFrostInk(progress: shownAperture)
                                 Text("MAGIC REVEAL").font(.caption2.weight(.semibold)).tracking(1.5)
-                                Text(opening ? "Opening…" : showSwipe ? "Swipe across or tap to read" : "Tap to read")
+                                Text(opening ? "Opening…" : swipeTravel >= 1 ? "Release to reveal" : showSwipe ? "Swipe across or tap to read" : "Tap to read")
                                     .font(.caption)
                             }
                         }
@@ -8121,9 +8134,10 @@ struct AnuxeveInteractiveMessage: View {
                         .contentShape(Rectangle())
                     }.buttonStyle(.plain)
                     .accessibilityLabel("Reveal Magic message")
-                    .accessibilityValue(opening ? "Opening" : "Covered")
+                    .accessibilityValue(opening ? "Opening" : swipeTravel >= 1 ? "Release to reveal" : "Covered")
                     .accessibilityHint("Tap to read the message.")
-                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity, reveal: reveal)
+                    .magicRevealSwipe(enabled: showSwipe && revealPhase == .active && !opening, sensitivity: sensitivity,
+                                     progress: trackSwipe, reveal: reveal)
                     .disabled(revealPhase != .active || opening)
                     if !opening && revealPhase == .active {
                         Group {

@@ -43,24 +43,37 @@ enum MagicInputLease {
 private struct MagicRevealSwipe: ViewModifier {
     let enabled: Bool
     let sensitivity: MagicGestureSensitivity
+    let progress: (Double) -> Void
     let reveal: () -> Void
+    @GestureState private var tracking = false
 
+    private func fraction(_ travel: CGSize) -> Double {
+        let horizontal = abs(travel.width)
+        guard horizontal > 1.25 * abs(travel.height) else { return 0 }
+        return min(1, Double(horizontal / sensitivity.swipeDistance))
+    }
     func body(content: Content) -> some View {
         content
-            .simultaneousGesture(DragGesture(minimumDistance: 24).onEnded { value in
-                let horizontal = abs(value.translation.width)
-                if enabled, horizontal >= sensitivity.swipeDistance,
-                   horizontal > 1.25 * abs(value.translation.height) { reveal() }
-            }, including: enabled ? .all : .subviews)
-            // A preference change cancels an existing drag rather than
-            // completing it with a threshold different from the one reviewed.
+            .simultaneousGesture(DragGesture(minimumDistance:10)
+                .updating($tracking) { _, state, _ in state = true }
+                .onChanged { if enabled { progress(fraction($0.translation)) } }
+                .onEnded { value in
+                    let amount = fraction(value.translation)
+                    if enabled, amount >= 1 { progress(amount); reveal() }
+                    progress(0)
+                }, including: enabled ? .all : .subviews)
+            .onChange(of:tracking) { _, down in if !down { progress(0) } }
+            .onChange(of:enabled) { _, _ in progress(0) }
+            .onChange(of:sensitivity) { _, _ in progress(0) }
+            .onDisappear { progress(0) }
             .id("\(enabled):\(sensitivity.rawValue)")
     }
 }
 
 extension View {
-    func magicRevealSwipe(enabled: Bool, sensitivity: MagicGestureSensitivity, reveal: @escaping () -> Void) -> some View {
-        modifier(MagicRevealSwipe(enabled: enabled, sensitivity: sensitivity, reveal: reveal))
+    func magicRevealSwipe(enabled: Bool, sensitivity: MagicGestureSensitivity,
+                          progress: @escaping (Double) -> Void = { _ in }, reveal: @escaping () -> Void) -> some View {
+        modifier(MagicRevealSwipe(enabled:enabled,sensitivity:sensitivity,progress:progress,reveal:reveal))
     }
 }
 

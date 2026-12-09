@@ -12,7 +12,9 @@ import app.pulse.ui.LocalPulseHighContrast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.ui.composed
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -53,10 +55,15 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
     val aperture = remember(id, content, lifecycle) { Animatable(0f) }
     val reduced = LocalPulseReducedMotion.current || PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
+    val gestures by MagicGestureDeviceSettings.observe()
+    var travel by remember(id, content, lifecycle, gestures.swipe, gestures.sensitivity) { mutableFloatStateOf(0f) }
+    var openingFrom by remember(id, content, lifecycle) { mutableFloatStateOf(0f) }
+    val trackingAperture = if (reduced) 0f else travel * if (gentle) .18f else .66f
+    val shownAperture = if (opening) maxOf(aperture.value, openingFrom) else trackingAperture
     DisposableEffect(lifecycle, id, content) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { revealed = false; openingRequest = null }
+            if (!active) { revealed = false; openingRequest = null; travel = 0f; openingFrom = 0f }
         }
         lifecycle.addObserver(observer)
         onDispose {
@@ -71,15 +78,18 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
             aperture.snapTo(0f)
             return@LaunchedEffect
         }
-        if (!reduced) aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
+        if (!reduced) {
+            aperture.snapTo(openingFrom)
+            aperture.animateTo(1f, tween(if (gentle) 160 else 235, easing = CubicBezierEasing(.2f, .72f, .22f, 1f)))
+        }
         if (openingRequest === request && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             revealed = true
             openingRequest = null
         }
     }
-    val gestures by MagicGestureDeviceSettings.observe()
     val reveal: () -> Unit = {
         if (openingRequest == null && !revealed && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+            openingFrom = if (reduced) 0f else travel * if (gentle) .18f else .66f
             if (reduced) revealed = true else openingRequest = Any()
         }
     }
@@ -89,16 +99,17 @@ fun MagicGestureMessage(id: String, content: String, color: Color) {
                 .background(color.copy(alpha = .045f), RoundedCornerShape(12.dp))
                 .border(1.dp, color.copy(alpha = .25f), RoundedCornerShape(12.dp))
                 .clickable(enabled = active && !opening, role = Role.Button, onClickLabel = "Reveal message", onClick = reveal)
-                .semantics { stateDescription = if (opening) "Opening" else "Covered" }
-                .magicRevealSwipe(id, content, active && !opening && gestures.swipe, gestures.sensitivity, reveal)
+                .semantics { stateDescription = if (opening) "Opening" else if (travel >= 1f) "Release to reveal" else "Covered" }
+                .magicRevealSwipe(id, content, active && !opening && gestures.swipe, gestures.sensitivity, reveal,
+                    progress = { travel = it })
                 .padding(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                MagicAperture(color, aperture.value, Modifier.size(37.dp))
+                MagicAperture(color, shownAperture, Modifier.size(37.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    MagicFrostInk(aperture.value)
+                    MagicFrostInk(shownAperture)
                     Text("MAGIC REVEAL", color = color, fontSize = 11.sp, letterSpacing = 1.5.sp,
                         fontWeight = FontWeight.SemiBold)
-                    Text(if (opening) "Opening…" else if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
+                    Text(if (opening) "Opening…" else if (travel >= 1f) "Release to reveal" else if (gestures.swipe) "Swipe across or tap to read" else "Tap to read",
                         color = color.copy(alpha = .9f), fontSize = 12.sp)
                 }
             }
@@ -164,16 +175,38 @@ private fun Modifier.magicRevealSwipe(
     enabled: Boolean,
     sensitivity: MagicGestureSensitivity,
     onReveal: () -> Unit,
-): Modifier {
-    if (!enabled) return this
-    return pointerInput(id, content, sensitivity) {
+    progress: (Float) -> Unit = {},
+): Modifier = composed {
+    val commit by rememberUpdatedState(onReveal)
+    val preview by rememberUpdatedState(progress)
+    if (!enabled) this else pointerInput(id, content, sensitivity) {
         val threshold = sensitivity.swipeDp.dp.toPx()
-        var distance = 0f
-        detectHorizontalDragGestures(
-            onDragStart = { distance = 0f },
-            onDragCancel = { distance = 0f },
-            onDragEnd = { if (abs(distance) >= threshold) onReveal() },
-        ) { change, delta -> change.consume(); distance += delta }
+        try {
+            awaitEachGesture {
+                val first = awaitFirstDown(requireUnconsumed = false)
+                var horizontal = false
+                try {
+                    while (true) {
+                        val change = awaitPointerEvent().changes.singleOrNull()?.takeIf { it.id == first.id } ?: break
+                        if (change.isConsumed) break
+                        val delta = change.position - first.position
+                        val dx = abs(delta.x); val dy = abs(delta.y)
+                        if (!horizontal) {
+                            if (!change.pressed || (dy >= viewConfiguration.touchSlop && dy >= dx)) break
+                            if (dx < viewConfiguration.touchSlop || dx <= 1.25f * dy) continue
+                            horizontal = true
+                        }
+                        val amount = if (dx > 1.25f * dy) (dx / threshold).coerceIn(0f, 1f) else 0f
+                        preview(amount)
+                        change.consume()
+                        if (!change.pressed) {
+                            if (amount >= 1f) commit()
+                            break
+                        }
+                    }
+                } finally { preview(0f) }
+            }
+        } finally { preview(0f) }
     }
 }
 
