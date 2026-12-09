@@ -708,6 +708,27 @@ exposure, author/reposter concentration, or topic concentration, or
 drop a preferred language. This is not a measure of human preference,
 retrieval quality on live feeds, or staging capacity.
 
+### Independently labeled relevance proxy
+
+The external duplicate-question sandbox can compare the current combined
+scorer with the rules on exactly the same SQL candidate pool and cues.
+It reports paired wins/losses, top-ten target hits, and mean reciprocal
+rank at ten. It uses the same bounded comparison inventory and text limit.
+Run it only with the approved local benchmark file. The historical
+30-case equal-cue manifest has SHA-256
+`e4ff4a82c45b6d7b19045bc9e84df2548d7d6732ae04dff2588a4df603767eb1`.
+This is a related-post relevance check; it has no independently judged
+whole-feed usefulness, real follows, language preferences, or user
+exposure history. Results do not authorize release.
+
+On the pinned 30-case manifest, the current combined scorer found a
+known match in the top ten in 10 cases versus 8 for rules on the same
+pool. Mean reciprocal rank was 0.209 versus 0.113 (4 paired rank wins,
+1 loss, 25 ties). The simpler cue-specificity arm reached 15 top-ten
+hits and 0.393 on this same narrow proxy. The combined candidate is
+therefore not the best arm on this benchmark, and these results support
+neither dropping the safeguards nor promoting a different live ranker.
+
 ## Combined candidate: evidence gate for manual review
 
 `tools/updates_combined_acceptance.py --binding-sha256 REVIEWED_SHA

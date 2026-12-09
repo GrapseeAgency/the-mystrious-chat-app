@@ -9,6 +9,8 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
+	"sort"
 	"strings"
 	"testing"
 	"time"
@@ -58,6 +60,14 @@ type externalRankTotals struct {
 	EqualCueOnProbeWins    int
 	EqualCueOnProbeLosses  int
 	RecoveredTopTenTargets int
+	CombinedProxyCases     int
+	CombinedRulesHits      int
+	CombinedRulesRR10      float64
+	CombinedHits           int
+	CombinedRR10           float64
+	CombinedChanged        int
+	CombinedWins           int
+	CombinedLosses         int
 }
 
 func externalRankPlace(ids []string, target map[string]bool) float64 {
@@ -70,6 +80,28 @@ func externalRankPlace(ids []string, target map[string]bool) float64 {
 		}
 	}
 	return 0
+}
+
+// Run the real combined scorer on the same SQL pool and topic cues as
+// the baseline. Duplicate-question labels do not supply feed history,
+// follows, multilingual preferences, or full-page human judgments.
+func externalCombinedProxy(ctx context.Context, rows []updatesCandidate, first []string,
+	documents map[string]string, cues []string) ([]string, error) {
+	ranked := slices.Clone(rows)
+	sort.SliceStable(ranked, func(i, j int) bool {
+		if ranked[i].score != ranked[j].score {
+			return ranked[i].score > ranked[j].score
+		}
+		return ranked[i].seq > ranked[j].seq
+	})
+	input := updatesCombinedInput{Eligible: make(map[string]string), Cues: updatesCueInput{Terms: cues, Documents: make(map[string]string)}}
+	for _, id := range updatesExposurePool(first, ranked) {
+		input.Eligible[id] = ""
+		body := []rune(documents[id])
+		input.Cues.Documents[id] = string(body[:min(len(body), 1500)])
+	}
+	out, err := updatesCombinedSlate(ctx, first, input.verifiedRows(first, ranked), input)
+	return out.ids, err
 }
 
 // Uses actual candidate SQL and page assembly over isolated PostgreSQL. This
@@ -142,6 +174,14 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.EqualCueOnProbeWins += f.EqualCueOnProbeWins
 			s.EqualCueOnProbeLosses += f.EqualCueOnProbeLosses
 			s.RecoveredTopTenTargets += f.RecoveredTopTenTargets
+			s.CombinedProxyCases += f.CombinedProxyCases
+			s.CombinedRulesHits += f.CombinedRulesHits
+			s.CombinedRulesRR10 += f.CombinedRulesRR10
+			s.CombinedHits += f.CombinedHits
+			s.CombinedRR10 += f.CombinedRR10
+			s.CombinedChanged += f.CombinedChanged
+			s.CombinedWins += f.CombinedWins
+			s.CombinedLosses += f.CombinedLosses
 		}
 	}
 	for _, s := range stats {
@@ -155,12 +195,16 @@ func TestUpdatesExternalRankBenchmark(t *testing.T) {
 			s.GuardedCueRR10 /= float64(s.EqualCueCases)
 			s.EqualCueOnProbeRR10 /= float64(s.EqualCueCases)
 		}
+		if s.CombinedProxyCases != 0 {
+			s.CombinedRulesRR10 /= float64(s.CombinedProxyCases)
+			s.CombinedRR10 /= float64(s.CombinedProxyCases)
+		}
 		if s.SpecificityCases != 0 {
 			s.SpecificityRR10 /= float64(s.SpecificityCases)
 		}
 	}
 	b, err := json.Marshal(map[string]any{"inputSHA256": fmt.Sprintf("%x", sha256.Sum256(raw)), "rulesVersion": updatesRankVersion,
-		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "guardedCueVersion": updatesCueGuardedV2, "byDomain": stats})
+		"experimentalVersion": model.payloadID, "specificityVersion": "external-bm25-cues-v1", "retrievalVersion": "external-multi-cue-retrieval-v1", "equalCueVersion": "external-bm25-same-three-cues-v1", "guardedCueVersion": updatesCueGuardedV2, "combinedProxyVersion": updatesCombinedV1, "byDomain": stats})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -267,6 +311,28 @@ func runExternalRankCase(t *testing.T, db *sql.DB, n int, one externalRankCase, 
 		}
 		if one.EqualCueProbe {
 			out.EqualCueCases = 1
+			paired, err := externalCombinedProxy(ctx, rows, control, documents, one.Aliases)
+			if err != nil || len(paired) != len(control) {
+				t.Fatalf("combined paired rank: %v", err)
+			}
+			out.CombinedProxyCases = 1
+			out.CombinedRulesRR10 = externalRankPlace(control, target)
+			out.CombinedRR10 = externalRankPlace(paired, target)
+			if out.CombinedRulesRR10 > 0 {
+				out.CombinedRulesHits = 1
+			}
+			if out.CombinedRR10 > 0 {
+				out.CombinedHits = 1
+			}
+			if !slices.Equal(paired, control) {
+				out.CombinedChanged = 1
+			}
+			if out.CombinedRR10 > out.CombinedRulesRR10 {
+				out.CombinedWins = 1
+			}
+			if out.CombinedRR10 < out.CombinedRulesRR10 {
+				out.CombinedLosses = 1
+			}
 			var cueErr error
 			baselineCue, cueErr := selectUpdatesSlate(ctx, updatesRankWithSpecificity(rows, documents, one.Aliases), 10)
 			if cueErr != nil {
