@@ -254,8 +254,11 @@ func (s *server) runProfileTreeWorker(parent context.Context) {
 	}
 }
 func runProfileTreeMaintenance(ctx context.Context, db *sql.DB, args []string, out io.Writer) error {
+	return runProfileTreeMaintenanceInput(ctx, db, args, os.Stdin, out)
+}
+func runProfileTreeMaintenanceInput(ctx context.Context, db *sql.DB, args []string, in io.Reader, out io.Writer) error {
 	if len(args) != 1 {
-		return errors.New("expected status, tick, audit, or repair")
+		return errors.New("expected status, tick, audit, repair, or phenology-audit")
 	}
 	ready, err := profileTreeSchemaReady(ctx, db)
 	if err != nil {
@@ -276,11 +279,14 @@ func runProfileTreeMaintenance(ctx context.Context, db *sql.DB, args []string, o
 		fmt.Fprintf(out, "batches=%d\n", n)
 		return nil
 	}
-	if args[0] != "audit" && args[0] != "repair" {
+	if args[0] == "phenology-audit" && os.Getenv("ANUXEVE_PROFILE_TREE_PHENOLOGY_AUDIT") != "1" {
+		return errors.New("private phenology audit is disabled")
+	}
+	if args[0] != "audit" && args[0] != "repair" && args[0] != "phenology-audit" {
 		return errors.New("unknown Tree maintenance mode")
 	}
 	// An operator can point at one stream, but need not put the account id in command-line history.
-	data, err := io.ReadAll(io.LimitReader(os.Stdin, 258))
+	data, err := io.ReadAll(io.LimitReader(in, 258))
 	who := strings.TrimSpace(string(data))
 	if err != nil || len(data) > 257 || who == "" || len(who) > 256 || strings.ContainsAny(who, "\x00\r\n\t ") {
 		return errors.New("expected one account identifier on stdin")
@@ -288,6 +294,13 @@ func runProfileTreeMaintenance(ctx context.Context, db *sql.DB, args []string, o
 	var enabled bool
 	if err = db.QueryRowContext(ctx, "SELECT enabled FROM profile_tree_v1.clock WHERE singleton").Scan(&enabled); err != nil || !enabled {
 		return errors.New("Tree permit is inactive")
+	}
+	if args[0] == "phenology-audit" {
+		if _, err := profileTreePhenologyReview(ctx, db, who); err != nil {
+			return errors.New("phenology could not be verified; no state was changed")
+		}
+		fmt.Fprintf(out, "phenologyVerified=true model=%d\n", treePhenologyVersion)
+		return nil
 	}
 	if args[0] == "audit" {
 		ok, err := profileTreeAudit(ctx, db, who)

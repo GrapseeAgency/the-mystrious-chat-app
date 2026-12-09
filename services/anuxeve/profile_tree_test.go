@@ -664,6 +664,33 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if ok, e := profileTreeAudit(ctx, db, owner); e != nil || !ok {
 		t.Fatalf("95-day replay mismatch: %v", e)
 	}
+	t.Setenv("ANUXEVE_PROFILE_TREE_PHENOLOGY_AUDIT", "")
+	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
+		t.Fatal("private companion ran without explicit review gate")
+	}
+	t.Setenv("ANUXEVE_PROFILE_TREE_PHENOLOGY_AUDIT", "1")
+	p95, e := profileTreePhenologyReview(ctx, db, owner)
+	if e != nil || p95.day != 95 || len(p95.wood) != len(spring.Stems) {
+		t.Fatal("private companion did not cover real closed ledger", e)
+	}
+	var auditOutput bytes.Buffer
+	if e := runProfileTreeMaintenanceInput(ctx, db, []string{"phenology-audit"}, strings.NewReader(owner+"\n"), &auditOutput); e != nil || auditOutput.String() != "phenologyVerified=true model=2\n" {
+		t.Fatal("private CLI did not produce the exact redacted proof", e)
+	}
+	auditOutput.Reset()
+	if e := runProfileTreeMaintenanceInput(ctx, db, []string{"phenology-audit"}, strings.NewReader(owner+" "+stranger), &auditOutput); e == nil || auditOutput.Len() != 0 {
+		t.Fatal("private CLI accepted ambiguous scope")
+	}
+	again, e := profileTreePhenologyReview(ctx, db, owner)
+	if e != nil || !reflect.DeepEqual(p95, again) {
+		t.Fatal("private phenology reconstruction drifted", e)
+	}
+	if _, e = profileTreePhenologyReview(ctx, db, stranger); e == nil {
+		t.Fatal("unenrolled account accepted")
+	}
+	if _, current := read(owner, 200); current != endBytes {
+		t.Fatal("phenology review changed v1 owner bytes")
+	}
 	if _, _, e := profileTreeAdvance(ctx, db, owner, 30, true); e == nil {
 		t.Fatal("partial replay rewound committed history")
 	}
@@ -675,6 +702,9 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	exec("UPDATE profile_tree_v1.checkpoint SET checksum=decode(repeat('00',32),'hex') WHERE owner=$1", owner)
 	if _, _, e := profileTreeAdvance(ctx, db, owner, 10, false); e == nil {
 		t.Fatal("wrong snapshot checksum accepted")
+	}
+	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
+		t.Fatal("private audit accepted corrupted v1 checkpoint")
 	}
 	// The visitor cannot use or observe even an unreadable/missing owner state.
 	_, v1 := read(viewer, 200)
@@ -735,6 +765,9 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if rb.Body.String() != v2 {
 		t.Fatal("restricted visitor role diverged")
 	}
+	if _, e := profileTreePhenologyReview(ctx, separatePool, owner); e == nil {
+		t.Fatal("restricted visitor role read private phenology")
+	}
 	separatePool.Close()
 	// A broken grant must refuse to serve, rather than silently reading with the application's broader identity.
 	exec("GRANT SELECT(secret) ON profile_tree_v1.stream TO anuxeve_tree_visitor_v1")
@@ -751,6 +784,9 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	exec("UPDATE profile_tree_v1.clock SET enabled=false")
 	read(owner, 404)
 	read(viewer, 404)
+	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
+		t.Fatal("private audit bypassed disabled data permit")
+	}
 	for j := 0; j < 12; j++ {
 		c := fmt.Sprintf("unknown-pause-%d", j)
 		exec("INSERT INTO messages(id,client_id,room_id,sender_id,body) VALUES($1,$1,'lab-room',$2,'private')", c, owner)
@@ -772,6 +808,10 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	}
 	if ok, e := profileTreeAudit(ctx, db, owner); e != nil || !ok {
 		t.Fatal("interrupted input did not replay exactly", e)
+	}
+	p98, e := profileTreePhenologyReview(ctx, db, owner)
+	if e != nil || p98.day != 98 || p98.care != p95.care || !reflect.DeepEqual(p98.wood, p95.wood) {
+		t.Fatal("read-only companion charged paused observation days", e)
 	}
 	_, v2 = read(viewer, 200)
 	// Scrub pseudonymous peer tokens, even when the other party deletes their own account separately.
@@ -806,6 +846,10 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, _, e := profileTreeAdvance(ctx, db, owner, 5, false); !errors.Is(e, sql.ErrNoRows) {
 		t.Fatal("erased worker resurrected")
 	}
+	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
+		t.Fatal("erasure did not withdraw private phenology audit")
+	}
+	t.Log("private phenology: exact 95-day owner ledger replay twice; old owner bytes unchanged; bad checksum, unenrolled owner, permit-off, erasure and restricted visitor denied; 3 unobserved warm days froze the private leaf state")
 	if len(samples) != 96 {
 		t.Fatal("daily renderer sequence missing")
 	}

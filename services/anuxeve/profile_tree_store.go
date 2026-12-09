@@ -14,9 +14,9 @@ import (
 
 // Calendar dates are explicit, versioned and common to this scene. In particular they are NOT derived from
 // an owner's IP, country, device clock, or time zone. The visitor cannot even read the owner ledger.
-func profileTreeReduce(ctx context.Context, tx *sql.Tx, owner string, key []byte, planted, base, end int, t profileTreeState) (profileTreeState, error) {
-	if end < base || base < planted-1 || t.Day != base-planted+1 {
-		return t, errors.New("bad Tree cursor")
+func profileTreeClosedPage(ctx context.Context, tx *sql.Tx, owner string, base, end int, visit func(treeClosedDay) error) error {
+	if end < base {
+		return errors.New("invalid Tree interval")
 	}
 	rows, err := tx.QueryContext(ctx, `SELECT p.day,p.season,
    EXISTS(SELECT 1 FROM profile_tree_v1.pause_window z WHERE z.generation>(SELECT gate_at_planting FROM profile_tree_v1.stream WHERE owner=$1) AND p.day BETWEEN z.first_day AND z.last_day),
@@ -25,38 +25,45 @@ func profileTreeReduce(ctx context.Context, tx *sql.Tx, owner string, key []byte
    FROM profile_tree_v1.phenology p LEFT JOIN profile_tree_v1.input_day d ON d.owner=$1 AND d.day=p.day
    WHERE p.day>$2 AND p.day<=$3 GROUP BY p.day,p.season ORDER BY p.day`, owner, base, end)
 	if err != nil {
-		return t, err
+		return err
 	}
 	defer rows.Close()
 	next := base + 1
 	for rows.Next() {
-		var day int
-		var season string
-		var a profileTreeInput
+		var d treeClosedDay
 		var interrupted bool
-		if err = rows.Scan(&day, &season, &interrupted, &a.Stories, &a.Friends, &a.Messages); err != nil {
-			return t, err
+		if err = rows.Scan(&d.day, &d.season, &interrupted, &d.input.Stories, &d.input.Friends, &d.input.Messages); err != nil {
+			return err
 		}
-		if day != next {
-			return t, errors.New("missing Tree calendar interval")
+		if d.day != next {
+			return errors.New("missing Tree calendar interval")
 		}
-		if interrupted {
-			err = t.advanceUnobserved(key, season)
-		} else {
-			err = t.advance(key, season, a)
-		}
-		if err != nil {
-			return t, err
+		d.observed = !interrupted
+		if err = visit(d); err != nil {
+			return err
 		}
 		next++
 	}
 	if err = rows.Err(); err != nil {
-		return t, err
+		return err
 	}
 	if next != end+1 {
-		return t, errors.New("incomplete Tree season series")
+		return errors.New("incomplete Tree season series")
 	}
-	return t, nil
+	return nil
+}
+func profileTreeApplyClosedDay(t *profileTreeState, key []byte, d treeClosedDay) error {
+	if !d.observed {
+		return t.advanceUnobserved(key, d.season)
+	}
+	return t.advance(key, d.season, d.input)
+}
+func profileTreeReduce(ctx context.Context, tx *sql.Tx, owner string, key []byte, planted, base, end int, t profileTreeState) (profileTreeState, error) {
+	if end < base || base < planted-1 || t.Day != base-planted+1 {
+		return t, errors.New("bad Tree cursor")
+	}
+	err := profileTreeClosedPage(ctx, tx, owner, base, end, func(d treeClosedDay) error { return profileTreeApplyClosedDay(&t, key, d) })
+	return t, err
 }
 
 // A bounded, retryable private worker, not an HTTP endpoint. Crash before commit cannot mutate wood or spend a day twice.

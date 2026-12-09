@@ -41,6 +41,8 @@ cd "$service"
 if [[ -n "${TREE_EXPORT_DIR:-}" ]];then
   [[ -d "$TREE_EXPORT_DIR" && ! -e "$TREE_EXPORT_DIR/daily-organ-frames.json" ]] || exit 2
   (set -C; cat "$run/organ-frames.json" > "$TREE_EXPORT_DIR/daily-organ-frames.json")
+  [[ -f "$run/synthetic-phenology-v2.json" && ! -e "$TREE_EXPORT_DIR/synthetic-phenology-v2.json" ]] || exit 2
+  (set -C; cat "$run/synthetic-phenology-v2.json" > "$TREE_EXPORT_DIR/synthetic-phenology-v2.json")
 fi
 "$TREE_PGBIN/dropdb" tree_engine_disposable
 res=$("$TREE_PGBIN/psql" -XAt -c "SELECT count(*) FROM pg_database WHERE datname='tree_engine_disposable'")
