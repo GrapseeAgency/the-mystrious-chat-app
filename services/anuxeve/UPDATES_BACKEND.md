@@ -541,6 +541,32 @@ page. Following, explicit topics, saved activity, audience restrictions,
 invalid sessions, stale preference revisions and opt-out caused the gate to reject. This measures one
 constructed diversity case, not what people would prefer.
 
+## Repeat exposure on refresh (shadow only)
+
+Select `repeat-exposure-v1` with the existing cue shadow variant and a
+positive sample basis. This does not change serving or create impressions.
+The comparison starts from the same eligible candidate pool and prioritizes
+the existing first-page items within a read cap of 96. One bounded read
+checks the current session, preferences and both measurement/personalization
+opt-ins. It rechecks public-original eligibility and uses only this
+viewer's acknowledged impressions from earlier snapshots within 48 hours
+and after their last reset. It ignores saves and Nods, deduplicates
+snapshots, and reads no bodies or raw client claims.
+
+The scorer subtracts at most 2.25 points, weighting exposures in the
+last 18 hours more than older ones. Existing duplicate and author controls
+still assemble the page. If the new page does not reduce recent repeats,
+is shorter, or loses language coverage (first five or first ten) or
+distinct authors, the comparison retains the original order. The only
+new telemetry is the aggregate count of penalized posts in each top ten.
+
+The disposable signed-receipt fixture reduced the first-ten repeat count
+from three to one over the same 12 eligible candidates, with no extra
+snapshots or impressions. Receipt retries, another viewer, the current
+snapshot, old impressions, saved posts, access withdrawal, and opt-out
+could not wrongly influence the comparison. This is controlled behavior
+evidence, not independent feed preference or production latency evidence.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate

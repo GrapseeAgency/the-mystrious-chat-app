@@ -19,7 +19,7 @@ type updatesCueInput struct {
 
 func (s *server) configureUpdatesCueShadow(basis, variant string) {
 	s.updatesCueShadow, s.updatesCueShadowVariant = nil, ""
-	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 {
+	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 && variant != updatesRepeatExposureV1 {
 		return
 	}
 	s.updatesCueShadow = newUpdatesRankShadow(basis)
@@ -30,7 +30,7 @@ func (s *server) configureUpdatesCueShadow(basis, variant string) {
 
 func (s *server) cueShadowVariant() string {
 	switch s.updatesCueShadowVariant {
-	case updatesCueUnicodeV3, updatesColdStartV1:
+	case updatesCueUnicodeV3, updatesColdStartV1, updatesRepeatExposureV1:
 		return s.updatesCueShadowVariant
 	}
 	return updatesCueSpecificityV1
@@ -110,6 +110,7 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 		return
 	}
 	sessionHash := hashToken(bearer(r))
+	asOf := time.Now() // capture before the worker can observe a newer receipt
 	candidates := append([]updatesCandidate(nil), rows...)
 	first := append([]string(nil), baseline[:min(len(baseline), updatesRankShadowDepth)]...)
 	go func() {
@@ -134,6 +135,24 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 			}
 			return candidates[i].seq > candidates[j].seq
 		})
+		if s.cueShadowVariant() == updatesRepeatExposureV1 {
+			pool := updatesExposurePool(first, candidates)
+			units, err := s.loadUpdatesExposure(ctx, owner, sessionHash, epoch, snapshot, asOf, pool)
+			if err != nil {
+				shadow.unfinished()
+				return
+			}
+			if len(units) == 0 {
+				return
+			}
+			result, err := updatesSelectExposureSlate(ctx, first, candidates, units)
+			if err != nil {
+				shadow.unfinished()
+				return
+			}
+			shadow.recordWithExposure(first, result, candidates, updatesExposureCount(first, units), updatesExposureCount(result, units))
+			return
+		}
 		count := min(len(candidates), updatesCueDocumentLimit)
 		ids := make([]string, 0, count)
 		for _, row := range candidates[:count] {
