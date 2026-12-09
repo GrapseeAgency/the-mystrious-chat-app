@@ -7,15 +7,44 @@ import UIKit
     fileprivate init(_ value: ProfileTreeConsent) { self.value = value }
 }
 
+// Lazily issued for one installed frame, not one scope. No retained state survives a compatible replacement.
+@MainActor final class ProfileTreeFrameLifetime {
+    private(set) var isLive = true
+    private var callbacks: [UUID: @MainActor () -> Void] = [:]
+    fileprivate init() {}
+    func onRetirement(_ action: @escaping @MainActor () -> Void) -> (@MainActor () -> Void)? {
+        guard isLive else { return nil }
+        let key = UUID(); callbacks[key] = action
+        return { [weak self] in _ = self?.callbacks.removeValue(forKey: key) }
+    }
+    fileprivate func retire() {
+        guard isLive else { return }
+        isLive = false
+        let pending = Array(callbacks.values); callbacks.removeAll()
+        for callback in pending { callback() }
+    }
+}
+
 // No durable store or user activity. A lost withdrawal ACK must not reopen a different local window.
 @MainActor private enum ProfileTreeProcessFence {
     struct Subject: Hashable { let gateway: String, subject: String }
     static private(set) var epoch = UUID()
     static private var withdrawing: [Subject: UUID] = [:]
+    private static var displays: [ObjectIdentifier: ProfileTreeFrameLifetime] = [:]
+    static func arm(_ ticket: UUID, _ subject: Subject) -> ProfileTreeFrameLifetime? {
+        guard canShow(ticket,subject) else { return nil }
+        let watch = ProfileTreeFrameLifetime(); displays[ObjectIdentifier(watch)] = watch; return watch
+    }
+    static func retire(_ watch: ProfileTreeFrameLifetime) {
+        displays.removeValue(forKey: ObjectIdentifier(watch)); watch.retire()
+    }
     static func canShow(_ ticket: UUID, _ subject: Subject) -> Bool { epoch == ticket && withdrawing[subject] == nil }
     static func withdraw(_ ticket: UUID, _ subject: Subject) -> UUID? {
         guard epoch == ticket else { return nil }
-        epoch = UUID(); withdrawing[subject] = epoch; return epoch
+        let next = UUID(); epoch = next; withdrawing[subject] = next
+        let old = Array(displays.values); displays.removeAll()
+        for watch in old { watch.retire() }
+        return next
     }
     static func confirmed(_ subject: Subject, _ stamp: UUID) {
         if withdrawing[subject] == stamp { withdrawing.removeValue(forKey: subject) }
@@ -85,6 +114,7 @@ private enum ProfileTreeTransport {
     private var frameTicket = UUID(), consentTicket = UUID()
     private var reviewed: ProfileTreeConsentReview?, visible: ProfileTreeFrame?
     private var deadline: ContinuousClock.Instant?
+    private var lifetime: ProfileTreeFrameLifetime?
     private var expiry: Task<Void,Never>?, observer: NSObjectProtocol?
 
     fileprivate init?(client: PulseAPIClient, subject: String, current: @escaping @MainActor () -> Bool) {
@@ -103,11 +133,21 @@ private enum ProfileTreeTransport {
     }
     deinit {
         expiry?.cancel()
+        if let watch = lifetime { Task { @MainActor in ProfileTreeProcessFence.retire(watch) } }
         if let observer { NotificationCenter.default.removeObserver(observer) }
     }
 
     private var current: Bool { !closed && processEpoch == ProfileTreeProcessFence.epoch && isCurrent() }
-    private func clearFrame() { expiry?.cancel(); expiry = nil; visible = nil; deadline = nil }
+    private func retireLifetime() {
+        let previous = lifetime; lifetime = nil
+        if let previous { ProfileTreeProcessFence.retire(previous) }
+    }
+    private func clearFrame() { expiry?.cancel(); expiry = nil; visible = nil; deadline = nil; retireLifetime() }
+    func currentFrameLifetime() -> ProfileTreeFrameLifetime? {
+        guard currentFrame() != nil else { return nil }
+        if lifetime == nil { lifetime = ProfileTreeProcessFence.arm(processEpoch,displaySubject) }
+        return lifetime?.isLive == true ? lifetime : nil
+    }
     func invalidate() { frameTicket = UUID(); consentTicket = UUID(); reviewed = nil; clearFrame() }
     func close() {
         guard !closed else { return }
@@ -185,7 +225,10 @@ private enum ProfileTreeTransport {
             let end = start.advanced(by: .milliseconds(ttl))
             let next = try await ProfileTreeTransport.validate(data, visitor: subject != client.userId)
             guard current, !withdrawn, ProfileTreeProcessFence.canShow(processEpoch, displaySubject), frameTicket == id, !Task.isCancelled, clock.now < end else { throw ProfileTreeAccessError.notConfirmed }
-            if visible.map({ next.canInterpolate(from: $0) }) != true { clearFrame() }
+            if visible.map({ next.canInterpolate(from: $0) }) != true { clearFrame() } else { retireLifetime() }
+            // A synchronous retirement handler can close this handle or withdraw a grant.
+            guard current, !withdrawn, frameTicket == id, !Task.isCancelled, clock.now < end,
+                  ProfileTreeProcessFence.canShow(processEpoch, displaySubject) else { throw ProfileTreeAccessError.notConfirmed }
             expiry?.cancel(); visible = next; deadline = end
             expiry = Task { @MainActor [weak self] in
                 do { try await Task.sleep(until: end, clock: .continuous) } catch { return }

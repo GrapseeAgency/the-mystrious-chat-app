@@ -18,6 +18,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -40,13 +43,25 @@ private object TreeProcessFence {
     data class Subject(val gateway: String, val subject: String)
     private var epoch = UUID.randomUUID()
     private val withdrawing = HashMap<Subject,UUID>()
+    // Empty unless an explicitly requested, authenticated frame was actually admitted for display.
+    private val displays = mutableSetOf<MutableStateFlow<Boolean>>()
+    @Synchronized fun arm(ticket: UUID, key: Subject): MutableStateFlow<Boolean>? =
+        if (canShow(ticket,key)) MutableStateFlow(true).also { displays.add(it) } else null
+    fun retire(watch: MutableStateFlow<Boolean>) {
+        synchronized(this) { displays.remove(watch) }
+        watch.value = false
+    }
     @Synchronized fun stamp() = epoch
     @Synchronized fun canShow(ticket: UUID, key: Subject) = ticket == epoch && key !in withdrawing
-    @Synchronized fun withdraw(ticket: UUID, key: Subject): UUID? {
-        if (ticket != epoch) return null
-        epoch = UUID.randomUUID()
-        withdrawing[key] = epoch
-        return epoch
+    fun withdraw(ticket: UUID, key: Subject): UUID? {
+        val (stamp, retired) = synchronized(this) {
+            if (ticket != epoch) return null
+            epoch = UUID.randomUUID(); withdrawing[key] = epoch
+            epoch to displays.toList().also { displays.clear() }
+        }
+        // The process epoch is already fenced. Do not resume collectors under the process lock.
+        retired.forEach { it.value = false }
+        return stamp
     }
     @Synchronized fun confirmed(key: Subject, stamp: UUID) {
         if (withdrawing[key] == stamp) withdrawing.remove(key)
@@ -93,6 +108,7 @@ internal class NativeProfileTreeAccess private constructor(
     private var reviewed: ProfileTreeConsent?=null
     private var frame: ProfileTreeFrame?=null
     private var deadline=0L
+    private var lifetime: MutableStateFlow<Boolean>? = null
 
     // Strict by design: even a transient pause (including a different activity) retires this handle.
     // The next foreground appearance must request a new binding and a new review.
@@ -107,7 +123,16 @@ internal class NativeProfileTreeAccess private constructor(
     }
 
     private fun current(): Boolean = try { !closed && processEpoch == TreeProcessFence.stamp() && identityAndSurfaceCurrent() } catch (_:Exception){ false }
-    private fun clearFrame() { expiry?.cancel(); expiry=null; frame=null; deadline=0 }
+    private fun retireLifetime() {
+        val previous = lifetime; lifetime = null
+        if (previous != null) TreeProcessFence.retire(previous)
+    }
+    private fun clearFrame() { expiry?.cancel(); expiry=null; frame=null; deadline=0; retireLifetime() }
+    @Synchronized override fun currentFrameLifetime(): StateFlow<Boolean>? {
+        if (currentFrame() == null) return null
+        val watch = lifetime ?: TreeProcessFence.arm(processEpoch, displaySubject)?.also { lifetime = it } ?: return null
+        return if (watch.value) watch.asStateFlow() else null
+    }
     @Synchronized override fun invalidate() {
         ticket=UUID.randomUUID(); reviewTicket=UUID.randomUUID(); reviewed=null; clearFrame()
     }
@@ -210,7 +235,8 @@ internal class NativeProfileTreeAccess private constructor(
             val until=start+(packet.ttl ?: throw Rejected())
             synchronized(this){
                 if(ticket!=id || !current() || withdrawn || !TreeProcessFence.canShow(processEpoch,displaySubject) || now()>=until)throw Rejected()
-                if(frame?.let(candidate::canInterpolateFrom)!=true)clearFrame()
+                if(frame?.let(candidate::canInterpolateFrom)!=true)clearFrame() else retireLifetime()
+                if(ticket!=id || !current() || withdrawn || !TreeProcessFence.canShow(processEpoch,displaySubject) || now()>=until)throw Rejected()
                 expiry?.cancel();frame=candidate;deadline=until
                 expiry=timers.launch{delay((until-now()).coerceAtLeast(0));synchronized(this@NativeProfileTreeAccess){
                     if(deadline==until && frame===candidate)clearFrame()

@@ -3,45 +3,22 @@ package app.pulse.android.mirror
 import android.view.Choreographer
 import androidx.annotation.MainThread
 import app.pulse.domain.repository.ProfileTreeAccess
-import app.pulse.protocol.TreeStem
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicReference
-import kotlin.math.abs
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
-
-internal data class PerchVector(val x: Double, val y: Double, val z: Double) {
-    fun dot(b: PerchVector) = x*b.x + y*b.y + z*b.z
-    fun advanced(d: PerchVector, s: Double) = PerchVector(x+d.x*s,y+d.y*s,z+d.z*s)
-    fun unit() = x.isFinite() && y.isFinite() && z.isFinite() && abs(dot(this)-1) < 1e-5
-    fun finite() = x.isFinite() && y.isFinite() && z.isFinite()
-}
-internal data class DeformedPerch(val center: PerchVector, val tangent: PerchVector, val outward: PerchVector)
-internal data class OrdinaryBirdStill(val mark: String, val feetCenter: PerchVector, val xTangent: PerchVector, val yOutward: PerchVector) {
-    // Logical roles only. An unreleased/missing ordinary asset is not substituted with another variant.
-    val assetRole get() = "anuxeve.avifauna.ordinary.v1"
-    val clip get() = "perch_idle"
-    val seconds get() = 0.0
-}
-
-/** No art is mounted here. A future approved renderer resolves sockets on its currently presented wood;
- * return null unless scene, grant scope and ordered rest wood agree, deformation is current, and the
- * approved ordinary bird fits this radius/tilt/grip. No juvenile fallback or guessed dimensions. */
-internal interface ProfileBirdRenderer {
-    fun matchesWood(sceneKey: String, scopeKey: String, orderedWood: List<TreeStem>): Boolean
-    fun ordinaryGrip(stemKey: String, along: Double, azimuthRad: Double, radiusM: Double): DeformedPerch?
-    // Atomic replacement only; no old-only key, retained image, arrival, departure or crossfade.
-    // In RH glTF the registered feet-center root has local +X tangent, +Y outward, forward -Z.
-    fun replaceOrdinaryStills(birds: List<OrdinaryBirdStill>)
-    // Also remove retained instances, pending presentation work, and the last presented bird pixels.
-    fun clearImmediately()
-}
 
 @MainThread
 internal class ProfileResidentBirds(
@@ -49,29 +26,47 @@ internal class ProfileResidentBirds(
     private var audience: (() -> UUID)?,
     private var openAccess: ((revision: () -> UUID?) -> ProfileTreeAccess?)?,
 ) : AutoCloseable, Choreographer.FrameCallback {
+    private val owner = Any()
     private val revision = AtomicReference<UUID?>(null)
     private var frameSource: ProfileTreeAccess? = null
     private var request: Job? = null
+    // Non-immediate dispatch: do not run renderer code inside a transport lock. The read-only lifetime
+    // itself becomes false synchronously and every final submission rechecks it, even before dispatch.
+    private val ui = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private var loss: Job? = null
+    private var lifetime: StateFlow<Boolean>? = null
     private val vsync = Choreographer.getInstance()
+    private var scheduled = false
+    private var geometryDirty = false
 
-    /** Explicit, foreground read only. Never reads or writes enrollment. The existing release gate remains authoritative. */
+    init { renderer?.attach(owner, ::scheduleLocal, ::invalidate) }
+
+    /** Explicit foreground read; never enrolls, implicitly renews, or attempts to fetch for a wood change. */
     suspend fun refresh() = withContext(Dispatchers.Main.immediate) {
         invalidate()
         val epoch = audience?.invoke() ?: return@withContext
-        if (permit?.invoke() != true) return@withContext
+        if (renderer?.owns(owner) != true || permit?.invoke() != true) return@withContext
         val readAudience = audience ?: return@withContext
-        val visit = UUID.randomUUID()
-        revision.set(visit)
-        // The transport may ask for this revision off the main thread. Only atomic/StateFlow reads here.
+        val visit = UUID.randomUUID(); revision.set(visit)
         val source = openAccess?.invoke { if (readAudience() == epoch) revision.get() else null }
         if (source == null) { invalidate(); return@withContext }
         frameSource = source
-        coroutineScope {
+        supervisorScope {
             val task = async(start = CoroutineStart.LAZY) { source.refreshFrame() }
             request = task
             try {
                 task.await(); currentCoroutineContext().ensureActive()
-                if (frameSource === source && revision.get() == visit && readAudience() == epoch && permit?.invoke() == true) draw()
+                if (frameSource !== source || revision.get() != visit) return@supervisorScope
+                val life = source.currentFrameLifetime()
+                if (readAudience() != epoch || permit?.invoke() != true || renderer?.owns(owner) != true || life?.value != true) {
+                    invalidate(); return@supervisorScope
+                }
+                lifetime = life
+                loss = ui.launch {
+                    life.first { !it }
+                    if (frameSource === source && lifetime === life && revision.get() == visit) invalidate()
+                }
+                draw()
             } catch (e: kotlinx.coroutines.CancellationException) {
                 if (frameSource === source) invalidate()
                 throw e
@@ -81,43 +76,40 @@ internal class ProfileResidentBirds(
         }
     }
 
-    override fun doFrame(frameTimeNanos: Long) = draw()
+    private fun scheduleLocal() { geometryDirty = true; scheduleTick() }
+    private fun scheduleTick() {
+        if (!scheduled && lifetime?.value == true && renderer?.owns(owner) == true) {
+            scheduled = true; vsync.postFrameCallback(this)
+        }
+    }
+    override fun doFrame(frameTimeNanos: Long) {
+        scheduled = false
+        if (geometryDirty) { geometryDirty = false; draw() }
+        else if (renderer?.retainedIsCurrent(owner) == true) scheduleTick()
+    }
 
     private fun draw() {
-        vsync.removeFrameCallback(this)
         val sink = renderer ?: return
-        val source = frameSource
-        val frame = if (permit?.invoke() == true) source?.currentFrame() else null
-        if (frame == null) { invalidate(); return }
-        if (frame.birds.isEmpty() || !sink.matchesWood(frame.sceneKey,frame.scopeKey,frame.stems)) {
-            sink.clearImmediately(); return
+        val source = frameSource; val life = lifetime; val visit = revision.get()
+        val frame = if (sink.owns(owner) && life?.value == true && permit?.invoke() == true) source?.currentFrame() else null
+        if (frame == null || source == null || life == null || visit == null) { invalidate(); return }
+        sink.stage(owner,frame) {
+            sink.owns(owner) && revision.get() == visit && lifetime === life && life.value && frameSource === source &&
+                permit?.invoke() == true && source.currentFrame() != null && life.value
         }
-        val wood = frame.stems.associateBy { it.key }
-        val result = ArrayList<OrdinaryBirdStill>(frame.birds.size)
-        for (m in frame.birds) {
-            val stem = wood[m.stem]
-            if (m.kind != "resident-bird" || stem == null) { sink.clearImmediately(); return }
-            val r = stem.baseRadiusM + m.mount.along*(stem.tipRadiusM-stem.baseRadiusM)
-            if (!r.isFinite() || r <= 0) { sink.clearImmediately(); return }
-            val p = sink.ordinaryGrip(stem.key,m.mount.along,m.mount.azimuthRad,r) ?: continue
-            if (!p.center.finite() || !p.tangent.unit() || !p.outward.unit() || abs(p.tangent.dot(p.outward)) > 1e-5) continue
-            val feet = p.center.advanced(p.outward,r)
-            if (feet.finite()) result.add(OrdinaryBirdStill(m.key,feet,p.tangent,p.outward))
-        }
-        // Socket resolution does not extend a grant. Never present a result from a replaced frame.
-        if (permit?.invoke() != true || source?.currentFrame() !== frame || result.isEmpty()) {
-            sink.clearImmediately(); return
-        }
-        sink.replaceOrdinaryStills(result)
-        // A synchronous renderer may dispose this binding while accepting a batch.
-        if (frameSource === source && revision.get() != null) vsync.postFrameCallback(this)
+        // While pixels/work survive, poll only Boolean authorization/wood identity. No geometry pass for
+        // a static tree, and no polling at all for hidden/unfitted/unreleased content.
+        if (sink.hasPixelsOrWork(owner)) scheduleTick()
     }
 
     fun invalidate() {
-        revision.set(null); vsync.removeFrameCallback(this)
+        revision.set(null); vsync.removeFrameCallback(this); scheduled = false; geometryDirty = false
+        loss?.cancel(); loss = null; lifetime = null
         request?.cancel(); request = null
-        frameSource?.close(); frameSource = null
-        renderer?.clearImmediately()
+        val source = frameSource; frameSource = null
+        renderer?.revoke(owner); source?.close()
     }
-    override fun close() { invalidate(); renderer = null; permit = null; audience = null; openAccess = null }
+    override fun close() {
+        invalidate(); renderer?.detach(owner); renderer = null; permit = null; audience = null; openAccess = null; ui.cancel()
+    }
 }

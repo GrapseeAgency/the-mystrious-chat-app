@@ -1,100 +1,94 @@
 import UIKit
-import simd
-
-struct DeformedPerch {
-    let center, tangent, outward: SIMD3<Double>
-}
-struct OrdinaryBirdStill {
-    let mark: String
-    let feetCenter, xTangent, yOutward: SIMD3<Double>
-    var assetRole: String { "anuxeve.avifauna.ordinary.v1" }
-    var clip: String { "perch_idle" }
-    var seconds: Double { 0 }
-}
-
-/// Sampling happens on already-deformed, currently presented wood. Return nil unless the approved
-/// ordinary bird fits the actual radius, tilt and grip. No guessed measurements or juvenile fallback.
-@MainActor protocol ProfileBirdRenderer: AnyObject {
-    func matchesWood(sceneKey: String, scopeKey: String, orderedWood: [ProfileTreeStem]) -> Bool
-    func ordinaryGrip(stemKey: String, along: Double, azimuthRad: Double, radiusM: Double) -> DeformedPerch?
-    /// Atomic replacement only, ordinary idle t=0. Feet center +X tangent, +Y outward, forward -Z.
-    /// Never animate an old-only mark or retain pixels across grants.
-    func replaceOrdinaryStills(_ birds: [OrdinaryBirdStill])
-    func clearImmediately()
-}
 
 @MainActor final class ProfileResidentBirds: NSObject {
-    private weak var renderer: ProfileBirdRenderer?
+    private var renderer: ProfileBirdRenderer?
     private var permit: (@MainActor () -> Bool)?, audience: (@MainActor () -> UUID)?
     private var openAccess: (@MainActor (@escaping @MainActor () -> UUID?) -> NativeProfileTreeAccess?)?
+    private let owner = UUID()
     private var revision: UUID?, source: NativeProfileTreeAccess?, request: Task<Void,Error>?
-    private var display: CADisplayLink?
+    private var lifetime: ProfileTreeFrameLifetime?, stopWatching: (@MainActor () -> Void)?
+    private var display: CADisplayLink?, geometryDirty = false
 
     init(renderer: ProfileBirdRenderer, permit: @escaping @MainActor () -> Bool, audience: @escaping @MainActor () -> UUID,
          openAccess: @escaping @MainActor (@escaping @MainActor () -> UUID?) -> NativeProfileTreeAccess?) {
         self.renderer = renderer; self.permit = permit; self.audience = audience; self.openAccess = openAccess
+        super.init()
+        renderer.attach(owner, requestLocalFrame: { [weak self] in self?.scheduleLocal() },
+                        onDisplaced: { [weak self] in self?.invalidate() })
     }
 
-    /// Does not enroll or restore old data. Nothing fetches on binding, and the native release gate stays closed.
+    deinit {
+        request?.cancel()
+        // A released owner cannot leave a valid-looking last frame on a longer-lived native surface.
+        let retired = renderer, key = owner, access = source, unwatch = stopWatching
+        if retired != nil || access != nil {
+            Task { @MainActor in unwatch?(); retired?.detach(key); access?.close() }
+        }
+    }
+
+    /// Explicit new grant only. A camera change, recull, or transport loss is never a network request.
     func refresh() async throws {
         invalidate()
-        guard !Task.isCancelled, permit?() == true, let epoch = audience?(), let openAccess else { return }
-        let visit = UUID()
-        revision = visit
+        guard !Task.isCancelled, renderer?.owns(owner) == true, permit?() == true, let epoch = audience?(), let openAccess else { return }
+        let visit = UUID(); revision = visit
         guard let access = openAccess({ [weak self] in
             guard let self, self.audience?() == epoch else { return nil }
             return self.revision
         }) else { invalidate(); return }
         source = access
-        let job = Task { try await access.refreshFrame() }
-        request = job
+        let job = Task { try await access.refreshFrame() }; request = job
         defer { if revision == visit { request = nil } }
         do {
             try await withTaskCancellationHandler { try await job.value } onCancel: { job.cancel() }
             try Task.checkCancellation()
-            if revision == visit, source === access, permit?() == true, audience?() == epoch { draw() }
+            guard revision == visit, source === access else { return }
+            guard permit?() == true, audience?() == epoch, renderer?.owns(owner) == true,
+                  let life = access.currentFrameLifetime() else { invalidate(); return }
+            lifetime = life
+            stopWatching = life.onRetirement { [weak self, weak life] in
+                guard let self, let life, self.revision == visit, self.lifetime === life else { return }
+                self.invalidate()
+            }
+            guard stopWatching != nil else { invalidate(); return }
+            draw()
         } catch {
             if revision == visit { invalidate() }
             if Task.isCancelled { throw CancellationError() }
         }
     }
 
-    @objc private func tick(_ sender: CADisplayLink) { draw() }
+    private func scheduleLocal() { geometryDirty = true; scheduleTick() }
+    private func scheduleTick() {
+        guard display == nil, lifetime?.isLive == true, renderer?.owns(owner) == true else { return }
+        let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
+        display = link; link.add(to: .main, forMode: .common)
+    }
+    @objc private func tick(_ sender: CADisplayLink) {
+        guard display === sender else { sender.invalidate(); return }
+        if geometryDirty { geometryDirty = false; draw() }
+        else if renderer?.retainedIsCurrent(owner) == true { return }
+        if !geometryDirty, renderer?.hasPixelsOrWork(owner) != true { sender.invalidate(); if display === sender { display = nil } }
+    }
 
     private func draw() {
-        guard let sink = renderer, permit?() == true, let source, let frame = source.currentFrame() else {
-            invalidate(); return
+        guard let sink = renderer, sink.owns(owner), let life = lifetime, life.isLive,
+              permit?() == true, let source, let visit = revision, let frame = source.currentFrame() else { invalidate(); return }
+        sink.stage(owner, frame: frame) { [weak self, weak source, weak life] in
+            guard let self, let source, let life, self.renderer?.owns(self.owner) == true,
+                  self.revision == visit, self.lifetime === life, life.isLive, self.source === source,
+                  self.permit?() == true, source.currentFrame() != nil else { return false }
+            return life.isLive
         }
-        guard !frame.birds.isEmpty, sink.matchesWood(sceneKey: frame.sceneKey, scopeKey: frame.scopeKey, orderedWood: frame.stems) else {
-            stopDrawing(); return
-        }
-        let wood = Dictionary(uniqueKeysWithValues: frame.stems.map { ($0.key,$0) })
-        var rows: [OrdinaryBirdStill] = []
-        for mark in frame.birds {
-            guard mark.kind == "resident-bird", let stem = wood[mark.stem] else { stopDrawing(); return }
-            let r = stem.baseRadiusM + mark.mount.along * (stem.tipRadiusM - stem.baseRadiusM)
-            guard r.isFinite, r > 0 else { stopDrawing(); return }
-            guard let p = sink.ordinaryGrip(stemKey: stem.key, along: mark.mount.along, azimuthRad: mark.mount.azimuthRad, radiusM: r),
-                  abs(simd_length_squared(p.tangent)-1) < 1e-5, abs(simd_length_squared(p.outward)-1) < 1e-5,
-                  abs(simd_dot(p.tangent,p.outward)) < 1e-5 else { continue }
-            let feet = p.center + p.outward*r
-            if feet.x.isFinite, feet.y.isFinite, feet.z.isFinite {
-                rows.append(.init(mark: mark.key, feetCenter: feet, xTangent: p.tangent, yOutward: p.outward))
-            }
-        }
-        // No suspensions since the first read; still recheck the lease in case sampling crossed expiry.
-        guard !rows.isEmpty, permit?() == true, self.source === source,
-              let now = source.currentFrame(), now.sharesRenderScope(with: frame) else { stopDrawing(); return }
-        sink.replaceOrdinaryStills(rows)
-        if display == nil, self.source === source, revision != nil {
-            let link = CADisplayLink(target: self, selector: #selector(tick(_:)))
-            display = link; link.add(to: .main, forMode: .common)
-        }
+        // Static trees recheck authorization/wood identity only. An unfitted or absent bird starts no ticker.
+        if sink.hasPixelsOrWork(owner) { scheduleTick() }
     }
-    private func stopDrawing() { display?.invalidate(); display = nil; renderer?.clearImmediately() }
+
     func invalidate() {
-        revision = nil; request?.cancel(); request = nil
-        source?.close(); source = nil; stopDrawing()
+        revision = nil; display?.invalidate(); display = nil; geometryDirty = false
+        stopWatching?(); stopWatching = nil; lifetime = nil
+        request?.cancel(); request = nil
+        let access = source; source = nil
+        renderer?.revoke(owner); access?.close()
     }
-    func close() { invalidate(); renderer = nil; permit = nil; audience = nil; openAccess = nil }
+    func close() { invalidate(); renderer?.detach(owner); renderer = nil; permit = nil; audience = nil; openAccess = nil }
 }
