@@ -46,7 +46,7 @@ export ANUXEVE_UPDATES_RUN_NODE_JOURNEY=1
 result=0
 pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres)$'
 if [[ -n "${ANUXEVE_UPDATES_EXTERNAL_CASES:-}" ]]; then
-  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesExternalRankBenchmark)$'
+  pattern='^(TestUpdatesNodeJourney|TestUpdatesRankPermitPostgres|TestUpdatesExternalLexicalProbePrivacy|TestUpdatesExternalRankBenchmark)$'
 fi
 "$go_bin" test -mod=readonly -count=1 -timeout=110s -run "$pattern" -v . || result=$?
 leftover=$("$pgbin/psql" -XAt "$ANUXEVE_UPDATES_FAULT_LAB_DSN" \

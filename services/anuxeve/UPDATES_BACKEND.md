@@ -298,6 +298,29 @@ Known duplicates are put in the proxy inventory by construction. This is
 evidence for improving specific-topic intent, not proof of open retrieval,
 general home-feed relevance, or grounds for promotion.
 
+### Equal-cue retrieval probe
+
+Prepare a fresh 30-group slice with
+`--skip-usable 28 --cases-per-domain 10 --retrieval-probe`.
+Both arms use exactly the same interest cues, authorized inventory, and page
+ranker. The alternative de-duplicates and bounds the aliases, looks deeper per
+alias, and favors posts found by multiple distinct cues before applying the
+existing lexical cap. It has no path to live serving. Each case has over
+280 items: known duplicates, harder text distractors, and fixed random
+same-domain distractors. The roots selected for this run do not occur in
+either previous slice, but corpus posts can overlap.
+
+On the fixed CQADupStack input SHA-256
+`44109a635b96138cef6af26e00c15af079f36347c81e8a3c6d5bd45e19f5b380`,
+the lexical source found 29 of 41 known matches versus 16 with the current
+source. The merged candidate pool found 37 versus 32. With page scoring
+unchanged, both versions had a known match in the top ten on 4 of
+30 groups. Keep the retrieval variant in the lab: more relevant candidates
+did not translate into more relevant first pages in this proxy. These results
+do not establish open-corpus recall, personalized-feed quality, or latency at
+production scale. The lab separately asserts exclusion of private, blocked,
+held, and Connections-only posts.
+
 ## Optional live ranker permit
 
 For an approved model rollout, `ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE` names an operator-controlled local file, never in user-writable storage. It contains the exact rollout ID and full approved model SHA-256 on separate newline-terminated lines. Change it atomically on every replica. The service checks once a second; missing or incorrect content fails closed and approval expires after three seconds if checks stall. Removing it prevents new learned snapshots and withdraws learned pages from continuation, resume, reuse, and impression receipts. Readers can refresh into the rules feed; already-admitted requests may finish. Following and Saved are unaffected. No HTTP administration or direct configuration change occurs. Leaving the path unset preserves the previous behavior; the permit does not activate a rollout by itself.
