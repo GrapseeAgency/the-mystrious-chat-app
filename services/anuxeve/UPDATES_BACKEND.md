@@ -517,6 +517,30 @@ the shadow stored zero snapshots and impressions. These checks establish
 mechanics and access behavior, not multilingual relevance or 36-language
 coverage. Independent feed judgments remain required.
 
+## Cold-start comparison (shadow only)
+
+Select `cold-start-slate-v1` with the existing optional cue shadow
+variant and positive sample basis. It does not become a served ranker.
+The comparison only admits current sessions with measurement opt-in,
+no followed authors, explicit topics, or saved feed signals. It rechecks
+every existing top-ten item as an eligible public original in one query;
+there is no body hydration, expanded visibility, or inferred profile.
+
+The candidate preserves the first two positions and only attempts two
+local swaps, moving a post by at most two positions when that improves
+classified-topic coverage in the first five. It will not cross a
+language-match for a nonmatch, promote across a large base score gap,
+or add adjacent same-author repetitions. The output is a permutation
+of the already retrieved page. Only aggregate topic counts are emitted.
+Pinned replay accepts this version for `new-reader` cases with no cue
+terms and an optional `language_match` field per candidate.
+
+In the disposable real-route fixture the same seven eligible posts went
+from two to three topics in the first five, without changing the served
+page. Following, explicit topics, saved activity, audience restrictions,
+invalid sessions, stale preference revisions and opt-out caused the gate to reject. This measures one
+constructed diversity case, not what people would prefer.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate

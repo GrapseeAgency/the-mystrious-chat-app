@@ -19,7 +19,7 @@ type updatesCueInput struct {
 
 func (s *server) configureUpdatesCueShadow(basis, variant string) {
 	s.updatesCueShadow, s.updatesCueShadowVariant = nil, ""
-	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 {
+	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 {
 		return
 	}
 	s.updatesCueShadow = newUpdatesRankShadow(basis)
@@ -29,8 +29,9 @@ func (s *server) configureUpdatesCueShadow(basis, variant string) {
 }
 
 func (s *server) cueShadowVariant() string {
-	if s.updatesCueShadowVariant == updatesCueUnicodeV3 {
-		return updatesCueUnicodeV3
+	switch s.updatesCueShadowVariant {
+	case updatesCueUnicodeV3, updatesColdStartV1:
+		return s.updatesCueShadowVariant
 	}
 	return updatesCueSpecificityV1
 }
@@ -115,6 +116,18 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 		defer func() { <-shadow.slot }()
 		ctx, cancel := context.WithTimeout(context.Background(), 90*time.Millisecond)
 		defer cancel()
+		if s.cueShadowVariant() == updatesColdStartV1 {
+			allowed, err := s.allowUpdatesColdStart(ctx, owner, sessionHash, epoch, first)
+			if err != nil {
+				shadow.unfinished()
+				return
+			}
+			if allowed {
+				order, before, after := updatesColdStartSlate(first, candidates)
+				shadow.recordWithColdTopics(first, order, candidates, before, after)
+			}
+			return
+		}
 		sort.SliceStable(candidates, func(i, j int) bool {
 			if candidates[i].score != candidates[j].score {
 				return candidates[i].score > candidates[j].score

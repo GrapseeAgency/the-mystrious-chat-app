@@ -27,14 +27,15 @@ var cueReplayID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,96}$`)
 var cueReplayTerm = regexp.MustCompile(`^[a-z][a-z0-9]{3,31}$`)
 
 type cueReplayPost struct {
-	ID          string   `json:"id"`
-	Author      string   `json:"author"`
-	Sequence    int64    `json:"sequence"`
-	RuleScore   *float64 `json:"rule_score"`
-	Topics      []string `json:"topics"`
-	Emerging    bool     `json:"emerging"`
-	Text        string   `json:"text"`
-	Attribution string   `json:"attribution"`
+	ID            string   `json:"id"`
+	Author        string   `json:"author"`
+	Sequence      int64    `json:"sequence"`
+	RuleScore     *float64 `json:"rule_score"`
+	Topics        []string `json:"topics"`
+	Emerging      bool     `json:"emerging"`
+	LanguageMatch bool     `json:"language_match"`
+	Text          string   `json:"text"`
+	Attribution   string   `json:"attribution"`
 }
 
 type cueReplayCase struct {
@@ -65,8 +66,11 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	if variant == "" {
 		variant = updatesCueSpecificityV1
 	}
-	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 {
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 {
 		return nil, nil, errors.New("unrecognized offline candidate version")
+	}
+	if variant == updatesColdStartV1 && (row.Cohort != "new-reader" || len(row.Cues) != 0) {
+		return nil, nil, errors.New("cold-start replay requires a new-reader case without cue terms")
 	}
 	if len(row.UnicodeCues) > updatesUnicodeAliasRead || (len(row.UnicodeCues) > 0 && variant != updatesCueUnicodeV3) {
 		return nil, nil, errors.New("Unicode aliases require the Unicode variant and must fit its budget")
@@ -102,15 +106,21 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 		sequences[p.Sequence] = true
 		cards[p.ID] = cueReplayCard{p.Text, p.Attribution}
 		ids = append(ids, p.ID)
-		pool = append(pool, updatesCandidate{id: p.ID, author: p.Author, actor: p.Author,
-			canonical: p.ID, seq: p.Sequence, topics: p.Topics, emerging: p.Emerging, score: *p.RuleScore})
+		candidate := updatesCandidate{id: p.ID, author: p.Author, actor: p.Author,
+			canonical: p.ID, seq: p.Sequence, topics: p.Topics, emerging: p.Emerging, score: *p.RuleScore}
+		if variant == updatesColdStartV1 && p.LanguageMatch {
+			candidate.features = []float64{0, 0, 0, 0, 1}
+		}
+		pool = append(pool, candidate)
 	}
 	baseline, err := selectUpdatesSlate(ctx, pool, updatesRankShadowDepth)
 	if err != nil {
 		return nil, nil, err
 	}
 	other := baseline
-	if !row.Check {
+	if !row.Check && variant == updatesColdStartV1 {
+		other, _, _ = updatesColdStartSlate(baseline, pool)
+	} else if !row.Check {
 		// Match shadow's bounded public-text hydration. The fixture represents
 		// public originals only. It does not reconstruct retrieval or privacy
 		// from data outside a disposable, approved candidate manifest.

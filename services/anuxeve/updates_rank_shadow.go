@@ -10,14 +10,16 @@ import (
 const updatesRankShadowDepth = 10
 
 type updatesRankShadowResult struct {
-	Completed        int `json:"completed"`
-	TopTenOverlap    int `json:"topTenOverlapSum"`
-	Identical        int `json:"identicalOrder"`
-	ShortCandidate   int `json:"shortCandidate"`
-	BaselineAuthors  int `json:"baselineDistinctAuthorsSum"`
-	CandidateAuthors int `json:"candidateDistinctAuthorsSum"`
-	Unfinished       int `json:"unfinished"`
-	Saturated        int `json:"saturated"`
+	Completed           int `json:"completed"`
+	TopTenOverlap       int `json:"topTenOverlapSum"`
+	Identical           int `json:"identicalOrder"`
+	ShortCandidate      int `json:"shortCandidate"`
+	BaselineAuthors     int `json:"baselineDistinctAuthorsSum"`
+	CandidateAuthors    int `json:"candidateDistinctAuthorsSum"`
+	Unfinished          int `json:"unfinished"`
+	Saturated           int `json:"saturated"`
+	BaselineColdTopics  int `json:"baselineColdDistinctTopicsTopFiveSum,omitempty"`
+	CandidateColdTopics int `json:"candidateColdDistinctTopicsTopFiveSum,omitempty"`
 }
 
 type updatesRankShadow struct {
@@ -87,6 +89,10 @@ func (s *updatesRankShadow) unfinished() {
 }
 
 func (s *updatesRankShadow) record(baseline, candidate []string, rows []updatesCandidate) {
+	s.recordWithColdTopics(baseline, candidate, rows, 0, 0)
+}
+
+func (s *updatesRankShadow) recordWithColdTopics(baseline, candidate []string, rows []updatesCandidate, before, after int) {
 	baseIDs := make(map[string]bool, len(baseline))
 	baselineAuthors, candidateAuthors := make(map[string]bool), make(map[string]bool)
 	authors := make(map[string]string, len(rows))
@@ -108,6 +114,8 @@ func (s *updatesRankShadow) record(baseline, candidate []string, rows []updatesC
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.stats.Completed++
+	s.stats.BaselineColdTopics += before
+	s.stats.CandidateColdTopics += after
 	s.stats.TopTenOverlap += overlap
 	s.stats.BaselineAuthors += len(baselineAuthors)
 	s.stats.CandidateAuthors += len(candidateAuthors)
