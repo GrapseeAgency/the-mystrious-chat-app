@@ -31,6 +31,7 @@ def create_plan(packet_raw, key_raw, reviewer_codes, expected_key_digest):
     packet = decoded(packet_raw, "updates-blind-review-v1")
     key = decoded(key_raw, "updates-blind-review-key-v1")
     require(key["packet_sha256"] == digest(packet_raw), "packet digest mismatch")
+    require(key.get("control_protocol") == "predesignated-v1", "rebuild packet with predesignated controls")
     require(isinstance(reviewer_codes, list) and MIN_REVIEWERS <= len(reviewer_codes) <= MAX_REVIEWERS
             and all(opaque(code) for code in reviewer_codes) and len(set(reviewer_codes)) == len(reviewer_codes),
             "use a fixed roster of distinct assigned reviewer codes")
@@ -39,6 +40,8 @@ def create_plan(packet_raw, key_raw, reviewer_codes, expected_key_digest):
     cohorts, units = defaultdict(set), {}
     controls = 0
     for case, entry in key["cases"].items():
+        require(type(entry.get("matched_control")) is bool and type(entry.get("identical_order")) is bool
+                and (not entry["matched_control"] or entry["identical_order"]), "invalid control metadata")
         if entry["matched_control"]:
             controls += 1
             continue
@@ -76,7 +79,7 @@ def assess(packet_raw, key_raw, plan_raw, replies, expected_plan_digest):
             "all and only the pre-registered assigned reviewers must respond")
     diagnostic = score_review(packet_raw, key_raw, plan["key_sha256"], replies)
     key = decoded(key_raw, "updates-blind-review-key-v1")
-    votes, cohorts = defaultdict(Counter), {}
+    by_reviewer, cohorts = defaultdict(lambda: defaultdict(Counter)), {}
     for case, entry in key["cases"].items():
         if entry["matched_control"]:
             continue
@@ -84,9 +87,17 @@ def assess(packet_raw, key_raw, plan_raw, replies, expected_plan_digest):
         cohorts[unit] = entry["cohort"]
         for response in rows:
             answer = response["choices"][case]
-            votes[unit][entry[answer] if answer in ("A", "B") else answer] += 1
+            answer = ("tie" if entry["identical_order"] else
+                      entry[answer] if answer in ("A", "B") else answer)
+            by_reviewer[unit][response["reviewer_code"]][answer] += 1
     summary, cohort_summary = Counter(), defaultdict(Counter)
-    for unit, v in votes.items():
+    for unit, per_reviewer in by_reviewer.items():
+        # Each reviewer gets at most one direction per unit regardless of
+        # how often that reviewer picks a side on correlated requests.
+        v = Counter()
+        for tally in per_reviewer.values():
+            a, b = tally["baseline"], tally["candidate"]
+            v["baseline" if a > b else "candidate" if b > a else "neutral"] += 1
         # A repeated context still contributes one paired unit, not one unit
         # per request or per reviewer. Tie/neither remains in the denominator.
         a, b = v["baseline"], v["candidate"]
@@ -95,7 +106,7 @@ def assess(packet_raw, key_raw, plan_raw, replies, expected_plan_digest):
         cohort_summary[cohorts[unit]][leader] += 1
     controls = plan["controls"] * len(rows)
     disagreement = diagnostic["control_disagreements"] / controls
-    candidate_share = summary["candidate"] / len(votes)
+    candidate_share = summary["candidate"] / len(by_reviewer)
     p_value = sign_p(summary["candidate"], summary["baseline"])
     blocks = []
     if candidate_share < MIN_CANDIDATE_SHARE:

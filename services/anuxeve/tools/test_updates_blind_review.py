@@ -6,18 +6,18 @@ import unittest
 from build_updates_blind_review import digest, encode, make_review, score_review, write_bundle
 
 
-def fixture(*, controls=False):
+def fixture(*, controls=False, identical=False):
     items = ["private_post_one", "private_post_two", "unused_post"]
     material = encode({"request_id": "private_request", "cohort": "new-reader",
                        "intent": "Find book posts with a clear practical takeaway.",
-                       "source_class": "fictional-review",
+                       "source_class": "fictional-review", "is_control": controls,
                        "cards": {i: {"text": text, "attribution": "Fictional lab material"}
                                  for i, text in zip(items, ["Book idea", "Review notes", "Unused"])}})
     def arm(name, ranking):
         return {"rankVersion": name, "candidates": items, "ranking": ranking}
     capture = encode({"request_id": "private_request", "pair": {"schema": "updates-cue-review-pair-v1",
                        "baseline": arm("hybrid-v5", items[:2]),
-                       "candidate": arm("experimental-secret", (items[:2] if controls else items[:2][::-1]))}})
+                       "candidate": arm("experimental-secret", (items[:2] if controls or identical else items[:2][::-1]))}})
     return material, capture
 
 
@@ -55,6 +55,16 @@ class BlindReviewTest(unittest.TestCase):
                 score_review(packet, raw_key + b" ", digest(raw_key), [row])
             with self.assertRaises(ValueError):
                 score_review(packet, raw_key, digest(raw_key), [encode(dict(template, reviewer_code="assigned_editor"))])
+
+    def test_natural_agreement_is_neutral_not_control(self):
+        packet, key, template = make_review(*fixture(identical=True))
+        case = next(iter(key["cases"]))
+        raw_key = encode(key)
+        report = score_review(packet, raw_key, digest(raw_key), [
+            encode(dict(template, reviewer_code="assigned_editor", choices={case: "A"}))])
+        self.assertEqual(report["identical_order_controls"], 0)
+        self.assertEqual(report["votes"], {"tie": 1})
+        self.assertEqual(report["case_leads_excluding_controls"], {"no_clear_preference": 1})
 
     def test_output_restricts_key_and_refuses_overwrite(self):
         packet, key, template = make_review(*fixture())

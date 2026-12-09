@@ -59,12 +59,13 @@ def rows(raw):
 def load_material(raw):
     cases = {}
     for row in rows(raw):
-        require(set(row) - {"evaluation_unit"} == {"request_id", "cohort", "intent", "source_class", "cards"}
+        require(set(row) - {"evaluation_unit", "is_control"} == {"request_id", "cohort", "intent", "source_class", "cards"}
                 and opaque(row["request_id"]) and row["request_id"] not in cases,
                 "invalid review material shape")
         require(row["cohort"] in COHORTS and row["source_class"] in SOURCES and text_ok(row["intent"], 600),
                 "case must use approved non-live material and a supported cohort")
         require("evaluation_unit" not in row or opaque(row["evaluation_unit"]), "invalid evaluation unit")
+        require("is_control" not in row or type(row["is_control"]) is bool, "invalid designated control flag")
         cards = row["cards"]
         require(isinstance(cards, dict) and 1 <= len(cards) <= 300, "invalid card inventory")
         for key, card in cards.items():
@@ -104,6 +105,12 @@ def make_review(material_raw, capture_raw):
         fixed_versions = versions
         require((set(baseline) | set(candidate)) <= sample["cards"].keys(), "an eligible shown post has no approved card")
 
+        # Only controls designated in the source material before replay may
+        # be excluded. A real case on which the rankers agree is a neutral
+        # result, not a reason to shrink the evaluation denominator.
+        control = sample.get("is_control", False)
+        identical = baseline == candidate
+        require(not control or identical, "designated control must show identical orders")
         case_id = secrets.token_hex(12)
         shown = sorted(set(baseline) | set(candidate))
         card_ids = {item: secrets.token_hex(8) for item in shown}
@@ -115,14 +122,14 @@ def make_review(material_raw, capture_raw):
                        "A": [card_ids[i] for i in left], "B": [card_ids[i] for i in right]})
         mapping[case_id] = {"A": "baseline" if left is baseline else "candidate",
                             "B": "baseline" if right is baseline else "candidate",
-                            "cohort": sample["cohort"], "matched_control": baseline == candidate}
+                            "cohort": sample["cohort"], "matched_control": control, "identical_order": identical}
         if "evaluation_unit" in sample:
             mapping[case_id]["evaluation_unit"] = sample["evaluation_unit"]
     require(not samples and bool(review), "not every approved case has a capture")
     secrets.SystemRandom().shuffle(review)
     packet = encode({"schema": "updates-blind-review-v1", "cases": review})
     key = {"schema": "updates-blind-review-key-v1", "packet_sha256": digest(packet),
-           "material_sha256": digest(material_raw), "capture_sha256": digest(capture_raw),
+           "control_protocol": "predesignated-v1", "material_sha256": digest(material_raw), "capture_sha256": digest(capture_raw),
            "versions": fixed_versions, "cases": mapping}
     template = {"packet_sha256": key["packet_sha256"], "reviewer_code": "",
                 "choices": {case["case"]: None for case in review}}
@@ -176,7 +183,8 @@ def score_review(packet_raw, key_raw, expected_key_digest, replies):
             if entry["matched_control"]:
                 control_disagreements += response in {"A", "B"}
                 continue
-            result = entry[response] if response in {"A", "B"} else response
+            result = ("tie" if entry.get("identical_order") else
+                      entry[response] if response in {"A", "B"} else response)
             counts[result] += 1
             cohorts[entry["cohort"]][result] += 1
             case_votes[case][result] += 1

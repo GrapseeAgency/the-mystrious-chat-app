@@ -397,8 +397,9 @@ specific audience. Do not export live or private user data.
 Store the emitted key SHA-256 separately before collecting responses.
 `score PACKET KEY RESPONSES... --key-sha256 APPROVED_DIGEST` verifies both
 digests, checks complete responses with distinct assigned reviewer codes, and
-reports totals and case-level outcomes. An identical-order case catches
-review inconsistency but does not count for either ranker. Distinct codes do
+reports totals and case-level outcomes. A predesignated identical-order
+control catches review inconsistency, but natural agreement between the two
+rankers stays in the evaluation denominator as a neutral outcome. Distinct codes do
 not prove different people or independent sampling. This tool cannot promote
 a ranker and does not replace the existing holdout and safety gates.
 
@@ -411,6 +412,30 @@ response passed in the cloud lab; no human opinions were solicited or
 collected. Real relevance evidence still requires multiple independent
 reviewers and an approved, representative set of feed cases.
 
+For offline paired scoring from reviewed public-original material, run
+`tools/run_updates_cue_review_replay.sh MANIFEST SHA256 PRIVATE_OUTPUT`.
+Each JSONL row is a bounded scenario with `request_id`, `evaluation_unit`,
+`cohort`, `intent`, `source_class`, `is_control`, `terms`, and `pool`.
+The pool contains opaque `id` and `author`, unique positive `sequence`,
+the upstream `rule_score`, `topics`, `emerging`, and approved `text` and
+`attribution` for each public original. Up to three lexical cues and 300
+candidate cards may be supplied. Lock the manifest hash and designate control
+rows before replay, not after seeing which feeds agree. The test-only runner
+uses the same production scoring and slate-selection functions in both arms,
+caps cue hydration to what shadow uses, and sends the output through the
+existing aliasing/packet builder. It needs no production API, DB or accounts.
+This is a post-retrieval replay: manually constructed pools or scores are
+synthetic methodology fixtures, not proof of live retrieval or actual feed
+quality. Do not supply private posts or live viewer data. Keep the output in
+private custody; only the reviewer subfolder is intended for reviewers.
+
+The disposable replay completed 65 fictional scenarios (12 measured units
+per cohort and five designated controls). The scorers changed the order in
+48 scenarios; their 12 natural agreements stayed in the measured denominator.
+The preregistration accepted all 60 units, and an intentionally wrong
+manifest hash was rejected without creating a bundle. No responses were
+solicited or scored, and these counts do not establish relevance.
+
 For a larger decision-grade blind review, add `evaluation_unit` to the
 approved material before building the packet. Use the same unit for repeat
 requests from the same source cluster so they cannot inflate the sample.
@@ -419,11 +444,14 @@ Then use `tools/updates_blind_review_prereg.py plan PACKET KEY ROSTER OUTPUT
 is a JSON list of separately assigned pseudonymous reviewer codes. Save the
 emitted plan checksum independently before reading any opinions. The plan
 requires 60 distinct measured units, eight in each of the five case cohorts,
-five identical-order controls, and three to nine assigned reviewers.
+five predesignated identical-order controls, and three to nine assigned
+reviewers. Rebuild any old packet before preregistration; legacy packets did
+not distinguish natural agreement from a designated control.
 
 After collecting the exact roster's complete responses,
 `assess PACKET KEY PLAN RESPONSES... --plan-sha256 LOCKED_DIGEST` combines
-repeated cases at the unit level and applies the frozen rule. The candidate
+repeated cases at the unit level (at most one direction per reviewer in a
+unit) and applies the frozen rule. The candidate
 must win at least 60% of units (including ties and neither choices in the
 denominator), meet a one-sided paired sign threshold of 0.05, show no cohort
 with more baseline than candidate wins, and stay under 20% inconsistent

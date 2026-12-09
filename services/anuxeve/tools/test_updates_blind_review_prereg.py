@@ -4,19 +4,19 @@ from build_updates_blind_review import COHORTS, digest, encode
 from updates_blind_review_prereg import assess, create_plan, sign_p
 
 
-def examples(*, shrink=False, cohort_condition=False, controls_fail=False):
+def examples(*, shrink=False, cohort_condition=False, controls_fail=False, natural_agreement=False):
     mapping = {}
     for cohort in sorted(COHORTS):
         for i in range(12):
             item = f"{cohort}-{i}"
             mapping[item] = {"evaluation_unit": f"{cohort}-{i if not shrink else 0}", "cohort": cohort,
-                             "matched_control": False, "A": "baseline", "B": "candidate"}
+                             "matched_control": False, "identical_order": natural_agreement and i == 0, "A": "baseline", "B": "candidate"}
     for i in range(5):
-        mapping[f"control-{i}"] = {"cohort": "new-reader", "matched_control": True,
+        mapping[f"control-{i}"] = {"cohort": "new-reader", "matched_control": True, "identical_order": True,
                                    "A": "baseline", "B": "candidate"}
     packet = encode({"schema": "updates-blind-review-v1", "cases": [{"case": case} for case in mapping]})
     key = encode({"schema": "updates-blind-review-key-v1", "packet_sha256": digest(packet),
-                  "versions": ["rule", "candidate"], "cases": mapping})
+                  "control_protocol": "predesignated-v1", "versions": ["rule", "candidate"], "cases": mapping})
     roster = ["editor-a", "editor-b", "editor-c"]
     responses = [encode({"packet_sha256": digest(packet), "reviewer_code": who,
                          "choices": {case: ("A" if controls_fail else "tie") if info["matched_control"]
@@ -44,6 +44,11 @@ class TestBlindPlan(unittest.TestCase):
         self.assertFalse(result["eligible_for_manual_acceptance_review"])
         self.assertIn("cohort_prefers_baseline:topic-led", result["blocks"])
         self.assertIn("inconsistent_identical_order_controls", result["blocks"])
+
+    def test_natural_agreement_stays_in_denominator(self):
+        result = self.check_batch(natural_agreement=True)
+        self.assertEqual(result["unit_outcomes"], {"candidate": 55, "no_clear_preference": 5})
+        self.assertAlmostEqual(result["candidate_unit_win_share"], 55 / 60)
 
     def test_repeated_cases_cannot_fake_independence(self):
         packet, key, roster, _ = examples(shrink=True)
