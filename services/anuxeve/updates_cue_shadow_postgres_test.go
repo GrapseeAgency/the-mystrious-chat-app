@@ -44,6 +44,15 @@ func TestUpdatesCueShadowPostgres(t *testing.T) {
 		t.Fatalf("bounded and eligible cue data was not returned: terms=%d documents=%d error=%v", len(input.Terms), len(input.Documents), err)
 	}
 
+	oversized, err := s.loadUpdatesCueInput(ctx, "cue_viewer", hash, epoch, make([]string, updatesCueDocumentLimit+1))
+	if err != nil || len(oversized.Documents) != 0 || len(oversized.Terms) != 0 {
+		t.Fatal("request beyond the hydration budget was not rejected")
+	}
+	nonOwner, err := s.loadUpdatesCueInput(ctx, "cue_viewer", hashToken(public), epoch, ids)
+	if err != nil || len(nonOwner.Documents) != 0 || len(nonOwner.Terms) != 0 {
+		t.Fatal("another account's valid session granted cue input")
+	}
+
 	before := []updatesCandidate{{id: ok, author: "cue_public", canonical: ok, score: 1}}
 	request := httptest.NewRequest(http.MethodGet, updatesPath+"/feed", nil)
 	request.Header.Set("Authorization", "Bearer "+viewer)
