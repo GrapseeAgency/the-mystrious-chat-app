@@ -332,3 +332,25 @@ func TestUpdatesCombinedPreservesCreatorMixInFirstViewport(t *testing.T) {
 		t.Fatal("a different order with the same creator mix must remain viable")
 	}
 }
+
+func TestUpdatesCombinedKeepsFollowedPresenceWithoutRequiringQuota(t *testing.T) {
+	var rows []updatesCandidate
+	first := []string{"f1", "a1", "b1", "c1", "d1", "e1", "g1", "h1", "i1", "j1"}
+	for _, id := range first {
+		rows = append(rows, updatesCandidate{id: id, author: id, actor: id})
+	}
+	rows[0].originMask = updatesFollowingOriginMask
+	rows = append(rows, updatesCandidate{id: "k1", author: "k1", actor: "k1"})
+	buried := []string{"e1", "a1", "b1", "c1", "d1", "f1", "g1", "h1", "i1", "j1"}
+	if updatesCombinedKeepsQuality(first, buried, rows, nil, nil) {
+		t.Fatal("dropping the last followed post below the first viewport passed")
+	}
+	lost := append(slices.Clone(first[1:]), "k1")
+	if updatesCombinedKeepsQuality(first, lost, rows, nil, nil) {
+		t.Fatal("dropping the last followed post from the whole slate passed")
+	}
+	kept := []string{"e1", "a1", "b1", "c1", "f1", "k1", "g1", "h1", "i1", "j1"}
+	if !updatesCombinedKeepsQuality(first, kept, rows, nil, nil) {
+		t.Fatal("new discoveries should still fit alongside one followed post")
+	}
+}

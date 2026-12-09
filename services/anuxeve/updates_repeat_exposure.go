@@ -21,6 +21,7 @@ func updatesExposurePool(first []string, rows []updatesCandidate) []string {
 	add := func(id string) {
 		if id != "" && !seen[id] && len(ids) < updatesExposureReadCap {
 			seen[id] = true
+
 			ids = append(ids, id)
 		}
 	}
@@ -115,6 +116,7 @@ func updatesExposureCount(order []string, units map[string]int) int {
 }
 
 type updatesExposureSlateQuality struct {
+	following, earlyFollowing   bool
 	language, earlyLanguage     int
 	authors, earlyAuthors       int
 	authorPeak, earlyAuthorPeak int
@@ -137,6 +139,12 @@ func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExp
 			return quality, false
 		}
 		seen[id] = true
+		if row.originMask&updatesFollowingOriginMask != 0 {
+			quality.following = true
+			if i < updatesColdStartViewport {
+				quality.earlyFollowing = true
+			}
+		}
 		if len(row.features) > 4 && row.features[4] == 1 {
 			quality.language++
 			if i < 5 {

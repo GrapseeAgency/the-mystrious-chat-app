@@ -2,6 +2,8 @@ package main
 
 import "sync"
 
+const updatesFollowingOriginMask uint8 = 1
+
 // Bit order matches the SQL in both candidate queries. These names are
 // fixed operational dimensions, never free-form topics or account tags.
 var updatesFunnelOrigins = [...]string{"following", "topic", "newAuthor", "recentPublic", "lexical", "graph", "semantic"}

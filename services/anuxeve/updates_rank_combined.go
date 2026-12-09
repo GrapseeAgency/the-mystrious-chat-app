@@ -171,7 +171,8 @@ func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, 
 		newer.earlyAuthors >= old.earlyAuthors && newer.authors >= old.authors &&
 		newer.earlyAuthorPeak <= old.earlyAuthorPeak && newer.authorPeak <= old.authorPeak &&
 		newer.earlyActorPeak <= old.earlyActorPeak && newer.actorPeak <= old.actorPeak &&
-		newer.earlyTopicPeak <= old.earlyTopicPeak && newer.topicPeak <= old.topicPeak
+		newer.earlyTopicPeak <= old.earlyTopicPeak && newer.topicPeak <= old.topicPeak &&
+		(!old.earlyFollowing || newer.earlyFollowing) && (!old.following || newer.following)
 }
 
 func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {

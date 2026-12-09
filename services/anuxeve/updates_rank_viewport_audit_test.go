@@ -9,6 +9,7 @@ import (
 )
 
 type auditViewportState struct {
+	following                                              bool
 	countAuthors, authorPeak, actorPeak, topicPeak, recent int
 	languages                                              map[string]bool
 }
@@ -34,6 +35,9 @@ func auditCombinedViewport(t *testing.T, ids []string, rows map[string]updatesCa
 		if len(row.topics) > 0 {
 			topics[row.topics[0]]++
 			out.topicPeak = max(out.topicPeak, topics[row.topics[0]])
+		}
+		if row.originMask&1 != 0 {
+			out.following = true
 		}
 		if lang != "" {
 			out.languages[lang] = true
@@ -76,6 +80,9 @@ func TestUpdatesCombinedViewportAudit(t *testing.T) {
 					r := updatesCandidate{id: id, author: author, actor: actor, canonical: id,
 						score: 6 + float64(rng.Intn(170))/100, seq: int64(i + 1), features: f,
 						emerging: rng.Intn(6) == 0}
+					if p == 1 && i%3 == 1 {
+						r.originMask = 1
+					}
 					if p != 3 || rng.Intn(4) == 0 {
 						r.topics = []string{fmt.Sprintf("topic%d", rng.Intn(4+p))}
 					}
@@ -138,7 +145,7 @@ func TestUpdatesCombinedViewportAudit(t *testing.T) {
 					a := auditCombinedViewport(t, first[:depth], index, eligible, exposure)
 					b := auditCombinedViewport(t, out.ids[:depth], index, eligible, exposure)
 					if b.countAuthors < a.countAuthors || b.authorPeak > a.authorPeak || b.actorPeak > a.actorPeak ||
-						b.recent > a.recent || b.topicPeak > a.topicPeak {
+						b.recent > a.recent || b.topicPeak > a.topicPeak || a.following && !b.following {
 						t.Fatalf("case %d depth %d weakened the viewport: baseline=%+v candidate=%+v", caseNo, depth, a, b)
 					}
 					for l := range a.languages {

@@ -37,6 +37,7 @@ type cueReplayPost struct {
 	Topics            []string `json:"topics"`
 	Emerging          bool     `json:"emerging"`
 	PreferredLanguage string   `json:"preferred_language,omitempty"`
+	FollowingSource   *bool    `json:"following_source,omitempty"`
 	LanguageMatch     bool     `json:"language_match"`
 	ExposureUnits     int      `json:"exposure_units"`
 	Text              string   `json:"text"`
@@ -128,6 +129,9 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 			return nil, nil, errors.New("approved combined review requires the preferred base language for each matching post")
 		}
 		preferred[p.ID] = p.PreferredLanguage
+		if p.FollowingSource != nil && (variant != updatesCombinedV1 || isCold && *p.FollowingSource) {
+			return nil, nil, errors.New("following source conflicts with the replay path")
+		}
 		if p.ExposureUnits > 0 {
 			exposure[p.ID] = p.ExposureUnits
 		}
@@ -141,6 +145,9 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 		ids = append(ids, p.ID)
 		candidate := updatesCandidate{id: p.ID, author: p.Author, actor: p.Author,
 			canonical: p.ID, seq: p.Sequence, topics: p.Topics, emerging: p.Emerging, score: *p.RuleScore}
+		if p.FollowingSource != nil && *p.FollowingSource {
+			candidate.originMask = updatesFollowingOriginMask
+		}
 		if (variant == updatesColdStartV1 || variant == updatesCombinedV1) && p.LanguageMatch {
 			candidate.features = []float64{0, 0, 0, 0, 1}
 		}
@@ -255,6 +262,9 @@ func renderCueReviewReplayAt(ctx context.Context, raw []byte, commit string) ([]
 				return nil, nil, fmt.Errorf("row %d: bound combined replay needs explicit cold-start eligibility", len(seen)+1)
 			}
 			for _, post := range row.Pool {
+				if post.FollowingSource == nil {
+					return nil, nil, fmt.Errorf("row %d: bound combined replay needs explicit following-source status", len(seen)+1)
+				}
 				if post.LanguageMatch && post.PreferredLanguage == "" {
 					return nil, nil, fmt.Errorf("row %d: bound combined replay needs explicit preferred base languages", len(seen)+1)
 				}
@@ -431,6 +441,12 @@ func TestCombinedReplayUsesEligibilityNotReaderLabel(t *testing.T) {
 		t.Fatalf("bound replay guessed eligibility from the cohort: %v", err)
 	}
 	row.ColdEligible = &onboarded
+	if _, _, err := renderCueReviewReplayAt(ctx, marshal(), revision); err == nil || !strings.Contains(err.Error(), "explicit following-source status") {
+		t.Fatal("bound replay assumed a post was not from a followed account")
+	}
+	for i := range row.Pool {
+		row.Pool[i].FollowingSource = &onboarded
+	}
 	material, raw, err := renderCueReviewReplayAt(ctx, marshal(), revision)
 	var captured struct {
 		Pair struct{ Baseline, Candidate updatesCapturedArm }

@@ -616,7 +616,11 @@ more posts from one original author or posting account in either view.
 This includes reposts of different authors by the same account. A
 single classified topic also cannot take more slots than the baseline's
 most common topic at either depth. Unclassified posts do not count as one
-topic. The language guard uses the actual
+topic. If a baseline viewport includes a candidate from the following
+retrieval lane, the comparison keeps at least one such candidate in
+that viewport. This protects visibility without imposing a fixed quota
+that displaces discovery, and does not change the separate Following feed.
+The language guard uses the actual
 post language and explicit preferences, not guessed languages from text.
 For cold-start comparisons it checks up to two bounded swaps, in
 the existing first ten. If the first possible topic gain would lose a
@@ -642,7 +646,9 @@ same maximum 96 eligible items as the runtime path. In licensed-public
 combined replays and any source-bound combined replay, each
 `language_match:true` post must include its preferred base language
 (for example, `"preferred_language":"es"`). Every source-bound case
-must also explicitly set `"cold_start_eligible":true` or `false` from
+must include a boolean `following_source` on each candidate, rather
+than infer follows from the cohort. Each case must also explicitly set
+`"cold_start_eligible":true` or `false` from
 its approved inputs using the runtime cold gate, not its reviewer cohort
 label. A new account that has already chosen topics can belong to the
 new-reader cohort and still use topic cues. A true cold case must have
