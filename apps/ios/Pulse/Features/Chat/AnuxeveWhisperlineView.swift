@@ -2,6 +2,7 @@ import SwiftUI
 import ImageIO
 
 /// The note stays selectable; the original Three.js line is only decorative.
+@MainActor
 struct AnuxeveWhisperlineView: View {
     let content: String
 
@@ -11,14 +12,21 @@ struct AnuxeveWhisperlineView: View {
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var poster: CGImage?
     @State private var frames: [CGImage] = []
+    @ObservedObject private var seat = ChatArtworkPlaybackSeat.shared
     @State private var playID: UUID?
+    @State private var traceAt: Int?
+    @State private var traceTicket: UUID?
+    @GestureState private var traceDown = false
+    @State private var claimedThisTouch = false
+    @State private var ignoreTapUntil: TimeInterval = 0
     @State private var playSource: String?
     @State private var start: TimeInterval?
 
-    private static let width = 180
-    private static let height = 36
-    private static let columns = 8
-    private static let rows = 4
+    private nonisolated static let width = 180
+    private nonisolated static let height = 36
+    private nonisolated static let columns = 8
+    private nonisolated static let rows = 4
+    private var owns: Bool { playID != nil && seat.current == playID }
     private var duration: TimeInterval { intensity == .gentle ? 0.82 : 1.04 }
     private var enabled: Bool { phase == .active && !systemReduced && !appReduced && intensity != .still }
 
@@ -29,16 +37,33 @@ struct AnuxeveWhisperlineView: View {
             if let poster {
                 if enabled {
                     Button {
-                        if playID == nil {
-                            playSource = content
-                            playID = UUID()
-                        } else { reset() }
+                        guard !claimedThisTouch, traceTicket == nil, ProcessInfo.processInfo.systemUptime >= ignoreTapUntil else {return}
+                        if owns { reset() } else { playSource = content; playID = seat.acquire() }
                     } label: {
                         artwork(poster).frame(width: 112, height: 44, alignment: .leading)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(playID == nil ? "Play Whisperline artwork" : "Stop Whisperline artwork")
+                    .simultaneousGesture(DragGesture(minimumDistance:10)
+                        .updating($traceDown) { _, down, _ in down = true }
+                        .onChanged { value in
+                            guard enabled, intensity == .standard,
+                                  abs(value.translation.width) > 1.25 * abs(value.translation.height) else {return}
+                            if traceTicket == nil {
+                                // A displaced finger must not reclaim the newer artwork.
+                                guard !claimedThisTouch else { return }
+                                claimedThisTouch = true
+                                playSource=content
+                                let ticket=seat.acquire()
+                                traceTicket=ticket; playID=ticket
+                            }
+                            guard traceTicket == playID, seat.current == playID else{return}
+                            ignoreTapUntil=ProcessInfo.processInfo.systemUptime+0.22
+                            traceAt=min(31,max(0,Int(value.location.x/112*31)))
+                        }
+                        .onEnded { _ in endTrace() }, including:intensity == .standard ? .all : .subviews)
+                    .accessibilityLabel(owns ? "Stop Whisperline artwork" : "Play Whisperline artwork")
+                    if intensity == .standard { Text("Tap to play · Slide to trace").font(.caption2) }
                 } else {
                     Image(decorative: poster, scale: 1).resizable().scaledToFit()
                         .frame(width: 112, height: 23)
@@ -51,29 +76,32 @@ struct AnuxeveWhisperlineView: View {
         .background(.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 12))
         .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(.primary.opacity(0.24), lineWidth: 1))
         .task {
-            let work = Task.detached(priority: .utility) { Self.load(atlas: false) }
-            let image = await withTaskCancellationHandler(operation: { await work.value }, onCancel: { work.cancel() })
+            let image = await Studio.shared.poster()
             if !Task.isCancelled { poster = image }
         }
         .task(id: playID) {
-            guard let request = playID, playSource == content, enabled else { return }
-            let work = Task.detached(priority: .userInitiated) { Self.loadFrames() }
-            let decoded = await withTaskCancellationHandler(operation: { await work.value }, onCancel: { work.cancel() })
-            guard !Task.isCancelled, enabled, playID == request, playSource == content else { return }
+            guard let request = playID, owns, playSource == content, enabled else { return }
+            let decoded = await Studio.shared.atlas()
+            guard !Task.isCancelled, enabled, owns, playID == request, playSource == content else { return }
             guard !decoded.isEmpty else { reset(); return }
             frames = decoded
+            if traceTicket == request { return }
             start = ProcessInfo.processInfo.systemUptime
             do { try await Task.sleep(for: .seconds(duration)) } catch { return }
             if !Task.isCancelled, playID == request { reset() }
         }
+        .onChange(of: seat.current) { _, _ in if let playID, playID != seat.current { reset() } }
+        .onChange(of: traceDown) { _, pressed in if !pressed {endTrace()} }
         .onChange(of: enabled) { _, active in if !active { reset() } }
         .onChange(of: intensity) { _, _ in reset() }
         .onChange(of: content) { _, _ in reset() }
-        .onDisappear { reset() }
+        .onDisappear { claimedThisTouch = false; reset() }
     }
 
     @ViewBuilder private func artwork(_ poster: CGImage) -> some View {
-        if let start, enabled, playID != nil, playSource == content, !frames.isEmpty {
+        if let i=traceAt, enabled, owns, traceTicket==playID, playSource==content, frames.indices.contains(i) {
+            Image(decorative:frames[i],scale:1).resizable().scaledToFit().frame(height:23).accessibilityHidden(true)
+        } else if let start, enabled, owns, playSource == content, !frames.isEmpty {
             TimelineView(.animation(minimumInterval: 1.0 / 30)) { _ in
                 let elapsed = max(0, ProcessInfo.processInfo.systemUptime - start)
                 let index = min(frames.count - 1, Int(elapsed / duration * Double(frames.count)))
@@ -85,7 +113,31 @@ struct AnuxeveWhisperlineView: View {
         }
     }
 
-    private func reset() { playID = nil; playSource = nil; start = nil; frames = [] }
+    private func endTrace() {
+        if claimedThisTouch { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.22 }
+        claimedThisTouch = false
+        if let traceTicket, traceTicket == playID { reset() }
+    }
+    private func reset() {
+        seat.release(playID); playID = nil; playSource = nil; traceTicket=nil; traceAt=nil; start = nil; frames = []
+    }
+
+    /// Exactly one shared poster and cropped atlas. No content or playback state in this actor.
+    private actor Studio {
+        static let shared = Studio()
+        private var fixed: CGImage?
+        private var tiles: [CGImage] = []
+        func poster() -> CGImage? {
+            if let fixed {return fixed}
+            let image = AnuxeveWhisperlineView.load(atlas:false); fixed=image; return image
+        }
+        func atlas() -> [CGImage] {
+            if !tiles.isEmpty {return tiles}
+            let result = AnuxeveWhisperlineView.loadFrames()
+            if !result.isEmpty {tiles=result}
+            return result
+        }
+    }
 
     private nonisolated static func load(atlas: Bool) -> CGImage? {
         let name = atlas ? "whisperline-nacre" : "whisperline-nacre-still"

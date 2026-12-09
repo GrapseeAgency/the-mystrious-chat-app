@@ -7990,7 +7990,7 @@ struct PulseEmojiBurstBubble: View {
     @State private var playID: UUID?
     @State private var playSource: String?
     @State private var started = false
-    @ObservedObject private var reactionSeat = ReactionArtworkSeat.shared
+    @ObservedObject private var reactionSeat = ChatArtworkPlaybackSeat.shared
     private var ownsPlayback: Bool {
         if let playID { return reactionSeat.current == playID && playSource == content }
         return false
@@ -8046,7 +8046,7 @@ struct PulseEmojiBurstBubble: View {
         }
         .onChange(of: reduced) { _, _ in resetPlayback() }
         .onChange(of: content) { _, _ in resetPlayback() }
-        .onChange(of: reactionSeat.current) { _, newest in if let playID, playID != newest { resetPlayback() } }
+        .onChange(of: reactionSeat.current) { _, _ in if let playID, playID != reactionSeat.current { resetPlayback() } }
         .onChange(of: reactionIntensity) { _, _ in resetPlayback() }
         .onChange(of: reactionPhase) { _, phase in if phase != .active { resetPlayback() } }
         .onDisappear { resetPlayback() }

@@ -3,10 +3,10 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
-/// Only one explicitly tapped sculpture may move. No profile/message IDs or views are retained.
+/// Only one explicitly played sculpture or private engraving may move. No profile/message IDs or views are retained.
 @MainActor
-final class ReactionArtworkSeat: ObservableObject {
-    static let shared = ReactionArtworkSeat()
+final class ChatArtworkPlaybackSeat: ObservableObject {
+    static let shared = ChatArtworkPlaybackSeat()
     @Published private(set) var current: UUID?
     func acquire() -> UUID { let ticket = UUID(); current = ticket; return ticket }
     func release(_ ticket: UUID?) {

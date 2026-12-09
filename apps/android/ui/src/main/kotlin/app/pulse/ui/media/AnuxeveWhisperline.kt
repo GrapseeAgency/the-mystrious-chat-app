@@ -10,6 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -20,6 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -42,12 +45,15 @@ private const val WhisperRows = 4
 private const val WhisperFrames = WhisperColumns * WhisperRows
 private const val WhisperDurationMs = 1_040L
 
-private fun whisperBitmap(context: android.content.Context, atlas: Boolean): Bitmap? {
+private val whisperInk = arrayOfNulls<Bitmap>(2)
+@Synchronized private fun whisperBitmap(context: android.content.Context, atlas: Boolean): Bitmap? {
+    val index = if (atlas) 1 else 0
+    whisperInk[index]?.let { return it }
     val file = if (atlas) "whisperline-nacre.webp" else "whisperline-nacre-still.webp"
     val width = WhisperWidth * if (atlas) WhisperColumns else 1
     val height = WhisperHeight * if (atlas) WhisperRows else 1
     return runCatching { context.assets.open(file).use { BitmapFactory.decodeStream(it) } }
-        .getOrNull()?.takeIf { it.width == width && it.height == height }
+        .getOrNull()?.takeIf { it.width == width && it.height == height }?.also { whisperInk[index] = it }
 }
 
 /** A private note stays readable. The rendered line is decorative, local and never auto-plays. */
@@ -58,30 +64,38 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    var cue by remember(id, content, reduced, gentle) { mutableStateOf<Long?>(null) }
-    var sequence by remember { mutableStateOf(0L) }
+    val window = LocalWindowInfo.current
+    val focused = window.isWindowFocused
+    var cue by remember(id, content, reduced, gentle) { mutableStateOf<Any?>(null) }
+    var traceAt by remember(id, content, reduced, gentle) { mutableStateOf<Int?>(null) }
+    fun stop() {
+        ChatArtworkPlaybackSeat.release(cue)
+        cue = null
+        traceAt = null
+    }
+    val owns = cue != null && cue === ChatArtworkPlaybackSeat.current
     val poster by produceState<Bitmap?>(null, context) {
         value = withContext(Dispatchers.IO) { whisperBitmap(context, false) }
     }
-    val atlas by produceState<Pair<Long, Bitmap>?>(null, context, id, content, cue, active, reduced, gentle) {
+    val atlas by produceState<Pair<Any, Bitmap>?>(null, context, id, content, cue, owns, active, reduced, gentle, focused) {
         value = null
         val requested = cue
-        if (requested != null && active && !reduced) {
+        if (requested != null && owns && active && focused && !reduced) {
             val bitmap = withContext(Dispatchers.IO) { whisperBitmap(context, true) }
-            if (cue == requested) {
-                if (bitmap == null) cue = null else value = requested to bitmap
+            if (cue === requested && ChatArtworkPlaybackSeat.current === requested &&
+                window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                if (bitmap == null) stop() else value = requested to bitmap
             }
         }
     }
-    // A preference change replaces the remembered cue. Bind the observer to
-    // that same generation so backgrounding cancels the currently playing note.
+    LaunchedEffect(owns, focused) { if ((!owns || !focused) && cue != null) stop() }
     DisposableEffect(lifecycle, id, content, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) cue = null
+            if (!active) stop()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { lifecycle.removeObserver(observer); ChatArtworkPlaybackSeat.release(cue) }
     }
     val shape = RoundedCornerShape(12.dp)
     Column(verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -90,29 +104,54 @@ fun AnuxeveWhisperline(id: String, content: String, ink: Color) {
         Text("WHISPERLINE", color = ink, fontSize = 10.sp, letterSpacing = 1.7.sp, fontWeight = FontWeight.SemiBold)
         SelectionContainer { Text(content, color = ink, fontSize = 15.sp, lineHeight = 22.sp) }
         if (poster != null) {
-            val mayPlay = !reduced && active
+            val mayPlay = !reduced && active && focused
             val strip = Modifier.width(112.dp).heightIn(min = if (mayPlay) 48.dp else 20.dp)
-            Box(strip.then(if (mayPlay) Modifier.clickable(role = Role.Button,
+            val trace = if (!mayPlay || gentle) Modifier else Modifier.pointerInput(id, content, lifecycle) {
+                var touch: Any? = null
+                fun sample(x: Float) {
+                    if (touch != null && touch === cue && touch === ChatArtworkPlaybackSeat.current &&
+                        window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        traceAt = (x / size.width.coerceAtLeast(1) * (WhisperFrames - 1)).toInt().coerceIn(0, WhisperFrames - 1)
+                    }
+                }
+                fun lift() {
+                    if (touch != null && touch === cue) stop()
+                    touch = null
+                }
+                try {
+                    detectHorizontalDragGestures(
+                        onDragStart = { at ->
+                            if (window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                                touch = ChatArtworkPlaybackSeat.acquire(); cue = touch; sample(at.x)
+                            }
+                        }, onDragEnd = { lift() }, onDragCancel = { lift() },
+                    ) { change, _ -> if (touch != null) { change.consume(); sample(change.position.x) } }
+                } finally { lift() }
+            }
+            Box(strip.then(trace).then(if (mayPlay) Modifier.clickable(role = Role.Button,
                 onClickLabel = if (cue == null) "Play Whisperline artwork" else "Stop Whisperline artwork") {
-                cue = if (cue == null) { sequence += 1; sequence } else null
-            }.semantics { contentDescription = if (cue == null) "Whisperline artwork" else "Stop Whisperline artwork" } else Modifier),
+                if (owns) stop() else if (window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    traceAt = null; cue = ChatArtworkPlaybackSeat.acquire()
+                }
+            }.semantics { contentDescription = if (owns) "Stop Whisperline artwork" else if (gentle) "Whisperline artwork" else "Whisperline artwork: play or trace" } else Modifier),
                 contentAlignment = Alignment.CenterStart) {
                 val ready = atlas
-                if (mayPlay && ready != null && ready.first == cue) {
+                if (mayPlay && owns && ready != null && ready.first === cue) {
                     key(ready.first, id, content) {
                         AndroidView(
                             factory = { host -> WhisperAtlasView(host, ready.second, gentle) {
-                                if (cue == ready.first) cue = null
+                                if (cue === ready.first) stop()
                             } },
                             modifier = Modifier.width(112.dp).height(23.dp),
                             onRelease = { it.release() },
-                            update = {},
+                            update = { it.seek(traceAt) },
                         )
                     }
                 } else {
                     Image(requireNotNull(poster).asImageBitmap(), null, Modifier.width(112.dp).height(23.dp))
                 }
             }
+            if (mayPlay && !gentle) Text("Tap to play · Slide to trace", color = ink, fontSize = 11.sp)
         }
     }
 }
@@ -126,16 +165,20 @@ private class WhisperAtlasView(
     private var bitmap: Bitmap? = atlas
     private var start = 0L
     private var finished = false
+    private var scrub: Int? = null
+    fun seek(index: Int?) {
+        if (scrub != index) { scrub = index; invalidate() }
+    }
     init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS }
 
     override fun onDraw(canvas: android.graphics.Canvas) {
         val art = bitmap ?: return
-        if (!isShown || windowVisibility != VISIBLE || width <= 0 || height <= 0 || finished) return
+        if (!isShown || !hasWindowFocus() || windowVisibility != VISIBLE || width <= 0 || height <= 0 || finished) return
         val now = SystemClock.uptimeMillis()
         if (start == 0L) start = now
         val duration = if (gentle) 820L else WhisperDurationMs
         val elapsed = now - start
-        val frame = (elapsed * WhisperFrames / duration).coerceIn(0L, WhisperFrames - 1L).toInt()
+        val frame = scrub ?: (elapsed * WhisperFrames / duration).coerceIn(0L, WhisperFrames - 1L).toInt()
         val left = frame % WhisperColumns * WhisperWidth
         val top = frame / WhisperColumns * WhisperHeight
         src.set(left, top, left + WhisperWidth, top + WhisperHeight)
@@ -146,6 +189,7 @@ private class WhisperAtlasView(
         val y = (height - h) / 2
         dst.set(x, y, x + w, y + h)
         canvas.drawBitmap(art, src, dst, paint)
+        if (scrub != null) return // A held finger is still; no clock or recurring draw request.
         if (elapsed >= duration) {
             finished = true
             post { if (bitmap != null) finish() }

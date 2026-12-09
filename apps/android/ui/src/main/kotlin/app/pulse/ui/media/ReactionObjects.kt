@@ -78,7 +78,7 @@ fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) = key(rea
 
 /** The active ticket carries no user, room or message data and no view reference. UI thread only.
  * Releasing an old ticket cannot stop a newer tap in another message or window. */
-private object ReactionPlaybackSeat {
+internal object ChatArtworkPlaybackSeat {
     var current by mutableStateOf<Any?>(null)
         private set
     fun acquire(): Any = Any().also { current = it }
@@ -97,11 +97,13 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
     val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current
+    val focused = window.isWindowFocused
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     var request by remember(id, reaction, reduced, gentle) { mutableStateOf<Any?>(null) }
     var started by remember(id, reaction, reduced, gentle) { mutableStateOf<Any?>(null) }
-    fun stop() { ReactionPlaybackSeat.release(request); request = null; started = null }
-    val playing = request?.takeIf { it === ReactionPlaybackSeat.current && active && !reduced }
+    fun stop() { ChatArtworkPlaybackSeat.release(request); request = null; started = null }
+    val playing = request?.takeIf { it === ChatArtworkPlaybackSeat.current && active && focused && !reduced }
     LaunchedEffect(request, playing) { if (request != null && playing == null) stop() }
     DisposableEffect(lifecycle, id, reaction, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
@@ -109,7 +111,7 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
             if (!active) stop()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer); ReactionPlaybackSeat.release(request) }
+        onDispose { lifecycle.removeObserver(observer); ChatArtworkPlaybackSeat.release(request) }
     }
     val atlas by produceState<Pair<Any, Bitmap>?>(null, context, id, reaction, playing, gentle) {
         value = null
@@ -118,17 +120,20 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
             val image = withContext(Dispatchers.IO) {
                 atlasDecode.withLock { loadReactionBitmap(context, reaction, true) }
             }
-            if (ReactionPlaybackSeat.current === wanted && request === wanted) {
+            if (ChatArtworkPlaybackSeat.current === wanted && request === wanted && window.isWindowFocused &&
+                lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
                 if (image == null) stop() else value = wanted to image
             }
         }
     }
-    val mayPlay = !reduced && active
+    val mayPlay = !reduced && active && focused
     val ready = atlas?.takeIf { !gentle && playing != null && it.first === playing }
     val label = if (playing == null) "Play ${reaction.title} reaction" else "Stop ${reaction.title} reaction"
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.size(120.dp).then(if (mayPlay) Modifier.clickable(role = Role.Button, onClickLabel = label) {
-            if (playing != null) stop() else { started = null; request = ReactionPlaybackSeat.acquire() }
+            if (playing != null) stop() else if (window.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                started = null; request = ChatArtworkPlaybackSeat.acquire()
+            }
         } else Modifier).semantics { contentDescription = if (mayPlay) label else reaction.title + " reaction" },
             contentAlignment = Alignment.Center) {
             if (gentle && playing != null) key(id, reaction, playing) {
@@ -136,14 +141,14 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
                 val exposure = remember { Animatable(.82f) }
                 LaunchedEffect(playing) {
                     exposure.animateTo(1f, tween(durationMillis = 420))
-                    if (request === playing && ReactionPlaybackSeat.current === playing) stop()
+                    if (request === playing && ChatArtworkPlaybackSeat.current === playing) stop()
                 }
                 ReactionObjectPoster(reaction, Modifier.matchParentSize().alpha(exposure.value))
             } else if (ready == null || started !== ready.first) ReactionObjectPoster(reaction, Modifier.matchParentSize())
             if (ready != null) key(id, reaction, ready.first) {
                 AndroidView(
                     factory = { host -> ReactionAtlasView(host, ready.second,
-                        { if (ReactionPlaybackSeat.current === ready.first && request === ready.first) started = ready.first },
+                        { if (ChatArtworkPlaybackSeat.current === ready.first && request === ready.first) started = ready.first },
                         { if (request === ready.first) stop() }) },
                     modifier = Modifier.matchParentSize(),
                     onRelease = { view -> view.release() },
