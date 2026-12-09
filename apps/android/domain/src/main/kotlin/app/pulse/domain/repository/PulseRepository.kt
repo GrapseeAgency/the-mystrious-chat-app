@@ -333,6 +333,8 @@ interface PulseRepository {
     /** The caller supplies a thread-safe revision for this foreground appearance and its access scope.
      * Retire it on navigation, block, hide or sharing change, even if the same profile is revisited. */
     fun boundProfileTree(subject: String, surfaceRevision: () -> java.util.UUID?): ProfileTreeAccess? = null
+    /** Reason-free, process-local revocation fence. A change is not evidence of a particular social event. */
+    fun profileAudienceFence(): kotlinx.coroutines.flow.StateFlow<java.util.UUID>? = null
 
     /** Freeze a Story draft's account, gateway and credential for all composer operations. */
     fun boundStoryComposer(): PulseRepository? = null
@@ -351,6 +353,9 @@ interface PulseRepository {
 
     /** One authenticated account/gateway capability for the entire Updates reader. */
     fun boundUpdateReader(): PulseRepository? = null
+    /** Author timeline reads are available only on the signed, foreground bound reader. */
+    suspend fun readProfilePosts(window: app.pulse.protocol.ProfilePostWindow): Result<app.pulse.protocol.ProfilePostPage> =
+        Result.failure(IllegalStateException("Profile posts are unavailable."))
     suspend fun readUpdates(window: app.pulse.protocol.UpdateWindow): Result<app.pulse.protocol.UpdatePage> =
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun updatesWaiting(head:String): Result<app.pulse.protocol.UpdateFreshness> =

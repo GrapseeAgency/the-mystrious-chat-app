@@ -83,6 +83,11 @@ struct UserPageView: View {
                 ProgressView("Loading profile…")
             } else if let user = model.user,model.profileIsCurrent,scenePhase == .active,!model.blocked {
                 content(user)
+                    .fullProfileNativeAccess(session: session, subject: userId, entry: .visitor) {
+                        scenePhase == .active && model.isConfigured(epoch: session.sessionGeneration, target: userId) &&
+                            model.user?.id == userId && model.profileIsCurrent &&
+                            (session.viewer?.id == userId || model.blockKnown) && !model.blocked && !model.blockBusy
+                    }
             } else if model.blockKnown && model.blocked {
                 VStack(spacing: 16) {
                     ContentUnavailableCompat(title: "Profile unavailable", systemImage: "person.slash", note: "You blocked this account.")
@@ -792,6 +797,7 @@ final class UserPageModel: ObservableObject {
                 try await api.block(userId: target, clientId: intent.clientId, intentAt: stamp)
             }
             guard current() else { return }
+            session.retireProfileAudience()
             if let attempted { journal.confirm(owner: api.userId, clientId: attempted.clientId) }
             if wasBlocked { journal.retirePairBlockAfterReviewedUnblock(owner: api.userId, gateway: gateway, target: target) }
             blocked = !wasBlocked

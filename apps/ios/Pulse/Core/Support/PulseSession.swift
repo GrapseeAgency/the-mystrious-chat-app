@@ -1430,6 +1430,11 @@ public final class PulseSession: ObservableObject {
     }
     private var nativeLiveTask:Task<Void,Never>?
     private var nativeRefreshStream: Task<Void, Never>?
+    // Invalidate optional transient profile projections at authenticated receipt, not after inbox repair.
+    private(set) var profileAudienceEpoch = UUID()
+    let profileAudienceInvalidations = PassthroughSubject<Void,Never>()
+    func retireProfileAudience() { profileAudienceEpoch = UUID(); profileAudienceInvalidations.send(()) }
+
     private var nativeRefreshPending = false
 
     private func stopNativeRefreshStream() {
@@ -2337,10 +2342,12 @@ public final class PulseSession: ObservableObject {
                         let confirmed = await client.anuxeveRefreshStream(onRefresh: { [weak self] in
                             guard let self, !Task.isCancelled, isForeground,
                                   ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                            retireProfileAudience()
                             nativeRefreshPending = true
                         }, onRetirementHint: { [weak self] in
                             guard let self, !Task.isCancelled, isForeground,
                                   ownsSignedRoomRead(client, generation: epoch, store: accountStore) else { return }
+                            retireProfileAudience()
                             do {
                                 try await client.confirmAnuxeveSession()
                                 guard !Task.isCancelled, isForeground,

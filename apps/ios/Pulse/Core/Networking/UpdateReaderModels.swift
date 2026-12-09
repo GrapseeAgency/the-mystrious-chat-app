@@ -37,7 +37,7 @@ struct UpdateNote: Decodable, Identifiable {
     let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?
     let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?;let parentId:String?
 }
-private extension UpdateNote {
+extension UpdateNote {
     var allowedProjection:Bool {
         func checkedMedia(_ rows:[UpdateAttachment])->Bool { rows.count<=8 && Set(rows.map(\.id)).count==rows.count &&
             rows.allSatisfy{$0.id.updateIdentifier && ["image/jpeg","image/png","video/mp4"].contains($0.mime)} }

@@ -1478,6 +1478,9 @@ struct MirrorProfileView: View {
                         updateStyle: { profileStyle = $0 }, updateScene: { profileScene = $0 },
                         updateAtmosphere: { profileAtmosphere = $0 },
                         onSettings: onSettings, onSaved: onSaved, onExploreProfile: onExploreProfile)
+                        .fullProfileNativeAccess(session: session, subject: session.viewer?.id, entry: .owner) {
+                            model.profile?.id == session.viewer?.id && !coverKebabOpen && !sharePresented
+                        }
                 }
                 .frame(maxWidth: 560)
                 .frame(maxWidth: .infinity)

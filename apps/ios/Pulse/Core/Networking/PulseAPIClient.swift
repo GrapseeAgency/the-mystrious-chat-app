@@ -191,6 +191,11 @@ public struct PulseAPIClient: Sendable {
         let page: UpdatePage = try await signedFreshRead(try window.path())
         return try page.checked(for: userId, request: window)
     }
+    func readProfilePosts(_ window: ProfilePostWindow) async throws -> ProfilePostPage {
+        let page: ProfilePostPage = try await signedFreshRead(try window.path())
+        return try page.checked(window)
+    }
+
     func updatesWaiting(head:String) async throws -> UpdateFreshness {
         guard head.isEmpty || Self.validUpdateId(head) else{throw Failure(kind:.validation,message:"Following head unavailable.")}
         let proof:UpdateFreshness=try await signedFreshRead("/api/v2/updates/feed/freshness"+(head.isEmpty ? "" : "?head="+head))

@@ -304,6 +304,10 @@ internal fun MirrorUserPage(
     // groups where BOTH the viewer and this person are members (real overlap)
     val sharedGroups = freshRooms.orEmpty().filter { it.isGroupish }.take(6)
     val existingDm = freshRooms?.firstOrNull { !it.isGroupish }
+    BindFullProfileNativeAccess(repository, viewerId, userId, FullProfileEntry.Visitor) {
+        foregroundProfile() && profile?.id == userId && android.os.SystemClock.elapsedRealtime() < profileUntil &&
+            (viewerId == userId || blockKnown) && !blocked && !blockBusy && !blockArmed && !reportOpen
+    }
     val isSelf = userId == viewerId
 
     val profileAccent = BotanicalChrome.accent

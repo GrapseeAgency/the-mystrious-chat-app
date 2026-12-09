@@ -422,6 +422,11 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdatePage.serializer(), it).checked(owner, window)
         }
 
+    internal suspend fun readProfilePosts(window: app.pulse.protocol.ProfilePostWindow): PulseResult<app.pulse.protocol.ProfilePostPage> =
+        get(window.path(), fresh = true) { raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.ProfilePostPage.serializer(), raw).checked(window)
+        }
+
     suspend fun updatesWaiting(owner:String,head:String): PulseResult<app.pulse.protocol.UpdateFreshness> {
         require(head.isEmpty() || Regex("[A-Za-z0-9_-]{1,128}").matches(head))
         return get("/api/v2/updates/feed/freshness"+(if(head.isEmpty()) "" else "?head="+head),fresh=true) {

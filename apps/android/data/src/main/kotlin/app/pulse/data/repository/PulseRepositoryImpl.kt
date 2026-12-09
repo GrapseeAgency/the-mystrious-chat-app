@@ -859,7 +859,10 @@ class PulseRepositoryImpl constructor(
                             val started = android.os.SystemClock.elapsedRealtime()
                             val result = inSignedGateway(binding) { bound ->
                                 PulseResult.Success(bound.anuxeveRefreshStream(owner) {
-                                    if (current() && foregroundProcess()) hints.trySend(Unit)
+                                    if (current() && foregroundProcess()) {
+                                        retireProfileAudience()
+                                        hints.trySend(Unit)
+                                    }
                                 })
                             }
                             val confirmed = result is PulseResult.Success && result.value
@@ -2897,7 +2900,7 @@ class PulseRepositoryImpl constructor(
                 if(!active())return Result.failure(unavailable())
                 return section8Intent("block",userId,binding=binding){api,actor,receipt->
                     api.blockUser(userId,actor,receipt.clientId,java.time.Instant.ofEpochMilli(receipt.intentAtMs).toString())
-                }.mapCatching{check(it.blocked){"The block changed elsewhere. Review it again."}}
+                }.mapCatching{check(it.blocked){"The block changed elsewhere. Review it again."}}.onSuccess { retireProfileAudience() }
             }
             override suspend fun unblockReviewed(userId:String,blockedAt:String):Result<Unit>{
                 if(!active())return Result.failure(unavailable())
@@ -8117,6 +8120,10 @@ class PulseRepositoryImpl constructor(
         return SignedGatewayBinding(account, credential).takeIf(::signedGatewayCurrent)
     }
 
+    private val profileAudienceEpoch = kotlinx.coroutines.flow.MutableStateFlow(java.util.UUID.randomUUID())
+    override fun profileAudienceFence() = profileAudienceEpoch.asStateFlow()
+    private fun retireProfileAudience() { profileAudienceEpoch.value = java.util.UUID.randomUUID() }
+
     override fun boundProfileTree(
         subject: String, surfaceRevision: () -> java.util.UUID?,
     ): app.pulse.domain.repository.ProfileTreeAccess? {
@@ -10829,7 +10836,7 @@ class PulseRepositoryImpl constructor(
                 "The connection change was not confirmed."
             }
             receipt
-        }.onSuccess{eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
+        }.onSuccess{retireProfileAudience();eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
      catch(error:Exception){Result.failure(error)}
 
@@ -11557,6 +11564,9 @@ class PulseRepositoryImpl constructor(
         return object : PulseRepository by this@PulseRepositoryImpl {
             override fun attachmentSessionKey(): String? = signed.account.epoch.takeIf { active() }
             override suspend fun readUpdates(window: app.pulse.protocol.UpdateWindow): Result<app.pulse.protocol.UpdatePage> = use { it.readUpdates(owner, window) }
+            override suspend fun readProfilePosts(window: app.pulse.protocol.ProfilePostWindow): Result<app.pulse.protocol.ProfilePostPage> =
+                if (goLiveMode) use { it.readProfilePosts(window) }
+                else Result.failure(IllegalStateException("Profile posts are unavailable on this gateway."))
             override suspend fun updatesWaiting(head:String) = use { it.updatesWaiting(owner,head) }
             override suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> = use { it.markUpdate(owner, post, signal, enabled) }
             override suspend fun readUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget)=use{it.readUpdateFollow(owner,target)}

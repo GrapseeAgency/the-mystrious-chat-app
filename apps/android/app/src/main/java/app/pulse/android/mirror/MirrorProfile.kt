@@ -289,6 +289,10 @@ internal fun MirrorProfile(
         }
         return
     }
+    BindFullProfileNativeAccess(repository, viewerId, viewerId, FullProfileEntry.Owner) {
+        profile?.id == viewerId && !profileFailed && !profileLoading && showStoryCircles &&
+            !kebabOpen && !signOutOpen && !coverBusy && coverRemovalReview == null
+    }
     val profileVerification = currentProfileVerification(repository, viewerId)
     val scroll = rememberScrollState()
     Box(Modifier.fillMaxSize().then(botanicalSurface(
@@ -1234,14 +1238,22 @@ private fun AnuxeveSocialPanel(repository: PulseRepository, owner: String, modif
     val phase by lifecycleOwner.currentStateFlow.collectAsState()
     var recoveryRevision by remember(bound,epoch){mutableStateOf(0L)}
     var recoveryRefresh by remember(bound,epoch){mutableStateOf(0L)}
+    var socialRead by remember(bound,owner,epoch){mutableStateOf<java.util.UUID?>(null)}
     fun current() = epoch != null && repository.attachmentSessionKey() == epoch && bound.viewerId == owner
     suspend fun refresh(cursor: String) {
-        if (!current()) return
+        if (!current() || lifecycleOwner.currentState != Lifecycle.State.RESUMED) return
+        val receipt = java.util.UUID.randomUUID(); socialRead = receipt
+        fun canPublish() = socialRead == receipt && current() && after == cursor && lifecycleOwner.currentState == Lifecycle.State.RESUMED
         val result = bound.anuxeveConnections(cursor)
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        if (!canPublish()) return
+        // The pre-existing optional art request is not a prerequisite for the connection list.
+        page = result.getOrNull()
+        error = result.exceptionOrNull()?.message
         val growth = bound.anuxeveTree()
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        if (!current() || after != cursor) return
-        page = result.getOrNull(); tree = growth.getOrNull()
+        if (!canPublish()) return
+        tree = growth.getOrNull()
         error = result.exceptionOrNull()?.message ?: growth.exceptionOrNull()?.message
     }
     LaunchedEffect(bound,owner,epoch,after,recoveryRefresh) {

@@ -121,6 +121,10 @@ struct ProfileView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
+        .fullProfileNativeAccess(session: session, subject: session.viewer?.id, entry: .owner) {
+            currentCoverOwner != nil && showStoryAudienceEditor && !identitySheet && !editProfileOpen &&
+                !savedOpen && !signOutArmed && !coverPickerOpen && !confirmCoverRemoval
+        }
         .sheet(isPresented: $identitySheet) {
             IdentityPickerSheet(mode: .switcher, session: session, prefs: prefs) {}
         }
@@ -1494,6 +1498,7 @@ struct AnuxevePeerPanel: View {
                 let receipt=try await client.anuxeveReviewedChange(peer,action:intent.action,revision:intent.revision,
                     modern:shown.connectionOperationVersion==1) { owns(client,generation,stamp) }
                 guard owns(client, generation, stamp) else { return }
+                session.retireProfileAudience()
                 pair = receipt
                 if shown.connectionOperationVersion == 1, ["outgoing", "connected"].contains(receipt.state) {
                     receiptCue = receipt.operation?.operationId
@@ -1646,6 +1651,7 @@ struct AnuxeveSocialPanel: View {
     @ObservedObject var session: PulseSession
     @State private var page: AnuxeveConnections?
     @State private var tree: AnuxeveTree?
+    @State private var socialRead = UUID()
     @State private var after=""
     @State private var error:String?
     private struct Intent: Equatable {let peer:String;let action:String;let revision:Int;let modern:Bool}
@@ -1708,6 +1714,7 @@ struct AnuxeveSocialPanel: View {
                        session.api.baseURL==client.baseURL && session.api.authToken==client.authToken
                 }
                 guard !Task.isCancelled,session.sessionGeneration == generation else {return}
+                session.retireProfileAudience()
                 await refresh(client,generation,cursor:after)
             } catch {
                 guard !Task.isCancelled,session.sessionGeneration == generation else {return}
@@ -1719,15 +1726,30 @@ struct AnuxeveSocialPanel: View {
         }
     }
     @MainActor private func refresh(_ client:PulseAPIClient,_ generation:UUID,cursor:String) async {
+        guard lifecycle == .active, session.api.userId == client.userId, session.viewer?.id == client.userId else { return }
+        let receipt = UUID(); socialRead = receipt
+        func current() -> Bool {
+            !Task.isCancelled && lifecycle == .active && socialRead == receipt && after == cursor &&
+                session.sessionGeneration == generation && session.viewer?.id == client.userId &&
+                session.api.baseURL == client.baseURL && session.api.authToken == client.authToken
+        }
+        // Same two reads as before. Neither a failed nor a slow legacy tree can discard a valid connection page.
+        async let growth = client.anuxeveTree()
         do {
-            async let p=client.anuxeveConnections(after:cursor)
-            async let t=client.anuxeveTree()
-            let (loaded,growth)=try await (p,t)
-            guard !Task.isCancelled,session.sessionGeneration == generation,after==cursor else {return}
-            page=loaded;tree=growth;error=nil
+            let loaded = try await client.anuxeveConnections(after: cursor)
+            guard current() else { return }
+            page = loaded; error = nil
         } catch {
-            guard !Task.isCancelled,session.sessionGeneration == generation,after==cursor else {return}
-            page=nil;tree=nil;self.error="Social preview unavailable."
+            guard current() else { return }
+            page = nil; self.error = "Social preview unavailable."
+        }
+        do {
+            let value = try await growth
+            guard current() else { return }
+            tree = value
+        } catch {
+            guard current() else { return }
+            tree = nil; self.error = "Social preview unavailable."
         }
     }
 }
