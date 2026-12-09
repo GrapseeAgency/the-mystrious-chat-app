@@ -622,9 +622,15 @@ represents quarter-points in a non-live scenario; do not export actual
 viewer impression histories. Reviewers see neither exposures nor ranker
 labels. The `new-reader` cohort does not accept explicit cue terms. The offline candidate applies the
 same maximum 96 eligible items as the runtime path. In licensed-public
-combined replays, each `language_match:true` post must include its
-preferred base language (for example, `"preferred_language":"es"`);
-older fictional controls with only the boolean do not measure this guard.
+combined replays and any source-bound combined replay, each
+`language_match:true` post must include its preferred base language
+(for example, `"preferred_language":"es"`). Every source-bound case
+must also explicitly set `"cold_start_eligible":true` or `false` from
+its approved inputs using the runtime cold gate, not its reviewer cohort
+label. A new account that has already chosen topics can belong to the
+new-reader cohort and still use topic cues. A true cold case must have
+at least five baseline posts and cannot carry cues. Unbound combined
+replays remain diagnostic and cannot count toward manual acceptance.
 
 In the signed-receipt sandbox, the combined arm introduced an eligible
 Unicode cue match missed by the baseline and repeat-only arms, and

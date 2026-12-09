@@ -44,16 +44,17 @@ type cueReplayPost struct {
 }
 
 type cueReplayCase struct {
-	ID          string          `json:"request_id"`
-	Unit        string          `json:"evaluation_unit"`
-	Cohort      string          `json:"cohort"`
-	Intent      string          `json:"intent"`
-	Source      string          `json:"source_class"`
-	Check       bool            `json:"is_control"`
-	Variant     string          `json:"candidate_version"`
-	Cues        []string        `json:"terms"`
-	UnicodeCues []string        `json:"unicode_terms"`
-	Pool        []cueReplayPost `json:"pool"`
+	ID           string          `json:"request_id"`
+	Unit         string          `json:"evaluation_unit"`
+	Cohort       string          `json:"cohort"`
+	Intent       string          `json:"intent"`
+	Source       string          `json:"source_class"`
+	Check        bool            `json:"is_control"`
+	Variant      string          `json:"candidate_version"`
+	ColdEligible *bool           `json:"cold_start_eligible,omitempty"`
+	Cues         []string        `json:"terms"`
+	UnicodeCues  []string        `json:"unicode_terms"`
+	Pool         []cueReplayPost `json:"pool"`
 }
 
 type cueReplayCard struct {
@@ -74,9 +75,19 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 && variant != updatesCombinedV1 {
 		return nil, nil, errors.New("unrecognized offline candidate version")
 	}
-	isCold := variant == updatesColdStartV1 || variant == updatesCombinedV1 && row.Cohort == "new-reader"
-	if isCold && (row.Cohort != "new-reader" || len(row.Cues) != 0 || len(row.UnicodeCues) != 0) {
-		return nil, nil, errors.New("cold-start replay requires a new-reader case without cue terms")
+	isCold := variant == updatesColdStartV1
+	if variant == updatesCombinedV1 {
+		// Only old diagnostic cases infer behavior from an audience label.
+		isCold = row.Cohort == "new-reader"
+		if row.ColdEligible != nil {
+			isCold = *row.ColdEligible
+		}
+	} else if row.ColdEligible != nil {
+		return nil, nil, errors.New("cold-start eligibility only applies to combined replay")
+	}
+	if isCold && (len(row.Cues) != 0 || len(row.UnicodeCues) != 0 ||
+		(variant == updatesColdStartV1 && row.Cohort != "new-reader")) {
+		return nil, nil, errors.New("cold-start replay cannot carry cue terms")
 	}
 	if len(row.UnicodeCues) > updatesUnicodeAliasRead || (len(row.UnicodeCues) > 0 && variant != updatesCueUnicodeV3 && variant != updatesCombinedV1) {
 		return nil, nil, errors.New("Unicode aliases require the Unicode variant and must fit its budget")
@@ -138,6 +149,9 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	baseline, err := selectUpdatesSlate(ctx, pool, updatesRankShadowDepth)
 	if err != nil {
 		return nil, nil, err
+	}
+	if isCold && row.ColdEligible != nil && len(baseline) < updatesColdStartViewport {
+		return nil, nil, errors.New("cold-start eligibility needs at least five baseline posts")
 	}
 	other := baseline
 	if !row.Check && variant == updatesColdStartV1 {
@@ -236,12 +250,24 @@ func renderCueReviewReplayAt(ctx context.Context, raw []byte, commit string) ([]
 		if dec.Decode(&row) != nil || dec.Decode(new(any)) != io.EOF || seen[row.ID] {
 			return nil, nil, fmt.Errorf("invalid or repeated replay scenario at row %d", len(seen)+1)
 		}
+		if commit != "" && row.Variant == updatesCombinedV1 {
+			if row.ColdEligible == nil {
+				return nil, nil, fmt.Errorf("row %d: bound combined replay needs explicit cold-start eligibility", len(seen)+1)
+			}
+			for _, post := range row.Pool {
+				if post.LanguageMatch && post.PreferredLanguage == "" {
+					return nil, nil, fmt.Errorf("row %d: bound combined replay needs explicit preferred base languages", len(seen)+1)
+				}
+			}
+		}
 		m, c, err := cueReplayRank(ctx, row)
 		if err != nil {
 			return nil, nil, fmt.Errorf("row %d: %w", len(seen)+1, err)
 		}
 		if commit != "" {
 			c["pair"].(map[string]any)["sourceCommit"] = commit
+		} else if row.Variant == updatesCombinedV1 {
+			m["fixture_only"] = true
 		}
 		seen[row.ID] = true
 		if err := json.NewEncoder(&material).Encode(m); err != nil {
@@ -379,5 +405,56 @@ func TestCueReviewReplayRankAndControls(t *testing.T) {
 	row.Pool[1].ID = row.Pool[0].ID
 	if _, _, err := cueReplayRank(context.Background(), row); err == nil {
 		t.Fatal("duplicate post was accepted")
+	}
+}
+
+func TestCombinedReplayUsesEligibilityNotReaderLabel(t *testing.T) {
+	ctx := context.Background()
+	revision := strings.Repeat("a", 40)
+	onboarded := false
+	ordinary, topical := 6.0, 5.5
+	row := cueReplayCase{ID: "onboarded", Unit: "case1", Cohort: "new-reader", Intent: "Find a cafe example.",
+		Source: "fictional-review", Variant: updatesCombinedV1, UnicodeCues: []string{"café"},
+		Pool: []cueReplayPost{
+			{ID: "a", Author: "author1", Sequence: 2, RuleScore: &ordinary, LanguageMatch: true, PreferredLanguage: "es", Text: "Una nota.", Attribution: "Sandbox"},
+			{ID: "b", Author: "author2", Sequence: 1, RuleScore: &topical, LanguageMatch: true, PreferredLanguage: "es", Text: "Un café nuevo.", Attribution: "Sandbox"},
+		},
+	}
+	marshal := func() []byte {
+		data, err := json.Marshal(row)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return data
+	}
+	if _, _, err := renderCueReviewReplayAt(ctx, marshal(), revision); err == nil || !strings.Contains(err.Error(), "explicit cold-start eligibility") {
+		t.Fatalf("bound replay guessed eligibility from the cohort: %v", err)
+	}
+	row.ColdEligible = &onboarded
+	material, raw, err := renderCueReviewReplayAt(ctx, marshal(), revision)
+	var captured struct {
+		Pair struct{ Baseline, Candidate updatesCapturedArm }
+	}
+	if err != nil || json.Unmarshal(raw, &captured) != nil || !slices.Equal(captured.Pair.Baseline.Ranking, []string{"a", "b"}) ||
+		!slices.Equal(captured.Pair.Candidate.Ranking, []string{"b", "a"}) || bytes.Contains(material, []byte("fixture_only")) {
+		t.Fatalf("onboarded new reader's cues were lost: %s %v", raw, err)
+	}
+	material, _, err = renderCueReviewReplay(ctx, marshal())
+	if err != nil || !bytes.Contains(material, []byte(`"fixture_only":true`)) {
+		t.Fatal("unbound combined material was not marked diagnostic")
+	}
+	row.Pool[0].PreferredLanguage = ""
+	if _, _, err := renderCueReviewReplayAt(ctx, marshal(), revision); err == nil || !strings.Contains(err.Error(), "preferred base languages") {
+		t.Fatal("bound fictional case silently bypassed the preferred-language guard")
+	}
+	row.Pool[0].PreferredLanguage = "es"
+	cold := true
+	row.ColdEligible = &cold
+	if _, _, err := renderCueReviewReplayAt(ctx, marshal(), revision); err == nil || !strings.Contains(err.Error(), "cannot carry cue terms") {
+		t.Fatal("cold reader accepted explicit cue terms")
+	}
+	row.UnicodeCues = nil
+	if _, _, err := renderCueReviewReplayAt(ctx, marshal(), revision); err == nil || !strings.Contains(err.Error(), "five baseline posts") {
+		t.Fatal("an undersized feed entered the cold cohort")
 	}
 }
