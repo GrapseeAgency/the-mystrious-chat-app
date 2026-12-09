@@ -435,9 +435,10 @@ actual combined worker's read and scorer on its own PostgreSQL pool.
 The fixture checks retrieval lanes, cold eligibility, privacy, language
 and diversity guards, and verifies that the comparison itself writes no
 extra pages or impressions. The five controls must retain identical order.
-In this exercise, the combined candidate changed 9 of 40 measured orders
-and kept all five controls identical. This does not imply that the nine
-changes were preferred, or that the other orders should change.
+The first expanded run changed 9 of 40 measured orders. After adding the
+bounded tail fallback, it changed 11 of 40, with two additional cases
+in the mixed-interests cohort. All five controls remained identical.
+This does not imply that the changed orders were preferred.
 
 The historical cue-scorer run covered 40 scenarios and five identical-order controls.
 The baseline matched all 45 authenticated first pages. Across the 40
@@ -637,7 +638,11 @@ unchanged, a final local pass may move one competitively scored cue
 match from position 6 or 7 into position 4 or 5. It keeps the same top-ten
 inventory, preserves all earlier positions outside the swap, and applies
 the same guards. Neither fallback fetches additional candidates or
-recalculates cue scores. Otherwise it retains the baseline. Aggregate counts remain
+recalculates cue scores. If the local pass finds no safe move, a final
+discovery pass can replace at most one of the last three cards with a
+competitive cue match already in the verified pool. It preserves the
+first seven, rejects duplicate canonical posts/text, and applies all
+existing feed guards. Otherwise it retains the baseline. Aggregate counts remain
 separate by named comparison variant.
 
 The pinned blind replay accepts `"candidate_version":"combined-guarded-v1"`
@@ -691,7 +696,8 @@ These operator diagnostics do not contain matched controls or independent
 safety checks and cannot substitute for staging observations.
 
 For completed comparisons, `decisions` counts the final order once:
-baseline, blended, exposure-only, cue-only, cold diversity, or local cue. The
+baseline, blended, exposure-only, cue-only, cold diversity, local cue,
+or tail discovery. The
 separate `guardRejections` counts the first failing guard for each
 examined order, once per guard per comparison. A job can have multiple
 rejected alternatives and still find a valid change, so these totals
@@ -721,7 +727,8 @@ This is a related-post relevance check; it has no independently judged
 whole-feed usefulness, real follows, language preferences, or user
 exposure history. Results do not authorize release.
 
-On the pinned 30-case manifest, the current combined scorer found a
+On the pinned 30-case manifest, the combined scorer before adding the
+bounded tail fallback found a
 known match in the top ten in 10 cases versus 8 for rules on the same
 pool. Mean reciprocal rank was 0.209 versus 0.113 (4 paired rank wins,
 1 loss, 25 ties). The simpler cue-specificity arm reached 15 top-ten

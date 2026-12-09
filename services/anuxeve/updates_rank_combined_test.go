@@ -387,3 +387,38 @@ func TestUpdatesCombinedLocalCueAfterBroadAlternativesRegress(t *testing.T) {
 		t.Fatal("localized path must not add a repeat to the first five")
 	}
 }
+
+func TestUpdatesCombinedTailCueKeepsFirstSevenAndSkipsRepeats(t *testing.T) {
+	ctx := context.Background()
+	rows := make([]updatesCandidate, 12)
+	langs := make(map[string]string)
+	for i := range rows {
+		id := fmt.Sprintf("tail%d", i)
+		rows[i] = updatesCandidate{id: id, author: id, actor: id, canonical: id, score: 10 - float64(i)/10,
+			seq: int64(12 - i), features: []float64{0, 0, 0, 0, 1}}
+		langs[id] = "en"
+	}
+	langs["tail0"] = "es"
+	first, err := selectUpdatesSlate(ctx, rows, updatesRankShadowDepth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input := updatesCombinedInput{Eligible: langs, Exposure: map[string]int{"tail0": 9, "tail10": 1},
+		Cues: updatesCueInput{UnicodeTerms: []string{"café", "musée"}, Documents: map[string]string{
+			"tail10": "A café beside the musée, seen already.", "tail11": "A café with a fresh recommendation.",
+		}},
+	}
+	page, err := updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || page.decision.path != combinedTailCue || !slices.Equal(page.ids[:7], first[:7]) ||
+		page.ids[9] != "tail11" || slices.Contains(page.ids, "tail10") {
+		t.Fatalf("bounded discovery did not preserve the first seven and avoid repeated cards: %v (%v)", page.ids, err)
+	}
+	rows[11].canonical = rows[1].canonical
+	lifted := updatesRankWithUnicodeCues(rows, input.Cues)
+	got, err := updatesCombinedTailCue(ctx, first, rows, lifted, func(order []string) bool {
+		return updatesCombinedKeepsQuality(first, order, rows, input.Exposure, input.Eligible)
+	})
+	if err != nil || !slices.Equal(first, got) {
+		t.Fatal("bounded discovery bypassed canonical deduplication")
+	}
+}

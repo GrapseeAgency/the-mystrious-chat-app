@@ -141,9 +141,10 @@ const (
 	combinedCueFallback
 	combinedColdDiversity
 	combinedLocalCue
+	combinedTailCue
 )
 
-var combinedPathNames = [...]string{"baseline", "blended", "exposureOnly", "cueOnly", "coldDiversity", "localCue"}
+var combinedPathNames = [...]string{"baseline", "blended", "exposureOnly", "cueOnly", "coldDiversity", "localCue", "tailCue"}
 
 type updatesCombinedGuard uint8
 
@@ -316,6 +317,78 @@ func updatesCombinedLocalCue(ctx context.Context, first []string, rows, lifted [
 	return first, nil
 }
 
+// Try a single competitive discovery in the last three positions after
+// larger alternatives fail. The first seven results and their order
+// stay fixed. Existing deduplication remains a hard eligibility check.
+func updatesCombinedTailCue(ctx context.Context, first []string, rows, lifted []updatesCandidate,
+	guard func([]string) bool) ([]string, error) {
+	if len(first) < updatesRankShadowDepth || len(rows) != len(lifted) {
+		return first, nil
+	}
+	inPage := make(map[string]bool, len(first))
+	for _, id := range first {
+		inPage[id] = true
+	}
+	lookup := make(map[string]updatesCandidate, len(rows))
+	probe := make([]updatesCandidate, 0, len(rows))
+	for i, row := range rows {
+		if row.id != lifted[i].id {
+			return first, nil
+		}
+		lookup[row.id] = row
+		if row.canonical != "" && !inPage[row.id] && lifted[i].score > row.score {
+			probe = append(probe, lifted[i])
+		}
+	}
+	slices.SortStableFunc(probe, func(a, b updatesCandidate) int {
+		if a.score > b.score {
+			return -1
+		}
+		if a.score < b.score {
+			return 1
+		}
+		if a.seq > b.seq {
+			return -1
+		}
+		if a.seq < b.seq {
+			return 1
+		}
+		return 0
+	})
+	for _, candidate := range probe[:min(len(probe), 3)] {
+		for slot := len(first) - 1; slot >= len(first)-3; slot-- {
+			if err := ctx.Err(); err != nil {
+				return first, err
+			}
+			old, valid := lookup[first[slot]]
+			if !valid || candidate.score < old.score {
+				continue
+			}
+			duplicate := false
+			for i, id := range first {
+				if i == slot {
+					continue
+				}
+				row := lookup[id]
+				if row.canonical == candidate.canonical ||
+					candidate.fingerprint != "" && row.fingerprint == candidate.fingerprint {
+					duplicate = true
+					break
+				}
+			}
+			if duplicate {
+				continue
+			}
+			order := slices.Clone(first)
+			order[slot] = candidate.id
+			if updatesCombinedCueImproves(first, order, rows, lifted) && guard(order) {
+				return order, nil
+			}
+		}
+	}
+	return first, nil
+}
+
 // Explicit topic cues and recent exposure compete in the same candidate
 // scores. Do not accept a rerank that loses language or creator coverage,
 // or pushes additional seen posts into the first five or first ten.
@@ -376,6 +449,13 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 			return out, err
 		}
 		use(next, combinedLocalCue)
+	}
+	if len(lifted) > 0 && slices.Equal(first, out.ids) {
+		next, err := updatesCombinedTailCue(ctx, first, rows, lifted, guard)
+		if err != nil {
+			return out, err
+		}
+		use(next, combinedTailCue)
 	}
 	if in.Cold {
 		out.topicsBefore = updatesCombinedTopicCount(first, rows)
