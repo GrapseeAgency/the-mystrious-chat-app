@@ -212,6 +212,17 @@ A bounded legacy keyset cursor and per-author rescan cursor replace repeated who
 
 Set `ANUXEVE_UPDATES_SERVING_METRICS=true` for one-minute aggregate operational logs. Fixed latency buckets cover For You, Following, Saved, semantic retrieval, ranking and snapshot persistence; counters distinguish new versus reused snapshots, ranking fallbacks, capacity/rate-limit responses, revision races, and errors. The logs contain no account/post IDs, search text, IPs or cursor tokens. Compare capacity, freshness and errors before increasing admission or model-rollout limits; these logs are not interest-learning data. The same opt-in logs carry a `rankFunnel` aggregate for newly persisted For You snapshots. It separates the rich and fallback paths and suppresses a path with fewer than 20 snapshots in the reporting interval. Each fixed retrieval source reports distinct eligible candidates within a snapshot, candidates found only by that source, and first-page selections attributed to it. Source contributions can overlap; never sum them as unique candidates. Short and empty slates and the summed distinct first-page author counts help separate poor inventory from slate concentration. Counts are from pre-delivery selection, not from page projection, actual views, or relevance judgments. Reused snapshots are not counted twice. No post, topic, or viewer identifiers are emitted. This traces retrieval and selection separately, following the published [X candidate pipeline](https://github.com/xai-org/x-algorithm), [Instagram Explore engineering](https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/), and [Google's YouTube recommendations paper](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/).
 
+## JavaScript feed journey
+
+Run with Node.js 20+ (24 used in the sandbox), Go 1.23+, and local PostgreSQL 16+:
+
+```sh
+cd services/anuxeve
+bash tools/run_updates_feed_journey.sh
+```
+
+The runner creates a fresh loopback-only cluster in a private temporary directory. The Go test bridge exposes only synthetic account/session setup on a random HTTP loopback port; JavaScript drives the real API for publishing, retries, both feed orders, anchor resume, permission changes, private interactions, drafts, media, edits, reports, and blocking. It deletes all demo posts through the API, and the Go test drops the randomly named database even if a scenario fails. The terminal runner checks that no journey database remains and removes its private cluster. No production data, credentials or app UI are used. Optional binary selectors for relocatable toolchains: `ANUXEVE_POSTGRES_BINDIR`, `ANUXEVE_POSTGRES_SHAREDIR`, `ANUXEVE_GO_BIN`. Timing samples reflect this isolated fixture only, not production latency or human-judged ranking quality.
+
 ## Disposable fault exercise
 
 The Go PostgreSQL integration case intentionally requires a loopback-only disposable PostgreSQL cluster named `anuxeve-updates-fault-lab` (set `cluster_name` when starting it). Do not use a port-forward, shared instance, or production credentials. The fixture creates a randomly named temporary database, applies the authoritative schema twice, loads only synthetic posts and sessions, and drops only the database it created.

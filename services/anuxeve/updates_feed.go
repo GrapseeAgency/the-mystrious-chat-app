@@ -60,7 +60,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
    WHERE p.seq<$2 AND `+predicate+` ORDER BY p.seq DESC LIMIT 31
   ) SELECT jsonb_build_object('mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
    (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) visible),'[]'::jsonb),
-   'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT seq::text FROM pg ORDER BY seq DESC OFFSET 29 LIMIT 1) END)`, before, mode)
+   'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pg.seq::text FROM pg ORDER BY pg.seq DESC OFFSET 29 LIMIT 1) END)`, before, mode)
 	}
 	if mode != "" && mode != "for-you" {
 		return fail(400, "Unknown feed mode.")
@@ -151,7 +151,7 @@ func (s *server) updatesRankedAnchor(w http.ResponseWriter, r *http.Request, own
  ORDER BY e.pos LIMIT 20
  ), chosen AS MATERIALIZED (
  SELECT id,pos FROM preceding UNION ALL SELECT id,pos FROM anchored UNION ALL
- SELECT id,pos FROM (SELECT id,pos FROM following ORDER BY pos LIMIT 19) trailing
+ SELECT id,pos FROM (SELECT id,pos FROM following ORDER BY pos LIMIT 19) later_rows
  ), projected AS (
  SELECT chosen.pos,`+updatesFeedProjection+` AS item FROM chosen
  JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id

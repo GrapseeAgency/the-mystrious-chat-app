@@ -55,7 +55,7 @@ func (s *server) updatesModerationCases(w http.ResponseWriter, r *http.Request) 
  ORDER BY p.seq DESC LIMIT 31
  ) SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC)
  FROM (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) shown),'[]'::jsonb),
- 'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT seq::text FROM pg ORDER BY seq DESC OFFSET 29 LIMIT 1) END)`, before)
+ 'nextBefore',CASE WHEN (SELECT count(*) FROM pg)>30 THEN (SELECT pg.seq::text FROM pg ORDER BY pg.seq DESC OFFSET 29 LIMIT 1) END)`, before)
 }
 
 func (s *server) updatesModerationAppeal(w http.ResponseWriter, r *http.Request) error {

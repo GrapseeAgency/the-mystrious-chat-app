@@ -1,0 +1,295 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
+import { test } from 'node:test';
+import { deflateSync } from 'node:zlib';
+
+const lab = new URL(process.env.ANUXEVE_UPDATES_HTTP_LAB ?? 'http://invalid');
+const labKey = process.env.ANUXEVE_UPDATES_HTTP_LAB_KEY;
+if (lab.protocol !== 'http:' || lab.hostname !== '127.0.0.1' || !lab.port ||
+    lab.username || lab.password || lab.pathname !== '/' || lab.search || lab.hash ||
+    !/^[a-f0-9]{48}$/.test(labKey ?? '')) {
+  throw new Error('Run only with the disposable loopback Anuxeve Go fixture.');
+}
+
+const root = '/api/v2/updates';
+const receipts = [];
+const timings = new Map();
+const uuid = () => randomUUID().replaceAll('-', '');
+const encode = value => encodeURIComponent(value);
+const link = (route, query) => route + '?' + new URLSearchParams(query);
+const rowIDs = page => page.items.map(item => item.id);
+
+async function request(method, path, { actor, body, expected = 200, fixture = false, group = 'other', extraHeaders = {} } = {}) {
+  const target = new URL(path, lab);
+  assert.equal(target.origin, lab.origin, 'prohibit non-lab endpoints');
+  const headers = { Accept: 'application/json', ...extraHeaders };
+  if (fixture) headers['X-Updates-Lab'] = labKey;
+  if (actor) headers.Authorization = 'Bearer ' + actor.token;
+  if (body !== undefined && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  const begin = performance.now();
+  const res = await fetch(target, {
+    method, headers, body: body === undefined || Buffer.isBuffer(body) ? body : JSON.stringify(body),
+    signal: AbortSignal.timeout(7000), redirect: 'error',
+  });
+  const elapsed = performance.now() - begin;
+  const text = await res.text();
+  assert.equal(res.status, expected, method + ' ' + target.pathname + ': ' + text.slice(0, 700));
+  if (actor && expected < 300 && !fixture) assert.match(res.headers.get('cache-control') ?? '', /no-store/);
+  if (expected === 200) {
+    if (!timings.has(group)) timings.set(group, []);
+    timings.get(group).push(elapsed);
+  }
+  return text ? JSON.parse(text) : undefined;
+}
+
+function call(actor, method, suffix, body, expected = 200, group) {
+  return request(method, root + suffix, { actor, body, expected, group });
+}
+
+async function account(name) {
+  const actor = await request('POST', '/__updates_lab/accounts/demo_' + name, { expected: 201, fixture: true });
+  assert.equal(actor.id, 'demo_' + name);
+  assert.match(actor.token, /^[a-f0-9]{64}$/);
+  return actor;
+}
+
+async function publish(actor, body, fields = {}) {
+  const payload = { clientId: uuid(), audience: 'public', body, ...fields };
+  const receipt = await call(actor, 'POST', '/posts', payload, 201);
+  assert.equal(receipt.replayed, false);
+  assert.match(receipt.id, /^[a-f0-9]{36}$/);
+  receipts.push({ actor, id: receipt.id });
+  return { id: receipt.id, payload };
+}
+
+function feed(actor, mode, query = {}) {
+  return call(actor, 'GET', link('/feed', { mode, ...query }), undefined, 200, mode);
+}
+
+async function scroll(actor, mode) {
+  const seen = new Set();
+  const pages = [];
+  let next = {};
+  const ranked = mode === 'for-you';
+  for (let i = 0; i < 12; i++) {
+    const page = await feed(actor, mode, next);
+    assert.equal(page.mode, mode);
+    assert.ok(page.items.length <= 30);
+    for (const item of page.items) {
+      assert.ok(!seen.has(item.id), 'cursor returned the same post twice');
+      seen.add(item.id);
+    }
+    pages.push(page);
+    if (ranked ? page.nextAfter == null : page.nextBefore == null) return { pages, seen };
+    if (ranked) {
+      assert.equal(page.snapshot, pages[0].snapshot);
+      assert.ok(Number(page.nextAfter) > Number(next.after ?? 0));
+      next = { snapshot: page.snapshot, after: page.nextAfter };
+    } else {
+      assert.match(page.nextBefore, /^\d+$/);
+      if (next.before) assert.ok(BigInt(page.nextBefore) < BigInt(next.before));
+      next = { before: page.nextBefore };
+    }
+  }
+  assert.fail('the feed cursor did not finish after twelve pages');
+}
+
+function pngFixture() {
+  function chunk(name, data) {
+    const typeAndData = Buffer.concat([Buffer.from(name), data]);
+    let crc = 0xffffffff;
+    for (const b of typeAndData) {
+      crc ^= b;
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    const length = Buffer.alloc(4);
+    const checksum = Buffer.alloc(4);
+    length.writeUInt32BE(data.length);
+    checksum.writeUInt32BE((crc ^ 0xffffffff) >>> 0);
+    return Buffer.concat([length, typeAndData, checksum]);
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(8, 0);
+  ihdr.writeUInt32BE(4, 4);
+  ihdr[8] = 8;
+  ihdr[9] = 2;
+  const rows = Buffer.alloc(4 * (1 + 8 * 3));
+  for (let i = 0; i < rows.length; i++) {
+    if (i % 25) rows[i] = i;
+  }
+  return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', ihdr),
+    chunk('IDAT', deflateSync(rows)), chunk('IEND', Buffer.alloc(0))]);
+}
+
+const action = (actor, id, signal, enabled = true) =>
+  call(actor, 'PUT', '/posts/' + encode(id) + '/signals/' + signal, { enabled }, 204);
+
+test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70000 }, async t => {
+  const [viewer, outsider, ...authors] = await Promise.all(
+    ['viewer', 'outsider', 'camera', 'books', 'sports', 'music', 'travel', 'art'].map(account),
+  );
+  const [camera, books] = authors;
+  const topics = ['photography', 'books', 'sports', 'music', 'travel', 'art-design'];
+  const inventory = [];
+  let restricted;
+  try {
+    await t.test('authentication, publication receipts, follows and privacy', async () => {
+      await request('GET', root + '/feed?mode=for-you', { expected: 401 });
+      for (const author of authors) {
+        await call(viewer, 'PUT', '/following/' + author.id, { enabled: true }, 204);
+      }
+      for (let i = 0; i < authors.length; i++) {
+        for (let n = 0; n < 6; n++) {
+          const item = await publish(authors[i], topics[i] + ' demo subject ' + String(n + 1), { topics: [topics[i]], language: 'en' });
+          inventory.push(item.id);
+          if (i === 0 && n === 0) {
+            const retry = await call(authors[i], 'POST', '/posts', item.payload);
+            assert.deepEqual(retry, { id: item.id, replayed: true });
+            await call(authors[i], 'POST', '/posts', { ...item.payload, body: 'different intent' }, 409);
+          }
+        }
+      }
+      restricted = await publish(camera, 'connections only fixture', { audience: 'connections' });
+      await call(outsider, 'GET', '/posts/' + restricted.id, undefined, 404);
+      await call(viewer, 'GET', '/posts/' + restricted.id, undefined, 404);
+      await call(viewer, 'PUT', '/interests', { topics: ['photography'] }, 204);
+      await call(viewer, 'PUT', '/preferences', { languages: ['en'], learnFromActivity: false });
+    });
+
+    await t.test('scroll Following chronologically, then resume at the exact post', async () => {
+      const { pages, seen } = await scroll(viewer, 'following');
+      assert.ok(pages.length > 1);
+      assert.equal(seen.size, inventory.length);
+      assert.equal(seen.has(restricted.id), false);
+      assert.equal(pages[0].items[0].id, inventory.at(-1));
+      const anchor = pages[0].items[12].id;
+      const resumed = await feed(viewer, 'following', { anchor });
+      assert.equal(resumed.items[resumed.anchorIndex].id, anchor);
+      assert.ok(resumed.anchorIndex <= 10);
+      assert.ok(!rowIDs(resumed).includes(restricted.id));
+    });
+
+    await t.test('walk a fixed ranked snapshot, fence it to its owner, and verify audience withdrawal', async () => {
+      const { pages, seen } = await scroll(viewer, 'for-you');
+      const first = pages[0];
+      assert.ok(seen.size >= 31);
+      assert.ok(pages.length > 1);
+      assert.ok(!seen.has(restricted.id));
+      assert.ok(typeof first.rankVersion === 'string');
+      const chosen = first.items[Math.min(first.items.length - 1, 8)];
+      const anchor = await feed(viewer, 'for-you', { snapshot: first.snapshot, anchor: chosen.id });
+      assert.equal(anchor.items[anchor.anchorIndex].id, chosen.id);
+      await call(outsider, 'GET', link('/feed', { mode: 'for-you', snapshot: first.snapshot, after: 0 }), undefined, 404);
+      const creator = authors.find(author => author.id === chosen.author.id);
+      assert.ok(creator, 'expected an actual seeded author');
+      await call(creator, 'PUT', '/posts/' + chosen.id + '/restrict', undefined, 204);
+      const replay = await feed(viewer, 'for-you', { snapshot: first.snapshot, after: 0 });
+      assert.equal(rowIDs(replay).includes(chosen.id), false);
+      await call(viewer, 'GET', link('/feed', { mode: 'for-you', snapshot: first.snapshot, anchor: chosen.id }), undefined, 404);
+    });
+
+    await t.test('new viewer, private actions, report and optimistic edit', async () => {
+      const cold = await feed(outsider, 'for-you');
+      assert.ok(cold.items.length > 0);
+      assert.equal(rowIDs(cold).includes(restricted.id), false);
+      const post = await publish(books, 'editable author message');
+      await action(viewer, post.id, 'nod');
+      await action(viewer, post.id, 'save');
+      const seenByOther = await call(outsider, 'GET', '/posts/' + post.id);
+      assert.equal(seenByOther.nodded, false);
+      assert.equal(seenByOther.saved, false);
+      const saved = await feed(viewer, 'saved');
+      assert.ok(rowIDs(saved).includes(post.id));
+      await call(outsider, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 0, body: 'not owner' }, 404);
+      const edited = await call(books, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 0, body: 'updated author message' });
+      assert.equal(edited.revision, 1);
+      await call(books, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 0, body: 'stale editor' }, 409);
+      const report = { reason: 'other', details: 'disposable reviewer fixture' };
+      await call(viewer, 'POST', '/posts/' + post.id + '/report', report, 202);
+      await call(viewer, 'POST', '/posts/' + post.id + '/report', report, 202);
+      const receipt = await call(viewer, 'GET', '/posts/' + post.id + '/report');
+      assert.equal(receipt.status, 'received');
+      await call(outsider, 'GET', '/posts/' + post.id + '/report', undefined, 404);
+      await call(books, 'PUT', '/posts/' + post.id + '/text', { expectedRevision: 1, body: 'pending report' }, 409);
+      await action(viewer, post.id, 'save', false);
+    });
+
+    await t.test('stage a photo, save and publish its draft, then edit and withdraw the attachment', async () => {
+      const bytes = pngFixture();
+      const upload = { actor: camera, body: bytes, expected: 201,
+        extraHeaders: { 'Content-Type': 'image/png', 'Idempotency-Key': uuid() } };
+      const media = await request('POST', root + '/media', upload);
+      const replay = await request('POST', root + '/media', { ...upload, expected: 200 });
+      assert.equal(replay.id, media.id);
+      assert.equal(replay.replayed, true);
+      assert.deepEqual((await call(viewer, 'POST', '/media/metadata', { mediaIds: [media.id] })).items, []);
+      const staged = await call(camera, 'POST', '/media/metadata', { mediaIds: [media.id, uuid()] });
+      assert.equal(staged.items.length, 1);
+      assert.deepEqual([staged.items[0].width, staged.items[0].height, staged.items[0].dimensionsOf], [8, 4, 'image']);
+      const draft = await call(camera, 'PUT', '/draft', {
+        expectedRevision: 0, draft: { body: 'Photo with an editable description', audience: 'public',
+          media: [{ id: media.id, description: 'First description' }] },
+      });
+      assert.equal(draft.revision, 1);
+      const restored = await call(camera, 'GET', '/draft');
+      assert.equal(restored.draft.media[0].id, media.id);
+      assert.deepEqual(restored.unavailableMediaIds, []);
+      const post = await publish(camera, restored.draft.body, {
+        draftRevision: restored.revision, media: restored.draft.media,
+      });
+      const cleared = await call(camera, 'GET', '/draft');
+      assert.equal(cleared.draft, null);
+      const head = await fetch(new URL(root + '/media/' + media.id, lab), {
+        method: 'HEAD', headers: { Authorization: 'Bearer ' + viewer.token }, signal: AbortSignal.timeout(7000),
+      });
+      assert.equal(head.status, 200);
+      assert.equal(Number(head.headers.get('content-length')), staged.items[0].byteLength);
+      assert.equal(await head.text(), '');
+      const edited = await call(camera, 'PUT', '/posts/' + post.id + '/text', {
+        expectedRevision: 0, mediaDescriptions: [{ id: media.id, description: 'Accessible photo description' }],
+      });
+      assert.equal(edited.revision, 1);
+      assert.equal((await call(viewer, 'GET', '/posts/' + post.id)).media[0].description, 'Accessible photo description');
+      await call(camera, 'PUT', '/posts/' + post.id + '/restrict', undefined, 204);
+      assert.deepEqual((await call(viewer, 'POST', '/media/metadata', { mediaIds: [media.id] })).items, []);
+      await call(viewer, 'HEAD', '/media/' + media.id, undefined, 404);
+    });
+
+    await t.test('replies, followed preview, private activity, and mutual block', async () => {
+      const subject = await publish(camera, 'original for the discussion');
+      const reply = await publish(books, 'followed reader reply', { kind: 'reply', parentId: subject.id });
+      const quote = await publish(viewer, 'quote with a separate caption', { kind: 'quote', originalId: subject.id });
+      const latest = await call(viewer, 'GET', '/posts/' + subject.id + '/replies');
+      assert.deepEqual(rowIDs(latest), [reply.id]);
+      const relevant = await call(viewer, 'GET', '/posts/' + subject.id + '/replies?order=relevant');
+      assert.deepEqual(rowIDs(relevant), [reply.id]);
+      const around = await feed(viewer, 'following', { anchor: subject.id });
+      assert.equal(around.items[around.anchorIndex].followedReply.id, reply.id);
+      const before = await call(camera, 'GET', '/activity');
+      const ids = before.items.map(item => item.id ?? item.eventId);
+      assert.ok(ids.includes(reply.id) && ids.includes(quote.id));
+      await call(camera, 'PUT', '/activity/read', { eventIds: [reply.id, quote.id] });
+      const count = await call(camera, 'GET', '/activity/unread');
+      assert.equal(count.count, 0);
+      await request('POST', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
+      await call(viewer, 'GET', '/posts/' + subject.id, undefined, 404);
+      await call(camera, 'GET', '/posts/' + quote.id, undefined, 404);
+      await call(viewer, 'GET', '/posts/' + reply.id, undefined, 404);
+      await request('DELETE', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
+    });
+  } finally {
+    // Real API deletions are checked; the Go fixture also drops the random DB
+    // on interruption or failure, removing every account and associated row.
+    for (const { actor, id } of receipts.reverse()) {
+      await call(actor, 'DELETE', '/posts/' + id, undefined, 204);
+    }
+    if (inventory.length) await call(viewer, 'GET', '/posts/' + inventory.at(-1), undefined, 404);
+  }
+  for (const [surface, samples] of timings) {
+    if (surface === 'other') continue;
+    const sorted = [...samples].sort((a, b) => a - b);
+    const p95 = sorted[Math.ceil(sorted.length * 0.95) - 1];
+    t.diagnostic(surface + ': ' + sorted.length + ' loopback responses; p95 ' + p95.toFixed(1) + ' ms (synthetic lab only)');
+  }
+});
