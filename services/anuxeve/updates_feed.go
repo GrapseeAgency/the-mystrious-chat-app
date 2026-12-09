@@ -346,6 +346,9 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 	return nil
 }
 func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) error {
+	if r.URL.Query().Get("manage") == "1" {
+		return s.updatesRemoveManaged(w, r)
+	}
 	if strings.HasPrefix(r.URL.Path, updatesPath+"/following/") && r.URL.Query().Get("review") == "1" {
 		return s.updatesFollowReview(w, r)
 	}
@@ -392,6 +395,7 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 		writeUpdatesRelationAck(w, r, owner, peer, *in.Enabled, false)
 		return nil
 	}
+	var muteResult sql.Result
 	if *in.Enabled {
 		// A retry may acknowledge the viewer's own existing setting.
 		// Creating a new mute must not distinguish an unavailable
@@ -419,12 +423,21 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 		if capped {
 			return fail(409, "Mute limit reached.")
 		}
-		_, err = tx.ExecContext(ctx, "INSERT INTO "+table+"(viewer_id,author_id) VALUES($1,$2) ON CONFLICT DO NOTHING", owner, peer)
+		muteResult, err = tx.ExecContext(ctx, "INSERT INTO "+table+"(viewer_id,author_id) VALUES($1,$2) ON CONFLICT DO NOTHING", owner, peer)
 	} else {
-		_, err = tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE viewer_id=$1 AND author_id=$2", owner, peer)
+		muteResult, err = tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE viewer_id=$1 AND author_id=$2", owner, peer)
 	}
 	if err != nil {
 		return err
+	}
+	n, err := muteResult.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if n > 0 {
+		if err = advanceUpdatesSocialRevision(ctx, tx, owner); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err
@@ -627,6 +640,9 @@ func (s *server) updatesReportReceipt(w http.ResponseWriter, r *http.Request) er
 }
 
 func (s *server) updatesRelationshipsRead(w http.ResponseWriter, r *http.Request) error {
+	if r.URL.Query().Get("receipt") == "1" {
+		return s.updatesManagedList(w, r)
+	}
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
 		return err

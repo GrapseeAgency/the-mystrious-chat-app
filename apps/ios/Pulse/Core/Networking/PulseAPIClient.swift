@@ -369,6 +369,18 @@ public struct PulseAPIClient: Sendable {
         try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }
+    func readUpdateManaged(kind:UpdateRelationKind,after:String?,revision:Int64?)async throws->UpdateManagedPage{
+        guard (after==nil)==(revision==nil),after.map(Self.validUpdateId) != false,revision.map({$0>=0}) != false else{throw Failure(kind:.validation,message:"Invalid relationship cursor.")}
+        let suffix=(after.flatMap{a in revision.map{"&after="+a+"&revision="+String($0)}} ?? "")
+        let page:UpdateManagedPage=try await signedFreshRead("/api/v2/updates/"+kind.path+"?receipt=1"+suffix)
+        return try page.checked(userId,kind:kind,after:after,generation:revision)
+    }
+    func removeUpdateManaged(kind:UpdateRelationKind,page:UpdateManagedPage,entry:UpdateManagedAccount)async throws{
+        guard page.viewerId==userId,page.relationship==kind.rawValue,page.items.contains(where:{$0.id==entry.id}),entry.id != userId,Self.validUpdateId(entry.id) else{throw Failure(kind:.validation,message:"Review this relationship again.")}
+        let expected:[String:Any]=["viewerId":userId,"authorId":entry.id,"relationship":kind.rawValue,"revision":page.revision]
+        let raw=try await updatesPut("/api/v2/updates/"+kind.path+"/"+entry.id+"?manage=1",["enabled":false,"expected":expected])
+        guard try decoder.decode(UpdateManagedReceipt.self,from:raw).valid(userId,kind:kind,from:page,entry:entry) else{throw Failure(kind:.validation,message:"The relationship change was not confirmed.")}
+    }
     func readUpdateFollow(_ target:UpdateFollowTarget)async throws->UpdateFollowCard {
         guard target.valid(userId) else{throw Failure(kind:.validation,message:"Updates author unavailable.")}
         let v:UpdateFollowCard=try await signedFreshRead("/api/v2/updates/following/"+target.authorId+"?post="+target.postId+"&role="+target.role)

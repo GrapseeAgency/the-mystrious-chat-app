@@ -68,6 +68,22 @@ internal fun UpdateNote.allowedProjection():Boolean {
 enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), Hide("hide"), NotInterested("not-interested") }
 @Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
 @Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)
+enum class UpdateRelationKind(val wire:String,val path:String){Following("following","following"),Muted("mute","mutes")}
+@Serializable data class UpdateManagedAccount(val authorId:String,val profile:UpdateAuthor?=null)
+@Serializable data class UpdateManagedPage(val viewerId:String,val relationship:String,val revision:Long,val requestedAfter:String?=null,val items:List<UpdateManagedAccount>,val nextAfter:String?=null){
+    fun checked(owner:String,kind:UpdateRelationKind,after:String?,generation:Long?):UpdateManagedPage{
+        val ids=items.map{it.authorId};require(owner.isNotBlank() && viewerId==owner && relationship==kind.wire && requestedAfter==after &&
+            revision>=0 && (generation==null || generation==revision) && (after==null)==(generation==null) && items.size<=50 &&
+            ids.distinct().sorted()==ids && items.all{updateID.matches(it.authorId) && it.authorId!=owner && (after==null || it.authorId>after) && (it.profile==null || it.profile.id==it.authorId)} &&
+            (nextAfter==null || (items.size==50 && nextAfter==ids.lastOrNull())))
+        return this
+    }
+}
+@Serializable data class UpdateManagedReceipt(val viewerId:String,val authorId:String,val relationship:String,val revision:Long,val enabled:Boolean,val outcome:String){
+    fun verified(owner:String,kind:UpdateRelationKind,entry:UpdateManagedAccount,from:UpdateManagedPage):Boolean =
+        viewerId==owner && authorId==entry.authorId && relationship==kind.wire && !enabled && from.revision in 0 until Long.MAX_VALUE &&
+        revision==from.revision+1 && outcome in setOf("removed","notPresent")
+}
 data class UpdateFollowTarget(val postId:String,val authorId:String,val role:String){
     fun valid(owner:String)=owner.isNotBlank() && authorId!=owner && updateID.matches(authorId) && updateID.matches(postId) && role in setOf("author","reposter")
 }

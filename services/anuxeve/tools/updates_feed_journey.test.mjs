@@ -238,6 +238,46 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.deepEqual((await call(peer,'GET','/following')).items,[]);
     });
 
+    await t.test('owner-only following and muted lists paginate consistently and can remove withheld accounts without exposing them',async()=>{
+      const reader=await account('manage_reader'),peer=await account('manage_peer'),authors=[];
+      for(let batch=0;batch<51;batch+=5){
+        const names=Array.from({length:Math.min(5,51-batch)},(_,i)=>'manage_a'+String(i+batch).padStart(2,'0'));
+        authors.push(...await Promise.all(names.map(n=>account(n))));
+      }
+      for(const a of authors)await call(reader,'PUT','/following/'+a.id,{enabled:true},204);
+      const list=(actor,kind,after,revision)=>call(actor,'GET',link('/'+kind,{receipt:1,...(after?{after,revision}:{})}));
+      const remove=(actor,kind,entry,from,status=200,extra={})=>call(actor,'PUT','/'+kind+'/'+entry.authorId+'?manage=1',{
+        expected:{viewerId:from.viewerId,authorId:entry.authorId,relationship:from.relationship,revision:from.revision},enabled:false,...extra},status);
+      const first=await list(reader,'following'),second=await list(reader,'following',first.nextAfter,first.revision);
+      assert.equal(first.viewerId,reader.id);assert.equal(first.relationship,'following');assert.equal(first.items.length,50);
+      assert.equal(first.nextAfter,first.items.at(-1).authorId);assert.equal(second.items.length,1);assert.equal(second.requestedAfter,first.nextAfter);
+      assert.deepEqual([...first.items,...second.items].map(e=>e.authorId),authors.map(a=>a.id).sort());
+      assert.equal(second.nextAfter,null);assert.equal(second.revision,first.revision);
+      await call(reader,'GET',link('/following',{receipt:1,after:first.nextAfter}),undefined,400);
+      const target=authors[0];await request('POST','/api/v2/blocks/'+target.id,{actor:reader,expected:200});
+      const hiddenPage=await list(reader,'following'),withheld=hiddenPage.items.find(e=>e.authorId===target.id);
+      assert.deepEqual(withheld,{authorId:target.id,profile:null});
+      await remove(peer,'following',withheld,hiddenPage,409);await remove(reader,'following',withheld,hiddenPage,400,{enabled:true});
+      const removed=await remove(reader,'following',withheld,hiddenPage);assert.deepEqual(removed,{
+        viewerId:reader.id,authorId:target.id,relationship:'following',enabled:false,revision:hiddenPage.revision+1,outcome:'removed'});
+      assert.equal((await remove(reader,'following',withheld,hiddenPage)).outcome,'notPresent');
+      await call(reader,'GET',link('/following',{receipt:1,after:first.nextAfter,revision:first.revision}),undefined,404);
+      assert.ok(!(await list(reader,'following')).items.some(e=>e.authorId===target.id));assert.deepEqual((await list(peer,'following')).items,[]);
+      await request('DELETE','/api/v2/blocks/'+target.id,{actor:reader,expected:200});
+      await call(reader,'PUT','/following/'+target.id,{enabled:true},204);
+      await remove(reader,'following',withheld,hiddenPage,409); // a delayed unfollow must not undo a new follow
+      await call(reader,'PUT','/mutes/'+target.id,{enabled:true},204);
+      const muted=await list(reader,'mutes');assert.equal(muted.relationship,'mute');assert.equal(muted.items.length,1);
+      await remove(reader,'following',muted.items[0],muted,409);
+      await request('POST','/api/v2/blocks/'+target.id,{actor:reader,expected:200});
+      const masked=await list(reader,'mutes');assert.equal(masked.items[0].profile,null);
+      assert.equal((await remove(reader,'mutes',masked.items[0],masked)).outcome,'removed');
+      assert.deepEqual((await list(reader,'mutes')).items,[]);
+      const stillStored=(await list(reader,'following')).items.find(e=>e.authorId===target.id);assert.equal(stillStored.profile,null);
+      await call(reader,'PUT','/following/'+target.id,{enabled:true},404); // unmuting does not remove the block
+      await request('DELETE','/api/v2/blocks/'+target.id,{actor:reader,expected:200});
+    });
+
     await t.test('interest choices are owner-bound, reviewed together with the catalog and safe across concurrent editors',async()=>{
       const actor=await account('review_topics'),peer=await account('other_topics'),route='/interests?receipt=1';
       const {catalog,review:first}=await call(actor,'GET',route),other=(await call(peer,'GET',route)).review;

@@ -74,6 +74,32 @@ struct UpdatePage: Decodable {
 enum UpdateSignal: String { case nod, save, hide, notInterested = "not-interested" }
 struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
 struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }
+enum UpdateRelationKind:String,CaseIterable,Identifiable {
+    case following,muted="mute"
+    var id:Self{self}
+    var path:String{self == .following ? "following" : "mutes"}
+    var label:String{self == .following ? "Following" : "Muted"}
+}
+struct UpdateManagedAccount:Decodable,Identifiable{let authorId:String,profile:UpdateAuthor?;var id:String{authorId}}
+struct UpdateManagedPage:Decodable{
+    let viewerId,relationship:String,revision:Int64,requestedAfter:String?,items:[UpdateManagedAccount],nextAfter:String?
+    func checked(_ owner:String,kind:UpdateRelationKind,after:String?,generation:Int64?)throws->Self{
+        let ids=items.map(\.id)
+        guard !owner.isEmpty,viewerId==owner,relationship==kind.rawValue,requestedAfter==after,revision>=0,
+              generation==nil || generation==revision,(after==nil)==(generation==nil),items.count<=50,Array(Set(ids)).sorted()==ids,
+              items.allSatisfy({row in row.authorId.updateIdentifier && row.authorId != owner && (after.map{row.authorId>$0} ?? true) &&
+                    (row.profile==nil || row.profile?.id==row.authorId)}),
+              nextAfter==nil || (items.count==50 && nextAfter==ids.last) else{throw PulseAPIClient.Failure(kind:.validation,message:"Relationship list unavailable.")}
+        return self
+    }
+}
+struct UpdateManagedReceipt:Decodable{
+    let viewerId,authorId,relationship,outcome:String,revision:Int64,enabled:Bool
+    func valid(_ owner:String,kind:UpdateRelationKind,from:UpdateManagedPage,entry:UpdateManagedAccount)->Bool{
+        viewerId==owner && authorId==entry.id && relationship==kind.rawValue && !enabled && from.revision>=0 && from.revision<Int64.max &&
+        revision==from.revision+1 && ["removed","notPresent"].contains(outcome)
+    }
+}
 struct UpdateFollowTarget{
     let postId,authorId,role:String
     func valid(_ owner:String)->Bool{!owner.isEmpty && authorId != owner && authorId.updateIdentifier && postId.updateIdentifier && ["author","reposter"].contains(role)}

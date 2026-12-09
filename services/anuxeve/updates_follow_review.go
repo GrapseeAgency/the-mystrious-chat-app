@@ -148,10 +148,14 @@ func setUpdatesFollow(ctx context.Context, tx *sql.Tx, owner, peer string, enabl
 	if err != nil || n == 0 {
 		return false, err
 	}
-	if _, err = tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,rank_revision) VALUES($1,1)
+	return true, advanceUpdatesSocialRevision(ctx, tx, owner)
+}
+
+func advanceUpdatesSocialRevision(ctx context.Context, tx *sql.Tx, owner string) error {
+	if _, err := tx.ExecContext(ctx, `INSERT INTO update_feed_preferences(viewer_id,rank_revision) VALUES($1,1)
         ON CONFLICT(viewer_id) DO UPDATE SET rank_revision=update_feed_preferences.rank_revision+1`, owner); err != nil {
-		return false, err
+		return err
 	}
-	_, err = tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner)
-	return err == nil, err
+	_, err := tx.ExecContext(ctx, "DELETE FROM update_feed_pages WHERE viewer_id=$1", owner)
+	return err
 }

@@ -443,6 +443,19 @@ class PulseApi(
         }
     }
 
+    suspend fun readUpdateManaged(owner:String,kind:app.pulse.protocol.UpdateRelationKind,after:String?,revision:Long?):PulseResult<app.pulse.protocol.UpdateManagedPage>{
+        require((after==null)==(revision==null) && (after==null || Regex("[A-Za-z0-9_-]{1,128}").matches(after)) && (revision==null || revision>=0))
+        val suffix=if(after==null)"" else "&after="+after+"&revision="+revision
+        return get("/api/v2/updates/"+kind.path+"?receipt=1"+suffix,fresh=true){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateManagedPage.serializer(),raw).checked(owner,kind,after,revision)
+        }
+    }
+    suspend fun removeUpdateManaged(owner:String,kind:app.pulse.protocol.UpdateRelationKind,page:app.pulse.protocol.UpdateManagedPage,entry:app.pulse.protocol.UpdateManagedAccount):PulseResult<Unit>{
+        require(page.viewerId==owner && page.relationship==kind.wire && page.items.contains(entry) && entry.authorId!=owner && Regex("[A-Za-z0-9_-]{1,128}").matches(entry.authorId))
+        return put("/api/v2/updates/"+kind.path+"/"+entry.authorId+"?manage=1",buildJsonObject{
+            put("expected",buildJsonObject{put("viewerId",owner);put("authorId",entry.authorId);put("relationship",kind.wire);put("revision",page.revision)});put("enabled",false)
+        }){raw->require(PulseJson.decodeFromString(app.pulse.protocol.UpdateManagedReceipt.serializer(),raw).verified(owner,kind,entry,page))}
+    }
     suspend fun readUpdateFollow(owner:String,t:app.pulse.protocol.UpdateFollowTarget):PulseResult<app.pulse.protocol.UpdateFollowCard>{
         require(t.valid(owner))
         return get("/api/v2/updates/following/"+t.authorId+"?post="+t.postId+"&role="+t.role,fresh=true){raw->

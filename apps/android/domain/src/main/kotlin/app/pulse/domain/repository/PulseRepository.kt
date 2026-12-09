@@ -362,6 +362,8 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Freshness unavailable."))
     suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> =
         Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun readUpdateManaged(kind:app.pulse.protocol.UpdateRelationKind,after:String?,revision:Long?):Result<app.pulse.protocol.UpdateManagedPage> = Result.failure(IllegalStateException("Updates relationships unavailable."))
+    suspend fun removeUpdateManaged(kind:app.pulse.protocol.UpdateRelationKind,page:app.pulse.protocol.UpdateManagedPage,entry:app.pulse.protocol.UpdateManagedAccount):Result<Unit> = Result.failure(IllegalStateException("Updates relationship unavailable."))
     suspend fun readUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget):Result<app.pulse.protocol.UpdateFollowCard> = Result.failure(IllegalStateException("Updates follow unavailable."))
     suspend fun writeUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget,expected:app.pulse.protocol.UpdateFollowReview,enabled:Boolean):Result<app.pulse.protocol.UpdateFollowReview> = Result.failure(IllegalStateException("Updates follow unavailable."))
     suspend fun muteUpdateAuthor(author:String,enabled:Boolean):Result<Unit> = Result.failure(IllegalStateException("Updates mute unavailable."))
