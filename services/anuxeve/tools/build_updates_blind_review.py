@@ -59,11 +59,12 @@ def rows(raw):
 def load_material(raw):
     cases = {}
     for row in rows(raw):
-        require(set(row) == {"request_id", "cohort", "intent", "source_class", "cards"}
+        require(set(row) - {"evaluation_unit"} == {"request_id", "cohort", "intent", "source_class", "cards"}
                 and opaque(row["request_id"]) and row["request_id"] not in cases,
                 "invalid review material shape")
         require(row["cohort"] in COHORTS and row["source_class"] in SOURCES and text_ok(row["intent"], 600),
                 "case must use approved non-live material and a supported cohort")
+        require("evaluation_unit" not in row or opaque(row["evaluation_unit"]), "invalid evaluation unit")
         cards = row["cards"]
         require(isinstance(cards, dict) and 1 <= len(cards) <= 300, "invalid card inventory")
         for key, card in cards.items():
@@ -115,6 +116,8 @@ def make_review(material_raw, capture_raw):
         mapping[case_id] = {"A": "baseline" if left is baseline else "candidate",
                             "B": "baseline" if right is baseline else "candidate",
                             "cohort": sample["cohort"], "matched_control": baseline == candidate}
+        if "evaluation_unit" in sample:
+            mapping[case_id]["evaluation_unit"] = sample["evaluation_unit"]
     require(not samples and bool(review), "not every approved case has a capture")
     secrets.SystemRandom().shuffle(review)
     packet = encode({"schema": "updates-blind-review-v1", "cases": review})

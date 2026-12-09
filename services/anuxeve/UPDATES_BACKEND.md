@@ -411,6 +411,27 @@ response passed in the cloud lab; no human opinions were solicited or
 collected. Real relevance evidence still requires multiple independent
 reviewers and an approved, representative set of feed cases.
 
+For a larger decision-grade blind review, add `evaluation_unit` to the
+approved material before building the packet. Use the same unit for repeat
+requests from the same source cluster so they cannot inflate the sample.
+Then use `tools/updates_blind_review_prereg.py plan PACKET KEY ROSTER OUTPUT
+--key-sha256 APPROVED_DIGEST` before distributing anything. The private roster
+is a JSON list of separately assigned pseudonymous reviewer codes. Save the
+emitted plan checksum independently before reading any opinions. The plan
+requires 60 distinct measured units, eight in each of the five case cohorts,
+five identical-order controls, and three to nine assigned reviewers.
+
+After collecting the exact roster's complete responses,
+`assess PACKET KEY PLAN RESPONSES... --plan-sha256 LOCKED_DIGEST` combines
+repeated cases at the unit level and applies the frozen rule. The candidate
+must win at least 60% of units (including ties and neither choices in the
+denominator), meet a one-sided paired sign threshold of 0.05, show no cohort
+with more baseline than candidate wins, and stay under 20% inconsistent
+identical-order controls. This rule is conservative, not proof that sources
+or reviewers were truly independent, and not a staged-traffic or safety
+gate. A passing result only allows manual review of the evidence; it never
+enables a release. Synthetic rule tests are not completed editorial reviews.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With
