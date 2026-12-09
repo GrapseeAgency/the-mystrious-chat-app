@@ -129,7 +129,7 @@ fun EmberGlassButton(
     tint: Color = Color.White,
 ) {
     val theme = LocalPulseUiTheme.current
-    val botanical = theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH
+    val botanical = theme.isSeasonal && theme != PulseUiTheme.GLASS
     val fill = if (botanical) theme.panelBgDark else EmberPalette.GlassFill
     val rim = if (botanical) theme.panelBorderDark else EmberPalette.GlassBorder
     val ink = if (botanical && tint == Color.White) theme.accentDark else tint

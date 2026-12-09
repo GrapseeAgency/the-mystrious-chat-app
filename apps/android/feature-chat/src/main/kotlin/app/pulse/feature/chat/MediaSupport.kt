@@ -848,11 +848,7 @@ fun ImageLightbox(
 ) {
     val dismiss = androidx.compose.runtime.rememberUpdatedState(onDismiss)
     val appearance = app.pulse.ui.LocalPulseUiTheme.current
-    val botanical = appearance in setOf(
-        app.pulse.ui.PulseUiTheme.GLASS,
-        app.pulse.ui.PulseUiTheme.SAKURA,
-        app.pulse.ui.PulseUiTheme.BIRCH,
-    )
+    val botanical = appearance.isSeasonal
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val session = app.pulse.ui.media.LocalChatPhotoSession.current
     val openedSession = remember(message.id) { session }

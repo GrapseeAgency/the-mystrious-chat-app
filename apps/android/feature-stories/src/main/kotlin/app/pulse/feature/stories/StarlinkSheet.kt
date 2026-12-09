@@ -209,7 +209,30 @@ fun StoryConstellationSheet(
                     else -> "The author’s visible story links."
                 })
                 val destinations=g.nodes.filter{it.id!=storyId && (it.id in available || g.linked(storyId,it.id))}.map{it.id}.toSet()
-                StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening==null, onOpen = { open(it) })
+                val topology = g.nodes.map { it.id } to g.edges.toSet()
+                androidx.compose.runtime.key(g.storyId, ownerFence, candidateCursor, topology) {
+                    var trace by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+                    val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+                    val controls = !reduced && !busy && opening == null && g.edges.isNotEmpty()
+                    val gestures by app.pulse.ui.media.MagicGestureDeviceSettings.observe()
+                    fun mayTrace(): Boolean {
+                        val fresh = freshGraph() ?: return false
+                        return controls && fresh.storyId == g.storyId && fresh.candidateCursor == candidateCursor &&
+                            fresh.nodes.map { it.id } == topology.first && fresh.edges.toSet() == topology.second
+                    }
+                    StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening == null,
+                        traceRequest = if (controls) trace else 0, onOpen = { open(it) })
+                    if (controls) {
+                        TextButton(onClick = { if (mayTrace()) trace++ }) { Text("Trace connections") }
+                        if (gestures.shake) androidx.compose.runtime.key(trace) {
+                            app.pulse.ui.media.AnuxeveShakeReveal(g.storyId, ownerFence,
+                                MaterialTheme.colorScheme.onSurfaceVariant, gestures.sensitivity,
+                                reveal = { if (mayTrace()) trace++ }, idleLabel = "Enable shake to trace")
+                        }
+                    } else {
+                        androidx.compose.runtime.LaunchedEffect(Unit) { trace = 0 }
+                    }
+                }
                 if(g.hasMore)Text("Showing the selected story, linked stories, and a limited page of active stories.",style=MaterialTheme.typography.bodySmall)
                 g.nextCandidatesCursor?.let{next->
                     TextButton(enabled=!busy&&opening==null,onClick={
@@ -284,13 +307,17 @@ private fun starFacet(center: Offset, radius: Float) = Path().apply {
 }
 
 @Composable
-private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: String?, enabled: Boolean, onOpen: (String) -> Unit) {
+private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: String?, enabled: Boolean, traceRequest: Int, onOpen: (String) -> Unit) {
     val openStory by rememberUpdatedState(onOpen)
-    val reduced = LocalPulseReducedMotion.current
+    val reduced = LocalPulseReducedMotion.current || app.pulse.ui.PulseMotionGate.quiet
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val topology = g.nodes.map { it.id } to g.edges.toSet()
-    val time = remember(g.storyId, topology) { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(time, reduced) {
-        if (reduced) time.snapTo(1f) else if (time.value < 1f) time.animateTo(1f, tween(860, easing = LinearEasing))
+    // A network refresh may alter the data, but never starts a fresh performance.
+    val time = remember(g.storyId, topology, traceRequest, reduced) {
+        Animatable(if (traceRequest == 0 || reduced) 1f else 0f)
+    }
+    LaunchedEffect(time, gentle) {
+        if (time.value < 1f) time.animateTo(1f, tween(if (gentle) 520 else 860, easing = LinearEasing))
     }
     val numeral = remember {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -347,7 +374,7 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
                 node.id in available -> Color(0xFFBED6F1)
                 else -> Color(0xFF859AB2)
             }
-            val reveal = revealPhase(t, if (anchor) 0f else .36f, if (anchor) .4f else .40f)
+            val reveal = if (gentle) 1f else revealPhase(t, if (anchor) 0f else .36f, .40f)
             if (reveal <= 0f) return@forEachIndexed
             val r = if (anchor) 11.dp.toPx() else 7.dp.toPx()
             if (anchor || pending == node.id) {

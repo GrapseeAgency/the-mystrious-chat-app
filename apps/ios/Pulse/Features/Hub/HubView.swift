@@ -705,6 +705,7 @@ struct HubView: View {
         switch PulseTheme.activeUiTheme {
         case .glass: shades = ["#513727", "#2B1C10"]
         case .sakura: shades = ["#513451", "#2D2032"]
+        case .winter: shades = ["#32495B", "#1E303F"]
         case .birch: shades = ["#38534B", "#203234"]
         default: shades = ["#123B2B", "#0D2B21"]
         }
@@ -1387,7 +1388,7 @@ private struct HubAppDetailSheet: View {
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.colorScheme) private var appDetailScheme
 
-    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
+    private var seasonal: Bool { season.seasonalAppearance != nil }
 
     private var detailAccent: Color {
         seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent

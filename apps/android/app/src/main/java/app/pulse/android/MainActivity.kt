@@ -1056,10 +1056,7 @@ private fun AppLockGate(
             Icon(
                 PulseIcons.Lock,
                 contentDescription = "Pulse is locked",
-                tint = when (theme) {
-                    app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH -> theme.accent(dark)
-                    else -> PulsePalette.Emerald
-                },
+                tint = if (theme.isSeasonal) theme.accent(dark) else PulsePalette.Emerald,
                 modifier = Modifier.size(44.dp),
             )
             Spacer(Modifier.height(16.dp))

@@ -10,6 +10,8 @@ import android.graphics.RectF
 import android.os.SystemClock
 import android.util.LruCache
 import android.view.View
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -27,6 +30,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -42,6 +46,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.pulse.ui.LocalPulseReducedMotion
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 object EmojiBurstStyle {
@@ -70,6 +76,15 @@ fun ReactionObjectPoster(reaction: ReactionObject, modifier: Modifier) = key(rea
     else Box(modifier, contentAlignment = Alignment.Center) { Text(reaction.title, fontSize = 11.sp) }
 }
 
+/** The active ticket carries no user, room or message data and no view reference. UI thread only.
+ * Releasing an old ticket cannot stop a newer tap in another message or window. */
+private object ReactionPlaybackSeat {
+    var current by mutableStateOf<Any?>(null)
+        private set
+    fun acquire(): Any = Any().also { current = it }
+    fun release(ticket: Any?) { if (ticket != null && current === ticket) current = null }
+}
+
 /** The render is a sculptural object, never the system emoji or a backdrop. */
 @Composable
 fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
@@ -83,42 +98,53 @@ fun AnuxeveEmojiBurst(id: String, content: String, ink: Color) {
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
-    var request by remember(id, reaction, reduced, gentle) { mutableStateOf<Long?>(null) }
-    var started by remember(id, reaction, reduced, gentle) { mutableStateOf<Long?>(null) }
-    var sequence by remember { mutableStateOf(0L) }
+    var request by remember(id, reaction, reduced, gentle) { mutableStateOf<Any?>(null) }
+    var started by remember(id, reaction, reduced, gentle) { mutableStateOf<Any?>(null) }
+    fun stop() { ReactionPlaybackSeat.release(request); request = null; started = null }
+    val playing = request?.takeIf { it === ReactionPlaybackSeat.current && active && !reduced }
+    LaunchedEffect(request, playing) { if (request != null && playing == null) stop() }
     DisposableEffect(lifecycle, id, reaction, reduced, gentle) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) { request = null; started = null }
+            if (!active) stop()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { lifecycle.removeObserver(observer); ReactionPlaybackSeat.release(request) }
     }
-    val atlas by produceState<Pair<Long, Bitmap>?>(null, id, reaction, request, reduced, active, gentle) {
+    val atlas by produceState<Pair<Any, Bitmap>?>(null, context, id, reaction, playing, gentle) {
         value = null
-        val wanted = request
-        if (wanted != null && !reduced && active) {
-            val image = withContext(Dispatchers.IO) { loadReactionBitmap(context, reaction, true) }
-            if (wanted == request) {
-                if (image == null) request = null else value = wanted to image
+        val wanted = playing
+        if (wanted != null && !gentle) {
+            val image = withContext(Dispatchers.IO) {
+                atlasDecode.withLock { loadReactionBitmap(context, reaction, true) }
+            }
+            if (ReactionPlaybackSeat.current === wanted && request === wanted) {
+                if (image == null) stop() else value = wanted to image
             }
         }
     }
     val mayPlay = !reduced && active
-    val ready = atlas?.takeIf { mayPlay && it.first == request }
-    val label = if (request == null) "Play ${reaction.title} reaction" else "Stop ${reaction.title} reaction"
+    val ready = atlas?.takeIf { !gentle && playing != null && it.first === playing }
+    val label = if (playing == null) "Play ${reaction.title} reaction" else "Stop ${reaction.title} reaction"
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(Modifier.size(120.dp).then(if (mayPlay) Modifier.clickable(role = Role.Button, onClickLabel = label) {
-            started = null
-            request = if (request == null) { sequence += 1; sequence } else null
+            if (playing != null) stop() else { started = null; request = ReactionPlaybackSeat.acquire() }
         } else Modifier).semantics { contentDescription = if (mayPlay) label else reaction.title + " reaction" },
             contentAlignment = Alignment.Center) {
-            if (ready == null || started != ready.first) ReactionObjectPoster(reaction, Modifier.matchParentSize())
+            if (gentle && playing != null) key(id, reaction, playing) {
+                // Same sculpture and silhouette. Only the exposure settles; no orbit, flashes or atlas.
+                val exposure = remember { Animatable(.82f) }
+                LaunchedEffect(playing) {
+                    exposure.animateTo(1f, tween(durationMillis = 420))
+                    if (request === playing && ReactionPlaybackSeat.current === playing) stop()
+                }
+                ReactionObjectPoster(reaction, Modifier.matchParentSize().alpha(exposure.value))
+            } else if (ready == null || started !== ready.first) ReactionObjectPoster(reaction, Modifier.matchParentSize())
             if (ready != null) key(id, reaction, ready.first) {
                 AndroidView(
                     factory = { host -> ReactionAtlasView(host, ready.second,
-                        { if (request == ready.first) started = ready.first },
-                        { if (request == ready.first) { started = null; request = null } }) },
+                        { if (ReactionPlaybackSeat.current === ready.first && request === ready.first) started = ready.first },
+                        { if (request === ready.first) stop() }) },
                     modifier = Modifier.matchParentSize(),
                     onRelease = { view -> view.release() },
                     update = {},
@@ -135,6 +161,7 @@ private const val Columns = 12
 private const val Rows = 6
 private const val FramesPerSecond = 60
 private val posters = LruCache<ReactionObject, Bitmap>(ReactionObject.entries.size)
+private val atlasDecode = Mutex()
 private val atlases = LruCache<ReactionObject, Bitmap>(1)
 
 private fun loadReactionBitmap(context: Context, reaction: ReactionObject, animated: Boolean): Bitmap? {

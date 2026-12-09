@@ -67,13 +67,14 @@ enum MirrorArt {
     static let badgeDeep = Color(red: 0xEF/255.0, green: 0x44/255.0, blue: 0x44/255.0)
 
     private static var seasonal: Bool {
-        PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+        PulseTheme.activeUiTheme.isSeasonalVariant
     }
 
     private static func season(fallback: Color, cherry: String, birch: String) -> Color {
         switch PulseTheme.activeUiTheme {
         case .sakura: return PulseUiThemeColor(hex: cherry).color
         case .birch: return PulseUiThemeColor(hex: birch).color
+        case .winter: return PulseTheme.winterChrome(from: birch)
         default: return fallback
         }
     }
@@ -2546,6 +2547,7 @@ struct MirrorRoomView: View {
                                     .frame(maxWidth: .infinity).padding(.vertical, 4)
                             case .message(_, let message, let head):
                                 MirrorBubble(
+                                    privateConversationID: row.isGroup ? nil : row.id,
                                     message: message,
                                     mine: message.senderId == session.viewer?.id,
                                     isGroup: row.isGroup,
@@ -4563,6 +4565,7 @@ struct MirrorBubble: View {
     private var strongerBubbleInk: Color { mine ? MirrorArt.onBubbleOut : .white }
     @ScaledMetric(relativeTo:.caption) private var senderTextSize:CGFloat=12.0
     @ScaledMetric(relativeTo:.caption2) private var statusTextSize:CGFloat=10.0
+    let privateConversationID: String?
     let message: WireChatMessage
     let mine: Bool
     let isGroup: Bool
@@ -4777,11 +4780,13 @@ struct MirrorBubble: View {
                         } else if message.magicGesturePreview != nil, message.viewOnce != true {
                             AnuxeveInteractiveMessage(content: message.content, magic: true, mine: mine)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
-                        } else if !isGroup, message.kind == "text", !message.id.hasPrefix("local_"),
-                                  !message.hasUnrevealedMask, (message.payload?.utf8.count ?? 0) <= 2048,
-                                  PulseRemediationLogic.effectOfPayload(message.payload) == "whisperline" {
-                            AnuxeveWhisperlineView(content: message.content)
-                                .id(message.id + ":" + (message.editedAt ?? ""))
+                        } else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                            if message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
+                                AnuxeveWhisperlineView(content: message.content)
+                                    .id(message.id + ":" + (message.editedAt ?? ""))
+                            } else {
+                                Text("Private note unavailable").font(.footnote)
+                            }
                         } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
                                   PulseRemediationLogic.effectOfPayload(message.payload) == PulseEmojiBurstStyle.wire {
                             PulseEmojiBurstBubble(content: message.content)

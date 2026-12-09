@@ -45,7 +45,8 @@ internal object MagicInputLease {
 }
 
 @Composable
-internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensitivity:MagicGestureSensitivity, reveal: () -> Unit) {
+fun AnuxeveShakeReveal(messageId: String, content: String, color: Color, sensitivity: MagicGestureSensitivity,
+                       reveal: () -> Unit, idleLabel: String = "Enable shake reveal") {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val manager = remember(context) { context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager }
@@ -113,6 +114,6 @@ internal fun AnuxeveShakeReveal(messageId: String, content: String, color: Color
         }
     }
 
-    Text(if (armed) "Shake now · Cancel" else "Enable shake reveal", color = color, fontSize = 12.sp,
+    Text(if (armed) "Shake now · Cancel" else idleLabel, color = color, fontSize = 12.sp,
         modifier = Modifier.clickable(role = Role.Button) { armed = !armed }.padding(vertical = 16.dp))
 }

@@ -858,6 +858,7 @@ fun ThreadScreen(
                         ) {
                             ThreadContentBubble(
                                 message = root,
+                                privateConversationId = conversation?.takeIf { it.kind == Conversation.Kind.DM }?.id,
                                 confirmationScope = confirmationScope,
                                 viewerId = viewerId,
                                 downloading = false,
@@ -888,6 +889,7 @@ fun ThreadScreen(
                     ) {
                         ThreadContentBubble(
                             message = reply,
+                            privateConversationId = conversation?.takeIf { it.kind == Conversation.Kind.DM }?.id,
                             confirmationScope = confirmationScope,
                             viewerId = viewerId,
                             downloading = state.downloadingFileId == reply.id,
@@ -1040,6 +1042,7 @@ fun ThreadScreen(
 @Composable
 private fun ThreadContentBubble(
     message: Message,
+    privateConversationId: String?,
     confirmationScope: String?,
     viewerId: String?,
     downloading: Boolean,
@@ -1090,6 +1093,7 @@ private fun ThreadContentBubble(
         )
         else -> Bubble(
             message = message,
+            privateConversationId = privateConversationId,
             mine = mine,
             flashing = false,
             onLongPress = null,

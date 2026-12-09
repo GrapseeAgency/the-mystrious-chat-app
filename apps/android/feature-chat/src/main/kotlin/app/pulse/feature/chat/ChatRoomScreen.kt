@@ -1,5 +1,9 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.mayPresentWhisperline
+
+
 import app.pulse.domain.sync.interactionPreview
 import app.pulse.domain.sync.magicGesturePreview
 import app.pulse.domain.model.allowsOrdinaryRoomMotion
@@ -803,8 +807,14 @@ fun ChatRoomScreen(
                 viewModel.send(outcome.content, onRejected = restoreRejected)
             }
             is PulseSlash.Outcome.Effect -> {
+                if ((outcome.effect == "whisperline" || outcome.effect == "magic") &&
+                    (!countLifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) ||
+                        maskSessionBinding == null || viewModel.roomPresenceSession() != maskSessionBinding)) {
+                    viewModel.notify("Return to this chat before sending your note.", isError = true)
+                    return
+                }
                 if (viewModel.state.value.editing == null) draft = ""
-                viewModel.sendEffect(outcome.effect, outcome.content, onRejected = restoreRejected)
+                viewModel.sendEffect(outcome.effect, outcome.content, expectedSession = maskSessionBinding, onRejected = restoreRejected)
             }
             else -> runPaletteCommand(
                 PulseSlash.SlashCommand(
@@ -2065,14 +2075,16 @@ fun ChatRoomScreen(
             onKanban = { attachOpen = false; viewModel.openKanban() },
             // ── R4-B item 2 - Express rows ──
             effectsOpen = attachEffectsOpen,
+            whisperAvailable = conversation?.kind == Conversation.Kind.DM && !dmBlocked && state.editing == null &&
+                state.staged == null && !recording && !anonNext && maskSessionBinding != null,
             onToggleEffects = { attachEffectsOpen = !attachEffectsOpen },
             onPickEffect = { effect ->
                 attachOpen = false
                 attachEffectsOpen = false
-                if (effect == "explosive") {
+                if (effect == "explosive" || effect == "whisperline" || effect == "magic") {
                     // Choosing the effect only prepares it. The send button
                     // remains the single action that submits the edited draft.
-                    val command = "/effects explosive"
+                    val command = "/effects $effect"
                     if (!draft.equals(command, ignoreCase = true) &&
                         !draft.startsWith("$command ", ignoreCase = true)) {
                         draft = "$command $draft"
@@ -2890,6 +2902,7 @@ private fun AttachSheet(
     // R4-B item 2 - the web tray's Express group (chat-room.tsx:2752-2800).
     // Discoverability only: every row opens/toggles an EXISTING engine.
     effectsOpen: Boolean,
+    whisperAvailable: Boolean,
     onToggleEffects: () -> Unit,
     onPickEffect: (String) -> Unit,
     onReactionObjects: () -> Unit,
@@ -2972,8 +2985,10 @@ private fun AttachSheet(
                     }
                 }
             }
+            SheetAction(PulseIcons.Sparkle, "Magic Gesture", { onPickEffect("magic") }, tint = PulsePalette.Violet)
             SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = PulsePalette.Violet)
         }
+        if (whisperAvailable) SheetAction(PulseIcons.PaperPlane, "Whisperline · private note", { onPickEffect("whisperline") }, tint = PulsePalette.Violet)
         SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = PulsePalette.Violet)
         SheetAction(PulseIcons.Sparkle, "Reaction objects", onReactionObjects, tint = PulsePalette.Violet)
         SheetAction(PulseIcons.Smile, "Stickers", onStickers)
@@ -4156,6 +4171,7 @@ private fun MessageRow(
                     // R53 - the group sender label renders INSIDE the bubble.
                     senderLabel = inBubbleSender,
                     maskQuoteAuthorName = maskQuoteAuthorName,
+                    privateConversationId = conversation?.takeIf { it.kind == Conversation.Kind.DM }?.id,
                 )
             }
             }
@@ -4361,7 +4377,13 @@ internal fun Bubble(
     // as its first line (the artboard); null on own/DM/non-head rows.
     senderLabel: String? = null,
     maskQuoteAuthorName: String? = null,
+    privateConversationId: String? = null,
 ) {
+    val isNote = message.hasWhisperlineMarker
+    if (isNote && !message.mayPresentWhisperline(privateConversationId)) {
+        Text("Private note unavailable", style = MaterialTheme.typography.bodySmall)
+        return
+    }
     // EMB: 20dp bubble radius; the grouped-first row pulls the top corner on
     // its own side to 6dp (incoming top-left, outgoing top-right).
     val shape = if (mine) {
@@ -4473,7 +4495,11 @@ internal fun Bubble(
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
                 app.pulse.protocol.PulseWave7Logic.isReactionObjectPayload(message.payload)
             val isVoice = message.kind == Message.Kind.VOICE || message.audioPath != null
-            if (isReactionObject) {
+            if (isNote) {
+                androidx.compose.runtime.key(message.id, message.editedAt) {
+                    app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, contentColor)
+                }
+            } else if (isReactionObject) {
                 app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)
             } else if (isMagic) {
                 app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)

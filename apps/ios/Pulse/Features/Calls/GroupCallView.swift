@@ -48,7 +48,7 @@ struct GroupCallView: View {
 
     var body: some View {
         ZStack {
-            if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             } else {
                 LinearGradient(
@@ -90,7 +90,7 @@ struct GroupCallView: View {
     }
 
     private var callCardMaterial: AnyShapeStyle {
-        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+        if PulseTheme.activeUiTheme.seasonalAppearance != nil {
             return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
         }
         return AnyShapeStyle(Material.ultraThinMaterial)
@@ -287,11 +287,11 @@ struct GroupCallView: View {
     // error / ended cards (CallView glass card parity)
 
     private var summaryActionFill: Color {
-        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) ? PulseTheme.emberGlowTop : PulseTheme.emerald
+        PulseTheme.activeUiTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.emerald
     }
 
     private var summaryActionInk: Color {
-        [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
+        PulseTheme.activeUiTheme.seasonalAppearance != nil ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white
     }
 
     private func errorCard(_ text: String) -> some View {

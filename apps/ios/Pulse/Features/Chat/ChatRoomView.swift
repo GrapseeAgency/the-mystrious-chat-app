@@ -274,6 +274,7 @@ private struct RoomMessageRow: View {
         message: message,
         mine: message.senderId == session.viewer?.id,
         groupChat: conversation.isGroup,
+        privateConversationID: conversation.isGroup ? nil : conversation.id,
         viewerColor: { colorOf(message.senderId) },
         seen: viewModel.isSeen(message),
         seenLabel: viewModel.readLabel(message),
@@ -3575,6 +3576,7 @@ struct BubbleView: View {
     let message: WireChatMessage
     let mine: Bool
     let groupChat: Bool
+    let privateConversationID: String?
     let viewerColor: () -> Color
     var seen: Bool = false
     var seenLabel: String = "Seen"
@@ -3868,9 +3870,13 @@ struct BubbleView: View {
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
                 let effect = PulseRemediationLogic.effectOfPayload(message.payload)
-                if effect == "whisperline", !groupChat, !isPending, !message.hasUnrevealedMask {
-                    AnuxeveWhisperlineView(content: message.content)
-                        .id(message.id + ":" + (message.editedAt ?? ""))
+                if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                    if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
+                        AnuxeveWhisperlineView(content: message.content)
+                            .id(message.id + ":" + (message.editedAt ?? ""))
+                    } else {
+                        Text("Private note unavailable").font(.footnote)
+                    }
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {
@@ -7972,6 +7978,11 @@ struct PulseEmojiBurstBubble: View {
     @State private var playID: UUID?
     @State private var playSource: String?
     @State private var started = false
+    @ObservedObject private var reactionSeat = ReactionArtworkSeat.shared
+    private var ownsPlayback: Bool {
+        if let playID { return reactionSeat.current == playID && playSource == content }
+        return false
+    }
 
     private var reduced: Bool { systemMotionReduced || appMotionReduced || reactionIntensity == .still }
 
@@ -7984,25 +7995,34 @@ struct PulseEmojiBurstBubble: View {
                         .accessibilityLabel(reaction.rawValue + " reaction")
                 } else {
                     Button {
-                        if playID == nil {
+                        if !ownsPlayback {
                             playSource = content
-                            playID = UUID()
+                            playID = reactionSeat.acquire()
                         } else { resetPlayback() }
                     } label: {
                         ZStack {
-                            if !started || playID == nil || playSource != content { poster(reaction) }
-                            if let request = playID, playSource == content {
-                                PulseBurstArtwork(reaction: reaction, onStarted: {
-                                    if playID == request { started = true }
-                                }, onFinished: {
-                                    if playID == request { resetPlayback() }
-                                })
+                            if let request = playID, ownsPlayback, reactionIntensity == .gentle {
+                                ReactionStillExposure {
+                                    poster(reaction)
+                                } onFinished: {
+                                    if playID == request, reactionSeat.current == request { resetPlayback() }
+                                }
                                 .id(request).allowsHitTesting(false).accessibilityHidden(true)
+                            } else {
+                                if !started || !ownsPlayback { poster(reaction) }
+                                if let request = playID, ownsPlayback {
+                                    PulseBurstArtwork(reaction: reaction, onStarted: {
+                                        if playID == request, reactionSeat.current == request { started = true }
+                                    }, onFinished: {
+                                        if playID == request { resetPlayback() }
+                                    })
+                                    .id(request).allowsHitTesting(false).accessibilityHidden(true)
+                                }
                             }
                         }.frame(width: 120, height: 120)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel((playID == nil ? "Play " : "Stop ") + reaction.rawValue + " reaction")
+                    .accessibilityLabel((ownsPlayback ? "Stop " : "Play ") + reaction.rawValue + " reaction")
                 }
                 Text(reaction.rawValue.uppercased())
                     .font(.caption2.weight(.semibold)).tracking(1.6)
@@ -8014,12 +8034,16 @@ struct PulseEmojiBurstBubble: View {
         }
         .onChange(of: reduced) { _, _ in resetPlayback() }
         .onChange(of: content) { _, _ in resetPlayback() }
+        .onChange(of: reactionSeat.current) { _, newest in if let playID, playID != newest { resetPlayback() } }
         .onChange(of: reactionIntensity) { _, _ in resetPlayback() }
         .onChange(of: reactionPhase) { _, phase in if phase != .active { resetPlayback() } }
         .onDisappear { resetPlayback() }
     }
 
-    private func resetPlayback() { playID = nil; playSource = nil; started = false }
+    private func resetPlayback() {
+        reactionSeat.release(playID)
+        playID = nil; playSource = nil; started = false
+    }
 
     @ViewBuilder private func poster(_ reaction: PulseReactionObject) -> some View {
         if let image = reaction.poster { Image(uiImage: image).resizable().scaledToFit() }

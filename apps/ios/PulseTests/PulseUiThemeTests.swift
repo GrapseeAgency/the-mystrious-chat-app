@@ -35,7 +35,9 @@ final class PulseUiThemeTests: XCTestCase {
 
     func testAllMetaCoversEveryThemeExactlyOnce() {
         let metas = PulseUiTheme.allMeta()
-        XCTAssertEqual(metas.count, 7)
+        XCTAssertEqual(metas.count, PulseUiThemeId.allCases.count)
+        XCTAssertEqual(PulseUiTheme.meta(for: .winter).label, "Winter Snow")
+        XCTAssertEqual(PulseUiThemeId.winter.seasonalAppearance?.assetName, "WinterSnowBough")
         XCTAssertEqual(Set(metas.map(\.id)), Set(PulseUiThemeId.allCases))
     }
 
@@ -179,7 +181,7 @@ final class PulseUiThemeTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let prefs = PulsePrefs(defaults: defaults)
-        let all: [PulseUiThemeId] = [.glass, .kinetic, .minimal, .dynamic, .aero]
+        let all = PulseUiThemeId.allCases
         XCTAssertTrue(all.allSatisfy { theme in
             prefs.setUiTheme(theme)
             let stored = defaults.string(forKey: PulsePrefs.uiThemeKey) ?? ""

@@ -270,7 +270,30 @@ enum class PulseUiTheme(
         panelBgDark = Color(0xD9182527),
         panelBorderDark = Color(0x24FFFFFF),
     ),
-    ;
+    WINTER(
+        id = "winter",
+        label = "Winter Snow",
+        tagline = "Botanical",
+        detail = "Snow rests on a spruce bough above blue-slate ink.",
+        motion = PulseUiThemeMotion.QUIET,
+        accentLight = Color(0xFF305A75),
+        accent2Light = Color(0xFF485A78),
+        accentDark = Color(0xFFBFDBED),
+        accent2Dark = Color(0xFFB3C1DB),
+        radiusPanel = 28.dp,
+        pageBaseLight = Color(0xFFF2F7FA),
+        pageBaseDark = Color(0xFF101A25),
+        pageBaseLightTop = Color(0xFFE4EEF5),
+        pageBaseDarkTop = Color(0xFF253746),
+        radialsLight = emptyList(),
+        radialsDark = emptyList(),
+        panelBgLight = Color(0xD9FFFFFF),
+        panelBorderLight = Color(0x24233746),
+        panelBgDark = Color(0xD91B2935),
+        panelBorderDark = Color(0x24FFFFFF),
+    );
+
+    val isSeasonal: Boolean get() = this == GLASS || this == SAKURA || this == BIRCH || this == WINTER
 
     fun accent(dark: Boolean): Color = if (dark) accentDark else accentLight
     fun accent2(dark: Boolean): Color = if (dark) accent2Dark else accent2Light
@@ -322,20 +345,14 @@ val LocalPulseSystemReducedMotion = staticCompositionLocalOf { false }
 @Composable
 fun seasonalModalBase(fallback: Color, dark: Boolean = true): Color {
     val theme = LocalPulseUiTheme.current
-    return when (theme) {
-        PulseUiTheme.GLASS, PulseUiTheme.SAKURA, PulseUiTheme.BIRCH -> theme.pageBase(dark)
-        else -> fallback
-    }
+    return if (theme.isSeasonal) theme.pageBase(dark) else fallback
 }
 
 /** Neutral call controls inherit the theme without swapping live/end states. */
 @Composable
 fun seasonalControlSurface(fallback: Color): Color {
     val theme = LocalPulseUiTheme.current
-    return when (theme) {
-        PulseUiTheme.GLASS, PulseUiTheme.SAKURA, PulseUiTheme.BIRCH -> theme.panelBgDark
-        else -> fallback
-    }
+    return if (theme.isSeasonal) theme.panelBgDark else fallback
 }
 
 
@@ -344,7 +361,7 @@ fun seasonalControlSurface(fallback: Color): Color {
 @Composable
 fun seasonalCallSelection(fallback: Color): Color {
     val theme = LocalPulseUiTheme.current
-    return if (theme == PulseUiTheme.GLASS || theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH) {
+    return if (theme.isSeasonal) {
         theme.accentDark
     } else {
         fallback
@@ -379,6 +396,11 @@ private fun PulseUiTheme.seasonalInk(dark: Boolean): SeasonalInk? = when (this) 
         SeasonalInk(Color(0xFFECF5F1), Color(0xFFBBCDC7), Color(0xFF263738), Color(0xFF304340), Color(0xFF839F96))
     } else {
         SeasonalInk(Color(0xFF142720), Color(0xFF39564D), Color(0xFFE8F0EB), Color(0xFFDDEBE2), Color(0xFF6C8679))
+    }
+    PulseUiTheme.WINTER -> if (dark) {
+        SeasonalInk(Color(0xFFF0F5FA), Color(0xFFBDCFDC), Color(0xFF253746), Color(0xFF2D4354), Color(0xFF91A5B5))
+    } else {
+        SeasonalInk(Color(0xFF152633), Color(0xFF3E5364), Color(0xFFE5EDF3), Color(0xFFD9E8F3), Color(0xFF6F8290))
     }
     else -> null
 }

@@ -1038,7 +1038,12 @@ private struct StarlinkSheet:View {
                                 .font(.subheadline).foregroundStyle(.secondary)
                         }
                         let destinations=Set(g.nodes.filter { $0.id != target.id && (available.contains($0.id) || g.linked(target.id,$0.id)) }.map(\.id))
-                        StarlinkCanvas(graph:g, openable: busy ? [] : destinations, pending:opening, onSelect:open)
+                        StarlinkCanvas(graph:g, openable: busy ? [] : destinations, pending:opening,
+                            mayTrace: {
+                                guard !busy, opening == nil, let fresh = freshGraph else { return false }
+                                return fresh.storyId == g.storyId && fresh.candidateCursor == g.candidateCursor &&
+                                    fresh.nodes.map(\.id) == g.nodes.map(\.id) && Set(fresh.edges) == Set(g.edges)
+                            }, onSelect:open)
                         if g.hasMore{Text("Showing the selected story, linked stories, and a limited page of active stories.").font(.caption).foregroundStyle(.secondary)}
                         if let next=g.nextCandidatesCursor{
                             Button("Older active stories"){
@@ -1170,27 +1175,38 @@ private struct StarlinkCanvas: View {
     let graph: StarlinkGraph
     let openable: Set<String>
     let pending: String?
+    let mayTrace: () -> Bool
     let onSelect: (String) -> Void
     @Environment(\.accessibilityReduceMotion) private var systemReducedMotion
     @Environment(\.pulseAnimationIntensity) private var intensity
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReducedMotion = false
+    @AppStorage(MagicGestureDeviceSettings.shake) private var canUseShake = true
+    @AppStorage(MagicGestureDeviceSettings.sensitivity) private var sensitivityRaw = "standard"
+    @State private var request: UUID?
     @State private var drawn: Topology?
-    @State private var progress: Double = 0
+    @State private var progress: Double = 1
 
-    private struct Topology: Equatable {
+    private struct Topology: Hashable {
         let anchor: String
         let nodes: [String]
         let edges: Set<StarlinkEdge>
     }
-    private struct Run: Equatable {
+    private struct Run: Hashable {
         let topology: Topology
         let still: Bool
+        let event: UUID?
     }
     private var topology: Topology {
         Topology(anchor: graph.storyId, nodes: graph.nodes.map(\.id), edges: Set(graph.edges))
     }
     private var still: Bool { systemReducedMotion || appReducedMotion || intensity == .still }
-    private var revealed: Double { still ? 1 : (drawn == topology ? progress : 0) }
+    private var revealed: Double { still || request == nil || drawn != topology ? 1 : progress }
+    private func trace() {
+        guard !still, mayTrace() else { return }
+        drawn = topology
+        progress = 0
+        request = UUID()
+    }
 
     private func points(_ size: CGSize) -> [String: CGPoint] {
         let center = CGPoint(x: size.width / 2, y: size.height / 2)
@@ -1270,7 +1286,7 @@ private struct StarlinkCanvas: View {
                     let anchor = node.id == graph.storyId
                     let linked = graph.linked(graph.storyId, node.id)
                     let light = anchor || linked ? brass : openable.contains(node.id) ? glacial : Color(red: 0.52, green: 0.60, blue: 0.70)
-                    let reveal = phase(time, anchor ? 0 : 0.36, 0.40)
+                    let reveal = intensity == .gentle ? 1 : phase(time, anchor ? 0 : 0.36, 0.40)
                     guard reveal > 0 else { continue }
                     let radius: CGFloat = anchor ? 11 : 7
                     if anchor || pending == node.id {
@@ -1299,19 +1315,27 @@ private struct StarlinkCanvas: View {
         .frame(height: 248)
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .accessibilityLabel("Constellation of \(graph.nodes.count) stories. Accessible story actions are listed below.")
-        .task(id: Run(topology: topology, still: still)) {
-            if drawn != topology { progress = 0; drawn = topology }
-            if still { progress = 1 }
-            guard progress < 1 else { return }
+        .task(id: Run(topology: topology, still: still, event: request)) {
+            guard let event = request, !still, drawn == topology, mayTrace() else {
+                request = nil; progress = 1; return
+            }
             let clock = ContinuousClock()
             let start = clock.now
-            let duration = 0.86
+            let duration = intensity == .gentle ? 0.52 : 0.86
             while !Task.isCancelled {
                 let components = start.duration(to: clock.now).components
                 let elapsed = Double(components.seconds) + Double(components.attoseconds) / 1e18
                 progress = min(1, elapsed / duration)
-                if progress >= 1 { return }
+                if progress >= 1 { if request == event { request = nil }; return }
                 do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+            }
+        }
+        if !still && !graph.edges.isEmpty && mayTrace() {
+            Button("Trace connections", action: trace).frame(minHeight: 44)
+            if canUseShake {
+                AnuxeveShakeReveal(sensitivity: MagicGestureSensitivity(rawValue: sensitivityRaw) ?? .standard,
+                    reveal: trace, idleLabel: "Enable shake to trace")
+                    .id(Run(topology: topology, still: still, event: request))
             }
         }
     }

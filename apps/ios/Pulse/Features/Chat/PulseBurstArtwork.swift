@@ -3,6 +3,31 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
+/// Only one explicitly tapped sculpture may move. No profile/message IDs or views are retained.
+@MainActor
+final class ReactionArtworkSeat: ObservableObject {
+    static let shared = ReactionArtworkSeat()
+    @Published private(set) var current: UUID?
+    func acquire() -> UUID { let ticket = UUID(); current = ticket; return ticket }
+    func release(_ ticket: UUID?) {
+        if let ticket, current == ticket { current = nil }
+    }
+}
+
+/// Gentle motion keeps the same pose, with a single soft settle. It never asks for an atlas.
+struct ReactionStillExposure<Poster: View>: View {
+    @ViewBuilder var poster: () -> Poster
+    var onFinished: () -> Void
+    @State private var exposure = 0.82
+    var body: some View {
+        poster().opacity(exposure).task {
+            withAnimation(.easeOut(duration: 0.42)) { exposure = 1 }
+            do { try await Task.sleep(for: .milliseconds(420)) } catch { return }
+            if !Task.isCancelled { onFinished() }
+        }
+    }
+}
+
 /// Plays an offline-rendered Three.js atlas. There is no web runtime or chat
 /// input here; the native view merely displays pre-rendered frames.
 struct PulseBurstArtwork: UIViewRepresentable {
@@ -31,6 +56,14 @@ final class MotionAtlasView: UIView, CAAnimationDelegate {
     private static let rows = 6
     private static let frameCount = columns * rows
     private static let atlases = NSCache<NSString, CGImage>()
+    private static let decoder: OperationQueue = {
+        let queue = OperationQueue()
+        queue.name = "app.anuxeve.reaction-artwork"
+        queue.maxConcurrentOperationCount = 1
+        queue.qualityOfService = .userInitiated
+        return queue
+    }()
+    private var decode: BlockOperation?
     private let imageLayer = CALayer()
     private let reaction: PulseReactionObject
     private var hasPlayed = false
@@ -74,28 +107,37 @@ final class MotionAtlasView: UIView, CAAnimationDelegate {
 
     private func play() {
         hasPlayed = true
-        let key = reaction.stem as NSString
-        if let atlas = Self.atlases.object(forKey: key) {
+        let key = reaction.stem
+        if let atlas = Self.atlases.object(forKey: key as NSString) {
             present(atlas)
             return
         }
         guard let url = Bundle.main.url(forResource: reaction.stem, withExtension: "png") else {
-            DispatchQueue.main.async { [weak self] in self?.onFinished() }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.cancelled else { return }
+                self.onFinished()
+            }
             return
         }
-        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+        let job = BlockOperation()
+        decode = job
+        job.addExecutionBlock { [weak self, weak job] in
+            guard let job, !job.isCancelled else { return }
             let opts = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
             let atlas = CGImageSourceCreateWithURL(url as CFURL, nil)
                 .flatMap { CGImageSourceCreateImageAtIndex($0, 0, opts) }
-            DispatchQueue.main.async {
-                guard let self, !self.cancelled, self.window != nil else { return }
+            guard !job.isCancelled else { return }
+            DispatchQueue.main.async { [weak self] in
+                guard let self, !self.cancelled, self.window != nil, !job.isCancelled else { return }
+                self.decode = nil
                 guard let atlas, atlas.width == Self.tile * Self.columns,
                       atlas.height == Self.tile * Self.rows else { self.onFinished(); return }
                 Self.atlases.countLimit = 1
-                Self.atlases.setObject(atlas, forKey: key)
+                Self.atlases.setObject(atlas, forKey: key as NSString)
                 self.present(atlas)
             }
         }
+        Self.decoder.addOperation(job)
     }
 
     private func present(_ atlas: CGImage) {
@@ -127,6 +169,7 @@ final class MotionAtlasView: UIView, CAAnimationDelegate {
 
     func stop() {
         cancelled = true
+        decode?.cancel(); decode = nil
         imageLayer.removeAnimation(forKey: "motion-atlas")
         imageLayer.contents = nil
     }

@@ -34,6 +34,7 @@ private enum MagicShakeLease {
 struct AnuxeveShakeReveal: View {
     var sensitivity:MagicGestureSensitivity = .standard
     let reveal: () -> Void
+    var idleLabel = "Enable shake reveal"
     @Environment(\.scenePhase) private var scenePhase
     @State private var lease: UUID?
 
@@ -48,7 +49,7 @@ struct AnuxeveShakeReveal: View {
                     lease = id
                 }
             } label: {
-                Text(lease == nil ? "Enable shake reveal" : "Shake now · Cancel")
+                Text(lease == nil ? idleLabel : "Shake now · Cancel")
                     .font(.caption)
                     .frame(minHeight: 44)
                     .contentShape(Rectangle())

@@ -49,7 +49,7 @@ struct CallView: View {
     var body: some View {
         ZStack {
             // Ambient emerald wash - web overlay gradient parity.
-            if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+            if PulseTheme.activeUiTheme.seasonalAppearance != nil {
                 PulseSeasonalBackdrop().ignoresSafeArea()
             } else {
                 LinearGradient(
@@ -102,7 +102,7 @@ struct CallView: View {
     }
 
     private var callCardMaterial: AnyShapeStyle {
-        if [PulseUiThemeId.glass, .sakura, .birch].contains(PulseTheme.activeUiTheme) {
+        if PulseTheme.activeUiTheme.seasonalAppearance != nil {
             return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.94))
         }
         return AnyShapeStyle(Material.ultraThinMaterial)

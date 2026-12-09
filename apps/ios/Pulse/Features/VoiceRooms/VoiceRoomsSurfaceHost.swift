@@ -104,7 +104,7 @@ struct VoiceRoomSurface: View {
     @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.colorScheme) private var scheme
 
-    private var seasonal: Bool { [PulseUiThemeId.glass, .sakura, .birch].contains(season) }
+    private var seasonal: Bool { season.seasonalAppearance != nil }
 
     var body: some View {
         VStack(spacing: 0) {

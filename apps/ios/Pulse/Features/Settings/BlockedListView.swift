@@ -106,7 +106,7 @@ struct BlockedListView: View {
 
     private var seasonalPanel: AnyShapeStyle {
         switch PulseTheme.activeUiTheme {
-        case .glass, .sakura, .birch: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
+        case .glass, .sakura, .birch, .winter: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
         default: return AnyShapeStyle(Material.ultraThinMaterial)
         }
     }

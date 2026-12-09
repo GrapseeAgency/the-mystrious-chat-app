@@ -11,32 +11,42 @@ struct ConnectionSignalMark: View {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     @State private var sceneStart: TimeInterval?
+    @State private var consumedCue: String?
 
     private var mayMove: Bool {
         receiptCue != nil && scenePhase == .active && !systemReduced && !appReduced && intensity != .still
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !mayMove || sceneStart == nil)) { _ in
-            let fraction = mayMove ? sceneStart.map { min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / 0.32)) } ?? 1 : 1
+        TimelineView(.animation(minimumInterval: intensity == .gentle ? 1.0 / 30 : 1.0 / 60,
+                                paused: !mayMove || sceneStart == nil)) { _ in
+            let duration = intensity == .gentle ? 0.23 : 0.32
+            let fraction = mayMove ? sceneStart.map { min(1, max(0, (ProcessInfo.processInfo.systemUptime - $0) / duration)) } ?? 1 : 1
             let remaining = 1 - fraction
             ConnectionSignalDrawing(signal: signal, state: state, tint: tint,
-                                    progress: 1 - remaining * remaining * remaining)
+                                    progress: 1 - (intensity == .gentle ? 0.22 : 1.0) * remaining * remaining * remaining)
         }
         .accessibilityHidden(true)
+        .onAppear { consumedCue = receiptCue }
         .onChange(of: receiptCue) { _, current in
-            guard mayMove, current != nil else {
+            guard let current else { sceneStart = nil; return }
+            guard current != consumedCue else { return }
+            consumedCue = current
+            guard mayMove else {
                 sceneStart = nil
                 return
             }
             sceneStart = ProcessInfo.processInfo.systemUptime
         }
         .onChange(of: mayMove) { _, active in if !active { sceneStart = nil } }
+        .onChange(of: intensity) { _, _ in sceneStart = nil }
+        .onDisappear { sceneStart = nil }
         .task(id: sceneStart) {
             guard let started = sceneStart else { return }
             do { try await Task.sleep(for: .milliseconds(340)) } catch { return }
             if sceneStart == started { sceneStart = nil }
         }
+    }
 }
 
 private struct ConnectionSignalDrawing: View {

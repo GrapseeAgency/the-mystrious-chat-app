@@ -829,9 +829,17 @@ class ChatRoomViewModel @Inject constructor(
         consumeDraft: Boolean = false,
         /** Send burst kind - effect sends map to their web EFFECT_PARTICLES kind. */
         fxKind: app.pulse.core.fx.PulseFx.BurstKind? = app.pulse.core.fx.PulseFx.BurstKind.BURST,
+        requiredSession: String? = null,
     ) {
+        val owned = repo.boundToCurrentAccount()
+        val epoch = owned.attachmentSessionKey()
+        if (requiredSession != null && (epoch != requiredSession || repo.attachmentSessionKey() != epoch)) {
+            onRejected?.invoke()
+            return
+        }
         val editing = _state.value.editing
         if (editing != null) {
+            if (requiredSession != null) { onRejected?.invoke(); return }
             sendEdit(editing.id, body)
             return
         }
@@ -842,9 +850,9 @@ class ChatRoomViewModel @Inject constructor(
         val reply = _state.value.replyTo
         val replyId = reply?.id
         _state.value = _state.value.copy(replyTo = null)
-        val owned = repo.boundToCurrentAccount()
-        val epoch = owned.attachmentSessionKey()
         viewModelScope.launch {
+            if (requiredSession != null && (owned.attachmentSessionKey() != requiredSession ||
+                    repo.attachmentSessionKey() != requiredSession)) return@launch
             safelySend { owned.sendRichMessage(
                 conversationId = conversationId,
                 body = body,
@@ -1101,8 +1109,24 @@ class ChatRoomViewModel @Inject constructor(
     }
 
     /** /effects <name> [text] - effect rides the text row's payload blob. */
-    fun sendEffect(effect: String, content: String, onRejected: (() -> Unit)? = null) {
-        if (effect !in app.pulse.protocol.PulseWave7Logic.EFFECT_NAMES) return
+    fun sendEffect(effect: String, content: String, expectedSession: String? = null, onRejected: (() -> Unit)? = null) {
+        val literal = effect == "whisperline" || effect == "magic"
+        if (literal) {
+            val room = conversation.value
+            val state = _state.value
+            if (expectedSession == null || repo.attachmentSessionKey() != expectedSession ||
+                room == null || room.id != conversationId || _groupMeta.value?.dmBlocked == true ||
+                (effect == "whisperline" && room.kind != Conversation.Kind.DM) ||
+                state.editing != null || state.staged != null || _anonNext.value || _recording.value ||
+                content.isBlank() || content.length > 2000 || _slowModeUntilMs.value > System.currentTimeMillis()) {
+                notify("This note wasn't sent. Check the room and your draft.", isError = true)
+                onRejected?.invoke()
+                return
+            }
+        } else if (effect !in app.pulse.protocol.PulseWave7Logic.EFFECT_NAMES) {
+            onRejected?.invoke()
+            return
+        }
         val payload = app.pulse.protocol.PulseJson.encodeToString(
             app.pulse.protocol.EffectPayloadDto.serializer(),
             app.pulse.protocol.EffectPayloadDto(effect = effect),
@@ -1114,6 +1138,7 @@ class ChatRoomViewModel @Inject constructor(
             // Own effect sends fire the mapped burst (web parity) - the
             // generic send burst is replaced, not stacked.
             fxKind = PulseEffects.burstKindOf(effect),
+            requiredSession = if (literal) expectedSession else null,
             onRejected = onRejected,
             consumeDraft = onRejected != null,
         )

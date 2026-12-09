@@ -195,10 +195,11 @@ internal fun botanicalAppearance(theme: app.pulse.ui.PulseUiTheme): BotanicalApp
     app.pulse.ui.PulseUiTheme.GLASS -> BotanicalAppearance("Autumn", R.drawable.maple_canopy, .26f, true)
     app.pulse.ui.PulseUiTheme.SAKURA -> BotanicalAppearance("Cherry Blossom", R.drawable.yoshino_canopy, .33f)
     app.pulse.ui.PulseUiTheme.BIRCH -> BotanicalAppearance("Silver Birch", R.drawable.birch_canopy, .24f)
+    app.pulse.ui.PulseUiTheme.WINTER -> BotanicalAppearance("Winter Snow", R.drawable.winter_snow_bough, .34f)
     else -> null
 }
 
-// Stills authored in Three.js and rendered offline. No live 3D, timers,
+// Stills authored offline in Three.js or Blender and rendered offline. No live 3D, timers,
 // WebView, downloads, or input handling. Preserve the original Autumn fill.
 @Composable
 internal fun botanicalSurface(
@@ -247,8 +248,19 @@ internal object BotanicalChrome {
         when (theme) {
             app.pulse.ui.PulseUiTheme.SAKURA -> Color(cherry)
             app.pulse.ui.PulseUiTheme.BIRCH -> Color(birch)
+            app.pulse.ui.PulseUiTheme.WINTER -> snowChrome(Color(birch))
             else -> autumn
         }
+
+    // Existing controls supply an explicit cool neutral sample per role. Carry
+    // that role's brightness and alpha into the blue-slate winter ramp; never
+    // remap user media, status colors, identity colors or destructive actions.
+    private fun snowChrome(sample: Color): Color {
+        val tone = .213f * sample.red + .715f * sample.green + .072f * sample.blue
+        val shoulder = 4f * tone * (1f - tone)
+        return Color((tone - .17f * shoulder).coerceIn(0f, 1f), (tone + .007f * shoulder).coerceIn(0f, 1f),
+            (tone + .105f * shoulder).coerceIn(0f, 1f), sample.alpha)
+    }
 
     val accent: Color
         @Composable get() = pick(app.pulse.ui.LocalPulseUiTheme.current, MirrorArt.Accent2, 0xFFF2AAC8, 0xFFB7D6C6)
@@ -317,6 +329,7 @@ internal object BotanicalChrome {
                 when (theme) {
                     app.pulse.ui.PulseUiTheme.SAKURA -> listOf(Color(0xFFA74877), Color(0xFF773660))
                     app.pulse.ui.PulseUiTheme.BIRCH -> listOf(Color(0xFF4B7668), Color(0xFF35576A))
+                    app.pulse.ui.PulseUiTheme.WINTER -> listOf(Color(0xFF426C89), Color(0xFF344B67))
                     else -> listOf(Color(0xFFF0A35C), Color(0xFFD95F22))
                 },
             )

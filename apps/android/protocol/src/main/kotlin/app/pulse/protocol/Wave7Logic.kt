@@ -158,12 +158,21 @@ object PulseWave7Logic {
         return value?.takeIf { it == "explosive" || it == "emoji_burst" || it == "magic" || it == "whisperline" }
     }
 
+    /** A note marked with extra fields may not be displayed or forwarded as ordinary text. */
+    fun hasWhisperlineMarker(kind: String, raw: String?): Boolean {
+        if (!kind.equals("text", ignoreCase = true) || raw.isNullOrEmpty()) return false
+        if (raw.length > 2048) return raw.contains("whisperline")
+        val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return false
+        val effect = root["effect"] as? JsonPrimitive ?: return false
+        return effect.isString && effect.content == "whisperline"
+    }
+
     /** A compact label for places that do not mount the actual interaction. */
     fun interactionPreview(kind: String, payload: String?): String? =
         magicGesturePreview(kind, payload) ?: if (!kind.equals("text", ignoreCase = true)) null
+        else if (hasWhisperlineMarker(kind, payload)) "Whisperline"
         else when (receiptBoundEffect(payload)) {
             "explosive" -> "Explosive letters"
-            "whisperline" -> "Whisperline"
             else -> null
         }
 

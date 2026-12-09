@@ -101,12 +101,25 @@ extension WireChatMessage {
             Self.receiptBoundEffect(payload) == effect
     }
 
+    func mayPresentWhisperline(inPrivateConversation roomID: String?, now: Date = Date()) -> Bool {
+        guard let roomID, !roomID.isEmpty, roomID == conversationId, !id.isEmpty, !id.hasPrefix("local_"), !hasUnrevealedMask, anon != true,
+              confirmsInteraction("whisperline") else { return false }
+        if let expiresAt { return PulseFormat.date(expiresAt).map { $0 > now } == true }
+        return true
+    }
+
+    static func hasWhisperlineMarker(kind: String, payload: String?) -> Bool {
+        guard kind == "text", let payload else { return false }
+        if payload.utf8.count > 2048 { return payload.contains("whisperline") }
+        return PulseRemediationLogic.effectOfPayload(payload) == "whisperline"
+    }
+
     static func interactionPreview(kind: String, payload: String?) -> String? {
+        if hasWhisperlineMarker(kind: kind, payload: payload) { return "Whisperline" }
         guard kind == "text", (payload?.utf8.count ?? 0) <= 2048 else { return nil }
         if PulseRemediationLogic.effectOfPayload(payload) == "magic" { return "Magic message" }
         switch receiptBoundEffect(payload) {
         case "explosive": return "Explosive letters"
-        case "whisperline": return "Whisperline"
         default: return nil
         }
     }

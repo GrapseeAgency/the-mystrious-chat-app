@@ -30,13 +30,16 @@ internal fun ConnectionSignalMark(
     receiptCue: String? = null,
 ) {
     val progress = remember(receiptCue) { Animatable(1f) }
-    val consumed = remember { mutableStateOf<String?>(null) }
+    // A mounted row may already contain a receipt from an earlier visit. Only a
+    // subsequent, different receipt is a new animation event for this view.
+    val consumed = remember { mutableStateOf(receiptCue) }
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val allowed = !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
-    LaunchedEffect(receiptCue, allowed) {
+    LaunchedEffect(receiptCue, allowed, gentle) {
         val play = receiptCue != null && receiptCue != consumed.value && allowed
-        consumed.value = receiptCue
-        progress.snapTo(if (play) 0f else 1f)
-        if (play) progress.animateTo(1f, tween(320, easing = Easing { fraction ->
+        if (receiptCue != null) consumed.value = receiptCue
+        progress.snapTo(if (!play) 1f else if (gentle) .78f else 0f)
+        if (play) progress.animateTo(1f, tween(if (gentle) 230 else 320, easing = Easing { fraction ->
             val remaining = 1f - fraction
             1f - remaining * remaining * remaining
         }))

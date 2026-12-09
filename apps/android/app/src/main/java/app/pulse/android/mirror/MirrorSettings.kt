@@ -1368,6 +1368,7 @@ private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
         app.pulse.ui.PulseUiTheme.AERO -> "LWind"
         app.pulse.ui.PulseUiTheme.SAKURA -> "LSparkles"
         app.pulse.ui.PulseUiTheme.BIRCH -> "LFeather"
+        app.pulse.ui.PulseUiTheme.WINTER -> "LSnowCrystal"
     }
     Triple(theme.id, themeDisplayName(theme), glyph)
 }

@@ -1,5 +1,9 @@
 package app.pulse.android.mirror
 
+import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.mayPresentWhisperline
+
+
 import app.pulse.ui.media.AnuxeveEmojiBurst
 import app.pulse.ui.media.EmojiBurstStyle
 import app.pulse.ui.media.ReactionObject
@@ -1539,9 +1543,9 @@ internal fun MirrorRoom(
             null -> rawText
         }
         if (text.length > 2000) { sendError = "The message exceeds 2000 characters. Your draft is unchanged."; return }
-        if (pendingEffect == MirrorMessageEffect.MAGIC && (captionFor != null || preparingAttachment || uploadingImage ||
+        if (isLiteralNote && (captionFor != null || preparingAttachment || uploadingImage ||
                 pendingPhoto != null || pendingDocument != null)) {
-            sendError = "Finish or remove the attachment first. Your Magic Gesture draft is kept."
+            sendError = "Finish or remove the attachment first. Your private-effect draft is kept."
             return
         }
         if (pendingEffect == MirrorMessageEffect.WHISPERLINE && isGroup) {
@@ -1553,7 +1557,7 @@ internal fun MirrorRoom(
         // R74 - web consumes the armed effect at submit time (chat-room L3137:
         // "const armedEffect = pendingEffect; if (!== null) setPendingEffect(null)")
         val effectTarget = pendingEffect
-        if (effectTarget != null && effectTarget != MirrorMessageEffect.MAGIC) pendingEffect = null
+        if (effectTarget != null && !isLiteralNote) pendingEffect = null
         val anonTarget = anonNext && isGroup && effectTarget == null
         stopTyping()
         sending = true
@@ -1597,6 +1601,7 @@ internal fun MirrorRoom(
                 if (!roomActionsLive.get() || repository.attachmentSessionKey() != actionEpoch) return@completion
                 sending = false
                 outcome.onSuccess {
+                    val ownsSubmittedDraft = composerDraft.revision == submittedRevision
                     composerDraft.clearIfUnchanged(submittedRevision, notify = false)
                     if (replyTo?.id == replyTarget?.id) replyTo = null
                     sendError = null
@@ -1605,7 +1610,7 @@ internal fun MirrorRoom(
                     // armed across sends until dismissed; the chip shows it).
                     // R24-b - incognito IS one-shot (web L1751): disarm on success.
                     if (anonTarget) anonNext = false
-                    if (effectTarget == MirrorMessageEffect.MAGIC && pendingEffect == effectTarget) pendingEffect = null
+                    if (isLiteralNote && pendingEffect == effectTarget && ownsSubmittedDraft) pendingEffect = null
                 }.onFailure { failure ->
                     val api = failure as? PulseApiException
                     if (api?.retryAfter != null) {
@@ -2749,6 +2754,7 @@ internal fun MirrorRoom(
                                     paidLook = paidLook,
                                     head = entry.head,
                                     isGroup = isGroup,
+                                    privateConversationId = groupId.takeUnless { isGroup },
                                     viewerId = viewerId,
                                     viewerName = viewerName,
                                     memberNames = memberNames,
@@ -4833,6 +4839,7 @@ private fun MirrorPhraseManager(
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private fun MirrorBubbleRow(
+    privateConversationId: String?,
     paidLook: PaidChatLook?,
     message: Message,
     mine: Boolean,
@@ -5313,9 +5320,12 @@ private fun MirrorBubbleRow(
                                     )
                                 }
                             }
-                            interactiveEffect == MirrorMessageEffect.WHISPERLINE.wire && !isGroup &&
-                                !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) -> {
-                                AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk)
+                            message.hasWhisperlineMarker -> {
+                                if (message.mayPresentWhisperline(privateConversationId)) {
+                                    androidx.compose.runtime.key(message.id, message.editedAt) {
+                                        app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, if (mine) outgoingInk else incomingInk)
+                                    }
+                                } else Text("Private note unavailable", color = if (mine) outgoingInk else incomingInk)
                             }
                             interactiveEffect == EmojiBurstStyle.Wire -> {
                                 AnuxeveEmojiBurst(message.id, message.body, if (mine) outgoingInk else incomingInk)

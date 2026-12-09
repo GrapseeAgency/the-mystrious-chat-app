@@ -108,7 +108,7 @@ extension PulseTheme {
 
     /// Text/icons on accent fills - white in light, #04120c in dark.
     static var onAccent: Color {
-        if activeUiTheme == .sakura || activeUiTheme == .birch {
+        if activeUiTheme.isSeasonalVariant {
             return adaptive(.white, PulseUiTheme.tokens(for: activeUiTheme, dark: true).pageBg.color)
         }
         return adaptive(Color.white, onNeon)
@@ -182,28 +182,29 @@ extension PulseTheme {
 
     /// Paired light and dark ink for authored chrome. On-media text and
     /// severity markers retain the colors specified by their surfaces.
-    private static func botanicalText(lightAutumn: String, lightCherry: String, lightBirch: String, dark: Color, fallback: Color) -> Color {
+    private static func botanicalText(lightAutumn: String, lightCherry: String, lightBirch: String, lightWinter: String, dark: Color, fallback: Color) -> Color {
         let base:Color=switch activeUiTheme{
         case .glass:adaptive(PulseUiThemeColor(hex:lightAutumn).color,dark)
         case .sakura:adaptive(PulseUiThemeColor(hex:lightCherry).color,dark)
         case .birch:adaptive(PulseUiThemeColor(hex:lightBirch).color,dark)
+        case .winter:adaptive(PulseUiThemeColor(hex:lightWinter).color,dark)
         default:adaptive(fallback,dark)
         }
         return PulseContrast.ink(base)
     }
 
     static var titleOnWash: Color {
-        botanicalText(lightAutumn: "#241811", lightCherry: "#2B1728", lightBirch: "#142720", dark: neoText, fallback: zinc(900))
+        botanicalText(lightAutumn: "#241811", lightCherry: "#2B1728", lightBirch: "#142720", lightWinter: "#152633", dark: neoText, fallback: zinc(900))
     }
 
     static var titleOnPanel: Color { titleOnWash }
 
     static var textPrimary: Color {
-        botanicalText(lightAutumn: "#3A281D", lightCherry: "#472B40", lightBirch: "#284740", dark: neoTextDim, fallback: zinc(600))
+        botanicalText(lightAutumn: "#3A281D", lightCherry: "#472B40", lightBirch: "#284740", lightWinter: "#2D414F", dark: neoTextDim, fallback: zinc(600))
     }
 
     static var textSecondary: Color {
-        botanicalText(lightAutumn: "#584235", lightCherry: "#613E54", lightBirch: "#39564D", dark: neoMuted, fallback: zinc(500))
+        botanicalText(lightAutumn: "#584235", lightCherry: "#613E54", lightBirch: "#39564D", lightWinter: "#3E5364", dark: neoMuted, fallback: zinc(500))
     }
 
     /// Faint text - zinc-400 light, dimmed Neo muted dark.
@@ -211,6 +212,7 @@ extension PulseTheme {
         switch activeUiTheme {
         case .glass: return adaptive(PulseUiThemeColor(hex: "#735848").color, PulseUiThemeColor(hex: "#AA9684").color)
         case .sakura: return adaptive(PulseUiThemeColor(hex: "#754F67").color, PulseUiThemeColor(hex: "#AA96A6").color)
+        case .winter: return adaptive(PulseUiThemeColor(hex: "#516674").color, PulseUiThemeColor(hex: "#A3B6C6").color)
         case .birch: return adaptive(PulseUiThemeColor(hex: "#4B685E").color, PulseUiThemeColor(hex: "#8DA8A1").color)
         default: return adaptive(zinc(400), PulseUiThemeColor(hex: "#6E837A").color)
         }
@@ -258,7 +260,7 @@ extension PulseTheme {
     /// Neutral app chrome, not a filter for video or other authored media.
     static func seasonalSurfaceMaterial(_ fallback: Material = .thinMaterial) -> AnyShapeStyle {
         switch activeUiTheme {
-        case .glass, .sakura, .birch:
+        case .glass, .sakura, .birch, .winter:
             return AnyShapeStyle(emberChrome.opacity(0.94))
         default:
             return AnyShapeStyle(fallback)
@@ -513,12 +515,24 @@ extension PulseTheme {
     }
     /// Warm radial glow behind room headers (#7A4E33, rendered at 35%).
     static let emberGlowColor = PulseUiThemeColor(hex: "#7A4E33").color
+    // Only existing authored chrome roles go through this ramp. User media,
+    // presence, destructive actions and other semantic colors stay untouched.
+    static func winterChrome(from hex: String) -> Color {
+        let sample = PulseUiThemeColor(hex: hex)
+        let tone = 0.213 * sample.red + 0.715 * sample.green + 0.072 * sample.blue
+        let shoulder = 4 * tone * (1 - tone)
+        return Color(red: max(0, min(1, tone - 0.17 * shoulder)),
+                     green: max(0, min(1, tone + 0.007 * shoulder)),
+                     blue: max(0, min(1, tone + 0.105 * shoulder)))
+    }
+
     private static func botanicalInk(autumn: String, maple: String? = nil, cherry: String, birch: String) -> Color {
         let hex: String
         switch activeUiTheme {
         case .glass: hex = maple ?? autumn
         case .sakura: hex = cherry
         case .birch: hex = birch
+        case .winter: return winterChrome(from: birch)
         default: hex = autumn
         }
         return PulseUiThemeColor(hex: hex).color
@@ -594,7 +608,7 @@ struct EmberRadialGlow: View {
 
     private var glow: Color {
         switch theme {
-        case .sakura, .birch:
+        case .sakura, .birch, .winter:
             return PulseUiTheme.tokens(for: theme, dark: true).accent.color.opacity(0.12)
         default:
             return PulseTheme.emberGlowColor.opacity(0.35)
@@ -643,7 +657,7 @@ extension View {
     func emberCard(radius: CGFloat = 16) -> some View {
         background(
             RoundedRectangle(cornerRadius: radius, style: .continuous)
-                .fill(PulseTheme.activeUiTheme == .sakura || PulseTheme.activeUiTheme == .birch
+                .fill(PulseTheme.activeUiTheme.isSeasonalVariant
                       ? PulseTheme.rowFill.opacity(0.68) : Color.white.opacity(0.05))
         )
     }
@@ -675,7 +689,7 @@ extension View {
 
 /// Theme ids - raw values are the wire strings (web UiThemeId).
 public enum PulseUiThemeId: String, CaseIterable, Sendable {
-    case glass, kinetic, minimal, dynamic, aero, sakura, birch
+    case glass, kinetic, minimal, dynamic, aero, sakura, birch, winter
 }
 
 /// One language's picker metadata (web UiThemeMeta - strings byte-same).
@@ -790,6 +804,9 @@ public enum PulseUiTheme {
         case .sakura:
             return PulseUiThemeMeta(id: .sakura, label: "Cherry Blossom", tagline: "Botanical",
                                     detail: "Pale petals, ink-dark branches and a soft spring glow.", swatch: ["#F2AAC8", "#C792BB"], motion: "quiet")
+        case .winter:
+            return PulseUiThemeMeta(id: .winter, label: "Winter Snow", tagline: "Botanical",
+                                    detail: "Snow rests on a spruce bough above blue-slate ink.", swatch: ["#BFDBED", "#B3C1DB"], motion: "quiet")
         case .birch:
             return PulseUiThemeMeta(id: .birch, label: "Silver Birch", tagline: "Botanical",
                                     detail: "Silver bark, a veil of mist and muted sage.", swatch: ["#B7D6C6", "#9EB5C5"], motion: "quiet")
@@ -896,6 +913,16 @@ public enum PulseUiTheme {
                 panelBorder: PulseUiThemeColor(hex: dark ? "#FFFFFF" : "#332233", alpha: 0.14),
                 blur: 22,
             )
+        case .winter:
+            return PulseUiThemeTokens(
+                accent: PulseUiThemeColor(hex: dark ? "#BFDBED" : "#305A75"),
+                accent2: PulseUiThemeColor(hex: dark ? "#B3C1DB" : "#485A78"),
+                radiusPanel: 28,
+                pageBg: PulseUiThemeColor(hex: dark ? "#101A25" : "#F2F7FA"),
+                panelBg: PulseUiThemeColor(hex: dark ? "#1B2935" : "#FFFFFF", alpha: 0.85),
+                panelBorder: PulseUiThemeColor(hex: dark ? "#FFFFFF" : "#233746", alpha: 0.14),
+                blur: 22,
+            )
         case .birch:
             return PulseUiThemeTokens(
                 accent: PulseUiThemeColor(hex: dark ? "#B7D6C6" : "#395F53"),
@@ -920,10 +947,13 @@ struct PulseSeasonalAppearance {
 }
 
 extension PulseUiThemeId {
+    var isSeasonalVariant: Bool { self != .glass && seasonalAppearance != nil }
+
     var seasonalAppearance: PulseSeasonalAppearance? {
         switch self {
         case .glass: return .init(title: "Autumn", assetName: "MapleCanopy", edgeOpacity: 0.26, topHex: nil)
         case .sakura: return .init(title: "Cherry Blossom", assetName: "YoshinoCanopy", edgeOpacity: 0.33, topHex: "#2A2032")
+        case .winter: return .init(title: "Winter Snow", assetName: "WinterSnowBough", edgeOpacity: 0.34, topHex: "#253746")
         case .birch: return .init(title: "Silver Birch", assetName: "BirchCanopy", edgeOpacity: 0.24, topHex: "#263738")
         default: return nil
         }

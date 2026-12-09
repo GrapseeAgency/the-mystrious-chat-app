@@ -12,6 +12,7 @@ private enum DockSeasonInk {
         switch PulseTheme.activeUiTheme {
         case .sakura: return PulseUiThemeColor(hex: cherry).color
         case .birch: return PulseUiThemeColor(hex: birch).color
+        case .winter: return PulseTheme.winterChrome(from: birch)
         default: return fallback
         }
     }

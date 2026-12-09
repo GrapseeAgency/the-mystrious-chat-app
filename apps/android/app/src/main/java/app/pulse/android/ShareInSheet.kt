@@ -141,7 +141,7 @@ private fun OwnedShareInSheet(payload: ShareInPayload, onDismiss: () -> Unit, on
 
     val colors = MaterialTheme.colorScheme
     val theme = LocalPulseUiTheme.current
-    val seasonal = theme == PulseUiTheme.GLASS || theme == PulseUiTheme.SAKURA || theme == PulseUiTheme.BIRCH
+    val seasonal = theme.isSeasonal
     val sending = progress is ShareInViewModel.Progress.Sending
     val rowShape = RoundedCornerShape(14.dp)
     ModalBottomSheet(

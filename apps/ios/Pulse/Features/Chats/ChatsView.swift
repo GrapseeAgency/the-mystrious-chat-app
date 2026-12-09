@@ -2325,7 +2325,7 @@ private struct ChatActionSheet: View {
 
     private var chatMenuMaterial: AnyShapeStyle {
         switch PulseTheme.activeUiTheme {
-        case .sakura, .birch: return AnyShapeStyle(PulseTheme.neoCard)
+        case .sakura, .birch, .winter: return AnyShapeStyle(PulseTheme.neoCard)
         default: return AnyShapeStyle(Material.ultraThinMaterial)
         }
     }

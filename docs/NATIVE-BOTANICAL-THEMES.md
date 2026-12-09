@@ -1,6 +1,6 @@
 # Native botanical appearance
 
-Autumn remains the default (`glass`). Cherry Blossom (`sakura`) and Silver Birch (`birch`) are native app appearance choices, independent of the conversation wallpaper and tint. Three.js-authored artwork is baked to original transparent stills and drawn by Compose and SwiftUI. They do not load external content, accept touches, or add animation. Existing settings and room data do not migrate.
+Autumn remains the default (`glass`). Cherry Blossom (`sakura`), Silver Birch (`birch`), and Winter Snow (`winter`) are native app appearance choices, independent of the conversation wallpaper and tint. Offline-authored artwork is baked to original transparent stills and drawn by Compose and SwiftUI. They do not load external content, accept touches, or add animation. Existing settings and room data do not migrate.
 
 ## Botanical references
 
@@ -8,11 +8,13 @@ Autumn remains the default (`glass`). Cherry Blossom (`sakura`) and Silver Birch
 - [Woodland Trust: Silver birch](https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/silver-birch/): pale bark with dark fissures, lightly drooping twigs and pointed, toothed leaves.
 - [USDA Forest Service: Sugar maple](https://research.fs.usda.gov/feis/species-reviews/acesac) and [Forest Products Laboratory species profile](https://www.fpl.fs.usda.gov/documnts/usda/amwood/246smple.pdf): five-lobed autumn leaf silhouettes and branching veins.
 
-The illustration is newly drawn. No site photographs or models are redistributed. Each canopy is authored in [Three.js, exported as a GLB](https://threejs.org/docs/pages/GLTFExporter.html), and lit and baked offline. The same still for each theme is bundled in both native apps. No HTML, browser or live 3D is shipped.
+The illustration is newly drawn. No site photographs or models are redistributed. Maple, cherry, and birch are authored in [Three.js, exported as GLBs](https://threejs.org/docs/pages/GLTFExporter.html), and lit and baked offline. The same still for each theme is bundled in both native apps. No HTML, browser or live 3D is shipped.
+
+Winter Snow is an original evergreen bough carrying irregular snow. Wood, needles, and fused snow ridges are modeled and lit in Blender; the apps receive the same alpha-masked 720 × 600 plate. No weather, location, or device sensor is used. Recreate it with `blender -b -t 4 --python-exit-code 1 --python scripts/native/art/winter-snow.py -- /tmp/winter.png` and `python scripts/native/art/pack-canopy.py /tmp/winter.png /tmp/winter-mobile.png`.
 
 ## Release boundary
 
-Finish the full Autumn source pass first, then Cherry Blossom and Silver Birch. Add Winter Snow fourth; run device review after implementation rather than interrupting the source pass. Compare the main tabs, room and thread, composer, sheets, profile, settings, calls and media controls on both platforms; include dark and light system settings, large text, reduced motion and an existing per-room wallpaper. Treat system-owned UI and media shown in its own colors as intentional exceptions. This is a source implementation checkpoint, not an app-wide verification result.
+All four choices have native picker, persistence, artwork and theme tokens. Device review remains separate from the source pass. Compare the main tabs, room and thread, composer, sheets, profile, settings, calls and media controls on both platforms; include dark and light system settings, large text, reduced motion and an existing per-room wallpaper. Treat system-owned UI and media shown in its own colors as intentional exceptions. This is a source implementation checkpoint, not an app-wide verification result.
 
 ### Reproducing the three stills
 

@@ -235,7 +235,7 @@ private fun Wordmark() {
                     .size(8.dp)
                     .clip(CircleShape)
                     .background(Brush.linearGradient(
-                        if (theme in setOf(app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH))
+                        if (theme.isSeasonal)
                             listOf(theme.accent(dark), theme.accent2(dark)) else listOf(Emerald400, Emerald600),
                     )),
             )
@@ -764,7 +764,7 @@ private fun PulsePrimaryButton(
 ) {
     val interaction = rememberPressSource()
     val theme = app.pulse.ui.LocalPulseUiTheme.current
-    val seasonal = theme in setOf(app.pulse.ui.PulseUiTheme.GLASS, app.pulse.ui.PulseUiTheme.SAKURA, app.pulse.ui.PulseUiTheme.BIRCH)
+    val seasonal = theme.isSeasonal
     val fill = if (seasonal) MaterialTheme.colorScheme.primary else Emerald600
     val ink = if (seasonal) MaterialTheme.colorScheme.onPrimary else White
     Button(

@@ -646,7 +646,7 @@ class PulsePrefsLocalStore internal constructor(
 
         /** R2-C - the web ui-theme value strings (src/lib/ui-theme.ts). */
         const val UI_THEME_GLASS = "glass"
-        val UI_THEME_IDS = setOf("glass", "kinetic", "minimal", "dynamic", "aero", "sakura", "birch")
+        val UI_THEME_IDS = setOf("glass", "kinetic", "minimal", "dynamic", "aero", "sakura", "birch", "winter")
 
         /** Web spotlight.tsx RECENTS_MAX. */
         private const val SPOTLIGHT_RECENTS_MAX = 5
