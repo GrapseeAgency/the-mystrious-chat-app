@@ -257,6 +257,32 @@ extension PulseTheme {
         )
     }
 
+    /// Monochrome control ink is picked for *reading*, separately from a
+    /// luminous leaf edge in the artwork. Autumn's lighter ochre is deliberately
+    /// not used for small type on paper. Dark pages retain the familiar glow.
+    static var readingSeasonAction: Color {
+        let id = activeUiTheme
+        guard id.seasonalAppearance != nil else { return emberGlowTop }
+        let light = id == .glass ? PulseUiThemeColor(hex: "#864713").color : PulseUiTheme.tokens(for: id, dark: false).accent.color
+        return adaptive(light, PulseUiTheme.tokens(for: id, dark: true).accent.color)
+    }
+
+    static var readingSeasonOnAction: Color {
+        let id = activeUiTheme
+        guard id.seasonalAppearance != nil else { return .white }
+        return adaptive(Color.white, PulseUiTheme.tokens(for: id, dark: true).pageBg.color)
+    }
+
+    static var readingSeasonField: Color {
+        let id = activeUiTheme
+        guard id.seasonalAppearance != nil else { return Color(.secondarySystemBackground) }
+        return PulseContrast.material(adaptive(PulseUiTheme.tokens(for: id, dark: false).panelBg.color, emberChrome.opacity(0.94)))
+    }
+
+    static func readingSeasonMaterial(_ fallback: Material = .thinMaterial) -> AnyShapeStyle {
+        activeUiTheme.seasonalAppearance == nil ? AnyShapeStyle(fallback) : AnyShapeStyle(readingSeasonField)
+    }
+
     /// Neutral app chrome, not a filter for video or other authored media.
     static func seasonalSurfaceMaterial(_ fallback: Material = .thinMaterial) -> AnyShapeStyle {
         switch activeUiTheme {
@@ -1028,7 +1054,9 @@ struct PulseSeasonalPlates: View {
 struct PulseSeasonalBackdrop: View {
     // The existing authored shells (notably in-call white type) are night surfaces,
     // even when the system is light. A light host with adaptive ink may opt in.
-    var dark = true
+    let dark: Bool
+    init(dark: Bool = true) { self.dark = dark }
+
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.colorSchemeContrast) private var contrast
@@ -1039,8 +1067,9 @@ struct PulseSeasonalBackdrop: View {
         ZStack {
             if raised || contrast == .increased {
                 tokens.pageBg.color
-            } else if let artwork, let topHex = artwork.topHex {
-                LinearGradient(colors: [dark ? PulseUiThemeColor(hex: topHex).color : Color.white,
+            } else if let artwork, !dark || artwork.topHex != nil {
+                let top = artwork.topHex.map { PulseUiThemeColor(hex: $0).color } ?? tokens.pageBg.color
+                LinearGradient(colors: [dark ? top : Color.white,
                                         tokens.pageBg.color], startPoint: .top, endPoint: .bottom)
                 RadialGradient(colors: [tokens.accent.color.opacity(dark ? 0.11 : 0.075), .clear],
                                center: UnitPoint(x: artwork.canopy.anchorX, y: 0.09), startRadius: 0, endRadius: 420)
@@ -1058,23 +1087,25 @@ struct PulseSeasonalBackdrop: View {
 /// Authored subpages share the seasonal backdrop and a readable dark
 /// foreground. Non-seasonal appearances retain the previous page wash.
 private struct SeasonalSubpageModifier: ViewModifier {
+    let adaptiveInk: Bool
     @Environment(\.pulseBotanicalTheme) private var theme
     @Environment(\.colorScheme) private var currentScheme
 
     func body(content: Content) -> some View {
         let seasonal = theme.seasonalAppearance != nil
+        let scheme: ColorScheme = seasonal && !adaptiveInk ? .dark : currentScheme
         content
             .background {
-                if seasonal { PulseSeasonalBackdrop().ignoresSafeArea() }
+                if seasonal { PulseSeasonalBackdrop(dark: scheme == .dark).ignoresSafeArea() }
                 else { PulseTheme.pageWash.ignoresSafeArea() }
             }
-            .environment(\.colorScheme, seasonal ? .dark : currentScheme)
+            .environment(\.colorScheme, scheme)
     }
 }
 
 extension View {
-    func seasonalSubpage() -> some View {
-        modifier(SeasonalSubpageModifier())
+    func seasonalSubpage(adaptiveInk: Bool = false) -> some View {
+        modifier(SeasonalSubpageModifier(adaptiveInk: adaptiveInk))
     }
 }
 

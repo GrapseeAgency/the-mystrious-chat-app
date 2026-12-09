@@ -65,8 +65,8 @@ struct FoldersManageSheet: View {
 
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var folderAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
-    private var folderActionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var folderAccent: Color { seasonal ? PulseTheme.readingSeasonAction : PulseTheme.accent }
+    private var folderActionInk: Color { seasonal ? PulseTheme.readingSeasonOnAction : .white }
     private var folderActionFill: AnyShapeStyle {
         seasonal ? AnyShapeStyle(folderAccent) : AnyShapeStyle(PulseTheme.brandGradient)
     }
@@ -86,7 +86,7 @@ struct FoldersManageSheet: View {
                     .padding(.top, 10)
                 }
             }
-            .seasonalSubpage()
+            .seasonalSubpage(adaptiveInk: true)
             .tint(folderAccent)
             .disabled(busyFolderId != nil)
             .navigationTitle(mode == .create ? "New folder" : "Chat folders")
@@ -155,7 +155,7 @@ struct FoldersManageSheet: View {
             }
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         } else {
             ForEach(folders, id: \.id) { folder in
                 if membershipFolder?.id == folder.id {
@@ -310,7 +310,7 @@ struct FoldersManageSheet: View {
             .buttonStyle(.plain)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
     }
 
@@ -397,7 +397,7 @@ struct FoldersManageSheet: View {
             .disabled(!PulseFolderDraft.isValidName(newName) || busyFolderId == "creating")
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
     }
 

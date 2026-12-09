@@ -196,7 +196,7 @@ enum TempMessages {
         let quoted = replyTo.map { source in
             WireReplySnippet(
                 id: source.id,
-                content: source.content,
+                content: source.interactionPreview ?? source.content,
                 senderName: source.displayAuthorName,
                 deleted: source.deletedAt != nil,
                 // A thread quote also needs its root's lifetime; wait for the

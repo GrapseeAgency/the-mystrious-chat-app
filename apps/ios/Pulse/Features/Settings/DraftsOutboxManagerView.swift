@@ -20,7 +20,7 @@ struct DraftsOutboxManagerView: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var managerAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.readingSeasonAction
     }
 
     @State private var drafts: [DraftRow] = []
@@ -69,7 +69,7 @@ struct DraftsOutboxManagerView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 28)
             }
-            .seasonalSubpage()
+            .seasonalSubpage(adaptiveInk: true)
             .tint(managerAccent)
             .navigationTitle("Drafts & outbox")
             .navigationBarTitleDisplayMode(.inline)
@@ -352,7 +352,7 @@ struct DraftsOutboxManagerView: View {
     private func emptyNote(_ text: String) -> some View {
         Text(text)
             .font(.footnote)
-            .foregroundStyle(PulseTheme.emberLabelInk(fallback: PulseTheme.textSecondary))
+            .foregroundStyle(PulseTheme.textSecondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)
     }
@@ -375,10 +375,7 @@ struct DraftsOutboxManagerView: View {
     }
 
     private var seasonalPanel: AnyShapeStyle {
-        switch PulseTheme.activeUiTheme {
-        case .glass, .sakura, .birch, .winter: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
-        default: return AnyShapeStyle(Material.ultraThinMaterial)
-        }
+        PulseTheme.readingSeasonMaterial(.ultraThinMaterial)
     }
 
     private var panelRim: Color {

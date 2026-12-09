@@ -139,7 +139,8 @@ extension WireChatMessage {
         guard let marker = Self.declaredInteraction(kind: kind, payload: payload) else { return nil }
         guard marker != "unreadable" else { return "Message details unavailable" }
         let exact = !id.isEmpty && !id.hasPrefix("local_") && !hasUnrevealedMask && anon != true &&
-            confirmsInteraction(marker) && PulseRemediationLogic.isAlive(expiresAt, now: now)
+            confirmsInteraction(marker) && (marker != PulseEmojiBurstStyle.wire || PulseEmojiBurstStyle.accepts(content)) &&
+            PulseRemediationLogic.isAlive(expiresAt, now: now)
         guard !exact else { return nil }
         switch marker {
         case "whisperline": return "Private note unavailable"
@@ -149,12 +150,26 @@ extension WireChatMessage {
         }
     }
 
+    // Generic action menus cannot establish that this reader opened a covered row.
+    var allowsDetachedInteractionBody: Bool {
+        switch Self.declaredInteraction(kind: kind, payload: payload) {
+        case nil: return true
+        case PulseEmojiBurstStyle.wire: return unavailableInteraction() == nil
+        default: return false
+        }
+    }
+
+    func mayPrepareForward(now: Date = Date()) -> Bool {
+        !id.isEmpty && !id.hasPrefix("local_") && deletedAt == nil && viewOnce != true &&
+            !hasUnrevealedMask && expiresAt == nil &&
+            !Self.hasWhisperlineMarker(kind: kind, payload: payload) && unavailableInteraction(now: now) == nil
+    }
+
     var interactionPreview: String? { Self.interactionPreview(kind: kind, payload: payload) }
 
     /// A detached Saved window cannot host an original room's protected interaction.
     var canUseSavedLibrary: Bool {
-        deletedAt == nil && viewOnce != true && expiresAt == nil &&
-            !["magic", "explosive", "whisperline", "unreadable"].contains(Self.declaredInteraction(kind: kind, payload: payload) ?? "")
+        deletedAt == nil && viewOnce != true && expiresAt == nil && allowsDetachedInteractionBody
     }
 
     var magicGesturePreview: String? {

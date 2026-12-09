@@ -43,7 +43,7 @@ struct MentionsView: View {
                                     guard !loading, let next = nextCursor else { return }
                                     loading = true; entries = []; previous.append(cursor); cursor = next; reloadTick += 1
                                 }.disabled(loading || nextCursor == nil)
-                            }.font(.footnote).tint(PulseTheme.emberGlowTop).padding(.vertical, 8)
+                            }.font(.footnote).tint(PulseTheme.readingSeasonAction).padding(.vertical, 8)
                         }
                         if let errorText, !entries.isEmpty {
                             Text(errorText).font(.footnote).foregroundStyle(PulseTheme.textSecondary)
@@ -74,8 +74,8 @@ struct MentionsView: View {
                     .padding(.top, 10)
                 }
             }
-            .seasonalSubpage()
-            .tint(PulseTheme.emberGlowTop)
+            .seasonalSubpage(adaptiveInk: true)
+            .tint(PulseTheme.readingSeasonAction)
             .navigationTitle("Mentions")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -84,10 +84,10 @@ struct MentionsView: View {
                     if !entries.isEmpty {
                         Text(PulseBadgeCap.cap(entries.count))
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(PulseTheme.emberGlowTop)
+                            .foregroundStyle(PulseTheme.readingSeasonAction)
                             .padding(.horizontal, 6)
                             .frame(minWidth: 18, minHeight: 18)
-                            .background(Capsule().fill(PulseTheme.emberGlowTop.opacity(0.15)))
+                            .background(Capsule().fill(PulseTheme.readingSeasonAction.opacity(0.15)))
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -135,7 +135,7 @@ struct MentionsView: View {
                 .font(.system(size: 26, weight: .medium))
                 .foregroundStyle(PulseTheme.textTertiary)
                 .frame(width: 64, height: 64)
-                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+                .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
             Text(nextCursor != nil || !previous.isEmpty ? "No mentions on this page" : "No mentions yet")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(PulseTheme.titleOnPanel)
@@ -163,7 +163,7 @@ struct MentionsView: View {
                 .multilineTextAlignment(.center)
             Button("Try again") { reloadTick += 1 }
                 .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(PulseTheme.emberGlowTop)
+                .foregroundStyle(PulseTheme.readingSeasonAction)
         }
         .padding(.top, 60)
         .frame(maxWidth: .infinity)
@@ -273,7 +273,7 @@ private struct MentionRow: View {
                     HStack(spacing: 4) {
                         Image(systemName: "at")
                             .font(.system(size: 10, weight: .semibold))
-                            .foregroundStyle(PulseTheme.emberGlowTop.opacity(0.7))
+                            .foregroundStyle(PulseTheme.readingSeasonAction.opacity(0.7))
                         Text(where_)
                             .font(.system(size: 11))
                             .foregroundStyle(PulseTheme.textTertiary)
@@ -295,7 +295,7 @@ private struct MentionRow: View {
             .padding(.vertical, 10)
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)),
+                    .fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)),
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -319,16 +319,16 @@ struct MentionSnippet: View {
                 Text(snippet[snippet.startIndex..<range.lowerBound])
                 Text(snippet[range])
                     .font(.system(size: 12.5, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emberGlowTop)
+                    .foregroundStyle(PulseTheme.readingSeasonAction)
                     .padding(.horizontal, 4)
                     .padding(.vertical, 1)
                     .background(
                         RoundedRectangle(cornerRadius: 5)
-                            .fill(PulseTheme.emberGlowTop.opacity(0.15)),
+                            .fill(PulseTheme.readingSeasonAction.opacity(0.15)),
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 5)
-                            .strokeBorder(PulseTheme.emberGlowTop.opacity(0.30), lineWidth: 1),
+                            .strokeBorder(PulseTheme.readingSeasonAction.opacity(0.30), lineWidth: 1),
                     )
                 Text(snippet[range.upperBound...])
             } else {

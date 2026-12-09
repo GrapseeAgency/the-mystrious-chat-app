@@ -1,5 +1,9 @@
 package app.pulse.android.mirror
 
+import app.pulse.domain.model.allowsDetachedInteractionBody
+import app.pulse.domain.model.mayPrepareForward
+import app.pulse.domain.model.mayCopyReviewedBody
+
 import app.pulse.domain.sync.canUseSavedLibrary
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
@@ -248,11 +252,20 @@ internal fun MirrorMessageActionPanel(
                 MirrorActionRow(glyph = "LMessagesSquare", label = "Reply in thread") { onDismiss(); onThread() }
             }
             MirrorActionSeparator()
-            MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = !deleted && (!message.viewOnce || mine)) {
-                app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", message.body)
-                onDismiss()
+            MirrorActionRow(glyph = "LCopy", label = "Copy text", enabled = !deleted && message.allowsDetachedInteractionBody && (!message.viewOnce || mine)) {
+                op("copy") {
+                    val live = repository.observeMessage(conversationId, message.id).first()
+                    requireActionOwner()
+                    if (live == null || !live.mayCopyReviewedBody(message, viewerId)) {
+                        "The original message is no longer available to copy."
+                    } else {
+                        app.pulse.ui.text.SensitiveClipboard.copy(clipboardContext, "message", live.body)
+                        onDismiss()
+                        null
+                    }
+                }
             }
-            if (message.expiresAtEpochMs == null) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
+            if (message.mayPrepareForward()) MirrorActionRow(glyph = "LExternalLink", label = "Forward to chat",
                 enabled = !deleted && !message.viewOnce && !message.hasUnrevealedMask) { onDismiss(); onForward() }
             if (!deleted && (savedLocal || message.canUseSavedLibrary)) {
                 MirrorActionRow(
@@ -278,7 +291,7 @@ internal fun MirrorMessageActionPanel(
                     op("task") {
                         repository.createKanbanCard(
                             conversationId = conversationId,
-                            title = message.body.take(80),
+                            title = if (message.allowsDetachedInteractionBody) message.body.take(80) else "Follow up on message",
                             column = null,
                             assigneeId = null,
                             messageId = message.id,

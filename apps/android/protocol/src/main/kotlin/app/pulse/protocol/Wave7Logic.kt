@@ -150,6 +150,13 @@ object PulseWave7Logic {
         return PollSendDefinition(question, choices)
     }
 
+    // Stable body labels from the native reaction-object wire catalogue.
+    const val REACTION_PRISM = "Prism"
+    const val REACTION_EMBER = "Ember"
+    const val REACTION_DRIFT = "Drift"
+    fun isReactionObjectBody(body: String): Boolean =
+        body == REACTION_PRISM || body == REACTION_EMBER || body == REACTION_DRIFT
+
     fun receiptBoundEffect(payload: String?): String? {
         if (payload.isNullOrEmpty() || payload.length > 2048) return null
         val objectValue = runCatching { json.parseToJsonElement(payload) as? JsonObject }.getOrNull() ?: return null

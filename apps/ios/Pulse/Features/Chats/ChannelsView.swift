@@ -14,9 +14,9 @@ struct ChannelsView: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var actionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var actionInk: Color { seasonal ? PulseTheme.readingSeasonOnAction : .white }
     private var actionFill: AnyShapeStyle {
-        seasonal ? AnyShapeStyle(PulseTheme.emberGlowTop) : AnyShapeStyle(PulseTheme.brandGradient)
+        seasonal ? AnyShapeStyle(PulseTheme.readingSeasonAction) : AnyShapeStyle(PulseTheme.brandGradient)
     }
 
     @State private var channels: [WireChannelSummary] = []
@@ -70,8 +70,8 @@ struct ChannelsView: View {
                     .padding(.top, 10)
                 }
             }
-            .seasonalSubpage()
-            .tint(PulseTheme.emberGlowTop)
+            .seasonalSubpage(adaptiveInk: true)
+            .tint(PulseTheme.readingSeasonAction)
             .navigationTitle(mode == .create ? "New channel" : "Channels")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -185,7 +185,7 @@ struct ChannelsView: View {
             }
             .padding(.vertical, 26)
             .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         } else if !resolved.isEmpty {
             if !subscribed.isEmpty {
                 sectionHeader("Subscribed", count: subscribed.count)
@@ -279,7 +279,7 @@ struct ChannelsView: View {
                         .frame(width: 64).frame(minHeight: 32)
                         .background(Capsule().fill(PulseTheme.glassFill))
                         .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
-                        .foregroundStyle(PulseTheme.emberGlowTop)
+                        .foregroundStyle(PulseTheme.readingSeasonAction)
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Open \(channel.name ?? "channel")")
@@ -295,13 +295,13 @@ struct ChannelsView: View {
                     }
                 }
                 .buttonStyle(.bordered)
-                .tint(PulseTheme.emberGlowTop)
+                .tint(PulseTheme.readingSeasonAction)
                 .disabled(busy)
                 .accessibilityLabel("Subscribe to \(channel.name ?? "channel")")
             }
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .contextMenu {
             if isSubscribed {
@@ -344,7 +344,7 @@ struct ChannelsView: View {
                         } else {
                             Text(photoPath == nil ? "Add photo" : "Change photo")
                                 .font(.system(size: 12.5, weight: .semibold))
-                                .foregroundStyle(PulseTheme.emberGlowTop)
+                                .foregroundStyle(PulseTheme.readingSeasonAction)
                         }
                     }
                     Text("Square works best - cropped to 512.")
@@ -398,7 +398,7 @@ struct ChannelsView: View {
                 .foregroundStyle(PulseTheme.textSecondary)
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial)))
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial)))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
         .disabled(busyId == "creating")
     }

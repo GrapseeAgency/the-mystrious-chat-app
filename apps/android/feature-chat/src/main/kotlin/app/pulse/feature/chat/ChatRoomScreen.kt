@@ -1,5 +1,9 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.model.allowsDetachedInteractionBody
+import app.pulse.domain.model.mayPrepareForward
+import app.pulse.domain.model.mayCopyReviewedBody
+
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
 import app.pulse.domain.model.mayPresentWhisperline
@@ -2411,10 +2415,12 @@ fun ChatRoomScreen(
                 actionTarget = null
             },
             onCopy = {
-                if (!target.viewOnce || target.authorId == viewerId) {
-                    SensitiveClipboard.copy(context, "message", target.body)
+                val live = viewModel.messages.value.firstOrNull { it.id == target.id && it.conversationId == conversationId }
+                if (viewerId == viewModel.viewerId && lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                    live != null && live.mayCopyReviewedBody(target, viewerId)) {
+                    SensitiveClipboard.copy(context, "message", live.body)
                     viewModel.notify("Copied to clipboard")
-                } else viewModel.notify("View-once content can't be copied", isError = true)
+                } else viewModel.notify("This message can't be copied", isError = true)
                 actionTarget = null
             },
             onTogglePin = {
@@ -2426,8 +2432,8 @@ fun ChatRoomScreen(
                 actionTarget = null
             },
             onForward = {
-                if (!target.viewOnce) forwardTarget = target
-                else viewModel.notify("View-once content can't be forwarded", isError = true)
+                if (target.mayPrepareForward()) forwardTarget = target
+                else viewModel.notify("This message can't be forwarded", isError = true)
                 actionTarget = null
             },
             onShare = target.filePath?.takeIf { it.isNotBlank() }?.let {
@@ -2463,7 +2469,7 @@ fun ChatRoomScreen(
             },
             // R1-W2F F-MD-06 - Translate (text rows only; the server rejects
             // the rest with its honest copy anyway).
-            onTranslate = if (target.kind == Message.Kind.TEXT && !target.isDeleted && target.body.isNotBlank()) {
+            onTranslate = if (target.kind == Message.Kind.TEXT && target.allowsDetachedInteractionBody && !target.isDeleted && target.body.isNotBlank()) {
                 {
                     viewModel.translateMessage(target.id)
                     actionTarget = null

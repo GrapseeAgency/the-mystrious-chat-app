@@ -133,6 +133,7 @@ func(s *server) nativeExportPage(w http.ResponseWriter,r *http.Request)error{
    WHEN m.expires_at IS NOT NULL OR root.expires_at IS NOT NULL THEN 'Disappearing message'
    WHEN m.effect='magic' THEN 'Magic message'
    WHEN m.effect='explosive' THEN 'Explosive letters'
+   WHEN m.effect='whisperline' THEN 'Whisperline note'
    ELSE m.body
   END,
   m.native_kind,m.media_type,m.created_at,m.deleted_at,least(m.expires_at,root.expires_at)

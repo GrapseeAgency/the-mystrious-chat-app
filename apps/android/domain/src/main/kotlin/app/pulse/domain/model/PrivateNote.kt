@@ -10,7 +10,7 @@ val Message.hasWhisperlineMarker: Boolean
 fun Message.mayPresentWhisperline(inPrivateConversation: String?, now: Long = System.currentTimeMillis()): Boolean =
     inPrivateConversation != null && inPrivateConversation == conversationId && id.isNotBlank() &&
         !id.startsWith(TEMP_MESSAGE_PREFIX) && kind == Message.Kind.TEXT && !isDeleted &&
-        !viewOnce && imagePath == null && filePath == null && audioPath == null && fileName == null && !anon && !hasUnrevealedMask && (expiresAtEpochMs?.let { it > now } != false) &&
+        !viewOnce && imagePath == null && filePath == null && audioPath == null && fileName == null && !anon && !hasUnrevealedMask && hasLiveInteractionDeadline(now) &&
         PulseWave7Logic.receiptBoundEffect(payload) == "whisperline"
 
 /** Conceal an invalid/private-looking wire row instead of mounting sensors, art, or a raw
@@ -20,7 +20,8 @@ fun Message.unavailableInteraction(now: Long = System.currentTimeMillis()): Stri
     if (marker == "unreadable") return "Message details unavailable"
     val exact = id.isNotBlank() && !id.startsWith(TEMP_MESSAGE_PREFIX) && !isDeleted && !viewOnce &&
         !anon && !hasUnrevealedMask && imagePath == null && filePath == null && audioPath == null &&
-        fileName == null && (expiresAtEpochMs?.let { it > now } != false) && PulseWave7Logic.receiptBoundEffect(payload) == marker
+        fileName == null && hasLiveInteractionDeadline(now) && PulseWave7Logic.receiptBoundEffect(payload) == marker &&
+        (marker != "emoji_burst" || PulseWave7Logic.isReactionObjectBody(body))
     if (exact) return null
     return when (marker) {
         "whisperline" -> "Private note unavailable"
@@ -29,3 +30,33 @@ fun Message.unavailableInteraction(now: Long = System.currentTimeMillis()): Stri
         else -> "Reaction object unavailable"
     }
 }
+
+/** A malformed supplied deadline is not the absence of a deadline. */
+private fun Message.hasLiveInteractionDeadline(now: Long): Boolean =
+    expiresAtEpochMs?.let { it > now } ?: (expiresAtRaw == null)
+
+/** Detached actions do not know which reader opened a covered message. A valid
+ * reaction object may still be copied as text; it is never a private note. */
+val Message.allowsDetachedInteractionBody: Boolean
+    get() = when (PulseWave7Logic.declaredInteraction(kind.name, payload)) {
+        null -> true
+        "emoji_burst" -> unavailableInteraction() == null
+        else -> false
+    }
+
+/** Valid Magic/Explosive messages retain their interaction when deliberately
+ * forwarded. A Whisperline never leaves its DM, even after it was read. */
+fun Message.mayPrepareForward(now: Long = System.currentTimeMillis()): Boolean =
+    id.isNotBlank() && !id.startsWith(TEMP_MESSAGE_PREFIX) && !isDeleted && !viewOnce &&
+        !hasUnrevealedMask && expiresAtEpochMs == null && expiresAtRaw == null &&
+        !hasWhisperlineMarker && unavailableInteraction(now) == null
+
+/** Re-read the exact row before materializing its text in the system clipboard:
+ * an open action sheet is not proof that the source or its lifetime survived. */
+fun Message.mayCopyReviewedBody(reviewed: Message, viewer: String?, now: Long = System.currentTimeMillis()): Boolean =
+    !viewer.isNullOrBlank() && id.isNotBlank() && id == reviewed.id && conversationId == reviewed.conversationId &&
+        authorId == reviewed.authorId && createdAt == reviewed.createdAt && editedAt == reviewed.editedAt &&
+        kind == reviewed.kind && body == reviewed.body && payload == reviewed.payload && viewOnce == reviewed.viewOnce &&
+        expiresAtEpochMs == reviewed.expiresAtEpochMs && expiresAtRaw == reviewed.expiresAtRaw &&
+        mask == reviewed.mask && anon == reviewed.anon && !isDeleted && !reviewed.isDeleted && hasLiveInteractionDeadline(now) &&
+        (!viewOnce || authorId == viewer) && allowsDetachedInteractionBody

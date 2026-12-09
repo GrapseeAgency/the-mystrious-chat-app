@@ -1,7 +1,7 @@
 package app.pulse.domain.sync
 
 import app.pulse.domain.model.Message
-import app.pulse.protocol.PulseWave7Logic
+import app.pulse.domain.model.allowsDetachedInteractionBody
 import kotlinx.serialization.json.*
 
 /** Display provenance, not an identity-verification badge. Older payload-only
@@ -42,5 +42,5 @@ object MessageOrigin {
 
 /** The detached Saved library cannot present these ordinary room interactions. */
 val Message.canUseSavedLibrary: Boolean
-    get() = !isDeleted && !viewOnce && expiresAtEpochMs == null &&
-        PulseWave7Logic.declaredInteraction(kind.name, payload) !in setOf("magic", "explosive", "whisperline", "unreadable")
+    get() = !isDeleted && !viewOnce && expiresAtEpochMs == null && expiresAtRaw == null &&
+        allowsDetachedInteractionBody

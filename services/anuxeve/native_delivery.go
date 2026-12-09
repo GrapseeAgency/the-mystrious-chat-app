@@ -39,6 +39,7 @@ func nativeReply(ctx context.Context,tx *sql.Tx,room,id,viewer string)(any,error
    WHEN m.native_view_once THEN 'View-once photo'
    WHEN m.effect='magic' AND coalesce(m.native_kind,'text')='text' THEN 'Magic message'
    WHEN m.effect='explosive' AND coalesce(m.native_kind,'text')='text' THEN 'Explosive letters'
+   WHEN m.effect='whisperline' THEN 'Whisperline note'
    ELSE m.body END,
   coalesce(s.alias,a.name),m.deleted_at,least(m.expires_at,parent.expires_at),s.id,
   m.effect='magic' AND coalesce(m.native_kind,'text')='text',

@@ -18,7 +18,7 @@ const nativeSearchLimit = 30
 
 // A match is itself a disclosure. Covered messages must be opened by their
 // interaction, and a reply does not outlive the thread's search permission.
-const nativeSearchableMessage = "m.effect NOT IN ('magic','explosive') AND " + liveNativeThreadRoot
+const nativeSearchableMessage = "m.effect NOT IN ('magic','explosive','whisperline') AND " + liveNativeThreadRoot
 
 type nativeSearchCursor struct {
  Version int `json:"v"`

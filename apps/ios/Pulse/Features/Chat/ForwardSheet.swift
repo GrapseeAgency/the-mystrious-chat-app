@@ -24,11 +24,10 @@ struct ForwardSheet: View {
     @State private var reloadToken = UUID()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-    @Environment(\.colorScheme) private var systemScheme
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
-    private var fieldFill: Color { seasonal ? PulseTheme.emberBubbleIncoming : Color(.secondarySystemBackground) }
+    private var accent: Color { seasonal ? PulseTheme.readingSeasonAction : PulseTheme.accent }
+    private var fieldFill: Color { seasonal ? PulseTheme.readingSeasonField : Color(.secondarySystemBackground) }
 
     @MainActor private func currentScope() -> ForwardScope? {
         guard session.ready, session.isForeground, let store = session.store,
@@ -49,10 +48,10 @@ struct ForwardSheet: View {
                     content
                 }
             }
-            .seasonalSubpage()
+            .seasonalSubpage(adaptiveInk: true)
             .navigationTitle("Forward")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), for: .navigationBar)
+            .toolbarBackground(PulseTheme.readingSeasonMaterial(.ultraThinMaterial), for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -73,7 +72,6 @@ struct ForwardSheet: View {
                 }
             }
         }
-        .environment(\.colorScheme, seasonal ? .dark : systemScheme)
         .tint(accent)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)

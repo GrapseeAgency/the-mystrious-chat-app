@@ -1,5 +1,7 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.model.allowsDetachedInteractionBody
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.filter
@@ -916,7 +918,7 @@ class ChatRoomViewModel @Inject constructor(
      * - topic rail refresh (+ the active topic window so counts stay warm).
      */
     private fun afterOwnSend(message: Message) {
-        if (message.poll == null && app.pulse.core.media.PulseMedia.isUnfurlCandidate(message.body)) {
+        if (message.allowsDetachedInteractionBody && message.poll == null && app.pulse.core.media.PulseMedia.isUnfurlCandidate(message.body)) {
             viewModelScope.launch { repo.unfurlMessage(message.id) }
         }
         viewModelScope.launch { runCatching { repo.refreshTopics(conversationId) } }
@@ -2687,6 +2689,7 @@ class ChatRoomViewModel @Inject constructor(
      * verbatim ("Deleted messages cannot be translated.", 403 non-participant…).
      */
     fun translateMessage(messageId: String) {
+        if (messages.value.firstOrNull { it.id == messageId }?.allowsDetachedInteractionBody != true) return
         if (messageId.isBlank() || messageId.startsWith(TEMP_MESSAGE_PREFIX)) return
         if (_translatingId.value != null) return
         _translatingId.value = messageId

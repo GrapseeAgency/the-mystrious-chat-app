@@ -353,13 +353,19 @@ private struct RoomMessageRow: View {
             }
         }
         Button {
-            PulseClipboard.copyText(message.content)
+            guard session.isForeground, session.activeRoomId == conversation.id,
+                  let viewer = session.viewer?.id, let store = session.store,
+                  let live = try? store.message(id: message.id),
+                  live.conversationId == conversation.id, live.allowsDetachedInteractionBody,
+                  PulseRemediationLogic.isAlive(live.expiresAt), live.viewOnce != true || live.senderId == viewer,
+                  PulseForwardDelivery.matchesReviewedSource(message, live) else { return }
+            PulseClipboard.copyText(live.content)
         } label: {
             Label("Copy", systemImage: "doc.on.doc.fill")
-        }.disabled(message.deletedAt != nil || (message.viewOnce == true && message.senderId != session.viewer?.id))
+        }.disabled(message.deletedAt != nil || !message.allowsDetachedInteractionBody || (message.viewOnce == true && message.senderId != session.viewer?.id))
         // R1-W2B F-MD-06 - on-demand LLM translation (POST /translate);
         // the fresh row's translations render inline in the bubble.
-        if message.kind == "text", message.deletedAt == nil, !message.id.hasPrefix("local_") {
+        if message.kind == "text", message.allowsDetachedInteractionBody, message.deletedAt == nil, !message.id.hasPrefix("local_") {
             Button {
                 viewModel.translate(message, session: session)
             } label: {
@@ -380,7 +386,7 @@ private struct RoomMessageRow: View {
             onForward(message)
         } label: {
             Label("Forward", systemImage: "arrowshape.turn.up.right.fill")
-        }.disabled(message.deletedAt != nil || message.viewOnce == true || message.hasUnrevealedMask || message.expiresAt != nil)
+        }.disabled(!message.mayPrepareForward())
         if message.senderId == session.viewer?.id && message.deletedAt == nil {
             Button(role: .destructive) {
                 onDelete(message)
@@ -6655,6 +6661,7 @@ final class RoomViewModel: ObservableObject {
     /// carries message.translations; the bubble renders the strip inline.
     /// Peers receive the same row via the translation:added relay envelope.
     func translate(_ message: WireChatMessage, session: PulseSession) {
+        guard message.allowsDetachedInteractionBody else { return }
         PulseHaptics.tap()
         guard message.kind == "text", message.deletedAt == nil,
               !message.id.hasPrefix("local_"),
@@ -6787,6 +6794,7 @@ final class RoomViewModel: ObservableObject {
     /// row 8). A response from a retired session or older than a relay must
     /// not overwrite the current message cache.
     private func triggerUnfurl(for message: WireChatMessage, viewerId: String, session: PulseSession) {
+        guard message.allowsDetachedInteractionBody else { return }
         let api = session.api
         let epoch = session.sessionGeneration
         let revision = session.messageRevision

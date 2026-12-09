@@ -1,5 +1,9 @@
 package app.pulse.feature.chat
 
+import app.pulse.domain.model.allowsDetachedInteractionBody
+import app.pulse.domain.model.mayPrepareForward
+import app.pulse.domain.sync.interactionPreview
+
 import app.pulse.domain.sync.canUseSavedLibrary
 
 import app.pulse.ui.PulseIcons
@@ -248,7 +252,7 @@ internal fun MessageActionSheet(
         if (isMine && message.kind == Message.Kind.TEXT && message.imagePath == null && message.filePath == null) {
             SheetAction(PulseIcons.Pencil, "Edit", onEdit)
         }
-        SheetAction(PulseIcons.Copy, "Copy", onCopy)
+        if (message.allowsDetachedInteractionBody && !message.isDeleted && (!message.viewOnce || isMine)) SheetAction(PulseIcons.Copy, "Copy", onCopy)
         // ── R1-W2F F-MD-06 - the message long-press menu's Translate entry ──
         onTranslate?.let {
             SheetAction(
@@ -263,7 +267,7 @@ internal fun MessageActionSheet(
             onTogglePin,
         )
         if (message.canUseSavedLibrary) SheetAction(PulseIcons.Bookmark, "Save to library", onToggleSave)
-        if (message.expiresAtEpochMs == null) SheetAction(PulseIcons.ArrowRight, "Forward", onForward)
+        if (message.mayPrepareForward()) SheetAction(PulseIcons.ArrowRight, "Forward", onForward)
         onShare?.let { SheetAction(PulseIcons.ShareArrow, "Share", it) }
         onInfo?.let { SheetAction(PulseIcons.Info, "Info", it) }
         // ── Wave 7: message→kanban card + per-message reminder (web parity) ──
@@ -620,7 +624,7 @@ internal fun PinsDialog(
                                     color = PulsePalette.Emerald,
                                 )
                                 Text(
-                                    pin.body.ifBlank { if (pin.imagePath != null) "Photo" else "Document - ${pin.fileName ?: "file"}" },
+                                    pin.interactionPreview ?: pin.body.ifBlank { if (pin.imagePath != null) "Photo" else "Document - ${pin.fileName ?: "file"}" },
                                     fontSize = 13.sp,
                                     maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,

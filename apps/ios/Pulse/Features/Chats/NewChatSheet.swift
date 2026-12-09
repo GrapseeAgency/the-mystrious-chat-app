@@ -38,8 +38,8 @@ struct NewChatSheet: View {
 
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var actionAccent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.emeraldDeep }
-    private var actionInk: Color { seasonal ? Color(red: 0.15, green: 0.10, blue: 0.08) : .white }
+    private var actionAccent: Color { seasonal ? PulseTheme.readingSeasonAction : PulseTheme.emeraldDeep }
+    private var actionInk: Color { seasonal ? PulseTheme.readingSeasonOnAction : .white }
 
     var body: some View {
         NavigationStack {
@@ -87,7 +87,7 @@ struct NewChatSheet: View {
                 }
                 .disabled(creating)
             }
-            .seasonalSubpage()
+            .seasonalSubpage(adaptiveInk: true)
             .tint(actionAccent)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -138,7 +138,7 @@ struct NewChatSheet: View {
             }
         }
         .padding(10)
-        .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(PulseTheme.readingSeasonMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1)
@@ -285,7 +285,7 @@ struct NewChatSheet: View {
             .font(.system(size: 15, weight: .medium))
             .padding(.horizontal, 14)
             .frame(height: 46)
-            .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .background(PulseTheme.readingSeasonMaterial(.ultraThinMaterial), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .strokeBorder(PulseTheme.hairlinePanel, lineWidth: 1)
@@ -322,7 +322,7 @@ struct NewChatSheet: View {
 
     private var composerPanel: some View {
         Rectangle()
-            .fill(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
+            .fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial))
             .ignoresSafeArea()
             .overlay(alignment: .top) {
                 Rectangle()

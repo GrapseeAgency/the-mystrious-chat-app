@@ -1,6 +1,7 @@
 package app.pulse.data.repository
 
 import app.pulse.domain.model.Message
+import app.pulse.domain.model.mayPrepareForward
 import app.pulse.domain.model.TEMP_MESSAGE_PREFIX
 import app.pulse.protocol.PulseJson
 import kotlinx.serialization.json.*
@@ -17,7 +18,7 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
                 live.kind == reviewed.kind && live.body == reviewed.body && live.payload == reviewed.payload &&
                 live.imagePath == reviewed.imagePath && live.audioPath == reviewed.audioPath && live.filePath == reviewed.filePath &&
                 live.fileName == reviewed.fileName && live.fileSize == reviewed.fileSize && live.durationMs == reviewed.durationMs &&
-                live.expiresAtEpochMs == reviewed.expiresAtEpochMs && live.mask == reviewed.mask && live.anon == reviewed.anon &&
+                live.expiresAtEpochMs == reviewed.expiresAtEpochMs && live.expiresAtRaw == reviewed.expiresAtRaw && live.mask == reviewed.mask && live.anon == reviewed.anon &&
                 live.viewOnce == reviewed.viewOnce && !live.isDeleted && !reviewed.isDeleted
 
         fun encodeReview(source: Message, forwardedPayload: String?): String = buildJsonObject {
@@ -34,7 +35,7 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
         fun create(source: Message, target: String, owner: String, clientId: String, now: Long): ForwardMessagePlan {
             require(target.isNotBlank() && owner.isNotBlank() && clientId.isNotBlank()) { "A forward destination and owner are required." }
             require(!source.id.startsWith(TEMP_MESSAGE_PREFIX) && !source.viewOnce && !source.isDeleted) { "This message can't be forwarded." }
-            require(source.expiresAtEpochMs == null) { "Disappearing messages stay in their original chat." }
+            require(source.expiresAtEpochMs == null && source.expiresAtRaw == null) { "Disappearing messages stay in their original chat." }
             require(!source.hasUnrevealedMask) { "Masked messages stay in their original conversation." }
             val kind = when (source.kind) {
                 Message.Kind.TEXT -> "text"
@@ -52,6 +53,7 @@ internal data class ForwardMessagePlan(val message: Message, val kind: String) {
             }
             require(kind != "file" || (!source.filePath.isNullOrBlank() && !source.fileName.isNullOrBlank() &&
                 source.fileSize?.let { it > 0 } == true)) { "The file is unavailable." }
+            require(source.mayPrepareForward(now)) { "This private or unavailable message stays in its original chat." }
             val payload = source.payload?.let {
                 require(it.length <= 2048) { "Forward metadata is too large." }
                 PulseJson.parseToJsonElement(it) as? JsonObject ?: throw IllegalArgumentException("Forward metadata is invalid.")

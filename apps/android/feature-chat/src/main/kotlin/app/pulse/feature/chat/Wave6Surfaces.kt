@@ -1,5 +1,8 @@
 package app.pulse.feature.chat
 
+import app.pulse.ui.LocalPulseUiTheme
+import app.pulse.ui.isPulseDarkTheme
+import app.pulse.ui.pulseTabBackdrop
 import app.pulse.ui.PulseIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -75,6 +78,17 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import javax.inject.Inject
+
+/** These directories use Material's adaptive text, unlike media and fixed-dark room chrome. */
+@Composable
+private fun directoryGround(): Modifier {
+    val theme = LocalPulseUiTheme.current
+    return if (theme.isSeasonal) Modifier.pulseTabBackdrop(theme, dark = isPulseDarkTheme(), withGlow = true)
+    else Modifier.background(MaterialTheme.colorScheme.background)
+}
+
+@Composable
+private fun directoryAction() = if (LocalPulseUiTheme.current.isSeasonal) MaterialTheme.colorScheme.primary else PulsePalette.Emerald
 
 // Mentions (F-SM-03)
 
@@ -176,7 +190,7 @@ fun MentionsScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .then(directoryGround())
             .statusBarsPadding(),
     ) {
         Row(
@@ -250,11 +264,11 @@ private fun MentionRow(item: MentionItem, onClick: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(item.authorName, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     Spacer(Modifier.width(8.dp))
-                    Surface(shape = RoundedCornerShape(999.dp), color = PulsePalette.Emerald.copy(alpha = 0.16f)) {
+                    Surface(shape = RoundedCornerShape(999.dp), color = directoryAction().copy(alpha = 0.16f)) {
                         Text(
                             "@you",
                             Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            color = PulsePalette.Emerald,
+                            color = directoryAction(),
                             fontSize = 11.sp,
                         )
                     }
@@ -423,7 +437,7 @@ fun ChannelsScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
+    Box(Modifier.fillMaxSize().then(directoryGround()).statusBarsPadding()) {
         Column(Modifier.fillMaxSize()) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -439,7 +453,7 @@ fun ChannelsScreen(
                     )
                 }
                 TextButton(onClick = viewModel::refresh) { Text("Refresh") }
-                TextButton(onClick = { createOpen = true }) { Text("New channel", color = PulsePalette.Emerald) }
+                TextButton(onClick = { createOpen = true }) { Text("New channel", color = directoryAction()) }
             }
 
             if (state.loading && state.subscribed.isEmpty() && state.discover.isEmpty()) {
@@ -552,7 +566,7 @@ private fun ChannelRow(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (channel.unread) {
-                        Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(PulsePalette.Emerald))
+                        Box(Modifier.size(8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(directoryAction()))
                         Spacer(Modifier.width(6.dp))
                     }
                     Text(channel.name, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)

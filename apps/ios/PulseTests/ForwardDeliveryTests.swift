@@ -46,11 +46,41 @@ final class ForwardDeliveryTests: XCTestCase {
         for fields in cases {
             XCTAssertThrowsError(try PulseForwardDelivery.envelope(for: row(fields)))
         }
-        let live = row(["expiresAt": "2099-01-01T00:00:00Z"])
+        let live = try row(["expiresAt": "2099-01-01T00:00:00Z"])
         XCTAssertThrowsError(try PulseForwardDelivery.envelope(for: live))
         let payload = #"{"emoji":"spark","pack":"Signal"}"#
         XCTAssertEqual(try PulseForwardDelivery.envelope(for: row(["kind": "sticker", "payload": payload])).payload, payload)
     }
+
+    func testProtectedInteractionsAreNotGenericActionOrForwardSources() throws {
+        let secret = "Original note text"
+        let privateRows = [
+            try row(["content":secret, "payload":#"{"effect":"whisperline"}"#]),
+            try row(["content":secret, "payload":#"{"effect":"whisperline","other":1}"#]),
+            try row(["content":secret, "payload":#"{"effect":"explosive","extra":true}"#]),
+            try row(["content":secret, "payload":#"{"effect":2}"#]),
+            try row(["content":secret, "payload":"{"]),
+            try row(["content":secret, "payload":#"{"effect":"emoji_burst"}"#]),
+            try row(["content":secret, "payload":#"{"effect":"magic"}"#,"senderId":"mask_legacy"])
+        ]
+        for protected in privateRows {
+            XCTAssertFalse(protected.allowsDetachedInteractionBody)
+            XCTAssertFalse(protected.canUseSavedLibrary)
+            XCTAssertFalse(protected.mayPrepareForward())
+            XCTAssertThrowsError(try PulseForwardDelivery.envelope(for: protected))
+        }
+        let magic = try row(["content":secret, "payload":#"{"effect":"magic"}"#])
+        XCTAssertFalse(magic.allowsDetachedInteractionBody)
+        XCTAssertTrue(magic.mayPrepareForward())
+        XCTAssertEqual(try PulseForwardDelivery.envelope(for: magic).payload, magic.payload)
+        let object = try row(["content":"Prism", "payload":#"{"effect":"emoji_burst"}"#])
+        XCTAssertTrue(object.canUseSavedLibrary)
+        XCTAssertTrue(object.mayPrepareForward())
+        let plain = try row(["content":secret])
+        XCTAssertTrue(plain.allowsDetachedInteractionBody)
+        XCTAssertTrue(plain.mayPrepareForward())
+    }
+
     func testForwardedIntegrationLosesServiceOriginButKeepsContentEffects() throws {
         let source = try row(["viaAutomation": true, "payload": #"{"webhook":true,"webhookName":"Deploys","effect":"sparkles"}"#])
         XCTAssertEqual(source.integrationLabel, "Webhook · Deploys")

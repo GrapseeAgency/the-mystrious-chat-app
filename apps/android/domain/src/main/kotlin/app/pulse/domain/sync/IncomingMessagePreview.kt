@@ -8,7 +8,8 @@ data class IncomingMessagePreview(val senderName: String, val body: String)
  * Threads retain their separate attention policy; this is a main-room alert. */
 fun Message.incomingPreview(viewerId: String?, roomId: String, nowMillis: Long = System.currentTimeMillis()): IncomingMessagePreview? {
     if (viewerId.isNullOrBlank() || conversationId != roomId || isOutgoingFor(viewerId) ||
-        id.startsWith("local_") || isDeleted || threadRootId != null || expiresAtEpochMs?.let { it <= nowMillis } == true) return null
+        id.startsWith("local_") || isDeleted || threadRootId != null || expiresAtEpochMs?.let { it <= nowMillis } == true ||
+        (expiresAtRaw != null && expiresAtEpochMs == null)) return null
     return IncomingMessagePreview(displayAuthorName,
         if (viewOnce) "View-once message" else if (expiresAtEpochMs != null) "Disappearing message" else interactionPreview ?: body.ifBlank { "Sent an attachment" })
 }

@@ -13,7 +13,7 @@ struct BlockedListView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var actionAccent: Color {
-        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.emberGlowTop
+        botanicalTheme.seasonalAppearance == nil ? PulseTheme.accent : PulseTheme.readingSeasonAction
     }
 
     @State private var blocks: [WireBlockedAccount] = []
@@ -73,7 +73,7 @@ struct BlockedListView: View {
                 .padding(.horizontal, 12)
                 .padding(.top, 10)
             }
-            .seasonalSubpage()
+            .seasonalSubpage(adaptiveInk: true)
             .tint(actionAccent)
             .navigationTitle("Blocked accounts")
             .navigationBarTitleDisplayMode(.inline)
@@ -105,10 +105,7 @@ struct BlockedListView: View {
     }
 
     private var seasonalPanel: AnyShapeStyle {
-        switch PulseTheme.activeUiTheme {
-        case .glass, .sakura, .birch, .winter: return AnyShapeStyle(PulseTheme.emberChrome.opacity(0.90))
-        default: return AnyShapeStyle(Material.ultraThinMaterial)
-        }
+        PulseTheme.readingSeasonMaterial(.ultraThinMaterial)
     }
 
     private var emptyCard: some View {

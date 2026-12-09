@@ -55,9 +55,9 @@ object EmojiBurstStyle {
 }
 
 enum class ReactionObject(val title: String, val stem: String) {
-    Prism("Prism", "reaction-prism"),
-    Ember("Ember", "reaction-ember"),
-    Drift("Drift", "reaction-drift");
+    Prism(app.pulse.protocol.PulseWave7Logic.REACTION_PRISM, "reaction-prism"),
+    Ember(app.pulse.protocol.PulseWave7Logic.REACTION_EMBER, "reaction-ember"),
+    Drift(app.pulse.protocol.PulseWave7Logic.REACTION_DRIFT, "reaction-drift");
 
     companion object {
         fun find(title: String): ReactionObject? = entries.firstOrNull { it.title == title }
