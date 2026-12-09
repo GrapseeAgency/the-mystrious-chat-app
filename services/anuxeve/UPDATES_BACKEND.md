@@ -601,6 +601,12 @@ worsen matching-language coverage or repeat exposure in the first five
 or ten, drop a represented preferred base language from either viewport,
 or reduce distinct authors in the top ten. The guard uses the actual
 post language and explicit preferences, not guessed languages from text.
+For cold-start comparisons it checks up to two bounded swaps, in
+the existing first ten. If the first possible topic gain would lose a
+preferred language or put a recently seen post in the first five, it
+tries the other allowed swaps rather than abandoning the whole change.
+The first two positions entering this diversity pass stay fixed; it
+does not add posts, expand the pool, or make more database reads.
 On regression it
 tries the narrower exposure
 change before retaining the baseline. Cold-start diversity may reorder

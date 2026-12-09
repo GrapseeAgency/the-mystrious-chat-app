@@ -242,3 +242,30 @@ func TestUpdatesCombinedPreservesEachPreferredLanguage(t *testing.T) {
 		t.Fatal("same top-ten mix cannot hide moving Arabic below the first viewport")
 	}
 }
+
+func TestUpdatesCombinedColdStartFindsSafeAlternative(t *testing.T) {
+	first := []string{"a1", "b1", "b2", "es-a", "a3", "c1", "d1"}
+	topics := []string{"art", "books", "books", "art", "art", "cooking", "design"}
+	rows := make([]updatesCandidate, len(first))
+	preferred := make(map[string]string)
+	for i, id := range first {
+		rows[i] = updatesCandidate{id: id, author: id, score: 10 - float64(i)/10,
+			topics: []string{topics[i]}, features: []float64{0, 0, 0, 0, 1}}
+		preferred[id] = "en"
+	}
+	preferred["es-a"] = "es"
+	old, before, after := updatesColdStartSlate(first, rows)
+	if before != 2 || after != 4 || updatesCombinedKeepsQuality(first, old, rows, nil, preferred) {
+		t.Fatal("fixture must reproduce a topic gain that loses Spanish in the old greedy path")
+	}
+	got, err := updatesCombinedSlate(context.Background(), first, rows, updatesCombinedInput{Cold: true, Eligible: preferred})
+	if err != nil || got.topicsBefore != 2 || got.topicsAfter != 3 ||
+		!slices.Equal(got.ids[:4], first[:4]) || !updatesCombinedKeepsQuality(first, got.ids, rows, nil, preferred) {
+		t.Fatalf("expected a safe alternative that preserves Spanish and gains one topic, got %+v (%v)", got, err)
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := updatesCombinedSlate(ctx, first, rows, updatesCombinedInput{Cold: true, Eligible: preferred}); err != context.Canceled {
+		t.Fatal("bounded alternative selection ignored the deadline")
+	}
+}

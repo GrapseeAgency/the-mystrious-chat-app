@@ -85,14 +85,9 @@ func coldStartDistinctTopics(cards []updatesCandidate) int {
 	return len(seen)
 }
 
-// Rerank only the existing first ten, never fetch or insert a candidate.
-// Keep the first two unchanged; at most two swaps within the next two
-// positions improve early diversity without bumping any language match down
-// for a non-match or increasing adjacent author repetition.
-func updatesColdStartSlate(first []string, rows []updatesCandidate) (ids []string, before, after int) {
-	ids = slices.Clone(first)
+func lookupColdStartCards(ids []string, rows []updatesCandidate) []updatesCandidate {
 	if len(ids) < updatesColdStartViewport || len(ids) > updatesRankShadowDepth {
-		return ids, 0, 0
+		return nil
 	}
 	lookup := make(map[string]updatesCandidate, len(rows))
 	for _, r := range rows {
@@ -103,10 +98,26 @@ func updatesColdStartSlate(first []string, rows []updatesCandidate) (ids []strin
 	for _, id := range ids {
 		r, ok := lookup[id]
 		if !ok || seenIDs[id] || r.author == "" || math.IsNaN(r.score) || math.IsInf(r.score, 0) {
-			return ids, 0, 0
+			return nil
 		}
 		seenIDs[id] = true
 		cards = append(cards, r)
+	}
+	return cards
+}
+
+// Rerank only the existing first ten, never fetch or insert a candidate.
+// Keep the first two unchanged; at most two swaps within the next two
+// positions improve early diversity without bumping any language match down
+// for a non-match or increasing adjacent author repetition.
+func updatesColdStartSlate(first []string, rows []updatesCandidate) (ids []string, before, after int) {
+	ids = slices.Clone(first)
+	if len(ids) < updatesColdStartViewport || len(ids) > updatesRankShadowDepth {
+		return ids, 0, 0
+	}
+	cards := lookupColdStartCards(ids, rows)
+	if cards == nil {
+		return ids, 0, 0
 	}
 	before = coldStartDistinctTopics(cards)
 	seenTopics := map[string]bool{}
@@ -150,4 +161,59 @@ func updatesColdStartSlate(first []string, rows []updatesCandidate) (ids []strin
 		ids[i] = r.id
 	}
 	return ids, before, coldStartDistinctTopics(cards)
+}
+
+// Evaluate each bounded first-viewport swap while applying the combined
+// constraints, rather than committing the first topic gain and reverting
+// the whole slate after it erases a preferred language or adds a repeat.
+func updatesColdStartGuarded(ctx context.Context, first []string, rows []updatesCandidate,
+	accept func([]string) bool) ([]string, error) {
+	cards := lookupColdStartCards(first, rows)
+	if cards == nil {
+		return first, nil
+	}
+	best, bestTopics := slices.Clone(first), coldStartDistinctTopics(cards)
+	maxRepeats := coldStartAdjacentRepeats(cards)
+
+	// With a two-position reach there are only three one-swap options.
+	// Increasing the source index prevents repeats or reversed swaps.
+	var search func(int, int) error
+	search = func(start, remaining int) error {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		if remaining == 0 {
+			return nil
+		}
+		for i := start; i < updatesColdStartViewport; i++ {
+			for j := updatesColdStartViewport; j < len(cards) && j <= i+updatesColdStartShiftLimit; j++ {
+				p, old := cards[j], cards[i]
+				if coldStartTopic(p) == "" || old.score-p.score > updatesColdStartScoreGap ||
+					(!coldStartLanguage(p) && slices.ContainsFunc(cards[i:j], coldStartLanguage)) {
+					continue
+				}
+				topicsBefore := coldStartDistinctTopics(cards)
+				cards[i], cards[j] = p, old
+				topics := coldStartDistinctTopics(cards)
+				if topics > topicsBefore && coldStartAdjacentRepeats(cards) <= maxRepeats {
+					order := make([]string, len(cards))
+					for k, c := range cards {
+						order[k] = c.id
+					}
+					if accept(order) {
+						if topics > bestTopics {
+							best, bestTopics = order, topics
+						}
+						if err := search(i+1, remaining-1); err != nil {
+							return err
+						}
+					}
+				}
+				cards[i], cards[j] = old, p
+			}
+		}
+		return nil
+	}
+	err := search(2, updatesColdStartShiftLimit)
+	return best, err
 }

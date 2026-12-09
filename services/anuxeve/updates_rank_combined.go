@@ -210,10 +210,13 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 	}
 	if in.Cold {
 		out.topicsBefore = updatesCombinedTopicCount(first, rows)
-		next, _, _ := updatesColdStartSlate(out.ids, rows)
-		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
-			out.ids = next
+		next, err := updatesColdStartGuarded(ctx, out.ids, rows, func(order []string) bool {
+			return updatesCombinedKeepsQuality(first, order, rows, in.Exposure, in.Eligible)
+		})
+		if err != nil {
+			return out, err
 		}
+		out.ids = next
 		out.topicsAfter = updatesCombinedTopicCount(out.ids, rows)
 	}
 	return out, nil
