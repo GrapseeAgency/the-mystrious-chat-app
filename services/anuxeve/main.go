@@ -49,6 +49,7 @@ type server struct {
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
  accountDeletionOrigin string
+ profileTreeEnabled bool // opt-in organ-frame API; no legacy profile changes
  maskTransportEnabled bool // default off; set only after the Mask schema contract is verified
  db *sql.DB
  secret []byte
@@ -595,6 +596,7 @@ func (s *server) routes() http.Handler{
  route(m,"GET /api/anuxeve/tree",s.tree)
  route(m,"GET /api/anuxeve/profile-style/{subject}",s.nativeStyle)
  route(m,"POST /api/anuxeve/profile-style/{subject}",s.nativeSaveStyle)
+ s.profileTreeRoutes(m)
  route(m,"GET /api/anuxeve/profile-world/{subject}",s.nativeWorld)
  route(m,"GET /api/anuxeve/priority-contacts",s.nativePriorityContacts)
  route(m,"GET /api/anuxeve/priority-contacts/{peer}",s.nativePriorityContact)
@@ -699,6 +701,12 @@ func main(){
   if err:=reportUpdatesSchemaStatus(ops,db,os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
   return
  }
+ if len(os.Args)>1&&os.Args[1]=="profile-tree-maintain"{
+  cancel()
+  ops,stop:=context.WithTimeout(context.Background(),10*time.Second);defer stop()
+  if err:=runProfileTreeMaintenance(ops,db,os.Args[2:],os.Stdout);err!=nil{fmt.Fprintln(os.Stderr,err);os.Exit(1)}
+  return
+ }
  if len(os.Args)>1&&os.Args[1]=="updates-moderation"{
   cancel()
   ops,stop:=context.WithTimeout(context.Background(),10*time.Second)
@@ -720,6 +728,7 @@ func main(){
  parsed,err:=url.Parse(mailURL)
  if len(secret)<32||len(key)<32||err!=nil||parsed.Scheme!="https"||parsed.Host==""||parsed.User!=nil||parsed.Fragment!=""{log.Fatal("OTP delivery configuration required")}
  s:=&server{db:db,secret:[]byte(secret),mailURL:mailURL,mailKey:key,kdf:make(chan struct{},2),uploads:make(chan struct{},4),streams:make(chan struct{},64),mail:&http.Client{Timeout:8*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}}
+ s.configureProfileTree()
  if nativeMaskTransportReady{
   ctx,cancel:=context.WithTimeout(context.Background(),3*time.Second)
   ready,err:=nativeMaskSchemaReady(ctx,db)
@@ -811,6 +820,7 @@ func main(){
  go s.runNativeDirectCallExpiry(stop)
  go s.runNativeGroupCallExpiry(stop)
  go s.runNativeRingQueueExpiry(stop)
+ if s.profileTreeEnabled{go s.runProfileTreeWorker(stop)}
  go s.maintenance(stop)
  if s.updatesRankPermit!=nil{go s.updatesRankPermit.run(stop)}
  if s.updatesEnabled{go s.runUpdatesIndex(stop);go s.runUpdatesPageJanitor(stop);go s.runUpdatesRetention(stop);if s.updatesTelemetry!=nil{go s.reportUpdatesServiceTelemetry(stop)};if s.updatesEmbedder!=nil{go s.runUpdatesEmbeddings(stop)}}
