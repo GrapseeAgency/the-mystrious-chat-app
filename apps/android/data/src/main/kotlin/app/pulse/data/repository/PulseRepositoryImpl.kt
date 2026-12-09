@@ -11567,8 +11567,8 @@ class PulseRepositoryImpl constructor(
             override suspend fun reviewUpdateMovie(id:String)=use{it.reviewUpdateMovie(owner,id)}
             override suspend fun updateMovie(id:String):Result<ByteArray> = use{it.updateMovie(owner,id)}
             override suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> = use { it.updatePicture(owner,id,mime,poster) }
-            override suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> = use { it.readUpdateInterests() }
-            override suspend fun writeUpdateInterests(topics: Set<String>): Result<Unit> = use { it.writeUpdateInterests(topics) }
+            override suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> = use { it.readUpdateInterests(owner) }
+            override suspend fun writeUpdateInterests(expected:app.pulse.protocol.UpdateInterestReview,topics:Set<String>) = use { it.writeUpdateInterests(owner,expected,topics) }
             override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
             override suspend fun updateReport(post:String,reason:String) = use{it.updateReport(owner,post,reason)}
             override suspend fun readProfileAvatar(subject:String?,path:String) = use{it.downloadReviewedProfileAvatar(owner,subject,path)}

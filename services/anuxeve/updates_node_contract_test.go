@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -56,7 +57,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			w.WriteHeader(500)
 			return
 		}
-		if _, err = tx.ExecContext(ctx, "INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style,private_account) VALUES($1,$1,$1,$1||'@example.invalid','unused',DATE '1990-01-01','oak',$2)", id, r.URL.Query().Get("private")=="1"); err != nil {
+		if _, err = tx.ExecContext(ctx, "INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style,private_account) VALUES($1,$1,$1,$1||'@example.invalid','unused',DATE '1990-01-01','oak',$2)", id, r.URL.Query().Get("private") == "1"); err != nil {
 			w.WriteHeader(409)
 			return
 		}
@@ -81,6 +82,44 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	if err != nil {
 		t.Fatalf("JavaScript HTTP journey failed: %v", err)
 	}
+	t.Run("reviewed interests survive retirement and never overwrite an unobserved category", func(t *testing.T) {
+		const owner = "demo_topic_retirement"
+		key := faultAccount(t, db, owner)
+		path := updatesPath + "/interests?receipt=1"
+		faultExec(t, db, "INSERT INTO update_topics(slug,label) VALUES('fixture-archive','Archive')")
+		read := func() json.RawMessage {
+			t.Helper()
+			var state struct {
+				Review json.RawMessage `json:"review"`
+			}
+			if e := json.Unmarshal([]byte(requireFaultHTTP(t, m, "GET", path, key, "", 200)), &state); e != nil || len(state.Review) == 0 {
+				t.Fatal("missing interest review", e)
+			}
+			return state.Review
+		}
+		put := func(prior json.RawMessage, topics []string, status int) {
+			t.Helper()
+			payload, e := json.Marshal(map[string]any{"expected": prior, "topics": topics})
+			if e != nil {
+				t.Fatal(e)
+			}
+			requireFaultHTTP(t, m, "PUT", path, key, string(payload), status)
+		}
+		put(read(), []string{"fixture-archive"}, 200)
+		whenAvailable := read()
+		faultExec(t, db, "UPDATE update_topics SET enabled=false WHERE slug='fixture-archive'")
+		put(whenAvailable, []string{"science"}, 409)
+		put(read(), []string{"fixture-archive", "science"}, 409)
+		put(read(), []string{"science"}, 200)
+		faultCount(t, db, 2, "SELECT count(*) FROM update_interests WHERE viewer_id=$1", owner)
+		faultExec(t, db, "UPDATE update_topics SET enabled=true WHERE slug='fixture-archive'")
+		var restored struct {
+			Topics []string `json:"topics"`
+		}
+		if e := json.Unmarshal(read(), &restored); e != nil || len(restored.Topics) != 2 || restored.Topics[0] != "fixture-archive" || restored.Topics[1] != "science" {
+			t.Fatal("retired choices were silently lost", e)
+		}
+	})
 	t.Run("publication receipts fail closed without the guard and erase in owner-only batches", func(t *testing.T) {
 		tx, e := db.BeginTx(ctx, nil)
 		if e != nil {

@@ -197,6 +197,33 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.deepEqual(await call(owner,'GET',raceRoute),decision);
     });
 
+    await t.test('interest choices are owner-bound, reviewed together with the catalog and safe across concurrent editors',async()=>{
+      const actor=await account('review_topics'),peer=await account('other_topics'),route='/interests?receipt=1';
+      const {catalog,review:first}=await call(actor,'GET',route),other=(await call(peer,'GET',route)).review;
+      assert.equal(first.viewerId,actor.id);assert.equal(first.revision,0);assert.deepEqual(first.topics,[]);
+      assert.ok(catalog.some(t=>t.id==='science' && t.label));assert.equal(new Set(catalog.map(t=>t.id)).size,catalog.length);
+      await call(peer,'PUT',route,{expected:first,topics:['books']},409);
+      await call(actor,'PUT',route,{topics:['science']},400);
+      await call(actor,'PUT',route,{expected:first,topics:['science','science']},400);
+      await call(actor,'PUT',route,{expected:first,topics:['not-in-the-catalog']},409);
+      const attempts=await Promise.all([['books','science'],['photography']].map(topics=>fetch(new URL(root+route,lab),{
+        method:'PUT',headers:{Authorization:'Bearer '+actor.token,'Content-Type':'application/json'},body:JSON.stringify({expected:first,topics}),
+        redirect:'error',signal:AbortSignal.timeout(7000)})));
+      assert.deepEqual(attempts.map(r=>r.status).sort(),[200,409]);
+      const won=await attempts.find(r=>r.status===200).json();assert.equal(won.viewerId,actor.id);assert.equal(won.revision,first.revision+1);
+      assert.deepEqual(won.topics,attempts[0].status===200?['books','science']:['photography']);
+      assert.deepEqual((await call(actor,'GET',route)).review,won);
+      assert.deepEqual(await call(actor,'PUT',route,{expected:won,topics:won.topics}),won); // no-op leaves ranking snapshots valid
+      const snap=await feed(actor,'for-you');
+      const cleared=await call(actor,'PUT',route,{expected:won,topics:[]});assert.equal(cleared.revision,won.revision+1);
+      await call(actor,'GET',link('/feed',{mode:'for-you',snapshot:snap.snapshot,after:0}),undefined,404);
+      await call(actor,'PUT',route,{expected:first,topics:['travel']},409); // original visible choices returned, revision did not
+      assert.deepEqual(await call(actor,'GET','/interests'),[]);assert.deepEqual((await call(peer,'GET',route)).review,other);
+      await call(actor,'PUT','/interests',{topics:['books']},204); // legacy writes still invalidate reviewed clients
+      await call(actor,'PUT',route,{expected:cleared,topics:['music']},409);
+      assert.deepEqual((await call(actor,'GET',route)).review.topics,['books']);
+    });
+
     await t.test('reviewed ranking controls reject stale consent and keep explicit saves private through reset',async()=>{
       const who=await account('review_controls'),other=await account('other_controls'),route='/preferences?receipt=1';
       const initial=await call(who,'GET',route),otherInitial=await call(other,'GET',route);

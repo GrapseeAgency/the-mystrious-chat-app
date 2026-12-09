@@ -849,37 +849,62 @@ private struct UpdateInterestsSheet: View {
     @ObservedObject var session:PulseSession
     let openControls:()->Void,onSaved:()->Void,openSaved:()->Void
     @Environment(\.dismiss) var dismiss
-    @State private var catalog:[UpdateTopic]?
+    @State private var value:UpdateInterests?
     @State private var selected=Set<String>()
-    @State private var stored=Set<String>()
     @State private var error:String?
-    @State private var retry=0
-    @State private var busy=false
-    @State private var write:Task<Void,Never>?
+    @State private var busy=false, stale=false
+    @State private var confirm:InterestReviewAction?
+    @State private var job:Task<Void,Never>?
+    private enum InterestReviewAction {case reload,discard}
+    private var dirty:Bool{value.map{Set($0.review.topics) != selected} ?? false}
     var body:some View{NavigationStack{List{
-        Section{Button("Open saved updates",action:openSaved).disabled(busy || selected != stored)
-            Button("Ranking and privacy",action:openControls).disabled(busy || selected != stored)
-            if selected != stored{Text("Save or cancel your interest changes before opening another page.").font(.footnote)}}
+        Section{Button("Open saved updates",action:openSaved).disabled(busy || dirty)
+            Button("Ranking and privacy",action:openControls).disabled(busy || dirty)
+            if dirty{Text("Save or cancel your interest changes before opening another page.").font(.footnote)}}
         if let error{Text(error)}
-        if let catalog {
+        if busy{ProgressView()}
+        if !busy && (value==nil || stale){Button("Load current interests"){if dirty{confirm = .reload}else{load()}}}
+        if let catalog=value?.catalog {
             ForEach(catalog){topic in Button{
                 if selected.contains(topic.id){selected.remove(topic.id)}else if selected.count<25{selected.insert(topic.id)}
             }label:{HStack{Text(topic.label);Spacer();if selected.contains(topic.id){Image(systemName:"checkmark")}}}
-                .disabled(busy || (!selected.contains(topic.id) && selected.count==25)).accessibilityAddTraits(selected.contains(topic.id) ? [.isSelected]:[]) }
-        }else if error != nil {Button("Retry"){retry+=1}}else{ProgressView()}
+                .disabled(busy || stale || (!selected.contains(topic.id) && selected.count==25))
+                .accessibilityAddTraits(selected.contains(topic.id) ? [.isSelected]:[]) }
+        }
     }.navigationTitle("Feed preferences").toolbar{
-        ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}.disabled(busy)}
-        ToolbarItem(placement:.confirmationAction){Button("Save"){
-            let client=session.api,epoch=session.sessionGeneration;guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            busy=true;write=Task{@MainActor in defer{busy=false}; do{try await client.writeUpdateInterests(selected)
-                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onSaved()
-            } catch{if !Task.isCancelled{self.error="Changes were not confirmed."}}}
-        }.disabled(catalog==nil || busy)}
-    }}.interactiveDismissDisabled(busy).onDisappear{write?.cancel()}.task(id:retry){
-        let client=session.api,epoch=session.sessionGeneration
-        do{let result=try await client.readUpdateInterests()
-            guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-            catalog=result.0;selected=result.1;stored=result.1;error=nil
-        }catch{if !Task.isCancelled{self.error="Topics are unavailable."}}
+        ToolbarItem(placement:.cancellationAction){Button("Close"){if dirty{confirm = .discard}else{dismiss()}}.disabled(busy)}
+        ToolbarItem(placement:.confirmationAction){Button("Save interests"){save()}.disabled(busy || stale || !dirty)}
+    }}.interactiveDismissDisabled(busy || dirty).onDisappear{job?.cancel()}.task{load()}
+    .confirmationDialog("Review changes",isPresented:Binding(get:{confirm != nil},set:{if !$0{confirm=nil}}),titleVisibility:.visible,presenting:confirm){action in
+        switch action{
+        case .reload:Button("Load current interests"){load()}
+        case .discard:Button("Discard changes",role:.destructive){dismiss()}}
+        Button("Keep editing",role:.cancel){}
+    }message:{action in
+        switch action{case .reload:Text("Local choices are replaced only if current interests load.")
+        case .discard:Text("Your unsaved choices won’t be applied.")}
     }}
+    private func load(){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        busy=true;job=Task{@MainActor in defer{busy=false}
+            do{let current=try await c.readUpdateInterests()
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                value=current;selected=Set(current.review.topics);stale=false;error=nil
+            }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){self.error="Couldn’t load current interests. Your selections haven’t been replaced."}}
+        }
+    }
+    private func save(){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,!stale,dirty,let original=value?.review,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        busy=true;job=Task{@MainActor in defer{busy=false}
+            do{_ = try await c.writeUpdateInterests(expected:original,selected:selected)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                onSaved()
+            }catch{if !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e){
+                stale=true
+                self.error=(error as? PulseAPIClient.Failure)?.status==409 ? "Interests or ranking settings changed elsewhere. Load the current choices to review them." : "The change wasn’t confirmed. Load current interests before trying again."
+            }}
+        }
+    }
 }

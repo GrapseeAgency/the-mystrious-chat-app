@@ -219,17 +219,19 @@ public struct PulseAPIClient: Sendable {
         r.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control"); r.httpBody = try JSONSerialization.data(withJSONObject: body)
         return try await send(r, rejectsRedirects: true)
     }
-    func readUpdateInterests() async throws -> ([UpdateTopic], Set<String>) {
-        async let catalog: [UpdateTopic] = signedFreshRead("/api/v2/updates/topics")
-        async let ids: [String] = signedFreshRead("/api/v2/updates/interests")
-        let (available, selected) = try await (catalog, ids)
-        return (available, Set(selected))
+    func readUpdateInterests() async throws -> UpdateInterests {
+        let value:UpdateInterests=try await signedFreshRead("/api/v2/updates/interests?receipt=1")
+        return try value.checked(userId)
     }
-    func writeUpdateInterests(_ selected: Set<String>) async throws {
-        guard selected.count <= 25, selected.allSatisfy({$0.range(of: #"^[a-z0-9-]{1,48}$"#, options: .regularExpression) != nil}) else {
-            throw Failure(kind: .validation, message: "Choose up to 25 available topics.")
-        }
-        _ = try await updatesPut("/api/v2/updates/interests", ["topics":selected.sorted()])
+    func writeUpdateInterests(expected:UpdateInterestReview,selected:Set<String>) async throws->UpdateInterestReview {
+        _ = try expected.checked(userId)
+        let sorted=selected.sorted()
+        guard sorted.count<=25,sorted.allSatisfy(UpdateTopic.valid),expected.revision<Int64.max else{throw Failure(kind:.validation,message:"Review interest choices.")}
+        let prior=try JSONSerialization.jsonObject(with:JSONEncoder().encode(expected))
+        let data=try await updatesPut("/api/v2/updates/interests?receipt=1",["expected":prior,"topics":sorted])
+        let proof=try decoder.decode(UpdateInterestReview.self,from:data).checked(userId)
+        guard proof.topics==sorted,proof.revision==expected.revision+(expected.topics==sorted ? 0 : 1) else{throw Failure(kind:.validation,message:"Interest changes were not confirmed.")}
+        return proof
     }
     func updateDiscussion(root:String,before:String?) async throws -> UpdateDiscussion {
         guard Self.validUpdateId(root),before.map({(Int64($0) ?? 0)>0}) != false else{throw Failure(kind:.validation,message:"Replies unavailable.")}

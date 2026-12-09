@@ -477,20 +477,22 @@ class PulseApi(
         }
     }
 
-    suspend fun readUpdateInterests(): PulseResult<app.pulse.protocol.UpdateInterests> {
-        val catalog = get("/api/v2/updates/topics", fresh = true) { raw ->
-            PulseJson.decodeFromString(kotlinx.serialization.builtins.ListSerializer(app.pulse.protocol.UpdateTopic.serializer()),raw)
+    suspend fun readUpdateInterests(owner:String): PulseResult<app.pulse.protocol.UpdateInterests> =
+        get("/api/v2/updates/interests?receipt=1",fresh=true){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateInterests.serializer(),raw).checked(owner)
         }
-        val topics = when (catalog) { is PulseResult.Success -> catalog.value; is PulseResult.Failure -> return catalog }
-        return get("/api/v2/updates/interests", fresh = true) { raw ->
-            val selected = PulseJson.parseToJsonElement(raw).jsonArray.map { it.jsonPrimitive.content }.toSet()
-            app.pulse.protocol.UpdateInterests(topics, selected)
-        }
-    }
 
-    suspend fun writeUpdateInterests(topics: Set<String>): PulseResult<Unit> {
-        require(topics.size <= 25 && topics.all { Regex("[a-z0-9-]{1,48}").matches(it) })
-        return put("/api/v2/updates/interests", buildJsonObject { put("topics", kotlinx.serialization.json.JsonArray(topics.sorted().map(::JsonPrimitive))) })
+    suspend fun writeUpdateInterests(owner:String,expected:app.pulse.protocol.UpdateInterestReview,topics:Set<String>):PulseResult<app.pulse.protocol.UpdateInterestReview>{
+        expected.checked(owner)
+        val sorted=topics.sorted()
+        expected.copy(topics=sorted).checked(owner)
+        require(expected.revision<Long.MAX_VALUE)
+        return put("/api/v2/updates/interests?receipt=1",buildJsonObject{
+            put("expected",PulseJson.encodeToJsonElement(app.pulse.protocol.UpdateInterestReview.serializer(),expected))
+            put("topics",JsonArray(sorted.map(::JsonPrimitive)))
+        }){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateInterestReview.serializer(),raw).checked(owner).also{
+            require(it.topics==sorted && it.revision==expected.revision+(if(sorted==expected.topics)0L else 1L))
+        }}
     }
 
     suspend fun updateDiscussion(owner:String, root:String, before:String?):PulseResult<app.pulse.protocol.UpdateDiscussion> {

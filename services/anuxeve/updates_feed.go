@@ -218,23 +218,47 @@ func (s *server) updatesTopics(w http.ResponseWriter, r *http.Request) error {
 	return s.updatesResponse(w, r, owner, `SELECT coalesce(jsonb_agg(jsonb_build_object('id',slug,'label',label) ORDER BY label),'[]'::jsonb)
  FROM update_topics WHERE enabled AND $1::text IS NOT NULL`)
 }
+
+const updateInterestReview = `SELECT jsonb_build_object('viewerId',a.id,'revision',coalesce(p.rank_revision,0),
+ 'topics',coalesce((SELECT jsonb_agg(i.topic ORDER BY i.topic COLLATE "C") FROM update_interests i
+ JOIN update_topics t ON t.slug=i.topic AND t.enabled WHERE i.viewer_id=a.id),'[]'::jsonb))
+ FROM accounts a LEFT JOIN update_feed_preferences p ON p.viewer_id=a.id WHERE a.id=$1`
+
 func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
 		return err
 	}
+	reviewed := r.URL.Query().Get("receipt") == "1"
 	if r.Method == "GET" {
+		if reviewed {
+			return s.updatesResponse(w, r, owner, "SELECT jsonb_build_object('review',state,'catalog',"+`(SELECT coalesce(jsonb_agg(jsonb_build_object('id',slug,'label',label)
+ ORDER BY label,slug),'[]'::jsonb) FROM update_topics WHERE enabled)) FROM (`+updateInterestReview+") AS q(state)")
+		}
 		return s.updatesResponse(w, r, owner, `SELECT coalesce(jsonb_agg(topic ORDER BY topic),'[]'::jsonb)
  FROM update_interests JOIN update_topics ON slug=topic AND enabled WHERE viewer_id=$1`)
 	}
 	var in struct {
-		Topics *[]string `json:"topics"`
+		Topics   *[]string       `json:"topics"`
+		Expected json.RawMessage `json:"expected"`
 	}
 	if err = decode(w, r, &in); err != nil {
 		return err
 	}
+	if reviewed && len(in.Expected) == 0 {
+		return fail(400, "Review your current interests before saving.")
+	}
 	if in.Topics == nil || len(*in.Topics) > 25 || !validUpdatesTopicList(*in.Topics) {
 		return fail(400, "Provide up to 25 interest categories.")
+	}
+	if reviewed {
+		seen := make(map[string]bool, len(*in.Topics))
+		for _, id := range *in.Topics {
+			if seen[id] {
+				return fail(400, "Choose distinct interest categories.")
+			}
+			seen[id] = true
+		}
 	}
 	ctx := r.Context()
 	tx, err := s.db.BeginTx(ctx, nil)
@@ -252,23 +276,45 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 	if err != nil {
 		return err
 	}
+	if reviewed {
+		// Preserve the meaning and eligibility of the relevant categories until commit.
+		// Administrative changes to unrelated topics do not block other readers.
+		var held int
+		if err = tx.QueryRowContext(ctx, `SELECT count(*) FROM (SELECT t.slug FROM update_topics t WHERE
+ t.slug IN (SELECT jsonb_array_elements_text($2::jsonb) UNION SELECT i.topic FROM update_interests i WHERE i.viewer_id=$1)
+ ORDER BY t.slug FOR SHARE OF t) locked`, owner, string(requested)).Scan(&held); err != nil {
+			return err
+		}
+		var same bool
+		if err = tx.QueryRowContext(ctx, "SELECT state=$2::jsonb FROM ("+updateInterestReview+") AS q(state)", owner, string(in.Expected)).Scan(&same); err != nil {
+			return err
+		}
+		if !same {
+			return fail(http.StatusConflict, "Your interests changed. Review the current choices.")
+		}
+	}
 	var valid, changed bool
 	if err = tx.QueryRowContext(ctx, `WITH wanted AS (
   SELECT DISTINCT topic FROM jsonb_array_elements_text($2::jsonb) AS input(topic)
  ), existing AS (
-  SELECT topic FROM update_interests WHERE viewer_id=$1
+  SELECT i.topic FROM update_interests i WHERE i.viewer_id=$1 AND
+  (NOT $3::boolean OR EXISTS(SELECT 1 FROM update_topics t WHERE t.slug=i.topic AND t.enabled))
  ) SELECT NOT EXISTS(SELECT 1 FROM wanted w WHERE NOT EXISTS(
   SELECT 1 FROM update_topics t WHERE t.slug=w.topic AND t.enabled)),
   EXISTS((SELECT topic FROM wanted EXCEPT SELECT topic FROM existing)
-  UNION ALL (SELECT topic FROM existing EXCEPT SELECT topic FROM wanted))`, owner, string(requested)).Scan(&valid, &changed); err != nil {
+  UNION ALL (SELECT topic FROM existing EXCEPT SELECT topic FROM wanted))`, owner, string(requested), reviewed).Scan(&valid, &changed); err != nil {
 		return err
 	}
 	if !valid {
+		if reviewed {
+			return fail(http.StatusConflict, "The catalog changed. Review available interests.")
+		}
 		return fail(400, "Choose available interest categories.")
 	}
 	if changed {
 		if _, err = tx.ExecContext(ctx, `DELETE FROM update_interests WHERE viewer_id=$1
-  AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements_text($2::jsonb) AS input(topic) WHERE input.topic=update_interests.topic)`, owner, string(requested)); err != nil {
+  AND (NOT $3::boolean OR EXISTS(SELECT 1 FROM update_topics t WHERE t.slug=update_interests.topic AND t.enabled))
+  AND NOT EXISTS(SELECT 1 FROM jsonb_array_elements_text($2::jsonb) AS input(topic) WHERE input.topic=update_interests.topic)`, owner, string(requested), reviewed); err != nil {
 			return err
 		}
 		if _, err = tx.ExecContext(ctx, `INSERT INTO update_interests(viewer_id,topic)
@@ -283,8 +329,18 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 			return err
 		}
 	}
+	var receipt json.RawMessage
+	if reviewed {
+		if err = tx.QueryRowContext(ctx, updateInterestReview, owner).Scan(&receipt); err != nil {
+			return err
+		}
+	}
 	if err = tx.Commit(); err != nil {
 		return err
+	}
+	if reviewed {
+		respond(w, 200, receipt)
+		return nil
 	}
 	w.WriteHeader(204)
 	return nil

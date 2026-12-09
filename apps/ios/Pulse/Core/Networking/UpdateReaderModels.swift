@@ -87,7 +87,30 @@ struct UpdateRankControls:Codable,Equatable{
     }
 }
 struct UpdateRankControlsReceipt:Decodable{let preferences:UpdateRankControls;let resetApplied:Bool}
-struct UpdateTopic: Decodable, Identifiable { let id, label: String }
+struct UpdateTopic: Decodable, Identifiable {
+    let id, label: String
+    static func valid(_ slug:String)->Bool {
+        (1...48).contains(slug.utf8.count) && slug.utf8.allSatisfy{(48...57).contains($0) || (97...122).contains($0) || $0==45}
+    }
+}
+struct UpdateInterestReview:Codable,Equatable {
+    let viewerId:String,revision:Int64,topics:[String]
+    func checked(_ owner:String)throws->Self{
+        guard !owner.isEmpty,viewerId==owner,revision>=0,topics.count<=25,Array(Set(topics)).sorted()==topics,
+              topics.allSatisfy(UpdateTopic.valid) else{throw PulseAPIClient.Failure(kind:.validation,message:"Interest choices could not be confirmed.")}
+        return self
+    }
+}
+struct UpdateInterests:Decodable{
+    let catalog:[UpdateTopic],review:UpdateInterestReview
+    func checked(_ owner:String)throws->Self{
+        _ = try review.checked(owner)
+        let ids=Set(catalog.map(\.id))
+        guard ids.count==catalog.count,catalog.allSatisfy({UpdateTopic.valid($0.id) && !$0.label.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty}),
+              ids.isSuperset(of:review.topics) else{throw PulseAPIClient.Failure(kind:.validation,message:"Interest catalog could not be confirmed.")}
+        return self
+    }
+}
 
 struct UpdateDiscussion: Decodable {
     let viewerId,rootId:String

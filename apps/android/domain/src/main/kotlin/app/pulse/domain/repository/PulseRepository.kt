@@ -365,7 +365,7 @@ interface PulseRepository {
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> =
         Result.failure(IllegalStateException("Updates is unavailable."))
-    suspend fun writeUpdateInterests(topics: Set<String>): Result<Unit> =
+    suspend fun writeUpdateInterests(expected:app.pulse.protocol.UpdateInterestReview,topics:Set<String>):Result<app.pulse.protocol.UpdateInterestReview> =
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))

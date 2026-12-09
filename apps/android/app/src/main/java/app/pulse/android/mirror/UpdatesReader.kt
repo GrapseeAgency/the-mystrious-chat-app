@@ -630,27 +630,67 @@ private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSen
 
 @Composable
 private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit) {
-    val scope=rememberCoroutineScope();var catalog by remember{mutableStateOf<List<UpdateTopic>?>(null)}
-    var selected by remember{mutableStateOf(emptySet<String>())}; var problem by remember{mutableStateOf<String?>(null)}
-    var retry by remember{mutableIntStateOf(0)};var saving by remember{mutableStateOf(false)}
-    var stored by remember{mutableStateOf(emptySet<String>())}
-    LaunchedEffect(reader,retry){reader.readUpdateInterests().onSuccess{catalog=it.catalog;stored=it.selected;selected=it.selected;problem=null}.onFailure{problem="Topics are unavailable."}}
-    AlertDialog(onDismissRequest={if(!saving)onClose()},title={Text("Feed preferences")},text={
+    val scope=rememberCoroutineScope()
+    var loaded by remember(reader){mutableStateOf<UpdateInterests?>(null)}
+    var selected by remember(reader){mutableStateOf(emptySet<String>())}
+    var problem by remember(reader){mutableStateOf<String?>(null)}
+    var busy by remember(reader){mutableStateOf(false)};var stale by remember(reader){mutableStateOf(false)}
+    var confirm by remember(reader){mutableStateOf<InterestReviewAction?>(null)}
+    val dirty=loaded?.let{it.review.topics.toSet()!=selected}==true
+    fun load(){
+        if(busy)return
+        busy=true
+        scope.launch{
+            val result=reader.readUpdateInterests()
+            if(reader.attachmentSessionKey()==null)return@launch
+            busy=false
+            result.onSuccess{loaded=it;selected=it.review.topics.toSet();stale=false;problem=null}
+                .onFailure{problem="Couldn’t load current interests. Your selections haven’t been replaced."}
+        }
+    }
+    fun close(){if(!busy){if(dirty)confirm=InterestReviewAction.Discard else onClose()}}
+    fun save(){
+        val prior=loaded?.review ?: return
+        if(busy || stale || !dirty)return
+        busy=true
+        scope.launch{
+            val result=reader.writeUpdateInterests(prior,selected)
+            if(reader.attachmentSessionKey()==null)return@launch
+            busy=false
+            result.onSuccess{onSaved()}.onFailure{
+                stale=true
+                problem=if((it as? PulseApiException)?.status==409)"Interests or ranking settings changed elsewhere. Load the current choices to review them."
+                    else "The change wasn’t confirmed. Load current interests before trying again."
+            }
+        }
+    }
+    LaunchedEffect(reader){load()}
+    AlertDialog(onDismissRequest={close()},title={Text("Feed preferences")},text={
         Column {
-            TextButton(enabled=!saving && selected==stored,onClick=openSaved){Text("Open saved updates")}
-            TextButton(enabled=!saving && selected==stored,onClick=openControls){Text("Ranking and privacy")}
-            if(selected!=stored)Text("Save or cancel your interest changes before opening another page.",style=MaterialTheme.typography.bodySmall)
+            TextButton(enabled=!busy && !dirty,onClick=openSaved){Text("Open saved updates")}
+            TextButton(enabled=!busy && !dirty,onClick=openControls){Text("Ranking and privacy")}
+            if(dirty)Text("Save or cancel your interest changes before opening another page.",style=MaterialTheme.typography.bodySmall)
             Text("Your interests",style=MaterialTheme.typography.labelLarge)
-            problem?.let{Text(it)};if(catalog==null){if(problem==null)LinearProgressIndicator()else TextButton(onClick={retry++}){Text("Retry")}}
-            LazyColumn { items(catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
+            problem?.let{Text(it)}
+            if(busy)LinearProgressIndicator()
+            if(!busy && (stale || loaded==null))TextButton(onClick={if(dirty)confirm=InterestReviewAction.Reload else load()}){Text("Load current interests")}
+            LazyColumn { items(loaded?.catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
                 Checkbox(checked=t.id in selected,onCheckedChange={yes->selected=if(yes)selected+t.id else selected-t.id},
-                    enabled=!saving && (t.id in selected || selected.size<25));Text(t.label)
+                    enabled=!busy && !stale && (t.id in selected || selected.size<25));Text(t.label)
             } } }
         }
-    },dismissButton={TextButton(onClick=onClose,enabled=!saving){Text("Cancel")}},confirmButton={
-        TextButton(enabled=!saving && catalog!=null,onClick={saving=true;scope.launch{reader.writeUpdateInterests(selected).onSuccess{onSaved()}.onFailure{problem="Changes were not confirmed."};saving=false}}){Text("Save interests")}
+    },dismissButton={TextButton(onClick={close()},enabled=!busy){Text("Close")}},confirmButton={
+        TextButton(enabled=!busy && !stale && dirty,onClick={save()}){Text("Save interests")}
     })
+    confirm?.let{action->
+        val reload=action==InterestReviewAction.Reload
+        AlertDialog(onDismissRequest={confirm=null},title={Text(if(reload)"Load current interests?" else "Discard your changes?")},
+            text={Text(if(reload)"Local choices are replaced only if current interests load." else "Your unsaved choices won’t be applied.")},
+            dismissButton={TextButton(onClick={confirm=null}){Text("Keep editing")}},
+            confirmButton={TextButton(onClick={confirm=null;if(reload)load()else onClose()}){Text(if(reload)"Load current" else "Discard changes")}})
+    }
 }
+private enum class InterestReviewAction { Discard, Reload }
 private fun readUpdateSelection(context:android.content.Context,uri:Uri):Pair<ByteArray,String>{
     require(uri.scheme=="content")
     val output=java.io.ByteArrayOutputStream()
