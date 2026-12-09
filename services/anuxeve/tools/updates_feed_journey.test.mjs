@@ -286,7 +286,13 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
           media: [{ id: media.id, description: 'First description' }] },
       });
       assert.equal(draft.revision, 1);
+      assert.equal(draft.viewerId,camera.id);
+      await call(camera,'PUT','/draft',{expectedRevision:0,draft:{body:'must not overwrite',audience:'public'}},409);
+      const otherDraft=await call(viewer,'GET','/draft');
+      assert.equal(otherDraft.viewerId,viewer.id);assert.equal(otherDraft.draft,null);
       const restored = await call(camera, 'GET', '/draft');
+      assert.equal(restored.viewerId,camera.id);
+      assert.equal(restored.draft.body,'Photo with an editable description');
       assert.equal(restored.draft.media[0].id, media.id);
       assert.deepEqual(restored.unavailableMediaIds, []);
       const post = await publish(camera, restored.draft.body, {

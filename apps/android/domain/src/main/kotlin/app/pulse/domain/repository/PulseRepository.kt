@@ -366,9 +366,11 @@ interface PulseRepository {
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))
     suspend fun updateReport(post:String,reason:String):Result<Unit> = Result.failure(IllegalStateException("Report unavailable."))
+    suspend fun readUpdateDraft():Result<app.pulse.protocol.UpdateDraftWindow> = Result.failure(IllegalStateException("Draft unavailable."))
+    suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData):Result<app.pulse.protocol.UpdateDraftWindow> = Result.failure(IllegalStateException("Draft unavailable."))
     suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String):Result<String> = Result.failure(IllegalStateException("Upload unavailable."))
     suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget = app.pulse.protocol.UpdateTarget(),
-        media:List<app.pulse.protocol.UpdateAttachmentInput> = emptyList()): Result<String> =
+        media:List<app.pulse.protocol.UpdateAttachmentInput> = emptyList(), draft:app.pulse.protocol.UpdateDraftSettings=app.pulse.protocol.UpdateDraftSettings()): Result<String> =
         Result.failure(IllegalStateException("Updates is unavailable."))
 
     fun boundNativeCommunities(): PulseRepository? = null

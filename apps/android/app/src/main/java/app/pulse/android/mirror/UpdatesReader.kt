@@ -566,6 +566,38 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var queue by remember{mutableStateOf(emptyList<Pair<Uri,String>>())}
     var stageRetry by remember{mutableIntStateOf(0)}
     var stageFailed by remember{mutableStateOf(false)}
+    var draftRevision by remember{mutableStateOf<Long?>(null)}
+    var draftLanguage by remember{mutableStateOf<String?>(null)}
+    var draftTopics by remember{mutableStateOf(emptyList<String>())}
+    var missing by remember{mutableStateOf(emptySet<String>())}
+    var confirmRestore by remember{mutableStateOf(false)}
+    fun restoreDraft(){
+        if(working || frozen || queue.isNotEmpty())return
+        working=true
+        scope.launch{try {
+            val window=reader.readUpdateDraft().getOrThrow()
+            if(reader.attachmentSessionKey()==null)return@launch
+            val d=window.draft
+            if(d==null){error="No saved draft. Your current editor is unchanged."}
+            else{body=d.body;audience=d.audience.ifEmpty{"connections"};media=d.media.orEmpty()
+                draftRevision=window.revision;draftLanguage=d.language;draftTopics=d.topics.orEmpty();missing=window.unavailableMediaIds.toSet()
+                error=if(missing.isEmpty())"Saved draft restored." else "Remove or replace the unavailable attachments before saving or publishing."}
+        }catch(_:Exception){error="Draft unavailable. Your current editor is unchanged."}finally{working=false}}
+    }
+    fun saveDraft(){
+        if(working || frozen || queue.isNotEmpty())return
+        working=true
+        val value=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
+        scope.launch{try{
+            val latest=reader.readUpdateDraft().getOrThrow()
+            if(reader.attachmentSessionKey()==null)return@launch
+            if((draftRevision==null && latest.draft!=null) || (draftRevision!=null && latest.revision!=draftRevision)){
+                error="Another saved draft exists or changed. Your editor wasn’t overwritten. Load its latest version to replace these edits.";return@launch
+            }
+            val saved=reader.writeUpdateDraft(latest.revision,value).getOrThrow()
+            if(reader.attachmentSessionKey()!=null){draftRevision=saved.revision;missing=emptySet();error="Draft saved."}
+        }catch(_:Exception){error="Draft wasn’t confirmed. Your local edits are still here."}finally{working=false}}
+    }
     val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
         if(uris.size>8-media.size)error="Choose no more than "+(8-media.size)+" additional attachments."
         else {queue=uris.distinct().map{it to UUID.randomUUID().toString()};stageFailed=false;error=null}
@@ -584,27 +616,39 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         }
     }
     if(!foreground)return
+    if(confirmRestore)AlertDialog(onDismissRequest={confirmRestore=false},title={Text("Replace your current editor?")},
+        text={Text("Your unsaved changes will be replaced only if the saved draft is retrieved successfully.")},
+        dismissButton={TextButton(onClick={confirmRestore=false}){Text("Keep editing")}},
+        confirmButton={TextButton(onClick={confirmRestore=false;restoreDraft()}){Text("Load saved draft")}})
     AlertDialog(onDismissRequest={if(!working)onClose()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
-        Column(Modifier.verticalScroll(rememberScrollState())){if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen)
+        Column(Modifier.verticalScroll(rememberScrollState())){if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen&&!working)
+            if(target.kind==UpdatePublicationKind.Post){
+                Row{TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={if(body.isNotEmpty() || media.isNotEmpty())confirmRestore=true else restoreDraft()}){Text("Load saved draft")}
+                    TextButton(enabled=!working&&!frozen&&queue.isEmpty() && media.none{it.id in missing},onClick={saveDraft()}){Text("Save draft")}}
+            }
             if(target.kind!=UpdatePublicationKind.Repost){
                 TextButton(enabled=!working && !frozen && queue.isEmpty() && media.size<8,onClick={picker.launch(arrayOf("image/jpeg","image/png","video/mp4"))}){Text("Add photos or video")}
                 media.forEachIndexed{i,m->key(m.id){
+                    if(m.id in missing)Text("Unavailable attachment",color=MaterialTheme.colorScheme.error)
                     OutlinedTextField(m.description,{v->if(v.codePointCount(0,v.length)<=1000)media=media.map{if(it.id==m.id)it.copy(description=v)else it}},
-                        label={Text("Description for attachment "+(i+1))},enabled=!frozen)
-                    Row{TextButton(enabled=!frozen,onClick={media=media.filterNot{it.id==m.id}}){Text("Remove")}
-                        if(i>0)TextButton(enabled=!frozen,onClick={media=media.toMutableList().apply{add(i-1,removeAt(i))}}){Text("Move earlier")}}
+                        label={Text("Description for attachment "+(i+1))},enabled=!frozen&&!working)
+                    Row{TextButton(enabled=!frozen&&!working,onClick={media=media.filterNot{it.id==m.id}}){Text("Remove")}
+                        if(i>0)TextButton(enabled=!frozen&&!working,onClick={media=media.toMutableList().apply{add(i-1,removeAt(i))}}){Text("Move earlier")}}
                 }}
                 if(queue.isNotEmpty()){Text(if(stageFailed)"Upload paused." else "Uploading · "+queue.size+" remaining")
                     if(stageFailed)Row{TextButton(onClick={stageFailed=false;stageRetry++}){Text("Retry attachment")}
                         TextButton(onClick={queue=queue.drop(1);stageFailed=false;error=null}){Text("Remove attachment")}} }
             }
-            Row{listOf("connections","public").forEach{a->TextButton(enabled=!frozen,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
+            Row{listOf("connections","public").forEach{a->TextButton(enabled=!frozen&&!working,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
             error?.let{Text(it)}
         }
     },dismissButton={TextButton(onClick=onClose,enabled=!working){Text("Close")}},confirmButton={
-        TextButton(enabled=!working && queue.isEmpty() && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
+        TextButton(enabled=!working && queue.isEmpty() && media.none{it.id in missing} && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
             working=true;frozen=true
-            scope.launch{reader.publishTextUpdate(client,body,audience,target,media).onSuccess{onPosted()}.onFailure{error="Publication wasn’t confirmed. Retry sends the same update."};working=false}
+            scope.launch{reader.publishTextUpdate(client,body,audience,target,media,UpdateDraftSettings(draftRevision,draftLanguage,draftTopics)).onSuccess{onPosted()}.onFailure{
+                if((it as? PulseApiException)?.status==409 && it.message?.contains("Draft changed")==true){frozen=false;error="Draft changed on another device. Your edits are intact."}
+                else error="Publication wasn’t confirmed. Retry sends the same update."
+            };working=false}
         }){Text(if(frozen)"Retry" else if(target.kind==UpdatePublicationKind.Repost)"Repost" else "Post")}
     })
 }

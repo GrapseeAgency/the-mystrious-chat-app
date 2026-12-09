@@ -245,6 +245,20 @@ public struct PulseAPIClient: Sendable {
         let receipt=try decoder.decode(Receipt.self,from:raw)
         guard receipt.received,receipt.viewerId==userId,receipt.postId==post else{throw Failure(kind:.validation,message:"Report not confirmed.")}
     }
+    func readUpdateDraft()async throws -> UpdateDraftWindow{
+        let draft:UpdateDraftWindow=try await signedFreshRead("/api/v2/updates/draft")
+        return try draft.checked(userId)
+    }
+    func writeUpdateDraft(expected:Int64,data:UpdateDraftData)async throws->UpdateDraftWindow {
+        guard expected>=0,expected<Int64.max,data.valid else{throw Failure(kind:.validation,message:"Review your draft.")}
+        let d=try JSONSerialization.jsonObject(with:JSONEncoder().encode(data))
+        let raw=try await updatesPut("/api/v2/updates/draft",["expectedRevision":expected,"draft":d])
+        let r=try decoder.decode(UpdateDraftWindow.self,from:raw).checked(userId)
+        guard r.revision==expected+1,let saved=r.draft,saved.body==data.body,saved.audience==data.audience,
+              (saved.language ?? "")==(data.language ?? ""),(saved.media ?? [])==(data.media ?? []),(saved.topics ?? [])==(data.topics ?? []) else{
+            throw Failure(kind:.validation,message:"Saved draft was not confirmed.")
+        };return r
+    }
     func uploadUpdateAttachment(bytes:Data,mime:String,key:String) async throws -> String {
         guard !userId.isEmpty,authToken?.isEmpty==false,(1...10*1024*1024).contains(bytes.count),["image/jpeg","image/png","video/mp4"].contains(mime),
               Self.validUpdateId(key) else{throw Failure(kind:.validation,message:"Choose JPEG, PNG or MP4 up to 10 MiB.")}
@@ -259,7 +273,7 @@ public struct PulseAPIClient: Sendable {
         }
         return p.id
     }
-    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post),media:[UpdateAttachmentInput]=[]) async throws -> String {
+    func publishTextUpdate(clientId: String, body: String, audience: String, target: UpdateTarget = UpdateTarget(kind:.post),media:[UpdateAttachmentInput]=[],draft:UpdateDraftSettings=UpdateDraftSettings()) async throws -> String {
         guard !userId.isEmpty, authToken?.isEmpty == false, ["public","connections"].contains(audience) else {
             throw Failure(kind: .validation, message: "Review the audience before publishing.")
         }
@@ -267,6 +281,8 @@ public struct PulseAPIClient: Sendable {
               target.kind != .repost || media.isEmpty else{throw Failure(kind:.validation,message:"Review the attachments.")}
         var fields:[String:Any]=["clientId":clientId,"body":body,"kind":target.kind.rawValue,"audience":audience,
             "media":media.map{["id":$0.id,"description":$0.description]}]
+        if let revision=draft.revision{guard target.kind == .post,revision>0 else{throw Failure(kind:.validation,message:"Draft scope unavailable.")};fields["draftRevision"]=revision}
+        if let lang=draft.language,!lang.isEmpty{fields["language"]=lang};if !draft.topics.isEmpty{fields["topics"]=draft.topics}
         if target.kind != .post {
             guard let id=target.post,Self.validUpdateId(id) else{throw Failure(kind:.validation,message:"Update unavailable.")}
             fields[target.kind == .reply ? "parentId" : "originalId"]=id

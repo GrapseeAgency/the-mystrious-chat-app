@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
+scope=all
+if (( $# > 0 )); then
+  if [[ $# != 1 || "$1" != "--native-reader" ]]; then echo "Usage: $0 [--native-reader]" >&2; exit 2; fi
+  if [[ -n "${ANUXEVE_UPDATES_EXTERNAL_CASES:-}" || -n "${ANUXEVE_UPDATES_FEED_CASE_LAB_DIR:-}" ]]; then
+    echo "--native-reader cannot be combined with extra ranking benchmarks." >&2; exit 2
+  fi
+  scope=native-reader
+fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if [[ "$(id -u)" == "0" ]]; then
   echo "Run the disposable journey as an unprivileged user." >&2
@@ -54,6 +62,12 @@ timeout=110s
 if [[ -n "${ANUXEVE_UPDATES_FEED_CASE_LAB_DIR:-}" ]]; then
   pattern="${pattern%\)\$}|TestUpdatesFeedCaseReplayPostgres)$"
   timeout=200s
+fi
+if [[ "$scope" == native-reader ]]; then
+  pattern='^TestUpdatesNodeJourney$'
+  echo "Scope: native reader HTTP/media contract only; ranking, rollback and load acceptance are NOT being run."
+else
+  echo "Scope: full feed journey and ranking checks."
 fi
 "$go_bin" test -mod=readonly -count=1 -timeout="$timeout" -run "$pattern" -v . || result=$?
 leftover=$("$pgbin/psql" -XAt "$ANUXEVE_UPDATES_FAULT_LAB_DSN" \

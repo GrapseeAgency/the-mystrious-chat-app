@@ -506,6 +506,18 @@ class PulseApi(
         }
     }
 
+    suspend fun readUpdateDraft(owner:String):PulseResult<app.pulse.protocol.UpdateDraftWindow> =
+        get("/api/v2/updates/draft",fresh=true){PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),it).checked(owner)}
+    suspend fun writeUpdateDraft(owner:String,expected:Long,data:app.pulse.protocol.UpdateDraftData):PulseResult<app.pulse.protocol.UpdateDraftWindow>{
+        require(expected in 0 until Long.MAX_VALUE && data.valid())
+        val encoded=PulseJson.encodeToJsonElement(app.pulse.protocol.UpdateDraftData.serializer(),data)
+        return put("/api/v2/updates/draft",buildJsonObject{put("expectedRevision",expected);put("draft",encoded)}){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),raw).checked(owner).also {proof->
+                require(proof.revision==expected+1 && proof.draft?.let{it.body==data.body && it.audience==data.audience &&
+                    it.language.orEmpty()==data.language.orEmpty() && it.media.orEmpty()==data.media.orEmpty() && it.topics.orEmpty()==data.topics.orEmpty()}==true)
+            }
+        }
+    }
     suspend fun uploadUpdateAttachment(owner:String,bytes:ByteArray,mime:String,key:String):PulseResult<String>{
         require(bytes.size in 1..(10*1024*1024) && mime in setOf("image/jpeg","image/png","video/mp4") && Regex("[A-Za-z0-9_-]{16,96}").matches(key))
         val digest=java.security.MessageDigest.getInstance("SHA-256").digest(bytes).joinToString(""){"%02x".format(it.toInt() and 255)}
@@ -522,11 +534,14 @@ class PulseApi(
             }
         }catch(e:kotlinx.coroutines.CancellationException){throw e}catch(_:Exception){offlineFailure}
     }
-    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>): PulseResult<String> {
+    suspend fun publishTextUpdate(clientId: String, body: String, audience: String, target: app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): PulseResult<String> {
         require(audience in setOf("public","connections"))
         require(target.valid() && (target.kind!=app.pulse.protocol.UpdatePublicationKind.Repost || media.isEmpty()) &&
             media.size<=8 && media.distinctBy{it.id}.size==media.size && media.all{Regex("[A-Za-z0-9_-]{1,128}").matches(it.id) && it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description})
         return post("/api/v2/updates/posts", buildJsonObject {
+            draft.revision?.let{require(target.kind==app.pulse.protocol.UpdatePublicationKind.Post && it>0);put("draftRevision",it)}
+            draft.language?.takeIf{it.isNotEmpty()}?.let{put("language",it)}
+            if(draft.topics.isNotEmpty())put("topics",kotlinx.serialization.json.JsonArray(draft.topics.map(::JsonPrimitive)))
             put("media",kotlinx.serialization.json.JsonArray(media.map{m->buildJsonObject{put("id",m.id);put("description",m.description)}}))
             put("clientId",clientId); put("body",body); put("kind",target.kind.wire); put("audience",audience)
             if (target.kind == app.pulse.protocol.UpdatePublicationKind.Reply) put("parentId",requireNotNull(target.id))

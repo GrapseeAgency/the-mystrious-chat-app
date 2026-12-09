@@ -86,5 +86,20 @@ data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Pos
 }
 
 @Serializable data class UpdateAttachmentInput(val id:String,val description:String="")
+@Serializable data class UpdateDraftData(val body:String="",val audience:String="",val language:String?=null,val media:List<UpdateAttachmentInput>?=null,val topics:List<String>?=null){
+    fun valid():Boolean{
+        val attachments=media.orEmpty()
+        return body.codePointCount(0,body.length)<=5000 && '\u0000' !in body && audience in setOf("","public","connections") &&
+            (language.isNullOrEmpty() || Regex("[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}").matches(language)) &&
+            topics.orEmpty().size<=5 && topics.orEmpty().all{Regex("[a-z0-9-]{1,48}").matches(it)} &&
+            attachments.size<=8 && attachments.distinctBy{it.id}.size==attachments.size && attachments.all{updateID.matches(it.id) &&
+                it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description}
+    }
+}
+@Serializable data class UpdateDraftWindow(val viewerId:String,val revision:Long,val draft:UpdateDraftData?=null,val unavailableMediaIds:List<String> = emptyList()){
+    fun checked(owner:String):UpdateDraftWindow{require(viewerId==owner && revision>=0 && draft?.valid()!=false &&
+        unavailableMediaIds.size<=8 && unavailableMediaIds.all{id->draft?.media?.any{it.id==id}==true});return this}
+}
+data class UpdateDraftSettings(val revision:Long?=null,val language:String?=null,val topics:List<String> = emptyList())
 @Serializable data class UpdateUploadProof(val id:String,val mime:String,val viewerId:String,val clientId:String,val inputSha256:String)
 @Serializable data class UpdatePublication(val id: String, val replayed: Boolean)

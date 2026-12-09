@@ -72,7 +72,7 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	if r.Method == "GET" {
-		return s.updatesResponse(w, r, owner, `SELECT coalesce((
+		return s.updatesResponse(w, r, owner, `SELECT jsonb_build_object('viewerId',$1::text) || coalesce((
   SELECT jsonb_build_object('revision',d.revision,'draft',d.payload,
    'unavailableMediaIds',coalesce((
     SELECT jsonb_agg(missing.id ORDER BY missing.first_pos) FROM (
@@ -164,7 +164,7 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"revision": revision + 1, "draft": in.Draft})
+	respond(w, 200, map[string]any{"viewerId": owner, "revision": revision + 1, "draft": in.Draft, "unavailableMediaIds": []string{}})
 	return nil
 }
 

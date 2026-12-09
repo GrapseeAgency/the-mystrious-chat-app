@@ -11550,8 +11550,10 @@ class PulseRepositoryImpl constructor(
             override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
             override suspend fun updateReport(post:String,reason:String) = use{it.updateReport(owner,post,reason)}
             override suspend fun readProfileAvatar(subject:String?,path:String) = use{it.downloadReviewedProfileAvatar(owner,subject,path)}
+            override suspend fun readUpdateDraft()=use{it.readUpdateDraft(owner)}
+            override suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData)=use{it.writeUpdateDraft(owner,expected,data)}
             override suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String)=use{it.uploadUpdateAttachment(owner,bytes,mime,key)}
-            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target,media) }
+            override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): Result<String> = use { it.publishTextUpdate(clientId, body, audience,target,media,draft) }
         }
     }
 

@@ -456,6 +456,11 @@ private struct UpdateTextComposer: View {
     @State private var submission:Task<Void,Never>?
     @Environment(\.scenePhase) private var phase
     @State private var selecting=false
+    @State private var draftRevision:Int64?
+    @State private var draftLanguage:String?
+    @State private var draftTopics:[String]=[]
+    @State private var missing:Set<String>=[]
+    @State private var confirmRestore=false
     @State private var attachments:[UpdateAttachmentInput]=[]
     @State private var queue:[UpdateChosenFile]=[]
     @State private var stageFailed=false
@@ -463,11 +468,17 @@ private struct UpdateTextComposer: View {
     var body:some View{
         NavigationStack {Form{
             if target.kind != .repost {TextField("What would you like to share?",text:$bodyText,axis:.vertical).lineLimit(3...10).disabled(frozen)}
+            if target.kind == .post {
+                Button("Load saved draft"){if bodyText.isEmpty && attachments.isEmpty {readDraft()}else{confirmRestore=true}}
+                    .disabled(frozen || busy || !queue.isEmpty)
+                Button("Save draft",action:saveDraft).disabled(frozen || busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}))
+            }
             if target.kind != .repost{
                 Button("Add photos or video",systemImage:"photo.on.rectangle"){selecting=true}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
                 ForEach(attachments){item in
                     VStack(alignment:.leading){
                         let index=attachments.firstIndex(where:{$0.id==item.id}) ?? 0
+                        if missing.contains(item.id){Text("Unavailable attachment").foregroundStyle(.red)}
                         TextField("Description for attachment "+String(index+1),text:Binding(get:{attachments.first(where:{$0.id==item.id})?.description ?? ""},
                             set:{v in if v.unicodeScalars.count<=1000,let i=attachments.firstIndex(where:{$0.id==item.id}){attachments[i].description=v}})).disabled(frozen)
                         HStack{Button("Remove"){attachments.removeAll{$0.id==item.id}}.disabled(frozen)
@@ -482,9 +493,13 @@ private struct UpdateTextComposer: View {
             if let problem{Text(problem)}
         }.navigationTitle(target.title).toolbar{
             ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}.disabled(busy)}
-            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !queue.isEmpty || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
-        }}.interactiveDismissDisabled(busy).privacySensitive()
+            ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}) || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
+        }}.disabled(busy).interactiveDismissDisabled(busy).privacySensitive()
         .opacity(phase == .background ? 0 : 1).onDisappear{submission?.cancel()}
+        .alert("Replace your current editor?",isPresented:$confirmRestore){
+            Button("Keep editing",role:.cancel){}
+            Button("Load saved draft",action:readDraft)
+        }message:{Text("Unsaved changes are replaced only after the saved draft is retrieved.")}
         .fileImporter(isPresented:$selecting,allowedContentTypes:[.jpeg,.png,.mpeg4Movie],allowsMultipleSelection:true){ result in
             guard case .success(let urls)=result else{return}
             guard !frozen,queue.isEmpty,urls.count<=8-attachments.count else{problem="Choose up to eight attachments.";return}
@@ -504,14 +519,51 @@ private struct UpdateTextComposer: View {
             }catch{if !Task.isCancelled{stageFailed=true;problem="Attachment wasn’t confirmed. Retry uses the same upload identity, or remove it."}}
         }
     }
+    private func readDraft(){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,!frozen,queue.isEmpty,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        busy=true
+        submission=Task{@MainActor in defer{busy=false}
+            do{
+                let r=try await c.readUpdateDraft()
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                guard let d=r.draft else{problem="No saved draft. Your editor is unchanged.";return}
+                bodyText=d.body;audience=d.audience.isEmpty ? "connections" : d.audience;attachments=d.media ?? []
+                draftRevision=r.revision;draftLanguage=d.language;draftTopics=d.topics ?? [];missing=Set(r.unavailableMediaIds)
+                problem=missing.isEmpty ? "Saved draft restored." : "Remove or replace unavailable attachments before saving or publishing."
+            }catch{if !Task.isCancelled{problem="Draft unavailable. Your editor is unchanged."}}
+        }
+    }
+    private func saveDraft(){
+        let c=session.api,e=session.sessionGeneration
+        guard !busy,!frozen,queue.isEmpty,session.ownsForegroundSignIn(c,epoch:e) else{return}
+        let v=UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)
+        busy=true
+        submission=Task{@MainActor in defer{busy=false}
+            do{
+                let r=try await c.readUpdateDraft()
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                if (draftRevision==nil && r.draft != nil) || (draftRevision != nil && r.revision != draftRevision) {
+                    problem="Another saved draft exists or changed. Your editor wasn’t overwritten. Load its latest version to replace these edits.";return
+                }
+                let saved=try await c.writeUpdateDraft(expected:r.revision,data:v)
+                guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
+                draftRevision=saved.revision;missing=[];problem="Draft saved."
+            }catch{if !Task.isCancelled{problem="Draft wasn’t confirmed. Your local edits are still here."}}
+        }
+    }
     private func submit(){
         let client=session.api,epoch=session.sessionGeneration
         guard !busy,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
         frozen=true;busy=true
         submission=Task{@MainActor in defer{busy=false}
-            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments)
+            do{_ = try await client.publishTextUpdate(clientId:key,body:bodyText,audience:audience,target:target,media:attachments,draft:UpdateDraftSettings(revision:draftRevision,language:draftLanguage,topics:draftTopics))
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onPosted()
-            }catch{if !Task.isCancelled {problem="Publication wasn’t confirmed. Retry sends the same update."}}
+            }catch{if !Task.isCancelled {
+                let f=error as? PulseAPIClient.Failure
+                if f?.status == 409, f?.message?.contains("Draft changed")==true{frozen=false;problem="Draft changed on another device. Your edits are intact."}
+                else{problem="Publication wasn’t confirmed. Retry sends the same update."}
+            }}
         }
     }
 }

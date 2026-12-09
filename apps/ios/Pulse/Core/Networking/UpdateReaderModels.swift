@@ -97,5 +97,24 @@ struct UpdateTarget: Identifiable, Equatable {
 }
 
 struct UpdateAttachmentInput:Codable,Identifiable,Equatable {let id:String;var description:String=""}
+struct UpdateDraftData:Codable,Equatable{
+    let body,audience:String;var language:String?=nil;var media:[UpdateAttachmentInput]?=nil;var topics:[String]?=nil
+    var valid:Bool{
+        let m=media ?? [],t=topics ?? []
+        return body.unicodeScalars.count<=5000 && !body.utf8.contains(0) && ["","public","connections"].contains(audience) &&
+            ((language ?? "").isEmpty || language?.range(of:#"^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$"#,options:.regularExpression) != nil) &&
+            t.count<=5 && t.allSatisfy{$0.range(of:#"^[a-z0-9-]{1,48}$"#,options:.regularExpression) != nil} &&
+            m.count<=8 && Set(m.map(\.id)).count==m.count && m.allSatisfy{$0.id.updateIdentifier && $0.description.unicodeScalars.count<=1000 && !$0.description.utf8.contains(0)}
+    }
+}
+struct UpdateDraftWindow:Decodable{
+    let viewerId:String;let revision:Int64;let draft:UpdateDraftData?;let unavailableMediaIds:[String]
+    func checked(_ owner:String)throws->Self {
+        guard viewerId==owner,revision>=0,draft?.valid != false,unavailableMediaIds.count<=8,
+              unavailableMediaIds.allSatisfy({id in draft?.media?.contains(where:{$0.id==id})==true}) else{throw PulseAPIClient.Failure(kind:.validation,message:"Draft revision not confirmed.")}
+        return self
+    }
+}
+struct UpdateDraftSettings{var revision:Int64?=nil;var language:String?=nil;var topics:[String]=[]}
 struct UpdateUploadProof:Decodable {let id,mime,viewerId,clientId,inputSha256:String}
 struct UpdatePublication: Decodable { let id: String; let replayed: Bool }
