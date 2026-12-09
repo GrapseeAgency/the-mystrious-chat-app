@@ -28,6 +28,10 @@ struct UpdatesReaderView: View {
             }
         }.sheet(item:$sheet){chosen in
             switch chosen {
+            case .follow(let target): UpdatesFollowView(session:session,target:target){refresh in
+                sheet=nil
+                if refresh {places[.forYou]=nil;places[.following]=nil;savedReturn=savedReturn.map{UpdateWindow(lane:$0.lane)};change=UpdateReaderChange(kind:"follow")}
+            }
             case .activity: UpdatesActivityView(session:session)
             case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
             case .interests: UpdateInterestsSheet(session:session,openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
@@ -65,8 +69,8 @@ private struct UpdateOwnerTarget {
     var returnTo:String?=nil
 }
 private enum UpdateSheet: Identifiable {
-    case interests, controls, activity, compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, activity, follow(UpdateFollowTarget), compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -167,7 +171,11 @@ private struct UpdatesLaneView: View {
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
             let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
-            if fresh.kind=="owner" || (rankChoices && lane == .forYou) {
+            if fresh.kind=="follow" {
+                ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil
+                let retry=lane == .saved ? place : nil
+                load(retry ?? UpdateWindow(lane:lane),append:false)
+            } else if fresh.kind=="owner" || (rankChoices && lane == .forYou) {
                 ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)
             } else if rankChoices {error="Your For You settings were saved."}
             else if fresh.kind=="published"{error="Published."}
@@ -332,7 +340,11 @@ private struct UpdateArticle: View {
                     Button("Keep my place",systemImage:"bookmark"){keep()}
                     Button(note.saved ? "Unsave" : "Save privately"){act(.save,!note.saved)}
                     if !library{Button("Hide post"){act(.hide,true)}}
+                    if note.kind=="repost",note.author.id != author.id,note.author.id != session.api.userId{
+                        Button("Following options · "+note.author.name+" (reposted)"){open(.follow(UpdateFollowTarget(postId:note.id,authorId:note.author.id,role:"reposter")))}
+                    }
                     if author.id != session.api.userId {
+                        Button("Following options · "+author.name){open(.follow(UpdateFollowTarget(postId:note.id,authorId:author.id,role:"author")))}
                         if !library{Button("Mute "+author.name){onAuthor(UpdateAuthorAction(author:author,block:false))}}
                         Button("Block "+author.name){onAuthor(UpdateAuthorAction(author:author,block:true))}
                     }

@@ -197,6 +197,47 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.deepEqual(await call(owner,'GET',raceRoute),decision);
     });
 
+    await t.test('following from a post binds original and reposter, replays only the same result, and never grants audience access',async()=>{
+      const reader=await account('follow_reader'),peer=await account('follow_other'),writer=await account('follow_writer'),sharer=await account('follow_sharer');
+      const original=await publish(writer,'A public original'),privatePost=await publish(writer,'Private to connections',{audience:'connections'});
+      const repost=await publish(sharer,'',{kind:'repost',originalId:original.id});
+      const actPath=(author,post,role)=>link('/following/'+author.id,{post,role});
+      const path=actPath(writer,repost.id,'author'),sharePath=actPath(sharer,repost.id,'reposter');
+      const write=(who,url,expected,enabled,status=200)=>call(who,'PUT',url+'&review=1',{expected,enabled},status);
+      const card=await call(reader,'GET',path),prior=card.review;assert.equal(card.author.id,writer.id);
+      assert.deepEqual(prior,{viewerId:reader.id,authorId:writer.id,postId:repost.id,role:'author',relationship:'following',enabled:false,revision:0});
+      assert.equal((await call(reader,'GET',sharePath)).author.id,sharer.id);
+      await call(reader,'GET',actPath(sharer,repost.id,'author'),undefined,404);
+      await call(reader,'GET',actPath(writer,original.id,'reposter'),undefined,404);
+      await write(peer,path,prior,true,409);await write(reader,sharePath,prior,true,409);await write(reader,path,{...prior,revision:null},true,400);
+      const snap=await feed(reader,'for-you'),changed=await write(reader,path,prior,true);
+      assert.equal(changed.outcome,'changed');assert.deepEqual(changed.review,{...prior,enabled:true,revision:1});
+      await call(reader,'GET',link('/feed',{mode:'for-you',snapshot:snap.snapshot,after:0}),undefined,404);
+      assert.deepEqual(await write(reader,path,prior,true),{review:changed.review,outcome:'alreadyCurrent'}); // no second follow or generation
+      assert.deepEqual(rowIDs(await feed(reader,'following')),[original.id]);await call(reader,'GET','/posts/'+privatePost.id,undefined,404);
+      let fromSharer=(await call(reader,'GET',sharePath)).review;
+      await write(reader,sharePath,fromSharer,true);
+      assert.deepEqual(new Set(rowIDs(await feed(reader,'following'))),new Set([original.id,repost.id]));
+      await write(reader,path,changed.review,false,409); // different reviewed graph generation
+      let current=(await call(reader,'GET',path)).review;
+      const cleared=await write(reader,path,current,false);assert.equal(cleared.review.enabled,false);
+      await write(reader,path,prior,true,409); // a delayed earlier enable cannot undo a newer unfollow
+      assert.deepEqual(rowIDs(await feed(reader,'following')),[repost.id]);
+      await call(reader,'PUT','/following/'+writer.id,{enabled:true},204); // legacy writes invalidate a stale review
+      await write(reader,path,cleared.review,false,409);
+      current=(await call(reader,'GET',path)).review;
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:true},204);
+      await call(reader,'GET',path,undefined,404);await write(reader,path,current,false,404);assert.deepEqual((await feed(reader,'following')).items,[]);
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:false},204);
+      current=(await call(reader,'GET',path)).review;await request('POST','/api/v2/blocks/'+writer.id,{actor:reader,expected:200});
+      await write(reader,path,current,false,404);await request('DELETE','/api/v2/blocks/'+writer.id,{actor:reader,expected:200});
+      fromSharer=(await call(reader,'GET',sharePath)).review;
+      await call(sharer,'PUT','/posts/'+repost.id+'/restrict',undefined,204);
+      await write(reader,sharePath,fromSharer,false,404);await call(reader,'GET',sharePath,undefined,404);
+      assert.equal((await call(reader,'GET','/following')).items.some(i=>i.authorId===sharer.id),true);
+      assert.deepEqual((await call(peer,'GET','/following')).items,[]);
+    });
+
     await t.test('interest choices are owner-bound, reviewed together with the catalog and safe across concurrent editors',async()=>{
       const actor=await account('review_topics'),peer=await account('other_topics'),route='/interests?receipt=1';
       const {catalog,review:first}=await call(actor,'GET',route),other=(await call(peer,'GET',route)).review;

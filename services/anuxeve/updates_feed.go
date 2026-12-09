@@ -346,6 +346,9 @@ func (s *server) updatesInterests(w http.ResponseWriter, r *http.Request) error 
 	return nil
 }
 func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) error {
+	if strings.HasPrefix(r.URL.Path, updatesPath+"/following/") && r.URL.Query().Get("review") == "1" {
+		return s.updatesFollowReview(w, r)
+	}
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
 		return err
@@ -379,49 +382,42 @@ func (s *server) updatesRelationship(w http.ResponseWriter, r *http.Request) err
 	if err = validSession(ctx, tx, r, owner); err != nil {
 		return err
 	}
+	if table == "update_follows" {
+		if _, err = setUpdatesFollow(ctx, tx, owner, peer, *in.Enabled); err != nil {
+			return err
+		}
+		if err = tx.Commit(); err != nil {
+			return err
+		}
+		writeUpdatesRelationAck(w, r, owner, peer, *in.Enabled, false)
+		return nil
+	}
 	if *in.Enabled {
-		if table == "update_follows" {
-			var visible bool
-			if err = tx.QueryRowContext(ctx, "SELECT update_author_audience($1,$2,'public')", owner, peer).Scan(&visible); err != nil {
-				return err
-			}
-			if !visible {
-				return fail(404, "Account unavailable.")
-			}
-			var capped bool
-			if err = tx.QueryRowContext(ctx, "SELECT count(*)>=5000 AND NOT coalesce(bool_or(author_id=$2),false) FROM update_follows WHERE viewer_id=$1", owner, peer).Scan(&capped); err != nil {
-				return err
-			}
-			if capped {
-				return fail(409, "Following limit reached.")
-			}
-		} else {
-			// A retry may acknowledge the viewer's own existing setting.
-			// Creating a new mute must not distinguish an unavailable
-			// account from a nonexistent one through a foreign-key error.
-			var already, visible bool
-			if err = tx.QueryRowContext(ctx, `SELECT
+		// A retry may acknowledge the viewer's own existing setting.
+		// Creating a new mute must not distinguish an unavailable
+		// account from a nonexistent one through a foreign-key error.
+		var already, visible bool
+		if err = tx.QueryRowContext(ctx, `SELECT
  EXISTS(SELECT 1 FROM update_mutes WHERE viewer_id=$1 AND author_id=$2),
  update_author_audience($1,$2,'public')`, owner, peer).Scan(&already, &visible); err != nil {
+			return err
+		}
+		if already {
+			if err = tx.Commit(); err != nil {
 				return err
 			}
-			if already {
-				if err = tx.Commit(); err != nil {
-					return err
-				}
-				writeUpdatesRelationAck(w, r, owner, peer, true, true)
-				return nil
-			}
-			if !visible {
-				return fail(404, "Account unavailable.")
-			}
-			var capped bool
-			if err = tx.QueryRowContext(ctx, "SELECT count(*)>=5000 FROM update_mutes WHERE viewer_id=$1", owner).Scan(&capped); err != nil {
-				return err
-			}
-			if capped {
-				return fail(409, "Mute limit reached.")
-			}
+			writeUpdatesRelationAck(w, r, owner, peer, true, true)
+			return nil
+		}
+		if !visible {
+			return fail(404, "Account unavailable.")
+		}
+		var capped bool
+		if err = tx.QueryRowContext(ctx, "SELECT count(*)>=5000 FROM update_mutes WHERE viewer_id=$1", owner).Scan(&capped); err != nil {
+			return err
+		}
+		if capped {
+			return fail(409, "Mute limit reached.")
 		}
 		_, err = tx.ExecContext(ctx, "INSERT INTO "+table+"(viewer_id,author_id) VALUES($1,$2) ON CONFLICT DO NOTHING", owner, peer)
 	} else {

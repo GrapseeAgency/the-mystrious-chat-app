@@ -75,7 +75,9 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     key(reader, lane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
             compose={composeTarget=it},published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
-            didRestore={restoring=null},invalidateForYou={places.remove(UpdateLane.ForYou)},openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
+            didRestore={restoring=null},invalidateForYou={places.remove(UpdateLane.ForYou)},invalidateFollows={
+                places.remove(UpdateLane.ForYou);places.remove(UpdateLane.Following);savedReturn=savedReturn?.let{UpdateWindow(it.lane)}
+            },openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
     }
 }
 
@@ -85,7 +87,7 @@ private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,invalidateForYou:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -101,6 +103,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var report by remember { mutableStateOf<String?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
+    var reviewFollow by remember { mutableStateOf<UpdateFollowTarget?>(null) }
     var interests by remember { mutableStateOf(false) }
     var controls by remember { mutableStateOf(false) }
     var activity by remember { mutableStateOf(false) }
@@ -279,7 +282,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -304,6 +307,14 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             target.returnTo?.let{discussion=it}
         }}
     }
+    reviewFollow?.let{target->key(target){UpdatesFollowDialog(reader,target){refresh->
+        reviewFollow=null
+        if(refresh){invalidateFollows();++epoch;busy=false;mutating=false;undo=null;waiting=null;showFreshness=false
+            // Saved has a chronological anchor, not a ranked follow-graph cursor.
+            val position=if(lane==UpdateLane.Saved)place?.takeIf{it.anchor!=null} else null
+            load(position ?: UpdateWindow(lane),false)
+        }
+    }}}
     authorControl?.let { c->
         AlertDialog(onDismissRequest={if(!mutating)authorControl=null},
             title={Text((if(c.block)"Block " else "Mute ")+c.author.name+"?")},
@@ -322,7 +333,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,manage:(OwnerTarget)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -346,7 +357,11 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                     DropdownMenuItem(text={Text("Keep my place")},onClick={menu=false;mark()})
                     DropdownMenuItem(text={Text(if(n.saved)"Unsave" else "Save privately")},onClick={menu=false;act(UpdateSignal.Save,!n.saved)})
                     if(!library) DropdownMenuItem(text={Text("Hide post")},onClick={menu=false;act(UpdateSignal.Hide,true)})
+                    if(n.kind=="repost" && n.author.id!=author.id && n.author.id!=reader.viewerId){
+                        DropdownMenuItem(text={Text("Following options · "+n.author.name+" (reposted)")},onClick={menu=false;follow(UpdateFollowTarget(n.id,n.author.id,"reposter"))})
+                    }
                     if(author.id!=reader.viewerId){
+                        DropdownMenuItem(text={Text("Following options · "+author.name)},onClick={menu=false;follow(UpdateFollowTarget(n.id,author.id,"author"))})
                         if(!library) DropdownMenuItem(text={Text("Mute "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,false))})
                         DropdownMenuItem(text={Text("Block "+author.name)},onClick={menu=false;authorAction(AuthorControl(author,true))})
                     }

@@ -68,6 +68,26 @@ private fun UpdateNote.allowedProjection():Boolean {
 enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), Hide("hide"), NotInterested("not-interested") }
 @Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
 @Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)
+data class UpdateFollowTarget(val postId:String,val authorId:String,val role:String){
+    fun valid(owner:String)=owner.isNotBlank() && authorId!=owner && updateID.matches(authorId) && updateID.matches(postId) && role in setOf("author","reposter")
+}
+@Serializable data class UpdateFollowReview(val viewerId:String,val authorId:String,val postId:String,val role:String,val relationship:String,val enabled:Boolean,val revision:Long){
+    fun checked(owner:String,t:UpdateFollowTarget):UpdateFollowReview{
+        require(t.valid(owner) && viewerId==owner && authorId==t.authorId && postId==t.postId && role==t.role && relationship=="following" && revision>=0);return this
+    }
+}
+@Serializable data class UpdateFollowCard(val review:UpdateFollowReview,val author:UpdateAuthor){
+    fun checked(owner:String,t:UpdateFollowTarget):UpdateFollowCard{review.checked(owner,t);require(author.id==t.authorId);return this}
+}
+@Serializable data class UpdateFollowReceipt(val review:UpdateFollowReview,val outcome:String){
+    fun checked(owner:String,t:UpdateFollowTarget,expected:UpdateFollowReview,enabled:Boolean):UpdateFollowReview{
+        review.checked(owner,t);expected.checked(owner,t)
+        val changed=expected.enabled!=enabled
+        require(expected.revision<Long.MAX_VALUE && review.enabled==enabled && review.revision==expected.revision+(if(changed)1L else 0L) &&
+            (outcome=="alreadyCurrent" || (changed && outcome=="changed")))
+        return review
+    }
+}
 @Serializable data class UpdateRelationReceipt(val viewerId:String,val authorId:String,val relationship:String,val enabled:Boolean)
 private val updateLanguageTag=Regex("[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}")
 @Serializable data class UpdateRankControls(val viewerId:String,val revision:Long,val languages:List<String>,val learnFromActivity:Boolean,

@@ -11559,6 +11559,8 @@ class PulseRepositoryImpl constructor(
             override suspend fun readUpdates(window: app.pulse.protocol.UpdateWindow): Result<app.pulse.protocol.UpdatePage> = use { it.readUpdates(owner, window) }
             override suspend fun updatesWaiting(head:String) = use { it.updatesWaiting(owner,head) }
             override suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> = use { it.markUpdate(owner, post, signal, enabled) }
+            override suspend fun readUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget)=use{it.readUpdateFollow(owner,target)}
+            override suspend fun writeUpdateFollow(target:app.pulse.protocol.UpdateFollowTarget,expected:app.pulse.protocol.UpdateFollowReview,enabled:Boolean)=use{it.writeUpdateFollow(owner,target,expected,enabled)}
             override suspend fun muteUpdateAuthor(author:String,enabled:Boolean)=use{it.muteUpdateAuthor(owner,author,enabled)}
             override suspend fun blockUpdateAuthor(author:String):Result<Unit>{
                 if(author==owner || !Regex("[A-Za-z0-9_-]{1,128}").matches(author))return Result.failure(IllegalArgumentException("Choose a different account."))

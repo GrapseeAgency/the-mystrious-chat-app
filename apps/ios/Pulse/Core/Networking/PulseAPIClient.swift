@@ -364,6 +364,17 @@ public struct PulseAPIClient: Sendable {
         try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }
+    func readUpdateFollow(_ target:UpdateFollowTarget)async throws->UpdateFollowCard {
+        guard target.valid(userId) else{throw Failure(kind:.validation,message:"Updates author unavailable.")}
+        let v:UpdateFollowCard=try await signedFreshRead("/api/v2/updates/following/"+target.authorId+"?post="+target.postId+"&role="+target.role)
+        return try v.checked(userId,target)
+    }
+    func writeUpdateFollow(_ target:UpdateFollowTarget,expected:UpdateFollowReview,enabled:Bool)async throws->UpdateFollowReview{
+        _ = try expected.checked(userId,target)
+        let old=try JSONSerialization.jsonObject(with:JSONEncoder().encode(expected))
+        let data=try await updatesPut("/api/v2/updates/following/"+target.authorId+"?review=1&post="+target.postId+"&role="+target.role,["expected":old,"enabled":enabled])
+        return try decoder.decode(UpdateFollowReceipt.self,from:data).checked(userId,target,expected,enabled)
+    }
     func muteUpdateAuthor(_ author:String,enabled:Bool)async throws {
         guard author != userId,Self.validUpdateId(author) else{throw Failure(kind:.validation,message:"Choose another account.")}
         let d=try await updatesPut("/api/v2/updates/mutes/"+author+"?receipt=1",["enabled":enabled])

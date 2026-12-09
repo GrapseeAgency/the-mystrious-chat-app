@@ -74,6 +74,34 @@ struct UpdatePage: Decodable {
 enum UpdateSignal: String { case nod, save, hide, notInterested = "not-interested" }
 struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
 struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }
+struct UpdateFollowTarget{
+    let postId,authorId,role:String
+    func valid(_ owner:String)->Bool{!owner.isEmpty && authorId != owner && authorId.updateIdentifier && postId.updateIdentifier && ["author","reposter"].contains(role)}
+}
+struct UpdateFollowReview:Codable,Equatable{
+    let viewerId,authorId,postId,role,relationship:String
+    let enabled:Bool,revision:Int64
+    func checked(_ owner:String,_ t:UpdateFollowTarget)throws->Self{
+        guard t.valid(owner),viewerId==owner,authorId==t.authorId,postId==t.postId,role==t.role,relationship=="following",revision>=0 else{
+            throw PulseAPIClient.Failure(kind:.validation,message:"Updates follow state unavailable.")
+        };return self
+    }
+}
+struct UpdateFollowCard:Decodable{
+    let review:UpdateFollowReview,author:UpdateAuthor
+    func checked(_ owner:String,_ t:UpdateFollowTarget)throws->Self{
+        _ = try review.checked(owner,t);guard author.id==t.authorId else{throw PulseAPIClient.Failure(kind:.validation,message:"Updates author unavailable.")};return self
+    }
+}
+struct UpdateFollowReceipt:Decodable {
+    let review:UpdateFollowReview,outcome:String
+    func checked(_ owner:String,_ t:UpdateFollowTarget,_ expected:UpdateFollowReview,_ enabled:Bool)throws->UpdateFollowReview{
+        _ = try review.checked(owner,t);_ = try expected.checked(owner,t)
+        let changed=expected.enabled != enabled
+        guard expected.revision<Int64.max,review.enabled==enabled,review.revision==expected.revision+(changed ? 1 : 0),
+              outcome=="alreadyCurrent" || (changed && outcome=="changed") else{throw PulseAPIClient.Failure(kind:.validation,message:"Updates follow change was not confirmed.")};return review
+    }
+}
 struct UpdateRelationReceipt:Decodable {let viewerId,authorId,relationship:String;let enabled:Bool}
 struct UpdateRankControls:Codable,Equatable{
     let viewerId:String,revision:Int64

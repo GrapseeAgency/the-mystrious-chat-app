@@ -438,6 +438,18 @@ class PulseApi(
         }
     }
 
+    suspend fun readUpdateFollow(owner:String,t:app.pulse.protocol.UpdateFollowTarget):PulseResult<app.pulse.protocol.UpdateFollowCard>{
+        require(t.valid(owner))
+        return get("/api/v2/updates/following/"+t.authorId+"?post="+t.postId+"&role="+t.role,fresh=true){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateFollowCard.serializer(),raw).checked(owner,t)
+        }
+    }
+    suspend fun writeUpdateFollow(owner:String,t:app.pulse.protocol.UpdateFollowTarget,expected:app.pulse.protocol.UpdateFollowReview,enabled:Boolean):PulseResult<app.pulse.protocol.UpdateFollowReview>{
+        expected.checked(owner,t)
+        return put("/api/v2/updates/following/"+t.authorId+"?review=1&post="+t.postId+"&role="+t.role,buildJsonObject{
+            put("enabled",enabled);put("expected",PulseJson.encodeToJsonElement(app.pulse.protocol.UpdateFollowReview.serializer(),expected))
+        }){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateFollowReceipt.serializer(),raw).checked(owner,t,expected,enabled)}
+    }
     suspend fun muteUpdateAuthor(owner:String,author:String,enabled:Boolean):PulseResult<Unit> {
         require(author!=owner && Regex("[A-Za-z0-9_-]{1,128}").matches(author))
         return put("/api/v2/updates/mutes/$author?receipt=1",buildJsonObject{put("enabled",enabled)}) {
