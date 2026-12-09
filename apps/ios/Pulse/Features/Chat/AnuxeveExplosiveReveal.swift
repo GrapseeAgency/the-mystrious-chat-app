@@ -73,7 +73,8 @@ struct AnuxeveExplosiveReveal: View {
                         } ?? 1
                         ExplosiveLetterField(page: page, order: order, gathered: gathered, fraction: fraction,
                                              active: active, gentle: intensity == .gentle, strokeAt:strokeAt, mayStamp:mayStamp) { index in
-                            guard active, pageIndex == renderedPage, pass == renderedPass, !reading else { return }
+                            guard active, opened, indexedText == content, pageIndex == renderedPage, pass == renderedPass, !reading,
+                                  order.contains(index) else { return }
                             if gatheredByPage[renderedPage, default: []].insert(index).inserted {
                                 strokeAt = mayStamp ? ProcessInfo.processInfo.systemUptime : nil
                             }
@@ -86,7 +87,7 @@ struct AnuxeveExplosiveReveal: View {
                     if flightStart == nil || reduced {
                         Text("Tap a letter or drag it to the tray.").font(.caption)
                         action("Gather the rest of this page") {
-                            guard pageIndex == renderedPage, pass == renderedPass else { return }
+                            guard active, opened, !reading, indexedText == content, pageIndex == renderedPage, pass == renderedPass else { return }
                             gatheredByPage[renderedPage] = Set(order)
                         }
                     }
@@ -193,6 +194,8 @@ private struct ExplosiveLetterField: View {
     @Environment(\.dynamicTypeSize) private var textSize
     @ScaledMetric(relativeTo: .subheadline) private var rowHeight: CGFloat = 46
     @ScaledMetric(relativeTo: .caption2) private var trayHeight: CGFloat = 48
+    @State private var pointerOwner: Int?
+    @State private var overTray = false
     private var columns: Int { textSize.isAccessibilitySize ? 2 : 3 }
 
     var body: some View {
@@ -207,8 +210,8 @@ private struct ExplosiveLetterField: View {
                     .allowsHitTesting(false)
                     .accessibilityHidden(true)
                 RoundedRectangle(cornerRadius: 10)
-                    .fill(.primary.opacity(0.055))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised ? 1 : 0.28), lineWidth: raised ? 2 : 1))
+                    .fill(.primary.opacity(overTray ? 0.13 : 0.055))
+                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(raised || overTray ? 1 : 0.28), lineWidth: raised || overTray ? 2 : 1))
                     .overlay {
                         ViewThatFits(in: .horizontal) {
                             if !raised && !textSize.isAccessibilitySize {
@@ -232,8 +235,20 @@ private struct ExplosiveLetterField: View {
                         let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
                         let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
                             + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
-                        ExplosiveLetter(letter: String(page[index]), tileWidth: tileWidth, tileHeight: rowHeight,
-                            ready: active && fraction >= 1, tray: tray, flare: flare, gather: { gather(index) })
+                        let cell = CGRect(x:x,y:y,width:tileWidth,height:rowHeight)
+                        ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
+                            tray:tray, flare:flare, claim: {
+                                guard pointerOwner == nil || pointerOwner == index else { return false }
+                                pointerOwner = index
+                                return true
+                            }, hover: { inside in
+                                if pointerOwner == index { overTray = inside }
+                            }, release: {
+                                if pointerOwner == index { pointerOwner = nil; overTray = false }
+                            }, gather: {
+                                if pointerOwner == nil || pointerOwner == index { gather(index) }
+                            })
+                            .zIndex(pointerOwner == index ? 1 : 0)
                             .scaleEffect(1 + 0.06 * flare)
                             .rotationEffect(.degrees(Double(pose.z) * 44 * (gentle ? 0.32 : 0.74)))
                             .position(
@@ -250,7 +265,7 @@ private struct ExplosiveLetterField: View {
     }
 
     private var trayLabel:some View {
-        Text("COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3)
+        Text(overTray ? "RELEASE TO GATHER" : "COLLECT LETTERS").font(.caption2.weight(.semibold)).tracking(1.3)
     }
 
     private static func pose(index: Int, fraction: Double) -> (x: CGFloat, y: CGFloat, z: CGFloat) {
@@ -268,38 +283,72 @@ private struct ExplosiveLetterField: View {
 
 private struct ExplosiveLetter: View {
     let letter: String
-    let tileWidth: CGFloat
-    let tileHeight: CGFloat
+    let cell: CGRect
     let ready: Bool
     let tray: CGRect
     let flare: CGFloat
+    let claim: () -> Bool
+    let hover: (Bool) -> Void
+    let release: () -> Void
     let gather: () -> Void
-    @GestureState private var drag: CGSize = .zero
+    @GestureState private var down = false
+    @State private var attempted = false
+    @State private var ownsDrag = false
+    @State private var drag: CGSize = .zero
+    @State private var ignoreTapUntil: TimeInterval = 0
 
     var body: some View {
-        Button(action: gather) {
+        Button {
+            if ready && !attempted && ProcessInfo.processInfo.systemUptime >= ignoreTapUntil { gather() }
+        } label: {
             Text(letter)
                 .font(.system(.subheadline, design: .serif, weight: .medium))
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)
-                .frame(minWidth: min(34, tileWidth), minHeight: 32)
+                .frame(minWidth: min(34, cell.width), minHeight: 32)
                 .background(RoundedRectangle(cornerRadius: 8).fill(
                     LinearGradient(colors: [.primary.opacity(0.15 + 0.08 * Double(flare)), .primary.opacity(0.05)],
                                    startPoint: .top, endPoint: .bottom)))
                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(.primary.opacity(0.26 + 0.18 * Double(flare))))
-                .frame(width: tileWidth, height: tileHeight)
+                .frame(width: cell.width, height: cell.height)
+                .offset(drag)
+                .frame(width: cell.width, height: cell.height)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("Gather " + letter))
         .disabled(!ready)
-        .offset(drag)
         .simultaneousGesture(DragGesture(minimumDistance: 8, coordinateSpace: .named("anuxeve-letter-tray"))
-            .updating($drag) { value, state, _ in
-                if ready { state = value.translation }
+            .updating($down) { _, held, _ in held = true }
+            .onChanged { value in
+                guard ready else {return}
+                if !attempted { attempted = true; ownsDrag = claim() }
+                guard ownsDrag else {return}
+                drag = CGSize(width:min(max(value.translation.width, -cell.minX), tray.maxX-cell.maxX),
+                              height:min(max(value.translation.height, -cell.minY), tray.maxY-cell.maxY))
+                hover(tray.contains(value.location))
             }
-            .onEnded { if ready && tray.contains($0.location) { gather() } })
+            .onEnded { value in
+                if ready && ownsDrag && tray.contains(value.location) { gather() }
+                finishTouch()
+            })
+        .onChange(of: down) { _, pressed in if !pressed { finishTouch() } }
+        .onChange(of: cell) { _, _ in cancelUntilLift() }
+        .onChange(of: tray) { _, _ in cancelUntilLift() }
+        .onDisappear { finishTouch() }
     }
+
+    private func cancelUntilLift() {
+        if ownsDrag { release() }
+        ownsDrag = false; drag = .zero
+    }
+
+    private func finishTouch() {
+        if attempted { ignoreTapUntil = ProcessInfo.processInfo.systemUptime + 0.2 }
+        cancelUntilLift()
+        attempted = false
+    }
+
 }
 
 /// Editable, local vector artwork. The curves are engraved guides, not particles or emoji.
