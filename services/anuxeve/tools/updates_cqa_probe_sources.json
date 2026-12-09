@@ -1,0 +1,68 @@
+{
+  "revisions": {
+    "cqadupstack": "e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c",
+    "cqadupstack-qrels": "13595a9f221256a9a21e91c8b0fed3563382b6a7"
+  },
+  "sources": {
+    "english": {
+      "corpus": {
+        "filename": "english.corpus.parquet",
+        "sha256": "1b8a14acc4a2e100f1838c33dbe8e928101e4169f7c5976f09b3980fbb078ece",
+        "size": 12417951,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/english/corpus/corpus-00000-of-00001.parquet"
+      },
+      "qrels": {
+        "filename": "english.qrels.tsv",
+        "sha256": "d9377c26abd502f470a5ff331e36209662fc5d091fe824201e663620b5434b6a",
+        "size": 58782,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/english/test.tsv"
+      },
+      "queries": {
+        "filename": "english.queries.parquet",
+        "sha256": "350f89d64998c55ac9c76162a4a49ec46495616ad1a639d94cb050d7a1f49271",
+        "size": 68095,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/english/queries/queries-00000-of-00001.parquet"
+      }
+    },
+    "gaming": {
+      "corpus": {
+        "filename": "gaming.corpus.parquet",
+        "sha256": "ef92a072759e33f928359eb8effe78b8f9974f5f56773d61b644cec6fa9c1809",
+        "size": 14156689,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/gaming/corpus/corpus-00000-of-00001.parquet"
+      },
+      "qrels": {
+        "filename": "gaming.qrels.tsv",
+        "sha256": "a39736b2be1cf8922ed3a7c56017c02a5492131cc75156d77c6c3825124ba4dc",
+        "size": 35653,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/gaming/test.tsv"
+      },
+      "queries": {
+        "filename": "gaming.queries.parquet",
+        "sha256": "f1b84faced354806826860e6a16d93ecf0bd3225841ab2242dcea33d84c935f7",
+        "size": 70040,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/gaming/queries/queries-00000-of-00001.parquet"
+      }
+    },
+    "programmers": {
+      "corpus": {
+        "filename": "programmers.corpus.parquet",
+        "sha256": "b8eefa212252fe5af6ee72ba530df053740ff30c2c0bea77089f8a9271e94f75",
+        "size": 20111039,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/programmers/corpus/corpus-00000-of-00001.parquet"
+      },
+      "qrels": {
+        "filename": "programmers.qrels.tsv",
+        "sha256": "ed69afa873c64d34298792d694c82c4293e4b7e3c6ea3edc7a73662d4b0cba76",
+        "size": 27053,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack-qrels/resolve/13595a9f221256a9a21e91c8b0fed3563382b6a7/programmers/test.tsv"
+      },
+      "queries": {
+        "filename": "programmers.queries.parquet",
+        "sha256": "106ba4777034ccec608a623ac93b5cfad63d89effc64d0528759ea94e276345d",
+        "size": 41633,
+        "url": "https://huggingface.co/datasets/BeIR/cqadupstack/resolve/e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c/programmers/queries/queries-00000-of-00001.parquet"
+      }
+    }
+  }
+}

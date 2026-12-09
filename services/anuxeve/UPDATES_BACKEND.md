@@ -235,6 +235,44 @@ go test -mod=readonly -count=1 -timeout=100s -run '^TestUpdatesPostgresFaultReco
 
 A real subprocess is killed after it acquires an embedding lease. With the real-lease flag it waits out the full lease; the fast path advances only the synthetic fixture's expiry. The case exercises a slow loopback inference endpoint, a locked rich-ranking table, and an audience change during inference. It then exercises 80 concurrent authenticated reads across the old snapshot, direct post, media, search, and overloaded refresh endpoints. The reported latency is a local fault-lab observation, not a production capacity claim.
 
+## External ranking relevance probe
+
+This is a rank-only proxy, not proof of personalized-feed relevance or a
+promotion artifact. The [CQADupStack authors](https://github.com/D1Doris/CQADupStack)
+document community duplicate judgments. The [BEIR dataset and its license](https://huggingface.co/datasets/BeIR/cqadupstack)
+and [published qrels](https://huggingface.co/datasets/BeIR/cqadupstack-qrels)
+provide the pinned domain files. Copy the checked-in
+`tools/updates_cqa_probe_sources.json` into a private inputs directory as
+`manifest.json` and fetch each listed URL to the corresponding filename. Keep
+the attribution and do not publish the prepared corpus or any query/post
+content through Anuxeve.
+
+With Python 3.11+ and PyArrow in the local research environment:
+
+```sh
+python tools/prepare_updates_cqa_probe.py INPUTS PRIVATE_CASES.json
+ANUXEVE_UPDATES_EXTERNAL_CASES="$(realpath PRIVATE_CASES.json)" bash tools/run_updates_feed_journey.sh
+```
+
+The preparer hashes the inputs and chooses fixed cases from the published
+test split. Each isolated reader receives 32 difficult and 32 fixed
+same-community distractors plus the known matches. The rules and one frozen
+experimental keyword-weight model see the same output from the production SQL
+and use the same page assembly. Freshness is held constant, and no real author
+or viewer IDs are imported. Unjudged posts are not declared irrelevant. Since
+known matches are deliberately included in the case inventory, visibility in
+that pool is not an open-corpus recall measurement.
+
+The Dec 9 sandbox run on base `b89009a08f65371e64a643be4c1c2b80d7ab5425`
+used 36 cases (12 each from English, Gaming, and Programmers), 49 known
+duplicates, and input SHA-256
+`0184f680201dfc5568369d076fe0a73f7d26cc933b5cfcab86df12ff9b9f9736`.
+Both arms surfaced a known duplicate in the first ten on 10/36 cases:
+3/12 English, 4/12 Gaming, 3/12 Programmers. Mean reciprocal rank at ten
+was 0.0947 for the rules and 0.0997 for the experimental ranker. The result
+does not justify promotion. A representative, independently judged home-feed
+holdout, real cohort coverage, and load evidence remain separate requirements.
+
 ## Optional live ranker permit
 
 For an approved model rollout, `ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE` names an operator-controlled local file, never in user-writable storage. It contains the exact rollout ID and full approved model SHA-256 on separate newline-terminated lines. Change it atomically on every replica. The service checks once a second; missing or incorrect content fails closed and approval expires after three seconds if checks stall. Removing it prevents new learned snapshots and withdraws learned pages from continuation, resume, reuse, and impression receipts. Readers can refresh into the rules feed; already-admitted requests may finish. Following and Saved are unaffected. No HTTP administration or direct configuration change occurs. Leaving the path unset preserves the previous behavior; the permit does not activate a rollout by itself.
