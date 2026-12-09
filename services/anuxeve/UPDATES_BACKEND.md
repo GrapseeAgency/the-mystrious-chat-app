@@ -770,6 +770,16 @@ cannot support a combined release decision. This is a consistency check,
 not an attestation: the reviewer still verifies replay and build
 provenance independently.
 
+The coordinator shares only `reviewer/open-ballot.html` and each
+reviewer's assigned code. The self-contained ballot works offline, shows
+one pair at a time with no ranker names, and exports the exact ballot
+format expected by the scorer. Reviewers can download a draft and
+resume by importing it into the same packet. The page sends nothing,
+does not require an account or terminal, and enables final export
+only after every case is answered. Give reviewers the same instructions
+and ask them to return only the completed JSON ballot independently.
+Keep the custodian key and blind assignment separate.
+
 The gate recomputes the blind result from the full frozen roster. It
 also requires at least three recent, non-overlapping 20-minute
 staging windows, at least 100 attempts per required cohort per window,

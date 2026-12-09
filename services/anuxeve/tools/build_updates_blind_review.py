@@ -148,6 +148,17 @@ def make_review(material_raw, capture_raw):
     return packet, key, template
 
 
+def make_offline_ballot(packet_raw):
+    # Treat post text as data. A literal '</script>' must not terminate the
+    # JSON element, and the HTML renderer only inserts text via textContent.
+    body = encode({"packet": read_json(packet_raw.decode()), "packet_sha256": digest(packet_raw)})
+    body = body.replace(b"<", b"\\u003c")
+    source = Path(__file__).with_name("updates_blind_ballot.html").read_bytes()
+    placeholder = b"__REVIEW_DATA__"
+    require(source.count(placeholder) == 1, "invalid offline ballot template")
+    return source.replace(placeholder, body, 1)
+
+
 def write_bundle(root, packet, key, template):
     # No overwrites, no automatic sharing, restrictive local permissions.
     root.mkdir(mode=0o700)
@@ -156,6 +167,7 @@ def write_bundle(root, packet, key, template):
             (root / directory).mkdir(mode=0o700)
         for relative, raw in (("reviewer/packet.json", packet),
                               ("reviewer/response-template.json", encode(template)),
+                              ("reviewer/open-ballot.html", make_offline_ballot(packet)),
                               ("custodian/key.json", encode(key))):
             target = root / relative
             fd = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)

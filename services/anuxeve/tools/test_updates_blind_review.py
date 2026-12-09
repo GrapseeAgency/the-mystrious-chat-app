@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from build_updates_blind_review import digest, encode, make_review, score_review, write_bundle
+from build_updates_blind_review import digest, encode, make_offline_ballot, make_review, score_review, write_bundle
 
 
 def fixture(*, controls=False, identical=False, diagnostic=False):
@@ -88,6 +88,19 @@ class BlindReviewTest(unittest.TestCase):
         self.assertEqual(report["votes"], {"tie": 1})
         self.assertEqual(report["case_leads_excluding_controls"], {"no_clear_preference": 1})
 
+    def test_offline_ballot_does_not_embed_answer_key_or_interpret_post_markup(self):
+        packet, key, _ = make_review(*fixture())
+        decoded = json.loads(packet)
+        next(iter(decoded["cases"][0]["cards"].values()))["text"] = "</script><img src=x onerror=alert(1)>"
+        packet = encode(decoded)
+        html = make_offline_ballot(packet)
+        self.assertNotIn(b"<img src", html)
+        payload = html.split(b'id="review-data">', 1)[1].split(b"</script>", 1)[0]
+        self.assertEqual(json.loads(payload), {"packet": decoded, "packet_sha256": digest(packet)})
+        self.assertNotIn(b"experimental-secret", html)
+        self.assertNotIn(key["capture_sha256"].encode(), html)
+        self.assertIn(b"default-src 'none'", html)
+
     def test_output_restricts_key_and_refuses_overwrite(self):
         packet, key, template = make_review(*fixture())
         with tempfile.TemporaryDirectory() as d:
@@ -96,6 +109,8 @@ class BlindReviewTest(unittest.TestCase):
             self.assertEqual((root / "custodian/key.json").stat().st_mode & 0o777, 0o600)
             self.assertEqual((root / "reviewer/packet.json").read_bytes(), packet)
             self.assertFalse((root / "reviewer/key.json").exists())
+            self.assertEqual((root / "reviewer/open-ballot.html").read_bytes(), make_offline_ballot(packet))
+            self.assertEqual((root / "reviewer/open-ballot.html").stat().st_mode & 0o777, 0o600)
             with self.assertRaises(FileExistsError):
                 write_bundle(root, packet, key, template)
 

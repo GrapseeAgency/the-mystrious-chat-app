@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Blind feed review</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body{max-width:70rem;margin:0 auto;padding:1rem}
+section,fieldset{border:1px solid GrayText;border-radius:.6rem;padding:.8rem;margin:.5rem 0;min-width:0}
+#feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}
+ol{padding-inline-start:1.7rem}li{padding:.4rem .1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+small{display:block;color:GrayText}button,input{font:inherit;margin:.25rem;padding:.25rem}
+#choices label{display:inline-block;margin-inline-end:1rem}
+</style>
+<main>
+<h1>Blind feed review</h1>
+<p>Compare the first posts in both feeds for the reader’s goal. Consider usefulness, variety, and unnecessary repeats. Choose “Tie” if both work equally well, or “Neither” if neither works. Work independently and don’t try to identify the ranker.</p>
+<label>Assigned reviewer code <input id="code" autocomplete="off" maxlength="128" spellcheck="false"></label>
+<p id="progress" aria-live="polite"></p>
+<h2 id="prompt" tabindex="-1"></h2>
+<div id="feeds"></div>
+<fieldset id="choices"><legend>Which feed better serves this reader?</legend></fieldset>
+<button id="previous" type="button">Previous case</button>
+<button id="next" type="button">Next case</button>
+<button id="unanswered" type="button">Next unanswered</button>
+<hr>
+<button id="draft" type="button">Download draft</button>
+<label>Resume from a draft <input id="resume" type="file" accept=".json,application/json"></label>
+<button id="complete" type="button">Download completed ballot</button>
+<p id="status" role="status">Nothing is sent automatically. Return only your completed ballot to the review coordinator.</p>
+</main>
+<script type="application/json" id="review-data">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const {packet, packet_sha256} = JSON.parse(document.getElementById("review-data").textContent);
+const q = id => document.getElementById(id);
+const element = (tag, content) => {
+  const node = document.createElement(tag);
+  if (content !== undefined) node.textContent = content;
+  return node;
+};
+const options = {A:"Feed A", B:"Feed B", tie:"Tie", neither:"Neither"};
+const entries = new Map(packet.cases.map(c => [c.case, null]));
+const valid = value => Object.hasOwn(options, value);
+const activeCode = () => q("code").value.trim();
+const codeOK = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
+let index = 0;
+function progress() {
+  const done = [...entries.values()].filter(value => value !== null).length;
+  q("progress").textContent = "Case "+(index+1)+" of "+entries.size+" · "+done+" answered";
+  q("complete").disabled = done !== entries.size || !codeOK(activeCode());
+  q("draft").disabled = !codeOK(activeCode());
+  q("unanswered").disabled = done === entries.size;
+}
+function render(moveFocus=false) {
+  const current = packet.cases[index];
+  q("prompt").textContent = current.intent;
+  q("feeds").replaceChildren(...["A","B"].map(side => {
+    const section = element("section"), list = element("ol");
+    section.append(element("h3","Feed "+side),list);
+    for (const id of current[side]) {
+      const card = current.cards[id], item = element("li",card.text);
+      item.append(element("small",card.attribution));
+      list.append(item);
+    }
+    return section;
+  }));
+  q("choices").replaceChildren(element("legend","Which feed better serves this reader?"));
+  for (const [value,title] of Object.entries(options)) {
+    const label = element("label"), input = element("input");
+    input.type="radio"; input.name="choice"; input.value=value;
+    input.checked=entries.get(current.case)===value;
+    input.onchange=() => { entries.set(current.case,value); progress(); };
+    label.append(input,document.createTextNode(title));
+    q("choices").append(label);
+  }
+  q("previous").disabled=index===0;
+  q("next").disabled=index===entries.size-1;
+  progress();
+  if (moveFocus) q("prompt").focus();
+}
+q("code").oninput=progress;
+q("previous").onclick=() => { if (index>0) { index--; render(true); } };
+q("next").onclick=() => { if (index+1<entries.size) { index++; render(true); } };
+q("unanswered").onclick=() => {
+  for (let n=1;n<=entries.size;n++) {
+    const candidate=(index+n)%entries.size;
+    if (entries.get(packet.cases[candidate].case)===null) {
+      index=candidate; render(true); return;
+    }
+  }
+};
+function save(draft) {
+  const reviewer_code=activeCode();
+  if (!codeOK(reviewer_code) || (!draft && [...entries.values()].some(v=>v===null))) return;
+  const data={packet_sha256,reviewer_code,choices:Object.fromEntries(entries)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
+  const download=element("a");
+  download.href=url; download.download=draft?"review-draft.json":"review-ballot.json";
+  download.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  q("status").textContent=draft?"Draft downloaded. Keep it private until you resume.":"Ballot downloaded. Send it to the coordinator; this page sends nothing.";
+}
+q("draft").onclick=()=>save(true);
+q("complete").onclick=()=>save(false);
+q("resume").onchange=async event=>{
+  try {
+    const file=event.target.files[0];
+    if (!file || file.size>65536) throw Error();
+    const data=JSON.parse(await file.text());
+    const expectedCode=activeCode();
+    if (data.packet_sha256!==packet_sha256 || !codeOK(data.reviewer_code) ||
+        (expectedCode && expectedCode!==data.reviewer_code) ||
+        !data.choices || Object.keys(data.choices).length!==entries.size ||
+        [...entries.keys()].some(id=>!Object.hasOwn(data.choices,id) ||
+          !(data.choices[id]===null || valid(data.choices[id])))) throw Error();
+    q("code").value=data.reviewer_code;
+    for (const id of entries.keys()) entries.set(id,data.choices[id]);
+    render();
+    q("status").textContent="Draft restored.";
+  } catch {
+    q("status").textContent="That draft does not match this packet and reviewer code. No answers were changed.";
+  } finally { event.target.value=""; }
+};
+render();
+</script>
+</html>
