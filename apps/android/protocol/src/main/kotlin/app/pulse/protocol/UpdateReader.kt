@@ -69,6 +69,17 @@ enum class UpdateSignal(val wire: String) { Nod("nod"), Save("save"), Hide("hide
 @Serializable data class UpdateFreshness(val viewerId:String,val head:String,val count:Int,val hasMore:Boolean)
 @Serializable data class UpdateSignalReceipt(val viewerId: String, val postId: String, val signal: String, val enabled: Boolean)
 @Serializable data class UpdateRelationReceipt(val viewerId:String,val authorId:String,val relationship:String,val enabled:Boolean)
+private val updateLanguageTag=Regex("[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}")
+@Serializable data class UpdateRankControls(val viewerId:String,val revision:Long,val languages:List<String>,val learnFromActivity:Boolean,
+    val recordFeedImpressions:Boolean,val sharePublicFollowsForDiscovery:Boolean,val canSharePublicFollows:Boolean){
+    fun checked(owner:String):UpdateRankControls{
+        require(owner.isNotBlank() && viewerId==owner && revision>=0 && languages.size<=8 && languages.distinct().sorted()==languages &&
+            languages.all{updateLanguageTag.matches(it)} && (learnFromActivity || !recordFeedImpressions) &&
+            (canSharePublicFollows || !sharePublicFollowsForDiscovery))
+        return this
+    }
+}
+@Serializable data class UpdateRankControlsReceipt(val preferences:UpdateRankControls,val resetApplied:Boolean)
 @Serializable data class UpdateTopic(val id: String, val label: String)
 data class UpdateInterests(val catalog: List<UpdateTopic>, val selected: Set<String>)
 

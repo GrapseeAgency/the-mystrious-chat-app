@@ -269,6 +269,22 @@ public struct PulseAPIClient: Sendable {
         let proof=try decoder.decode(Proof.self,from:data)
         guard proof.viewerId==userId,proof.postId==post,proof.action==action.rawValue else{throw Failure(kind:.validation,message:"Update action not confirmed.")}
     }
+    func readUpdateRankControls()async throws->UpdateRankControls{
+        let value:UpdateRankControls=try await signedFreshRead("/api/v2/updates/preferences?receipt=1")
+        return try value.checked(userId)
+    }
+    func writeUpdateRankControls(expected:UpdateRankControls,wanted:UpdateRankControls,reset:Bool)async throws->UpdateRankControls{
+        _ = try expected.checked(userId);_ = try wanted.checked(userId)
+        guard expected.revision==wanted.revision,expected.canSharePublicFollows==wanted.canSharePublicFollows,!reset || expected==wanted else{throw Failure(kind:.validation,message:"Review these settings again.")}
+        let prior=try JSONSerialization.jsonObject(with:JSONEncoder().encode(expected))
+        let d=try await updatesPut("/api/v2/updates/preferences?receipt=1",["expected":prior,"languages":wanted.languages,"learnFromActivity":wanted.learnFromActivity,"recordFeedImpressions":wanted.recordFeedImpressions,"sharePublicFollowsForDiscovery":wanted.sharePublicFollowsForDiscovery,"resetLearning":reset])
+        let proof=try decoder.decode(UpdateRankControlsReceipt.self,from:d),v=try proof.preferences.checked(userId)
+        guard proof.resetApplied==reset,v.revision>=expected.revision,((expected==wanted && !reset) || v.revision>expected.revision),
+              v.languages==wanted.languages,v.learnFromActivity==wanted.learnFromActivity,v.recordFeedImpressions==wanted.recordFeedImpressions,
+              v.sharePublicFollowsForDiscovery==wanted.sharePublicFollowsForDiscovery,v.canSharePublicFollows==wanted.canSharePublicFollows else{
+            throw Failure(kind:.validation,message:"Feed settings were not confirmed.")
+        };return v
+    }
     func readUpdateDraft()async throws -> UpdateDraftWindow{
         let draft:UpdateDraftWindow=try await signedFreshRead("/api/v2/updates/draft")
         return try draft.checked(userId)

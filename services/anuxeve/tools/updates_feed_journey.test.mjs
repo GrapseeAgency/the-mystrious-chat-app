@@ -51,8 +51,8 @@ function call(actor, method, suffix, body, expected = 200, group) {
   return request(method, root + suffix, { actor, body, expected, group });
 }
 
-async function account(name) {
-  const actor = await request('POST', '/__updates_lab/accounts/demo_' + name, { expected: 201, fixture: true });
+async function account(name,privateAccount=false) {
+  const actor = await request('POST', '/__updates_lab/accounts/demo_' + name + (privateAccount?'?private=1':''), { expected: 201, fixture: true });
   assert.equal(actor.id, 'demo_' + name);
   assert.match(actor.token, /^[a-f0-9]{64}$/);
   return actor;
@@ -133,7 +133,7 @@ const action = (actor, id, signal, enabled = true) =>
 
 test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70000 }, async t => {
   const [viewer, outsider, ...authors] = await Promise.all(
-    ['viewer', 'outsider', 'camera', 'books', 'sports', 'music', 'travel', 'art'].map(account),
+    ['viewer', 'outsider', 'camera', 'books', 'sports', 'music', 'travel', 'art'].map(name=>account(name)),
   );
   const [camera, books] = authors;
   const topics = ['photography', 'books', 'sports', 'music', 'travel', 'art-design'];
@@ -195,6 +195,41 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       if(decision.state==='committed'){assert.equal(attempt.status,201);assert.equal(attemptBody.clientId,racingKey);receipts.push({actor:owner,id:attemptBody.id});}
       else{assert.equal(attempt.status,409);await call(owner,'POST','/posts?receipt=1',{...payload,clientId:racingKey},409);}
       assert.deepEqual(await call(owner,'GET',raceRoute),decision);
+    });
+
+    await t.test('reviewed ranking controls reject stale consent and keep explicit saves private through reset',async()=>{
+      const who=await account('review_controls'),other=await account('other_controls'),route='/preferences?receipt=1';
+      const initial=await call(who,'GET',route),otherInitial=await call(other,'GET',route);
+      assert.equal(initial.viewerId,who.id);assert.equal(initial.learnFromActivity,true);assert.equal(initial.recordFeedImpressions,false);assert.equal(initial.sharePublicFollowsForDiscovery,false);
+      const edit=(expected,overrides)=>({expected,languages:expected.languages,learnFromActivity:expected.learnFromActivity,
+        recordFeedImpressions:expected.recordFeedImpressions,sharePublicFollowsForDiscovery:expected.sharePublicFollowsForDiscovery,...overrides});
+      const options=edit(initial,{languages:['pt-br','fr','ar'],recordFeedImpressions:true,sharePublicFollowsForDiscovery:initial.canSharePublicFollows});
+      await call(other,'PUT',route,options,409);
+      const privateViewer=await account('private_controls',true),privateReview=await call(privateViewer,'GET',route);
+      assert.equal(privateReview.canSharePublicFollows,false);
+      await call(privateViewer,'PUT',route,edit(privateReview,{sharePublicFollowsForDiscovery:true}),409);
+      assert.deepEqual(await call(privateViewer,'GET',route),privateReview);
+      const enableProof=await call(who,'PUT',route,options),enabled=enableProof.preferences;
+      assert.equal(enableProof.resetApplied,false);assert.ok(enabled.revision>initial.revision);
+      assert.equal(enabled.recordFeedImpressions,true);assert.deepEqual(enabled.languages,['ar','fr','pt-br']);
+      await action(who,inventory[0],'save');await action(who,inventory[0],'nod');
+      const snap=await feed(who,'for-you');
+      const noMeasure=(await call(who,'PUT',route,edit(enabled,{recordFeedImpressions:false}))).preferences;
+      assert.ok(noMeasure.revision>enabled.revision);
+      await call(who,'GET',link('/feed',{mode:'for-you',snapshot:snap.snapshot,after:0}),undefined,404);
+      const measuredAgain=(await call(who,'PUT',route,edit(noMeasure,{recordFeedImpressions:true}))).preferences;
+      assert.equal(measuredAgain.recordFeedImpressions,enabled.recordFeedImpressions);
+      await call(who,'PUT',route,edit(enabled,{languages:['de']}),409); // ABA: same choices, different consent revision
+      const disabling=edit(measuredAgain,{learnFromActivity:false,recordFeedImpressions:false,sharePublicFollowsForDiscovery:false,resetLearning:true});
+      const resetProof=await call(who,'PUT',route,disabling),disabled=resetProof.preferences;
+      assert.equal(resetProof.resetApplied,true);assert.ok(disabled.revision>enabled.revision);
+      await call(who,'PUT',route,disabling,409); // a lost acknowledgement cannot reset a later window again
+      assert.equal(disabled.recordFeedImpressions,false);assert.equal(disabled.learnFromActivity,false);assert.equal(disabled.sharePublicFollowsForDiscovery,false);
+      await call(who,'PUT',route,edit(enabled,{languages:['en']}),409);
+      await call(who,'PUT',route,edit(disabled,{recordFeedImpressions:true}),400);
+      assert.deepEqual(await call(who,'GET',route),disabled);
+      assert.deepEqual(await call(other,'GET',route),otherInitial);
+      const saved=await feed(who,'saved');assert.ok(saved.items.some(p=>p.id===inventory[0] && p.saved && p.nodded));
     });
 
     await t.test('private saved collection pages, returns to its anchor, and rechecks removal and access', async()=>{

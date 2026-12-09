@@ -28,7 +28,8 @@ struct UpdatesReaderView: View {
             }
         }.sheet(item:$sheet){chosen in
             switch chosen {
-            case .interests: UpdateInterestsSheet(session:session,onSaved:{sheet=nil;preferenceOrigin=nil;places[lane]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
+            case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
+            case .interests: UpdateInterestsSheet(session:session,openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
@@ -63,8 +64,8 @@ private struct UpdateOwnerTarget {
     var returnTo:String?=nil
 }
 private enum UpdateSheet: Identifiable {
-    case interests, compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -164,8 +165,10 @@ private struct UpdatesLaneView: View {
                 .accessibilityLabel("Write an update").padding(.trailing,16).padding(.bottom,8)}
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
-            if fresh.kind=="owner"{ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)}
-            else if fresh.kind=="interests"{load(UpdateWindow(lane:lane),append:false)}
+            let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
+            if fresh.kind=="owner" || (rankChoices && lane == .forYou) {
+                ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil;setPlace(nil);load(UpdateWindow(lane:lane),append:false)
+            } else if rankChoices {error="Your For You settings were saved."}
             else if fresh.kind=="published"{error="Published."}
             else if fresh.kind=="report"{error="Report received."}
         }.alert(item:$authorAction) { change in
@@ -844,7 +847,7 @@ private struct UpdateReportSheet:View{
 
 private struct UpdateInterestsSheet: View {
     @ObservedObject var session:PulseSession
-    let onSaved:()->Void,openSaved:()->Void
+    let openControls:()->Void,onSaved:()->Void,openSaved:()->Void
     @Environment(\.dismiss) var dismiss
     @State private var catalog:[UpdateTopic]?
     @State private var selected=Set<String>()
@@ -855,7 +858,8 @@ private struct UpdateInterestsSheet: View {
     @State private var write:Task<Void,Never>?
     var body:some View{NavigationStack{List{
         Section{Button("Open saved updates",action:openSaved).disabled(busy || selected != stored)
-            if selected != stored{Text("Save or cancel your interest changes before opening saved updates.").font(.footnote)}}
+            Button("Ranking and privacy",action:openControls).disabled(busy || selected != stored)
+            if selected != stored{Text("Save or cancel your interest changes before opening another page.").font(.footnote)}}
         if let error{Text(error)}
         if let catalog {
             ForEach(catalog){topic in Button{

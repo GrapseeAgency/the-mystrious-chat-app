@@ -75,7 +75,7 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     key(reader, lane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
             compose={composeTarget=it},published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
-            didRestore={restoring=null},openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
+            didRestore={restoring=null},invalidateForYou={places.remove(UpdateLane.ForYou)},openSaved={prior->savedReturn=prior;lane=UpdateLane.Saved},leaveSaved={leaveSaved()})
     }
 }
 
@@ -85,7 +85,7 @@ private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,didRestore:()->Unit,invalidateForYou:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -102,6 +102,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
     var interests by remember { mutableStateOf(false) }
+    var controls by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
     var showFreshness by remember { mutableStateOf(false) }
     var lastFailed by remember { mutableStateOf<UpdateWindow?>(null) }
@@ -131,6 +132,13 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 } else { lastFailed = request; message = "Couldn’t refresh Updates. Try again." }
             }
         }
+    }
+    fun refreshRankingChoices() {
+        invalidateForYou()
+        if (lane == UpdateLane.ForYou) {
+            ++epoch;busy=false;mutating=false;undo=null;waiting=null;showFreshness=false
+            load(UpdateWindow(lane),false)
+        } else message="Your For You settings were saved."
     }
     fun act(note: UpdateNote, signal: UpdateSignal, enabled: Boolean) {
         if (busy || mutating) return
@@ -303,7 +311,8 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             confirmButton={TextButton(onClick={applyAuthor(c)},enabled=!busy&&!mutating){Text(if(c.block)"Block account" else "Mute author")}})
     }
     report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
-    if (interests) ReaderInterests(reader,onClose={interests=false},onSaved={interests=false;setPlace(null);load(UpdateWindow(lane),false)},openSaved={
+    if(controls)UpdatesRankControlsDialog(reader,onClose={controls=false},onChanged={controls=false;refreshRankingChoices()})
+    if (interests) ReaderInterests(reader,onClose={interests=false},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
         val id=list.layoutInfo.visibleItemsInfo.firstOrNull{visible->rows.any{it.id==visible.key}}?.key as? String
         val allowed=id!=null && (lane!=UpdateLane.ForYou || snapshot!=null)
         interests=false;openSaved(if(allowed) UpdateWindow(lane,snapshot=snapshot,anchor=id) else UpdateWindow(lane))
@@ -620,7 +629,7 @@ private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSen
 }
 
 @Composable
-private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit) {
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit) {
     val scope=rememberCoroutineScope();var catalog by remember{mutableStateOf<List<UpdateTopic>?>(null)}
     var selected by remember{mutableStateOf(emptySet<String>())}; var problem by remember{mutableStateOf<String?>(null)}
     var retry by remember{mutableIntStateOf(0)};var saving by remember{mutableStateOf(false)}
@@ -629,7 +638,8 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
     AlertDialog(onDismissRequest={if(!saving)onClose()},title={Text("Feed preferences")},text={
         Column {
             TextButton(enabled=!saving && selected==stored,onClick=openSaved){Text("Open saved updates")}
-            if(selected!=stored)Text("Save or cancel your interest changes before opening saved updates.",style=MaterialTheme.typography.bodySmall)
+            TextButton(enabled=!saving && selected==stored,onClick=openControls){Text("Ranking and privacy")}
+            if(selected!=stored)Text("Save or cancel your interest changes before opening another page.",style=MaterialTheme.typography.bodySmall)
             Text("Your interests",style=MaterialTheme.typography.labelLarge)
             problem?.let{Text(it)};if(catalog==null){if(problem==null)LinearProgressIndicator()else TextButton(onClick={retry++}){Text("Retry")}}
             LazyColumn { items(catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){

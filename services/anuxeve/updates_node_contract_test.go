@@ -56,7 +56,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			w.WriteHeader(500)
 			return
 		}
-		if _, err = tx.ExecContext(ctx, "INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style) VALUES($1,$1,$1,$1||'@example.invalid','unused',DATE '1990-01-01','oak')", id); err != nil {
+		if _, err = tx.ExecContext(ctx, "INSERT INTO accounts(id,name,username,email,password_hash,birth_date,tree_style,private_account) VALUES($1,$1,$1,$1||'@example.invalid','unused',DATE '1990-01-01','oak',$2)", id, r.URL.Query().Get("private")=="1"); err != nil {
 			w.WriteHeader(409)
 			return
 		}

@@ -376,6 +376,8 @@ interface PulseRepository {
     suspend fun pendingUpdatePublication():Result<String?> = Result.failure(IllegalStateException("Publication journal unavailable."))
     suspend fun checkUpdatePublication(key:String,cancel:Boolean=false):Result<app.pulse.protocol.UpdateSendState> = Result.failure(IllegalStateException("Publication receipt unavailable."))
     suspend fun clearUpdatePublication(key:String):Result<Unit> = Result.failure(IllegalStateException("Publication journal unavailable."))
+    suspend fun readUpdateRankControls():Result<app.pulse.protocol.UpdateRankControls> = Result.failure(IllegalStateException("Feed controls unavailable."))
+    suspend fun writeUpdateRankControls(expected:app.pulse.protocol.UpdateRankControls,wanted:app.pulse.protocol.UpdateRankControls,reset:Boolean):Result<app.pulse.protocol.UpdateRankControls> = Result.failure(IllegalStateException("Feed controls unavailable."))
     suspend fun readUpdateDraft():Result<app.pulse.protocol.UpdateDraftWindow> = Result.failure(IllegalStateException("Draft unavailable."))
     suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData):Result<app.pulse.protocol.UpdateDraftWindow> = Result.failure(IllegalStateException("Draft unavailable."))
     suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String):Result<String> = Result.failure(IllegalStateException("Upload unavailable."))

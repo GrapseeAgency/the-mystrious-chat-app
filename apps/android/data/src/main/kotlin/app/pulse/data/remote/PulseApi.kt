@@ -528,6 +528,20 @@ class PulseApi(
             app.pulse.protocol.UpdateOwnerAction.Delete->deleteAt("/api/v2/updates/posts/$post?receipt=1",readReceipt)
         }
     }
+    suspend fun readUpdateRankControls(owner:String):PulseResult<app.pulse.protocol.UpdateRankControls> =
+        get("/api/v2/updates/preferences?receipt=1",fresh=true){raw->PulseJson.decodeFromString(app.pulse.protocol.UpdateRankControls.serializer(),raw).checked(owner)}
+    suspend fun writeUpdateRankControls(owner:String,expected:app.pulse.protocol.UpdateRankControls,wanted:app.pulse.protocol.UpdateRankControls,reset:Boolean):PulseResult<app.pulse.protocol.UpdateRankControls>{
+        expected.checked(owner);wanted.checked(owner)
+        require(expected.revision==wanted.revision && expected.canSharePublicFollows==wanted.canSharePublicFollows && (!reset || expected==wanted))
+        return put("/api/v2/updates/preferences?receipt=1",buildJsonObject{
+            put("expected",PulseJson.encodeToJsonElement(app.pulse.protocol.UpdateRankControls.serializer(),expected))
+            put("languages",JsonArray(wanted.languages.map(::JsonPrimitive)));put("learnFromActivity",wanted.learnFromActivity)
+            put("recordFeedImpressions",wanted.recordFeedImpressions);put("sharePublicFollowsForDiscovery",wanted.sharePublicFollowsForDiscovery);put("resetLearning",reset)
+        }){raw->val proof=PulseJson.decodeFromString(app.pulse.protocol.UpdateRankControlsReceipt.serializer(),raw)
+            val value=proof.preferences.checked(owner)
+            require(proof.resetApplied==reset && value.revision>=expected.revision && ((expected==wanted && !reset) || value.revision>expected.revision) &&
+                value.copy(revision=wanted.revision)==wanted);value}
+    }
     suspend fun readUpdateDraft(owner:String):PulseResult<app.pulse.protocol.UpdateDraftWindow> =
         get("/api/v2/updates/draft",fresh=true){PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),it).checked(owner)}
     suspend fun writeUpdateDraft(owner:String,expected:Long,data:app.pulse.protocol.UpdateDraftData):PulseResult<app.pulse.protocol.UpdateDraftWindow>{

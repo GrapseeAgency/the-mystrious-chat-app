@@ -75,6 +75,18 @@ enum UpdateSignal: String { case nod, save, hide, notInterested = "not-intereste
 struct UpdateFreshness: Decodable { let viewerId,head:String; let count:Int; let hasMore:Bool }
 struct UpdateSignalReceipt: Decodable { let viewerId, postId, signal: String; let enabled: Bool }
 struct UpdateRelationReceipt:Decodable {let viewerId,authorId,relationship:String;let enabled:Bool}
+struct UpdateRankControls:Codable,Equatable{
+    let viewerId:String,revision:Int64
+    var languages:[String],learnFromActivity:Bool,recordFeedImpressions:Bool,sharePublicFollowsForDiscovery:Bool
+    let canSharePublicFollows:Bool
+    func checked(_ owner:String)throws->Self{
+        guard !owner.isEmpty,viewerId==owner,revision>=0,languages.count<=8,Array(Set(languages)).sorted()==languages,
+              languages.allSatisfy({$0.range(of:#"^[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}$"#,options:.regularExpression) != nil}),
+              learnFromActivity || !recordFeedImpressions,canSharePublicFollows || !sharePublicFollowsForDiscovery else{throw PulseAPIClient.Failure(kind:.validation,message:"Feed controls could not be confirmed.")}
+        return self
+    }
+}
+struct UpdateRankControlsReceipt:Decodable{let preferences:UpdateRankControls;let resetApplied:Bool}
 struct UpdateTopic: Decodable, Identifiable { let id, label: String }
 
 struct UpdateDiscussion: Decodable {

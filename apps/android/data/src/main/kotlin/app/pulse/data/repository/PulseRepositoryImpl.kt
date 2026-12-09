@@ -11578,6 +11578,8 @@ class PulseRepositoryImpl constructor(
             override suspend fun pendingUpdatePublication()=journal{it.pending()}
             override suspend fun checkUpdatePublication(key:String,cancel:Boolean)=use{it.readUpdatePublicationStatus(owner,key,cancel)}
             override suspend fun clearUpdatePublication(key:String)=journal{it.remove(key)}
+            override suspend fun readUpdateRankControls()=use{it.readUpdateRankControls(owner)}
+            override suspend fun writeUpdateRankControls(expected:app.pulse.protocol.UpdateRankControls,wanted:app.pulse.protocol.UpdateRankControls,reset:Boolean)=use{it.writeUpdateRankControls(owner,expected,wanted,reset)}
             override suspend fun readUpdateDraft()=use{it.readUpdateDraft(owner)}
             override suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData)=use{it.writeUpdateDraft(owner,expected,data)}
             override suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String)=use{it.uploadUpdateAttachment(owner,bytes,mime,key)}
