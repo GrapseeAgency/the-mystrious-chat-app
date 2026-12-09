@@ -215,6 +215,24 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await action(viewer, post.id, 'save', false);
     });
 
+    await t.test('reset one viewer without disturbing another viewer or chronological Following', async () => {
+      const first = await feed(viewer, 'for-you');
+      const other = await feed(outsider, 'for-you');
+      const before = await feed(viewer, 'following');
+      const result = await call(viewer, 'PUT', '/preferences', {
+        languages: ['en'], learnFromActivity: false, resetLearning: true, recordFeedImpressions: true,
+      });
+      assert.equal(result.learnFromActivity, false);
+      assert.equal(result.recordFeedImpressions, false);
+      await call(viewer, 'GET', link('/feed', { mode: 'for-you', snapshot: first.snapshot, after: 0 }), undefined, 404);
+      const stillThere = await feed(outsider, 'for-you', { snapshot: other.snapshot, after: 0 });
+      assert.deepEqual(rowIDs(stillThere), rowIDs(other));
+      const after = await feed(viewer, 'for-you');
+      assert.notEqual(after.snapshot, first.snapshot);
+      assert.equal(after.impressionClaims, undefined);
+      assert.deepEqual(rowIDs(await feed(viewer, 'following')), rowIDs(before));
+    });
+
     await t.test('stage a photo, save and publish its draft, then edit and withdraw the attachment', async () => {
       const bytes = pngFixture();
       const upload = { actor: camera, body: bytes, expected: 201,
