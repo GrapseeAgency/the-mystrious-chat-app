@@ -11,6 +11,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import app.pulse.ui.LocalPulseReducedMotion
+import app.pulse.ui.LocalPulseHighContrast
+import app.pulse.ui.LocalPulseUiTheme
+import app.pulse.ui.pulseTabBackdrop
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -21,6 +24,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.geometry.Offset
@@ -220,6 +224,9 @@ fun StoryConstellationSheet(
                     }
                     StarlinkCanvas(g, available = destinations, pending = opening, enabled = !busy && opening == null,
                         traceRequest = if (controls) trace else 0, onOpen = { open(it) })
+                    if (g.nodes.any { node -> node.id != g.storyId && g.edges.none { it.lowId == node.id || it.highId == node.id } }) {
+                        Text("Outlined stars have no visible links on this page.", style = MaterialTheme.typography.bodySmall)
+                    }
                     if (controls) {
                         TextButton(onClick = { if (mayTrace()) trace++ }) { Text("Trace connections") }
                         if (gestures.shake) androidx.compose.runtime.key(trace) {
@@ -299,6 +306,14 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     val topology = g.nodes.map { it.id } to g.edges.toSet()
     val chart = remember(g.storyId, topology) { StarMapLayout.place(g.storyId, topology.first, g.edges) }
+    val connected = remember(chart) { chart.strokes.flatMap { listOf(it.from, it.to) }.toSet() }
+    val theme = LocalPulseUiTheme.current
+    val raised = LocalPulseHighContrast.current
+    val seasonal = theme.isSeasonal
+    val chartSurface = if (seasonal) Modifier.pulseTabBackdrop(theme, dark = true) else Modifier
+    val brass = when { raised -> Color.White; seasonal -> theme.accentDark; else -> Color(0xFFE3B77E) }
+    val lineInk = if (raised || seasonal) Color(0xFFFAFAF7) else Color(0xFFCFDFF6)
+    val indexInk = if (raised || seasonal) Color.White else Color(0xFFF7E8C7)
     // A network refresh may alter the data, but never starts a fresh performance.
     val time = remember(g.storyId, topology, traceRequest, reduced) {
         Animatable(if (traceRequest == 0 || reduced) 1f else 0f)
@@ -306,15 +321,15 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
     LaunchedEffect(time, gentle) {
         if (time.value < 1f) time.animateTo(1f, tween(if (gentle) 520 else 860, easing = LinearEasing))
     }
-    val numeral = remember {
+    val numeral = remember(indexInk) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = android.graphics.Color.rgb(247, 232, 199)
+            color = indexInk.toArgb()
             textAlign = Paint.Align.CENTER
             isFakeBoldText = true
         }
     }
     Canvas(
-        Modifier.fillMaxWidth().height(if (g.nodes.size > 12) 308.dp else 248.dp).clip(RoundedCornerShape(20.dp))
+        Modifier.fillMaxWidth().height(if (g.nodes.size > 12) 308.dp else 248.dp).clip(RoundedCornerShape(20.dp)).then(chartSurface)
             .semantics { contentDescription = "Constellation of ${g.nodes.size} stories. Accessible story actions are listed below." }
             .pointerInput(chart, available, enabled, time) {
                 if (!enabled || available.isEmpty()) return@pointerInput
@@ -332,9 +347,12 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
     ) {
         val t = time.value
         val center = Offset(size.width * .5f, size.height * .5f)
-        val brass = Color(0xFFE3B77E)
-        drawRect(Brush.radialGradient(listOf(Color(0xFF273047), Color(0xFF121A2A), Color(0xFF0B101C)),
-            center = center, radius = maxOf(size.width, size.height) * .67f))
+        when {
+            raised -> drawRect(Color(0xFF080C13))
+            seasonal -> drawRect(Color.Black.copy(alpha = .18f))
+            else -> drawRect(Brush.radialGradient(listOf(Color(0xFF273047), Color(0xFF121A2A), Color(0xFF0B101C)),
+                center = center, radius = maxOf(size.width, size.height) * .67f))
+        }
         val positions = starPositions(chart, size)
         chart.strokes.forEachIndexed { i, edge ->
             val a = positions[edge.from] ?: return@forEachIndexed
@@ -342,16 +360,20 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
             val draw = revealPhase(t, .14f + .26f * i / maxOf(1, chart.strokes.size - 1), .53f)
             if (draw <= 0f) return@forEachIndexed
             val end = a + (b - a) * draw
-            drawLine(brass.copy(alpha = .16f * draw), a, end, 4.dp.toPx(), StrokeCap.Round)
-            drawLine(Brush.linearGradient(listOf(brass, Color(0xFFCFDFF6)), a, b), a, end, 1.1.dp.toPx(),
+            if (!raised) drawLine(brass.copy(alpha = .16f * draw), a, end, 4.dp.toPx(), StrokeCap.Round)
+            drawLine(Brush.linearGradient(listOf(brass, lineInk), a, b), a, end, (if (raised) 2.dp else 1.1.dp).toPx(),
                 StrokeCap.Round, alpha = draw * .9f)
         }
         g.nodes.forEachIndexed { i, node ->
             val p = positions[node.id] ?: return@forEachIndexed
             val anchor = node.id == g.storyId
             val linked = g.linked(g.storyId, node.id)
+            val joined = node.id in connected
             val light = when {
+                raised -> Color.White
                 anchor || linked -> brass
+                seasonal && node.id in available -> lineInk
+                seasonal -> Color(0xFFCAD1D1)
                 node.id in available -> Color(0xFFBED6F1)
                 else -> Color(0xFF859AB2)
             }
@@ -359,11 +381,18 @@ private fun StarlinkCanvas(g: StarlinkGraph, available: Set<String>, pending: St
             if (reveal <= 0f) return@forEachIndexed
             val r = if (anchor) 11.dp.toPx() else 7.dp.toPx()
             if (anchor || pending == node.id) {
-                drawCircle(light.copy(alpha = .56f * reveal), r * 1.73f, p, style = Stroke(.85.dp.toPx()))
+                drawCircle(light.copy(alpha = (if (raised) 1f else .56f) * reveal), r * 1.73f, p,
+                    style = Stroke((if (raised) 1.8.dp else .85.dp).toPx()))
             }
-            drawCircle(light.copy(alpha = .11f * reveal), r * 1.48f, p)
-            drawPath(starFacet(p, r * (.65f + .35f * reveal)), light.copy(alpha = reveal))
-            drawCircle(Color(0xFFFDF4DE).copy(alpha = reveal), 1.5.dp.toPx(), p)
+            val facet = starFacet(p, r * (.65f + .35f * reveal))
+            if (anchor || joined) {
+                if (!raised) drawCircle(light.copy(alpha = .11f * reveal), r * 1.48f, p)
+                drawPath(facet, light.copy(alpha = reveal))
+                if (!raised) drawCircle(lineInk.copy(alpha = reveal), 1.5.dp.toPx(), p)
+            } else {
+                // Being on the author's editing page does not make this candidate a linked star.
+                drawPath(facet, light.copy(alpha = reveal), style = Stroke((if (raised) 2.dp else 1.3.dp).toPx()))
+            }
             drawIntoCanvas { canvas ->
                 numeral.textSize = 11.dp.toPx()
                 numeral.alpha = (255 * reveal).toInt()

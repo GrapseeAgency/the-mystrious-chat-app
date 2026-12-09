@@ -1044,6 +1044,11 @@ private struct StarlinkSheet:View {
                                 return fresh.storyId == g.storyId && fresh.candidateCursor == g.candidateCursor &&
                                     fresh.nodes.map(\.id) == g.nodes.map(\.id) && Set(fresh.edges) == Set(g.edges)
                             }, onSelect:open)
+                        if g.nodes.contains(where: { node in
+                            node.id != g.storyId && !g.edges.contains { $0.lowId == node.id || $0.highId == node.id }
+                        }) {
+                            Text("Outlined stars have no visible links on this page.").font(.caption)
+                        }
                         if g.hasMore{Text("Showing the selected story, linked stories, and a limited page of active stories.").font(.caption).foregroundStyle(.secondary)}
                         if let next=g.nextCandidatesCursor{
                             Button("Older active stories"){
@@ -1178,6 +1183,9 @@ private struct StarlinkCanvas: View {
     let mayTrace: () -> Bool
     let onSelect: (String) -> Void
     @Environment(\.accessibilityReduceMotion) private var systemReducedMotion
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var appRaised
+    @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.pulseAnimationIntensity) private var intensity
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReducedMotion = false
     @AppStorage(MagicGestureDeviceSettings.shake) private var canUseShake = true
@@ -1187,6 +1195,7 @@ private struct StarlinkCanvas: View {
     @State private var progress: Double = 1
 
     private let chart: StarMapLayout.Chart
+    private let connected: Set<String>
 
     init(graph: StarlinkGraph, openable: Set<String>, pending: String?, mayTrace: @escaping () -> Bool,
          onSelect: @escaping (String) -> Void) {
@@ -1195,7 +1204,9 @@ private struct StarlinkCanvas: View {
         self.pending = pending
         self.mayTrace = mayTrace
         self.onSelect = onSelect
-        self.chart = StarMapLayout.place(root: graph.storyId, ids: graph.nodes.map(\.id), edges: graph.edges)
+        let chart = StarMapLayout.place(root: graph.storyId, ids: graph.nodes.map(\.id), edges: graph.edges)
+        self.chart = chart
+        self.connected = Set(chart.strokes.flatMap { [$0.from, $0.to] })
     }
 
     private struct Topology: Hashable {
@@ -1250,16 +1261,26 @@ private struct StarlinkCanvas: View {
     var body: some View {
         let topology = topology
         let time = revealed
+        let raised = appRaised || contrast == .increased
+        let seasonal = theme.seasonalAppearance != nil
+        let brass: Color = raised ? .white : seasonal ? PulseUiTheme.tokens(for: theme, dark: true).accent.color
+                                                       : Color(red: 0.89, green: 0.72, blue: 0.49)
+        let glacial: Color = (raised || seasonal) ? Color(white: 0.98) : Color(red: 0.81, green: 0.87, blue: 0.96)
         GeometryReader { geo in
             Canvas { context, size in
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                let brass = Color(red: 0.89, green: 0.72, blue: 0.49)
-                let glacial = Color(red: 0.81, green: 0.87, blue: 0.96)
-                context.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(
-                    Gradient(colors: [Color(red: 0.15, green: 0.19, blue: 0.28),
-                                      Color(red: 0.07, green: 0.10, blue: 0.16),
-                                      Color(red: 0.04, green: 0.06, blue: 0.11)]),
-                    center: center, startRadius: 0, endRadius: max(size.width, size.height) * 0.67))
+                let field = Path(CGRect(origin: .zero, size: size))
+                if raised {
+                    context.fill(field, with: .color(Color(red: 0.03, green: 0.05, blue: 0.075)))
+                } else if seasonal {
+                    context.fill(field, with: .color(.black.opacity(0.18)))
+                } else {
+                    context.fill(field, with: .radialGradient(Gradient(colors: [
+                        Color(red: 0.15, green: 0.19, blue: 0.28),
+                        Color(red: 0.07, green: 0.10, blue: 0.16),
+                        Color(red: 0.04, green: 0.06, blue: 0.11)]),
+                        center: center, startRadius: 0, endRadius: max(size.width, size.height) * 0.67))
+                }
                 let positions = points(size)
                 for (i, edge) in chart.strokes.enumerated() {
                     guard let a = positions[edge.from], let b = positions[edge.to] else { continue }
@@ -1269,28 +1290,38 @@ private struct StarlinkCanvas: View {
                     var path = Path()
                     path.move(to: a)
                     path.addLine(to: end)
-                    context.stroke(path, with: .color(brass.opacity(0.16 * draw)),
-                                   style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    if !raised {
+                        context.stroke(path, with: .color(brass.opacity(0.16 * draw)),
+                                       style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    }
                     context.stroke(path, with: .linearGradient(
                         Gradient(colors: [brass.opacity(0.9 * draw), glacial.opacity(0.9 * draw)]),
-                        startPoint: a, endPoint: b), style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+                        startPoint: a, endPoint: b), style: StrokeStyle(lineWidth: raised ? 2 : 1.1, lineCap: .round))
                 }
                 for (i, node) in graph.nodes.enumerated() {
                     guard let p = positions[node.id] else { continue }
                     let anchor = node.id == graph.storyId
                     let linked = graph.linked(graph.storyId, node.id)
-                    let light = anchor || linked ? brass : openable.contains(node.id) ? glacial : Color(red: 0.52, green: 0.60, blue: 0.70)
+                    let joined = connected.contains(node.id)
+                    let inactive = seasonal ? Color(red: 0.79, green: 0.82, blue: 0.82) : Color(red: 0.52, green: 0.60, blue: 0.70)
+                    let light: Color = raised ? .white : (anchor || linked) ? brass : openable.contains(node.id) ? glacial : inactive
                     let reveal = intensity == .gentle ? 1 : phase(time, anchor ? 0 : 0.36, 0.40)
                     guard reveal > 0 else { continue }
                     let radius: CGFloat = anchor ? 11 : 7
                     if anchor || pending == node.id {
-                        context.stroke(circle(p, radius * 1.73), with: .color(light.opacity(0.56 * reveal)), lineWidth: 0.85)
+                        context.stroke(circle(p, radius * 1.73), with: .color(light.opacity((raised ? 1 : 0.56) * reveal)), lineWidth: raised ? 1.8 : 0.85)
                     }
-                    context.fill(circle(p, radius * 1.48), with: .color(light.opacity(0.11 * reveal)))
-                    context.fill(facet(p, radius * CGFloat(0.65 + 0.35 * reveal)), with: .color(light.opacity(reveal)))
-                    context.fill(circle(p, 1.5), with: .color(Color(red: 0.99, green: 0.96, blue: 0.87).opacity(reveal)))
+                    let glyph = facet(p, radius * CGFloat(0.65 + 0.35 * reveal))
+                    if anchor || joined {
+                        if !raised { context.fill(circle(p, radius * 1.48), with: .color(light.opacity(0.11 * reveal))) }
+                        context.fill(glyph, with: .color(light.opacity(reveal)))
+                        if !raised { context.fill(circle(p, 1.5), with: .color(glacial.opacity(reveal))) }
+                    } else {
+                        context.stroke(glyph, with: .color(light.opacity(reveal)), lineWidth: raised ? 2 : 1.3)
+                    }
+                    let indexInk: Color = (raised || seasonal) ? .white : Color(red: 0.97, green: 0.91, blue: 0.78)
                     context.draw(Text(String(i + 1)).font(.system(size: 11, weight: .semibold, design: .monospaced))
-                        .foregroundColor(Color(red: 0.97, green: 0.91, blue: 0.78).opacity(reveal)),
+                        .foregroundColor(indexInk.opacity(reveal)),
                         at: CGPoint(x: p.x, y: p.y + radius + 9))
                 }
             }
@@ -1307,6 +1338,7 @@ private struct StarlinkCanvas: View {
             })
         }
         .frame(height: graph.nodes.count > 12 ? 308 : 248)
+        .background { if seasonal && !raised { PulseSeasonalBackdrop(dark: true) } }
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .accessibilityLabel("Constellation of \(graph.nodes.count) stories. Accessible story actions are listed below.")
         .task(id: Run(topology: topology, still: still, event: request)) {
