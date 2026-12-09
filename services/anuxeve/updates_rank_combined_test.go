@@ -305,3 +305,30 @@ func TestUpdatesCombinedCueFallbackPreservesPreferredLanguage(t *testing.T) {
 		t.Fatal("cue-only fallback increased visible repeats")
 	}
 }
+
+func TestUpdatesCombinedPreservesCreatorMixInFirstViewport(t *testing.T) {
+	first := []string{"a1", "b1", "c1", "d1", "e1", "a2", "a3", "f1", "g1", "h1"}
+	// Same ten cards and creator count; the alternative clusters one
+	// person's content near the top instead of spreading it out.
+	cluster := []string{"a1", "a2", "a3", "b1", "c1", "d1", "e1", "f1", "g1", "h1"}
+	var rows []updatesCandidate
+	for _, id := range first {
+		rows = append(rows, updatesCandidate{id: id, author: id[:1], actor: id[:1]})
+	}
+	if updatesCombinedKeepsQuality(first, cluster, rows, nil, nil) {
+		t.Fatal("unchanged top-ten creator count concealed first-five concentration")
+	}
+
+	// Reposts of different people can look diverse by original author but
+	// still all come from the same posting account.
+	for i := range rows {
+		rows[i].author = rows[i].id
+	}
+	if updatesCombinedKeepsQuality(first, cluster, rows, nil, nil) {
+		t.Fatal("original authors concealed first-five posting-account concentration")
+	}
+	safe := []string{"a1", "c1", "b1", "d1", "e1", "a3", "a2", "f1", "g1", "h1"}
+	if !updatesCombinedKeepsQuality(first, safe, rows, nil, nil) {
+		t.Fatal("a different order with the same creator mix must remain viable")
+	}
+}

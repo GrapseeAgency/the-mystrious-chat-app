@@ -599,7 +599,10 @@ For readers with explicit cues, the candidate blends topical evidence
 and the bounded repeat penalty before assembling a slate. It cannot
 worsen matching-language coverage or repeat exposure in the first five
 or ten, drop a represented preferred base language from either viewport,
-or reduce distinct authors in the top ten. The guard uses the actual
+reduce distinct original authors in either viewport, or concentrate
+more posts from one original author or posting account in either view.
+This includes reposts of different authors by the same account.
+The language guard uses the actual
 post language and explicit preferences, not guessed languages from text.
 For cold-start comparisons it checks up to two bounded swaps, in
 the existing first ten. If the first possible topic gain would lose a

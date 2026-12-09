@@ -115,8 +115,10 @@ func updatesExposureCount(order []string, units map[string]int) int {
 }
 
 type updatesExposureSlateQuality struct {
-	language, earlyLanguage int
-	authors                 int
+	language, earlyLanguage     int
+	authors, earlyAuthors       int
+	authorPeak, earlyAuthorPeak int
+	actorPeak, earlyActorPeak   int
 }
 
 func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExposureSlateQuality, bool) {
@@ -125,7 +127,7 @@ func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExp
 	for _, row := range rows {
 		lookup[row.id] = row
 	}
-	authors := make(map[string]bool, len(order))
+	authors, actors := make(map[string]int, len(order)), make(map[string]int, len(order))
 	seen := make(map[string]bool, len(order))
 	for i, id := range order {
 		row, ok := lookup[id]
@@ -139,7 +141,19 @@ func updatesExposureQuality(order []string, rows []updatesCandidate) (updatesExp
 				quality.earlyLanguage++
 			}
 		}
-		authors[row.author] = true
+		actor := row.actor
+		if actor == "" {
+			actor = row.author
+		}
+		authors[row.author]++
+		actors[actor]++
+		quality.authorPeak = max(quality.authorPeak, authors[row.author])
+		quality.actorPeak = max(quality.actorPeak, actors[actor])
+		if i < updatesColdStartViewport {
+			quality.earlyAuthors = len(authors)
+			quality.earlyAuthorPeak = quality.authorPeak
+			quality.earlyActorPeak = quality.actorPeak
+		}
 	}
 	quality.authors = len(authors)
 	return quality, true

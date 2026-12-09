@@ -157,7 +157,7 @@ func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, 
 	if len(first) != len(next) || updatesExposureCount(next, recent) > updatesExposureCount(first, recent) {
 		return false
 	}
-	early := min(len(first), 5)
+	early := min(len(first), updatesColdStartViewport)
 	if updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) ||
 		!updatesCombinedKeepsLanguages(first[:early], next[:early], preferred) ||
 		!updatesCombinedKeepsLanguages(first, next, preferred) {
@@ -165,7 +165,12 @@ func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, 
 	}
 	old, ok := updatesExposureQuality(first, rows)
 	newer, complete := updatesExposureQuality(next, rows)
-	return ok && complete && newer.earlyLanguage >= old.earlyLanguage && newer.language >= old.language && newer.authors >= old.authors
+	// Whole-page counts alone can hide a single creator crowding the
+	// first view. For reposts, also cap concentration by the posting actor.
+	return ok && complete && newer.earlyLanguage >= old.earlyLanguage && newer.language >= old.language &&
+		newer.earlyAuthors >= old.earlyAuthors && newer.authors >= old.authors &&
+		newer.earlyAuthorPeak <= old.earlyAuthorPeak && newer.authorPeak <= old.authorPeak &&
+		newer.earlyActorPeak <= old.earlyActorPeak && newer.actorPeak <= old.actorPeak
 }
 
 func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {
