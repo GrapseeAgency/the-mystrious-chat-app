@@ -19,7 +19,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 
 private fun Message.permitsMaskReference(session: String, now: Long): Boolean =
-    !id.startsWith("local_") && !isDeleted && expiresAtEpochMs?.let { it <= now } != true &&
+    id.isNotEmpty() && !id.startsWith("local_") && kind == Message.Kind.TEXT && !viewOnce && !isDeleted &&
+        threadRootId == null && topicId == null && replyToId == null && imagePath == null && audioPath == null &&
+        filePath == null && fileName == null && expiresAtEpochMs?.let { it <= now } != true &&
         mask?.takeIf { it.isValid() }?.id == session
 
 /** A display-only lease. Never put the reveal name on a cached Message or action payload. */
@@ -30,14 +32,14 @@ class RoomMaskAttribution internal constructor(
     private val sourceRows: Map<String, Message>,
 ) {
     fun author(message: Message): String? {
-        if (!enabled || message.conversationId != room || message.id.startsWith("local_") ||
-            message.isDeleted || message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
-        val mask = message.mask?.takeIf { it.isValid() } ?: return null
+        if (!enabled || message.conversationId != room) return null
+        val mask = message.mask ?: return null
+        if (!message.permitsMaskReference(mask.id, System.currentTimeMillis())) return null
         return name(NativeMaskRevealReference(message.id, mask.id))
     }
 
     fun quoteAuthor(message: Message): String? {
-        if (!enabled || message.conversationId != room || message.isDeleted ||
+        if (!enabled || message.conversationId != room || message.viewOnce || message.isDeleted ||
             message.expiresAtEpochMs?.let { it <= System.currentTimeMillis() } == true) return null
         val id = message.replyToId ?: return null
         val quote = message.quoteBounds ?: return null
@@ -83,13 +85,13 @@ fun rememberRoomMaskAttribution(
             val now = System.currentTimeMillis()
             val visible = latestVisibleIds()
             val live = latestRows.asReversed().filter { row ->
-                row.conversationId == room && !row.isDeleted && row.expiresAtEpochMs?.let { it <= now } != true
+                row.conversationId == room && !row.viewOnce && !row.isDeleted && row.expiresAtEpochMs?.let { it <= now } != true
             }
             val references = linkedMapOf<String, NativeMaskRevealReference>()
             // The source row, when loaded, outranks an older cached quote.
             for (row in live) {
-                val mask = row.mask?.takeIf { it.isValid() }
-                if (mask != null && !row.id.startsWith("local_")) {
+                val mask = row.mask
+                if (mask != null && row.permitsMaskReference(mask.id, now)) {
                     references.putIfAbsent(row.id, NativeMaskRevealReference(row.id, mask.id))
                 }
             }

@@ -1,6 +1,9 @@
 package app.pulse.android.mirror
 
 import app.pulse.domain.sync.canUseSavedLibrary
+import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.mayPresentWhisperline
+import app.pulse.ui.media.AnuxeveWhisperline
 
 import app.pulse.ui.media.AnuxeveEmojiBurst
 import app.pulse.ui.media.EmojiBurstStyle
@@ -489,6 +492,7 @@ internal fun MirrorThreadSheet(
     memberNames: List<String>,
     members: List<app.pulse.domain.model.ConversationMember>,
     jumpMessageId: String? = null,
+    privateConversationId: String? = null,
     readingEnabled: Boolean = false,
     canPost: Boolean = true,
     /**
@@ -884,7 +888,7 @@ internal fun MirrorThreadSheet(
                 }
                 LazyColumn(state = listState, modifier = Modifier.weight(1f, fill = false).heightIn(max = 340.dp)) {
                     item(key = "thread-parent") {
-                        currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(parent) },
+                        currentRoot?.let { parent -> MirrorThreadTextBubble(parent, parent.authorId == viewerId, viewerId, privateConversationId, onViewOnce = { openViewOnce(parent) },
                                 mayOpen = mediaVisible(parent), onPhoto = { if (mediaVisible(parent)) photoTarget = parent },
                                 onDocument = { openThreadDocument(parent) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(parent, option) } else null,
@@ -899,7 +903,7 @@ internal fun MirrorThreadSheet(
                         item(key = reply.id) {
                         Box(Modifier.fillMaxWidth().then(if (flashId == reply.id)
                             Modifier.border(1.dp, MirrorArt.Accent, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)) else Modifier)) {
-                            MirrorThreadTextBubble(reply, reply.authorId == viewerId, viewerId, onViewOnce = { openViewOnce(reply) },
+                            MirrorThreadTextBubble(reply, reply.authorId == viewerId, viewerId, privateConversationId, onViewOnce = { openViewOnce(reply) },
                                 mayOpen = mediaVisible(reply), onPhoto = { if (mediaVisible(reply)) photoTarget = reply },
                                 onDocument = { openThreadDocument(reply) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(reply, option) } else null,
@@ -995,7 +999,7 @@ internal fun MirrorThreadSheet(
 }
 
 @Composable
-private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: String, onViewOnce: () -> Unit,
+private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: String, privateConversationId: String?, onViewOnce: () -> Unit,
                                    mayOpen: Boolean, onPhoto: () -> Unit, onDocument: () -> Unit,
                                    onPollVote: ((String) -> Unit)?, onPollClose: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp),
@@ -1011,7 +1015,13 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
             val poll = message.poll
-            if (!message.isDeleted && poll != null) {
+            if (message.hasWhisperlineMarker) {
+                if (mayOpen && message.mayPresentWhisperline(privateConversationId)) {
+                    androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                        AnuxeveWhisperline(message.id, message.body, ink)
+                    }
+                } else Text("Private note unavailable", color = ink)
+            } else if (!message.isDeleted && poll != null) {
                 MirrorPollBubble(poll, mine, viewerId, onVote = onPollVote, onClose = onPollClose)
             } else if (mayOpen && message.kind == Message.Kind.IMAGE && message.imagePath != null &&
                 !message.id.startsWith("local_")) {

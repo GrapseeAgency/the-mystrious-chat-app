@@ -153,3 +153,29 @@ states on the active palette, with a static progress affordance under
 Reduce Motion. iOS styles both account restoration and the onboarding
 service check; the saved-credential error remains visible on the sign-in
 handoff. System credential and biometric prompts still use native OS UI.
+
+### Four scene compositions
+
+The secondary stills are not generated at runtime. Autumn pairs the maple canopy
+with ribbed, ochre and russet samaras near the lower margin. Yoshino blossoms sit
+above a small opposite-edge study of notched petals on water. Silver Birch exposes
+a narrow slice of paper bark, its lenticels and curl at the left edge, instead
+of mirroring the other trees. Winter places the original snow-loaded bough over
+a continuous low drift with a pressed lee edge. No art is painted on top of user
+photos, caption text or controls. Native Increase Contrast / the in-app contrast
+setting removes both the decorative plates and atmospheric tint; nonseasonal
+themes, navigation, and the room's own chosen wallpaper are not changed.
+
+Both native registries use the shorter viewport edge for specimen scale, never
+stretch the plates, and crop at the margins. The compact Appearance previews use
+the same placements and resource bytes as actual backdrops. Existing authored
+night-only iOS shells keep their original ground rather than white type on a
+light background. These are source/asset properties, not a device review.
+
+Reproduce the original secondary studies offline:
+```sh
+for season in autumn sakura birch winter; do
+  blender -b -t 4 --python scripts/native/art/season-edge-studies.py -- "$season" "/tmp/$season.png"
+  python scripts/native/art/pack-canopy.py "/tmp/$season.png" "/tmp/$season-mobile.png"
+done
+```

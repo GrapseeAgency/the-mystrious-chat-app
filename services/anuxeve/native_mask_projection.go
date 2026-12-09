@@ -22,7 +22,13 @@ type nativePublicMask struct {
 // revealed author profile or a named reaction/receipt derived from that grant.
 func nativeMaskIdentityHidden(session, viewer, message string) string {
 	owner := session + ".owner_id"
-	return "(" + session + ".revealed_at IS NULL OR " + message + ".deleted_at IS NOT NULL OR (" +
+	// Recheck the mask-binding contract at projection time too. An incompatible
+	// replica, restored row, or later type migration must not inherit a real name.
+	return "(" + session + ".revealed_at IS NULL OR " + session + ".ended_at IS NULL OR " +
+		message + ".native_kind IS DISTINCT FROM 'text' OR " + message + ".effect IS DISTINCT FROM 'none' OR " +
+		message + ".native_view_once IS DISTINCT FROM false OR " + message + ".native_parent_id IS NOT NULL OR " +
+		message + ".native_topic_id IS NOT NULL OR " + message + ".reply_to_id IS NOT NULL OR " +
+		message + ".file_name IS NOT NULL OR " + message + ".deleted_at IS NOT NULL OR (" +
 		message + ".expires_at IS NOT NULL AND " + message + ".expires_at<=clock_timestamp()) OR (" +
 		viewer + "<>" + owner + " AND (" +
 		"NOT EXISTS(SELECT 1 FROM native_group_members audience WHERE audience.room_id=" + session + ".room_id" +

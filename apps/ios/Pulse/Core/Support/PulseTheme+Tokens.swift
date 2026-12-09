@@ -939,10 +939,25 @@ public enum PulseUiTheme {
 
 /// Single native artwork registry. The same record drives the production
 /// backdrop and the Appearance picker, independent of room wallpapers.
+struct SeasonMount {
+    let width: CGFloat, anchorX: CGFloat, anchorY: CGFloat, pivotX: CGFloat, pivotY: CGFloat
+    let flipX: Bool, flipY: Bool
+    init(_ width: CGFloat, _ anchorX: CGFloat, _ anchorY: CGFloat, _ pivotX: CGFloat, _ pivotY: CGFloat,
+         flipX: Bool = false, flipY: Bool = false) {
+        self.width = width; self.anchorX = anchorX; self.anchorY = anchorY
+        self.pivotX = pivotX; self.pivotY = pivotY; self.flipX = flipX; self.flipY = flipY
+    }
+    func rect(in viewport: CGSize, aspect: CGFloat) -> CGRect {
+        let w = min(viewport.width, viewport.height) * width, h = w / aspect
+        return CGRect(x: viewport.width * anchorX - w * pivotX,
+                      y: viewport.height * anchorY - h * pivotY, width: w, height: h)
+    }
+}
+
 struct PulseSeasonalAppearance {
-    let title: String
-    let assetName: String
-    let edgeOpacity: Double
+    let title: String, assetName: String, materialName: String
+    let canopy: SeasonMount, detail: SeasonMount, detailAspect: CGFloat
+    let canopyAlpha: Double, detailAlpha: Double
     let topHex: String?
 }
 
@@ -951,10 +966,18 @@ extension PulseUiThemeId {
 
     var seasonalAppearance: PulseSeasonalAppearance? {
         switch self {
-        case .glass: return .init(title: "Autumn", assetName: "MapleCanopy", edgeOpacity: 0.26, topHex: nil)
-        case .sakura: return .init(title: "Cherry Blossom", assetName: "YoshinoCanopy", edgeOpacity: 0.33, topHex: "#2A2032")
-        case .winter: return .init(title: "Winter Snow", assetName: "WinterSnowBough", edgeOpacity: 0.34, topHex: "#253746")
-        case .birch: return .init(title: "Silver Birch", assetName: "BirchCanopy", edgeOpacity: 0.24, topHex: "#263738")
+        case .glass: return .init(title: "Autumn", assetName: "MapleCanopy", materialName: "MapleKeys",
+            canopy: .init(0.82, 1, 0, 0.84, 0.22, flipX: true, flipY: true), detail: .init(0.55, 0, 0.72, 0.32, 0.50),
+            detailAspect: 480.0/336, canopyAlpha: 0.29, detailAlpha: 0.22, topHex: nil)
+        case .sakura: return .init(title: "Cherry Blossom", assetName: "YoshinoCanopy", materialName: "YoshinoWater",
+            canopy: .init(0.85, 0, 0, 0.22, 0.24, flipY: true), detail: .init(0.69, 1, 0.58, 0.56, 0.45),
+            detailAspect: 480.0/336, canopyAlpha: 0.29, detailAlpha: 0.19, topHex: "#2A2032")
+        case .birch: return .init(title: "Silver Birch", assetName: "BirchCanopy", materialName: "BirchPaper",
+            canopy: .init(0.73, 1, 0, 0.53, 0.15, flipY: true), detail: .init(0.52, 0, 0.47, 0.60, 0.50),
+            detailAspect: 336.0/480, canopyAlpha: 0.25, detailAlpha: 0.24, topHex: "#263738")
+        case .winter: return .init(title: "Winter Snow", assetName: "WinterSnowBough", materialName: "WinterDrift",
+            canopy: .init(0.78, 1, 0, 0.88, 0.29), detail: .init(1.20, 0.5, 1, 0.50, 0.60),
+            detailAspect: 480.0/336, canopyAlpha: 0.31, detailAlpha: 0.21, topHex: "#253746")
         default: return nil
         }
     }
@@ -973,36 +996,58 @@ extension EnvironmentValues {
     }
 }
 
-/// Original stills are baked from the asset-authoring scenes, not web content.
-struct PulseSeasonalBackdrop: View {
-    @Environment(\.pulseBotanicalTheme) private var theme
+/// One memory-bounded pair of native stills. No SwiftUI drawing timer, input,
+/// transfer mode, hit target, or scene layer ever sits above text/media.
+struct PulseSeasonalPlates: View {
+    let artwork: PulseSeasonalAppearance
+    var preview = false
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
+        if !raised && contrast != .increased {
+            GeometryReader { proxy in
+                let canopy = artwork.canopy.rect(in: proxy.size, aspect: 720.0 / 600)
+                let detail = artwork.detail.rect(in: proxy.size, aspect: artwork.detailAspect)
+                let intensity = preview ? 2.1 : (scheme == .dark ? 1.0 : 0.70)
+                ZStack(alignment: .topLeading) {
+                    Image(artwork.materialName).resizable().frame(width: detail.width, height: detail.height)
+                        .offset(x: detail.minX, y: detail.minY).opacity(artwork.detailAlpha * intensity)
+                    Image(artwork.assetName).resizable().frame(width: canopy.width, height: canopy.height)
+                        .scaleEffect(x: artwork.canopy.flipX ? -1 : 1, y: artwork.canopy.flipY ? -1 : 1)
+                        .offset(x: canopy.minX, y: canopy.minY).opacity(artwork.canopyAlpha * intensity)
+                }
+                .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+            }
+            .clipped().accessibilityHidden(true).allowsHitTesting(false)
+        }
+    }
+}
+
+struct PulseSeasonalBackdrop: View {
+    // The existing authored shells (notably in-call white type) are night surfaces,
+    // even when the system is light. A light host with adaptive ink may opt in.
+    var dark = true
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let artwork = theme.seasonalAppearance
+        let tokens = PulseUiTheme.tokens(for: theme, dark: dark)
         ZStack {
-            if let topHex = theme.seasonalAppearance?.topHex {
-                let tokens = PulseUiTheme.tokens(for: theme, dark: true)
-                LinearGradient(colors: [
-                    PulseUiThemeColor(hex: topHex).color,
-                    tokens.pageBg.color,
-                ], startPoint: .top, endPoint: .bottom)
-                RadialGradient(colors: [tokens.accent.color.opacity(0.13), .clear],
-                               center: UnitPoint(x: 0.25, y: 0.08), startRadius: 0, endRadius: 420)
+            if raised || contrast == .increased {
+                tokens.pageBg.color
+            } else if let artwork, let topHex = artwork.topHex {
+                LinearGradient(colors: [dark ? PulseUiThemeColor(hex: topHex).color : Color.white,
+                                        tokens.pageBg.color], startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [tokens.accent.color.opacity(dark ? 0.11 : 0.075), .clear],
+                               center: UnitPoint(x: artwork.canopy.anchorX, y: 0.09), startRadius: 0, endRadius: 420)
             } else {
                 Rectangle().fill(PulseTheme.emberBackdrop)
             }
-            if let artwork = theme.seasonalAppearance {
-                GeometryReader { proxy in
-                    let width = min(proxy.size.width, proxy.size.height) * 0.75
-                    let height = width * (600.0 / 720.0)
-                    Image(artwork.assetName)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: width, height: height)
-                        .offset(x: proxy.size.width - width * 0.84, y: -height * 0.27)
-                        .opacity(artwork.edgeOpacity)
-                }
-                .clipped()
-            }
+            if let artwork { PulseSeasonalPlates(artwork: artwork).environment(\.colorScheme, dark ? .dark : .light) }
         }
         .accessibilityHidden(true)
         .allowsHitTesting(false)

@@ -1078,19 +1078,13 @@ private data class MirrorSettingsMenuRow(
 @Composable
 private fun ThemeMaterialPreview(theme: PulseUiTheme) {
     val shape = RoundedCornerShape(8.dp)
-    val resource = botanicalAppearance(theme)?.drawable
+    val base = Modifier.background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark)))
     Box(
         Modifier.size(width = 46.dp, height = 34.dp)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark)))
+            .then(botanicalSurface(theme, base, dark = true, preview = true))
             .border(1.dp, theme.accentDark.copy(alpha = 0.45f), shape),
     ) {
-        if (resource != null) {
-            Image(
-                painterResource(resource), contentDescription = null,
-                modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop, alpha = 0.64f,
-            )
-        }
         Box(
             Modifier.align(Alignment.BottomStart).padding(5.dp).size(width = 14.dp, height = 4.dp)
                 .clip(CircleShape)

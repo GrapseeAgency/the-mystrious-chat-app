@@ -8,6 +8,14 @@ class ThreadPresentationTest {
     private fun row(id: String, parent: String? = null) = Message(id = id, conversationId = "room", authorId = "real-id",
         authorName = "Real name", kind = Message.Kind.TEXT, body = "private caption", createdAt = "2026-10-21T00:00:00Z", threadRootId = parent)
 
+    @Test fun detachedThreadLabelsDoNotDiscloseNotesOrRawMaskNames() {
+        val note = row("id").copy(payload = """{"effect":"whisperline","older":true}""")
+        assertEquals("Whisperline", threadMessageLabel(note))
+        assertEquals("Magic message", threadMessageLabel(note.copy(payload = """{"effect":"magic"}""")))
+        assertEquals("Explosive letters", threadMessageLabel(note.copy(payload = """{"effect":"explosive"}""")))
+        assertEquals("Anonymous", threadAuthorLabel(note.copy(authorId = "mask_retired", authorName = "Private")))
+    }
+
     @Test fun sensitiveThreadBodiesAndAnonymousNamesAreNotRenderedAsPlainText() {
         val message = row("reply", "root")
         assertEquals("View-once message", threadMessageLabel(message.copy(viewOnce = true)))

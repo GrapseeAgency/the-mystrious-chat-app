@@ -580,7 +580,7 @@ struct SettingsView: View {
     private func uiThemeSwatch(_ themeMeta: PulseUiThemeMeta) -> some View {
         let selected = prefs.uiTheme == themeMeta.id
         let label = themeMeta.id.appearanceTitle
-        let artwork = themeMeta.id.seasonalAppearance?.assetName
+        let artwork = themeMeta.id.seasonalAppearance
         let first = PulseUiThemeColor(hex: themeMeta.swatch.first ?? "#10b981").color
         let second = PulseUiThemeColor(hex: themeMeta.swatch.count > 1 ? themeMeta.swatch[1] : themeMeta.swatch.first ?? "#0ea5e9").color
         return Button {
@@ -599,18 +599,8 @@ struct SettingsView: View {
                             endPoint: .bottomTrailing
                         )
                     )
-                    .overlay(alignment: .topTrailing) {
-                        if let artwork {
-                            GeometryReader { proxy in
-                                Image(artwork)
-                                    .resizable()
-                                    .scaledToFit()
-                                    .frame(width: proxy.size.width * 0.78)
-                                    .offset(x: proxy.size.width * 0.25, y: -4)
-                                    .opacity(0.76)
-                            }
-                            .accessibilityHidden(true)
-                        }
+                    .overlay {
+                        if let artwork { PulseSeasonalPlates(artwork: artwork, preview: true) }
                     }
                     .frame(height: 44)
                     .clipShape(shape)

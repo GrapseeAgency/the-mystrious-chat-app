@@ -61,3 +61,15 @@ struct WireMaskRevealEnvelope: Decodable, Sendable {
     let roomId: String
     let proofs: [WireMaskRevealProof]
 }
+
+
+extension WireChatMessage {
+    /// The same ordinary root text to which the server permits a mask binding.
+    /// A cached grant is not a license to name a newly retired or transformed row.
+    func permitsMaskName(for sessionID: String) -> Bool {
+        !id.isEmpty && !id.hasPrefix("local_") && kind == "text" && viewOnce != true &&
+            deletedAt == nil && parentId == nil && topicId == nil && replyTo == nil &&
+            imagePath == nil && audioPath == nil && filePath == nil && fileName == nil &&
+            PulseRemediationLogic.isAlive(expiresAt) && mask?.id == sessionID
+    }
+}

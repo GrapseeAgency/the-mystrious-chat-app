@@ -4628,7 +4628,7 @@ final class RoomViewModel: ObservableObject {
 
     private func permitsLoadedMaskSource(id: String, mask: String) -> Bool {
         guard let row = maskSourceRows[id] else { return true }
-        return row.deletedAt == nil && PulseRemediationLogic.isAlive(row.expiresAt) && row.mask?.id == mask
+        return row.permitsMaskName(for: mask)
     }
 
     private var maskProofScope: UUID?
@@ -4696,13 +4696,13 @@ final class RoomViewModel: ObservableObject {
     }
 
     func ephemeralMaskAuthor(for message: WireChatMessage, session: PulseSession) -> String? {
-        guard message.conversationId == conversationId, message.deletedAt == nil,
-              PulseRemediationLogic.isAlive(message.expiresAt), let mask = message.mask else { return nil }
+        guard message.conversationId == conversationId, let mask = message.mask,
+              message.permitsMaskName(for: mask.id) else { return nil }
         return exactMaskName(id: message.id, mask: mask.id, session: session)
     }
 
     func ephemeralMaskQuoteAuthor(in message: WireChatMessage, session: PulseSession) -> String? {
-        guard message.conversationId == conversationId, message.deletedAt == nil,
+        guard message.conversationId == conversationId, message.deletedAt == nil, message.viewOnce != true,
               PulseRemediationLogic.isAlive(message.expiresAt), let quote = message.replyTo,
               quote.deleted != true, quote.viewOnce != true, quote.quoteVersion == 1,
               PulseRemediationLogic.isAlive(quote.expiresAt), let mask = quote.maskSessionId,
@@ -6230,12 +6230,12 @@ final class RoomViewModel: ObservableObject {
         var candidates: [WireMaskRevealReference] = []
         var seen = Set<String>()
         let live = messages.reversed().filter {
-            $0.conversationId == conversationId && $0.deletedAt == nil &&
+            $0.conversationId == conversationId && $0.deletedAt == nil && $0.viewOnce != true &&
                 PulseRemediationLogic.isAlive($0.expiresAt)
         }
         var priority = visibleReadIDs
         for row in live {
-            if let mask = row.mask, !row.id.hasPrefix("local_"), seen.insert(row.id).inserted {
+            if let mask = row.mask, row.permitsMaskName(for: mask.id), seen.insert(row.id).inserted {
                 candidates.append(WireMaskRevealReference(messageId: row.id, sessionId: mask.id))
             }
         }

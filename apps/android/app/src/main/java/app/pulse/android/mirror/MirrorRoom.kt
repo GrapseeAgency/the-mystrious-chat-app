@@ -2754,7 +2754,7 @@ internal fun MirrorRoom(
                                     paidLook = paidLook,
                                     head = entry.head,
                                     isGroup = isGroup,
-                                    privateConversationId = groupId.takeUnless { isGroup },
+                                    privateConversationId = groupId.takeUnless { isGroup || isNotebook },
                                     viewerId = viewerId,
                                     viewerName = viewerName,
                                     memberNames = memberNames,
@@ -3965,6 +3965,7 @@ internal fun MirrorRoom(
                 memberNames = memberNames,
                 members = members,
                 jumpMessageId = threadJumpId,
+                privateConversationId = groupId.takeUnless { isGroup || isNotebook },
                 readingEnabled = readingEnabled && !roomPanelOpen,
                 canPost = !broadcastLocked && !maskHoldsComposer(),
                 // Section 13 item 11 - the thread lightbox dialog leases its own
