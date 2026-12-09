@@ -18,7 +18,7 @@ ARTIFACT = b"synthetic binary for control tests only"
 
 def inputs(fixture=False, now=NOW):
     packet, old_key, roster, responses = examples(diagnostic=fixture)
-    key = encode(dict(json.loads(old_key), versions=[BASELINE, CANDIDATE]))
+    key = encode(dict(json.loads(old_key), versions=[BASELINE, CANDIDATE], source_commit="b"*40))
     plan = encode(create_plan(packet, key, roster, digest(key)))
     anchor = {"source_commit": "b"*40, "artifact_sha256": digest(ARTIFACT), "environment": "synthetic-control",
               "baseline": BASELINE, "candidate": CANDIDATE}
@@ -59,6 +59,23 @@ class TestCombinedAcceptance(unittest.TestCase):
         changed[1]["windows"][0]["cohorts"]["new-reader"]["attempts"]+=1
         with self.assertRaisesRegex(ValueError,"staging digest mismatch"):
             self.check(changed)
+
+    def test_missing_or_old_replay_commit_blocks_even_with_rebound_plan(self):
+        binding, stage, packet, original, _, responses = inputs()
+        for revision in (None, "a"*40):
+            with self.subTest(revision=revision):
+                key = json.loads(original)
+                if revision:
+                    key["source_commit"] = revision
+                else:
+                    del key["source_commit"]
+                key_raw = encode(key)
+                roster = [json.loads(ballot)["reviewer_code"] for ballot in responses]
+                plan = encode(create_plan(packet, key_raw, roster, digest(key_raw)))
+                record = encode(dict(binding, plan_sha256=digest(plan)))
+                with self.assertRaisesRegex(ValueError, "reviewed source commit"):
+                    evaluate(record, digest(record), digest(ARTIFACT), encode(stage),
+                             packet, key_raw, plan, responses, NOW)
 
     def test_wrong_binding_digest(self):
         binding,stage,p,k,plan,resp=inputs()

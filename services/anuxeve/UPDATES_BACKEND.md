@@ -667,6 +667,17 @@ plan digests. Supply the binding SHA-256 from that review, not a
 self-generated digest for unreviewed artifacts. Digests prove file
 integrity; they do not prove where a report or an opinion came from.
 
+The gate first checks that the blind captures used the exact source
+commit in the staging/binary binding, not just identical version labels.
+For a decision-grade combined replay, run the existing offline script
+with `ANUXEVE_CUE_REPLAY_SOURCE_COMMIT` set to the independently reviewed
+full commit SHA in a clean checkout. Keep the approved manifest and
+output outside the checkout. The source stamp is recorded in the
+custodian key, never in the reviewer packet. Missing or mixed stamps
+cannot support a combined release decision. This is a consistency check,
+not an attestation: the reviewer still verifies replay and build
+provenance independently.
+
 The gate recomputes the blind result from the full frozen roster. It
 also requires at least three recent, non-overlapping 20-minute
 staging windows, at least 100 attempts per required cohort per window,

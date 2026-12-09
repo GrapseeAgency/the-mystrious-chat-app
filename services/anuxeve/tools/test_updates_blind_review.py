@@ -32,6 +32,23 @@ class BlindReviewTest(unittest.TestCase):
         self.assertEqual(set(key["cases"][content["case"]][side] for side in ("A", "B")), {"baseline", "candidate"})
         self.assertEqual(template["choices"], {content["case"]: None})
 
+    def test_replay_source_is_consistent_and_private(self):
+        material, capture = fixture()
+        pinned = json.loads(capture)
+        revision = "a"*40
+        pinned["pair"]["sourceCommit"] = revision
+        packet, key, _ = make_review(material, encode(pinned))
+        self.assertEqual(key["source_commit"], revision)
+        self.assertNotIn(revision.encode(), packet)
+        other_material = dict(json.loads(material), request_id="second")
+        other_capture = dict(json.loads(capture), request_id="second")
+        for variant in (None, "b"*40, "invalid"):
+            with self.subTest(variant=variant), self.assertRaises(ValueError):
+                other_capture["pair"].pop("sourceCommit", None)
+                if variant is not None:
+                    other_capture["pair"]["sourceCommit"] = variant
+                make_review(material + encode(other_material), encode(pinned) + encode(other_capture))
+
     def test_fixture_only_label_stays_in_custodian_key(self):
         packet, key, _ = make_review(*fixture(diagnostic=True))
         self.assertNotIn(b"fixture_only", packet)

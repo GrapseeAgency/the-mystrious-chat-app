@@ -12,6 +12,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"slices"
@@ -24,6 +25,7 @@ import (
 const cueReplayLimit = 30_000_000
 
 var cueReplayID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,96}$`)
+var cueReplayCommit = regexp.MustCompile(`^[0-9a-f]{40}$`)
 var cueReplayLanguage = regexp.MustCompile(`^[a-z]{2,8}$`)
 var cueReplayTerm = regexp.MustCompile(`^[a-z][a-z0-9]{3,31}$`)
 
@@ -210,6 +212,13 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 }
 
 func renderCueReviewReplay(ctx context.Context, raw []byte) ([]byte, []byte, error) {
+	return renderCueReviewReplayAt(ctx, raw, "")
+}
+
+func renderCueReviewReplayAt(ctx context.Context, raw []byte, commit string) ([]byte, []byte, error) {
+	if commit != "" && !cueReplayCommit.MatchString(commit) {
+		return nil, nil, errors.New("invalid replay source commit")
+	}
 	if len(raw) == 0 || len(raw) > cueReplayLimit || !utf8.Valid(raw) {
 		return nil, nil, errors.New("invalid replay manifest size or encoding")
 	}
@@ -230,6 +239,9 @@ func renderCueReviewReplay(ctx context.Context, raw []byte) ([]byte, []byte, err
 		m, c, err := cueReplayRank(ctx, row)
 		if err != nil {
 			return nil, nil, fmt.Errorf("row %d: %w", len(seen)+1, err)
+		}
+		if commit != "" {
+			c["pair"].(map[string]any)["sourceCommit"] = commit
 		}
 		seen[row.ID] = true
 		if err := json.NewEncoder(&material).Encode(m); err != nil {
@@ -265,7 +277,16 @@ func TestUpdatesCueReviewReplay(t *testing.T) {
 	if err != nil || hex.EncodeToString(hash[:]) != os.Getenv("ANUXEVE_CUE_REPLAY_SHA256") {
 		t.Fatal("approved manifest checksum mismatch")
 	}
-	material, captures, err := renderCueReviewReplay(context.Background(), raw)
+	commit := os.Getenv("ANUXEVE_CUE_REPLAY_SOURCE_COMMIT")
+	if commit != "" {
+		head, gitErr := exec.Command("git", "rev-parse", "HEAD").Output()
+		dirty, statusErr := exec.Command("git", "status", "--porcelain", "--untracked-files=normal").Output()
+		if !cueReplayCommit.MatchString(commit) || gitErr != nil || statusErr != nil ||
+			strings.TrimSpace(string(head)) != commit || len(dirty) != 0 {
+			t.Fatal("bound replay needs the exact clean source checkout")
+		}
+	}
+	material, captures, err := renderCueReviewReplayAt(context.Background(), raw, commit)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -308,6 +329,12 @@ func TestCueReviewReplayRankAndControls(t *testing.T) {
 		!slices.Equal(cap.Pair.Candidate.Ranking, []string{"post2", "post1"}) ||
 		!slices.Equal(cap.Pair.Baseline.Candidates, cap.Pair.Candidate.Candidates) {
 		t.Fatal("expected real paired ordering on identical pool")
+	}
+	commit := strings.Repeat("a", 40)
+	_, bound, err := renderCueReviewReplayAt(context.Background(), raw, commit)
+	if err != nil || !bytes.Contains(bound, []byte(`"sourceCommit":"`+commit+`"`)) ||
+		bytes.Contains(data, []byte("sourceCommit")) {
+		t.Fatal("replay did not separate pinned provenance from diagnostics")
 	}
 	duplicate := append(append(append([]byte(nil), raw...), '\n'), raw...)
 	if _, _, err := renderCueReviewReplay(context.Background(), duplicate); err == nil {

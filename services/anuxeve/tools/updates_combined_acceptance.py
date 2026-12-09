@@ -121,6 +121,8 @@ def evaluate(binding_raw, expected_binding_digest, actual_artifact_digest, stage
     pin(plan_raw, binding["plan_sha256"], "blind plan")
     key = decoded(key_raw, "updates-blind-review-key-v1")
     require(key["versions"] == [BASELINE, CANDIDATE], "blind packet uses a different comparison")
+    require(key.get("source_commit") == binding["source_commit"],
+            "blind replay did not use the reviewed source commit")
     result = assess(packet_raw, key_raw, plan_raw, responses, binding["plan_sha256"])
     stage = decoded(stage_raw,"updates-combined-staging-v1")
     blocked, windows, attempts = checked_stage(stage, binding, now)

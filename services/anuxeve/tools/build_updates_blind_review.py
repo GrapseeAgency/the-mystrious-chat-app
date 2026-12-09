@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import sys
@@ -13,6 +14,7 @@ import sys
 from evaluate_updates_rank import ids
 from updates_rank_gate import OPAQUE, require, read_json
 
+REPLAY_COMMIT = re.compile(r"[0-9a-f]{40}")
 MAX_ROWS = 80
 MAX_LINE = 240_000
 MAX_FILE = 30_000_000
@@ -90,6 +92,7 @@ def make_review(material_raw, capture_raw):
     samples = load_material(material_raw)
     review, mapping = [], {}
     fixed_versions = None
+    replay_commit = None
     for capture in rows(capture_raw):
         require(set(capture) == {"request_id", "pair"} and capture["request_id"] in samples, "unmatched or repeated capture")
         sample = samples.pop(capture["request_id"])
@@ -103,7 +106,11 @@ def make_review(material_raw, capture_raw):
                 "this reviewer expects a changed scorer on an exact shared pool")
         versions = (base_version, cand_version)
         require(fixed_versions is None or fixed_versions == versions, "ranker versions changed inside the review")
-        fixed_versions = versions
+        origin = pair.get("sourceCommit")
+        require("sourceCommit" not in pair or (pair["schema"] == "updates-cue-review-pair-v1"
+                and isinstance(origin, str) and REPLAY_COMMIT.fullmatch(origin)), "invalid replay source commit")
+        require(fixed_versions is None or origin == replay_commit, "mixed or missing replay source commit")
+        fixed_versions, replay_commit = versions, origin
         require((set(baseline) | set(candidate)) <= sample["cards"].keys(), "an eligible shown post has no approved card")
 
         # Only controls designated in the source material before replay may
@@ -134,6 +141,8 @@ def make_review(material_raw, capture_raw):
     key = {"schema": "updates-blind-review-key-v1", "packet_sha256": digest(packet),
            "control_protocol": "predesignated-v1", "material_sha256": digest(material_raw), "capture_sha256": digest(capture_raw),
            "versions": fixed_versions, "cases": mapping}
+    if replay_commit is not None:
+        key["source_commit"] = replay_commit
     template = {"packet_sha256": key["packet_sha256"], "reviewer_code": "",
                 "choices": {case["case"]: None for case in review}}
     return packet, key, template
