@@ -24,19 +24,21 @@ import (
 const cueReplayLimit = 30_000_000
 
 var cueReplayID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,96}$`)
+var cueReplayLanguage = regexp.MustCompile(`^[a-z]{2,8}$`)
 var cueReplayTerm = regexp.MustCompile(`^[a-z][a-z0-9]{3,31}$`)
 
 type cueReplayPost struct {
-	ID            string   `json:"id"`
-	Author        string   `json:"author"`
-	Sequence      int64    `json:"sequence"`
-	RuleScore     *float64 `json:"rule_score"`
-	Topics        []string `json:"topics"`
-	Emerging      bool     `json:"emerging"`
-	LanguageMatch bool     `json:"language_match"`
-	ExposureUnits int      `json:"exposure_units"`
-	Text          string   `json:"text"`
-	Attribution   string   `json:"attribution"`
+	ID                string   `json:"id"`
+	Author            string   `json:"author"`
+	Sequence          int64    `json:"sequence"`
+	RuleScore         *float64 `json:"rule_score"`
+	Topics            []string `json:"topics"`
+	Emerging          bool     `json:"emerging"`
+	PreferredLanguage string   `json:"preferred_language,omitempty"`
+	LanguageMatch     bool     `json:"language_match"`
+	ExposureUnits     int      `json:"exposure_units"`
+	Text              string   `json:"text"`
+	Attribution       string   `json:"attribution"`
 }
 
 type cueReplayCase struct {
@@ -94,6 +96,7 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	sequences := make(map[int64]bool, len(row.Pool))
 	cards := make(map[string]cueReplayCard, len(row.Pool))
 	exposure := make(map[string]int)
+	preferred := make(map[string]string)
 	for _, p := range row.Pool {
 		if !cueReplayID.MatchString(p.ID) || !cueReplayID.MatchString(p.Author) || p.RuleScore == nil ||
 			math.Abs(*p.RuleScore) > 10000 || math.IsNaN(*p.RuleScore) || p.Sequence <= 0 ||
@@ -105,6 +108,13 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 			(p.ExposureUnits != 0 && variant != updatesCombinedV1) {
 			return nil, nil, errors.New("invalid combined replay exposure units")
 		}
+		if p.PreferredLanguage != "" && (!p.LanguageMatch || variant != updatesCombinedV1 || !cueReplayLanguage.MatchString(p.PreferredLanguage)) {
+			return nil, nil, errors.New("invalid preferred base language in combined replay")
+		}
+		if variant == updatesCombinedV1 && row.Source == "licensed-public" && p.LanguageMatch && p.PreferredLanguage == "" {
+			return nil, nil, errors.New("approved combined review requires the preferred base language for each matching post")
+		}
+		preferred[p.ID] = p.PreferredLanguage
 		if p.ExposureUnits > 0 {
 			exposure[p.ID] = p.ExposureUnits
 		}
@@ -144,7 +154,9 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 		if variant == updatesCombinedV1 {
 			allowed := updatesExposurePool(baseline, pool)
 			boundedExposure := make(map[string]int)
+			eligible := make(map[string]string, len(allowed))
 			for _, id := range allowed {
+				eligible[id] = preferred[id]
 				if !isCold {
 					body := []rune(cards[id].Text)
 					docs[id] = string(body[:min(len(body), 1500)])
@@ -153,11 +165,12 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 					boundedExposure[id] = exposure[id]
 				}
 			}
-			out, e := updatesCombinedSlate(ctx, baseline, pool, updatesCombinedInput{
-				Cold: isCold, Exposure: boundedExposure, Cues: updatesCueInput{
+			input := updatesCombinedInput{
+				Cold: isCold, Exposure: boundedExposure, Eligible: eligible, Cues: updatesCueInput{
 					Terms: row.Cues, UnicodeTerms: row.UnicodeCues, Documents: docs,
 				},
-			})
+			}
+			out, e := updatesCombinedSlate(ctx, baseline, input.verifiedRows(baseline, pool), input)
 			if e != nil {
 				return nil, nil, e
 			}

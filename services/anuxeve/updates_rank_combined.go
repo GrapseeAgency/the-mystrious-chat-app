@@ -32,7 +32,7 @@ type updatesCombinedInput struct {
 	Cold     bool
 	Cues     updatesCueInput
 	Exposure map[string]int
-	Eligible map[string]bool
+	Eligible map[string]string // eligible ID -> preferred base language, or empty
 }
 
 func (in updatesCombinedInput) hasCues() bool {
@@ -43,13 +43,13 @@ func (in updatesCombinedInput) hasCues() bool {
 // served baseline invalidates the comparison rather than changing its arm.
 func (in updatesCombinedInput) verifiedRows(first []string, rows []updatesCandidate) []updatesCandidate {
 	for _, id := range first {
-		if !in.Eligible[id] {
+		if _, ok := in.Eligible[id]; !ok {
 			return nil
 		}
 	}
 	verified := make([]updatesCandidate, 0, len(in.Eligible))
 	for _, row := range rows {
-		if in.Eligible[row.id] {
+		if _, ok := in.Eligible[row.id]; ok {
 			verified = append(verified, row)
 		}
 	}
@@ -57,7 +57,7 @@ func (in updatesCombinedInput) verifiedRows(first []string, rows []updatesCandid
 }
 
 func readUpdatesCombinedEligibility(ctx context.Context, read updatesShadowReader, owner, sessionHash string,
-	epoch int64, pool []string) (map[string]bool, error) {
+	epoch int64, pool []string) (map[string]string, error) {
 	if len(pool) == 0 || len(pool) > updatesExposureReadCap {
 		return nil, nil
 	}
@@ -67,18 +67,23 @@ func readUpdatesCombinedEligibility(ctx context.Context, read updatesShadowReade
 	}
 	var raw []byte
 	err = read.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
- SELECT f.viewer_id FROM update_feed_preferences f
+ SELECT f.viewer_id,f.languages FROM update_feed_preferences f
  WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
    AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2
          AND revoked_at IS NULL AND expires_at>now())
  )
- SELECT coalesce(jsonb_object_agg(p.id,true),'{}'::jsonb)
+ SELECT coalesce(jsonb_object_agg(p.id,CASE WHEN EXISTS (
+   SELECT 1 FROM unnest(v.languages) AS preferred(tag)
+    WHERE lang.base=split_part(preferred.tag,'-',1)
+ ) THEN lang.base ELSE '' END),'{}'::jsonb)
  FROM viewer v JOIN update_posts p ON p.id IN (SELECT jsonb_array_elements_text($4::jsonb))
+ LEFT JOIN update_posts o ON o.id=p.original_id AND p.kind='repost'
+ CROSS JOIN LATERAL (SELECT split_part(coalesce(o.language,p.language),'-',1) AS base) lang
  WHERE `+updatesSnapshotEligible, owner, sessionHash, epoch, string(ids)).Scan(&raw)
 	if err != nil {
 		return nil, err
 	}
-	var eligible map[string]bool
+	var eligible map[string]string
 	err = json.Unmarshal(raw, &eligible)
 	return eligible, err
 }
@@ -102,7 +107,7 @@ func (s *server) loadUpdatesCombined(ctx context.Context, owner, sessionHash str
 		return updatesCombinedInput{}, err
 	}
 	for _, id := range first {
-		if !in.Eligible[id] {
+		if _, ok := in.Eligible[id]; !ok {
 			return updatesCombinedInput{}, nil
 		}
 	}
@@ -131,12 +136,30 @@ type updatesCombinedPage struct {
 	topicsBefore, topicsAfter int
 }
 
-func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, recent map[string]int) bool {
+// An equal number of preferred-language posts can still erase one of
+// a multilingual reader's languages. Keep every represented preferred
+// base language in each viewport; never invent one from body text.
+func updatesCombinedKeepsLanguages(first, next []string, preferred map[string]string) bool {
+	needed := make(map[string]struct{})
+	for _, id := range first {
+		if lang := preferred[id]; lang != "" {
+			needed[lang] = struct{}{}
+		}
+	}
+	for _, id := range next {
+		delete(needed, preferred[id])
+	}
+	return len(needed) == 0
+}
+
+func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, recent map[string]int, preferred map[string]string) bool {
 	if len(first) != len(next) || updatesExposureCount(next, recent) > updatesExposureCount(first, recent) {
 		return false
 	}
 	early := min(len(first), 5)
-	if updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) {
+	if updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) ||
+		!updatesCombinedKeepsLanguages(first[:early], next[:early], preferred) ||
+		!updatesCombinedKeepsLanguages(first, next, preferred) {
 		return false
 	}
 	old, ok := updatesExposureQuality(first, rows)
@@ -169,7 +192,7 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		if err != nil {
 			return out, err
 		}
-		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure) {
+		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
 			out.ids = next
 			return out, nil
 		}
@@ -180,7 +203,7 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		if err != nil {
 			return out, err
 		}
-		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure) &&
+		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) &&
 			(!in.Cold || updatesCombinedTopicCount(next, rows) >= updatesCombinedTopicCount(first, rows)) {
 			out.ids = next
 		}
@@ -188,7 +211,7 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 	if in.Cold {
 		out.topicsBefore = updatesCombinedTopicCount(first, rows)
 		next, _, _ := updatesColdStartSlate(out.ids, rows)
-		if updatesCombinedKeepsQuality(out.ids, next, rows, in.Exposure) {
+		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure, in.Eligible) {
 			out.ids = next
 		}
 		out.topicsAfter = updatesCombinedTopicCount(out.ids, rows)

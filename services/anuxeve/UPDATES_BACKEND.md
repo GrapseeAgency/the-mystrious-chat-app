@@ -598,7 +598,10 @@ opened at startup unless the combined shadow is explicitly selected.
 For readers with explicit cues, the candidate blends topical evidence
 and the bounded repeat penalty before assembling a slate. It cannot
 worsen matching-language coverage or repeat exposure in the first five
-or ten, or reduce distinct authors in the top ten. On regression it
+or ten, drop a represented preferred base language from either viewport,
+or reduce distinct authors in the top ten. The guard uses the actual
+post language and explicit preferences, not guessed languages from text.
+On regression it
 tries the narrower exposure
 change before retaining the baseline. Cold-start diversity may reorder
 a bounded page only without undoing those protections. Aggregate counts
@@ -609,7 +612,11 @@ with the existing cue fields and `language_match`, plus optional capped
 `exposure_units` (0–9) per approved fixture candidate. The latter
 represents quarter-points in a non-live scenario; do not export actual
 viewer impression histories. Reviewers see neither exposures nor ranker
-labels. The `new-reader` cohort does not accept explicit cue terms.
+labels. The `new-reader` cohort does not accept explicit cue terms. The offline candidate applies the
+same maximum 96 eligible items as the runtime path. In licensed-public
+combined replays, each `language_match:true` post must include its
+preferred base language (for example, `"preferred_language":"es"`);
+older fictional controls with only the boolean do not measure this guard.
 
 In the signed-receipt sandbox, the combined arm introduced an eligible
 Unicode cue match missed by the baseline and repeat-only arms, and

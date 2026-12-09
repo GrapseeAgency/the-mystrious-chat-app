@@ -55,7 +55,7 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 	owner := "combined_reader"
 	key := faultAccount(t, db, owner)
 	requireFaultHTTP(t, mux, "PUT", updatesPath+"/preferences", key,
-		`{"languages":["es"],"learnFromActivity":true,"recordFeedImpressions":true}`, 200)
+		`{"languages":["es-MX","en"],"learnFromActivity":true,"recordFeedImpressions":true}`, 200)
 	faultExec(t, db, "INSERT INTO update_topics(slug,label) VALUES('combined-coffee','combined-coffee')")
 	faultExec(t, db, "INSERT INTO update_topic_aliases(topic,term) VALUES('combined-coffee','café')")
 	requireFaultHTTP(t, mux, "PUT", updatesPath+"/interests", key, `{"topics":["combined-coffee"]}`, 204)
@@ -119,7 +119,7 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 		return in
 	}
 	in := read(epoch)
-	if in.Cold || !slices.Equal(in.Cues.UnicodeTerms, []string{"café"}) || len(in.Exposure) != 3 {
+	if in.Eligible[target] != "es" || in.Cold || !slices.Equal(in.Cues.UnicodeTerms, []string{"café"}) || len(in.Exposure) != 3 {
 		t.Fatal("combined read failed to gather opted-in input from both sources")
 	}
 	out, err := updatesCombinedSlate(ctx, first, rows, in)
@@ -151,7 +151,7 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 	faultExec(t, db, "UPDATE update_posts SET audience='connections' WHERE id=$1", target)
 	withdrawn := read(epoch)
 	verified := withdrawn.verifiedRows(first, rows)
-	if withdrawn.Cues.Documents[target] != "" || withdrawn.Eligible[target] ||
+	if _, present := withdrawn.Eligible[target]; withdrawn.Cues.Documents[target] != "" || present ||
 		len(verified) != len(rows)-1 {
 		t.Fatal("combined scoring pool or hydration ignored withdrawal")
 	}
@@ -170,7 +170,7 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 		t.Fatal("cold cohort must skip body hydration but may use opt-in repeat count")
 	}
 	requireFaultHTTP(t, mux, "PUT", updatesPath+"/preferences", key,
-		`{"languages":["es"],"learnFromActivity":true,"recordFeedImpressions":false}`, 200)
+		`{"languages":["es-MX","en"],"learnFromActivity":true,"recordFeedImpressions":false}`, 200)
 	if err := db.QueryRowContext(ctx, updatesPreferenceRevision, owner).Scan(&epoch); err != nil {
 		t.Fatal(err)
 	}
@@ -206,8 +206,39 @@ func TestUpdatesCombinedPinnedReplay(t *testing.T) {
 		slices.Contains(baseline.Ranking, "p13") || !slices.Contains(candidate.Ranking, "p13") {
 		t.Fatal("combined packet did not replay the same-pool improvement")
 	}
+	input.Source = "licensed-public"
+	if _, _, err := cueReplayRank(context.Background(), input); err == nil {
+		t.Fatal("licensed review using legacy booleans bypassed the multilingual guard")
+	}
+	for i := range input.Pool {
+		input.Pool[i].PreferredLanguage = "es"
+	}
+	if _, _, err := cueReplayRank(context.Background(), input); err != nil {
+		t.Fatalf("valid explicit preferred-language metadata could not be replayed: %v", err)
+	}
 	input.Pool[0].ExposureUnits = 10
 	if _, _, err := cueReplayRank(context.Background(), input); err == nil {
 		t.Fatal("out-of-range exposure entered the packet")
+	}
+}
+
+func TestUpdatesCombinedPreservesEachPreferredLanguage(t *testing.T) {
+	spanish := "es"
+	preferred := map[string]string{"es-post": spanish, "ar-post": "ar", "en-post": "en", "en-alt": "en"}
+	if updatesCombinedKeepsLanguages([]string{"es-post", "ar-post", "en-post"}, []string{"es-post", "en-alt", "en-post"}, preferred) {
+		t.Fatal("aggregate preferred count hid loss of Arabic")
+	}
+	if !updatesCombinedKeepsLanguages([]string{"es-post", "ar-post", "en-post"}, []string{"ar-post", "es-post", "en-alt"}, preferred) {
+		t.Fatal("different content in the same languages must be eligible")
+	}
+	var rows []updatesCandidate
+	first := []string{"es-post", "ar-post", "en-post", "en-alt", "other-en", "es-other"}
+	preferred["other-en"], preferred["es-other"] = "en", spanish
+	for _, id := range first {
+		rows = append(rows, updatesCandidate{id: id, author: id, features: []float64{0, 0, 0, 0, 1}})
+	}
+	next := []string{"es-post", "es-other", "en-post", "en-alt", "other-en", "ar-post"}
+	if updatesCombinedKeepsQuality(first, next, rows, nil, preferred) {
+		t.Fatal("same top-ten mix cannot hide moving Arabic below the first viewport")
 	}
 }
