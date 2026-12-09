@@ -601,6 +601,35 @@ candidates. Cold-start, opt-out, audience withdrawal and no-extra-write
 checks passed. This demonstrates how the stages interact in a controlled
 case, not verified preference or production capacity.
 
+## Combined candidate: evidence gate for manual review
+
+`tools/updates_combined_acceptance.py --binding-sha256 REVIEWED_SHA
+BINDING BINARY STAGING PACKET KEY PLAN RESPONSES...` reads evidence and
+prints an aggregate decision. It has no serving or permit-writing path.
+A passing decision only means **eligible for manual review**, not release
+approval, multilingual coverage, or authorization to enable production.
+
+Before using it, an authorized independent reviewer must verify the
+staging environment and build provenance, the source rights for the
+feed cases, and the reviewer roster and independence. The private
+`updates-combined-review-binding-v1` record binds the exact source
+commit, candidate binary SHA-256, staging environment, baseline and
+candidate, and independently reviewed staging report and preregistered
+plan digests. Supply the binding SHA-256 from that review, not a
+self-generated digest for unreviewed artifacts. Digests prove file
+integrity; they do not prove where a report or an opinion came from.
+
+The gate recomputes the blind result from the full frozen roster. It
+also requires at least three recent, non-overlapping 20-minute
+staging windows, at least 100 attempts per required cohort per window,
+shadow p95 at or below 75 ms, no more than one percent unfinished,
+and no more than 10 ms of additional baseline p95. Any forbidden
+candidate, candidate write, served-order change, or failed disable,
+existing-page or opt-out check blocks the result. Diagnostic packets
+and reports marked sandbox cannot substitute for independent evidence.
+The test fixtures exercise both paths; no real staging receipt or
+human preference was collected by implementing this gate.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate
