@@ -2,6 +2,7 @@ package app.pulse.android.mirror
 
 import app.pulse.domain.sync.canUseSavedLibrary
 import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.unavailableInteraction
 import app.pulse.domain.model.mayPresentWhisperline
 import app.pulse.ui.media.AnuxeveWhisperline
 
@@ -1015,7 +1016,10 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
             val ink = if (mine) MirrorArt.Ink else MirrorArt.Text
             val effect = interactiveMessageEffect(message)
             val poll = message.poll
-            if (message.hasWhisperlineMarker) {
+            val unavailableArt = message.unavailableInteraction()
+            if (unavailableArt != null) {
+                Text(unavailableArt, color = ink)
+            } else if (message.hasWhisperlineMarker) {
                 if (mayOpen && message.mayPresentWhisperline(privateConversationId)) {
                     androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                         AnuxeveWhisperline(message.id, message.body, ink)
@@ -1044,9 +1048,13 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                 TextButton(onClick = onDocument) { Text(message.fileName ?: "Open document", color = ink) }
                 if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
             } else if (effect == EmojiBurstStyle.Wire) {
-                AnuxeveEmojiBurst(message.id, message.body, ink)
+                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                    AnuxeveEmojiBurst(message.id, message.body, ink)
+                }
             } else if (effect in setOf("explosive", "magic")) {
-                AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
+                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                    AnuxeveInteractiveMessage(message.id, message.body, effect == "magic", ink, mine)
+                }
             } else {
                 Text(if (canOpen) "View-once photo · Tap to open" else if (message.viewOnce && message.viewedAt != null) "Photo opened" else threadMessageLabel(message),
                     color = ink, fontSize = 13.sp, lineHeight = 17.sp,

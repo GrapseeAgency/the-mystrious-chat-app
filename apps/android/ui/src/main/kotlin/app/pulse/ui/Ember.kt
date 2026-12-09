@@ -1,5 +1,7 @@
 package app.pulse.ui
 
+import androidx.compose.ui.composed
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -163,9 +165,11 @@ fun Modifier.emberGlass(shape: Shape): Modifier = this
  * own page backdrop so the Appearance picker visibly re-skins every dock
  * tab (web parity: data-ui tokens cover all pages, not just chats).
  */
-fun Modifier.pulseTabBackdrop(theme: PulseUiTheme, dark: Boolean = true): Modifier =
-    if (theme == PulseUiTheme.GLASS) {
-        this.emberBackdrop()
-    } else {
-        this.pulseUiThemePageBackground(theme, dark)
+fun Modifier.pulseTabBackdrop(theme: PulseUiTheme, dark: Boolean = true, withGlow: Boolean = false): Modifier = composed {
+    val fallback = when {
+        !dark -> Modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.background)
+        theme == PulseUiTheme.GLASS -> Modifier.emberBackdrop(withGlow)
+        else -> Modifier.pulseUiThemePageBackground(theme, dark)
     }
+    pulseSeasonSurface(theme, fallback, dark)
+}

@@ -179,3 +179,8 @@ for season in autumn sakura birch winter; do
   python scripts/native/art/pack-canopy.py "/tmp/$season.png" "/tmp/$season-mobile.png"
 done
 ```
+
+The Android scene registry, assets and painter are shared by both native shells
+in `:ui`. The alternate Chats, Saved, Settings and room surfaces no longer paint
+over the chosen scene with a fixed Ember backdrop or represent it solely with
+an accent dot. The custom room wallpaper layer remains above the app ground.

@@ -133,8 +133,7 @@ private val GROUPS: List<Pair<String, List<String>>> = listOf(
 
 @Composable
 internal fun Modifier.nativeSettingsBackdrop(): Modifier =
-    if (isPulseDarkTheme()) pulseTabBackdrop(LocalPulseUiTheme.current)
-    else background(MaterialTheme.colorScheme.background)
+    pulseTabBackdrop(LocalPulseUiTheme.current, dark = isPulseDarkTheme())
 
 @Composable
 private fun Modifier.settingsPanel(shape: RoundedCornerShape): Modifier =
@@ -544,7 +543,7 @@ private val FX_MODE_ROW_1 = listOf("aurora" to "Aurora", "caustics" to "Caustics
 private val FX_MODE_ROW_2 = listOf("stars" to "Stars", "liquid" to "Liquid", "off" to "Off")
 
 private fun displayThemeName(theme: PulseUiTheme): String =
-    if (theme == PulseUiTheme.GLASS) "Autumn" else theme.label
+    app.pulse.ui.pulseSeasonArt(theme)?.title ?: theme.label
 
 /**
  * R4-B item 3 / R14 - ALL 13 navigation architectures with the web
@@ -622,12 +621,13 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Box(
-                        Modifier.size(32.dp)
+                        Modifier.size(42.dp, 36.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Brush.verticalGradient(listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark))),
+                            .then(app.pulse.ui.pulseSeasonSurface(theme, Modifier.background(Brush.verticalGradient(
+                                listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark))), dark = true, preview = true)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Box(Modifier.size(12.dp).clip(CircleShape)
+                        Box(Modifier.align(Alignment.BottomStart).padding(4.dp).size(width = 13.dp, height = 4.dp).clip(CircleShape)
                             .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))))
                     }
                     Column(Modifier.weight(1f)) {

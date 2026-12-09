@@ -3869,8 +3869,9 @@ struct BubbleView: View {
                 // R3-A items 6/7 - the web BubbleText outcome natively: jumbo
                 // solo-emoji rows render oversized plain text; everything else
                 // flows through the ported FORMAT_RE formatter + mention chips.
-                let effect = PulseRemediationLogic.effectOfPayload(message.payload)
-                if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
+                let effect = WireChatMessage.receiptBoundEffect(message.payload)
+                if let unavailable = message.unavailableInteraction() { Text(unavailable).font(.footnote) }
+                else if WireChatMessage.hasWhisperlineMarker(kind: message.kind, payload: message.payload) {
                     if !isPending, message.mayPresentWhisperline(inPrivateConversation: privateConversationID) {
                         AnuxeveWhisperlineView(content: message.content)
                             .id(message.id + ":" + (message.editedAt ?? ""))

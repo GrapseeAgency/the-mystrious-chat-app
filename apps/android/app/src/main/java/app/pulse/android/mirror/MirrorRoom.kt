@@ -1,6 +1,7 @@
 package app.pulse.android.mirror
 
 import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.unavailableInteraction
 import app.pulse.domain.model.mayPresentWhisperline
 
 
@@ -4884,7 +4885,8 @@ private fun MirrorBubbleRow(
     val outgoingInk = colorLook?.ink ?: app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
     val outgoingStatusInk = if (raisedContrast) outgoingInk else MirrorArt.InkFaint
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
-    val interactiveEffect = interactiveMessageEffect(message)
+    val unavailableArt = message.unavailableInteraction()
+    val interactiveEffect = if (unavailableArt == null) interactiveMessageEffect(message) else null
     val magicSwipeReserved = if (interactiveEffect == "magic") {
         app.pulse.ui.media.MagicGestureDeviceSettings.observe().value.swipe
     } else false
@@ -5117,6 +5119,7 @@ private fun MirrorBubbleRow(
                         // poll tallies, stamps, location pins, voice waveform
                         // players, document cards, images, plain text.
                         when {
+                            unavailableArt != null -> Text(unavailableArt, color = if (mine) outgoingInk else incomingInk)
                             message.viewOnce && mine && message.imagePath == "/api/messages/${message.id}/view-once" -> {
                                 Text(if (message.viewedAt == null) "View-once photo sent" else "Photo opened",
                                     color = MirrorArt.TextSoft, fontSize = 13.sp, modifier = Modifier.padding(12.dp))
@@ -5329,11 +5332,15 @@ private fun MirrorBubbleRow(
                                 } else Text("Private note unavailable", color = if (mine) outgoingInk else incomingInk)
                             }
                             interactiveEffect == EmojiBurstStyle.Wire -> {
-                                AnuxeveEmojiBurst(message.id, message.body, if (mine) outgoingInk else incomingInk)
+                                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                                    AnuxeveEmojiBurst(message.id, message.body, if (mine) outgoingInk else incomingInk)
+                                }
                             }
                             interactiveEffect in setOf("explosive", "magic") -> {
-                                AnuxeveInteractiveMessage(message.id, message.body, interactiveEffect == "magic",
-                                    if (mine) outgoingInk else incomingInk, mine)
+                                androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
+                                    AnuxeveInteractiveMessage(message.id, message.body, interactiveEffect == "magic",
+                                        if (mine) outgoingInk else incomingInk, mine)
+                                }
                             }
                             else -> {
                                 Text(

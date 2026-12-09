@@ -350,7 +350,7 @@ fun ChatsScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .then(if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current) else Modifier.background(MaterialTheme.colorScheme.background)),
+            .then(Modifier.pulseTabBackdrop(LocalPulseUiTheme.current, dark = dark)),
     ) {
         Column(
             Modifier
@@ -762,8 +762,7 @@ fun ArchivedScreen(
     val dark = isPulseDarkTheme()
     Box(
         Modifier.fillMaxSize().then(
-            if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current)
-            else Modifier.background(MaterialTheme.colorScheme.background),
+            Modifier.pulseTabBackdrop(LocalPulseUiTheme.current, dark = dark),
         ),
     ) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {

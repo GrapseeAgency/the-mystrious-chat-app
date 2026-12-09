@@ -25,4 +25,22 @@ final class WhisperlinePresentationTests: XCTestCase {
             XCTAssertFalse(row.mayPresentWhisperline(inPrivateConversation: "room", now: now))
         }
     }
+    func testNoncanonicalOrUnconfirmedInteractionsCannotOpenAndOpaqueFallbackIsCovered() throws {
+        let now = Date(timeIntervalSince1970: 40)
+        for kind in ["magic", "explosive", PulseEmojiBurstStyle.wire, "whisperline"] {
+            let valid = "{\"effect\":\"\(kind)\"}"
+            XCTAssertNil(try note(["payload": valid]).unavailableInteraction(now: now))
+            let variants: [[String: Any]] = [["id": "local_1"], ["senderId": "mask_retired"], ["anon": true],
+                ["viewOnce": true], ["expiresAt": "1970-01-01T00:00:40Z"], ["deletedAt": "2026-12-09T00:00:01Z"],
+                ["filePath": "/file"], ["payload": "{\"effect\":\"\(kind)\",\"extra\":1}"]]
+            for variant in variants {
+                let fields = ["payload": valid as Any].merging(variant, uniquingKeysWith: { _, new in new })
+                XCTAssertNotNil(try note(fields).unavailableInteraction(now: now))
+            }
+        }
+        for opaque in [#"{"effect":4}"#, "{", String(repeating: " ", count: 2050)] {
+            XCTAssertEqual(try note(["payload": opaque]).unavailableInteraction(now: now), "Message details unavailable")
+            XCTAssertEqual(WireChatMessage.interactionPreview(kind: "text", payload: opaque), "Message details unavailable")
+        }
+    }
 }

@@ -43,4 +43,4 @@ object MessageOrigin {
 /** The detached Saved library cannot present these ordinary room interactions. */
 val Message.canUseSavedLibrary: Boolean
     get() = !isDeleted && !viewOnce && expiresAtEpochMs == null &&
-        PulseWave7Logic.receiptBoundEffect(payload) !in setOf("magic", "explosive", "whisperline")
+        PulseWave7Logic.declaredInteraction(kind.name, payload) !in setOf("magic", "explosive", "whisperline", "unreadable")

@@ -158,30 +158,30 @@ object PulseWave7Logic {
         return value?.takeIf { it == "explosive" || it == "emoji_burst" || it == "magic" || it == "whisperline" }
     }
 
-    /** A note marked with extra fields may not be displayed or forwarded as ordinary text. */
-    fun hasWhisperlineMarker(kind: String, raw: String?): Boolean {
-        if (!kind.equals("text", ignoreCase = true) || raw.isNullOrEmpty()) return false
-        if (raw.length > 2048) return raw.contains("whisperline")
-        val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return false
-        val effect = root["effect"] as? JsonPrimitive ?: return false
-        return effect.isString && effect.content == "whisperline"
+    /** Reading a label must not enable an interaction. An uninspectable text payload has
+     * no right to disclose the body as a plain fallback; ordinary long text has no payload. */
+    fun declaredInteraction(kind: String, raw: String?): String? {
+        if (!kind.equals("text", ignoreCase = true) || raw.isNullOrEmpty()) return null
+        if (raw.length > 2048) return "unreadable"
+        val root = runCatching { json.parseToJsonElement(raw) as? JsonObject }.getOrNull() ?: return "unreadable"
+        val value = root["effect"] ?: return null
+        val marker = (value as? JsonPrimitive)?.takeIf { it.isString }?.content ?: return "unreadable"
+        return when (marker) { "magic", "whisperline", "explosive", "emoji_burst" -> marker; else -> null }
     }
 
-    /** A compact label for places that do not mount the actual interaction. */
-    fun interactionPreview(kind: String, payload: String?): String? =
-        magicGesturePreview(kind, payload) ?: if (!kind.equals("text", ignoreCase = true)) null
-        else if (hasWhisperlineMarker(kind, payload)) "Whisperline"
-        else when (receiptBoundEffect(payload)) {
-            "explosive" -> "Explosive letters"
-            else -> null
-        }
+    fun hasWhisperlineMarker(kind: String, raw: String?) = declaredInteraction(kind, raw) == "whisperline"
 
-    /** Presentation only. Never replace the full message body in storage. */
-    fun magicGesturePreview(kind: String, payload: String?): String? {
-        if (!kind.equals("text", ignoreCase = true) || payload.isNullOrEmpty() || payload.length > 2048) return null
-        val effect = runCatching { PulseJson.decodeFromString(EffectPayloadDto.serializer(), payload).effect }.getOrNull()
-        return "Magic message".takeIf { effect == "magic" }
+    fun interactionPreview(kind: String, payload: String?): String? = when(declaredInteraction(kind, payload)) {
+        "whisperline" -> "Whisperline"
+        "magic" -> "Magic message"
+        "explosive" -> "Explosive letters"
+        "emoji_burst" -> "Reaction object"
+        "unreadable" -> "Message details unavailable"
+        else -> null
     }
+
+    fun magicGesturePreview(kind: String, payload: String?): String? =
+        "Magic message".takeIf { declaredInteraction(kind, payload) == "magic" }
 
     /** F-MS-23 whitelist - confetti · lasers · echo · sparkles (web parity). */
     val EFFECT_NAMES: Set<String> = setOf("confetti", "lasers", "echo", "sparkles", "explosive")

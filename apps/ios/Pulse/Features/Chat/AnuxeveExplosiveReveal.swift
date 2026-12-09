@@ -18,6 +18,7 @@ struct AnuxeveExplosiveReveal: View {
     @State private var pageIndex = 0
     @State private var pass = 0
     @State private var gatheredByPage: [Int: Set<Int>] = [:]
+    @State private var pages: [[Character]] = []
     @State private var orderByPage: [[Int]] = []
     @State private var flightStart: TimeInterval?
 
@@ -27,16 +28,11 @@ struct AnuxeveExplosiveReveal: View {
         self._reading = State(initialValue: mine)
     }
 
-    private var pages: [[Character]] {
-        let letters = Array(content)
-        return stride(from: 0, to: letters.count, by: 12).map {
-            Array(letters[$0..<min($0 + 12, letters.count)])
-        }
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if reading {
+            if !active {
+                Text("Explosive letters").font(.footnote)
+            } else if reading {
                 Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
                 action("Scatter letters") { open() }
             } else if !opened {
@@ -103,12 +99,22 @@ struct AnuxeveExplosiveReveal: View {
         }
         .onChange(of: reduced) { _, reduced in if reduced { flightStart = nil } }
         .onChange(of: intensity) { _, _ in flightStart = nil }
-        .onChange(of: phase) { _, phase in if phase != .active { flightStart = nil } }
-        .onDisappear { flightStart = nil }
+        .onChange(of: phase) { _, phase in if phase != .active { closeInteraction() } }
+        .onDisappear { closeInteraction() }
+    }
+
+    private func closeInteraction() {
+        pass &+= 1; flightStart = nil; opened = false; reading = mine; pageIndex = 0
+        gatheredByPage.removeAll(); orderByPage.removeAll(); pages.removeAll()
     }
 
     private func open() {
         guard active else { return }
+        // Segment grapheme clusters once per explicit opening, not on every touch.
+        let glyphs = Array(content)
+        pages = stride(from: 0, to: glyphs.count, by: 12).map {
+            Array(glyphs[$0..<min($0 + 12, glyphs.count)])
+        }
         pass &+= 1
         pageIndex = 0
         gatheredByPage.removeAll()

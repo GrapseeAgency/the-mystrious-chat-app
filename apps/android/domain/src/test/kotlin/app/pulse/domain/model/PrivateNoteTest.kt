@@ -23,4 +23,20 @@ class PrivateNoteTest {
         assertEquals("Whisperline", PulseWave7Logic.interactionPreview("text", """{"extra":4,"effect":"whisperline"}"""))
         assertFalse(note.copy(payload = null).hasWhisperlineMarker)
     }
+    @Test fun onlyAnExactLiveInteractionMayArmAndOpaqueMetadataStaysCovered() {
+        for (kind in listOf("magic", "explosive", "emoji_burst", "whisperline")) {
+            val accepted = note.copy(payload = """{"effect":"$kind"}""")
+            assertNull(accepted.unavailableInteraction(100))
+            for (withheld in listOf(accepted.copy(id = "local_1"), accepted.copy(authorId = "mask_retired"),
+                accepted.copy(deletedAt = "now"), accepted.copy(viewOnce = true), accepted.copy(filePath = "/file"),
+                accepted.copy(expiresAtEpochMs = 100), accepted.copy(payload = """{"effect":"$kind","extra":1}"""))) {
+                assertNotNull(withheld.unavailableInteraction(100))
+            }
+        }
+        for (opaque in listOf("""{"effect":4}""", "{", " ".repeat(2050))) {
+            assertEquals("Message details unavailable", note.copy(payload = opaque).unavailableInteraction(100))
+            assertEquals("Message details unavailable", PulseWave7Logic.interactionPreview("text", opaque))
+        }
+        assertNull(note.copy(payload = null, body = "long ".repeat(1000)).unavailableInteraction(100))
+    }
 }

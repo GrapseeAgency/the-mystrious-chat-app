@@ -224,8 +224,7 @@ fun SavedLibraryScreen(
         Modifier
             .fillMaxSize()
             .then(
-                if (dark) Modifier.pulseTabBackdrop(LocalPulseUiTheme.current)
-                else Modifier.background(MaterialTheme.colorScheme.background),
+                Modifier.pulseTabBackdrop(LocalPulseUiTheme.current, dark = dark),
             )
             .statusBarsPadding()
             .navigationBarsPadding(),

@@ -4715,6 +4715,8 @@ struct MirrorBubble: View {
                         }
                         if message.deletedAt != nil {
                             Label("Message deleted", systemImage: "trash")
+                        } else if let unavailable = message.unavailableInteraction() {
+                            Text(unavailable).font(.footnote)
                         } else if message.viewOnce == true {
                             if mine {
                                 Label("View-once photo", systemImage: "lock.fill")

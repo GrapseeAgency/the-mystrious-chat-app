@@ -1,6 +1,7 @@
 package app.pulse.feature.chat
 
 import app.pulse.domain.model.hasWhisperlineMarker
+import app.pulse.domain.model.unavailableInteraction
 import app.pulse.domain.model.mayPresentWhisperline
 
 
@@ -160,7 +161,7 @@ import app.pulse.ui.PulseAvatar
 import app.pulse.ui.PulseIcons
 import app.pulse.ui.PulseMotion
 import app.pulse.ui.PulsePalette
-import app.pulse.ui.emberBackdrop
+import app.pulse.ui.pulseTabBackdrop
 import app.pulse.ui.pulseReactionGlyph
 import app.pulse.ui.pulseTopicGlyph
 import coil.compose.AsyncImage
@@ -216,6 +217,7 @@ fun ChatRoomScreen(
     onRoomActivated: (String, String) -> Unit = { _, _ -> },
     onStartGroupCall: (CallKind, String) -> Unit = { _, _ -> },
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     val conversation by viewModel.conversation.collectAsStateWithLifecycle()
     val conversations by viewModel.conversations.collectAsStateWithLifecycle()
     val messages by viewModel.messages.collectAsStateWithLifecycle()
@@ -887,7 +889,7 @@ fun ChatRoomScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .emberBackdrop(withGlow = true),
+            .pulseTabBackdrop(app.pulse.ui.LocalPulseUiTheme.current, dark = true, withGlow = true),
     ) {
         Column(
             Modifier
@@ -1209,19 +1211,19 @@ fun ChatRoomScreen(
                     Row(
                         Modifier
                             .clip(RoundedCornerShape(999.dp))
-                            .background(Brush.linearGradient(EmberPalette.Gradient))
+                            .background(Brush.linearGradient(roomInk.gradient))
                             .clickable {
                                 listScope.launch { listState.animateScrollToItem(0) }
                             }
                             .padding(start = 12.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("New messages", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF1C1410))
+                        Text("New messages", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = roomInk.onAction)
                         Spacer(Modifier.width(4.dp))
                         Icon(
                             PulseIcons.ChevronDown,
                             contentDescription = null,
-                            tint = Color(0xFF1C1410),
+                            tint = roomInk.onAction,
                             modifier = Modifier.size(14.dp),
                         )
                         if (missedCount > 0) {
@@ -1365,8 +1367,8 @@ fun ChatRoomScreen(
         ) {
             state.replyTo?.let { reply ->
                 Surface(
-                    color = EmberPalette.CardFill,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+                    color = roomInk.card,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 4.dp)
@@ -1375,10 +1377,10 @@ fun ChatRoomScreen(
                     shape = RoundedCornerShape(14.dp),
                 ) {
                     Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(PulseIcons.Reply, contentDescription = null, tint = EmberPalette.SenderName, modifier = Modifier.size(16.dp))
+                        Icon(PulseIcons.Reply, contentDescription = null, tint = roomInk.author, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
-                            Text(reply.displayAuthorName, style = MaterialTheme.typography.labelMedium, color = EmberPalette.SenderName, fontWeight = FontWeight.SemiBold)
+                            Text(reply.displayAuthorName, style = MaterialTheme.typography.labelMedium, color = roomInk.author, fontWeight = FontWeight.SemiBold)
                             Text(reply.interactionPreview ?: reply.body, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = 0.55f))
                         }
                         IconButton(onClick = { viewModel.setReplyTo(null) }) {
@@ -1397,16 +1399,16 @@ fun ChatRoomScreen(
         ) {
             state.editing?.let { editing ->
                 Surface(
-                    color = EmberPalette.CardFill,
-                    border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+                    color = roomInk.card,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
                     shape = RoundedCornerShape(14.dp),
                 ) {
                     Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(PulseIcons.Pencil, contentDescription = null, tint = EmberPalette.Amber, modifier = Modifier.size(15.dp))
+                        Icon(PulseIcons.Pencil, contentDescription = null, tint = roomInk.action, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(8.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("Editing message", style = MaterialTheme.typography.labelMedium, color = EmberPalette.Amber, fontWeight = FontWeight.SemiBold)
+                            Text("Editing message", style = MaterialTheme.typography.labelMedium, color = roomInk.action, fontWeight = FontWeight.SemiBold)
                             Text(editing.body, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = Color.White.copy(alpha = 0.55f))
                         }
                         IconButton(onClick = viewModel::cancelEdit) {
@@ -1422,7 +1424,7 @@ fun ChatRoomScreen(
         // queue banner would be a lie there; sends settle instantly.
         AnimatedVisibility(visible = state.connected == false) {
             Surface(
-                color = EmberPalette.CardFill,
+                color = roomInk.card,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Row(
@@ -1460,8 +1462,8 @@ fun ChatRoomScreen(
             exit = fadeOut() + scaleOut(targetScale = 0.96f, animationSpec = tween(120)),
         ) {
             Surface(
-                color = EmberPalette.CardFill,
-                border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+                color = roomInk.card,
+                border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp, vertical = 4.dp)
@@ -1480,7 +1482,7 @@ fun ChatRoomScreen(
                             Icon(
                                 PulseIcons.Sparkle,
                                 contentDescription = null,
-                                tint = EmberPalette.SenderName,
+                                tint = roomInk.author,
                                 modifier = Modifier.size(15.dp),
                             )
                         }
@@ -1502,7 +1504,7 @@ fun ChatRoomScreen(
                                 SensitiveClipboard.copy(context, "recap", recap?.text.orEmpty())
                                 viewModel.notify("Recap copied")
                             }) {
-                                Text("Copy", fontSize = 11.sp, color = EmberPalette.Amber, fontWeight = FontWeight.Bold)
+                                Text("Copy", fontSize = 11.sp, color = roomInk.action, fontWeight = FontWeight.Bold)
                             }
                         }
                         IconButton(onClick = viewModel::consumeRecap) {
@@ -1838,8 +1840,8 @@ fun ChatRoomScreen(
                             modifier = Modifier.fillMaxWidth()
                                 .heightIn(min = 52.dp)
                                 .clip(RoundedCornerShape(22.dp))
-                                .background(EmberPalette.PillFill)
-                                .border(1.dp, EmberPalette.Hairline, RoundedCornerShape(22.dp))
+                                .background(roomInk.composer)
+                                .border(1.dp, roomInk.rule, RoundedCornerShape(22.dp))
                                 .padding(horizontal = 2.dp, vertical = 2.dp),
                             leading = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1894,7 +1896,7 @@ fun ChatRoomScreen(
                                         viewModel.onDraftChanged(it)
                                     },
                                     textStyle = TextStyle(fontSize = 15.sp, color = Color.White, lineHeight = 25.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
-                                    cursorBrush = SolidColor(EmberPalette.Amber),
+                                    cursorBrush = SolidColor(roomInk.action),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .focusRequester(composerFocus)
@@ -1941,7 +1943,7 @@ fun ChatRoomScreen(
                         modifier = Modifier
                             .size(48.dp)
                             .clip(CircleShape)
-                            .background(EmberPalette.FabFill),
+                            .background(roomInk.roundAction),
                     ) {
                         Icon(
                             PulseIcons.Plus,
@@ -2678,6 +2680,7 @@ private fun DaySeparator(label: String, modifier: Modifier = Modifier) {
 /** R2-A item 4 - the unread divider (web chat-room.tsx UnreadDivider). */
 @Composable
 internal fun UnreadDivider(modifier: Modifier = Modifier) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Row(
         modifier
             .fillMaxWidth()
@@ -2688,7 +2691,7 @@ internal fun UnreadDivider(modifier: Modifier = Modifier) {
             Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(EmberPalette.GlassBorder),
+                .background(roomInk.glassRule),
         )
         Text(
             "Unread messages",
@@ -2701,17 +2704,18 @@ internal fun UnreadDivider(modifier: Modifier = Modifier) {
             Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(EmberPalette.GlassBorder),
+                .background(roomInk.glassRule),
         )
     }
 }
 
 @Composable
 private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = EmberPalette.CardFill,
-        border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+        color = roomInk.card,
+        border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
     ) {
         Row(
@@ -2724,7 +2728,7 @@ private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit
             Icon(
                 PulseIcons.Pin,
                 contentDescription = "Pinned message",
-                tint = EmberPalette.Amber,
+                tint = roomInk.action,
                 modifier = Modifier.size(14.dp),
             )
             Spacer(Modifier.width(8.dp))
@@ -2733,7 +2737,7 @@ private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit
                     pin.displayAuthorName,
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = EmberPalette.Amber,
+                    color = roomInk.action,
                     maxLines = 1,
                 )
                 Text(
@@ -2748,7 +2752,7 @@ private fun PinnedBanner(pin: Message, onJump: () -> Unit, onOpenAll: () -> Unit
                 Icon(
                     PulseIcons.Search,
                     contentDescription = "All pinned messages",
-                    tint = EmberPalette.Amber,
+                    tint = roomInk.action,
                     modifier = Modifier.size(16.dp),
                 )
             }
@@ -2772,9 +2776,10 @@ private fun RoomSearchBar(
     onClose: () -> Unit,
     onOpenHit: (app.pulse.domain.model.MessageHit) -> Unit,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Surface(
-        color = EmberPalette.CardFill,
-        border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+        color = roomInk.card,
+        border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
         shape = RoundedCornerShape(14.dp),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp),
     ) {
@@ -2808,7 +2813,7 @@ private fun RoomSearchBar(
                 Text(
                     "Close",
                     style = MaterialTheme.typography.labelMedium,
-                    color = EmberPalette.Amber,
+                    color = roomInk.action,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
@@ -3464,6 +3469,7 @@ private fun RoomHeader(
     onStartGroupVoice: (() -> Unit)? = null,
     onStartGroupVideo: (() -> Unit)? = null,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Surface(color = Color.Transparent) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp),
@@ -3619,7 +3625,7 @@ private fun RoomHeader(
                     expanded = roomMenuOpen,
                     onDismissRequest = { roomMenuOpen = false },
                     shape = RoundedCornerShape(16.dp),
-                    containerColor = Color(0xFF241A13),
+                    containerColor = roomInk.composer,
                 ) {
                     // R2-A item 6/7/8/9 - room info (automations, webhooks,
                     // screen security, photo) - every room kind (the info
@@ -3651,7 +3657,7 @@ private fun RoomHeader(
                         DropdownMenuItem(
                             text = { Text("Leaderboard", color = Color.White) },
                             leadingIcon = {
-                                Icon(PulseIcons.Star, contentDescription = null, modifier = Modifier.size(18.dp), tint = EmberPalette.Amber)
+                                Icon(PulseIcons.Star, contentDescription = null, modifier = Modifier.size(18.dp), tint = roomInk.action)
                             },
                             onClick = {
                                 roomMenuOpen = false
@@ -3683,7 +3689,7 @@ private fun RoomHeader(
                             )
                         },
                         leadingIcon = {
-                            Icon(PulseIcons.Bell, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (remindersCount > 0) EmberPalette.Amber else Color.White.copy(alpha = 0.8f))
+                            Icon(PulseIcons.Bell, contentDescription = null, modifier = Modifier.size(18.dp), tint = if (remindersCount > 0) roomInk.action else Color.White.copy(alpha = 0.8f))
                         },
                         onClick = {
                             roomMenuOpen = false
@@ -3864,6 +3870,7 @@ private fun MessageRow(
     maskAuthorName: String? = null,
     maskQuoteAuthorName: String? = null,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     val mine = message.authorId == viewerId
     val tombstoneInk=app.pulse.ui.rememberRoomConfirmationMotion(message.id,!mine && message.isDeleted,confirmationScope)
     val readMembers=conversation?.members?.filter{it.id!=viewerId}.orEmpty()
@@ -3892,7 +3899,7 @@ private fun MessageRow(
 
         val integrationLabel = message.integrationLabel
         if (integrationLabel != null) {
-            Text(integrationLabel, fontSize = 10.sp, color = EmberPalette.SenderName, fontWeight = FontWeight.SemiBold)
+            Text(integrationLabel, fontSize = 10.sp, color = roomInk.author, fontWeight = FontWeight.SemiBold)
         }
 
         // R53 reference rebuild - the group sender label moved INSIDE the
@@ -3934,7 +3941,7 @@ private fun MessageRow(
                         .size(24.dp)
                         .clip(CircleShape)
                         .background(Color.White.copy(alpha = 0.10f))
-                        .border(1.dp, EmberPalette.Hairline, CircleShape),
+                        .border(1.dp, roomInk.rule, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -4191,7 +4198,7 @@ private fun MessageRow(
                         Surface(
                             shape = RoundedCornerShape(999.dp),
                             color = Color.White.copy(alpha = 0.10f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
                             modifier = Modifier
                                 .clip(RoundedCornerShape(999.dp))
                                 .combinedClickable(
@@ -4207,7 +4214,7 @@ private fun MessageRow(
                                 Icon(
                                     pulseReactionGlyph(id),
                                     contentDescription = null,
-                                    tint = EmberPalette.Amber,
+                                    tint = roomInk.action,
                                     modifier = Modifier.size(13.dp),
                                 )
                                 if (list.size > 1) {
@@ -4224,7 +4231,7 @@ private fun MessageRow(
             Surface(
                 shape = RoundedCornerShape(999.dp),
                 color = Color.White.copy(alpha = 0.08f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, EmberPalette.Hairline),
+                border = androidx.compose.foundation.BorderStroke(1.dp, roomInk.rule),
                 modifier = Modifier
                     .padding(top = 2.dp)
                     .clip(RoundedCornerShape(999.dp))
@@ -4238,7 +4245,7 @@ private fun MessageRow(
                     Icon(
                         PulseIcons.Reply,
                         contentDescription = null,
-                        tint = EmberPalette.SenderName,
+                        tint = roomInk.author,
                         modifier = Modifier
                             .size(12.dp)
                             .alpha(0.9f),
@@ -4319,6 +4326,7 @@ private fun MediaWithQuote(
     onQuoteClick: (String) -> Unit,
     content: @Composable () -> Unit,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         if (quoteId != null && quoteBody != null) {
             Row(
@@ -4332,7 +4340,7 @@ private fun MediaWithQuote(
                     Text(
                         quoteAuthor ?: "Reply",
                         style = MaterialTheme.typography.labelSmall,
-                        color = EmberPalette.SenderName,
+                        color = roomInk.author,
                         fontWeight = FontWeight.SemiBold,
                     )
                     Text(
@@ -4379,6 +4387,10 @@ internal fun Bubble(
     maskQuoteAuthorName: String? = null,
     privateConversationId: String? = null,
 ) {
+    message.unavailableInteraction()?.let { label ->
+        Text(label, style = MaterialTheme.typography.bodySmall)
+        return
+    }
     val isNote = message.hasWhisperlineMarker
     if (isNote && !message.mayPresentWhisperline(privateConversationId)) {
         Text("Private note unavailable", style = MaterialTheme.typography.bodySmall)
@@ -4401,15 +4413,15 @@ internal fun Bubble(
             bottomEnd = bubbleCornerDp,
         )
     }
-    // EMB: flat ink bubble fills (BubbleOut outgoing / BubbleIn incoming).
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     val background: Brush = if (mine) {
-        SolidColor(EmberPalette.BubbleOut)
+        SolidColor(roomInk.outgoing)
     } else {
-        SolidColor(EmberPalette.BubbleIn)
+        SolidColor(roomInk.incoming)
     }
-    val contentColor = Color.White
+    val contentColor = roomInk.body
     val raisedContrast = app.pulse.ui.LocalPulseHighContrast.current
-    val metadataColor = if (raisedContrast) contentColor else contentColor.copy(alpha = 0.40f)
+    val metadataColor = roomInk.metadata
     val flashAlpha by animateFloatAsState(
         targetValue = if (flashing) 1f else 0f,
         animationSpec = tween(220),
@@ -4471,7 +4483,7 @@ internal fun Bubble(
                         Text(
                             maskQuoteAuthorName ?: message.visibleQuote()?.senderName ?: "Reply",
                             style = MaterialTheme.typography.labelSmall,
-                            color = if (raisedContrast) contentColor else EmberPalette.SenderName,
+                            color = if (raisedContrast) contentColor else roomInk.author,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
@@ -4490,7 +4502,7 @@ internal fun Bubble(
                 message.magicGesturePreview != null
             val isExplosive = message.kind == Message.Kind.TEXT && !message.viewOnce && !message.isDeleted &&
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
-                (message.payload?.length ?: 0) <= 2048 && PulseEffects.effectOfPayload(message.payload) == "explosive"
+                app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message.payload)
             val isReactionObject = message.kind == Message.Kind.TEXT && !message.viewOnce && !message.isDeleted &&
                 (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } != false) &&
                 app.pulse.protocol.PulseWave7Logic.isReactionObjectPayload(message.payload)
@@ -4500,11 +4512,17 @@ internal fun Bubble(
                     app.pulse.ui.media.AnuxeveWhisperline(message.id, message.body, contentColor)
                 }
             } else if (isReactionObject) {
-                app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)
+                androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
+                    app.pulse.ui.media.AnuxeveEmojiBurst(message.id, message.body, contentColor)
+                }
             } else if (isMagic) {
-                app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
+                androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
+                    app.pulse.ui.media.MagicGestureMessage(message.id, message.body, contentColor)
+                }
             } else if (isExplosive) {
-                app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor)
+                androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
+                    app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor)
+                }
             } else if (isVoice && voicePlayer != null) {
                 // Wave 2 interactive voice note (play/pause + waveform
                 // progress + speed chip) with the transcript strip under it.
@@ -4627,11 +4645,12 @@ internal fun Bubble(
 /** Soft-delete tombstone: plain italic "Message deleted" (web parity), no actions. */
 @Composable
 internal fun TombstoneBubble(modifier: Modifier = Modifier) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     val shape = RoundedCornerShape(14.dp)
     Surface(shape = shape, color = Color.Transparent, modifier=modifier) {
         Box(
             Modifier
-                .background(SolidColor(EmberPalette.BubbleIn), shape)
+                .background(SolidColor(roomInk.incoming), shape)
                 .padding(horizontal = 13.dp, vertical = 9.dp),
         ) {
             Text(
@@ -4883,6 +4902,7 @@ private fun HoldRecordSlot(
     /** R2-C item 5 - false while slow mode counts: gestures and taps dead. */
     enabled: Boolean = true,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     val density = LocalDensity.current
     val cancelThresholdPx = remember(density) { with(density) { 96.dp.toPx() } }
     val currentMicVisible by rememberUpdatedState(micVisible)
@@ -4921,9 +4941,9 @@ private fun HoldRecordSlot(
             .background(
                 when {
                     // EMB: active states ride the ember gradient; idle is dark ink.
-                    recording -> Brush.linearGradient(EmberPalette.Gradient)
-                    canSend -> Brush.linearGradient(EmberPalette.Gradient)
-                    else -> SolidColor(EmberPalette.FabFill)
+                    recording -> Brush.linearGradient(roomInk.gradient)
+                    canSend -> Brush.linearGradient(roomInk.gradient)
+                    else -> SolidColor(roomInk.roundAction)
                 },
                 CircleShape,
             )
@@ -4962,12 +4982,12 @@ private fun HoldRecordSlot(
             recording && sending -> CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
                 strokeWidth = 2.dp,
-                color = Color.White,
+                color = roomInk.onAction,
             )
             recording -> Icon(
                 PulseIcons.PaperPlane,
                 contentDescription = "Release to send the voice note",
-                tint = Color.White,
+                tint = roomInk.onAction,
                 modifier = Modifier.size(20.dp),
             )
             micVisible -> Icon(
@@ -4979,7 +4999,7 @@ private fun HoldRecordSlot(
             else -> Icon(
                 PulseIcons.PaperPlane,
                 contentDescription = "Send message",
-                tint = Color.White,
+                tint = if (canSend && enabled) roomInk.onAction else roomInk.body.copy(alpha = .52f),
                 modifier = Modifier.size(20.dp),
             )
         }
@@ -5465,6 +5485,7 @@ private fun TopicCreatePanel(
     onCreate: (name: String, emoji: String) -> Unit,
     onCancel: () -> Unit,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     var name by remember { mutableStateOf("") }
     var emoji by remember { mutableStateOf(TOPIC_ICON_DEFAULT) }
     Column(
@@ -5517,7 +5538,7 @@ private fun TopicCreatePanel(
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .background(if (id == emoji) EmberPalette.Amber.copy(alpha = 0.22f) else Color.Transparent)
+                        .background(if (id == emoji) roomInk.action.copy(alpha = 0.22f) else Color.Transparent)
                         .clickable { emoji = id }
                         .padding(6.dp),
                     contentAlignment = Alignment.Center,
@@ -5525,7 +5546,7 @@ private fun TopicCreatePanel(
                     Icon(
                         pulseTopicGlyph(id),
                         contentDescription = null,
-                        tint = if (id == emoji) EmberPalette.Amber else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (id == emoji) roomInk.action else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(17.dp),
                     )
                 }
@@ -5543,6 +5564,7 @@ private fun TopicChip(
     active: Boolean,
     onClick: () -> Unit,
 ) {
+    val roomInk = app.pulse.ui.rememberPulseRoomInk()
     Surface(
         shape = RoundedCornerShape(999.dp),
         color = if (active) PulsePalette.Emerald.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -5558,7 +5580,7 @@ private fun TopicChip(
             Icon(
                 pulseTopicGlyph(emoji),
                 contentDescription = null,
-                tint = if (active) EmberPalette.Amber else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (active) roomInk.action else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(13.dp),
             )
             Text(

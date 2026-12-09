@@ -405,6 +405,40 @@ private fun PulseUiTheme.seasonalInk(dark: Boolean): SeasonalInk? = when (this) 
     else -> null
 }
 
+/** Existing standard room is a deliberately dark reading surface. Choose ink and
+ * material as pairs; never recolor account avatars, media, explicit wallpaper or statuses. */
+data class PulseRoomInk(
+    val action: Color, val gradient: List<Color>, val onAction: Color, val author: Color,
+    val incoming: Color, val outgoing: Color, val body: Color, val metadata: Color,
+    val composer: Color, val roundAction: Color, val card: Color, val rule: Color, val glassRule: Color,
+)
+
+@Composable
+fun rememberPulseRoomInk(): PulseRoomInk {
+    val theme = LocalPulseUiTheme.current
+    val raised = LocalPulseHighContrast.current
+    return remember(theme, raised) {
+        val selected = theme.seasonalInk(dark = true)
+        if (selected == null || (theme == PulseUiTheme.GLASS && !raised)) {
+            PulseRoomInk(EmberPalette.Amber, EmberPalette.Gradient, pulseInkOnAccent(EmberPalette.Amber),
+                EmberPalette.SenderName, EmberPalette.BubbleIn, EmberPalette.BubbleOut, Color.White,
+                if (raised) Color.White else Color(0xFFB8AFA8), EmberPalette.PillFill, EmberPalette.FabFill,
+                if (raised) EmberPalette.BubbleIn else EmberPalette.CardFill,
+                if (raised) Color(0xFFAD9D90) else EmberPalette.Hairline,
+                if (raised) Color(0xFFAD9D90) else EmberPalette.GlassBorder)
+        } else {
+            val action = theme.accentDark
+            val stroke = if (raised) selected.outline else selected.outline.copy(alpha = .48f)
+            PulseRoomInk(action, listOf(action, theme.accent2Dark), pulseInkOnAccent(action), action,
+                selected.material, selected.accentContainer,
+                if (raised) Color.White else selected.onSurface,
+                if (raised) selected.onSurface else selected.secondaryInk,
+                theme.surface(true), selected.material, if (raised) selected.material else selected.material.copy(alpha = .94f),
+                stroke, if (raised) stroke else selected.outline.copy(alpha = .60f))
+        }
+    }
+}
+
 /** Pick the stronger of two opaque foregrounds by relative luminance. */
 fun pulseInkOnAccent(background: Color): Color {
     fun contrast(ink: Color): Float {

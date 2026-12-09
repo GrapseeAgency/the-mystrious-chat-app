@@ -98,6 +98,7 @@ extension WireChatMessage {
 
     func confirmsInteraction(_ effect: String) -> Bool {
         kind == "text" && deletedAt == nil && viewOnce != true && mask == nil &&
+            imagePath == nil && filePath == nil && audioPath == nil && fileName == nil &&
             Self.receiptBoundEffect(payload) == effect
     }
 
@@ -108,19 +109,43 @@ extension WireChatMessage {
         return true
     }
 
+    static func declaredInteraction(kind: String, payload: String?) -> String? {
+        guard kind == "text", let payload, !payload.isEmpty else { return nil }
+        guard payload.utf8.count <= 2048 else { return "unreadable" }
+        guard let shape = (try? JSONSerialization.jsonObject(with: Data(payload.utf8))) as? [String: Any] else {
+            return "unreadable"
+        }
+        guard let value = shape["effect"] else { return nil }
+        guard let marker = value as? String else { return "unreadable" }
+        return ["whisperline", "magic", "explosive", PulseEmojiBurstStyle.wire].contains(marker) ? marker : nil
+    }
+
     static func hasWhisperlineMarker(kind: String, payload: String?) -> Bool {
-        guard kind == "text", let payload else { return false }
-        if payload.utf8.count > 2048 { return payload.contains("whisperline") }
-        return PulseRemediationLogic.effectOfPayload(payload) == "whisperline"
+        declaredInteraction(kind: kind, payload: payload) == "whisperline"
     }
 
     static func interactionPreview(kind: String, payload: String?) -> String? {
-        if hasWhisperlineMarker(kind: kind, payload: payload) { return "Whisperline" }
-        guard kind == "text", (payload?.utf8.count ?? 0) <= 2048 else { return nil }
-        if PulseRemediationLogic.effectOfPayload(payload) == "magic" { return "Magic message" }
-        switch receiptBoundEffect(payload) {
+        switch declaredInteraction(kind: kind, payload: payload) {
+        case "whisperline": return "Whisperline"
+        case "magic": return "Magic message"
         case "explosive": return "Explosive letters"
+        case PulseEmojiBurstStyle.wire: return "Reaction object"
+        case "unreadable": return "Message details unavailable"
         default: return nil
+        }
+    }
+
+    func unavailableInteraction(now: Date = Date()) -> String? {
+        guard let marker = Self.declaredInteraction(kind: kind, payload: payload) else { return nil }
+        guard marker != "unreadable" else { return "Message details unavailable" }
+        let exact = !id.isEmpty && !id.hasPrefix("local_") && !hasUnrevealedMask && anon != true &&
+            confirmsInteraction(marker) && PulseRemediationLogic.isAlive(expiresAt, now: now)
+        guard !exact else { return nil }
+        switch marker {
+        case "whisperline": return "Private note unavailable"
+        case "magic": return "Magic message unavailable"
+        case "explosive": return "Explosive letters unavailable"
+        default: return "Reaction object unavailable"
         }
     }
 
@@ -129,12 +154,11 @@ extension WireChatMessage {
     /// A detached Saved window cannot host an original room's protected interaction.
     var canUseSavedLibrary: Bool {
         deletedAt == nil && viewOnce != true && expiresAt == nil &&
-            !["magic", "explosive", "whisperline"].contains(PulseRemediationLogic.effectOfPayload(payload) ?? "")
+            !["magic", "explosive", "whisperline", "unreadable"].contains(Self.declaredInteraction(kind: kind, payload: payload) ?? "")
     }
 
     var magicGesturePreview: String? {
-        kind == "text" && (payload?.utf8.count ?? 0) <= 2048 &&
-            PulseRemediationLogic.effectOfPayload(payload) == "magic" ? "Magic message" : nil
+        Self.declaredInteraction(kind: kind, payload: payload) == "magic" ? "Magic message" : nil
     }
 
     var hasUnrevealedMask: Bool { mask != nil || senderId.hasPrefix("mask_") }

@@ -342,7 +342,7 @@ public enum PulseRemediationLogic {
 
     /// payload JSON ({ effect: "…" } on kind "text" rows) → effect name.
     public static func effectOfPayload(_ payload: String?) -> String? {
-        guard let payload, let data = payload.data(using: .utf8),
+        guard let payload, payload.utf8.count <= 2048, let data = payload.data(using: .utf8),
               let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let effect = object["effect"] as? String else { return nil }
         return effectNames.contains(effect) ? effect : nil

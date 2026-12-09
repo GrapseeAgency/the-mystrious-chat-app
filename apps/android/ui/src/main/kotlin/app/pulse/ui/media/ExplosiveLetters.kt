@@ -110,7 +110,7 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 /** The glyphs themselves fly within the open message, then stay in place until collected. */
 @Composable
 fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
-    val motion = !LocalPulseReducedMotion.current
+    val motion = !LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var active by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
@@ -120,10 +120,13 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     var progress by remember(id, content) { mutableStateOf(emptyMap<Int, Set<Int>>()) }
     var pass by remember(id, content) { mutableStateOf(0) }
     var playback by remember(id, content) { mutableFloatStateOf(1f) }
-    DisposableEffect(lifecycle, id, content) {
+    DisposableEffect(lifecycle, id, content, mine) {
         val observer = LifecycleEventObserver { _, _ ->
             active = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
-            if (!active) playback = 1f
+            if (!active) {
+                playback = 1f; pass += 1; opened = false; reading = mine
+                pageIndex = 0; progress = emptyMap()
+            }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
@@ -171,6 +174,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         when {
+            !active -> Text("Explosive letters", color = color, fontSize = 13.sp)
             reading -> {
                 SelectionContainer { Text(content, color = color, fontSize = 15.sp, lineHeight = 22.sp) }
                 ExplosiveAction("Scatter letters", color) { open() }
