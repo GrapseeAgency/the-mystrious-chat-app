@@ -632,8 +632,12 @@ If the blended arm fails a guard, it tries the narrower exposure change.
 If that cannot change the page safely, it can accept a cue-only order
 that visibly improves cue coverage in the top five or ten without
 losing coverage at either depth, and passes the same language, repeat,
-and author guards. It does not fetch extra candidates or recalculate cue
-scores. Otherwise it retains the baseline. Aggregate counts remain
+and author guards. If the broader alternatives still leave the order
+unchanged, a final local pass may move one competitively scored cue
+match from position 6 or 7 into position 4 or 5. It keeps the same top-ten
+inventory, preserves all earlier positions outside the swap, and applies
+the same guards. Neither fallback fetches additional candidates or
+recalculates cue scores. Otherwise it retains the baseline. Aggregate counts remain
 separate by named comparison variant.
 
 The pinned blind replay accepts `"candidate_version":"combined-guarded-v1"`
@@ -687,7 +691,7 @@ These operator diagnostics do not contain matched controls or independent
 safety checks and cannot substitute for staging observations.
 
 For completed comparisons, `decisions` counts the final order once:
-baseline, blended, exposure-only, cue-only, or cold diversity. The
+baseline, blended, exposure-only, cue-only, cold diversity, or local cue. The
 separate `guardRejections` counts the first failing guard for each
 examined order, once per guard per comparison. A job can have multiple
 rejected alternatives and still find a valid change, so these totals

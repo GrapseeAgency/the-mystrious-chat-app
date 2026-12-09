@@ -355,3 +355,35 @@ func TestUpdatesCombinedKeepsFollowedPresenceWithoutRequiringQuota(t *testing.T)
 		t.Fatal("new discoveries should still fit alongside one followed post")
 	}
 }
+
+func TestUpdatesCombinedLocalCueAfterBroadAlternativesRegress(t *testing.T) {
+	ctx := context.Background()
+	rows := make([]updatesCandidate, 12)
+	langs := make(map[string]string)
+	for i := range rows {
+		id := fmt.Sprintf("card%d", i)
+		rows[i] = updatesCandidate{id: id, author: id, actor: id, canonical: id, score: 10 - float64(i)/10,
+			seq: int64(12 - i), features: []float64{0, 0, 0, 0, 1}}
+		langs[id] = "en"
+	}
+	langs["card0"] = "es"
+	first, err := selectUpdatesSlate(ctx, rows, updatesRankShadowDepth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	input := updatesCombinedInput{Eligible: langs, Exposure: map[string]int{"card0": 9, "card10": 1},
+		Cues: updatesCueInput{UnicodeTerms: []string{"café"}, Documents: map[string]string{
+			"card5": "A useful café note", "card10": "A café post already seen",
+		}},
+	}
+	page, err := updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || page.decision.path != combinedLocalCue || !slices.Equal(page.ids[:4], first[:4]) ||
+		page.ids[4] != "card5" || page.ids[5] != "card4" || slices.Contains(page.ids, "card10") {
+		t.Fatalf("local move lost or reintroduced seen post: %+v (%v)", page, err)
+	}
+	input.Exposure["card5"] = 1
+	page, err = updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || !slices.Equal(page.ids, first) {
+		t.Fatal("localized path must not add a repeat to the first five")
+	}
+}

@@ -140,9 +140,10 @@ const (
 	combinedExposure
 	combinedCueFallback
 	combinedColdDiversity
+	combinedLocalCue
 )
 
-var combinedPathNames = [...]string{"baseline", "blended", "exposureOnly", "cueOnly", "coldDiversity"}
+var combinedPathNames = [...]string{"baseline", "blended", "exposureOnly", "cueOnly", "coldDiversity", "localCue"}
 
 type updatesCombinedGuard uint8
 
@@ -273,6 +274,48 @@ func updatesCombinedCueImproves(first, next []string, original, lifted []updates
 	return early >= 0 && total >= 0 && (early > 0 || total > 0)
 }
 
+// When every broader ordering is rejected, preserve the baseline inventory
+// and try one competitive cue match across the first-viewport boundary.
+// Use at most three swaps, with nearest moves first and positions 1–2 fixed.
+func updatesCombinedLocalCue(ctx context.Context, first []string, rows, lifted []updatesCandidate,
+	guard func([]string) bool) ([]string, error) {
+	if len(first) <= updatesColdStartViewport || len(rows) != len(lifted) {
+		return first, nil
+	}
+	original, boosts := make(map[string]float64), make(map[string]float64)
+	for i, row := range rows {
+		if row.id != lifted[i].id {
+			return first, nil
+		}
+		original[row.id] = row.score
+		if lifted[i].score > row.score {
+			boosts[row.id] = lifted[i].score
+		}
+	}
+	for distance := 1; distance <= 2; distance++ {
+		for i := updatesColdStartViewport - 1; i+distance >= updatesColdStartViewport; i-- {
+			if err := ctx.Err(); err != nil {
+				return first, err
+			}
+			j := i + distance
+			if j >= len(first) {
+				continue
+			}
+			promoted, matched := boosts[first[j]]
+			floor, known := original[first[i]]
+			if _, displacingCue := boosts[first[i]]; !matched || !known || displacingCue || promoted < floor {
+				continue
+			}
+			alternative := slices.Clone(first)
+			alternative[i], alternative[j] = alternative[j], alternative[i]
+			if guard(alternative) {
+				return alternative, nil
+			}
+		}
+	}
+	return first, nil
+}
+
 // Explicit topic cues and recent exposure compete in the same candidate
 // scores. Do not accept a rerank that loses language or creator coverage,
 // or pushes additional seen posts into the first five or first ten.
@@ -294,7 +337,7 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 		if err != nil {
 			return out, err
 		}
-		if guard(next) {
+		if guard(next) && !slices.Equal(first, next) {
 			path := combinedContextual
 			if len(in.Exposure) == 0 {
 				path = combinedCueFallback
@@ -326,6 +369,13 @@ func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCan
 			guard(next) {
 			use(next, combinedCueFallback)
 		}
+	}
+	if len(lifted) > 0 && slices.Equal(first, out.ids) {
+		next, err := updatesCombinedLocalCue(ctx, first, rows, lifted, guard)
+		if err != nil {
+			return out, err
+		}
+		use(next, combinedLocalCue)
 	}
 	if in.Cold {
 		out.topicsBefore = updatesCombinedTopicCount(first, rows)
