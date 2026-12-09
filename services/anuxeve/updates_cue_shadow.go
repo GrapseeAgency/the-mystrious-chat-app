@@ -1,0 +1,112 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"net/http"
+	"sort"
+	"strconv"
+	"time"
+)
+
+const updatesCueDocumentLimit = 96
+
+type updatesCueInput struct {
+	Terms     []string          `json:"terms"`
+	Documents map[string]string `json:"documents"`
+}
+
+// A single consistent read rechecks session, preference epoch, measurement
+// opt-in, and current access. Only public originals supply bounded text.
+func (s *server) loadUpdatesCueInput(ctx context.Context, owner, sessionHash string, epoch int64, ids []string) (updatesCueInput, error) {
+	var out updatesCueInput
+	if len(ids) == 0 || len(ids) > updatesCueDocumentLimit {
+		return out, nil
+	}
+	b, err := json.Marshal(ids)
+	if err != nil {
+		return out, err
+	}
+	var raw []byte
+	err = s.db.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
+ SELECT f.viewer_id FROM update_feed_preferences f
+ WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
+ AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2
+  AND revoked_at IS NULL AND expires_at>now())
+ ), cues AS MATERIALIZED (
+ SELECT DISTINCT a.term FROM viewer v JOIN update_interests i ON i.viewer_id=v.viewer_id
+ JOIN update_topics t ON t.slug=i.topic AND t.enabled
+ JOIN update_topic_aliases a ON a.topic=i.topic
+ WHERE a.term ~ '^[a-z][a-z0-9]{3,31}$' ORDER BY a.term LIMIT 3
+ ), docs AS (
+ SELECT p.id,left(p.body,1500) AS body
+ FROM viewer v JOIN update_posts p ON p.id IN (SELECT jsonb_array_elements_text($4::jsonb))
+ JOIN accounts a ON a.id=p.author_id
+ WHERE EXISTS(SELECT 1 FROM cues) AND p.kind='post' AND p.audience='public' AND NOT a.private_account
+ AND `+updatesDiscoveryEligible+`
+ ) SELECT jsonb_build_object(
+  'terms',coalesce((SELECT jsonb_agg(term ORDER BY term) FROM cues),'[]'::jsonb),
+  'documents',coalesce((SELECT jsonb_object_agg(id,body) FROM docs),'{}'::jsonb))`,
+		owner, sessionHash, epoch, string(b)).Scan(&raw)
+	if err != nil {
+		return out, err
+	}
+	err = json.Unmarshal(raw, &out)
+	return out, err
+}
+
+// Only post-commit baseline snapshots can be sampled. No candidate writes,
+// client results, or new ranking fetch are issued by the shadow.
+func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64, snapshot, version string, rows []updatesCandidate, baseline []string) {
+	shadow := s.updatesCueShadow
+	if shadow == nil || s.updatesRankShadow != nil || s.updatesPhotoSimilarity || s.updatesModelRollout.basis != 0 ||
+		version != updatesRichVersion(false) || len(snapshot) < 16 || len(rows) == 0 || len(baseline) == 0 {
+		return
+	}
+	sample, err := strconv.ParseUint(snapshot[:16], 16, 64)
+	if err != nil || sample%10000 >= shadow.basis {
+		return
+	}
+	select {
+	case shadow.slot <- struct{}{}:
+	default:
+		shadow.mu.Lock()
+		shadow.stats.Saturated++
+		shadow.mu.Unlock()
+		return
+	}
+	sessionHash := hashToken(bearer(r))
+	candidates := append([]updatesCandidate(nil), rows...)
+	first := append([]string(nil), baseline[:min(len(baseline), updatesRankShadowDepth)]...)
+	go func() {
+		defer func() { <-shadow.slot }()
+		ctx, cancel := context.WithTimeout(context.Background(), 90*time.Millisecond)
+		defer cancel()
+		sort.SliceStable(candidates, func(i, j int) bool {
+			if candidates[i].score != candidates[j].score {
+				return candidates[i].score > candidates[j].score
+			}
+			return candidates[i].seq > candidates[j].seq
+		})
+		count := min(len(candidates), updatesCueDocumentLimit)
+		ids := make([]string, 0, count)
+		for _, row := range candidates[:count] {
+			ids = append(ids, row.id)
+		}
+		input, err := s.loadUpdatesCueInput(ctx, owner, sessionHash, epoch, ids)
+		if err != nil {
+			shadow.unfinished()
+			return
+		}
+		if len(input.Terms) == 0 || len(input.Documents) == 0 {
+			return
+		}
+		ranked := updatesRankWithSpecificity(candidates, input.Documents, input.Terms)
+		result, err := selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
+		if err != nil {
+			shadow.unfinished()
+			return
+		}
+		shadow.record(first, result, ranked)
+	}()
+}

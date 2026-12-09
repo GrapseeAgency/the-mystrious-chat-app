@@ -36,10 +36,10 @@ func (t *updatesTiming) drain() (counts [8]uint64) {
 }
 
 type updatesServiceTelemetry struct {
-	funnel                                                                 updatesFunnelTelemetry
-	discovery                                                              updatesTiming
-	discoveryShed, discoveryTimeout                                        atomic.Uint64
-	documentBatchErrors, documentRetries                                   atomic.Uint64
+	funnel                                                                  updatesFunnelTelemetry
+	discovery                                                               updatesTiming
+	discoveryShed, discoveryTimeout                                         atomic.Uint64
+	documentBatchErrors, documentRetries                                    atomic.Uint64
 	documentAuthorRepairErrors, documentCorpusRepairErrors                  atomic.Uint64
 	forYou, following, saved                                                updatesTiming
 	semantic, ranking, materialize                                          updatesTiming
@@ -116,6 +116,9 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 			if shadow := s.updatesRankShadow.take(); shadow != nil {
 				stats["rankShadow"] = shadow
 			}
+			if cue := s.updatesCueShadow.take(); cue != nil {
+				stats["rankCueShadow"] = cue
+			}
 			anyRequests := discoveryShed != 0 || discoveryTimeout != 0 ||
 				documentErrors != 0 || documentRetries != 0 || authorErrors != 0 || corpusErrors != 0
 			for i := range first {
@@ -124,7 +127,7 @@ func (s *server) reportUpdatesServiceTelemetry(ctx context.Context) {
 					break
 				}
 			}
-			if anyRequests || stats["rankFunnel"] != nil || stats["rankShadow"] != nil {
+			if anyRequests || stats["rankFunnel"] != nil || stats["rankShadow"] != nil || stats["rankCueShadow"] != nil {
 				if raw, err := json.Marshal(stats); err == nil {
 					log.Printf("updates_serving %s", raw)
 				}

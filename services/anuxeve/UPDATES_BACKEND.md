@@ -352,6 +352,24 @@ For an approved model rollout, `ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE` names an 
 
 Shadow is off by default. It requires serving metrics, an exact-digest candidate artifact, zero live model rollout, and photo similarity off. Set `ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS` to 1–100 only in an approved environment. A fresh, persisted rules snapshot can be sampled; nothing about the candidate is exposed to the viewer or written to the feed. The comparison reuses the candidate set and vector hydration already in memory, does no additional reads, and has a 40 ms budget and one concurrent job per process without queuing. The only output is an aggregate first-ten comparison, with sparse windows suppressed. It measures disagreement and mix, not quality, traffic latency, or readiness to promote a model.
 
+### Optional specific-topic shadow comparison
+
+The simple cue scorer used by the isolated comparison can also run in
+read-only shadow with `ANUXEVE_UPDATES_CUE_SHADOW_BASIS_POINTS` (1–100).
+It is disabled by default, requires serving metrics, admits at most one
+job per replica without queuing, and cannot coexist with the learned rank
+shadow, a live learned rollout, or photo similarity. The work starts only
+after a baseline snapshot commits and has a 90 ms total deadline.
+
+The read rechecks the current session, preference revision, and the viewer's
+measurement opt-in. It reads up to three enabled explicit topic cues and
+at most 1,500 characters from each of up to 96 already retrieved, still
+eligible public originals. Restricted posts and quotes are not hydrated.
+The original ranking is not touched. Only aggregate top-ten comparison
+counts are logged after the existing sparse-window threshold; no cue text,
+post text or identifiers are logged. Agreement is not relevance evidence
+and does not trigger promotion.
+
 ## Offline release evidence
 
 The offline comparator accepts an optional `--holdout-end` (exclusive). With

@@ -232,6 +232,7 @@ func (s *server) rankAndStoreUpdatesSnapshot(ctx context.Context, r *http.Reques
 		t.funnel.record(candidates, slate, version == updatesFallbackVersion)
 	}
 	s.tryUpdatesRankShadow(id, version, candidates, slate)
+	s.tryUpdatesCueShadow(r, owner, rankedEpoch, id, version, candidates, slate)
 	return id, nil
 }
 
