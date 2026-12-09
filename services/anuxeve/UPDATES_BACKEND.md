@@ -578,6 +578,14 @@ do not hydrate text. All existing session, consent, audience, and reset
 checks apply. This variant is unselected by default and does not serve
 or persist candidate pages.
 
+When selected, combined shadow uses a separate pool with one connection
+per replica, not a checkout from the serving pool. Budget one extra DB
+connection per enabled replica. A missing or shared comparison pool
+disables the path; there is no fallback to foreground connections.
+Every comparison still uses a read-only transaction with the same
+90 ms deadline and one in-flight job, with no queue. No extra pool is
+opened at startup unless the combined shadow is explicitly selected.
+
 For readers with explicit cues, the candidate blends topical evidence
 and the bounded repeat penalty before assembling a slate. It cannot
 worsen matching-language coverage or repeat exposure in the first five
@@ -600,6 +608,19 @@ reduced repeats in the top ten from three to zero on the same 14
 candidates. Cold-start, opt-out, audience withdrawal and no-extra-write
 checks passed. This demonstrates how the stages interact in a controlled
 case, not verified preference or production capacity.
+
+### Serving isolation under database pressure
+
+The disposable fault harness holds a real PostgreSQL lock on the
+impression table while combined shadow and authenticated HTTP requests
+run. The blocked job occupies the comparison connection and none of the
+foreground pool. All 48 foreground requests (12 refreshes and 36 reads
+of already-issued snapshots) preserved the baseline rank version, order,
+and snapshot rules. One shadow job hit its deadline, 32 additional
+attempts were dropped without queuing, and the next job succeeded after
+lock release. The harness verified no extra pages or impressions and
+removed the database. This is a controlled failure-mode check, not a
+throughput claim or an approved staging window.
 
 ## Combined candidate: evidence gate for manual review
 

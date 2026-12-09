@@ -44,6 +44,7 @@ type server struct {
  updatesRankShadow *updatesRankShadow
  updatesCueShadow *updatesRankShadow
  updatesCueShadowVariant string
+ updatesCombinedDB *sql.DB
  updatesRankPermit *updatesRankPermit
  updatesVideoSlots chan struct{}
  accountDeletionIntake bool
@@ -765,6 +766,16 @@ func main(){
    s.updatesRankPermit=newUpdatesRankPermit(os.Getenv("ANUXEVE_UPDATES_RANK_LIVE_PERMIT_FILE"),s.updatesModelRollout.id,s.updatesRankModel)
    if s.updatesTelemetry!=nil&&s.updatesRankModel!=nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.updatesRankShadow=newUpdatesRankShadow(os.Getenv("ANUXEVE_UPDATES_RANK_SHADOW_BASIS_POINTS"))}
    if s.updatesTelemetry!=nil&&s.updatesRankShadow==nil&&s.updatesModelRollout.basis==0&&!s.updatesPhotoSimilarity{s.configureUpdatesCueShadow(os.Getenv("ANUXEVE_UPDATES_CUE_SHADOW_BASIS_POINTS"),os.Getenv("ANUXEVE_UPDATES_CUE_SHADOW_VARIANT"))}
+   if s.cueShadowVariant()==updatesCombinedV1{
+    pool,poolErr:=newUpdatesCombinedPool(dsn)
+    if poolErr!=nil{
+     s.configureUpdatesCueShadow("","")
+     log.Print("Updates combined shadow disabled: database pool configuration invalid")
+    }else{
+     s.updatesCombinedDB=pool
+     defer pool.Close()
+    }
+   }
    s.updatesEmbedder=newUpdatesEmbedder(os.Getenv("ANUXEVE_UPDATES_EMBED_URL"),os.Getenv("ANUXEVE_UPDATES_EMBED_MODEL"))
    if s.updatesEmbedder!=nil&&os.Getenv("ANUXEVE_UPDATES_ANN_ENABLED")=="true"{
     check,done:=context.WithTimeout(context.Background(),2*time.Second)

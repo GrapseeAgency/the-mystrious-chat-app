@@ -3,10 +3,25 @@ package main
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"time"
 )
 
 const updatesCombinedV1 = "combined-guarded-v1"
+
+// Combined comparison has its own single-connection budget. An optional
+// post-commit read must not hold a checkout needed by authenticated serving.
+func newUpdatesCombinedPool(dsn string) (*sql.DB, error) {
+	pool, err := sql.Open("pgx", dsn)
+	if err != nil {
+		return nil, err
+	}
+	pool.SetMaxOpenConns(1)
+	pool.SetMaxIdleConns(1)
+	pool.SetConnMaxIdleTime(time.Minute)
+	pool.SetConnMaxLifetime(15 * time.Minute)
+	return pool, nil
+}
 
 type updatesShadowReader interface {
 	QueryRowContext(context.Context, string, ...any) *sql.Row
@@ -28,7 +43,10 @@ func (in updatesCombinedInput) hasCues() bool {
 func (s *server) loadUpdatesCombined(ctx context.Context, owner, sessionHash string, epoch int64, snapshot string,
 	asOf time.Time, first, pool []string) (updatesCombinedInput, error) {
 	var in updatesCombinedInput
-	read, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if s.updatesCombinedDB == nil || s.updatesCombinedDB == s.db {
+		return in, errors.New("combined shadow requires an isolated connection pool")
+	}
+	read, err := s.updatesCombinedDB.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
 	if err != nil {
 		return in, err
 	}

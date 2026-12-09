@@ -42,8 +42,13 @@ func TestUpdatesCombinedRejectsEarlyRepeatsAndColdHydration(t *testing.T) {
 }
 
 func TestUpdatesCombinedRankingPostgres(t *testing.T) {
-	db, _ := openUpdatesFaultDB(t)
-	s := &server{db: db, secret: []byte("combined-disposable-lab-only-key"), updatesEnabled: true,
+	db, dsn := openUpdatesFaultDB(t)
+	pool, err := newUpdatesCombinedPool(dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = pool.Close() })
+	s := &server{db: db, updatesCombinedDB: pool, secret: []byte("combined-disposable-lab-only-key"), updatesEnabled: true,
 		updatesRankSlots: make(chan struct{}, 2), updatesReuseSlots: make(chan struct{}, 2)}
 	mux := http.NewServeMux()
 	s.registerUpdates(mux)
@@ -104,10 +109,10 @@ func TestUpdatesCombinedRankingPostgres(t *testing.T) {
 		t.Fatal("served order was not reproduced from the same pool")
 	}
 	digest := hashToken(key)
-	pool := updatesExposurePool(first, rows)
+	candidatePool := updatesExposurePool(first, rows)
 	read := func(epoch int64) updatesCombinedInput {
 		t.Helper()
-		in, err := s.loadUpdatesCombined(ctx, owner, digest, epoch, current.Snapshot, time.Now(), first, pool)
+		in, err := s.loadUpdatesCombined(ctx, owner, digest, epoch, current.Snapshot, time.Now(), first, candidatePool)
 		if err != nil {
 			t.Fatal(err)
 		}

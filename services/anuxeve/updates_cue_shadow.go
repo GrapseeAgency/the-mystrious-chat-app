@@ -98,6 +98,7 @@ func readUpdatesCueInput(ctx context.Context, read updatesShadowReader, owner, s
 func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64, snapshot, version string, rows []updatesCandidate, baseline []string) {
 	shadow := s.updatesCueShadow
 	if shadow == nil || s.updatesRankShadow != nil || s.updatesPhotoSimilarity || s.updatesModelRollout.basis != 0 ||
+		(s.cueShadowVariant() == updatesCombinedV1 && (s.updatesCombinedDB == nil || s.updatesCombinedDB == s.db)) ||
 		version != updatesRichVersion(false) || len(snapshot) < 16 || len(rows) == 0 || len(baseline) == 0 {
 		return
 	}
