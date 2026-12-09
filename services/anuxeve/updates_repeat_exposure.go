@@ -40,6 +40,10 @@ func updatesExposurePool(first []string, rows []updatesCandidate) []string {
 // never read bodies or raw receipts, and never count the new snapshot.
 // Return only a capped penalty, not timestamps or snapshot identifiers.
 func (s *server) loadUpdatesExposure(ctx context.Context, owner, sessionHash string, epoch int64, snapshot string, asOf time.Time, ids []string) (map[string]int, error) {
+	return readUpdatesExposure(ctx, s.db, owner, sessionHash, epoch, snapshot, asOf, ids)
+}
+
+func readUpdatesExposure(ctx context.Context, read updatesShadowReader, owner, sessionHash string, epoch int64, snapshot string, asOf time.Time, ids []string) (map[string]int, error) {
 	if len(ids) == 0 || len(ids) > updatesExposureReadCap || len(snapshot) != 36 || asOf.IsZero() {
 		return nil, nil
 	}
@@ -48,7 +52,7 @@ func (s *server) loadUpdatesExposure(ctx context.Context, owner, sessionHash str
 		return nil, err
 	}
 	var raw []byte
-	err = s.db.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
+	err = read.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
  SELECT f.viewer_id,f.learning_reset_at FROM update_feed_preferences f
  WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
    AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2

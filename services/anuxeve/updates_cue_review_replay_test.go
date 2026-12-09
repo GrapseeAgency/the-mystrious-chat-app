@@ -34,6 +34,7 @@ type cueReplayPost struct {
 	Topics        []string `json:"topics"`
 	Emerging      bool     `json:"emerging"`
 	LanguageMatch bool     `json:"language_match"`
+	ExposureUnits int      `json:"exposure_units"`
 	Text          string   `json:"text"`
 	Attribution   string   `json:"attribution"`
 }
@@ -66,13 +67,14 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	if variant == "" {
 		variant = updatesCueSpecificityV1
 	}
-	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 {
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 && variant != updatesCombinedV1 {
 		return nil, nil, errors.New("unrecognized offline candidate version")
 	}
-	if variant == updatesColdStartV1 && (row.Cohort != "new-reader" || len(row.Cues) != 0) {
+	isCold := variant == updatesColdStartV1 || variant == updatesCombinedV1 && row.Cohort == "new-reader"
+	if isCold && (row.Cohort != "new-reader" || len(row.Cues) != 0 || len(row.UnicodeCues) != 0) {
 		return nil, nil, errors.New("cold-start replay requires a new-reader case without cue terms")
 	}
-	if len(row.UnicodeCues) > updatesUnicodeAliasRead || (len(row.UnicodeCues) > 0 && variant != updatesCueUnicodeV3) {
+	if len(row.UnicodeCues) > updatesUnicodeAliasRead || (len(row.UnicodeCues) > 0 && variant != updatesCueUnicodeV3 && variant != updatesCombinedV1) {
 		return nil, nil, errors.New("Unicode aliases require the Unicode variant and must fit its budget")
 	}
 	if !cueReplayID.MatchString(row.ID) || !cueReplayID.MatchString(row.Unit) ||
@@ -91,12 +93,20 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 	ids := make([]string, 0, len(row.Pool))
 	sequences := make(map[int64]bool, len(row.Pool))
 	cards := make(map[string]cueReplayCard, len(row.Pool))
+	exposure := make(map[string]int)
 	for _, p := range row.Pool {
 		if !cueReplayID.MatchString(p.ID) || !cueReplayID.MatchString(p.Author) || p.RuleScore == nil ||
 			math.Abs(*p.RuleScore) > 10000 || math.IsNaN(*p.RuleScore) || p.Sequence <= 0 ||
 			sequences[p.Sequence] || cards[p.ID].Text != "" ||
 			!cueReplayText(p.Text, 1800) || !cueReplayText(p.Attribution, 400) || len(p.Topics) > 12 {
 			return nil, nil, errors.New("invalid replay candidate")
+		}
+		if p.ExposureUnits < 0 || p.ExposureUnits > updatesExposureMaxUnits ||
+			(p.ExposureUnits != 0 && variant != updatesCombinedV1) {
+			return nil, nil, errors.New("invalid combined replay exposure units")
+		}
+		if p.ExposureUnits > 0 {
+			exposure[p.ID] = p.ExposureUnits
 		}
 		for _, topic := range p.Topics {
 			if !cueReplayID.MatchString(topic) {
@@ -108,7 +118,7 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 		ids = append(ids, p.ID)
 		candidate := updatesCandidate{id: p.ID, author: p.Author, actor: p.Author,
 			canonical: p.ID, seq: p.Sequence, topics: p.Topics, emerging: p.Emerging, score: *p.RuleScore}
-		if variant == updatesColdStartV1 && p.LanguageMatch {
+		if (variant == updatesColdStartV1 || variant == updatesCombinedV1) && p.LanguageMatch {
 			candidate.features = []float64{0, 0, 0, 0, 1}
 		}
 		pool = append(pool, candidate)
@@ -131,22 +141,45 @@ func cueReplayRank(ctx context.Context, row cueReplayCase) (map[string]any, map[
 			return pool[i].seq > pool[j].seq
 		})
 		docs := make(map[string]string)
-		for _, p := range pool[:min(len(pool), updatesCueDocumentLimit)] {
-			body := []rune(cards[p.id].Text)
-			docs[p.id] = string(body[:min(len(body), 1500)])
-		}
-		var ranked []updatesCandidate
-		switch variant {
-		case updatesCueUnicodeV3:
-			ranked = updatesRankWithUnicodeCues(pool, updatesCueInput{Terms: row.Cues, UnicodeTerms: row.UnicodeCues, Documents: docs})
-		case updatesCueGuardedV2:
-			ranked = updatesRankWithGuardedCues(pool, docs, row.Cues)
-		default:
-			ranked = updatesRankWithSpecificity(pool, docs, row.Cues)
-		}
-		other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
-		if err != nil {
-			return nil, nil, err
+		if variant == updatesCombinedV1 {
+			allowed := updatesExposurePool(baseline, pool)
+			boundedExposure := make(map[string]int)
+			for _, id := range allowed {
+				if !isCold {
+					body := []rune(cards[id].Text)
+					docs[id] = string(body[:min(len(body), 1500)])
+				}
+				if exposure[id] > 0 {
+					boundedExposure[id] = exposure[id]
+				}
+			}
+			out, e := updatesCombinedSlate(ctx, baseline, pool, updatesCombinedInput{
+				Cold: isCold, Exposure: boundedExposure, Cues: updatesCueInput{
+					Terms: row.Cues, UnicodeTerms: row.UnicodeCues, Documents: docs,
+				},
+			})
+			if e != nil {
+				return nil, nil, e
+			}
+			other = out.ids
+		} else {
+			for _, p := range pool[:min(len(pool), updatesCueDocumentLimit)] {
+				body := []rune(cards[p.id].Text)
+				docs[p.id] = string(body[:min(len(body), 1500)])
+			}
+			var ranked []updatesCandidate
+			switch variant {
+			case updatesCueUnicodeV3:
+				ranked = updatesRankWithUnicodeCues(pool, updatesCueInput{Terms: row.Cues, UnicodeTerms: row.UnicodeCues, Documents: docs})
+			case updatesCueGuardedV2:
+				ranked = updatesRankWithGuardedCues(pool, docs, row.Cues)
+			default:
+				ranked = updatesRankWithSpecificity(pool, docs, row.Cues)
+			}
+			other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
+			if err != nil {
+				return nil, nil, err
+			}
 		}
 	}
 	shown := make(map[string]cueReplayCard)

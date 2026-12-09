@@ -1,0 +1,124 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"time"
+)
+
+const updatesCombinedV1 = "combined-guarded-v1"
+
+type updatesShadowReader interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
+type updatesCombinedInput struct {
+	Cold     bool
+	Cues     updatesCueInput
+	Exposure map[string]int
+}
+
+func (in updatesCombinedInput) hasCues() bool {
+	return (len(in.Cues.Terms) > 0 || len(in.Cues.UnicodeTerms) > 0) && len(in.Cues.Documents) > 0
+}
+
+// Reuse the variant readers under one database snapshot. They all recheck
+// consent, owner and visibility rather than trusting rank-time metadata.
+// The worker's original deadline covers all reads and bounded scoring.
+func (s *server) loadUpdatesCombined(ctx context.Context, owner, sessionHash string, epoch int64, snapshot string,
+	asOf time.Time, first, pool []string) (updatesCombinedInput, error) {
+	var in updatesCombinedInput
+	read, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		return in, err
+	}
+	defer read.Rollback()
+	in.Cold, err = readUpdatesColdStart(ctx, read, owner, sessionHash, epoch, first)
+	if err != nil {
+		return updatesCombinedInput{}, err
+	}
+	in.Exposure, err = readUpdatesExposure(ctx, read, owner, sessionHash, epoch, snapshot, asOf, pool)
+	if err != nil {
+		return updatesCombinedInput{}, err
+	}
+	if !in.Cold {
+		in.Cues, err = readUpdatesCueInput(ctx, read, owner, sessionHash, epoch, pool, true)
+		if err != nil {
+			return updatesCombinedInput{}, err
+		}
+	}
+	if err = read.Commit(); err != nil {
+		return updatesCombinedInput{}, err
+	}
+	return in, nil
+}
+
+type updatesCombinedPage struct {
+	ids                       []string
+	topicsBefore, topicsAfter int
+}
+
+func updatesCombinedKeepsQuality(first, next []string, rows []updatesCandidate, recent map[string]int) bool {
+	if len(first) != len(next) || updatesExposureCount(next, recent) > updatesExposureCount(first, recent) {
+		return false
+	}
+	early := min(len(first), 5)
+	if updatesExposureCount(next[:early], recent) > updatesExposureCount(first[:early], recent) {
+		return false
+	}
+	old, ok := updatesExposureQuality(first, rows)
+	newer, complete := updatesExposureQuality(next, rows)
+	return ok && complete && newer.earlyLanguage >= old.earlyLanguage && newer.language >= old.language && newer.authors >= old.authors
+}
+
+func updatesCombinedTopicCount(first []string, rows []updatesCandidate) int {
+	lookup := make(map[string]string, len(rows))
+	for _, row := range rows {
+		lookup[row.id] = coldStartTopic(row)
+	}
+	seen := make(map[string]bool)
+	for _, id := range first[:min(len(first), updatesColdStartViewport)] {
+		if topic := lookup[id]; topic != "" {
+			seen[topic] = true
+		}
+	}
+	return len(seen)
+}
+
+// Explicit topic cues and recent exposure compete in the same candidate
+// scores. Do not accept a rerank that loses language or creator coverage,
+// or pushes additional seen posts into the first five or first ten.
+func updatesCombinedSlate(ctx context.Context, first []string, rows []updatesCandidate, in updatesCombinedInput) (updatesCombinedPage, error) {
+	out := updatesCombinedPage{ids: first}
+	if !in.Cold && in.hasCues() {
+		ranked := updatesRankWithExposure(updatesRankWithUnicodeCues(rows, in.Cues), in.Exposure)
+		next, err := selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
+		if err != nil {
+			return out, err
+		}
+		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure) {
+			out.ids = next
+			return out, nil
+		}
+	}
+	// If the contextual arm regresses, try the narrow repeat-only adjustment.
+	if len(in.Exposure) > 0 {
+		next, err := updatesSelectExposureSlate(ctx, first, rows, in.Exposure)
+		if err != nil {
+			return out, err
+		}
+		if updatesCombinedKeepsQuality(first, next, rows, in.Exposure) &&
+			(!in.Cold || updatesCombinedTopicCount(next, rows) >= updatesCombinedTopicCount(first, rows)) {
+			out.ids = next
+		}
+	}
+	if in.Cold {
+		out.topicsBefore = updatesCombinedTopicCount(first, rows)
+		next, _, _ := updatesColdStartSlate(out.ids, rows)
+		if updatesCombinedKeepsQuality(out.ids, next, rows, in.Exposure) {
+			out.ids = next
+		}
+		out.topicsAfter = updatesCombinedTopicCount(out.ids, rows)
+	}
+	return out, nil
+}

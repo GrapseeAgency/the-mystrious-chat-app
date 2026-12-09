@@ -567,6 +567,40 @@ snapshot, old impressions, saved posts, access withdrawal, and opt-out
 could not wrongly influence the comparison. This is controlled behavior
 evidence, not independent feed preference or production latency evidence.
 
+## Combined For You candidate (shadow only)
+
+The optional `combined-guarded-v1` variant evaluates Unicode/topic
+matching, repeat exposure and cold-start diversity together. It starts
+from the same ranked eligible pool. The cold-start gate, exposure read,
+and any necessary public text hydration share one read-only PostgreSQL
+snapshot and the existing 90 ms shadow deadline. Cold-start comparisons
+do not hydrate text. All existing session, consent, audience, and reset
+checks apply. This variant is unselected by default and does not serve
+or persist candidate pages.
+
+For readers with explicit cues, the candidate blends topical evidence
+and the bounded repeat penalty before assembling a slate. It cannot
+worsen matching-language coverage or repeat exposure in the first five
+or ten, or reduce distinct authors in the top ten. On regression it
+tries the narrower exposure
+change before retaining the baseline. Cold-start diversity may reorder
+a bounded page only without undoing those protections. Aggregate counts
+remain separate by named comparison variant.
+
+The pinned blind replay accepts `"candidate_version":"combined-guarded-v1"`
+with the existing cue fields and `language_match`, plus optional capped
+`exposure_units` (0–9) per approved fixture candidate. The latter
+represents quarter-points in a non-live scenario; do not export actual
+viewer impression histories. Reviewers see neither exposures nor ranker
+labels. The `new-reader` cohort does not accept explicit cue terms.
+
+In the signed-receipt sandbox, the combined arm introduced an eligible
+Unicode cue match missed by the baseline and repeat-only arms, and
+reduced repeats in the top ten from three to zero on the same 14
+candidates. Cold-start, opt-out, audience withdrawal and no-extra-write
+checks passed. This demonstrates how the stages interact in a controlled
+case, not verified preference or production capacity.
+
 ## Guarded cue scoring experiment (offline only)
 
 `cue-guarded-v2` is an alternate scorer for the existing shared candidate

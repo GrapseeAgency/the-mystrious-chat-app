@@ -19,7 +19,7 @@ type updatesCueInput struct {
 
 func (s *server) configureUpdatesCueShadow(basis, variant string) {
 	s.updatesCueShadow, s.updatesCueShadowVariant = nil, ""
-	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 && variant != updatesRepeatExposureV1 {
+	if variant != "" && variant != updatesCueSpecificityV1 && variant != updatesCueUnicodeV3 && variant != updatesColdStartV1 && variant != updatesRepeatExposureV1 && variant != updatesCombinedV1 {
 		return
 	}
 	s.updatesCueShadow = newUpdatesRankShadow(basis)
@@ -30,7 +30,7 @@ func (s *server) configureUpdatesCueShadow(basis, variant string) {
 
 func (s *server) cueShadowVariant() string {
 	switch s.updatesCueShadowVariant {
-	case updatesCueUnicodeV3, updatesColdStartV1, updatesRepeatExposureV1:
+	case updatesCueUnicodeV3, updatesColdStartV1, updatesRepeatExposureV1, updatesCombinedV1:
 		return s.updatesCueShadowVariant
 	}
 	return updatesCueSpecificityV1
@@ -39,6 +39,10 @@ func (s *server) cueShadowVariant() string {
 // A single consistent read rechecks session, preference epoch, measurement
 // opt-in, and current access. Only public originals supply bounded text.
 func (s *server) loadUpdatesCueInput(ctx context.Context, owner, sessionHash string, epoch int64, ids []string) (updatesCueInput, error) {
+	return readUpdatesCueInput(ctx, s.db, owner, sessionHash, epoch, ids, s.cueShadowVariant() == updatesCueUnicodeV3)
+}
+
+func readUpdatesCueInput(ctx context.Context, read updatesShadowReader, owner, sessionHash string, epoch int64, ids []string, unicodeCues bool) (updatesCueInput, error) {
 	var out updatesCueInput
 	if len(ids) == 0 || len(ids) > updatesCueDocumentLimit {
 		return out, nil
@@ -48,7 +52,7 @@ func (s *server) loadUpdatesCueInput(ctx context.Context, owner, sessionHash str
 		return out, err
 	}
 	var raw []byte
-	err = s.db.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
+	err = read.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
  SELECT f.viewer_id FROM update_feed_preferences f
  WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
  AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2
@@ -81,7 +85,7 @@ func (s *server) loadUpdatesCueInput(ctx context.Context, owner, sessionHash str
   'terms',coalesce((SELECT jsonb_agg(term ORDER BY term) FROM cues),'[]'::jsonb),
   'unicodeTerms',coalesce((SELECT jsonb_agg(term ORDER BY n,topic,term COLLATE "C") FROM bounded_unicode),'[]'::jsonb),
   'documents',coalesce((SELECT jsonb_object_agg(id,body) FROM docs),'{}'::jsonb))`,
-		owner, sessionHash, epoch, string(b), s.cueShadowVariant() == updatesCueUnicodeV3, updatesUnicodeAliasRead).Scan(&raw)
+		owner, sessionHash, epoch, string(b), unicodeCues, updatesUnicodeAliasRead).Scan(&raw)
 	if err != nil {
 		return out, err
 	}
@@ -135,6 +139,25 @@ func (s *server) tryUpdatesCueShadow(r *http.Request, owner string, epoch int64,
 			}
 			return candidates[i].seq > candidates[j].seq
 		})
+		if s.cueShadowVariant() == updatesCombinedV1 {
+			pool := updatesExposurePool(first, candidates)
+			input, err := s.loadUpdatesCombined(ctx, owner, sessionHash, epoch, snapshot, asOf, first, pool)
+			if err != nil {
+				shadow.unfinished()
+				return
+			}
+			if !input.Cold && !input.hasCues() && len(input.Exposure) == 0 {
+				return
+			}
+			out, err := updatesCombinedSlate(ctx, first, candidates, input)
+			if err != nil {
+				shadow.unfinished()
+				return
+			}
+			shadow.recordComparison(first, out.ids, candidates, out.topicsBefore, out.topicsAfter,
+				updatesExposureCount(first, input.Exposure), updatesExposureCount(out.ids, input.Exposure))
+			return
+		}
 		if s.cueShadowVariant() == updatesRepeatExposureV1 {
 			pool := updatesExposurePool(first, candidates)
 			units, err := s.loadUpdatesExposure(ctx, owner, sessionHash, epoch, snapshot, asOf, pool)

@@ -19,6 +19,10 @@ const (
 // history, or topic inference is fetched. Unsupported/restricted pages are
 // skipped rather than compared on a narrowed pool.
 func (s *server) allowUpdatesColdStart(ctx context.Context, owner, sessionHash string, epoch int64, first []string) (bool, error) {
+	return readUpdatesColdStart(ctx, s.db, owner, sessionHash, epoch, first)
+}
+
+func readUpdatesColdStart(ctx context.Context, read updatesShadowReader, owner, sessionHash string, epoch int64, first []string) (bool, error) {
 	if len(first) < updatesColdStartViewport || len(first) > updatesRankShadowDepth {
 		return false, nil
 	}
@@ -27,7 +31,7 @@ func (s *server) allowUpdatesColdStart(ctx context.Context, owner, sessionHash s
 		return false, err
 	}
 	var allowed bool
-	err = s.db.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
+	err = read.QueryRowContext(ctx, `WITH viewer AS MATERIALIZED (
  SELECT f.viewer_id FROM update_feed_preferences f
  WHERE f.viewer_id=$1 AND f.rank_revision=$3 AND f.learn_from_activity AND f.record_feed_impressions
  AND EXISTS(SELECT 1 FROM sessions WHERE account_id=$1 AND token_hash=$2

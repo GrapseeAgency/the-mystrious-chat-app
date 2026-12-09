@@ -1,0 +1,195 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestUpdatesCombinedRejectsEarlyRepeatsAndColdHydration(t *testing.T) {
+	var rows []updatesCandidate
+	for i := 0; i < 10; i++ {
+		id := fmt.Sprintf("post%d", i)
+		r := updatesCandidate{id: id, canonical: id, author: id, actor: id, score: float64(100-i) / 10, seq: int64(10 - i)}
+		rows = append(rows, r)
+	}
+	ctx := context.Background()
+	first, err := selectUpdatesSlate(ctx, rows, updatesRankShadowDepth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Legacy cue adds a strong boost. It must not move a seen item
+	// from post seven into the first five just to honor that cue.
+	input := updatesCombinedInput{Cues: updatesCueInput{Terms: []string{"novel"}, Documents: map[string]string{"post7": "novel"}},
+		Exposure: map[string]int{"post7": 1}}
+	out, err := updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || updatesExposureCount(out.ids[:5], input.Exposure) != 0 {
+		t.Fatal("contextual boost overrode early repeat protection")
+	}
+	input.Cold = true
+	input.Exposure = nil
+	out, err = updatesCombinedSlate(ctx, first, rows, input)
+	if err != nil || !slices.Equal(out.ids, first) {
+		t.Fatal("cold path unexpectedly applied topic hydration")
+	}
+}
+
+func TestUpdatesCombinedRankingPostgres(t *testing.T) {
+	db, _ := openUpdatesFaultDB(t)
+	s := &server{db: db, secret: []byte("combined-disposable-lab-only-key"), updatesEnabled: true,
+		updatesRankSlots: make(chan struct{}, 2), updatesReuseSlots: make(chan struct{}, 2)}
+	mux := http.NewServeMux()
+	s.registerUpdates(mux)
+	owner := "combined_reader"
+	key := faultAccount(t, db, owner)
+	requireFaultHTTP(t, mux, "PUT", updatesPath+"/preferences", key,
+		`{"languages":["es"],"learnFromActivity":true,"recordFeedImpressions":true}`, 200)
+	faultExec(t, db, "INSERT INTO update_topics(slug,label) VALUES('combined-coffee','combined-coffee')")
+	faultExec(t, db, "INSERT INTO update_topic_aliases(topic,term) VALUES('combined-coffee','café')")
+	requireFaultHTTP(t, mux, "PUT", updatesPath+"/interests", key, `{"topics":["combined-coffee"]}`, 204)
+	var target string
+	for i := 0; i < 14; i++ {
+		author := faultAccount(t, db, fmt.Sprintf("combined_author%d", i))
+		content := fmt.Sprintf("Una nota ficticia del barrio, número %d.", i)
+		if i == 0 {
+			content = "Probé un cafe\u0301 nuevo cerca del parque."
+		}
+		id := faultPublish(t, mux, author, content)
+		faultExec(t, db, "UPDATE update_posts SET language='es' WHERE id=$1", id)
+		if i == 0 {
+			target = id
+		}
+	}
+	feed := updatesPath + "/feed?mode=for-you"
+	prior := decodePermitJourneyPage(t, requireFaultHTTP(t, mux, "GET", feed, key, "", 200))
+	if len(prior.ImpressionClaims) < 3 {
+		t.Fatal("no signed ranking receipts")
+	}
+	m, err := json.Marshal(map[string]any{"snapshot": prior.Snapshot, "claims": prior.ImpressionClaims[:3]})
+	if err != nil {
+		t.Fatal(err)
+	}
+	requireFaultHTTP(t, mux, "POST", updatesPath+"/feed/impressions", key, string(m), 204)
+	current := decodePermitJourneyPage(t, requireFaultHTTP(t, mux, "GET", feed, key, "", 200))
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	rows, version, err := loadUpdatesCandidatesAvailable(ctx, tx, owner, "{}", "", false, false)
+	if err != nil || current.RankVersion != version || len(rows) != 14 {
+		t.Fatalf("baseline lost real fixture inventory: %v", err)
+	}
+	var epoch int64
+	if err := tx.QueryRowContext(ctx, updatesPreferenceRevision, owner).Scan(&epoch); err != nil {
+		t.Fatal(err)
+	}
+	if err := tx.Commit(); err != nil {
+		t.Fatal(err)
+	}
+	first := make([]string, 0, updatesRankShadowDepth)
+	for _, p := range current.Items[:updatesRankShadowDepth] {
+		first = append(first, p.ID)
+	}
+	if baseline, e := selectUpdatesSlate(ctx, rows, updatesRankShadowDepth); e != nil || !slices.Equal(first, baseline) {
+		t.Fatal("served order was not reproduced from the same pool")
+	}
+	digest := hashToken(key)
+	pool := updatesExposurePool(first, rows)
+	read := func(epoch int64) updatesCombinedInput {
+		t.Helper()
+		in, err := s.loadUpdatesCombined(ctx, owner, digest, epoch, current.Snapshot, time.Now(), first, pool)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return in
+	}
+	in := read(epoch)
+	if in.Cold || !slices.Equal(in.Cues.UnicodeTerms, []string{"café"}) || len(in.Exposure) != 3 {
+		t.Fatal("combined read failed to gather opted-in input from both sources")
+	}
+	out, err := updatesCombinedSlate(ctx, first, rows, in)
+	repeatOnly, e := updatesSelectExposureSlate(ctx, first, rows, in.Exposure)
+	if err != nil || e != nil || slices.Contains(first, target) || slices.Contains(repeatOnly, target) || !slices.Contains(out.ids, target) ||
+		updatesExposureCount(out.ids, in.Exposure) >= updatesExposureCount(first, in.Exposure) {
+		t.Fatal("combined fixture did not surface the cue match while reducing repeats")
+	}
+	t.Logf("combined fixture: eligible cue surfaced; repeats %d→%d in top ten of %d shared candidates",
+		updatesExposureCount(first, in.Exposure), updatesExposureCount(out.ids, in.Exposure), len(rows))
+	s.configureUpdatesCueShadow("", updatesCombinedV1)
+	if s.updatesCueShadow != nil {
+		t.Fatal("variant without sampling must remain off")
+	}
+	s.configureUpdatesCueShadow("100", updatesCombinedV1)
+	if s.updatesCueShadow == nil {
+		t.Fatal("failed to select explicit combined shadow")
+	}
+	r := httptest.NewRequest(http.MethodGet, feed, nil)
+	r.Header.Set("Authorization", "Bearer "+key)
+	s.tryUpdatesCueShadow(r, owner, epoch, strings.Repeat("0", 36), version, rows, first)
+	waitCueWindowJob(t, s.updatesCueShadow, 1)
+	counts := s.updatesCueShadow.stats
+	if counts.BaselineRepeatExposure != 3 || counts.CandidateRepeatExposure != updatesExposureCount(out.ids, in.Exposure) {
+		t.Fatalf("aggregate disagreed with composed candidate: %+v", counts)
+	}
+	faultCount(t, db, 2, "SELECT count(*) FROM update_feed_pages")
+	faultCount(t, db, 3, "SELECT count(*) FROM update_feed_impressions")
+	faultExec(t, db, "UPDATE update_posts SET audience='connections' WHERE id=$1", target)
+	if read(epoch).Cues.Documents[target] != "" {
+		t.Fatal("combined hydration ignored withdrawal")
+	}
+	faultExec(t, db, "DELETE FROM update_interests WHERE viewer_id=$1", owner)
+	if cold := read(epoch); !cold.Cold || cold.hasCues() || len(cold.Exposure) != 3 {
+		t.Fatal("cold cohort must skip body hydration but may use opt-in repeat count")
+	}
+	requireFaultHTTP(t, mux, "PUT", updatesPath+"/preferences", key,
+		`{"languages":["es"],"learnFromActivity":true,"recordFeedImpressions":false}`, 200)
+	if err := db.QueryRowContext(ctx, updatesPreferenceRevision, owner).Scan(&epoch); err != nil {
+		t.Fatal(err)
+	}
+	if toggled := read(epoch); toggled.Cold || toggled.hasCues() || len(toggled.Exposure) != 0 {
+		t.Fatal("opted-out combined comparison obtained inputs")
+	}
+}
+
+func TestUpdatesCombinedPinnedReplay(t *testing.T) {
+	input := cueReplayCase{ID: "fixture", Unit: "unit", Cohort: "topic-led", Intent: "Find an example about a cafe.",
+		Source: "fictional-review", Variant: updatesCombinedV1, UnicodeCues: []string{"café"}}
+	for i := 0; i < 14; i++ {
+		row := cueReplayPost{ID: fmt.Sprintf("p%d", i), Author: fmt.Sprintf("author%d", i), Sequence: int64(14 - i),
+			Text: fmt.Sprintf("A different fictional post %d.", i), Attribution: "Original fixture", LanguageMatch: true}
+		score := 6 - float64(i)/20
+		row.RuleScore = &score
+		if i < 3 {
+			row.ExposureUnits = 4
+		}
+		if i == 13 {
+			row.Text = "Probé un cafe\u0301 nuevo."
+		}
+		input.Pool = append(input.Pool, row)
+	}
+	_, captured, err := cueReplayRank(context.Background(), input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pair := captured["pair"].(map[string]any)
+	baseline := pair["baseline"].(updatesCapturedArm)
+	candidate := pair["candidate"].(updatesCapturedArm)
+	if candidate.Version != updatesCombinedV1 || !slices.Equal(baseline.Candidates, candidate.Candidates) ||
+		slices.Contains(baseline.Ranking, "p13") || !slices.Contains(candidate.Ranking, "p13") {
+		t.Fatal("combined packet did not replay the same-pool improvement")
+	}
+	input.Pool[0].ExposureUnits = 10
+	if _, _, err := cueReplayRank(context.Background(), input); err == nil {
+		t.Fatal("out-of-range exposure entered the packet")
+	}
+}
