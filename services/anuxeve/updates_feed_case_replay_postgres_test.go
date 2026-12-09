@@ -141,14 +141,35 @@ func seedFeedCase(t *testing.T, db *sql.DB, mux *http.ServeMux, i, cohort int) (
 
 func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant string, material, captures *bytes.Buffer) (bool, int) {
 	t.Helper()
-	db, _ := openUpdatesFaultDB(t)
+	db, dsn := openUpdatesFaultDB(t)
 	server := &server{db: db, secret: []byte("fixture-feed-case-lab-key"), updatesEnabled: true,
 		updatesRankSlots: make(chan struct{}, 3), updatesReuseSlots: make(chan struct{}, 4)}
+	if variant == updatesCombinedV1 {
+		comparisonDB, err := newUpdatesCombinedPool(dsn)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = comparisonDB.Close() })
+		server.updatesCombinedDB = comparisonDB
+	}
 	mux := http.NewServeMux()
 	server.registerUpdates(mux)
 	key, cards, denied := seedFeedCase(t, db, mux, theme, cohort)
-	body := requireFaultHTTP(t, mux, "GET", updatesPath+"/feed?mode=for-you", key, "", 200)
-	page := decodePermitJourneyPage(t, body)
+	feed := updatesPath + "/feed?mode=for-you"
+	page := decodePermitJourneyPage(t, requireFaultHTTP(t, mux, "GET", feed, key, "", 200))
+	expectedPages, expectedImpressions := 1, 0
+	if variant == updatesCombinedV1 {
+		if len(page.ImpressionClaims) < 2 {
+			t.Fatal("combined fixture needs signed exposure receipts")
+		}
+		claims, err := json.Marshal(map[string]any{"snapshot": page.Snapshot, "claims": page.ImpressionClaims[:2]})
+		if err != nil {
+			t.Fatal(err)
+		}
+		requireFaultHTTP(t, mux, "POST", updatesPath+"/feed/impressions", key, string(claims), 204)
+		page = decodePermitJourneyPage(t, requireFaultHTTP(t, mux, "GET", feed, key, "", 200))
+		expectedPages, expectedImpressions = 2, 2
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	tx, err := db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true, Isolation: sql.LevelRepeatableRead})
@@ -199,30 +220,59 @@ func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant stri
 		}
 		return rows[i].seq > rows[j].seq
 	})
-	hydrate := make([]string, 0, min(len(rows), updatesCueDocumentLimit))
-	for _, row := range rows[:min(len(rows), updatesCueDocumentLimit)] {
-		hydrate = append(hydrate, row.id)
-	}
-	in, err := server.loadUpdatesCueInput(ctx, owner, hashToken(key), epoch, hydrate)
-	if err != nil || (len(in.Terms) > 0) != (cohort >= 2) {
-		t.Fatalf("viewer cue gate mismatch: %v", err)
-	}
-	for id := range in.Documents {
-		if cards[id].Text == "" || slices.Contains(denied, id) {
-			t.Fatal("unapproved document appeared in hydration")
-		}
-	}
 	other := want
-	if !control {
-		var ranked []updatesCandidate
-		if variant == updatesCueGuardedV2 {
-			ranked = updatesRankWithGuardedCues(rows, in.Documents, in.Terms)
-		} else {
-			ranked = updatesRankWithSpecificity(rows, in.Documents, in.Terms)
+	if variant == updatesCombinedV1 {
+		pool := updatesExposurePool(want, rows)
+		in, err := server.loadUpdatesCombined(ctx, owner, hashToken(key), epoch, page.Snapshot, time.Now(), want, pool)
+		if err != nil || in.Cold != (cohort == 0) || in.hasCues() != (cohort >= 2) || len(in.Exposure) == 0 {
+			t.Fatalf("combined inputs did not match the reader cohort: %v", err)
 		}
-		other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
-		if err != nil {
-			t.Fatal(err)
+		for id := range in.Eligible {
+			if slices.Contains(denied, id) || cards[id].Text == "" {
+				t.Fatal("restricted candidate entered combined input")
+			}
+		}
+		for id := range in.Cues.Documents {
+			if _, eligible := in.Eligible[id]; !eligible {
+				t.Fatal("combined hydration escaped the verified pool")
+			}
+		}
+		verified := in.verifiedRows(want, rows)
+		if len(verified) != len(rows) {
+			t.Fatal("combined fixture should compare the exact shared eligible pool")
+		}
+		if !control {
+			out, err := updatesCombinedSlate(ctx, want, verified, in)
+			if err != nil || !updatesCombinedKeepsQuality(want, out.ids, verified, in.Exposure, in.Eligible) {
+				t.Fatalf("combined comparison did not preserve required safeguards: %v", err)
+			}
+			other = out.ids
+		}
+	} else {
+		hydrate := make([]string, 0, min(len(rows), updatesCueDocumentLimit))
+		for _, row := range rows[:min(len(rows), updatesCueDocumentLimit)] {
+			hydrate = append(hydrate, row.id)
+		}
+		in, err := server.loadUpdatesCueInput(ctx, owner, hashToken(key), epoch, hydrate)
+		if err != nil || (len(in.Terms) > 0) != (cohort >= 2) {
+			t.Fatalf("viewer cue gate mismatch: %v", err)
+		}
+		for id := range in.Documents {
+			if cards[id].Text == "" || slices.Contains(denied, id) {
+				t.Fatal("unapproved document appeared in hydration")
+			}
+		}
+		if !control {
+			var ranked []updatesCandidate
+			if variant == updatesCueGuardedV2 {
+				ranked = updatesRankWithGuardedCues(rows, in.Documents, in.Terms)
+			} else {
+				ranked = updatesRankWithSpecificity(rows, in.Documents, in.Terms)
+			}
+			other, err = selectUpdatesSlate(ctx, ranked, updatesRankShadowDepth)
+			if err != nil {
+				t.Fatal(err)
+			}
 		}
 	}
 	all := append(append([]string(nil), want...), other...)
@@ -257,8 +307,8 @@ func captureFeedCase(t *testing.T, theme, cohort int, control bool, variant stri
 	if err := json.NewEncoder(captures).Encode(c); err != nil {
 		t.Fatal(err)
 	}
-	faultCount(t, db, 1, "SELECT count(*) FROM update_feed_pages")
-	faultCount(t, db, 0, "SELECT count(*) FROM update_feed_impressions")
+	faultCount(t, db, expectedPages, "SELECT count(*) FROM update_feed_pages")
+	faultCount(t, db, expectedImpressions, "SELECT count(*) FROM update_feed_impressions")
 	return !slices.Equal(want, other), len(ids)
 }
 
@@ -274,7 +324,7 @@ func TestUpdatesFeedCaseReplayPostgres(t *testing.T) {
 	if variant == "" {
 		variant = updatesCueSpecificityV1
 	}
-	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 {
+	if variant != updatesCueSpecificityV1 && variant != updatesCueGuardedV2 && variant != updatesCombinedV1 {
 		t.Fatal("unknown lab-only candidate version")
 	}
 	var material, captures bytes.Buffer

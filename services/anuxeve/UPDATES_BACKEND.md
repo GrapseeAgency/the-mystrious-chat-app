@@ -427,7 +427,19 @@ judgments. The capture marks them fixture-only and preregistration rejects
 any packet containing that marker. This path is never enabled on the live
 server and makes no claim about production feed quality.
 
-The disposable run covered 40 scenarios and five identical-order controls.
+To exercise the current combined candidate rather than the historical cue
+scorer, set `ANUXEVE_FEED_CASE_CUE_VARIANT=combined-guarded-v1` in that same
+disposable run. Each scenario acknowledges two previously served cards
+using signed HTTP receipts, fetches a new baseline page, and runs the
+actual combined worker's read and scorer on its own PostgreSQL pool.
+The fixture checks retrieval lanes, cold eligibility, privacy, language
+and diversity guards, and verifies that the comparison itself writes no
+extra pages or impressions. The five controls must retain identical order.
+In this exercise, the combined candidate changed 9 of 40 measured orders
+and kept all five controls identical. This does not imply that the nine
+changes were preferred, or that the other orders should change.
+
+The historical cue-scorer run covered 40 scenarios and five identical-order controls.
 The baseline matched all 45 authenticated first pages. Across the 40
 measured scenarios the two scorers shared 544 eligible candidate occurrences
 and differed in 15 first-page orderings (seven topic-led and eight
