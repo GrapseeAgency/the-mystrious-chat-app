@@ -241,16 +241,14 @@ class Wave6LogicTest {
 
     @Test
     fun `safety grid splits 60 digits into 12 five-digit groups`() {
-        val spaced = (1..60).joinToString(" ") { ((it - 1) % 10).toString() }
-        val groups = SafetyGrid.groups(spaced)
-        assertEquals(12, groups.size)
-        assertEquals("01234", groups[0])
-        assertEquals("56789", groups[1])
-        assertEquals(5, groups[11].length)
-        // bare (unspaced) digit strings split identically
-        assertEquals(groups, SafetyGrid.groups(spaced.replace(" ", "")))
-        // short input zero-pads, never throws
-        assertEquals(12, SafetyGrid.groups("1").size)
+        val expected = List(6) { listOf("01234", "56789") }.flatten()
+        val valid = expected.joinToString(" ")
+        assertEquals(expected, SafetyGrid.groups(valid))
+        val allZero = List(12) { "00000" }
+        assertEquals(allZero, SafetyGrid.groups(allZero.joinToString(" ")))
+        listOf("", "1", valid.dropLast(1), valid + "0", valid + "\n", valid.replace(" ", ""),
+            valid.replaceFirst(" ", "  "), valid.replaceFirst('0', '০'), valid.replaceFirst(" ", "\t"))
+            .forEach { assertTrue(SafetyGrid.groups(it).isEmpty()) }
     }
 
     @Test

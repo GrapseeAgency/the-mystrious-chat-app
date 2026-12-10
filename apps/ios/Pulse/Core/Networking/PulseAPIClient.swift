@@ -3786,7 +3786,7 @@ public struct PulseAPIClient: Sendable {
         let raw = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         guard receipt.ok, receipt.safetyReceiptVersion == 1, receipt.ownerId == userId, receipt.peerId == peer,
               desired == nil || desired == receipt.verified,
-              receipt.safetyNumber.range(of: "^[0-9]{5}( [0-9]{5}){11}$", options: .regularExpression) != nil,
+              PulseSafetyNumber.groups(receipt.safetyNumber).count == PulseSafetyNumber.groupCount,
               receipt.verified ? PulseFormat.date(receipt.verifiedAt) != nil : raw?["verifiedAt"] is NSNull else {
             throw Failure(kind: .server, message: "Account comparison state was not confirmed.")
         }

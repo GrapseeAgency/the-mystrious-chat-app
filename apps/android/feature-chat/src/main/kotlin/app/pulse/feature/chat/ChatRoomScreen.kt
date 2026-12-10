@@ -2562,7 +2562,8 @@ fun ChatRoomScreen(
 
     // Wave 6 - DM safety-number sheet (12×5 digits, settle-confirmed verify).
     safety?.let { current ->
-        SafetyNumberSheetHost(safety = current, onDismiss = viewModel::closeSafety, onVerify = viewModel::verifySafety, onReset = viewModel::unverifySafety)
+        SafetyNumberSheetHost(safety = current, onDismiss = viewModel::closeSafety, onVerify = viewModel::verifySafety,
+            onReset = viewModel::unverifySafety, onRetry = { viewModel.loadSafety(current.peerId) })
     }
 }
 
@@ -5606,23 +5607,28 @@ private fun SafetyNumberSheetHost(
     onDismiss: () -> Unit,
     onVerify: () -> Unit,
     onReset: () -> Unit,
+    onRetry: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState()
+    val groups = safety.state?.takeIf { it.peerId == safety.peerId }?.let {
+        app.pulse.protocol.SafetyGrid.groups(it.safetyNumber)
+    }.orEmpty()
+    val marked = groups.isNotEmpty() && safety.state?.verified == true
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 30.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 30.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     PulseIcons.Shield,
                     contentDescription = null,
-                    tint = if (safety.state?.verified == true) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = if (marked) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text("Safety number", fontWeight = FontWeight.Bold, fontSize = 17.sp)
                     Text(
-                        if (safety.state?.verified == true) "Verified" else "Not verified",
+                        when { marked -> "Comparison marked"; groups.isNotEmpty() -> "Not marked"; safety.busy -> "Checking…"; else -> "Unavailable" },
                         fontSize = 12.sp,
-                        color = if (safety.state?.verified == true) PulsePalette.Emerald else MaterialTheme.colorScheme.tertiary,
+                        color = if (marked) PulsePalette.Emerald else MaterialTheme.colorScheme.tertiary,
                     )
                 }
             }
@@ -5641,59 +5647,35 @@ private fun SafetyNumberSheetHost(
                 safety.busy && safety.state == null -> Row(Modifier.padding(vertical = 12.dp)) {
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 }
-                safety.state != null -> {
-                    val digits = safety.state.safetyNumber.split(' ').filter { it.isNotBlank() }
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        digits.chunked(4).forEach { rowDigits ->
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                rowDigits.forEach { group ->
-                                    Surface(
-                                        shape = RoundedCornerShape(10.dp),
-                                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                                        modifier = Modifier.weight(1f),
-                                    ) {
-                                        Text(
-                                            group,
-                                            Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                                            fontSize = 14.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                        )
-                                    }
-                                }
-                                if (rowDigits.size == 1) Spacer(Modifier.weight(1f))
-                                if (rowDigits.size == 2) Spacer(Modifier.weight(1f))
-                                if (rowDigits.size == 3) Spacer(Modifier.weight(1f))
-                            }
-                        }
-                    }
+                safety.state != null && groups.isNotEmpty() -> {
+                    app.pulse.ui.PulseComparisonGrid(groups, MaterialTheme.colorScheme.onSurfaceVariant,
+                        MaterialTheme.colorScheme.surfaceVariant)
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        "Compare these 60 digits with your contact in person. If they match, mark this contact as verified.",
+                        "Compare all 12 groups with your contact. If they match, you can save a private comparison mark.",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 13.sp,
                     )
                     Spacer(Modifier.height(14.dp))
                     if (safety.state.verified) {
                         Text(
-                            "Verified · " + (safety.state.verifiedAtIso?.let { safetyStamp(it) } ?: ""),
+                            safety.state.verifiedAtIso?.let { "Comparison marked · ${safetyStamp(it)}" } ?: "Comparison marked",
                             color = PulsePalette.Emerald,
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 13.sp,
                         )
                         Spacer(Modifier.height(8.dp))
-                        TextButton(onClick = onReset, enabled = !safety.busy) { Text("Reset verification") }
+                        TextButton(onClick = onReset, enabled = !safety.busy) { Text("Remove comparison mark") }
                     } else {
                         Button(
                             onClick = onVerify,
                             enabled = !safety.busy,
                             modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Mark as verified") }
+                        ) { Text("Mark comparison") }
                     }
                 }
-                else -> Text(
-                    "Could not load the safety number - try again.",
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 13.sp,
+                else -> app.pulse.ui.PulseRecoveryNotice(
+                    message = "The account comparison code is unavailable.", actionLabel = "Retry account comparison", onAction = onRetry,
                 )
             }
         }

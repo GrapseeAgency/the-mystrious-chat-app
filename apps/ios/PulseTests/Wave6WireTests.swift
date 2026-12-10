@@ -67,6 +67,21 @@ final class Wave6WireTests: XCTestCase {
         XCTAssertEqual(groups[11], "01234")
     }
 
+    func testAccountComparisonRejectsAnythingOutsidePublishedWireFormat() {
+        let groups = (0..<12).map { $0.isMultiple(of: 2) ? "01234" : "56789" }
+        let valid = groups.joined(separator: " ")
+        XCTAssertEqual(PulseSafetyNumber.groups(valid), groups)
+        let zeros = Array(repeating: "00000", count: 12)
+        XCTAssertEqual(PulseSafetyNumber.groups(zeros.joined(separator: " ")), zeros)
+        for invalid in ["", "1", String(valid.dropLast()), valid + "0", valid + "\n",
+                        valid.replacingOccurrences(of: " ", with: ""),
+                        valid.replacingOccurrences(of: " ", with: "  "),
+                        valid.replacingOccurrences(of: "0", with: "০"),
+                        valid.replacingOccurrences(of: " ", with: "\t")] {
+            XCTAssertTrue(PulseSafetyNumber.groups(invalid).isEmpty)
+        }
+    }
+
     func testSafetyVerdictDecodes() throws {
         let verdict = try decode(WireSafetyVerdict.self, """
         {"verified":true,"verifiedAt":"2026-02-01T08:00:00.000Z"}

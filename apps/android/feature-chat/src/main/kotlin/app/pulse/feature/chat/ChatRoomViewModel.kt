@@ -480,37 +480,64 @@ class ChatRoomViewModel @Inject constructor(
     }
 
     // Wave 6 - DM safety-number sheet (settle-confirmed; NO optimistic lies).
-    data class SafetyUi(val peerId: String, val state: SafetyState?, val busy: Boolean = false)
+    data class SafetyUi(val peerId: String, val state: SafetyState?, val busy: Boolean = false,
+                        val accountEpoch: String? = null)
 
     private val _safety = MutableStateFlow<SafetyUi?>(null)
     val safety: StateFlow<SafetyUi?> = _safety.asStateFlow()
+    private var safetyRevision = 0L
+
+    private fun confirmedComparison(state: SafetyState?, peer: String): SafetyState? =
+        state?.takeIf { it.peerId == peer && app.pulse.protocol.SafetyGrid.groups(it.safetyNumber).isNotEmpty() }
 
     fun loadSafety(peerId: String) {
+        val epoch = repo.attachmentSessionKey()
+        val request = ++safetyRevision
+        _safety.value = SafetyUi(peerId, null, busy = epoch != null, accountEpoch = epoch)
+        if (epoch == null) return
+        val owned = repo.boundToCurrentAccount()
         viewModelScope.launch {
-            _safety.value = SafetyUi(peerId, null, busy = true)
-            _safety.value = SafetyUi(peerId, repo.safetyState(peerId).getOrNull())
+            if (request != safetyRevision) return@launch
+            if (repo.attachmentSessionKey() != epoch) { _safety.value = null; return@launch }
+            val result = try { owned.safetyState(peerId).getOrThrow() }
+                catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                catch (_: Exception) { null }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (request == safetyRevision) {
+                _safety.value = if (repo.attachmentSessionKey() == epoch)
+                    SafetyUi(peerId, confirmedComparison(result, peerId), accountEpoch = epoch) else null
+            }
         }
     }
 
-    fun verifySafety() {
-        val current = _safety.value ?: return
-        viewModelScope.launch {
-            _safety.value = current.copy(busy = true)
-            val result = runCatching { repo.verifyPeer(current.peerId).getOrNull() }
-            _safety.value = SafetyUi(current.peerId, result.getOrNull() ?: current.state)
-        }
-    }
+    fun verifySafety() = changeComparison(true)
+    fun unverifySafety() = changeComparison(false)
 
-    fun unverifySafety() {
-        val current = _safety.value ?: return
+    private fun changeComparison(mark: Boolean) {
+        val basis = _safety.value ?: return
+        val current = confirmedComparison(basis.state, basis.peerId) ?: return
+        val epoch = basis.accountEpoch ?: return
+        if (basis.busy || current.verified == mark || repo.attachmentSessionKey() != epoch) return
+        val owned = repo.boundToCurrentAccount()
+        val request = ++safetyRevision
+        _safety.value = basis.copy(busy = true)
         viewModelScope.launch {
-            _safety.value = current.copy(busy = true)
-            val result = runCatching { repo.unverifyPeer(current.peerId).getOrNull() }
-            _safety.value = SafetyUi(current.peerId, result.getOrNull() ?: current.state)
+            if (request != safetyRevision) return@launch
+            if (repo.attachmentSessionKey() != epoch) { _safety.value = null; return@launch }
+            val result = try {
+                (if (mark) owned.verifyPeer(basis.peerId) else owned.unverifyPeer(basis.peerId)).getOrThrow()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+              catch (_: Exception) { null }
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (request == safetyRevision) {
+                _safety.value = if (repo.attachmentSessionKey() == epoch)
+                    SafetyUi(basis.peerId, confirmedComparison(result, basis.peerId), accountEpoch = epoch) else null
+            }
         }
     }
 
     fun closeSafety() {
+        ++safetyRevision
         _safety.value = null
     }
 

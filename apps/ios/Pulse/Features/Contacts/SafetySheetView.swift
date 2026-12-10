@@ -50,7 +50,7 @@ final class SafetyBadgeModel: ObservableObject {
             PulseSafetyBadgeCache.shared.mark(peer, verified: fresh.verified, epoch: epoch)
         } catch {
             guard owns(epoch, ticket), readTicket == read else { return }
-            loaded = false; errorText = ChatsViewModel.describe(error)
+            loaded = false; state = nil; errorText = ChatsViewModel.describe(error)
         }
     }
 
@@ -58,7 +58,8 @@ final class SafetyBadgeModel: ObservableObject {
     func reset() { mutate(false) }
 
     private func mutate(_ desired: Bool) {
-        guard let session, let epoch, owns(epoch, generation), !pending, !loading, state != nil else { return }
+        guard let session, let epoch, owns(epoch, generation), !pending, !loading, loaded, let basis = state, basis.peerId == peerId,
+              !PulseSafetyNumber.groups(basis.safetyNumber).isEmpty else { return }
         let api = session.api, peer = peerId, ticket = generation
         pending = true; readTicket = UUID(); errorText = nil
         actionTask = Task { @MainActor in
@@ -80,7 +81,7 @@ final class SafetyBadgeModel: ObservableObject {
                 session.toasts.show(desired ? "Account comparison marked" : "Comparison mark reset")
             } catch {
                 guard owns(epoch, ticket) else { return }
-                errorText = ChatsViewModel.describe(error)
+                state = nil; loaded = false; errorText = ChatsViewModel.describe(error)
             }
         }
     }
@@ -111,6 +112,7 @@ struct SafetySheetView: View {
     @StateObject private var model = SafetyBadgeModel()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
+    @ScaledMetric(relativeTo: .body) private var groupWidth: CGFloat = 74
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
 
     var body: some View {
@@ -142,7 +144,10 @@ struct SafetySheetView: View {
     }
 
     private var currentState: WireSafetyState? {
-        model.isConfigured(epoch: session.sessionGeneration, peer: peer.id) ? model.state : nil
+        guard model.isConfigured(epoch: session.sessionGeneration, peer: peer.id),
+              let state = model.state, state.peerId == peer.id,
+              PulseSafetyNumber.groups(state.safetyNumber).count == PulseSafetyNumber.groupCount else { return nil }
+        return state
     }
 
     private var verified: Bool { currentState?.verified == true }
@@ -154,7 +159,7 @@ struct SafetySheetView: View {
                 .font(.system(size: 16, weight: .bold))
                 .foregroundStyle(PulseTheme.titleOnWash)
             if verified {
-                Label("Contact verified", systemImage: "checkmark.shield.fill")
+                Label("Comparison marked", systemImage: "checkmark.shield.fill")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(PulseTheme.emerald)
                 if let verifiedAt = currentState?.verifiedAt {
@@ -168,25 +173,23 @@ struct SafetySheetView: View {
         .padding(.top, 8)
     }
 
-    /// The 60 digits - 12 groups of 5, rendered 3 per row (web 3×4 glass
-    /// tiles). Client-side split via PulseSafetyNumber.groups (pure, tested).
-    private var tileGrid: some View {
-        let groups = PulseSafetyNumber.groups(currentState?.safetyNumber ?? "")
-        return VStack(spacing: 8) {
-            ForEach(0..<4, id: \.self) { row in
-                HStack(spacing: 8) {
-                    ForEach(0..<3, id: \.self) { column in
-                        let group = currentState == nil ? "—" : groups[row * 3 + column]
-                        Text(group)
-                            .font(.system(size: 15, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(PulseTheme.titleOnPanel)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.glassFill))
-                            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
-                            .accessibilityLabel("Digits \(group)")
-                    }
+    @ViewBuilder private var tileGrid: some View {
+        if let currentState {
+            let groups = PulseSafetyNumber.groups(currentState.safetyNumber)
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: groupWidth), spacing: 8)], spacing: 8) {
+                ForEach(Array(groups.enumerated()), id: \.offset) { item in
+                    Text(verbatim: item.element)
+                        .font(.system(.body, design: .monospaced, weight: .semibold))
+                        .foregroundStyle(PulseTheme.titleOnPanel)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(RoundedRectangle(cornerRadius: 12).fill(seasonal ? PulseTheme.emberBubbleIncoming : PulseTheme.glassFill))
+                        .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1))
+                        .accessibilityLabel("Group \(item.offset + 1) of 12")
+                        .accessibilityValue(Text(item.element.map(String.init).joined(separator: " ")))
                 }
             }
+            // Preserve the comparison order under RTL without changing surrounding navigation.
+            .environment(\.layoutDirection, .leftToRight)
         }
     }
 
@@ -200,15 +203,18 @@ struct SafetySheetView: View {
 
     @ViewBuilder
     private var actionButtons: some View {
-        if model.loading && currentState == nil {
+        if (!model.isConfigured(epoch: session.sessionGeneration, peer: peer.id) || model.loading) && currentState == nil {
             ProgressView("Loading account code").padding(.vertical, 10)
         } else if currentState == nil {
-            Button("Retry account comparison") { Task { await model.load(force: true) } }
+            PulseRecoveryNotice(message: model.errorText ?? "The account comparison code is unavailable.",
+                                actionLabel: "Retry account comparison", onAction: {
+                Task { await model.load(force: true) }
+            })
         } else if verified {
             Button(role: .destructive) {
                 model.reset()
             } label: {
-                Text("Reset verification")
+                Text("Remove comparison mark")
                     .font(.system(size: 14, weight: .semibold))
                     .frame(maxWidth: .infinity, minHeight: 46)
             }
@@ -219,7 +225,7 @@ struct SafetySheetView: View {
             Button {
                 model.verify()
             } label: {
-                Text("Mark as verified")
+                Text("Mark comparison")
                     .font(.system(size: 14, weight: .bold))
                     .foregroundStyle(seasonal ? PulseTheme.emberChrome : Color.white)
                     .frame(maxWidth: .infinity, minHeight: 46)
@@ -232,7 +238,7 @@ struct SafetySheetView: View {
             .buttonStyle(PulseButtonStyle())
             .disabled(model.pending || model.loading)
         }
-        if model.isConfigured(epoch: session.sessionGeneration, peer: peer.id), let error = model.errorText {
+        if currentState != nil, model.isConfigured(epoch: session.sessionGeneration, peer: peer.id), let error = model.errorText {
             Text(error)
                 .font(.system(size: 11.5))
                 .foregroundStyle(seasonal ? PulseTheme.amber : PulseTheme.amber600)

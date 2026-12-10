@@ -373,7 +373,7 @@ private fun InfoPressableRow(
 
 /** Glass bottom-sheet chrome (scrim + panel + grab rail), MirrorSheet-consistent. */
 @Composable
-private fun InfoSheetPanel(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+private fun InfoSheetPanel(onDismiss: () -> Unit, scrollContent: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
@@ -402,7 +402,11 @@ private fun InfoSheetPanel(onDismiss: () -> Unit, content: @Composable ColumnSco
                     .background(Color(0x33FFFFFF)),
             )
             Spacer(Modifier.height(12.dp))
-            content()
+            if (scrollContent) {
+                Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), content = content)
+            } else {
+                content()
+            }
             Spacer(Modifier.height(14.dp))
         }
     }
@@ -591,7 +595,7 @@ internal fun MirrorRoomInfoPage(
     var directory by remember { mutableStateOf<List<User>>(emptyList()) }
     var directoryFailed by remember { mutableStateOf(false) }
     var historyPartial by remember { mutableStateOf(false) }
-    var safetyRow by remember { mutableStateOf<SafetyState?>(null) }
+    var safetyRow by remember(repository, conversationId, viewerId, repository.attachmentSessionKey()) { mutableStateOf<SafetyState?>(null) }
 
     // live flows
     val conversations by repository.observeConversations("").collectAsState(initial = emptyList<Conversation>())
@@ -755,8 +759,11 @@ internal fun MirrorRoomInfoPage(
     }
 
     suspend fun refreshSafetyRow(peer: String) {
+        val owner = repository.attachmentSessionKey() ?: return
         val res = repositoryResult { repository.safetyState(peer) }
-        safetyRow = res.getOrNull()
+        if (repository.attachmentSessionKey() == owner) {
+            safetyRow = res.getOrNull()?.takeIf { it.peerId == peer && app.pulse.protocol.SafetyGrid.groups(it.safetyNumber).isNotEmpty() }
+        }
     }
 
     // on open + a 20s meta refresh loop while open (web refetchInterval 30s)
@@ -1180,7 +1187,8 @@ internal fun MirrorRoomInfoPage(
     }
 
     // DM safety row rides the peer identity (refresh on open + peer change)
-    LaunchedEffect(peerId) {
+    LaunchedEffect(repository, conversationId, viewerId, repository.attachmentSessionKey(), peerId) {
+        safetyRow = null
         if (peerId != null) refreshSafetyRow(peerId)
     }
 
@@ -1980,7 +1988,7 @@ internal fun MirrorRoomInfoPage(
                         InfoPressableRow(onClick = { safetyOpen = true }) {
                             MirrorLucideIcon(
                                 "LShieldCheck",
-                                tint = if (safetyRow?.verified == true) MirrorArt.Accent2 else MirrorArt.Faint,
+                                tint = if (safetyRow?.peerId == peerId && safetyRow?.verified == true) MirrorArt.Accent2 else MirrorArt.Faint,
                                 modifier = Modifier.size(16.dp),
                             )
                             Spacer(Modifier.width(12.dp))
@@ -2001,7 +2009,7 @@ internal fun MirrorRoomInfoPage(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            if (safetyRow?.verified == true) {
+                            if (safetyRow?.peerId == peerId && safetyRow?.verified == true) {
                                 Row(
                                     Modifier
                                         .clip(CircleShape)
@@ -2012,7 +2020,7 @@ internal fun MirrorRoomInfoPage(
                                 ) {
                                     MirrorLucideIcon("LBadgeCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
                                     Text(
-                                        "Verified",
+                                        "Comparison marked",
                                         color = MirrorArt.Accent2,
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.Bold,
@@ -3032,11 +3040,14 @@ private fun InfoSafetySheet(
                 val fresh = owned.safetyState(peerId).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!owns()) return@launch
+                check(fresh.peerId == peerId && app.pulse.protocol.SafetyGrid.groups(fresh.safetyNumber).isNotEmpty()) {
+                    "The account comparison code is unavailable."
+                }
                 state = fresh; failed = false; errorText = ""
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                if (owns()) { failed = true; errorText = error.message ?: "Could not refresh account comparison" }
+                if (owns()) { state = null; failed = true; errorText = error.message ?: "Could not refresh account comparison" }
             } finally { if (owns()) pending = false }
         }
     }
@@ -3044,7 +3055,9 @@ private fun InfoSafetySheet(
     LaunchedEffect(repository, peerId, epoch) { refetch() }
 
     fun act(verify: Boolean) {
-        if (!owns() || pending || state == null) return
+        val basis = state ?: return
+        if (!owns() || pending || basis.peerId != peerId || basis.verified == verify ||
+            app.pulse.protocol.SafetyGrid.groups(basis.safetyNumber).isEmpty()) return
         val owned = repository.boundToCurrentAccount()
         pending = true; errorText = ""
         scope.launch {
@@ -3052,19 +3065,21 @@ private fun InfoSafetySheet(
                 val fresh = (if (verify) owned.verifyPeer(peerId) else owned.unverifyPeer(peerId)).getOrThrow()
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!owns()) return@launch
+                check(fresh.peerId == peerId && fresh.verified == verify &&
+                    app.pulse.protocol.SafetyGrid.groups(fresh.safetyNumber).isNotEmpty()) {
+                    "Comparison change was not confirmed. Refresh the account code."
+                }
                 state = fresh; failed = false; onMutated()
             } catch (cancelled: kotlinx.coroutines.CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                if (owns()) errorText = error.message ?: "Comparison change was not confirmed"
+                if (owns()) { state = null; failed = true; errorText = error.message ?: "Comparison change was not confirmed" }
             } finally { if (owns()) pending = false }
         }
     }
 
-    val digits = state?.safetyNumber?.filter { it.isDigit() }?.padStart(60, '0') ?: ""
-    val groups = remember(digits) { if (digits.isEmpty()) emptyList() else digits.chunked(5).take(12) }
-
-    InfoSheetPanel(onDismiss = onDismiss) {
+    val groups = state?.takeIf { it.peerId == peerId }?.let { app.pulse.protocol.SafetyGrid.groups(it.safetyNumber) }.orEmpty()
+    InfoSheetPanel(onDismiss = onDismiss, scrollContent = true) {
         // peer identity row (web sheet header)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             MirrorAvatar(
@@ -3091,44 +3106,9 @@ private fun InfoSafetySheet(
         Spacer(Modifier.height(12.dp))
 
         if (state == null && !failed) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (row in 0 until 4) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (col in 0 until 3) {
-                            Box(Modifier.weight(1f)) {
-                                InfoSkeleton(heightDp = 40, cornerDp = 12)
-                            }
-                        }
-                    }
-                }
-            }
+            Text("Loading account comparison…", color = MirrorArt.Dim, modifier = Modifier.padding(vertical = 12.dp))
         } else if (groups.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (rowGroups in groups.chunked(3)) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (group in rowGroups) {
-                            Box(
-                                Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 40.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(InfoInk.Glass)
-                                    .border(1.dp, InfoInk.FieldBorder, RoundedCornerShape(12.dp)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Text(
-                                    group,
-                                    color = MirrorArt.Text,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    fontFamily = FontFamily.Monospace,
-                                    letterSpacing = 1.8.sp,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+            app.pulse.ui.PulseComparisonGrid(groups, MirrorArt.Text, BotanicalChrome.field)
         }
 
         Text(
@@ -3160,7 +3140,7 @@ private fun InfoSafetySheet(
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (state?.verified == true) {
+            if (groups.isNotEmpty() && state?.verified == true) {
                 Row(
                     Modifier
                         .align(Alignment.CenterHorizontally)
@@ -3172,7 +3152,7 @@ private fun InfoSafetySheet(
                 ) {
                     MirrorLucideIcon("LBadgeCheck", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
                     Text(
-                        "Verified",
+                        "Comparison marked",
                         color = MirrorArt.Accent2,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
@@ -3208,9 +3188,9 @@ private fun InfoSafetySheet(
                         fontWeight = FontWeight.Bold,
                     )
                 }
-            } else if (state != null) {
+            } else if (groups.isNotEmpty()) {
                 InfoSolidButton(
-                    label = "Verify",
+                    label = "Mark comparison",
                     icon = "LShieldCheck",
                     enabled = !pending,
                     pending = pending,

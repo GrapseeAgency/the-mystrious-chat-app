@@ -290,15 +290,16 @@ fun snippetWindow(content: String, query: String, maxLen: Int = 64): SnippetWind
 /** Feed-badge label - the mentions/channels header cap ("99+" past 99). */
 fun badgeLabel(count: Int): String = if (count > 99) "99+" else "$count"
 
-/**
- * "##### ##### …" → the 12 five-digit group strings for the safety sheet's
- * 3×4 grid. The server already space-joins the 60 digits; this tolerates a
- * bare digit string too (non-digits stripped, zero-padded to 60).
- */
+/** Decode the exact account-comparison wire format: twelve ASCII groups of five,
+ * separated by one ASCII space. Never manufacture digits for a comparison. */
 object SafetyGrid {
     fun groups(safetyNumber: String): List<String> {
-        val digits = safetyNumber.filter { it.isDigit() }.padStart(60, '0').take(60)
-        return (0 until 12).map { digits.substring(it * 5, it * 5 + 5) }
+        if (safetyNumber.length != 71) return emptyList()
+        for ((i, ch) in safetyNumber.withIndex()) {
+            val valid = if (i % 6 == 5) ch == ' ' else ch in '0'..'9'
+            if (!valid) return emptyList()
+        }
+        return safetyNumber.split(' ')
     }
 }
 
