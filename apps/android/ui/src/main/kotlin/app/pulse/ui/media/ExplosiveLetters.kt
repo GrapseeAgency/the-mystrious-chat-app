@@ -120,15 +120,18 @@ private fun authoredPose(index: Int, fraction: Float): FlightPose {
 
 /** The glyphs themselves fly within the open message, then stay in place until collected. */
 @Composable
-fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
+fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color,
+                     expiresAtMs: Long? = null, onRoomStage: (Boolean) -> Unit = {}) {
     val motion = !LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet
     val gentle = LocalPulseGentleMotion.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var resumed by remember(lifecycle) { mutableStateOf(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) }
     val display = LocalWindowInfo.current
     val focused = display.isWindowFocused
-    val active = resumed && focused
-    fun canAct() = display.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    var expired by remember(id, expiresAtMs) { mutableStateOf(false) }
+    fun inTime() = expiresAtMs == null || System.currentTimeMillis() < expiresAtMs
+    val active = resumed && focused && !expired && inTime()
+    fun canAct() = display.isWindowFocused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && !expired && inTime()
     var opened by remember(id, content) { mutableStateOf(false) }
     var reading by remember(id, content, mine) { mutableStateOf(mine) }
     var pageIndex by remember(id, content) { mutableStateOf(0) }
@@ -140,6 +143,19 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
     var scatterSeed by remember(id, content) { androidx.compose.runtime.mutableIntStateOf(0) }
     fun cover() {
         playback = 1f; pass += 1; opened = false; reading = mine; pageIndex = 0; progress = emptyMap()
+    }
+    val reportStage by rememberUpdatedState(onRoomStage)
+    LaunchedEffect(active, opened, reading) { reportStage(active && opened && !reading) }
+    DisposableEffect(id, content) { onDispose { reportStage(false) } }
+    // No dependency on incoming traffic, list polling, or the animation clock to withdraw a timed row.
+    LaunchedEffect(id, expiresAtMs, resumed, focused, opened, reading) {
+        val deadline = expiresAtMs ?: return@LaunchedEffect
+        if (!resumed || !focused || (!opened && !reading)) return@LaunchedEffect
+        while (true) {
+            val left = deadline - System.currentTimeMillis()
+            if (left <= 0L) { expired = true; cover(); break }
+            kotlinx.coroutines.delay(left.coerceAtMost(60_000L))
+        }
     }
     LaunchedEffect(focused) { if (!focused) cover() }
     DisposableEffect(lifecycle, id, content, mine) {
@@ -205,7 +221,8 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
 
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         when {
-            !active -> Text("Explosive letters", color = color, fontSize = 13.sp)
+            !active -> Text(if (expired || !inTime()) "Explosive letters unavailable" else "Explosive letters",
+                color = color, fontSize = 13.sp)
             reading -> {
                 SelectionContainer { Text(content, color = color, fontSize = 15.sp, lineHeight = 22.sp) }
                 ExplosiveAction("Scatter letters", color) { open() }
@@ -268,6 +285,7 @@ fun ExplosiveLetters(id: String, content: String, mine: Boolean, color: Color) {
                     }
                 }
                 ExplosiveAction("Read full message", color) { readPlain() }
+                ExplosiveAction("Close letter field", color) { cover() }
             }
         }
     }
@@ -318,8 +336,13 @@ private fun ExplosiveLetterField(
                 val accentMotion = if (gentle) .32f else .74f
                 val flight = sin(Math.PI * playback.coerceIn(0f, 1f)).toFloat() * accentMotion
                 val bowSize = minOf(widthPx, cellPx) * accentMotion
-                val dx = (source % columns - x) * widthPx * (1f - pose.progress)
-                val dy = (source / columns - y) * cellPx * (1f - pose.progress) + pose.bow * bowSize
+                // The slip opens on a single typeset line, then the actual letters fan
+                // across the available room. On Gentle, travel stays close to each tile.
+                val firstX = (fieldWidthPx - widthPx) * (.14f + .72f * ((source + .5f) / sourceOrder.size))
+                val firstY = ((rows - 1) * cellPx) * .44f
+                val travel = (1f - pose.progress) * if (gentle) .28f else 1f
+                val dx = (firstX - x * widthPx) * travel
+                val dy = (firstY - y * cellPx) * travel + pose.bow * bowSize
                 var drag by remember { mutableStateOf(Offset.Zero) }
                 val dragModifier = if (!ready) Modifier else Modifier.pointerInput(index, x, y, widthPx, cellPx, trayTopPx, trayBottomPx) {
                     val origin = Offset(x * widthPx, y * cellPx)

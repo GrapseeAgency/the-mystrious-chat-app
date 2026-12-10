@@ -3639,7 +3639,17 @@ struct BubbleView: View {
     /// no handler was wired - the gesture modifier is then never attached,
     /// so thread rows and decorative uses keep their exact old behavior.
     @AppStorage(MagicGestureDeviceSettings.swipe) private var magicSwipeEnabled = true
-    private var reservesMagicSwipe: Bool { magicSwipeEnabled && message.magicGesturePreview != nil }
+    @State private var stagedLetterKey: String?
+    private var letterKey: String { message.conversationId + ":" + message.id + ":" + (message.editedAt ?? "") }
+    private var roomLetterStage: Bool { stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
+        WireChatMessage.receiptBoundEffect(message.payload) == "explosive" }
+    @Environment(\.pulseAnimationIntensity) private var artIntensity
+    @Environment(\.accessibilityReduceMotion) private var artSystemStill
+    @AppStorage(PulsePrefs.reducedMotionKey) private var artAppStill = false
+    private var reservesArtworkSwipe: Bool {
+        (magicSwipeEnabled && message.magicGesturePreview != nil) || roomLetterStage ||
+        (!artSystemStill && !artAppStill && artIntensity == .standard && message.mayPresentWhisperline(inPrivateConversation:privateConversationID))
+    }
 
     private var heartDoubleTapAction: (() -> Void)? {
         guard onDoubleTapHeart != nil, !isDeleted, !isPending else { return nil }
@@ -3732,20 +3742,21 @@ struct BubbleView: View {
                 }
 
                 HStack(alignment: .bottom, spacing: 4) {
-                    if mine { Spacer(minLength: 44) }
+                    if mine && !roomLetterStage { Spacer(minLength: 44) }
                     bubble
+                        .onPreferenceChange(ExplosiveStageWidthKey.self) { on in stagedLetterKey = on ? letterKey : nil }
                         .modifier(RoomConfirmationInk(confirmed:isDeleted && !mine, tombstone: true))
                         .modifier(RoomOwnDeleteInk(id:message.id,tombstone:isDeleted && mine))
-                        .offset(x: reservesMagicSwipe ? 0 : swipeX)
-                        .heartDoubleTapGesture(heartDoubleTapAction)
-                        .swipeReplyDrag(swipeReplyGesture, active: onSwipeReply != nil && !reservesMagicSwipe)
-                    if !mine { Spacer(minLength: 44) }
+                        .offset(x: reservesArtworkSwipe ? 0 : swipeX)
+                        .heartDoubleTapGesture(roomLetterStage ? nil : heartDoubleTapAction)
+                        .swipeReplyDrag(swipeReplyGesture, active: onSwipeReply != nil && !reservesArtworkSwipe)
+                    if !mine && !roomLetterStage { Spacer(minLength: 44) }
                 }
                 .overlay(alignment: mine ? .trailing : .leading) {
                     // R7 - reply-arrow hint while dragging (web hintOpacity =
                     // clamp((toward-4)/24, 0…1); both sides share one signal,
                     // so dragging "the wrong way" keeps the hint invisible).
-                    if swipeX != 0 && !reservesMagicSwipe {
+                    if swipeX != 0 && !reservesArtworkSwipe {
                         Image(systemName: mine ? "arrowshape.turn.up.right.fill" : "arrowshape.turn.up.left.fill")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(PulseTheme.emberGlowTop)
@@ -3890,7 +3901,7 @@ struct BubbleView: View {
                 } else if effect == PulseEmojiBurstStyle.wire {
                     PulseEmojiBurstBubble(content: message.content).id(message.id + ":" + (message.editedAt ?? ""))
                 } else if let effect, ["explosive","magic"].contains(effect) {
-                    AnuxeveInteractiveMessage(content:message.content,magic:effect=="magic",mine:mine)
+                    AnuxeveInteractiveMessage(content:message.content,magic:effect=="magic",mine:mine,expiresAt:message.expiresAt)
                         .id(message.id+":"+(message.editedAt ?? ""))
                 } else if PulseRemediationLogic.isJumboEmoji(message.content) {
                     Text(message.content)
@@ -8069,6 +8080,7 @@ struct AnuxeveInteractiveMessage: View {
     let content: String
     let magic: Bool
     let mine: Bool
+    var expiresAt: String? = nil
     @AppStorage(MagicGestureDeviceSettings.swipe) private var showSwipe = true
     @Environment(\.scenePhase) private var revealPhase
     @Environment(\.accessibilityReduceMotion) private var systemReduced
@@ -8168,7 +8180,7 @@ struct AnuxeveInteractiveMessage: View {
             .onChange(of: content) { _, _ in resetReveal() }
             .onDisappear { resetReveal() }
         } else {
-            AnuxeveExplosiveReveal(content: content, mine: mine)
+            AnuxeveExplosiveReveal(content: content, mine: mine, expiresAt:expiresAt)
                 .id(content) // An edit replaces the previous letter order and gesture state.
         }
     }

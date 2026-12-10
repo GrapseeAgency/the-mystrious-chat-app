@@ -1124,7 +1124,9 @@ fun ChatRoomScreen(
                                 // trailing edge to reply (web beginReply).
                                 // A Magic swipe must not also drag the row into a reply.
                                 onReply = if (!message.isDeleted && !message.id.startsWith(TEMP_MESSAGE_PREFIX) &&
-                                    !(magicOptions.swipe && message.magicGesturePreview != null)) {
+                                    !(magicOptions.swipe && message.magicGesturePreview != null) &&
+                                    !app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message.payload) &&
+                                    !message.mayPresentWhisperline(conversation?.takeIf { it.kind == Conversation.Kind.DM }?.id)) {
                                     {
                                         viewModel.setReplyTo(message)
                                     }
@@ -4403,6 +4405,8 @@ internal fun Bubble(
         return
     }
     val isNote = message.hasWhisperlineMarker
+    var stageRequested by remember(message.conversationId, message.id, message.editedAt, message.body) { mutableStateOf(false) }
+    val roomStage = stageRequested && app.pulse.protocol.PulseWave7Logic.isExplosiveLettersPayload(message.payload)
     if (isNote && !message.mayPresentWhisperline(privateConversationId)) {
         Text("Private note unavailable", style = MaterialTheme.typography.bodySmall)
         return
@@ -4444,7 +4448,7 @@ internal fun Bubble(
         color = Color.Transparent,
         modifier = modifier
             // EMB: max width 78% of the timeline, content hugs its own side.
-            .fillMaxWidth(0.78f)
+            .fillMaxWidth(if (roomStage) 1f else 0.78f)
             .wrapContentWidth(if (mine) Alignment.End else Alignment.Start)
             .border(2.dp, PulsePalette.Amber.copy(alpha = flashAlpha), shape)
             .then(
@@ -4532,7 +4536,9 @@ internal fun Bubble(
                 }
             } else if (isExplosive) {
                 androidx.compose.runtime.key(message.conversationId, message.id, message.editedAt) {
-                    app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor)
+                    app.pulse.ui.media.ExplosiveLetters(message.id, message.body, mine, contentColor, message.expiresAtEpochMs) {
+                        stageRequested = it
+                    }
                 }
             } else if (isVoice && voicePlayer != null) {
                 // Wave 2 interactive voice note (play/pause + waveform

@@ -1,17 +1,27 @@
 import SwiftUI
 
+/// Only the sizing bit travels to the parent row. Neither glyphs nor the source
+/// message leave their existing, continuously checked private message view.
+struct ExplosiveStageWidthKey: PreferenceKey {
+    static var defaultValue: Bool { false }
+    static func reduce(value: inout Bool, nextValue: () -> Bool) { value = nextValue() || value }
+}
+
 /// In-thread interaction only. The data is always the recipient's real text;
 /// authored Three.js path samples move the existing glyphs without a web scene.
 @MainActor
 struct AnuxeveExplosiveReveal: View {
     let content: String
     let mine: Bool
+    let expiresAt: String?
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var phase
     @AppStorage(PulsePrefs.reducedMotionKey) private var appReduced = false
     private var reduced: Bool { systemReduced || appReduced || intensity == .still }
-    private var active: Bool { phase == .active }
+    @State private var retiredExpiry: String?
+    private var inTime: Bool { (expiresAt == nil || retiredExpiry != expiresAt) && PulseRemediationLogic.isAlive(expiresAt) }
+    private var active: Bool { phase == .active && inTime }
     private var flightDuration: Double { ExplosiveFlight.duration * (intensity == .gentle ? 0.64 : 0.78) }
     @State private var opened = false
     @State private var reading: Bool
@@ -27,16 +37,17 @@ struct AnuxeveExplosiveReveal: View {
     @Environment(\.pulseRaisedContrast) private var raised
     private var mayStamp: Bool { active && !reduced && intensity == .standard && !raised }
 
-    init(content: String, mine: Bool) {
+    init(content: String, mine: Bool, expiresAt: String? = nil) {
         self.content = content
         self.mine = mine
+        self.expiresAt = expiresAt
         self._reading = State(initialValue: mine)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             if !active || (opened && indexedText != content) {
-                Text("Explosive letters").font(.footnote)
+                Text(inTime ? "Explosive letters" : "Explosive letters unavailable").font(.footnote)
             } else if reading {
                 Text(content).font(.body).lineSpacing(3).textSelection(.enabled)
                 action("Scatter letters") { open() }
@@ -99,6 +110,18 @@ struct AnuxeveExplosiveReveal: View {
                     }
                 }
                 action("Read full message") { closeInteraction(); reading = true }
+                action("Close letter field") { closeInteraction() }
+            }
+        }
+        .preference(key: ExplosiveStageWidthKey.self, value: active && opened && !reading && indexedText == content)
+        .task(id: "\(expiresAt ?? ""):\(phase == .active):\(opened || reading)") {
+            guard phase == .active, opened || reading, let deadline = PulseRemediationLogic.expiryEpoch(expiresAt) else { return }
+            // Also withdraw on a quiet connection with no page refresh. Privacy doesn't wait for art or incoming messages.
+            while !Task.isCancelled {
+                let left = deadline - Date().timeIntervalSince1970
+                if left <= 0 { retiredExpiry = expiresAt; closeInteraction(); return }
+                do { try await Task.sleep(nanoseconds: UInt64(min(left, 60) * 1_000_000_000)) }
+                catch { return }
             }
         }
         .task(id: flightStart) {
@@ -232,9 +255,11 @@ private struct ExplosiveLetterField: View {
                         let y = CGFloat(destination / columns) * rowHeight
                         let pose = Self.pose(index: index, fraction: fraction)
                         let flare = CGFloat(sin(.pi * fraction) * (gentle ? 0.32 : 0.74))
-                        let dx = (CGFloat(source % columns) * tileWidth - x) * (1 - pose.x)
-                        let dy = (CGFloat(source / columns) * rowHeight - y) * (1 - pose.x)
-                            + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
+                        let firstX = (space.size.width - tileWidth) * (0.14 + 0.72 * ((CGFloat(source) + 0.5) / CGFloat(ordered.count)))
+                        let firstY = CGFloat(max(0, rows - 1)) * rowHeight * 0.44
+                        let travel = (1 - pose.x) * (gentle ? 0.28 : 1)
+                        let dx = (firstX - x) * travel
+                        let dy = (firstY - y) * travel + pose.y * min(tileWidth, rowHeight) * (gentle ? 0.4 : 1)
                         let cell = CGRect(x:x,y:y,width:tileWidth,height:rowHeight)
                         ExplosiveLetter(letter: String(page[index]), cell:cell, ready: active && fraction >= 1,
                             tray:tray, flare:flare, claim: {

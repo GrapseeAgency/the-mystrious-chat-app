@@ -4594,6 +4594,11 @@ struct MirrorBubble: View {
     var gifSession: PulseSession? = nil
     var onPollUpdate: ((WireChatMessage) -> Void)? = nil
 
+    @State private var stagedLetterKey: String?
+    private var letterKey: String { message.conversationId + ":" + message.id + ":" + (message.editedAt ?? "") }
+    private var roomLetterStage: Bool { stagedLetterKey == letterKey && message.unavailableInteraction() == nil &&
+        WireChatMessage.receiptBoundEffect(message.payload) == "explosive" }
+
     private var receiptProjection: (label: String, seen: Bool) {
         if message.id.hasPrefix("local_") { return ("Queued", false) }
         guard message.deletedAt == nil, !message.hasUnrevealedMask else { return ("Sent", false) }
@@ -4635,7 +4640,7 @@ struct MirrorBubble: View {
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 0) {
-            if !mine && isGroup {
+            if !mine && isGroup && !roomLetterStage {
                 if head {
                     // Section-5 anonymity audit: the mirror avatar obeys the anon mask.
                     Group {
@@ -4798,7 +4803,7 @@ struct MirrorBubble: View {
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.kind == "text", message.viewOnce != true, (message.payload?.utf8.count ?? 0) <= 2048,
                                   PulseRemediationLogic.effectOfPayload(message.payload) == "explosive" {
-                            AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine)
+                            AnuxeveInteractiveMessage(content: message.content, magic: false, mine: mine, expiresAt: message.expiresAt)
                                 .id(message.id + ":" + (message.editedAt ?? ""))
                         } else if message.audioPath != nil {
                             if let gifSession { SignedChatVoice(session: gifSession, message: message, mine: mine) }
@@ -4869,10 +4874,11 @@ struct MirrorBubble: View {
                     .offset(y: -6)
                 }
             }
-            .frame(maxWidth: bubbleMax, alignment: mine ? .trailing : .leading)
-            if mine { Color.clear.frame(width: 8) }
+            .frame(maxWidth: roomLetterStage ? .infinity : bubbleMax, alignment: mine ? .trailing : .leading)
+            if mine && !roomLetterStage { Color.clear.frame(width: 8) }
         }
         .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
+        .onPreferenceChange(ExplosiveStageWidthKey.self) { on in stagedLetterKey = on ? letterKey : nil }
     }
 }
 

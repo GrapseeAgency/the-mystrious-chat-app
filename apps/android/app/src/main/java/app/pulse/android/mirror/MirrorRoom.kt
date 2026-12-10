@@ -4848,7 +4848,12 @@ private fun MirrorBubbleRow(
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
     val unavailableArt = message.unavailableInteraction()
     val interactiveEffect = if (unavailableArt == null) interactiveMessageEffect(message) else null
-    val magicSwipeReserved = if (interactiveEffect == "magic") {
+    var stageRequested by remember(message.conversationId, message.id, message.editedAt, message.body) { mutableStateOf(false) }
+    val roomStage = stageRequested && interactiveEffect == "explosive"
+    val artworkClaimsSwipe = roomStage || (interactiveEffect == "whisperline" &&
+        message.mayPresentWhisperline(privateConversationId) && !app.pulse.ui.LocalPulseReducedMotion.current &&
+        !app.pulse.ui.LocalPulseGentleMotion.current)
+    val magicSwipeReserved = artworkClaimsSwipe || if (interactiveEffect == "magic") {
         app.pulse.ui.media.MagicGestureDeviceSettings.observe().value.swipe
     } else false
     val tombstoneInk = app.pulse.ui.rememberRoomConfirmationMotion(message.id, !mine && message.deletedAt != null, confirmationScope)
@@ -4870,7 +4875,7 @@ private fun MirrorBubbleRow(
     ) {
         // incoming group rows: 24dp avatar on the head (bottom-aligned with
         // pb-5), a 24dp+6dp spacer on continuation rows (web parity)
-        if (!mine && isGroup) {
+        if (!mine && isGroup && !roomStage) {
             if (head) {
                 Box(Modifier.padding(start = 0.dp, end = 6.dp, bottom = 20.dp)) {
                     val mask = message.mask?.takeIf { it.isValid() }
@@ -4890,7 +4895,7 @@ private fun MirrorBubbleRow(
             }
         }
         BoxWithConstraints(Modifier.weight(1f)) {
-            val bubbleMax = maxWidth * 0.78f
+            val bubbleMax = if (roomStage) maxWidth else maxWidth * 0.78f
             val reactionChips = groupReactions(message, viewerId)
             val mentionsMe = mirrorMentionsViewer(message.body, viewerName) && message.deletedAt == null
             val isImage = message.kind == Message.Kind.IMAGE && message.imagePath != null && message.deletedAt == null
@@ -4912,7 +4917,7 @@ private fun MirrorBubbleRow(
                 animationSpec = MirrorMotion.snappy(),
                 label = "swipeSettle",
             )
-            val swipeX = if (swipeDragging) swipeDragPx else swipeSettle
+            val swipeX = if (magicSwipeReserved) 0f else if (swipeDragging) swipeDragPx else swipeSettle
             val swipeThreshold = with(LocalDensity.current) { 28.dp.toPx() }
             val swipeClamp = with(LocalDensity.current) { 64.dp.toPx() }
             val swipeToward = if (mine) -swipeX else swipeX
@@ -5300,7 +5305,9 @@ private fun MirrorBubbleRow(
                             interactiveEffect in setOf("explosive", "magic") -> {
                                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                                     AnuxeveInteractiveMessage(message.id, message.body, interactiveEffect == "magic",
-                                        if (mine) outgoingInk else incomingInk, mine)
+                                        if (mine) outgoingInk else incomingInk, mine, message.expiresAtEpochMs) {
+                                        stageRequested = it
+                                    }
                                 }
                             }
                             else -> {
