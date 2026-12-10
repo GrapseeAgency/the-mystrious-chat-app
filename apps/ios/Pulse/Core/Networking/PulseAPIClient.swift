@@ -2266,12 +2266,24 @@ public struct PulseAPIClient: Sendable {
     }
     public func anuxeveChange(_ peer:String,action:String,revision:Int,operation:String?=nil,
         fence:String?=nil,cancelPending:Bool=false) async throws -> AnuxevePair {
+        let (pair,_) = try await postReviewedConnection(peer,action:action,revision:revision,operation:operation,
+            fence:fence,cancelPending:cancelPending,resident:nil)
+        return pair
+    }
+    private func postReviewedConnection(_ peer:String,action:String,revision:Int,operation:String?,
+        fence:String?,cancelPending:Bool,resident:NativeResidentPost?) async throws -> (AnuxevePair,String?) {
         guard authToken?.isEmpty == false,!userId.isEmpty else{throw Failure(kind:.auth,message:"Sign in again.")}
         var body:[String:Any]=["action":action,"revision":revision]
         if let operation{body["operationId"]=operation}
         if let fence{body["reviewedFence"]=fence}
         if cancelPending{body["cancelPending"]=true}
-        let data=try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1",body:body,rejectsRedirects:true)
+        let first = resident.flatMap { post -> NativeResidentPost? in
+            guard !cancelPending, operation != nil, fence != nil,
+                  (action == "accept" && post.kind == .accepted) || (action == "remove" && post.kind == .removed) else { return nil }
+            return post
+        }
+        if let first { body["treeResidentReview"] = ["policyVersion":1,"sceneKey":first.scene,"scopeKey":first.from,"proof":first.proof] as [String:Any] }
+        let data=try await postRaw("/api/anuxeve/connections/\(q(peer))?ownerId=\(q(userId))&autoAcceptReceipt=1",body:body,rejectsRedirects:true,noStore:first != nil)
         let result=try decoder.decode(AnuxevePair.self,from:data).confirm(owner:userId,peer:peer)
         if let operation {
             guard result.confirmsOperation(operation,action:action,reviewed:revision),
@@ -2281,11 +2293,16 @@ public struct PulseAPIClient: Sendable {
         }else if !result.confirmsTransition(action:action,prior:revision) {
             throw Failure(kind:.validation,message:"The connection change was not confirmed.")
         }
-        return result
+        let scope = first.flatMap { post -> String? in
+            guard result.operation?.cancelled != true, result.confirmsTransition(action:action,prior:revision) else { return nil }
+            return ProfileTreeWire.directResidentScope(data,kind:post.kind.rawValue,scene:post.scene,from:post.from)
+        }
+        return (result,scope)
     }
 
     @MainActor
-    func anuxeveReviewedChange(_ peer:String,action:String,revision:Int,modern:Bool,owns:()->Bool) async throws -> AnuxevePair {
+    func anuxeveReviewedChange(_ peer:String,action:String,revision:Int,modern:Bool,
+        tree:NativeProfileTreeAccess?=nil,owns:()->Bool) async throws -> AnuxevePair {
         guard owns() else{throw CancellationError()}
         let operation=modern ? UUID().uuidString.lowercased() : nil
         let reviewed:AnuxevePair?
@@ -2296,21 +2313,31 @@ public struct PulseAPIClient: Sendable {
             revision:revision,reviewedFence:$0,operationId:id)}}
         let journal=PulseConnectionRecoveryJournal(owner:userId,gateway:baseURL)
         if let intent{try journal.record(intent)}
+        var post: NativeResidentPost?
+        if intent != nil, let reviewed, reviewed.connectionOperationVersion == 1 {
+            post = tree?.beginResidentPost(client:self,action:action,prior:reviewed.state)
+        }
+        if post != nil, !owns() { throw CancellationError() }
         let result:AnuxevePair
-        do{result=try await anuxeveChange(peer,action:action,revision:revision,operation:operation,fence:intent?.reviewedFence)}
+        let directScope:String?
+        do {
+            (result,directScope) = try await postReviewedConnection(peer,action:action,revision:revision,operation:operation,
+                fence:intent?.reviewedFence,cancelPending:false,resident:post)
+        }
         catch is CancellationError{throw CancellationError()}
         catch{
             guard let operation,owns() else{throw error}
             let observed=try? await anuxevePair(peer)
             guard owns(),let observed,observed.confirmsOperation(operation,action:action,reviewed:revision),
                   intent==nil || intent?.matches(observed)==true else{throw error}
-            result=observed
+            result=observed; directScope=nil // state recovery never carries a first-commit witness
         }
         guard owns() else{throw CancellationError()}
         if let intent,intent.matches(result){try journal.remove(intent)}
         guard result.operation?.cancelled != true, result.confirmsTransition(action:action,prior:revision) else {
             throw Failure(kind:.validation,message:"The connection change was not confirmed.")
         }
+        if let post { tree?.settleResidentPost(post,directScope:directScope) }
         return result
     }
     public func anuxeveAutoAcceptRules(after: String) async throws -> AnuxeveAutoAcceptPage? {
@@ -7932,11 +7959,15 @@ public struct PulseAPIClient: Sendable {
     }
 
     private func postRaw(_ path: String, body: [String: Any], timeoutCap: TimeInterval = 6,
-                         rejectsRedirects: Bool = false, signInPlatform: String? = nil) async throws -> Data {
+                         rejectsRedirects: Bool = false, signInPlatform: String? = nil, noStore: Bool = false) async throws -> Data {
         var request = URLRequest(url: url(path))
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if let signInPlatform { request.setValue(signInPlatform, forHTTPHeaderField: "X-Anuxeve-Sign-In-Platform") }
+        if noStore {
+            request.cachePolicy = .reloadIgnoringLocalCacheData; request.httpShouldHandleCookies = false
+            request.setValue("no-cache, no-store",forHTTPHeaderField:"Cache-Control")
+        }
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
         return try await send(request, timeoutCap: timeoutCap, rejectsRedirects: rejectsRedirects)
     }

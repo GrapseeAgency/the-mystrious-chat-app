@@ -1,4 +1,5 @@
 import Foundation
+import CoreFoundation
 
 // These are versioned visual projections, not records of a person's activities.
 struct ProfileTreeSpace: Decodable, Equatable, Sendable {
@@ -119,6 +120,30 @@ enum ProfileTreeWire {
                 _ = try object(entry["mount"], keys: mounts)
             }
         }
+    }
+    // Optional sidecar only. A malformed one must not reject or mark a replayable connection result.
+    static func directResidentScope(_ bytes: Data, kind: String, scene: String, from: String) -> String? {
+        guard bytes.count <= 8192, (kind == "accepted" || kind == "removed"),
+              hex(scene,size:24), hex(from,size:24) else { return nil }
+        struct Packet: Decodable { struct Cause: Decodable { let version: Int }; let treeResidentReceipt: Cause }
+        do {
+            try uniqueMembers(bytes)
+            let root = try JSONSerialization.jsonObject(with: bytes) as? [String: Any]
+            let c = try object(root?["treeResidentReceipt"], keys:["version","eventKey","kind","sceneKey","fromScopeKey","toScopeKey"])
+            guard try JSONDecoder().decode(Packet.self,from:bytes).treeResidentReceipt.version == 1,
+                  let version = c["version"] as? NSNumber, CFGetTypeID(version) != CFBooleanGetTypeID(), version.stringValue == "1",
+                  let key = c["eventKey"] as? String, hex(key,size:24),
+                  c["kind"] as? String == kind, c["sceneKey"] as? String == scene,
+                  c["fromScopeKey"] as? String == from, let to = c["toScopeKey"] as? String,
+                  to != from, hex(to,size:24) else { return nil }
+            return to
+        } catch { return nil }
+    }
+    static func residentProofHeader(_ value: String) -> Bool {
+        guard value.utf8.count <= 44 else { return false }
+        let parts = value.split(separator:".",omittingEmptySubsequences:false)
+        return parts.count == 2 && (1...19).contains(parts[0].utf8.count) && parts[0].utf8.first != 48 &&
+            parts[0].utf8.allSatisfy { (48...57).contains($0) } && hex(String(parts[1]),size:24)
     }
     static func consent(_ bytes: Data) throws -> ProfileTreeConsent {
         guard !bytes.isEmpty, bytes.count <= 4096 else { throw ProfileTreeAccessError.notConfirmed }

@@ -50,6 +50,19 @@ class ProfileTreeWireTest {
             assertThrows(Exception::class.java) { decode(altered) }
         }
     }
+    @Test fun residentWitnessHasOneExactPrivateShape() {
+        val scene="1".repeat(24); val before="2".repeat(24); val next="3".repeat(24); val event="4".repeat(24)
+        val good="""{"treeResidentReceipt":{"version":1,"kind":"accepted","eventKey":"$event","sceneKey":"$scene","fromScopeKey":"$before","toScopeKey":"$next"}}"""
+        fun read(s:String, kind:String="accepted")=ProfileTreeWire.directResidentScope(s.encodeToByteArray(),kind,scene,before)
+        assertEquals(next,read(good))
+        assertEquals(next,read(good.replace("accepted","removed"),"removed"))
+        for (bad in listOf("{}",good.replace("accepted","removed"),good.replace(scene,next),good.replace(before,next),
+            good.replace(next,before),good.replace(event,"bad"),good.replace("\"version\":1","\"version\":true"),
+            good.replace("\"version\":1","\"version\":2,\"version\":1"),
+            good.replace("\"version\":1","\"version\":1,\"tier\":\"unknown\"")," ".repeat(8192)+good)) {
+            assertNull(read(bad))
+        }
+    }
     @Test fun consentRequiresARealRevisionAndStrictTypes() {
         val baseline="""{"active":false,"revision":0,"policyVersion":1,"canEnroll":false}"""
         assertEquals(0L,ProfileTreeWire.consent(baseline.encodeToByteArray()).revision)

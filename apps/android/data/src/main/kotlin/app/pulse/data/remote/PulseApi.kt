@@ -244,6 +244,7 @@ class PulseApi(
         boundCredential: String? = null,
         notifyAuthFailure: Boolean = true,
         signInPlatform: String? = null,
+        noStore: Boolean = false,
         parse: ((String) -> T)? = null,
     ): PulseResult<T> {
         val target = if (boundOrigin == null) {
@@ -261,6 +262,7 @@ class PulseApi(
                 if (body != null) setBody(body.toString())
                 if (timeoutMillis != null) timeout { requestTimeoutMillis = timeoutMillis }
                 if (signInPlatform != null) header("X-Anuxeve-Sign-In-Platform", signInPlatform)
+                if (noStore) header(HttpHeaders.CacheControl, "no-cache, no-store")
                 if (boundCredential == null) authHeader()
                 else header(HttpHeaders.Authorization, "Bearer $boundCredential")
             }
@@ -3736,16 +3738,25 @@ class PulseApi(
             app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
         }
     suspend fun anuxeveChange(owner:String,peer:String,action:String,revision:Long,operation:String?,
-        fence:String?,cancelPending:Boolean,mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxevePairDto> {
+        fence:String?,cancelPending:Boolean,mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxevePairDto> =
+        postReviewedConnection(owner,peer,action,revision,operation,fence,cancelPending,null,mayReadReceipt)
+
+    internal suspend fun postReviewedConnection(owner:String,peer:String,action:String,revision:Long,operation:String?,
+        fence:String?,cancelPending:Boolean,resident:NativeResidentPost?,mayReadReceipt:()->Boolean):PulseResult<app.pulse.protocol.AnuxevePairDto> {
+        val first = resident?.takeIf { operation != null && fence != null && !cancelPending &&
+            ((action=="accept" && it.kind=="accepted") || (action=="remove" && it.kind=="removed")) }
         fun matches(pair:app.pulse.protocol.AnuxevePairDto)=operation!=null&&pair.confirmsOperation(operation,action,revision)&&
             (fence==null||pair.operation?.reviewedFence==fence)
         val outcome=post(anuxevePairPath(owner,peer)+"&autoAcceptReceipt=1",buildJsonObject {
             put("action",action);put("revision",revision);operation?.let{put("operationId",it)}
             fence?.let{put("reviewedFence",it)}
             if(cancelPending)put("cancelPending",true)
-        }) {
+            first?.let { put("treeResidentReview",it.body()) }
+        },noStore=first!=null) {
             val pair=app.pulse.protocol.AnuxeveSocialWire.pair(PulseJson.decodeFromString(app.pulse.protocol.AnuxevePairDto.serializer(),it),owner,peer)
             require(if(operation!=null)matches(pair) else app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(pair,action,revision))
+            if (first != null && pair.operation?.cancelled == false &&
+                app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(pair,action,revision)) first.readDirect(it)
             pair
         }
         if(operation==null||outcome is PulseResult.Success)return outcome

@@ -47,6 +47,25 @@ final class ProfileTreeWireTests: XCTestCase {
             XCTAssertThrowsError(try decode(altered))
         }
     }
+    func testResidentWitnessHasOneExactPrivateShape() {
+        let scene = String(repeating:"1",count:24), before = String(repeating:"2",count:24)
+        let next = String(repeating:"3",count:24), event = String(repeating:"4",count:24)
+        let good = #"{"treeResidentReceipt":{"version":1,"kind":"accepted","eventKey":"\#(event)","sceneKey":"\#(scene)","fromScopeKey":"\#(before)","toScopeKey":"\#(next)"}}"#
+        func read(_ s:String, _ kind:String="accepted") -> String? {
+            ProfileTreeWire.directResidentScope(Data(s.utf8),kind:kind,scene:scene,from:before)
+        }
+        XCTAssertEqual(read(good),next)
+        XCTAssertEqual(read(good.replacingOccurrences(of:"accepted",with:"removed"),"removed"),next)
+        for (from,to) in [("accepted","removed"),(scene,next),(before,next),(next,before),(event,"bad"),
+                          (#""version":1"#,#""version":true"#),(#""version":1"#,#""version":2,"version":1"#),
+                          (#""version":1"#,#""version":1,"tier":"unknown""#)] {
+            XCTAssertNil(read(good.replacingOccurrences(of:from,with:to)))
+        }
+        XCTAssertNil(read("{}")); XCTAssertNil(read(String(repeating:" ",count:8192)+good))
+        XCTAssertTrue(ProfileTreeWire.residentProofHeader("1000000000000."+event))
+        XCTAssertFalse(ProfileTreeWire.residentProofHeader("010."+event))
+        XCTAssertFalse(ProfileTreeWire.residentProofHeader("100."+event+",100."+event))
+    }
     func testConsentRequiresARealRevisionAndStrictTypes() throws {
         let input = #"{"active":false,"revision":0,"policyVersion":1,"canEnroll":false}"#
         XCTAssertEqual(try ProfileTreeWire.consent(Data(input.utf8)).revision,0)

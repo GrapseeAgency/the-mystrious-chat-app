@@ -10814,7 +10814,14 @@ class PulseRepositoryImpl constructor(
     }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
      catch(error:Exception){Result.failure(error)}
 
-    override suspend fun anuxeveChange(peerId:String,action:String,revision:Long,modern:Boolean,owns:()->Boolean):
+    override suspend fun anuxeveChange(peerId:String,action:String,revision:Long,modern:Boolean,owns:()->Boolean) =
+        changeReviewedPair(peerId,action,revision,modern,null,owns)
+    override suspend fun anuxeveChangeWithTree(peerId:String,action:String,revision:Long,
+        tree:app.pulse.domain.repository.ProfileTreeAccess,owns:()->Boolean) =
+        changeReviewedPair(peerId,action,revision,true,tree as? app.pulse.data.remote.NativeProfileTreeAccess,owns)
+
+    private suspend fun changeReviewedPair(peerId:String,action:String,revision:Long,modern:Boolean,
+        tree:app.pulse.data.remote.NativeProfileTreeAccess?,owns:()->Boolean):
         Result<app.pulse.protocol.AnuxevePairDto> = try {
         val binding=checkNotNull(captureSignedGateway())
         val owner=binding.account.owner
@@ -10825,8 +10832,14 @@ class PulseRepositoryImpl constructor(
         val intent=if(id!=null)reviewed?.recoveryFence?.let{app.pulse.protocol.ConnectionRecoveryIntent(peerId,action,revision,it,id)} else null
         if(intent!=null)withConnectionRecovery(binding,peerId){it.record(intent)}
         if(!owns())throw kotlinx.coroutines.CancellationException("Connection review retired")
-        val outcome=inSignedGateway(binding){api->api.anuxeveChange(owner,peerId,action,revision,id,
-            intent?.reviewedFence,false){owns()&&signedGatewayCurrent(binding)}}
+        val post=if(tree!=null && intent!=null && reviewed?.connectionOperationVersion==1)
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                if (owns() && signedGatewayCurrent(binding))
+                    tree.beginResidentPost(binding.account.gateway,owner,binding.credential,action,reviewed.state) else null
+            } else null
+        if(post!=null && !owns())throw kotlinx.coroutines.CancellationException("Connection review retired")
+        val outcome=inSignedGateway(binding){api->api.postReviewedConnection(owner,peerId,action,revision,id,
+            intent?.reviewedFence,false,post){owns()&&signedGatewayCurrent(binding)}}
         requireSignedRoomRead(binding)
         val result=signedGatewayResult(outcome)
         if(intent!=null&&result.getOrNull()?.let(intent::matches)==true)withConnectionRecovery(binding,peerId){it.remove(intent)}
@@ -10836,9 +10849,17 @@ class PulseRepositoryImpl constructor(
                 "The connection change was not confirmed."
             }
             receipt
-        }.onSuccess{retireProfileAudience();eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)}
-    }catch(cancelled:kotlinx.coroutines.CancellationException){throw cancelled}
-     catch(error:Exception){Result.failure(error)}
+        }.onSuccess{
+            if (post!=null) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main.immediate) {
+                if (owns() && signedGatewayCurrent(binding)) tree?.settleResidentPost(post)
+            }
+            retireProfileAudience();eventsBus.tryEmit(PulseEvent.PrivateFeedsChanged)
+        }
+    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        throw cancelled
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
 
     override suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> =
         signedConnectionPreview { bound, owner -> bound.anuxeveAutoAcceptRules(owner, after) }

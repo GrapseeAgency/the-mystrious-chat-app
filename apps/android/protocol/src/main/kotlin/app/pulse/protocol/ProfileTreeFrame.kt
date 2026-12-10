@@ -131,6 +131,19 @@ object ProfileTreeWire {
     private fun bool(v: JsonElement?): Boolean = v is JsonPrimitive && !v.isString && v.booleanOrNull != null
     private fun nums(v: JsonObject, vararg keys: String) = keys.all { numeric(v[it]) }
     private fun strings(v: JsonObject, vararg keys: String) = keys.all { text(v[it]) }
+    // Called only on the direct, exact successful POST. Ambiguous or extended evidence must not
+    // invalidate the underlying connection result or enter its replayable DTO.
+    fun directResidentScope(bytes: ByteArray, kind: String, scene: String, from: String): String? = runCatching {
+        require(kind == "accepted" || kind == "removed")
+        val v = read(bytes,8192)["treeResidentReceipt"] as? JsonObject ?: return@runCatching null
+        require(v.keys == setOf("version","eventKey","kind","sceneKey","fromScopeKey","toScopeKey"))
+        require(v["version"] == JsonPrimitive(1) && v["kind"] == JsonPrimitive(kind) &&
+            treeKey.matches(scene) && v["sceneKey"] == JsonPrimitive(scene) &&
+            treeKey.matches(from) && v["fromScopeKey"] == JsonPrimitive(from) && strings(v,"eventKey","toScopeKey"))
+        require(treeKey.matches(v.getValue("eventKey").jsonPrimitive.content))
+        v.getValue("toScopeKey").jsonPrimitive.content.takeIf { it != from && treeKey.matches(it) }
+    }.getOrNull()
+
     fun consent(bytes: ByteArray): ProfileTreeConsent {
         val v = read(bytes,4096)
         require(bool(v["active"]) && bool(v["canEnroll"]) && nums(v,"revision","policyVersion"))

@@ -1482,6 +1482,9 @@ interface PulseRepository {
         Result<app.pulse.protocol.ConnectionRecoveryOutcome> =
         Result.failure(UnsupportedOperationException("Connection recovery unavailable"))
     suspend fun anuxeveChange(peerId: String, action: String, revision: Long, modern:Boolean=false,owns:()->Boolean={true}): Result<app.pulse.protocol.AnuxevePairDto> = Result.failure(UnsupportedOperationException("Connections unavailable"))
+    // Optional owner-only handoff; ordinary callers and recovery deliberately carry no Tree state.
+    suspend fun anuxeveChangeWithTree(peerId: String, action: String, revision: Long, tree: ProfileTreeAccess,
+        owns: () -> Boolean): Result<app.pulse.protocol.AnuxevePairDto> = anuxeveChange(peerId,action,revision,true,owns)
     suspend fun anuxeveAutoAcceptRules(after: String): Result<app.pulse.protocol.AnuxeveAutoAcceptPageDto?> = Result.success(null)
     suspend fun setAnuxeveAutoAcceptRule(peerId:String,signal:String,revision:Long,modern:Boolean=false,owns:()->Boolean={true}): Result<app.pulse.protocol.AnuxeveAutoAcceptRuleDto?> =
         Result.success(null)
