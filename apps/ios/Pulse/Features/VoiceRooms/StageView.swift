@@ -101,11 +101,7 @@ struct StageView: View {
             model.joinStage(conversationId: conversationId)
         } label: {
             Label("Join the stage", systemImage: "crown")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 13)
-                .background(Capsule().fill(PulseTheme.brandGradient))
+                .modifier(VoiceRoomAdmissionAction())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("Join the stage")

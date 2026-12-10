@@ -2147,14 +2147,9 @@ struct HighlightedSnippet: View {
 private struct ChatsSkeletonView: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 0) {
-                ForEach(0..<6, id: \.self) { _ in
-                    RowSkeletonView()
-                }
-            }
-            .padding(.top, 8)
+            PulseConversationLoadingRows(count:6,title:"Loading conversations")
+                .padding(.horizontal,12).padding(.top,8)
         }
-        .accessibilityLabel("Loading conversations")
     }
 }
 
@@ -2826,9 +2821,8 @@ private struct ArchivedPageView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if loading && rows.isEmpty {
-                        ForEach(0..<3, id: \.self) { _ in
-                            RowSkeletonView()
-                        }
+                        PulseConversationLoadingRows(count:3,title:"Loading archived chats")
+                            .padding(.horizontal,12)
                     } else if rows.isEmpty {
                         archivedEmpty
                     } else {

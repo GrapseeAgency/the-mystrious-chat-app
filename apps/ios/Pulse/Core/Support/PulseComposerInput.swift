@@ -13,13 +13,19 @@ struct PulseComposerInput: UIViewRepresentable {
     var textColor: UIColor = .label
     var placeholderColor: UIColor = .placeholderText
     let font: UIFont?
+    let darkSurface: Bool
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.pulseRaisedContrast) private var raised
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.isEnabled) private var enabled
 
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
          textColor: UIColor = .label, placeholderColor: UIColor = .placeholderText,
          font: UIFont? = nil,
-         accessibilityInputName: String = "Message") {
+         accessibilityInputName: String = "Message", darkSurface: Bool = false) {
+        self.darkSurface = darkSurface
         self._text = text; self._focused = focused
         self.placeholder = placeholder; self.session = session
         self.accessibilityInputName = accessibilityInputName
@@ -38,7 +44,6 @@ struct PulseComposerInput: UIViewRepresentable {
         let view = PulseComposerTextView(frame: .zero, textContainer: nil)
         view.delegate = context.coordinator
         view.backgroundColor = .clear
-        view.tintColor = UIColor(PulseTheme.emberGlowTop)
         view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0
         view.isScrollEnabled = false
@@ -62,6 +67,11 @@ struct PulseComposerInput: UIViewRepresentable {
             view.font = font
             view.invalidateIntrinsicContentSize()
         }
+        // Keep a live draft, marked text and selection intact as the appearance changes.
+        let insertionInk = PulseSeasonControl.nativeInk(.action, for: theme, dark: darkSurface || scheme == .dark,
+                                                        raised: raised || systemContrast == .increased)
+            ?? UIColor(PulseTheme.emberGlowTop)
+        if view.tintColor != insertionInk { view.tintColor = insertionInk }
         if view.textColor != textColor { view.textColor = textColor }
         view.placeholder.text = placeholder
         view.placeholder.font = font

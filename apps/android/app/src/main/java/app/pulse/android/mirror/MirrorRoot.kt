@@ -397,9 +397,13 @@ internal fun MirrorRoot(
     // list shows skeleton rows until the FIRST refreshConversations() of
     // this account settles, and only while the inbox still renders empty.
     val inboxEpoch = repository.attachmentSessionKey()
-    var inboxFirstLoad by remember(viewerId,inboxEpoch) { mutableStateOf(true) }
-    var inboxConfirmed by remember(viewerId,inboxEpoch) { mutableStateOf<Boolean?>(null) }
+    val inboxReview = remember(repository, viewerId, inboxEpoch) { MirrorHomeInboxReview() }
+    val homeRetryScope = androidx.compose.runtime.rememberCoroutineScope()
     var inboxRetry by remember(viewerId,inboxEpoch) { mutableStateOf(0) }
+    fun ownsHomeInbox(account: PulseRepository, owner: String?) =
+        viewerId != null && account.viewerId == viewerId && owner != null && owner == inboxEpoch &&
+            repository.attachmentSessionKey() == owner && lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+    fun projectedHomeRows() = conversations.any { !it.isArchived && !it.isSelf }
     LaunchedEffect(viewerId, inboxEpoch, lifecycleOwner, inboxRetry) {
         val account = repository.boundToCurrentAccount()
         val owner = repository.attachmentSessionKey()
@@ -407,11 +411,9 @@ internal fun MirrorRoot(
             while (true) {
                 if (viewerId != null && owner != null) {
                     val storyTicket = storyReads.beginRead()
-                    val inbox = account.refreshConversations()
+                    inboxReview.read(account, { ownsHomeInbox(account, owner) }, { projectedHomeRows() })
                     currentCoroutineContext().ensureActive()
                     if (repository.attachmentSessionKey() != owner) return@repeatOnLifecycle
-                    inboxFirstLoad = false
-                    inboxConfirmed = inbox.isSuccess
                     val feed = account.stories()
                     currentCoroutineContext().ensureActive()
                     if (storyTicket != null && storyReads.isCurrent(storyTicket)) {
@@ -441,6 +443,9 @@ internal fun MirrorRoot(
     // and the Note to Self chat (web R24-a - isSelf rows never render at home).
     val activeConversations = conversations.filter { !it.isArchived && !it.isSelf }
     val archivedConversations = conversations.filter { it.isArchived }
+    LaunchedEffect(inboxReview, inboxReview.waitingForProjection, activeConversations.isNotEmpty()) {
+        if (activeConversations.isNotEmpty()) inboxReview.activeProjectionArrived()
+    }
 
     fun openById(conversationId: String, jumpId: String? = null, callAlert:app.pulse.domain.model.NativeCallAlert?=null,
         messageNotification:Boolean=false) {
@@ -723,7 +728,18 @@ internal fun MirrorRoot(
                     MirrorTab.Chats -> {
                         MirrorHome(
                             conversations = activeConversations.map { it.toRow(presence, viewerId) },
-                            firstLoad = inboxFirstLoad,
+                            firstLoad = inboxReview.availability == MirrorHomeInboxReview.Availability.Awaiting ||
+                                (inboxReview.waitingForProjection && activeConversations.isEmpty()),
+                            inboxUnavailable = inboxReview.availability == MirrorHomeInboxReview.Availability.Unavailable,
+                            retryPending = inboxReview.retryPending,
+                            retryConversations = {
+                                val account = repository.boundToCurrentAccount()
+                                if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+                                    ownsHomeInbox(account, inboxEpoch) && !inboxReview.retryPending) {
+                                    homeRetryScope.launch { inboxReview.read(account, { ownsHomeInbox(account, inboxEpoch) },
+                                        { projectedHomeRows() }, explicit = true) }
+                                }
+                            },
                             stories = cards,
                             folders = folders,
                             viewerName = viewerName.orEmpty(),
@@ -765,7 +781,7 @@ internal fun MirrorRoot(
                         )
                     }
                     MirrorTab.Hub -> {
-                        MirrorNotifications(repository,viewerId.orEmpty(),conversations,inboxConfirmed,
+                        MirrorNotifications(repository,viewerId.orEmpty(),conversations,inboxReview.lastRefreshSucceeded,
                             retryInbox={inboxRetry++},onOpenRoom={openById(it)},onOpenProfile={userPageFor=it})
                     }
                     MirrorTab.Contacts -> {

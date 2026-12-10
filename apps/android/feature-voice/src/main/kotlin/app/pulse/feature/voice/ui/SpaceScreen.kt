@@ -64,7 +64,6 @@ fun SpaceScreen(
     onClose: () -> Unit,
 ) {
     val state by vm.spaceState.collectAsStateWithLifecycle()
-    val roomIssue by vm.audioIssue.collectAsStateWithLifecycle()
 
     Column(
         Modifier
@@ -83,13 +82,13 @@ fun SpaceScreen(
                 Text(
                     when (state.status) {
                         SpaceBoardStateMachine.Status.CONNECTED -> "Connected - tap or drag to move"
-                        SpaceBoardStateMachine.Status.ERROR -> state.error ?: "The room is unreachable."
+                        SpaceBoardStateMachine.Status.ERROR -> "Disconnected"
                         else -> "Connecting to the room…"
                     },
                     style = MaterialTheme.typography.labelMedium,
                     color = when (state.status) {
                         SpaceBoardStateMachine.Status.CONNECTED -> PulsePalette.Emerald
-                        SpaceBoardStateMachine.Status.ERROR -> Color(0xFFE11D48)
+                        SpaceBoardStateMachine.Status.ERROR -> MaterialTheme.colorScheme.error
                         else -> MaterialTheme.colorScheme.onSurfaceVariant
                     },
                 )
@@ -97,12 +96,12 @@ fun SpaceScreen(
             if (state.status == SpaceBoardStateMachine.Status.CONNECTED) {
                 Surface(
                     shape = RoundedCornerShape(999.dp),
-                    color = PulsePalette.Emerald,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.semantics { contentDescription = "${state.pill} people in the room" },
                 ) {
                     Text(
                         "${state.pill} in room",
-                        color = Color.White,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -111,9 +110,6 @@ fun SpaceScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
-        roomIssue?.let { issue ->
-            Text(issue, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
 
         when (state.status) {
             SpaceBoardStateMachine.Status.ERROR -> {
@@ -122,10 +118,10 @@ fun SpaceScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Surface(color = Color(0x1AE11D48), shape = RoundedCornerShape(12.dp)) {
+                    Surface(color = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer, shape = RoundedCornerShape(12.dp)) {
                         Text(
                             state.error ?: "Couldn't reach the room.",
-                            color = Color(0xFFE11D48),
+                            color = MaterialTheme.colorScheme.onErrorContainer,
                             fontSize = 13.sp,
                             modifier = Modifier.padding(12.dp),
                         )

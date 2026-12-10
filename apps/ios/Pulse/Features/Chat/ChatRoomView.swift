@@ -2318,17 +2318,8 @@ private struct RoomContent: View {
     }
 
     private func errorStrip(_ text: String) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "exclamationmark.triangle.fill")
-            Text(text).font(.footnote).lineLimit(2)
-            Spacer()
-            Button("Retry") { Task { await viewModel.retry(session: session) } }
-                .font(.footnote.weight(.semibold))
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(.regularMaterial))
-        .padding(.horizontal, 12)
-        .padding(.bottom, 4)
+        PulseRecoveryNotice(message: text, onAction: { Task { await viewModel.retry(session: session) } })
+            .padding(.horizontal, 12).padding(.bottom, 4)
     }
 
     // ── composer ─────────────────────────────────────────────
@@ -2694,12 +2685,11 @@ private struct RoomContent: View {
     private var emberComposerCapsule: some View {
         let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         return PulseAdaptiveComposerRow {
-            PulseAttentionMenu(symbol: "face.smiling",
+            PulseAttentionMenu(symbol: "face.smiling", title: "Message expressions",
                 enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
                 makeMenu: { expressionActions },
                 visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
                 .frame(width: 44, height: 44)
-                .accessibilityLabel("Message expressions")
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
@@ -2945,7 +2935,7 @@ private struct RoomContent: View {
     }
 
     private var attachMenu: some View {
-        PulseAttentionMenu(symbol: viewModel.staged == nil ? "plus" : "minus",
+        PulseAttentionMenu(symbol: viewModel.staged == nil ? "plus" : "minus", title: "Attachment actions",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
             visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) })
             .frame(width: 48, height: 48)

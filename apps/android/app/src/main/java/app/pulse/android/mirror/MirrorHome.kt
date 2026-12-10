@@ -233,7 +233,10 @@ internal fun MirrorAvatar(
 internal fun MirrorHome(
     conversations: List<ConversationRow>,
     /** R77 - true until the first inbox refresh settles (web chats-skeleton). */
-    firstLoad: Boolean = false,
+    firstLoad: Boolean,
+    inboxUnavailable: Boolean,
+    retryPending: Boolean,
+    retryConversations: () -> Unit,
     stories: List<MirrorStoryCard>,
     folders: List<MirrorFolderChip>,
     viewerName: String,
@@ -481,55 +484,18 @@ internal fun MirrorHome(
         }
         if (shown.isEmpty()) {
             item {
-                if (firstLoad && !searching && searchQuery.isBlank()) {
-                    // R77 - web chats-skeleton.tsx parity: avatar + 1/3 + 2/3
-                    // bars with the house alpha pulse (MirrorRoomCards idiom).
-                    val reducedMotion = app.pulse.ui.LocalPulseReducedMotion.current
-                    val opacity = if (reducedMotion) 0.68f else {
-                        rememberInfiniteTransition(label = "homeSkel").animateFloat(
-                            initialValue = 0.45f,
-                            targetValue = 1f,
-                            animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
-                            label = "homeSkelAlpha",
-                        ).value
-                    }
-                    val skelInk = BotanicalChrome.border
-                    val skel = skelInk.copy(alpha = skelInk.alpha * opacity)
-                    Column(Modifier.widthIn(max = maxW).padding(horizontal = 12.dp)) {
-                        repeat(5) { index ->
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 4.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                Box(
-                                    Modifier
-                                        .size(48.dp)
-                                        .clip(CircleShape)
-                                        .background(skel),
-                                )
-                                Column(Modifier.weight(1f)) {
-                                    Box(
-                                        Modifier
-                                            .fillMaxWidth(0.34f)
-                                            .height(13.dp)
-                                            .clip(RoundedCornerShape(6.dp))
-                                            .background(skel),
-                                    )
-                                    Spacer(Modifier.height(6.dp))
-                                    Box(
-                                        Modifier
-                                            .fillMaxWidth(0.62f)
-                                            .height(11.dp)
-                                            .clip(RoundedCornerShape(5.dp))
-                                            .background(skel),
-                                    )
-                                }
-                            }
-                            if (index != 4) Spacer(Modifier.height(2.dp))
-                        }
+                if (firstLoad) {
+                    app.pulse.ui.PulseConversationLoadingRows(5, "Checking conversations",
+                        Modifier.widthIn(max=maxW).fillMaxWidth().padding(horizontal=12.dp), darkSurface=true)
+                } else if (inboxUnavailable) {
+                    if (retryPending) {
+                        Text("Checking conversations…", color = BotanicalChrome.text, textAlign = TextAlign.Center,
+                            modifier = Modifier.widthIn(max = maxW).fillMaxWidth().padding(16.dp))
+                    } else {
+                        val notice = if (conversations.isEmpty()) "Couldn’t confirm whether there are any conversations."
+                            else "Couldn’t refresh. Only saved conversations are shown."
+                        app.pulse.ui.PulseRecoveryNotice(notice, "Retry conversations", retryConversations,
+                            Modifier.widthIn(max = maxW).padding(horizontal = 12.dp, vertical = 8.dp), pinnedDark = true)
                     }
                 } else {
                     val hasQuery = searchQuery.isNotBlank()

@@ -1,11 +1,15 @@
 package app.pulse.android
 
 import app.pulse.ui.PulseIcons
-import app.pulse.ui.pulseInfiniteFloat
+import app.pulse.ui.pulseTabBackdrop
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -134,9 +138,14 @@ fun OnboardingScreen(
     val haptics = app.pulse.ui.rememberGatedHaptics()
     if(state.step==OnboardingStep.PROTECTED){AnuxeveProtectedOnboarding(viewModel);return}
 
+    val season = app.pulse.ui.LocalPulseUiTheme.current
+    val dark = app.pulse.ui.isPulseDarkTheme()
+    val still = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseHighContrast.current
+    val gentle = app.pulse.ui.LocalPulseGentleMotion.current
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .then(if (season.isSeasonal) Modifier.pulseTabBackdrop(season, dark) else Modifier)
             .verticalScroll(rememberScrollState())
             .statusBarsPadding()
             .navigationBarsPadding()
@@ -155,7 +164,9 @@ fun OnboardingScreen(
         AnimatedContent(
             targetState = state.step,
             transitionSpec = {
-                (fadeIn(PulseMotion.snappy()) + slideInHorizontally(PulseMotion.snappy()) { full -> full / 4 }) togetherWith
+                if (still) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                else if (gentle) fadeIn() togetherWith fadeOut()
+                else (fadeIn(PulseMotion.snappy()) + slideInHorizontally(PulseMotion.snappy()) { full -> full / 4 }) togetherWith
                     (fadeOut(PulseMotion.snappy()) + slideOutHorizontally(PulseMotion.snappy()) { full -> -full / 4 })
             },
             label = "onboardingStep",
@@ -181,40 +192,16 @@ fun OnboardingScreen(
 
 @Composable
 private fun OnboardingHero() {
-    // webgl-glow stand-in: slow emerald breathing behind the illustration
-    val glowAlpha = pulseInfiniteFloat(
-        initialValue = 0.45f,
-        targetValue = 0.85f,
-        durationMillis = 3600,
-        repeatMode = RepeatMode.Reverse,
-        label = "heroGlow",
+    val shape = RoundedCornerShape(24.dp)
+    // This is an opaque original bitmap. A perpetual glow behind it added a redraw
+    // loop to the credential screen without adding visible detail to the image.
+    Image(
+        painter = painterResource(R.drawable.onboarding_hero),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(196.dp).shadow(8.dp, shape).clip(shape)
+            .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = .38f), shape),
     )
-
-    Box(
-        modifier = Modifier
-            .size(196.dp)
-            .shadow(8.dp, RoundedCornerShape(24.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(24.dp))
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(Emerald500.copy(alpha = glowAlpha), Color.Transparent),
-                    ),
-                ),
-        )
-        Image(
-            painter = painterResource(R.drawable.onboarding_hero),
-            contentDescription = "Pulse messenger illustration",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(RoundedCornerShape(24.dp)),
-        )
-    }
 }
 
 @Composable
@@ -567,7 +554,13 @@ private fun FieldLabel(text: String) {
 @Composable
 private fun NoticeLine(text: String, tone: NoticeTone) {
     val dark = app.pulse.ui.isPulseDarkTheme()
-    val color = when (tone) {
+    val color = if (app.pulse.ui.LocalPulseUiTheme.current.isSeasonal) {
+        when (tone) {
+            NoticeTone.EMERALD -> MaterialTheme.colorScheme.primary
+            NoticeTone.AMBER -> MaterialTheme.colorScheme.tertiary
+            NoticeTone.MUTED -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
+    } else when (tone) {
         NoticeTone.EMERALD -> if (dark) Emerald400 else Emerald600
         NoticeTone.AMBER -> if (dark) Amber400 else Amber600
         NoticeTone.MUTED -> if (dark) Zinc400 else Zinc500
@@ -584,34 +577,14 @@ private fun NoticeLine(text: String, tone: NoticeTone) {
 /** amber "taken" line with the optional Use-@suggestion pill (web parity). */
 @Composable
 private fun TakenLine(text: String, suggestion: String?, onUse: (String) -> Unit) {
+    val seasonal = app.pulse.ui.LocalPulseUiTheme.current.isSeasonal
     val dark = app.pulse.ui.isPulseDarkTheme()
-    val amberText = if (dark) Amber400 else Amber600
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(
-            text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Medium,
-            color = amberText,
-        )
+    val ink = if (seasonal) MaterialTheme.colorScheme.tertiary else if (dark) Amber400 else Amber700
+    Column(horizontalAlignment = Alignment.Start) {
+        Text(text, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = ink)
         if (!suggestion.isNullOrBlank()) {
-            val interaction = rememberPressSource()
-            Box(
-                modifier = Modifier
-                    .pulsePress(interaction)
-                    .clip(CircleShape)
-                    .background(Amber500.copy(alpha = 0.15f))
-                    .clickable(interactionSource = interaction, indication = null) { onUse(suggestion) }
-                    .padding(horizontal = 8.dp, vertical = 2.dp),
-            ) {
-                Text(
-                    "Use @$suggestion",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (dark) Amber400 else Amber700,
-                )
+            androidx.compose.material3.TextButton(onClick = { onUse(suggestion) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text("Use @$suggestion", color = ink, style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -620,43 +593,38 @@ private fun TakenLine(text: String, suggestion: String?, onUse: (String) -> Unit
 @Composable
 private fun SwatchRow(selected: String, onSelect: (String) -> Unit) {
     val haptics = app.pulse.ui.rememberGatedHaptics()
-    Row(
-        Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        SWATCHES.forEach { sw ->
-            val isSelected = sw.name == selected
-            val interaction = rememberPressSource()
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .drawBehind {
-                        if (isSelected) {
-                            // web ring-2 ring-emerald-600 ring-offset-2
-                            drawCircle(
-                                color = Emerald600,
-                                radius = size.minDimension / 2f + 2.dp.toPx(),
-                                style = Stroke(width = 2.dp.toPx()),
-                            )
+    val rim = MaterialTheme.colorScheme.primary
+    BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+        // Eight fixed 36dp swatches used to clip on small screens. Keep a real touch target
+        // and let the row wrap without changing the chosen avatar color or its payload.
+        val columns = when {
+            maxWidth >= 384.dp -> 8
+            maxWidth >= 192.dp -> 4
+            maxWidth >= 96.dp -> 2
+            else -> 1
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            SWATCHES.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    row.forEach { sw ->
+                        val active = sw.name == selected
+                        Box(
+                            modifier = Modifier.size(48.dp).selectable(selected = active, role = Role.RadioButton) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onSelect(sw.name)
+                            }.semantics { contentDescription = "${sw.name} avatar" },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (active) Box(Modifier.size(42.dp).border(2.dp, rim, CircleShape))
+                            Box(Modifier.size(34.dp).clip(CircleShape)
+                                .background(Brush.linearGradient(listOf(sw.from, sw.to))), contentAlignment = Alignment.Center) {
+                                if (active) Box(Modifier.size(18.dp).background(Color.Black.copy(alpha=.8f), CircleShape),
+                                    contentAlignment=Alignment.Center) {
+                                    Icon(PulseIcons.Check, contentDescription=null, tint=Color.White, modifier=Modifier.size(12.dp))
+                                }
+                            }
                         }
                     }
-                    .pulsePress(interaction)
-                    .clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(sw.from, sw.to)))
-                    .clickable(interactionSource = interaction, indication = null) {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onSelect(sw.name)
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                if (isSelected) {
-                    Icon(
-                        PulseIcons.Check,
-                        contentDescription = "${sw.name} avatar selected",
-                        tint = White,
-                        modifier = Modifier.size(16.dp),
-                    )
                 }
             }
         }
@@ -681,6 +649,9 @@ private fun PulseTextField(
     onGo: () -> Unit = {},
 ) {
     val dark = app.pulse.ui.isPulseDarkTheme()
+    val seasonal = app.pulse.ui.LocalPulseUiTheme.current.isSeasonal
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
+    val action = if (seasonal) MaterialTheme.colorScheme.primary else Emerald600
     var focused by remember { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester() }
 
@@ -700,7 +671,7 @@ private fun PulseTextField(
             fontWeight = FontWeight.Normal,
             color = MaterialTheme.colorScheme.onBackground,
         ),
-        cursorBrush = SolidColor(Emerald600),
+        cursorBrush = SolidColor(action),
         keyboardOptions = KeyboardOptions(
             capitalization = capitalization,
             keyboardType = keyboardType,
@@ -709,16 +680,17 @@ private fun PulseTextField(
         keyboardActions = KeyboardActions(onGo = { onGo() }),
         modifier = modifier
             .fillMaxWidth()
-            .height(44.dp)
+            .heightIn(min = 48.dp)
             .focusRequester(focusRequester)
             .onFocusChanged { focused = it.isFocused }
             .clip(RoundedCornerShape(12.dp))
-            .background(if (dark) Zinc800 else Color(0xFFFAFAFA))
+            .background(if (seasonal) MaterialTheme.colorScheme.surfaceContainer else if (dark) Zinc800 else Color(0xFFFAFAFA))
             .border(
-                width = 1.dp,
+                width = if (raised || focused || error) 2.dp else 1.dp,
                 color = when {
-                    error -> Amber400
-                    focused -> Emerald600.copy(alpha = 0.6f)
+                    error -> if (seasonal) MaterialTheme.colorScheme.error else Amber400
+                    focused -> action
+                    seasonal -> MaterialTheme.colorScheme.outline
                     else -> if (dark) Zinc700 else Zinc200
                 },
                 shape = RoundedCornerShape(12.dp),
@@ -734,7 +706,7 @@ private fun PulseTextField(
                         "@",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = Zinc400,
+                        color = if (seasonal) MaterialTheme.colorScheme.onSurfaceVariant else Zinc400,
                     )
                 }
                 Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f)) {
@@ -742,7 +714,7 @@ private fun PulseTextField(
                         Text(
                             placeholder,
                             fontSize = 15.sp,
-                            color = Zinc400,
+                            color = if (seasonal) MaterialTheme.colorScheme.onSurfaceVariant else Zinc400,
                             maxLines = 1,
                         )
                     }
@@ -780,11 +752,11 @@ private fun PulsePrimaryButton(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .shadow(6.dp, RoundedCornerShape(12.dp))
             .pulsePress(interaction),
     ) {
-        if (loading) {
+        if (loading && !app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.LocalPulseGentleMotion.current) {
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 strokeWidth = 2.dp,
@@ -813,6 +785,9 @@ private fun PulseLoginButton(
     onClick: () -> Unit,
 ) {
     val dark = app.pulse.ui.isPulseDarkTheme()
+    val ink = if (app.pulse.ui.LocalPulseUiTheme.current.isSeasonal) MaterialTheme.colorScheme.primary
+        else if (dark) Emerald400 else Emerald700
+    val quiet = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current
     val interaction = rememberPressSource()
     Button(
         onClick = onClick,
@@ -820,20 +795,20 @@ private fun PulseLoginButton(
         interactionSource = interaction,
         shape = RoundedCornerShape(12.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = Emerald500.copy(alpha = 0.10f),
-            contentColor = if (dark) Emerald400 else Emerald700,
+            containerColor = ink.copy(alpha = 0.08f),
+            contentColor = ink,
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .height(44.dp)
-            .border(1.dp, Emerald500.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+            .heightIn(min = 48.dp)
+            .border(1.dp, ink.copy(alpha = 0.64f), RoundedCornerShape(12.dp))
             .pulsePress(interaction),
     ) {
-        if (loading) {
+        if (loading && !quiet) {
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 strokeWidth = 2.dp,
-                color = if (dark) Emerald400 else Emerald700,
+                color = ink,
             )
         } else {
             Icon(icon, contentDescription = null, modifier = Modifier.size(16.dp))

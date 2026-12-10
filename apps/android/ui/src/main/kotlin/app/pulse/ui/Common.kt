@@ -56,7 +56,7 @@ fun pulseInfiniteFloat(
     startOffsetMillis: Int = 0,
     label: String,
 ): Float {
-    if (PulseMotionGate.quiet) return initialValue
+    if (PulseMotionGate.quiet || !LocalPulseAmbientMotion.current) return initialValue
     val transition = rememberInfiniteTransition(label = label)
     val value by transition.animateFloat(
         initialValue = initialValue,

@@ -27,24 +27,27 @@ import WebRTC
 struct GroupCallOverlayHostView: View {
     @ObservedObject var engine: PulseGroupCallEngine
     let viewer: PulseViewer?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var motion = CallMotionPreferences()
+
+    init(engine: PulseGroupCallEngine, viewer: PulseViewer?) { self.engine = engine; self.viewer = viewer }
 
     var body: some View {
         ZStack {
             if engine.uiState != .idle {
                 GroupCallView(engine: engine, viewer: viewer)
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    .transition(motion.quiet ? .identity : .move(edge: .bottom).combined(with: .opacity))
                     .zIndex(11)
             }
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.24), value: engine.uiState != .idle)
+        .animation(motion.quiet ? nil : .easeInOut(duration: 0.24), value: engine.uiState != .idle)
     }
 }
 
 struct GroupCallView: View {
     @ObservedObject var engine: PulseGroupCallEngine
     let viewer: PulseViewer?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ZStack {
@@ -87,6 +90,7 @@ struct GroupCallView: View {
                 }
             }
         }
+        .environment(\.colorScheme, season.seasonalAppearance != nil ? .dark : scheme)
     }
 
     private var callCardMaterial: AnyShapeStyle {
@@ -287,7 +291,7 @@ struct GroupCallView: View {
     // error / ended cards (CallView glass card parity)
 
     private var summaryActionFill: Color {
-        PulseTheme.activeUiTheme.seasonalAppearance != nil ? PulseTheme.emberGlowTop : PulseTheme.emerald
+        PulseSeasonControl.color(.action, for: season) ?? PulseTheme.emerald
     }
 
     private var summaryActionInk: Color {
@@ -398,22 +402,28 @@ struct GroupCallView: View {
 struct GroupCallBannerHostView: View {
     @ObservedObject var engine: PulseGroupCallEngine
     @ObservedObject private var callKit = PulseCallKitCoordinator.shared
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var motion = CallMotionPreferences()
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.pulseRaisedContrast) private var raised
+
+    init(engine: PulseGroupCallEngine) { self.engine = engine }
 
     var body: some View {
         VStack(spacing: 0) {
             if engine.uiState == .idle {
                 if engine.ring != nil, !callKit.ownsIncomingPresentation {
                     ringBanner
-                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                        .transition(motion.quiet ? .identity : .move(edge: .top).combined(with: .opacity))
                 } else if engine.ongoingElsewhere {
                     ongoingBanner
-                        .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+                        .transition(motion.quiet ? .identity : .move(edge: .top).combined(with: .opacity))
                 }
             }
             Spacer(minLength: 0)
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: bannerKey)
+        .animation(motion.quiet ? nil : .easeInOut(duration: 0.22), value: bannerKey)
         .padding(.horizontal, 12)
         .padding(.top, 2)
     }
@@ -425,61 +435,22 @@ struct GroupCallBannerHostView: View {
     private var ringBanner: some View {
         Group {
             if let ring = engine.ring {
-                HStack(spacing: 12) {
-                    bannerIcon("phone.fill", pulse: true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(ring.title.isEmpty ? "Group call from \(ring.caller.name)" : "\(ring.title) · group call")
-                            .font(.system(size: 13.5, weight: .semibold))
-                            .foregroundStyle(PulseTheme.emeraldDeep)
-                            .lineLimit(1)
-                        Text("\(ring.kind == .video ? "Video" : "Voice") call · started by \(ring.caller.name)")
-                            .font(.system(size: 11.5, weight: .medium))
-                            .foregroundStyle(PulseTheme.emeraldDeep.opacity(0.75))
-                            .lineLimit(1)
-                    }
-                    Spacer(minLength: 6)
-                    bannerButton("Ignore", prominent: false) {
-                        engine.dismissRing()
-                    }
-                    bannerButton("Join", prominent: true) {
-                        engine.joinCall()
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
-                .background(bannerBackground)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Group call from \(ring.caller.name)")
+                incomingNotice(
+                    title: ring.title.isEmpty ? "Group call from \(ring.caller.name)" : "\(ring.title) · group call",
+                    detail: "\(ring.kind == .video ? "Video" : "Voice") call · started by \(ring.caller.name)",
+                    icon: "phone.fill", ring: true,
+                    ignore: { engine.dismissRing() }, join: { engine.joinCall() }
+                )
             }
         }
     }
 
     private var ongoingBanner: some View {
-        HStack(spacing: 12) {
-            bannerIcon("person.2.fill", pulse: false)
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Ongoing group call · \(engine.ongoingMembers.count) in call")
-                    .font(.system(size: 13.5, weight: .semibold))
-                    .foregroundStyle(PulseTheme.emeraldDeep)
-                    .lineLimit(1)
-                Text(ongoingNames)
-                    .font(.system(size: 11.5, weight: .medium))
-                    .foregroundStyle(PulseTheme.emeraldDeep.opacity(0.75))
-                    .lineLimit(1)
-            }
-            Spacer(minLength: 6)
-            bannerButton("Ignore", prominent: false) {
-                engine.ignoreOngoing()
-            }
-            bannerButton("Join", prominent: true) {
-                engine.joinOngoing()
-            }
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(bannerBackground)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Ongoing group call, \(engine.ongoingMembers.count) in call")
+        incomingNotice(
+            title: "Ongoing group call · \(engine.ongoingMembers.count) in call",
+            detail: ongoingNames, icon: "person.2.fill", ring: false,
+            ignore: { engine.ignoreOngoing() }, join: { engine.joinOngoing() }
+        )
     }
 
     /// Web banner names: the first three members' first names joined.
@@ -490,64 +461,67 @@ struct GroupCallBannerHostView: View {
             .joined(separator: ", ")
     }
 
-    private func bannerIcon(_ glyph: String, pulse: Bool) -> some View {
-        ZStack {
-            if pulse && !reduceMotion {
-                Circle()
-                    .fill(PulseTheme.emerald.opacity(0.20))
-                    .scaleEffect(1.0)
-                    .modifier(BannerPulse())
-            }
-            Image(systemName: glyph)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(PulseTheme.emeraldDeep)
-        }
-        .frame(width: 40, height: 40)
-        .background(Circle().fill(PulseTheme.emerald.opacity(0.20)))
+    private var bannerInk: Color {
+        PulseSeasonControl.color(.action, for: season) ??
+            (scheme == .dark ? Color(red: 0.60, green: 0.94, blue: 0.77) : Color(red: 0.06, green: 0.36, blue: 0.25))
+    }
+    private var bannerPanel: Color {
+        season.seasonalAppearance != nil ? PulseUiTheme.tokens(for: season, dark: scheme == .dark).panelBg.color
+                                       : Color(.secondarySystemBackground)
     }
 
-    private func bannerButton(_ label: String, prominent: Bool, action: @escaping () -> Void) -> some View {
+    private func incomingNotice(title: String, detail: String, icon: String, ring: Bool,
+                                ignore: @escaping () -> Void, join: @escaping () -> Void) -> some View {
+        let copy = HStack(alignment: .center, spacing: 10) {
+            Image(systemName: icon)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(bannerInk).frame(width: 36, height: 36)
+                .background(Circle().fill(bannerInk.opacity(0.12)))
+                .background { if ring { CallRingingMarks(format: .badge) } }
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary)
+                if !detail.isEmpty { Text(detail).font(.footnote).foregroundStyle(Color.secondary) }
+            }.fixedSize(horizontal: false, vertical: true)
+        }.accessibilityElement(children: .combine)
+        let actions = HStack(spacing: 6) {
+            bannerButton("Ignore", prominent: false, action: ignore)
+                .accessibilityLabel(ring ? "Ignore incoming group call" : "Ignore ongoing group call")
+            bannerButton("Join", prominent: true, action: join)
+                .accessibilityLabel(ring ? "Join incoming group call" : "Join ongoing group call")
+        }
+
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) { copy; Spacer(minLength: 4); actions }
+                .fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: 4) {
+                copy
+                actions.frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12).padding(.vertical, 6)
+        .background(bannerPanel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(bannerInk.opacity(raised || contrast == .increased ? 0.90 : 0.42), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private func bannerButton(_ title: LocalizedStringKey, prominent: Bool, action: @escaping () -> Void) -> some View {
         Button {
             PulseHaptics.tap()
             action()
         } label: {
-            Text(label)
-                .font(.system(size: 12, weight: prominent ? .bold : .medium))
-                .foregroundStyle(prominent ? .white : PulseTheme.emeraldDeep.opacity(0.7))
-                .padding(.horizontal, prominent ? 14 : 10)
-                .padding(.vertical, 8)
-                .background(
-                    Capsule().fill(prominent ? PulseTheme.emerald : PulseTheme.emerald.opacity(0.10))
-                )
+            Text(title)
+                .font(.footnote.weight(prominent ? .bold : .medium))
+                .foregroundStyle(prominent ? (scheme == .dark ? Color(white: 0.06) : .white) : bannerInk)
+                .padding(.horizontal, 12)
+                .frame(minWidth: 44, minHeight: 44)
+                .background(Capsule().fill(prominent ? bannerInk : bannerInk.opacity(0.09)))
         }
         .buttonStyle(.plain)
-    }
-
-    private var bannerBackground: some View {
-        RoundedRectangle(cornerRadius: 18, style: .continuous)
-            .fill(PulseTheme.emerald.opacity(0.10))
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(PulseTheme.emerald.opacity(0.30), lineWidth: 1)
-            )
-    }
-}
-
-/// Ring-banner pulse (web animate-ping parity; reduced-motion aware).
-/// `.task` cancels the loop with the modifier identity - no animation
-/// leaks between banner instances.
-private struct BannerPulse: ViewModifier {
-    @State private var phase = false
-
-    func body(content: Content) -> some View {
-        content
-            .scaleEffect(phase ? 1.55 : 1.0)
-            .opacity(phase ? 0 : 0.8)
-            .task {
-                while !Task.isCancelled {
-                    try? await Task.sleep(nanoseconds: 1_600_000_000)
-                    withAnimation(.easeOut(duration: 1.4)) { phase.toggle() }
-                }
-            }
     }
 }

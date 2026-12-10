@@ -2915,8 +2915,9 @@ internal fun MirrorRoom(
                             },
                         )
                     }
-                    sendError?.let {
-                        MirrorComposerBar(glyph = "LTriangleAlert", tint = MirrorArt.Red, text = it, onCancel = { sendError = null })
+                    sendError?.let { message ->
+                        app.pulse.ui.PulseRecoveryNotice(message, "Dismiss", { sendError = null },
+                            Modifier.padding(horizontal = 8.dp, vertical = 3.dp), pinnedDark = true)
                     }
                     if (!voiceBusy && !recording && recordFileRef.value != null && recordedDurationMs > 0L) {
                         val shape = RoundedCornerShape(14.dp)

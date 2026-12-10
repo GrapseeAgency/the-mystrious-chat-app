@@ -24,7 +24,9 @@ import SwiftUI
 struct CallOverlayHostView: View {
     @ObservedObject var engine: PulseCallEngine
     @ObservedObject private var callKit = PulseCallKitCoordinator.shared
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var motion = CallMotionPreferences()
+
+    init(engine: PulseCallEngine) { self.engine = engine }
 
     private var suppressedIncoming: Bool {
         callKit.ownsIncomingPresentation && engine.state == .incomingRinging
@@ -34,17 +36,18 @@ struct CallOverlayHostView: View {
         ZStack {
             if engine.state != .idle, !suppressedIncoming {
                 CallView(engine: engine)
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    .transition(motion.quiet ? .identity : .move(edge: .bottom).combined(with: .opacity))
                     .zIndex(10)
             }
         }
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.24), value: engine.state != .idle && !suppressedIncoming)
+        .animation(motion.quiet ? nil : .easeInOut(duration: 0.24), value: engine.state != .idle && !suppressedIncoming)
     }
 }
 
 struct CallView: View {
     @ObservedObject var engine: PulseCallEngine
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         ZStack {
@@ -99,6 +102,7 @@ struct CallView: View {
                 LocalVideoPipLayer(engine: engine)
             }
         }
+        .environment(\.colorScheme, season.seasonalAppearance != nil ? .dark : scheme)
     }
 
     private var callCardMaterial: AnyShapeStyle {
@@ -112,7 +116,7 @@ struct CallView: View {
 
     private func identityBlock(_ peer: CallPeer) -> some View {
         VStack(spacing: 14) {
-            AvatarHalo(ring: engine.state == .outgoingRinging || engine.state == .incomingRinging, reduceMotion: reduceMotion) {
+            AvatarHalo(ring: engine.state == .outgoingRinging || engine.state == .incomingRinging) {
                 PulseAvatar(
                     name: peer.name,
                     color: PulseTheme.color(named: peer.color),
@@ -297,62 +301,66 @@ struct CallView: View {
 
 // primitives
 
-/// Pulsing halo rings around the avatar while ringing (web AvatarHalo parity).
-private struct AvatarHalo<Content: View>: View {
-    let ring: Bool
-    let reduceMotion: Bool
-    @ViewBuilder let content: Content
+/// Lifecycle and both motion preferences apply to chrome only, never to ringing, audio or CallKit.
+struct CallMotionPreferences: DynamicProperty {
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.accessibilityReduceMotion) private var systemStill
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.pulseRaisedContrast) private var raised
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appStill = false
+
+    init() {}
+
+    var quiet: Bool { phase != .active || systemStill || appStill || intensity == .still }
+    var animatesRings: Bool { !quiet && intensity == .standard && !raised && contrast != .increased }
+}
+
+/// One view-owned clock. Removing a ring or entering the background removes the timeline;
+/// neither the double halo nor the compact banner starts an asynchronous task.
+struct CallRingingMarks: View {
+    enum Format { case avatar, badge }
+    let format: Format
+    private var motion = CallMotionPreferences()
+    @State private var started = Date()
+
+    init(format: Format) { self.format = format }
 
     var body: some View {
-        ZStack {
-            if ring && !reduceMotion {
-                haloCircle(scale: 1.32, opacity: 0.7)
-                haloCircle(scale: 1.55, opacity: 0.5, delay: 0.6)
+        Group {
+            if motion.animatesRings {
+                TimelineView(.animation(minimumInterval: 1.0 / 20)) { clock in
+                    let elapsed = max(0, clock.date.timeIntervalSince(started))
+                    ZStack {
+                        mark(elapsed, delay: 0, extent: format == .avatar ? 0.32 : 0.38)
+                        if format == .avatar { mark(elapsed, delay: 0.60, extent: 0.53) }
+                    }
+                }.onAppear { started = Date() }
+            } else {
+                Circle().strokeBorder(PulseTheme.emerald500.opacity(0.55), lineWidth: 1.5)
+                    .scaleEffect(1.08)
             }
-            content
         }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 
-    private func haloCircle(scale: CGFloat, opacity: Double, delay: Double = 0) -> some View {
-        Circle()
-            .strokeBorder(PulseTheme.emerald500.opacity(0.45), lineWidth: 1.5)
-            .scaleEffect(1)
-            .overlay(
-                GeometryReader { _ in EmptyView() }
-            )
-            .modifier(HaloPulse(targetScale: scale, targetOpacity: opacity, delay: delay, active: ring && !reduceMotion))
-            .allowsHitTesting(false)
+    private func mark(_ elapsed: Double, delay: Double, extent: CGFloat) -> some View {
+        let progress = max(0, elapsed - delay).truncatingRemainder(dividingBy: 2.3) / 2.3
+        return Circle()
+            .strokeBorder(PulseTheme.emerald500, lineWidth: format == .avatar ? 1.5 : 1)
+            .scaleEffect(1 + extent * CGFloat(progress))
+            .opacity(elapsed < delay ? 0 : 0.56 * (1 - progress))
     }
 }
 
-/// Timeline-driven halo pulse (no repeatForever animation leaks between
-/// call states - cancels with the modifier identity).
-private struct HaloPulse: ViewModifier {
-    let targetScale: CGFloat
-    let targetOpacity: Double
-    let delay: Double
-    let active: Bool
-    @State private var phase: Int = 0
+private struct AvatarHalo<Content: View>: View {
+    let ring: Bool
+    @ViewBuilder let content: Content
 
-    func body(content: Content) -> some View {
-        content
-            .scaleEffect(phase == 1 ? targetScale : 1)
-            .opacity(phase == 1 ? 0 : 0.7)
-            .onAppear { runLoop() }
-            .onChange(of: active) { _, newValue in
-                if newValue { runLoop() } else { phase = 0 }
-            }
-    }
-
-    private func runLoop() {
-        guard active else { return }
-        Task {
-            while !Task.isCancelled {
-                try? await Task.sleep(nanoseconds: UInt64((1.8 * 1_000_000_000) + delay * 1_000_000_000))
-                withAnimation(.easeOut(duration: 1.8)) { phase = 1 }
-                try? await Task.sleep(nanoseconds: UInt64(1.8 * 1_000_000_000))
-                phase = 0
-            }
+    var body: some View {
+        content.background {
+            if ring { CallRingingMarks(format: .avatar) }
         }
     }
 }
@@ -388,7 +396,7 @@ struct CallActionButton: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
-    private var accent: Color { seasonal ? PulseTheme.emberGlowTop : .white }
+    private var accent: Color { PulseSeasonControl.color(.action, for: botanicalTheme) ?? .white }
 
     var body: some View {
         VStack(spacing: 8) {
@@ -448,11 +456,13 @@ struct CallActionButton: View {
 
 /// Call-button press feedback (scale 0.9 spring, web whileTap parity).
 struct CallPressStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private var motion = CallMotionPreferences()
+    init() {}
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.9 : 1)
+            .scaleEffect(!motion.quiet && configuration.isPressed ? 0.9 : 1)
+            .opacity(motion.quiet && configuration.isPressed ? 0.82 : 1)
             // Section 15 reduced-motion: press state still applies, the bounce does not.
-            .animation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
+            .animation(motion.quiet ? nil : .spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }

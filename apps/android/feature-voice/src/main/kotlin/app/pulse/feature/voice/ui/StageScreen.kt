@@ -64,7 +64,6 @@ fun StageScreen(
     onClose: () -> Unit,
 ) {
     val state by vm.stageState.collectAsStateWithLifecycle()
-    val roomIssue by vm.audioIssue.collectAsStateWithLifecycle()
     val relayConnected by vm.connected.collectAsStateWithLifecycle()
 
     Column(
@@ -108,9 +107,6 @@ fun StageScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
-        roomIssue?.let { issue ->
-            Text(issue, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
 
         when {
             state.status == StageRoomStateMachine.Status.ENDED -> {

@@ -11,6 +11,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -337,6 +338,8 @@ val LocalPulseUiTheme = staticCompositionLocalOf { PulseUiTheme.GLASS }
 /** The account's Reduce Motion preference, combined with the system setting. */
 val LocalPulseReducedMotion = staticCompositionLocalOf { false }
 val LocalPulseGentleMotion = staticCompositionLocalOf { false }
+/** Decorative continuous motion only; not a source for a status, recording clock or progress value. */
+val LocalPulseAmbientMotion = staticCompositionLocalOf { false }
 
 /** OS signal kept separate so Settings can explain what overrides the app switch. */
 val LocalPulseSystemReducedMotion = staticCompositionLocalOf { false }
@@ -361,11 +364,7 @@ fun seasonalControlSurface(fallback: Color): Color {
 @Composable
 fun seasonalCallSelection(fallback: Color): Color {
     val theme = LocalPulseUiTheme.current
-    return if (theme.isSeasonal) {
-        theme.accentDark
-    } else {
-        fallback
-    }
+    return theme.seasonControls(dark = true, raised = LocalPulseHighContrast.current)?.action ?: fallback
 }
 
 
@@ -574,6 +573,10 @@ fun PulseTheme(
     val chatUnmetered=app.pulse.ui.media.rememberChatUnmetered(chatPhotoDownload=="unmetered")
     val systemContrast=rememberPulseSystemHighContrast()
     val highContrast=raisedContrast||systemContrast
+    val visibility by lifecycle.currentStateFlow.collectAsState()
+    val ambientAllowed=visibility.isAtLeast(Lifecycle.State.RESUMED) &&
+        androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused && !highContrast &&
+        !reducedMotion && !systemReducedMotion && animationIntensity=="standard"
     val originalScheme=if(darkTheme)darkScheme(uiTheme) else lightScheme(uiTheme)
     val controls=uiTheme.seasonControls(darkTheme,highContrast)
     val baseScheme=if(controls==null)originalScheme else with(originalScheme){
@@ -609,6 +612,7 @@ fun PulseTheme(
         app.pulse.ui.media.LocalChatUnmetered provides chatUnmetered,
         androidx.compose.ui.platform.LocalDensity provides density,
         LocalPulseUiTheme provides uiTheme,
+        LocalPulseAmbientMotion provides ambientAllowed,
         LocalPulseHighContrast provides highContrast,
         LocalPulseSystemHighContrast provides systemContrast,
         LocalPulseReducedMotion provides (reducedMotion || systemReducedMotion || animationIntensity=="still"),

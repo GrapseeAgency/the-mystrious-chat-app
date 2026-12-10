@@ -550,6 +550,8 @@ fun ThreadScreen(
     jumpMessageId: String? = viewModel.initialJumpMessageId,
     readingEnabled: Boolean = false, // host must grant foreground/unlocked reading eligibility
 ) {
+    val seasonal = app.pulse.ui.LocalPulseUiTheme.current.isSeasonal
+    val threadInk = if (seasonal) MaterialTheme.colorScheme.primary else PulsePalette.Emerald
     val unreadCount by viewModel.unreadCount.collectAsStateWithLifecycle()
     val firstUnreadMessageId by viewModel.firstUnreadMessageId.collectAsStateWithLifecycle()
     val cachedParent by viewModel.parent.collectAsStateWithLifecycle()
@@ -791,7 +793,7 @@ fun ThreadScreen(
                 IconButton(onClick = onBack) {
                     Icon(PulseIcons.ChevronLeft, contentDescription = "Back")
                 }
-                Icon(PulseIcons.ChatBubble, contentDescription = null, tint = PulsePalette.Emerald, modifier = Modifier.size(20.dp))
+                Icon(PulseIcons.ChatBubble, contentDescription = null, tint = threadInk, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
@@ -830,13 +832,13 @@ fun ThreadScreen(
                                 Icon(
                                     PulseIcons.ChatBubble,
                                     contentDescription = "Thread root",
-                                    tint = PulsePalette.Emerald,
+                                    tint = threadInk,
                                     modifier = Modifier.size(12.dp),
                                 )
                                 Text(
                                     "Thread root",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = PulsePalette.Emerald,
+                                    color = threadInk,
                                     fontWeight = FontWeight.SemiBold,
                                 )
                             }
@@ -885,7 +887,7 @@ fun ThreadScreen(
                     item(key = reply.id) {
                     Column(
                         Modifier.fillMaxWidth().then(if (flashId == reply.id)
-                            Modifier.border(2.dp, PulsePalette.Amber, RoundedCornerShape(16.dp)) else Modifier),
+                            Modifier.border(2.dp, if (seasonal) MaterialTheme.colorScheme.tertiary else PulsePalette.Amber, RoundedCornerShape(16.dp)) else Modifier),
                         horizontalAlignment = if (reply.authorId == viewerId) Alignment.End else Alignment.Start,
                     ) {
                         ThreadContentBubble(
@@ -932,16 +934,7 @@ fun ThreadScreen(
                 exit = fadeOut() + scaleOut(targetScale = 0.9f),
                 modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
             ) {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.errorContainer,
-                ) {
-                    Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(state.error ?: "", color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.width(10.dp))
-                        TextButton(onClick = viewModel::retry) { Text("Retry") }
-                    }
-                }
+                app.pulse.ui.PulseRecoveryNotice(state.error.orEmpty(), "Retry", viewModel::retry)
             }
 
             // Durable replies survive the connection dropping.
@@ -978,7 +971,7 @@ fun ThreadScreen(
                         value = draft,
                         onValueChange = viewModel::changeDraft,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface, lineHeight = 29.sp, lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center, androidx.compose.ui.text.style.LineHeightStyle.Trim.None)),
-                        cursorBrush = SolidColor(PulsePalette.Emerald),
+                        cursorBrush = SolidColor(threadInk),
                         modifier = Modifier
                             .fillMaxWidth()
                             .semantics { contentDescription = "Reply" }
@@ -1011,7 +1004,7 @@ fun ThreadScreen(
                             .size(48.dp)
                             .background(
                                 if (canSend) {
-                                    Brush.linearGradient(listOf(PulsePalette.Emerald, PulsePalette.EmeraldDeep))
+                                    if (seasonal) SolidColor(threadInk) else Brush.linearGradient(listOf(threadInk, PulsePalette.EmeraldDeep))
                                 } else {
                                     SolidColor(MaterialTheme.colorScheme.surfaceVariant)
                                 },
@@ -1021,7 +1014,9 @@ fun ThreadScreen(
                         Icon(
                             PulseIcons.PaperPlane,
                             contentDescription = "Send reply",
-                            tint = if (canSend) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = if (canSend) {
+                                if (seasonal) MaterialTheme.colorScheme.onPrimary else Color.White
+                            } else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp),
                         )
                     }

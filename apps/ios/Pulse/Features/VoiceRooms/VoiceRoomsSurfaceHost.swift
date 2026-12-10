@@ -105,6 +105,7 @@ struct VoiceRoomSurface: View {
     @Environment(\.colorScheme) private var scheme
 
     private var seasonal: Bool { season.seasonalAppearance != nil }
+    private var headerInk: Color { PulseSeasonControl.color(.action, for: season) ?? PulseTheme.emerald500 }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -138,9 +139,9 @@ struct VoiceRoomSurface: View {
         HStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald500)
+                .foregroundStyle(headerInk)
                 .frame(width: 34, height: 34)
-                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill((seasonal ? PulseTheme.emberGlowTop : PulseTheme.emerald500).opacity(0.15)))
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(headerInk.opacity(0.12)))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
@@ -159,6 +160,7 @@ struct VoiceRoomSurface: View {
                     .foregroundStyle(PulseTheme.textSecondary)
                     .frame(width: 30, height: 30)
                     .background(Circle().fill(PulseTheme.chipFill))
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(PulseButtonStyle())
             .accessibilityLabel("Close the room surface")
@@ -166,6 +168,34 @@ struct VoiceRoomSurface: View {
         .padding(.horizontal, 16)
         .padding(.top, 10)
         .padding(.bottom, 8)
+    }
+}
+
+/// Admission is a neutral action, not a transmitting/hosting/presence indicator.
+struct VoiceRoomAdmissionAction: ViewModifier {
+    var retryTint: Bool = false
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        let ink = PulseSeasonControl.color(.action, for: theme)
+        let typeColor: Color = ink != nil && scheme == .dark ? Color(white: 0.06) : .white
+        return content
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(typeColor)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background {
+                if let ink {
+                    Capsule().fill(ink)
+                } else if retryTint {
+                    Capsule().fill(PulseTheme.rose500)
+                } else {
+                    Capsule().fill(PulseTheme.brandGradient)
+                }
+            }
+            .contentShape(Capsule())
     }
 }
 
@@ -198,18 +228,19 @@ struct VoiceRoomChatEntry: View {
                 } label: {
                     HStack(spacing: 5) {
                         Circle()
-                            .fill(PulseTheme.emerald500)
-                            .frame(width: 6, height: 6)
-                        Text("Voice · \(liveCount) live")
+                            .fill(model.voice.status == .joined && model.voice.connected ? PulseTheme.emerald500 : .secondary)
+                            .frame(width: 6, height: 6).accessibilityHidden(true)
+                        Text("Voice · \(roomCaption)")
                             .font(.caption.weight(.semibold))
                     }
                     .foregroundStyle(botanicalTheme.seasonalAppearance == nil ? PulseTheme.emerald600 : PulseTheme.accent)
                     .padding(.horizontal, 9)
                     .padding(.vertical, 4)
-                    .background(Capsule().fill((botanicalTheme.seasonalAppearance == nil ? PulseTheme.emerald500 : PulseTheme.emberGlowTop).opacity(0.15)))
+                    .background(Capsule().fill((PulseSeasonControl.color(.action, for: botanicalTheme) ?? PulseTheme.emerald500).opacity(0.12)))
+                    .frame(minHeight: 44).contentShape(Rectangle())
                 }
                 .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Voice room live with \(liveCount) people - reopen")
+                .accessibilityLabel("Voice room: \(roomCaption). Reopen.")
             }
 
             // The room launcher - web parity for the tray/palette entries
@@ -235,15 +266,23 @@ struct VoiceRoomChatEntry: View {
                 Image(systemName: inRoom ? "waveform.circle.fill" : "waveform.circle")
                     .font(.body)
                     .foregroundStyle(inRoom ? PulseTheme.accent : PulseTheme.textSecondary)
+                    .frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
             }
             .accessibilityLabel(inRoom ? "Rooms - you're in one" : "Open a voice room, stage or space")
         }
     }
 
-    /// Roster count with the honest floor: you are live even while the
-    /// roster is still syncing (first voice:roster hasn't landed yet).
-    private var liveCount: Int {
-        max(model.voice.roster.count, 1)
+    // Never invent a person while joining, offline, or before the first roster.
+    private var roomCaption: String {
+        switch model.voice.status {
+        case .idle: return "Standby"
+        case .joining: return "Connecting"
+        case .error: return "Unavailable"
+        case .joined:
+            if !model.voice.connected { return "Reconnecting" }
+            let count = Set(model.voice.roster.map(\.id).filter { !$0.isEmpty }).count
+            return count == 0 ? "Syncing roster" : "\(count) in room"
+        }
     }
 
     private func voiceTapped() {

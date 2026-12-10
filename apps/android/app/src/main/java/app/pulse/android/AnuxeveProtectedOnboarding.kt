@@ -5,6 +5,13 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import app.pulse.ui.pulseTabBackdrop
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -224,11 +231,20 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             finally{busy=false}
         }
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().imePadding().padding(24.dp),
-        verticalArrangement=Arrangement.spacedBy(14.dp)){
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val dark = app.pulse.ui.isPulseDarkTheme()
+    val quiet = app.pulse.ui.LocalPulseReducedMotion.current || app.pulse.ui.LocalPulseGentleMotion.current
+    val raised = app.pulse.ui.LocalPulseHighContrast.current
+    // Theme is local device chrome; it never participates in a verification challenge or avatar identity.
+    Box(Modifier.fillMaxSize().then(if (theme.isSeasonal) Modifier.pulseTabBackdrop(theme, dark) else Modifier)
+        .statusBarsPadding().navigationBarsPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
+      Column(Modifier.widthIn(max = 536.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+          .padding(12.dp).then(if (theme.isSeasonal) Modifier.background(MaterialTheme.colorScheme.surface,
+              RoundedCornerShape(18.dp)) else Modifier).padding(16.dp),
+          verticalArrangement=Arrangement.spacedBy(14.dp)){
         Text("ANUXEVE",style=MaterialTheme.typography.headlineSmall,color=MaterialTheme.colorScheme.primary)
         val titles=mapOf("identity" to "1 · Your identity","credentials" to "2 · Your credentials","profile" to "3 · Make it yours","verify" to "4 · Verify your email","login" to "Welcome back","reset" to "Recover your account","resetVerify" to "Choose a new password")
-        Text(titles[step].orEmpty(),style=MaterialTheme.typography.titleLarge)
+        Text(titles[step].orEmpty(),style=MaterialTheme.typography.titleLarge,modifier=Modifier.semantics { heading() })
         if(step=="identity"){
             OutlinedTextField(name,{name=it.take(32)},label={Text("Display name")},singleLine=true,modifier=Modifier.fillMaxWidth())
             OutlinedTextField(username,{username=sanitizeHandleInput(it)},label={Text("Username")},singleLine=true,modifier=Modifier.fillMaxWidth())
@@ -260,7 +276,10 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
                 }){Text(if(avatar==null)"Choose photo" else "Change photo")}
                 if(avatar!=null)TextButton(enabled=!busy&&avatarWork==null,onClick={avatar=null;avatarPreview=null}){Text("Remove")}
             }
-            if(avatarWork!=null)LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (avatarWork != null) {
+                if (!quiet && !raised) LinearProgressIndicator(Modifier.fillMaxWidth())
+                Text("Preparing profile photo…", style = MaterialTheme.typography.bodySmall)
+            }
             Text("Avatar color")
             listOf("emerald","rose","amber","violet","teal","orange","pink","cyan").chunked(2).forEach { palette ->
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){palette.forEach{c->FilterChip(selected=color==c,onClick={color=c},label={Text(c)},enabled=!busy)}}
@@ -272,14 +291,14 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
             OutlinedTextField(code,{code=it.filter{c->c in '0'..'9'}.take(6)},label={Text("Six-digit email code")},enabled=!busy,singleLine=true,keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Number),modifier=Modifier.fillMaxWidth())
             Text("Code expires after 10 minutes.",style=MaterialTheme.typography.bodySmall)
         }
-        notice?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
-        error?.let{Text(it,color=MaterialTheme.colorScheme.error)}
+        notice?.let { CredentialStatusLine(it, failure = false) }
+        error?.let { CredentialStatusLine(it, failure = true) }
         val recoveryExpired=step=="resetVerify"&&recovery?.let{recoveryNow>=it.expiresAt}==true
         val waiting=step in setOf("reset","resetVerify")&&recoveryNow<requestAt
         val verifyingWait=step=="resetVerify"&&recoveryNow<verifyAt
         if(recoveryExpired)Text("This code may have expired. Request a new code.",style=MaterialTheme.typography.bodySmall)
         if(verifyingWait)Text("Wait before checking another code.",style=MaterialTheme.typography.bodySmall)
-        Button(onClick={submit()},enabled=!busy&&avatarWork==null&&!recoveryExpired&&!verifyingWait&&!(step=="reset"&&waiting),modifier=Modifier.fillMaxWidth().height(48.dp)){
+        Button(onClick={submit()},enabled=!busy&&avatarWork==null&&!recoveryExpired&&!verifyingWait&&!(step=="reset"&&waiting),modifier=Modifier.fillMaxWidth().heightIn(min=48.dp)){
             Text(if(busy)"Working…" else when(step){"profile"->"Send verification code";"verify"->"Create account";"login"->"Sign in";"reset"->"Send recovery code";"resetVerify"->"Reset password";else->"Continue"})
         }
         when(step){
@@ -299,5 +318,21 @@ internal fun AnuxeveProtectedOnboarding(vm:OnboardingViewModel){
         }
         AnuxeveLegalLinks(activeOrigin())
         if(waiting)Text("Wait briefly before requesting another code.",style=MaterialTheme.typography.bodySmall)
+      }
+    }
+}
+
+@Composable
+private fun CredentialStatusLine(message: String, failure: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    val ink = if (failure) scheme.error else scheme.tertiary
+    Surface(color = scheme.surface, shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(if (app.pulse.ui.LocalPulseHighContrast.current) 2.dp else 1.dp, ink.copy(alpha = .72f))) {
+        Row(Modifier.fillMaxWidth().padding(10.dp).semantics(mergeDescendants = true) {},
+            verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(if (failure) app.pulse.ui.PulseIcons.Alert else app.pulse.ui.PulseIcons.Info,
+                contentDescription = if (failure) "Problem" else "Information", tint = ink, modifier = Modifier.size(18.dp))
+            Text(message, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurface)
+        }
     }
 }

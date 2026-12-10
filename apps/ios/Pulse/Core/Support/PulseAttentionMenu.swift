@@ -5,23 +5,47 @@ import UIKit
 /// presentation lifetime SwiftUI.Menu does not publish to a reading surface.
 struct PulseAttentionMenu: UIViewRepresentable {
     let symbol: String
+    let title: String
     let enabled: Bool
     let makeMenu: () -> UIMenu
     let visibilityChanged: (Bool) -> Void
 
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.pulseRaisedContrast) private var raised
+
+    init(symbol: String, title: String, enabled: Bool, makeMenu: @escaping () -> UIMenu,
+         visibilityChanged: @escaping (Bool) -> Void) {
+        self.symbol = symbol
+        self.title = title
+        self.enabled = enabled
+        self.makeMenu = makeMenu
+        self.visibilityChanged = visibilityChanged
+    }
+
     func makeUIView(context: Context) -> PulseAttentionMenuButton {
         let button = PulseAttentionMenuButton(frame: .zero)
         button.showsMenuAsPrimaryAction = true
-        button.tintColor = .white
-        button.backgroundColor = UIColor.white.withAlphaComponent(0.08)
-        button.layer.cornerRadius = 24
-        button.layer.borderWidth = 1
-        button.layer.borderColor = UIColor.white.withAlphaComponent(0.10).cgColor
-        button.accessibilityLabel = "Attach"
         return button
     }
 
     func updateUIView(_ button: PulseAttentionMenuButton, context: Context) {
+        let dark = scheme == .dark
+        let strong = raised || systemContrast == .increased
+        if let ink = PulseSeasonControl.nativeInk(.action, for: theme, dark: dark, raised: strong) {
+            let fill = PulseUiTheme.tokens(for: theme, dark: dark).panelBg
+            button.tintColor = ink
+            button.backgroundColor = UIColor(red: CGFloat(fill.red), green: CGFloat(fill.green),
+                                             blue: CGFloat(fill.blue), alpha: 1)
+            button.layer.borderColor = ink.withAlphaComponent(strong ? 1 : 0.46).cgColor
+        } else {
+            button.tintColor = dark ? .white : .label
+            button.backgroundColor = dark ? UIColor.white.withAlphaComponent(0.08) : .secondarySystemBackground
+            button.layer.borderColor = (dark ? UIColor.white : .black).withAlphaComponent(strong ? 0.8 : 0.18).cgColor
+        }
+        button.layer.borderWidth = strong ? 2 : 1
+        button.accessibilityLabel = title
         button.visibilityChanged = visibilityChanged
         button.setImage(UIImage(systemName: symbol,
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .medium)), for: .normal)
@@ -39,6 +63,11 @@ struct PulseAttentionMenu: UIViewRepresentable {
 final class PulseAttentionMenuButton: UIButton {
     var visibilityChanged: ((Bool) -> Void)?
     private var visibility = PulseMenuVisibility()
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        layer.cornerRadius = min(bounds.width, bounds.height) / 2
+    }
 
     override func contextMenuInteraction(_ interaction: UIContextMenuInteraction,
         willDisplayMenuFor configuration: UIContextMenuConfiguration, animator: UIContextMenuInteractionAnimating?) {

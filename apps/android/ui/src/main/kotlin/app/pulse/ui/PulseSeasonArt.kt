@@ -9,6 +9,8 @@ import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -59,6 +61,28 @@ internal fun PulseUiTheme.seasonControls(dark:Boolean,raised:Boolean=false):Seas
             else SeasonControls(ink(0xFF345770),ink(0xFF515577),ink(0xFF784256),danger)
         else -> null
     }
+}
+
+/** A season has an identifying silhouette as well as a color. These original two-cut
+ * engravings are decorative; selection is always represented independently by the host. */
+@Composable
+fun PulseSeasonImprint(theme: PulseUiTheme, modifier: Modifier = Modifier, dark: Boolean = true) {
+    val resource = when (theme) {
+        PulseUiTheme.GLASS -> R.drawable.season_seal_maple
+        PulseUiTheme.SAKURA -> R.drawable.season_seal_yoshino
+        PulseUiTheme.BIRCH -> R.drawable.season_seal_birch
+        PulseUiTheme.WINTER -> R.drawable.season_seal_rime
+        else -> return
+    }
+    val ink = theme.seasonControls(dark, LocalPulseHighContrast.current) ?: return
+    androidx.compose.material3.Icon(
+        painter = androidx.compose.ui.res.painterResource(resource),
+        contentDescription = null,
+        tint = ink.action,
+        modifier = modifier
+            .background(theme.pageBase(dark), androidx.compose.foundation.shape.RoundedCornerShape(4.dp))
+            .padding(2.dp),
+    )
 }
 
 val PulseUiTheme.appearanceDetail:String get()=when(this) {

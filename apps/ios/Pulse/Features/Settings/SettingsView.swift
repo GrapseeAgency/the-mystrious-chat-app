@@ -472,7 +472,7 @@ struct SettingsView: View {
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 2 : 3), spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 3), spacing: 10) {
                     ForEach(PulseUiTheme.allMeta(), id: \.id) { themeMeta in
                         uiThemeSwatch(themeMeta)
                     }
@@ -608,11 +608,21 @@ struct SettingsView: View {
                         selected ? first : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.14)),
                         lineWidth: selected ? 2 : 1
                     ))
+                    if artwork != nil {
+                        PulseSeasonImprint(theme: themeMeta.id, dark: true)
+                            .frame(width: 26, height: 26)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 5)
+                    }
                     if selected {
                         Image(systemName: "checkmark")
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(.white)
-                            .shadow(color: .black.opacity(0.35), radius: 2, y: 1)
+                            .frame(width: 20, height: 20)
+                            .background(Color.black.opacity(0.85), in: Circle())
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                            .padding(.horizontal, 5)
+                            .accessibilityHidden(true)
                     }
                 }
                 Text(label)

@@ -626,7 +626,10 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                                 listOf(theme.pageBaseDarkTop ?: theme.surface(true), theme.pageBaseDark))), dark = true, preview = true)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Box(Modifier.align(Alignment.BottomStart).padding(4.dp).size(width = 13.dp, height = 4.dp).clip(CircleShape)
+                        if (theme.isSeasonal) {
+                            app.pulse.ui.PulseSeasonImprint(theme,
+                                Modifier.align(Alignment.CenterEnd).padding(end = 3.dp).size(25.dp))
+                        } else Box(Modifier.align(Alignment.BottomStart).padding(4.dp).size(width = 13.dp, height = 4.dp).clip(CircleShape)
                             .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))))
                     }
                     Column(Modifier.weight(1f)) {

@@ -125,7 +125,6 @@ import app.pulse.ui.emberBackdrop
 import app.pulse.ui.pulseTabBackdrop
 import app.pulse.ui.isPulseDarkTheme
 import app.pulse.ui.pulseGlass
-import app.pulse.ui.shimmer
 import app.pulse.ui.update.UpdaterBanner
 import androidx.hilt.navigation.compose.hiltViewModel
 import java.io.File
@@ -2401,18 +2400,7 @@ private fun SearchHitRow(hit: MessageHit, query: String, onOpen: () -> Unit) {
 
 @Composable
 private fun SkeletonList() {
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        repeat(6) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).clip(CircleShape).shimmer())
-                Spacer(Modifier.width(12.dp))
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.width(120.dp).height(14.dp).clip(RoundedCornerShape(6.dp)).shimmer())
-                    Box(Modifier.width(220.dp).height(12.dp).clip(RoundedCornerShape(6.dp)).shimmer())
-                }
-            }
-        }
-    }
+    app.pulse.ui.PulseConversationLoadingRows(6,"Loading conversations",Modifier.fillMaxWidth().padding(horizontal=12.dp))
 }
 
 @Composable

@@ -182,11 +182,7 @@ struct SpaceView: View {
                     model.joinSpace(conversationId: conversationId)
                 } label: {
                     Text("Try again")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(Capsule().fill(PulseTheme.brandGradient))
+                        .modifier(VoiceRoomAdmissionAction())
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Try joining the space again")

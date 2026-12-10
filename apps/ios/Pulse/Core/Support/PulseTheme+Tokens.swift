@@ -1026,6 +1026,17 @@ extension PulseUiThemeId {
 /// the normal 4.5:1 text threshold against the season's own native panels in either scheme.
 enum PulseSeasonControl {
     enum Role { case action,alternate,detail,danger }
+    /// UIKit peers (the native menu and the actual insertion caret) cannot inherit a SwiftUI
+    /// foreground modifier. Resolve against the surface hosting them, not a device-wide guess.
+    static func nativeInk(_ role: Role, for theme: PulseUiThemeId, dark: Bool, raised: Bool) -> UIColor? {
+        guard let ink = color(role, for: theme) else { return nil }
+        let traits = UITraitCollection(traitsFrom: [
+            UITraitCollection(userInterfaceStyle: dark ? .dark : .light),
+            UITraitCollection(accessibilityContrast: raised ? .high : .normal),
+        ])
+        return UIColor(ink).resolvedColor(with: traits)
+    }
+
     static func color(_ role:Role,for theme:PulseUiThemeId)->Color? {
         let day:(Int,Int,Int),night:(Int,Int,Int)
         switch theme {
@@ -1048,6 +1059,34 @@ enum PulseSeasonControl {
             }
             return UIColor(red:channel(rgb >> 16),green:channel(rgb >> 8),blue:channel(rgb),alpha:1)
         })
+    }
+}
+
+/// An engraved identifying silhouette, not a selection indicator or a tappable control.
+struct PulseSeasonImprint: View {
+    let theme: PulseUiThemeId
+    let dark: Bool
+    var body: some View {
+        if let asset = assetName {
+            Image(asset)
+                .renderingMode(.template).resizable().scaledToFit()
+                .padding(2)
+                .foregroundStyle(PulseSeasonControl.color(.action, for: theme) ?? .primary)
+                .background(PulseUiTheme.tokens(for: theme, dark: dark).pageBg.color,
+                            in: RoundedRectangle(cornerRadius: 4, style: .continuous))
+                .environment(\.colorScheme, dark ? .dark : .light)
+                .accessibilityHidden(true).allowsHitTesting(false)
+        }
+    }
+
+    private var assetName: String? {
+        switch theme {
+        case .glass: return "SeasonSealMaple"
+        case .sakura: return "SeasonSealYoshino"
+        case .birch: return "SeasonSealBirch"
+        case .winter: return "SeasonSealRime"
+        default: return nil
+        }
     }
 }
 

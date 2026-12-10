@@ -333,7 +333,7 @@ struct OnboardingView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
-    @State private var glowUp = false
+    private var quietAppearance: Bool { reduceMotion || prefs.reducedMotion || prefs.animationIntensity != .standard }
     /// guards the one-shot ?login= auto-lookup (web deepLinkHandled parity)
     @State private var deepLinkHandled = false
     @State private var protectedMode:Bool?
@@ -360,7 +360,8 @@ struct OnboardingView: View {
     private var amberText: Color { Color(hex: 0xFBBF24) }
 
     private var stepTransition: AnyTransition {
-        .asymmetric(
+        if quietAppearance { return .opacity }
+        return .asymmetric(
             insertion: .move(edge: .trailing).combined(with: .opacity),
             removal: .move(edge: .leading).combined(with: .opacity),
         )
@@ -391,8 +392,8 @@ struct OnboardingView: View {
         VStack(spacing: 10) {
             if modeError {
                 Image(systemName: "exclamationmark.circle")
-                    .font(.title2).foregroundStyle(.red).accessibilityHidden(true)
-            } else if reduceMotion || prefs.reducedMotion {
+                    .font(.title2).foregroundStyle(PulseSeasonControl.color(.danger, for: botanicalTheme) ?? .red).accessibilityHidden(true)
+            } else if quietAppearance {
                 Image(systemName: "lock")
                     .font(.title2).foregroundStyle(onboardingAction).accessibilityHidden(true)
             } else {
@@ -405,6 +406,7 @@ struct OnboardingView: View {
             if modeError {
                 Button("Retry") { modeRetry += 1 }
                     .buttonStyle(.bordered)
+                    .controlSize(.large).frame(minHeight: 44)
                     .tint(onboardingAction)
             }
         }
@@ -442,7 +444,8 @@ struct OnboardingView: View {
             PulseSeasonalBackdrop().ignoresSafeArea()
         )
         .tint(onboardingSeasonal ? onboardingAction : .white)
-        .animation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.87), value: viewModel.step)
+        .environment(\.colorScheme, onboardingSeasonal ? .dark : colorScheme)
+        .animation(quietAppearance ? nil : .spring(response: 0.32, dampingFraction: 0.87), value: viewModel.step)
         .onAppear {
             handleDeepLinkLogin()
         }
@@ -464,31 +467,13 @@ struct OnboardingView: View {
     // ── hero + wordmark ──────────────────────────────────────
 
     private var hero: some View {
-        ZStack {
-            // webgl-glow stand-in: slow emerald breathing behind the illustration
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(
-                    RadialGradient(
-                        colors: [PulseTheme.emberGlowBottom.opacity(glowUp ? 0.85 : 0.45), .clear],
-                        center: .center,
-                        startRadius: 8,
-                        endRadius: 120,
-                    ),
-                )
-            Image("OnboardingHero")
-                .resizable()
-                .scaledToFill()
-                .frame(width: 196, height: 196)
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-                .shadow(color: PulseTheme.emberGlowBottom.opacity(0.15), radius: 12, y: 6)
-        }
-        .frame(width: 196, height: 196)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 3.6).repeatForever(autoreverses: true)) {
-                glowUp = true
-            }
-        }
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        return Image("OnboardingHero")
+            .resizable().scaledToFill().frame(width: 196, height: 196)
+            .clipShape(shape)
+            .overlay(shape.strokeBorder(onboardingAction.opacity(0.38), lineWidth: 1).allowsHitTesting(false))
+            .shadow(color: .black.opacity(0.14), radius: 10, y: 4)
+            .accessibilityHidden(true)
     }
 
     private var wordmark: some View {
@@ -528,17 +513,11 @@ struct OnboardingView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 fieldLabel("Avatar color")
-                HStack(spacing: 0) {
-                    ForEach(SerializerPalette.names.indices, id: \.self) { index in
-                        SwatchCircle(
-                            name: SerializerPalette.names[index],
-                            isSelected: viewModel.color == SerializerPalette.names[index],
-                        ) {
-                            viewModel.color = SerializerPalette.names[index]
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 44), spacing: 4)], spacing: 6) {
+                    ForEach(SerializerPalette.names, id: \.self) { name in
+                        SwatchCircle(name: name, isSelected: viewModel.color == name) {
+                            viewModel.color = name
                             PulseHaptics.tap()
-                        }
-                        if index != SerializerPalette.names.count - 1 {
-                            Spacer(minLength: 0)
                         }
                     }
                 }
@@ -628,9 +607,9 @@ struct OnboardingView: View {
                         noticeLine("3–20 characters: lowercase letters, digits, underscore.", zinc500)
                     } else if isChecking {
                         HStack(spacing: 6) {
-                            ProgressView()
-                                .scaleEffect(0.6)
-                                .frame(width: 14, height: 14)
+                            if !quietAppearance {
+                                ProgressView().controlSize(.small).accessibilityHidden(true)
+                            }
                             Text("Checking @\(trimmedHandle)…")
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(zinc500)
@@ -701,16 +680,16 @@ struct OnboardingView: View {
         botanicalTheme.seasonalAppearance != nil
     }
     private var onboardingAction: Color {
-        onboardingSeasonal ? PulseTheme.emberGlowTop : emerald600
+        PulseSeasonControl.color(.action, for: botanicalTheme) ?? emerald600
     }
     private var onboardingActionInk: Color {
-        onboardingSeasonal ? PulseTheme.emberChrome : .white
+        onboardingSeasonal ? Color(white: 0.06) : .white
     }
 
     private func primaryButton(title: String, icon: String?, enabled: Bool, loading: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                if loading {
+                if loading && !quietAppearance {
                     ProgressView()
                         .controlSize(.mini)
                         .tint(onboardingActionInk)
@@ -740,7 +719,7 @@ struct OnboardingView: View {
             viewModel.loginInstead(onSuccess: complete)
         } label: {
             HStack(spacing: 6) {
-                if viewModel.signingIn {
+                if viewModel.signingIn && !quietAppearance {
                     ProgressView().controlSize(.mini).tint(onboardingAction)
                 } else {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
@@ -752,13 +731,13 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(PulseTheme.emberGlowTop.opacity(0.10)),
+                    .fill(onboardingAction.opacity(0.08)),
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(PulseTheme.emberGlowTop.opacity(0.5), lineWidth: 1),
+                    .strokeBorder(onboardingAction.opacity(0.64), lineWidth: 1),
             )
-            .foregroundStyle(PulseTheme.emberGlowTop)
+            .foregroundStyle(onboardingAction)
         }
         .buttonStyle(PulseButtonStyle())
         .disabled(!viewModel.validName || viewModel.signingIn || viewModel.reclaimCandidate != nil)
@@ -783,7 +762,7 @@ struct OnboardingView: View {
                     viewModel.confirmReclaim(onSuccess: complete)
                 } label: {
                     HStack(spacing: 6) {
-                        if viewModel.confirming {
+                        if viewModel.confirming && !quietAppearance {
                             ProgressView().controlSize(.mini).tint(onboardingActionInk)
                         }
                         Text(viewModel.confirming ? "Signing in…" : "Log in")
@@ -881,6 +860,11 @@ private struct SwatchCircle: View {
     let isSelected: Bool
     let action: () -> Void
 
+    @Environment(\.pulseBotanicalTheme) private var season
+    init(name: String, isSelected: Bool, action: @escaping () -> Void) {
+        self.name = name; self.isSelected = isSelected; self.action = action
+    }
+
     var body: some View {
         Button(action: action) {
             ZStack {
@@ -888,7 +872,8 @@ private struct SwatchCircle: View {
                 if isSelected {
                     Image(systemName: "checkmark")
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.white).frame(width: 18, height: 18)
+                        .background(Color.black.opacity(0.8), in: Circle())
                 }
             }
             .frame(width: 36, height: 36)
@@ -896,14 +881,15 @@ private struct SwatchCircle: View {
                 if isSelected {
                     // web ring-2 ring-emerald-600 ring-offset-2
                     Circle()
-                        .strokeBorder(PulseTheme.emberGlowTop, lineWidth: 2)
+                        .strokeBorder(PulseSeasonControl.color(.action, for: season) ?? PulseTheme.emberGlowTop, lineWidth: 2)
                         .frame(width: 42, height: 42)
                 }
             }
-            .scaleEffect(isSelected ? 1.05 : 1.0)
+            .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(name) avatar")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -918,38 +904,45 @@ private struct PulseOnboardingField: View {
     var onSubmit: (() -> Void)?
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var systemContrast
     @FocusState private var focused: Bool
+    private var strong: Bool { raised || systemContrast == .increased }
+    private var action: Color { PulseSeasonControl.color(.action, for: season) ?? PulseTheme.emberGlowTop }
 
     private var borderColor: Color {
-        if isError { return Color(hex: 0xFBBF24) }
-        if focused { return PulseTheme.emberGlowTop.opacity(0.6) }
-        return Color.white.opacity(0.12)
+        if isError { return PulseSeasonControl.color(.danger, for: season) ?? Color(hex: 0xFBBF24) }
+        if focused { return action }
+        return strong ? .primary : (season.seasonalAppearance != nil ? PulseTheme.emberLabelInk(fallback: .secondary).opacity(0.68) : Color.white.opacity(0.24))
     }
 
     var body: some View {
         HStack(spacing: leadingAt ? 4 : 0) {
             if leadingAt {
                 Text("@")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(Color(hex: 0xA1A1AA))
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.secondary)
             }
             TextField(placeholder, text: $text)
                 .textFieldStyle(.plain)
-                .font(.system(size: 15))
+                .font(.body)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($focused)
                 .onSubmit { onSubmit?() }
         }
         .padding(.horizontal, leadingAt ? 14 : 12)
-        .frame(height: 44)
+        .frame(minHeight: 48)
+        .tint(action)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.white.opacity(0.08)),
+                .fill(season.seasonalAppearance != nil ? PulseTheme.neoCard : Color.white.opacity(0.08)),
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(borderColor, lineWidth: 1),
+                .strokeBorder(borderColor, lineWidth: strong || isError || focused ? 2 : 1)
+                .allowsHitTesting(false),
         )
         .onAppear {
             if autoFocus {
@@ -974,12 +967,40 @@ private extension Color {
 }
 
 
+private struct ProtectedIdentityLinkStyle: ButtonStyle {
+    let ink: Color
+    @Environment(\.isEnabled) private var enabled
+    init(ink: Color) { self.ink = ink }
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.multilineTextAlignment(.leading)
+            .foregroundStyle(ink)
+            .frame(minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+            .opacity(enabled ? (configuration.isPressed ? 0.72 : 1) : 0.50)
+    }
+}
+
 /// Verified onboarding keeps passwords and codes in ephemeral view state.
 @MainActor
 struct AnuxeveProtectedOnboarding: View {
     let session:PulseSession
     let prefs:PulsePrefs
     let onPicked:()->Void
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.accessibilityReduceMotion) private var systemStill
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    private var strong: Bool { raised || systemContrast == .increased }
+    private var actionInk: Color { PulseSeasonControl.color(.action, for: season) ?? .accentColor }
+    private var panel: Color {
+        guard season.seasonalAppearance != nil else { return Color(.secondarySystemGroupedBackground) }
+        let rgb = PulseUiTheme.tokens(for: season, dark: scheme == .dark).panelBg
+        // Opaque, so verification text does not compete with decorative artwork.
+        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
+    }
     private enum Step:String {case identity,credentials,profile,verify,login,reset,resetVerify}
     @State private var step:Step = .identity
     @State private var name=""
@@ -1020,6 +1041,21 @@ struct AnuxeveProtectedOnboarding: View {
     @State private var avatarPicker:PhotosPickerItem?
     @State private var avatarDraft:Data?
     @State private var avatarLoading=false
+    private func credentialStatus(_ message: String, failure: Bool) -> some View {
+        let ink = PulseSeasonControl.color(failure ? .danger : .detail, for: season) ?? (failure ? .red : .primary)
+        return HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Image(systemName: failure ? "exclamationmark.circle" : "info.circle")
+                .foregroundStyle(ink).accessibilityLabel(failure ? "Problem" : "Information")
+            Text(message).font(.footnote).fixedSize(horizontal: false, vertical: true).foregroundStyle(.primary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading).padding(10)
+        .overlay {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(ink.opacity(strong ? 1 : 0.64), lineWidth: strong ? 2 : 1).allowsHitTesting(false)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
     private var heading:String {
         switch step {
         case .identity:return "1 · Your identity"
@@ -1034,8 +1070,8 @@ struct AnuxeveProtectedOnboarding: View {
     var body:some View{
         ScrollView{
             VStack(alignment:.leading,spacing:16){
-                Text("ANUXEVE").font(.title.bold()).foregroundStyle(.teal)
-                Text(heading).font(.title2.weight(.semibold))
+                Text("ANUXEVE").font(.title.bold()).foregroundStyle(actionInk)
+                Text(heading).font(.title2.weight(.semibold)).accessibilityAddTraits(.isHeader)
                 if step == .identity {
                     TextField("Display name",text:$name).textContentType(.name)
                     TextField("Username",text:$username).textInputAutocapitalization(.never).autocorrectionDisabled()
@@ -1058,7 +1094,14 @@ struct AnuxeveProtectedOnboarding: View {
                         PulseAvatar(name:name,color:PulseTheme.color(named:PulseTheme.profileAvatarColors[color]),size:74)
                             .accessibilityLabel("Avatar preview")
                     }
-                    if avatarLoading{ProgressView().accessibilityLabel("Preparing profile photo")}
+                    if avatarLoading {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            if !strong && !systemStill && !prefs.reducedMotion && intensity == .standard {
+                                ProgressView().tint(actionInk).accessibilityHidden(true)
+                            }
+                            Text("Preparing profile photo…").font(.subheadline)
+                        }
+                    }
                     HStack{
                         PhotosPicker(selection:$avatarPicker,matching:.images){Text(avatarDraft==nil ? "Choose photo":"Change photo")}
                             .disabled(work != nil || avatarLoading)
@@ -1082,8 +1125,8 @@ struct AnuxeveProtectedOnboarding: View {
                     TextField("Six-digit email code",text:$code).keyboardType(.numberPad).textContentType(.oneTimeCode).disabled(work != nil)
                     Text("Code expires after 10 minutes.").font(.caption).foregroundStyle(.secondary)
                 }
-                if let notice {Text(notice).font(.footnote).foregroundStyle(.secondary)}
-                if let error {Text(error).font(.footnote).foregroundStyle(.red)}
+                if let notice { credentialStatus(notice, failure: false) }
+                if let error { credentialStatus(error, failure: true) }
                 if step == .resetVerify,recoveryExpired{
                     Text("This code may have expired. Request a new code.").font(.caption).foregroundStyle(.secondary)
                 }
@@ -1091,8 +1134,10 @@ struct AnuxeveProtectedOnboarding: View {
                     Text("Wait before checking another code.").font(.caption).foregroundStyle(.secondary)
                 }
                 Button(action:submit) {
-                    Text(work != nil ? "Working…" : buttonTitle).frame(maxWidth:.infinity,minHeight:44)
-                }.buttonStyle(.borderedProminent)
+                    Text(work != nil ? "Working…" : buttonTitle)
+                        .foregroundStyle(season.seasonalAppearance != nil && scheme == .dark ? Color(white: 0.06) : .white)
+                        .frame(maxWidth:.infinity,minHeight:44)
+                }.buttonStyle(.borderedProminent).tint(actionInk)
                     .disabled(work != nil || (step == .reset && recoveryWaiting) || (step == .resetVerify && (recoveryExpired || recoveryVerifyWaiting)))
                 Group{
                     switch step{
@@ -1109,13 +1154,19 @@ struct AnuxeveProtectedOnboarding: View {
                         Button("Back to sign in"){go(.login)}
                     default:Button("Back to sign in"){go(.login)}
                     }
-                }.buttonStyle(.borderless).disabled(work != nil)
+                }.buttonStyle(ProtectedIdentityLinkStyle(ink: actionInk)).disabled(work != nil)
                 AnuxeveLegalLinks(gateway: PulseEndpoints.gatewayBase)
                 if recoveryWaiting && (step == .reset || step == .resetVerify){
                     Text("Wait briefly before requesting another code.").font(.caption).foregroundStyle(.secondary)
                 }
-            }.textFieldStyle(.roundedBorder).padding(24).frame(maxWidth:500)
-            .frame(maxWidth:.infinity)
+            }
+            .textFieldStyle(.roundedBorder).padding(16)
+            .background(panel, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .padding(12).frame(maxWidth: 536).frame(maxWidth: .infinity)
+        }
+        .tint(actionInk)
+        .background {
+            if season.seasonalAppearance != nil { PulseSeasonalBackdrop(dark: scheme == .dark).ignoresSafeArea() }
         }
         .task(id:avatarPicker){if let item=avatarPicker{await prepareAvatar(item)}}
         .onChange(of:step){_,next in if next != .profile {avatarPicker=nil;avatarLoading=false}}

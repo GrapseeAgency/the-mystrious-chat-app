@@ -1296,16 +1296,7 @@ fun ChatRoomScreen(
                 exit = fadeOut() + scaleOut(targetScale = 0.9f),
                 modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
             ) {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.errorContainer,
-                ) {
-                    Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(state.error ?: "", color = MaterialTheme.colorScheme.onErrorContainer, style = MaterialTheme.typography.bodySmall)
-                        Spacer(Modifier.width(10.dp))
-                        TextButton(onClick = viewModel::retry) { Text("Retry") }
-                    }
-                }
+                app.pulse.ui.PulseRecoveryNotice(state.error.orEmpty(), "Retry", viewModel::retry)
             }
 
             // Wave 0 offline core - pending outbox state is honest, neutral,
@@ -2926,91 +2917,94 @@ private fun AttachSheet(
     onIncognito: (() -> Unit)?,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
-        SheetAction(PulseIcons.ImageIcon, "Photo", onPhoto)
-        SheetAction(PulseIcons.ImageIcon, "GIF from device", onGif)
-        SheetAction(PulseIcons.Paperclip,"Audio file",onAudio)
-        // D30 - take a full-resolution shot with the system camera app; the
-        // file flows through the same ≤1280px JPEG upload path as "Photo".
-        SheetAction(PulseIcons.Camera, "Camera", onCamera)
-        SheetAction(PulseIcons.File, "Document", onDocument)
-        // R1-W2F F-MD-07 - wire kind whitelist carries "location" with the
-        // payload blob {lat,lng,label} (web/iOS parity).
-        SheetAction(PulseIcons.MapPin, "Location", onLocation, tint = PulsePalette.Emerald)
-        SheetAction(PulseIcons.Poll, "Poll", onPoll, tint = PulsePalette.Emerald)
-        // ── Wave 7 palette (web chat-room.tsx:2519-2634 order) ──
-        SheetAction(PulseIcons.Pencil, "Whiteboard", onWhiteboard)
-        SheetAction(PulseIcons.Gift, "Red packet", onRedPacket)
-        SheetAction(PulseIcons.Calendar, "Events", onEvents)
-        SheetAction(PulseIcons.Gamepad, "Game", onGame)
-        SheetAction(PulseIcons.Trophy, "Tournament", onTournament)
-        SheetAction(PulseIcons.Columns, "Kanban", onKanban)
+        val seasonal = app.pulse.ui.LocalPulseUiTheme.current.isSeasonal
+        val expressive = if (seasonal) MaterialTheme.colorScheme.secondary else PulsePalette.Violet
+        val connectionInk = if (seasonal) MaterialTheme.colorScheme.primary else PulsePalette.Emerald
+        // The final rows must remain reachable with a half sheet, landscape, or the largest text.
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            SheetAction(PulseIcons.ImageIcon, "Photo", onPhoto)
+            SheetAction(PulseIcons.ImageIcon, "GIF from device", onGif)
+            SheetAction(PulseIcons.Paperclip,"Audio file",onAudio)
+            // D30 - take a full-resolution shot with the system camera app; the
+            // file flows through the same ≤1280px JPEG upload path as "Photo".
+            SheetAction(PulseIcons.Camera, "Camera", onCamera)
+            SheetAction(PulseIcons.File, "Document", onDocument)
+            // R1-W2F F-MD-07 - wire kind whitelist carries "location" with the
+            // payload blob {lat,lng,label} (web/iOS parity).
+            SheetAction(PulseIcons.MapPin, "Location", onLocation, tint = connectionInk)
+            SheetAction(PulseIcons.Poll, "Poll", onPoll, tint = connectionInk)
+            // ── Wave 7 palette (web chat-room.tsx:2519-2634 order) ──
+            SheetAction(PulseIcons.Pencil, "Whiteboard", onWhiteboard)
+            SheetAction(PulseIcons.Gift, "Red packet", onRedPacket)
+            SheetAction(PulseIcons.Calendar, "Events", onEvents)
+            SheetAction(PulseIcons.Gamepad, "Game", onGame)
+            SheetAction(PulseIcons.Trophy, "Tournament", onTournament)
+            SheetAction(PulseIcons.Columns, "Kanban", onKanban)
 
-        // ── R4-B item 2 - Express (web tray group verbatim label) ──
-        Text(
-            "EXPRESS",
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 2.dp),
-        )
-        // Effects submenu - the web tray's inline effect chips
-        // (chat-room.tsx:4992-5025): confetti | lasers | echo | sparkles,
-        // each routing into the SAME outcome machine as the /effects slash.
-        if (effectsOpen) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                listOf("confetti", "lasers", "echo", "sparkles").forEach { effect ->
-                    Surface(
-                        shape = RoundedCornerShape(999.dp),
-                        color = PulsePalette.Violet.copy(alpha = 0.12f),
-                        border = androidx.compose.foundation.BorderStroke(1.dp, PulsePalette.Violet.copy(alpha = 0.25f)),
-                        modifier = Modifier
-                            .weight(1f)
-                            .semantics { contentDescription = "Send with the $effect effect" },
-                    ) {
-                        Row(
-                            Modifier
-                                .clickable(onClick = { onPickEffect(effect) })
-                                .padding(horizontal = 6.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            Icon(
-                                PulseIcons.Sparkle,
-                                contentDescription = null,
-                                tint = PulsePalette.Violet,
-                                modifier = Modifier.size(13.dp),
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Text(
-                                effect,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = PulsePalette.Violet,
-                                maxLines = 1,
-                            )
+            // ── R4-B item 2 - Express (web tray group verbatim label) ──
+            Text(
+                "EXPRESS",
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 24.dp, top = 8.dp, bottom = 2.dp),
+            )
+            // Effects submenu - the web tray's inline effect chips
+            // (chat-room.tsx:4992-5025): confetti | lasers | echo | sparkles,
+            // each routing into the SAME outcome machine as the /effects slash.
+            if (effectsOpen) {
+                androidx.compose.foundation.layout.BoxWithConstraints(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                ) {
+                    val chipWidth = with(LocalDensity.current) { 58.sp.toDp() } + 32.dp
+                    val columns = when {
+                        maxWidth >= chipWidth * 4 + 24.dp -> 4
+                        maxWidth >= chipWidth * 2 + 8.dp -> 2
+                        else -> 1
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("confetti", "lasers", "echo", "sparkles").chunked(columns).forEach { line ->
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                line.forEach { effect ->
+                                    Surface(
+                                        shape = RoundedCornerShape(18.dp),
+                                        color = expressive.copy(alpha = .09f),
+                                        border = androidx.compose.foundation.BorderStroke(1.dp, expressive.copy(alpha = .46f)),
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        Row(
+                                            Modifier.clickable(role = Role.Button, onClickLabel = "Use the $effect effect",
+                                                onClick = { onPickEffect(effect) })
+                                                .heightIn(min = 48.dp).padding(horizontal = 6.dp, vertical = 4.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.Center,
+                                        ) {
+                                            Icon(PulseIcons.Sparkle, contentDescription = null,
+                                                tint = expressive, modifier = Modifier.size(13.dp))
+                                            Spacer(Modifier.width(4.dp))
+                                            Text(effect, style = MaterialTheme.typography.labelLarge, color = expressive)
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
+                SheetAction(PulseIcons.Sparkle, "Magic Gesture", { onPickEffect("magic") }, tint = expressive)
+                SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = expressive)
             }
-            SheetAction(PulseIcons.Sparkle, "Magic Gesture", { onPickEffect("magic") }, tint = PulsePalette.Violet)
-            SheetAction(PulseIcons.Sparkle, "Explosive letters", { onPickEffect("explosive") }, tint = PulsePalette.Violet)
+            if (whisperAvailable) SheetAction(PulseIcons.PaperPlane, "Whisperline · private note", { onPickEffect("whisperline") }, tint = expressive)
+            SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = expressive)
+            SheetAction(PulseIcons.Sparkle, "Reaction objects", onReactionObjects, tint = expressive)
+            SheetAction(PulseIcons.Smile, "Stickers", onStickers)
+            SheetAction(PulseIcons.PaperPlane, "Schedule send", onScheduleSend)
+            SheetAction(PulseIcons.Calendar, "Scheduled sends", onScheduledSends)
+            if (onIncognito != null) {
+                SheetAction(PulseIcons.EyeOff, "Incognito", onIncognito, tint = connectionInk)
+            }
+            Spacer(Modifier.height(28.dp))
         }
-        if (whisperAvailable) SheetAction(PulseIcons.PaperPlane, "Whisperline · private note", { onPickEffect("whisperline") }, tint = PulsePalette.Violet)
-        SheetAction(PulseIcons.Sparkle, "Effects", onToggleEffects, tint = PulsePalette.Violet)
-        SheetAction(PulseIcons.Sparkle, "Reaction objects", onReactionObjects, tint = PulsePalette.Violet)
-        SheetAction(PulseIcons.Smile, "Stickers", onStickers)
-        SheetAction(PulseIcons.PaperPlane, "Schedule send", onScheduleSend)
-        SheetAction(PulseIcons.Calendar, "Scheduled sends", onScheduledSends)
-        if (onIncognito != null) {
-            SheetAction(PulseIcons.EyeOff, "Incognito", onIncognito, tint = PulsePalette.Emerald)
-        }
-        Spacer(Modifier.height(28.dp))
     }
 }
 
@@ -3329,27 +3323,7 @@ private fun StagedMediaCard(
                     if (staged.intendedReplyId != null) Text("Replies to the selected message",
                         style = MaterialTheme.typography.labelSmall)
                     when {
-                        staged.error != null -> Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                staged.error,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = PulsePalette.Rose,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f, fill = false),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                "Retry",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .clickable(onClick = onRetry)
-                                    .padding(horizontal = 6.dp, vertical = 2.dp),
-                            )
-                        }
+                        staged.error != null -> app.pulse.ui.PulseRecoveryNotice(staged.error, "Retry attachment", onRetry)
                         staged.uploading || staged.sending -> Row(verticalAlignment = Alignment.CenterVertically) {
                             CircularProgressIndicator(modifier = Modifier.size(11.dp), strokeWidth = 1.6.dp, color = MaterialTheme.colorScheme.primary)
                             Spacer(Modifier.width(6.dp))

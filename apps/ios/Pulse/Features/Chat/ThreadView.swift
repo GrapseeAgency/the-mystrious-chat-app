@@ -46,6 +46,7 @@ struct ThreadView: View {
     @State private var readOwner: PulseReadSurfaces.Owner?
     let readAuthority: PulseReadAuthority
     @Environment(\.scenePhase) private var readScenePhase
+    @Environment(\.pulseBotanicalTheme) private var threadTheme
     @StateObject private var privacyEvidence = PulseRoomPrivacyEvidence()
     @State private var privacyReadTicket = UUID()
     @State private var privacyRefresh = PulseCoalescedRefresh()
@@ -1441,7 +1442,8 @@ struct ThreadView: View {
     }
 
     private var composer: some View {
-        PulseAdaptiveComposerRow {
+        let action = PulseSeasonControl.color(.action, for: threadTheme)
+        return PulseAdaptiveComposerRow {
             HStack(spacing: 4) {
                 if attachmentParked {
                     Button {
@@ -1471,7 +1473,8 @@ struct ThreadView: View {
                 placeholder: "Reply in thread", session: session, accessibilityInputName: "Reply")
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color(.secondarySystemBackground)))
+                .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(threadTheme.seasonalAppearance == nil ? Color(.secondarySystemBackground) : PulseTheme.neoCard))
                 .disabled(draftJournal == nil || draftSession != session.sessionGeneration)
         } trailing: {
             Button {
@@ -1481,7 +1484,8 @@ struct ThreadView: View {
                 Image(systemName: "arrow.up.circle.fill")
                     .font(.system(size: 32))
                     .frame(width: 44, height: 44).contentShape(Rectangle())
-                    .foregroundStyle(canSend ? AnyShapeStyle(PulseTheme.gradient(named: "emerald")) : AnyShapeStyle(Color.secondary.opacity(0.4)))
+                    .foregroundStyle(canSend ? (action.map { AnyShapeStyle($0) } ?? AnyShapeStyle(PulseTheme.gradient(named: "emerald")))
+                                             : AnyShapeStyle(Color.secondary.opacity(0.4)))
             }
             .buttonStyle(PulseButtonStyle())
             .accessibilityLabel("Send reply")
@@ -1511,20 +1515,10 @@ struct ThreadView: View {
     }
 
     private func errorStrip(_ text: String) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "exclamationmark.triangle.fill")
-            Text(text).font(.footnote).lineLimit(2)
-            Spacer()
-            Button("Retry") { Task { await load() } }
-                .font(.footnote.weight(.semibold))
-            Button("Dismiss") { errorText = nil }
-                .font(.footnote.weight(.semibold))
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(.regularMaterial))
-        .padding(.horizontal, 12)
-        .padding(.bottom, 4)
+        PulseRecoveryNotice(message: text, onAction: { Task { await load() } }, onDismiss: { errorText = nil })
+            .padding(.horizontal, 12).padding(.bottom, 4)
     }
+
 }
 
 

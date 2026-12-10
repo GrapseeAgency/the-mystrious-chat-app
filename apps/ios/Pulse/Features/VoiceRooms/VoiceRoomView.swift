@@ -67,23 +67,10 @@ struct VoiceRoomView: View {
     }
 
     private func micIssueStrip(_ issue: String) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(PulseTheme.amber)
-            Text(issue)
-                .font(.footnote)
-                .foregroundStyle(PulseTheme.textPrimary)
-            Spacer()
-            Button("Try again") {
-                PulseHaptics.tap()
-                Task { await model.retryMicAccess() }
-            }
-            .font(.footnote.weight(.semibold))
-            .accessibilityLabel("Retry microphone access")
-        }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(PulseTheme.chipFill))
-        .accessibilityElement(children: .combine)
+        PulseRecoveryNotice(message: issue, actionLabel: "Retry microphone access", onAction: {
+            PulseHaptics.tap()
+            Task { await model.retryMicAccess() }
+        })
     }
 
     // roster tiles (VR-2)
@@ -209,11 +196,7 @@ struct VoiceRoomView: View {
                         model.joinVoice(conversationId: conversationId)
                     } label: {
                         Text("Try again")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Capsule().fill(PulseTheme.rose500))
+                            .modifier(VoiceRoomAdmissionAction(retryTint: true))
                     }
                     .buttonStyle(PulseButtonStyle())
                     .accessibilityLabel("Try joining the voice room again")
@@ -232,11 +215,7 @@ struct VoiceRoomView: View {
                     model.joinVoice(conversationId: conversationId)
                 } label: {
                     Label("Join voice room", systemImage: "waveform")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 13)
-                        .background(Capsule().fill(PulseTheme.brandGradient))
+                        .modifier(VoiceRoomAdmissionAction())
                 }
                 .buttonStyle(PulseButtonStyle())
                 .accessibilityLabel("Join voice room")

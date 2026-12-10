@@ -301,66 +301,91 @@ struct GlassSheen: View {
     }
 }
 
-/// One row of the chats loading skeleton - 48pt circle + two shimmer bars.
-struct RowSkeletonView: View {
-    @State private var shimmering = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(shimmerFill)
-                .frame(width: 48, height: 48)
-            VStack(alignment: .leading, spacing: 8) {
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(shimmerFill)
-                    .frame(width: 120, height: 14)
-                RoundedRectangle(cornerRadius: 4)
-                    .fill(shimmerFill)
-                    .frame(width: 220, height: 12)
+/// Decorative chrome only. No room, call, timer or delivery state may be derived from this phase.
+private struct PulseChromeAmbientPhase<Content:View>:View {
+    let period:Double
+    @ViewBuilder var content:(Double?)->Content
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceMotion) private var systemStill
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @AppStorage(PulsePrefs.reducedMotionKey) private var appStill=false
+    var body:some View {
+        if phase == .active && !systemStill && !appStill && !raised && contrast != .increased && intensity == .standard {
+            TimelineView(.animation(minimumInterval:1.0/20)) { clock in
+                content(clock.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy:period)/period)
             }
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
-                shimmering = true
-            }
-        }
+        } else {content(nil)}
     }
+}
 
-    private var shimmerFill: Color {
-        Color.white.opacity(shimmering ? 0.08 : 0.16)
+/// One clock for the entire visible loading rail. Its artwork never represents real people
+/// or estimated progress; VoiceOver receives the actual state once for the whole group.
+struct PulseConversationLoadingRows:View {
+    let count:Int
+    let title:String
+    var darkSurface:Bool?=nil
+    @ScaledMetric(relativeTo:.body) private var band:CGFloat=66
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.layoutDirection) private var direction
+    private var total:Int {min(8,max(0,count))}
+    private var rowHeight:CGFloat {min(94,max(66,band))}
+    private var strong:Bool {raised || contrast == .increased}
+    var body:some View {
+        PulseChromeAmbientPhase(period:2) { value in
+            marks(sweep:value.map{CGFloat($0)*2.1-0.55})
+        }
+        .frame(maxWidth:.infinity).frame(height:rowHeight*CGFloat(total))
+        .accessibilityElement(children:.ignore).accessibilityLabel(Text(title))
+        .allowsHitTesting(false)
+    }
+    private func marks(sweep:CGFloat?)->some View {
+        let base=(PulseSeasonControl.color(.alternate,for:season) ?? Color.secondary).opacity(strong ? 0.54 : 0.24)
+        let light=(PulseSeasonControl.color(.detail,for:season) ?? Color.secondary).opacity(0.38)
+        let rtl=direction == .rightToLeft
+        return Canvas { context,size in
+            guard total>0,size.width>0,size.height>0 else{return}
+            let row=size.height/CGFloat(total), r=min(23,min(row*0.34,size.width*0.15))
+            let margin=min(12,size.width*0.06), start=margin+2*r+min(12,size.width*0.04)
+            let room=max(0,size.width-start-margin)
+            let ink:GraphicsContext.Shading
+            if let sweep {
+                let x=(rtl ? 1-sweep:sweep)*size.width
+                ink = .linearGradient(Gradient(colors:[base,light,base]),
+                    startPoint:CGPoint(x:x-0.32*size.width,y:0),endPoint:CGPoint(x:x+0.32*size.width,y:size.height*0.22))
+            } else {ink = .color(base)}
+            for index in 0..<total {
+                let cy=(CGFloat(index)+0.5)*row,cx=rtl ? size.width-margin-r:margin+r
+                context.fill(Path(ellipseIn:CGRect(x:cx-r,y:cy-r,width:2*r,height:2*r)),with:ink)
+                func rule(_ fraction:CGFloat,_ y:CGFloat,_ height:CGFloat) {
+                    let w=room*fraction
+                    guard w>0 else{return}
+                    let x=rtl ? size.width-start-w:start
+                    context.fill(Path(roundedRect:CGRect(x:x,y:y,width:w,height:height),cornerRadius:height/2),with:ink)
+                }
+                rule(index%3==1 ? 0.43:0.54,cy-row*0.17,row*0.13)
+                rule(index%3==2 ? 0.61:0.79,cy+row*0.045,row*0.105)
+            }
+        }.environment(\.colorScheme,(darkSurface ?? (scheme == .dark)) ? .dark:.light)
     }
 }
 
 /// Pulsing ember presence halo behind online DM avatars (web PresenceGlow).
 struct PresenceHalo: View {
-    @State private var pulsing = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        Group {
-            if reduceMotion {
-                Circle()
-                    .strokeBorder(PulseTheme.emberOnline.opacity(0.5), lineWidth: 2)
-                    .padding(-3)
-            } else {
-                Circle()
-                    .strokeBorder(PulseTheme.emberOnline.opacity(pulsing ? 0.18 : 0.60), lineWidth: 2)
-                    .padding(-3)
-                    .scaleEffect(pulsing ? 1.14 : 1.0)
-                    .shadow(color: PulseTheme.emberGlowBottom.opacity(0.35), radius: 7)
-                    .onAppear {
-                        withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
-                            pulsing = true
-                        }
-                    }
-            }
-        }
-        .allowsHitTesting(false)
+        PulseChromeAmbientPhase(period:2.2) { value in
+            // Color continues to mean online even when the halo is still.
+            let wave=value.map{ (1-cos($0*2*Double.pi))/2 } ?? 0
+            Circle()
+                .strokeBorder(PulseTheme.emberOnline.opacity(value==nil ? 0.5 : 0.57-wave*0.32),lineWidth:2)
+                .padding(-3)
+                .scaleEffect(1+CGFloat(wave)*0.08)
+                .accessibilityHidden(true)
+        }.allowsHitTesting(false)
     }
 }
 
@@ -671,4 +696,90 @@ struct ActivityShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
+
+
+/// A notice owns no request state: only the caller can retry its original operation.
+struct PulseRecoveryNotice: View {
+    let message: String
+    var actionLabel: LocalizedStringKey = "Retry"
+    var pinnedDark = false
+    let onAction: () -> Void
+    var onDismiss: (() -> Void)? = nil
+
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var systemContrast
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    init(message: String, actionLabel: LocalizedStringKey = "Retry", pinnedDark: Bool = false,
+         onAction: @escaping () -> Void, onDismiss: (() -> Void)? = nil) {
+        self.message = message
+        self.actionLabel = actionLabel
+        self.pinnedDark = pinnedDark
+        self.onAction = onAction
+        self.onDismiss = onDismiss
+    }
+
+    private var dark: Bool { pinnedDark || scheme == .dark }
+    private var signal: Color {
+        PulseSeasonControl.color(.danger, for: theme) ??
+            (dark ? Color(red: 1, green: 0.70, blue: 0.75) : Color(red: 0.55, green: 0.13, blue: 0.22))
+    }
+    private var actionInk: Color {
+        PulseSeasonControl.color(.action, for: theme) ?? .primary
+    }
+
+    private var retryButton: some View {
+        Button(action: onAction) {
+            Text(actionLabel).multilineTextAlignment(.leading)
+                .frame(minWidth: 44, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+        }
+        .foregroundStyle(actionInk)
+    }
+
+    @ViewBuilder private var dismissButton: some View {
+        if let onDismiss {
+            Button(action: onDismiss) {
+                Text("Dismiss").frame(minWidth: 44, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+            }
+            .foregroundStyle(Color.primary)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "exclamationmark.circle.fill")
+                    .foregroundStyle(signal).accessibilityHidden(true)
+                Text(message)
+                    .font(.footnote).foregroundStyle(Color.primary)
+                    .fixedSize(horizontal: false, vertical: true).layoutPriority(1)
+            }
+            if textSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 0) { retryButton; dismissButton }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 20) { retryButton; dismissButton }.fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 0) { retryButton; dismissButton }
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .font(.footnote.weight(.semibold))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12).padding(.top, 10).padding(.bottom, 2)
+        .background {
+            let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+            let high = raised || systemContrast == .increased
+            let plate = theme.seasonalAppearance != nil
+                ? PulseUiTheme.tokens(for: theme, dark: dark).pageBg.color : Color(UIColor.secondarySystemBackground)
+            // Opaque over any personal wallpaper or media; signal isn't carried by color alone.
+            shape.fill(plate)
+            shape.strokeBorder(signal.opacity(high ? 1 : 0.46), lineWidth: high ? 2 : 1)
+        }
+        .environment(\.colorScheme, dark ? .dark : .light)
+        .accessibilityElement(children: .contain)
+    }
 }

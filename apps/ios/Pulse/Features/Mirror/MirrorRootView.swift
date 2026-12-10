@@ -119,6 +119,11 @@ extension MirrorProfileRow {
 
 @MainActor
 final class MirrorViewModel: ObservableObject {
+    enum HomeInboxAvailability: Equatable { case awaiting, confirmed, unavailable }
+    @Published private(set) var homeInboxAvailability: HomeInboxAvailability = .awaiting
+    @Published private(set) var homeRetryPending = false
+    // A later signed, committed snapshot outranks any older network error.
+    private var inboxProofRevision: UInt64 = 0
     @Published var rows: [MirrorRow] = []
     @Published var archivedRows: [MirrorRow] = []
     @Published var profile: MirrorProfileRow?
@@ -222,6 +227,7 @@ final class MirrorViewModel: ObservableObject {
         badgeSession = session
         if statsSession != session.sessionGeneration || client?.userId != session.api.userId ||
             client?.baseURL != session.api.baseURL || client?.authToken != session.api.authToken || store !== session.store {
+            inbox = []; rows = []; archivedRows = []
             profile = nil; stats = nil; coins = nil
             statsNextRead = .distantPast
         }
@@ -265,10 +271,14 @@ final class MirrorViewModel: ObservableObject {
         expiryTimer?.invalidate(); expiryTimer = nil
         refreshRevision &+= 1
         inboxRequestID = nil; inboxRefreshQueued = false
+        homeRetryPending = false; homeInboxAvailability = .awaiting
+        inboxProofRevision &+= 1
     }
 
     private func acceptCanonicalInbox(_ rooms: [WireConversationSummary], viewerId: String) {
-        // The shared store ordered the commit before this synchronous publication.
+        // This callback only receives the signed store's committed server snapshot, not the cache seed.
+        inboxProofRevision &+= 1
+        if homeInboxAvailability != .confirmed { homeInboxAvailability = .confirmed }
         inbox = rooms
         projectInbox(viewerId: viewerId)
     }
@@ -300,8 +310,16 @@ final class MirrorViewModel: ObservableObject {
         try? store?.upsert(conversations: [conversation.toDomain()])
     }
 
-    func refresh() {
-        guard let session = badgeSession, session.ready, session.store != nil,
+    func retryHomeInbox() {
+        guard homeInboxAvailability == .unavailable, !homeRetryPending,
+              badgeSession?.isForeground == true else { return }
+        // Explicit chat retry never starts an unrelated profile/stats refresh.
+        if inboxRequestID != nil { homeRetryPending = true; return }
+        refresh(inboxOnly: true)
+    }
+
+    func refresh(inboxOnly: Bool = false) {
+        guard let session = badgeSession, session.ready, session.isForeground, session.store != nil,
               session.api.authToken?.isEmpty == false else { return }
         guard let client, let store, let statsEpoch = statsSession,
               session.ownsSignedRoomRead(client, generation: statsEpoch, store: store) else {
@@ -312,8 +330,13 @@ final class MirrorViewModel: ObservableObject {
         }
         // Polling must not continually invalidate a request on a slow network.
         // Explicit refreshes while one runs retain a trailing fetch instead.
-        guard inboxRequestID == nil else { inboxRefreshQueued = true; return }
+        guard inboxRequestID == nil else {
+            if !inboxOnly { inboxRefreshQueued = true }
+            return
+        }
         let requestID = UUID(); inboxRequestID = requestID
+        if inboxOnly { homeRetryPending = true }
+        let precedingProof = inboxProofRevision
         refreshRevision &+= 1
         let revision = refreshRevision
         Task { @MainActor in
@@ -325,12 +348,15 @@ final class MirrorViewModel: ObservableObject {
             // R64 web parity: the main list EXCLUDES archived chats
             let page = try? await session.refreshCanonicalInbox(client: client, epoch: statsEpoch, store: store)
             guard inboxRequestID == requestID else { return }
-            inboxRequestID = nil
+            inboxRequestID = nil; homeRetryPending = false
             let trailing = inboxRefreshQueued; inboxRefreshQueued = false
-            guard ownsScope() else { return }
-            if let page, revision == refreshRevision { acceptCanonicalInbox(page, viewerId: client.userId) }
+            guard ownsScope(), session.isForeground else { return }
+            if revision == refreshRevision, precedingProof == inboxProofRevision {
+                if let page { acceptCanonicalInbox(page, viewerId: client.userId) }
+                else { homeInboxAvailability = .unavailable }
+            }
             if trailing { refresh(); return }
-            guard ownsScope(), revision == refreshRevision else { return }
+            guard !inboxOnly, ownsScope(), revision == refreshRevision else { return }
             // profile row (tolerant subset), stats, coins
             // Keep the endpoint and credential in the SAME captured API client.
             // Never attach an old client's bearer to the global, mutable gateway.
@@ -695,9 +721,26 @@ struct MirrorHomeView: View {
                             .onLongPressGesture(minimumDuration: 0.45) { optionsRow = row }
                     }
                     if visibleRows.isEmpty {
-                        emptyInboxPanel
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 18)
+                        Group {
+                            switch model.homeInboxAvailability {
+                            case .awaiting:
+                                PulseConversationLoadingRows(count: 4, title: "Checking conversations", darkSurface: true)
+                            case .unavailable:
+                                if model.homeRetryPending {
+                                    Text("Checking conversations…").font(.subheadline).foregroundStyle(MirrorArt.text)
+                                        .frame(maxWidth: .infinity, minHeight: 48)
+                                } else {
+                                    PulseRecoveryNotice(message: model.rows.isEmpty
+                                                        ? "Couldn’t confirm whether there are any conversations."
+                                                        : "Couldn’t refresh. Only saved conversations are shown.",
+                                                        actionLabel: "Retry conversations", pinnedDark: true,
+                                                        onAction: { model.retryHomeInbox() })
+                                }
+                            case .confirmed:
+                                emptyInboxPanel
+                            }
+                        }
+                        .padding(.horizontal, 16).padding(.vertical, 18)
                     }
                 }
                 .frame(maxWidth: 560)
@@ -2743,7 +2786,8 @@ struct MirrorRoomView: View {
                         PulseComposerInput(text: Binding(get: { draft }, set: { draft = $0 }),
                             focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                             placeholder: "Type here", session: session,
-                            textColor: UIColor(foreground), placeholderColor: UIColor(secondary), font: .systemFont(ofSize: 15))
+                            textColor: UIColor(foreground), placeholderColor: UIColor(secondary), font: .systemFont(ofSize: 15),
+                            darkSurface: true)
                             .padding(.horizontal, 4).padding(.vertical, 6)
                         Button { requestMirrorCamera() } label: {
                             Image(systemName: "camera").font(.system(size: 17)).foregroundColor(secondary)
@@ -4313,27 +4357,9 @@ struct MirrorRoomView: View {
     }
 
     private func roomReloadNotice(_ message: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label {
-                Text(message)
-                    .foregroundStyle(MirrorArt.text)
-            } icon: {
-                Image(systemName: "exclamationmark.circle")
-                    .foregroundStyle(.orange)
-                    .accessibilityHidden(true)
-            }
-            .font(.footnote)
-            Button { refreshRevision &+= 1 } label: {
-                Label("Retry loading messages", systemImage: "arrow.clockwise")
-                    .font(.footnote.weight(.semibold))
-                    .frame(minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .modifier(PulseBotanicalPanelChrome())
-        .padding(.horizontal, 8)
-        .padding(.vertical, 4)
+        PulseRecoveryNotice(message: message, actionLabel: "Retry loading messages", pinnedDark: true,
+                            onAction: { refreshRevision &+= 1 })
+            .padding(.horizontal, 8).padding(.vertical, 4)
     }
 
     private func beginMirrorRich(_ kind: MirrorRoomSheet) {

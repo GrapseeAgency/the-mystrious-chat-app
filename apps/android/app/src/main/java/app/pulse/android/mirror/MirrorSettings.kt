@@ -1076,7 +1076,10 @@ private fun ThemeMaterialPreview(theme: PulseUiTheme) {
             .then(botanicalSurface(theme, base, dark = true, preview = true))
             .border(1.dp, theme.accentDark.copy(alpha = 0.45f), shape),
     ) {
-        Box(
+        if (theme.isSeasonal) {
+            app.pulse.ui.PulseSeasonImprint(theme,
+                Modifier.align(Alignment.CenterEnd).padding(end = 3.dp).size(25.dp))
+        } else Box(
             Modifier.align(Alignment.BottomStart).padding(5.dp).size(width = 14.dp, height = 4.dp)
                 .clip(CircleShape)
                 .background(Brush.horizontalGradient(listOf(theme.accentDark, theme.accent2Dark))),
