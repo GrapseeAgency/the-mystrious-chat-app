@@ -1,0 +1,6 @@
+<resources>
+    <string name="clear_review_disk">Last measured on disk: %1$s</string>
+    <string name="clear_review_memory">Last measured in memory: %1$s</string>
+    <string name="clear_review_changes">Cache usage can change while you review. These are not guaranteed savings.</string>
+    <string name="clear_review_keep">Keep cache</string>
+</resources>
