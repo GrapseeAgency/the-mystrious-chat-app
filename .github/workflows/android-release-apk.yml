@@ -49,6 +49,7 @@ jobs:
           "$tools/aapt2" dump badging "$apk" > _apk/badging.txt
           if [[ "$OFFLINE_DEMO" == true ]]; then
             grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt
+            grep -Fq "sdkVersion:'23'" _apk/badging.txt
             if grep -Fq "uses-permission: name='android.permission.INTERNET'" _apk/badging.txt; then
               echo 'Offline demo unexpectedly has Internet permission' >&2
               exit 1
