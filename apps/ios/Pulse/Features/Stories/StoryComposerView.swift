@@ -206,31 +206,11 @@ struct StoryComposerView: View {
                             Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
                                 ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
                             }.pickerStyle(.segmented).disabled(cs.posting || cs.uploading).accessibilityLabel("Photo sticker")
-                            if photoSticker != .none{
-                                VStack(alignment:.leading,spacing:4){
-                                    Text("Sticker placement").font(.caption.bold())
-                                    if let source = originalPhoto, let draft = draftPhoto, let scope = draftScope {
-                                        let filter = photoFilter
-                                        StoryStickerPlacementEditor(sticker: photoSticker.rawValue, placement: placementDraft,
-                                            enabled: scenePhase == .active && !cs.posting && !cs.uploading && !pickerPresent,
-                                            loadUnstampedPhoto: { try StoryPhotoFilter.render(source, filter, .none, .init()) },
-                                            move: { next in
-                                                guard draftScope == scope, draftPhoto?.uploadKey == draft.uploadKey,
-                                                      cs.mode == .photo, scenePhase == .active, !pickerPresent,
-                                                      !cs.posting, !cs.uploading else { return }
-                                                placementDraft = next
-                                            })
-                                            .id(draft.uploadKey)
-                                    }
-                                    HStack{Text("Horizontal").font(.caption);Slider(value:$placementDraft.x,in:0...1).accessibilityLabel("Horizontal")}
-                                    HStack{Text("Vertical").font(.caption);Slider(value:$placementDraft.y,in:0...1).accessibilityLabel("Vertical")}
-                                    HStack{Text("Size").font(.caption);Slider(value:$placementDraft.size,in:0.04...0.18).accessibilityLabel("Size")}
-                                    HStack{Button("Reset"){placementDraft=StoryStickerPlacement()}.buttonStyle(.bordered);Button("Apply"){applyFilter(photoFilter,sticker:photoSticker,requested:placementDraft)}.buttonStyle(.borderedProminent).disabled(!hasPendingStickerPlacement)}
-                                    if hasPendingStickerPlacement {
-                                        Text("Apply or undo your placement changes before posting.").font(.caption)
-                                        Button("Undo changes") { placementDraft = placement }.buttonStyle(.bordered)
-                                    }
-                                }.disabled(cs.posting||cs.uploading)
+                            if photoSticker != .none, let source = originalPhoto, let draft = draftPhoto,
+                               let scope = draftScope, draft.ownerEpoch == scope.epoch, draft.gateway == scope.gateway {
+                                stickerPlacementPanel(source: source, key: draft.uploadKey, scope: scope,
+                                                      filter: photoFilter, sticker: photoSticker)
+                                    .id(draft.uploadKey)
                             }
                         }
                         if let error = cs.error { errorBanner(error) }
@@ -284,6 +264,40 @@ struct StoryComposerView: View {
         .onChange(of: draftScope) { previous, current in
             if let previous, previous != current { closeRetiredDraft() }
         }
+    }
+
+    private func stickerPlacementPanel(source: Data, key: String, scope: DraftScope, filter: StoryPhotoFilter,
+                                       sticker: StoryPhotoSticker) -> some View {
+        func mayPlace() -> Bool {
+            draftScope == scope && draftPhoto?.uploadKey == key && cs.mode == .photo &&
+                photoFilter == filter && photoSticker == sticker && !cs.posting && !cs.uploading &&
+                !pickerPresent && scenePhase == .active && UIApplication.shared.applicationState == .active
+        }
+        let binding = Binding<StoryStickerPlacement>(get: { placementDraft }, set: { next in
+            if mayPlace() { placementDraft = next }
+        })
+        let enabled = mayPlace()
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Sticker placement").font(.caption.bold()).accessibilityAddTraits(.isHeader)
+            StoryStickerPlacementEditor(sticker: sticker.rawValue, placement: placementDraft, enabled: enabled,
+                loadUnstampedPhoto: { try StoryPhotoFilter.render(source, filter, .none, .init()) },
+                move: { point in
+                    var next = binding.wrappedValue
+                    next.x = point.x; next.y = point.y
+                    binding.wrappedValue = next
+                })
+            StoryStickerPrecisionControls(placement: binding)
+            HStack {
+                Button("Reset") { binding.wrappedValue = .init() }.buttonStyle(.bordered)
+                Button("Apply") {
+                    if mayPlace() { applyFilter(filter, sticker: sticker, requested: placementDraft) }
+                }.buttonStyle(.borderedProminent).disabled(!hasPendingStickerPlacement)
+            }
+            if hasPendingStickerPlacement {
+                Text("Apply or undo your placement changes before posting.").font(.caption)
+                Button("Undo changes") { binding.wrappedValue = placement }.buttonStyle(.bordered)
+            }
+        }.disabled(!enabled)
     }
 
     private var soundtrackChoices:[String]{

@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -234,7 +235,9 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         if (session != null) canPickVideo = storiesVm.supportsVideoStories(session)
     }
 
+    var photoPickerOpen by remember { mutableStateOf(false) }
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        photoPickerOpen = false
         if (uri != null && !cs.posting && cs.mode == ComposerState.Mode.PHOTO && session != null && storiesVm.acceptsComposer(session)) {
             previewAudio.stopPreview()
             photoJob?.cancel()
@@ -257,6 +260,18 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         .withError(failure.message ?: "Couldn't prepare that photo. Any previous photo is kept.")
                 }
             }
+        }
+    }
+
+    fun choosePhoto() {
+        if (photoPickerOpen || session == null || !storiesVm.acceptsComposer(session) ||
+            !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return
+        photoPickerOpen = true
+        try {
+            photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        } catch (_: android.content.ActivityNotFoundException) {
+            photoPickerOpen = false
+            cs = cs.withError(context.getString(R.string.story_photo_picker_unavailable))
         }
     }
 
@@ -426,7 +441,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                             previewAudio.stopPreview()
                             photoJob?.cancel()
                             cs = cs.withUploading(false).withMode(ComposerState.Mode.PHOTO)
-                            if (draftPhoto == null) photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                            if (draftPhoto == null) choosePhoto()
                         }
                     }
                     if (canPickVideo) {
@@ -523,7 +538,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                                     if (!cs.uploading && !cs.posting && cs.mode == ComposerState.Mode.PHOTO &&
                                         session != null && storiesVm.acceptsComposer(session)) {
                                         previewAudio.stopPreview()
-                                        photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                        choosePhoto()
                                     }
                                 },
                                 modifier = Modifier.align(Alignment.BottomCenter).padding(10.dp),
@@ -574,28 +589,37 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
                         PhotoSticker.entries.forEach{sticker->FilterChip(selected=photoSticker==sticker,onClick={applyFilter(photoFilter,sticker)},enabled=!cs.uploading&&!cs.posting,label={Text(sticker.label)})}
                     }
-                    if(photoSticker!=PhotoSticker.NONE){
-                        originalPhoto?.let { source ->
-                            StoryStickerPlacementEditor(source, photoFilter, photoSticker, placementDraft,
-                                enabled = !cs.posting && !cs.uploading) { next ->
-                                if (originalPhoto == source && session != null && storiesVm.acceptsComposer(session) &&
-                                    !cs.uploading && !cs.posting && cs.mode == ComposerState.Mode.PHOTO &&
-                                    lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) placementDraft = next
-                            }
+                    val source = originalPhoto
+                    val draft = draftPhoto
+                    val sticker = photoSticker
+                    val filter = photoFilter
+                    if (source != null && draft != null && session != null && sticker != PhotoSticker.NONE) {
+                        fun mayPlace(): Boolean = storiesVm.acceptsComposer(session) && draftPhoto === draft &&
+                            originalPhoto === source && photoSticker == sticker && photoFilter == filter &&
+                            cs.mode == ComposerState.Mode.PHOTO && !cs.uploading && !cs.posting && !photoPickerOpen &&
+                            lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+                        fun edit(change: (StickerPlacement) -> StickerPlacement) {
+                            if (mayPlace()) placementDraft = change(placementDraft)
                         }
-                        val enabled=!cs.uploading&&!cs.posting
-                        Column(Modifier.fillMaxWidth()){
-                            Text("Sticker placement")
-                            Text("Horizontal");androidx.compose.material3.Slider(value=placementDraft.x,onValueChange={placementDraft=placementDraft.copy(x=it)},enabled=enabled)
-                            Text("Vertical");androidx.compose.material3.Slider(value=placementDraft.y,onValueChange={placementDraft=placementDraft.copy(y=it)},enabled=enabled)
-                            Text("Size");androidx.compose.material3.Slider(value=placementDraft.size,onValueChange={placementDraft=placementDraft.copy(size=it)},valueRange=.04f.. .18f,enabled=enabled)
-                            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                                androidx.compose.material3.OutlinedButton(onClick={placementDraft=StickerPlacement()},enabled=enabled,modifier=Modifier.weight(1f)){Text("Reset")}
-                                androidx.compose.material3.Button(onClick={applyFilter(photoFilter,photoSticker,placementDraft)},enabled=enabled&&hasPendingStickerPlacement(),modifier=Modifier.weight(1f)){Text("Apply")}
+                        val enabled = phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && mayPlace()
+                        Column(Modifier.fillMaxWidth()) {
+                            Text("Sticker placement", color = Color.White,
+                                modifier = Modifier.semantics { heading() })
+                            StoryStickerPlacementEditor(source, filter, sticker, placementDraft, enabled) { next ->
+                                edit { it.copy(x = next.x, y = next.y) }
+                            }
+                            androidx.compose.runtime.key(draft, filter, sticker) {
+                                StoryStickerPrecisionControls(placementDraft, enabled, ::edit)
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                androidx.compose.material3.OutlinedButton(onClick = { edit { StickerPlacement() } },
+                                    enabled = enabled, modifier = Modifier.weight(1f)) { Text("Reset") }
+                                Button(onClick = { if (mayPlace()) applyFilter(filter, sticker, placementDraft) },
+                                    enabled = enabled && hasPendingStickerPlacement(), modifier = Modifier.weight(1f)) { Text("Apply") }
                             }
                             if (hasPendingStickerPlacement()) {
-                                Text("Apply or undo your placement changes before posting.")
-                                androidx.compose.material3.TextButton(onClick = { placementDraft = placement }, enabled = enabled) { Text("Undo changes") }
+                                Text("Apply or undo your placement changes before posting.", color = Color.White)
+                                androidx.compose.material3.TextButton(onClick = { edit { placement } }, enabled = enabled) { Text("Undo changes") }
                             }
                         }
                     }

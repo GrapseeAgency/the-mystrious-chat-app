@@ -12,8 +12,17 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -28,12 +37,23 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.core.os.ConfigurationCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.text.NumberFormat
+import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +78,69 @@ data class StickerPlacement(val x: Float = 1f, val y: Float = 1f, val size: Floa
     }
 }
 internal data class StoryStampPosition(val x: Float, val y: Float, val radius: Float)
+
+private enum class PhotoAnchor(val title: Int, val x: Float, val y: Float) {
+    TOP_LEFT(R.string.story_anchor_top_left, 0f, 0f), TOP(R.string.story_anchor_top, .5f, 0f),
+    TOP_RIGHT(R.string.story_anchor_top_right, 1f, 0f), LEFT(R.string.story_anchor_left, 0f, .5f),
+    CENTER(R.string.story_anchor_center, .5f, .5f), RIGHT(R.string.story_anchor_right, 1f, .5f),
+    BOTTOM_LEFT(R.string.story_anchor_bottom_left, 0f, 1f), BOTTOM(R.string.story_anchor_bottom, .5f, 1f),
+    BOTTOM_RIGHT(R.string.story_anchor_bottom_right, 1f, 1f)
+}
+
+@Composable
+internal fun StoryStickerPrecisionControls(
+    placement: StickerPlacement, enabled: Boolean, edit: ((StickerPlacement) -> StickerPlacement) -> Unit,
+) {
+    var choosing by remember { mutableStateOf(false) }
+    LaunchedEffect(enabled) { if (!enabled) choosing = false }
+    val anchor = PhotoAnchor.entries.find { it.x == placement.x && it.y == placement.y }
+    val position = stringResource(anchor?.title ?: R.string.story_anchor_custom)
+    val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
+    val percent = remember(locale) { NumberFormat.getPercentInstance(locale).apply { maximumFractionDigits = 1 } }
+    val ink = Color(0xFFA7F3D0)
+    Box {
+        TextButton(onClick = { choosing = true }, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp),
+            colors = ButtonDefaults.textButtonColors(contentColor = ink)) {
+            Text(stringResource(R.string.story_anchor_choose, position))
+            Icon(Icons.Filled.ArrowDropDown, contentDescription = null)
+        }
+        DropdownMenu(expanded = enabled && choosing, onDismissRequest = { choosing = false }) {
+            PhotoAnchor.entries.forEach { item ->
+                DropdownMenuItem(text = { Text(stringResource(item.title)) }, onClick = {
+                    choosing = false
+                    edit { it.copy(x = item.x, y = item.y) }
+                }, trailingIcon = {
+                    if (item == anchor) Icon(Icons.Filled.Check, contentDescription = null)
+                }, modifier = Modifier.semantics { selected = item == anchor })
+            }
+        }
+    }
+    StickerAxis(stringResource(R.string.story_sticker_horizontal),
+        stringResource(R.string.story_sticker_from_left, percent.format(placement.x)), placement.x, 0f..1f, enabled,
+        physicalHorizontal = true) { next -> edit { it.copy(x = next) } }
+    StickerAxis(stringResource(R.string.story_sticker_vertical),
+        stringResource(R.string.story_sticker_from_top, percent.format(placement.y)), placement.y, 0f..1f, enabled) { next ->
+        edit { it.copy(y = next) }
+    }
+    // The renderer stores radius relative to the short side; describe the mark's full diameter.
+    StickerAxis(stringResource(R.string.story_sticker_size),
+        stringResource(R.string.story_sticker_diameter, percent.format(placement.size * 2)), placement.size,
+        .04f.. .18f, enabled) { next -> edit { it.copy(size = next) } }
+}
+
+@Composable
+private fun StickerAxis(label: String, reading: String, value: Float, range: ClosedFloatingPointRange<Float>,
+                        enabled: Boolean, physicalHorizontal: Boolean = false, change: (Float) -> Unit) {
+    Text(stringResource(R.string.story_sticker_axis_value, label, reading), style = MaterialTheme.typography.bodySmall,
+        color = Color.White, modifier = Modifier.clearAndSetSemantics { })
+    val direction = if (physicalHorizontal) LayoutDirection.Ltr else LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides direction) {
+        Slider(value = value, onValueChange = change, enabled = enabled, valueRange = range,
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label; stateDescription = reading },
+            colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = Color(0xFFA7F3D0),
+                inactiveTrackColor = Color(0xFF71717A)))
+    }
+}
 
 /** Only the user opening placement decodes this preview. It contains a locally filtered
  * photo without the saved sticker; the movable mark is the only sticker drawn over it. */

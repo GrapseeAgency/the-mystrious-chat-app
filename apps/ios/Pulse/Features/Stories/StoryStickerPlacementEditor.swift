@@ -21,6 +21,72 @@ struct StoryStickerPlacement: Equatable, Sendable {
     }
 }
 
+private enum StoryStickerAnchor: Int, CaseIterable {
+    case topLeft, top, topRight, left, center, right, bottomLeft, bottom, bottomRight
+
+    // Row-major in image coordinates, independent of reading direction.
+    var x: Double { Double(rawValue % 3) / 2 }
+    var y: Double { Double(rawValue / 3) / 2 }
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .topLeft: return "Top left"
+        case .top: return "Top center"
+        case .topRight: return "Top right"
+        case .left: return "Middle left"
+        case .center: return "Center"
+        case .right: return "Middle right"
+        case .bottomLeft: return "Bottom left"
+        case .bottom: return "Bottom center"
+        case .bottomRight: return "Bottom right"
+        }
+    }
+}
+
+struct StoryStickerPrecisionControls: View {
+    @Binding var placement: StoryStickerPlacement
+    @Environment(\.layoutDirection) private var direction
+    @Environment(\.isEnabled) private var enabled
+
+    var body: some View {
+        let selected = StoryStickerAnchor.allCases.first { $0.x == placement.x && $0.y == placement.y }
+        VStack(alignment: .leading, spacing: 6) {
+            Menu {
+                ForEach(StoryStickerAnchor.allCases, id: \.self) { anchor in
+                    Button {
+                        var next = placement
+                        next.x = anchor.x; next.y = anchor.y
+                        placement = next
+                    } label: {
+                        if selected == anchor {
+                            Label { Text(anchor.title) } icon: { Image(systemName: "checkmark") }
+                        } else { Text(anchor.title) }
+                    }.accessibilityAddTraits(selected == anchor ? .isSelected : [])
+                }
+            } label: {
+                Text("Position: \(Text(selected?.title ?? "Custom"))").frame(minHeight: 44).contentShape(Rectangle())
+            }.id(enabled) // Retire the open menu when the parent interrupts editing.
+            axis("Horizontal position", Text("\(placement.x, format: .percent.precision(.fractionLength(0...1))) from leftmost position"),
+                 $placement.x, 0...1, physicalHorizontal: true)
+            axis("Vertical position", Text("\(placement.y, format: .percent.precision(.fractionLength(0...1))) from topmost position"),
+                 $placement.y, 0...1)
+            // Sticker drawing uses radius; describe the visible diameter, not the Slider's relative progress.
+            axis("Sticker size", Text("\(placement.size * 2, format: .percent.precision(.fractionLength(0...1))) of the shorter photo edge"),
+                 $placement.size, 0.04...0.18)
+        }
+    }
+
+    private func axis(_ label: LocalizedStringKey, _ reading: Text, _ value: Binding<Double>,
+                      _ range: ClosedRange<Double>, physicalHorizontal: Bool = false) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("\(Text(label)): \(reading)").font(.caption).accessibilityHidden(true)
+            Slider(value: value, in: range) { Text(label) }
+                .labelsHidden().accessibilityLabel(Text(label)).accessibilityValue(reading)
+                .environment(\.layoutDirection, physicalHorizontal ? .leftToRight : direction)
+        }
+    }
+}
+
 struct StoryStickerPlacementEditor: View {
     let sticker: String
     let placement: StoryStickerPlacement

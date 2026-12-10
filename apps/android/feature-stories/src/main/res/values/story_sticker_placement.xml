@@ -1,0 +1,21 @@
+<resources>
+    <string name="story_anchor_top_left">Top left</string>
+    <string name="story_anchor_top">Top center</string>
+    <string name="story_anchor_top_right">Top right</string>
+    <string name="story_anchor_left">Middle left</string>
+    <string name="story_anchor_center">Center</string>
+    <string name="story_anchor_right">Middle right</string>
+    <string name="story_anchor_bottom_left">Bottom left</string>
+    <string name="story_anchor_bottom">Bottom center</string>
+    <string name="story_anchor_bottom_right">Bottom right</string>
+    <string name="story_anchor_custom">Custom</string>
+    <string name="story_anchor_choose">Position: %1$s</string>
+    <string name="story_sticker_horizontal">Horizontal position</string>
+    <string name="story_sticker_vertical">Vertical position</string>
+    <string name="story_sticker_size">Sticker size</string>
+    <string name="story_sticker_from_left">%1$s from leftmost position</string>
+    <string name="story_sticker_from_top">%1$s from topmost position</string>
+    <string name="story_sticker_diameter">%1$s of the shorter photo edge</string>
+    <string name="story_sticker_axis_value">%1$s: %2$s</string>
+    <string name="story_photo_picker_unavailable">No photo picker is available.</string>
+</resources>
