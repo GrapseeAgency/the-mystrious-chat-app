@@ -53,14 +53,44 @@ struct PulseDeviceBackupOptions: View {
     @State private var runner: Task<Void, Never>?
     @State private var message: String?
     @State private var unlockError = false
+    private enum BackupField: String, CaseIterable {
+        case motion = "Motion", textSize = "Minimum text", contrast = "Increased contrast"
+        case download = "Photo downloads", quality = "Photo quality"
+
+        func raw(_ v: PulseDevicePreferenceBackup) -> String {
+            switch self {
+            case .motion: return v.motion
+            case .textSize: return v.textSize
+            case .contrast: return String(v.contrast)
+            case .download: return v.photoDownload
+            case .quality: return v.photoQuality
+            }
+        }
+        func display(_ v: PulseDevicePreferenceBackup) -> String {
+            switch self {
+            case .motion: return v.motion == "standard" ? "Full" : v.motion.capitalized
+            case .textSize: return v.textSize.capitalized
+            case .contrast: return v.contrast ? "On" : "Off"
+            case .download: return v.photoDownload == "any" ? "Any network" : v.photoDownload.capitalized
+            case .quality: return v.photoQuality == "saver" ? "Data saver" : v.photoQuality == "detail" ? "More detail" : "Balanced"
+            }
+        }
+    }
     private struct Review {
+        let id = UUID()
         let current: PulseDevicePreferenceBackup
         let replacement: PulseDevicePreferenceBackup
         let generation: UUID
-        var changed: Int {
-            [current.motion != replacement.motion, current.textSize != replacement.textSize,
-             current.contrast != replacement.contrast, current.photoDownload != replacement.photoDownload,
-             current.photoQuality != replacement.photoQuality].filter { $0 }.count
+        let gateway: URL
+        var selected: Set<BackupField> = []
+        var revision = 0
+        var differences: Set<BackupField> { Set(BackupField.allCases.filter { $0.raw(current) != $0.raw(replacement) }) }
+        var projected: PulseDevicePreferenceBackup {
+            .init(motion: selected.contains(.motion) ? replacement.motion : current.motion,
+                  textSize: selected.contains(.textSize) ? replacement.textSize : current.textSize,
+                  contrast: selected.contains(.contrast) ? replacement.contrast : current.contrast,
+                  photoDownload: selected.contains(.download) ? replacement.photoDownload : current.photoDownload,
+                  photoQuality: selected.contains(.quality) ? replacement.photoQuality : current.photoQuality)
         }
     }
     @State private var preview: Review?
@@ -105,6 +135,10 @@ struct PulseDeviceBackupOptions: View {
             .onChange(of: session.sessionGeneration) { _, _ in revokeWork() }
             .onChange(of: session.api.baseURL) { _, _ in revokeWork() }
             .onChange(of: phase) { _, next in
+                if next != .active && preview != nil {
+                    preview = nil
+                    message = "Restore review closed. Open the backup again to review."
+                }
                 if next == .background && !choosing && !exporting { revokeWork() }
             }
         }
@@ -148,46 +182,66 @@ struct PulseDeviceBackupOptions: View {
         }
     }
 
+    private func isCurrent(_ review: Review) -> Bool {
+        !busy && phase == .active && owns(review.generation) && session.api.baseURL == review.gateway &&
+            preview?.id == review.id && preview?.revision == review.revision
+    }
+    private func choose(_ fields: Set<BackupField>, in review: Review) {
+        guard isCurrent(review) else { return }
+        var next = review
+        next.selected = fields.intersection(review.differences)
+        next.revision += 1
+        preview = next
+    }
     private func review(_ review: Review) -> some View {
-        let backup = review.replacement
+        let differences = review.differences, selected = review.selected
         return VStack(alignment: .leading, spacing: 5) {
             Divider()
-            Text(review.changed == 0 ? "Settings already match" : "Review device settings").font(.subheadline.weight(.semibold))
-            Text("\(review.changed) of 5 settings would change.").font(.caption).foregroundStyle(.secondary)
-            let current = review.current
-            Text(change("Motion", motionLabel(current.motion), motionLabel(backup.motion)))
-            Text(change("Minimum text", current.textSize.capitalized, backup.textSize.capitalized))
-            Text(change("Increased contrast", current.contrast ? "On" : "Off", backup.contrast ? "On" : "Off"))
-            Text(change("Photo downloads", downloadLabel(current.photoDownload), downloadLabel(backup.photoDownload)))
-            Text(change("Photo quality", qualityLabel(current.photoQuality), qualityLabel(backup.photoQuality)))
-            Button(review.changed == 0 ? "Done" : "Restore reviewed settings") {
-                guard phase == .active, self.preview?.generation == review.generation else { return }
-                self.preview = nil
-                guard review.changed > 0 else { return }
+            Text(differences.isEmpty ? "Settings already match" : "Review device settings").font(.subheadline.weight(.semibold))
+            if !differences.isEmpty {
+                Text("Choose which differences to restore. Unselected settings keep their current values.")
+                Text("Selected: \(selected.count) of \(differences.count)").font(.caption).foregroundStyle(.secondary)
+                Button {
+                    choose(selected == differences ? [] : differences, in: review)
+                } label: {
+                    Text(selected == differences ? "Clear selection" : "Select all changes").frame(minHeight: 44)
+                }
+            }
+            ForEach(BackupField.allCases, id: \.self) { field in
+                let name = field.rawValue, old = field.display(review.current)
+                if differences.contains(field) {
+                    Toggle(isOn: Binding(get: { selected.contains(field) }, set: { on in
+                        var next = selected
+                        if on { next.insert(field) } else { next.remove(field) }
+                        choose(next, in: review)
+                    })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(name)
+                            Text("This device: \(old). Backup: \(field.display(review.replacement)).").foregroundStyle(.secondary)
+                        }.frame(minHeight: 44, alignment: .leading)
+                    }
+                } else {
+                    Text("\(name): \(old) (unchanged)").foregroundStyle(.secondary)
+                }
+            }
+            Button(differences.isEmpty ? "Done" : "Restore selected settings") {
+                guard isCurrent(review), differences.isEmpty || !selected.isEmpty else { return }
+                preview = nil
+                guard !differences.isEmpty else { return }
                 do {
-                    guard owns(review.generation),
-                          try prefs.restoreDevicePreferenceBackup(backup, replacing: review.current) else {
+                    guard try prefs.restoreDevicePreferenceBackup(review.projected, replacing: review.current) else {
                         message = "The account or device settings changed. Open the backup again to review before restoring."
                         return
                     }
-                    message = "Device settings restored."
+                    message = "Selected settings restored."
                 } catch {
                     message = "Couldn’t restore these settings."
                 }
+            }.disabled(!differences.isEmpty && selected.isEmpty)
+            if !differences.isEmpty {
+                Button("Cancel restore") { if isCurrent(review) { preview = nil } }
             }
-            if review.changed > 0 { Button("Cancel restore") { preview = nil } }
-        }
-        .font(.footnote)
-    }
-
-    private func change(_ name: String, _ current: String, _ replacement: String) -> String {
-        current == replacement ? "\(name): \(current) (unchanged)" : "\(name): \(current) → \(replacement)"
-    }
-
-    private func motionLabel(_ value: String) -> String { value == "standard" ? "Full" : value.capitalized }
-    private func downloadLabel(_ value: String) -> String { value == "any" ? "Any network" : value.capitalized }
-    private func qualityLabel(_ value: String) -> String {
-        value == "saver" ? "Data saver" : value == "detail" ? "More detail" : "Balanced"
+        }.font(.footnote)
     }
 
     private func chooseBackup(_ result: Result<URL, Error>) {
@@ -243,7 +297,8 @@ struct PulseDeviceBackupOptions: View {
                     busy = false
                     entry = nil
                     input = nil
-                    preview = Review(current: prefs.devicePreferenceBackup, replacement: restored, generation: generation)
+                    preview = Review(current: prefs.devicePreferenceBackup, replacement: restored,
+                                     generation: generation, gateway: session.api.baseURL)
                 }
             } catch PulseDeviceBackup.Failure.authentication {
                 if !Task.isCancelled, owns(generation), kind == .open {

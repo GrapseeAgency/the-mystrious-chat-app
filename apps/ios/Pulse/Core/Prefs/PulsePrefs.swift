@@ -965,11 +965,11 @@ public final class PulsePrefs: ObservableObject {
               let textSize = PulseTextSizeFloor(rawValue: backup.textSize),
               let download = ChatPhotoPolicy(rawValue: backup.photoDownload),
               let quality = ChatPhotoQuality(rawValue: backup.photoQuality) else { throw PulseDeviceBackup.Failure.invalid }
-        setAnimationIntensity(motion)
-        setTextSizeFloor(textSize)
-        setRaisedContrast(backup.contrast)
-        setChatPhotoPolicy(download)
-        setChatPhotoQuality(quality)
+        if expected.motion != backup.motion { setAnimationIntensity(motion) }
+        if expected.textSize != backup.textSize { setTextSizeFloor(textSize) }
+        if expected.contrast != backup.contrast { setRaisedContrast(backup.contrast) }
+        if expected.photoDownload != backup.photoDownload { setChatPhotoPolicy(download) }
+        if expected.photoQuality != backup.photoQuality { setChatPhotoQuality(quality) }
         return true
     }
 

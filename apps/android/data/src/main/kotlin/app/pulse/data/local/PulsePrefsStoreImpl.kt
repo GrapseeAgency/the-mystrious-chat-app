@@ -105,11 +105,11 @@ class PulsePrefsStoreImpl internal constructor(
         var applied = false
         storage.edit {
             if (owner.isBlank() || it[Keys.VIEWER_ID] != owner || backupValues(it) != expected) return@edit
-            it[Keys.INTENSITY] = value.motion
-            it[Keys.TEXT_SIZE_FLOOR] = value.textSize
-            it[Keys.RAISED_CONTRAST] = value.contrast
-            it[Keys.CHAT_PHOTOS] = value.photoDownload
-            it[Keys.CHAT_PHOTO_QUALITY] = value.photoQuality
+            if (expected.motion != value.motion) it[Keys.INTENSITY] = value.motion
+            if (expected.textSize != value.textSize) it[Keys.TEXT_SIZE_FLOOR] = value.textSize
+            if (expected.contrast != value.contrast) it[Keys.RAISED_CONTRAST] = value.contrast
+            if (expected.photoDownload != value.photoDownload) it[Keys.CHAT_PHOTOS] = value.photoDownload
+            if (expected.photoQuality != value.photoQuality) it[Keys.CHAT_PHOTO_QUALITY] = value.photoQuality
             applied = true
         }
         return applied

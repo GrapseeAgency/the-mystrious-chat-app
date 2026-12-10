@@ -4,12 +4,15 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -23,8 +26,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -55,12 +61,29 @@ fun DeviceBackupOptions(
     key(owner) { DeviceBackupControls(owner, read, restore) }
 }
 
-private data class BackupReview(val current: DevicePreferenceBackup, val replacement: DevicePreferenceBackup) {
-    val changed: Int get() = listOf(
-        current.motion != replacement.motion, current.textSize != replacement.textSize,
-        current.contrast != replacement.contrast, current.photoDownload != replacement.photoDownload,
-        current.photoQuality != replacement.photoQuality,
-    ).count { it }
+private enum class BackupField(val label: String) {
+    Motion("Motion"), TextSize("Minimum text"), Contrast("Increased contrast"), Download("Photo downloads"), Quality("Photo quality");
+
+    fun raw(value: DevicePreferenceBackup): String = when (this) {
+        Motion -> value.motion; TextSize -> value.textSize; Contrast -> value.contrast.toString()
+        Download -> value.photoDownload; Quality -> value.photoQuality
+    }
+    fun display(value: DevicePreferenceBackup): String = when (this) {
+        Motion -> motionLabel(value.motion); TextSize -> value.textSize.replaceFirstChar { it.uppercase() }
+        Contrast -> if (value.contrast) "On" else "Off"
+        Download -> downloadLabel(value.photoDownload); Quality -> qualityLabel(value.photoQuality)
+    }
+}
+private data class BackupReview(val current: DevicePreferenceBackup, val replacement: DevicePreferenceBackup,
+                                val selected: Set<BackupField> = emptySet()) {
+    val differences: Set<BackupField> = BackupField.entries.filterTo(linkedSetOf()) { it.raw(current) != it.raw(replacement) }
+    fun projected(): DevicePreferenceBackup = current.copy(
+        motion = if (BackupField.Motion in selected) replacement.motion else current.motion,
+        textSize = if (BackupField.TextSize in selected) replacement.textSize else current.textSize,
+        contrast = if (BackupField.Contrast in selected) replacement.contrast else current.contrast,
+        photoDownload = if (BackupField.Download in selected) replacement.photoDownload else current.photoDownload,
+        photoQuality = if (BackupField.Quality in selected) replacement.photoQuality else current.photoQuality,
+    )
 }
 private enum class BackupStage(val label: String) {
     PICKING("Choose an encrypted backup file"), READING("Reading encrypted backup…"),
@@ -98,16 +121,14 @@ private fun DeviceBackupControls(
 
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) {
-                if (operation != null) { importBytes = null; resetEntry() }
-                if (pendingReview != null) {
-                    pendingReview = null
-                    status = "Restore review closed. Open the backup again to review."
-                }
+            if (event == Lifecycle.Event.ON_STOP && operation != null) { importBytes = null; resetEntry() }
+            if ((event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) && pendingReview != null) {
+                pendingReview = null
+                status = "Restore review closed. Open the backup again to review."
             }
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { lifecycle.removeObserver(observer); pendingReview = null }
     }
 
     val writeDocument = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -282,55 +303,81 @@ private fun DeviceBackupControls(
     }
 
     pendingReview?.let { review ->
-        val replacement = review.replacement
+        val differences = review.differences
+        val selected = review.selected
+        fun ownsReview() = !busy && pendingReview === review && lifecycle.currentState == Lifecycle.State.RESUMED
+        fun choose(next: Set<BackupField>) {
+            if (ownsReview()) pendingReview = review.copy(selected = next.intersect(differences))
+        }
         AlertDialog(
-            onDismissRequest = { pendingReview = null },
-            title = { Text(if (review.changed == 0) "Settings already match" else "Review device settings") },
+            onDismissRequest = { if (pendingReview === review) pendingReview = null },
+            title = { Text(if (differences.isEmpty()) "Settings already match" else "Review device settings") },
             text = {
-                Column(Modifier.heightIn(min = 56.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    val current = review.current
-                    Text("${review.changed} of 5 settings would change.", style = MaterialTheme.typography.labelMedium)
-                    Text(backupChange("Motion", motionLabel(current.motion), motionLabel(replacement.motion)))
-                    Text(backupChange("Minimum text", current.textSize.replaceFirstChar { it.uppercase() },
-                        replacement.textSize.replaceFirstChar { it.uppercase() }))
-                    Text(backupChange("Increased contrast", if (current.contrast) "On" else "Off",
-                        if (replacement.contrast) "On" else "Off"))
-                    Text(backupChange("Photo downloads", downloadLabel(current.photoDownload), downloadLabel(replacement.photoDownload)))
-                    Text(backupChange("Photo quality", qualityLabel(current.photoQuality), qualityLabel(replacement.photoQuality)))
+                Column(Modifier.heightIn(min = 56.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    if (differences.isNotEmpty()) {
+                        Text(stringResource(R.string.backup_restore_instruction), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.backup_restore_count, selected.size, differences.size),
+                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                            style = MaterialTheme.typography.labelMedium)
+                        TextButton(onClick = { choose(if (selected == differences) emptySet() else differences) }) {
+                            Text(stringResource(if (selected == differences) R.string.backup_clear_selection else R.string.backup_select_changes))
+                        }
+                    }
+                    BackupField.entries.forEach { field ->
+                        val old = field.display(review.current)
+                        if (field in differences) {
+                            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .toggleable(value = field in selected, role = Role.Checkbox, onValueChange = { on ->
+                                    choose(if (on) selected + field else selected - field)
+                                }), verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Checkbox(checked = field in selected, onCheckedChange = null)
+                                Column {
+                                    Text(field.label)
+                                    Text(stringResource(R.string.backup_restore_values, old, field.display(review.replacement)),
+                                        style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                        } else {
+                            Text(stringResource(R.string.backup_restore_unchanged, field.label, old),
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
                     Text("Other settings and your chats won’t change.", style = MaterialTheme.typography.bodySmall)
                 }
             },
             confirmButton = {
-                TextButton(enabled = phase == Lifecycle.State.RESUMED, onClick = {
-                    if (busy || pendingReview !== review || lifecycle.currentState != Lifecycle.State.RESUMED) return@TextButton
+                TextButton(enabled = phase == Lifecycle.State.RESUMED && (differences.isEmpty() || selected.isNotEmpty()), onClick = {
+                    if (!ownsReview() || (differences.isNotEmpty() && selected.isEmpty())) return@TextButton
                     pendingReview = null
-                    if (review.changed == 0) return@TextButton
-                    busy = true
-                    stage = BackupStage.RESTORING
+                    if (differences.isEmpty()) return@TextButton
+                    val replacement = review.projected()
+                    busy = true; stage = BackupStage.RESTORING
                     scope.launch {
                         try {
-                            status = if (restore(owner, review.current, replacement)) "Device settings restored."
-                            else "The account or device settings changed. Open the backup again to review before restoring."
+                            if (lifecycle.currentState != Lifecycle.State.RESUMED) {
+                                status = "Restore review closed. Open the backup again to review."
+                            } else {
+                                status = if (restore(owner, review.current, replacement)) "Selected settings restored."
+                                    else "The account or device settings changed. Open the backup again to review before restoring."
+                            }
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
                             status = "Couldn’t restore these settings."
                         } finally {
-                            stage = null
-                            busy = false
+                            stage = null; busy = false
                         }
                     }
-                }) { Text(if (review.changed == 0) "Done" else "Restore reviewed settings") }
+                }) { Text(if (differences.isEmpty()) "Done" else stringResource(R.string.backup_restore_selected)) }
             },
             dismissButton = {
-                if (review.changed > 0) TextButton(onClick = { pendingReview = null }) { Text("Cancel") }
+                if (differences.isNotEmpty()) TextButton(onClick = { if (pendingReview === review) pendingReview = null }) { Text("Cancel") }
             },
         )
     }
 }
-
-private fun backupChange(name: String, current: String, replacement: String): String =
-    if (current == replacement) "$name: $current (unchanged)" else "$name: $current → $replacement"
 
 private fun motionLabel(value: String) = when (value) { "gentle" -> "Gentle"; "still" -> "Still"; else -> "Full" }
 private fun downloadLabel(value: String) = when (value) { "unmetered" -> "Unmetered"; "manual" -> "Manual"; else -> "Any network" }

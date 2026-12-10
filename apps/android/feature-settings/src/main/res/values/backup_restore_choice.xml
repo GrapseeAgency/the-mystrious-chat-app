@@ -1,0 +1,9 @@
+<resources>
+    <string name="backup_restore_instruction">Choose which differences to restore. Unselected settings keep their current values.</string>
+    <string name="backup_restore_count">Selected: %1$d of %2$d</string>
+    <string name="backup_select_changes">Select all changes</string>
+    <string name="backup_clear_selection">Clear selection</string>
+    <string name="backup_restore_values">This device: %1$s. Backup: %2$s.</string>
+    <string name="backup_restore_unchanged">%1$s: %2$s (unchanged)</string>
+    <string name="backup_restore_selected">Restore selected settings</string>
+</resources>
