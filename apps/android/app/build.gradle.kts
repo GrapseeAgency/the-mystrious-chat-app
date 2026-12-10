@@ -41,7 +41,7 @@ android {
         // R59 native-audit: -PpulseAppId installs the SAME build side by side
         // with the store identity (app.pulse.chat.native + "Pulse Native").
         applicationId = resolvedAppId
-        minSdk = 21
+        minSdk = if (offlineDemo) 23 else 21
         targetSdk = 35
         versionCode = pulseVersionCode
         versionName = pulseVersionName
