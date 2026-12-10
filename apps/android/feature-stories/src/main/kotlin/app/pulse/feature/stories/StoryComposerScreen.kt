@@ -79,6 +79,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -166,8 +172,8 @@ object StoryMedia {
 }
 
 /**
- * Full-screen story composer (Wave 4): Text/Photo pill toggle, hard 280-char
- * caption with live counter, 8 gradient swatches (text mode), explicit Post
+ * Full-screen story composer (Wave 4): Text/Photo/Video modes, 280 UTF-16-unit posting
+ * limit with a live caption counter, 8 gradient swatches (text mode), explicit Post
  * button (Enter inserts a newline - never send-on-Enter), local photo
  * editing and preview until Post, progress states and
  * user-visible errors. Success closes via [onPublished].
@@ -187,6 +193,10 @@ fun StoryComposerScreen(
 @Composable
 private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Unit, storiesVm: StoriesViewModel) {
     var cs by remember { mutableStateOf(ComposerState()) }
+    var captionInput by remember { mutableStateOf(TextFieldValue()) }
+    var captionFocus by remember { mutableStateOf<ComposerState.Mode?>(null) }
+    var captionLease by remember { mutableStateOf(Any()) }
+    val focusManager = LocalFocusManager.current
     var draftPhoto by remember { mutableStateOf<StoryPhotoDraft?>(null) }
     var originalPhoto by remember { mutableStateOf<String?>(null) }
     var photoFilter by remember { mutableStateOf(PhotoFilter.ORIGINAL) }
@@ -226,13 +236,39 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     val previewAudio = rememberStoryAudioPrivacy()
     fun hasPendingStickerPlacement() =
         cs.mode == ComposerState.Mode.PHOTO && photoSticker != PhotoSticker.NONE && placementDraft != placement
+    val session = remember { storiesVm.boundComposerSession() }
+    fun activeCaption(mode: ComposerState.Mode, ticket: Any): Boolean = captionLease === ticket && cs.mode == mode &&
+        session != null && storiesVm.acceptsComposer(session) && !cs.posting && !photoPickerOpen && !videoPickerOpen &&
+        lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+    fun acceptCaption(mode: ComposerState.Mode, ticket: Any, value: TextFieldValue) {
+        if (!activeCaption(mode, ticket)) return
+        // Echo native text, selection and marked range synchronously; no clipping, normalization or cursor teleport.
+        captionInput = value
+        if (cs.caption != value.text) cs = cs.withEditorCaption(value.text)
+    }
+    fun captionFocusChanged(mode: ComposerState.Mode, ticket: Any, focused: Boolean) {
+        if (captionLease !== ticket || cs.mode != mode) return
+        if (focused && activeCaption(mode, ticket)) captionFocus = mode
+        else if (!focused && captionFocus == mode) {
+            captionFocus = null
+            if (captionInput.composition != null) captionInput = captionInput.copy(composition = null)
+        }
+    }
+    fun retireCaptionInput() {
+        captionLease = Any(); captionFocus = null
+        if (captionInput.composition != null) captionInput = captionInput.copy(composition = null)
+    }
+    fun captionSettled() = captionFocus == null && captionInput.composition == null
+    val captionTicket = captionLease
+    val captionOwned = session != null && storiesVm.acceptsComposer(session)
     fun canPostDraft(): Boolean =
-        removal == null && !photoPickerOpen && !videoPickerOpen && !cs.uploading && !cs.posting && cs.caption.length <= ComposerState.CAPTION_MAX && when (cs.mode) {
+        captionSettled() && cs.caption == captionInput.text &&
+            removal == null && !photoPickerOpen && !videoPickerOpen &&
+            !cs.uploading && !cs.posting && cs.captionRemaining >= 0 && when (cs.mode) {
             ComposerState.Mode.PHOTO -> draftPhoto != null && !hasPendingStickerPlacement()
             ComposerState.Mode.VIDEO -> draftVideo != null
             ComposerState.Mode.TEXT -> cs.canPost
         }
-    val session = remember { storiesVm.boundComposerSession() }
     fun mayPreviewMusic() = removal == null && !photoPickerOpen && !videoPickerOpen &&
         session != null && storiesVm.acceptsComposer(session) &&
         lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && !cs.uploading && !cs.posting
@@ -261,11 +297,11 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP) {
                 removal = null
-                if (event == Lifecycle.Event.ON_PAUSE) videoPreviewEpoch++
+                if (event == Lifecycle.Event.ON_PAUSE) { videoPreviewEpoch++; focusManager.clearFocus(); retireCaptionInput() }
             }
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { retireCaptionInput(); lifecycle.removeObserver(observer) }
     }
     fun discardLocalMedia(intent: RemovalIntent) {
         val target = intent.target
@@ -317,8 +353,9 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun choosePhoto() {
-        if (removal != null || photoPickerOpen || videoPickerOpen || session == null || !storiesVm.acceptsComposer(session) ||
+        if (!captionSettled() || removal != null || photoPickerOpen || videoPickerOpen || session == null || !storiesVm.acceptsComposer(session) ||
             !lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return
+        retireCaptionInput()
         photoPickerOpen = true
         try {
             photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -355,9 +392,10 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
     }
 
     fun chooseVideo() {
-        if (removal != null || photoPickerOpen || videoPickerOpen || session == null || !storiesVm.acceptsComposer(session) ||
+        if (!captionSettled() || removal != null || photoPickerOpen || videoPickerOpen || session == null || !storiesVm.acceptsComposer(session) ||
             !canPickVideo || cs.mode != ComposerState.Mode.VIDEO || cs.posting || cs.uploading ||
             !lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
+        retireCaptionInput()
         videoPickerOpen = true
         previewAudio.stopPreview()
         try {
@@ -468,9 +506,16 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                 )
+                val finishingCaption = captionFocus != null
                 Button(
-                    onClick = { post() },
-                    enabled = canPostDraft() && session != null && storiesVm.acceptsComposer(session) && audience.canPost && soundtrackAvailable,
+                    onClick = {
+                        if (captionLease !== captionTicket) return@Button
+                        if (finishingCaption) {
+                            if (captionFocus != null && captionLease === captionTicket) focusManager.clearFocus()
+                        } else if (captionFocus == null) post()
+                    },
+                    enabled = if (finishingCaption) captionOwned && phase.isAtLeast(Lifecycle.State.RESUMED)
+                        else canPostDraft() && captionOwned && audience.canPost && soundtrackAvailable,
                     shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Emerald600, contentColor = Color.White),
                 ) {
@@ -482,7 +527,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         )
                         Spacer(Modifier.width(8.dp))
                     }
-                    Text("Post", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text(if (finishingCaption) stringResource(R.string.story_caption_finish) else "Post",
+                        fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -498,16 +544,18 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         .horizontalScroll(rememberScrollState())
                         .padding(4.dp),
                 ) {
-                    ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT) {
-                        if (!cs.posting && cs.mode != ComposerState.Mode.TEXT) {
+                    ModePill("Text", PulseIcons.Pencil, cs.mode == ComposerState.Mode.TEXT, enabled = !cs.posting && captionSettled()) {
+                        if (!cs.posting && captionSettled() && cs.mode != ComposerState.Mode.TEXT) {
+                            focusManager.clearFocus(); retireCaptionInput()
                             removal = null
                             previewAudio.stopPreview()
                             photoJob?.cancel()
                             cs = cs.withUploading(false).withMode(ComposerState.Mode.TEXT)
                         }
                     }
-                    ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO) {
-                        if (!cs.posting && cs.mode != ComposerState.Mode.PHOTO) {
+                    ModePill("Photo", PulseIcons.Camera, cs.mode == ComposerState.Mode.PHOTO, enabled = !cs.posting && captionSettled()) {
+                        if (!cs.posting && captionSettled() && cs.mode != ComposerState.Mode.PHOTO) {
+                            focusManager.clearFocus(); retireCaptionInput()
                             removal = null
                             previewAudio.stopPreview()
                             photoJob?.cancel()
@@ -516,8 +564,9 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         }
                     }
                     if (canPickVideo) {
-                        ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO) {
-                            if (!cs.posting && cs.mode != ComposerState.Mode.VIDEO) {
+                        ModePill("Video", PulseIcons.Camera, cs.mode == ComposerState.Mode.VIDEO, enabled = !cs.posting && captionSettled()) {
+                            if (!cs.posting && captionSettled() && cs.mode != ComposerState.Mode.VIDEO) {
+                                focusManager.clearFocus(); retireCaptionInput()
                                 removal = null
                                 previewAudio.stopPreview()
                                 photoJob?.cancel()
@@ -542,9 +591,9 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                     ) {
                         StoryEditorialGate(gate, canAnimate, gentle, Modifier.matchParentSize())
                         TextField(
-                            value = cs.caption,
-                            onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
-                            enabled = !cs.posting,
+                            value = if (captionOwned) captionInput else TextFieldValue(),
+                            onValueChange = { acceptCaption(ComposerState.Mode.TEXT, captionTicket, it) },
+                            enabled = activeCaption(ComposerState.Mode.TEXT, captionTicket), maxLines = 7,
                             placeholder = {
                                 Text(
                                     "Type your status…",
@@ -569,7 +618,8 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                             ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 26.dp, vertical = 14.dp),
+                                .padding(horizontal = 26.dp, vertical = 14.dp)
+                                .onFocusChanged { captionFocusChanged(ComposerState.Mode.TEXT, captionTicket, it.isFocused) },
                         )
                     }
 
@@ -613,6 +663,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                                         choosePhoto()
                                     }
                                 },
+                                enabled = captionSettled(),
                                 modifier = Modifier.align(Alignment.BottomCenter).padding(10.dp),
                             ) { Text(if (preview == null) "Choose photo" else "Replace photo") }
                         }
@@ -646,7 +697,7 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                                         color = Color.White)
                                 }
                                 if (removal == null) {
-                                    androidx.compose.material3.TextButton(onClick = ::chooseVideo, enabled = !cs.posting && !videoPickerOpen) {
+                                    androidx.compose.material3.TextButton(onClick = ::chooseVideo, enabled = !cs.posting && !videoPickerOpen && captionSettled()) {
                                         Text(if (draftVideo == null) "Choose video" else "Replace video")
                                     }
                                 }
@@ -751,15 +802,17 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                         VideoStoryStickerArtwork(videoSticker, Modifier.size(48.dp))
                     }
                 }
-                // Caption (photo mode: optional) + live 280 counter.
+                // The same authored caption follows all three modes; the remaining budget is in UTF-16 units.
+                val captionMode = cs.mode
+                val remaining = if (captionOwned) cs.captionRemaining else ComposerState.CAPTION_MAX
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (cs.mode == ComposerState.Mode.TEXT) {
                         Spacer(Modifier.weight(1f))
                     } else {
                         TextField(
-                            value = cs.caption,
-                            onValueChange = { if (!cs.posting) cs = cs.withCaption(it) },
-                            enabled = !cs.posting,
+                            value = if (captionOwned) captionInput else TextFieldValue(),
+                            onValueChange = { acceptCaption(captionMode, captionTicket, it) },
+                            enabled = activeCaption(captionMode, captionTicket), maxLines = 5,
                             placeholder = {
                                 Text(
                                     "Add a caption (optional)…",
@@ -775,20 +828,23 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                                 unfocusedIndicatorColor = Color.Transparent,
                             ),
                             shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).onFocusChanged { captionFocusChanged(captionMode, captionTicket, it.isFocused) },
                         )
                         Spacer(Modifier.width(10.dp))
                     }
-                    val remaining = ComposerState.CAPTION_MAX - cs.caption.length
+                    val budgetLabel = stringResource(if (remaining >= 0) R.string.story_caption_remaining else R.string.story_caption_over,
+                        kotlin.math.abs(remaining))
                     Text(
-                        "$remaining",
-                        color = if (remaining <= 20) Rose500 else Color(0xFFA1A1AA),
-                        fontSize = 12.sp,
+                        if (remaining >= 0) remaining.toString() else "+${-remaining}",
+                        color = if (remaining <= 20) Rose500 else Color(0xFFA1A1AA), fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(end = 4.dp).semantics {
-                            contentDescription = "$remaining characters remaining"
-                        },
+                        modifier = Modifier.padding(end = 4.dp).semantics { contentDescription = budgetLabel },
                     )
+                }
+                if (remaining < 0) {
+                    Text(stringResource(R.string.story_caption_shorten), color = Color.White,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                 }
 
                 Spacer(Modifier.height(10.dp))
@@ -886,13 +942,14 @@ private fun ModePill(
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     active: Boolean,
+    enabled: Boolean,
     onSelect: () -> Unit,
 ) {
     Row(
         Modifier
             .clip(RoundedCornerShape(999.dp))
             .background(if (active) Emerald600 else Color.Transparent)
-            .clickable(onClick = onSelect)
+            .clickable(enabled = enabled, onClick = onSelect)
             .padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -82,9 +82,8 @@ public enum PulseStoryRing {
 
 // MARK: - Composer state (web composer parity, pure)
 
-/// Pure composer state - Text/Photo pill toggle, hard 280-char caption cap,
-/// the 8 gradient keys, upload/post flags and the canPost gate that mirrors
-/// POST /api/stories server validation exactly.
+/// Pure composer state - Text/Photo/Video modes, 280 UTF-16-unit publication cap,
+/// the 8 gradient keys, upload/post flags and the common publication budget.
 struct StoryComposerState: Equatable {
     enum Mode: Equatable { case text, photo, video }
 
@@ -101,9 +100,9 @@ struct StoryComposerState: Equatable {
     /// User-visible failure copy.
     var error: String?
 
-    /// The exact client-side mirror of the server validation.
+    /// Both gateways accept this budget; the Go gateway counts Unicode scalars, not UTF-16 units.
     var canPost: Bool {
-        guard !uploading, !posting, caption.utf16.count <= Self.captionMax else { return false }
+        guard !uploading, !posting, captionRemaining >= 0 else { return false }
         switch mode {
         case .text: return !caption.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         case .photo: return !(imagePath ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -111,6 +110,15 @@ struct StoryComposerState: Equatable {
         }
     }
 
+    var captionRemaining: Int { Self.captionMax - caption.utf16.count }
+
+    /// The field owns its text and marked ranges. Never normalize or trim a live edit.
+    func withEditorCaption(_ raw: String) -> StoryComposerState {
+        var next = self; next.caption = raw; next.error = nil
+        return next
+    }
+
+    /// Bounded import compatibility, not the native editor binding.
     func withCaption(_ raw: String) -> StoryComposerState {
         var next = self
         var units = 0

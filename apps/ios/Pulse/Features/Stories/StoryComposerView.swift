@@ -9,8 +9,8 @@ import ImageIO
 import UIKit
 import SwiftUI
 
-/// Full-screen story composer (Wave 4): Text/Photo pill toggle, hard 280-char
-/// caption with live counter, 8 gradient swatches (text mode), explicit Post
+/// Full-screen story composer (Wave 4): Text/Photo/Video modes, 280 UTF-16-unit posting
+/// limit with a live caption counter, 8 gradient swatches (text mode), explicit Post
 /// button (Enter inserts a newline - never send-on-Enter), photo pick →
 /// compress (≤1280px JPEG q0.82) → local preview; upload starts at Post,
 /// spinner states and user-visible errors. Success closes via [onPublished].
@@ -21,6 +21,9 @@ struct StoryComposerView: View {
     let onClose: () -> Void
 
     @State private var cs = StoryComposerState()
+    @State private var captionOwner: DraftScope?
+    @State private var captionLease = UUID()
+    @FocusState private var captionFocused: Bool
     @State private var music = "none"
     @State private var videoSticker = "none"
     @State private var videoFilter = "original"
@@ -51,7 +54,8 @@ struct StoryComposerView: View {
     }
 
     private var canPostDraft:Bool{
-        guard removal == nil,!cs.uploading,!cs.posting,cs.caption.utf16.count<=StoryComposerState.captionMax else{return false}
+        guard !captionFocused, removal == nil, !cs.uploading, !cs.posting, cs.captionRemaining >= 0,
+              cs.caption.isEmpty || (captionOwner != nil && captionOwner == draftScope) else { return false }
         switch cs.mode{
         case .photo:return draftPhoto != nil && !hasPendingStickerPlacement
         case .video:return draftVideo != nil
@@ -169,6 +173,30 @@ struct StoryComposerView: View {
         cs.error = nil
     }
 
+    private func mayEditCaption(_ mode: StoryComposerState.Mode, _ owner: DraftScope?, _ ticket: UUID) -> Bool {
+        owner != nil && owner == draftScope && (captionOwner == nil || captionOwner == owner) &&
+            captionLease == ticket && cs.mode == mode && !cs.posting && !pickerPresent &&
+            scenePhase == .active && UIApplication.shared.applicationState == .active
+    }
+
+    private func captionBinding(for mode: StoryComposerState.Mode) -> Binding<String> {
+        let owner = draftScope, ticket = captionLease
+        return Binding(get: {
+            guard let owner, captionOwner == owner, owner == draftScope, captionLease == ticket, cs.mode == mode else { return "" }
+            return cs.caption
+        }, set: { text in
+            guard mayEditCaption(mode, owner, ticket) else { return }
+            // Leave selection, keyboard composition and dictation to the native field.
+            captionOwner = owner
+            cs = cs.withEditorCaption(text)
+        })
+    }
+
+    private func retireCaptionInput() {
+        captionLease = UUID()
+        captionFocused = false
+    }
+
     private var audienceReady: Bool {
         reviewedScope != nil && reviewedScope == draftScope && (storyAudience != nil || (legacyAudience && acceptedLegacyAudience))
     }
@@ -218,7 +246,7 @@ struct StoryComposerView: View {
                 ScrollView {
                     VStack(spacing: 12) {
                         audiencePrompt
-                        modePills.disabled(cs.posting)
+                        modePills.disabled(cs.posting || captionFocused)
                         stage
                             .frame(minHeight: 210, idealHeight: 260, maxHeight: 320)
                             .overlay {
@@ -320,13 +348,15 @@ struct StoryComposerView: View {
         }
         .onChange(of: motionIntensity) { _, _ in gateStarted = nil }
         .onChange(of: mayAnimateGate) { _, allowed in if !allowed { gateStarted = nil } }
-        .onDisappear { removal = nil; gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
+        .onDisappear { retireCaptionInput(); removal = nil; gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
-            removal = nil; showingVideoPreview = false
+            retireCaptionInput(); removal = nil; showingVideoPreview = false
         }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { removal = nil; showingVideoPreview = false } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { retireCaptionInput(); removal = nil; showingVideoPreview = false } }
         .onChange(of: activeRemovalTarget) { _, target in if removal?.target != target { removal = nil } }
-        .onChange(of: cs.mode) { _, _ in gateStarted = nil; soundtrackPreviewAudio.silence(); showingVideoPreview = false }
+        .onChange(of: cs.mode) { _, _ in
+            retireCaptionInput(); gateStarted = nil; soundtrackPreviewAudio.silence(); showingVideoPreview = false
+        }
         .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
         .onChange(of: draftScope) { previous, current in
             if let previous, previous != current { closeRetiredDraft() }
@@ -410,6 +440,7 @@ struct StoryComposerView: View {
         operations.stop()
         removal=nil;pickerOwner=nil;pickerPresent=false;photoItem=nil
         refreshAudience();canPickVideo=false
+        retireCaptionInput(); captionOwner = nil
         cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
         localPreview=nil;draftPhoto=nil;originalPhoto=nil
         photoFilter = .original;photoSticker = .none;placement=StoryStickerPlacement();placementDraft=placement
@@ -457,23 +488,28 @@ struct StoryComposerView: View {
                 .foregroundStyle(.white)
             Spacer()
 
+            let editing = captionFocused, ticket = captionLease
             Button {
-                post()
+                guard ticket == captionLease else { return }
+                // Ending native composition is a distinct action, never an implicit submit.
+                if editing { captionFocused = false }
+                else if !captionFocused { post() }
             } label: {
                 HStack(spacing: 8) {
                     if cs.posting {
                         ProgressView().tint(canPostDraft ? editorAccentInk : .white).controlSize(.small)
                     }
-                    Text("Post")
+                    Text(editing ? "Done editing" : "Post")
                         .font(.system(size: 14, weight: .bold))
                 }
                 .padding(.horizontal, 16)
                 .frame(minHeight: 44)
-                .background(Capsule().fill(canPostDraft ? editorAccent : editorPill))
-                .foregroundStyle(canPostDraft ? editorAccentInk : .white)
+                .background(Capsule().fill(editing || canPostDraft ? editorAccent : editorPill))
+                .foregroundStyle(editing || canPostDraft ? editorAccentInk : .white)
             }
-            .disabled(!canPostDraft || !audienceReady || !soundtrackChoices.contains(music) || scenePhase != .active || pickerPresent)
-            .accessibilityLabel("Post status")
+            .disabled(scenePhase != .active || pickerPresent ||
+                (editing ? draftScope == nil : !canPostDraft || !audienceReady || !soundtrackChoices.contains(music)))
+            .accessibilityLabel(editing ? "Finish editing caption" : "Post status")
         }
     }
 
@@ -482,19 +518,19 @@ struct StoryComposerView: View {
     private var modePills: some View {
         HStack(spacing: 0) {
             modePill("Text", systemImage: "textformat", active: cs.mode == .text) {
-                guard !cs.posting, cs.mode != .text else { return }
+                guard !cs.posting, !captionFocused, cs.mode != .text else { return }
                 cancelImageImport()
                 cs = cs.withMode(.text)
             }
             modePill("Photo", systemImage: "photo", active: cs.mode == .photo) {
-                guard !cs.posting, cs.mode != .photo else { return }
+                guard !cs.posting, !captionFocused, cs.mode != .photo else { return }
                 cancelImageImport()
                 cs = cs.withMode(.photo)
                 if draftPhoto == nil { openMediaPicker() }
             }
             if canPickVideo {
                 modePill("Video", systemImage: "film", active: cs.mode == .video) {
-                    guard !cs.posting, cs.mode != .video else { return }
+                    guard !cs.posting, !captionFocused, cs.mode != .video else { return }
                     cancelImageImport()
                     cs = cs.withMode(.video)
                     if draftVideo == nil { openMediaPicker() }
@@ -521,9 +557,10 @@ struct StoryComposerView: View {
     }
 
     private func openMediaPicker() {
-        guard removal == nil, let scope = draftScope, scenePhase == .active,
+        guard !captionFocused, removal == nil, let scope = draftScope, scenePhase == .active,
               UIApplication.shared.applicationState == .active, !cs.uploading, !cs.posting, !pickerPresent else { return }
         soundtrackPreviewAudio.silence()
+        retireCaptionInput()
         pickerOwner = scope
         pickerPresent = true
     }
@@ -539,9 +576,11 @@ struct StoryComposerView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 22))
                 TextField(
                     "Type your status…",
-                    text: Binding(get: { cs.caption }, set: { cs = cs.withCaption($0) }),
+                    text: captionBinding(for: .text),
                     axis: .vertical,
                 )
+                .focused($captionFocused).lineLimit(1...7)
+                .disabled(!mayEditCaption(.text, draftScope, captionLease))
                 .font(.system(.title2, weight: .bold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
@@ -574,6 +613,7 @@ struct StoryComposerView: View {
             .overlay(alignment: .bottomTrailing) {
                 if !cs.uploading && !cs.posting && removal == nil {
                     Button(draftPhoto == nil ? "Choose photo" : "Replace photo") { openMediaPicker() }
+                        .disabled(captionFocused)
                         .buttonStyle(.borderedProminent).padding(10)
                 }
             }
@@ -603,6 +643,7 @@ struct StoryComposerView: View {
                                 }.buttonStyle(.borderedProminent)
                             }
                             Button(draftVideo == nil ? "Choose video" : "Replace video") { openMediaPicker() }
+                                .disabled(captionFocused)
                                 .buttonStyle(.bordered)
                         }
                     }
@@ -645,27 +686,29 @@ struct StoryComposerView: View {
     // caption + counter
 
     private var captionRow: some View {
-        HStack(spacing: 10) {
-            if cs.mode == .text {
-                Spacer()
-            } else {
-                TextField(
-                    "Add a caption (optional)…",
-                    text: Binding(get: { cs.caption }, set: { cs = cs.withCaption($0) }),
-                    axis: .vertical,
-                )
-                .font(.system(size: 15))
-                .foregroundStyle(.white)
-                .tint(seasonalEditor ? editorAccent : .white)
-                .padding(12)
-                .background(RoundedRectangle(cornerRadius: 14).fill(editorPill))
-
+        let remaining = captionOwner != nil && captionOwner == draftScope ? cs.captionRemaining : StoryComposerState.captionMax
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 10) {
+                if cs.mode == .text {
+                    Spacer()
+                } else {
+                    TextField("Add a caption (optional)…", text: captionBinding(for: cs.mode), axis: .vertical)
+                        .focused($captionFocused).lineLimit(1...5)
+                        .disabled(!mayEditCaption(cs.mode, draftScope, captionLease))
+                        .font(.system(size: 15)).foregroundStyle(.white)
+                        .tint(seasonalEditor ? editorAccent : .white)
+                        .padding(12)
+                        .background(RoundedRectangle(cornerRadius: 14).fill(editorPill))
+                }
+                Text(remaining >= 0 ? "\(remaining)" : "+\(-remaining)")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(remaining <= 20 ? StoryPalette.pair(for: "rose").1 : Color.white.opacity(0.6))
+                    .accessibilityLabel(remaining >= 0 ? "\(remaining) remaining" : "\(-remaining) over the Story limit")
             }
-            let remaining = StoryComposerState.captionMax - cs.caption.utf16.count
-            Text("\(remaining)")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(remaining <= 20 ? StoryPalette.pair(for: "rose").1 : Color.white.opacity(0.6))
-                .accessibilityLabel("\(remaining) characters remaining")
+            if remaining < 0 {
+                Text("Your caption is too long to post. Shorten it here; the full text is still in your draft.")
+                    .font(.footnote).foregroundStyle(.white)
+            }
         }
     }
 

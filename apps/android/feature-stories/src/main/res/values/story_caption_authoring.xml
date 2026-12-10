@@ -1,0 +1,6 @@
+<resources>
+    <string name="story_caption_finish">Done editing</string>
+    <string name="story_caption_remaining">%1$d remaining</string>
+    <string name="story_caption_over">%1$d over the Story limit</string>
+    <string name="story_caption_shorten">Your caption is too long to post. Shorten it here; the full text is still in your draft.</string>
+</resources>

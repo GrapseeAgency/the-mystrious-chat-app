@@ -1,12 +1,12 @@
 package app.pulse.feature.stories
 
 /**
- * Pure composer state (web composer parity, JVM-testable): Text/Photo pill
- * toggle, hard 280-char caption cap with live counter, the 8 gradient
+ * Pure composer state (web composer parity, JVM-testable): Text/Photo/Video modes,
+ * 280 UTF-16-unit publication cap with live counter, the 8 gradient
  * palette keys, upload/post flags and the canPost gate.
  *
  * Wire truth (POST /api/stories route validation):
- *  - caption ≤ 280;
+ *  - published caption ≤ 280 UTF-16 units;
  *  - must have photo OR text - "A status needs a photo or some text.";
  *  - background must be one of the 8 palette keys and is a TEXT-story
  *    affordance only (image stories are forced "emerald" server-side).
@@ -26,15 +26,19 @@ data class ComposerState(
 
     enum class Mode { TEXT, PHOTO, VIDEO }
 
-    /** Post gate: the exact client-side mirror of the server validation. */
+    /** Both gateways accept this budget; the Go gateway counts Unicode scalars, not UTF-16 units. */
     val canPost: Boolean
-        get() = !uploading && !posting && caption.length <= CAPTION_MAX && when (mode) {
+        get() = !uploading && !posting && captionRemaining >= 0 && when (mode) {
             Mode.TEXT -> caption.isNotBlank()
             Mode.PHOTO -> !imagePath.isNullOrBlank()
             Mode.VIDEO -> !videoPath.isNullOrBlank()
         }
 
-    /** Hard cap: typing past 280 is TRUNCATED (never silently sent and 400'd). */
+    /** Native authoring keeps all input; only admission to Post enforces the UTF-16 budget. */
+    fun withEditorCaption(raw: String): ComposerState = copy(caption = raw, error = null)
+    val captionRemaining: Int get() = CAPTION_MAX - caption.length
+
+    /** Bounded import compatibility. Never transform a live editor value or IME composition here. */
     fun withCaption(raw: String): ComposerState = copy(
         caption = boundedCaption(raw),
         error = null,
