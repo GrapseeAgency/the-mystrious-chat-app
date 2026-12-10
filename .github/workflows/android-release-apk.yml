@@ -54,6 +54,7 @@ jobs:
           if [[ "$OFFLINE_DEMO" == true ]]; then
             grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt
             grep -Fq "sdkVersion:'23'" _apk/badging.txt
+            grep -Fq "application-label:'Anuxeve Offline Demo'" _apk/badging.txt
             if grep -Eq "uses-permission: name='android.permission.(INTERNET|REQUEST_INSTALL_PACKAGES)'" _apk/badging.txt; then
               echo 'Offline demo unexpectedly has Internet or installer permission' >&2
               exit 1
