@@ -3116,8 +3116,8 @@ class PulseApi(
             }
             PulseJson.decodeFromJsonElement(SavedPageDto.serializer(), root).also { page ->
                 require(page.items.all { item -> item.message.expiresAt == null && item.message.deletedAt == null &&
-                    item.message.viewOnce != true && app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(item.message.payload.objectPayloadText())
-                        !in setOf("magic", "explosive", "whisperline") }) { "Saved page included a protected message." }
+                    item.message.viewOnce != true && app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(item.message.payload.objectPayloadText()) !in
+                        setOf("magic", "explosive", "whisperline") }) { "Saved page included a protected message." }
             }
         }
 
