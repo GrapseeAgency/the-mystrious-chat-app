@@ -4073,42 +4073,63 @@ private struct AnuxeveSupportPanel:View{
 private struct RoomTimerSettingsPicker: View {
     @ObservedObject var session: PulseSession
     @Environment(\.dismiss) private var dismiss
-    @State private var rooms: [WireConversationSummary]?
+    @Environment(\.scenePhase) private var phase
+    @State private var page: ReviewedRooms?
     @State private var query = ""
-    @State private var selected: WireConversationSummary?
+    @State private var selected: SelectedRoom?
     @State private var loadError: String?
     @State private var retry = 0
-    @State private var listUntil: TimeInterval = 0
-    @State private var listReview: UUID?
-    @State private var binding: Binding?
+    @State private var readTicket: UUID?
+    @State private var pickerOwner: TimerPickerOwner?
+    @State private var visible = true
+    @State private var sheetVisit = UUID()
 
-    private struct Binding {
+    private struct TimerPickerOwner {
+        let visit: UUID
         let epoch: UUID
         let client: PulseAPIClient
-        let owner: String
+        let viewerID: String
+    }
+    private struct ReviewedRooms {
+        let id = UUID()
+        let owner: TimerPickerOwner
+        let rows: [WireConversationSummary]
+        let expiresAt: TimeInterval
+    }
+    private struct SelectedRoom {
+        let id = UUID()
+        let owner: TimerPickerOwner
+        let room: WireConversationSummary
     }
 
     var body: some View {
-        NavigationStack {
+        let opening = sheetVisit
+        return NavigationStack {
             List {
-                if let selected {
-                    NativeDisappearingTimer(room: selected.id, session: session, reviewBeforeSaving: true) {}
+                if let selected, owns(selected.owner) {
+                    NativeDisappearingTimer(room: selected.room.id, session: session, reviewBeforeSaving: true) {}
                         .id(selected.id)
-                } else if let rooms {
+                } else if let shown = page, current(shown) {
                     let needle = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                    let filtered = needle.isEmpty ? rooms : rooms.filter { title(for: $0).localizedStandardContains(needle) }
-                    if !rooms.isEmpty {
-                        TextField("Search chats", text: Binding(get: { query }, set: { query = String($0.prefix(120)) }))
-                            .autocorrectionDisabled().accessibilityLabel("Search chats")
+                    let filterReady = withinFilterBudget(needle)
+                    let filtered = filterReady ? shown.rows.filter { matches($0, owner: shown.owner.viewerID, needle: needle) } : []
+                    if !shown.rows.isEmpty {
+                        TextField("Search chats", text: SwiftUI.Binding<String>(get: { current(shown) ? query : "" }, set: {
+                            if current(shown) { query = $0 }
+                        })).autocorrectionDisabled().accessibilityLabel("Search chats")
                     }
-                    if filtered.isEmpty { Text(rooms.isEmpty ? "No chats available." : "No matching chats.").foregroundStyle(.secondary) }
+                    if !filterReady { Text("Shorten the chat filter to see matches. Nothing was removed from your text.").foregroundStyle(.secondary) }
+                    else if filtered.isEmpty { Text(shown.rows.isEmpty ? "No chats available." : "No matching chats.").foregroundStyle(.secondary) }
                     ForEach(filtered, id: \.id) { room in
                         Button {
-                            guard let binding, owns(binding), ProcessInfo.processInfo.systemUptime < listUntil else { return }
-                            selected = room
+                            let currentNeedle = query.trimmingCharacters(in: .whitespacesAndNewlines)
+                            guard current(shown), withinFilterBudget(currentNeedle), let exact = page?.rows.first(where: { $0.id == room.id }),
+                                  matches(exact, owner: shown.owner.viewerID, needle: currentNeedle) else { return }
+                            page = nil; readTicket = nil; query = ""
+                            selected = SelectedRoom(owner: shown.owner, room: exact)
                         } label: {
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(title(for: room))
+                                Text(title(for: room, owner: shown.owner.viewerID))
                                 Text(room.broadcastMode == true ? "Channel" : room.isGroup ? "Group chat" : "Direct chat")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
@@ -4116,71 +4137,77 @@ private struct RoomTimerSettingsPicker: View {
                     }
                 } else if let loadError {
                     Text(loadError).foregroundStyle(.secondary)
-                    Button("Reload chats") { retry += 1 }
-                } else {
-                    ProgressView().accessibilityLabel("Loading chats")
-                }
+                    Button("Reload chats") { if visible && phase == .active { retry += 1 } }
+                } else { ProgressView().accessibilityLabel("Loading chats") }
             }
-            .navigationTitle(selected.map { title(for: $0) } ?? "Auto-delete timer")
+            .navigationTitle(selected.flatMap { owns($0.owner) ? title(for: $0.room, owner: $0.owner.viewerID) : nil } ?? "Auto-delete timer")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if selected != nil {
+                if let choice = selected, owns(choice.owner) {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Chats") {
-                            rooms = nil; listReview = nil; listUntil = 0; selected = nil
+                            guard selected?.id == choice.id, owns(choice.owner) else { return }
+                            page = nil; readTicket = nil; query = ""; selected = nil
                         }
                     }
                 }
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { if sheetVisit == opening { close() } } }
             }
         }
-        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(session.ready):\(retry):\(selected?.id ?? "")") {
-            if !session.isForeground { dismiss(); return }
-            guard session.ready, selected == nil, let store = session.store else { return }
-            let scope = binding ?? Binding(epoch: session.sessionGeneration, client: session.api, owner: session.api.userId)
-            guard owns(scope) else { dismiss(); return }
-            binding = scope; rooms = nil; loadError = nil; listReview = nil; listUntil = 0
-            let deadline = ProcessInfo.processInfo.systemUptime + 30
+        .task(id: "\(session.sessionGeneration):\(session.isForeground):\(session.ready):\(retry):\(selected?.id.uuidString ?? "")") {
+            guard visible, sheetVisit == opening else { return }
+            guard phase == .active, session.ready, session.isForeground, let store = session.store else { close(); return }
+            guard selected == nil else { return }
+            let owner = pickerOwner ?? TimerPickerOwner(visit: opening, epoch: session.sessionGeneration, client: session.api, viewerID: session.api.userId)
+            guard owns(owner) else { close(); return }
+            let request = UUID(), deadline = ProcessInfo.processInfo.systemUptime + 30
+            pickerOwner = owner; page = nil; loadError = nil; readTicket = request
             do {
-                guard let received = try await session.refreshCanonicalInbox(client: scope.client, epoch: scope.epoch,
-                    store: store, reuseRecent: false), !Task.isCancelled, owns(scope) else {
-                    if !Task.isCancelled, owns(scope) { loadError = "Refresh to review your current chats." }
-                    return
-                }
-                guard ProcessInfo.processInfo.systemUptime < deadline else {
+                let received = try await session.refreshCanonicalInbox(client: owner.client, epoch: owner.epoch, store: store, reuseRecent: false)
+                guard !Task.isCancelled, readTicket == request, selected == nil, owns(owner) else { return }
+                guard let received, ProcessInfo.processInfo.systemUptime < deadline else {
                     loadError = "Refresh to review your current chats."; return
                 }
                 var seen = Set<String>()
-                rooms = received.filter { room in
-                    room.isSelf != true && room.members.filter { $0.id == scope.owner }.count == 1 &&
-                        seen.insert(room.id).inserted
+                let rows = received.filter { room in
+                    room.isSelf != true && room.members.filter { $0.id == owner.viewerID }.count == 1 && seen.insert(room.id).inserted
                 }
-                listUntil = deadline
-                listReview = UUID()
+                page = ReviewedRooms(owner: owner, rows: rows, expiresAt: deadline)
             } catch {
-                guard !Task.isCancelled, owns(scope) else { return }
+                guard !Task.isCancelled, readTicket == request, selected == nil, owns(owner) else { return }
                 loadError = RoomViewModel.describe(error)
             }
         }
-        .task(id: listReview) {
-            guard let review = listReview else { return }
-            let remaining = max(0, listUntil - ProcessInfo.processInfo.systemUptime)
+        .task(id: page?.id) { [shown = page] in
+            guard let shown else { return }
+            let remaining = max(0, shown.expiresAt - ProcessInfo.processInfo.systemUptime)
             do { try await Task.sleep(for: .seconds(remaining)) } catch { return }
-            guard !Task.isCancelled, listReview == review else { return }
-            rooms = nil; listReview = nil; listUntil = 0
-            if selected == nil { loadError = "Refresh to review your current chats." }
+            guard !Task.isCancelled, page?.id == shown.id, selected == nil else { return }
+            page = nil; readTicket = nil; loadError = "Refresh to review your current chats."
         }
-        .onChange(of: session.sessionGeneration) { _, _ in dismiss() }
-        .onChange(of: session.authRejectedTick) { _, _ in dismiss() }
+        .onChange(of: phase) { _, now in if now != .active { close() } }
+        .onChange(of: session.sessionGeneration) { _, _ in close() }
+        .onChange(of: session.authRejectedTick) { _, _ in close() }
+        .onAppear { if !visible { visible = true; retry += 1 } }
+        .onDisappear { if sheetVisit == opening { retire() } }
     }
 
-    private func owns(_ scope: Binding) -> Bool {
-        session.ready && session.ownsForegroundSignIn(scope.client, epoch: scope.epoch)
+    private func retire() { visible = false; sheetVisit = UUID(); page = nil; readTicket = nil; selected = nil; query = ""; pickerOwner = nil }
+    private func close() { if visible { retire(); dismiss() } }
+    private func owns(_ scope: TimerPickerOwner) -> Bool {
+        visible && sheetVisit == scope.visit && phase == .active && session.ready && session.isForeground && session.viewer?.id == scope.viewerID &&
+            session.ownsForegroundSignIn(scope.client, epoch: scope.epoch)
     }
-
-    private func title(for room: WireConversationSummary) -> String {
+    private func current(_ shown: ReviewedRooms) -> Bool {
+        owns(shown.owner) && selected == nil && page?.id == shown.id && ProcessInfo.processInfo.systemUptime < shown.expiresAt
+    }
+    private func withinFilterBudget(_ needle: String) -> Bool { needle.unicodeScalars.prefix(121).count <= 120 }
+    private func matches(_ room: WireConversationSummary, owner: String, needle: String) -> Bool {
+        needle.isEmpty || title(for: room, owner: owner).localizedStandardContains(needle)
+    }
+    private func title(for room: WireConversationSummary, owner: String) -> String {
         if let title = room.name, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return title }
-        let peer = room.isGroup ? nil : room.members.first(where: { $0.id != session.viewer?.id })?.name
+        let peer = room.isGroup ? nil : room.members.first(where: { $0.id != owner })?.name
         return peer ?? "Chat"
     }
 }

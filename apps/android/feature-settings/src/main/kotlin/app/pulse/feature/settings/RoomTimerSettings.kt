@@ -26,6 +26,8 @@ import app.pulse.domain.repository.PulseRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import android.os.SystemClock
 
 private const val TIMER_REVIEW_MILLIS = 30_000L
@@ -35,8 +37,11 @@ private val timerLabels = linkedMapOf(0 to "Off", 86_400 to "24 hours", 604_800 
 fun RoomTimerSettingsEntry(repository: PulseRepository, owner: String?) {
     val epoch = repository.attachmentSessionKey()
     var target by remember(repository, owner, epoch) { mutableStateOf<PulseRepository?>(null) }
+    var opening by remember(repository, owner, epoch) { mutableStateOf(Any()) }
     var unavailable by remember(repository, owner, epoch) { mutableStateOf(false) }
     TextButton(onClick = {
+        if (repository.viewerId != owner || repository.attachmentSessionKey() != epoch) return@TextButton
+        opening = Any()
         target = repository.boundRoomTimerSettings()
         unavailable = target == null
     }, enabled = owner != null && epoch != null) {
@@ -45,7 +50,10 @@ fun RoomTimerSettingsEntry(repository: PulseRepository, owner: String?) {
     if (unavailable) Text("Sign in to review chat timers.", style = MaterialTheme.typography.bodySmall)
     val scoped = target
     if (scoped != null && owner != null && epoch != null) {
-        RoomTimerSettingsDialog(scoped, owner, epoch) { target = null }
+        val ticket = opening
+        androidx.compose.runtime.key(ticket) {
+            RoomTimerSettingsDialog(scoped, owner, epoch) { if (opening === ticket && target === scoped) target = null }
+        }
     }
 }
 
@@ -54,6 +62,11 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val phase by lifecycle.currentStateFlow.collectAsStateWithLifecycle()
     var conversations by remember { mutableStateOf<List<Conversation>?>(null) }
+    var listRead by remember { mutableStateOf<Any?>(null) }
+    var listTicket by remember { mutableStateOf<Any?>(null) }
+    var roomTicket by remember { mutableStateOf<Any?>(null) }
+    var timerTicket by remember { mutableStateOf<Any?>(null) }
+    var present by remember { mutableStateOf(true) }
     var room by remember { mutableStateOf<Conversation?>(null) }
     var query by remember { mutableStateOf("") }
     var draft by remember { mutableStateOf<Int?>(null) }
@@ -68,92 +81,113 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
     var listUntil by remember { mutableLongStateOf(0L) }
     var reviewUntil by remember { mutableLongStateOf(0L) }
     val scope = rememberCoroutineScope()
-    fun owns() = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
+    fun owns() = present && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
         repository.viewerId == owner && repository.attachmentSessionKey() == epoch
+    fun forgetList() { listRead = null; listTicket = null; listUntil = 0; conversations = null }
+    fun retire() {
+        present = false; forgetList(); roomTicket = null; timerTicket = null; room = null; review = null; draft = null; query = ""
+    }
+    fun close() { if (present) { retire(); dismiss() } }
+    fun currentList(ticket: Any) = owns() && room == null && listTicket === ticket && SystemClock.elapsedRealtime() < listUntil
+    fun withinFilterBudget(needle: String) = needle.length <= 240 && needle.codePointCount(0, needle.length) <= 120
+    fun matches(item: Conversation, needle: String) = item.title.ifBlank { "Chat" }.contains(needle, ignoreCase = true)
 
     DisposableEffect(lifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_PAUSE) dismiss()
+            if (event == Lifecycle.Event.ON_PAUSE) close()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose { lifecycle.removeObserver(observer); retire() }
     }
 
     LaunchedEffect(phase) {
         while (owns()) delay(500)
-        dismiss()
+        close()
     }
 
-    LaunchedEffect(listUntil, room?.id) {
-        if (listUntil == 0L || room != null) return@LaunchedEffect
+    LaunchedEffect(listTicket, roomTicket) {
+        val ticket = listTicket ?: return@LaunchedEffect
+        if (room != null) return@LaunchedEffect
         delay((listUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
-        conversations = null
+        if (listTicket !== ticket || room != null) return@LaunchedEffect
+        forgetList()
         listError = "Refresh to review your current chats."
     }
 
-    LaunchedEffect(reviewUntil, busy) {
+    LaunchedEffect(timerTicket, busy) {
+        val ticket = timerTicket ?: return@LaunchedEffect
         if (reviewUntil == 0L || busy) return@LaunchedEffect
         delay((reviewUntil - SystemClock.elapsedRealtime()).coerceAtLeast(0L))
-        review = null
+        if (timerTicket !== ticket) return@LaunchedEffect
+        timerTicket = null; review = null
         draft = null
         success = null
         error = "Refresh to review the current timer."
     }
 
-    LaunchedEffect(listRetry, phase, room?.id) {
+    LaunchedEffect(listRetry, phase, roomTicket) {
         if (room != null) return@LaunchedEffect
-        if (!owns()) { dismiss(); return@LaunchedEffect }
-        listBusy = true; listError = null; conversations = null; listUntil = 0
+        if (!owns()) { close(); return@LaunchedEffect }
+        listBusy = true; listError = null; forgetList()
+        val request = Any(); listRead = request
         val deadline = SystemClock.elapsedRealtime() + TIMER_REVIEW_MILLIS
         val result = repository.roomTimerChoices()
-        if (!owns()) return@LaunchedEffect
+        currentCoroutineContext().ensureActive()
+        if (!owns() || listRead !== request || room != null) return@LaunchedEffect
         result.onSuccess {
-            if (deadline > SystemClock.elapsedRealtime()) { conversations = it; listUntil = deadline }
+            if (deadline > SystemClock.elapsedRealtime() && it.map { row -> row.id }.toSet().size == it.size) {
+                conversations = it.toList(); listUntil = deadline; listTicket = request
+            }
             else listError = "Refresh to review your current chats."
         }
             .onFailure { listError = it.message ?: "Couldn't load chats." }
         listBusy = false
     }
 
-    LaunchedEffect(room?.id, retry) {
+    LaunchedEffect(roomTicket, retry) {
+        val visit = roomTicket ?: return@LaunchedEffect
         val chosen = room ?: return@LaunchedEffect
-        if (!owns()) { dismiss(); return@LaunchedEffect }
-        error = null; review = null; draft = null; success = null; busy = true; reviewUntil = 0
+        if (!owns()) { close(); return@LaunchedEffect }
+        error = null; timerTicket = null; review = null; draft = null; success = null; busy = true; reviewUntil = 0
         val deadline = SystemClock.elapsedRealtime() + TIMER_REVIEW_MILLIS
         val result = repository.roomTimerReview(chosen.id)
-        if (!owns() || room?.id != chosen.id) return@LaunchedEffect
+        currentCoroutineContext().ensureActive()
+        if (!owns() || roomTicket !== visit || room?.id != chosen.id) return@LaunchedEffect
         result.onSuccess {
-            if (deadline > SystemClock.elapsedRealtime()) { review = it; reviewUntil = deadline }
+            if (deadline > SystemClock.elapsedRealtime()) { review = it; reviewUntil = deadline; timerTicket = Any() }
             else error = "Refresh to review the current timer."
         }
             .onFailure { error = it.message ?: "Couldn't load the timer." }
         busy = false
     }
 
-    AlertDialog(onDismissRequest = dismiss,
-        title = { Text(room?.title?.ifBlank { "Chat" } ?: "Auto-delete timer") },
+    AlertDialog(onDismissRequest = ::close,
+        title = { Text(if (owns()) room?.title?.ifBlank { "Chat" } ?: "Auto-delete timer" else "Auto-delete timer") },
         text = {
             val chosen = room
-            if (chosen == null) {
-                val eligible = conversations.orEmpty()
+            if (!owns()) { Text("The original timer session ended.") }
+            else if (chosen == null) {
+                val shownList = listTicket?.takeIf { currentList(it) }
+                val eligible = if (shownList != null) conversations.orEmpty() else emptyList()
                 if (eligible.isEmpty()) Column {
                     when {
                         listBusy -> {
                             LinearProgressIndicator(Modifier.fillMaxWidth())
                             Text("Loading chats…")
                         }
-                        listError != null -> {
-                            Text(listError.orEmpty(), color = MaterialTheme.colorScheme.error)
+                        listError != null || (listTicket != null && shownList == null) -> {
+                            Text(listError ?: "Refresh to review your current chats.", color = MaterialTheme.colorScheme.error)
                             TextButton(onClick = { listRetry++ }) { Text("Reload chats") }
                         }
                         else -> Text("No chats available.")
                     }
-                } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedTextField(query, { query = it.take(120) }, singleLine = true,
+                } else if (shownList != null) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedTextField(query, { if (currentList(shownList)) query = it }, singleLine = true,
                         label = { Text("Search chats") }, modifier = Modifier.fillMaxWidth())
-                    val needle = query.trim()
-                    val filtered = if (needle.isEmpty()) eligible else eligible.filter { it.title.contains(needle, ignoreCase = true) }
-                    if (filtered.isEmpty()) Text("No matching chats.")
+                    val needle = query.trim(); val filterReady = withinFilterBudget(needle)
+                    val filtered = if (filterReady) eligible.filter { matches(it, needle) } else emptyList()
+                    if (!filterReady) Text("Shorten the chat filter to see matches. Nothing was removed from your text.")
+                    else if (filtered.isEmpty()) Text("No matching chats.")
                     else LazyColumn(Modifier.heightIn(max = 270.dp)) {
                         items(filtered, key = { it.id }) { chat ->
                             ListItem(headlineContent = { Text(chat.title.ifBlank { "Chat" }) },
@@ -164,9 +198,12 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                                         else -> "Direct chat"
                                     })
                                 }, modifier = Modifier.clickable(role = Role.Button) {
-                                    if (owns() && SystemClock.elapsedRealtime() < listUntil) {
-                                        review = null; draft = null; success = null; error = null; busy = true; room = chat
-                                    }
+                                    if (!currentList(shownList)) return@clickable
+                                    val currentNeedle = query.trim()
+                                    if (!withinFilterBudget(currentNeedle)) return@clickable
+                                    val exact = conversations?.singleOrNull { it.id == chat.id && matches(it, currentNeedle) } ?: return@clickable
+                                    forgetList(); query = ""; review = null; timerTicket = null; draft = null
+                                    success = null; error = null; busy = true; roomTicket = Any(); room = exact
                                 })
                         }
                     }
@@ -181,8 +218,9 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error,
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
                 success?.let { Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+                val visit = roomTicket; val proof = timerTicket
                 val reviewed = review?.takeIf { SystemClock.elapsedRealtime() < reviewUntil && owns() }
-                if (reviewed != null) {
+                if (reviewed != null && visit != null && proof != null) {
                     val current = reviewed.seconds
                     Text("Current timer: " + timerLabels.getValue(current), style = MaterialTheme.typography.labelLarge)
                     Column(Modifier.selectableGroup()) {
@@ -190,7 +228,7 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                             val selected = (draft ?: current) == seconds
                             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
                                 .selectable(selected = selected, enabled = !busy, role = Role.RadioButton) {
-                                    if (owns() && !busy && review == reviewed && SystemClock.elapsedRealtime() < reviewUntil) {
+                                    if (owns() && roomTicket === visit && timerTicket === proof && !busy && review == reviewed && SystemClock.elapsedRealtime() < reviewUntil) {
                                         draft = seconds.takeUnless { it == current }; success = null
                                     }
                                 }.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -203,39 +241,41 @@ private fun RoomTimerSettingsDialog(repository: PulseRepository, owner: String, 
                         Text(if (seconds == 0) "New messages won't have an auto-delete timer."
                             else "New messages will auto-delete after ${timerLabels.getValue(seconds)}.")
                         TextButton(enabled = !busy, onClick = {
-                            if (!owns() || busy || draft != seconds || review != reviewed || seconds == current ||
+                            if (!owns() || roomTicket !== visit || timerTicket !== proof || busy || draft != seconds || review != reviewed || seconds == current ||
                                 SystemClock.elapsedRealtime() >= reviewUntil) return@TextButton
                             busy = true; error = null; success = null
                             val deadline = SystemClock.elapsedRealtime() + TIMER_REVIEW_MILLIS
                             scope.launch {
                                 try {
+                                    if (!owns() || roomTicket !== visit || timerTicket !== proof || draft != seconds ||
+                                        room?.id != chosen.id || SystemClock.elapsedRealtime() >= reviewUntil) return@launch
                                     val result = repository.setDisappearingTtl(chosen.id, seconds, reviewed)
-                                    if (!owns() || room?.id != chosen.id) return@launch
+                                    if (!owns() || roomTicket !== visit || timerTicket !== proof || room?.id != chosen.id) return@launch
                                     draft = null
                                     result.onSuccess { confirmed ->
                                         if (deadline > SystemClock.elapsedRealtime()) {
-                                            review = confirmed; reviewUntil = deadline
+                                            review = confirmed; reviewUntil = deadline; timerTicket = Any()
                                             success = "Saved: " + timerLabels.getValue(confirmed.seconds)
                                         } else {
-                                            review = null; reviewUntil = 0L
+                                            review = null; reviewUntil = 0L; timerTicket = null
                                             success = "Timer saved. Reload to review the current setting."
                                         }
                                     }.onFailure {
-                                        review = null; reviewUntil = 0L
+                                        review = null; reviewUntil = 0L; timerTicket = null
                                         error = "Couldn't confirm the timer change. Reload before trying again."
                                     }
                                 } catch (cancelled: CancellationException) { throw cancelled }
-                                finally { if (owns() && room?.id == chosen.id) busy = false }
+                                finally { if (owns() && roomTicket === visit && room?.id == chosen.id) busy = false }
                             }
                         }) { Text("Save timer") }
                     }
                 } else if (!busy) TextButton(onClick = { retry++ }) { Text("Reload timer") }
             }
         },
-        confirmButton = { TextButton(onClick = dismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = ::close) { Text("Done") } },
         dismissButton = {
             if (room != null) TextButton(enabled = !busy, onClick = {
-                conversations = null; listBusy = true; listUntil = 0
+                forgetList(); listBusy = true; query = ""; roomTicket = null; timerTicket = null
                 room = null; review = null; draft = null; success = null; error = null; reviewUntil = 0
             }) {
                 Text("Choose another chat")
