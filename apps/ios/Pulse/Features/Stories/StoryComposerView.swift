@@ -308,26 +308,33 @@ struct StoryComposerView: View {
     }
 
     private var soundtrackEditor: some View {
-        let scope = draftScope
-        func mayPreview() -> Bool {
-            scope != nil && draftScope == scope &&
-                session.viewer != nil && scenePhase == .active && !pickerPresent && !cs.posting && !cs.uploading
+        let scope = draftScope, track = music, mode = cs.mode
+        let photo = draftPhoto?.uploadKey, video = draftVideo?.uploadKey
+        func mayEdit() -> Bool {
+            scope != nil && draftScope == scope && session.viewer != nil &&
+                scenePhase == .active && !pickerPresent && !cs.posting && !cs.uploading
         }
-        return HStack {
-            Picker("Soundtrack", selection: Binding(get: { music }, set: { track in
-                if music != track { soundtrackPreviewAudio.silence(); music = track }
+        func mayPreview() -> Bool {
+            mayEdit() && UIApplication.shared.applicationState == .active &&
+                track == music && soundtrackChoices.contains(track) && cs.mode == mode &&
+                draftPhoto?.uploadKey == photo && draftVideo?.uploadKey == video
+        }
+        return VStack(alignment:.leading,spacing:6) {
+            Picker("Soundtrack", selection: Binding(get: { music }, set: { chosen in
+                if mayEdit(), soundtrackChoices.contains(chosen), music != chosen {
+                    soundtrackPreviewAudio.silence(); music = chosen
+                }
             })) {
                 if !soundtrackChoices.contains(music) { Text("Unavailable track").tag(music) }
                 ForEach(soundtrackChoices, id: \.self) { track in
                     Text(track == "none" ? "No music" : track.capitalized).tag(track)
                 }
             }.tint(editorAccent)
-            Spacer()
-            if mayPreview() && soundtrackChoices.contains(music) {
-                StoryMusicPreview(track: music, audioPrivacy: soundtrackPreviewAudio, draftPlaybackAllowed: mayPreview)
-                    .id("\(generation)|\(music)|\(draftPhoto?.uploadKey ?? "")|\(draftVideo?.uploadKey ?? "")")
+            if let scope, mayPreview() {
+                StoryMusicPreview(track: track, audioPrivacy: soundtrackPreviewAudio, draftPlaybackAllowed: mayPreview)
+                    .id("\(scope.epoch)|\(mode)|\(track)|\(photo ?? "")|\(video ?? "")")
             }
-        }.disabled(!mayPreview())
+        }.disabled(!mayEdit())
          .accessibilityHint(soundtrackChoices.contains(music) ? "" : "Refresh the Story audience or choose another track.")
     }
 

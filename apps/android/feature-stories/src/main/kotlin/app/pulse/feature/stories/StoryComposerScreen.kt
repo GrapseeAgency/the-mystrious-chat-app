@@ -632,8 +632,18 @@ private fun OwnedStoryComposerScreen(onPublished: () -> Unit, onClose: () -> Uni
                             if (music != track) { previewAudio.stopPreview(); music = track }
                         }, enabled = mayPreviewMusic(), label = { Text(if (track == "none") "No music" else track.replaceFirstChar { it.uppercase() }) })
                     }
-                    if (mayPreviewMusic() && soundtrackAvailable) androidx.compose.runtime.key(music, cs.mode, draftPhoto, draftVideo) {
-                        StoryMusicPreview(music, audioPrivacy = previewAudio, draftPlaybackAllowed = ::mayPreviewMusic)
+                }
+                if (mayPreviewMusic() && !photoPickerOpen && soundtrackAvailable) {
+                    val selected = music
+                    val mode = cs.mode
+                    val photo = draftPhoto
+                    val video = draftVideo
+                    androidx.compose.runtime.key(selected, mode, photo, video) {
+                        StoryMusicPreview(selected, audioPrivacy = previewAudio, draftPlaybackAllowed = {
+                            mayPreviewMusic() && !photoPickerOpen && music == selected && cs.mode == mode &&
+                                draftPhoto === photo && draftVideo === video &&
+                                selected in storySoundtrackChoices(audience.reviewed?.musicCatalogVersion)
+                        })
                     }
                 }
                 if (cs.mode == ComposerState.Mode.VIDEO) {

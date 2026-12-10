@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -27,14 +28,13 @@ fun storySoundtrackChoices(catalogVersion: Int?): List<String> =
 fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivacy:StoryAudioPrivacy?=null,
                       draftPlaybackAllowed: (() -> Boolean)? = null,
                       onAudible: (Boolean) -> Unit = {}) {
-    val frequencies = remember(track) { when(track) {
-        "dawn" -> doubleArrayOf(130.8128,164.8138,195.9977,261.6256)
-        "tide" -> doubleArrayOf(110.0,146.8324,164.8138,220.0)
-        "starlight" -> doubleArrayOf(146.8324,185.0,220.0,293.6648)
-        "rainlight" -> doubleArrayOf(174.6141,261.6256,293.6648,349.2282)
-        "emberwood" -> doubleArrayOf(98.0,146.8324,196.0,246.9417)
-        else -> null
-    } } ?: return
+    val motif = remember(track) { StoryMotif.named(track) } ?: return
+    val draft = draftPlaybackAllowed != null
+    val animateInk by rememberUpdatedState(!app.pulse.ui.LocalPulseReducedMotion.current && !app.pulse.ui.PulseMotionGate.quiet)
+    val gentleInk by rememberUpdatedState(app.pulse.ui.LocalPulseGentleMotion.current)
+    var previewStart by remember(track) { mutableIntStateOf(0) }
+    var readAt by remember(track) { mutableFloatStateOf(0f) }
+    var sounding by remember(track) { mutableStateOf(false) }
     val context = LocalContext.current
     val privacy=audioPrivacy ?: rememberStoryAudioPrivacy()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -59,6 +59,7 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
             fun silence(){
                 output?.let{player->runCatching{player.setVolume(0f);player.pause()}}
                 playing=false
+                sounding=false
                 onPlayback(false)
             }
             val release=privacy.claim(::silence)
@@ -74,38 +75,53 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                     granted = focus.acquire()
                     if (!granted) { failed = true; return@repeatOnLifecycle }
                 }
-                val rate = 24000
+                val rate = 24_000
+                val start = if (draft && !mixWithVideo) previewStart else 0
+                val first = start * rate
+                val frames = rate * 5 - first
                 val samples = withContext(Dispatchers.Default) {
                     val work = kotlinx.coroutines.currentCoroutineContext()
-                    val pace = when(track) { "rainlight" -> 1.30; "emberwood" -> 0.65; else -> 1.0 }
-                    val warmHarmonic = track == "emberwood"
-                    ShortArray(rate * 5) { i ->
+                    ShortArray(frames) { i ->
                         if (i % 2_048 == 0) work.ensureActive()
-                        val t = i.toDouble() / rate
-                        val envelope = minOf(1.0, t / 0.6, (5.0 - t) / 0.8)
+                        val t = (first + i).toDouble() / rate
+                        // An audition may begin mid-cycle. Ease in for 8 ms; full published motifs are untouched.
+                        val splice = if (first == 0) 1.0 else minOf(1.0, i / (rate * .008))
+                        val envelope = motif.envelope(t)
                         var signal = 0.0
-                        for (n in frequencies.indices) {
-                            val phase = 2 * PI * frequencies[n] * t
-                            val voice = if (warmHarmonic) (sin(phase) + 0.10 * sin(2 * phase)) / 1.10 else sin(phase)
-                            signal += voice * (0.5 + 0.5 * sin(2 * PI * (0.18 + n * 0.07) * t * pace))
+                        for (n in motif.pitches.indices) {
+                            val phase = 2 * PI * motif.pitches[n] * t
+                            val voice = if (motif.overtone) (sin(phase) + 0.10 * sin(2 * phase)) / 1.10 else sin(phase)
+                            signal += voice * motif.voiceWeight(n, t)
                         }
-                        (signal / frequencies.size * (envelope * 0.16) * Short.MAX_VALUE).roundToInt().toShort()
+                        (signal / motif.pitches.size * (envelope * 0.16) * splice * Short.MAX_VALUE).roundToInt().toShort()
                     }
                 }
                 kotlinx.coroutines.currentCoroutineContext().ensureActive()
                 if (!playing || !mayPlay()) return@repeatOnLifecycle
                 val format = AudioFormat.Builder().setSampleRate(rate).setEncoding(AudioFormat.ENCODING_PCM_16BIT)
                     .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build()
-                val player = AudioTrack(attributes, format, samples.size * 2, AudioTrack.MODE_STATIC,
+                val player = AudioTrack(attributes, format, frames * 2, AudioTrack.MODE_STATIC,
                     AudioManager.AUDIO_SESSION_ID_GENERATE)
                 output = player
-                check(player.write(samples,0,samples.size) == samples.size)
+                check(player.write(samples, 0, frames) == frames)
                 if (mixWithVideo) check(player.setLoopPoints(0, samples.size, -1) == AudioTrack.SUCCESS)
                 if (!playing || !mayPlay()) return@repeatOnLifecycle
                 player.play()
                 check(player.playState == AudioTrack.PLAYSTATE_PLAYING)
                 onPlayback(true)
-                if (mixWithVideo) kotlinx.coroutines.awaitCancellation() else delay(5_000)
+                if (mixWithVideo) kotlinx.coroutines.awaitCancellation()
+                else if (!draft) delay(5_000)
+                else {
+                    sounding = true
+                    // The cursor comes from the actual audio device counter, never from a UI clock.
+                    val deadline = android.os.SystemClock.elapsedRealtime() + (5 - start) * 1_000L + 750L
+                    while (playing && mayPlay() && android.os.SystemClock.elapsedRealtime() < deadline) {
+                        val heard = player.playbackHeadPosition.toLong() and 0xffff_ffffL
+                        if (heard >= frames.toLong()) break
+                        if (animateInk) readAt = start + heard.toFloat() / rate
+                        delay(if (!animateInk) 180L else if (gentleInk) 120L else 60L)
+                    }
+                }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) { failed = true }
             finally {
@@ -114,20 +130,25 @@ fun StoryMusicPreview(track: String?, mixWithVideo: Boolean = false, audioPrivac
                 release()
                 onPlayback(false)
                 if (granted) focus.release()
+                sounding = false
                 playing = false
             }
         }
     }
+    if (draft) StoryScoreControl(motif, previewStart,
+        if (sounding && animateInk) readAt else previewStart.toFloat(), sounding, enabled = !playing && mayPlay()) { cue ->
+        if (!playing && mayPlay() && cue in listOf(0,2,4)) { previewStart = cue; readAt = cue.toFloat() }
+    }
     TextButton(
         onClick = {
-            if (playing || mayPlay()) { failed = false; playing = !playing }
+            if (playing || mayPlay()) { failed = false; if (!playing) readAt = previewStart.toFloat(); playing = !playing }
         },
         enabled = playing || mayPlay(),
     ) {
         Text(when {
-            playing -> if (draftPlaybackAllowed != null) "Stop preview" else "Stop"
+            playing -> if (draft && !sounding) stringResource(R.string.story_score_cancel) else if (draft) "Stop preview" else "Stop"
             failed -> if (draftPlaybackAllowed != null) "Retry preview" else "Retry sound"
-            draftPlaybackAllowed != null -> "Preview music"
+            draft -> stringResource(R.string.story_score_play_at, previewStart)
             else -> "Play music"
         })
     }

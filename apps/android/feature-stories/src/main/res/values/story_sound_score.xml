@@ -1,0 +1,11 @@
+<resources>
+    <string name="story_score_title">Five-second score</string>
+    <string name="story_score_pitches">Pitches: %1$s</string>
+    <string name="story_score_preview_only">Preview from · the posted Story keeps the whole track</string>
+    <string name="story_score_cue_label">Start preview at %1$d seconds</string>
+    <string name="story_score_cue_short">%1$ds</string>
+    <string name="story_score_play_at">Preview from %1$ds</string>
+    <string name="story_score_cancel">Cancel preparation</string>
+    <string name="story_score_entry">At 0s, all four voices fade in together.</string>
+    <string name="story_score_dominant">At %1$ds, the mix gives %2$s the most weight.</string>
+</resources>
