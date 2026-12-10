@@ -568,6 +568,12 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityReceipt.serializer(),it).checked(owner,ordered)
         }
     }
+    suspend fun readSavedReplyContext(owner:String,t:app.pulse.protocol.UpdateSavedReplyTarget)=get(t.path(),fresh=true){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateSavedReplyContext.serializer(),raw).checked(owner,t)
+    }
+    suspend fun setSavedDiscussionReply(owner:String,t:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean)=put(t.path(),buildJsonObject{put("enabled",enabled)}){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateReplySaveReceipt.serializer(),raw).check(owner,t,enabled)
+    }
     suspend fun readUpdateThread(owner:String,request:app.pulse.protocol.UpdateThreadWindow)=get(request.path(),fresh=true){raw->
         PulseJson.decodeFromString(app.pulse.protocol.UpdateThreadPage.serializer(),raw).checked(owner,request)
     }

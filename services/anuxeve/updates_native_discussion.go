@@ -14,6 +14,8 @@ const updatesDiscussionPriority = `CASE WHEN p.author_id=root.author_id THEN 3 W
     SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2
     WHEN p.author_id=$1 THEN 1 ELSE 0 END`
 
+const updatesDiscussionHeader = `jsonb_build_object('id',p.id,'kind',p.kind,'body',left(p.body,360),'hasMore',char_length(p.body)>360,'audience',p.audience,'author',` + updatesAuthorProjection + `)`
+
 // Re-authorize the thread root and each child together. A known root ID is not
 // permission to browse its discussion after a block, mute, hide or withdrawal.
 func (s *server) updatesNativeDiscussion(w http.ResponseWriter, r *http.Request) error {
@@ -67,10 +69,9 @@ func (s *server) updatesNativeDiscussion(w http.ResponseWriter, r *http.Request)
 		if order == "relevant" {
 			keyset = "(" + tier + ",p.seq)<($3,$4)"
 		}
-		const header = `jsonb_build_object('id',p.id,'kind',p.kind,'body',left(p.body,360),'hasMore',char_length(p.body)>360,'audience',p.audience,'author',` + updatesAuthorProjection + `)`
 		var raw []byte
 		e = tx.QueryRowContext(ctx, `WITH root AS MATERIALIZED (
-      SELECT p.id,p.author_id,`+header+` AS header FROM update_posts p JOIN accounts a ON a.id=p.author_id
+      SELECT p.id,p.author_id,`+updatesDiscussionHeader+` AS header FROM update_posts p JOIN accounts a ON a.id=p.author_id
       WHERE p.id=$2 AND p.kind IN ('post','quote') AND `+updatesFeedEligible+`
     ), chosen AS MATERIALIZED (
       SELECT p.id,p.seq,`+tier+` AS priority FROM root JOIN update_posts p ON p.parent_id=root.id

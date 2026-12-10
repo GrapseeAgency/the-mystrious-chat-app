@@ -265,12 +265,15 @@ struct UpdateThreadWindow {
     func path()throws->String{guard root.updateIdentifier,cursor.isEmpty || Self.cursorOK(cursor) else{throw PulseAPIClient.Failure(kind:.validation,message:"Invalid reply page.")};return "/api/v2/updates/posts/"+root+"/discussion?order="+order.rawValue+(cursor.isEmpty ? "" : "&cursor="+cursor)}
 }
 struct UpdateThreadHeader:Decodable{let id,kind,body:String,hasMore:Bool,audience:String,author:UpdateAuthor}
+extension UpdateThreadHeader{
+    func matchesRoot(_ root:String)->Bool{id==root && ["post","quote"].contains(kind) && ["public","connections"].contains(audience) && author.id.updateIdentifier &&
+        body.unicodeScalars.count<=360 && (!hasMore || body.unicodeScalars.count==360)}
+}
 struct UpdateThreadPage:Decodable{
     let viewerId,rootId,order,requestedCursor:String;let parent:UpdateThreadHeader,items:[UpdateNote],next:String?
     func checked(_ owner:String,_ r:UpdateThreadWindow)throws->Self{
         guard !owner.isEmpty,viewerId==owner,rootId==r.root,requestedCursor==r.cursor,order==r.order.rawValue,
-              parent.id==rootId,["post","quote"].contains(parent.kind),["public","connections"].contains(parent.audience),parent.author.id.updateIdentifier,
-              parent.body.unicodeScalars.count<=360,!parent.hasMore || parent.body.unicodeScalars.count==360,
+              parent.matchesRoot(rootId),
               items.count<=30,Set(items.map(\.id)).count==items.count,items.allSatisfy({$0.id != rootId && $0.kind=="reply" && $0.parentId==rootId && $0.allowedProjection}),
               next.map({items.count==30 && $0 != requestedCursor && UpdateThreadWindow.cursorOK($0)}) != false
         else{throw PulseAPIClient.Failure(kind:.validation,message:"The discussion did not match this update.")}

@@ -210,12 +210,13 @@ data class UpdateThreadWindow(val root:String,val order:UpdateReplyOrder,val cur
     companion object{val threadCursor=Regex("r1\\.[0-9]{1,19}\\.[0-3]\\.[0-9]{1,19}\\.[0-9a-f]{64}")}
 }
 @Serializable data class UpdateThreadHeader(val id:String,val kind:String,val body:String,val hasMore:Boolean,val audience:String,val author:UpdateAuthor)
+internal fun UpdateThreadHeader.matchesRoot(root:String)=id==root && kind in setOf("post","quote") && audience in setOf("public","connections") && updateID.matches(author.id) &&
+    body.codePointCount(0,body.length)<=360 && (!hasMore || body.codePointCount(0,body.length)==360)
 @Serializable data class UpdateThreadPage(val viewerId:String,val rootId:String,val order:String,val requestedCursor:String,
     val parent:UpdateThreadHeader,val items:List<UpdateNote>,val next:String?=null){
     fun checked(owner:String,r:UpdateThreadWindow):UpdateThreadPage{
         require(r.valid() && owner.isNotEmpty() && viewerId==owner && rootId==r.root && requestedCursor==r.cursor && order==r.order.wire)
-        require(parent.id==rootId && parent.kind in setOf("post","quote") && parent.audience in setOf("public","connections") && updateID.matches(parent.author.id) &&
-            parent.body.codePointCount(0,parent.body.length)<=360 && (!parent.hasMore || parent.body.codePointCount(0,parent.body.length)==360))
+        require(parent.matchesRoot(rootId))
         require(items.size<=30 && items.map{it.id}.distinct().size==items.size && items.all{it.id!=rootId && it.kind=="reply" && it.parentId==rootId && it.allowedProjection()})
         require(next==null || (items.size==30 && next!=requestedCursor && UpdateThreadWindow.threadCursor.matches(next)))
         return this

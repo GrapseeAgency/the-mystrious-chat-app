@@ -100,12 +100,13 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
 private data class ReaderReportTarget(val id:String,val root:String?=null)
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
 private data class ReaderReplyPlace(val root:String,val order:UpdateReplyOrder=UpdateReplyOrder.Latest,
-                                  val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false,val reportSent:Boolean=false){
+                                  val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false,val reportSent:Boolean=false,
+                                  val savedAnchor:String?=null,val focusSaved:Boolean=false){
     val cursor:String get()=trail.lastOrNull().orEmpty()
     val hasPrevious:Boolean get()=trail.size>1 || (trail.isNotEmpty() && !clipped)
     fun next(token:String)=copy(trail=(trail+token).takeLast(32),clipped=clipped || trail.size>=32,published=false,reportSent=false)
     fun previous()=copy(trail=trail.dropLast(1),published=false,reportSent=false)
-    fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=ReaderReplyPlace(root,newOrder,published=published)
+    fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=copy(order=newOrder,trail=emptyList(),clipped=false,published=published,reportSent=false,focusSaved=false)
 }
 private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean)
 private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
@@ -340,7 +341,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},quote={quoted=it},compose=compose,report={report=ReaderReportTarget(it)},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},savedContext={t->goToThread(ReaderReplyPlace(t.root,savedAnchor=t.reply,focusSaved=true))},quote={quoted=it},compose=compose,report={report=ReaderReportTarget(it)},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -361,9 +362,19 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         ++epoch;busy=false;mutating=false
         load(hops.first(),false,hops.drop(1))
     }}
-    if(!editing && manage==null && report==null)discussion?.let { at-> ReaderDiscussion(reader,at,move=goToThread,onClose={goToThread(null)},
-        onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
-        onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")},onReport={id->report=ReaderReportTarget(id,at.root)}) }
+    if(!editing && manage==null && report==null)discussion?.let { at->
+        val anchor=at.savedAnchor
+        val done:()->Unit={
+            goToThread(null)
+            if(lane==UpdateLane.Saved && anchor!=null){
+                val hops=(listOf(UpdateWindow(lane,anchor=anchor))+nearby(exclude=anchor)+UpdateWindow(lane)).distinct()
+                ++epoch;busy=false;mutating=false;load(hops.first(),false,hops.drop(1))
+            }
+        }
+        if(at.focusSaved && anchor!=null)UpdatesSavedReplyView(reader,UpdateSavedReplyTarget(at.root,anchor),done,{goToThread(at.first())})
+        else ReaderDiscussion(reader,at,move=goToThread,onClose=done,onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
+            onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")},onReport={id->report=ReaderReportTarget(id,at.root)})
+    }
     manage?.let { target->
         key(target.id){ReaderOwnerEditor(reader,target){refresh->
             manage=null
@@ -405,7 +416,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,savedContext:(UpdateSavedReplyTarget)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -464,6 +475,9 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         Row(modifier=Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
         val root=if(n.kind=="repost")n.original?.id else n.id
         var repostMenu by remember(n.id){mutableStateOf(false)}
+        if(library && n.saved && n.kind=="reply")n.parentId?.let{UpdateSavedReplyTarget(it,n.id)}?.takeIf{it.valid()}?.let{t->
+            TextButton(onClick={savedContext(t)},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){Text("View conversation")}
+        }
         if(root!=null && n.kind!="reply"){
             TextButton(onClick={reply(root)},enabled=canAct,contentPadding=PaddingValues(horizontal=5.dp)){
                 MirrorLucideIcon("LMessageCircle",quiet,Modifier.size(14.dp));Spacer(Modifier.width(4.dp));Text("Replies",color=quiet,style=MaterialTheme.typography.labelMedium)}
@@ -616,6 +630,7 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit,onReport:(String)->Unit){
     val root=at.root;val order=at.order;val cursor=at.cursor
     var refresh by remember(root){mutableIntStateOf(0)}
+    var saveNotice by remember(reader,root,order,cursor){mutableStateOf<String?>(null)}
     fun changeOrder(to:UpdateReplyOrder){move(at.first(to));refresh++}
     key(reader,root,order,cursor,refresh){
         var page by remember{mutableStateOf<UpdateThreadPage?>(null)}
@@ -633,12 +648,14 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                     else->"Replies are unavailable. No saved copy is shown."
                 }
             }
+            if(page!=null){delay(60_000);page=null;problem="This discussion view expired. Refresh to recheck access."}
         }
         AlertDialog(onDismissRequest=onClose,title={Text("Replies")},text={
             Column(Modifier.fillMaxWidth()){
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
                     UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={Text(o.label)})}
                 }
+                saveNotice?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
                 if(at.reportSent)Text("Reply report received.",style=MaterialTheme.typography.bodySmall)
                 if(at.published)Text(if(page!=null)"Reply published. Showing a fresh "+order.label+" page." else "Reply published.",style=MaterialTheme.typography.bodySmall)
                 if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
@@ -653,6 +670,7 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                     items(p.items,key={it.id}){note->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
                         Text(note.author.name,fontWeight=FontWeight.Bold);if(note.body.isNotEmpty())Text(note.body)
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
+                        ReplyLibraryControl(reader,UpdateSavedReplyTarget(root,note.id),note.saved){status->saveNotice=status;refresh++}
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
                         else TextButton(onClick={onReport(note.id)}){Text("Report reply")}
                         HorizontalDivider()

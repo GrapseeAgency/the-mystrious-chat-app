@@ -593,6 +593,34 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await review(other,{...seed,language:'invalid tag'},400);await review(other,{...seed,openId:last.id},400);
     });
 
+    await t.test('a privately saved reply reopens its exact current conversation without granting a hidden parent',async()=>{
+      const [reader,writer,replier,peer]=await Promise.all(['saved_thread','saved_parent','saved_child','saved_peer'].map(n=>account(n)));
+      const rootPost=await publish(writer,'The discussion context.'),other=await publish(writer,'A different thread.');
+      const child=await publish(replier,'The exact reply I want to keep.',{kind:'reply',parentId:rootPost.id});
+      const path=(r=rootPost.id,c=child.id)=>'/posts/'+r+'/discussion/'+c+'/saved';
+      const saved=async(who,want)=>assert.deepEqual(await call(who,'PUT',path(),{enabled:want}),{viewerId:who.id,rootId:rootPost.id,replyId:child.id,saved:want});
+      await request('GET',root+path(),{expected:401});await call(reader,'GET',path(),undefined,404);
+      await call(reader,'PUT',path(),{},400);await call(reader,'PUT',path(other.id),{enabled:true},404);
+      await saved(reader,true);await saved(reader,true);await saved(peer,true);
+      const library=await feed(reader,'saved');const stored=library.items.find(p=>p.id===child.id);
+      assert.equal(stored.kind,'reply');assert.equal(stored.parentId,rootPost.id);assert.equal(stored.saved,true);
+      const focus=await call(reader,'GET',path());
+      assert.deepEqual(Object.keys(focus).sort(),['parent','reply','replyId','rootId','viewerId']);
+      assert.equal(focus.viewerId,reader.id);assert.equal(focus.parent.id,rootPost.id);assert.equal(focus.reply.id,child.id);
+      assert.equal(focus.reply.saved,true);assert.equal(focus.reply.parentId,rootPost.id);assert.equal(focus.reply.body,'The exact reply I want to keep.');
+      await call(reader,'GET',path(other.id),undefined,404);await call(replier,'GET',path(),undefined,404);
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:true},204);
+      assert.ok((await feed(reader,'saved')).items.some(p=>p.id===child.id),'private bookmark itself did not disappear');
+      await call(reader,'GET',path(),undefined,404);await call(reader,'PUT',path(),{enabled:true},404);
+      assert.equal((await call(peer,'GET',path())).reply.id,child.id);
+      await saved(reader,false);assert.ok(!(await feed(reader,'saved')).items.some(p=>p.id===child.id));
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:false},204);await saved(reader,true);
+      await call(writer,'PUT','/posts/'+rootPost.id+'/restrict',undefined,204);
+      await call(reader,'GET',path(),undefined,404);await call(peer,'GET',path(),undefined,404);
+      await saved(reader,false);await call(reader,'PUT',path(),{enabled:true},404);
+      await call(reader,'PUT',path(other.id),{enabled:false},404);
+    });
+
     await t.test('author controls bind to the exact owner and post; deleting a repost preserves its original', async () => {
       const owned=await publish(books,'First caption');
       const path='/posts/'+owned.id,editor=path+'/text?editor=1';

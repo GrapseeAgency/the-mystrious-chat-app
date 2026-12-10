@@ -263,6 +263,12 @@ public struct PulseAPIClient: Sendable {
         let bytes=try await updatesPut("/api/v2/updates/activity/read?receipt=1",["eventIds":ordered])
         return try decoder.decode(UpdateActivityReceipt.self,from:bytes).checked(userId,requested:ordered)
     }
+    func readSavedReplyContext(_ t:UpdateSavedReplyTarget)async throws->UpdateSavedReplyContext{
+        let v:UpdateSavedReplyContext=try await signedFreshRead(try t.path());return try v.checked(userId,t)
+    }
+    func setSavedDiscussionReply(_ t:UpdateSavedReplyTarget,enabled:Bool)async throws{
+        let data=try await updatesPut(try t.path(),["enabled":enabled]);try decoder.decode(UpdateReplySaveReceipt.self,from:data).check(userId,t,enabled)
+    }
     func readUpdateThread(_ input:UpdateThreadWindow)async throws->UpdateThreadPage{
         let page:UpdateThreadPage=try await signedFreshRead(try input.path())
         return try page.checked(userId,input)

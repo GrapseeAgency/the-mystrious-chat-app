@@ -15,6 +15,7 @@ struct UpdatesReaderView: View {
     @State private var restoring:UpdateWindow?
     @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
+    @State private var savedReplyReturn:(target:UpdateSavedReplyTarget,epoch:UUID)?
     @State private var quoteReturn:(target:UpdateQuoteTarget,epoch:UUID)?
     @State private var change:UpdateReaderChange?
     var body: some View {
@@ -32,6 +33,9 @@ struct UpdatesReaderView: View {
                 Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
             }
         }.sheet(item:$sheet,onDismiss:{
+            if let pending=savedReplyReturn{savedReplyReturn=nil
+                if lane == .saved,scene == .active,session.ownsForegroundSignIn(session.api,epoch:pending.epoch){change=UpdateReaderChange(kind:"savedReplyReturn",anchor:pending.target.reply)}
+            }
             if let pending=quoteReturn{quoteReturn=nil
                 if scene == .active,session.ownsForegroundSignIn(session.api,epoch:pending.epoch){
                     change=UpdateReaderChange(kind:"quoteReturn",anchor:pending.target.quote)
@@ -39,6 +43,8 @@ struct UpdatesReaderView: View {
             }
         }){chosen in
             switch chosen {
+            case .savedReply(let target,let epoch):UpdatesSavedReplyView(session:session,target:target,epoch:epoch,close:{sheet=nil},all:{sheet = .discussion(target.root)})
+                .id(target.root+":"+target.reply+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){savedReplyReturn=(target,epoch)}}
             case .quote(let target,let epoch):UpdatesQuotedOriginalView(session:session,target:target,entryEpoch:epoch).id(target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){quoteReturn=(target,epoch)}}
             case .search: UpdatesPublicSearchView(session:session,onClose:{sheet=nil})
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
@@ -67,7 +73,7 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             switch sheet {case .compose?,.discussion?:break;default:sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;savedReplyReturn=nil;sheet=nil;change=nil }
     }
     private func finishGraph(_ refresh:Bool){
         sheet=nil
@@ -85,8 +91,9 @@ private struct UpdateOwnerTarget {
     let isPublic:Bool
 }
 private enum UpdateSheet: Identifiable {
+    case savedReply(UpdateSavedReplyTarget,UUID)
     case interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
+    var id:String {switch self {case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -188,7 +195,7 @@ private struct UpdatesLaneView: View {
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
             let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
-            if fresh.kind=="quoteReturn",let id=fresh.anchor {
+            if (fresh.kind=="quoteReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
                 let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
                 let hops=anchor+nearby(excluding:id)+[UpdateWindow(lane:lane)]
                 ticket=UUID();job?.cancel();busy=false;acting=false;waiting=nil
@@ -437,6 +444,10 @@ private struct UpdateArticle: View {
             }
             HStack(spacing:18) {
                 let root=note.kind=="repost" ? note.original?.id : note.id
+                if library,note.saved,note.kind=="reply",let parent=note.parentId{
+                    let target=UpdateSavedReplyTarget(root:parent,reply:note.id)
+                    if target.valid{Button("View conversation"){open(.savedReply(target,session.sessionGeneration))}.disabled(!enabled)}
+                }
                 if let root,note.kind != "reply" {
                     Button{open(.discussion(root))}label:{Label("Replies",systemImage:"text.bubble").frame(minHeight:44)}.disabled(!enabled)
                     if note.kind != "quote" {Menu{
@@ -813,6 +824,7 @@ private struct UpdateDiscussionSheet:View{
     @Environment(\.scenePhase) private var phase
     @State private var tool:UpdateReplyTool?
     @State private var headAfterSend=false,reportReceived=false
+    @State private var saveNotice:String?
     @State private var clipped=false
     @Environment(\.dismiss) var dismiss
     @State private var order=UpdateReplyOrder.latest
@@ -836,6 +848,7 @@ private struct UpdateDiscussionSheet:View{
         Picker("Reply order",selection:Binding(get:{order},set:{value in if order != value{order=value;first()}})){
             ForEach(UpdateReplyOrder.allCases){o in Text(o.label).tag(o)}
         }.pickerStyle(.segmented)
+        if let saveNotice{Text(saveNotice).font(.footnote)}
         if reportReceived{Text("Reply report received.").font(.footnote)}
         if headAfterSend{Text(verifiedPage==nil ? "Reply published." : "Reply published. Showing a fresh "+order.label+" page.").font(.footnote)}
         if order == .relevant{Text("Thread author first, then people you follow, then your replies. Newest first in each group.").font(.footnote).foregroundStyle(.secondary)}
@@ -850,6 +863,9 @@ private struct UpdateDiscussionSheet:View{
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
+                ReplyLibraryControl(session:session,target:UpdateSavedReplyTarget(root:root,reply:note.id),epoch:session.sessionGeneration,saved:note.saved){status in
+                    saveNotice=status;clear();refresh=UUID()
+                }
                 if note.author.id==session.api.userId{Button("Manage your reply"){open(.manage(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))}}
                 else{Button("Report reply"){open(.report(note.id,session.sessionGeneration))}}
             }}
@@ -884,6 +900,9 @@ private struct UpdateDiscussionSheet:View{
         do{let page=try await client.readUpdateThread(UpdateThreadWindow(root:root,order:order,cursor:cursor))
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
             result=page;busy=false
+            try await Task.sleep(nanoseconds:60_000_000_000)
+            guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+            result=nil;message="This discussion view expired. Refresh to recheck access."
         }catch{
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
             result=nil;busy=false
