@@ -875,7 +875,7 @@ fun ThreadScreen(
                                 onPollVote = if (pollAllowed && state.updatingPollId == null)
                                     { option -> viewModel.updatePoll(root, option) } else null,
                                 onPollClose = if (pollAllowed && state.updatingPollId == null && root.authorId == viewerId)
-                                    { closePollCandidate = root } else null,
+                                    ({ closePollCandidate = root }) else null,
                             )
                         }
                     }
@@ -906,7 +906,7 @@ fun ThreadScreen(
                                 onPollVote = if (pollAllowed && state.updatingPollId == null)
                                     { option -> viewModel.updatePoll(reply, option) } else null,
                                 onPollClose = if (pollAllowed && state.updatingPollId == null && reply.authorId == viewerId)
-                                    { closePollCandidate = reply } else null,
+                                    ({ closePollCandidate = reply }) else null,
                         )
                     }
                 }
