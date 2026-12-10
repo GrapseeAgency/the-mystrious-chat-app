@@ -12,6 +12,10 @@ on:
     branches: [main]
     paths: ['.github/workflows/android-release-apk.yml']
 
+concurrency:
+  group: android-release-apk-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
