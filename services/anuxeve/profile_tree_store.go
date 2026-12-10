@@ -437,6 +437,7 @@ func (s *server) profileTreeRead(w http.ResponseWriter, r *http.Request) error {
 		return fail(404, "Tree unavailable.")
 	}
 	f.ScopeKey = profileTreeKey([]byte(f.ScopeKey), "session-grant", hashToken(bearer(r)))
+	s.treeResidentIssue(w, r, viewer, subject, f, ttl)
 	w.Header().Set("X-Tree-Display-For-Ms", strconv.FormatInt(ttl, 10))
 	respond(w, http.StatusOK, f)
 	return nil

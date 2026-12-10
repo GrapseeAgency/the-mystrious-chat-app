@@ -246,7 +246,7 @@ func (s *server) changeConnection(w http.ResponseWriter,r *http.Request)error{re
 func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change bool)error{
  privateNativeMessageResponse(w)
  owner,err:=s.actor(r);if err!=nil{return err};if err=connectionOwner(r,owner);err!=nil{return err};peer:=r.PathValue("peer");low,high,err:=pair(owner,peer);if err!=nil{return err}
- var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`;Operation string `json:"operationId,omitempty"`;Fence string `json:"reviewedFence,omitempty"`;CancelPending bool `json:"cancelPending,omitempty"`}
+ var b struct{Action string `json:"action"`;Revision int64 `json:"revision"`;Operation string `json:"operationId,omitempty"`;Fence string `json:"reviewedFence,omitempty"`;CancelPending bool `json:"cancelPending,omitempty"`;TreeReview *profileTreeResidentReview `json:"treeResidentReview,omitempty"`}
  if change{
   if err=decode(w,r,&b);err!=nil{return err}
   if b.Revision<0||!oneOf(b.Action,"spark","flare","accept","decline","cancel","remove")||
@@ -269,6 +269,7 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  if err=validSession(ctx,tx,r,owner);err!=nil{return err}
  yes,err:=blocked(ctx,tx,owner,peer);if err!=nil{return err};if yes{return fail(404,"Connection unavailable.")}
  c,err:=getConnection(ctx,tx,low,high);if err!=nil{return err}
+ prior:=c
  operation,err:=readConnectionOperation(ctx,tx,owner,peer,c);if err!=nil{return err}
  autoSupported:=r.URL.Query().Get("autoAcceptReceipt")=="1"
  fence:="0"
@@ -321,6 +322,9 @@ func (s *server) connectionAction(w http.ResponseWriter,r *http.Request,change b
  ruleOp,err:=readConnectionRuleOperation(ctx,tx,owner,peer,ownRule);if err!=nil{return err}
  result["autoAcceptRule"]=connectionRulePayload(ownRule,ruleOp)
  if err=tx.Commit();err!=nil{return err}
+ if change&&!replay&&!b.CancelPending&&b.TreeReview!=nil {
+  if cause:=s.profileTreeResidentCauseFor(ctx,owner,peer,hashToken(bearer(r)),prior,operation,b.TreeReview);cause!=nil{result["treeResidentReceipt"]=cause}
+ }
  w.Header().Set("Cache-Control","private, no-store");respond(w,200,result);return nil
 }
 func (s *server) connections(w http.ResponseWriter,r *http.Request)error{
