@@ -3081,6 +3081,9 @@ private fun DataSection(
                 style = MaterialTheme.typography.labelSmall)
             PhotoEncodingRuler(currentQuality.maxEdge,
                 app.pulse.ui.media.ChatPhotoQuality.entries.maxOf { it.maxEdge }, BotanicalChrome.accent)
+            androidx.compose.runtime.key(viewerId, repository.attachmentSessionKey()) {
+                app.pulse.feature.settings.SettingsPhotoQualityComparison(viewerId, photoQuality)
+            }
         }
         if(photoQualityFailed)Text("Couldn't save photo quality.",color=SubPageInk.Rose400,fontSize=12.sp)
     }

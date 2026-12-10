@@ -1466,6 +1466,7 @@ struct SettingsView: View {
             PhotoEncodingRuler(edge: quality.maxEdge, reference: max(ChatPhotoQuality.detail.maxEdge, ChatPhotoQuality.balanced.maxEdge),
                                ink: settingsAccent)
                 .frame(height: 20).accessibilityHidden(true)
+            SettingsPhotoQualityComparison(saved: quality).id("\(session.sessionGeneration):\(quality.rawValue)")
             settingsChoices("Automatically load chat photos",selection:Binding(
                 get:{prefs.chatPhotoPolicy.rawValue},
                 set:{if let policy=ChatPhotoPolicy(rawValue:$0){prefs.setChatPhotoPolicy(policy)}}

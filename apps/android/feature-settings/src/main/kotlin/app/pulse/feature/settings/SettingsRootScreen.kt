@@ -1397,6 +1397,7 @@ fun DataSection(onBack: () -> Unit, onOpenHub: (() -> Unit)? = null, viewModel: 
             }
         }
         Text("Affects chat photos, not GIFs or documents.",style=MaterialTheme.typography.bodySmall)
+        SettingsPhotoQualityComparison(owner, photoQuality)
         if(failedQuality)Text("Couldn't save photo quality.",color=MaterialTheme.colorScheme.error)
         Text("Automatically load chat photos",style=MaterialTheme.typography.titleSmall)
         Column(Modifier.selectableGroup()){

@@ -1,0 +1,19 @@
+<resources>
+    <string name="photo_plate_saver">Data saver</string>
+    <string name="photo_plate_balanced">Balanced</string>
+    <string name="photo_plate_detail">More detail</string>
+    <string name="photo_plate_open">Compare on a sample</string>
+    <string name="photo_plate_close">Close sample comparison</string>
+    <string name="photo_plate_explain">Your saved setting is %1$s. Compare the same built-in image on this device. Nothing is sent or changed. Other photos will have different sizes.</string>
+    <string name="photo_plate_choose">Compare with</string>
+    <string name="photo_plate_compare">Compare samples</string>
+    <string name="photo_plate_working">Preparing samples…</string>
+    <string name="photo_plate_retry">Retry comparison</string>
+    <string name="photo_plate_failed">The image could not be prepared. Your setting is unchanged.</string>
+    <string name="photo_plate_saved">Saved: %1$s</string>
+    <string name="photo_plate_alternate">Comparison: %1$s</string>
+    <string name="photo_plate_detail_label">Center detail: %1$s</string>
+    <string name="photo_plate_show">Show %1$s detail</string>
+    <string name="photo_plate_art_description">Close-up of fine lines on a gold disc above curved blue lines.</string>
+    <string name="photo_plate_metric">%1$s: %2$d × %3$d px, %4$s bytes</string>
+</resources>
