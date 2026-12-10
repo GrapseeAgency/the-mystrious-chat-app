@@ -216,6 +216,86 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			t.Fatalf("rank records: %d, %v", n, e)
 		}
 	})
+	t.Run("retiring a publication topic preserves the draft and permits a reviewed correction", func(t *testing.T) {
+		const owner = "demo_labels_retired"
+		const retired = "fixture-retired-post"
+		key := faultAccount(t, db, owner)
+		faultExec(t, db, "INSERT INTO update_topics(slug,label) VALUES($1,'Withdrawn publication label')", retired)
+		draftPath := updatesPath + "/draft"
+		item := map[string]any{"body": "Keep the author's original words.", "audience": "connections", "language": "sv", "topics": []string{retired}, "media": []any{}}
+		encode := func(v any) string {
+			t.Helper()
+			b, e := json.Marshal(v)
+			if e != nil {
+				t.Fatal(e)
+			}
+			return string(b)
+		}
+		write := func(expected int, code int) string {
+			t.Helper()
+			return requireFaultHTTP(t, m, "PUT", draftPath, key, encode(map[string]any{"expectedRevision": expected, "draft": item}), code)
+		}
+		write(0, 200)
+		faultExec(t, db, "UPDATE update_topics SET enabled=false WHERE slug=$1", retired)
+		read := func() struct {
+			Revision int
+			Draft    map[string]any
+		} {
+			t.Helper()
+			var r struct {
+				Revision int
+				Draft    map[string]any
+			}
+			if e := json.Unmarshal([]byte(requireFaultHTTP(t, m, "GET", draftPath, key, "", 200)), &r); e != nil {
+				t.Fatal(e)
+			}
+			return r
+		}
+		initial := read()
+		if initial.Revision != 1 || encode(initial.Draft["topics"]) != encode([]string{retired}) {
+			t.Fatalf("retirement mutated the private draft")
+		}
+		var catalog struct {
+			ViewerID string
+			Catalog  []struct{ ID string }
+		}
+		if e := json.Unmarshal([]byte(requireFaultHTTP(t, m, "GET", updatesPath+"/topics?receipt=1", key, "", 200)), &catalog); e != nil || catalog.ViewerID != owner {
+			t.Fatalf("catalog owner: %v", e)
+		}
+		for _, row := range catalog.Catalog {
+			if row.ID == retired {
+				t.Fatal("retired category was selectable")
+			}
+		}
+		write(1, 400)
+		const sendKey = "00000000-0000-4000-8000-000000000a11"
+		send := func(cid string, revision int, code int) {
+			t.Helper()
+			payload := map[string]any{"clientId": cid, "kind": "post", "draftRevision": revision}
+			for k, v := range item {
+				payload[k] = v
+			}
+			requireFaultHTTP(t, m, "POST", updatesPath+"/posts?receipt=1", key, encode(payload), code)
+		}
+		send(sendKey, 1, 400)
+		if got := read(); encode(got) != encode(initial) {
+			t.Fatal("rejected label consumed or altered draft")
+		}
+		requireFaultHTTP(t, m, "PUT", updatesPath+"/publication-receipts/"+sendKey+"/cancel", key, "", 200)
+		item["topics"] = []string{"books"}
+		write(1, 200)
+		send(sendKey, 2, 409)
+		const newKey = "00000000-0000-4000-8000-000000000a12"
+		send(newKey, 2, 201)
+		got := read()
+		if got.Revision != 3 || got.Draft != nil {
+			t.Fatal("corrected draft not consumed")
+		}
+		var count int
+		if e := db.QueryRowContext(ctx, "SELECT count(*) FROM update_posts p JOIN update_post_topics t ON t.post_id=p.id WHERE p.author_id=$1 AND p.client_id=$2 AND p.language='sv' AND t.topic='books'", owner, newKey).Scan(&count); e != nil || count != 1 {
+			t.Fatalf("stored classification: %d, %v", count, e)
+		}
+	})
 	t.Run("reviewed interests survive retirement and never overwrite an unobserved category", func(t *testing.T) {
 		const owner = "demo_topic_retirement"
 		key := faultAccount(t, db, owner)

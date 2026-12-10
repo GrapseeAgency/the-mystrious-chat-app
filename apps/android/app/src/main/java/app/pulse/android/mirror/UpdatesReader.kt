@@ -823,6 +823,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var draftTopics by remember{mutableStateOf(emptyList<String>())}
     var missing by remember{mutableStateOf(emptySet<String>())}
     var confirmRestore by remember{mutableStateOf(false)}
+    var editingLabels by remember{mutableStateOf(false)}
+    var confirmClose by remember{mutableStateOf(false)}
+    var savedEditor by remember{mutableStateOf<UpdateDraftData?>(null)}
+    val editor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
+    val dirty=queue.isNotEmpty() || editor!=(savedEditor ?: UpdateDraftData("","connections",null,emptyList(),emptyList()))
+    fun closeEditor(){if(!working){if(dirty)confirmClose=true else onClose()}}
     var receiptKey by remember{mutableStateOf<String?>(null)}
     var receiptState by remember{mutableStateOf<UpdateSendState?>(null)}
     var journalReady by remember{mutableStateOf(false)}
@@ -878,7 +884,8 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             val d=window.draft
             if(d==null){error="No saved draft. Your current editor is unchanged."}
             else{body=d.body;audience=d.audience.ifEmpty{"connections"};media=d.media.orEmpty()
-                draftRevision=window.revision;draftLanguage=d.language;draftTopics=d.topics.orEmpty();missing=window.unavailableMediaIds.toSet()
+                draftRevision=window.revision;draftLanguage=d.language?.ifBlank{null};draftTopics=d.topics.orEmpty();missing=window.unavailableMediaIds.toSet()
+                savedEditor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
                 error=if(missing.isEmpty())"Saved draft restored." else "Remove or replace the unavailable attachments before saving or publishing."}
         }catch(_:Exception){error="Draft unavailable. Your current editor is unchanged."}finally{working=false}}
     }
@@ -893,8 +900,10 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                 error="Another saved draft exists or changed. Your editor wasn’t overwritten. Load its latest version to replace these edits.";return@launch
             }
             val saved=reader.writeUpdateDraft(latest.revision,value).getOrThrow()
-            if(reader.attachmentSessionKey()!=null){draftRevision=saved.revision;missing=emptySet();error="Draft saved."}
-        }catch(_:Exception){error="Draft wasn’t confirmed. Your local edits are still here."}finally{working=false}}
+            if(reader.attachmentSessionKey()!=null){draftRevision=saved.revision;savedEditor=value;missing=emptySet();error="Draft saved."}
+        }catch(e:Exception){error=if((e as? PulseApiException)?.status==400 && e.message?.contains("available interest categories")==true)
+            "A post topic is no longer available. Remove or replace it in Post labels. Your saved draft is unchanged."
+            else "Draft wasn’t confirmed. Your local edits are still here."}finally{working=false}}
     }
     val picker=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
         if(uris.size>8-media.size)error="Choose no more than "+(8-media.size)+" additional attachments."
@@ -914,6 +923,15 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         }
     }
     if(!foreground)return
+    if(editingLabels){
+        UpdatesPostLabels(reader,draftLanguage,draftTopics,cancel={editingLabels=false},apply={lang,topics->
+            draftLanguage=lang;draftTopics=topics;editingLabels=false
+        });return
+    }
+    if(confirmClose)AlertDialog(onDismissRequest={confirmClose=false},title={Text("Leave the editor?")},
+        text={Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")},
+        dismissButton={TextButton(onClick={confirmClose=false}){Text("Keep editing")}},
+        confirmButton={TextButton(onClick={confirmClose=false;onClose()}){Text("Discard unsaved changes")}})
     if(confirmCancelSend)AlertDialog(onDismissRequest={confirmCancelSend=false},title={Text("Cancel the unconfirmed send?")},
         text={Text("If the server already published it, the post stays. Otherwise this prevents that send from publishing later.")},
         dismissButton={TextButton(onClick={confirmCancelSend=false}){Text("Keep receipt")}},
@@ -922,7 +940,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         text={Text("Your unsaved changes will be replaced only if the saved draft is retrieved successfully.")},
         dismissButton={TextButton(onClick={confirmRestore=false}){Text("Keep editing")}},
         confirmButton={TextButton(onClick={confirmRestore=false;restoreDraft()}){Text("Load saved draft")}})
-    AlertDialog(onDismissRequest={if(!working)onClose()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
+    AlertDialog(onDismissRequest={closeEditor()},title={Text(when(target.kind){UpdatePublicationKind.Post->"Write an update";UpdatePublicationKind.Reply->"Reply";UpdatePublicationKind.Repost->"Repost";UpdatePublicationKind.Quote->"Quote update"})},text={
         Column(Modifier.verticalScroll(rememberScrollState())){
             receiptNote?.let{note->Text(note)
                 TextButton(enabled=!working,onClick={probe++}){Text("Check send status")}
@@ -931,7 +949,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             }
             if(target.kind!=UpdatePublicationKind.Repost) OutlinedTextField(value=body,onValueChange={body=it},label={Text("What would you like to share?")},enabled=!frozen&&!working)
             if(target.kind==UpdatePublicationKind.Post){
-                Row{TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={if(body.isNotEmpty() || media.isNotEmpty())confirmRestore=true else restoreDraft()}){Text("Load saved draft")}
+                Row{TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={if(dirty)confirmRestore=true else restoreDraft()}){Text("Load saved draft")}
                     TextButton(enabled=!working&&!frozen&&queue.isEmpty() && media.none{it.id in missing},onClick={saveDraft()}){Text("Save draft")}}
             }
             if(target.kind!=UpdatePublicationKind.Repost){
@@ -947,14 +965,22 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
                     if(stageFailed)Row{TextButton(onClick={stageFailed=false;stageRetry++}){Text("Retry attachment")}
                         TextButton(onClick={queue=queue.drop(1);stageFailed=false;error=null}){Text("Remove attachment")}} }
             }
+            if(target.kind!=UpdatePublicationKind.Repost){
+                TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={editingLabels=true}){
+                    Text(if(draftLanguage==null && draftTopics.isEmpty())"Add language or topics" else "Post labels · "+(draftLanguage ?: "No language")+" · "+draftTopics.size+" topics")
+                }
+            }
             Row{listOf("connections","public").forEach{a->TextButton(enabled=!frozen&&!working,onClick={audience=a},modifier=Modifier.semantics{selected=a==audience}){Text((if(a==audience)"✓ " else "")+if(a=="public")"Public" else "Connections")}}}
             error?.let{Text(it)}
         }
-    },dismissButton={TextButton(onClick=onClose,enabled=!working){Text("Close")}},confirmButton={
+    },dismissButton={TextButton(onClick={closeEditor()},enabled=!working){Text("Close")}},confirmButton={
         TextButton(enabled=!working && journalReady && (receiptKey==null || (receiptKey==client && receiptState !in setOf(UpdateSendState.Committed,UpdateSendState.Cancelled))) && queue.isEmpty() && media.none{it.id in missing} && (body.isNotBlank() || media.isNotEmpty() || target.kind==UpdatePublicationKind.Repost) && body.codePointCount(0,body.length)<=5000,onClick={
             working=true;frozen=true
             scope.launch{reader.publishTextUpdate(client,body,audience,target,media,UpdateDraftSettings(draftRevision,draftLanguage,draftTopics)).onSuccess{onPosted()}.onFailure{
-                if((it as? PulseApiException)?.status==409 && it.message?.contains("Draft changed")==true){frozen=false;error="Draft changed on another device. Your edits are intact."}
+                if((it as? PulseApiException)?.status==409 && it.message?.contains("Draft changed")==true)
+                    error="Draft changed on another device. Cancel the unconfirmed send before revising it; your edits are intact."
+                else if((it as? PulseApiException)?.status==400 && it.message?.contains("available interest categories")==true)
+                    error="A post topic is no longer available. Cancel the unconfirmed send, then remove or replace it in Post labels."
                 else if(target.kind==UpdatePublicationKind.Reply && (it as? PulseApiException)?.status==404)
                     error="This discussion is unavailable. Check your send receipt before trying again."
                 else error="Publication wasn’t confirmed. Retry sends the same update."

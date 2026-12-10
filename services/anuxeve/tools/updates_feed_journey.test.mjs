@@ -325,6 +325,29 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await search(reader,{...find,openId:quote.id},404);
     });
 
+    await t.test('authors label only the draft or publication they chose; feed preferences and other accounts stay unchanged',async()=>{
+      const writer=await account('post_labels'),peer=await account('other_labels');
+      await request('GET',root+'/topics?receipt=1',{expected:401});
+      const [controls,interests]=await Promise.all([call(writer,'GET','/preferences?receipt=1'),call(writer,'GET','/interests?receipt=1')]);
+      const catalog=await call(writer,'GET','/topics?receipt=1');
+      assert.deepEqual(Object.keys(catalog).sort(),['catalog','viewerId']);
+      assert.equal(catalog.viewerId,writer.id);assert.deepEqual(catalog.catalog,await call(writer,'GET','/topics'));
+      assert.equal((await call(peer,'GET','/topics?receipt=1')).viewerId,peer.id);
+      const ids=catalog.catalog.map(x=>x.id);assert.ok(ids.length>=6 && new Set(ids).size===ids.length);
+      const own={body:'Author-selected language; not a viewer preference.',audience:'connections',language:'pt-br',topics:ids.slice(0,5),media:[]};
+      const draft=await call(writer,'PUT','/draft',{expectedRevision:0,draft:own});assert.deepEqual(draft.draft,own);
+      const restored=await call(writer,'GET','/draft');assert.deepEqual(restored.draft,own);
+      assert.equal((await call(peer,'GET','/draft')).draft,null);
+      await call(writer,'PUT','/draft',{expectedRevision:restored.revision,draft:{...own,topics:ids.slice(0,6)}},400);
+      await call(writer,'PUT','/draft',{expectedRevision:restored.revision,draft:{...own,language:'bad tag'}},400);
+      assert.deepEqual(await call(writer,'GET','/draft'),restored);
+      const post=await publish(writer,own.body,{...own,draftRevision:restored.revision});
+      const view=await call(writer,'GET','/posts/'+post.id);assert.equal(view.language,'pt-br');assert.deepEqual(view.topics,[...own.topics].sort());
+      await call(peer,'GET','/posts/'+post.id,undefined,404);
+      assert.equal((await call(writer,'GET','/draft')).draft,null);
+      assert.deepEqual(await call(writer,'GET','/interests?receipt=1'),interests);
+      assert.deepEqual(await call(writer,'GET','/preferences?receipt=1'),controls);
+    });
     await t.test('interest choices are owner-bound, reviewed together with the catalog and safe across concurrent editors',async()=>{
       const actor=await account('review_topics'),peer=await account('other_topics'),route='/interests?receipt=1';
       const {catalog,review:first}=await call(actor,'GET',route),other=(await call(peer,'GET',route)).review;

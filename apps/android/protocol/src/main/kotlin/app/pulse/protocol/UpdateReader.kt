@@ -135,6 +135,13 @@ private val updateLanguageTag=Regex("[a-z]{2,3}(-[a-z0-9]{2,8}){0,3}")
 }
 @Serializable data class UpdateRankControlsReceipt(val preferences:UpdateRankControls,val resetApplied:Boolean)
 @Serializable data class UpdateTopic(val id: String, val label: String)
+@Serializable data class UpdatePostCatalog(val viewerId:String,val catalog:List<UpdateTopic>){
+    fun checked(owner:String):List<UpdateTopic>{
+        require(owner.isNotBlank() && viewerId==owner && catalog.distinctBy{it.id}.size==catalog.size &&
+            catalog.all{updateTopicSlug.matches(it.id) && it.label.isNotBlank()})
+        return catalog
+    }
+}
 @Serializable data class UpdateInterestReview(val viewerId:String,val revision:Long,val topics:List<String>){
     fun checked(owner:String):UpdateInterestReview {
         require(owner.isNotBlank() && viewerId==owner && revision>=0 && topics.size<=25 &&

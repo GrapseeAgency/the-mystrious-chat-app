@@ -558,7 +558,10 @@ private struct UpdateTextComposer: View {
     @State private var draftLanguage:String?
     @State private var draftTopics:[String]=[]
     @State private var missing:Set<String>=[]
-    @State private var confirmRestore=false
+    @State private var confirmRestore=false,editingLabels=false,confirmClose=false
+    @State private var savedEditor:UpdateDraftData?
+    private var editor:UpdateDraftData{UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)}
+    private var dirty:Bool{!queue.isEmpty || editor != (savedEditor ?? UpdateDraftData(body:"",audience:"connections",media:[],topics:[]))}
     @State private var receiptKey:String?
     @State private var receiptState:UpdateSendState?
     @State private var receiptNote:String?
@@ -578,7 +581,7 @@ private struct UpdateTextComposer: View {
             }}
             if target.kind != .repost {TextField("What would you like to share?",text:$bodyText,axis:.vertical).lineLimit(3...10).disabled(frozen)}
             if target.kind == .post {
-                Button("Load saved draft"){if bodyText.isEmpty && attachments.isEmpty {readDraft()}else{confirmRestore=true}}
+                Button("Load saved draft"){if dirty{confirmRestore=true}else{readDraft()}}
                     .disabled(frozen || busy || !queue.isEmpty)
                 Button("Save draft",action:saveDraft).disabled(frozen || busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}))
             }
@@ -598,12 +601,23 @@ private struct UpdateTextComposer: View {
                     if stageFailed{Button("Retry attachment"){stageFailed=false;retry=UUID()}
                         Button("Remove attachment"){queue.removeFirst();stageFailed=false;retry=UUID();problem=nil}}}
             }
+            if target.kind != .repost{
+                Button(draftLanguage==nil && draftTopics.isEmpty ? "Add language or topics" :
+                        "Post labels · "+(draftLanguage ?? "No language")+" · "+String(draftTopics.count)+" topics"){editingLabels=true}
+                    .disabled(frozen || busy || !queue.isEmpty)
+            }
             Picker("Audience",selection:$audience){Text("Connections").tag("connections");Text("Public").tag("public")}.disabled(frozen)
             if let problem{Text(problem)}
         }.navigationTitle(target.title).toolbar{
-            ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}.disabled(busy)}
+            ToolbarItem(placement:.cancellationAction){Button("Close"){if dirty{confirmClose=true}else{dismiss()}}.disabled(busy)}
             ToolbarItem(placement:.confirmationAction){Button(frozen ? "Retry" : (target.kind == .repost ? "Repost" : "Post"),action:submit).disabled(busy || !journalReady || (receiptKey != nil && (receiptKey != key || receiptState == .committed || receiptState == .cancelled)) || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}) || (target.kind != .repost && attachments.isEmpty && bodyText.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty) || bodyText.unicodeScalars.count>5000)}
-        }}.disabled(busy).interactiveDismissDisabled(busy).privacySensitive()
+        }}.disabled(busy).interactiveDismissDisabled(busy || dirty).privacySensitive()
+        .sheet(isPresented:$editingLabels){UpdatesPostLabelsView(session:session,language:draftLanguage,topics:draftTopics){lang,topics in
+            draftLanguage=lang;draftTopics=topics
+        }}
+        .confirmationDialog("Leave the editor?",isPresented:$confirmClose,titleVisibility:.visible){
+            Button("Discard unsaved changes",role:.destructive){dismiss()};Button("Keep editing",role:.cancel){}
+        }message:{Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")}
         .opacity(phase == .active ? 1 : 0).onDisappear{submission?.cancel()}
         .task(id:probe.uuidString+(phase == .active ? "-active":"-idle")){await checkPriorReceipt()}
         .confirmationDialog("Cancel the unconfirmed send?",isPresented:$confirmCancelSend,titleVisibility:.visible){
@@ -642,7 +656,8 @@ private struct UpdateTextComposer: View {
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
                 guard let d=r.draft else{problem="No saved draft. Your editor is unchanged.";return}
                 bodyText=d.body;audience=d.audience.isEmpty ? "connections" : d.audience;attachments=d.media ?? []
-                draftRevision=r.revision;draftLanguage=d.language;draftTopics=d.topics ?? [];missing=Set(r.unavailableMediaIds)
+                draftRevision=r.revision;draftLanguage=d.language?.isEmpty == false ? d.language:nil;draftTopics=d.topics ?? [];missing=Set(r.unavailableMediaIds)
+                savedEditor=UpdateDraftData(body:d.body,audience:d.audience.isEmpty ? "connections":d.audience,language:draftLanguage,media:d.media ?? [],topics:draftTopics)
                 problem=missing.isEmpty ? "Saved draft restored." : "Remove or replace unavailable attachments before saving or publishing."
             }catch{if !Task.isCancelled{problem="Draft unavailable. Your editor is unchanged."}}
         }
@@ -661,8 +676,13 @@ private struct UpdateTextComposer: View {
                 }
                 let saved=try await c.writeUpdateDraft(expected:r.revision,data:v)
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
-                draftRevision=saved.revision;missing=[];problem="Draft saved."
-            }catch{if !Task.isCancelled{problem="Draft wasn’t confirmed. Your local edits are still here."}}
+                draftRevision=saved.revision;savedEditor=v;missing=[];problem="Draft saved."
+            }catch{if !Task.isCancelled{
+                let f=error as? PulseAPIClient.Failure
+                problem=f?.status==400 && f?.message?.contains("available interest categories")==true ?
+                    "A post topic is no longer available. Remove or replace it in Post labels. Your saved draft is unchanged." :
+                    "Draft wasn’t confirmed. Your local edits are still here."
+            }}
         }
     }
     @MainActor private func checkPriorReceipt()async{
@@ -721,7 +741,8 @@ private struct UpdateTextComposer: View {
                 guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onPosted()
             }catch{if !Task.isCancelled {
                 let f=error as? PulseAPIClient.Failure
-                if f?.status == 409, f?.message?.contains("Draft changed")==true{frozen=false;problem="Draft changed on another device. Your edits are intact."}
+                if f?.status == 409,f?.message?.contains("Draft changed")==true{problem="Draft changed on another device. Cancel the unconfirmed send before revising it; your edits are intact."}
+                else if f?.status==400,f?.message?.contains("available interest categories")==true{problem="A post topic is no longer available. Cancel the unconfirmed send, then remove or replace it in Post labels."}
                 else if target.kind == .reply,f?.status==404{problem="This discussion is unavailable. Check your send receipt before trying again."}
                 else{problem="Publication wasn’t confirmed. Retry sends the same update."};probe=UUID()
             }}

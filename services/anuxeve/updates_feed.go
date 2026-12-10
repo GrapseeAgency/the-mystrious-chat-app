@@ -215,8 +215,13 @@ func (s *server) updatesTopics(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	return s.updatesResponse(w, r, owner, `SELECT coalesce(jsonb_agg(jsonb_build_object('id',slug,'label',label) ORDER BY label),'[]'::jsonb)
- FROM update_topics WHERE enabled AND $1::text IS NOT NULL`)
+	// The author catalog contains no reader interests, preferences or post history.
+	const catalog = `(SELECT coalesce(jsonb_agg(jsonb_build_object('id',slug,'label',label) ORDER BY label,slug),'[]'::jsonb)
+ FROM update_topics WHERE enabled)`
+	if r.URL.Query().Get("receipt") == "1" {
+		return s.updatesResponse(w, r, owner, "SELECT jsonb_build_object('viewerId',$1::text,'catalog',"+catalog+")")
+	}
+	return s.updatesResponse(w, r, owner, "SELECT "+catalog+" WHERE $1::text IS NOT NULL")
 }
 
 const updateInterestReview = `SELECT jsonb_build_object('viewerId',a.id,'revision',coalesce(p.rank_revision,0),

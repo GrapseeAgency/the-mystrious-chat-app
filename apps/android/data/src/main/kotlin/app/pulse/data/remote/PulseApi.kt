@@ -515,6 +515,11 @@ class PulseApi(
         }
     }
 
+    suspend fun readUpdatePostTopics(owner:String):PulseResult<List<app.pulse.protocol.UpdateTopic>> =
+        get("/api/v2/updates/topics?receipt=1",fresh=true){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdatePostCatalog.serializer(),raw).checked(owner)
+        }
+
     suspend fun readUpdateInterests(owner:String): PulseResult<app.pulse.protocol.UpdateInterests> =
         get("/api/v2/updates/interests?receipt=1",fresh=true){raw->
             PulseJson.decodeFromString(app.pulse.protocol.UpdateInterests.serializer(),raw).checked(owner)

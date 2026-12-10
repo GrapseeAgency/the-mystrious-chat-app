@@ -373,6 +373,7 @@ interface PulseRepository {
     suspend fun updateMovie(id:String):Result<ByteArray> = Result.failure(IllegalStateException("Updates video unavailable."))
     suspend fun updatePicture(id: String, mime: String, poster: Boolean): Result<ByteArray> =
         Result.failure(IllegalStateException("Updates is unavailable."))
+    suspend fun readUpdatePostTopics():Result<List<app.pulse.protocol.UpdateTopic>> = Result.failure(IllegalStateException("Post topics are unavailable."))
     suspend fun readUpdateInterests(): Result<app.pulse.protocol.UpdateInterests> =
         Result.failure(IllegalStateException("Updates is unavailable."))
     suspend fun writeUpdateInterests(expected:app.pulse.protocol.UpdateInterestReview,topics:Set<String>):Result<app.pulse.protocol.UpdateInterestReview> =

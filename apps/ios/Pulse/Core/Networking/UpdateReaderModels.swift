@@ -166,6 +166,15 @@ struct UpdateTopic: Decodable, Identifiable {
         (1...48).contains(slug.utf8.count) && slug.utf8.allSatisfy{(48...57).contains($0) || (97...122).contains($0) || $0==45}
     }
 }
+struct UpdatePostCatalog:Decodable{
+    let viewerId:String,catalog:[UpdateTopic]
+    func checked(_ owner:String)throws->[UpdateTopic]{
+        guard !owner.isEmpty,viewerId==owner,Set(catalog.map(\.id)).count==catalog.count,
+              catalog.allSatisfy({UpdateTopic.valid($0.id) && !$0.label.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty})
+        else{throw PulseAPIClient.Failure(kind:.validation,message:"Post topics could not be confirmed.")}
+        return catalog
+    }
+}
 struct UpdateInterestReview:Codable,Equatable {
     let viewerId:String,revision:Int64,topics:[String]
     func checked(_ owner:String)throws->Self{

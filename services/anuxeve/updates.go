@@ -191,13 +191,13 @@ func validUpdatesTopicList(topics []string) bool {
 
 func updatesTopicCheck(ctx context.Context, tx *sql.Tx, id string) error {
 	var ok bool
-	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM update_topics WHERE slug=$1 AND enabled)", id).Scan(&ok); err != nil {
-		return err
-	}
-	if !ok {
+	// A retirement that wins the catalog row lock must be visible to the
+	// author; if this write wins, the recorded label was enabled when committed.
+	err := tx.QueryRowContext(ctx, "SELECT enabled FROM update_topics WHERE slug=$1 FOR SHARE", id).Scan(&ok)
+	if errors.Is(err, sql.ErrNoRows) || (err == nil && !ok) {
 		return fail(400, "Choose available interest categories.")
 	}
-	return nil
+	return err
 }
 func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
