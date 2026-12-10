@@ -1277,7 +1277,22 @@ struct AnuxeveNotificationsView:View{
     @State private var sparkError:String?
     @State private var actionError:String?
     @State private var errorPeer:String?
-    @State private var confirmed:String?
+    private struct AcceptedInboxPair {
+        let peer: String, revision: Int, kind: String?, operation: String?, received: TimeInterval
+        func stillCurrent(_ value: AnuxevePair?, owner: String) -> Bool {
+            guard let value else {return false}
+            return value.ownerId == owner && value.peerId == peer && value.revision == revision &&
+                value.state == "connected" && value.signalKind == kind
+        }
+    }
+    private struct InboxConfirmation: Identifiable {
+        let id = UUID()
+        let text: String
+        let accepted: AcceptedInboxPair?
+    }
+    @State private var confirmed:InboxConfirmation?
+    @State private var inspectAcceptedID:UUID?
+    @State private var inspectFeedback:(id:UUID,text:String)?
     @State private var requestForegroundStamp = UUID()
     private struct ProfileDestination:Identifiable {let peerId:String;var id:String{peerId}}
     @State private var selectedProfile:ProfileDestination?
@@ -1334,9 +1349,27 @@ struct AnuxeveNotificationsView:View{
                 .pickerStyle(.segmented)
                 .disabled(intent != nil)
                 if sparksScope==scope,let confirmed {
-                    Label(confirmed, systemImage: "checkmark.circle")
+                    VStack(alignment:.leading,spacing:6) {
+                        HStack(spacing:8) {
+                            if let pair=confirmed.accepted {
+                                ConnectionSignalMark(signal:pair.kind,state:"connected",tint:notificationAccent,
+                                                     receiptCue:pair.operation,receiptAtUptime:pair.received)
+                                    .frame(width:24,height:24)
+                            } else { Image(systemName:"checkmark.circle").accessibilityHidden(true) }
+                            Text(confirmed.text)
+                        }
                         .foregroundStyle(notificationAccent)
-                        .modifier(PulseBotanicalPanelChrome())
+                        .accessibilityElement(children:.combine)
+                        if confirmed.accepted != nil {
+                            Button(inspectAcceptedID == nil ? "View connection" : "Checking connection…") {
+                                guard let scope,owns(scope),inspectAcceptedID==nil,intent==nil else{return}
+                                inspectFeedback=nil;inspectAcceptedID=confirmed.id
+                            }.disabled(inspectAcceptedID != nil || intent != nil)
+                            if let feedback=inspectFeedback,feedback.id==confirmed.id {
+                                Text(feedback.text).font(.caption).foregroundStyle(PulseTheme.textSecondary)
+                            }
+                        }
+                    }.modifier(PulseBotanicalPanelChrome())
                 }
                 if sparksScope==scope,let sparkError {
                     VStack(alignment: .leading, spacing: 8) {
@@ -1503,6 +1536,29 @@ struct AnuxeveNotificationsView:View{
                 do{try await session.waitForConnectionRefresh(since:tick)}catch{return}
             }
         }
+        .task(id:inspectAcceptedID) {
+            guard let id=inspectAcceptedID else{return}
+            defer { if inspectAcceptedID == id {inspectAcceptedID=nil} }
+            guard let expected=scope,let notice=confirmed,notice.id==id,let accepted=notice.accepted else{return}
+            let stamp=requestForegroundStamp,api=session.api,store=session.store
+            func current() -> Bool {
+                owns(expected) && stamp==requestForegroundStamp && inspectAcceptedID==id &&
+                    confirmed?.id==id && intent==nil && session.ownsSignedRoomRead(api,generation:expected.epoch,store:store)
+            }
+            guard current() else{return}
+            do {
+                let value=try await api.anuxevePair(accepted.peer)
+                guard current() else{return}
+                if accepted.stillCurrent(value,owner:expected.owner) {
+                    selectedProfile=ProfileDestination(peerId:accepted.peer)
+                } else {
+                    inspectFeedback=(id,"This connection has changed. Open Contacts for its current status.")
+                }
+            } catch {
+                guard current() else{return}
+                inspectFeedback=(id,"Couldn’t confirm this connection. Try again.")
+            }
+        }
         .task(id:intent){
             guard let pending=intent else{return}
             let api=session.api,store=session.store,stamp=requestForegroundStamp
@@ -1524,9 +1580,26 @@ struct AnuxeveNotificationsView:View{
                         pageProof:page.pageProof,connectionOperationVersion:page.connectionOperationVersion)
                 }
                 let signal = connectionSignalName(pending.signalKind)
-                confirmed = pending.action == "accept"
-                    ? "\(connectionAcceptedName(receipt.signalKind)): you’re connected with \(pending.name)."
-                    : pending.action == "cancel" ? "\(signal) withdrawn." : "\(signal) declined."
+                var accepted:AcceptedInboxPair?
+                if pending.action=="accept",receipt.ownerId==pending.scope.owner,receipt.peerId==pending.peer,
+                   receipt.state=="connected",receipt.signalKind==pending.signalKind,
+                   receipt.confirmsTransition(action:"accept",prior:pending.revision) {
+                    var operation:String?
+                    if pending.modern,let proof=receipt.operation,proof.cancelled != true,
+                       receipt.confirmsOperation(proof.operationId,action:"accept",reviewed:pending.revision) {
+                        operation=proof.operationId
+                    }
+                    accepted=AcceptedInboxPair(peer:pending.peer,revision:receipt.revision,kind:receipt.signalKind,
+                                               operation:operation,received:ProcessInfo.processInfo.systemUptime)
+                }
+                let result:String
+                if let accepted { result="\(connectionAcceptedName(accepted.kind)): you accepted \(pending.name)’s \(signal)." }
+                else if pending.action=="accept" { result="The request changed. Review the current connection in Contacts." }
+                else { result=pending.action=="cancel" ? "\(signal) withdrawn." : "\(signal) declined." }
+                confirmed=InboxConfirmation(text:result,accepted:accepted)
+                if UIAccessibility.isVoiceOverRunning, scenePhase == .active {
+                    UIAccessibility.post(notification:.announcement,argument:accepted != nil ? "Connection request accepted." : result)
+                }
             }catch{
                 guard current() else { return }
                 errorPeer=pending.peer

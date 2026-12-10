@@ -7,6 +7,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -27,21 +29,30 @@ import app.pulse.ui.PulseMotionGate
 @Composable
 internal fun ConnectionSignalMark(
     signal: String?, state: String?, tint: Color, modifier: Modifier = Modifier.size(22.dp),
-    receiptCue: String? = null,
+    receiptCue: String? = null, receiptAtUptimeMs: Long? = null,
 ) {
     val progress = remember(receiptCue) { Animatable(1f) }
     // A mounted row may already contain a receipt from an earlier visit. Only a
     // subsequent, different receipt is a new animation event for this view.
-    val consumed = remember { mutableStateOf(receiptCue) }
+    val consumed = remember { mutableStateOf(if (receiptAtUptimeMs == null) receiptCue else null) }
+    val host = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val phase by host.currentStateFlow.collectAsState()
+    val focus = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     val gentle = app.pulse.ui.LocalPulseGentleMotion.current
-    val allowed = !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
-    LaunchedEffect(receiptCue, allowed, gentle) {
-        val play = receiptCue != null && receiptCue != consumed.value && allowed
+    val allowed = focus && phase.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+        !LocalPulseReducedMotion.current && !PulseMotionGate.quiet
+    LaunchedEffect(receiptCue, receiptAtUptimeMs, allowed, gentle) {
+        val duration = if (gentle) 230 else 320
+        val age = receiptAtUptimeMs?.let { android.os.SystemClock.uptimeMillis() - it } ?: 0L
+        val play = receiptCue != null && receiptCue != consumed.value && allowed && age in 0L until duration.toLong()
         if (receiptCue != null) consumed.value = receiptCue
-        progress.snapTo(if (!play) 1f else if (gentle) .78f else 0f)
-        if (play) progress.animateTo(1f, tween(if (gentle) 230 else 320, easing = Easing { fraction ->
-            val remaining = 1f - fraction
-            1f - remaining * remaining * remaining
+        if (!play) { progress.snapTo(1f); return@LaunchedEffect }
+        // A newly mounted confirmation uses the original receipt clock; remounts can never replay it.
+        val remaining = (duration - age).toFloat() / duration
+        progress.snapTo(1f - (if (gentle) .22f else 1f) * remaining * remaining * remaining)
+        progress.animateTo(1f, tween(duration - age.toInt(), easing = Easing { fraction ->
+            val left = 1f - fraction
+            1f - left * left * left
         }))
     }
 

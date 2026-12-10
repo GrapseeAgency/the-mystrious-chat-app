@@ -6,6 +6,7 @@ struct ConnectionSignalMark: View {
     let state: String?
     let tint: Color
     var receiptCue: String? = nil
+    var receiptAtUptime: TimeInterval? = nil
     @Environment(\.accessibilityReduceMotion) private var systemReduced
     @Environment(\.pulseAnimationIntensity) private var intensity
     @Environment(\.scenePhase) private var scenePhase
@@ -27,7 +28,11 @@ struct ConnectionSignalMark: View {
                                     progress: 1 - (intensity == .gentle ? 0.22 : 1.0) * remaining * remaining * remaining)
         }
         .accessibilityHidden(true)
-        .onAppear { consumedCue = receiptCue }
+        .onAppear {
+            consumedCue = receiptCue
+            // Only a current inbox action supplies its receipt time. Snapshot mounts remain still.
+            if let receiptAtUptime, mayMove, validStart(receiptAtUptime) { sceneStart = receiptAtUptime }
+        }
         .onChange(of: receiptCue) { _, current in
             guard let current else { sceneStart = nil; return }
             guard current != consumedCue else { return }
@@ -36,16 +41,25 @@ struct ConnectionSignalMark: View {
                 sceneStart = nil
                 return
             }
-            sceneStart = ProcessInfo.processInfo.systemUptime
+            let start = receiptAtUptime ?? ProcessInfo.processInfo.systemUptime
+            sceneStart = validStart(start) ? start : nil
         }
         .onChange(of: mayMove) { _, active in if !active { sceneStart = nil } }
         .onChange(of: intensity) { _, _ in sceneStart = nil }
         .onDisappear { sceneStart = nil }
         .task(id: sceneStart) {
             guard let started = sceneStart else { return }
-            do { try await Task.sleep(for: .milliseconds(340)) } catch { return }
+            let left = (intensity == .gentle ? 0.23 : 0.32) - (ProcessInfo.processInfo.systemUptime - started)
+            if left > 0 {
+                do { try await Task.sleep(nanoseconds: UInt64(left * 1_000_000_000)) } catch { return }
+            }
             if sceneStart == started { sceneStart = nil }
         }
+    }
+
+    private func validStart(_ start: TimeInterval) -> Bool {
+        let age = ProcessInfo.processInfo.systemUptime - start
+        return age >= 0 && age < (intensity == .gentle ? 0.23 : 0.32)
     }
 }
 

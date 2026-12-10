@@ -11,6 +11,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.pulse.domain.model.Conversation
 import app.pulse.domain.repository.PulseRepository
@@ -102,6 +105,15 @@ internal fun ConnectionRecoveryControls(bound:PulseRepository,peer:String?,activ
     }
 }
 
+private data class AcceptedInboxPair(
+    val peer: String, val revision: Long, val kind: String?, val operation: String?, val received: Long,
+) {
+    fun stillCurrent(owner: String, pair: app.pulse.protocol.AnuxevePairDto?): Boolean =
+        pair != null && pair.ownerId == owner && pair.peerId == peer && pair.revision == revision &&
+            pair.state == "connected" && pair.signalKind == kind
+}
+private data class InboxConfirmation(val text: String, val accepted: AcceptedInboxPair? = null)
+
 @Composable
 internal fun MirrorNotifications(repository:PulseRepository,owner:String,conversations:List<Conversation>,
     inboxConfirmed:Boolean?,retryInbox:()->Unit,onOpenRoom:(String)->Unit,onOpenProfile:(String)->Unit){
@@ -113,7 +125,10 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
     var loading by remember(bound,epoch){mutableStateOf(true)}
     var error by remember(bound,epoch){mutableStateOf<String?>(null)}
     var actionError by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
-    var confirmed by remember(bound,epoch){mutableStateOf<String?>(null)}
+    var confirmed by remember(bound,epoch){mutableStateOf<InboxConfirmation?>(null)}
+    var inspect by remember(bound,epoch){mutableStateOf<Any?>(null)}
+    var inspectInfo by remember(confirmed){mutableStateOf<String?>(null)}
+    val noticeWindow=androidx.compose.ui.platform.LocalWindowInfo.current
     var pending by remember(bound,epoch){mutableStateOf<Pair<String,String>?>(null)}
     val busy = pending != null
     var retry by remember(bound,epoch){mutableStateOf(0)}
@@ -136,6 +151,33 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
         onDispose { lifecycleOwner.removeObserver(observer) }
     }
     fun current()=epoch!=null&&repository.attachmentSessionKey()==epoch&&bound.viewerId==owner
+    LaunchedEffect(noticeWindow.isWindowFocused){
+        if (!noticeWindow.isWindowFocused) { foregroundStamp++; inspect=null; confirmed=null }
+    }
+    fun inspectAccepted(notice: InboxConfirmation) {
+        val accepted = notice.accepted ?: return
+        val stamp = foregroundStamp
+        fun here() = current() && confirmed === notice && stamp == foregroundStamp && noticeWindow.isWindowFocused &&
+            lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+        if (inspect != null || busy || !here()) return
+        val ticket = Any()
+        inspect = ticket; inspectInfo = null
+        scope.launch {
+            try {
+                val pair = bound.anuxevePair(accepted.peer)
+                currentCoroutineContext().ensureActive()
+                if (inspect !== ticket || !here()) return@launch
+                pair.fold(
+                    { result -> if (accepted.stillCurrent(owner,result)) onOpenProfile(accepted.peer)
+                        else inspectInfo = "This connection has changed. Open Contacts for its current status." },
+                    { inspectInfo = "Couldn’t confirm this connection. Try again." }
+                )
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (inspect === ticket && here()) inspectInfo = "Couldn’t confirm this connection. Try again." }
+            finally { if (inspect === ticket) inspect = null }
+        }
+    }
+
     LaunchedEffect(bound,epoch,after,retry,busy,lifecycle,outgoing){
         if(busy || lifecycle != androidx.lifecycle.Lifecycle.State.RESUMED)return@LaunchedEffect
         val cursor = after
@@ -187,8 +229,21 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                 }
             }
         }
-        confirmed?.let { message ->
-            item { NotificationCard { Text(message, color = accent) } }
+        confirmed?.let { notice ->
+            item(key="confirmed-request") { NotificationCard {
+                Row(Modifier.semantics(mergeDescendants=true) { liveRegion=LiveRegionMode.Polite },
+                    verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    notice.accepted?.let { pair -> ConnectionSignalMark(pair.kind,"connected",accent,
+                        Modifier.size(24.dp), receiptCue=pair.operation,receiptAtUptimeMs=pair.received) }
+                    Text(notice.text,color=accent)
+                }
+                if (notice.accepted != null) {
+                    TextButton(onClick={inspectAccepted(notice)},enabled=inspect==null&&!busy) {
+                        Text(if(inspect==null) "View connection" else "Checking connection…")
+                    }
+                    inspectInfo?.let { Text(it,color=supporting,modifier=Modifier.semantics { liveRegion=LiveRegionMode.Polite }) }
+                }
+            } }
         }
         actionError?.let { (peer, message) ->
             if (page?.connections?.none { it.peerId == peer } != false) {
@@ -245,7 +300,8 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                 val stamp=foregroundStamp
                                 val modern=page?.connectionOperationVersion==1
                                 fun ownsReview() = current() && after==reviewedCursor && outgoing==reviewedSent &&
-                                    stamp==foregroundStamp && lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+                                    stamp==foregroundStamp && noticeWindow.isWindowFocused &&
+                                    lifecycleOwner.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
                                 pending = entry.peerId to action
                                 actionError = null
                                 confirmed = null
@@ -259,8 +315,18 @@ internal fun MirrorNotifications(repository:PulseRepository,owner:String,convers
                                         result.fold(
                                             onSuccess = { receipt ->
                                                 val signal = connectionSignalName(entry.signalKind)
-                                                confirmed = if (accept) "${connectionAcceptedName(receipt.signalKind)}: you’re connected with ${entry.name}."
-                                                    else if (action == "cancel") "$signal withdrawn." else "$signal declined."
+                                                val accepted = if (accept && receipt.ownerId == owner && receipt.peerId == entry.peerId &&
+                                                    receipt.state == "connected" && receipt.signalKind == entry.signalKind &&
+                                                    app.pulse.protocol.AnuxeveSocialWire.confirmsTransition(receipt,"accept",entry.revision)) {
+                                                    val operation = receipt.operation?.takeIf { proof -> modern && !proof.cancelled &&
+                                                        receipt.confirmsOperation(proof.operationId,"accept",entry.revision) }?.operationId
+                                                    AcceptedInboxPair(entry.peerId,receipt.revision,receipt.signalKind,operation,
+                                                        android.os.SystemClock.uptimeMillis())
+                                                } else null
+                                                val text = if (accept && accepted != null)
+                                                    "${connectionAcceptedName(receipt.signalKind)}: you accepted ${entry.name}’s ${signal}."
+                                                    else if (accept) "The request changed. Review the current connection in Contacts." else if (action == "cancel") "$signal withdrawn." else "$signal declined."
+                                                confirmed = InboxConfirmation(text, accepted)
                                                 page = page?.let { existing ->
                                                     existing.copy(connections = existing.connections.filterNot { it.peerId == entry.peerId })
                                                 }
