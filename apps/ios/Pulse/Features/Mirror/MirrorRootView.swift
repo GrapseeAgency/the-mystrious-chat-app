@@ -2629,6 +2629,12 @@ struct MirrorRoomView: View {
                     }
                     .padding(.horizontal, 12).padding(.top, 12).padding(.bottom, 8)
                 }
+                .background {
+                    if let settings=session.prefs {
+                        PersonalRoomWallpaper(room:row.id,visit:readVisitID,session:session,prefs:settings,
+                                              dark:true,underChatChrome:true)
+                    }
+                }
                 .coordinateSpace(name: "mirror-read-viewport")
                 .onPreferenceChange(PulseRoomViewportKey.self) { layout in
                     visibleReadIDs = PulseReadViewport.visibleIDs(layout.messages, height: viewport.size.height)
@@ -2839,6 +2845,7 @@ struct MirrorRoomView: View {
             MirrorRoomSheetView(
                 sheet: sheet,
                 row: row,
+                readVisit:readVisitID,
                 session: session,
                 messages: messages,
                 memberRows: memberRows,
@@ -5182,9 +5189,64 @@ private struct MirrorSignedRoomSearch: View {
     }
 }
 
+/// The primary chat presents the same confirmed editor as an anchored chat, never an independent
+/// preferences writer. This info sheet may obscure—but cannot replace—the originating chat visit.
+@MainActor
+private struct MirrorPersonalRoomThemeEntry:View {
+    let room:String
+    let visit:UUID
+    @ObservedObject var session:PulseSession
+    @ObservedObject var prefs:PulsePrefs
+    @Environment(\.scenePhase) private var phase
+    @State private var target:Target?
+    @State private var issue:String?
+    private struct Target:Identifiable {
+        let scope:ReviewedRoomMediaScope
+        var id:UUID {scope.id}
+    }
+    private func current(_ scope:ReviewedRoomMediaScope)->Bool {
+        phase == .active && session.isForeground && session.prefs === prefs && prefs.holdsPersonalAppearance(for:session.api) &&
+        scope.room==room && scope.visit==visit && scope.currentStore(session) != nil
+    }
+    var body:some View {
+        VStack(alignment:.leading,spacing:4) {
+            Button {
+                guard let scope=ReviewedRoomMediaScope(session:session,room:room,visit:visit,requireVisible:false),
+                      current(scope) else{issue="Reopen this chat to change its theme.";return}
+                issue=nil;target=Target(scope:scope)
+            } label:{
+                HStack(spacing:12) {
+                    Image(systemName:"paintpalette").foregroundStyle(MirrorArt.controlAccent).accessibilityHidden(true)
+                    VStack(alignment:.leading,spacing:3) {
+                        Text("Chat theme").font(.subheadline.weight(.semibold))
+                        Text("Wallpaper and tint, just for you in this chat.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength:8)
+                    Image(systemName:"chevron.forward").font(.caption).accessibilityHidden(true)
+                }.frame(maxWidth:.infinity,minHeight:48,alignment:.leading).contentShape(Rectangle())
+            }.buttonStyle(.plain)
+            if let issue { Text(issue).font(.caption).foregroundStyle(.secondary) }
+        }
+        .sheet(item:$target){ sheet in
+            if current(sheet.scope) {
+                ConvThemeSheet(conversationId:room,session:session,prefs:prefs,
+                    presentationCurrent:{target?.id==sheet.id && current(sheet.scope)})
+            } else {
+                VStack(spacing:12) {
+                    Text("This chat is no longer open in the same account.")
+                    Button("Close"){target=nil}
+                }.padding()
+            }
+        }
+        .onChange(of:session.sessionGeneration){_,_ in target=nil;issue=nil}
+        .onChange(of:phase){_,phase in if phase != .active {target=nil}}
+    }
+}
+
 struct MirrorRoomSheetView: View {
     let sheet: MirrorRoomSheet
     let row: MirrorViewModel.MirrorRow
+    let readVisit:UUID
     @ObservedObject var session: PulseSession
     let messages: [WireChatMessage]
     let memberRows: [WireConversationMember]
@@ -5239,6 +5301,7 @@ struct MirrorRoomSheetView: View {
                     }
                     NativeDisappearingTimer(room: row.id, session: session, onChanged: onSent)
                     if let settings = session.prefs {
+                        MirrorPersonalRoomThemeEntry(room:row.id,visit:readVisit,session:session,prefs:settings)
                         MirrorScreenSecurityEditor(room: row.id, settings: settings, session: session, onChanged: onSent)
                     }
                     ForEach(memberRows, id: \.id) { member in

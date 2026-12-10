@@ -617,35 +617,6 @@ private struct RoomContent: View {
         composerFocused = true
     }
 
-    /// Wave 8 - the room background: the per-conversation theme override
-    /// (R1-W2B F-FX-05) wins over the global prefs wallpaper (web
-    /// effectiveConvWallpaper parity), and an optional tint layers a soft
-    /// accent glow over it (web applyConvTint parity - conv-theme.ts:175).
-    private var effectiveWallpaper: PulseWallpaper {
-        if let raw = prefs.convThemes[conversation.id]?.wallpaper,
-           let token = PulseWallpaper(rawValue: raw) {
-            return token
-        }
-        return prefs.wallpaper
-    }
-
-    private var convTintGlow: Color? {
-        guard let tint = prefs.convThemes[conversation.id]?.tint else { return nil }
-        return Self.convTintColor(named: tint)
-    }
-
-    /// Web CONV_TINT_META glow colors - emerald/rose/amber/violet/teal.
-    static func convTintColor(named tint: String) -> Color {
-        switch tint {
-        case "emerald": return Color(red: 16.0 / 255, green: 185.0 / 255, blue: 129.0 / 255)
-        case "rose": return Color(red: 0.96, green: 0.25, blue: 0.37)
-        case "amber": return Color(red: 0.96, green: 0.62, blue: 0.04)
-        case "violet": return Color(red: 0.55, green: 0.36, blue: 0.97)
-        case "teal": return Color(red: 0.08, green: 0.72, blue: 0.65)
-        default: return .clear
-        }
-    }
-
     /// R3-A item 8 - the four effect names (web EFFECT set verbatim:
     /// confetti/lasers/echo/sparkles) with SF glyphs for the attach-menu
     /// Effects submenu. The pick routes the EXISTING sendWithEffect engine.
@@ -657,22 +628,6 @@ private struct RoomContent: View {
         ("explosive", "bolt.circle"),
         ("magic", "wand.and.stars"),
     ]
-
-    private var wallpaperWash: some View {
-        Group {
-            if let wash = effectiveWallpaper.wash(dark: colorScheme == .dark) {
-                wash
-            }
-            if let tint = convTintGlow {
-                // The tint glow sits above the wallpaper (web replaces the
-                // top glow color - visible even on the `none` wallpaper).
-                LinearGradient(
-                    colors: [tint.opacity(0.16), Color.clear],
-                    startPoint: .top, endPoint: .center,
-                )
-            }
-        }
-    }
 
     var body: some View {
         chatBodyStyled14
@@ -896,7 +851,8 @@ private struct RoomContent: View {
                 ZStack {
                     PulseSeasonalBackdrop()
                     EmberRadialGlow()
-                    wallpaperWash
+                    PersonalRoomWallpaper(room:conversation.id,visit:readVisitID,
+                        session:session,prefs:prefs,dark:colorScheme == .dark,underChatChrome:false)
                 }
                 .ignoresSafeArea()
             }
@@ -7768,11 +7724,107 @@ final class RoomViewModel: ObservableObject {
 // signed single-room update; the account settings snapshot carries the
 // resulting personal choice to the room and the owner's other devices.
 // ─────────────────────────────────────────────────────────────
+/// The signed chat controls the *backdrop only*. Its owner's override never changes another
+/// member's view, a paid sent bubble, the header, the interaction targets or the message payload.
+@MainActor
+struct PersonalRoomWallpaper: View {
+    let room:String
+    let visit:UUID
+    @ObservedObject var session:PulseSession
+    @ObservedObject var prefs:PulsePrefs
+    let dark:Bool
+    let underChatChrome:Bool
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.pulseBotanicalTheme) private var season
+    @Environment(\.scenePhase) private var phase
+    private struct Authority:Equatable {
+        let account:PulseProfileSignedScope
+        let visit:UUID
+        let store:ObjectIdentifier
+    }
+    private struct Clock:Equatable {
+        let authority:Authority?
+        let connected:Bool
+        let revision:Int64?
+    }
+    private struct Seen {
+        let authority:Authority
+        let result:PulseRoomThemeState
+    }
+    @State private var seen:Seen?
+    @State private var unavailable:Authority?
+
+    private var authority:Authority? {
+        guard phase == .active,session.ready,session.isForeground,session.prefs === prefs,
+              prefs.holdsPersonalAppearance(for:session.api),let store=session.store,
+              session.recognizesRoomMediaVisit(conversationId:room,entryID:visit),
+              let owner=PulseProfileSignedScope(session.sessionGeneration,session.api,viewer:session.viewer?.id,subject:room)
+        else{return nil}
+        return Authority(account:owner,visit:visit,store:ObjectIdentifier(store))
+    }
+    private var clock:Clock { Clock(authority:authority,connected:session.connected,revision:prefs.settingsRevision) }
+
+    private var paint:(PulseWallpaper,Color?) {
+        guard let key=authority,unavailable != key else{return (.none,nil)}
+        let choice:WireConvTheme?
+        if let seen,seen.authority==key,seen.result.settingsRevision >= (prefs.settingsRevision ?? -1) {
+            // A confirmed nil is a reset; do not resurrect a previous room override.
+            choice=seen.result.theme
+        } else {choice=prefs.convThemes[room]}
+        let paper=(choice?.wallpaper).flatMap(PulseWallpaper.init(rawValue:)) ?? prefs.wallpaper
+        return (paper,(choice?.tint).map { Self.tintColor(named:$0) })
+    }
+    static func tintColor(named tint:String)->Color {
+        switch tint {
+        case "emerald":return Color(red:16.0/255,green:185.0/255,blue:129.0/255)
+        case "rose":return Color(red:0.96,green:0.25,blue:0.37)
+        case "amber":return Color(red:0.96,green:0.62,blue:0.04)
+        case "violet":return Color(red:0.55,green:0.36,blue:0.97)
+        case "teal":return Color(red:0.08,green:0.72,blue:0.65)
+        default:return .clear
+        }
+    }
+    var body:some View {
+        let (paper,tint)=paint
+        let hasArt=season.seasonalAppearance != nil
+        ZStack {
+            if let wash=paper.wash(dark:dark) {
+                wash.opacity(raised ? 0.17 : hasArt ? 0.38 : underChatChrome ? 0.62 : 1)
+            }
+            if let tint {
+                LinearGradient(colors:[tint.opacity(raised ? 0.075 : 0.16),.clear],
+                               startPoint:.top,endPoint:.center)
+            }
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+        .task(id:clock) {
+            let original=clock
+            guard let key=original.authority else{seen=nil;unavailable=nil;return}
+            do {
+                // The settings snapshot is capped. Read just this room and never enqueue a write
+                // or a new snapshot revision merely because the reader visited it.
+                let result=try await session.api.roomTheme(room)
+                guard !Task.isCancelled,clock==original else{return}
+                seen=Seen(authority:key,result:result);unavailable=nil
+            } catch let failure as PulseAPIClient.Failure {
+                guard !Task.isCancelled,clock==original else{return}
+                if [.auth,.forbidden,.notFound,.validation].contains(failure.kind) {seen=nil;unavailable=key}
+                // Offline or transient: only the same owner's confirmed local preference can remain.
+            } catch {
+                guard !Task.isCancelled,clock==original else{return}
+                seen=nil;unavailable=key
+            }
+        }
+    }
+}
+
 @MainActor
 struct ConvThemeSheet: View {
     let conversationId: String
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
+    var presentationCurrent:()->Bool = { true }
+    @Environment(\.scenePhase) private var themePhase
     @State private var reviewed: PulseRoomThemeState?
     @State private var reviewedScope: ThemeScope?
     @State private var hasUnconfirmed = false
@@ -7871,7 +7923,13 @@ struct ConvThemeSheet: View {
         }
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .task(id: "\(session.sessionGeneration)-\(conversationId)") { refresh() }
+        .task(id: "\(session.sessionGeneration)-\(conversationId)-\(session.isForeground)-\(themePhase)") {
+            guard themePhase == .active,session.isForeground,presentationCurrent() else {
+                requestId=UUID();job?.cancel();job=nil;reviewed=nil;reviewedScope=nil;busy=false
+                return
+            }
+            refresh()
+        }
         .onDisappear { requestId = UUID(); job?.cancel(); job = nil; reviewed = nil; reviewedScope = nil }
     }
 
@@ -7881,7 +7939,8 @@ struct ConvThemeSheet: View {
         let token: String?
         let epoch: UUID
     }
-    private var canChange: Bool { !busy && !hasUnconfirmed && reviewed != nil }
+    private var canChange: Bool { themePhase == .active && session.isForeground && presentationCurrent() &&
+        !busy && !hasUnconfirmed && reviewed != nil }
 
     private func refresh() { run(.read) }
 
@@ -7902,7 +7961,8 @@ struct ConvThemeSheet: View {
         busy = true; issue = nil
         job = Task { @MainActor in
             func owns() -> Bool {
-                !Task.isCancelled && requestId == ticket && session.ownsSignedRoomRead(api, generation: epoch, store: store)
+                !Task.isCancelled && requestId == ticket && themePhase == .active && session.isForeground &&
+                presentationCurrent() && session.ownsSignedRoomRead(api, generation: epoch, store: store)
             }
             defer { if requestId == ticket { job = nil; busy = false } }
             guard owns() else { return }
@@ -8015,7 +8075,7 @@ struct ConvThemeSheet: View {
             }
         } label: {
             Circle()
-                .fill(RoomContent.convTintColor(named: tint))
+                .fill(PersonalRoomWallpaper.tintColor(named:tint))
                 .frame(width: 32, height: 32)
                 .overlay(
                     Circle().strokeBorder(selected ? Color.primary : Color.clear, lineWidth: 2).padding(2),

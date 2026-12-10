@@ -631,6 +631,13 @@ public final class PulsePrefs: ObservableObject {
 
     // R1-W2B F-FX-05 - per-conversation theme setters
 
+    /// Rendering must never take a room override from the previous signed-in account.
+    /// This is deliberately nonmutating: resolving a paint layer cannot restore or persist settings.
+    func holdsPersonalAppearance(for api: PulseAPIClient) -> Bool {
+        guard api.authToken?.isEmpty == false, let owner=Self.settingsOwnerKey(for:api.userId,gateway:api.baseURL) else{return false}
+        return owner==settingsOwnerKey && owner==loadedSettingsOwner
+    }
+
     private func roomThemeIntentKey(_ room: String, api: PulseAPIClient) throws -> String {
         refreshSettingsOwner()
         guard let owner = Self.settingsOwnerKey(for: api.userId, gateway: api.baseURL),
