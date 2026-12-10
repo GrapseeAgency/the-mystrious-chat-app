@@ -124,6 +124,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	if err != nil {
 		t.Fatalf("JavaScript HTTP journey failed: %v", err)
 	}
+	t.Run("optional private author cases and appeals over loopback", func(t *testing.T) { checkUpdatesAuthorCasesLab(t, db, m, []byte(lab)) })
 	t.Run("search continuations expire and cannot move between requests or viewers", func(t *testing.T) {
 		now := time.Now().UTC()
 		req := updatesSearchRequest{Query: "cold forest", Request: "00000000-0000-4000-8000-000000000901"}

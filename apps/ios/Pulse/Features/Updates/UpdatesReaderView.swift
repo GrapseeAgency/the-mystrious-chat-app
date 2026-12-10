@@ -44,8 +44,9 @@ struct UpdatesReaderView: View {
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
             case .follow(let target): UpdatesFollowView(session:session,target:target,onClose:finishGraph)
             case .activity: UpdatesActivityView(session:session)
+            case .cases(let epoch): UpdatesCaseCenterView(session:session,epoch:epoch).id(epoch)
             case .controls: UpdatesRankControlsView(session:session,onClose:{sheet=nil},onChanged:{sheet=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"controls")})
-            case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
+            case .interests: UpdateInterestsSheet(session:session,openSearch:{preferenceOrigin=nil;sheet = .search},openRelationships:{preferenceOrigin=nil;sheet = .managed},openActivity:{preferenceOrigin=nil;sheet = .activity},openCases:{preferenceOrigin=nil;sheet = .cases(session.sessionGeneration)},openControls:{preferenceOrigin=nil;sheet = .controls},onSaved:{sheet=nil;preferenceOrigin=nil;places[.forYou]=nil;returns[.forYou]=nil;change=UpdateReaderChange(kind:"interests")},openSaved:{
                 savedReturn=preferenceOrigin ?? UpdateWindow(lane:lane);preferenceOrigin=nil;restoring=nil;sheet=nil;lane = .saved
             })
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
@@ -83,8 +84,8 @@ private struct UpdateOwnerTarget {
     let isPublic:Bool
 }
 private enum UpdateSheet: Identifiable {
-    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, activity, cases(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -170,7 +171,7 @@ private struct UpdatesLaneView: View {
                         }
                         if let next, failed == nil {
                             Button("Read more updates"){load(next,append:true)}.disabled(busy || acting)
-                                .onAppear { if !busy && !acting {load(next,append:true)} }
+                                .onAppear { if sheet==nil && !busy && !acting {load(next,append:true)} }
                         }
                         if busy && !rows.isEmpty { ProgressView().padding() }
                     }.scrollTargetLayout().padding(.bottom,64)
@@ -1016,7 +1017,7 @@ private struct UpdateReportSheet:View{
 
 private struct UpdateInterestsSheet: View {
     @ObservedObject var session:PulseSession
-    let openSearch:()->Void,openRelationships:()->Void,openActivity:()->Void,openControls:()->Void,onSaved:()->Void,openSaved:()->Void
+    let openSearch:()->Void,openRelationships:()->Void,openActivity:()->Void,openCases:()->Void,openControls:()->Void,onSaved:()->Void,openSaved:()->Void
     @Environment(\.dismiss) var dismiss
     @State private var value:UpdateInterests?
     @State private var selected=Set<String>()
@@ -1030,6 +1031,7 @@ private struct UpdateInterestsSheet: View {
         Section{Button("Search public updates",action:openSearch).disabled(busy || dirty)
             Button("Following and muted accounts",action:openRelationships).disabled(busy || dirty)
             Button("Activity on your updates",action:openActivity).disabled(busy || dirty)
+            Button("My moderation cases",action:openCases).disabled(busy || dirty)
             Button("Open saved updates",action:openSaved).disabled(busy || dirty)
             Button("Ranking and privacy",action:openControls).disabled(busy || dirty)
             if dirty{Text("Save or cancel your interest changes before opening another page.").font(.footnote)}}

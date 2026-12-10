@@ -571,6 +571,19 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateDiscussion.serializer(),it).checked(owner,root,before)
         }
     }
+    suspend fun readUpdateCases(owner:String,r:app.pulse.protocol.UpdateCaseRequest)=get(r.path(),fresh=true){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateAuthorCases.serializer(),raw).checked(owner,r)
+    }
+    suspend fun readUpdateCase(owner:String,t:app.pulse.protocol.UpdateCaseTarget)=get(t.path(),fresh=true){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateAuthorCaseReceipt.serializer(),raw).checked(owner,t)
+    }
+    suspend fun submitUpdateAppeal(owner:String,t:app.pulse.protocol.UpdateCaseTarget,statement:String):PulseResult<app.pulse.protocol.UpdateAuthorCase>{
+        val text=statement.trim()
+        require(text.codePointCount(0,text.length) in 1..1000 && '\u0000' !in text)
+        return put(t.path(),buildJsonObject{put("statement",text)}){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateAuthorCaseReceipt.serializer(),raw).checked(owner,t,submitted=true)
+        }
+    }
     suspend fun updateReport(owner:String,postId:String,reason:String,details:String,replyRoot:String?):PulseResult<Unit>{
         val id=Regex("[A-Za-z0-9_-]{1,128}")
         require(id.matches(postId) && (replyRoot==null || (id.matches(replyRoot) && replyRoot!=postId)) &&

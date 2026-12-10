@@ -128,7 +128,7 @@ On an authorized operator host (not over an app HTTP request), use the backend b
 
 Restrict this command to reviewed operators with the minimum database permissions and private logs. This command provides human review actions; automated safety screening and operator staffing are separate rollout dependencies.
 
-### Author appeals (backend only)
+### Author appeals (optional; Android and iOS owner flows available in source)
 
 Opt in with `ANUXEVE_UPDATES_APPEALS_ENABLED=true` after the additive schema,
 operator staffing and private review access are ready. An older database
@@ -136,6 +136,7 @@ leaves the appeal routes unavailable without disabling Updates.
 
 - `GET /moderation?before=CURSOR`: current holds on the requesting author's
   posts only. Use the opaque `nextBefore` value from the response.
+- Native `GET /moderation?receipt=1&scope=active|submitted&cursor=…` returns the owner, list scope, requested cursor and at most 30 content-free cases. Submitted includes prior applications on nondeleted updates; signed continuations bind scope and viewer for 15 minutes. Native exact reads/writes add `?receipt=1` and verify the owner, post and canonical hold together. No staff activation is implied.
 - `GET /posts/{post}/appeal/{holdVersion}`: status of that specific case, even
   after restoration. Author only. No reported content, reporter details,
   staff identity, private report text, or internal review reasons are exposed.

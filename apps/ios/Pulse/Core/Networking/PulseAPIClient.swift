@@ -272,6 +272,20 @@ public struct PulseAPIClient: Sendable {
         let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))
         return try result.checked(owner:userId,root:root,before:before)
     }
+    func readUpdateCases(_ r:UpdateCaseRequest)async throws->UpdateAuthorCases{
+        let value:UpdateAuthorCases=try await signedFreshRead(try r.path())
+        return try value.checked(userId,r)
+    }
+    func readUpdateCase(_ t:UpdateCaseTarget)async throws->UpdateAuthorCase{
+        let value:UpdateAuthorCaseReceipt=try await signedFreshRead(try t.path())
+        return try value.checked(userId,t)
+    }
+    func submitUpdateAppeal(_ t:UpdateCaseTarget,statement:String)async throws->UpdateAuthorCase{
+        let text=statement.trimmingCharacters(in:.whitespacesAndNewlines)
+        guard (1...1000).contains(text.unicodeScalars.count),!text.utf8.contains(0) else{throw Failure(kind:.validation,message:"Review the appeal text.")}
+        let data=try await updatesPut(try t.path(),["statement":text])
+        return try decoder.decode(UpdateAuthorCaseReceipt.self,from:data).checked(userId,t,submitted:true)
+    }
     func updateReport(post:String,reason:String,details:String="",replyRoot:String?=nil) async throws{
         guard !userId.isEmpty,authToken?.isEmpty==false,Self.validUpdateId(post),
               replyRoot.map({Self.validUpdateId($0) && $0 != post}) != false,

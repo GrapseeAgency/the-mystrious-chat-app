@@ -43,6 +43,9 @@ func (s *server) updatesModerationCases(w http.ResponseWriter, r *http.Request) 
 	if err != nil {
 		return err
 	}
+	if r.URL.Query().Get("receipt") == "1" {
+		return s.updatesAuthorCaseWindow(w, r, owner)
+	}
 	before, err := updatesBefore(r)
 	if err != nil {
 		return err
@@ -68,8 +71,21 @@ func (s *server) updatesModerationAppeal(w http.ResponseWriter, r *http.Request)
 	if err != nil || hold < 1 || !nativeCursorID.MatchString(post) {
 		return fail(404, "Appeal unavailable.")
 	}
+	projection, target := updatesAppealProjection, updatesAppealTarget
+	if r.URL.Query().Get("receipt") == "1" {
+		if strconv.FormatInt(hold, 10) != r.PathValue("hold") {
+			return fail(404, "Appeal unavailable.")
+		}
+		projection = "jsonb_build_object('viewerId',$1::text,'item'," + updatesAppealProjection + ")"
+		// Repeating a hold without an intervening restore is not a second author case.
+		target += ` AND h.id=(SELECT min(ev.id) FROM update_review_audit ev WHERE ev.post_id=p.id AND ev.decision='hold'
+          AND ev.id>coalesce((SELECT max(prior.id) FROM update_review_audit prior WHERE prior.post_id=p.id AND prior.decision='restore' AND prior.id<h.id),0))`
+	}
 	if r.Method == http.MethodGet {
-		return s.updatesResponse(w, r, owner, "SELECT "+updatesAppealProjection+updatesAppealTarget, post, hold)
+		if r.URL.Query().Get("receipt") == "1" {
+			return s.updatesTimedSurface(w, r, owner, "SELECT "+projection+target, post, hold)
+		}
+		return s.updatesResponse(w, r, owner, "SELECT "+projection+updatesAppealTarget, post, hold)
 	}
 	var in struct {
 		Statement string `json:"statement"`
@@ -127,7 +143,7 @@ func (s *server) updatesModerationAppeal(w http.ResponseWriter, r *http.Request)
 		}
 	}
 	var raw json.RawMessage
-	if err = tx.QueryRowContext(ctx, "SELECT "+updatesAppealProjection+updatesAppealTarget, owner, post, hold).Scan(&raw); err != nil {
+	if err = tx.QueryRowContext(ctx, "SELECT "+projection+target, owner, post, hold).Scan(&raw); err != nil {
 		return err
 	}
 	if err = tx.Commit(); err != nil {

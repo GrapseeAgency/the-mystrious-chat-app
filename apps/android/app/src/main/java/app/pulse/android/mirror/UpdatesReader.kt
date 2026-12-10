@@ -132,7 +132,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var reviewFollow by remember { mutableStateOf<UpdateFollowTarget?>(null) }
     var interests by remember { mutableStateOf(false) }
     var controls by remember { mutableStateOf(false) }
-    var activity by remember { mutableStateOf(false) }
+    var activity by remember { mutableStateOf(false) };var cases by remember{mutableStateOf(false)}
     var search by remember { mutableStateOf(false) }
     var relationships by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
@@ -250,12 +250,12 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         }
     }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
-    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion, quoted) {
-        if (nearEnd && !editing && quoted==null && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
+    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion, quoted, cases) {
+        if (nearEnd && !cases && !editing && quoted==null && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
     }
     val head=rows.firstOrNull()?.id.orEmpty()
     val canReadNow by rememberUpdatedState(!editing && quoted==null && !busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
-        authorControl==null && reviewFollow==null && !interests && !controls && !activity && !search && !relationships)
+        authorControl==null && reviewFollow==null && !interests && !controls && !activity && !cases && !search && !relationships)
     LaunchedEffect(lane,head,updated) {
         if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
         while(true) {
@@ -395,7 +395,8 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     })}}
     if(controls)UpdatesRankControlsDialog(reader,onClose={controls=false},onChanged={controls=false;refreshRankingChoices()})
     if(activity)UpdatesActivityDialog(reader,onClose={activity=false})
-    if (interests) ReaderInterests(reader,onClose={interests=false},openSearch={interests=false;search=true},openActivity={interests=false;activity=true},openRelationships={interests=false;relationships=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
+    if(cases)UpdatesCaseCenter(reader,onClose={cases=false})
+    if (interests) ReaderInterests(reader,onClose={interests=false},openSearch={interests=false;search=true},openActivity={interests=false;activity=true},openCases={interests=false;cases=true},openRelationships={interests=false;relationships=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
         val id=list.layoutInfo.visibleItemsInfo.firstOrNull{visible->rows.any{it.id==visible.key}}?.key as? String
         val allowed=id!=null && (lane!=UpdateLane.ForYou || snapshot!=null)
         interests=false;openSaved(if(allowed) UpdateWindow(lane,snapshot=snapshot,anchor=id) else UpdateWindow(lane))
@@ -768,7 +769,7 @@ private fun ReaderReport(reader:PulseRepository,target:ReaderReportTarget,onClos
 }
 
 @Composable
-private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit,openActivity:()->Unit,openRelationships:()->Unit,openSearch:()->Unit) {
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit,openActivity:()->Unit,openCases:()->Unit,openRelationships:()->Unit,openSearch:()->Unit) {
     val scope=rememberCoroutineScope()
     var loaded by remember(reader){mutableStateOf<UpdateInterests?>(null)}
     var selected by remember(reader){mutableStateOf(emptySet<String>())}
@@ -809,6 +810,7 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
             TextButton(enabled=!busy && !dirty,onClick=openSearch){Text("Search public updates")}
             TextButton(enabled=!busy && !dirty,onClick=openRelationships){Text("Following and muted accounts")}
             TextButton(enabled=!busy && !dirty,onClick=openActivity){Text("Activity on your updates")}
+            TextButton(enabled=!busy && !dirty,onClick=openCases){Text("My moderation cases")}
             TextButton(enabled=!busy && !dirty,onClick=openSaved){Text("Open saved updates")}
             TextButton(enabled=!busy && !dirty,onClick=openControls){Text("Ranking and privacy")}
             if(dirty)Text("Save or cancel your interest changes before opening another page.",style=MaterialTheme.typography.bodySmall)
