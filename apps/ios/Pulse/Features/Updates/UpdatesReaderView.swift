@@ -15,6 +15,7 @@ struct UpdatesReaderView: View {
     @State private var restoring:UpdateWindow?
     @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
+    @State private var followedReplyReturn:(target:UpdateFollowedReplyTarget,epoch:UUID)?
     @State private var savedReplyReturn:(target:UpdateSavedReplyTarget,epoch:UUID)?
     @State private var quoteReturn:(target:UpdateQuoteTarget,epoch:UUID)?
     @State private var change:UpdateReaderChange?
@@ -33,6 +34,9 @@ struct UpdatesReaderView: View {
                 Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
             }
         }.sheet(item:$sheet,onDismiss:{
+            if let p=followedReplyReturn{followedReplyReturn=nil
+                if scene == .active,session.ownsForegroundSignIn(session.api,epoch:p.epoch){change=UpdateReaderChange(kind:"followedReplyReturn",anchor:p.target.carrier)}
+            }
             if let pending=savedReplyReturn{savedReplyReturn=nil
                 if lane == .saved,scene == .active,session.ownsForegroundSignIn(session.api,epoch:pending.epoch){change=UpdateReaderChange(kind:"savedReplyReturn",anchor:pending.target.reply)}
             }
@@ -43,7 +47,9 @@ struct UpdatesReaderView: View {
             }
         }){chosen in
             switch chosen {
-            case .savedReply(let target,let epoch):UpdatesSavedReplyView(session:session,target:target,epoch:epoch,close:{sheet=nil},all:{sheet = .discussion(target.root)})
+            case .followedReply(let t,let e):UpdatesFocusedReplyView(session:session,target:UpdateSavedReplyTarget(root:t.root,reply:t.reply),epoch:e,close:{sheet=nil},all:{sheet = .discussion(t.root)},followed:t)
+                .id(t.carrier+":"+t.reply+":"+e.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:e){followedReplyReturn=(t,e)}}
+            case .savedReply(let target,let epoch):UpdatesFocusedReplyView(session:session,target:target,epoch:epoch,close:{sheet=nil},all:{sheet = .discussion(target.root)})
                 .id(target.root+":"+target.reply+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){savedReplyReturn=(target,epoch)}}
             case .quote(let target,let epoch):UpdatesQuotedOriginalView(session:session,target:target,entryEpoch:epoch).id(target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){quoteReturn=(target,epoch)}}
             case .search: UpdatesPublicSearchView(session:session,onClose:{sheet=nil})
@@ -73,7 +79,7 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             switch sheet {case .compose?,.discussion?:break;default:sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;savedReplyReturn=nil;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;savedReplyReturn=nil;followedReplyReturn=nil;sheet=nil;change=nil }
     }
     private func finishGraph(_ refresh:Bool){
         sheet=nil
@@ -91,9 +97,10 @@ private struct UpdateOwnerTarget {
     let isPublic:Bool
 }
 private enum UpdateSheet: Identifiable {
+    case followedReply(UpdateFollowedReplyTarget,UUID)
     case savedReply(UpdateSavedReplyTarget,UUID)
     case interests, controls, activity, cases(UUID), reportHistory(UUID), search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
+    var id:String {switch self {case .followedReply(let t,let e):return "followed-reply:"+t.carrier+":"+t.reply+":"+e.uuidString;case .savedReply(let t,let epoch):return "saved-reply:"+t.root+":"+t.reply+":"+epoch.uuidString;case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .reportHistory(let epoch):return "report-history:"+epoch.uuidString;case .cases(let epoch):return "cases:"+epoch.uuidString;case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -172,7 +179,7 @@ private struct UpdatesLaneView: View {
                 ScrollView {
                     LazyVStack(spacing:0) {
                         ForEach(rows) { note in
-                            UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,library:lane == .saved,kept:place?.anchor == note.id, enabled:!busy && !acting,
+                            UpdateArticle(note: note, session:session,textInset:textInset,mediaInset:mediaInset,lane:lane,snapshot:snapshot,kept:place?.anchor == note.id, enabled:!busy && !acting,
                                 keep:{ setPlace(UpdateWindow(lane:lane,snapshot:snapshot,anchor:note.id)) },
                                 act:{ signal, enabled in action(note,signal,enabled) },open:{sheet=$0},onAuthor:{authorAction=$0})
                                 .id(note.id)
@@ -195,7 +202,7 @@ private struct UpdatesLaneView: View {
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
             let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
-            if (fresh.kind=="quoteReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
+            if (fresh.kind=="quoteReturn" || fresh.kind=="followedReplyReturn" || (fresh.kind=="savedReplyReturn" && lane == .saved)),let id=fresh.anchor {
                 let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
                 let hops=anchor+nearby(excluding:id)+[UpdateWindow(lane:lane)]
                 ticket=UUID();job?.cancel();busy=false;acting=false;waiting=nil
@@ -384,7 +391,8 @@ private struct UpdateArticle: View {
     @ObservedObject var session: PulseSession
     let textInset,mediaInset:CGFloat
     @Environment(\.colorScheme) private var scheme
-    let library, kept, enabled: Bool
+    let lane:UpdateLane,snapshot:String?;var library:Bool{lane == .saved}
+    let kept,enabled:Bool
     let keep: () -> Void
     let act: (UpdateSignal,Bool) -> Void
     let open: (UpdateSheet) -> Void
@@ -464,11 +472,12 @@ private struct UpdateArticle: View {
                     }.foregroundStyle(note.nodded ? PostmarkInk.copper(scheme) : Color.secondary).frame(minHeight:44)
                 }.disabled(!enabled).accessibilityValue(note.nodded ? "Privately nodded" : "Not nodded")
             }.buttonStyle(.plain).font(.footnote).foregroundStyle(.secondary)
-            if let reply=note.followedReply {
-                HStack(alignment:.top,spacing:6){Image(systemName:"arrow.turn.down.right").foregroundStyle(.secondary).accessibilityHidden(true)
+            if let target=note.followedTarget(lane:lane,snapshot:snapshot),let reply=note.followedReply {
+                Button{open(.followedReply(target,session.sessionGeneration))}label:{HStack(alignment:.top,spacing:6){Image(systemName:"arrow.turn.down.right").foregroundStyle(.secondary).accessibilityHidden(true)
                     VStack(alignment:.leading,spacing:3){HStack(spacing:4){Text(reply.name).fontWeight(.bold);Text("replied").foregroundStyle(.secondary)}
-                        Text(reply.body.isEmpty && reply.mediaCount>0 ? "Media reply" : reply.body)}
-                }.font(.subheadline).padding(.bottom,7)
+                        Text((reply.body.isEmpty && reply.mediaCount>0 ? "Media reply" : reply.body)+(reply.hasMoreText==true ? "…" : ""))}
+                }.font(.subheadline).frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())}
+                .buttonStyle(.plain).disabled(!enabled).accessibilityHint("Opens this reply from someone you follow.")
             }
             }.padding(.horizontal,textInset)
         }.padding(.vertical,5).frame(maxWidth:.infinity,alignment:.leading)

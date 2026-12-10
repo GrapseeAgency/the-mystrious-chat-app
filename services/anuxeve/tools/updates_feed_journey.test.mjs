@@ -621,6 +621,57 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(reader,'PUT',path(other.id),{enabled:false},404);
     });
 
+    await t.test('a followed comment opens its exact original or quote thread, never a different or withdrawn reply',async()=>{
+      const [reader,only,peer,author,reposter,followed,other] = await Promise.all(
+        ['hint_reader','hint_open_only','hint_peer','hint_author','hint_reposter','hint_followed','hint_other'].map(n=>account(n)));
+      const relate=(who,person,value)=>call(who,'PUT','/following/'+person.id,{enabled:value},204);
+      for(const acct of [author,reposter,followed])await relate(reader,acct,true);
+      await relate(only,followed,true);await relate(only,reposter,true);await relate(peer,reposter,true);
+      const parent=await publish(author,'The original conversation.'),unrelated=await publish(author,'Another conversation.');
+      const repost=await publish(reposter,'',{kind:'repost',originalId:parent.id});
+      const quote=await publish(reposter,'Words introducing a separate discussion.',{kind:'quote',originalId:parent.id});
+      const media=await request('POST',root+'/media?receipt=1',{actor:followed,body:pngFixture(),expected:201,
+        extraHeaders:{'Content-Type':'image/png','Idempotency-Key':uuid()}});
+      const text='葉'.repeat(241)+' the full response.';
+      const old=await publish(followed,text,{kind:'reply',parentId:parent.id,media:[{id:media.id,description:'Leaf detail'}]});
+      await publish(other,'Newer but the reader does not follow me.',{kind:'reply',parentId:parent.id});
+      const onQuote=await publish(followed,'This reply belongs to the quote, not its source.',{kind:'reply',parentId:quote.id});
+      const read=(v,c,reply,surface='following',status=200,snapshot)=>call(v,'GET',link('/posts/'+c+'/followed-replies/'+reply,{surface,...(snapshot?{snapshot}:{})}),undefined,status);
+      const rows=async()=>new Map((await feed(reader,'following')).items.map(x=>[x.id,x]));
+      const shown=await rows();
+      for(const id of [parent.id,repost.id]){
+        const h=shown.get(id).followedReply;assert.equal(h.rootId,parent.id);assert.equal(h.id,old.id);assert.equal(h.authorId,followed.id);
+        assert.equal(h.hasMoreText,true);assert.equal([...h.body].length,240);assert.equal(h.mediaCount,1);
+      }
+      assert.equal(shown.get(quote.id).followedReply.id,onQuote.id);assert.equal(shown.get(quote.id).followedReply.rootId,quote.id);
+      assert.equal(shown.get(unrelated.id).followedReply,null);
+      await request('GET',root+'/posts/'+repost.id+'/followed-replies/'+old.id+'?surface=following',{expected:401});
+      await read(reader,repost.id,old.id,'other',400);await read(reader,repost.id,old.id,'for-you',400);
+      await read(reader,repost.id,old.id,'following',400,'irrelevant');await read(peer,repost.id,old.id,'following',404);
+      await read(reader,repost.id,onQuote.id,'following',404);await read(reader,quote.id,old.id,'following',404);
+      await read(reader,unrelated.id,old.id,'following',404);await read(reader,repost.id,old.id,'saved',404);
+      const ranked=await feed(reader,'for-you');const selected=ranked.items.find(r=>[parent.id,repost.id,quote.id].includes(r.id) && r.followedReply);assert.ok(selected,'eligible followed comment expected in this synthetic ranked fixture');
+      const hit=await read(reader,selected.id,selected.followedReply.id,'for-you',200,ranked.snapshot);assert.equal(hit.snapshot,ranked.snapshot);assert.equal(hit.surface,'for-you');
+      await read(only,selected.id,selected.followedReply.id,'for-you',404,ranked.snapshot);
+      const newer=await publish(followed,'A newer reply appeared after the preview.',{kind:'reply',parentId:parent.id});
+      assert.equal((await rows()).get(repost.id).followedReply.id,newer.id);
+      const exact=await read(only,repost.id,old.id);
+      assert.deepEqual([exact.viewerId,exact.carrierId,exact.rootId,exact.authorId,exact.replyId,exact.surface],[only.id,repost.id,parent.id,followed.id,old.id,'following']);
+      assert.equal(exact.snapshot,null);assert.equal(exact.parent.id,parent.id);assert.equal(exact.reply.parentId,parent.id);assert.equal(exact.reply.body,text);assert.equal(exact.reply.media[0].id,media.id);
+      assert.equal((await read(reader,quote.id,onQuote.id)).parent.id,quote.id);
+      await relate(reader,reposter,false);await read(reader,repost.id,old.id,'following',404);await relate(reader,reposter,true);
+      await read(reader,selected.id,selected.followedReply.id,'for-you',404,ranked.snapshot); // relationship revision invalidated the old window
+      await action(reader,repost.id,'save');assert.equal((await read(reader,repost.id,old.id,'saved')).surface,'saved');
+      await call(reader,'PUT','/mutes/'+author.id,{enabled:true},204);
+      assert.equal((await feed(reader,'saved')).items.find(i=>i.id===repost.id).followedReply,null);await read(reader,repost.id,old.id,'saved',404);
+      await call(reader,'PUT','/mutes/'+author.id,{enabled:false},204);
+      await relate(reader,followed,false);assert.equal((await rows()).get(repost.id).followedReply,null);await read(reader,repost.id,old.id,'following',404);
+      await relate(reader,followed,true);await action(reader,old.id,'hide');await read(reader,repost.id,old.id,'following',404);
+      await action(reader,repost.id,'save',false);await read(reader,repost.id,newer.id,'saved',404);
+      await call(author,'PUT','/posts/'+parent.id+'/restrict',{audience:'connections'},204);
+      await read(only,repost.id,old.id,'following',404);assert.equal((await read(reader,quote.id,onQuote.id)).replyId,onQuote.id);
+    });
+
     await t.test('author controls bind to the exact owner and post; deleting a repost preserves its original', async () => {
       const owned=await publish(books,'First caption');
       const path='/posts/'+owned.id,editor=path+'/text?editor=1';

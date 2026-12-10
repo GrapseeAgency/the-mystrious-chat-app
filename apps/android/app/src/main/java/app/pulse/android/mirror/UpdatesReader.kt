@@ -101,12 +101,13 @@ private data class ReaderReportTarget(val id:String,val root:String?=null)
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
 private data class ReaderReplyPlace(val root:String,val order:UpdateReplyOrder=UpdateReplyOrder.Latest,
                                   val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false,val reportSent:Boolean=false,
-                                  val savedAnchor:String?=null,val focusSaved:Boolean=false){
+                                  val savedAnchor:String?=null,val focusSaved:Boolean=false,
+                                  val followed:UpdateFollowedReplyTarget?=null,val focusFollowed:Boolean=false){
     val cursor:String get()=trail.lastOrNull().orEmpty()
     val hasPrevious:Boolean get()=trail.size>1 || (trail.isNotEmpty() && !clipped)
     fun next(token:String)=copy(trail=(trail+token).takeLast(32),clipped=clipped || trail.size>=32,published=false,reportSent=false)
     fun previous()=copy(trail=trail.dropLast(1),published=false,reportSent=false)
-    fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=copy(order=newOrder,trail=emptyList(),clipped=false,published=published,reportSent=false,focusSaved=false)
+    fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=copy(order=newOrder,trail=emptyList(),clipped=false,published=published,reportSent=false,focusSaved=false,focusFollowed=false)
 }
 private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean)
 private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
@@ -339,9 +340,9 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             if(updated && rows.isEmpty() && message == null) Text(when(lane){UpdateLane.Saved->"No saved updates you can read yet.";UpdateLane.Following->"No posts from people you follow yet.";UpdateLane.ForYou->"No eligible updates yet."},Modifier.padding(vertical=24.dp))
             LazyColumn(state=list,contentPadding=PaddingValues(bottom=70.dp)) {
                 items(rows,key={it.id}) { note ->
-                    ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
+                    ReaderNote(reader,note,textInset,mediaInset,lane=lane,snapshot=snapshot,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},savedContext={t->goToThread(ReaderReplyPlace(t.root,savedAnchor=t.reply,focusSaved=true))},quote={quoted=it},compose=compose,report={report=ReaderReportTarget(it)},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},savedContext={t->goToThread(ReaderReplyPlace(t.root,savedAnchor=t.reply,focusSaved=true))},followedContext={t->goToThread(ReaderReplyPlace(t.root,followed=t,focusFollowed=true))},quote={quoted=it},compose=compose,report={report=ReaderReportTarget(it)},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -363,15 +364,18 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         load(hops.first(),false,hops.drop(1))
     }}
     if(!editing && manage==null && report==null)discussion?.let { at->
-        val anchor=at.savedAnchor
+        val anchor=at.followed?.carrier ?: at.savedAnchor
         val done:()->Unit={
             goToThread(null)
-            if(lane==UpdateLane.Saved && anchor!=null){
-                val hops=(listOf(UpdateWindow(lane,anchor=anchor))+nearby(exclude=anchor)+UpdateWindow(lane)).distinct()
+            if(anchor!=null && (at.followed!=null || lane==UpdateLane.Saved)){
+                val origin=if(lane!=UpdateLane.ForYou || snapshot!=null)listOf(UpdateWindow(lane,snapshot=snapshot,anchor=anchor)) else emptyList()
+                val hops=(origin+nearby(exclude=anchor)+UpdateWindow(lane)).distinct()
                 ++epoch;busy=false;mutating=false;load(hops.first(),false,hops.drop(1))
             }
         }
-        if(at.focusSaved && anchor!=null)UpdatesSavedReplyView(reader,UpdateSavedReplyTarget(at.root,anchor),done,{goToThread(at.first())})
+        val followed=at.followed
+        if(at.focusFollowed && followed!=null)UpdatesFocusedReplyView(reader,UpdateSavedReplyTarget(followed.root,followed.reply),done,{goToThread(at.first())},followed)
+        else if(at.focusSaved && anchor!=null)UpdatesFocusedReplyView(reader,UpdateSavedReplyTarget(at.root,anchor),done,{goToThread(at.first())})
         else ReaderDiscussion(reader,at,move=goToThread,onClose=done,onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
             onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")},onReport={id->report=ReaderReportTarget(id,at.root)})
     }
@@ -416,7 +420,8 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,savedContext:(UpdateSavedReplyTarget)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,lane:UpdateLane,snapshot:String?,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,savedContext:(UpdateSavedReplyTarget)->Unit,followedContext:(UpdateFollowedReplyTarget)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
+    val library=lane==UpdateLane.Saved
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -497,15 +502,15 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
                 val path=Path().apply {moveTo(.09f*s,.46f*s);quadraticBezierTo(.34f*s,.44f*s,.47f*s,.66f*s);lineTo(.91f*s,.16f*s)}
                 drawPath(path,c,style=Stroke(1.25.dp.toPx()));drawLine(c,Offset(.22f*s,.82f*s),Offset(.60f*s,.82f*s),1.dp.toPx())}
         }}
-        n.followedReply?.let { r->
-            Row(Modifier.padding(bottom=8.dp),verticalAlignment=Alignment.Top){
+        n.followedTarget(lane,snapshot)?.let { target->n.followedReply?.let{r->
+            Row(Modifier.fillMaxWidth().heightIn(min=48.dp).clickable(enabled=canAct,role=Role.Button,onClickLabel="Open followed reply"){followedContext(target)}.padding(vertical=6.dp),verticalAlignment=Alignment.Top){
                 MirrorLucideIcon("LCornerDownRight",quiet,Modifier.padding(top=3.dp).size(13.dp));Spacer(Modifier.width(7.dp))
                 Column {
                     Row{Text(r.name,fontWeight=FontWeight.Bold,style=MaterialTheme.typography.labelMedium); Text(" replied",style=MaterialTheme.typography.labelMedium,color=quiet)}
-                    Text(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""},style=MaterialTheme.typography.bodyMedium)
+                    Text(r.body.ifEmpty{if(r.mediaCount>0)"Media reply" else ""}+(if(r.hasMoreText)"…" else ""),style=MaterialTheme.typography.bodyMedium)
                 }
             }
-        }
+        }}
         }
     }
 }

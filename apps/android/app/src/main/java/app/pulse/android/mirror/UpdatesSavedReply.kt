@@ -9,7 +9,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.pulse.domain.model.PulseApiException
 import app.pulse.domain.repository.PulseRepository
-import app.pulse.protocol.UpdateSavedReplyContext
+import app.pulse.protocol.UpdateFollowedReplyTarget
+import app.pulse.protocol.UpdateThreadHeader
+import app.pulse.protocol.UpdateNote
 import app.pulse.protocol.UpdateSavedReplyTarget
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -41,35 +43,40 @@ internal fun ReplyLibraryControl(reader:PulseRepository,target:UpdateSavedReplyT
     }
 }
 
+private data class ViewedReply(val parent:UpdateThreadHeader,val reply:UpdateNote)
+
 @Composable
-internal fun UpdatesSavedReplyView(reader:PulseRepository,target:UpdateSavedReplyTarget,close:()->Unit,all:()->Unit){
+internal fun UpdatesFocusedReplyView(reader:PulseRepository,target:UpdateSavedReplyTarget,close:()->Unit,all:()->Unit,followed:UpdateFollowedReplyTarget?=null){
     val session=reader.attachmentSessionKey() ?: return
-    var revision by remember(reader,session,target){mutableIntStateOf(0)}
-    key(reader,session,target,revision){
-        var proof by remember{mutableStateOf<UpdateSavedReplyContext?>(null)}
+    val isSaved=followed==null
+    val back=if(isSaved || followed?.surface=="saved")"Back to Saved" else "Back to feed"
+    var revision by remember(reader,session,target,followed){mutableIntStateOf(0)}
+    key(reader,session,target,followed,revision){
+        var proof by remember{mutableStateOf<ViewedReply?>(null)}
         var message by remember{mutableStateOf<String?>(null)};var busy by remember{mutableStateOf(true)}
         LaunchedEffect(Unit){
-            val value=reader.readSavedReplyContext(target)
+            val value=if(followed==null)reader.readSavedReplyContext(target).map{ViewedReply(it.parent,it.reply)}
+            else reader.readFollowedReplyContext(followed).map{ViewedReply(it.parent,it.reply)}
             if(!isActive || reader.attachmentSessionKey()!=session)return@LaunchedEffect
             busy=false;value.onSuccess{proof=it}.onFailure{
-                message=if((it as? PulseApiException)?.status==404)"This reply is no longer saved or its conversation is unavailable."
-                else "Could not confirm this saved conversation. No previous copy is shown."
+                message=if((it as? PulseApiException)?.status==404)if(isSaved)"This reply is no longer saved or its conversation is unavailable." else "This followed reply is no longer available."
+                else "Could not confirm this conversation. No previous copy is shown."
             }
             if(proof!=null){delay(60_000);proof=null;message="This view expired. Check its current access."}
         }
-        AlertDialog(onDismissRequest=close,title={Text("Saved conversation")},text={
+        AlertDialog(onDismissRequest=close,title={Text(if(isSaved)"Saved conversation" else "Followed reply")},text={
             LazyColumn(Modifier.fillMaxWidth(),verticalArrangement=Arrangement.spacedBy(8.dp)){
                 if(busy)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
                 message?.let{v->item{Text(v)}}
                 proof?.let{c->
                     item{Text("In reply to "+c.parent.author.name,fontWeight=FontWeight.SemiBold)
                         if(c.parent.body.isNotEmpty())Text(c.parent.body+if(c.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall);HorizontalDivider()}
-                    item{Text("Saved reply",style=MaterialTheme.typography.labelSmall);Text(c.reply.author.name,fontWeight=FontWeight.SemiBold)
+                    item{Text(if(isSaved)"Saved reply" else "From someone you follow",style=MaterialTheme.typography.labelSmall);Text(c.reply.author.name,fontWeight=FontWeight.SemiBold)
                         if(c.reply.body.isNotEmpty())Text(c.reply.body)}
                     if(c.reply.media.isNotEmpty())item{ReaderMedia(reader,c.reply.media)}
                     item{TextButton(onClick=all){Text("All replies")}}
                 }
             }
-        },dismissButton={TextButton(onClick=close){Text("Back to Saved")}},confirmButton={TextButton(enabled=!busy,onClick={revision++}){Text("Refresh")}})
+        },dismissButton={TextButton(onClick=close){Text(back)}},confirmButton={TextButton(enabled=!busy,onClick={revision++}){Text("Refresh")}})
     }
 }

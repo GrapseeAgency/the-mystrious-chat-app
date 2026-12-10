@@ -11612,6 +11612,7 @@ class PulseRepositoryImpl constructor(
             override suspend fun readUpdateActivity(unread:Boolean,before:String?)=use{it.readUpdateActivity(owner,unread,before)}
             override suspend fun readUpdateActivityDetail(event:app.pulse.protocol.UpdateActivityEvent)=use{it.readUpdateActivityDetail(owner,event)}
             override suspend fun markUpdateActivityRead(ids:Set<String>)=use{it.markUpdateActivityRead(owner,ids)}
+            override suspend fun readFollowedReplyContext(target:app.pulse.protocol.UpdateFollowedReplyTarget)=use{it.readFollowedReplyContext(owner,target)}
             override suspend fun readSavedReplyContext(target:app.pulse.protocol.UpdateSavedReplyTarget)=use{it.readSavedReplyContext(owner,target)}
             override suspend fun setSavedDiscussionReply(target:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean)=use{it.setSavedDiscussionReply(owner,target,enabled)}
             override suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow)=use{it.readUpdateThread(owner,request)}

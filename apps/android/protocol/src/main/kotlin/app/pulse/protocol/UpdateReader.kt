@@ -43,7 +43,8 @@ data class UpdateQuoteTarget(val quote:String,val original:String,val saved:Bool
         return source
     }
 }
-@Serializable data class UpdateReplyHint(val id: String, val name: String, val body: String, val mediaCount: Int = 0)
+@Serializable data class UpdateReplyHint(val id: String, val name: String, val body: String, val mediaCount: Int = 0,
+    val authorId:String?=null,val rootId:String?=null,val hasMoreText:Boolean=false)
 @Serializable data class UpdateNote(val id: String, val kind: String, val audience: String, val body: String,
     val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
     val originalUnavailable: Boolean = false, val media: List<UpdateAttachment> = emptyList(), val nodded: Boolean,

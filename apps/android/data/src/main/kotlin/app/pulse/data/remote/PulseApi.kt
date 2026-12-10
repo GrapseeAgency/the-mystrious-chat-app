@@ -568,6 +568,9 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityReceipt.serializer(),it).checked(owner,ordered)
         }
     }
+    suspend fun readFollowedReplyContext(owner:String,t:app.pulse.protocol.UpdateFollowedReplyTarget)=get(t.path(),fresh=true){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateFollowedReplyRead.serializer(),raw).checked(owner,t)
+    }
     suspend fun readSavedReplyContext(owner:String,t:app.pulse.protocol.UpdateSavedReplyTarget)=get(t.path(),fresh=true){raw->
         PulseJson.decodeFromString(app.pulse.protocol.UpdateSavedReplyContext.serializer(),raw).checked(owner,t)
     }

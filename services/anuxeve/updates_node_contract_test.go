@@ -127,6 +127,10 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	t.Run("own report history is bounded, content-free, and independent of author appeals", func(t *testing.T) { checkUpdatesReportHistoryLab(t, db, m, s) })
 	t.Run("optional private author cases and appeals over loopback", func(t *testing.T) { checkUpdatesAuthorCasesLab(t, db, m, []byte(lab)) })
 	t.Run("rising topic pages require current thresholds, signed scope and public eligibility", func(t *testing.T) { checkNativeRisingTopicLab(t, db, m, s) })
+	t.Run("a followed comment cannot reopen a withdrawn or expired ranked window", func(t *testing.T) { checkFollowedReplyWindowLab(t, db, m, []byte(lab)) })
+	t.Run("opening a followed comment creates no feed pages, signals, outcomes or impressions", func(t *testing.T) {
+		faultCount(t, db, 0, `SELECT (SELECT count(*) FROM update_signals WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)`, "demo_hint_open_only")
+	})
 	t.Run("saved reply receipt rechecks a locked parent without adding ranked signals", func(t *testing.T) { checkUpdatesSavedReplyLab(t, db, m) })
 	t.Run("search continuations expire and cannot move between requests or viewers", func(t *testing.T) {
 		now := time.Now().UTC()

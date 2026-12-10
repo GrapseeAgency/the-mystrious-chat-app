@@ -49,7 +49,7 @@ struct UpdateQuoteRead:Decodable{
         else{throw PulseAPIClient.Failure(kind:.validation,message:"Quoted original could not be confirmed.")};return source
     }
 }
-struct UpdateReplyHint: Decodable { let id, name, body: String; let mediaCount: Int }
+struct UpdateReplyHint: Decodable { let id, name, body: String; let mediaCount: Int;let authorId,rootId:String?;let hasMoreText:Bool? }
 struct UpdateNote: Decodable, Identifiable {
     let id, kind, audience, body, createdAt: String
     let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?

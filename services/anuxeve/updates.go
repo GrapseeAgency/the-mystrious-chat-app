@@ -57,6 +57,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"PUT " + updatesPath + "/posts/{post}/signals/{signal}", s.updatesSignal},
 		{"POST " + updatesPath + "/posts/{post}/report", s.updatesReport},
 		{"POST " + updatesPath + "/posts/{root}/discussion/{post}/report", s.updatesReport},
+		{"GET " + updatesPath + "/posts/{post}/followed-replies/{reply}", s.updatesFollowedReply},
 		{"GET " + updatesPath + "/posts/{root}/discussion/{post}/saved", s.updatesSavedReply},
 		{"PUT " + updatesPath + "/posts/{root}/discussion/{post}/saved", s.updatesSavedReply},
 		{"GET " + updatesPath + "/posts/{post}/report", s.updatesReportReceipt},
@@ -116,7 +117,8 @@ const updatesProjection = `jsonb_build_object(
  )`
 
 const updatesReadable = `update_visible($1,p.id) AND (p.kind<>'repost' OR update_visible($1,p.original_id))`
-const updatesFeedEligible = updatesReadable + ` AND NOT EXISTS(
+const updatesFeedEligible = updatesReadable + ` AND ` + updatesFeedFeedbackEligible
+const updatesFeedFeedbackEligible = `NOT EXISTS(
  SELECT 1 FROM update_mutes m WHERE m.viewer_id=$1 AND (
  m.author_id=p.author_id OR m.author_id=(SELECT o.author_id FROM update_posts o WHERE o.id=p.original_id)))
  AND NOT EXISTS(SELECT 1 FROM update_signals x WHERE x.viewer_id=$1 AND (x.post_id=p.id OR x.post_id=p.original_id) AND x.kind IN ('hide','not-interested'))`

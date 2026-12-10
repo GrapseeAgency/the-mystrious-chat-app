@@ -10,20 +10,16 @@ import (
 	"time"
 )
 
-const updatesFeedProjection = updatesProjection + ` || jsonb_build_object(
- 'followedReply',(SELECT jsonb_build_object('id',preview.id,'body',left(preview.body,240),
-   'hasMoreText',char_length(preview.body)>240,'authorId',preview.author_id,'name',preview.name,
-   'avatar',preview.avatar,'color',preview.color,
-   'mediaCount',(SELECT count(*) FROM update_media rm WHERE rm.post_id=preview.id))
-  FROM LATERAL (
-   SELECT rp.id,rp.body,rp.author_id,ra.name,ra.color,
-    CASE WHEN ra.avatar_path ~ '^/api/uploads/[A-Za-z0-9_-]{1,96}[.](jpg|png|webp)$' THEN ra.avatar_path END AS avatar
-   FROM update_posts rp JOIN update_follows rf ON rf.viewer_id=$1 AND rf.author_id=rp.author_id
-   JOIN accounts ra ON ra.id=rp.author_id WHERE rp.parent_id=p.id AND update_visible($1,rp.id)
-    AND NOT EXISTS(SELECT 1 FROM update_mutes rm WHERE rm.viewer_id=$1 AND rm.author_id=rp.author_id)
-    AND NOT EXISTS(SELECT 1 FROM update_signals rs WHERE rs.viewer_id=$1 AND rs.post_id=rp.id AND rs.kind IN ('hide','not-interested'))
-   ORDER BY rp.seq DESC LIMIT 1
-  ) preview))`
+const updatesFeedProjection = updatesProjection + ` || jsonb_build_object('followedReply',` + updatesFollowedPreview + `)`
+
+// Saved entries remain readable after recommendation suppression. Their social
+// context does not: require the missing feedback predicate for this surface.
+func updatesChronologicalProjection(mode string) string {
+	if mode == "saved" {
+		return updatesProjection + ` || jsonb_build_object('followedReply',CASE WHEN ` + updatesFeedFeedbackEligible + ` THEN ` + updatesFollowedPreview + ` ELSE NULL END)`
+	}
+	return updatesFeedProjection
+}
 
 const updatesFollowingEligible = `p.kind<>'reply' AND (p.author_id=$1 OR EXISTS(SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id)) AND ` + updatesFeedEligible
 
@@ -56,7 +52,7 @@ func (s *server) updatesFeed(w http.ResponseWriter, r *http.Request) (result err
 			return err
 		}
 		return s.updatesTimedSurface(w, r, owner, `WITH pg AS (
-   SELECT p.seq,`+updatesFeedProjection+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
+   SELECT p.seq,`+updatesChronologicalProjection(mode)+` AS item FROM update_posts p JOIN accounts a ON a.id=p.author_id
    WHERE p.seq<$2 AND `+predicate+` ORDER BY p.seq DESC LIMIT 31
   ) SELECT jsonb_build_object('viewerId',$1::text,'mode',$3::text,'items',coalesce((SELECT jsonb_agg(item ORDER BY seq DESC) FROM
    (SELECT * FROM pg ORDER BY seq DESC LIMIT 30) visible),'[]'::jsonb),
@@ -200,7 +196,7 @@ func (s *server) updatesChronologicalAnchor(w http.ResponseWriter, r *http.Reque
  SELECT id,seq FROM newer UNION ALL
  SELECT id,seq FROM (SELECT id,seq FROM older ORDER BY seq DESC LIMIT 20) page_older
  ), projected AS (
- SELECT chosen.seq,`+updatesFeedProjection+` AS item FROM chosen
+ SELECT chosen.seq,`+updatesChronologicalProjection(mode)+` AS item FROM chosen
  JOIN update_posts p ON p.id=chosen.id JOIN accounts a ON a.id=p.author_id
  )
  SELECT jsonb_build_object('viewerId',$1::text,'mode',$3::text,'anchorId',$2::text,

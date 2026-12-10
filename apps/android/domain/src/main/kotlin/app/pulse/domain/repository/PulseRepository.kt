@@ -383,6 +383,7 @@ interface PulseRepository {
     suspend fun readUpdateActivity(unread:Boolean,before:String?):Result<app.pulse.protocol.UpdateActivityWindow> = Result.failure(IllegalStateException("Updates activity unavailable."))
     suspend fun readUpdateActivityDetail(event:app.pulse.protocol.UpdateActivityEvent):Result<app.pulse.protocol.UpdateActivityDetail> = Result.failure(IllegalStateException("Updates activity unavailable."))
     suspend fun markUpdateActivityRead(ids:Set<String>):Result<List<String>> = Result.failure(IllegalStateException("Updates activity unavailable."))
+    suspend fun readFollowedReplyContext(target:app.pulse.protocol.UpdateFollowedReplyTarget):Result<app.pulse.protocol.UpdateFollowedReplyRead> = Result.failure(IllegalStateException("Followed reply unavailable."))
     suspend fun readSavedReplyContext(target:app.pulse.protocol.UpdateSavedReplyTarget):Result<app.pulse.protocol.UpdateSavedReplyContext> = Result.failure(IllegalStateException("Saved discussion unavailable."))
     suspend fun setSavedDiscussionReply(target:app.pulse.protocol.UpdateSavedReplyTarget,enabled:Boolean):Result<Unit> = Result.failure(IllegalStateException("Reply save unavailable."))
     suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow):Result<app.pulse.protocol.UpdateThreadPage> = Result.failure(IllegalStateException("Updates discussion unavailable."))
