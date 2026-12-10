@@ -331,6 +331,14 @@ struct ProfileEditView: View {
 
     private var colorSection: some View {
         Section("Avatar color") {
+            if let owner = editorOwner, loaded, currentOwner == owner {
+                let savedName = baselineForm[0], savedColor = baselineForm[4]
+                ProfileInitialsProof(savedName:savedName, savedColor:savedColor, draftName:name, draftColor:color,
+                    available:{ proofCurrent(owner, savedName:savedName, savedColor:savedColor) },
+                    restoreSavedColor:{
+                        if proofCurrent(owner, savedName:savedName, savedColor:savedColor) { color = savedColor }
+                    }).id(owner)
+            }
             LazyVGrid(columns:[GridItem(.adaptive(minimum:48),spacing:10)],spacing:10) {
                 ForEach(Self.colors, id: \.self) { candidate in
                     swatch(candidate)
@@ -338,6 +346,14 @@ struct ProfileEditView: View {
             }
             .padding(.vertical, 4)
         }
+    }
+
+    private func proofCurrent(_ owner: ProfileMutationGate.Owner, savedName: String, savedColor: String) -> Bool {
+        loaded && currentOwner == owner && editorOwner == owner && mutationGate.owner == owner &&
+            mutationGate.active == nil && !reviewConflict && !loadingProfile && !saving &&
+            !avatarUploading && !coverUploading && !confirmingRemoval && operationTask == nil &&
+            baselineForm[0] == savedName && baselineForm[4] == savedColor &&
+            UIApplication.shared.applicationState == .active
     }
 
     private func swatch(_ candidate: String) -> some View {

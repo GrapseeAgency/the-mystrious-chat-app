@@ -20,6 +20,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -71,12 +76,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-/** The 8 profile colours the server whitelist accepts (web parity). */
-private val EDIT_COLORS = listOf(
-    "emerald" to "#10B981", "rose" to "#FB7185", "amber" to "#F59E0B", "violet" to "#8B5CF6",
-    "teal" to "#14B8A6", "orange" to "#F97316", "pink" to "#EC4899", "cyan" to "#06B6D4",
-)
 
 /**
  * R18 icon-id contract - the status picker persists stable icon ids
@@ -331,6 +330,24 @@ class ProfileEditViewModel @Inject constructor(
             } finally { if (owned()) _state.value = _state.value.copy(saving = false) }
         }
     }
+    internal fun selectAvatarColor(name: String) {
+        val palette = app.pulse.protocol.ProfileAvatarPalette
+        val hex = palette.choices[name] ?: return
+        val form = _state.value
+        if (!form.loading && !form.reviewConflict && palette.selectedName(form.color) != name) {
+            // Like typing a newer name, choosing another color during Save only changes the next local draft.
+            set("color", hex)
+        }
+    }
+
+    /** No new fetch or draft write: compare only against this signed editor's reviewed baseline. */
+    internal fun initialsBasis(): Pair<String,String>? {
+        val reviewed = baseline ?: return null
+        if (owner == null || session == null || repo.viewerId != owner || repo.attachmentSessionKey() != session ||
+            reviewed.id != owner || busy() || pendingPicker != null || _state.value.reviewConflict) return null
+        return reviewed.name to (reviewed.color ?: "emerald")
+    }
+
     fun consumeTransient() { _state.value = _state.value.copy(notice = null) }
 }
 
@@ -576,19 +593,32 @@ fun ProfileEditScreen(
         // Colour
         Text("Colour", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         Spacer(Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            EDIT_COLORS.forEach { (name, hex) ->
-                val selected = state.color == name
-                Box(
-                    Modifier
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .background(Color(android.graphics.Color.parseColor(hex)))
-                        .clickable { viewModel.set("color", name) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (selected) {
-                        Surface(shape = CircleShape, color = Color.White, modifier = Modifier.size(12.dp)) {}
+        val basis = viewModel.initialsBasis()
+        if (basis != null) androidx.compose.runtime.key(viewModel, state.userId) {
+            app.pulse.ui.ProfileInitialsProof(basis.first, basis.second, state.name, state.color,
+                available = { viewModel.initialsBasis() == basis },
+                restoreSavedColor = { if (viewModel.initialsBasis() == basis) viewModel.set("color", basis.second) },
+                initials = { app.pulse.ui.initialsOf(it) }) { proofName, tint ->
+                PulseAvatar(name = proofName, colorHex = tint, size = 48.dp, avatarPath = null)
+            }
+        }
+        val palette = app.pulse.protocol.ProfileAvatarPalette
+        Column(Modifier.fillMaxWidth().selectableGroup()) {
+            palette.choices.entries.chunked(4).forEach { entries ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    entries.forEach { (name, hex) ->
+                        val selected = palette.selectedName(state.color) == name
+                        Box(Modifier.size(48.dp)
+                            .selectable(selected, role = Role.RadioButton, enabled = !state.loading && !state.reviewConflict) {
+                                viewModel.selectAvatarColor(name)
+                            }.semantics { contentDescription = name.replaceFirstChar { it.uppercase() } },
+                            contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(34.dp).clip(CircleShape)
+                                .background(androidx.compose.ui.graphics.Brush.linearGradient(app.pulse.ui.PulsePalette.gradientFor(state.name,hex))),
+                                contentAlignment = Alignment.Center) {
+                                if (selected) Surface(shape = CircleShape, color = Color.White, modifier = Modifier.size(12.dp)) {}
+                            }
+                        }
                     }
                 }
             }

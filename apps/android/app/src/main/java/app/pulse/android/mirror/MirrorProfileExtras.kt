@@ -499,6 +499,7 @@ internal fun MirrorEditProfilePage(
 
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val gate = remember(repository, viewerId) { app.pulse.domain.sync.RoomControlGate { repository.attachmentSessionKey() } }
+    var initialsReceiptOwner by remember(gate) { mutableStateOf<String?>(null) }
     var pendingPhoto by remember(gate) { mutableStateOf<app.pulse.domain.sync.RoomControlGate.Ticket?>(null) }
     var photoBusy by remember { mutableStateOf(false) }
     var removeAvatarReview by remember(gate) { mutableStateOf<Pair<String,String>?>(null) }
@@ -518,6 +519,7 @@ internal fun MirrorEditProfilePage(
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
             if (!gate.isCurrent(ticket)) return@LaunchedEffect
             check(loaded.id == viewerId) { "Profile response did not match this account" }
+            initialsReceiptOwner = ticket.owner
             profile = loaded
             name = loaded.name; about = loaded.about.orEmpty(); color = loaded.color ?: "emerald"
             statusGlyph = loaded.statusEmoji.orEmpty(); statusText = loaded.statusText.orEmpty()
@@ -827,6 +829,20 @@ internal fun MirrorEditProfilePage(
             }
 
             EditGroup("Avatar color") {
+                val reviewed = profile
+                val owner = initialsReceiptOwner
+                if (reviewed != null && owner != null) androidx.compose.runtime.key(gate, owner, reviewed.id) {
+                    fun current() = profile === reviewed && reviewed.id == viewerId && repository.viewerId == viewerId &&
+                        repository.attachmentSessionKey() == owner && !loading && !saving && !photoBusy &&
+                        !handleOpen && !reviewConflict && removeAvatarReview == null
+                    val savedTint = reviewed.color ?: "emerald"
+                    app.pulse.ui.ProfileInitialsProof(reviewed.name, savedTint, name, color,
+                        available = ::current, restoreSavedColor = { if (current()) color = savedTint },
+                        initials = { MirrorArt.initials(it) }, ink = BotanicalChrome.text) { proofName, tint ->
+                        MirrorAvatar(name = proofName, color = tint, isGroup = false, groupId = "",
+                            online = false, showPresence = false, sizeDp = 48, cornerDp = 24, photo = null)
+                    }
+                }
                 val palette = app.pulse.protocol.ProfileAvatarPalette
                 Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     for (choices in AVATAR_COLORS.chunked(4)) {

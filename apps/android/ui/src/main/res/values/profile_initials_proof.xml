@@ -1,0 +1,13 @@
+<resources>
+    <string name="profile_initials_open">Preview initials</string>
+    <string name="profile_initials_close">Close initials preview</string>
+    <string name="profile_initials_explanation">See the avatar that appears without a photo. Your profile photo is unchanged.</string>
+    <string name="profile_initials_saved">Saved</string>
+    <string name="profile_initials_draft">Draft</string>
+    <string name="profile_initials_match">Your draft uses the saved name and color.</string>
+    <string name="profile_initials_enter_name">Enter a display name to preview draft initials.</string>
+    <string name="profile_initials_restore">Use saved color only</string>
+    <string name="profile_initials_custom_color">Custom color</string>
+    <string name="profile_initials_custom_hex">Custom %1$s</string>
+    <string name="profile_initials_description">%1$s initials: %2$s. Color: %3$s.</string>
+</resources>
