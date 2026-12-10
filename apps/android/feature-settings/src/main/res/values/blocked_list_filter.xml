@@ -1,0 +1,8 @@
+<resources>
+    <string name="blocked_filter_title">Filter loaded names</string>
+    <string name="blocked_filter_clear">Clear filter</string>
+    <string name="blocked_filter_local">Filters names already loaded here. Anuxeve does not send or save the filter.</string>
+    <string name="blocked_filter_none">No match in the loaded accounts.</string>
+    <string name="blocked_filter_matches">Matching accounts: %1$d of %2$d loaded.</string>
+    <string name="blocked_filter_more">More accounts are available. Choose Load more to include the next page.</string>
+</resources>

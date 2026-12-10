@@ -33,6 +33,9 @@ struct BlockedListView: View {
     @State private var actionTask: Task<Void, Never>?
     @State private var reviewedUnblock: WireBlockedAccount?
     @State private var confirmationOpen = false
+    @State private var filterText = ""
+    @State private var filterVisit = UUID()
+    @FocusState private var filterFocused: Bool
 
     var body: some View {
         NavigationStack {
@@ -60,8 +63,11 @@ struct BlockedListView: View {
                     }
                     if scope != nil && reviewedScope == scope && blocks.isEmpty && !loading && errorText == nil {
                         emptyCard
-                    } else if scope != nil && reviewedScope == scope {
-                        ForEach(blocks) { account in row(account) }
+                    } else if let original = scope, reviewedScope == original {
+                        let term = Self.filterTerm(filterText)
+                        let matches = blocks.filter { Self.matches($0, term: term) }
+                        if !blocks.isEmpty { filterControls(owner: original, term: term, count: matches.count) }
+                        ForEach(matches) { account in row(account) }
                         if let nextPage {
                             Button("Load more blocked accounts") { reload(after: nextPage) }
                                 .buttonStyle(.bordered)
@@ -73,6 +79,7 @@ struct BlockedListView: View {
                 .padding(.horizontal, 12)
                 .padding(.top, 10)
             }
+            .scrollDismissesKeyboard(.interactively)
             .seasonalSubpage(adaptiveInk: true)
             .tint(actionAccent)
             .navigationTitle("Blocked accounts")
@@ -87,7 +94,7 @@ struct BlockedListView: View {
             Button("Unblock") {
                 let reviewed = reviewedUnblock
                 reviewedUnblock = nil
-                if let reviewed { unblock(reviewed) }
+                if let reviewed, Self.matches(reviewed, term: Self.filterTerm(filterText)) { unblock(reviewed) }
             }
             Button("Cancel", role: .cancel) { reviewedUnblock = nil }
         } message: {
@@ -102,6 +109,43 @@ struct BlockedListView: View {
             if reviewedScope != nil { reload() }
         }
         .onDisappear { retire() }
+    }
+
+    private static func folded(_ value: String) -> String {
+        value.precomposedStringWithCanonicalMapping.lowercased(with: Locale(identifier: "en_US_POSIX"))
+    }
+    private static func filterTerm(_ value: String) -> String { folded(value.trimmingCharacters(in: .whitespacesAndNewlines)) }
+    private static func matches(_ account: WireBlockedAccount, term: String) -> Bool {
+        if term.isEmpty || folded(account.name ?? "Account").contains(term) { return true }
+        guard let username = account.username, !username.isEmpty else { return false }
+        return folded("@\(username)").contains(term)
+    }
+
+    private func filterControls(owner: PulseProfileSignedScope, term: String, count: Int) -> some View {
+        let ticket = filterVisit
+        let value = Binding<String>(get: { owns(owner) && ticket == filterVisit ? filterText : "" }, set: { text in
+            guard owns(owner), filterVisit == ticket, busyId == nil else { return }
+            filterText = text; reviewedUnblock = nil; confirmationOpen = false
+        })
+        return VStack(alignment: .leading, spacing: 6) {
+            TextField("Filter loaded names or usernames", text: value)
+                .textFieldStyle(.roundedBorder).focused($filterFocused)
+                .textInputAutocapitalization(.never).autocorrectionDisabled(true)
+                .submitLabel(.done).onSubmit { filterFocused = false }.disabled(busyId != nil)
+            if !filterText.isEmpty {
+                Button("Clear filter") { value.wrappedValue = "" }.buttonStyle(.bordered).disabled(busyId != nil)
+            }
+            if term.isEmpty {
+                Text("Filters names and usernames already shown here. Anuxeve does not send or save the filter.")
+            } else {
+                if count == 0 { Text("No match in the loaded accounts.") }
+                else { Text("Matching accounts: \(count) of \(blocks.count) loaded.") }
+                if nextPage != nil { Text("More accounts are available. Choose Load more to include the next page.") }
+            }
+        }
+        .font(.footnote).foregroundStyle(PulseTheme.titleOnPanel)
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16).fill(seasonalPanel))
     }
 
     private var seasonalPanel: AnyShapeStyle {
@@ -158,7 +202,8 @@ struct BlockedListView: View {
             }
             if !dynamicTypeSize.isAccessibilitySize { Spacer() }
             Button {
-                guard account.blockedAt != nil else { return }
+                guard let owner = reviewedScope, owns(owner), account.blockedAt != nil,
+                      Self.matches(account, term: Self.filterTerm(filterText)) else { return }
                 reviewedUnblock = account
                 confirmationOpen = true
             } label: {
@@ -196,6 +241,7 @@ struct BlockedListView: View {
     }
 
     private func retire() {
+        filterVisit = UUID(); filterText = ""; filterFocused = false
         reviewedScope = nil
         readTicket = UUID(); actionTicket = UUID()
         readTask?.cancel(); actionTask?.cancel()

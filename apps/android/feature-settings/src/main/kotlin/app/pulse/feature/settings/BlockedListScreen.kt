@@ -73,6 +73,7 @@ class BlockedListViewModel @Inject constructor(
     private var actionTicket = java.util.UUID.randomUUID()
     private var visible = false
 
+    fun loadedFilterScope() = if (visible) owned?.attachmentSessionKey() else null
     private fun current() = visible && owned?.attachmentSessionKey() != null
 
     fun appear() {
@@ -154,6 +155,11 @@ fun BlockedListScreen(
         androidx.compose.runtime.mutableStateOf<app.pulse.domain.model.BlockedAccount?>(null)
     }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    val filterOwner = viewModel.loadedFilterScope()
+    val filter = rememberLoadedBlockedNameFilter(filterOwner)
+    val matching = androidx.compose.runtime.remember(state.rows, filter.term, filterOwner) {
+        if (filterOwner == null) emptyList() else state.rows.filter { filter.acceptsName(it.name) }
+    }
     DisposableEffect(viewModel, lifecycle) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             when (event) {
@@ -165,7 +171,7 @@ fun BlockedListScreen(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer); viewModel.disappear() }
     }
-    confirmation?.let { selected ->
+    confirmation?.takeIf { chosen -> filterOwner != null && matching.any { it.id == chosen.id && it.blockedAtIso == chosen.blockedAtIso } }?.let { selected ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmation = null },
             title = { Text("Unblock ${selected.name}?") },
@@ -173,7 +179,8 @@ fun BlockedListScreen(
             confirmButton = {
                 androidx.compose.material3.TextButton(onClick = {
                     confirmation = null
-                    selected.blockedAtIso?.let { viewModel.unblock(selected.id, it) }
+                    if (filterOwner != null && viewModel.loadedFilterScope() == filterOwner && filter.acceptsName(selected.name))
+                        selected.blockedAtIso?.let { viewModel.unblock(selected.id, it) }
                 }) { Text("Unblock") }
             },
             dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmation = null }) { Text("Cancel") } },
@@ -229,7 +236,12 @@ fun BlockedListScreen(
             }
 
             else -> LazyColumn {
-                items(state.rows, key = { it.id }) { row ->
+                if (filterOwner != null && state.rows.isNotEmpty()) item {
+                    LoadedBlockedFilterControls(filter, matching.size, state.rows.size, state.next != null,
+                        editable = state.busyId == null, owns = { viewModel.loadedFilterScope() == filterOwner },
+                        onEdit = { confirmation = null })
+                }
+                items(matching, key = { it.id }) { row ->
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -248,7 +260,7 @@ fun BlockedListScreen(
                             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                         } else {
                             Button(
-                                onClick = { confirmation = row },
+                                onClick = { if (filterOwner != null && viewModel.loadedFilterScope() == filterOwner && filter.acceptsName(row.name)) confirmation = row },
                                 enabled = state.busyId == null && row.blockedAtIso != null && !state.loading,
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.surfaceVariant,

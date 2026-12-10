@@ -2058,6 +2058,8 @@ private fun PrivacySection(
     var showBlocked by remember(repository, ownerEpoch) { mutableStateOf(false) }
     var busyId by remember(repository, ownerEpoch) { mutableStateOf<String?>(null) }
     var unblockReview by remember(repository, ownerEpoch) { mutableStateOf<BlockedAccount?>(null) }
+    val blockedFilter = app.pulse.feature.settings.rememberLoadedBlockedNameFilter(ownerEpoch)
+    val matchingBlocks = remember(blocks, blockedFilter.term, ownerEpoch) { blocks.filter { blockedFilter.acceptsName(it.name) } }
     var readTicket by remember(repository, ownerEpoch) { mutableStateOf(java.util.UUID.randomUUID()) }
     var unblockTicket by remember(repository, ownerEpoch) { mutableStateOf(java.util.UUID.randomUUID()) }
 
@@ -2164,7 +2166,7 @@ private fun PrivacySection(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 48.dp)
-                .clickable(role = Role.Button) { showBlocked = !showBlocked }
+                .clickable(role = Role.Button) { blockedFilter.forget(); unblockReview = null; showBlocked = !showBlocked }
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2211,6 +2213,11 @@ private fun PrivacySection(
                     Text("Loading blocked accounts…", color = settingsSecondaryInk, fontSize = 12.sp)
                 }
             }
+            if (blocks.isNotEmpty() && visible()) {
+                app.pulse.feature.settings.LoadedBlockedFilterControls(blockedFilter, matchingBlocks.size, blocks.size,
+                    blocksNext != null, editable = busyId == null, owns = { showBlocked && visible() },
+                    onEdit = { unblockReview = null })
+            }
             if (blocks.isEmpty() && blocksLoaded && !loadingBlocks && blockError == null) {
                 Text(
                     "Nobody is blocked. Blocked accounts cannot message you in direct chats.",
@@ -2222,7 +2229,7 @@ private fun PrivacySection(
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                 )
             } else {
-                for (account in blocks) {
+                for (account in if (visible()) matchingBlocks else emptyList()) {
                     Row(
                         Modifier
                             .fillMaxWidth()
@@ -2270,7 +2277,7 @@ private fun PrivacySection(
                                 .background(BotanicalChrome.selectionLow)
                                 .border(1.dp, BotanicalChrome.selectionRing, CircleShape)
                                 .clickable(enabled = busyId == null && !loadingBlocks && account.blockedAtIso != null,
-                                    role = Role.Button) { unblockReview = account }
+                                    role = Role.Button) { if (showBlocked && visible() && blockedFilter.acceptsName(account.name)) unblockReview = account }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -2291,7 +2298,7 @@ private fun PrivacySection(
             onClick = { val next = blocksNext; if (next != null) actionScope.launch { reloadBlocks(next) } }
         ) { Text(if (loadingBlocks) "Loading…" else "Load more blocked accounts") }
     }
-    unblockReview?.let { selected ->
+    unblockReview?.takeIf { selected -> showBlocked && visible() && matchingBlocks.any { it.id == selected.id && it.blockedAtIso == selected.blockedAtIso } }?.let { selected ->
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { unblockReview = null },
             title = { Text("Unblock ${selected.name}?") },
@@ -2301,7 +2308,7 @@ private fun PrivacySection(
                     unblockReview = null
                     val owned = blockedGateway ?: return@TextButton
                     val stamp = selected.blockedAtIso ?: return@TextButton
-                    if (!visible() || !showBlocked || busyId != null ||
+                    if (!visible() || !showBlocked || !blockedFilter.acceptsName(selected.name) || busyId != null ||
                         blocks.none { it.id == selected.id && it.blockedAtIso == stamp }) return@TextButton
                     val mutation = java.util.UUID.randomUUID()
                     unblockTicket = mutation; busyId = selected.id
