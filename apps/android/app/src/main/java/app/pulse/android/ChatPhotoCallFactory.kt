@@ -51,9 +51,11 @@ internal class ChatPhotoCallFactory(context: Context, private val ordinary: OkHt
                 .dispatcher(Dispatcher())
                 .connectionPool(ConnectionPool())
                 .socketFactory(network.socketFactory)
-                .dns(Dns { host ->
-                    requireNetwork(network)
-                    network.getAllByName(host).toList()
+                .dns(object : Dns {
+                    override fun lookup(hostname: String): List<java.net.InetAddress> {
+                        requireNetwork(network)
+                        return network.getAllByName(hostname).toList()
+                    }
                 })
                 // Covers queued work before DNS/connect and before each redirect/exchange.
                 .addInterceptor { chain ->

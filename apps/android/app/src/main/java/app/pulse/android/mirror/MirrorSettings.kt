@@ -51,7 +51,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.lifecycle.repeatOnLifecycle
@@ -391,7 +393,8 @@ internal fun MirrorSettingsScreen(
         SettingsSection.Connections to "Spark, Flare, limits, and circles",
         SettingsSection.Realtime to if (connected) "${presence.size} online" else "Offline",
         SettingsSection.Accessibility to if (prefs.reducedMotion) "Reduced motion" else "Full motion",
-        SettingsSection.Data to "${drafts.size} drafts · ${outbox.size} queued",
+        SettingsSection.Data to if (drafts == null || outbox == null) "Drafts & outbox"
+            else "${drafts?.size} drafts · ${outbox?.size} queued",
         SettingsSection.Support to "Help, requests, and issue reports",
         SettingsSection.About to "v$SETTINGS_VERSION",
     )
@@ -3103,6 +3106,7 @@ private fun DataSection(
     var failed by remember(repository, viewerId) { mutableStateOf(false) }
 
     val actionRepository = remember(repository, viewerId) { repository.boundToCurrentAccount() }
+    val actionScope = androidx.compose.runtime.rememberCoroutineScope()
     suspend fun loadStats() {
         loading = true
         failed = false

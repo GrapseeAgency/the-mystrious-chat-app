@@ -907,7 +907,7 @@ internal fun MirrorThreadSheet(
                                 onDocument = { openThreadDocument(parent) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(parent, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && parent.authorId == viewerId)
-                                    { closingPoll = parent } else null) }
+                                    ({ closingPoll = parent }) else null) }
                     }
                     replies.forEach { reply ->
                         if (reply.id == firstUnreadMessageId) item(key = "thread-unread-divider") {
@@ -922,7 +922,7 @@ internal fun MirrorThreadSheet(
                                 onDocument = { openThreadDocument(reply) },
                                 onPollVote = if (pollingAllowed && pollJob == null) { option -> updateThreadPoll(reply, option) } else null,
                                 onPollClose = if (pollingAllowed && pollJob == null && reply.authorId == viewerId)
-                                    { closingPoll = reply } else null)
+                                    ({ closingPoll = reply }) else null)
                         }
                     }
                     }
