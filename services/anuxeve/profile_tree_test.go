@@ -692,6 +692,11 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, e = profileTreePhenologyReview(ctx, db, stranger); e == nil {
 		t.Fatal("unenrolled account accepted")
 	}
+	_, beforeWiltVisitorBytes := read(viewer, 200)
+	testProfileTreeWiltCommand(t, ctx, db, owner, stranger)
+	if _, raw := read(viewer, 200); raw != beforeWiltVisitorBytes {
+		t.Fatal("private leaf audit changed visitor response")
+	}
 	if _, current := read(owner, 200); current != endBytes {
 		t.Fatal("phenology review changed v1 owner bytes")
 	}
@@ -710,6 +715,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
 		t.Fatal("private audit accepted corrupted v1 checkpoint")
 	}
+	testProfileTreeWiltDenied(t, ctx, db, owner)
 	// The visitor cannot use or observe even an unreadable/missing owner state.
 	_, v1 := read(viewer, 200)
 	for i := 1; i <= 4; i++ {
@@ -772,6 +778,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, e := profileTreePhenologyReview(ctx, separatePool, owner); e == nil {
 		t.Fatal("restricted visitor role read private phenology")
 	}
+	testProfileTreeWiltDenied(t, ctx, separatePool, owner)
 	separatePool.Close()
 	// A broken grant must refuse to serve, rather than silently reading with the application's broader identity.
 	exec("GRANT SELECT(secret) ON profile_tree_v1.stream TO anuxeve_tree_visitor_v1")
@@ -791,6 +798,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
 		t.Fatal("private audit bypassed disabled data permit")
 	}
+	testProfileTreeWiltDenied(t, ctx, db, owner)
 	for j := 0; j < 12; j++ {
 		c := fmt.Sprintf("unknown-pause-%d", j)
 		exec("INSERT INTO messages(id,client_id,room_id,sender_id,body) VALUES($1,$1,'lab-room',$2,'private')", c, owner)
@@ -856,6 +864,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if _, e := profileTreePhenologyReview(ctx, db, owner); e == nil {
 		t.Fatal("erasure did not withdraw private phenology audit")
 	}
+	testProfileTreeWiltDenied(t, ctx, db, owner)
 	t.Log("private phenology: exact 95-day owner ledger replay twice; old owner bytes unchanged; bad checksum, unenrolled owner, permit-off, erasure and restricted visitor denied; 3 unobserved warm days froze the private leaf state")
 	if len(samples) != 96 {
 		t.Fatal("daily renderer sequence missing")
@@ -899,6 +908,7 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	}
 	t.Run("Updates original publication source", func(t *testing.T) { exerciseTreePostSource(t, ctx, db) })
 	t.Run("first commit resident causes", func(t *testing.T) { exerciseTreeResidentCauses(t, ctx, db) })
+	t.Run("reversible leaf source through withdrawal", func(t *testing.T) { exerciseTreeWiltSource(t, ctx, db) })
 	exec("ALTER TABLE public.native_account_deletion_requests DISABLE TRIGGER profile_tree_scrub")
 	if ok, e := profileTreeSchemaReady(ctx, db); e != nil || ok {
 		t.Fatal("missing erasure safeguard not detected", e)

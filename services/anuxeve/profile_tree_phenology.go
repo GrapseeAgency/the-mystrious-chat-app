@@ -5,9 +5,8 @@ import (
 	"fmt"
 )
 
-// V2 is a separately gated, read-only owner model. All fields, including the reason
+// Private revisions are separately gated, read-only owner models. All fields, including the reason
 // for separation, stay private. No visitor, v1 snapshot, HTTP or operator output encodes it.
-const treePhenologyVersion = 2
 const treePhenologyHistoryLimit = 730 // audit budget: reject a longer history instead of silently resetting it.
 type treeCareState uint8
 
@@ -25,6 +24,7 @@ const (
 	treeExpanded
 	treeSenescent
 	treeSeparation
+	treeWilting // private candidate only; append rather than renumber historical stages
 )
 
 type treeShiftReason uint8
@@ -61,6 +61,7 @@ type treeRelease struct {
 	reason                  treeShiftReason
 }
 type treePhenology struct {
+	leafModel                       treeLeafModel
 	woodProof                       treeWoodEvidence
 	day, seasonAge, lowRun, goodRun int
 	season                          string
@@ -126,11 +127,14 @@ func (p *treePhenology) advanceBlade(key []byte, i, side int, b *treeBlade, day 
 	// An autumn program can proceed through a capture interruption: that is known calendar time.
 	// An ongoing low-activity program cannot consume an unobserved warm day.
 	if !warm {
-		if b.reason == treeByProlongedLow {
+		if p.leafModel == treeHistoricalLeaves && b.reason == treeByProlongedLow {
 			b.reason = treeBySeason
 		}
 		b.pigment = min(100, b.pigment+3+((b.onset+side)%4))
 	} else if !complete {
+		return
+	}
+	if p.leafModel == treeReversibleLeaves && p.advanceWilt(b, day, food, side) {
 		return
 	}
 	if b.stage == treeExpanding || b.stage == treeExpanded {
@@ -138,7 +142,7 @@ func (p *treePhenology) advanceBlade(key []byte, i, side int, b *treeBlade, day 
 		if !warm && (day.season == "winter" || p.seasonAge >= b.onset) {
 			cause = treeBySeason
 		}
-		if warm && p.care == treeLow && p.lowRun >= treeLowAfter+(b.onset-1)/2 {
+		if p.leafModel == treeHistoricalLeaves && warm && p.care == treeLow && p.lowRun >= treeWiltOnset(*b) {
 			cause = treeByProlongedLow
 		}
 		if cause != treeNoReason {
@@ -178,7 +182,7 @@ func (p *treePhenology) advanceBlade(key []byte, i, side int, b *treeBlade, day 
 // Each step consumes the same contiguous, sealed day used for v1 wood, exactly once. In a
 // season change the two clocks remain orthogonal, even when its first day was not observed.
 func (p *treePhenology) step(key []byte, day treeClosedDay, planted int, v1 profileTreeState) error {
-	if len(key) < 16 || !profileTreeSeason(day.season) || !treeBoundInput(day.input) || planted < 1 ||
+	if !p.leafModel.valid() || len(key) < 16 || !profileTreeSeason(day.season) || !treeBoundInput(day.input) || planted < 1 ||
 		day.day != planted+p.day || v1.Day != p.day+1 || v1.Season != day.season || len(v1.Stems) < len(p.wood) {
 		return errors.New("invalid phenology day")
 	}
@@ -216,14 +220,17 @@ func (p *treePhenology) step(key []byte, day treeClosedDay, planted int, v1 prof
 	return p.verify()
 }
 func (p treePhenology) verify() error {
-	if p.day < 1 || !profileTreeSeason(p.season) || p.seasonAge < 1 || p.seasonAge > p.day ||
+	if !p.leafModel.valid() || p.day < 1 || !profileTreeSeason(p.season) || p.seasonAge < 1 || p.seasonAge > p.day ||
 		p.lowRun < 0 || p.lowRun > treeLowAfter+12 || p.goodRun < 0 || p.goodRun > treeRecoveredAfter || p.goodRun*p.lowRun != 0 ||
 		p.care > treeRecovering || len(p.wood) < 1 || len(p.wood) > profileTreeMaxWood || len(p.released) > 2*len(p.wood) {
 		return errors.New("invalid phenology envelope")
 	}
 	for i, s := range p.wood {
 		for _, l := range s.leaves {
-			if l.stage > treeSeparation || l.reason > treeByProlongedLow || l.cohort < 0 || l.lastRelease < 0 || l.lastRelease > p.day {
+			if l.stage == treeWilting && (p.leafModel != treeReversibleLeaves || l.reason != treeByProlongedLow || l.age != 0 || l.curl <= 0) {
+				return errors.New("invalid private pre-separation stage")
+			}
+			if l.stage > treeWilting || l.reason > treeByProlongedLow || l.cohort < 0 || l.lastRelease < 0 || l.lastRelease > p.day {
 				return errors.New("invalid phenology site")
 			}
 			if l.stage == treeBare {
@@ -234,7 +241,7 @@ func (p treePhenology) verify() error {
 			}
 			if i == 0 || l.cohort < 1 || l.area < 1 || l.area > 64 || l.curl < 0 || l.curl > 100 || l.pigment < 0 || l.pigment > 100 ||
 				l.onset < 1 || l.zoneSpan < 1 || l.drySpan < 1 || l.age < 0 ||
-				(l.stage == treeSenescent || l.stage == treeSeparation) != (l.reason != treeNoReason) {
+				(l.stage == treeWilting || l.stage == treeSenescent || l.stage == treeSeparation) != (l.reason != treeNoReason) {
 				return errors.New("invalid phenology blade")
 			}
 		}

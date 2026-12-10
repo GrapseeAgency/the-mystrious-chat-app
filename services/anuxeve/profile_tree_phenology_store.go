@@ -5,7 +5,6 @@ import (
 	"crypto/hmac"
 	"database/sql"
 	"errors"
-	"os"
 	"time"
 )
 
@@ -17,10 +16,14 @@ func treePhenologyClosedSpan(plant, end, open int) bool {
 // addition, persistence, background sweep, new event capture, or population-level list.
 // Never return partial input as a new/current tree; never serialize the private result.
 func profileTreePhenologyReview(parent context.Context, db *sql.DB, owner string) (treePhenology, error) {
+	return profileTreeReviewLeafModel(parent, db, owner, treeHistoricalLeaves)
+}
+
+func profileTreeReviewLeafModel(parent context.Context, db *sql.DB, owner string, mode treeLeafModel) (treePhenology, error) {
 	denied := func() (treePhenology, error) {
 		return treePhenology{}, errors.New("private phenology review unavailable")
 	}
-	if os.Getenv("ANUXEVE_PROFILE_TREE_V1") != "1" || os.Getenv("ANUXEVE_PROFILE_TREE_PHENOLOGY_AUDIT") != "1" || owner == "" || len(owner) > 256 {
+	if !mode.auditEnabled() || owner == "" || len(owner) > 256 {
 		return denied()
 	}
 	ctx, cancel := context.WithTimeout(parent, 6*time.Second)
@@ -52,7 +55,7 @@ func profileTreePhenologyReview(parent context.Context, db *sql.DB, owner string
 	// Reconstruct companion organs on the exact pre-existing v1 wood at that day; never
 	// attach today's evidence to yesterday's privately reconstructed geometry.
 	wood := profileTreeNew()
-	var p treePhenology
+	p := treePhenology{leafModel: mode}
 	for base := plant - 1; base < end; {
 		last := min(end, base+24)
 		err = profileTreeClosedPage(ctx, tx, owner, base, last, func(d treeClosedDay) error {
@@ -87,7 +90,7 @@ func profileTreePhenologyReview(parent context.Context, db *sql.DB, owner string
 		"AND w.model=1 AND w.day=$3 AND w.checksum=$4 AND c.singleton AND c.enabled AND c.contract=1 AND c.open_day=$3+1 AND c.gate_generation=$5 "+
 		"AND NOT EXISTS(SELECT 1 FROM native_account_deletion_requests WHERE owner_id=$1 AND processing_started_at IS NOT NULL))",
 		owner, revision, end, checksum, gateRevision).Scan(&stillCurrent)
-	if err != nil || !stillCurrent {
+	if err != nil || !stillCurrent || !mode.auditEnabled() {
 		return denied()
 	}
 	return p, nil

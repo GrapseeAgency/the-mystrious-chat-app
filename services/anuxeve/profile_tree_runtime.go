@@ -265,7 +265,7 @@ func runProfileTreeMaintenance(ctx context.Context, db *sql.DB, args []string, o
 }
 func runProfileTreeMaintenanceInput(ctx context.Context, db *sql.DB, args []string, in io.Reader, out io.Writer) error {
 	if len(args) != 1 {
-		return errors.New("expected status, tick, audit, repair, or phenology-audit")
+		return errors.New("expected status, tick, audit, repair, phenology-audit or phenology-wilt-audit")
 	}
 	ready, err := profileTreeSchemaReady(ctx, db)
 	if err != nil {
@@ -286,10 +286,11 @@ func runProfileTreeMaintenanceInput(ctx context.Context, db *sql.DB, args []stri
 		fmt.Fprintf(out, "batches=%d\n", n)
 		return nil
 	}
-	if args[0] == "phenology-audit" && os.Getenv("ANUXEVE_PROFILE_TREE_PHENOLOGY_AUDIT") != "1" {
+	leafModel, leafAudit := treeLeafCommand(args[0])
+	if leafAudit && !leafModel.auditEnabled() {
 		return errors.New("private phenology audit is disabled")
 	}
-	if args[0] != "audit" && args[0] != "repair" && args[0] != "phenology-audit" {
+	if args[0] != "audit" && args[0] != "repair" && !leafAudit {
 		return errors.New("unknown Tree maintenance mode")
 	}
 	// An operator can point at one stream, but need not put the account id in command-line history.
@@ -302,11 +303,11 @@ func runProfileTreeMaintenanceInput(ctx context.Context, db *sql.DB, args []stri
 	if err = db.QueryRowContext(ctx, "SELECT enabled FROM profile_tree_v1.clock WHERE singleton").Scan(&enabled); err != nil || !enabled {
 		return errors.New("Tree permit is inactive")
 	}
-	if args[0] == "phenology-audit" {
-		if _, err := profileTreePhenologyReview(ctx, db, who); err != nil {
+	if leafAudit {
+		if _, err := profileTreeReviewLeafModel(ctx, db, who, leafModel); err != nil {
 			return errors.New("phenology could not be verified; no state was changed")
 		}
-		fmt.Fprintf(out, "phenologyVerified=true model=%d\n", treePhenologyVersion)
+		fmt.Fprintf(out, "phenologyVerified=true model=%d\n", leafModel.version())
 		return nil
 	}
 	if args[0] == "audit" {
