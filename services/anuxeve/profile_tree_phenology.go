@@ -53,6 +53,7 @@ type treeBlade struct {
 }
 type treeSupport struct {
 	parent, site int
+	record       treeWoodRecord
 	leaves       [2]treeBlade
 }
 type treeRelease struct {
@@ -60,6 +61,7 @@ type treeRelease struct {
 	reason                  treeShiftReason
 }
 type treePhenology struct {
+	woodProof                       treeWoodEvidence
 	day, seasonAge, lowRun, goodRun int
 	season                          string
 	care                            treeCareState
@@ -183,11 +185,11 @@ func (p *treePhenology) step(key []byte, day treeClosedDay, planted int, v1 prof
 	if err := v1.validate(); err != nil {
 		return err
 	}
-	for i, w := range v1.Stems {
-		if i < len(p.wood) && (p.wood[i].parent != w.Parent || p.wood[i].site != w.Site) {
-			return errors.New("unstable phenology wood")
-		}
+	proof, err := p.reconcileWood(key, day, planted, v1)
+	if err != nil {
+		return err
 	}
+	p.woodProof = proof
 	p.day++
 	p.released = p.released[:0]
 	if p.season == day.season {
@@ -203,6 +205,7 @@ func (p *treePhenology) step(key []byte, day treeClosedDay, planted int, v1 prof
 		if i == len(p.wood) {
 			p.wood = append(p.wood, treeSupport{parent: w.Parent, site: w.Site})
 		}
+		p.wood[i].record = treeRecord(w)
 		if i == 0 {
 			continue
 		} // persistent primary support, no fictitious seed leaves

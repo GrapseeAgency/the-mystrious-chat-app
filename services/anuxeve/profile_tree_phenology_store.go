@@ -69,6 +69,9 @@ func profileTreePhenologyReview(parent context.Context, db *sql.DB, owner string
 		}
 		base = last
 	}
+	if _, ok := p.confirmedWoodStage(key, wood); !ok {
+		return denied()
+	}
 	projected, checksum, err := profileTreePack(wood)
 	if err != nil || !hmac.Equal(raw, projected) || !hmac.Equal(sum, checksum) || p.day != end-plant+1 {
 		return denied()

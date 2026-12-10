@@ -673,6 +673,10 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	if e != nil || p95.day != 95 || len(p95.wood) != len(spring.Stems) {
 		t.Fatal("private companion did not cover real closed ledger", e)
 	}
+	modelOwnerKey := bytes.Repeat([]byte{0x1a}, 32)
+	if stage, ok := p95.confirmedWoodStage(modelOwnerKey, spring); !ok || stage != treeLaterallyBranched || p95.woodProof.coverage != treeSealedCoverage || p95.woodProof.receipts != treeSustainedReceipts {
+		t.Fatal("current closed owner ledger did not support the independent wood/receipt witness")
+	}
 	var auditOutput bytes.Buffer
 	if e := runProfileTreeMaintenanceInput(ctx, db, []string{"phenology-audit"}, strings.NewReader(owner+"\n"), &auditOutput); e != nil || auditOutput.String() != "phenologyVerified=true model=2\n" {
 		t.Fatal("private CLI did not produce the exact redacted proof", e)
@@ -812,6 +816,9 @@ func TestProfileTreeIsolatedPostgres(t *testing.T) {
 	p98, e := profileTreePhenologyReview(ctx, db, owner)
 	if e != nil || p98.day != 98 || p98.care != p95.care || !reflect.DeepEqual(p98.wood, p95.wood) {
 		t.Fatal("read-only companion charged paused observation days", e)
+	}
+	if stage, ok := p98.confirmedWoodStage(modelOwnerKey, frozen); !ok || stage != p95.woodProof.stage || p98.woodProof.coverage != treeUnobserved || p98.woodProof.receipts != treeReceiptsUnknown {
+		t.Fatal("recorded pause was not isolated from current wood stage")
 	}
 	_, v2 = read(viewer, 200)
 	// Scrub pseudonymous peer tokens, even when the other party deletes their own account separately.
