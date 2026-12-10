@@ -89,14 +89,8 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
  ),'{"revision":0,"draft":null,"unavailableMediaIds":[]}'::jsonb)`)
 	}
 	var in struct {
-		ExpectedRevision *int64 `json:"expectedRevision"`
-		Draft            *struct {
-			Body     string              `json:"body"`
-			Audience string              `json:"audience"`
-			Language string              `json:"language,omitempty"`
-			Media    []updatesMediaInput `json:"media"`
-			Topics   []string            `json:"topics"`
-		} `json:"draft"`
+		ExpectedRevision *int64            `json:"expectedRevision"`
+		Draft            updatesDraftField `json:"draft"`
 	}
 	if err = decode(w, r, &in); err != nil {
 		return err
@@ -104,7 +98,11 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 	if in.ExpectedRevision == nil || *in.ExpectedRevision < 0 {
 		return fail(400, "Draft revision required.")
 	}
-	if d := in.Draft; d != nil {
+	if !in.Draft.present {
+		return fail(400, "Include a draft or explicitly choose to clear it.")
+	}
+	draft := in.Draft.value
+	if d := draft; d != nil {
 		if d.Language != "" && !updatesLanguageRE.MatchString(d.Language) {
 			return fail(400, "Use a valid language tag.")
 		}
@@ -134,13 +132,13 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 		return fail(409, "Draft changed on another device. Refresh before editing.")
 	}
 	var payload any
-	if in.Draft != nil {
-		for _, topic := range in.Draft.Topics {
+	if draft != nil {
+		for _, topic := range draft.Topics {
 			if err = updatesTopicCheck(ctx, tx, topic); err != nil {
 				return err
 			}
 		}
-		for _, m := range in.Draft.Media {
+		for _, m := range draft.Media {
 			var owned bool
 			if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_media WHERE id=$1 AND owner_id=$2
      AND post_id IS NULL AND created_at>now()-interval '1 day')`, m.ID, owner).Scan(&owned); err != nil {
@@ -150,7 +148,7 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 				return fail(409, "A draft attachment expired or is unavailable.")
 			}
 		}
-		raw, err := json.Marshal(in.Draft)
+		raw, err := json.Marshal(draft)
 		if err != nil {
 			return err
 		}
@@ -164,7 +162,7 @@ func (s *server) updatesDraft(w http.ResponseWriter, r *http.Request) error {
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	respond(w, 200, map[string]any{"viewerId": owner, "revision": revision + 1, "draft": in.Draft, "unavailableMediaIds": []string{}})
+	respond(w, 200, map[string]any{"viewerId": owner, "revision": revision + 1, "draft": draft, "unavailableMediaIds": []string{}})
 	return nil
 }
 
@@ -268,7 +266,9 @@ func eraseAccountUpdatesBatch(ctx context.Context, tx *sql.Tx, owner string) (in
 		return 0, false, err
 	}
 	receiptsRemaining, err := eraseUpdatesPublicationDecisions(ctx, tx, owner)
-	if err != nil { return 0, false, err }
+	if err != nil {
+		return 0, false, err
+	}
 	return n, remain || mediaRemaining || activityRemaining || appealsRemaining || receiptsRemaining, nil
 }
 

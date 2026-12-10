@@ -578,6 +578,52 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.deepEqual(rowIDs(await feed(viewer, 'following')), rowIDs(before));
     });
 
+    await t.test('review and clear one private draft revision without clearing a newer copy, local media or a published update',async()=>{
+      const owner=await account('draft_clear_owner'),peer=await account('draft_clear_other');
+      const current=who=>call(who,'GET','/draft');
+      const write=(who,expectedRevision,draft,status=200)=>call(who,'PUT','/draft',{expectedRevision,draft},status);
+      const clear=(who,expectedRevision,status=200)=>call(who,'POST','/draft/clear',{expectedRevision},status);
+      const payload=body=>({body,audience:'connections',language:'en',media:[],topics:[]});
+      assert.deepEqual(await current(owner),{viewerId:owner.id,revision:0,draft:null,unavailableMediaIds:[]});
+      await request('POST',root+'/draft/clear',{body:{expectedRevision:1},expected:401});
+      await clear(owner,0,400);await clear(owner,1,409);
+      await call(owner,'POST','/draft/clear',{},400);
+      const other=await write(peer,0,payload('Another account’s copy.'));
+      const bytes=pngFixture();
+      const stage=await request('POST',root+'/media?receipt=1',{actor:owner,body:bytes,expected:201,
+        extraHeaders:{'Content-Type':'image/png','Idempotency-Key':uuid()}});
+      const art=[{id:stage.id,description:'My unpublished photo.'}];
+      const first=await write(owner,0,{...payload('Initial private copy.'),media:art});
+      assert.equal(first.revision,1);
+      // Omission (including an unknown nested field) is not an instruction to erase.
+      await call(owner,'PUT','/draft',{expectedRevision:first.revision},400);
+      await write(owner,first.revision,{...payload('bad'),extra:1},400);
+      await call(peer,'POST','/draft/clear',{viewerId:owner.id,expectedRevision:first.revision},400);
+      assert.deepEqual(await current(owner),first);assert.deepEqual(await current(peer),other);
+      const second=await write(owner,first.revision,{...payload('Edited from the other device.'),media:art});
+      await clear(owner,first.revision,409);assert.deepEqual(await current(owner),second);
+      const proof={viewerId:owner.id,reviewedRevision:second.revision,revision:second.revision+1,state:'absent'};
+      const acks=await Promise.all([clear(owner,second.revision),clear(owner,second.revision)]);
+      assert.deepEqual(acks,[proof,proof]);assert.deepEqual(await current(owner),{viewerId:owner.id,revision:proof.revision,draft:null,unavailableMediaIds:[]});
+      assert.deepEqual(await current(peer),other);
+      const oldKey=randomUUID();
+      await call(owner,'POST','/posts',{clientId:oldKey,body:'Stale revision',audience:'public',kind:'post',draftRevision:second.revision},409);
+      assert.equal((await call(owner,'GET','/publication-receipts/'+oldKey)).state,'notObserved');
+      const replacement=await write(owner,proof.revision,payload('This saved version belongs to tomorrow.'));
+      await clear(owner,second.revision,409);assert.deepEqual(await current(owner),replacement);
+      // Staged bytes survive removing the saved pointer: publication is a separate explicit action.
+      const fromEditor=await publish(owner,'The author kept editing after removing the saved copy.',{media:art});
+      const original=await call(owner,'GET','/posts/'+fromEditor.id);
+      assert.equal(original.media[0].id,stage.id);assert.equal(original.media[0].description,art[0].description);
+      assert.deepEqual(await current(owner),replacement);
+      const ordinary=await publish(owner,replacement.draft.body,{audience:'connections',draftRevision:replacement.revision});
+      assert.deepEqual(await clear(owner,replacement.revision),{viewerId:owner.id,reviewedRevision:replacement.revision,revision:replacement.revision+1,state:'absent'});
+      assert.equal((await call(owner,'GET','/posts/'+ordinary.id)).body,replacement.draft.body);
+      assert.deepEqual(await current(peer),other);
+      // Existing explicit-null writers still work; omitting the field is what is rejected.
+      assert.equal((await write(peer,other.revision,null)).draft,null);
+    });
+
     await t.test('stage a photo, save and publish its draft, then edit and withdraw the attachment', async () => {
       const bytes = pngFixture();
       const upload = { actor: camera, body: bytes, expected: 201,

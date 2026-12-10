@@ -576,6 +576,7 @@ private struct UpdateTextComposer: View {
     @State private var draftTopics:[String]=[]
     @State private var missing:Set<String>=[]
     @State private var confirmRestore=false,editingLabels=false,confirmClose=false
+    @State private var savedCopyVisit:UpdateSavedCopyVisit?
     @State private var savedEditor:UpdateDraftData?
     private var editor:UpdateDraftData{UpdateDraftData(body:bodyText,audience:audience,language:draftLanguage,media:attachments,topics:draftTopics)}
     private var dirty:Bool{!queue.isEmpty || editor != (savedEditor ?? UpdateDraftData(body:"",audience:"connections",media:[],topics:[]))}
@@ -601,6 +602,8 @@ private struct UpdateTextComposer: View {
                 Button("Load saved draft"){if dirty{confirmRestore=true}else{readDraft()}}
                     .disabled(frozen || busy || !queue.isEmpty)
                 Button("Save draft",action:saveDraft).disabled(frozen || busy || !queue.isEmpty || attachments.contains(where:{missing.contains($0.id)}))
+                Button("Manage saved copy"){savedCopyVisit=UpdateSavedCopyVisit(epoch:session.sessionGeneration)}
+                    .disabled(frozen || busy || !queue.isEmpty || !journalReady || receiptKey != nil)
             }
             if target.kind != .repost{
                 Button("Add photos or video",systemImage:"photo.on.rectangle"){selecting=true}.disabled(frozen || attachments.count>=8 || !queue.isEmpty)
@@ -632,6 +635,13 @@ private struct UpdateTextComposer: View {
         .sheet(isPresented:$editingLabels){UpdatesPostLabelsView(session:session,language:draftLanguage,topics:draftTopics){lang,topics in
             draftLanguage=lang;draftTopics=topics
         }}
+        .sheet(item:$savedCopyVisit){visit in
+            UpdatesSavedCopyReviewView(session:session,visit:visit,onAbsent:{confirmed in
+                guard session.ownsForegroundSignIn(session.api,epoch:visit.epoch) else{return}
+                savedCopyVisit=nil;draftRevision=nil;savedEditor=nil
+                problem=confirmed ? "The reviewed saved copy is gone. Your current editor is unchanged." : "No saved draft. Your current editor is unchanged."
+            })
+        }.onChange(of:phase){_,state in if state != .active{savedCopyVisit=nil}}
         .confirmationDialog("Leave the editor?",isPresented:$confirmClose,titleVisibility:.visible){
             Button("Discard unsaved changes",role:.destructive){dismiss()};Button("Keep editing",role:.cancel){}
         }message:{Text("Unsaved text, labels and attachment changes will be discarded. Closing does not cancel a send already submitted.")}
@@ -671,7 +681,7 @@ private struct UpdateTextComposer: View {
             do{
                 let r=try await c.readUpdateDraft()
                 guard !Task.isCancelled,session.ownsForegroundSignIn(c,epoch:e) else{return}
-                guard let d=r.draft else{problem="No saved draft. Your editor is unchanged.";return}
+                guard let d=r.draft else{draftRevision=nil;savedEditor=nil;problem="No saved draft. Your editor is unchanged.";return}
                 bodyText=d.body;audience=d.audience.isEmpty ? "connections" : d.audience;attachments=d.media ?? []
                 draftRevision=r.revision;draftLanguage=d.language?.isEmpty == false ? d.language:nil;draftTopics=d.topics ?? [];missing=Set(r.unavailableMediaIds)
                 savedEditor=UpdateDraftData(body:d.body,audience:d.audience.isEmpty ? "connections":d.audience,language:draftLanguage,media:d.media ?? [],topics:draftTopics)

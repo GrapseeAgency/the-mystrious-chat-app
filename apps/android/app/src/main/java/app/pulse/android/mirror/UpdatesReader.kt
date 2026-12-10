@@ -863,6 +863,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var draftTopics by remember{mutableStateOf(emptyList<String>())}
     var missing by remember{mutableStateOf(emptySet<String>())}
     var confirmRestore by remember{mutableStateOf(false)}
+    var reviewingSaved by remember{mutableStateOf(false)}
     var editingLabels by remember{mutableStateOf(false)}
     var confirmClose by remember{mutableStateOf(false)}
     var savedEditor by remember{mutableStateOf<UpdateDraftData?>(null)}
@@ -876,7 +877,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
     var confirmCancelSend by remember{mutableStateOf(false)}
     var receiptNote by remember{mutableStateOf<String?>(null)}
     LaunchedEffect(reader,foreground,probe){
-        if(!foreground)return@LaunchedEffect
+        if(!foreground){reviewingSaved=false;return@LaunchedEffect}
         journalReady=false
         val saved=reader.pendingUpdatePublication()
         if(reader.attachmentSessionKey()==null)return@LaunchedEffect
@@ -922,7 +923,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             val window=reader.readUpdateDraft().getOrThrow()
             if(reader.attachmentSessionKey()==null)return@launch
             val d=window.draft
-            if(d==null){error="No saved draft. Your current editor is unchanged."}
+            if(d==null){draftRevision=null;savedEditor=null;error="No saved draft. Your current editor is unchanged."}
             else{body=d.body;audience=d.audience.ifEmpty{"connections"};media=d.media.orEmpty()
                 draftRevision=window.revision;draftLanguage=d.language?.ifBlank{null};draftTopics=d.topics.orEmpty();missing=window.unavailableMediaIds.toSet()
                 savedEditor=UpdateDraftData(body,audience,draftLanguage,media,draftTopics)
@@ -963,6 +964,12 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
         }
     }
     if(!foreground)return
+    if(reviewingSaved){
+        UpdatesSavedCopyReview(reader,onClose={reviewingSaved=false},onAbsent={confirmed->
+            reviewingSaved=false;draftRevision=null;savedEditor=null
+            error=if(confirmed)"The reviewed saved copy is gone. Your current editor is unchanged." else "No saved draft. Your current editor is unchanged."
+        });return
+    }
     if(editingLabels){
         UpdatesPostLabels(reader,draftLanguage,draftTopics,cancel={editingLabels=false},apply={lang,topics->
             draftLanguage=lang;draftTopics=topics;editingLabels=false
@@ -991,6 +998,7 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             if(target.kind==UpdatePublicationKind.Post){
                 Row{TextButton(enabled=!working&&!frozen&&queue.isEmpty(),onClick={if(dirty)confirmRestore=true else restoreDraft()}){Text("Load saved draft")}
                     TextButton(enabled=!working&&!frozen&&queue.isEmpty() && media.none{it.id in missing},onClick={saveDraft()}){Text("Save draft")}}
+                TextButton(enabled=!working && !frozen && queue.isEmpty() && journalReady && receiptKey==null,onClick={reviewingSaved=true}){Text("Manage saved copy")}
             }
             if(target.kind!=UpdatePublicationKind.Repost){
                 TextButton(enabled=!working && !frozen && queue.isEmpty() && media.size<8,onClick={picker.launch(arrayOf("image/jpeg","image/png","video/mp4"))}){Text("Add photos or video")}

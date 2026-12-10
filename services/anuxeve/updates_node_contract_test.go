@@ -288,6 +288,45 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			t.Fatalf("rank records: %d, %v", n, e)
 		}
 	})
+	t.Run("draft clear waiting behind a replacement cannot remove unreviewed work", func(t *testing.T) {
+		const owner = "demo_draft_clear_lock"
+		key := faultAccount(t, db, owner)
+		requireFaultHTTP(t, m, "PUT", updatesPath+"/draft", key, `{"expectedRevision":0,"draft":{"body":"First reviewed version","audience":"connections"}}`, 200)
+		tx, e := db.BeginTx(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer tx.Rollback()
+		if e = lockAccounts(ctx, tx, owner); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = tx.ExecContext(ctx, `UPDATE update_drafts SET revision=2,payload='{"body":"Independent new version","audience":"connections"}'::jsonb WHERE owner_id=$1`, owner); e != nil {
+			t.Fatal(e)
+		}
+		var blocker int
+		if e = tx.QueryRowContext(ctx, "SELECT pg_backend_pid()").Scan(&blocker); e != nil {
+			t.Fatal(e)
+		}
+		done := make(chan int, 1)
+		go func() {
+			status, _, _ := faultHTTP(m, "POST", updatesPath+"/draft/clear", key, `{"expectedRevision":1}`)
+			done <- status
+		}()
+		waitUpdatesLabBlocker(t, ctx, db, blocker)
+		if e = tx.Commit(); e != nil {
+			t.Fatal(e)
+		}
+		select {
+		case status := <-done:
+			if status != 409 {
+				t.Fatalf("stale clear gave %d", status)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatal("clear did not return")
+		}
+		faultCount(t, db, 1, "SELECT count(*) FROM update_drafts WHERE owner_id=$1 AND revision=2 AND payload->>'body'='Independent new version'", owner)
+		faultCount(t, db, 0, "SELECT count(*) FROM update_posts WHERE author_id=$1", owner)
+	})
 	t.Run("retiring a publication topic preserves the draft and permits a reviewed correction", func(t *testing.T) {
 		const owner = "demo_labels_retired"
 		const retired = "fixture-retired-post"

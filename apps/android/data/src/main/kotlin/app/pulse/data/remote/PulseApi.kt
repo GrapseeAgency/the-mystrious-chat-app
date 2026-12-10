@@ -616,13 +616,26 @@ class PulseApi(
             require(proof.resetApplied==reset && value.revision>=expected.revision && ((expected==wanted && !reset) || value.revision>expected.revision) &&
                 value.copy(revision=wanted.revision)==wanted);value}
     }
+    private fun checkedUpdateDraft(owner:String,raw:String):app.pulse.protocol.UpdateDraftWindow{
+        val objectValue=PulseJson.parseToJsonElement(raw).jsonObject
+        require("draft" in objectValue && "unavailableMediaIds" in objectValue)
+        return PulseJson.decodeFromJsonElement(app.pulse.protocol.UpdateDraftWindow.serializer(),objectValue).checked(owner)
+    }
     suspend fun readUpdateDraft(owner:String):PulseResult<app.pulse.protocol.UpdateDraftWindow> =
-        get("/api/v2/updates/draft",fresh=true){PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),it).checked(owner)}
+        get("/api/v2/updates/draft",fresh=true){checkedUpdateDraft(owner,it)}
+    suspend fun clearReviewedUpdateDraft(owner:String,expected:Long):PulseResult<Unit>{
+        require(expected in 1 until Long.MAX_VALUE)
+        return post("/api/v2/updates/draft/clear",buildJsonObject{put("expectedRevision",expected)}){raw->
+            val p=PulseJson.parseToJsonElement(raw).jsonObject
+            require(p["viewerId"]==JsonPrimitive(owner) && p["reviewedRevision"]==JsonPrimitive(expected) &&
+                p["revision"]==JsonPrimitive(expected+1) && p["state"]==JsonPrimitive("absent"))
+        }
+    }
     suspend fun writeUpdateDraft(owner:String,expected:Long,data:app.pulse.protocol.UpdateDraftData):PulseResult<app.pulse.protocol.UpdateDraftWindow>{
         require(expected in 0 until Long.MAX_VALUE && data.valid())
         val encoded=PulseJson.encodeToJsonElement(app.pulse.protocol.UpdateDraftData.serializer(),data)
         return put("/api/v2/updates/draft",buildJsonObject{put("expectedRevision",expected);put("draft",encoded)}){raw->
-            PulseJson.decodeFromString(app.pulse.protocol.UpdateDraftWindow.serializer(),raw).checked(owner).also {proof->
+            checkedUpdateDraft(owner,raw).also {proof->
                 require(proof.revision==expected+1 && proof.draft?.let{it.body==data.body && it.audience==data.audience &&
                     it.language.orEmpty()==data.language.orEmpty() && it.media.orEmpty()==data.media.orEmpty() && it.topics.orEmpty()==data.topics.orEmpty()}==true)
             }

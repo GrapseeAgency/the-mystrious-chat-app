@@ -308,8 +308,15 @@ struct UpdateDraftData:Codable,Equatable{
 }
 struct UpdateDraftWindow:Decodable{
     let viewerId:String;let revision:Int64;let draft:UpdateDraftData?;let unavailableMediaIds:[String]
+    private enum CodingKeys:String,CodingKey{case viewerId,revision,draft,unavailableMediaIds}
+    init(from decoder:Decoder)throws{
+        let c=try decoder.container(keyedBy:CodingKeys.self)
+        guard c.contains(.draft) else{throw PulseAPIClient.Failure(kind:.validation,message:"Draft state not confirmed.")}
+        viewerId=try c.decode(String.self,forKey:.viewerId);revision=try c.decode(Int64.self,forKey:.revision)
+        draft=try c.decodeIfPresent(UpdateDraftData.self,forKey:.draft);unavailableMediaIds=try c.decode([String].self,forKey:.unavailableMediaIds)
+    }
     func checked(_ owner:String)throws->Self {
-        guard viewerId==owner,revision>=0,draft?.valid != false,unavailableMediaIds.count<=8,
+        guard viewerId==owner,revision>=0,(draft==nil || (revision>0 && draft?.valid==true)),unavailableMediaIds.count<=8,Set(unavailableMediaIds).count==unavailableMediaIds.count,
               unavailableMediaIds.allSatisfy({id in draft?.media?.contains(where:{$0.id==id})==true}) else{throw PulseAPIClient.Failure(kind:.validation,message:"Draft revision not confirmed.")}
         return self
     }

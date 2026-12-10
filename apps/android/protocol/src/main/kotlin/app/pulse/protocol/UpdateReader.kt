@@ -244,9 +244,9 @@ data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Pos
                 it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description}
     }
 }
-@Serializable data class UpdateDraftWindow(val viewerId:String,val revision:Long,val draft:UpdateDraftData?=null,val unavailableMediaIds:List<String> = emptyList()){
-    fun checked(owner:String):UpdateDraftWindow{require(viewerId==owner && revision>=0 && draft?.valid()!=false &&
-        unavailableMediaIds.size<=8 && unavailableMediaIds.all{id->draft?.media?.any{it.id==id}==true});return this}
+@Serializable data class UpdateDraftWindow(val viewerId:String,val revision:Long,val draft:UpdateDraftData?,val unavailableMediaIds:List<String>){
+    fun checked(owner:String):UpdateDraftWindow{require(viewerId==owner && revision>=0 && (draft==null || revision>0 && draft.valid()) &&
+        unavailableMediaIds.distinct().size==unavailableMediaIds.size && unavailableMediaIds.size<=8 && unavailableMediaIds.all{id->draft?.media?.any{it.id==id}==true});return this}
 }
 @Serializable data class UpdateOwnerEdit(val viewerId:String,val postId:String,val body:String,val revision:Long,val media:List<UpdateAttachmentInput>){
     fun checked(owner:String,post:String):UpdateOwnerEdit {

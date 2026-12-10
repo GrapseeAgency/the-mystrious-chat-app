@@ -45,6 +45,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"PUT " + updatesPath + "/publication-receipts/{client}/cancel", s.updatesPublicationStatus},
 		{"GET " + updatesPath + "/draft", s.updatesDraft},
 		{"PUT " + updatesPath + "/draft", s.updatesDraft},
+		{"POST " + updatesPath + "/draft/clear", s.updatesClearReviewedDraft},
 		{"PUT " + updatesPath + "/posts/{post}/restrict", s.updatesRestrict},
 		{"GET " + updatesPath + "/posts/{post}", s.updatesPost},
 		{"DELETE " + updatesPath + "/posts/{post}", s.updatesPost},

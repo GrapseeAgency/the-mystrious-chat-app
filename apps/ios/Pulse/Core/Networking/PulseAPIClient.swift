@@ -329,6 +329,13 @@ public struct PulseAPIClient: Sendable {
         let draft:UpdateDraftWindow=try await signedFreshRead("/api/v2/updates/draft")
         return try draft.checked(userId)
     }
+    func clearReviewedUpdateDraft(expected:Int64)async throws{
+        guard !userId.isEmpty,authToken?.isEmpty==false,expected>0,expected<Int64.max else{throw Failure(kind:.validation,message:"Review the saved copy first.")}
+        let raw=try await postRaw("/api/v2/updates/draft/clear",body:["expectedRevision":expected],rejectsRedirects:true)
+        struct Receipt:Decodable{let viewerId,state:String;let reviewedRevision,revision:Int64}
+        let receipt=try decoder.decode(Receipt.self,from:raw)
+        guard receipt.viewerId==userId,receipt.reviewedRevision==expected,receipt.revision==expected+1,receipt.state=="absent" else{throw Failure(kind:.validation,message:"Saved copy clearance was not confirmed.")}
+    }
     func writeUpdateDraft(expected:Int64,data:UpdateDraftData)async throws->UpdateDraftWindow {
         guard expected>=0,expected<Int64.max,data.valid else{throw Failure(kind:.validation,message:"Review your draft.")}
         let d=try JSONSerialization.jsonObject(with:JSONEncoder().encode(data))

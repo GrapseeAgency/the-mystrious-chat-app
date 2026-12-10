@@ -11623,6 +11623,7 @@ class PulseRepositoryImpl constructor(
             override suspend fun readUpdateRankControls()=use{it.readUpdateRankControls(owner)}
             override suspend fun writeUpdateRankControls(expected:app.pulse.protocol.UpdateRankControls,wanted:app.pulse.protocol.UpdateRankControls,reset:Boolean)=use{it.writeUpdateRankControls(owner,expected,wanted,reset)}
             override suspend fun readUpdateDraft()=use{it.readUpdateDraft(owner)}
+            override suspend fun clearReviewedUpdateDraft(expected:Long)=use{it.clearReviewedUpdateDraft(owner,expected)}
             override suspend fun writeUpdateDraft(expected:Long,data:app.pulse.protocol.UpdateDraftData)=use{it.writeUpdateDraft(owner,expected,data)}
             override suspend fun uploadUpdateAttachment(bytes:ByteArray,mime:String,key:String)=use{it.uploadUpdateAttachment(owner,bytes,mime,key)}
             override suspend fun publishTextUpdate(clientId: String, body: String, audience: String,target:app.pulse.protocol.UpdateTarget,media:List<app.pulse.protocol.UpdateAttachmentInput>,draft:app.pulse.protocol.UpdateDraftSettings): Result<String> {
