@@ -50,6 +50,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"DELETE " + updatesPath + "/posts/{post}", s.updatesPost},
 		{"GET " + updatesPath + "/posts/{post}/replies", s.updatesReplies},
 		{"GET " + updatesPath + "/posts/{post}/discussion", s.updatesNativeDiscussion},
+		{"POST " + updatesPath + "/posts/{post}/discussion", s.updatesCreate},
 		{"PUT " + updatesPath + "/posts/{post}/signals/{signal}", s.updatesSignal},
 		{"POST " + updatesPath + "/posts/{post}/report", s.updatesReport},
 		{"GET " + updatesPath + "/posts/{post}/report", s.updatesReportReceipt},
@@ -223,6 +224,10 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		(in.Kind != "repost" && in.Body == "" && len(in.Media) == 0) {
 		return fail(400, "Invalid post, audience, or attachment list.")
 	}
+	discussionRoot := r.PathValue("post")
+	if discussionRoot != "" && (in.Kind != "reply" || in.ParentID != discussionRoot || in.DraftRevision != nil) {
+		return fail(400, "Reply to the discussion you opened.")
+	}
 	for _, id := range []string{in.ParentID, in.OriginalID} {
 		if id != "" && !nativeCursorID.MatchString(id) {
 			return fail(400, "Invalid reference.")
@@ -294,7 +299,13 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 		// A separate statement takes a fresh snapshot after any row-lock
 		// wait, so visibility reflects a hold or audience change that just committed.
 		var visible bool
-		if err = tx.QueryRowContext(ctx, "SELECT update_visible($1,$2)", owner, target).Scan(&visible); err != nil {
+		query := "SELECT update_visible($1,$2)"
+		if discussionRoot != "" {
+			// The owner/parent locks protect this read against simultaneous feed-preference
+			// and audience changes. A reader cannot send into a thread they just hid.
+			query = "SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.id=$2 AND p.kind IN ('post','quote') AND " + updatesFeedEligible + ")"
+		}
+		if err = tx.QueryRowContext(ctx, query, owner, target).Scan(&visible); err != nil {
 			return err
 		}
 		if !visible {
@@ -373,8 +384,12 @@ func (s *server) updatesCreate(w http.ResponseWriter, r *http.Request) error {
 
 func updatesPublishResponse(w http.ResponseWriter, r *http.Request, code int, owner, client, post string, replay bool) {
 	out := map[string]any{"id": post, "replayed": replay}
-	if r.URL.Query().Get("receipt") == "1" {
+	root := r.PathValue("post")
+	if r.URL.Query().Get("receipt") == "1" || root != "" {
 		out["viewerId"], out["clientId"] = owner, client
+	}
+	if root != "" {
+		out["parentId"] = root
 	}
 	respond(w, code, out)
 }

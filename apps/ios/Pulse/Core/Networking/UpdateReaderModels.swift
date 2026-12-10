@@ -297,6 +297,6 @@ struct UpdateOwnerEdit:Decodable {
 enum UpdateOwnerAction:String {case restrict,delete}
 struct UpdateDraftSettings{var revision:Int64?=nil;var language:String?=nil;var topics:[String]=[]}
 struct UpdateUploadProof:Decodable {let id,mime,viewerId,clientId,inputSha256:String}
-struct UpdatePublication:Decodable {let id,viewerId,clientId:String;let replayed:Bool}
+struct UpdatePublication:Decodable {let id,viewerId,clientId:String;let replayed:Bool;let parentId:String?}
 enum UpdateSendState:String,Decodable {case committed,cancelled,notObserved}
 struct UpdatePublicationStatus:Decodable {let viewerId,clientId:String;let state:UpdateSendState}

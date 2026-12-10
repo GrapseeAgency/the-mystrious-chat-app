@@ -141,6 +141,69 @@ func TestUpdatesNodeJourney(t *testing.T) {
 		requireFaultHTTP(t, m, "GET", updatesPath+"/posts/"+id+"/discussion?order=relevant", key, "", 503)
 		requireFaultHTTP(t, m, "GET", updatesPath+"/posts/"+id+"/discussion?order=latest", key, "", 200)
 	})
+	t.Run("native reply observes a hide committed while its send waits for the viewer", func(t *testing.T) {
+		const reader = "demo_reply_lock_reader"
+		key := faultAccount(t, db, reader)
+		author := faultAccount(t, db, "demo_reply_lock_writer")
+		root := faultPublish(t, m, author, "Visible before a reply starts.")
+		path := updatesPath + "/posts/" + root + "/discussion"
+		requireFaultHTTP(t, m, "GET", path, key, "", 200)
+		tx, e := db.BeginTx(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer tx.Rollback()
+		if e = lockAccounts(ctx, tx, reader); e != nil {
+			t.Fatal(e)
+		}
+		var blocker int
+		if e = tx.QueryRowContext(ctx, "SELECT pg_backend_pid()").Scan(&blocker); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = tx.ExecContext(ctx, "INSERT INTO update_signals(viewer_id,post_id,kind) VALUES($1,$2,'hide')", reader, root); e != nil {
+			t.Fatal(e)
+		}
+		id, e := randomHex(16)
+		if e != nil {
+			t.Fatal(e)
+		}
+		payload, e := json.Marshal(map[string]string{"clientId": id, "body": "Before eligibility changed.", "kind": "reply", "parentId": root, "audience": "public"})
+		if e != nil {
+			t.Fatal(e)
+		}
+		done := make(chan int, 1)
+		go func() { status, _, _ := faultHTTP(m, "POST", path, key, string(payload)); done <- status }()
+		// Observe actual lock contention rather than guessing which goroutine won a sleep.
+		deadline := time.Now().Add(3 * time.Second)
+		for {
+			var waiting bool
+			if e = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND $1::int=ANY(pg_blocking_pids(pid)))", blocker).Scan(&waiting); e != nil {
+				t.Fatal(e)
+			}
+			if waiting {
+				break
+			}
+			if time.Now().After(deadline) {
+				t.Fatal("reply did not reach the viewer lock")
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		if e = tx.Commit(); e != nil {
+			t.Fatal(e)
+		}
+		select {
+		case status := <-done:
+			if status != 404 {
+				t.Fatalf("reply returned %d after concurrent hide", status)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatal("blocked reply did not return")
+		}
+		var stored bool
+		if e = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM update_posts WHERE author_id=$1 AND client_id=$2)", reader, id).Scan(&stored); e != nil || stored {
+			t.Fatalf("unexpected publication: %v, %v", stored, e)
+		}
+	})
 	t.Run("reading discussions does not create feed measurements or snapshots", func(t *testing.T) {
 		var count int
 		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)", "demo_thread_reader").Scan(&count); e != nil || count != 0 {

@@ -234,7 +234,7 @@ data class UpdateTarget(val kind:UpdatePublicationKind=UpdatePublicationKind.Pos
 enum class UpdateOwnerAction(val wire:String){Restrict("restrict"),Delete("delete")}
 data class UpdateDraftSettings(val revision:Long?=null,val language:String?=null,val topics:List<String> = emptyList())
 @Serializable data class UpdateUploadProof(val id:String,val mime:String,val viewerId:String,val clientId:String,val inputSha256:String)
-@Serializable data class UpdatePublication(val id:String,val replayed:Boolean,val viewerId:String,val clientId:String)
+@Serializable data class UpdatePublication(val id:String,val replayed:Boolean,val viewerId:String,val clientId:String,val parentId:String?=null)
 enum class UpdateSendState(val wire:String){Committed("committed"),Cancelled("cancelled"),NotObserved("notObserved")}
 @Serializable data class UpdatePublicationStatus(val viewerId:String,val clientId:String,val state:String){
     fun checked(owner:String,key:String):UpdateSendState{

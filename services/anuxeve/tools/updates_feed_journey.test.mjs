@@ -729,7 +729,7 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(viewer, 'GET', '/posts/' + reply.id, undefined, 404);
       await request('DELETE', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
     });
-    await t.test('reply windows bind exact parent, viewer, order and ranking revision without leaking withdrawn threads',async()=>{
+    await t.test('reply windows bind exact parent, viewer, order and ranking revision without leaking withdrawn threads',async(thread)=>{
       const actors=await Promise.all(['thread_root','thread_follow','thread_reader','thread_peer','thread_other','thread_last'].map(n=>account(n)));
       const [owner,followed,reader,peer]=actors;
       const root=await publish(owner,'ñ'.repeat(370)),second=await publish(owner,'Another discussion');
@@ -766,6 +766,45 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       assert.ok(!(await read(reader,root.id,'relevant',cursor)).items.some(x=>x.id===added.id));
       const refreshedRelevant=await read(reader,root.id,'relevant');assert.ok((await read(reader,root.id,'relevant',refreshedRelevant.next)).items.some(x=>x.id===added.id));
       assert.equal((await read(reader,root.id,'latest')).items[0].id,added.id);
+      await thread.test('cancel returns to the exact old page; a guarded send refreshes the chosen order and honors withdrawal',async()=>{
+        const sendPath='/posts/'+root.id+'/discussion',key=randomUUID();
+        const msg={clientId:key,kind:'reply',parentId:root.id,audience:'public',body:'reply from an older Relevant page'};
+        const live=await read(reader,root.id,'relevant'),resume=live.next;
+        const prior=await read(reader,root.id,'relevant',resume);
+        assert.ok(resume && prior.items.length>0);
+        const status=()=>call(reader,'GET','/publication-receipts/'+key);
+        const unseen={viewerId:reader.id,clientId:key,state:'notObserved'};
+        // Merely opening then closing the writer never amends a thread or a receipt.
+        assert.deepEqual((await read(reader,root.id,'relevant',resume)).items,prior.items);
+        assert.deepEqual(await status(),unseen);
+        await call(reader,'POST','/posts/'+second.id+'/discussion',msg,400);
+        await call(reader,'POST',sendPath,{...msg,kind:'post',parentId:''},400);
+        await call(reader,'POST',sendPath,{...msg,draftRevision:1},400);
+        await action(reader,root.id,'hide');
+        await call(reader,'POST',sendPath,msg,404);await read(reader,root.id,'relevant',resume,404);
+        assert.deepEqual(await status(),unseen);
+        await action(reader,root.id,'hide',false);
+        await call(reader,'PUT','/mutes/'+owner.id,{enabled:true},204);
+        await call(reader,'POST',sendPath,msg,404);assert.deepEqual(await status(),unseen);
+        await call(reader,'PUT','/mutes/'+owner.id,{enabled:false},204);
+        // Changing the graph invalidates the previous Relevant generation, even if the final graph looks identical.
+        await read(reader,root.id,'relevant',resume,409);
+        const currentBoundary=(await read(reader,root.id,'relevant')).next;
+        const preceding=await read(reader,root.id,'relevant',currentBoundary);
+        const confirmation=await call(reader,'POST',sendPath,msg,201);receipts.push({actor:reader,id:confirmation.id});
+        assert.match(confirmation.id,/^[a-f0-9]{36}$/);assert.notEqual(confirmation.id,root.id);
+        assert.deepEqual(confirmation,{id:confirmation.id,clientId:key,parentId:root.id,viewerId:reader.id,replayed:false});
+        const first=await read(reader,root.id,'relevant');assert.equal(first.requestedCursor,'');
+        assert.ok(first.items.some(n=>n.id===confirmation.id && n.parentId===root.id && n.author.id===reader.id));
+        assert.deepEqual(rowIDs(await read(reader,root.id,'relevant',currentBoundary)),rowIDs(preceding));
+        await action(reader,root.id,'not-interested');
+        await read(reader,root.id,'relevant','',404);
+        assert.deepEqual(await call(reader,'POST',sendPath,msg),{...confirmation,replayed:true});
+        await call(reader,'POST',sendPath,{...msg,clientId:randomUUID()},404);
+        await call(reader,'POST',sendPath,{...msg,body:'a different reply'},409);
+        await action(reader,root.id,'not-interested',false);
+        assert.equal((await read(reader,root.id,'latest')).items.filter(n=>n.id===confirmation.id).length,1);
+      });
       await call(reader,'PUT','/following/'+followed.id,{enabled:false},204);
       await read(reader,root.id,'relevant',cursor,409);await read(reader,root.id,'latest',pages.latest.next);
       await action(reader,root.id,'hide');await read(reader,root.id,'latest','',404);await action(reader,root.id,'hide',false);
@@ -773,6 +812,9 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(reader,'PUT','/mutes/'+owner.id,{enabled:false},204);
       await call(owner,'PUT','/posts/'+root.id+'/restrict',undefined,204);
       await read(reader,root.id,'latest',pages.latest.next,404);await read(reader,root.id,'relevant','',404);
+      const revKey=randomUUID();
+      await call(reader,'POST','/posts/'+root.id+'/discussion',{clientId:revKey,kind:'reply',parentId:root.id,audience:'public',body:'withdrawn while writing'},404);
+      assert.deepEqual(await call(reader,'GET','/publication-receipts/'+revKey),{viewerId:reader.id,clientId:revKey,state:'notObserved'});
       const otherPage=await read(reader,second.id,'latest');assert.deepEqual(rowIDs(otherPage),[different.id]);
     });
   } finally {

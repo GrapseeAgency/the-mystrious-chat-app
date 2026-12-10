@@ -43,11 +43,11 @@ struct UpdatesReaderView: View {
             case .compose(let target): UpdateTextComposer(target:target,session:session,onPosted:{
                 if target.kind == .reply,let root=target.post {sheet = .discussion(root)}else{sheet=nil;change=UpdateReaderChange(kind:"published")}
             })
-            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onReply:{sheet = .compose(UpdateTarget(kind:.reply,post:root))},onManage:{ note in
-                sheet = .owner(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public",returnTo:root))
+            case .discussion(let root): UpdateDiscussionSheet(session:session,root:root,onEdited:{
+                places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")
             })
             case .owner(let target): UpdateOwnerSheet(session:session,target:target,onClose:{refresh in
-                sheet=target.returnTo.map{UpdateSheet.discussion($0)}
+                sheet=nil
                 if refresh{places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")}
             })
             case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
@@ -55,7 +55,7 @@ struct UpdatesReaderView: View {
         }.task { await Task.detached(priority:.utility){PulseAPIClient.prepareUpdatesMovieFiles()}.value }
         .onChange(of:scene){_,state in
             guard state != .active else{return}
-            if case .compose?=sheet {} else{sheet=nil}
+            switch sheet {case .compose?,.discussion?:break;default:sheet=nil}
         }
         .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;sheet=nil;change=nil }
     }
@@ -73,7 +73,6 @@ private struct UpdateAuthorAction: Identifiable {
 private struct UpdateOwnerTarget {
     let id,kind:String
     let isPublic:Bool
-    var returnTo:String?=nil
 }
 private enum UpdateSheet: Identifiable {
     case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
@@ -723,6 +722,7 @@ private struct UpdateTextComposer: View {
             }catch{if !Task.isCancelled {
                 let f=error as? PulseAPIClient.Failure
                 if f?.status == 409, f?.message?.contains("Draft changed")==true{frozen=false;problem="Draft changed on another device. Your edits are intact."}
+                else if target.kind == .reply,f?.status==404{problem="This discussion is unavailable. Check your send receipt before trying again."}
                 else{problem="Publication wasn’t confirmed. Retry sends the same update."};probe=UUID()
             }}
         }
@@ -753,9 +753,17 @@ private struct UpdateAvatar: View {
         }
     }
 }
+private enum UpdateReplyTool:Identifiable{
+    case write,manage(UpdateOwnerTarget)
+    var id:String{switch self{case .write:return "write";case .manage(let target):return "owner:"+target.id}}
+}
 private struct UpdateDiscussionSheet:View{
     @ObservedObject var session:PulseSession
-    let root:String,onReply:()->Void,onManage:(UpdateNote)->Void
+    let root:String,onEdited:()->Void
+    @Environment(\.scenePhase) private var phase
+    @State private var tool:UpdateReplyTool?
+    @State private var headAfterSend=false
+    @State private var clipped=false
     @Environment(\.dismiss) var dismiss
     @State private var order=UpdateReplyOrder.latest
     @State private var history:[String]=[]
@@ -764,18 +772,21 @@ private struct UpdateDiscussionSheet:View{
     @State private var message:String?
     @State private var busy=true
     private var cursor:String{history.last ?? ""}
-    private var key:String{root+":"+order.rawValue+":"+cursor+":"+refresh.uuidString}
+    private var readable:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) && tool==nil}
+    private var key:String{root+":"+order.rawValue+":"+cursor+":"+refresh.uuidString+":"+session.sessionGeneration.uuidString+(readable ? ":read" : ":covered")}
     private var verifiedPage:UpdateThreadPage?{
-        guard let p=result,p.viewerId==session.api.userId,p.rootId==root,p.order==order.rawValue,p.requestedCursor==cursor,
+        guard readable,let p=result,p.viewerId==session.api.userId,p.rootId==root,p.order==order.rawValue,p.requestedCursor==cursor,
               session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return nil}
         return p
     }
     private func clear(){result=nil;message=nil;busy=true}
-    private func first(){clear();history=[];refresh=UUID()}
+    private func first(afterSend:Bool=false){clear();clipped=false;headAfterSend=afterSend;history=[];refresh=UUID()}
+    private func open(_ child:UpdateReplyTool){guard verifiedPage != nil else{return};clear();tool=child}
     var body:some View{NavigationStack{List{
-        Picker("Reply order",selection:Binding(get:{order},set:{value in if order != value{clear();order=value;history=[];refresh=UUID()}})){
+        Picker("Reply order",selection:Binding(get:{order},set:{value in if order != value{order=value;first()}})){
             ForEach(UpdateReplyOrder.allCases){o in Text(o.label).tag(o)}
         }.pickerStyle(.segmented)
+        if headAfterSend{Text(verifiedPage==nil ? "Reply published." : "Reply published. Showing a fresh "+order.label+" page.").font(.footnote)}
         if order == .relevant{Text("Thread author first, then people you follow, then your replies. Newest first in each group.").font(.footnote).foregroundStyle(.secondary)}
         if busy{ProgressView().accessibilityLabel("Loading replies")}
         if let message{Text(message);Button("Open first page"){first()}}
@@ -788,21 +799,35 @@ private struct UpdateDiscussionSheet:View{
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
-                if note.author.id==session.api.userId{Button("Manage your reply"){onManage(note)}}
+                if note.author.id==session.api.userId{Button("Manage your reply"){open(.manage(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))}}
             }}
         }
         HStack{
-            if !history.isEmpty{Button("Previous"){clear();history.removeLast()}.buttonStyle(.borderless)}
+            if history.count>1 || (!history.isEmpty && !clipped){Button("Previous"){clear();headAfterSend=false;history.removeLast()}.buttonStyle(.borderless)}
+            else if clipped{Button("First page"){first()}.buttonStyle(.borderless)}
             Spacer();Button("Refresh"){clear();refresh=UUID()}.buttonStyle(.borderless);Spacer()
-            if let next=verifiedPage?.next{Button("Next"){clear();history.append(next)}.buttonStyle(.borderless)}
+            if let next=verifiedPage?.next{Button("Next"){clear();headAfterSend=false;history.append(next)
+                if history.count>32{history.removeFirst();clipped=true}}.buttonStyle(.borderless)}
         }.disabled(busy)
     }.navigationTitle("Replies").toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}}
-        ToolbarItem(placement:.confirmationAction){Button("Reply",action:onReply).disabled(verifiedPage==nil)}
-    }}.task(id:key){
+        ToolbarItem(placement:.confirmationAction){Button("Reply"){open(.write)}.disabled(verifiedPage==nil)}
+    }}.privacySensitive().opacity(phase == .active && session.isForeground ? 1 : 0)
+    .sheet(item:$tool){child in
+        switch child {
+        case .write:UpdateTextComposer(target:UpdateTarget(kind:.reply,post:root),session:session,onPosted:{
+            first(afterSend:true);tool=nil
+        })
+        case .manage(let target):UpdateOwnerSheet(session:session,target:target,onClose:{changed in
+            if changed{onEdited()};tool=nil
+        })
+        }
+    }.onChange(of:phase){_,p in
+        if p != .active {clear();if case .manage?=tool{tool=nil}}
+    }.task(id:key){
         let client=session.api,epoch=session.sessionGeneration,expected=key
-        guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
         clear()
+        guard readable else{return}
         do{let page=try await client.readUpdateThread(UpdateThreadWindow(root:root,order:order,cursor:cursor))
             guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
             result=page;busy=false

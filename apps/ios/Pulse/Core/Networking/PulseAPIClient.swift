@@ -367,9 +367,11 @@ public struct PulseAPIClient: Sendable {
         try await journal.reserve(owner:userId,gateway:baseURL,key:clientId)
         try Task.checkCancellation()
         guard await stillAuthorized() else{throw Failure(kind:.auth,message:"Updates session changed.")}
-        let raw = try await postRaw("/api/v2/updates/posts?receipt=1",body:fields,rejectsRedirects:true)
+        let parent = target.kind == .reply ? target.post : nil
+        let route = parent.map{"/api/v2/updates/posts/"+$0+"/discussion"} ?? "/api/v2/updates/posts?receipt=1"
+        let raw = try await postRaw(route,body:fields,rejectsRedirects:true)
         let receipt = try decoder.decode(UpdatePublication.self,from:raw)
-        guard Self.validUpdateId(receipt.id),receipt.viewerId==userId,receipt.clientId==clientId else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
+        guard Self.validUpdateId(receipt.id),receipt.viewerId==userId,receipt.clientId==clientId,receipt.parentId==parent,receipt.id != parent else { throw Failure(kind: .validation, message: "Publication not confirmed.") }
         try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }

@@ -63,11 +63,18 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     val returnWindows=remember(viewer,repository.attachmentSessionKey()){mutableStateMapOf<UpdateLane,List<UpdateWindow>>()}
     var composeTarget by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
     var published by remember(viewer,repository.attachmentSessionKey()){mutableStateOf<UpdateTarget?>(null)}
+    // Preserve only the signed route while the composer or media picker covers a discussion.
+    var thread by remember(viewer,repository.attachmentSessionKey(),lane){mutableStateOf<ReaderReplyPlace?>(null)}
     val appContext=androidx.compose.ui.platform.LocalContext.current.applicationContext
     LaunchedEffect(appContext){withContext(Dispatchers.IO){UpdateMovieFiles.prepare(appContext.cacheDir)}}
     val reader = remember(viewer, repository, repository.attachmentSessionKey()) { repository.boundUpdateReader() }
     if(reader!=null) composeTarget?.let{ target->
-        key(viewer,target){ReaderComposer(reader,target,foreground,onClose={composeTarget=null},onPosted={published=target;composeTarget=null})}
+        key(viewer,reader,target){ReaderComposer(reader,target,foreground,onClose={composeTarget=null},onPosted={
+            if(target.kind==UpdatePublicationKind.Reply){
+                thread=thread?.takeIf{it.root==target.id}?.first(published=true)
+            }else published=target
+            composeTarget=null
+        })}
     }
     if(!foreground)return
     if (reader == null || reader.attachmentSessionKey() == null) {
@@ -77,7 +84,8 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     val displayedLane=lane;val displayedKey=reader.attachmentSessionKey()
     key(reader, displayedLane) {
         ReaderLane(reader, lane, { lane = it }, places[lane], { p -> if (p == null) places.remove(lane) else places[lane] = p },
-            compose={composeTarget=it},published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
+            compose={composeTarget=it},editing=composeTarget!=null,discussion=thread,goToThread={thread=it},
+            published=published,onConsumed={published=null},initial=restoring?.takeIf{it.lane==lane},
             entry=returnWindows[displayedLane].orEmpty(),keepEntry={
                 if(displayedKey!=null && lane==displayedLane && reader.attachmentSessionKey()==displayedKey){
                     if(it.isEmpty())returnWindows.remove(displayedLane) else returnWindows[displayedLane]=it
@@ -90,12 +98,21 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
 }
 
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
-private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean,val returnTo:String?=null)
+private data class ReaderReplyPlace(val root:String,val order:UpdateReplyOrder=UpdateReplyOrder.Latest,
+                                  val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false){
+    val cursor:String get()=trail.lastOrNull().orEmpty()
+    val hasPrevious:Boolean get()=trail.size>1 || (trail.isNotEmpty() && !clipped)
+    fun next(token:String)=copy(trail=(trail+token).takeLast(32),clipped=clipped || trail.size>=32,published=false)
+    fun previous()=copy(trail=trail.dropLast(1),published=false)
+    fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=ReaderReplyPlace(root,newOrder,published=published)
+}
+private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean)
 private enum class OwnerConfirm { Reload,Restrict,Delete,Discard }
 private data class AuthorControl(val author:UpdateAuthor,val block:Boolean)
 @Composable
 private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (UpdateLane) -> Unit,
-                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,entry:List<UpdateWindow>,keepEntry:(List<UpdateWindow>)->Unit,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
+                       place: UpdateWindow?, setPlace: (UpdateWindow?) -> Unit, compose:(UpdateTarget)->Unit,editing:Boolean,
+                       discussion:ReaderReplyPlace?,goToThread:(ReaderReplyPlace?)->Unit,published:UpdateTarget?,onConsumed:()->Unit,initial:UpdateWindow?,entry:List<UpdateWindow>,keepEntry:(List<UpdateWindow>)->Unit,didRestore:()->Unit,invalidateForYou:()->Unit,invalidateFollows:()->Unit,openSaved:(UpdateWindow)->Unit,leaveSaved:()->Unit) {
     val scope = rememberCoroutineScope()
     val list = rememberLazyListState()
     var rows by remember { mutableStateOf(emptyList<UpdateNote>()) }
@@ -106,7 +123,6 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var epoch by remember { mutableIntStateOf(0) }
     var updated by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
-    var discussion by remember { mutableStateOf<String?>(null) }
     var manage by remember { mutableStateOf<OwnerTarget?>(null) }
     var report by remember { mutableStateOf<String?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
@@ -232,11 +248,11 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         }
     }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
-    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating) {
-        if (nearEnd && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
+    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion) {
+        if (nearEnd && !editing && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
     }
     val head=rows.firstOrNull()?.id.orEmpty()
-    val canReadNow by rememberUpdatedState(!busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
+    val canReadNow by rememberUpdatedState(!editing && !busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
         authorControl==null && reviewFollow==null && !interests && !controls && !activity && !search && !relationships)
     LaunchedEffect(lane,head,updated) {
         if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
@@ -322,7 +338,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={discussion=it},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -334,9 +350,11 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         }
     }
     LaunchedEffect(published){
-        published?.let{target->if(target.kind==UpdatePublicationKind.Reply) discussion=target.id else message="Published.";onConsumed()}
+        published?.let{message="Published.";onConsumed()}
     }
-    discussion?.let { id-> ReaderDiscussion(reader,id,onClose={discussion=null},onReply={discussion=null;compose(UpdateTarget(UpdatePublicationKind.Reply,id))},onManage={item->discussion=null;manage=OwnerTarget(item.id,item.kind,item.audience=="public",id)}) }
+    if(!editing && manage==null)discussion?.let { at-> ReaderDiscussion(reader,at,move=goToThread,onClose={goToThread(null)},
+        onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
+        onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")}) }
     manage?.let { target->
         key(target.id){ReaderOwnerEditor(reader,target){refresh->
             manage=null
@@ -344,7 +362,6 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 ++epoch;busy=false;mutating=false;undo=null;waiting=null;showFreshness=false;setPlace(null)
                 load(UpdateWindow(lane),false)
             }
-            target.returnTo?.let{discussion=it}
         }}
     }
     fun refreshGraph(){
@@ -577,12 +594,10 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 }
 
 @Composable
-private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit){
-    var order by remember(root){mutableStateOf(UpdateReplyOrder.Latest)}
-    var history by remember(root){mutableStateOf(emptyList<String>())}
+private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit){
+    val root=at.root;val order=at.order;val cursor=at.cursor
     var refresh by remember(root){mutableIntStateOf(0)}
-    fun changeOrder(to:UpdateReplyOrder){order=to;history=emptyList();refresh++}
-    val cursor=history.lastOrNull().orEmpty()
+    fun changeOrder(to:UpdateReplyOrder){move(at.first(to));refresh++}
     key(reader,root,order,cursor,refresh){
         var page by remember{mutableStateOf<UpdateThreadPage?>(null)}
         var busy by remember{mutableStateOf(true)}
@@ -605,6 +620,7 @@ private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
                     UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={Text(o.label)})}
                 }
+                if(at.published)Text(if(page!=null)"Reply published. Showing a fresh "+order.label+" page." else "Reply published.",style=MaterialTheme.typography.bodySmall)
                 if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 problem?.let{Text(it);TextButton(onClick={changeOrder(order)}){Text("Open first page")}}
@@ -622,9 +638,10 @@ private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit
                     }}}
                 }
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                    if(history.isNotEmpty())TextButton(enabled=!busy,onClick={history=history.dropLast(1)}){Text("Previous")}
+                    if(at.hasPrevious)TextButton(enabled=!busy,onClick={move(at.previous())}){Text("Previous")}
+                    else if(at.clipped)TextButton(enabled=!busy,onClick={changeOrder(order)}){Text("First page")}
                     TextButton(enabled=!busy,onClick={refresh++}){Text("Refresh")}
-                    page?.next?.let{n->TextButton(onClick={history=history+n}){Text("Next")}}
+                    page?.next?.let{n->TextButton(onClick={move(at.next(n))}){Text("Next")}}
                 }
             }
         },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(enabled=page!=null,onClick=onReply){Text("Write a reply")}})
@@ -938,6 +955,8 @@ private fun ReaderComposer(reader:PulseRepository,target:UpdateTarget,foreground
             working=true;frozen=true
             scope.launch{reader.publishTextUpdate(client,body,audience,target,media,UpdateDraftSettings(draftRevision,draftLanguage,draftTopics)).onSuccess{onPosted()}.onFailure{
                 if((it as? PulseApiException)?.status==409 && it.message?.contains("Draft changed")==true){frozen=false;error="Draft changed on another device. Your edits are intact."}
+                else if(target.kind==UpdatePublicationKind.Reply && (it as? PulseApiException)?.status==404)
+                    error="This discussion is unavailable. Check your send receipt before trying again."
                 else error="Publication wasn’t confirmed. Retry sends the same update."
                 probe++
             };working=false}

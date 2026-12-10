@@ -641,7 +641,9 @@ class PulseApi(
         require(audience in setOf("public","connections"))
         require(target.valid() && (target.kind!=app.pulse.protocol.UpdatePublicationKind.Repost || media.isEmpty()) &&
             media.size<=8 && media.distinctBy{it.id}.size==media.size && media.all{Regex("[A-Za-z0-9_-]{1,128}").matches(it.id) && it.description.codePointCount(0,it.description.length)<=1000 && '\u0000' !in it.description})
-        return post("/api/v2/updates/posts?receipt=1", buildJsonObject {
+        val parent=target.id.takeIf{target.kind==app.pulse.protocol.UpdatePublicationKind.Reply}
+        val path=if(parent==null)"/api/v2/updates/posts?receipt=1" else "/api/v2/updates/posts/$parent/discussion"
+        return post(path, buildJsonObject {
             draft.revision?.let{require(target.kind==app.pulse.protocol.UpdatePublicationKind.Post && it>0);put("draftRevision",it)}
             draft.language?.takeIf{it.isNotEmpty()}?.let{put("language",it)}
             if(draft.topics.isNotEmpty())put("topics",kotlinx.serialization.json.JsonArray(draft.topics.map(::JsonPrimitive)))
@@ -650,7 +652,7 @@ class PulseApi(
             if (target.kind == app.pulse.protocol.UpdatePublicationKind.Reply) put("parentId",requireNotNull(target.id))
             else if(target.id != null) put("originalId",requireNotNull(target.id))
         }) { raw -> PulseJson.decodeFromString(app.pulse.protocol.UpdatePublication.serializer(),raw).also {
-            require(it.viewerId==owner && it.clientId==clientId && Regex("[A-Za-z0-9_-]{1,128}").matches(it.id))
+            require(it.viewerId==owner && it.clientId==clientId && it.parentId==parent && it.id!=parent && Regex("[A-Za-z0-9_-]{1,128}").matches(it.id))
         }.id }
     }
 
