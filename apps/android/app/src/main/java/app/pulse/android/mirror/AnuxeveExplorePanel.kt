@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 
 private data class ExploreQuery(val scope:String,val revision:Long,val text:String,val region:String?,val after:String,val retry:Int,val proofRevision:Long?)
+private val ExploreQuery.trailKey get() = copy(after = "", retry = 0)
 private data class ExploreTap(val query: ExploreQuery, val peer: String, val spotlight: Boolean, val token: UUID = UUID.randomUUID())
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -64,9 +65,11 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     var supportsSaveProof by remember(bound,epoch){mutableStateOf(false)}
     var requiresProof by remember(bound,epoch){mutableStateOf(false)}
     var after by remember(bound,epoch){mutableStateOf("")}
+    var trail by remember(bound, epoch) { mutableStateOf<ExplorePageTrail<ExploreQuery>?>(null) }
     var page by remember(bound,epoch){mutableStateOf<AnuxeveDiscoveryPage?>(null)}
     var pageError by remember(bound,epoch){mutableStateOf<String?>(null)}
     var pageIdentity by remember(bound,epoch){mutableStateOf<ExploreQuery?>(null)}
+    var directoryFence by remember(bound, epoch) { mutableLongStateOf(0L) }
     var profileTap by remember(bound,epoch){mutableStateOf<ExploreTap?>(null)}
     var profileError by remember(bound,epoch){mutableStateOf<Pair<ExploreQuery,String>?>(null)}
     val profileAction by rememberUpdatedState(onProfile)
@@ -79,7 +82,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         close()
     }
     fun retireDirectory(){
-        page=null;pageIdentity=null;pageError=null;profileTap=null;profileError=null;after=""
+        browseRetry++;trail=null;page=null;pageIdentity=null;pageError=null;profileTap=null;profileError=null;after=""
     }
     DisposableEffect(lifecycle,bound,epoch){
         val observer=LifecycleEventObserver{_,event->
@@ -99,11 +102,16 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         if(!current()||settingsRead!=ticket||!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))return
         result.fold(onSuccess={
                 val next=it?.preference
-                if(confirmed!=next){retireDirectory();if(next?.visibility!="global"){regionInput="";regionQuery=null}}
-                confirmed=next;supportsRegionFilter=it?.canShareWorldwideRegion==true
+                val regionSupport = it?.canShareWorldwideRegion == true
+                val proofRequired = requiresProof || it?.resultProofVersion == 1
+                if (confirmed != next || supportsRegionFilter != regionSupport || requiresProof != proofRequired) {
+                    retireDirectory()
+                    if (next?.visibility != "global" || !regionSupport) { regionInput = ""; regionQuery = null }
+                }
+                confirmed=next;supportsRegionFilter=regionSupport
                 supportsSaveProof=it?.saveOperationVersion==1
                 unavailable=it==null
-                requiresProof=requiresProof||it?.resultProofVersion==1;error=null
+                requiresProof=proofRequired;error=null
             },onFailure={
                 confirmed=null;supportsRegionFilter=false;supportsSaveProof=false;retireDirectory()
                 unavailable=false;error="Couldn’t load discovery settings."
@@ -127,23 +135,24 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
     fun invalidateSelection() {
         page = null; pageIdentity = null; pageError = null; profileTap = null; profileError = null
     }
-    fun canEditSearch() = current() && !busy && (confirmed?.visibility == "global" || confirmed?.visibility == "region") &&
+    fun privacyPending() = draft != null && draft != confirmed
+    fun canEditSearch() = current() && !busy && !privacyPending() && (confirmed?.visibility == "global" || confirmed?.visibility == "region") &&
         lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
     fun submitSearch() {
         val needle = input.trim()
         if (!canEditSearch() || fieldsMatch() || exploreSearchIssue(needle) != null) return
-        invalidateSelection()
+        retireDirectory()
         input = needle; query = needle; regionQuery = draftedRegion(); regionInput = regionQuery.orEmpty()
-        after = ""; browseRetry++; focus.clearFocus()
+        focus.clearFocus()
     }
     fun clearSearch() {
         if (!canEditSearch()) return
-        invalidateSelection(); input = ""; query = ""; regionInput = ""; regionQuery = null
-        after = ""; browseRetry++; focus.clearFocus()
+        retireDirectory(); input = ""; query = ""; regionInput = ""; regionQuery = null
+        focus.clearFocus()
     }
     val issue = exploreSearchIssue(input.trim())
     val pendingSearch = !fieldsMatch()
-    val browse=saved?.takeIf{!pendingSearch&&!busy&&it.visibility!="off"&&lifecycleState.isAtLeast(Lifecycle.State.RESUMED)}?.let{pref->
+    val browse=saved?.takeIf{!pendingSearch&&!privacyPending()&&!busy&&it.visibility!="off"&&lifecycleState.isAtLeast(Lifecycle.State.RESUMED)}?.let{pref->
         ExploreQuery(pref.visibility,pref.revision,query,regionQuery.takeIf{pref.visibility=="global"&&supportsRegionFilter},after,browseRetry,pref.revision.takeIf{requiresProof})
     }
     val liveBrowse by rememberUpdatedState(browse)
@@ -157,15 +166,19 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         page=null;pageError=null;pageIdentity=null
         val request=browse?:return@LaunchedEffect
         while(stillRequested(request)){
+            val fence = directoryFence
             val result=bound.anuxeveDiscover(request.scope,request.text,request.after,request.region,request.proofRevision)
             kotlinx.coroutines.currentCoroutineContext().ensureActive()
-            if (!stillRequested(request) || liveBrowse != request) return@LaunchedEffect
+            if (fence != directoryFence || !stillRequested(request) || liveBrowse != request) return@LaunchedEffect
             val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
             if (refusal?.status == 410 && refusal.code == "discovery_cursor_unavailable" && request.after.isNotEmpty()) {
-                after = ""
+                retireDirectory()
                 return@LaunchedEffect
             }
             result.fold(onSuccess={page=it;pageError=null},onFailure={
+                if (refusal?.status in listOf(401, 403, 409, 410)) {
+                    directoryFence++; trail = null; profileTap = null
+                }
                 page=null
                 pageError=if (refusal?.status == 409)
                     "Discovery settings changed. Refresh settings before continuing." else "Couldn’t load people for this search."
@@ -197,9 +210,12 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 else profileError = q to "This profile is no longer in these results."
             } else {
                 val refusal = result.exceptionOrNull() as? app.pulse.domain.model.PulseApiException
+                if (refusal?.status in listOf(401, 403, 409, 410)) {
+                    directoryFence++; trail = null; page = null; pageIdentity = q
+                }
                 if (q.after.isNotEmpty() && refusal?.status == 410 &&
-                    refusal.code == "discovery_cursor_unavailable") after = ""
-                else if ((refusal?.status == 403 || refusal?.status == 409)) {
+                    refusal.code == "discovery_cursor_unavailable") retireDirectory()
+                else if (refusal?.status in listOf(401, 403, 409, 410)) {
                     page = null
                     pageIdentity = q
                     pageError = "Discovery settings changed. Refresh settings before continuing."
@@ -216,15 +232,32 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         profileError = null
         profileTap = ExploreTap(query, peer, spotlight)
     }
+    fun nextPage(request: ExploreQuery, shown: AnuxeveDiscoveryPage, cursor: String) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (!stillRequested(request) || pageIdentity != request || page !== shown ||
+            shown.nextCursor != cursor || !shown.isDisplayable(now)) return
+        trail = if (request.proofRevision != null && shown.proof?.cursorVersion == 2)
+            ExplorePageTrail.advance(trail, request.trailKey, request.after, cursor, now) else null
+        invalidateSelection(); after = cursor; browseRetry++
+    }
+    fun previousPage(request: ExploreQuery) {
+        if (!stillRequested(request)) return
+        val previous = trail?.previous(request.trailKey, request.after, android.os.SystemClock.elapsedRealtime()) ?: return
+        invalidateSelection()
+        trail = previous.takeIf { it.cursor.isNotEmpty() }; after = previous.cursor; browseRetry++
+    }
+    LaunchedEffect(after) { if (after.isEmpty()) trail = null }
     val reviewedPage=page.takeIf{browse!=null&&pageIdentity==browse}
     var lifetimeTick by remember(bound, epoch) { mutableStateOf(0L) }
     val displayNow = maxOf(lifetimeTick, android.os.SystemClock.elapsedRealtime())
     val visiblePage = reviewedPage?.takeIf { it.isDisplayable(displayNow) }
-    val deadlines = reviewedPage?.let { it.spotlightDeadlinesElapsedMs.values + it.pageDeadlineElapsedMs }.orEmpty()
+    val deadlines = reviewedPage?.let { it.spotlightDeadlinesElapsedMs.values + it.pageDeadlineElapsedMs }.orEmpty() +
+        trail?.deadlines.orEmpty()
     LaunchedEffect(bound, epoch, deadlines) {
         for (deadline in deadlines.distinct().sorted()) {
             delay((deadline - android.os.SystemClock.elapsedRealtime()).coerceAtLeast(0L))
             lifetimeTick = android.os.SystemClock.elapsedRealtime()
+            trail = trail?.pruned(lifetimeTick)
         }
     }
     val visibleError=pageError.takeIf{browse!=null&&pageIdentity==browse}
@@ -248,13 +281,13 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
         Text("Choose who can discover you. No GPS or precise location is collected.",style=MaterialTheme.typography.bodySmall)
         FlowRow(horizontalArrangement=Arrangement.spacedBy(4.dp)){
             listOf("off" to "Hidden","region" to "Region","global" to "Worldwide").forEach{(mode,label)->
-                FilterChip(selected=pref.visibility==mode,onClick={draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null,
+                FilterChip(selected=pref.visibility==mode,onClick={retireDirectory();draft=pref.copy(visibility=mode,region=if(mode=="region")pref.region?:"" else null,
                     worldwideRegion=pref.worldwideRegion.takeIf { mode=="global" })},label={Text(label)},enabled=!busy)
             }
         }
-        if(pref.visibility=="region")OutlinedTextField(value=pref.region.orEmpty(),onValueChange={draft=pref.copy(region=it.take(64))},label={Text("Province or state")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
+        if(pref.visibility=="region")OutlinedTextField(value=pref.region.orEmpty(),onValueChange={retireDirectory();draft=pref.copy(region=it.take(64))},label={Text("Province or state")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
         if(pref.visibility=="global" && supportsRegionFilter){
-            OutlinedTextField(pref.worldwideRegion.orEmpty(),{draft=pref.copy(worldwideRegion=it.take(64))},
+            OutlinedTextField(pref.worldwideRegion.orEmpty(),{retireDirectory();draft=pref.copy(worldwideRegion=it.take(64))},
                 label={Text("Share a broad region (optional)")},singleLine=true,enabled=!busy,modifier=Modifier.fillMaxWidth())
             Text("Only add a province or state if you want to appear in searches for it. Leave it blank to keep your region private.",
                 style=MaterialTheme.typography.bodySmall)
@@ -266,14 +299,14 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             if(reviewNeeded){
                 Text("Your saved discovery settings changed. The draft hasn’t been applied.")
                 TextButton(enabled=!busy,onClick={
-                    draft=pref.copy(revision=saved.revision)
+                    retireDirectory();draft=pref.copy(revision=saved.revision)
                     saveError=null
                 }){Text("Review my draft against the latest settings")}
             }
             if(!regionValid)Text("Enter a province or state to use Region.")
             if(!worldwideValid){
                 Text("Remove the optional region to use this server.")
-                TextButton(enabled=!busy,onClick={draft=pref.copy(worldwideRegion=null)}){Text("Remove region from draft")}
+                TextButton(enabled=!busy,onClick={retireDirectory();draft=pref.copy(worldwideRegion=null)}){Text("Remove region from draft")}
             }
             val canSave=!busy&&!reviewNeeded&&regionValid&&worldwideValid&&pref!=saved&&
                 lifecycleState.isAtLeast(Lifecycle.State.RESUMED)
@@ -298,6 +331,7 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 TextButton(enabled=!busy,onClick={draft=null;saveError=null}){Text("Discard")}
             }
         }
+        if (privacyPending()) Text("Save or discard the privacy change before browsing.")
         if(saved?.visibility=="off")Text("You are hidden from Explore.")
         else if(saved!=null){
             if(saved.visibility=="global") DiscoveryBoostControl(bound, owner, epoch) { after="";browseRetry++ }
@@ -305,13 +339,13 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
             val searchActions = KeyboardActions(onSearch = { submitSearch() })
             OutlinedTextField(input, { text ->
                 input = text
-                if (!fieldsMatch()) invalidateSelection()
+                if (!fieldsMatch()) retireDirectory()
             }, label = { Text("Name or @username") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                 isError = issue != null, keyboardOptions = searchKeys, keyboardActions = searchActions)
             if (hasRegionQuery()) {
                 OutlinedTextField(regionInput, {
                     regionInput = it.take(64)
-                    if (!fieldsMatch()) invalidateSelection()
+                    if (!fieldsMatch()) retireDirectory()
                 }, label = { Text("Search in a province or state") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = searchKeys, keyboardActions = searchActions)
             }
@@ -319,11 +353,11 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 "Start with @ to search usernames only.", style = MaterialTheme.typography.bodySmall,
                 color = if (issue == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(enabled = pendingSearch && issue == null && !busy, onClick = { submitSearch() }) { Text("Search") }
+                TextButton(enabled = pendingSearch && issue == null && canEditSearch(), onClick = { submitSearch() }) { Text("Search") }
                 if (input.isNotEmpty() || query.isNotEmpty() || draftedRegion() != null || regionQuery != null)
-                    TextButton(enabled = !busy, onClick = { clearSearch() }) { Text("Clear search") }
+                    TextButton(enabled = canEditSearch(), onClick = { clearSearch() }) { Text("Clear search") }
                 if (hasRegionQuery() && regionQuery != null) TextButton(enabled = !busy, onClick = {
-                    invalidateSelection(); regionInput = ""; regionQuery = null; after = ""
+                    retireDirectory(); regionInput = ""; regionQuery = null
                 }) { Text("Clear region filter") }
             }
             if (profileTap?.query == browse && browse != null) Text("Confirming profile…")
@@ -379,12 +413,16 @@ private fun ScopedExplorePanel(repository: PulseRepository, bound: PulseReposito
                 }
             }
             FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                if(browse != null && after.isNotEmpty())TextButton(onClick={after=""}){Text("First page")}
-                visiblePage?.let { reviewed -> reviewed.nextCursor?.let { cursor ->
-                    TextButton(onClick={
-                        if (page === reviewed && reviewed.isDisplayable(android.os.SystemClock.elapsedRealtime())) after=cursor
-                    }){Text("Next page")}
-                } }
+                browse?.let { request ->
+                    if (request.after.isNotEmpty()) TextButton(onClick = {
+                        if (stillRequested(request)) retireDirectory()
+                    }) { Text("First page") }
+                    if (trail?.previous(request.trailKey, request.after, displayNow) != null)
+                        TextButton(onClick = { previousPage(request) }) { Text("Previous page") }
+                    visiblePage?.let { shown -> shown.nextCursor?.let { cursor ->
+                        TextButton(onClick = { nextPage(request, shown, cursor) }) { Text("Next page") }
+                    } }
+                }
             }
         }
     }

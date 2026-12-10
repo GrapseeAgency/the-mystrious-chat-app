@@ -618,7 +618,13 @@ struct AnuxeveExplorePanel: View {
         let revision:Int, retry:Int
         let region:String?
         let proofRevision:Int?
+        var trailKey: Self {
+            Self(epoch: epoch, scope: scope, text: text, after: "", revision: revision, retry: 0,
+                 region: region, proofRevision: proofRevision)
+        }
     }
+    @State private var trail: ExplorePageTrail<ExploreQuery>?
+    @State private var directoryFence = UUID()
     private struct ExploreTap: Hashable {
         let query: ExploreQuery
         let peer: String
@@ -680,8 +686,9 @@ struct AnuxeveExplorePanel: View {
         default: return false
         }
     }
+    private var privacyPending: Bool { draft != nil && draft != confirmed }
     private var canEditSearch: Bool {
-        opened && currentSettings && scenePhase == .active && saveIntent == nil &&
+        !privacyPending && opened && currentSettings && scenePhase == .active && saveIntent == nil &&
             (confirmed?.visibility == "global" || confirmed?.visibility == "region")
     }
     private func invalidateSelection() {
@@ -691,17 +698,17 @@ struct AnuxeveExplorePanel: View {
     private func submitSearch() {
         guard canEditSearch, !searchMatches, exploreSearchIssue(needle) == nil else { return }
         let submitted = needle, broad = draftedRegion
-        invalidateSelection()
+        retireDirectory()
         input = submitted; query = submitted; regionInput = broad ?? ""; regionQuery = broad
-        after = ""; browseRetry += 1; searchFocus = nil
+        searchFocus = nil
     }
     private func clearSearch() {
         guard canEditSearch else { return }
-        invalidateSelection(); input = ""; query = ""; regionInput = ""; regionQuery = nil
-        after = ""; browseRetry += 1; searchFocus = nil
+        retireDirectory(); input = ""; query = ""; regionInput = ""; regionQuery = nil
+        searchFocus = nil
     }
     private var browseKey:ExploreQuery?{
-        guard searchMatches,opened,scenePhase == .active,currentSettings,saveIntent==nil,let pref=confirmed,pref.visibility != "off" else{return nil}
+        guard !privacyPending,searchMatches,opened,scenePhase == .active,currentSettings,saveIntent==nil,let pref=confirmed,pref.visibility != "off" else{return nil}
         return ExploreQuery(epoch:session.sessionGeneration,scope:pref.visibility,text:query,after:after,
             revision:pref.revision,retry:browseRetry,region:pref.visibility=="global" && supportsRegionFilter ? regionQuery : nil,
             proofRevision:requiresProof ? pref.revision : nil)
@@ -712,7 +719,7 @@ struct AnuxeveExplorePanel: View {
         let displayNow = max(directoryRetirementTick, ContinuousClock().now)
         let visiblePage = reviewedPage.flatMap { $0.isDisplayable(at: displayNow) ? $0 : nil }
         let deadlines = (reviewedPage.map { Array($0.spotlightDeadlines.values) } ?? []) +
-            (reviewedPage?.pageDeadline.map { [$0] } ?? [])
+            (reviewedPage?.pageDeadline.map { [$0] } ?? []) + (trail?.deadlines ?? [])
         let controls=textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment:.leading,spacing:8))
             : AnyLayout(HStackLayout(spacing:8))
         VStack(alignment:.leading,spacing:12){
@@ -733,7 +740,7 @@ struct AnuxeveExplorePanel: View {
                         let visibility=Binding(get:{pref.visibility},set:{v in
                             var next=pref;next.visibility=v;next.region=v=="region" ? pref.region ?? "":nil
                             if v != "global" { next.worldwideRegion=nil }
-                            draft=next
+                            retireDirectory();draft=next
                         })
                         if textSize.isAccessibilitySize{
                             Picker("Discovery visibility",selection:visibility){visibilityOptions}
@@ -743,11 +750,11 @@ struct AnuxeveExplorePanel: View {
                                 .pickerStyle(.segmented).disabled(saveIntent != nil)
                         }
                         if pref.visibility=="region"{
-                            TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
+                            TextField("Province or state",text:Binding(get:{pref.region ?? ""},set:{v in var next=pref;next.region=String(v.prefix(64));retireDirectory();draft=next})).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
                         }
                         if pref.visibility=="global" && supportsRegionFilter {
                             TextField("Share a broad region (optional)",text:Binding(get:{pref.worldwideRegion ?? ""},set:{v in
-                                var next=pref;next.worldwideRegion=String(v.prefix(64));draft=next
+                                var next=pref;next.worldwideRegion=String(v.prefix(64));retireDirectory();draft=next
                             })).textFieldStyle(.roundedBorder).disabled(saveIntent != nil)
                             Text("Only add a province or state if you want to appear in searches for it. Leave it blank to keep your region private.")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -759,7 +766,7 @@ struct AnuxeveExplorePanel: View {
                             if reviewNeeded{
                                 Text("Your saved discovery settings changed. The draft hasn’t been applied.").font(.caption)
                                 Button("Review my draft against the latest settings"){
-                                    draft=AnuxeveDiscoveryPreference(visibility:pref.visibility,region:pref.region,
+                                    retireDirectory();draft=AnuxeveDiscoveryPreference(visibility:pref.visibility,region:pref.region,
                                         revision:saved.revision,worldwideRegion:pref.worldwideRegion)
                                     saveError=nil
                                 }.disabled(saveIntent != nil)
@@ -767,7 +774,7 @@ struct AnuxeveExplorePanel: View {
                             if !regionValid{Text("Enter a province or state to use Region.").font(.caption)}
                             if !worldwideValid{
                                 Text("Remove the optional region to use this server.").font(.caption)
-                                Button("Remove region from draft"){var next=pref;next.worldwideRegion=nil;draft=next}
+                                Button("Remove region from draft"){var next=pref;next.worldwideRegion=nil;retireDirectory();draft=next}
                                     .disabled(saveIntent != nil)
                             }
                             controls{
@@ -776,6 +783,7 @@ struct AnuxeveExplorePanel: View {
                                 Button("Discard"){draft=nil;saveError=nil}.buttonStyle(.borderless)
                             }.disabled(saveIntent != nil)
                         }
+                        if privacyPending { Text("Save or discard the privacy change before browsing.").font(.caption) }
                         if confirmed?.visibility=="off"{Text("You are hidden from Explore.").font(.caption)}
                         else if confirmed != nil{
                             if confirmed?.visibility=="global" {
@@ -787,7 +795,7 @@ struct AnuxeveExplorePanel: View {
                             let fieldIssue = exploreSearchIssue(needle)
                             TextField("Name or @username", text: Binding(get: { input }, set: { value in
                                 input = value
-                                if !searchMatches { invalidateSelection() }
+                                if !searchMatches { retireDirectory() }
                             }))
                                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                                 .textFieldStyle(.roundedBorder).focused($searchFocus, equals: .person)
@@ -795,7 +803,7 @@ struct AnuxeveExplorePanel: View {
                             if allowsRegionQuery {
                                 TextField("Search in a province or state", text: Binding(get: { regionInput }, set: { value in
                                     regionInput = String(value.prefix(64))
-                                    if !searchMatches { invalidateSelection() }
+                                    if !searchMatches { retireDirectory() }
                                 }))
                                     .textFieldStyle(.roundedBorder).focused($searchFocus, equals: .region)
                                     .submitLabel(.search).onSubmit { submitSearch() }
@@ -803,14 +811,14 @@ struct AnuxeveExplorePanel: View {
                             Text(fieldIssue ?? (searchMatches ? "Start with @ to search usernames only." : "Press Search to see matches."))
                                 .font(.caption).foregroundStyle(.secondary)
                             controls {
-                                searchAction("Search", action: submitSearch).disabled(searchMatches || fieldIssue != nil || saveIntent != nil)
+                                searchAction("Search", action: submitSearch).disabled(searchMatches || fieldIssue != nil || !canEditSearch)
                                 if !input.isEmpty || !query.isEmpty || draftedRegion != nil || regionQuery != nil {
-                                    searchAction("Clear search", action: clearSearch).disabled(saveIntent != nil)
+                                    searchAction("Clear search", action: clearSearch).disabled(!canEditSearch)
                                 }
                             }.buttonStyle(.borderless)
                             if allowsRegionQuery && regionQuery != nil {
                                 searchAction("Clear region filter") {
-                                    invalidateSelection(); regionInput = ""; regionQuery = nil; after = ""
+                                    retireDirectory(); regionInput = ""; regionQuery = nil
                                 }.buttonStyle(.borderless).disabled(saveIntent != nil)
                             }
                             if let profileTap, profileTap.query == browseKey { ProgressView("Confirming profile…") }
@@ -859,18 +867,16 @@ struct AnuxeveExplorePanel: View {
                                         .contentShape(Rectangle())
                                     }.buttonStyle(.plain).disabled(profileTap != nil)
                                 }
-                                controls{
-                                    if !after.isEmpty{Button("First page"){after=""}}
-                                    if let cursor=page.nextCursor {
-                                        Button("Next page") {
-                                            if browseKey == request, self.page?.nextCursor == cursor,
-                                               self.page?.isDisplayable(at: ContinuousClock().now) == true { after=cursor }
-                                        }
-                                    }
-                                }.buttonStyle(.borderless)
                             }else if browseKey != nil {
                                 ProgressView(reviewedPage == nil ? "Finding people…" : "Refreshing people…")
                                 if reviewedPage != nil { Button("Retry people") { browseRetry+=1 } }
+                            }
+                            if let request, !request.after.isEmpty || visiblePage?.nextCursor != nil {
+                                let actions = pageActions(request, visiblePage, displayNow)
+                                ViewThatFits(in: .horizontal) {
+                                    HStack(spacing: 10) { actions }.fixedSize(horizontal: true, vertical: false)
+                                    VStack(alignment: .leading, spacing: 4) { actions }
+                                }.buttonStyle(.borderless)
                             }
                         }
                     }
@@ -892,9 +898,12 @@ struct AnuxeveExplorePanel: View {
             for deadline in deadlines.sorted() {
                 do { try await clock.sleep(until: deadline, tolerance: .zero) } catch { return }
                 guard !Task.isCancelled else { return }
-                directoryRetirementTick = clock.now
+                let now = clock.now
+                directoryRetirementTick = now
+                trail = trail?.pruned(now)
             }
         }
+        .onChange(of: after) { _, cursor in if cursor.isEmpty { trail = nil } }
         .onChange(of: request) { _, latest in
             if let profileTap, profileTap.query != latest { self.profileTap = nil }
         }
@@ -911,6 +920,31 @@ struct AnuxeveExplorePanel: View {
             opened = false
         }
     }
+    @ViewBuilder private func pageActions(_ q: ExploreQuery, _ shown: AnuxeveDiscoveryPage?,
+                                          _ now: ContinuousClock.Instant) -> some View {
+        if !q.after.isEmpty {
+            searchAction("First page") { if browseKey == q { retireDirectory() } }
+        }
+        if trail?.previous(key: q.trailKey, current: q.after, at: now) != nil {
+            searchAction("Previous page") {
+                guard browseKey == q,
+                      let prior = trail?.previous(key: q.trailKey, current: q.after, at: ContinuousClock().now) else { return }
+                invalidateSelection()
+                trail = prior.cursor.isEmpty ? nil : prior; after = prior.cursor; browseRetry += 1
+            }
+        }
+        if let next = shown?.nextCursor {
+            searchAction("Next page") {
+                let pressed = ContinuousClock().now
+                guard browseKey == q, pageIdentity == q, let latest = page, latest.nextCursor == next,
+                      latest.isDisplayable(at: pressed) else { return }
+                trail = q.proofRevision != nil && latest.proof?.cursorVersion == 2 ?
+                    ExplorePageTrail.advance(trail, key: q.trailKey, current: q.after, next: next, at: pressed) : nil
+                invalidateSelection(); after = next; browseRetry += 1
+            }
+        }
+    }
+
     private func searchAction(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title).frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
@@ -924,14 +958,14 @@ struct AnuxeveExplorePanel: View {
             client.baseURL == session.api.baseURL && client.authToken?.isEmpty == false && client.authToken == session.api.authToken
     }
     private func resetExplore() {
-        settingsRead=UUID()
+        settingsRead=UUID(); trail=nil
         reviewedScope=nil;confirmed=nil;draft=nil;page=nil;pageIdentity=nil;pageError=nil
         error=nil;saveError=nil;unsupported=false;saveIntent=nil;supportsRegionFilter=false;supportsSaveProof=false
         profileTap=nil;profileError=nil;profileErrorQuery=nil
         query="";input="";after="";regionInput="";regionQuery=nil;requiresProof=false
     }
     private func retireDirectory(){
-        page=nil;pageIdentity=nil;pageError=nil;profileTap=nil;profileError=nil;profileErrorQuery=nil;after=""
+        browseRetry+=1;trail=nil;page=nil;pageIdentity=nil;pageError=nil;profileTap=nil;profileError=nil;profileErrorQuery=nil;after=""
     }
     private func load() async{
         let gen=session.sessionGeneration,client=session.api
@@ -943,13 +977,15 @@ struct AnuxeveExplorePanel: View {
             let r=try await client.anuxeveDiscoverySettings()
             guard current(gen,client),settingsRead==ticket,opened,scenePhase == .active else{return}
             let next=r?.preference
-            if confirmed != next{
+            let regionSupport = r?.canShareWorldwideRegion == true
+            let proofRequired = requiresProof || r?.resultProofVersion == 1
+            if confirmed != next || supportsRegionFilter != regionSupport || requiresProof != proofRequired {
                 retireDirectory()
-                if next?.visibility != "global"{regionInput="";regionQuery=nil}
+                if next?.visibility != "global" || !regionSupport { regionInput="";regionQuery=nil }
             }
-            confirmed=next;supportsRegionFilter=r?.canShareWorldwideRegion==true;supportsSaveProof=r?.saveOperationVersion==1
+            confirmed=next;supportsRegionFilter=regionSupport;supportsSaveProof=r?.saveOperationVersion==1
             error=nil;unsupported=r==nil;reviewedScope=scope
-            requiresProof=requiresProof || r?.resultProofVersion==1
+            requiresProof=proofRequired
         }catch{
             if current(gen,client),settingsRead==ticket,opened,scenePhase == .active{
                 confirmed=nil;supportsRegionFilter=false;supportsSaveProof=false;retireDirectory()
@@ -964,18 +1000,22 @@ struct AnuxeveExplorePanel: View {
         guard let request else{return}
         let client=session.api
         while current(request.epoch,client) && browseKey==request{
+            let fence = directoryFence
             var nextReadSeconds = 15
             do{
                 let result=try await client.anuxeveDiscover(scope:request.scope,query:request.text,after:request.after,inRegion:request.region,proofRevision:request.proofRevision)
-                guard current(request.epoch,client),browseKey==request else{return}
+                guard current(request.epoch,client),browseKey==request,directoryFence==fence else{return}
                 page=result;pageError=nil;pageIdentity=request
             }catch{
-                guard current(request.epoch,client),browseKey==request else{return}
+                guard current(request.epoch,client),browseKey==request,directoryFence==fence else{return}
                 page=nil
                 let failure = error as? PulseAPIClient.Failure
                 if failure?.status == 410, failure?.code == "discovery_cursor_unavailable", !request.after.isEmpty {
-                    after = ""
+                    retireDirectory()
                     return
+                }
+                if [401, 403, 409, 410].contains(failure?.status ?? 0) {
+                    directoryFence = UUID(); trail = nil; profileTap = nil
                 }
                 if failure?.status == 409 {
                     pageError="Discovery settings changed. Refresh settings before continuing."
@@ -1015,9 +1055,12 @@ struct AnuxeveExplorePanel: View {
         } catch {
             guard eligible() else { return }
             let refusal = error as? PulseAPIClient.Failure
+            if [401, 403, 409, 410].contains(refusal?.status ?? 0) {
+                directoryFence = UUID(); trail = nil; page = nil; pageIdentity = query
+            }
             if !query.after.isEmpty, refusal?.status == 410, refusal?.code == "discovery_cursor_unavailable" {
-                after = ""
-            } else if [403, 409].contains(refusal?.status ?? 0) {
+                retireDirectory()
+            } else if [401, 403, 409, 410].contains(refusal?.status ?? 0) {
                 page = nil; pageIdentity = query
                 pageError = "Discovery settings changed. Refresh settings before continuing."
             } else {
