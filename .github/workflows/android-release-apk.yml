@@ -1,5 +1,5 @@
 name: Android release APK
-run-name: Android offline demo release with APK metadata verification
+run-name: Android offline demo release with binary manifest checks
 
 on:
   workflow_dispatch:
@@ -53,23 +53,40 @@ jobs:
           "$tools/apksigner" verify --verbose "$apk" > _apk/signature.txt || fail 'APK signature verification failed'
           "$tools/aapt2" dump badging "$apk" > _apk/badging.txt || fail 'Could not read APK metadata'
           grep -E '^(package:|sdkVersion:|application:|application-label:|application-debuggable)' _apk/badging.txt || true
+          analyzer="$(command -v apkanalyzer || true)"
+          if [[ -z "$analyzer" ]]; then
+            analyzer="$(find "${ANDROID_HOME}/cmdline-tools" -type f -name apkanalyzer | sort -Vr | sed -n '1p')"
+          fi
+          test -x "$analyzer" || fail 'Android APK Analyzer is unavailable'
+          "$analyzer" manifest print "$apk" > "$RUNNER_TEMP/anuxeve-manifest.xml" || fail 'Could not decode the APK manifest'
+          python3 - "$RUNNER_TEMP/anuxeve-manifest.xml" "$OFFLINE_DEMO" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          xml_path, offline = sys.argv[1:]
+          root = ET.parse(xml_path).getroot()
+          attrs = "{http://schemas.android.com/apk/res/android}"
+          app = root.find("application")
+          if app is None or app.get(attrs + "debuggable", "false") != "false":
+              sys.exit("Debuggable or missing application manifest")
+          minimum = root.find("uses-sdk")
+          min_api = None if minimum is None else minimum.get(attrs + "minSdkVersion")
+          print(f"Verified manifest package={root.get('package')}; minimum API={min_api}")
+          if root.get("package") != ("app.pulse.chat.demo" if offline == "true" else "app.pulse.chat"):
+              sys.exit("APK package ID does not match the selected variant")
+          if offline == "true":
+              if min_api != "23":
+                  sys.exit(f"Expected offline minimum API 23, found {min_api!r}")
+              denied = {"android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"}
+              requested = {e.get(attrs + "name") for e in root if e.tag.startswith("uses-permission")}
+              if denied & requested:
+                  sys.exit("Offline APK declares a network or installer permission")
+          PY
           if [[ "$OFFLINE_DEMO" == true ]]; then
-            grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt || fail 'Offline package ID does not match'
-            grep -Fq "sdkVersion:'23'" _apk/badging.txt || fail 'Offline package minimum SDK does not match'
             grep -Eq "^(application-label:'Anuxeve Offline Demo'|application: label='Anuxeve Offline Demo')" _apk/badging.txt ||
               fail 'Offline application label does not match'
-            if grep -Eq "uses-permission(-sdk-[0-9]+)?: name='android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES)'" _apk/badging.txt; then
-              echo 'Offline demo unexpectedly has Internet or installer permission' >&2
-              exit 1
-            fi
             label=offline-demo
           else
-            grep -Fq "package: name='app.pulse.chat'" _apk/badging.txt
             label=connected
-          fi
-          if grep -q '^application-debuggable' _apk/badging.txt; then
-            echo 'Debuggable package is not a release APK' >&2
-            exit 1
           fi
           cp "$apk" "_apk/Anuxeve-$label-${GITHUB_SHA:0:8}-release.apk"
           printf '%s\n' "$GITHUB_SHA" > _apk/source-commit.txt
