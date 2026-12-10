@@ -565,6 +565,34 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(stranger,'POST','/reports/history',{owner:reporter.id},400);
     });
 
+    await t.test('rising public categories require five visible authors, use actual tags, and recheck a withdrawn open',async()=>{
+      const [reader,other,hidden,...writers]=await Promise.all([account('rising_reader'),account('rising_peer'),account('rising_private',true),
+        ...['one','two','three','four','five'].map(n=>account('rising_'+n))]);
+      const review=(who,p,want=200)=>call(who,'POST','/trends/review',p,want);
+      const seed={requestId:randomUUID(),language:'sw-ke'},choice={...seed,topic:'science'};
+      await request('POST',root+'/trends/review',{body:seed,expected:401});
+      const ids=[],bodies=['Buds opening on the north-facing stalk.','Five stones cooled at different rates.','The moon crossed the edge of the frame.','A shadow shifted across the dial.','Light split into narrow colored bands.'];
+      for(let i=0;i<4;i++)ids.push((await publish(writers[i],bodies[i],{topics:['science'],language:i%2?'sw-tz':'sw'})).id);
+      const privateRow=await publish(hidden,'A separate private-account entry.',{topics:['science'],language:'sw'});
+      const connections=await publish(writers[4],'Only my connections should see this.',{topics:['science'],language:'sw',audience:'connections'});
+      const untagged=await publish(writers[0],'science appears in this caption but the category is different.',{topics:['books'],language:'sw'});
+      assert.deepEqual((await review(reader,seed)).topics,[]);await review(reader,choice,404);
+      const last=await publish(writers[4],bodies[4],{topics:['science'],language:'sw'});ids.push(last.id);
+      const listed=await review(reader,seed);assert.equal(listed.viewerId,reader.id);assert.equal(listed.requestId,seed.requestId);
+      assert.deepEqual(listed.topics,[{topic:'science',label:'Science'}]);assert.deepEqual(listed.items,[]);assert.equal(listed.next,null);
+      assert.deepEqual(await call(other,'GET','/trends?language=sw-ke'),listed.topics);
+      const posts=await review(reader,choice);assert.deepEqual(posts.topics,listed.topics);assert.equal(posts.topic,'science');
+      assert.deepEqual(new Set(posts.items.map(p=>p.id)),new Set(ids));
+      for(const p of posts.items){assert.equal(p.audience,'public');assert.equal(p.kind,'post');assert.ok(p.topics.includes('science'));assert.equal(p.language.split('-')[0],'sw');}
+      assert.ok(!posts.items.some(p=>[privateRow.id,connections.id,untagged.id].includes(p.id)));
+      const detail=await review(reader,{...choice,openId:last.id});assert.deepEqual(rowIDs(detail),[last.id]);assert.equal(detail.next,null);
+      await review(reader,{...choice,openId:untagged.id},404);
+      assert.deepEqual((await review(other,{requestId:randomUUID(),language:'ga'})).topics,[]);
+      await call(writers[4],'PUT','/posts/'+last.id+'/restrict',undefined,204);
+      await review(reader,{...choice,openId:last.id},404);assert.deepEqual((await review(reader,seed)).topics,[]);
+      await review(other,{...seed,language:'invalid tag'},400);await review(other,{...seed,openId:last.id},400);
+    });
+
     await t.test('author controls bind to the exact owner and post; deleting a repost preserves its original', async () => {
       const owned=await publish(books,'First caption');
       const path='/posts/'+owned.id,editor=path+'/text?editor=1';

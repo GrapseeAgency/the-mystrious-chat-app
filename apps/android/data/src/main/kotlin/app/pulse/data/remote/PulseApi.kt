@@ -447,6 +447,12 @@ class PulseApi(
         }
     }
 
+    suspend fun reviewRisingUpdates(owner:String,r:app.pulse.protocol.UpdateTrendRequest):PulseResult<app.pulse.protocol.UpdateTrendPage>{
+        require(owner.isNotBlank() && r.valid())
+        return post("/api/v2/updates/trends/review",buildJsonObject{put("requestId",r.requestId);put("language",r.language);put("topic",r.topic);put("cursor",r.cursor);put("openId",r.openId)},noStore=true){raw->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateTrendPage.serializer(),raw).checked(owner,r)
+        }
+    }
     suspend fun searchPublicUpdates(owner:String,request:app.pulse.protocol.UpdateSearchRequest):PulseResult<app.pulse.protocol.UpdateSearchPage>{
         require(request.valid())
         return post("/api/v2/updates/search/review",buildJsonObject{

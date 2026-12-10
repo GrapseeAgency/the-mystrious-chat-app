@@ -413,6 +413,11 @@ public struct PulseAPIClient: Sendable {
         try? await journal.clear(owner:userId,gateway:baseURL,key:clientId)
         return receipt.id
     }
+    func reviewRisingUpdates(_ r:UpdateTrendRequest)async throws->UpdateTrendPage{
+        guard !userId.isEmpty,authToken?.isEmpty==false,r.valid else{throw Failure(kind:.validation,message:"Invalid public topic request.")}
+        let data=try await postRaw("/api/v2/updates/trends/review",body:["requestId":r.requestId,"language":r.language,"topic":r.topic,"cursor":r.cursor,"openId":r.openId],rejectsRedirects:true,noStore:true)
+        return try decoder.decode(UpdateTrendPage.self,from:data).checked(userId,r)
+    }
     func searchPublicUpdates(_ input:UpdateSearchRequest)async throws->UpdateSearchPage{
         guard input.valid,!userId.isEmpty,authToken?.isEmpty==false else{throw Failure(kind:.validation,message:"Open a signed-in search first.")}
         var r=URLRequest(url:url("/api/v2/updates/search/review"),cachePolicy:.reloadIgnoringLocalCacheData)

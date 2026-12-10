@@ -47,7 +47,8 @@ data class UpdateQuoteTarget(val quote:String,val original:String,val saved:Bool
 @Serializable data class UpdateNote(val id: String, val kind: String, val audience: String, val body: String,
     val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
     val originalUnavailable: Boolean = false, val media: List<UpdateAttachment> = emptyList(), val nodded: Boolean,
-    val saved: Boolean, val followedReply: UpdateReplyHint? = null, val parentId:String?=null)
+    val saved: Boolean, val followedReply: UpdateReplyHint? = null, val parentId:String?=null,
+    val language:String?=null,val topics:List<String> = emptyList())
 internal fun UpdateNote.allowedProjection():Boolean {
     fun mediaOK(items:List<UpdateAttachment>)=items.size<=8 && items.map{it.id}.distinct().size==items.size &&
         items.all{updateID.matches(it.id) && it.mime in setOf("image/jpeg","image/png","video/mp4")}

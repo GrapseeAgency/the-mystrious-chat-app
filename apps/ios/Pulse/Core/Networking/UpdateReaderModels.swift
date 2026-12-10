@@ -54,6 +54,7 @@ struct UpdateNote: Decodable, Identifiable {
     let id, kind, audience, body, createdAt: String
     let author: UpdateAuthor; let media: [UpdateAttachment]; let original: UpdateOriginal?
     let originalUnavailable: Bool; var nodded, saved: Bool; let followedReply: UpdateReplyHint?;let parentId:String?
+    let language:String?;let topics:[String]?
 }
 extension UpdateNote {
     var allowedProjection:Bool {

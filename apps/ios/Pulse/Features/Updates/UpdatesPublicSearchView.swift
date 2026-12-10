@@ -4,6 +4,7 @@ struct UpdatesPublicSearchView:View {
     @ObservedObject var session:PulseSession
     let onClose:()->Void
     @State private var draft="",opened=""
+    @State private var risingEpoch:UUID?
     @State private var submitted:UpdateSearchRequest?
     @State private var trail:[String]=[]
     @State private var page:UpdateSearchPage?
@@ -13,11 +14,14 @@ struct UpdatesPublicSearchView:View {
     @FocusState private var editing:Bool
     private var phrase:String{draft.trimmingCharacters(in:.whitespacesAndNewlines)}
     private var canSearch:Bool{(2...100).contains(phrase.unicodeScalars.count) && !phrase.unicodeScalars.contains(where:{$0.value==0})}
-    var body:some View{NavigationStack{List{
+    var body:some View{Group{if let epoch=risingEpoch{UpdatesRisingTopicsView(session:session,epoch:epoch,back:{risingEpoch=nil}).id(epoch)}else{searchBody}}}
+    private var searchBody:some View{NavigationStack{List{
         Section{
             TextField("Words or a phrase",text:$draft).focused($editing).submitLabel(.search).autocorrectionDisabled()
                 .onSubmit{start()}.onChange(of:draft){_,_ in clear()}
             Button("Search"){start()}.disabled(!canSearch || busy)
+            if submitted==nil{Button("Browse rising public topics"){let epoch=session.sessionGeneration
+                guard session.ownsForegroundSignIn(session.api,epoch:epoch) else{return};editing=false;clear();risingEpoch=epoch}}
         }footer:{Text("Find public posts and quotes from the past 90 days. Your searches aren’t saved here.")}
         if busy{ProgressView().accessibilityLabel("Checking public updates")}
         if let error{Text(error).foregroundStyle(.secondary)}

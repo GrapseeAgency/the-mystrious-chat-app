@@ -56,6 +56,24 @@ func (s *server) updatesSearch(w http.ResponseWriter, r *http.Request) error {
 
 // Topic trends are counts of distinct eligible public authors, never raw likes
 // or private posts. Require minimum support and acceleration over the daily baseline.
+const updatesRisingTopicScope = `WITH recent_docs AS (
+  SELECT p.id,p.seq,p.author_id,p.created_at FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
+  WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
+   AND p.created_at>now()-interval '30 hours' AND
+   ($2='' OR split_part(p.language,'-',1)=split_part($2,'-',1))
+   AND ` + updatesDiscoveryEligible + ` ORDER BY p.seq DESC LIMIT 3000
+ ), topic_counts AS (
+  SELECT pt.topic,count(DISTINCT d.author_id) FILTER(WHERE d.created_at>now()-interval '6 hours') AS active,
+   count(DISTINCT d.author_id) FILTER(WHERE d.created_at<=now()-interval '6 hours') AS earlier
+  FROM recent_docs d JOIN update_post_topics pt ON pt.post_id=d.id GROUP BY pt.topic
+ ), picked AS (
+  SELECT t.slug,t.label,tc.active,(tc.active::double precision+1)/(tc.earlier/4.0+2) AS acceleration
+  FROM topic_counts tc JOIN update_topics t ON t.slug=tc.topic AND t.enabled
+  WHERE tc.active>=5 AND tc.active>tc.earlier/4.0 ORDER BY acceleration DESC,tc.active DESC,t.slug LIMIT 15
+ )`
+
+const updatesRisingTopicList = ` SELECT coalesce(jsonb_agg(jsonb_build_object('topic',slug,'label',label) ORDER BY acceleration DESC,active DESC,slug),'[]'::jsonb) FROM picked`
+
 func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
 	owner, err := s.updatesActor(w, r)
 	if err != nil {
@@ -69,21 +87,7 @@ func (s *server) updatesTrends(w http.ResponseWriter, r *http.Request) error {
 		if err := s.throttle(r.Context(), "updates-trends", owner, 12, time.Minute); err != nil {
 			return err
 		}
-		return s.updatesResponse(w, r, owner, `WITH recent_docs AS (
-  SELECT p.id,p.author_id,p.created_at FROM update_posts p JOIN accounts a ON a.id=p.author_id AND NOT a.private_account
-  WHERE p.audience='public' AND p.kind='post' AND p.deleted_at IS NULL AND p.held_at IS NULL
-   AND p.created_at>now()-interval '30 hours' AND
-   ($2='' OR split_part(p.language,'-',1)=split_part($2,'-',1))
-   AND `+updatesDiscoveryEligible+` ORDER BY p.seq DESC LIMIT 3000
- ), topic_counts AS (
-  SELECT pt.topic,count(DISTINCT d.author_id) FILTER(WHERE d.created_at>now()-interval '6 hours') AS active,
-   count(DISTINCT d.author_id) FILTER(WHERE d.created_at<=now()-interval '6 hours') AS earlier
-  FROM recent_docs d JOIN update_post_topics pt ON pt.post_id=d.id GROUP BY pt.topic
- ), picked AS (
-  SELECT t.slug,t.label,tc.active,(tc.active::double precision+1)/(tc.earlier/4.0+2) AS acceleration
-  FROM topic_counts tc JOIN update_topics t ON t.slug=tc.topic AND t.enabled
-  WHERE tc.active>=5 AND tc.active>tc.earlier/4.0 ORDER BY acceleration DESC,tc.active DESC,t.slug LIMIT 15
- ) SELECT coalesce(jsonb_agg(jsonb_build_object('topic',slug,'label',label) ORDER BY acceleration DESC,active DESC,slug),'[]'::jsonb) FROM picked`, lang)
+		return s.updatesResponse(w, r, owner, updatesRisingTopicScope+updatesRisingTopicList, lang)
 	})
 }
 

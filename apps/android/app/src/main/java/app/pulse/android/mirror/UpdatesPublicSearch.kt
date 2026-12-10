@@ -27,6 +27,7 @@ import java.util.UUID
 @Composable
 internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
     val scope=rememberCoroutineScope();val keyboard=LocalSoftwareKeyboardController.current
+    var showingTopics by remember(reader){mutableStateOf(false)}
     var draft by remember{mutableStateOf("")};var submitted by remember{mutableStateOf<UpdateSearchRequest?>(null)}
     var trail by remember{mutableStateOf(emptyList<String>())};var opened by remember{mutableStateOf("")}
     var page by remember{mutableStateOf<UpdateSearchPage?>(null)};var error by remember{mutableStateOf<String?>(null)}
@@ -53,6 +54,7 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
         if(!request.valid())return
         keyboard?.hide();fetch(request,emptyList())
     }
+    if(showingTopics){UpdatesRisingTopics(reader,onBack={showingTopics=false});return}
     LaunchedEffect(page,generation){
         if(page==null)return@LaunchedEffect
         delay(60_000);page=null;error="This view has expired. Refresh to recheck access."
@@ -69,7 +71,7 @@ internal fun UpdatesPublicSearch(reader:PulseRepository,onClose:()->Unit) {
             if(busy)LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
             error?.let{Text(it,style=MaterialTheme.typography.bodySmall)}
             val intent=submitted
-            if(intent==null){Text("Find public posts and quotes from the past 90 days. Your searches aren’t saved here.",style=MaterialTheme.typography.bodyMedium)}
+            if(intent==null){TextButton(onClick={keyboard?.hide();clear();showingTopics=true}){Text("Browse rising public topics")};Text("Find public posts and quotes from the past 90 days. Your searches aren’t saved here.",style=MaterialTheme.typography.bodyMedium)}
             else if(opened.isNotEmpty()){
                 TextButton(onClick={fetch(intent,trail)}){Text("Back to results")}
                 val note=page?.items?.singleOrNull()

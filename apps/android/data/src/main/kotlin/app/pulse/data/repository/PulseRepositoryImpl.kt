@@ -11591,6 +11591,7 @@ class PulseRepositoryImpl constructor(
                 else Result.failure(IllegalStateException("Profile posts are unavailable on this gateway."))
             override suspend fun updatesWaiting(head:String) = use { it.updatesWaiting(owner,head) }
             override suspend fun markUpdate(post: String, signal: app.pulse.protocol.UpdateSignal, enabled: Boolean): Result<Unit> = use { it.markUpdate(owner, post, signal, enabled) }
+            override suspend fun reviewRisingUpdates(request:app.pulse.protocol.UpdateTrendRequest)=use{it.reviewRisingUpdates(owner,request)}
             override suspend fun searchPublicUpdates(request:app.pulse.protocol.UpdateSearchRequest)=use{it.searchPublicUpdates(owner,request)}
             override suspend fun readUpdateManaged(kind:app.pulse.protocol.UpdateRelationKind,after:String?,revision:Long?)=use{it.readUpdateManaged(owner,kind,after,revision)}
             override suspend fun removeUpdateManaged(kind:app.pulse.protocol.UpdateRelationKind,page:app.pulse.protocol.UpdateManagedPage,entry:app.pulse.protocol.UpdateManagedAccount)=use{it.removeUpdateManaged(owner,kind,page,entry)}
