@@ -1,5 +1,5 @@
 name: Android release APK
-run-name: Android offline demo release after application compiler fixes
+run-name: Android offline demo release with APK metadata verification
 
 on:
   workflow_dispatch:
@@ -45,17 +45,20 @@ jobs:
         run: |
           set -euo pipefail
           apk=app/build/outputs/apk/release/app-release.apk
-          test -s "$apk"
-          tools="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          test -x "$tools/apksigner" && test -x "$tools/aapt2"
+          fail() { echo "::error::$*"; exit 1; }
+          test -s "$apk" || fail "Missing APK at $apk"
+          tools="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -Vr | while IFS= read -r dir; do if [[ -x "$dir/apksigner" && -x "$dir/aapt2" ]]; then printf '%s\n' "$dir"; fi; done | sed -n '1p')"
+          test -n "$tools" || fail 'Android Build Tools are unavailable'
           mkdir -p _apk
-          "$tools/apksigner" verify --verbose "$apk" > _apk/signature.txt
-          "$tools/aapt2" dump badging "$apk" > _apk/badging.txt
+          "$tools/apksigner" verify --verbose "$apk" > _apk/signature.txt || fail 'APK signature verification failed'
+          "$tools/aapt2" dump badging "$apk" > _apk/badging.txt || fail 'Could not read APK metadata'
+          grep -E '^(package:|sdkVersion:|application:|application-label:|application-debuggable)' _apk/badging.txt || true
           if [[ "$OFFLINE_DEMO" == true ]]; then
-            grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt
-            grep -Fq "sdkVersion:'23'" _apk/badging.txt
-            grep -Fq "application-label:'Anuxeve Offline Demo'" _apk/badging.txt
-            if grep -Eq "uses-permission: name='android.permission.(INTERNET|REQUEST_INSTALL_PACKAGES)'" _apk/badging.txt; then
+            grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt || fail 'Offline package ID does not match'
+            grep -Fq "sdkVersion:'23'" _apk/badging.txt || fail 'Offline package minimum SDK does not match'
+            grep -Eq "^(application-label:'Anuxeve Offline Demo'|application: label='Anuxeve Offline Demo')" _apk/badging.txt ||
+              fail 'Offline application label does not match'
+            if grep -Eq "uses-permission(-sdk-[0-9]+)?: name='android\.permission\.(INTERNET|REQUEST_INSTALL_PACKAGES)'" _apk/badging.txt; then
               echo 'Offline demo unexpectedly has Internet or installer permission' >&2
               exit 1
             fi
