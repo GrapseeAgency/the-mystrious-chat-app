@@ -574,7 +574,20 @@ fun PulseTheme(
     val chatUnmetered=app.pulse.ui.media.rememberChatUnmetered(chatPhotoDownload=="unmetered")
     val systemContrast=rememberPulseSystemHighContrast()
     val highContrast=raisedContrast||systemContrast
-    val baseScheme=if(darkTheme)darkScheme(uiTheme) else lightScheme(uiTheme)
+    val originalScheme=if(darkTheme)darkScheme(uiTheme) else lightScheme(uiTheme)
+    val controls=uiTheme.seasonControls(darkTheme,highContrast)
+    val baseScheme=if(controls==null)originalScheme else with(originalScheme){
+        val detailFill=lerp(surface,controls.detail,if(darkTheme).20f else .15f)
+        val dangerFill=if(darkTheme) Color(0xFF49252D) else Color(0xFFFFE3E7)
+        copy(primary=controls.action,onPrimary=pulseInkOnAccent(controls.action),
+            secondary=controls.alternate,onSecondary=pulseInkOnAccent(controls.alternate),
+            tertiary=controls.detail,onTertiary=pulseInkOnAccent(controls.detail),
+            tertiaryContainer=detailFill,onTertiaryContainer=pulseInkOnAccent(detailFill),
+            error=controls.danger,onError=pulseInkOnAccent(controls.danger),
+            errorContainer=dangerFill,onErrorContainer=pulseInkOnAccent(dangerFill),
+            inversePrimary=uiTheme.seasonControls(inverseSurface.luminance()<.5f,highContrast)?.action ?: inversePrimary,
+            surfaceTint=controls.action)
+    }
     val scheme=if(highContrast)baseScheme.copy(
         onSurface=pulseInkOnAccent(baseScheme.surface),
         onSurfaceVariant=pulseInkOnAccent(baseScheme.surfaceVariant),

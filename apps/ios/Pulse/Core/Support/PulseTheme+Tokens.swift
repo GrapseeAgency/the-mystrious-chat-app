@@ -326,6 +326,7 @@ extension PulseTheme {
     static var accent: Color { accent(for: activeUiTheme) }
 
     static func accent(for id: PulseUiThemeId) -> Color {
+        if let color=PulseSeasonControl.color(.action,for:id){return color}
         let light = PulseUiTheme.tokens(for: id, dark: false).accent
         let dark = PulseUiTheme.tokens(for: id, dark: true).accent
         return adaptive(light.color, dark.color)
@@ -335,6 +336,7 @@ extension PulseTheme {
     /// zinc-400, dynamic pink, aero indigo) - adaptive like accent.
     static var accent2: Color {
         let id = activeUiTheme
+        if let color=PulseSeasonControl.color(.alternate,for:id){return color}
         let light = PulseUiTheme.tokens(for: id, dark: false).accent2
         let dark = PulseUiTheme.tokens(for: id, dark: true).accent2
         return adaptive(light.color, dark.color)
@@ -1009,6 +1011,44 @@ extension PulseUiThemeId {
     }
 
     var appearanceTitle: String { seasonalAppearance?.title ?? PulseUiTheme.meta(for: self).label }
+    var appearanceDetail:String {
+        switch self {
+        case .glass:return "Copper and crimson maple leaves above a ground of dark amber and maple keys."
+        case .sakura:return "Yoshino blossoms cross the upper edge; a petal reflection rests in the water below."
+        case .birch:return "Fine silver-birch leaves meet a strip of pale, marked bark and soft sage."
+        case .winter:return "An ice-blue bough gives way to a low bank of snow, with a hint of winter berry."
+        default:return PulseUiTheme.meta(for:self).detail
+        }
+    }
+}
+
+/// These are label/control inks, not identity, media, or artwork colors. Preserve at least
+/// the normal 4.5:1 text threshold against the season's own native panels in either scheme.
+enum PulseSeasonControl {
+    enum Role { case action,alternate,detail,danger }
+    static func color(_ role:Role,for theme:PulseUiThemeId)->Color? {
+        let day:(Int,Int,Int),night:(Int,Int,Int)
+        switch theme {
+        case .glass:day=(0x77401D,0x873823,0x4B552E);night=(0xFFBD75,0xF2A489,0xCBD69F)
+        case .sakura:day=(0x793554,0x70415F,0x315E52);night=(0xF4AFCE,0xD8AECF,0xACD5BB)
+        case .birch:day=(0x355D4E,0x37596D,0x6F4864);night=(0xB7DEC9,0xB5D6E6,0xD8B3CD)
+        case .winter:day=(0x345770,0x515577,0x784256);night=(0xB6D9F2,0xC1C9ED,0xEBB9C9)
+        default:return nil
+        }
+        return Color(UIColor { traits in
+            let dark=traits.userInterfaceStyle == .dark
+            let raised=traits.accessibilityContrast == .high || UserDefaults.standard.bool(forKey:PulsePrefs.raisedContrastKey)
+            let pair=dark ? night:day
+            let rgb:Int
+            switch role {case .action:rgb=pair.0;case .alternate:rgb=pair.1;case .detail:rgb=pair.2;
+            case .danger:rgb=dark ? 0xFFABB7:0x942B40}
+            func channel(_ bits:Int)->CGFloat{
+                let v=CGFloat(bits & 255)/255
+                return raised ? (dark ? v+(1-v)*0.32 : v*0.68):v
+            }
+            return UIColor(red:channel(rgb >> 16),green:channel(rgb >> 8),blue:channel(rgb),alpha:1)
+        })
+    }
 }
 
 private struct PulseBotanicalThemeKey: EnvironmentKey {

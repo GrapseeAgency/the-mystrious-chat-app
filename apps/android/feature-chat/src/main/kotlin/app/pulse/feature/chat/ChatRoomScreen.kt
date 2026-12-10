@@ -3114,7 +3114,7 @@ internal fun ConvThemeSheet(
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState()) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 26.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(PulseIcons.Palette, contentDescription = null, tint = PulsePalette.Emerald, modifier = Modifier.size(18.dp))
+                Icon(PulseIcons.Palette, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text("Chat theme", fontSize = 17.sp, fontWeight = FontWeight.Bold)
             }
@@ -3170,7 +3170,7 @@ internal fun ConvThemeSheet(
                                 )
                                 .then(
                                     if (selected) {
-                                        Modifier.border(2.dp, PulsePalette.Emerald, RoundedCornerShape(12.dp))
+                                        Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
                                     } else {
                                         Modifier
                                     },
@@ -3178,11 +3178,11 @@ internal fun ConvThemeSheet(
                             contentAlignment = Alignment.Center,
                         ) {
                             if (selected) {
-                                Icon(PulseIcons.Check, contentDescription = "Selected", tint = PulsePalette.Emerald, modifier = Modifier.size(16.dp))
+                                Icon(PulseIcons.Check, contentDescription = "Selected", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
                             }
                         }
                         Spacer(Modifier.height(4.dp))
-                        Text(name, fontSize = 10.sp, color = if (selected) PulsePalette.Emerald else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(name, fontSize = 10.sp, color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -3203,7 +3203,7 @@ internal fun ConvThemeSheet(
                         .size(40.dp)
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-                        .then(if (noTint) Modifier.border(2.dp, PulsePalette.Emerald, CircleShape) else Modifier)
+                        .then(if (noTint) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier)
                         .clickable(enabled = enabled) { apply(current?.copy(tint = null)) },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3216,7 +3216,7 @@ internal fun ConvThemeSheet(
                             .size(40.dp)
                             .clip(CircleShape)
                             .background(convTintSwatch(tint))
-                            .then(if (selected) Modifier.border(2.dp, PulsePalette.Emerald, CircleShape) else Modifier)
+                            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier)
                             .clickable(enabled = enabled) { apply(ConvTheme(effectiveWallpaper, tint)) },
                         contentAlignment = Alignment.Center,
                     ) {

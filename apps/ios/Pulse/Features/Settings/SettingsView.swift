@@ -468,7 +468,7 @@ struct SettingsView: View {
                 Text("App theme")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
-                Text(PulseUiTheme.meta(for: prefs.uiTheme).detail)
+                Text(prefs.uiTheme.appearanceDetail)
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
                     .fixedSize(horizontal: false, vertical: true)
@@ -623,7 +623,7 @@ struct SettingsView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(label) theme. \(themeMeta.detail)")
+        .accessibilityLabel("\(label) theme. \(themeMeta.id.appearanceDetail)")
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 

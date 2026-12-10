@@ -8,6 +8,7 @@ package app.pulse.feature.settings
 // first), quiet hours is a local pulse.settings.v1 parity feature,
 // drafts/outbox/footprint/probe are live reads of real state.
 // ─────────────────────────────────────────────────────────────
+import app.pulse.ui.appearanceDetail
 import app.pulse.ui.media.ChatLocationPrivacy
 import app.pulse.domain.notify.MessageAlertStyle
 import app.pulse.domain.notify.MessageSoundPack
@@ -631,7 +632,7 @@ fun AppearanceSection(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVie
                     Column(Modifier.weight(1f)) {
                         Text(displayThemeName(theme), color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.SemiBold)
                         if (selected) {
-                            Text(theme.detail, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                            Text(theme.appearanceDetail, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
                         }
                     }
                     RadioButton(selected = selected, onClick = null)

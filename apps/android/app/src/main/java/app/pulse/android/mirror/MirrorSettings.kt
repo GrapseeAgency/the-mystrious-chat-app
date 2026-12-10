@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import app.pulse.ui.appearanceDetail
 import app.pulse.ui.VoiceAccessSettings
 import app.pulse.ui.media.ChatLocationPrivacy
 import app.pulse.domain.notify.MessageAlertStyle
@@ -1354,7 +1355,7 @@ private val UI_THEMES = app.pulse.ui.PulseUiTheme.entries.map { theme ->
     Triple(theme.id, themeDisplayName(theme), glyph)
 }
 
-private val THEME_DETAIL = app.pulse.ui.PulseUiTheme.entries.associate { it.id to it.detail }
+private val THEME_DETAIL = app.pulse.ui.PulseUiTheme.entries.associate { it.id to it.appearanceDetail }
 
 private val NAV_STYLES: List<Pair<PulseNavStyle, Triple<String, String, String>>> = listOf(
     PulseNavStyle.CAPSULE to Triple("Floating Capsule", "LComponent", "bottom"),

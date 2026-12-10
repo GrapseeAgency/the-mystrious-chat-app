@@ -37,6 +37,38 @@ fun pulseSeasonArt(theme: PulseUiTheme): PulseSeasonArt? = when (theme) {
     else -> null
 }
 
+/** Action inks are distinct from artwork swatches: a color light enough to depict maple
+ * on a dark branch is not necessarily readable as button text on light paper. */
+internal data class SeasonControls(val action:Color,val alternate:Color,val detail:Color,val danger:Color)
+internal fun PulseUiTheme.seasonControls(dark:Boolean,raised:Boolean=false):SeasonControls? {
+    fun ink(hex:Long):Color {
+        val c=Color(hex)
+        if(!raised) return c
+        fun channel(x:Float)=if(dark) x+(1f-x)*.32f else x*.68f
+        return Color(channel(c.red),channel(c.green),channel(c.blue),1f)
+    }
+    val danger=ink(if(dark) 0xFFFFABB7 else 0xFF942B40)
+    return when(this) {
+        PulseUiTheme.GLASS -> if(dark) SeasonControls(ink(0xFFFFBD75),ink(0xFFF2A489),ink(0xFFCBD69F),danger)
+            else SeasonControls(ink(0xFF77401D),ink(0xFF873823),ink(0xFF4B552E),danger)
+        PulseUiTheme.SAKURA -> if(dark) SeasonControls(ink(0xFFF4AFCE),ink(0xFFD8AECF),ink(0xFFACD5BB),danger)
+            else SeasonControls(ink(0xFF793554),ink(0xFF70415F),ink(0xFF315E52),danger)
+        PulseUiTheme.BIRCH -> if(dark) SeasonControls(ink(0xFFB7DEC9),ink(0xFFB5D6E6),ink(0xFFD8B3CD),danger)
+            else SeasonControls(ink(0xFF355D4E),ink(0xFF37596D),ink(0xFF6F4864),danger)
+        PulseUiTheme.WINTER -> if(dark) SeasonControls(ink(0xFFB6D9F2),ink(0xFFC1C9ED),ink(0xFFEBB9C9),danger)
+            else SeasonControls(ink(0xFF345770),ink(0xFF515577),ink(0xFF784256),danger)
+        else -> null
+    }
+}
+
+val PulseUiTheme.appearanceDetail:String get()=when(this) {
+    PulseUiTheme.GLASS -> "Copper and crimson maple leaves above a ground of dark amber and maple keys."
+    PulseUiTheme.SAKURA -> "Yoshino blossoms cross the upper edge; a petal reflection rests in the water below."
+    PulseUiTheme.BIRCH -> "Fine silver-birch leaves meet a strip of pale, marked bark and soft sage."
+    PulseUiTheme.WINTER -> "An ice-blue bough gives way to a low bank of snow, with a hint of winter berry."
+    else -> detail
+}
+
 /** Both the live native backdrop and the chooser use these exact scene mounts. No timer,
  * web layer or hit target; Increase Contrast doesn't decode or draw decorative plates. */
 @Composable

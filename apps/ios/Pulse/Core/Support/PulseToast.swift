@@ -30,6 +30,14 @@ public final class ToastCenter: ObservableObject {
 /// Hit-testing disabled so toasts never block the controls beneath them.
 struct ToastHostView: View {
     @ObservedObject var center: ToastCenter
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.accessibilityReduceTransparency) private var opaque
+    @Environment(\.accessibilityReduceMotion) private var systemStill
+    @Environment(\.pulseAnimationIntensity) private var intensity
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 0) {
@@ -42,19 +50,26 @@ struct ToastHostView: View {
                         .multilineTextAlignment(.center)
                 } icon: {
                     Image(systemName: "info.circle.fill")
-                        .foregroundStyle(PulseTheme.accent)
+                        .foregroundStyle(PulseSeasonControl.color(.detail,for:theme) ?? PulseTheme.accent)
+                        .accessibilityHidden(true)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 11)
                 .frame(maxWidth: 340)
-                .background(
-                    Capsule()
-                        .fill(.ultraThinMaterial)
-                        .overlay(Capsule().strokeBorder(PulseTheme.hairlineStrong, lineWidth: 1)),
-                )
+                .background {
+                    let plate=RoundedRectangle(cornerRadius:typeSize.isAccessibilitySize ? 16 : 24,style:.continuous)
+                    if raised || contrast == .increased || opaque {
+                        plate.fill(theme.seasonalAppearance == nil ? Color(.secondarySystemBackground) : PulseUiTheme.tokens(for:theme,dark:scheme == .dark).pageBg.color)
+                        plate.strokeBorder(PulseContrast.outline(PulseTheme.hairlineStrong),lineWidth:1.5)
+                    } else {
+                        plate.fill(PulseTheme.readingSeasonMaterial(.ultraThinMaterial))
+                        plate.strokeBorder(PulseTheme.hairlineStrong,lineWidth:1)
+                    }
+                }
+                .accessibilityElement(children:.combine)
                 .shadow(color: .black.opacity(0.16), radius: 14, y: 6)
                 .padding(.bottom, 110)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .transition(systemStill || intensity != .standard || PulseMotion.reduceMotion ? .opacity : .move(edge:.bottom).combined(with:.opacity))
             }
         }
         .allowsHitTesting(false)

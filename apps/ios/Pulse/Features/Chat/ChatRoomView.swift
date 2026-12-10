@@ -7825,6 +7825,8 @@ struct ConvThemeSheet: View {
     @ObservedObject var prefs: PulsePrefs
     var presentationCurrent:()->Bool = { true }
     @Environment(\.scenePhase) private var themePhase
+    @Environment(\.colorScheme) private var themeScheme
+    @Environment(\.pulseBotanicalTheme) private var themeIdentity
     @State private var reviewed: PulseRoomThemeState?
     @State private var reviewedScope: ThemeScope?
     @State private var hasUnconfirmed = false
@@ -7862,7 +7864,8 @@ struct ConvThemeSheet: View {
                         .disabled(busy || reviewed == nil)
                     }
                     if let issue {
-                        Text(issue).font(.footnote).foregroundStyle(PulseTheme.amber600)
+                        Label(issue,systemImage:"exclamationmark.circle").font(.footnote)
+                            .foregroundStyle(PulseSeasonControl.color(.danger,for:themeIdentity) ?? PulseTheme.amber600)
                         Button("Refresh current choice", action: refresh).disabled(busy)
                     }
                     VStack(alignment: .leading, spacing: 8) {
@@ -8037,29 +8040,31 @@ struct ConvThemeSheet: View {
             VStack(spacing: 5) {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(
-                        token.wash(dark: false).map { AnyShapeStyle($0) }
+                        token.wash(dark: themeScheme == .dark).map { AnyShapeStyle($0) }
                             ?? AnyShapeStyle(Color(.secondarySystemBackground)),
                     )
                     .frame(height: 54)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(selected ? PulseTheme.emberGlowTop : PulseTheme.hairlineStrong, lineWidth: selected ? 2 : 1),
+                            .strokeBorder(selected ? PulseTheme.accent(for:themeIdentity) : PulseTheme.hairlineStrong, lineWidth: selected ? 2 : 1),
                     )
                     .overlay(alignment: .topTrailing) {
                         if isOverride {
                             Circle()
-                                .fill(PulseTheme.emberGlowTop)
+                                .fill(PulseTheme.accent(for:themeIdentity))
                                 .frame(width: 6, height: 6)
                                 .padding(4)
                         }
                     }
                 Text(token.rawValue.capitalized)
                     .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(selected ? PulseTheme.emberGlowTop : PulseTheme.textSecondary)
+                    .foregroundStyle(selected ? PulseTheme.accent(for:themeIdentity) : PulseTheme.textSecondary)
             }
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(token.rawValue.capitalized) wallpaper")
+        .accessibilityValue(selected ? (isOverride ? "Selected for this chat" : "Using appearance default") : "Not selected")
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .disabled(!canChange)
     }
 
@@ -8080,9 +8085,16 @@ struct ConvThemeSheet: View {
                 .overlay(
                     Circle().strokeBorder(selected ? Color.primary : Color.clear, lineWidth: 2).padding(2),
                 )
+                .overlay {
+                    if selected { Image(systemName:"checkmark").font(.system(size:10,weight:.bold))
+                        .foregroundStyle(.white).frame(width:16,height:16).background(Circle().fill(Color.black.opacity(0.82)))
+                        .accessibilityHidden(true) }
+                }
+                .frame(minWidth:44,minHeight:44).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(tint.capitalized) tint")
+        .accessibilityAddTraits(selected ? .isSelected : [])
         .disabled(!canChange)
     }
 }
