@@ -757,47 +757,66 @@ private struct UpdateDiscussionSheet:View{
     @ObservedObject var session:PulseSession
     let root:String,onReply:()->Void,onManage:(UpdateNote)->Void
     @Environment(\.dismiss) var dismiss
-    @State private var rows:[UpdateNote]=[]
-    @State private var next:String?
-    @State private var busy=false
-    @State private var ready=false
+    @State private var order=UpdateReplyOrder.latest
+    @State private var history:[String]=[]
+    @State private var refresh=UUID()
+    @State private var result:UpdateThreadPage?
     @State private var message:String?
-    @State private var job:Task<Void,Never>?
-    var body:some View{NavigationStack{
-        List{
-            if let message{Text(message);Button("Retry"){load(next)}}
-            if busy{ProgressView()}
-            if ready && rows.isEmpty && message==nil{Text("No replies yet.")}
-            ForEach(rows){note in VStack(alignment:.leading){
+    @State private var busy=true
+    private var cursor:String{history.last ?? ""}
+    private var key:String{root+":"+order.rawValue+":"+cursor+":"+refresh.uuidString}
+    private var verifiedPage:UpdateThreadPage?{
+        guard let p=result,p.viewerId==session.api.userId,p.rootId==root,p.order==order.rawValue,p.requestedCursor==cursor,
+              session.ownsForegroundSignIn(session.api,epoch:session.sessionGeneration) else{return nil}
+        return p
+    }
+    private func clear(){result=nil;message=nil;busy=true}
+    private func first(){clear();history=[];refresh=UUID()}
+    var body:some View{NavigationStack{List{
+        Picker("Reply order",selection:Binding(get:{order},set:{value in if order != value{clear();order=value;history=[];refresh=UUID()}})){
+            ForEach(UpdateReplyOrder.allCases){o in Text(o.label).tag(o)}
+        }.pickerStyle(.segmented)
+        if order == .relevant{Text("Thread author first, then people you follow, then your replies. Newest first in each group.").font(.footnote).foregroundStyle(.secondary)}
+        if busy{ProgressView().accessibilityLabel("Loading replies")}
+        if let message{Text(message);Button("Open first page"){first()}}
+        if let page=verifiedPage {
+            Section{Text("In reply to "+page.parent.author.name).fontWeight(.semibold)
+                if !page.parent.body.isEmpty{Text(page.parent.body+(page.parent.hasMore ? "…" : "")).font(.subheadline)}
+            }
+            if page.items.isEmpty{Text("No replies you can see on this page.")}
+            ForEach(page.items){note in VStack(alignment:.leading){
                 HStack{UpdateAvatar(session:session,author:note.author);Text(note.author.name).fontWeight(.bold)}
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
                 if note.author.id==session.api.userId{Button("Manage your reply"){onManage(note)}}
             }}
-            if let next{Button("Older replies"){load(next)}.disabled(busy)}
-        }.navigationTitle("Replies").toolbar{
-            ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}}
-            ToolbarItem(placement:.confirmationAction){Button("Reply",action:onReply)}
         }
-    }.task(id:root){load(nil)}.onDisappear{job?.cancel()}}
-    private func load(_ before:String?){
-        guard !busy else{return}
-        let client=session.api,epoch=session.sessionGeneration
+        HStack{
+            if !history.isEmpty{Button("Previous"){clear();history.removeLast()}.buttonStyle(.borderless)}
+            Spacer();Button("Refresh"){clear();refresh=UUID()}.buttonStyle(.borderless);Spacer()
+            if let next=verifiedPage?.next{Button("Next"){clear();history.append(next)}.buttonStyle(.borderless)}
+        }.disabled(busy)
+    }.navigationTitle("Replies").toolbar{
+        ToolbarItem(placement:.cancellationAction){Button("Close"){dismiss()}}
+        ToolbarItem(placement:.confirmationAction){Button("Reply",action:onReply).disabled(verifiedPage==nil)}
+    }}.task(id:key){
+        let client=session.api,epoch=session.sessionGeneration,expected=key
         guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-        busy=true; message=nil
-        job=Task{@MainActor in
-            defer{busy=false}
-            do{let p=try await client.updateDiscussion(root:root,before:before)
-                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-                var seen=Set(rows.map(\.id)); rows=before == nil ? p.items : rows+p.items.filter{seen.insert($0.id).inserted}
-                next=p.nextBefore;ready=true
-            }catch{
-                guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
-                if [401,403,404,410].contains((error as? PulseAPIClient.Failure)?.status ?? 0){rows=[];next=nil}
-                message="Replies are unavailable."
+        clear()
+        do{let page=try await client.readUpdateThread(UpdateThreadWindow(root:root,order:order,cursor:cursor))
+            guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+            result=page;busy=false
+        }catch{
+            guard !Task.isCancelled,key==expected,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+            result=nil;busy=false
+            switch (error as? PulseAPIClient.Failure)?.status{
+            case 404:message="This discussion is no longer available."
+            case 409:message="This reply page changed. Open its first page again."
+            case 429:message="Too many requests. Wait a minute before refreshing."
+            default:message="Replies are unavailable. No saved copy is shown."
             }
         }
-    }
+    }}
 }
 private enum UpdateOwnerConfirm {case reload,restrict,delete,discard}
 private struct UpdateOwnerSheet:View{

@@ -1,7 +1,6 @@
 package main
 
 import (
-	"crypto/hmac"
 	"database/sql"
 	"encoding/json"
 	"net/http"
@@ -53,34 +52,12 @@ type updatesSearchRequest struct {
 	Cursor  string `json:"cursor"`
 	Open    string `json:"openId"`
 }
-type updatesSearchPoint struct {
-	created int64
-	rank    int
-	seq     int64
-}
 
-func (s *server) searchPageToken(viewer string, req updatesSearchRequest, p updatesSearchPoint) string {
-	stamp := strconv.FormatInt(p.created, 10)
-	rank := strconv.Itoa(p.rank)
-	seq := strconv.FormatInt(p.seq, 10)
-	return strings.Join([]string{"s1", stamp, rank, seq, s.digest("updates-public-search-v1", viewer, req.Query, req.Request, stamp, rank, seq)}, ".")
+func (s *server) searchPageToken(viewer string, req updatesSearchRequest, p updatesReadPoint) string {
+	return s.updatesWindowToken("s1", []string{"updates-public-search-v1", viewer, req.Query, req.Request}, p)
 }
-func (s *server) searchPoint(viewer string, req updatesSearchRequest, now time.Time) (updatesSearchPoint, error) {
-	if req.Cursor == "" {
-		return updatesSearchPoint{now.UnixMicro(), 1000001, 9223372036854775807}, nil
-	}
-	parts := strings.Split(req.Cursor, ".")
-	if len(parts) == 5 && parts[0] == "s1" {
-		stamp, e1 := strconv.ParseInt(parts[1], 10, 64)
-		rank, e2 := strconv.Atoi(parts[2])
-		seq, e3 := strconv.ParseInt(parts[3], 10, 64)
-		p := updatesSearchPoint{stamp, rank, seq}
-		if e1 == nil && e2 == nil && e3 == nil && stamp <= now.Add(5*time.Second).UnixMicro() && stamp >= now.Add(-15*time.Minute).UnixMicro() &&
-			rank >= 0 && rank <= 1000000 && seq > 0 && hmac.Equal([]byte(s.searchPageToken(viewer, req, p)), []byte(req.Cursor)) {
-			return p, nil
-		}
-	}
-	return updatesSearchPoint{}, fail(409, "This search page has changed or expired. Start the search again.")
+func (s *server) searchPoint(viewer string, req updatesSearchRequest, now time.Time) (updatesReadPoint, error) {
+	return s.updatesWindowPoint("s1", []string{"updates-public-search-v1", viewer, req.Query, req.Request}, req.Cursor, 1000000, now)
 }
 
 // POST prevents phrases appearing in URL histories or normal request-path logs.
@@ -138,7 +115,7 @@ func (s *server) updatesSearchReview(w http.ResponseWriter, r *http.Request) err
 			if !ok || e1 != nil || e2 != nil || rank < 0 || rank > 1000000 || seq <= 0 {
 				return fail(503, "Search is unavailable.")
 			}
-			value := s.searchPageToken(viewer, req, updatesSearchPoint{point.created, rank, seq})
+			value := s.searchPageToken(viewer, req, updatesReadPoint{point.created, rank, seq})
 			next = &value
 		}
 		if e = tx.Commit(); e != nil {

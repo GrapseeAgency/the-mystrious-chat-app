@@ -179,10 +179,28 @@ private val updateTopicSlug=Regex("[a-z0-9-]{1,48}")
         require(viewerId==owner && requested==requestedEventIds && readEventIds==readEventIds.distinct().sorted() && requested.containsAll(readEventIds));return readEventIds
     }
 }
+enum class UpdateReplyOrder(val wire:String,val label:String){Latest("latest","Latest"),Relevant("relevant","Relevant")}
+data class UpdateThreadWindow(val root:String,val order:UpdateReplyOrder,val cursor:String=""){
+    fun valid()=updateID.matches(root) && (cursor.isEmpty() || threadCursor.matches(cursor))
+    fun path():String{require(valid());return "/api/v2/updates/posts/"+root+"/discussion?order="+order.wire+(if(cursor.isEmpty())"" else "&cursor="+cursor)}
+    companion object{val threadCursor=Regex("r1\\.[0-9]{1,19}\\.[0-3]\\.[0-9]{1,19}\\.[0-9a-f]{64}")}
+}
+@Serializable data class UpdateThreadHeader(val id:String,val kind:String,val body:String,val hasMore:Boolean,val audience:String,val author:UpdateAuthor)
+@Serializable data class UpdateThreadPage(val viewerId:String,val rootId:String,val order:String,val requestedCursor:String,
+    val parent:UpdateThreadHeader,val items:List<UpdateNote>,val next:String?=null){
+    fun checked(owner:String,r:UpdateThreadWindow):UpdateThreadPage{
+        require(r.valid() && owner.isNotEmpty() && viewerId==owner && rootId==r.root && requestedCursor==r.cursor && order==r.order.wire)
+        require(parent.id==rootId && parent.kind in setOf("post","quote") && parent.audience in setOf("public","connections") && updateID.matches(parent.author.id) &&
+            parent.body.codePointCount(0,parent.body.length)<=360 && (!parent.hasMore || parent.body.codePointCount(0,parent.body.length)==360))
+        require(items.size<=30 && items.map{it.id}.distinct().size==items.size && items.all{it.id!=rootId && it.kind=="reply" && it.parentId==rootId && it.allowedProjection()})
+        require(next==null || (items.size==30 && next!=requestedCursor && UpdateThreadWindow.threadCursor.matches(next)))
+        return this
+    }
+}
 @Serializable data class UpdateDiscussion(val viewerId:String,val rootId:String,val items:List<UpdateNote>,val nextBefore:String?=null) {
     fun checked(owner:String,root:String,before:String?):UpdateDiscussion{
         require(viewerId==owner && rootId==root && items.size<=30 && items.map{it.id}.distinct().size==items.size)
-        require(items.all{it.kind=="reply" && it.allowedProjection()})
+        require(items.all{it.kind=="reply" && it.parentId==root && it.allowedProjection()})
         require(nextBefore==null || (nextBefore.toLongOrNull()?.let{it>0 && it<(before?.toLongOrNull()?:Long.MAX_VALUE)}==true))
         return this
     }

@@ -108,7 +108,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	t.Run("search continuations expire and cannot move between requests or viewers", func(t *testing.T) {
 		now := time.Now().UTC()
 		req := updatesSearchRequest{Query: "cold forest", Request: "00000000-0000-4000-8000-000000000901"}
-		point := updatesSearchPoint{created: now.UnixMicro(), rank: 4321, seq: 81}
+		point := updatesReadPoint{created: now.UnixMicro(), rank: 4321, seq: 81}
 		req.Cursor = s.searchPageToken("alice", req, point)
 		if got, e := s.searchPoint("alice", req, now.Add(14*time.Minute)); e != nil || got != point {
 			t.Fatalf("lost valid cursor: %v", e)
@@ -125,6 +125,26 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			if _, e := s.searchPoint(trial.viewer, trial.r, trial.at); e == nil {
 				t.Fatal("accepted wrong or expired cursor")
 			}
+		}
+	})
+	t.Run("latest replies still read under saturated public discovery", func(t *testing.T) {
+		key := faultAccount(t, db, "demo_thread_load")
+		id := faultPublish(t, m, key, "Discussion lane fixture")
+		if !s.updatesDiscoveryLane.take("demo_public_lane_a") {
+			t.Fatal("first discovery slot not available")
+		}
+		defer s.updatesDiscoveryLane.release("demo_public_lane_a")
+		if !s.updatesDiscoveryLane.take("demo_public_lane_b") {
+			t.Fatal("second discovery slot not available")
+		}
+		defer s.updatesDiscoveryLane.release("demo_public_lane_b")
+		requireFaultHTTP(t, m, "GET", updatesPath+"/posts/"+id+"/discussion?order=relevant", key, "", 503)
+		requireFaultHTTP(t, m, "GET", updatesPath+"/posts/"+id+"/discussion?order=latest", key, "", 200)
+	})
+	t.Run("reading discussions does not create feed measurements or snapshots", func(t *testing.T) {
+		var count int
+		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)", "demo_thread_reader").Scan(&count); e != nil || count != 0 {
+			t.Fatalf("discussion ranking data: %d, %v", count, e)
 		}
 	})
 	t.Run("explicit public search never creates a ranking page or impression", func(t *testing.T) {

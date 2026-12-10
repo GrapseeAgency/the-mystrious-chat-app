@@ -550,6 +550,9 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateActivityReceipt.serializer(),it).checked(owner,ordered)
         }
     }
+    suspend fun readUpdateThread(owner:String,request:app.pulse.protocol.UpdateThreadWindow)=get(request.path(),fresh=true){raw->
+        PulseJson.decodeFromString(app.pulse.protocol.UpdateThreadPage.serializer(),raw).checked(owner,request)
+    }
     suspend fun updateDiscussion(owner:String, root:String, before:String?):PulseResult<app.pulse.protocol.UpdateDiscussion> {
         require(Regex("[A-Za-z0-9_-]{1,128}").matches(root) && (before==null || before.toLongOrNull()?.let{it>0}==true))
         return get("/api/v2/updates/posts/$root/replies?order=latest" + (before?.let{"&before=$it"} ?: ""),fresh=true) {

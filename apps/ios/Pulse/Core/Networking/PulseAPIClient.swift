@@ -255,6 +255,10 @@ public struct PulseAPIClient: Sendable {
         let bytes=try await updatesPut("/api/v2/updates/activity/read?receipt=1",["eventIds":ordered])
         return try decoder.decode(UpdateActivityReceipt.self,from:bytes).checked(userId,requested:ordered)
     }
+    func readUpdateThread(_ input:UpdateThreadWindow)async throws->UpdateThreadPage{
+        let page:UpdateThreadPage=try await signedFreshRead(try input.path())
+        return try page.checked(userId,input)
+    }
     func updateDiscussion(root:String,before:String?) async throws -> UpdateDiscussion {
         guard Self.validUpdateId(root),before.map({(Int64($0) ?? 0)>0}) != false else{throw Failure(kind:.validation,message:"Replies unavailable.")}
         let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))

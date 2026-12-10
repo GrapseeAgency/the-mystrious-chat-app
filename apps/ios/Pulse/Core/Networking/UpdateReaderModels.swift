@@ -225,12 +225,35 @@ struct UpdateActivityReceipt:Decodable{
         };return readEventIds
     }
 }
+enum UpdateReplyOrder:String,CaseIterable,Identifiable {
+    case latest,relevant
+    var id:Self{self}
+    var label:String{self == .latest ? "Latest" : "Relevant"}
+}
+struct UpdateThreadWindow {
+    let root:String,order:UpdateReplyOrder;var cursor=""
+    static func cursorOK(_ s:String)->Bool{s.utf8.count<=160 && s.range(of:#"^r1\.[0-9]{1,19}\.[0-3]\.[0-9]{1,19}\.[0-9a-f]{64}$"#,options:.regularExpression) != nil}
+    func path()throws->String{guard root.updateIdentifier,cursor.isEmpty || Self.cursorOK(cursor) else{throw PulseAPIClient.Failure(kind:.validation,message:"Invalid reply page.")};return "/api/v2/updates/posts/"+root+"/discussion?order="+order.rawValue+(cursor.isEmpty ? "" : "&cursor="+cursor)}
+}
+struct UpdateThreadHeader:Decodable{let id,kind,body:String,hasMore:Bool,audience:String,author:UpdateAuthor}
+struct UpdateThreadPage:Decodable{
+    let viewerId,rootId,order,requestedCursor:String;let parent:UpdateThreadHeader,items:[UpdateNote],next:String?
+    func checked(_ owner:String,_ r:UpdateThreadWindow)throws->Self{
+        guard !owner.isEmpty,viewerId==owner,rootId==r.root,requestedCursor==r.cursor,order==r.order.rawValue,
+              parent.id==rootId,["post","quote"].contains(parent.kind),["public","connections"].contains(parent.audience),parent.author.id.updateIdentifier,
+              parent.body.unicodeScalars.count<=360,!parent.hasMore || parent.body.unicodeScalars.count==360,
+              items.count<=30,Set(items.map(\.id)).count==items.count,items.allSatisfy({$0.id != rootId && $0.kind=="reply" && $0.parentId==rootId && $0.allowedProjection}),
+              next.map({items.count==30 && $0 != requestedCursor && UpdateThreadWindow.cursorOK($0)}) != false
+        else{throw PulseAPIClient.Failure(kind:.validation,message:"The discussion did not match this update.")}
+        return self
+    }
+}
 struct UpdateDiscussion: Decodable {
     let viewerId,rootId:String
     let items:[UpdateNote]; let nextBefore:String?
     func checked(owner:String,root:String,before:String?) throws -> Self {
         guard viewerId==owner,rootId==root,items.count<=30,Set(items.map(\.id)).count==items.count,
-              items.allSatisfy({$0.kind=="reply" && $0.allowedProjection}),
+              items.allSatisfy({$0.kind=="reply" && $0.parentId==root && $0.allowedProjection}),
               nextBefore.map({num in Int64(num).map({$0>0 && $0<(before.flatMap(Int64.init) ?? Int64.max)})==true}) != false else {
             throw PulseAPIClient.Failure(kind:.validation,message:"Replies could not be confirmed.")
         }

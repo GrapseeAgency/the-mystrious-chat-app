@@ -113,9 +113,7 @@ func (s *server) updatesRelevantReplies(w http.ResponseWriter, r *http.Request, 
 	return s.withUpdatesDiscovery(w, r, owner, func(r *http.Request) error {
 		return s.updatesResponse(w, r, owner, `WITH root AS MATERIALIZED (`+updatesReplyRoot+`
  ), scored AS (
-  SELECT p.id,p.seq,CASE WHEN p.author_id=root.author_id THEN 3 WHEN EXISTS(
-   SELECT 1 FROM update_follows f WHERE f.viewer_id=$1 AND f.author_id=p.author_id) THEN 2
-   WHEN p.author_id=$1 THEN 1 ELSE 0 END AS priority
+  SELECT p.id,p.seq,`+updatesDiscussionPriority+` AS priority
   FROM root JOIN update_posts p ON p.parent_id=root.id
   WHERE `+updatesFeedEligible+`
  ), page AS (

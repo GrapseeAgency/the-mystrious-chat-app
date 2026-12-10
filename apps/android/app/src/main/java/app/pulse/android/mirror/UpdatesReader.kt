@@ -578,32 +578,57 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 
 @Composable
 private fun ReaderDiscussion(reader:PulseRepository,root:String,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit){
-    val scope=rememberCoroutineScope();var rows by remember{mutableStateOf(emptyList<UpdateNote>())};var next by remember{mutableStateOf<String?>(null)}
-    var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)};var loaded by remember{mutableStateOf(false)}
-    fun load(before:String?){
-        if(busy)return
-        busy=true;error=null
-        scope.launch{
-            val r=reader.updateDiscussion(root,before)
-            if(reader.attachmentSessionKey()==null)return@launch
-            r.onSuccess{p->rows=if(before==null)p.items else (rows+p.items).distinctBy{it.id};next=p.nextBefore;loaded=true}
-                .onFailure{e->if((e as? PulseApiException)?.status in setOf(401,403,404,410)){rows=emptyList();next=null};error="Replies are unavailable."}
+    var order by remember(root){mutableStateOf(UpdateReplyOrder.Latest)}
+    var history by remember(root){mutableStateOf(emptyList<String>())}
+    var refresh by remember(root){mutableIntStateOf(0)}
+    fun changeOrder(to:UpdateReplyOrder){order=to;history=emptyList();refresh++}
+    val cursor=history.lastOrNull().orEmpty()
+    key(reader,root,order,cursor,refresh){
+        var page by remember{mutableStateOf<UpdateThreadPage?>(null)}
+        var busy by remember{mutableStateOf(true)}
+        var problem by remember{mutableStateOf<String?>(null)}
+        LaunchedEffect(Unit){
+            val result=reader.readUpdateThread(UpdateThreadWindow(root,order,cursor))
+            if(reader.attachmentSessionKey()==null)return@LaunchedEffect
             busy=false
+            result.onSuccess{page=it}.onFailure{cause->
+                problem=when((cause as? PulseApiException)?.status){
+                    404->"This discussion is no longer available."
+                    409->"This reply page changed. Open its first page again."
+                    429->"Too many requests. Wait a minute before refreshing."
+                    else->"Replies are unavailable. No saved copy is shown."
+                }
+            }
         }
+        AlertDialog(onDismissRequest=onClose,title={Text("Replies")},text={
+            Column(Modifier.fillMaxWidth()){
+                Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+                    UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={Text(o.label)})}
+                }
+                if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
+                if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
+                problem?.let{Text(it);TextButton(onClick={changeOrder(order)}){Text("Open first page")}}
+                page?.let{p->
+                    LazyColumn(Modifier.weight(1f,fill=false)){item{
+                        Text("In reply to "+p.parent.author.name,style=MaterialTheme.typography.labelLarge,fontWeight=FontWeight.SemiBold)
+                        if(p.parent.body.isNotEmpty())Text(p.parent.body+if(p.parent.hasMore)"…" else "",style=MaterialTheme.typography.bodySmall)
+                        HorizontalDivider()
+                    };if(p.items.isEmpty())item{Text("No replies you can see on this page.")}
+                    items(p.items,key={it.id}){note->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
+                        Text(note.author.name,fontWeight=FontWeight.Bold);if(note.body.isNotEmpty())Text(note.body)
+                        if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
+                        if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
+                        HorizontalDivider()
+                    }}}
+                }
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                    if(history.isNotEmpty())TextButton(enabled=!busy,onClick={history=history.dropLast(1)}){Text("Previous")}
+                    TextButton(enabled=!busy,onClick={refresh++}){Text("Refresh")}
+                    page?.next?.let{n->TextButton(onClick={history=history+n}){Text("Next")}}
+                }
+            }
+        },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(enabled=page!=null,onClick=onReply){Text("Write a reply")}})
     }
-    LaunchedEffect(root){load(null)}
-    AlertDialog(onDismissRequest=onClose,title={Text("Replies")},text={
-        Column{if(busy)LinearProgressIndicator()
-            error?.let{Text(it);TextButton(onClick={load(next)}){Text("Retry")}}
-            if(loaded && rows.isEmpty() && error==null) Text("No replies yet.")
-            LazyColumn{items(rows,key={it.id}){item->Column(Modifier.fillMaxWidth().padding(vertical=8.dp)){
-                Text(item.author.name,fontWeight=FontWeight.Bold);if(item.body.isNotEmpty())Text(item.body)
-                if(item.media.isNotEmpty())ReaderMedia(reader,item.media)
-                if(item.author.id==reader.viewerId) TextButton(onClick={onManage(item)}){Text("Manage your reply")}
-                HorizontalDivider()
-            }};next?.let{before->item{TextButton(enabled=!busy,onClick={load(before)}){Text("Older replies")}}}}
-        }
-    },dismissButton={TextButton(onClick=onClose){Text("Close")}},confirmButton={TextButton(onClick=onReply){Text("Write a reply")}})
 }
 
 @Composable

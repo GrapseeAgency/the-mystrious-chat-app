@@ -49,6 +49,7 @@ func (s *server) registerUpdates(m *http.ServeMux) {
 		{"GET " + updatesPath + "/posts/{post}", s.updatesPost},
 		{"DELETE " + updatesPath + "/posts/{post}", s.updatesPost},
 		{"GET " + updatesPath + "/posts/{post}/replies", s.updatesReplies},
+		{"GET " + updatesPath + "/posts/{post}/discussion", s.updatesNativeDiscussion},
 		{"PUT " + updatesPath + "/posts/{post}/signals/{signal}", s.updatesSignal},
 		{"POST " + updatesPath + "/posts/{post}/report", s.updatesReport},
 		{"GET " + updatesPath + "/posts/{post}/report", s.updatesReportReceipt},

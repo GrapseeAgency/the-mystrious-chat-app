@@ -729,6 +729,52 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(viewer, 'GET', '/posts/' + reply.id, undefined, 404);
       await request('DELETE', '/api/v2/blocks/' + camera.id, { actor: viewer, expected: 200 });
     });
+    await t.test('reply windows bind exact parent, viewer, order and ranking revision without leaking withdrawn threads',async()=>{
+      const actors=await Promise.all(['thread_root','thread_follow','thread_reader','thread_peer','thread_other','thread_last'].map(n=>account(n)));
+      const [owner,followed,reader,peer]=actors;
+      const root=await publish(owner,'ñ'.repeat(370)),second=await publish(owner,'Another discussion');
+      const counts=[11,10,10,2,2,2],rows=[];for(let i=0;i<Math.max(...counts);i++){for(let a=0;a<actors.length;a++){
+        if(i>=counts[a])continue;
+        const x=await publish(actors[a],'response '+i+' '+a,{kind:'reply',parentId:root.id});rows.push({id:x.id,author:actors[a].id,seq:rows.length});
+      }}
+      const different=await publish(peer,'belongs in a different discussion',{kind:'reply',parentId:second.id});
+      const withheld=await publish(peer,'private child',{kind:'reply',parentId:root.id,audience:'connections'});
+      await call(reader,'PUT','/following/'+followed.id,{enabled:true},204);
+      const read=(who,id,order,cursor='',status=200)=>call(who,'GET',link('/posts/'+id+'/discussion',{order,...(cursor?{cursor}:{})}),undefined,status);
+      await request('GET','/api/v2/updates/posts/'+root.id+'/discussion',{expected:401});
+      await read(reader,root.id,'arbitrary','',400);
+      const pages={};
+      for(const order of ['latest','relevant']){
+        const a=await read(reader,root.id,order);pages[order]=a;
+        assert.equal(a.viewerId,reader.id);assert.equal(a.rootId,root.id);assert.equal(a.order,order);assert.equal(a.requestedCursor,'');
+        assert.equal(a.parent.id,root.id);assert.equal(a.parent.author.id,owner.id);assert.equal(a.parent.body,'ñ'.repeat(360));assert.equal(a.parent.hasMore,true);
+        assert.equal(a.items.length,30);assert.match(a.next,/^r1\.[0-9]+\.[0-3]\.[0-9]+\.[0-9a-f]{64}$/);
+        const b=await read(reader,root.id,order,a.next);assert.equal(b.requestedCursor,a.next);assert.equal(b.next,null);
+        const all=[...a.items,...b.items];assert.equal(all.length,37);assert.ok(all.every(x=>x.parentId===root.id && x.kind==='reply'));
+        assert.ok(!all.some(x=>x.id===withheld.id || x.id===different.id));
+        const priority=who=>order==='latest'?0:(who===owner.id?3:who===followed.id?2:who===reader.id?1:0);
+        const expected=[...rows].sort((l,r)=>priority(r.author)-priority(l.author)||r.seq-l.seq).map(x=>x.id);
+        assert.deepEqual(all.map(x=>x.id),expected);
+      }
+      const cursor=pages.relevant.next;
+      await read(peer,root.id,'relevant',cursor,409);await read(reader,second.id,'relevant',cursor,409);
+      await read(reader,root.id,'latest',cursor,409);await read(reader,root.id,'relevant',cursor.slice(0,-1)+(cursor.endsWith('0')?'1':'0'),409);
+      const added=await publish(peer,'later reply',{kind:'reply',parentId:root.id});
+      assert.ok(!(await read(reader,root.id,'latest',pages.latest.next)).items.some(x=>x.id===added.id));
+      // The old relevant window ends its first page in a *higher* tier than the new reply.
+      // Without a publication cutoff, that late arrival would incorrectly appear on page two.
+      assert.ok(!(await read(reader,root.id,'relevant',cursor)).items.some(x=>x.id===added.id));
+      const refreshedRelevant=await read(reader,root.id,'relevant');assert.ok((await read(reader,root.id,'relevant',refreshedRelevant.next)).items.some(x=>x.id===added.id));
+      assert.equal((await read(reader,root.id,'latest')).items[0].id,added.id);
+      await call(reader,'PUT','/following/'+followed.id,{enabled:false},204);
+      await read(reader,root.id,'relevant',cursor,409);await read(reader,root.id,'latest',pages.latest.next);
+      await action(reader,root.id,'hide');await read(reader,root.id,'latest','',404);await action(reader,root.id,'hide',false);
+      await call(reader,'PUT','/mutes/'+owner.id,{enabled:true},204);await read(reader,root.id,'relevant','',404);
+      await call(reader,'PUT','/mutes/'+owner.id,{enabled:false},204);
+      await call(owner,'PUT','/posts/'+root.id+'/restrict',undefined,204);
+      await read(reader,root.id,'latest',pages.latest.next,404);await read(reader,root.id,'relevant','',404);
+      const otherPage=await read(reader,second.id,'latest');assert.deepEqual(rowIDs(otherPage),[different.id]);
+    });
   } finally {
     // Real API deletions are checked; the Go fixture also drops the random DB
     // on interruption or failure, removing every account and associated row.
