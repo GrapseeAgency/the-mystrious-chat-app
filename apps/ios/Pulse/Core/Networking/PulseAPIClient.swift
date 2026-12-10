@@ -224,6 +224,10 @@ public struct PulseAPIClient: Sendable {
         r.setValue("no-cache, no-store", forHTTPHeaderField: "Cache-Control"); r.httpBody = try JSONSerialization.data(withJSONObject: body)
         return try await send(r, rejectsRedirects: true)
     }
+    func readQuotedUpdate(_ target:UpdateQuoteTarget)async throws->UpdateQuotedSource{
+        let review:UpdateQuoteRead=try await signedFreshRead(try target.path())
+        return try review.checked(userId,target)
+    }
     func readUpdatePostTopics()async throws->[UpdateTopic]{
         let value:UpdatePostCatalog=try await signedFreshRead("/api/v2/updates/topics?receipt=1")
         return try value.checked(userId)

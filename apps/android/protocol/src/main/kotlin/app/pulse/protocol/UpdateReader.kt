@@ -27,7 +27,22 @@ data class UpdateWindow(
 }
 @Serializable data class UpdateAuthor(val id: String, val name: String, val username: String? = null, val avatar:String?=null)
 @Serializable data class UpdateAttachment(val id: String, val mime: String, val description: String = "", val hasPoster: Boolean = false)
-@Serializable data class UpdateOriginal(val id: String, val body: String, val audience:String?=null, val createdAt:String?=null, val author: UpdateAuthor, val media: List<UpdateAttachment> = emptyList())
+@Serializable data class UpdateOriginal(val id: String, val body: String, val audience:String?=null, val createdAt:String?=null, val author: UpdateAuthor, val media: List<UpdateAttachment> = emptyList(),val truncated:Boolean=false)
+data class UpdateQuoteTarget(val quote:String,val original:String,val saved:Boolean){
+    val surface:String get()=if(saved)"saved" else "feed"
+    fun path():String{require(updateID.matches(quote) && updateID.matches(original) && quote!=original)
+        return "/api/v2/updates/posts/$quote/quoted-original/$original?surface=$surface"}
+}
+@Serializable data class UpdateQuotedSource(val id:String,val kind:String,val audience:String,val createdAt:String,val body:String,val author:UpdateAuthor,val media:List<UpdateAttachment>)
+@Serializable data class UpdateQuoteRead(val viewerId:String,val quoteId:String,val originalId:String,val surface:String,val source:UpdateQuotedSource){
+    fun checked(owner:String,target:UpdateQuoteTarget):UpdateQuotedSource{
+        require(owner.isNotBlank() && viewerId==owner && quoteId==target.quote && originalId==target.original && quoteId!=originalId && surface==target.surface &&
+            source.id==originalId && source.kind=="post" && source.audience in setOf("public","connections") && updateID.matches(source.author.id) &&
+            source.body.codePointCount(0,source.body.length)<=5000 && source.media.size<=8 && source.media.distinctBy{it.id}.size==source.media.size &&
+            source.media.all{updateID.matches(it.id) && it.mime in setOf("image/jpeg","image/png","video/mp4") && it.description.codePointCount(0,it.description.length)<=1000})
+        return source
+    }
+}
 @Serializable data class UpdateReplyHint(val id: String, val name: String, val body: String, val mediaCount: Int = 0)
 @Serializable data class UpdateNote(val id: String, val kind: String, val audience: String, val body: String,
     val createdAt: String, val author: UpdateAuthor, val original: UpdateOriginal? = null,
@@ -40,7 +55,8 @@ internal fun UpdateNote.allowedProjection():Boolean {
         mediaOK(media) && when(kind){
             "post","reply"->original==null && !originalUnavailable
             "quote","repost"->if(originalUnavailable) kind=="quote" && original==null
-                else original!=null && original.id!=id && updateID.matches(original.id) && updateID.matches(original.author.id) && mediaOK(original.media)
+                else original!=null && original.id!=id && updateID.matches(original.id) && updateID.matches(original.author.id) && mediaOK(original.media) &&
+                    (!original.truncated || (kind=="quote" && original.body.codePointCount(0,original.body.length)==400))
             else->false
         }
 }

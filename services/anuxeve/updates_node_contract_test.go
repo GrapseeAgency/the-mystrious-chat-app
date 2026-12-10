@@ -210,6 +210,12 @@ func TestUpdatesNodeJourney(t *testing.T) {
 			t.Fatalf("discussion ranking data: %d, %v", count, e)
 		}
 	})
+	t.Run("deliberately opening a quoted original creates no ranking measurement", func(t *testing.T) {
+		var n int
+		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)", "demo_quote_reader").Scan(&n); e != nil || n != 0 {
+			t.Fatalf("expected no quoted-read measurements, got %d: %v", n, e)
+		}
+	})
 	t.Run("explicit public search never creates a ranking page or impression", func(t *testing.T) {
 		var n int
 		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)", "demo_search_reader").Scan(&n); e != nil || n != 0 {

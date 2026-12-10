@@ -643,6 +643,53 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await call(viewer, 'HEAD', '/media/' + media.id, undefined, 404);
     });
 
+    await t.test('open the exact quoted original with full text and media, preserving feed versus Saved eligibility',async()=>{
+      const author=await account('quote_author'),writer=await account('quote_writer'),reader=await account('quote_reader');
+      const bytes=pngFixture(),media=await request('POST',root+'/media?receipt=1',{actor:author,body:bytes,expected:201,
+        extraHeaders:{'Content-Type':'image/png','Idempotency-Key':uuid()}});
+      const body='🪶'.repeat(405)+' The ending must be readable from the quote.';
+      const subject=await publish(author,body,{media:[{id:media.id,description:'The original feather.'}]});
+      const unused=await publish(author,'Unrelated independent update.');
+      const q=await publish(writer,'My own comment.',{kind:'quote',originalId:subject.id});
+      const q2=await publish(writer,'Other wrapper.',{kind:'quote',originalId:unused.id});
+      const attached=(await call(reader,'GET','/posts/'+q.id)).original;
+      assert.equal(attached.truncated,true);assert.equal([...attached.body].length,400);assert.deepEqual(attached.media,[]);
+      const open=(actor,quote,original,surface,expected=200)=>call(actor,'GET','/posts/'+quote+'/quoted-original/'+original+'?surface='+surface,undefined,expected);
+      await request('GET',root+'/posts/'+q.id+'/quoted-original/'+subject.id+'?surface=feed',{expected:401});
+      await open(reader,q.id,subject.id,'unsupported',400);
+      for(const pair of [[q.id,unused.id],[q2.id,subject.id],[subject.id,subject.id],[subject.id,q.id]]){
+        await open(reader,...pair,'feed',404);
+      }
+      const full=await open(reader,q.id,subject.id,'feed');
+      assert.deepEqual(Object.keys(full).sort(),['originalId','quoteId','source','surface','viewerId']);
+      assert.equal(full.viewerId,reader.id);assert.equal(full.quoteId,q.id);assert.equal(full.originalId,subject.id);assert.equal(full.surface,'feed');
+      assert.equal(full.source.body,body);assert.equal(full.source.kind,'post');assert.equal(full.source.author.id,author.id);
+      assert.equal(full.source.media.length,1);assert.equal(full.source.media[0].id,media.id);assert.equal(full.source.media[0].description,'The original feather.');
+      assert.deepEqual(Object.keys(full.source).sort(),['audience','author','body','createdAt','id','kind','media']);
+      await open(reader,q.id,subject.id,'saved',404);
+      await action(reader,q.id,'save');assert.equal((await open(reader,q.id,subject.id,'saved')).surface,'saved');
+      await open(writer,q.id,subject.id,'saved',404);
+      await action(reader,subject.id,'hide');await open(reader,q.id,subject.id,'feed',404);
+      assert.equal((await open(reader,q.id,subject.id,'saved')).source.id,subject.id);
+      await action(reader,q.id,'save',false);await open(reader,q.id,subject.id,'saved',404);
+      await action(reader,subject.id,'hide',false);
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:true},204);await open(reader,q.id,subject.id,'feed',404);
+      await call(reader,'PUT','/mutes/'+writer.id,{enabled:false},204);
+      await call(author,'PUT','/posts/'+subject.id+'/text',{expectedRevision:0,body:'Edited original.',mediaDescriptions:[{id:media.id,description:'Updated description.'}]});
+      const edited=await open(reader,q.id,subject.id,'feed');assert.equal(edited.source.body,'Edited original.');
+      assert.equal(edited.source.media[0].description,'Updated description.');assert.equal((await call(reader,'GET','/posts/'+q.id)).original.truncated,false);
+      await action(reader,q.id,'save');await call(writer,'PUT','/posts/'+q2.id+'/restrict',undefined,204);
+      await open(reader,q2.id,unused.id,'feed',404);
+      await request('POST','/api/v2/blocks/'+author.id,{actor:reader,expected:200});
+      await open(reader,q.id,subject.id,'feed',404);await open(reader,q.id,subject.id,'saved',404);
+      await request('DELETE','/api/v2/blocks/'+author.id,{actor:reader,expected:200});
+      await call(author,'PUT','/posts/'+subject.id+'/restrict',undefined,204);
+      await open(reader,q.id,subject.id,'feed',404);await open(reader,q.id,subject.id,'saved',404);
+      const revoked=(await feed(reader,'saved')).items.find(x=>x.id===q.id);
+      assert.ok(revoked);assert.equal(revoked.original,null);assert.equal(revoked.originalUnavailable,true);
+      const mediaHead=await fetch(new URL(root+'/media/'+media.id,lab),{method:'HEAD',headers:{Authorization:'Bearer '+reader.token},redirect:'error'});
+      assert.equal(mediaHead.status,404);
+    });
     await t.test('explicit playback reads the current original; a withdrawn movie cannot renew', async () => {
       const folder = mkdtempSync(join(tmpdir(),'updates-movie-fixture-'));
       try {

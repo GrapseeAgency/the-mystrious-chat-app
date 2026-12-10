@@ -30,7 +30,25 @@ struct UpdateWindow: Equatable {
 }
 struct UpdateAuthor: Decodable { let id, name: String; let username: String?; let avatar:String? }
 struct UpdateAttachment: Decodable, Identifiable { let id, mime, description: String; let hasPoster: Bool }
-struct UpdateOriginal: Decodable { let id, body: String; let audience,createdAt:String?; let author: UpdateAuthor; let media: [UpdateAttachment] }
+struct UpdateOriginal: Decodable { let id, body: String; let audience,createdAt:String?; let author: UpdateAuthor; let media: [UpdateAttachment];let truncated:Bool? }
+struct UpdateQuoteTarget:Equatable{
+    let quote,original:String,saved:Bool
+    var surface:String{saved ? "saved":"feed"}
+    func path()throws->String{guard quote.updateIdentifier,original.updateIdentifier,quote != original else{
+        throw PulseAPIClient.Failure(kind:.validation,message:"Quoted original unavailable.")
+    };return "/api/v2/updates/posts/"+quote+"/quoted-original/"+original+"?surface="+surface}
+}
+struct UpdateQuotedSource:Decodable{let id,kind,audience,createdAt,body:String;let author:UpdateAuthor;let media:[UpdateAttachment]}
+struct UpdateQuoteRead:Decodable{
+    let viewerId,quoteId,originalId,surface:String,source:UpdateQuotedSource
+    func checked(_ owner:String,_ target:UpdateQuoteTarget)throws->UpdateQuotedSource{
+        guard !owner.isEmpty,viewerId==owner,quoteId==target.quote,originalId==target.original,quoteId != originalId,surface==target.surface,
+              source.id==originalId,source.kind=="post",["public","connections"].contains(source.audience),source.author.id.updateIdentifier,
+              source.body.unicodeScalars.count<=5000,source.media.count<=8,Set(source.media.map(\.id)).count==source.media.count,
+              source.media.allSatisfy({$0.id.updateIdentifier && ["image/jpeg","image/png","video/mp4"].contains($0.mime) && $0.description.unicodeScalars.count<=1000})
+        else{throw PulseAPIClient.Failure(kind:.validation,message:"Quoted original could not be confirmed.")};return source
+    }
+}
 struct UpdateReplyHint: Decodable { let id, name, body: String; let mediaCount: Int }
 struct UpdateNote: Decodable, Identifiable {
     let id, kind, audience, body, createdAt: String
@@ -45,7 +63,8 @@ extension UpdateNote {
         switch kind {
         case "post","reply": return original==nil && !originalUnavailable
         case "quote","repost": if originalUnavailable{return kind=="quote" && original==nil}
-            guard let o=original else{return false};return o.id != id && o.id.updateIdentifier && o.author.id.updateIdentifier && checkedMedia(o.media)
+            guard let o=original else{return false};return o.id != id && o.id.updateIdentifier && o.author.id.updateIdentifier && checkedMedia(o.media) &&
+                (o.truncated != true || (kind=="quote" && o.body.unicodeScalars.count==400))
         default:return false
         }
     }

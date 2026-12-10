@@ -15,6 +15,7 @@ struct UpdatesReaderView: View {
     @State private var restoring:UpdateWindow?
     @State private var preferenceOrigin:UpdateWindow?
     @State private var sheet:UpdateSheet?
+    @State private var quoteReturn:(target:UpdateQuoteTarget,epoch:UUID)?
     @State private var change:UpdateReaderChange?
     var body: some View {
         let displayedLane=lane,displayedEpoch=session.sessionGeneration
@@ -30,8 +31,15 @@ struct UpdatesReaderView: View {
             } else {
                 Text("Updates needs a signed-in connection.").foregroundStyle(.secondary)
             }
-        }.sheet(item:$sheet){chosen in
+        }.sheet(item:$sheet,onDismiss:{
+            if let pending=quoteReturn{quoteReturn=nil
+                if scene == .active,session.ownsForegroundSignIn(session.api,epoch:pending.epoch){
+                    change=UpdateReaderChange(kind:"quoteReturn",anchor:pending.target.quote)
+                }
+            }
+        }){chosen in
             switch chosen {
+            case .quote(let target,let epoch):UpdatesQuotedOriginalView(session:session,target:target,entryEpoch:epoch).id(target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString).onAppear{if session.ownsForegroundSignIn(session.api,epoch:epoch){quoteReturn=(target,epoch)}}
             case .search: UpdatesPublicSearchView(session:session,onClose:{sheet=nil})
             case .managed: UpdatesManagedView(session:session,onClose:finishGraph)
             case .follow(let target): UpdatesFollowView(session:session,target:target,onClose:finishGraph)
@@ -57,14 +65,14 @@ struct UpdatesReaderView: View {
             guard state != .active else{return}
             switch sheet {case .compose?,.discussion?:break;default:sheet=nil}
         }
-        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;sheet=nil;change=nil }
+        .onChange(of: session.sessionGeneration) { _, _ in places=[:];returns=[:];savedReturn=nil;restoring=nil;preferenceOrigin=nil;lane = .forYou;quoteReturn=nil;sheet=nil;change=nil }
     }
     private func finishGraph(_ refresh:Bool){
         sheet=nil
         if refresh {places[.forYou]=nil;places[.following]=nil;returns[.forYou]=nil;returns[.following]=nil;savedReturn=savedReturn.map{UpdateWindow(lane:$0.lane)};change=UpdateReaderChange(kind:"follow")}
     }
 }
-private struct UpdateReaderChange:Equatable {let kind:String;let nonce=UUID()}
+private struct UpdateReaderChange:Equatable {let kind:String;var anchor:String?=nil;let nonce=UUID()}
 private struct UpdateFeedback {let id:String;var signal:UpdateSignal?=nil;var restoreEnabled:Bool=false}
 private struct UpdateAuthorAction: Identifiable {
     let author:UpdateAuthor; let block:Bool
@@ -75,8 +83,8 @@ private struct UpdateOwnerTarget {
     let isPublic:Bool
 }
 private enum UpdateSheet: Identifiable {
-    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), discussion(String), report(String), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -178,7 +186,12 @@ private struct UpdatesLaneView: View {
         }.onChange(of:change){_,fresh in
             guard let fresh else{return}
             let rankChoices = fresh.kind=="controls" || fresh.kind=="interests"
-            if fresh.kind=="follow" {
+            if fresh.kind=="quoteReturn",let id=fresh.anchor {
+                let anchor: [UpdateWindow] = (lane != .forYou || snapshot != nil) ? [UpdateWindow(lane:lane,snapshot:snapshot,anchor:id)] : []
+                let hops=anchor+nearby(excluding:id)+[UpdateWindow(lane:lane)]
+                ticket=UUID();job?.cancel();busy=false;acting=false;waiting=nil
+                load(hops[0],append:false,recovery:Array(hops.dropFirst()))
+            }else if fresh.kind=="follow" {
                 ticket=UUID();job?.cancel();busy=false;acting=false;undo=nil;waiting=nil
                 let retry=lane == .saved ? place : nil
                 load(retry ?? UpdateWindow(lane:lane),append:false)
@@ -413,7 +426,11 @@ private struct UpdateArticle: View {
                 } else {Text(bodyText);if expanded{Button("Show less"){expanded=false}.font(.footnote)}}
             }
             if note.kind=="quote" {
-                if let o=note.original { VStack(alignment:.leading,spacing:3){Text(o.author.name).fontWeight(.bold);Text(o.body)}.padding(.leading,10) }
+                if let o=note.original {VStack(alignment:.leading,spacing:3){
+                    Text(o.author.name).fontWeight(.bold)
+                    if !o.body.isEmpty{Text(o.body+(o.truncated==true ? "…" : ""))}
+                    Button("Open original"){open(.quote(UpdateQuoteTarget(quote:note.id,original:o.id,saved:library),session.sessionGeneration))}.disabled(!enabled)
+                }.padding(.leading,10)}
                 else {Text("Original unavailable").foregroundStyle(.secondary)}
             }
             HStack(spacing:18) {

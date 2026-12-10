@@ -125,6 +125,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var message by remember { mutableStateOf<String?>(null) }
     var manage by remember { mutableStateOf<OwnerTarget?>(null) }
     var report by remember { mutableStateOf<String?>(null) }
+    var quoted by remember { mutableStateOf<UpdateQuoteTarget?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
     var reviewFollow by remember { mutableStateOf<UpdateFollowTarget?>(null) }
@@ -248,11 +249,11 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         }
     }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
-    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion) {
-        if (nearEnd && !editing && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
+    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion, quoted) {
+        if (nearEnd && !editing && quoted==null && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
     }
     val head=rows.firstOrNull()?.id.orEmpty()
-    val canReadNow by rememberUpdatedState(!editing && !busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
+    val canReadNow by rememberUpdatedState(!editing && quoted==null && !busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
         authorControl==null && reviewFollow==null && !interests && !controls && !activity && !search && !relationships)
     LaunchedEffect(lane,head,updated) {
         if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
@@ -338,7 +339,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},quote={quoted=it},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -352,6 +353,13 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     LaunchedEffect(published){
         published?.let{message="Published.";onConsumed()}
     }
+    quoted?.let{target->UpdatesQuotedOriginal(reader,target){
+        quoted=null
+        val origin=if(lane!=UpdateLane.ForYou || snapshot!=null)listOf(UpdateWindow(lane,snapshot=snapshot,anchor=target.quote)) else emptyList()
+        val hops=(origin+nearby(exclude=target.quote)+UpdateWindow(lane)).distinct()
+        ++epoch;busy=false;mutating=false
+        load(hops.first(),false,hops.drop(1))
+    }}
     if(!editing && manage==null)discussion?.let { at-> ReaderDiscussion(reader,at,move=goToThread,onClose={goToThread(null)},
         onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
         onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")}) }
@@ -390,7 +398,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
 }
 
 @Composable
-private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
+private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaInset:Dp,library:Boolean,canAct:Boolean,accented:Boolean,mark:()->Unit,act:(UpdateSignal,Boolean)->Unit,reply:(String)->Unit,quote:(UpdateQuoteTarget)->Unit,compose:(UpdateTarget)->Unit,report:(String)->Unit,authorAction:(AuthorControl)->Unit,follow:(UpdateFollowTarget)->Unit,manage:(OwnerTarget)->Unit) {
     var more by remember(n.id) { mutableStateOf(false) }
     var menu by remember(n.id) { mutableStateOf(false) }
     val primary=postmarkCopper(); val quiet=MaterialTheme.colorScheme.onSurfaceVariant
@@ -438,7 +446,11 @@ private fun ReaderNote(reader:PulseRepository,n:UpdateNote,textInset:Dp,mediaIns
         if(body.isNotEmpty()) Text(if(!more && end<body.length) body.substring(0,end)+"…" else body,style=MaterialTheme.typography.bodyLarge)
         if(end<body.length) TextButton(onClick={more=!more}){Text(if(more)"Show less" else "Read more")}
         if(n.kind=="quote") {
-            n.original?.let { Text(it.author.name,fontWeight=FontWeight.Bold);Text(it.body) }
+            n.original?.let { original->
+                Text(original.author.name,fontWeight=FontWeight.Bold)
+                if(original.body.isNotEmpty())Text(original.body+if(original.truncated)"…" else "")
+                TextButton(onClick={quote(UpdateQuoteTarget(n.id,original.id,library))},enabled=canAct){Text("Open original")}
+            }
                 ?: Text("Original unavailable",style=MaterialTheme.typography.bodySmall)
         }
 
