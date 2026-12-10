@@ -1,5 +1,6 @@
 import PhotosUI
 import AVFoundation
+import Combine
 import CoreTransferable
 import UniformTypeIdentifiers
 import CoreImage
@@ -32,6 +33,7 @@ struct StoryComposerView: View {
         var uploadedPath:String?
     }
     @State private var showingVideoPreview = false
+    @State private var removal: RemovalIntent?
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var mutedPreviewAudio=StoryAudioPrivacy()
     @StateObject private var soundtrackPreviewAudio=StoryAudioPrivacy()
@@ -49,7 +51,7 @@ struct StoryComposerView: View {
     }
 
     private var canPostDraft:Bool{
-        guard !cs.uploading,!cs.posting,cs.caption.utf16.count<=StoryComposerState.captionMax else{return false}
+        guard removal == nil,!cs.uploading,!cs.posting,cs.caption.utf16.count<=StoryComposerState.captionMax else{return false}
         switch cs.mode{
         case .photo:return draftPhoto != nil && !hasPendingStickerPlacement
         case .video:return draftVideo != nil
@@ -114,6 +116,59 @@ struct StoryComposerView: View {
         return DraftScope(epoch: session.sessionGeneration, gateway: api.baseURL, owner: api.userId, credential: credential)
     }
 
+    private struct RemovalTarget: Equatable {
+        let scope: DraftScope
+        let mode: StoryComposerState.Mode
+        let key: String
+    }
+
+    private final class RemovalIntent {
+        let target: RemovalTarget
+        init(_ target: RemovalTarget) { self.target = target }
+    }
+
+    private var activeRemovalTarget: RemovalTarget? {
+        guard let scope = draftScope, scenePhase == .active, UIApplication.shared.applicationState == .active,
+              !cs.uploading, !cs.posting, !pickerPresent else { return nil }
+        switch cs.mode {
+        case .photo:
+            guard let photo = draftPhoto, photo.ownerEpoch == scope.epoch, photo.gateway == scope.gateway else { return nil }
+            return RemovalTarget(scope: scope, mode: .photo, key: photo.uploadKey)
+        case .video:
+            guard let video = draftVideo, video.ownerEpoch == scope.epoch, video.gateway == scope.gateway else { return nil }
+            return RemovalTarget(scope: scope, mode: .video, key: video.uploadKey)
+        case .text: return nil
+        }
+    }
+
+    private func reviewRemoval(_ target: RemovalTarget) {
+        guard removal == nil, activeRemovalTarget == target else { return }
+        soundtrackPreviewAudio.silence()
+        mutedPreviewAudio.silence()
+        showingVideoPreview = false
+        removal = RemovalIntent(target)
+    }
+
+    private func discardLocalMedia(_ intent: RemovalIntent) {
+        let target = intent.target
+        guard removal === intent, activeRemovalTarget == target else { return }
+        cancelImageImport()
+        photoItem = nil
+        switch target.mode {
+        case .photo:
+            localPreview = nil; draftPhoto = nil; originalPhoto = nil
+            photoFilter = .original; photoSticker = .none
+            placement = StoryStickerPlacement(); placementDraft = placement
+            cs.imagePath = nil
+        case .video:
+            showingVideoPreview = false; draftVideo = nil
+            videoFilter = "original"; videoSticker = "none"
+            cs.videoPath = nil
+        case .text: return
+        }
+        cs.error = nil
+    }
+
     private var audienceReady: Bool {
         reviewedScope != nil && reviewedScope == draftScope && (storyAudience != nil || (legacyAudience && acceptedLegacyAudience))
     }
@@ -171,10 +226,17 @@ struct StoryComposerView: View {
                                     .allowsHitTesting(false)
                                     .accessibilityHidden(true)
                             }
-                            .disabled(cs.posting)
+                            .disabled(cs.posting || removal != nil)
+                        if let target = activeRemovalTarget {
+                            let intent = removal.flatMap { $0.target == target ? $0 : nil }
+                            StoryDraftRemovalControls(photo: target.mode == .photo, reviewing: intent != nil,
+                                onReview: { reviewRemoval(target) },
+                                onKeep: { if let intent, removal === intent { removal = nil } },
+                                onRemove: { if let intent { discardLocalMedia(intent) } })
+                        }
                         captionRow.disabled(cs.posting)
                         soundtrackEditor
-                        if cs.mode == .video {
+                        if removal == nil && cs.mode == .video {
                             if draftVideo != nil {
                                 Text("Video preview is muted. Preview the soundtrack separately.").font(.caption)
                             }
@@ -201,7 +263,7 @@ struct StoryComposerView: View {
                             }.disabled(cs.posting)
                         }
                         if cs.mode == .text { swatches.disabled(cs.posting) }
-                        else if cs.mode == .photo, originalPhoto != nil {
+                        else if removal == nil, cs.mode == .photo, originalPhoto != nil {
                             filterPicker.disabled(cs.posting || cs.uploading)
                             Picker("Sticker",selection:Binding(get:{photoSticker},set:{applyFilter(photoFilter,sticker:$0)})){
                                 ForEach(StoryPhotoSticker.allCases,id:\.self){Text($0.rawValue.capitalized).tag($0)}
@@ -258,7 +320,12 @@ struct StoryComposerView: View {
         }
         .onChange(of: motionIntensity) { _, _ in gateStarted = nil }
         .onChange(of: mayAnimateGate) { _, allowed in if !allowed { gateStarted = nil } }
-        .onDisappear { gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
+        .onDisappear { removal = nil; gateStarted = nil; soundtrackPreviewAudio.silence(); operations.stop() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            removal = nil; showingVideoPreview = false
+        }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { removal = nil; showingVideoPreview = false } }
+        .onChange(of: activeRemovalTarget) { _, target in if removal?.target != target { removal = nil } }
         .onChange(of: cs.mode) { _, _ in gateStarted = nil; soundtrackPreviewAudio.silence(); showingVideoPreview = false }
         .onChange(of: cs.posting) { _, posting in if posting { showingVideoPreview = false } }
         .onChange(of: draftScope) { previous, current in
@@ -269,7 +336,7 @@ struct StoryComposerView: View {
     private func stickerPlacementPanel(source: Data, key: String, scope: DraftScope, filter: StoryPhotoFilter,
                                        sticker: StoryPhotoSticker) -> some View {
         func mayPlace() -> Bool {
-            draftScope == scope && draftPhoto?.uploadKey == key && cs.mode == .photo &&
+            removal == nil && draftScope == scope && draftPhoto?.uploadKey == key && cs.mode == .photo &&
                 photoFilter == filter && photoSticker == sticker && !cs.posting && !cs.uploading &&
                 !pickerPresent && scenePhase == .active && UIApplication.shared.applicationState == .active
         }
@@ -311,7 +378,7 @@ struct StoryComposerView: View {
         let scope = draftScope, track = music, mode = cs.mode
         let photo = draftPhoto?.uploadKey, video = draftVideo?.uploadKey
         func mayEdit() -> Bool {
-            scope != nil && draftScope == scope && session.viewer != nil &&
+            removal == nil && scope != nil && draftScope == scope && session.viewer != nil &&
                 scenePhase == .active && !pickerPresent && !cs.posting && !cs.uploading
         }
         func mayPreview() -> Bool {
@@ -341,7 +408,7 @@ struct StoryComposerView: View {
     private func closeRetiredDraft(){
         soundtrackPreviewAudio.silence()
         operations.stop()
-        pickerOwner=nil;pickerPresent=false;photoItem=nil
+        removal=nil;pickerOwner=nil;pickerPresent=false;photoItem=nil
         refreshAudience();canPickVideo=false
         cs=StoryComposerState();draftVideo=nil;showingVideoPreview=false
         localPreview=nil;draftPhoto=nil;originalPhoto=nil
@@ -454,7 +521,8 @@ struct StoryComposerView: View {
     }
 
     private func openMediaPicker() {
-        guard let scope = draftScope, !cs.uploading, !cs.posting, !pickerPresent else { return }
+        guard removal == nil, let scope = draftScope, scenePhase == .active,
+              UIApplication.shared.applicationState == .active, !cs.uploading, !cs.posting, !pickerPresent else { return }
         soundtrackPreviewAudio.silence()
         pickerOwner = scope
         pickerPresent = true
@@ -504,20 +572,9 @@ struct StoryComposerView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if !cs.uploading && !cs.posting {
-                    HStack {
-                        if draftPhoto != nil {
-                            Button("Remove photo", role: .destructive) {
-                                cancelImageImport()
-                                cs = cs.withImage(nil)
-                                localPreview = nil; draftPhoto = nil; originalPhoto = nil
-                                photoFilter = .original; photoSticker = .none
-                                placement = StoryStickerPlacement(); placementDraft = placement
-                            }.buttonStyle(.bordered)
-                        }
-                        Button(draftPhoto == nil ? "Choose photo" : "Replace photo") { openMediaPicker() }
-                            .buttonStyle(.borderedProminent)
-                    }.padding(10)
+                if !cs.uploading && !cs.posting && removal == nil {
+                    Button(draftPhoto == nil ? "Choose photo" : "Replace photo") { openMediaPicker() }
+                        .buttonStyle(.borderedProminent).padding(10)
                 }
             }
             .overlay(alignment: .topTrailing) {
@@ -538,19 +595,22 @@ struct StoryComposerView: View {
                     } else if !showingVideoPreview || draftVideo == nil {
                         Image(systemName: draftVideo == nil ? "film" : "checkmark.circle")
                             .font(.system(size: 28, weight: .semibold))
-                        Text(draftVideo == nil ? "Choose an MP4 up to 10 MiB" : "Video ready to post")
-                        if draftVideo != nil {
-                            Button("Play video preview") { showingVideoPreview = true }.buttonStyle(.borderedProminent)
+                        Text(draftVideo == nil ? "Choose an MP4 up to 10 MiB" : "Video selected")
+                        if removal == nil {
+                            if let target = activeRemovalTarget, target.mode == .video {
+                                Button("Play video preview") {
+                                    if removal == nil && activeRemovalTarget == target { showingVideoPreview = true }
+                                }.buttonStyle(.borderedProminent)
+                            }
+                            Button(draftVideo == nil ? "Choose video" : "Replace video") { openMediaPicker() }
+                                .buttonStyle(.bordered)
                         }
-                        Button(draftVideo == nil ? "Choose video" : "Replace video") {
-                            openMediaPicker()
-                        }
-                        .buttonStyle(.bordered)
                     }
                 }
                 .foregroundStyle(.white)
                 .padding(16)
-                if showingVideoPreview, !cs.uploading, !cs.posting, let clip=draftVideo {
+                if showingVideoPreview, removal == nil, let target = activeRemovalTarget,
+                   target.mode == .video, let clip = draftVideo, clip.uploadKey == target.key {
                     StoryVideoStage(storyID:clip.uploadKey, paused: scenePhase != .active || pickerPresent,
                                     soundtrack: nil, videoSticker: videoSticker, videoFilter: videoFilter,
                                     audioPrivacy:mutedPreviewAudio,
@@ -658,6 +718,7 @@ struct StoryComposerView: View {
 
     private func cancelImageImport() {
         guard !cs.posting else { return }
+        removal = nil
         soundtrackPreviewAudio.silence()
         pickerOwner = nil
         operations.stop()
@@ -771,7 +832,7 @@ struct StoryComposerView: View {
     /// All sticker and filter changes update the local draft only.
     private func applyFilter(_ next:StoryPhotoFilter,sticker:StoryPhotoSticker?=nil,requested:StoryStickerPlacement?=nil){
         let chosen=sticker ?? photoSticker,transform=requested ?? placement
-        guard let original=originalPhoto,cs.mode == .photo,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
+        guard removal == nil,let original=originalPhoto,cs.mode == .photo,(next != photoFilter || chosen != photoSticker || transform != placement),!cs.posting,!cs.uploading else{return}
         cancelImageImport()
         guard let scope = draftScope else { return }
         cs=cs.withUploading(true)

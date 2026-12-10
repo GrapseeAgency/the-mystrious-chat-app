@@ -233,21 +233,8 @@ internal fun mirrorCopyText(context: Context, text: String, toast: String) {
     }
 }
 
-private fun isQuietHoursNow(on: Boolean, start: String, end: String): Boolean {
-    if (!on) return false
-    fun minutes(hhmm: String): Int {
-        val m = Regex("^(\\d{1,2}):(\\d{2})$").find(hhmm.trim()) ?: return 0
-        val h = m.groupValues[1].toIntOrNull()?.coerceIn(0, 23) ?: 0
-        val min = m.groupValues[2].toIntOrNull()?.coerceIn(0, 59) ?: 0
-        return h * 60 + min
-    }
-    val now = java.util.Calendar.getInstance()
-    val cur = now.get(java.util.Calendar.HOUR_OF_DAY) * 60 + now.get(java.util.Calendar.MINUTE)
-    val s = minutes(start)
-    val e = minutes(end)
-    if (s == e) return false
-    return if (s < e) cur in s until e else cur >= s || cur < e
-}
+private fun isQuietHoursNow(on: Boolean, start: String, end: String): Boolean =
+    app.pulse.protocol.PulseWave8Logic.isQuietHoursNow(on, start, end)
 
 @Composable
 internal fun MirrorSettingsScreen(
@@ -1750,6 +1737,7 @@ private fun NotificationsSection(
                 trailing = { SettingsStatusBadge(if (quietNow) "warn" else "info", if (quietNow) "Active now" else "Idle") },
             )
         }
+        app.pulse.feature.settings.QuietHoursInspector(quietHoursOn, quietStart, quietEnd, Modifier.padding(horizontal = 12.dp))
         SettingsStaticRow(
             glyph = "LMoonStar",
             title = "Background push policy",

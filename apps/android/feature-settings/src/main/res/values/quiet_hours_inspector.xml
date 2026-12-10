@@ -1,0 +1,15 @@
+<resources>
+    <string name="quiet_clock_value">%1$s: %2$s</string>
+    <string name="quiet_saved_range">Saved window: %1$s to %2$s</string>
+    <string name="quiet_invalid_saved">One saved time is not a valid clock time. The app uses %1$s to %2$s.</string>
+    <string name="quiet_empty_window">From and Until match. No part of the day is quiet.</string>
+    <string name="quiet_check_time">Check a time</string>
+    <string name="quiet_silent_check">Check the daily window in local time. This does not change alerts or play a sound.</string>
+    <string name="quiet_disabled_check">Quiet hours are off. You can check the saved window without turning them on.</string>
+    <string name="quiet_sample_clock">Time to check</string>
+    <string name="quiet_inside">%1$s is inside the saved quiet window.</string>
+    <string name="quiet_outside">%1$s is outside the saved quiet window.</string>
+    <string name="quiet_at_start">Check start</string>
+    <string name="quiet_at_end">Check end</string>
+    <string name="quiet_close_check">Close time check</string>
+</resources>

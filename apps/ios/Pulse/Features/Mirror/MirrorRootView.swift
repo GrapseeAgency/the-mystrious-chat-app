@@ -92,12 +92,7 @@ enum MirrorArt {
         }
     }
 
-    static func initials(_ name: String) -> String {
-        let parts = name.trimmingCharacters(in: .whitespaces).split(separator: " ").filter { !$0.isEmpty }
-        if parts.isEmpty { return "?" }
-        if parts.count == 1 { return String(parts[0].prefix(2)).uppercased() }
-        return (String(parts[0].prefix(1)) + String(parts[parts.count - 1].prefix(1))).uppercased()
-    }
+    static func initials(_ name: String) -> String { PulseFormat.initials(of:name) }
 }
 
 /// The /api/users/{id} profile row the mirror renders (tolerant subset).

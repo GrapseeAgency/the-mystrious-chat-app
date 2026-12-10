@@ -167,13 +167,8 @@ internal object MirrorArt {
         return abs(h)
     }
 
-    /** initialsOf - first letters of the first two words, uppercase. */
-    fun initials(name: String): String {
-        val parts = name.trim().split(Regex("\\s+")).filter { it.isNotBlank() }
-        if (parts.isEmpty()) return "?"
-        if (parts.size == 1) return parts[0].take(2).uppercase()
-        return (parts[0].first() + "" + parts[parts.size - 1].first()).uppercase()
-    }
+    /** The profile preview, ordinary room and Mirror chrome display the identical monogram. */
+    fun initials(name: String): String = app.pulse.ui.initialsOf(name)
 }
 
 /** Keep Mirror call sites source-compatible; assets and painting belong to the shared UI module. */

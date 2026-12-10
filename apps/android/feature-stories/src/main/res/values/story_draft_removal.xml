@@ -1,0 +1,13 @@
+<resources>
+    <string name="story_review_photo_removal">Remove photo from draft</string>
+    <string name="story_review_video_removal">Remove video from draft</string>
+    <string name="story_remove_photo_question">Remove this photo from the draft?</string>
+    <string name="story_remove_video_question">Remove this video from the draft?</string>
+    <string name="story_remove_media_detail">Your caption and music stay. The original file is not deleted.</string>
+    <string name="story_keep_photo">Keep photo</string>
+    <string name="story_keep_video">Keep video</string>
+    <string name="story_remove_photo">Remove photo</string>
+    <string name="story_remove_video">Remove video</string>
+    <string name="story_video_picker_unavailable">No video picker is available.</string>
+    <string name="story_local_video_selected">Video selected</string>
+</resources>

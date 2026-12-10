@@ -790,6 +790,7 @@ struct SettingsView: View {
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours start", selection: quietStartBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
+                            .environment(\.calendar, QuietHoursWallClock.calendar).environment(\.timeZone, QuietHoursWallClock.calendar.timeZone)
                             .tint(PulseTheme.emberGlowTop)
                     }
                     VStack(alignment: .leading, spacing: 4) {
@@ -798,6 +799,7 @@ struct SettingsView: View {
                             .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.40)))
                         DatePicker("Quiet hours end", selection: quietEndBinding, displayedComponents: .hourAndMinute)
                             .labelsHidden()
+                            .environment(\.calendar, QuietHoursWallClock.calendar).environment(\.timeZone, QuietHoursWallClock.calendar.timeZone)
                             .tint(PulseTheme.emberGlowTop)
                     }
                 }
@@ -814,6 +816,8 @@ struct SettingsView: View {
                     .font(.system(size: 11.5))
                     .foregroundStyle(PulseTheme.emberLabelInk(fallback: Color.white.opacity(0.55)))
             }
+
+            QuietHoursInspector(enabled: prefs.quietHoursOn, start: prefs.quietStart, end: prefs.quietEnd)
 
             Text(pushCenter.quietHoursPolicyNote)
                 .font(.footnote).foregroundStyle(.secondary)
@@ -947,20 +951,14 @@ struct SettingsView: View {
         )
     }
 
-    /// "HH:mm" ↔ Date (today, local calendar) for the hourAndMinute pickers.
+    /// A fixed reference day is only the picker's face; the saved string remains local HH:mm.
     static func date(fromHHmm value: String) -> Date {
-        let minutes = PulseWave8Logic.minutesOf(value)
-        var components = Calendar.current.dateComponents([.year, .month, .day], from: Date())
-        components.hour = minutes / 60
-        components.minute = minutes % 60
-        return Calendar.current.date(from: components) ?? Date()
+        QuietHoursWallClock.date(PulseWave8Logic.minutesOf(value))
     }
 
     static func hhmm(from date: Date) -> String {
-        let components = Calendar.current.dateComponents([.hour, .minute], from: date)
-        let hour = components.hour ?? 0
-        let minute = components.minute ?? 0
-        return String(format: "%02d:%02d", hour, minute)
+        let minute = QuietHoursWallClock.minute(of: date, in: QuietHoursWallClock.calendar)
+        return String(format: "%02d:%02d", minute / 60, minute % 60)
     }
 
     private var connectionsCard: some View {

@@ -56,7 +56,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -68,7 +67,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -952,9 +950,18 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
         HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
         RowToggle("Quiet hours", "Silence pings and haptics inside the window.", quietOn, viewModel::setQuietHoursOn)
         if (quietOn) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 6.dp)) {
-                OutlinedField("From", quietStart, viewModel::setQuietStart, Modifier.weight(1f))
-                OutlinedField("Until", quietEnd, viewModel::setQuietEnd, Modifier.weight(1f))
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                if (maxWidth < 310.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale >= 1.3f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        QuietHoursClockEditor("From", quietStart, Modifier.fillMaxWidth(), viewModel::setQuietStart)
+                        QuietHoursClockEditor("Until", quietEnd, Modifier.fillMaxWidth(), viewModel::setQuietEnd)
+                    }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        QuietHoursClockEditor("From", quietStart, Modifier.weight(1f), viewModel::setQuietStart)
+                        QuietHoursClockEditor("Until", quietEnd, Modifier.weight(1f), viewModel::setQuietEnd)
+                    }
+                }
             }
             Text(
                 if (quietNow) "Quiet hours are active right now." else "Quiet hours are set but not active right now.",
@@ -963,6 +970,7 @@ fun NotificationsSection(onBack: () -> Unit, viewModel: SettingsViewModel = hilt
             )
         }
         HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+        QuietHoursInspector(quietOn, quietStart, quietEnd)
         Text(app.pulse.domain.push.PulsePushStatus.quietPolicyNote(pushStatus, quietOn, quietStart, quietEnd),
             fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         // R9 - honest device state (web parity: settings-screen.tsx Remote-push
@@ -1045,36 +1053,6 @@ private fun RemotePushStatusRow(
             )
         }
     }
-}
-
-@Composable
-private fun OutlinedField(label: String, value: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
-    // local typing state - commit ONLY when a full valid HH:MM lands
-    var text by remember(value) { mutableStateOf(value) }
-    val valid = Regex("^\\d{1,2}:\\d{2}$").matches(text)
-    OutlinedTextField(
-        value = text,
-        onValueChange = { raw ->
-            text = raw.take(5)
-            if (Regex("^\\d{1,2}:\\d{2}$").matches(text)) onChange(text)
-        },
-        label = { Text(label) },
-        supportingText = {
-            Text(
-                if (valid) "HH:MM" else "Use HH:MM - e.g. 22:00",
-                color = if (Regex("^\\d{1,2}:\\d{2}$").matches(value)) MaterialTheme.colorScheme.onSurfaceVariant else EmberPalette.Signal,
-            )
-        },
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = MaterialTheme.colorScheme.primary,
-            unfocusedBorderColor = MaterialTheme.colorScheme.outline,
-            cursorColor = MaterialTheme.colorScheme.primary,
-            focusedLabelColor = MaterialTheme.colorScheme.primary,
-            unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        ),
-        singleLine = true,
-        modifier = modifier,
-    )
 }
 
 // ── Privacy & Security ───────────────────────────────────────

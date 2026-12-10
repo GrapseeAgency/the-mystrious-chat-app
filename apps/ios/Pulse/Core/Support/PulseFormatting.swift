@@ -112,13 +112,29 @@ public enum PulseFormat {
         return String(format: "%d:%02d", s / 60, s % 60)
     }
 
-    /// Up to two-letter initials for palette avatars.
+    /// Read first and last visible words in logical order. Never use the display fallback as an identity.
     public static func initials(of name: String) -> String {
-        let parts = name.split(separator: " ").filter { !$0.isEmpty }
-        let first = parts.first?.first.map(String.init) ?? ""
-        let second = parts.count > 1 ? parts[1].first.map(String.init) : (parts.first?.dropFirst().first.map(String.init) ?? "")
-        let joined = first + (second ?? "")
-        return joined.isEmpty ? "?" : joined.uppercased()
+        func directionOnly(_ character:Character)->Bool {
+            character.unicodeScalars.allSatisfy { scalar in
+                switch scalar.value {
+                case 0x061C,0x200E...0x200F,0x202A...0x202E,0x2066...0x2069:return true
+                default:return false
+                }
+            }
+        }
+        var first:[Character]=[]
+        var last:Character? = nil
+        for token in name.unicodeScalars.split(whereSeparator:{$0.properties.isWhitespace}) {
+            let word=String(String.UnicodeScalarView(token))
+            let marks=word.lazy.filter{!directionOnly($0)}.prefix(first.isEmpty ? 2 : 1)
+            guard let head=marks.first else{continue}
+            if first.isEmpty {first=Array(marks)} else {last=head}
+        }
+        guard let head=first.first else{return "?"}
+        return (last.map{[head,$0]} ?? first).map{ mark in
+            let source=String(mark),upper=source.uppercased()
+            return upper.count==1 ? upper : source
+        }.joined()
     }
 
     /// R5-A Item 3 - web app-detail-sheet formatDay parity

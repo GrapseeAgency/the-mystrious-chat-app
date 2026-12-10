@@ -9,6 +9,7 @@ class StoryPhotoDraft private constructor(
     val preview: ByteArray,
     private var uploadKey: String,
 ) {
+    internal val localId: String = uploadKey
     private var uploadedPath: String? = null
 
     fun renewExpiredUpload() {

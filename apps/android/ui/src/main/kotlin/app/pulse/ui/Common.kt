@@ -132,13 +132,75 @@ object PulsePalette {
     )
 }
 
-fun initialsOf(name: String): String = name.trim()
-    .split(Regex("\\s+"))
-    .filter { it.isNotBlank() }
-    .take(2)
-    .map { it.first().uppercaseChar() }
-    .joinToString("")
-    .ifBlank { "?" }
+// Unicode White_Space, matching the scalar split on iOS, including NBSP and NEL.
+// Do not feed a display-only monogram back into a handle, name, mask or archive.
+private val avatarWord = java.util.regex.Pattern.compile(
+    """[^\u0009-\u000D\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]+"""
+)
+private val avatarCluster = java.util.regex.Pattern.compile("""\X""")
+private fun Int.avatarDirectionControl() =
+    this == 0x061C || this in 0x200E..0x200F || this in 0x202A..0x202E || this in 0x2066..0x2069
+
+private fun avatarInk(text: String, limit: Int): List<String> {
+    val ink = ArrayList<String>(limit)
+    val native = avatarCluster.matcher(text)
+    fun extendsEmoji(cp: Int) =
+        cp in 0x1F3FB..0x1F3FF || cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF || cp in 0xE0020..0xE007F
+    fun pictograph(cp: Int) = Character.getType(cp) == Character.OTHER_SYMBOL.toInt() ||
+        cp in 0x1F000..0x1FAFF || cp in 0x2600..0x27BF
+    fun regional(cp: Int) = cp in 0x1F1E6..0x1F1FF
+    var at = 0
+    while (at < text.length && ink.size < limit) {
+        val first = Character.codePointAt(text,at)
+        var end: Int
+        if (regional(first)) {
+            // Older ICU paired every regional indicator on the line. One flag uses two.
+            end = at + Character.charCount(first)
+            if (end < text.length && regional(Character.codePointAt(text,end))) {
+                end += Character.charCount(Character.codePointAt(text,end))
+            }
+        } else {
+            native.region(at,text.length)
+            if (!native.lookingAt()) break
+            end = native.end()
+        }
+        // Before modern emoji break rules some supported releases put a cursor at an emoji
+        // modifier or ZWJ. Preserve the authored symbol chain without joining Arabic letters.
+        val hasPicture = pictograph(first)
+        while (end < text.length) {
+            val next = Character.codePointAt(text,end)
+            val previous = Character.codePointBefore(text,end)
+            if (extendsEmoji(next) || (next == 0x200D && hasPicture)) {
+                end += Character.charCount(next)
+            } else if (previous == 0x200D && hasPicture && pictograph(next)) {
+                native.region(end,text.length)
+                if (!native.lookingAt()) break
+                end = native.end()
+            } else break
+        }
+        if (!first.avatarDirectionControl() && first !in 0xD800..0xDFFF) ink += text.substring(at,end)
+        at = end
+    }
+    return ink
+}
+
+fun initialsOf(name: String): String {
+    val words = avatarWord.matcher(name)
+    var first: List<String>? = null
+    var last: String? = null
+    while (words.find()) {
+        val marks = avatarInk(words.group(),if (first == null) 2 else 1)
+        if (marks.isEmpty()) continue
+        if (first == null) first = marks else last = marks[0]
+    }
+    val head = first ?: return "?"
+    val tail = last
+    return (if (tail == null) head else listOf(head[0],tail)).joinToString("") { mark ->
+        val upper = mark.uppercase(java.util.Locale.ROOT)
+        // Case expansions such as ß → SS would crowd out another person's last initial.
+        if (avatarInk(upper,2).size == 1) upper else mark
+    }
+}
 
 /** Avatar with the web's gradient-initials fallback and a live presence dot. */
 @Composable
