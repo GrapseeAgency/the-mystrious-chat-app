@@ -12,6 +12,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -58,6 +59,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.stateDescription
@@ -209,7 +211,9 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     var deleteTarget by remember { mutableStateOf<String?>(null) }
     var viewersTarget by remember { mutableStateOf<String?>(null) }
     var videoProgress by remember(state.current?.story?.id) { mutableStateOf(0f) }
-    var videoReadyId by remember(state.current?.story?.id) { mutableStateOf<String?>(null) }
+    var videoReadyId by remember(state.current?.userId, state.current?.story?.id, state.current?.story?.videoPath) { mutableStateOf<String?>(null) }
+    // The token contains only presentation identity. Do not save, copy or persist a caption.
+    var expandedCaption by remember(machine) { mutableStateOf<StoryCaptionTarget?>(null) }
     LaunchedEffect(state.current?.story?.id) {
         if (viewersTarget != state.current?.story?.id) { viewersOpen = false; viewersTarget = null; storiesVm.resetViewers() }
         if (deleteTarget != state.current?.story?.id) { confirmDelete = false; deleteTarget = null }
@@ -241,6 +245,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         val id = state.current?.story?.id
         if (access.isCurrent) lastGranted = id
         else {
+            expandedCaption = null
             // Initial access checks and deliberately changing stories are not interruptions.
             if (id != null && lastGranted == id) interruptReading()
             lastGranted = null
@@ -374,6 +379,27 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
         !blocked && access.currentNow() && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) &&
             machine.state.value.current?.story?.id == id
     }
+    val proposedCaption = captionTarget(current, playbackSession?.owner)
+    var captionExpired by remember(proposedCaption) { mutableStateOf(proposedCaption == null ||
+        proposedCaption.expires <= System.currentTimeMillis()) }
+    LaunchedEffect(proposedCaption) {
+        val target = proposedCaption ?: return@LaunchedEffect
+        delay((target.expires - System.currentTimeMillis()).coerceAtLeast(0L))
+        captionExpired = true
+        if (expandedCaption == target) expandedCaption = null
+    }
+    val shownCaption = proposedCaption?.takeIf { target ->
+        val latest = machine.state.value
+        !captionExpired && target.expires > System.currentTimeMillis() && displayedId == target.story &&
+            !latest.dismissed && !blocked && exactBody(target.story) &&
+            playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
+            captionTarget(latest.current, playbackSession.owner) == target &&
+            latest.current?.story?.caption == current?.story?.caption
+    }
+    val readingCaption = shownCaption != null && readerPaused && expandedCaption == shownCaption
+    LaunchedEffect(shownCaption, readerPaused) {
+        if (expandedCaption != shownCaption || !readerPaused) expandedCaption = null
+    }
     val bodyGestures = Modifier.storyReadingTouch(current?.story?.id, !readerPaused && !blocked && access.isCurrent, scope,
         exact = { current != null && exactBody(current.story.id) },
         contact = { active -> bodyContact = active; if (active) { recoil?.cancel(); dragY = 0f } },
@@ -390,14 +416,14 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
     Box(Modifier.fillMaxSize().background(StageBlack).graphicsLayer {
         translationY = dragY; alpha = 1f - (dragY / 600f).coerceIn(0f, .5f)
     }) {
-      Box(Modifier.fillMaxSize().then(bodyGestures)) {
+      Box(Modifier.fillMaxSize().then(if (readingCaption) Modifier.clearAndSetSemantics { } else Modifier).then(bodyGestures)) {
         when {
             current == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator(color = Color.White.copy(alpha = 0.6f))
             }
 
-            current.story.isVideo && playbackSession != null -> androidx.compose.runtime.key(current.story.id) {
-                VideoStoryStage(current.story, lifecycle, readerPaused || state.paused || blocked, audioPrivacy=audioPrivacy,
+            current.story.isVideo && playbackSession != null -> androidx.compose.runtime.key(current.userId, current.story.id, current.story.videoPath) {
+                VideoStoryStage(current.story, lifecycle, readerPaused || state.paused || blocked, showCaption = false, audioPrivacy=audioPrivacy,
                     owns = { access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
                         machine.state.value.current?.story?.id == current.story.id },
                     load = {
@@ -405,14 +431,18 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                         storiesVm.downloadStoryVideo(current.story.id, requireNotNull(current.story.videoPath), playbackSession).getOrThrow()
                     },
                     onProgress = { point, playing ->
-                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
-                            machine.state.value.current?.story?.id == current.story.id) {
+                        val active = machine.state.value.current
+                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) && active != null &&
+                            active.story.id == current.story.id && active.userId == current.userId &&
+                            active.story.videoPath == current.story.videoPath) {
                             videoProgress = point
                             if (playing) videoReadyId = current.story.id
                         }
                     }, onFinish = {
-                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) &&
-                            machine.state.value.current?.story?.id == current.story.id && !blocked && !readerPaused && !machine.state.value.paused) {
+                        val active = machine.state.value.current
+                        if (access.currentNow() && storiesVm.acceptsComposer(playbackSession) && active != null &&
+                            active.story.id == current.story.id && active.userId == current.userId && active.story.videoPath == current.story.videoPath &&
+                            !blocked && !readerPaused && !machine.state.value.paused) {
                             machine.on(StoryViewerInput.TapNext)
                         }
                     })
@@ -433,7 +463,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                             if (!access.currentNow()) throw CancellationException("Story presentation ended")
                             storiesVm.downloadStoryPhoto(current.story.id, path, playbackSession).getOrThrow()
                         },
-                        caption=if (displayedId == current.story.id) current.story.caption else "",
+                        caption=if (shownCaption != null) current.story.caption else "", showCaption = false,
                         onDisplayed={
                             val latest=machine.state.value.current?.story
                             if(access.currentNow()&&latest?.id==current.story.id&&latest?.imagePath==current.story.imagePath&&
@@ -456,7 +486,7 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
 
       }
 
-        if (current != null) {
+        if (current != null && !readingCaption) {
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -560,6 +590,23 @@ private fun OwnedStoryViewerScreen(startUserId: String?, onClose: () -> Unit, st
                         .background(Color.Black.copy(alpha = 0.55f))
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 )
+            }
+        }
+        if (current != null && shownCaption != null) {
+            androidx.compose.runtime.key(shownCaption) {
+                if (readingCaption) StoryFullCaption(current.story.caption, onClose = { expandedCaption = null })
+                else StoryCaptionBadge(current.story.caption, onRead = {
+                    // A tap captured before expiry, navigation or an account change cannot open the next caption.
+                    val latest = machine.state.value
+                    if (!bodyContact && !latest.dismissed && exactBody(shownCaption.story) &&
+                        displayedId == shownCaption.story && shownCaption.expires > System.currentTimeMillis() &&
+                        playbackSession != null && storiesVm.acceptsComposer(playbackSession) &&
+                        captionTarget(latest.current, playbackSession.owner) == shownCaption) {
+                        interruptReading()
+                        expandedCaption = shownCaption
+                    }
+                }, modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 10.dp).fillMaxWidth())
             }
         }
     }

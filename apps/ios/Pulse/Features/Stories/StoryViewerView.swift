@@ -40,6 +40,11 @@ struct StoryViewerView: View {
     @GestureState private var bodyContact = false
     @State private var videoProgress: Double = 0
     @State private var videoReadyID: String?
+    @State private var captionVideoFrame: StoryCaptionReadingTarget?
+    @State private var expandedCaption: StoryCaptionReadingTarget?
+    private struct StoryVideoIdentity: Hashable { let story: String, author: String, path: String }
+    private struct CaptionWindow { let target: StoryCaptionReadingTarget; let deadline: Date }
+    @State private var captionWindow: CaptionWindow?
     @State private var textReadyID: String?
     @State private var photoAttempt=UUID()
     @State private var displayedPhoto:PhotoKey?
@@ -201,6 +206,23 @@ struct StoryViewerView: View {
         if needsPhoto(story) { return photoReady ? story.id : nil }
         return textReadyID == story.id ? story.id : nil
     }
+    private var proposedCaption: StoryCaptionReadingTarget? {
+        guard let active = machine.state.current, let text = active.story.caption,
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        let video = active.story.kind == "video"
+        guard video || needsPhoto(active),
+              let asset = video ? active.story.videoPath : active.story.imagePath, !asset.isEmpty else { return nil }
+        return StoryCaptionReadingTarget(story: active.id, author: active.userId, account: ownerEpoch, video: video,
+                                         asset: asset, expires: active.story.expiresAt ?? "")
+    }
+    private var shownCaption: StoryCaptionReadingTarget? {
+        guard !machine.state.dismissed, !playbackBlocked, let target = proposedCaption,
+              let window = captionWindow, window.target == target, window.deadline > Date(),
+              displayedStoryID == target.story, !target.video || captionVideoFrame == target else { return nil }
+        return target
+    }
+    private var readingCaption: Bool { readerPaused && expandedCaption != nil && expandedCaption == shownCaption }
+
     private var railMotion: PulseAnimationIntensity {
         reduceViewerMotion || reduceViewerAppMotion ? .still : viewerMotionIntensity
     }
@@ -251,14 +273,18 @@ struct StoryViewerView: View {
                 }
                 .offset(y: dragY)
                 .opacity(1 - Double(min(0.5, max(0, dragY / 600))))
+                .accessibilityHidden(readingCaption)
+                .allowsHitTesting(!readingCaption)
 
-                VStack(spacing: 0) {
+                if !readingCaption {
+                  VStack(spacing: 0) {
                     header(for: current)
                         .padding(.horizontal, 10)
                         .padding(.top, 8)
                     Spacer()
                 }
-                .offset(y: dragY)
+                  .offset(y: dragY)
+                }
 
                 if machine.state.paused && !readerPaused && !dragging && !waitingForPhoto {
                     Text("Paused")
@@ -267,6 +293,21 @@ struct StoryViewerView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .background(Capsule().fill(Color.black.opacity(0.55)))
+                }
+                if let target = shownCaption, let text = current.story.caption {
+                    if readingCaption {
+                        StoryFullCaption(caption: text, onClose: { expandedCaption = nil }).id(target)
+                    } else {
+                        VStack(spacing: 0) {
+                            Spacer()
+                            StoryCaptionBadge(caption: text) {
+                                guard !bodyContact, gestureStory == nil, shownCaption == target else { return }
+                                interruptReading()
+                                expandedCaption = target
+                            }
+                            .padding(.horizontal, 20).padding(.vertical, 10)
+                        }
+                    }
                 }
             } else if scenePhase == .active, presentationTarget != nil {
                 accessGate
@@ -288,6 +329,22 @@ struct StoryViewerView: View {
             do { try await Task.sleep(for: .milliseconds(railMotion == .gentle ? 710 : 550)) } catch { return }
             if railStarted == started { railStarted = nil; railStoryID = nil }
         }
+        .task(id: proposedCaption) {
+            let target = proposedCaption
+            captionWindow = nil
+            guard let target, let end = PulseFormat.date(target.expires), end > Date() else { return }
+            captionWindow = CaptionWindow(target: target, deadline: end)
+            // A story may expire sooner than the presentation lease. Never keep an old caption until a feed poll.
+            while !Task.isCancelled && end > Date() {
+                do { try await Task.sleep(for: .seconds(min(86_400, max(0, end.timeIntervalSinceNow)))) }
+                catch { return }
+            }
+            guard !Task.isCancelled, captionWindow?.target == target else { return }
+            captionWindow = nil
+            if expandedCaption == target { expandedCaption = nil }
+        }
+        .onChange(of: shownCaption) { _, target in if expandedCaption != target { expandedCaption = nil } }
+        .onChange(of: readerPaused) { _, paused in if !paused { expandedCaption = nil } }
         .task(id: presentationTaskID) { await renewPresentation() }
         .task(id: presentationGrant) {
             guard let grant=presentationGrant else{return}
@@ -303,7 +360,7 @@ struct StoryViewerView: View {
             if allowed { lastGrantedTarget = presentationTarget }
             else {
                 if let reviewed = lastGrantedTarget, reviewed == presentationTarget { interruptReading() }
-                lastGrantedTarget = nil
+                lastGrantedTarget = nil; expandedCaption = nil; captionVideoFrame = nil
                 abandonBodyGesture()
                 videoReadyID=nil;resetPhoto();viewersOpen=false;viewersStoryId=nil;viewersCursor=nil
                 constellation=nil;confirmDelete=false;deleteStoryId=nil
@@ -346,7 +403,7 @@ struct StoryViewerView: View {
         }
         .onChange(of: machine.state.current?.id) { _, id in
             abandonBodyGesture()
-            videoProgress = 0; videoReadyID = nil; textReadyID = nil; resetPhoto()
+            videoProgress = 0; videoReadyID = nil; captionVideoFrame = nil; expandedCaption = nil; textReadyID = nil; resetPhoto()
             if deleteStoryId != id { confirmDelete = false; deleteStoryId = nil }
             if constellation?.id != id{constellation=nil}
         }
@@ -434,23 +491,25 @@ struct StoryViewerView: View {
                                         }
                                         return file
                                     }) { fraction, playing in
-                        guard presentationCurrent, machine.state.current?.id == current.id else { return }
+                        guard presentationCurrent, let active = machine.state.current, active.id == current.id,
+                              active.userId == current.userId, active.story.videoPath == path else { return }
                         videoProgress = fraction
-                        if playing { videoReadyID = current.id }
+                        if playing {
+                            videoReadyID = current.id
+                            if let exact = proposedCaption, exact.video, exact.asset == path, exact.author == current.userId {
+                                captionVideoFrame = exact
+                            }
+                        }
                     } onFinish: {
-                        guard ownsPresentation, machine.state.current?.id == current.id, !playbackBlocked,
+                        guard ownsPresentation, let active = machine.state.current, active.id == current.id,
+                              active.userId == current.userId, active.story.videoPath == path, !playbackBlocked,
                               !readerPaused, !machine.state.paused else { return }
                         machine.tapNext()
                     }
-                    .id(current.id)
+                    .id(StoryVideoIdentity(story: current.id, author: current.userId, path: path))
                 } else {
                     Text("Video unavailable").foregroundStyle(.white)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-                if displayedStoryID == current.id, !caption.isEmpty {
-                    Text(caption).foregroundStyle(.white).lineLimit(3)
-                        .padding(10).background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                        .padding(.horizontal, 24).padding(.bottom, 42)
                 }
             }
         } else if needsPhoto(current) {
@@ -473,7 +532,7 @@ struct StoryViewerView: View {
                             }placeholder:{
                                 ZStack{Color.black;ProgressView().tint(.white)}
                             }
-                            .accessibilityLabel(displayedStoryID == current.id && !caption.isEmpty ? caption : "Story photo")
+                            .accessibilityLabel(shownCaption != nil ? caption : "Story photo")
                             .id(key)
                         }else{
                             VStack(spacing:12){
@@ -486,18 +545,6 @@ struct StoryViewerView: View {
                 }
                 .frame(maxWidth:.infinity,maxHeight:.infinity)
 
-                if displayedStoryID == current.id, !caption.isEmpty {
-                    Text(caption)
-                        .font(.system(size: 15, weight: .regular))
-                        .lineSpacing(5)
-                        .foregroundStyle(.white)
-                        .lineLimit(3)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
-                        .background(RoundedRectangle(cornerRadius: 14).fill(Color.black.opacity(0.55)))
-                        .padding(.bottom, 42)
-                        .padding(.horizontal, 24)
-                }
             }
         } else {
             ZStack {
