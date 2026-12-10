@@ -3,6 +3,11 @@ run-name: Android release APK (${{ github.sha }})
 
 on:
   workflow_dispatch:
+    inputs:
+      offline_demo:
+        type: boolean
+        description: Build the isolated offline demo instead of the connected package
+        default: true
   push:
     branches: [main]
     paths: ['.github/workflows/android-release-apk.yml']
@@ -14,6 +19,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      OFFLINE_DEMO: ${{ github.event_name == 'push' || inputs.offline_demo }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -23,7 +30,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Assemble signed Android release variant
         working-directory: apps/android
-        run: ./gradlew :app:assembleRelease --console=plain -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
+        shell: bash
+        run: |
+          args=()
+          if [[ "$OFFLINE_DEMO" == true ]]; then args+=(-PpulseOfflineDemo=true); fi
+          ./gradlew :app:assembleRelease "${args[@]}" --console=plain -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2
       - name: Verify and stage release APK
         working-directory: apps/android
         shell: bash
@@ -36,12 +47,22 @@ jobs:
           mkdir -p _apk
           "$tools/apksigner" verify --verbose "$apk" > _apk/signature.txt
           "$tools/aapt2" dump badging "$apk" > _apk/badging.txt
-          grep -q "^package: name='app.pulse.chat'" _apk/badging.txt
+          if [[ "$OFFLINE_DEMO" == true ]]; then
+            grep -Fq "package: name='app.pulse.chat.demo'" _apk/badging.txt
+            if grep -Fq "uses-permission: name='android.permission.INTERNET'" _apk/badging.txt; then
+              echo 'Offline demo unexpectedly has Internet permission' >&2
+              exit 1
+            fi
+            label=offline-demo
+          else
+            grep -Fq "package: name='app.pulse.chat'" _apk/badging.txt
+            label=connected
+          fi
           if grep -q '^application-debuggable' _apk/badging.txt; then
             echo 'Debuggable package is not a release APK' >&2
             exit 1
           fi
-          cp "$apk" "_apk/Anuxeve-${GITHUB_SHA:0:8}-release.apk"
+          cp "$apk" "_apk/Anuxeve-$label-${GITHUB_SHA:0:8}-release.apk"
           printf '%s\n' "$GITHUB_SHA" > _apk/source-commit.txt
           (cd _apk && sha256sum *.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4

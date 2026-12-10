@@ -12,9 +12,22 @@ plugins {
 // mirror boots on EVERY build (applicationId app.pulse.chat included).
 val pulseVersionCode = (project.findProperty("pulseVersionCode") as String?)?.toInt() ?: 56
 val pulseVersionName = (project.findProperty("pulseVersionName") as String?) ?: "0.25.0.0.7"
+val offlineDemo = providers.gradleProperty("pulseOfflineDemo").orNull == "true"
+val resolvedAppId = if (offlineDemo) "app.pulse.chat.demo"
+    else (project.findProperty("pulseAppId") as String?) ?: "app.pulse.chat"
+if (offlineDemo) {
+    require(listOf("pulseAppId", "pulseGateway", "pulseSocket").none { project.hasProperty(it) }) {
+        "The offline demo has its own fixed app ID and cannot configure a gateway."
+    }
+}
 
 android {
     namespace = "app.pulse.android"
+    sourceSets.getByName("main").java.srcDir(if (offlineDemo) "src/offlineDemo/java" else "src/connected/java")
+    if (offlineDemo) {
+        sourceSets.getByName("release").manifest.srcFile("src/offlineDemo/AndroidManifest.xml")
+        sourceSets.getByName("debug").manifest.srcFile("src/offlineDemo/AndroidManifest.xml")
+    }
     // The system notification audio route opens these through an asset FD.
     androidResources { noCompress += "wav" }
     compileSdk = 35
@@ -27,7 +40,7 @@ android {
     defaultConfig {
         // R59 native-audit: -PpulseAppId installs the SAME build side by side
         // with the store identity (app.pulse.chat.native + "Pulse Native").
-        applicationId = (project.findProperty("pulseAppId") as String?) ?: "app.pulse.chat"
+        applicationId = resolvedAppId
         minSdk = 21
         targetSdk = 35
         versionCode = pulseVersionCode
@@ -42,7 +55,7 @@ android {
         buildConfigField("String", "PULSE_GATEWAY", "\"${project.findProperty("pulseGateway") ?: ""}\"")
         // R59 native-audit discriminator - ".native" suffix flips the shell to
         // MirrorRoot (the natively drawn artboard) instead of the WebView.
-        buildConfigField("String", "PULSE_APP_ID", "\"${project.findProperty("pulseAppId") ?: "app.pulse.chat"}\"")
+        buildConfigField("String", "PULSE_APP_ID", "\"$resolvedAppId\"")
         // Blank socket base = realtime relay disabled (no public relay yet) -
         // the client then stays offline-first instead of reconnect-spamming a
         // dead address forever.
@@ -127,7 +140,7 @@ android {
 // the main app_name resource. androidComponents is a project-level extension.
 androidComponents {
     onVariants { variant ->
-        val label = (project.findProperty("pulseAppLabel") as String?) ?: "Pulse"
+        val label = if (offlineDemo) "Anuxeve Offline Demo" else (project.findProperty("pulseAppLabel") as String?) ?: "Pulse"
         variant.manifestPlaceholders.put("pulseAppLabel", label)
     }
 }
@@ -138,6 +151,7 @@ dependencies {
     implementation(project(":ui"))
     implementation(project(":domain"))
     implementation(project(":data"))
+    if (offlineDemo) implementation(libs.room.ktx)
     implementation(project(":feature-chat"))
     implementation(project(":feature-stories"))
     implementation(project(":feature-calls"))

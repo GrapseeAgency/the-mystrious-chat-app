@@ -28,6 +28,8 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
+internal data class DemoIdentity(val id: String, val name: String, val color: String)
+
 /** Device-session state: viewer identity + appearance prefs (DataStore-backed). */
 @HiltViewModel
 class SessionViewModel @Inject constructor(
@@ -49,7 +51,8 @@ class SessionViewModel @Inject constructor(
             _startupError.value = null
             try {
                 val userBase = prefs.serverBase.first()
-                if (!userBase.isNullOrBlank()) PulseEndpoints.applyBase(userBase)
+                if (OfflineDemoMode.enabled) PulseEndpoints.applyBase(null)
+                else if (!userBase.isNullOrBlank()) PulseEndpoints.applyBase(userBase)
                 else manifestEndpoints.applyPersisted()
                 sessionTokenStore.load()
                 secureSessionStore.load()?.let { vaultJson ->
@@ -182,6 +185,34 @@ class SessionViewModel @Inject constructor(
         }
     }
 
+    private val _demoOpening = MutableStateFlow(false)
+    internal val demoOpening = _demoOpening.asStateFlow()
+    private val _demoOpenError = MutableStateFlow<String?>(null)
+    internal val demoOpenError = _demoOpenError.asStateFlow()
+
+    internal fun enterOfflineDemo() {
+        if (!OfflineDemoMode.enabled || !hydrated.value || _demoOpening.value || viewerId.value != null) return
+        _demoOpening.value = true
+        _demoOpenError.value = null
+        viewModelScope.launch {
+            try {
+                if (prefs.viewerId.first() != null) return@launch
+                val person = OfflineDemoMode.prepare(appContext)
+                sessionTokenStore.clear()
+                PulseEndpoints.applyBase(null)
+                prefs.setServerBase(null)
+                prefs.setViewer(person.id, person.name, person.color)
+                repo.start(person.id)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _demoOpenError.value = "Could not open the offline demo. Try again."
+            } finally {
+                _demoOpening.value = false
+            }
+        }
+    }
+
     fun chooseViewer(id: String, name: String, color: String? = null) {
         viewModelScope.launch {
             // Identity switch - the old identity's credential must not ride along.
@@ -253,6 +284,10 @@ class SessionViewModel @Inject constructor(
 
     /** Point REST + realtime at a user-provided origin (null = go offline). */
     fun setServerBase(value: String?) {
+        if (OfflineDemoMode.enabled) {
+            _sessionNotice.value = "The offline demo cannot connect to a server."
+            return
+        }
         val previousGateway = PulseEndpoints.gatewayHttpUrl
         if (value.orEmpty().trimEnd('/') == previousGateway.trimEnd('/')) return
         val previousOwner = repo.viewerId ?: viewerId.value

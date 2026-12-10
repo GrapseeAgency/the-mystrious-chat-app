@@ -290,6 +290,7 @@ class PulseApplication : Application(), coil.ImageLoaderFactory {
             }
         }
 
+        if (OfflineDemoMode.enabled) return // No manifest discovery or release installer in the demo.
         appScope.launch {
             val userBase = runCatching { prefs.serverBase.first() }.getOrNull()
             if (!userBase.isNullOrBlank()) {

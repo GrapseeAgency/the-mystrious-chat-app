@@ -766,6 +766,8 @@ fun PulseRoot(
                     actionLabel = "Retry",
                     onAction = session::retryHydration,
                 )
+            } else if (onboarding && OfflineDemoMode.enabled) {
+                OfflineDemoMode.Entry(session)
             } else if (onboarding) {
                 OnboardingScreen(
                     sessionNotice = sessionNotice,
