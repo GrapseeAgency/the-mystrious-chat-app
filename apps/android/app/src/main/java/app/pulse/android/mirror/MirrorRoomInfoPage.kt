@@ -76,6 +76,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -91,6 +95,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.core.PulseEndpoints
+import app.pulse.domain.model.allowsDetachedInteractionBody
 import app.pulse.domain.model.Automation
 import app.pulse.domain.sync.RoomControlGate
 import app.pulse.domain.model.ConvTheme
@@ -112,6 +117,9 @@ import kotlin.math.max
 import kotlin.math.round
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -248,48 +256,32 @@ private fun InfoSectionLabel(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-private fun infoSkeletonAlpha(): Float = 1f
-
-/** Web Skeleton (animate-pulse) box - private copy of the established recipe. */
+/** Actual pending state, not artificial rows that can be mistaken for members or content.
+ * The four seasons keep their distinct imprints even when animation is disabled. */
 @Composable
-private fun InfoSkeleton(widthFraction: Float = 1f, heightDp: Int = 48, cornerDp: Int = 16) {
-    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "infoSkeleton")
-    val pulseAlpha by pulse.animateFloat(
-        initialValue = 1f,
-        targetValue = 0.45f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-            animation = androidx.compose.animation.core.tween(durationMillis = 900, easing = androidx.compose.animation.core.LinearEasing),
-            repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
-        ),
-        label = "infoSkeletonAlpha",
-    )
-    Box(
-        Modifier
-            .fillMaxWidth(widthFraction)
-            .height(heightDp.dp)
-            .alpha(pulseAlpha)
-            .clip(RoundedCornerShape(cornerDp.dp))
-            .background(MirrorArt.White7),
-    )
+private fun InfoPendingNotice(label: String) {
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).padding(horizontal = 6.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (theme.isSeasonal) app.pulse.ui.PulseSeasonImprint(theme, Modifier.size(22.dp), dark = true)
+        Text(label, color = BotanicalChrome.muted, fontSize = 13.sp)
+    }
 }
 
-/** Spinning loader glyph (web LoaderCircle animate-spin). */
 @Composable
 private fun InfoSpinner(tint: Color, modifier: Modifier = Modifier) {
-    val spin = androidx.compose.animation.core.rememberInfiniteTransition(label = "infoSpinner")
-    val angle by spin.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = androidx.compose.animation.core.infiniteRepeatable(
-            animation = androidx.compose.animation.core.tween(durationMillis = 850, easing = androidx.compose.animation.core.LinearEasing),
-        ),
-        label = "infoSpinnerAngle",
-    )
-    MirrorLucideIcon("LLoaderCircle", tint = tint, modifier = modifier.graphicsLayerRotate(angle))
+    val move = app.pulse.ui.LocalPulseAmbientMotion.current && !app.pulse.ui.PulseMotionGate.quiet
+    val angle = if (move) {
+        val transition = androidx.compose.animation.core.rememberInfiniteTransition(label = "roomInfoPending")
+        transition.animateFloat(initialValue = 0f, targetValue = 360f,
+            animationSpec = androidx.compose.animation.core.infiniteRepeatable(
+                animation = androidx.compose.animation.core.tween(durationMillis = 1200, easing = androidx.compose.animation.core.LinearEasing)),
+            label = "roomInfoIndicator").value
+    } else 0f
+    MirrorLucideIcon("LLoaderCircle", tint = tint, modifier = modifier.graphicsLayer { rotationZ = angle }.semantics {
+        progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate
+    })
 }
-
-private fun Modifier.graphicsLayerRotate(angle: Float): Modifier =
-    this.graphicsLayer { rotationZ = angle }
 
 private fun Modifier.graphicsLayerRotation(angle: Float): Modifier =
     this.graphicsLayer { rotationZ = angle }
@@ -583,7 +575,10 @@ internal fun MirrorRoomInfoPage(
     var meta by remember { mutableStateOf<GroupMeta?>(null) }
     var metaFailed by remember { mutableStateOf(false) }
     var metaTicket by remember { mutableStateOf(0L) }
-    var pinnedCount by remember { mutableStateOf(0) }
+    val statsEpoch = repository.attachmentSessionKey()
+    var pinnedCount by remember(repository, conversationId, viewerId, statsEpoch) { mutableStateOf<Int?>(null) }
+    var pinReadFailed by remember(repository, conversationId, viewerId, statsEpoch) { mutableStateOf(false) }
+    var pinReading by remember(repository, conversationId, viewerId, statsEpoch) { mutableStateOf(false) }
     var automations by remember { mutableStateOf<List<Automation>>(emptyList()) }
     var automationsLoading by remember { mutableStateOf(true) }
     var automationsLoaded by remember { mutableStateOf(false) }
@@ -594,12 +589,27 @@ internal fun MirrorRoomInfoPage(
     androidx.compose.runtime.DisposableEffect(automationGate) { onDispose { automationGate.invalidate() } }
     var directory by remember { mutableStateOf<List<User>>(emptyList()) }
     var directoryFailed by remember { mutableStateOf(false) }
-    var historyPartial by remember { mutableStateOf(false) }
     var safetyRow by remember(repository, conversationId, viewerId, repository.attachmentSessionKey()) { mutableStateOf<SafetyState?>(null) }
 
     // live flows
     val conversations by repository.observeConversations("").collectAsState(initial = emptyList<Conversation>())
-    val messages by repository.observeMessages(conversationId).collectAsState(initial = emptyList<Message>())
+    val stats by key(repository, conversationId, viewerId, statsEpoch) {
+        remember(repository, conversationId, viewerId, statsEpoch) {
+            if (statsEpoch == null || repository.viewerId != viewerId) flowOf<Pair<Int, Int>?>(null)
+            else repository.observeMessages(conversationId).map<List<Message>, Pair<Int, Int>?> { rows ->
+                if (repository.viewerId != viewerId || repository.attachmentSessionKey() != statsEpoch) return@map null
+                var photos = 0
+                var messagesWithLinks = 0
+                for (m in rows) {
+                    if (m.conversationId != conversationId || m.isDeleted || m.viewOnce || m.hasUnrevealedMask ||
+                        !m.allowsDetachedInteractionBody) continue
+                    if (!m.imagePath.isNullOrBlank()) photos++
+                    if (INFO_LINK_REGEX.containsMatchIn(m.body)) messagesWithLinks++
+                }
+                photos to messagesWithLinks
+            }.catch { error -> if (error is CancellationException) throw error else emit(null) }
+        }.collectAsStateWithLifecycle(initialValue = null)
+    }
     val convThemes by repository.convThemes.collectAsState(initial = emptyMap<String, ConvTheme>())
     val prefs by repository.pulsePrefs.collectAsState(initial = WirePulsePrefs())
 
@@ -693,10 +703,21 @@ internal fun MirrorRoomInfoPage(
     }
 
     suspend fun refreshPinned() {
-        val list = withContext(Dispatchers.IO) {
-            runCatching { repository.pinnedMessages(conversationId) }.getOrElse { emptyList() }
+        if (statsEpoch == null || pinReading || repository.viewerId != viewerId ||
+            repository.attachmentSessionKey() != statsEpoch) return
+        pinReading = true
+        pinReadFailed = false
+        try {
+            val owned = repository.boundToCurrentAccount()
+            if (owned.viewerId != viewerId || owned.attachmentSessionKey() != statsEpoch) return
+            val result = repositoryResult { Result.success(owned.pinnedMessages(conversationId)) }
+            currentCoroutineContext().ensureActive()
+            if (repository.viewerId != viewerId || repository.attachmentSessionKey() != statsEpoch) return
+            pinnedCount = result.getOrNull()?.count { it.conversationId == conversationId && !it.isDeleted }
+            pinReadFailed = result.isFailure
+        } finally {
+            pinReading = false
         }
-        pinnedCount = list.size
     }
 
     suspend fun refreshAutomations() {
@@ -767,21 +788,13 @@ internal fun MirrorRoomInfoPage(
     }
 
     // on open + a 20s meta refresh loop while open (web refetchInterval 30s)
-    LaunchedEffect(conversationId) {
+    LaunchedEffect(repository, conversationId, viewerId, statsEpoch) {
+        if (statsEpoch == null || repository.viewerId != viewerId) return@LaunchedEffect
         refreshAll()
         while (true) {
             delay(20_000)
             refreshMeta()
         }
-    }
-
-    // historyPartial: probe one page past the oldest loaded row (web truth)
-    LaunchedEffect(messages.firstOrNull()?.id) {
-        val oldest = messages.firstOrNull() ?: return@LaunchedEffect
-        val page = withContext(Dispatchers.IO) {
-            runCatching { repository.messagesPage(conversationId, before = oldest.id, limit = 1) }.getOrNull()
-        }
-        if (page != null) historyPartial = page.second
     }
 
     fun showNote(text: String, isError: Boolean) {
@@ -1149,16 +1162,6 @@ internal fun MirrorRoomInfoPage(
     }
     val mutedUntilIso = meta?.myMutedUntilIso
     val isMuted = mutedUntilIso != null && (MirrorRoomInstant(mutedUntilIso)?.isAfter(Instant.now()) == true)
-    val stats = remember(messages) {
-        var media = 0
-        var links = 0
-        for (m in messages) {
-            if (m.deletedAt != null) continue
-            if (m.imagePath != null) media += 1
-            if (INFO_LINK_REGEX.containsMatchIn(m.body)) links += 1
-        }
-        Pair(media, links)
-    }
     val themeOverride = convThemes[conversationId]
     val globalWallpaper = prefs.wallpaper
     val themeSummary = if (themeOverride == null) {
@@ -1342,9 +1345,7 @@ internal fun MirrorRoomInfoPage(
                         }
                         Column(Modifier.weight(1f)) {
                             if (meta == null && conversation == null) {
-                                InfoSkeleton(widthFraction = 0.6f, heightDp = 22, cornerDp = 8)
-                                Spacer(Modifier.height(8.dp))
-                                InfoSkeleton(widthFraction = 0.4f, heightDp = 14, cornerDp = 6)
+                                InfoPendingNotice(if (metaFailed || statsEpoch == null) "Conversation details unavailable" else "Loading conversation details…")
                             } else {
                                 Text(
                                     title,
@@ -1440,22 +1441,18 @@ internal fun MirrorRoomInfoPage(
 
                 Spacer(Modifier.height(12.dp))
 
-                // quick stats - honest counts over the loaded window
+                // These are counts from locally readable history, not a fetch of the full conversation.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    InfoStatTile("LImage", "PHOTOS", stats.first, Modifier.weight(1f))
-                    InfoStatTile("LLink2", "LINKS", stats.second, Modifier.weight(1f))
+                    InfoStatTile("LImage", "PHOTOS", stats?.first, Modifier.weight(1f))
+                    InfoStatTile("LLink2", "WITH LINKS", stats?.second, Modifier.weight(1f))
                     InfoStatTile("LPin", "PINNED", pinnedCount, Modifier.weight(1f))
                 }
-                if (historyPartial) {
-                    Text(
-                        "Counted from loaded history - older messages exist.",
-                        color = MirrorArt.Faint,
-                        fontSize = 10.sp,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 6.dp),
-                    )
+                Text("Photos and messages with links are counted from the readable history loaded here.",
+                    color = BotanicalChrome.muted, fontSize = 12.sp, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
+                if (pinReadFailed) {
+                    app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
+                        actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
                 }
 
                 Spacer(Modifier.height(12.dp))
@@ -1483,8 +1480,7 @@ internal fun MirrorRoomInfoPage(
                     }
                     meta == null -> InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp)) {
                         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            InfoSkeleton(heightDp = 48)
-                            InfoSkeleton(heightDp = 48)
+                            InfoPendingNotice("Loading room controls…")
                         }
                     }
                     else -> meta?.let { m ->
@@ -2045,9 +2041,7 @@ internal fun MirrorRoomInfoPage(
                 InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp)) {
                     if (conversation == null) {
                         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            InfoSkeleton(heightDp = 44)
-                            InfoSkeleton(heightDp = 44)
-                            InfoSkeleton(widthFraction = 0.8f, heightDp = 44)
+                            InfoPendingNotice(if (metaFailed || statsEpoch == null) "Room members unavailable" else "Loading room members…")
                         }
                     } else {
                         Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -2165,9 +2159,9 @@ internal fun MirrorRoomInfoPage(
 
 /** One quick-stats tile (icon + big count + uppercase label). */
 @Composable
-private fun InfoStatTile(icon: String, label: String, value: Int, modifier: Modifier = Modifier) {
+private fun InfoStatTile(icon: String, label: String, value: Int?, modifier: Modifier = Modifier) {
     Column(
-        modifier
+        modifier.clearAndSetSemantics { contentDescription = "$label: ${value?.toString() ?: "not available"}" }
             .clip(RoundedCornerShape(16.dp))
             .background(InfoInk.Glass)
             .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
@@ -2176,7 +2170,7 @@ private fun InfoStatTile(icon: String, label: String, value: Int, modifier: Modi
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         MirrorLucideIcon(icon, tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-        Text(value.toString(), color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Text(value?.toString() ?: "—", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
         Text(
             label,
             color = MirrorArt.Faint,
@@ -2540,8 +2534,7 @@ private fun InfoAutomationsSection(
             when {
                 loading -> {
                     Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        InfoSkeleton(heightDp = 48)
-                        InfoSkeleton(widthFraction = 0.8f, heightDp = 48)
+                        InfoPendingNotice("Loading room automations…")
                     }
                 }
                 loadError != null -> Column(Modifier.padding(12.dp)) {
@@ -3360,9 +3353,7 @@ private fun InfoAddMembersOverlay(
                     directoryLoading -> {
                         InfoGlassCard(Modifier.fillMaxWidth().padding(6.dp)) {
                             Column(Modifier.fillMaxWidth().padding(6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                InfoSkeleton(heightDp = 52)
-                                InfoSkeleton(heightDp = 52)
-                                InfoSkeleton(widthFraction = 0.8f, heightDp = 52)
+                                InfoPendingNotice("Loading people you can add…")
                             }
                         }
                     }

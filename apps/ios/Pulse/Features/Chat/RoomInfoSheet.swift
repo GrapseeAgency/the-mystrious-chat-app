@@ -20,6 +20,7 @@ struct RoomInfoSheet: View {
     /// room view model so the river re-veils without a refetch.
     var onDetailUpdated: ((WireConversationSummary) -> Void)? = nil
 
+    @Environment(\.pulseBotanicalTheme) private var season
     @Environment(\.dismiss) private var dismiss
 
     enum Phase: Equatable { case loading, loaded, failed(String) }
@@ -48,17 +49,19 @@ struct RoomInfoSheet: View {
             Group {
                 switch phase {
                 case .loading:
-                    ProgressView("Loading chat info…").frame(maxWidth: .infinity, maxHeight: .infinity)
-                case .failed(let message):
-                    VStack(spacing: 10) {
-                        Image(systemName: "wifi.exclamationmark")
-                            .font(.system(size: 26, weight: .light))
-                            .foregroundStyle(.secondary)
-                        Text(message).font(.footnote).foregroundStyle(.secondary)
-                        Button("Retry") { reloadDetail() }
-                            .font(.footnote.weight(.semibold))
+                    HStack(spacing: 9) {
+                        if season.seasonalAppearance != nil {
+                            PulseSeasonImprint(theme: season, dark: true).frame(width: 24, height: 24)
+                        } else {
+                            Image(systemName: "clock").accessibilityHidden(true)
+                        }
+                        Text("Loading chat info…").font(.body)
                     }
+                    .accessibilityElement(children: .combine)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                case .failed(let message):
+                    PulseRecoveryNotice(message: message, actionLabel: "Retry chat info", onAction: reloadDetail)
+                        .padding().frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .loaded:
                     if let detail {
                         content(detail)
@@ -99,8 +102,13 @@ struct RoomInfoSheet: View {
     }
     private func load() async {
         let epoch = session.sessionGeneration, client = session.api, owner = viewerId, ticket = UUID()
-        guard owns(epoch), !owner.isEmpty, prefs.viewer?.id == owner, client.userId == owner,
-              PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else { return }
+        guard owns(epoch) else { return }
+        guard !owner.isEmpty, prefs.viewer?.id == owner, client.userId == owner,
+              PulseWalletOperations.gatewayKey(client.baseURL) == PulseWalletOperations.gatewayKey(PulseEndpoints.gatewayURL) else {
+            detail = nil
+            phase = .failed("The signed-in account for this chat is unavailable.")
+            return
+        }
         let privacyRead = prefs.screenPrivacyRead(conversationId: conversation.id)
         loadTicket = ticket
         phase = detail == nil ? .loading : phase
