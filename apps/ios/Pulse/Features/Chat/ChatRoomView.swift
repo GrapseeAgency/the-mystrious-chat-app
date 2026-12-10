@@ -82,6 +82,7 @@ struct ChatRoomView: View {
     /// its initial load (bounded history expansion if it sits out of window).
     var jumpMessageId: String? = nil
     let readVisitID: UUID
+    var openMaskControls = false
     var onLeft: () -> Void
 
     @State private var viewModel: RoomViewModel?
@@ -96,6 +97,7 @@ struct ChatRoomView: View {
                     prefs: prefs,
                     viewModel: viewModel,
                     readVisitID: readVisitID,
+                    openMaskControls:openMaskControls,
                     onLeft: onLeft,
                 )
             } else {
@@ -435,7 +437,10 @@ private struct RoomContent: View {
     @ObservedObject var prefs: PulsePrefs
     @ObservedObject var viewModel: RoomViewModel
     let readVisitID: UUID
+    var openMaskControls = false
     var onLeft: () -> Void
+    @State private var maskStudioOpen = false
+    @State private var maskStudioVisit: UUID?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
@@ -1606,6 +1611,13 @@ private struct RoomContent: View {
                     .transition(.opacity)
             }
         }
+        .task(id:"mask-tools:\(readVisitID):\(session.activeRoomId ?? ""):\(session.isForeground)") {
+            guard openMaskControls,maskStudioVisit != readVisitID,maskStudioCurrent else{return}
+            maskStudioVisit=readVisitID
+            maskStudioOpen=true;composerFocused=false
+            await viewModel.refreshOwnedMasks(session:session)
+        }
+        .onChange(of:scenePhase) { _, phase in if phase != .active {maskStudioOpen=false} }
         .onAppear {
             let cardAPI = session.api, cardEpoch = session.sessionGeneration
             @MainActor func ownsGameCard() -> Bool {
@@ -2632,6 +2644,7 @@ private struct RoomContent: View {
                 ($0.sealed ? allowed && mask != nil : mask == nil) && $0.expiresAt > ContinuousClock().now ? $0 : nil
         }
         let notice = scenePhase == .active && session.isForeground && !resolving ? viewModel.maskActionNotice?.message : nil
+        if maskStudioOpen && maskStudioCurrent { maskStudio }
         if held || cue != nil || notice != nil {
             let status = viewModel.maskBusy ? "Confirming your mask. Your draft is kept." :
                 resolving ? "Mask state needs confirmation. Nothing will send under your name." :
@@ -2982,6 +2995,96 @@ private struct RoomContent: View {
             .frame(width: 48, height: 48)
     }
 
+    private struct MaskChoice: Identifiable {
+        let id: String, title: String, symbol: String
+        var avatar: String? = nil
+        var run: (() -> Void)? = nil
+    }
+
+    private var maskStudioCurrent: Bool {
+        conversation.isGroup && conversation.id.hasPrefix("g_") && scenePhase == .active && session.isForeground &&
+        session.ownsRoomReadVisit(conversationId:conversation.id,entryID:readVisitID) &&
+        viewModel.acceptsAttachmentSession(session,conversationId:conversation.id)
+    }
+
+    // Both presentations use the very same session, recovery state and confirmed audience. Starting,
+    // ending without disclosure, and irrevocably revealing an alias remain distinct operations.
+    private var maskChoices: [MaskChoice] {
+        guard maskStudioCurrent else{return []}
+        var choices:[MaskChoice]=[]
+        if viewModel.maskControlReady && !viewModel.maskBusy {
+            if viewModel.maskTransportAvailable,conversation.broadcastMode != true,let pending=viewModel.pendingMaskStart {
+                choices.append(MaskChoice(id:"retry:"+pending.id,title:"Retry \(pending.avatar.capitalized)",symbol:"arrow.clockwise",avatar:pending.avatar,
+                    run:{viewModel.changeOwnedMask(session:session,starting:pending.avatar)}))
+            } else if let active=viewModel.activeOwnedMask {
+                choices.append(MaskChoice(id:"end:"+active.id,title:"End without revealing…",symbol:"pause.circle",
+                    run:{maskEndTarget=active}))
+            } else if viewModel.maskTransportAvailable,viewModel.maskAudienceEligible,
+                    conversation.broadcastMode != true,!viewModel.maskNeedsRefresh {
+                for avatar in ["hare","heron","moth","fox"] {
+                    choices.append(MaskChoice(id:"wear:"+avatar,title:"Wear \(avatar.capitalized)",symbol:"theatermasks",avatar:avatar,
+                        run:{viewModel.changeOwnedMask(session:session,starting:avatar)}))
+                }
+            } else if viewModel.maskTransportAvailable,conversation.broadcastMode != true,!viewModel.maskNeedsRefresh {
+                choices.append(MaskChoice(id:"audience",title:"Requires two other members, all accepted friends",symbol:"person.2"))
+            }
+            let shown=viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
+            for mask in shown where viewModel.maskTransportAvailable && !viewModel.maskNeedsRefresh &&
+                conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
+                choices.append(MaskChoice(id:"reveal:"+mask.id,title:"Reveal \(mask.alias)…",symbol:"person.crop.circle",
+                    run:{maskRevealTarget=mask}))
+            }
+            if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart==nil {
+                choices.append(MaskChoice(id:"older",title:"Older masks",symbol:"clock.arrow.circlepath",
+                    run:{Task{await viewModel.loadOlderMasks(session:session)}}))
+            }
+            if viewModel.maskArchive != nil {
+                choices.append(MaskChoice(id:"recent",title:"Back to recent masks",symbol:"chevron.backward",
+                    run:{viewModel.showRecentMasks()}))
+            }
+        }
+        if !viewModel.maskBusy {
+            choices.append(MaskChoice(id:"refresh",title:"Refresh masks",symbol:"arrow.clockwise",
+                run:{Task{await viewModel.refreshOwnedMasks(session:session)}}))
+        }
+        return choices
+    }
+
+    private var maskStudio: some View {
+        VStack(alignment:.leading,spacing:6) {
+            HStack {
+                Label("Group Mask controls",systemImage:"theatermasks").font(.subheadline.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button("Close"){maskStudioOpen=false}.font(.caption).frame(minHeight:44)
+            }
+            Text("A mask gives your messages a room alias. Ending the mask doesn’t reveal your name.")
+                .font(.caption).foregroundStyle(.secondary)
+            if viewModel.maskBusy {Text("Confirming your choice…").font(.caption).accessibilityAddTraits(.updatesFrequently)}
+            else if viewModel.maskNeedsRefresh { Text("Your last mask change needs confirmation.").font(.caption) }
+            else if !viewModel.maskControlReady { Text("Mask availability hasn’t been confirmed.").font(.caption) }
+            ScrollView {
+                LazyVStack(alignment:.leading,spacing:2) {
+                    ForEach(maskChoices) { choice in
+                        if choice.run != nil {
+                            Button {
+                                guard maskStudioCurrent,!viewModel.maskBusy,
+                                      let action=maskChoices.first(where:{$0.id==choice.id})?.run else{return}
+                                action()
+                            } label: {
+                                HStack(spacing:8) {
+                                    if let avatar=choice.avatar {MirrorMaskGlyph(avatar:avatar,size:24).accessibilityHidden(true)}
+                                    else {Image(systemName:choice.symbol).frame(width:24).accessibilityHidden(true)}
+                                    Text(choice.title).font(.subheadline)
+                                }.frame(maxWidth:.infinity,minHeight:44,alignment:.leading).contentShape(Rectangle())
+                            }.buttonStyle(.plain)
+                        } else {Label(choice.title,systemImage:choice.symbol).font(.caption).foregroundStyle(.secondary)}
+                    }
+                }
+            }.frame(maxHeight:164)
+        }.padding(.horizontal,12).padding(.bottom,8)
+    }
+
     private var attachmentActions: UIMenu {
         let epoch = session.sessionGeneration
         func item(_ title: String, _ symbol: String, _ action: @escaping () -> Void) -> UIAction {
@@ -3013,44 +3116,21 @@ private struct RoomContent: View {
             }, at: 0)
         }
         if viewModel.maskControlReady {
-            var choices: [UIMenuElement] = []
-            if viewModel.maskTransportAvailable, conversation.broadcastMode != true, let pending = viewModel.pendingMaskStart {
-                choices.append(item("Retry \(pending.avatar.capitalized)", "arrow.clockwise") {
-                    viewModel.changeOwnedMask(session: session, starting: pending.avatar)
-                })
-            } else if let active = viewModel.activeOwnedMask {
-                choices.append(item("End without revealing…", "pause.circle") {
-                    maskEndTarget = active
-                })
-            } else if viewModel.maskTransportAvailable, viewModel.maskAudienceEligible,
-                      conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
-                choices += ["hare", "heron", "moth", "fox"].map { avatar in
-                    item("Wear \(avatar.capitalized)", "theatermasks") {
-                        viewModel.changeOwnedMask(session: session, starting: avatar)
+            var choices:[UIMenuElement]=[item("Open mask controls","theatermasks") {
+                guard maskStudioCurrent else{return}
+                composerFocused=false;maskStudioOpen=true
+            }]
+            choices += maskChoices.map { choice in
+                if choice.run != nil {
+                    return item(choice.title,choice.symbol) {
+                        guard maskStudioCurrent,!viewModel.maskBusy,
+                              let action=maskChoices.first(where:{$0.id==choice.id})?.run else{return}
+                        action()
                     }
                 }
-            } else if viewModel.maskTransportAvailable, conversation.broadcastMode != true, !viewModel.maskNeedsRefresh {
-                choices.append(UIAction(title: "Requires two other members, all accepted friends",
-                                        image: UIImage(systemName: "person.2"), attributes: [.disabled]) { _ in })
+                return UIAction(title:choice.title,image:UIImage(systemName:choice.symbol),attributes:[.disabled]){_ in}
             }
-            let shownMasks = viewModel.maskArchive?.sessions ?? viewModel.ownedMasks
-            for mask in shownMasks where viewModel.maskTransportAvailable && !viewModel.maskNeedsRefresh && !viewModel.maskBusy && conversation.broadcastMode != true && mask.revealedAt == nil && viewModel.pendingMaskStart == nil {
-                choices.append(item("Reveal \(mask.alias)", "person.crop.circle") { maskRevealTarget = mask })
-            }
-            if viewModel.canLoadOlderMasks && viewModel.pendingMaskStart == nil {
-                choices.append(item("Older masks", "clock.arrow.circlepath") {
-                    Task { await viewModel.loadOlderMasks(session: session) }
-                })
-            }
-            if viewModel.maskArchive != nil {
-                choices.append(item("Back to recent masks", "chevron.backward") {
-                    viewModel.showRecentMasks()
-                })
-            }
-            choices.append(item("Refresh masks", "arrow.clockwise") {
-                Task { await viewModel.refreshOwnedMasks(session: session) }
-            })
-            express.insert(UIMenu(title: "Mask Mode", image: UIImage(systemName: "theatermasks"), children: choices), at: 0)
+            express.insert(UIMenu(title:"Mask Mode",image:UIImage(systemName:"theatermasks"),children:choices),at:0)
         }
         if conversation.isGroup {
             express.append(item(viewModel.anonOn ? "Incognito on - tap to send under your name" : "Incognito",

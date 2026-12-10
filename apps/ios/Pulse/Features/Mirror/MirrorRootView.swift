@@ -398,6 +398,7 @@ private struct MirrorNativeRoomRoute: Identifiable {
     let id = UUID()
     let conversation: WireConversationSummary
     let jump: String?
+    var openMaskControls = false
 }
 
 struct MirrorRootView: View {
@@ -488,7 +489,8 @@ struct MirrorRootView: View {
                 // Existing anchored room renderer owns exact jump and reader lifecycle.
                 NavigationStack {
                     ChatRoomView(conversation: route.conversation, session: session, prefs: prefs,
-                        jumpMessageId: route.jump, readVisitID: route.id, onLeft: { nativeRoute = nil })
+                        jumpMessageId: route.jump, readVisitID: route.id, openMaskControls:route.openMaskControls,
+                        onLeft: { nativeRoute = nil })
                         .toolbar {
                             ToolbarItem(placement: .topBarLeading) {
                                 Button("Back to chats", systemImage: "chevron.left") { nativeRoute = nil }
@@ -497,7 +499,11 @@ struct MirrorRootView: View {
                 }
                 .id(route.id)
             } else if let row = openRow {
-                MirrorRoomView(row: row, session: session, onBack: { openRow = nil })
+                MirrorRoomView(row: row, session: session, onBack: { openRow = nil }, onMaskControls: { room in
+                    guard session.ready,session.isForeground,openRow?.id==room.id,room.isGroup,room.id.hasPrefix("g_") else{return}
+                    openRow=nil
+                    nativeRoute=MirrorNativeRoomRoute(conversation:room,jump:nil,openMaskControls:true)
+                })
                     .id("\(row.id):\(session.sessionGeneration)")
             } else {
                 shell
@@ -2266,6 +2272,8 @@ struct MirrorRoomView: View {
     let row: MirrorViewModel.MirrorRow
     @ObservedObject var session: PulseSession
     let onBack: () -> Void
+    let onMaskControls: (WireConversationSummary) -> Void
+    @State private var maskReview: ReviewedRoomMediaScope?
     @State private var readVisitID = UUID()
     @State private var isReadingTail = false
     @State private var visibleReadIDs: Set<String> = []
@@ -2517,7 +2525,15 @@ struct MirrorRoomView: View {
                 localAttachmentReview(staged)
             }
             roomHeader
-
+            if let review=maskReview {
+                HStack(spacing:8) {
+                    ProgressView().accessibilityHidden(true)
+                    Text("Checking group Mask access…").font(.caption)
+                    Spacer()
+                    Button("Cancel"){if maskReview?.id==review.id {maskReview=nil}}
+                        .font(.caption).frame(minHeight:44)
+                }.padding(.horizontal,12)
+            }
             if row.isGroup {
                 TopicBar(topics: mirrorTopics, activeTopicId: selectedTopicId,
                     onSelect: selectMirrorTopic, onCreate: { _, _ in }, onRetire: retireMirrorTopic,
@@ -2791,6 +2807,7 @@ struct MirrorRoomView: View {
                     muted: row.muted,
                     onDismiss: { menuOpen = false },
                     onRoomInfo: { menuOpen = false; activeSheet = .info },
+                    onMaskControls: row.isGroup && row.id.hasPrefix("g_") ? beginMirrorMaskControls : nil,
                     onSearch: beginMirrorRoomSearch,
                     onPinned: beginMirrorPins,
                     onMute: { preset in
@@ -2957,8 +2974,35 @@ struct MirrorRoomView: View {
             reactionGalleryScope = nil; richReview = nil
             if activeSheet == .reactionObjects || activeSheet == .poll || activeSheet == .sticker { activeSheet = nil }
         }
+        .task(id:maskReview?.id) {
+            guard let scope=maskReview else{return}
+            defer { if maskReview?.id==scope.id {maskReview=nil} }
+            func here() -> Bool {
+                !Task.isCancelled && maskReview?.id==scope.id && scenePhase == .active &&
+                scope.visit==readVisitID && scope.room==row.id && scope.currentStore(session,requireVisible:true) != nil
+            }
+            guard here(),mirrorMaskCanLeaveComposer else{return}
+            do {
+                // The response validates the authenticated owner and exact group. Only identity
+                // and membership travel to the native room; no aliases, draft or message copy.
+                let status=try await session.api.nativeMaskSessions(conversationId:scope.room)
+                guard here(),let store=scope.currentStore(session,requireVisible:true),
+                      let summary=mirrorSummary(scope),summary.isGroup,mirrorMaskCanLeaveComposer else{return}
+                // Keep recovery reachable when availability changes after an interrupted start.
+                // The receiving composer reopens its own account/room journal and reconciles the exact operation.
+                let pending=try store.pendingMaskStart(owner:scope.signed.owner,room:scope.room)
+                if !status.transportAvailable && status.sessions.isEmpty && pending==nil {
+                    session.toasts.show("Mask Mode isn’t available in this group right now.")
+                    return
+                }
+                onMaskControls(summary)
+            } catch {
+                if here(){session.toasts.show("Couldn’t confirm Mask access for this group. Try again.")}
+            }
+        }
         .onChange(of: session.isForeground) { _, active in
             if !active {
+                maskReview=nil
                 clearOneTimePresentation(); cancelMirrorQuoteOpen()
                 if activeSheet == .search || activeSheet == .pinned { activeSheet = nil }
             }
@@ -3328,6 +3372,32 @@ struct MirrorRoomView: View {
         quoteOpenTask?.cancel()
         quoteOpenTask = nil
         if closePreview { quoteDestination = nil; pendingRoomFocus = nil }
+    }
+
+    // Do not reparent a typed/staged send, armed anonymous choice, reply or topic into another composer.
+    private var mirrorMaskCanLeaveComposer: Bool {
+        !recording && voiceJournalId==nil && voiceRoomScope==nil && draftText.isEmpty &&
+        localAttachment==nil && localAttachmentCaption.isEmpty && !anonNext && armedEffect==nil &&
+        replyReview==nil && selectedTopicId==nil && activeSheet==nil && !trayOpen && !topicCreateInFlight &&
+        !docPickerOpen && !photoPickerOpen && !cameraOpen && fileReview==nil && photoReview==nil && cameraReview==nil &&
+        roomOperations.pending.isEmpty && topicOperations.pending.isEmpty &&
+        threadPresentation==nil && quoteDestination==nil && quoteOpenRequest==nil &&
+        oneTimeTarget==nil && oneTimeRequest==nil && deleteOwnTarget==nil
+    }
+
+    private func beginMirrorMaskControls() {
+        menuOpen=false
+        guard row.isGroup,row.id.hasPrefix("g_"),scenePhase == .active,maskReview==nil else{return}
+        guard mirrorMaskCanLeaveComposer else {
+            session.toasts.show("Finish or dismiss the current draft, reply, or topic before opening Mask controls.")
+            return
+        }
+        guard let scope=ReviewedRoomMediaScope(session:session,room:row.id,visit:readVisitID),
+              mirrorSummary(scope)?.isGroup==true else {
+            session.toasts.show("This group could not be confirmed.")
+            return
+        }
+        maskReview=scope
     }
 
     private func beginMirrorRoomSearch() {
@@ -4926,6 +4996,7 @@ struct MirrorRoomKebab: View {
     let muted: Bool
     let onDismiss: () -> Void
     let onRoomInfo: () -> Void
+    let onMaskControls: (() -> Void)?
     let onSearch: () -> Void
     let onPinned: () -> Void
     let onMute: (String?) -> Void
@@ -4938,6 +5009,9 @@ struct MirrorRoomKebab: View {
                 .onTapGesture { onDismiss() }
             VStack(alignment: .leading, spacing: 0) {
                 MirrorKebabRow(icon: "info.circle", label: "Room info", action: onRoomInfo)
+                if let onMaskControls {
+                    MirrorKebabRow(icon:"theatermasks",label:"Mask controls",action:onMaskControls)
+                }
                 MirrorKebabRow(icon: "magnifyingglass", label: "Search in conversation", action: onSearch)
                 MirrorKebabRow(icon: "pin", label: "Pinned messages", action: onPinned)
                 if muteStrip {
