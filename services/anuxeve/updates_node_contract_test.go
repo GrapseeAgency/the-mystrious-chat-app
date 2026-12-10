@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -13,6 +14,24 @@ import (
 )
 
 var updatesLabName = regexp.MustCompile("^demo_[a-z0-9_]{1,22}$")
+
+func waitUpdatesLabBlocker(t *testing.T, ctx context.Context, db *sql.DB, blocker int) {
+	t.Helper()
+	deadline := time.Now().Add(3 * time.Second)
+	for {
+		var waiting bool
+		if err := db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND $1::int=ANY(pg_blocking_pids(pid)))", blocker).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("request did not reach its expected database lock")
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+}
 
 // Test-only bridge. The real Updates and block handlers receive every social
 // operation; fixture-only routes create synthetic sessions or drain pending
@@ -173,21 +192,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 		}
 		done := make(chan int, 1)
 		go func() { status, _, _ := faultHTTP(m, "POST", path, key, string(payload)); done <- status }()
-		// Observe actual lock contention rather than guessing which goroutine won a sleep.
-		deadline := time.Now().Add(3 * time.Second)
-		for {
-			var waiting bool
-			if e = db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE datname=current_database() AND $1::int=ANY(pg_blocking_pids(pid)))", blocker).Scan(&waiting); e != nil {
-				t.Fatal(e)
-			}
-			if waiting {
-				break
-			}
-			if time.Now().After(deadline) {
-				t.Fatal("reply did not reach the viewer lock")
-			}
-			time.Sleep(5 * time.Millisecond)
-		}
+		waitUpdatesLabBlocker(t, ctx, db, blocker)
 		if e = tx.Commit(); e != nil {
 			t.Fatal(e)
 		}
@@ -208,6 +213,67 @@ func TestUpdatesNodeJourney(t *testing.T) {
 		var count int
 		if e := db.QueryRowContext(ctx, "SELECT (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)", "demo_thread_reader").Scan(&count); e != nil || count != 0 {
 			t.Fatalf("discussion ranking data: %d, %v", count, e)
+		}
+	})
+	t.Run("a new reply report rechecks the parent after a concurrent audience restriction", func(t *testing.T) {
+		const actor = "demo_report_lock_reader"
+		reader := faultAccount(t, db, actor)
+		author := faultAccount(t, db, "demo_report_lock_author")
+		root := faultPublish(t, m, author, "Thread open when the form was shown.")
+		id, e := randomHex(16)
+		if e != nil {
+			t.Fatal(e)
+		}
+		child, e := json.Marshal(map[string]string{"kind": "reply", "clientId": id, "parentId": root, "audience": "public", "body": "Eligible when reviewed."})
+		if e != nil {
+			t.Fatal(e)
+		}
+		raw := requireFaultHTTP(t, m, "POST", updatesPath+"/posts/"+root+"/discussion", author, string(child), 201)
+		var reply struct{ ID string }
+		if e = json.Unmarshal([]byte(raw), &reply); e != nil || reply.ID == "" {
+			t.Fatalf("no reply: %v", e)
+		}
+		requireFaultHTTP(t, m, "GET", updatesPath+"/posts/"+root+"/discussion?order=latest", reader, "", 200)
+		tx, e := db.BeginTx(ctx, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		defer tx.Rollback()
+		var blocker int
+		if e = tx.QueryRowContext(ctx, "SELECT pg_backend_pid()").Scan(&blocker); e != nil {
+			t.Fatal(e)
+		}
+		if _, e = tx.ExecContext(ctx, "UPDATE update_posts SET audience='connections' WHERE id=$1", root); e != nil {
+			t.Fatal(e)
+		}
+		path := updatesPath + "/posts/" + root + "/discussion/" + reply.ID + "/report?receipt=1"
+		done := make(chan int, 1)
+		go func() {
+			status, _, _ := faultHTTP(m, "POST", path, reader, `{"reason":"other","details":"Reviewed before the audience changed."}`)
+			done <- status
+		}()
+		waitUpdatesLabBlocker(t, ctx, db, blocker)
+		if e = tx.Commit(); e != nil {
+			t.Fatal(e)
+		}
+		select {
+		case status := <-done:
+			if status != 404 {
+				t.Fatalf("new report after withdrawal: %d", status)
+			}
+		case <-time.After(3 * time.Second):
+			t.Fatal("report worker did not return")
+		}
+		faultCount(t, db, 0, "SELECT count(*) FROM update_reports WHERE reporter_id=$1 AND post_id=$2", actor, reply.ID)
+	})
+	t.Run("reply reporting stores one private action without new ranking data", func(t *testing.T) {
+		const reader = "demo_thread_reporter"
+		var reports, noteSize, rank int
+		if err := db.QueryRowContext(ctx, `SELECT
+         (SELECT count(*) FROM update_reports WHERE reporter_id=$1),
+         (SELECT coalesce(max(char_length(details)),0) FROM update_reports WHERE reporter_id=$1 AND reason='harassment'),
+         (SELECT count(*) FROM update_feed_pages WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_impressions WHERE viewer_id=$1)+(SELECT count(*) FROM update_feed_outcomes WHERE viewer_id=$1)`, reader).Scan(&reports, &noteSize, &rank); err != nil || reports != 1 || noteSize != 500 || rank != 0 {
+			t.Fatalf("reports=%d details length=%d ranked records=%d err=%v", reports, noteSize, rank, err)
 		}
 	})
 	t.Run("deliberately opening a quoted original creates no ranking measurement", func(t *testing.T) {

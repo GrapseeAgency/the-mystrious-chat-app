@@ -546,6 +546,10 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	id := r.PathValue("post")
+	target := updatesReportTarget{post: id, root: r.PathValue("root")}
+	if target.root != "" && (!nativeCursorID.MatchString(target.root) || target.root == id) {
+		return fail(404, "Reply unavailable.")
+	}
 	var in struct {
 		Reason  string `json:"reason"`
 		Details string `json:"details"`
@@ -570,8 +574,7 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	}
 	// A previously accepted action is the reporter's own receipt, even if
 	// they can no longer see the target. New reports still require access.
-	var existingReason, existingDetails string
-	err = tx.QueryRowContext(ctx, "SELECT reason,details FROM update_reports WHERE reporter_id=$1 AND post_id=$2", owner, id).Scan(&existingReason, &existingDetails)
+	existingReason, existingDetails, err := target.previous(ctx, tx, owner)
 	if err == nil {
 		if existingReason != in.Reason || existingDetails != in.Details {
 			return fail(409, "You already reported this update.")
@@ -579,25 +582,15 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 		if err = tx.Commit(); err != nil {
 			return err
 		}
-		writeUpdatesReportAck(w, r, owner, id)
+		target.ack(w, r, owner)
 		return nil
 	}
 	if !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
 	// Serialize intake with the operator decision and deletion for this post.
-	var locked string
-	if err = tx.QueryRowContext(ctx, "SELECT id FROM update_posts WHERE id=$1 FOR SHARE", id).Scan(&locked); errors.Is(err, sql.ErrNoRows) {
-		return fail(404, "Update unavailable.")
-	} else if err != nil {
+	if err = target.checkNew(ctx, tx, owner); err != nil {
 		return err
-	}
-	var allowed bool
-	if err = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM update_posts p WHERE p.id=$2 AND p.author_id<>$1 AND `+updatesReadable+`)`, owner, id).Scan(&allowed); err != nil {
-		return err
-	}
-	if !allowed {
-		return fail(404, "Update unavailable.")
 	}
 	var capped bool
 	if err = tx.QueryRowContext(ctx, "SELECT count(*)>=40 FROM update_reports WHERE reporter_id=$1 AND submitted_at>now()-interval '1 day'", owner).Scan(&capped); err != nil {
@@ -609,22 +602,17 @@ func (s *server) updatesReport(w http.ResponseWriter, r *http.Request) error {
 	if _, err = tx.ExecContext(ctx, "INSERT INTO update_reports(reporter_id,post_id,reason,details) VALUES($1,$2,$3,$4)", owner, id, in.Reason, in.Details); err != nil {
 		return err
 	}
-	if err = observeUpdatesOutcome(ctx, tx, owner, id, "report"); err != nil {
-		return err
+	// An explicit discussion safety action is not a ranked-feed measurement.
+	if target.root == "" {
+		if err = observeUpdatesOutcome(ctx, tx, owner, id, "report"); err != nil {
+			return err
+		}
 	}
 	if err = tx.Commit(); err != nil {
 		return err
 	}
-	writeUpdatesReportAck(w, r, owner, id)
+	target.ack(w, r, owner)
 	return nil
-}
-
-func writeUpdatesReportAck(w http.ResponseWriter, r *http.Request, owner, id string) {
-	if r.URL.Query().Get("receipt") == "1" {
-		respond(w, http.StatusAccepted, map[string]any{"received": true, "viewerId": owner, "postId": id})
-		return
-	}
-	respond(w, http.StatusAccepted, json.RawMessage(`{"received":true}`))
 }
 
 func (s *server) updatesReportReceipt(w http.ResponseWriter, r *http.Request) error {

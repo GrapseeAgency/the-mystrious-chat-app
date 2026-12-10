@@ -58,7 +58,7 @@ struct UpdatesReaderView: View {
                 sheet=nil
                 if refresh{places[lane]=nil;returns[lane]=nil;change=UpdateReaderChange(kind:"owner")}
             })
-            case .report(let post): UpdateReportSheet(session:session,post:post,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
+            case .report(let post,let epoch): UpdateReportSheet(session:session,post:post,epoch:epoch,onSent:{sheet=nil;change=UpdateReaderChange(kind:"report")})
             }
         }.task { await Task.detached(priority:.utility){PulseAPIClient.prepareUpdatesMovieFiles()}.value }
         .onChange(of:scene){_,state in
@@ -83,8 +83,8 @@ private struct UpdateOwnerTarget {
     let isPublic:Bool
 }
 private enum UpdateSheet: Identifiable {
-    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String), owner(UpdateOwnerTarget)
-    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p):return "report:"+p;case .owner(let target):return "owner:"+target.id}}
+    case interests, controls, activity, search, managed, follow(UpdateFollowTarget), compose(UpdateTarget), quote(UpdateQuoteTarget,UUID), discussion(String), report(String,UUID), owner(UpdateOwnerTarget)
+    var id:String {switch self {case .quote(let target,let epoch):return "quote:"+target.quote+":"+target.original+":"+target.surface+":"+epoch.uuidString;case .search:return "search";case .managed:return "managed";case .follow(let target):return "follow:"+target.postId+":"+target.authorId+":"+target.role;case .activity:return "activity";case .controls:return "controls";case .interests:return "interests";case .compose(let t):return "compose:"+t.id;case .discussion(let p):return "discussion:"+p;case .report(let p,let epoch):return "report:"+p+":"+epoch.uuidString;case .owner(let target):return "owner:"+target.id}}
 }
 
 private struct UpdatesLaneView: View {
@@ -410,7 +410,7 @@ private struct UpdateArticle: View {
                     if note.author.id==session.api.userId{Button(note.kind=="repost" ? "Manage your repost" : "Manage your update"){
                         open(.owner(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))
                     }}
-                    if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id))}}
+                    if note.author.id != session.api.userId {Button("Report update"){open(.report(note.id,session.sessionGeneration))}}
                     if !library{Button("Not interested"){act(.notInterested,true)}}
                 } label:{Image(systemName:"ellipsis").font(.footnote).frame(minWidth:44,minHeight:44)}.disabled(!enabled).accessibilityLabel("More update actions")
                 UpdateFold(active:note.nodded)
@@ -792,15 +792,15 @@ private struct UpdateAvatar: View {
     }
 }
 private enum UpdateReplyTool:Identifiable{
-    case write,manage(UpdateOwnerTarget)
-    var id:String{switch self{case .write:return "write";case .manage(let target):return "owner:"+target.id}}
+    case write,manage(UpdateOwnerTarget),report(String,UUID)
+    var id:String{switch self{case .write:return "write";case .manage(let target):return "owner:"+target.id;case .report(let id,let epoch):return "report:"+id+":"+epoch.uuidString}}
 }
 private struct UpdateDiscussionSheet:View{
     @ObservedObject var session:PulseSession
     let root:String,onEdited:()->Void
     @Environment(\.scenePhase) private var phase
     @State private var tool:UpdateReplyTool?
-    @State private var headAfterSend=false
+    @State private var headAfterSend=false,reportReceived=false
     @State private var clipped=false
     @Environment(\.dismiss) var dismiss
     @State private var order=UpdateReplyOrder.latest
@@ -818,12 +818,13 @@ private struct UpdateDiscussionSheet:View{
         return p
     }
     private func clear(){result=nil;message=nil;busy=true}
-    private func first(afterSend:Bool=false){clear();clipped=false;headAfterSend=afterSend;history=[];refresh=UUID()}
-    private func open(_ child:UpdateReplyTool){guard verifiedPage != nil else{return};clear();tool=child}
+    private func first(afterSend:Bool=false){clear();clipped=false;headAfterSend=afterSend;reportReceived=false;history=[];refresh=UUID()}
+    private func open(_ child:UpdateReplyTool){guard verifiedPage != nil else{return};clear();reportReceived=false;tool=child}
     var body:some View{NavigationStack{List{
         Picker("Reply order",selection:Binding(get:{order},set:{value in if order != value{order=value;first()}})){
             ForEach(UpdateReplyOrder.allCases){o in Text(o.label).tag(o)}
         }.pickerStyle(.segmented)
+        if reportReceived{Text("Reply report received.").font(.footnote)}
         if headAfterSend{Text(verifiedPage==nil ? "Reply published." : "Reply published. Showing a fresh "+order.label+" page.").font(.footnote)}
         if order == .relevant{Text("Thread author first, then people you follow, then your replies. Newest first in each group.").font(.footnote).foregroundStyle(.secondary)}
         if busy{ProgressView().accessibilityLabel("Loading replies")}
@@ -838,13 +839,14 @@ private struct UpdateDiscussionSheet:View{
                 if !note.body.isEmpty{Text(note.body)}
                 if !note.media.isEmpty{UpdateImages(session:session,items:note.media)}
                 if note.author.id==session.api.userId{Button("Manage your reply"){open(.manage(UpdateOwnerTarget(id:note.id,kind:note.kind,isPublic:note.audience=="public")))}}
+                else{Button("Report reply"){open(.report(note.id,session.sessionGeneration))}}
             }}
         }
         HStack{
-            if history.count>1 || (!history.isEmpty && !clipped){Button("Previous"){clear();headAfterSend=false;history.removeLast()}.buttonStyle(.borderless)}
+            if history.count>1 || (!history.isEmpty && !clipped){Button("Previous"){clear();headAfterSend=false;reportReceived=false;history.removeLast()}.buttonStyle(.borderless)}
             else if clipped{Button("First page"){first()}.buttonStyle(.borderless)}
             Spacer();Button("Refresh"){clear();refresh=UUID()}.buttonStyle(.borderless);Spacer()
-            if let next=verifiedPage?.next{Button("Next"){clear();headAfterSend=false;history.append(next)
+            if let next=verifiedPage?.next{Button("Next"){clear();headAfterSend=false;reportReceived=false;history.append(next)
                 if history.count>32{history.removeFirst();clipped=true}}.buttonStyle(.borderless)}
         }.disabled(busy)
     }.navigationTitle("Replies").toolbar{
@@ -856,12 +858,13 @@ private struct UpdateDiscussionSheet:View{
         case .write:UpdateTextComposer(target:UpdateTarget(kind:.reply,post:root),session:session,onPosted:{
             first(afterSend:true);tool=nil
         })
+        case .report(let id,let epoch):UpdateReportSheet(session:session,post:id,epoch:epoch,replyRoot:root,onSent:{reportReceived=true;tool=nil})
         case .manage(let target):UpdateOwnerSheet(session:session,target:target,onClose:{changed in
             if changed{onEdited()};tool=nil
         })
         }
     }.onChange(of:phase){_,p in
-        if p != .active {clear();if case .manage?=tool{tool=nil}}
+        if p != .active {clear();switch tool{case .manage?,.report?:tool=nil;default:break}}
     }.task(id:key){
         let client=session.api,epoch=session.sessionGeneration,expected=key
         clear()
@@ -965,26 +968,40 @@ private struct UpdateOwnerSheet:View{
 
 private struct UpdateReportSheet:View{
     @ObservedObject var session:PulseSession
-    let post:String,onSent:()->Void
+    let post:String,epoch:UUID
+    var replyRoot:String?=nil
+    let onSent:()->Void
+    @Environment(\.scenePhase) private var phase
     @Environment(\.dismiss) var dismiss
-    @State private var reason=""
+    @State private var reason="",details=""
     @State private var busy=false
     @State private var message:String?
     @State private var work:Task<Void,Never>?
+    private var current:Bool{phase == .active && session.ownsForegroundSignIn(session.api,epoch:epoch)}
     var body:some View{NavigationStack{Form{
-        Picker("Reason",selection:$reason){Text("Choose a reason").tag("");ForEach(["spam","harassment","inappropriate","scam","other"],id:\.self){r in Text(r.capitalized).tag(r)}}.disabled(busy)
+        Picker("Reason",selection:$reason){Text("Choose a reason").tag("");ForEach(["spam","harassment","inappropriate","scam","other"],id:\.self){r in Text(r.capitalized).tag(r)}}
+        TextField("Details (optional)",text:$details,axis:.vertical).lineLimit(2...4)
+        Text("\(details.unicodeScalars.count) / 500").font(.caption).foregroundStyle(.secondary)
         if let message{Text(message)}
-    }.navigationTitle("Report update").toolbar{
+    }.disabled(busy || !current).navigationTitle(replyRoot==nil ? "Report update" : "Report reply").toolbar{
         ToolbarItem(placement:.cancellationAction){Button("Cancel"){dismiss()}.disabled(busy)}
         ToolbarItem(placement:.confirmationAction){Button("Send report"){
-            let client=session.api,epoch=session.sessionGeneration;guard session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+            let client=session.api;guard current,!busy else{return}
             busy=true;work=Task{@MainActor in defer{busy=false}
-                do{try await client.updateReport(post:post,reason:reason)
-                    guard !Task.isCancelled,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onSent()
-                }catch{if !Task.isCancelled{message="Report was not confirmed."}}
+                do{try await client.updateReport(post:post,reason:reason,details:details,replyRoot:replyRoot)
+                    guard !Task.isCancelled,current,session.ownsForegroundSignIn(client,epoch:epoch) else{return};onSent()
+                }catch{
+                    guard !Task.isCancelled,current,session.ownsForegroundSignIn(client,epoch:epoch) else{return}
+                    switch (error as? PulseAPIClient.Failure)?.status{
+                    case 404:message="This item is no longer available to report."
+                    case 409:message="You already filed a different report for this item."
+                    case 429:message="Your report limit was reached. Try again later."
+                    default:message="Report was not confirmed. You can retry the same report."
+                    }
+                }
             }
-        }.disabled(busy || reason.isEmpty)}
-    }}.interactiveDismissDisabled(busy).onDisappear{work?.cancel()}}
+        }.disabled(!current || busy || reason.isEmpty || details.unicodeScalars.count>500 || details.utf8.contains(0))}
+    }}.privacySensitive().opacity(current ? 1:0).interactiveDismissDisabled(busy).onDisappear{work?.cancel()}}
 }
 
 private struct UpdateInterestsSheet: View {

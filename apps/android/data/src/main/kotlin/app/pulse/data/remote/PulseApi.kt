@@ -569,11 +569,15 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateDiscussion.serializer(),it).checked(owner,root,before)
         }
     }
-    suspend fun updateReport(owner:String,postId:String,reason:String):PulseResult<Unit>{
-        require(Regex("[A-Za-z0-9_-]{1,128}").matches(postId) && reason in setOf("spam","harassment","inappropriate","scam","other"))
-        return post("/api/v2/updates/posts/$postId/report?receipt=1",buildJsonObject{put("reason",reason);put("details","")}){raw->
+    suspend fun updateReport(owner:String,postId:String,reason:String,details:String,replyRoot:String?):PulseResult<Unit>{
+        val id=Regex("[A-Za-z0-9_-]{1,128}")
+        require(id.matches(postId) && (replyRoot==null || (id.matches(replyRoot) && replyRoot!=postId)) &&
+            reason in setOf("spam","harassment","inappropriate","scam","other") && details.codePointCount(0,details.length)<=500 && '\u0000' !in details)
+        val route=if(replyRoot==null) "/api/v2/updates/posts/$postId/report" else "/api/v2/updates/posts/$replyRoot/discussion/$postId/report"
+        return post("$route?receipt=1",buildJsonObject{put("reason",reason);put("details",details)}){raw->
             val p=PulseJson.parseToJsonElement(raw).jsonObject
-            require(p["received"]==JsonPrimitive(true) && p["viewerId"]==JsonPrimitive(owner) && p["postId"]==JsonPrimitive(postId))
+            require(p["received"]==JsonPrimitive(true) && p["viewerId"]==JsonPrimitive(owner) && p["postId"]==JsonPrimitive(postId) &&
+                p["rootId"]==replyRoot?.let{JsonPrimitive(it)})
         }
     }
 

@@ -385,7 +385,7 @@ interface PulseRepository {
     suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow):Result<app.pulse.protocol.UpdateThreadPage> = Result.failure(IllegalStateException("Updates discussion unavailable."))
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))
-    suspend fun updateReport(post:String,reason:String):Result<Unit> = Result.failure(IllegalStateException("Report unavailable."))
+    suspend fun updateReport(post:String,reason:String,details:String="",replyRoot:String?=null):Result<Unit> = Result.failure(IllegalStateException("Report unavailable."))
     suspend fun readOwnedUpdate(post:String):Result<app.pulse.protocol.UpdateOwnerEdit> = Result.failure(IllegalStateException("Update editor unavailable."))
     suspend fun writeOwnedUpdate(post:String,expected:Long,body:String,media:List<app.pulse.protocol.UpdateAttachmentInput>):Result<app.pulse.protocol.UpdateOwnerEdit> = Result.failure(IllegalStateException("Update editor unavailable."))
     suspend fun changeOwnedUpdate(post:String,action:app.pulse.protocol.UpdateOwnerAction):Result<Unit> = Result.failure(IllegalStateException("Update action unavailable."))

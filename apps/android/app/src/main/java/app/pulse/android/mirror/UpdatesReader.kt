@@ -97,13 +97,14 @@ internal fun UpdatesReader(repository: PulseRepository, viewer: String) {
     }
 }
 
+private data class ReaderReportTarget(val id:String,val root:String?=null)
 private data class FeedFeedback(val id:String,val type:UpdateSignal?=null,val restoreEnabled:Boolean=false)
 private data class ReaderReplyPlace(val root:String,val order:UpdateReplyOrder=UpdateReplyOrder.Latest,
-                                  val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false){
+                                  val trail:List<String> = emptyList(),val clipped:Boolean=false,val published:Boolean=false,val reportSent:Boolean=false){
     val cursor:String get()=trail.lastOrNull().orEmpty()
     val hasPrevious:Boolean get()=trail.size>1 || (trail.isNotEmpty() && !clipped)
-    fun next(token:String)=copy(trail=(trail+token).takeLast(32),clipped=clipped || trail.size>=32,published=false)
-    fun previous()=copy(trail=trail.dropLast(1),published=false)
+    fun next(token:String)=copy(trail=(trail+token).takeLast(32),clipped=clipped || trail.size>=32,published=false,reportSent=false)
+    fun previous()=copy(trail=trail.dropLast(1),published=false,reportSent=false)
     fun first(newOrder:UpdateReplyOrder=order,published:Boolean=false)=ReaderReplyPlace(root,newOrder,published=published)
 }
 private data class OwnerTarget(val id:String,val kind:String,val isPublic:Boolean)
@@ -124,7 +125,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var updated by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var manage by remember { mutableStateOf<OwnerTarget?>(null) }
-    var report by remember { mutableStateOf<String?>(null) }
+    var report by remember { mutableStateOf<ReaderReportTarget?>(null) }
     var quoted by remember { mutableStateOf<UpdateQuoteTarget?>(null) }
     var undo by remember { mutableStateOf<FeedFeedback?>(null) }
     var authorControl by remember { mutableStateOf<AuthorControl?>(null) }
@@ -339,7 +340,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
                 items(rows,key={it.id}) { note ->
                     ReaderNote(reader,note,textInset,mediaInset,library=lane==UpdateLane.Saved,canAct=!busy && !mutating,accented=place?.anchor == note.id,mark={
                         setPlace(UpdateWindow(lane,snapshot=snapshot,anchor=note.id))
-                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},quote={quoted=it},compose=compose,report={report=it},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
+                    },act={s,e->act(note,s,e)},reply={goToThread(ReaderReplyPlace(it))},quote={quoted=it},compose=compose,report={report=ReaderReportTarget(it)},authorAction={authorControl=it},follow={reviewFollow=it},manage={manage=it})
                 }
                 if (busy && rows.isNotEmpty()) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
             }
@@ -360,9 +361,9 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         ++epoch;busy=false;mutating=false
         load(hops.first(),false,hops.drop(1))
     }}
-    if(!editing && manage==null)discussion?.let { at-> ReaderDiscussion(reader,at,move=goToThread,onClose={goToThread(null)},
+    if(!editing && manage==null && report==null)discussion?.let { at-> ReaderDiscussion(reader,at,move=goToThread,onClose={goToThread(null)},
         onReply={compose(UpdateTarget(UpdatePublicationKind.Reply,at.root))},
-        onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")}) }
+        onManage={item->manage=OwnerTarget(item.id,item.kind,item.audience=="public")},onReport={id->report=ReaderReportTarget(id,at.root)}) }
     manage?.let { target->
         key(target.id){ReaderOwnerEditor(reader,target){refresh->
             manage=null
@@ -387,7 +388,11 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
             dismissButton={TextButton(onClick={authorControl=null},enabled=!mutating){Text("Cancel")}},
             confirmButton={TextButton(onClick={applyAuthor(c)},enabled=!busy&&!mutating){Text(if(c.block)"Block account" else "Mute author")}})
     }
-    report?.let {id->ReaderReport(reader,id,onClose={report=null},onSent={report=null;message="Report received."})}
+    report?.let {target->key(reader,target){ReaderReport(reader,target,onClose={report=null},onSent={
+        report=null
+        if(target.root==null){message="Report received."}
+        else{discussion?.takeIf{it.root==target.root}?.let{goToThread(it.copy(reportSent=true))}}
+    })}}
     if(controls)UpdatesRankControlsDialog(reader,onClose={controls=false},onChanged={controls=false;refreshRankingChoices()})
     if(activity)UpdatesActivityDialog(reader,onClose={activity=false})
     if (interests) ReaderInterests(reader,onClose={interests=false},openSearch={interests=false;search=true},openActivity={interests=false;activity=true},openRelationships={interests=false;relationships=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
@@ -606,7 +611,7 @@ private fun ReaderAvatar(reader:PulseRepository,a:UpdateAuthor) {
 }
 
 @Composable
-private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit){
+private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(ReaderReplyPlace)->Unit,onClose:()->Unit,onReply:()->Unit,onManage:(UpdateNote)->Unit,onReport:(String)->Unit){
     val root=at.root;val order=at.order;val cursor=at.cursor
     var refresh by remember(root){mutableIntStateOf(0)}
     fun changeOrder(to:UpdateReplyOrder){move(at.first(to));refresh++}
@@ -632,6 +637,7 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
                     UpdateReplyOrder.entries.forEach{o->FilterChip(selected=order==o,onClick={if(order!=o)changeOrder(o)},label={Text(o.label)})}
                 }
+                if(at.reportSent)Text("Reply report received.",style=MaterialTheme.typography.bodySmall)
                 if(at.published)Text(if(page!=null)"Reply published. Showing a fresh "+order.label+" page." else "Reply published.",style=MaterialTheme.typography.bodySmall)
                 if(order==UpdateReplyOrder.Relevant)Text("Thread author first, then people you follow, then your replies. Newest first in each group.",style=MaterialTheme.typography.bodySmall)
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -646,6 +652,7 @@ private fun ReaderDiscussion(reader:PulseRepository,at:ReaderReplyPlace,move:(Re
                         Text(note.author.name,fontWeight=FontWeight.Bold);if(note.body.isNotEmpty())Text(note.body)
                         if(note.media.isNotEmpty())ReaderMedia(reader,note.media)
                         if(note.author.id==reader.viewerId)TextButton(onClick={onManage(note)}){Text("Manage your reply")}
+                        else TextButton(onClick={onReport(note.id)}){Text("Report reply")}
                         HorizontalDivider()
                     }}}
                 }
@@ -725,17 +732,38 @@ private fun ReaderOwnerEditor(reader:PulseRepository,target:OwnerTarget,onClose:
 }
 
 @Composable
-private fun ReaderReport(reader:PulseRepository,id:String,onClose:()->Unit,onSent:()->Unit){
-    val scope=rememberCoroutineScope();var value by remember{mutableStateOf("")};var busy by remember{mutableStateOf(false)}
-    var error by remember{mutableStateOf<String?>(null)}
-    AlertDialog(onDismissRequest={if(!busy)onClose()},title={Text("Report update")},text={
-        Column{listOf("spam","harassment","inappropriate","scam","other").forEach{reason->Row(verticalAlignment=Alignment.CenterVertically){
-            RadioButton(selected=value==reason,onClick={value=reason},enabled=!busy);Text(reason.replaceFirstChar(Char::uppercase))
-        }};error?.let{Text(it)}}
+private fun ReaderReport(reader:PulseRepository,target:ReaderReportTarget,onClose:()->Unit,onSent:()->Unit){
+    val scope=rememberCoroutineScope()
+    var value by remember{mutableStateOf("")};var details by remember{mutableStateOf("")}
+    var busy by remember{mutableStateOf(false)};var error by remember{mutableStateOf<String?>(null)}
+    val count=details.codePointCount(0,details.length)
+    AlertDialog(onDismissRequest={if(!busy)onClose()},title={Text(if(target.root==null)"Report update" else "Report reply")},text={
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())){
+            listOf("spam","harassment","inappropriate","scam","other").forEach{reason->Row(verticalAlignment=Alignment.CenterVertically){
+                RadioButton(selected=value==reason,onClick={value=reason},enabled=!busy);Text(reason.replaceFirstChar(Char::uppercase))
+            }}
+            OutlinedTextField(value=details,onValueChange={details=it},enabled=!busy,maxLines=4,
+                label={Text("Details (optional)")},supportingText={Text("$count / 500")},isError=count>500)
+            error?.let{Text(it)}
+        }
     },dismissButton={TextButton(onClick=onClose,enabled=!busy){Text("Cancel")}},confirmButton={
-        TextButton(enabled=!busy && value.isNotEmpty(),onClick={busy=true;scope.launch{
-            reader.updateReport(id,value).onSuccess{onSent()}.onFailure{error="Report was not confirmed."};busy=false
-        }}){Text("Send report")}
+        TextButton(enabled=!busy && value.isNotEmpty() && count<=500 && '\u0000' !in details,onClick={
+            if(reader.attachmentSessionKey()!=null){
+                busy=true
+                scope.launch{
+                    val result=reader.updateReport(target.id,value,details,target.root)
+                    if(reader.attachmentSessionKey()==null)return@launch
+                    busy=false;result.onSuccess{onSent()}.onFailure{
+                        error=when((it as? PulseApiException)?.status){
+                            404->"This item is no longer available to report."
+                            409->"You already filed a different report for this item."
+                            429->"Your report limit was reached. Try again later."
+                            else->"Report was not confirmed. You can retry the same report."
+                        }
+                    }
+                }
+            }
+        }){Text("Send report")}
     })
 }
 

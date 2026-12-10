@@ -272,14 +272,18 @@ public struct PulseAPIClient: Sendable {
         let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))
         return try result.checked(owner:userId,root:root,before:before)
     }
-    func updateReport(post:String,reason:String) async throws{
-        guard !userId.isEmpty,authToken?.isEmpty==false,Self.validUpdateId(post),["spam","harassment","inappropriate","scam","other"].contains(reason) else{
+    func updateReport(post:String,reason:String,details:String="",replyRoot:String?=nil) async throws{
+        guard !userId.isEmpty,authToken?.isEmpty==false,Self.validUpdateId(post),
+              replyRoot.map({Self.validUpdateId($0) && $0 != post}) != false,
+              ["spam","harassment","inappropriate","scam","other"].contains(reason),
+              details.unicodeScalars.count<=500,!details.utf8.contains(0) else{
             throw Failure(kind:.validation,message:"Report unavailable.")
         }
-        let raw=try await postRaw("/api/v2/updates/posts/\(post)/report?receipt=1",body:["reason":reason,"details":""],rejectsRedirects:true)
-        struct Receipt:Decodable{let received:Bool;let viewerId,postId:String}
+        let route=replyRoot.map{"/api/v2/updates/posts/"+$0+"/discussion/"+post+"/report"} ?? "/api/v2/updates/posts/"+post+"/report"
+        let raw=try await postRaw(route+"?receipt=1",body:["reason":reason,"details":details],rejectsRedirects:true)
+        struct Receipt:Decodable{let received:Bool;let viewerId,postId:String;let rootId:String?}
         let receipt=try decoder.decode(Receipt.self,from:raw)
-        guard receipt.received,receipt.viewerId==userId,receipt.postId==post else{throw Failure(kind:.validation,message:"Report not confirmed.")}
+        guard receipt.received,receipt.viewerId==userId,receipt.postId==post,receipt.rootId==replyRoot else{throw Failure(kind:.validation,message:"Report not confirmed.")}
     }
     func readOwnedUpdate(post:String)async throws->UpdateOwnerEdit{
         guard Self.validUpdateId(post) else{throw Failure(kind:.validation,message:"Update unavailable.")}
