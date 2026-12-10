@@ -2723,6 +2723,7 @@ $$;
 ALTER TABLE update_reports ADD COLUMN IF NOT EXISTS report_version bigint GENERATED ALWAYS AS IDENTITY;
 CREATE UNIQUE INDEX IF NOT EXISTS update_reports_review_version ON update_reports(report_version);
 CREATE INDEX IF NOT EXISTS update_reports_post_review ON update_reports(post_id,report_version DESC);
+CREATE INDEX IF NOT EXISTS update_reports_owner_history ON update_reports(reporter_id,submitted_at DESC,post_id COLLATE "C" DESC);
 CREATE TABLE IF NOT EXISTS update_review_audit (
  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
  post_id text NOT NULL REFERENCES update_posts(id) ON DELETE CASCADE,

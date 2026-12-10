@@ -124,6 +124,7 @@ func TestUpdatesNodeJourney(t *testing.T) {
 	if err != nil {
 		t.Fatalf("JavaScript HTTP journey failed: %v", err)
 	}
+	t.Run("own report history is bounded, content-free, and independent of author appeals", func(t *testing.T) { checkUpdatesReportHistoryLab(t, db, m, s) })
 	t.Run("optional private author cases and appeals over loopback", func(t *testing.T) { checkUpdatesAuthorCasesLab(t, db, m, []byte(lab)) })
 	t.Run("search continuations expire and cannot move between requests or viewers", func(t *testing.T) {
 		now := time.Now().UTC()

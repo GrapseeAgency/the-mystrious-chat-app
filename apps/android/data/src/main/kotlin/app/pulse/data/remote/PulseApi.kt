@@ -571,6 +571,12 @@ class PulseApi(
             PulseJson.decodeFromString(app.pulse.protocol.UpdateDiscussion.serializer(),it).checked(owner,root,before)
         }
     }
+    suspend fun readUpdateReportHistory(owner:String,r:app.pulse.protocol.UpdateReportReviewPage):PulseResult<app.pulse.protocol.UpdateReportHistory>{
+        require(owner.isNotBlank() && r.valid())
+        return post("/api/v2/updates/reports/history",buildJsonObject{put("cursor",r.cursor);put("afterPostId",r.after)},noStore=true){raw ->
+            PulseJson.decodeFromString(app.pulse.protocol.UpdateReportHistory.serializer(),raw).checked(owner,r)
+        }
+    }
     suspend fun readUpdateCases(owner:String,r:app.pulse.protocol.UpdateCaseRequest)=get(r.path(),fresh=true){raw->
         PulseJson.decodeFromString(app.pulse.protocol.UpdateAuthorCases.serializer(),raw).checked(owner,r)
     }

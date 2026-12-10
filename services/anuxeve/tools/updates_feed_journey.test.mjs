@@ -537,6 +537,34 @@ test('Anuxeve social and ranking journey on a disposable backend', { timeout: 70
       await action(viewer, post.id, 'save', false);
     });
 
+    await t.test('a reporter can privately find retained receipts without reopening a withdrawn post or reply',async()=>{
+      const [reporter,writer,stranger]=await Promise.all(['receipt_history','receipt_writer','receipt_peer'].map(n=>account(n)));
+      const history=(who,body={})=>call(who,'POST','/reports/history',body);
+      await request('POST',root+'/reports/history',{body:{},expected:401});
+      assert.deepEqual(await history(reporter),{viewerId:reporter.id,requestedCursor:'',requestedAfter:'',items:[],next:null});
+      const p=await publish(writer,'withdrawn report subject'),parent=await publish(writer,'discussion subject');
+      const child=await publish(stranger,'withdrawn report reply',{kind:'reply',parentId:parent.id});
+      const reason={reason:'other',details:'private reporter statement not for history'};
+      await call(reporter,'POST','/posts/'+p.id+'/report?receipt=1',reason,202);
+      await call(reporter,'POST','/posts/'+parent.id+'/discussion/'+child.id+'/report?receipt=1',reason,202);
+      await call(reporter,'POST','/posts/'+p.id+'/report?receipt=1',reason,202);
+      await call(writer,'DELETE','/posts/'+p.id,undefined,204);
+      await call(writer,'PUT','/posts/'+parent.id+'/restrict',{audience:'connections'},204);
+      await call(reporter,'GET','/posts/'+p.id,undefined,404);
+      await call(reporter,'GET','/posts/'+child.id,undefined,404);
+      const page=await history(reporter);assert.equal(page.viewerId,reporter.id);assert.equal(page.next,null);
+      assert.deepEqual(new Set(page.items.map(r=>r.postId)),new Set([p.id,child.id]));
+      for(const row of page.items){
+        assert.deepEqual(Object.keys(row).sort(),['postId','reviewedAt','status','submittedAt']);
+        assert.equal(row.status,'received');assert.equal(row.reviewedAt,null);assert.ok(Number.isFinite(Date.parse(row.submittedAt)));
+        const exact=await call(reporter,'GET','/posts/'+row.postId+'/report');
+        assert.equal(exact.postId,row.postId);assert.equal(exact.status,row.status);assert.equal(Date.parse(exact.submittedAt),Date.parse(row.submittedAt));
+      }
+      assert.deepEqual((await history(stranger)).items,[]);assert.deepEqual((await history(writer)).items,[]);
+      await call(reporter,'POST','/reports/history',{afterPostId:p.id},400);
+      await call(stranger,'POST','/reports/history',{owner:reporter.id},400);
+    });
+
     await t.test('author controls bind to the exact owner and post; deleting a repost preserves its original', async () => {
       const owned=await publish(books,'First caption');
       const path='/posts/'+owned.id,editor=path+'/text?editor=1';

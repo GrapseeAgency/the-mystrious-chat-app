@@ -28,6 +28,7 @@ Base path: `/api/v2/updates`. All endpoints require the current Anuxeve bearer s
 | PUT /posts/{id}/signals/{signal} | Set a private Nod, save, hide, or not-interested flag. Body is `{"enabled":true}` or `false`. No public Nod totals. |
 | POST /posts/{id}/report | Submit a bounded report with `reason` and optional `details`. Exact retries acknowledge the original report, even if the post is no longer visible. Use the existing account-report and block APIs for actions against authors. |
 | GET /posts/{id}/report | Read the caller's own receipt while retained. Only receipt status and timestamps are returned; `reviewed` does not imply a particular moderation action. |
+| POST /reports/history | Read-only, no-store list of the signed-in reporter’s retained receipts, including reported replies. Send `{}` to start; for older results send `{"cursor":"<next>","afterPostId":"<last returned postId>"}` in the body. Up to 30 per page. Only the caller’s post references, submission/review times, and receipt states are returned; there is no content, reason, staff or outcome lookup. Each continuation binds the caller, cutoff, and last returned receipt for 15 minutes. It carries no global report sequence. Requires the owner/time index in schema source; an unapplied index yields 503, not an unindexed scan or empty history. Does not require author appeals, add records or change retention. |
 
 ## Author text changes (backend only)
 

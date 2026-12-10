@@ -272,6 +272,11 @@ public struct PulseAPIClient: Sendable {
         let result:UpdateDiscussion=try await signedFreshRead("/api/v2/updates/posts/\(root)/replies?order=latest"+(before.map{"&before="+$0} ?? ""))
         return try result.checked(owner:userId,root:root,before:before)
     }
+    func readUpdateReportHistory(_ r:UpdateReportReviewPage)async throws->UpdateReportHistory{
+        guard !userId.isEmpty,authToken?.isEmpty==false,r.valid else{throw Failure(kind:.validation,message:"Report history unavailable.")}
+        let data=try await postRaw("/api/v2/updates/reports/history",body:["cursor":r.cursor,"afterPostId":r.after],rejectsRedirects:true,noStore:true)
+        return try decoder.decode(UpdateReportHistory.self,from:data).checked(userId,r)
+    }
     func readUpdateCases(_ r:UpdateCaseRequest)async throws->UpdateAuthorCases{
         let value:UpdateAuthorCases=try await signedFreshRead(try r.path())
         return try value.checked(userId,r)

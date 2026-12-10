@@ -11613,6 +11613,7 @@ class PulseRepositoryImpl constructor(
             override suspend fun markUpdateActivityRead(ids:Set<String>)=use{it.markUpdateActivityRead(owner,ids)}
             override suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow)=use{it.readUpdateThread(owner,request)}
             override suspend fun updateDiscussion(root:String,before:String?) = use { it.updateDiscussion(owner,root,before) }
+            override suspend fun readUpdateReportHistory(request:app.pulse.protocol.UpdateReportReviewPage)=use{it.readUpdateReportHistory(owner,request)}
             override suspend fun readUpdateCases(request:app.pulse.protocol.UpdateCaseRequest)=use{it.readUpdateCases(owner,request)}
             override suspend fun readUpdateCase(target:app.pulse.protocol.UpdateCaseTarget)=use{it.readUpdateCase(owner,target)}
             override suspend fun submitUpdateAppeal(target:app.pulse.protocol.UpdateCaseTarget,statement:String)=use{it.submitUpdateAppeal(owner,target,statement)}

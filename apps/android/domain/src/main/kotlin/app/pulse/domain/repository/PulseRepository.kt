@@ -385,6 +385,7 @@ interface PulseRepository {
     suspend fun readUpdateThread(request:app.pulse.protocol.UpdateThreadWindow):Result<app.pulse.protocol.UpdateThreadPage> = Result.failure(IllegalStateException("Updates discussion unavailable."))
     suspend fun updateDiscussion(root:String,before:String?):Result<app.pulse.protocol.UpdateDiscussion> =
         Result.failure(IllegalStateException("Replies unavailable."))
+    suspend fun readUpdateReportHistory(request:app.pulse.protocol.UpdateReportReviewPage):Result<app.pulse.protocol.UpdateReportHistory> = Result.failure(IllegalStateException("Report history unavailable."))
     suspend fun readUpdateCases(request:app.pulse.protocol.UpdateCaseRequest):Result<app.pulse.protocol.UpdateAuthorCases> = Result.failure(IllegalStateException("Cases unavailable."))
     suspend fun readUpdateCase(target:app.pulse.protocol.UpdateCaseTarget):Result<app.pulse.protocol.UpdateAuthorCase> = Result.failure(IllegalStateException("Case unavailable."))
     suspend fun submitUpdateAppeal(target:app.pulse.protocol.UpdateCaseTarget,statement:String):Result<app.pulse.protocol.UpdateAuthorCase> = Result.failure(IllegalStateException("Appeal unavailable."))

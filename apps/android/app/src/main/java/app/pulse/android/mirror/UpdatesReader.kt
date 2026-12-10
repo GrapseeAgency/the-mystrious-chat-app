@@ -132,7 +132,7 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     var reviewFollow by remember { mutableStateOf<UpdateFollowTarget?>(null) }
     var interests by remember { mutableStateOf(false) }
     var controls by remember { mutableStateOf(false) }
-    var activity by remember { mutableStateOf(false) };var cases by remember{mutableStateOf(false)}
+    var activity by remember { mutableStateOf(false) };var cases by remember{mutableStateOf(false)};var receiptHistory by remember{mutableStateOf(false)}
     var search by remember { mutableStateOf(false) }
     var relationships by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf<UpdateFreshness?>(null) }
@@ -250,12 +250,12 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
         }
     }
     val nearEnd by remember { derivedStateOf { rows.isNotEmpty() && list.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= rows.lastIndex - 1 } == true } }
-    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion, quoted, cases) {
-        if (nearEnd && !cases && !editing && quoted==null && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
+    LaunchedEffect(nearEnd, next, lastFailed, busy, mutating, editing, discussion, quoted, cases, receiptHistory) {
+        if (nearEnd && !cases && !receiptHistory && !editing && quoted==null && discussion==null && !busy && !mutating && lastFailed == null) next?.let { load(it, true) }
     }
     val head=rows.firstOrNull()?.id.orEmpty()
     val canReadNow by rememberUpdatedState(!editing && quoted==null && !busy && !mutating && lastFailed==null && discussion==null && manage==null && report==null &&
-        authorControl==null && reviewFollow==null && !interests && !controls && !activity && !cases && !search && !relationships)
+        authorControl==null && reviewFollow==null && !interests && !controls && !activity && !cases && !receiptHistory && !search && !relationships)
     LaunchedEffect(lane,head,updated) {
         if(lane!=UpdateLane.Following || !updated) return@LaunchedEffect
         while(true) {
@@ -390,13 +390,14 @@ private fun ReaderLane(reader: PulseRepository, lane: UpdateLane, switch: (Updat
     }
     report?.let {target->key(reader,target){ReaderReport(reader,target,onClose={report=null},onSent={
         report=null
-        if(target.root==null){message="Report received."}
+        if(target.root==null){message="Report received. Its status is in Feed preferences → Reports I filed."}
         else{discussion?.takeIf{it.root==target.root}?.let{goToThread(it.copy(reportSent=true))}}
     })}}
     if(controls)UpdatesRankControlsDialog(reader,onClose={controls=false},onChanged={controls=false;refreshRankingChoices()})
     if(activity)UpdatesActivityDialog(reader,onClose={activity=false})
+    if(receiptHistory)UpdatesReportHistoryView(reader,onClose={receiptHistory=false})
     if(cases)UpdatesCaseCenter(reader,onClose={cases=false})
-    if (interests) ReaderInterests(reader,onClose={interests=false},openSearch={interests=false;search=true},openActivity={interests=false;activity=true},openCases={interests=false;cases=true},openRelationships={interests=false;relationships=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
+    if (interests) ReaderInterests(reader,onClose={interests=false},openSearch={interests=false;search=true},openActivity={interests=false;activity=true},openCases={interests=false;cases=true},openReports={interests=false;receiptHistory=true},openRelationships={interests=false;relationships=true},openControls={interests=false;controls=true},onSaved={interests=false;refreshRankingChoices()},openSaved={
         val id=list.layoutInfo.visibleItemsInfo.firstOrNull{visible->rows.any{it.id==visible.key}}?.key as? String
         val allowed=id!=null && (lane!=UpdateLane.ForYou || snapshot!=null)
         interests=false;openSaved(if(allowed) UpdateWindow(lane,snapshot=snapshot,anchor=id) else UpdateWindow(lane))
@@ -769,7 +770,7 @@ private fun ReaderReport(reader:PulseRepository,target:ReaderReportTarget,onClos
 }
 
 @Composable
-private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit,openActivity:()->Unit,openCases:()->Unit,openRelationships:()->Unit,openSearch:()->Unit) {
+private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->Unit,openSaved:()->Unit,openControls:()->Unit,openActivity:()->Unit,openCases:()->Unit,openReports:()->Unit,openRelationships:()->Unit,openSearch:()->Unit) {
     val scope=rememberCoroutineScope()
     var loaded by remember(reader){mutableStateOf<UpdateInterests?>(null)}
     var selected by remember(reader){mutableStateOf(emptySet<String>())}
@@ -806,10 +807,12 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
     }
     LaunchedEffect(reader){load()}
     AlertDialog(onDismissRequest={close()},title={Text("Feed preferences")},text={
-        Column {
+        LazyColumn{
+            item(key="settings-header"){Column{
             TextButton(enabled=!busy && !dirty,onClick=openSearch){Text("Search public updates")}
             TextButton(enabled=!busy && !dirty,onClick=openRelationships){Text("Following and muted accounts")}
             TextButton(enabled=!busy && !dirty,onClick=openActivity){Text("Activity on your updates")}
+            TextButton(enabled=!busy && !dirty,onClick=openReports){Text("Reports I filed")}
             TextButton(enabled=!busy && !dirty,onClick=openCases){Text("My moderation cases")}
             TextButton(enabled=!busy && !dirty,onClick=openSaved){Text("Open saved updates")}
             TextButton(enabled=!busy && !dirty,onClick=openControls){Text("Ranking and privacy")}
@@ -818,10 +821,11 @@ private fun ReaderInterests(reader:PulseRepository,onClose:()->Unit,onSaved:()->
             problem?.let{Text(it)}
             if(busy)LinearProgressIndicator()
             if(!busy && (stale || loaded==null))TextButton(onClick={if(dirty)confirm=InterestReviewAction.Reload else load()}){Text("Load current interests")}
-            LazyColumn { items(loaded?.catalog.orEmpty(),key={it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
+            }}
+            items(loaded?.catalog.orEmpty(),key={"topic:"+it.id}){t->Row(verticalAlignment=Alignment.CenterVertically){
                 Checkbox(checked=t.id in selected,onCheckedChange={yes->selected=if(yes)selected+t.id else selected-t.id},
                     enabled=!busy && !stale && (t.id in selected || selected.size<25));Text(t.label)
-            } } }
+            } }
         }
     },dismissButton={TextButton(onClick={close()},enabled=!busy){Text("Close")}},confirmButton={
         TextButton(enabled=!busy && !stale && dirty,onClick={save()}){Text("Save interests")}
