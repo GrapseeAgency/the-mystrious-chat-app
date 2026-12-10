@@ -580,9 +580,9 @@ data class MessageMask(val id: String, val alias: String, val avatar: String) {
     fun isValid(): Boolean = id.matches(maskId) && alias.matches(maskAlias) &&
         avatar in setOf("hare", "heron", "moth", "fox")
 
-    private companion object {
-        val maskId = Regex("[0-9a-f]{32}")
-        val maskAlias = Regex("Mask [0-9a-f]{16}")
+    companion object {
+        private val maskId = Regex("[0-9a-f]{32}")
+        private val maskAlias = Regex("Mask [0-9a-f]{16}")
     }
 }
 

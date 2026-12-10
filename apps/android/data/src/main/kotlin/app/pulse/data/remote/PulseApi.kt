@@ -63,7 +63,9 @@ import app.pulse.protocol.WalletPageDto
 import app.pulse.protocol.WhiteboardClearResultDto
 import app.pulse.protocol.WhiteboardPageDto
 import app.pulse.protocol.WhiteboardPostResultDto
+import app.pulse.protocol.WhiteboardStrokeDto
 import app.pulse.protocol.WhiteboardStrokePostDto
+import app.pulse.protocol.decodePollDto
 import app.pulse.protocol.WhiteboardUndoResultDto
 import app.pulse.protocol.ConversationSummaryDto
 import app.pulse.protocol.ConversationsPageDto
@@ -1226,7 +1228,7 @@ class PulseApi(
                 val confirmedEffect = app.pulse.protocol.PulseWave7Logic.receiptBoundEffect(message.payload.objectPayloadText())
                 if (kind == "poll" || message.kind == "poll" || message.poll != null) {
                     val expected = app.pulse.protocol.PulseWave7Logic.receiptBoundPoll(payload?.toString())
-                    val actual = message.poll
+                    val actual = message.poll.decodePollDto()
                     require(kind == "poll" && message.kind == "poll" && expected != null && actual != null &&
                         message.sendClientId == clientId && message.deletedAt == null && message.mask == null &&
                         message.viewOnce != true && message.content == expected.question && message.parentId == parentId &&
@@ -5363,10 +5365,12 @@ class PulseApi(
         return get(url, fresh = true) {
             val page = PulseJson.decodeFromString(WhiteboardPageDto.serializer(), it)
             val root = PulseJson.parseToJsonElement(it).jsonObject
-            if (page.boardVersion != null || page.strokes.any { row -> nativeStrokeID.matches(row.id) }) {
+            val boardVersion = page.boardVersion
+            val boardReset = page.resetAt
+            if (boardVersion != null || page.strokes.any { row -> nativeStrokeID.matches(row.id) }) {
                 check(root["ownerId"] == JsonPrimitive(requesterId) && root["conversationId"] == JsonPrimitive(conversationId) &&
-                    root["strokes"] is JsonArray && page.boardVersion != null && page.boardVersion >= 0 &&
-                    page.resetAt != null && page.resetAt >= 0 && page.canClear != null && page.canDraw != null &&
+                    root["strokes"] is JsonArray && boardVersion != null && boardVersion >= 0 &&
+                    boardReset != null && boardReset >= 0 && page.canClear != null && page.canDraw != null &&
                     page.strokes.all { row ->
                         nativeStrokeID.matches(row.id) && row.userId.isNotBlank() && boardInk.matches(row.color) &&
                             row.width in 0.5..40.0 && row.points.size in 2..500 &&
@@ -5445,8 +5449,9 @@ class PulseApi(
                 val ack = PulseJson.decodeFromString(WhiteboardClearResultDto.serializer(), text)
                 if (version != null && resetAt != null) {
                     val proof = requireBoardProof(text, conversationId, requesterId)
+                    val confirmedAt = ack.at
                     check(proof["previousVersion"] == JsonPrimitive(version) && proof["previousResetAt"] == JsonPrimitive(resetAt) &&
-                        ack.success && ack.reset && ack.at != null && ack.at > resetAt) { "The cleared board did not match the reviewed version." }
+                        ack.success && ack.reset && confirmedAt != null && confirmedAt > resetAt) { "The cleared board did not match the reviewed version." }
                 }
                 PulseResult.Success(ack)
             }

@@ -105,6 +105,7 @@ import app.pulse.domain.usecase.FlushOutboxUseCase
 import app.pulse.protocol.ChatMessageDto
 import app.pulse.protocol.PulseWave8Logic
 import app.pulse.protocol.settingsFields
+import app.pulse.protocol.selectSettingsFields
 import app.pulse.protocol.WirePulsePrefs
 import app.pulse.protocol.CallAnswerDto
 import app.pulse.protocol.AiRecapDto
@@ -12273,7 +12274,7 @@ fun ConversationSummaryDto.toDomain(viewerId: String?, previous: Conversation? =
         title = title,
         avatar = photo ?: others.firstOrNull()?.avatar?.takeUnless { isGroup && id.startsWith("g_") },
         lastMessagePreview = if (last == null) null else if (last.viewOnce == true) "View-once message"
-            else app.pulse.protocol.PulseWave7Logic.interactionPreview(last.kind, last.payload) ?: collapsed,
+            else app.pulse.protocol.PulseWave7Logic.interactionPreview(last.kind, last.payload.objectPayloadText()) ?: collapsed,
         lastMessageAuthorName = last?.toDomain()?.displayAuthorName,
         lastMessageKind = last?.kind,
         // Web row stamp prefers the last message's time, falling back to updatedAt.
