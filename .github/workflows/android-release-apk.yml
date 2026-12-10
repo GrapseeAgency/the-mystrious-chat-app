@@ -1,5 +1,5 @@
 name: Android release APK
-run-name: Android release APK (${{ github.sha }})
+run-name: Android offline demo release after application compiler fixes
 
 on:
   workflow_dispatch:
