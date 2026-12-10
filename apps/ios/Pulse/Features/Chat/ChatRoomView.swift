@@ -7776,17 +7776,8 @@ struct PersonalRoomWallpaper: View {
     }
     var body:some View {
         let (paper,tint)=paint
-        let hasArt=season.seasonalAppearance != nil
-        ZStack {
-            if let wash=paper.wash(dark:dark) {
-                wash.opacity(raised ? 0.17 : hasArt ? 0.38 : underChatChrome ? 0.62 : 1)
-            }
-            if let tint {
-                LinearGradient(colors:[tint.opacity(raised ? 0.075 : 0.16),.clear],
-                               startPoint:.top,endPoint:.center)
-            }
-        }
-        .allowsHitTesting(false).accessibilityHidden(true)
+        PersonalRoomWashLayer(paper:paper,tint:tint,dark:dark,hasArt:season.seasonalAppearance != nil,
+                              underChatChrome:underChatChrome,raised:raised)
         .task(id:clock) {
             let original=clock
             guard let key=original.authority else{seen=nil;unavailable=nil;return}
@@ -7808,12 +7799,39 @@ struct PersonalRoomWallpaper: View {
     }
 }
 
+/// Only these layers are the signed personal choice. No prefs, network or room content in a preview.
+private struct PersonalRoomWashLayer:View {
+    let paper:PulseWallpaper
+    let tint:Color?
+    let dark:Bool
+    let hasArt:Bool
+    let underChatChrome:Bool
+    let raised:Bool
+
+    var body:some View {
+        ZStack {
+            if let wash=paper.wash(dark:dark) {
+                wash.opacity(raised ? 0.17 : hasArt ? 0.38 : underChatChrome ? 0.62 : 1)
+            }
+            if let tint {
+                LinearGradient(colors:[tint.opacity(raised ? 0.075 : 0.16),.clear],
+                               startPoint:.top,endPoint:.center)
+            }
+        }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
 @MainActor
 struct ConvThemeSheet: View {
     let conversationId: String
     @ObservedObject var session: PulseSession
     @ObservedObject var prefs: PulsePrefs
     var presentationCurrent:()->Bool = { true }
+    var previewDark:Bool? = nil
+    var previewUnderChatChrome = false
+    @ScaledMetric(relativeTo:.footnote) private var swatchWidth:CGFloat = 72
+    @Environment(\.pulseRaisedContrast) private var previewRaised
     @Environment(\.scenePhase) private var themePhase
     @Environment(\.colorScheme) private var themeScheme
     @Environment(\.pulseBotanicalTheme) private var themeIdentity
@@ -7862,7 +7880,7 @@ struct ConvThemeSheet: View {
                         Text("WALLPAPER")
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(.secondary)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 10) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum:swatchWidth),spacing:8)], spacing:8) {
                             ForEach(PulseWallpaper.allCases, id: \.self) { token in
                                 swatch(token)
                             }
@@ -7878,7 +7896,8 @@ struct ConvThemeSheet: View {
                         Text("ACCENT TINT")
                             .font(.caption2.weight(.bold))
                             .foregroundStyle(.secondary)
-                        HStack(spacing: 10) {
+                        LazyVGrid(columns:[GridItem(.adaptive(minimum:swatchWidth),spacing:8)],spacing:8) {
+                            tintChip(nil)
                             ForEach(PulsePrefs.convTints, id: \.self) { tint in
                                 tintChip(tint)
                             }
@@ -8018,75 +8037,76 @@ struct ConvThemeSheet: View {
         }
     }
 
-    /// Wallpaper swatch - the room's own wash preview (light + dark aware of
-    /// nothing here; the gradient IS the room background source of truth).
     private func swatch(_ token: PulseWallpaper) -> some View {
-        let selected = effectiveWallpaper == token
+        let selected = reviewed != nil && effectiveWallpaper == token
         let isOverride = override?.wallpaper == token.rawValue
+        let dark = previewDark ?? (themeScheme == .dark)
+        let chosenTint = (override?.tint).map { PersonalRoomWallpaper.tintColor(named:$0) }
+        let accent = PulseTheme.accent(for:themeIdentity)
         return Button {
             PulseHaptics.tap()
             apply(WireConvTheme(wallpaper: token.rawValue, tint: override?.tint))
         } label: {
-            VStack(spacing: 5) {
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(
-                        token.wash(dark: themeScheme == .dark).map { AnyShapeStyle($0) }
-                            ?? AnyShapeStyle(Color(.secondarySystemBackground)),
-                    )
-                    .frame(height: 54)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(selected ? PulseTheme.accent(for:themeIdentity) : PulseTheme.hairlineStrong, lineWidth: selected ? 2 : 1),
-                    )
-                    .overlay(alignment: .topTrailing) {
-                        if isOverride {
-                            Circle()
-                                .fill(PulseTheme.accent(for:themeIdentity))
-                                .frame(width: 6, height: 6)
-                                .padding(4)
-                        }
-                    }
-                Text(token.rawValue.capitalized)
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(selected ? PulseTheme.accent(for:themeIdentity) : PulseTheme.textSecondary)
+            VStack(spacing:5) {
+                ZStack {
+                    if previewUnderChatChrome { MirrorArt.bg }
+                    else { PulseUiTheme.tokens(for:themeIdentity,dark:true).pageBg.color }
+                    PersonalRoomWashLayer(paper:token,tint:chosenTint,dark:dark,
+                                          hasArt:themeIdentity.seasonalAppearance != nil,
+                                          underChatChrome:previewUnderChatChrome,raised:previewRaised)
+                }
+                .frame(height:54)
+                .clipShape(RoundedRectangle(cornerRadius:12,style:.continuous))
+                .overlay(RoundedRectangle(cornerRadius:12,style:.continuous)
+                    .strokeBorder(selected ? accent : PulseTheme.hairlineStrong, lineWidth:selected || previewRaised ? 2 : 1))
+                .overlay(alignment:.topTrailing) { if selected { selectionMark.padding(4) } }
+                Text(token.rawValue.capitalized).font(.caption.weight(selected ? .semibold : .regular))
+                    .multilineTextAlignment(.center).foregroundStyle(selected ? accent : PulseTheme.textSecondary)
             }
+            .frame(maxWidth:.infinity,minHeight:44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
         .accessibilityLabel("\(token.rawValue.capitalized) wallpaper")
-        .accessibilityValue(selected ? (isOverride ? "Selected for this chat" : "Using appearance default") : "Not selected")
+        .accessibilityValue(reviewed == nil ? "Current choice unavailable" : selected ? (isOverride ? "Selected for this chat" : "Using appearance default") : "Not selected")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .disabled(!canChange)
     }
 
-    private func tintChip(_ tint: String) -> some View {
-        let selected = override?.tint == tint
+    private var selectionMark:some View {
+        Image(systemName:"checkmark").font(.caption2.bold()).foregroundStyle(.white)
+            .frame(minWidth:19,minHeight:19).background(Circle().fill(Color.black.opacity(0.84)))
+            .accessibilityHidden(true)
+    }
+
+    private func tintChip(_ tint:String?) -> some View {
+        let selected = reviewed != nil && override?.tint == tint
+        let label = tint?.capitalized ?? "No tint"
         return Button {
+            guard tint != nil || override?.tint != nil else { return }
             PulseHaptics.tap()
-            if selected {
-                // Tapping the active tint clears it (web patch.tint:null).
-                apply(WireConvTheme(wallpaper: effectiveWallpaper.rawValue))
-            } else {
-                apply(WireConvTheme(wallpaper: effectiveWallpaper.rawValue, tint: tint))
-            }
+            // Preserve tapping the active tint to clear it. Clearing never selects a different wallpaper.
+            apply(WireConvTheme(wallpaper:effectiveWallpaper.rawValue,tint:selected ? nil : tint))
         } label: {
-            Circle()
-                .fill(PersonalRoomWallpaper.tintColor(named:tint))
-                .frame(width: 32, height: 32)
-                .overlay(
-                    Circle().strokeBorder(selected ? Color.primary : Color.clear, lineWidth: 2).padding(2),
-                )
-                .overlay {
-                    if selected { Image(systemName:"checkmark").font(.system(size:10,weight:.bold))
-                        .foregroundStyle(.white).frame(width:16,height:16).background(Circle().fill(Color.black.opacity(0.82)))
-                        .accessibilityHidden(true) }
-                }
-                .frame(minWidth:44,minHeight:44).contentShape(Rectangle())
+            VStack(spacing:4) {
+                ZStack {
+                    Circle().fill(tint.map { PersonalRoomWallpaper.tintColor(named:$0) } ?? Color(.secondarySystemBackground))
+                    Circle().strokeBorder(selected ? Color.primary : PulseTheme.hairlineStrong,lineWidth:selected || previewRaised ? 2 : 1)
+                    if selected { selectionMark }
+                    else if tint == nil { Image(systemName:"minus").foregroundStyle(.primary).accessibilityHidden(true) }
+                }.frame(width:32,height:32)
+                Text(label).font(.caption.weight(selected ? .semibold : .regular)).foregroundStyle(.primary)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth:.infinity,minHeight:48).contentShape(Rectangle())
         }
         .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel("\(tint.capitalized) tint")
+        .accessibilityLabel(tint == nil ? label : "\(label) tint")
+        .accessibilityValue(reviewed == nil ? "Current choice unavailable" : selected ? "Selected" : "Not selected")
         .accessibilityAddTraits(selected ? .isSelected : [])
         .disabled(!canChange)
     }
+
 }
 
 // ─────────────────────────────────────────────────────────────

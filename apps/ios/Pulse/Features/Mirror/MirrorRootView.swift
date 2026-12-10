@@ -5251,7 +5251,8 @@ private struct MirrorPersonalRoomThemeEntry:View {
         .sheet(item:$target){ sheet in
             if current(sheet.scope) {
                 ConvThemeSheet(conversationId:room,session:session,prefs:prefs,
-                    presentationCurrent:{target?.id==sheet.id && current(sheet.scope)})
+                    presentationCurrent:{target?.id==sheet.id && current(sheet.scope)},
+                    previewDark:true,previewUnderChatChrome:true)
             } else {
                 VStack(spacing:12) {
                     Text("This chat is no longer open in the same account.")

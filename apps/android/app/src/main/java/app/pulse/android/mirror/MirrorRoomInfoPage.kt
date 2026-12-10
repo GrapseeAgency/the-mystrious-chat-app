@@ -30,6 +30,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -47,6 +48,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -74,6 +77,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -134,7 +138,6 @@ private object InfoInk {
     val RoseStrong = Color(0xFFF43F5E) // rose-500 - armed fills
     val Rose10 = Color(0x1AF43F5E) // rose-500/10 armed row fill
     val Rose15 = Color(0x26F43F5E) // rose-500/15 armed pill fill
-    val Zinc800 = Color(0xFF27272A) // "none" wallpaper swatch grey
     val FieldBorder = Color(0x17FFFFFF) // input border white/9
 }
 
@@ -193,7 +196,7 @@ private fun infoSlowLong(seconds: Int): String =
     INFO_SLOW_PRESETS.firstOrNull { it.seconds == seconds }?.long ?: "${seconds}s"
 
 // Web conv-theme.ts wallpaper tokens + presentation labels.
-private val INFO_WALLPAPERS: List<String> = listOf("none", "aurora", "dusk", "forest", "mono")
+private val INFO_WALLPAPERS = ConvTheme.WALLPAPERS
 
 private fun infoWallpaperLabel(token: String?): String = when (token) {
     "none" -> "None"
@@ -201,7 +204,7 @@ private fun infoWallpaperLabel(token: String?): String = when (token) {
     "dusk" -> "Dusk"
     "forest" -> "Forest"
     "mono" -> "Mono"
-    null -> "Dusk" // prefs-defaults wallpaper default
+    null -> "None" // matches the room when no global choice was saved
     else -> token
 }
 
@@ -214,15 +217,6 @@ private fun infoTintLabel(token: String): String = when (token) {
     "violet" -> "Violet"
     "teal" -> "Teal"
     else -> token
-}
-
-private fun infoTintColor(token: String): Color = when (token) {
-    "emerald" -> Color(0xFF34D399)
-    "rose" -> Color(0xFFFB7185)
-    "amber" -> Color(0xFFFBBF24)
-    "violet" -> Color(0xFFA78BFA)
-    "teal" -> Color(0xFF2DD4BF)
-    else -> MirrorArt.Faint
 }
 
 // Shared private chrome =======================================================
@@ -1775,6 +1769,7 @@ internal fun MirrorRoomInfoPage(
                                     InfoThemePicker(
                                         override = themeBasis?.value,
                                         globalWallpaper = globalWallpaper,
+                                        confirmed = themeBasis != null,
                                         enabled = themeBasis?.unconfirmed == false && !themeBusy,
                                         onCommit = ::commitTheme,
                                     )
@@ -2320,148 +2315,90 @@ private fun InfoStreakRow(meta: GroupMeta?) {
     }
 }
 
+/** Fit the available width and current text scale instead of squeezing six circles into a row. */
+@Composable
+private fun InfoChoiceGrid(tokens: List<String>, content: @Composable (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()) {
+        val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+        val card = 80.dp * fontScale.coerceAtLeast(1f)
+        val columns = ((maxWidth + 6.dp) / (card + 6.dp)).toInt().coerceIn(1, tokens.size)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            tokens.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    row.forEach { token -> Box(Modifier.weight(1f)) { content(token) } }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+        }
+    }
+}
+
 /** Per-conversation wallpaper/tint picker (web ConvThemePicker). */
 @Composable
 private fun InfoThemePicker(
     override: ConvTheme?,
     globalWallpaper: String?,
+    confirmed: Boolean,
     enabled: Boolean,
     onCommit: (ConvTheme?) -> Unit,
 ) {
-    val effectiveWallpaper = override?.wallpaper ?: (globalWallpaper ?: "dusk")
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
+    val effectiveWallpaper = override?.wallpaper ?: globalWallpaper ?: "none"
+    val theme = app.pulse.ui.LocalPulseUiTheme.current
+    val accent = BotanicalChrome.accent
+    val stronger = app.pulse.ui.LocalPulseHighContrast.current
+    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Column {
             InfoFormLabel("Wallpaper", "")
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                for (token in INFO_WALLPAPERS) {
-                    val selected = effectiveWallpaper == token
-                    val isOverride = override?.wallpaper == token
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .clickable(enabled = enabled, onClick = { onCommit(ConvTheme(wallpaper = token, tint = override?.tint)) })
-                            .padding(4.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(5.dp),
-                    ) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(56.dp)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(
-                                    when (token) {
-                                        "none" -> InfoInk.Zinc800
-                                        else -> MirrorArt.Bg
-                                    },
-                                )
-                                .then(
-                                    if (token == "none") {
-                                        Modifier
-                                    } else {
-                                        Modifier.background(
-                                            Brush.verticalGradient(
-                                                listOf(Color(0x33FFB86B), Color(0x14FF7A3D)),
-                                            ),
-                                        )
-                                    },
-                                )
-                                .border(
-                                    if (selected) 2.dp else 1.dp,
-                                    if (selected) MirrorArt.Accent2 else MirrorArt.Hairline,
-                                    RoundedCornerShape(12.dp),
-                                ),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (selected) {
-                                MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(16.dp))
-                            }
-                            if (isOverride) {
-                                Box(
-                                    Modifier
-                                        .align(Alignment.TopEnd)
-                                        .offset(x = (-4).dp, y = 4.dp)
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(MirrorArt.Accent2),
-                                )
-                            }
+            InfoChoiceGrid(INFO_WALLPAPERS) { token ->
+                val chosen = confirmed && effectiveWallpaper == token
+                val paint = mirrorRoomWash(token, override?.tint, accent)
+                val shape = RoundedCornerShape(12.dp)
+                Column(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(shape)
+                    .selectable(selected = chosen, enabled = enabled, role = Role.RadioButton) {
+                        if (override?.wallpaper != token) onCommit(ConvTheme(wallpaper = token, tint = override?.tint))
+                    }.padding(3.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Box(Modifier.fillMaxWidth().height(42.dp).clip(shape)
+                        .background(if (theme.isSeasonal) theme.pageBase(true) else MirrorArt.Bg)
+                        .drawBehind { drawMirrorRoomWash(paint) }
+                        .border(if (chosen || stronger) 2.dp else 1.dp,
+                            if (chosen) accent else BotanicalChrome.border, shape),
+                        contentAlignment = Alignment.Center) {
+                        if (chosen) Box(Modifier.size(23.dp).background(Color(0xE515171A), CircleShape),
+                            contentAlignment = Alignment.Center) {
+                            MirrorLucideIcon("LCheck", tint = Color.White, modifier = Modifier.size(14.dp))
                         }
-                        Text(
-                            infoWallpaperLabel(token),
-                            color = if (selected) MirrorArt.Accent2 else MirrorArt.Faint,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
                     }
+                    Text(infoWallpaperLabel(token), color = if (chosen) accent else BotanicalChrome.text, fontSize = 12.sp,
+                        fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
                 }
             }
-            Text(
-                if (override != null) "Custom for this chat only" else "Following Appearance default · ${infoWallpaperLabel(globalWallpaper)}",
-                color = MirrorArt.Faint,
-                fontSize = 11.sp,
-                modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
-            )
+            Text(if (!confirmed) "Current chat theme unavailable" else if (override != null) "Custom for this chat only" else "Following Appearance default · ${infoWallpaperLabel(globalWallpaper)}",
+                color = BotanicalChrome.muted, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp))
         }
         Column {
             InfoFormLabel("Tint", "")
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                // clear chip - web Ban tile
-                val noneSelected = override?.tint == null
-                Box(
-                    Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .border(
-                            if (noneSelected) 2.dp else 1.dp,
-                            if (noneSelected) MirrorArt.Accent2 else MirrorArt.Hairline,
-                            CircleShape,
-                        )
-                        .clickable(enabled = enabled) {
-                            onCommit(override?.copy(tint = null))
-                        },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MirrorLucideIcon("LX", tint = MirrorArt.Faint, modifier = Modifier.size(16.dp))
-                }
-                for (token in INFO_TINTS) {
-                    val selected = override?.tint == token
-                    Box(
-                        Modifier
-                            .size(44.dp)
-                            .clip(CircleShape)
-                            .background(MirrorArt.White7)
-                            .border(
-                                if (selected) 2.dp else 1.dp,
-                                if (selected) MirrorArt.Accent2 else MirrorArt.Hairline,
-                                CircleShape,
-                            )
-                            .clickable(enabled = enabled) {
-                                onCommit(
-                                    ConvTheme(
-                                        wallpaper = override?.wallpaper ?: (globalWallpaper ?: "dusk"),
-                                        tint = token,
-                                    ),
-                                )
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Box(
-                            Modifier
-                                .size(24.dp)
-                                .clip(CircleShape)
-                                .background(infoTintColor(token)),
-                        )
+            InfoChoiceGrid(listOf("none") + INFO_TINTS) { token ->
+                val clear = token == "none"
+                val chosen = confirmed && (if (clear) override?.tint == null else override?.tint == token)
+                val fill = if (clear) BotanicalChrome.field else mirrorRoomWash(null, token, accent).top.copy(alpha = 1f)
+                Column(Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(12.dp))
+                    .selectable(selected = chosen, enabled = enabled, role = Role.RadioButton) {
+                        if (!chosen) {
+                            if (clear) onCommit(override?.copy(tint = null))
+                            else onCommit(ConvTheme(wallpaper = effectiveWallpaper, tint = token))
+                        }
+                    }.padding(3.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(29.dp).background(fill, CircleShape)
+                        .border(if (chosen || stronger) 2.dp else 1.dp, if (chosen) accent else BotanicalChrome.border, CircleShape),
+                        contentAlignment = Alignment.Center) {
+                        if (chosen || clear) MirrorLucideIcon(if (chosen) "LCheck" else "LX",
+                            tint = if (clear) BotanicalChrome.text else app.pulse.ui.pulseInkOnAccent(fill),
+                            modifier = Modifier.size(15.dp))
                     }
+                    Text(if (clear) "No tint" else infoTintLabel(token), color = if (chosen) accent else BotanicalChrome.text,
+                        fontSize = 12.sp, fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Normal, textAlign = TextAlign.Center)
                 }
             }
         }

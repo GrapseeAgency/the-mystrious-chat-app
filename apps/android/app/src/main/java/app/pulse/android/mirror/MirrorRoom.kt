@@ -2398,25 +2398,7 @@ internal fun MirrorRoom(
     val roomWallpaper = roomTheme?.wallpaper ?: (globalPrefs.wallpaper ?: "none")
     val roomTint = roomTheme?.tint
     val paidLook = currentPaidChatLook(repository, viewerId, readingEnabled && !isNotebook)
-    val glowTop = when {
-        roomTint == "emerald" -> Color(0x2B10B981)
-        roomTint == "rose" -> Color(0x29F43F5E)
-        roomTint == "amber" -> Color(0x29F59E0B)
-        roomTint == "violet" -> Color(0x2B8B5CF6)
-        roomTint == "teal" -> Color(0x2914B8A6)
-        roomWallpaper == "aurora" -> Color(0x1FF59E0B)
-        roomWallpaper == "dusk" -> Color(0x1AF59E0B)
-        roomWallpaper == "forest" -> Color(0x21059669)
-        roomWallpaper == "mono" -> Color.Transparent
-        else -> BotanicalChrome.accent.copy(alpha = 0.055f)
-    }
-    val glowBottom = when (roomWallpaper) {
-        "aurora" -> Color(0x178B5CF6)
-        "dusk" -> Color(0x17F43F5E)
-        "forest" -> Color(0x1284CC16)
-        "mono" -> Color.Transparent
-        else -> Color.Transparent
-    }
+    val wallpaperPaint = mirrorRoomWash(roomWallpaper, roomTint, BotanicalChrome.accent)
 
     MirrorRoomContentBoundary {
         Column(
@@ -2562,39 +2544,7 @@ internal fun MirrorRoom(
                     state = listState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .drawBehind {
-                            val w = size.width
-                            val h = size.height
-                            // top glow: the themed color (R87) - default radial-gradient(ellipse 90% 34% at 50% -8%, rgba(245,158,11,0.055), transparent 62%)
-                            sceneGlow(
-                                core = glowTop,
-                                cx = w / 2f,
-                                cy = -0.08f * h,
-                                rx = 0.90f * w,
-                                ry = 0.34f * h,
-                                fadeStop = 0.62f,
-                            )
-                            // bottom glow: the themed color (R87) - default radial-gradient(ellipse 110% 40% at 50% 110%, rgba(20,184,166,0.04), transparent 62%)
-                            sceneGlow(
-                                core = glowBottom,
-                                cx = w / 2f,
-                                cy = 1.10f * h,
-                                rx = 1.10f * w,
-                                ry = 0.40f * h,
-                                fadeStop = 0.62f,
-                            )
-                            // dot grid: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px) @ 16px
-                            val step = 16.dp.toPx()
-                            var gx = step / 2f
-                            while (gx < w) {
-                                var gy = step / 2f
-                                while (gy < h) {
-                                    drawCircle(color = Color(0x0EFFFFFF), radius = 1f, center = Offset(gx, gy))
-                                    gy += step
-                                }
-                                gx += step
-                            }
-                        },
+                        .drawBehind { drawMirrorRoomWash(wallpaperPaint) },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
                         start = 12.dp,
                         top = 12.dp,
