@@ -15,6 +15,7 @@
     "emoji:assemble": "bun run scripts/assemble-skia-sharp.ts",
     "emoji:encode": "bash scripts/encode-motion.sh",
     "emoji:reaction-motion": "node scripts/generate-reaction-motion.mjs",
+    "emoji:names": "node scripts/build-emoji-names.mjs",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
