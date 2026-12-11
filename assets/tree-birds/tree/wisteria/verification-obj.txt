@@ -1,0 +1,9 @@
+{"age":0.65,"day":138,"objects":2,"vertices":303,"faces":250}
+{"age":4.8,"day":145,"objects":357,"vertices":33355,"faces":28940}
+{"age":8.6,"day":138,"objects":3509,"vertices":313937,"faces":273000}
+{"age":8.6,"day":206,"objects":491,"vertices":123027,"faces":102740}
+{"age":8.6,"day":290,"objects":430,"vertices":106984,"faces":89564}
+{"age":8.6,"day":347,"objects":122,"vertices":12720,"faces":12116}
+PASS: six growth/season OBJ exports; stable object IDs, in-range per-object indices, material references, and reproducible edit export.
+
+Blender 4.3.2, age 4.8/day 145: actual background import from in-memory OBJ+MTL streams PASS; 357 named meshes match the generator's organ manifest and 21 distinct assigned material names/colors. No .blend file was saved. Read-only cloud emitted a temporary-directory/unlink warning; import assertions and exit status succeeded.
