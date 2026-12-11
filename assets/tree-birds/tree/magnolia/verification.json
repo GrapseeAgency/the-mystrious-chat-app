@@ -1,0 +1,104 @@
+{
+  "status": "editable offline handoff; not full art acceptance",
+  "sourceSha256": "7d82308b9c4cd0d6e4b6c2758ee2fb4527dde0642e4dd0c16c069ed2ad1076aa",
+  "sourceGitBlob": "bd93b380144af567901c4fc9d1cb805bcd3723ea",
+  "node": "24.24.0",
+  "executed": [
+    "node magnolia.mjs verify",
+    "node magnolia.mjs samples NEW_OUTPUT"
+  ],
+  "sampleScenes": [
+    {
+      "name": "juvenile",
+      "age": 2,
+      "day": 78,
+      "counts": {
+        "wood": 1
+      },
+      "faces": 74,
+      "objSha256": "030508c038220a3243d4870ca4e83bd740f84f456606f66f45852f2b23793a04"
+    },
+    {
+      "name": "later-growth",
+      "age": 9,
+      "day": 78,
+      "counts": {
+        "wood": 57,
+        "flowerStalk": 5,
+        "flower": 5,
+        "receptacle": 5
+      },
+      "faces": 8758,
+      "objSha256": "a85c2efdb9ea2570682457c152d120f7cb2f748428d889b99a37434c4a6d1e79"
+    },
+    {
+      "name": "spring-bloom",
+      "age": 13,
+      "day": 78,
+      "counts": {
+        "wood": 319,
+        "flowerStalk": 96,
+        "flower": 96,
+        "receptacle": 96
+      },
+      "faces": 126326,
+      "objSha256": "a7ca4d6500af4b8a4b2071b0750c0cb26625db7550ab238c80b04ceb9ea5f2fe"
+    },
+    {
+      "name": "summer",
+      "age": 13,
+      "day": 182,
+      "counts": {
+        "wood": 319,
+        "petiole": 813,
+        "leaf": 813
+      },
+      "faces": 34817,
+      "objSha256": "05a39e4f80a90d3fe7f9011f825ee3ce3dc4dedd7659f5dc314f3d420e95902d"
+    },
+    {
+      "name": "autumn",
+      "age": 13,
+      "day": 290,
+      "counts": {
+        "wood": 319,
+        "petiole": 655,
+        "leaf": 655
+      },
+      "faces": 31183,
+      "objSha256": "5750b7f04462f6cef9864c5bfe7704fc793003ba54678747adc62e5aae970525"
+    },
+    {
+      "name": "winter",
+      "age": 13,
+      "day": 350,
+      "counts": {
+        "wood": 319,
+        "flowerStalk": 106,
+        "flowerBud": 106
+      },
+      "faces": 20676,
+      "objSha256": "34aaba8b08a1a378ae5635aff762b60fdbeae0671e8dc6590d64b091b2cdcfbd"
+    }
+  ],
+  "springBlender": {
+    "version": "4.3.2",
+    "importedSeparateMeshes": 607,
+    "expectedSeparateMeshes": 607,
+    "savedEditableScene": true,
+    "editableSceneSha256": "6ea058ea0b982541a241ef55d1b83b30ede13664c8db1581a3641fdd7f6c6451",
+    "previewResolution": [
+      416,
+      416
+    ],
+    "previewSha256": "3c7dd65b8dd4c32d9d719cb1057c49135e6787e1bdfcd95ca4d8ad10a1183511",
+    "notes": "Inspected an actual CPU render. Visible pink flowers and forked wood; crown is still thinner and much sparser than the reference."
+  },
+  "notVerified": [
+    "Visual acceptance against botanical reference",
+    "Full-age art maturity and wind",
+    "Lamina, tepal and woody crossings outside anatomical contacts",
+    "Detached falling leaf motion",
+    "Native Profile/runtime"
+  ]
+}
