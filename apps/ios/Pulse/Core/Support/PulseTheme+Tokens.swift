@@ -1163,6 +1163,42 @@ struct PulseSeasonalBackdrop: View {
 }
 
 
+/// The warm chat surfaces share the same neutral falloff. The conversation
+/// canvas holds its midtone longer so the two bubble fills stay distinct.
+struct PulseChatCanvas: View {
+    let room: Bool
+    @Environment(\.pulseBotanicalTheme) private var theme
+    @Environment(\.pulseRaisedContrast) private var raised
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        if theme.seasonalAppearance != nil || raised || contrast == .increased {
+            PulseSeasonalBackdrop()
+        } else {
+            ZStack {
+                LinearGradient(stops: room ? [
+                    .init(color: Color(red: 0.27, green: 0.21, blue: 0.20), location: 0),
+                    .init(color: Color(red: 0.38, green: 0.31, blue: 0.29), location: 0.33),
+                    .init(color: Color(red: 0.29, green: 0.20, blue: 0.20), location: 0.63),
+                    .init(color: Color(red: 0.05, green: 0.035, blue: 0.03), location: 1),
+                ] : [
+                    .init(color: Color(red: 0.42, green: 0.31, blue: 0.27), location: 0),
+                    .init(color: Color(red: 0.15, green: 0.10, blue: 0.085), location: 0.34),
+                    .init(color: Color(red: 0.05, green: 0.035, blue: 0.03), location: 0.70),
+                ], startPoint: .top, endPoint: .bottom)
+                if room {
+                    EllipticalGradient(colors: [Color(red: 0.51, green: 0.35, blue: 0.24).opacity(0.48), .clear],
+                        center: UnitPoint(x: 0.77, y: 0.37), endRadiusFraction: 0.65)
+                    EllipticalGradient(colors: [Color(red: 0.74, green: 0.46, blue: 0.30).opacity(0.62), .clear],
+                        center: UnitPoint(x: 0.30, y: 0.57), endRadiusFraction: 0.62)
+                }
+            }
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        }
+    }
+}
+
 /// Authored subpages share the seasonal backdrop and a readable dark
 /// foreground. Non-seasonal appearances retain the previous page wash.
 private struct SeasonalSubpageModifier: ViewModifier {

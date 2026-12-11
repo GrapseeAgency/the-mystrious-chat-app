@@ -1983,7 +1983,7 @@ struct MirrorDock: View {
     private let stops: [Color] = [Color(red: 0.98, green: 0.62, blue: 0.35), Color(red: 0.95, green: 0.39, blue: 0.16)]
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 6) {
             HStack(spacing: 0) {
                 MirrorDockItem(destination: PulseNavDestinations.chats, style: .classic, label: "Chats",
                                active: active == .chats, badge: unread) { onTab(.chats) }
@@ -1994,24 +1994,24 @@ struct MirrorDock: View {
                 MirrorDockItem(destination: PulseNavDestinations.contacts, style: .classic, label: "Explore",
                                active: active == .contacts, badge: 0) { onTab(.contacts) }
             }
-            .frame(minHeight: 58)
+            .padding(2)
             .background(MirrorArt.panel, in: Capsule())
             .overlay { Capsule().strokeBorder(MirrorArt.hairline, lineWidth: 1).allowsHitTesting(false) }
 
             Button { onTab(.profile) } label: {
                 Image(systemName: "person.crop.circle")
-                    .font(.system(size: 24, weight: .medium))
+                    .font(.system(size: 21, weight: .medium))
                     .foregroundStyle(.white)
-                    .frame(width: 50, height: 50)
+                    .frame(width: 46, height: 46)
                     .background(LinearGradient(colors: stops, startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Profile")
             .accessibilityAddTraits(active == .profile ? .isSelected : [])
         }
-        .frame(maxWidth: 400)
+        .frame(maxWidth: 272)
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
     }
 }
 
@@ -2026,7 +2026,7 @@ struct MirrorDockItem: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 3) {
+            VStack(spacing: 2) {
                 ZStack(alignment: .topTrailing) {
                     let ink = active ? MirrorArt.text : MirrorArt.dim
                     if orbit {
@@ -2035,22 +2035,23 @@ struct MirrorDockItem: View {
                             Ellipse().strokeBorder(ink, lineWidth: 1.4).frame(width: 24, height: 8)
                                 .rotationEffect(.degrees(-32))
                         }
-                        .frame(width: 24, height: 22)
+                        .frame(width: 23, height: 20)
                     } else {
                         Image(systemName: destination.artboardSymbol(style))
-                            .font(.system(size: 20)).foregroundColor(ink)
+                            .font(.system(size: 18)).foregroundColor(ink)
                     }
                     if badge > 0 {
                         Text(badge > 99 ? "99+" : "\(badge)")
                             .font(.system(size: 10, weight: .bold)).foregroundColor(.white)
                             .padding(.horizontal, 3).frame(minWidth: 16, minHeight: 16).background(LinearGradient(colors: [MirrorArt.badgeTop, MirrorArt.badgeDeep], startPoint: .leading, endPoint: .trailing))
                             .clipShape(Circle())
-                            .offset(x: 7, y: -4)
+                            .offset(x: 5, y: -3)
                     }
                 }
                 Text(label).font(.caption2.weight(active ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.75).foregroundColor(active ? MirrorArt.text : MirrorArt.dim)
             }
-            .frame(maxWidth: .infinity, minHeight: 54)
+            .frame(maxWidth: .infinity, minHeight: 46)
+            .background(active ? Color.white.opacity(0.08) : .clear, in: Capsule())
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

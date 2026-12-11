@@ -206,6 +206,7 @@ struct VoiceRoomChatEntry: View {
     @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     @ObservedObject var model: VoiceRoomSessionModel
     let conversationId: String
+    var optionsOnly = false
 
     private var inRoom: Bool {
         model.isInRoom(conversationId)
@@ -220,6 +221,18 @@ struct VoiceRoomChatEntry: View {
     }
 
     var body: some View {
+        if optionsOnly {
+            Menu {
+                roomActions
+            } label: {
+                Label("Live rooms", systemImage: "waveform.circle")
+            }
+        } else {
+            launcher
+        }
+    }
+
+    private var launcher: some View {
         HStack(spacing: 10) {
             if showPill {
                 Button {
@@ -247,21 +260,7 @@ struct VoiceRoomChatEntry: View {
             // (pulse:open-stage / pulse:open-space) + the header mic:
             // one item, three room kinds, tinted while in-room.
             Menu {
-                Button {
-                    voiceTapped()
-                } label: {
-                    Label("Voice room", systemImage: "waveform")
-                }
-                Button {
-                    stageTapped()
-                } label: {
-                    Label("Stage", systemImage: "crown")
-                }
-                Button {
-                    spaceTapped()
-                } label: {
-                    Label("Space", systemImage: "map")
-                }
+                roomActions
             } label: {
                 Image(systemName: inRoom ? "waveform.circle.fill" : "waveform.circle")
                     .font(.body)
@@ -270,6 +269,13 @@ struct VoiceRoomChatEntry: View {
             }
             .accessibilityLabel(inRoom ? "Rooms - you're in one" : "Open a voice room, stage or space")
         }
+    }
+
+    @ViewBuilder
+    private var roomActions: some View {
+        Button(showPill ? "Voice · \(roomCaption)" : "Voice room", systemImage: "waveform", action: voiceTapped)
+        Button("Stage", systemImage: "crown", action: stageTapped)
+        Button("Space", systemImage: "map", action: spaceTapped)
     }
 
     // Never invent a person while joining, offline, or before the first roster.

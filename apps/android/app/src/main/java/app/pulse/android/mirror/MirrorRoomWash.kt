@@ -31,7 +31,7 @@ internal fun mirrorRoomWash(wallpaper: String?, tint: String?, neutral: Color): 
     return MirrorRoomWash(glowTop, glowBottom)
 }
 
-internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash) {
+internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash, showGrid: Boolean = true) {
     val w = size.width
     val h = size.height
     // top glow: the themed color (R87) - default radial-gradient(ellipse 90% 34% at 50% -8%, rgba(245,158,11,0.055), transparent 62%)
@@ -52,6 +52,7 @@ internal fun DrawScope.drawMirrorRoomWash(paint: MirrorRoomWash) {
         ry = 0.40f * h,
         fadeStop = 0.62f,
     )
+    if (!showGrid) return
     // dot grid: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px) @ 16px
     val step = 16.dp.toPx()
     var gx = step / 2f

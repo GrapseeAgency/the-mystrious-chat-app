@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // R2-D ITEM 1 - the DM info surface (web header-menu parity,
 // chat-room.tsx:4108-4287: "Manage chat" covers DMs with the SAME privacy
@@ -18,6 +19,7 @@ struct RoomInfoSheet: View {
     @ObservedObject var prefs: PulsePrefs
     /// R2-B parity - pushes the fresh room-wide veil flag back into the open
     /// room view model so the river re-veils without a refetch.
+    var roomModel: RoomViewModel? = nil
     var onDetailUpdated: ((WireConversationSummary) -> Void)? = nil
 
     @Environment(\.pulseBotanicalTheme) private var season
@@ -68,17 +70,20 @@ struct RoomInfoSheet: View {
                     }
                 }
             }
-            .seasonalSubpage()
+            .background { PulseChatCanvas(room: false).ignoresSafeArea() }
+            .environment(\.colorScheme, .dark)
+            .toolbarBackground(PulseTheme.emberChrome.opacity(0.84), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .navigationTitle("Chat info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Back", systemImage: "chevron.left") { dismiss() }
+                        .labelStyle(.iconOnly)
                 }
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
         .onAppear { surfaceEpoch = session.sessionGeneration; reloadDetail() }
         .onDisappear { retireSurfaceWork() }
         .onChange(of: session.sessionGeneration) { _, _ in retireSurfaceWork(); dismiss() }
@@ -140,33 +145,23 @@ struct RoomInfoSheet: View {
 
     private func content(_ detail: WireConversationSummary) -> some View {
         List {
-            if partner.id != viewerId && detail.isSelf != true {
-                AnuxeveDmDeletionSection(session:session,room:conversation.id)
-            }
             Section {
-                HStack(spacing: 12) {
-                    RowAvatar(
-                        name: partner.name,
-                        colorName: partner.color,
-                        photoPath: partner.avatar,
-                        size: 56,
-                    )
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(displayName)
-                            .font(.headline)
-                            .lineLimit(1)
-                        if partner.id == viewerId {
-                            Text("You")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        } else if let handle = partner.username {
-                            Text("@\(handle)")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                VStack(spacing: 5) {
+                    RowAvatar(name: displayName, colorName: partner.color, photoPath: partner.avatar ?? detail.photo,
+                        size: 64, personID: partner.id)
+                    Text(displayName).font(.headline).lineLimit(2).multilineTextAlignment(.center)
+                    if partner.id == viewerId {
+                        Text("You").font(.caption).foregroundStyle(.secondary)
+                    } else if let handle = partner.username {
+                        Text("@\(handle)").font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                .padding(.vertical, 2)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 7)
+                .listRowBackground(Color.clear)
+            }
+            if let roomModel {
+                RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs, conversationId: conversation.id)
             }
 
             if conversation.isSelf != true {
@@ -261,8 +256,12 @@ struct RoomInfoSheet: View {
                     }
                 }
             }
+            if partner.id != viewerId && detail.isSelf != true {
+                AnuxeveDmDeletionSection(session: session, room: conversation.id)
+            }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
         .disabled(busy)
         .sheet(isPresented: $themeOpen) {
             ConvThemeSheet(conversationId: conversation.id, session: session, prefs: prefs)
@@ -445,5 +444,175 @@ private struct AnuxeveDmDeletionSection: View {
     private func owns(_ review: Review) -> Bool {
         !Task.isCancelled && review.snapshot.conversationId == room &&
             session.ownsSignedRoomRead(review.api, generation: review.epoch, store: review.store)
+    }
+}
+
+
+struct RoomSharedPhotoSection: View {
+    @ObservedObject var model: RoomViewModel
+    @ObservedObject var session: PulseSession
+    @ObservedObject var prefs: PulsePrefs
+    let conversationId: String
+
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.chatPhotoEnvironment) private var photoSettings
+    @State private var captureActive = UIScreen.main.isCaptured
+    @State private var selected: WireChatMessage?
+    @State private var photosExpanded = false
+
+    private var guarded: Bool {
+        PulseScreenSecurityPolicy.requiresProtection(room: model.freshRoomScreenPrivacy,
+            personal: prefs.screenPrivacy[conversationId])
+    }
+
+    private var visible: Bool {
+        phase == .active && session.isForeground && (!guarded || !captureActive)
+    }
+
+    private var readable: [WireChatMessage] {
+        guard visible, session.recognizesRoomMediaVisit(conversationId: conversationId, entryID: model.mediaVisitID) else { return [] }
+        return model.messages.filter {
+            $0.conversationId == conversationId && $0.deletedAt == nil && $0.viewOnce != true &&
+            !$0.hasUnrevealedMask && $0.allowsDetachedInteractionBody && !$0.id.hasPrefix("local_") &&
+            PulseRemediationLogic.isAlive($0.expiresAt)
+        }
+    }
+
+    var body: some View {
+        Section {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                let messages = readable
+                let photos = messages.reversed().filter {
+                    $0.kind == "image" && $0.imagePath != nil && AnuxeveGIF.uploadPath($0.imagePath) == nil
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    if visible {
+                        HStack(spacing: 5) {
+                            stat("Loaded photos", value: photos.count)
+                            stat("Loaded links", value: messages.filter { $0.linkUrl != nil || $0.linkPreview != nil }.count)
+                            stat("Loaded pins", value: messages.filter { $0.pinnedAt != nil }.count)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 3) {
+                        if photos.count > 4 {
+                            Button {
+                                photosExpanded.toggle()
+                            } label: {
+                                HStack {
+                                    Text("Shared photos")
+                                    Spacer()
+                                    Image(systemName: photosExpanded ? "chevron.down" : "chevron.right")
+                                        .font(.caption.weight(.medium)).foregroundStyle(.secondary)
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint(photosExpanded ? "Collapses the gallery" : "Shows all photos")
+                        } else {
+                            Text("Shared photos")
+                        }
+                        if !visible {
+                            Text("Photos are hidden while this screen is captured or inactive.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        } else if photos.isEmpty {
+                            Text("No photos in loaded history").font(.caption).foregroundStyle(.secondary)
+                        } else if photosExpanded && photos.count > 4 {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                LazyHStack(spacing: 4) {
+                                    ForEach(photos) { photo in thumbnail(photo, width: 80) }
+                                }
+                            }
+                            .frame(height: 80)
+                        } else {
+                            GeometryReader { proxy in
+                                let width = max(1, (proxy.size.width - 9) / 4)
+                                HStack(spacing: 3) {
+                                    ForEach(Array(photos.prefix(4).enumerated()), id: \.element.id) { index, photo in
+                                        thumbnail(photo, width: width,
+                                            remaining: index == 3 && photos.count > 4 ? photos.count - index : 0)
+                                    }
+                                }
+                            }
+                            .frame(height: 80)
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .padding(7)
+                    .background(Color.white.opacity(0.055), in: RoundedRectangle(cornerRadius: 13))
+                }
+            }
+            .padding(.vertical, 2)
+            .listRowBackground(Color.clear)
+        }
+        .background(PulseWindowPrivacyShield(policy: { guarded }))
+        .fullScreenCover(item: $selected) { photo in
+            if visible, let current = readable.first(where: { $0.id == photo.id && $0.imagePath == photo.imagePath }) {
+                MediaLightboxView(url: nil, caption: current.content, expiresAt: current.expiresAt,
+                    reviewedPhoto: current, session: session)
+                    .background(PulseWindowPrivacyShield(policy: { guarded }))
+            } else {
+                Button("Close") { selected = nil }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(.black)
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIScreen.capturedDidChangeNotification)) { _ in
+            captureActive = UIScreen.main.isCaptured
+            if !visible { selected = nil }
+        }
+        .onChange(of: visible) { _, shown in if !shown { selected = nil } }
+        .onReceive(session.messageVisibilityClock) { _ in dismissUnavailablePhoto() }
+        .onChange(of: model.messages) { _, _ in dismissUnavailablePhoto() }
+    }
+
+    private func dismissUnavailablePhoto() {
+        if let selected, !readable.contains(where: { $0.id == selected.id && $0.imagePath == selected.imagePath }) {
+            self.selected = nil
+        }
+    }
+
+    private func stat(_ title: String, value: Int) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(value.formatted()).font(.subheadline.weight(.semibold)).monospacedDigit()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 8)
+        .padding(.vertical, 7)
+        .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 10))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func thumbnail(_ photo: WireChatMessage, width: CGFloat, remaining: Int = 0) -> some View {
+        Button {
+            if remaining > 0 { photosExpanded = true }
+            else { selected = photo }
+        } label: {
+            let restricted = photoSettings.policy == .unmetered
+            ZStack {
+                Image(systemName: "photo").font(.subheadline).foregroundStyle(.secondary)
+                if photoSettings.session != nil &&
+                    (photoSettings.policy == .any || (restricted && photoSettings.path.eligible)) {
+                    ReviewedChatPhoto(session: session, message: photo,
+                        load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
+                        Image(uiImage: image).resizable().scaledToFill()
+                    } placeholder: {
+                        Color.clear
+                    }
+                    .id(restricted ? photoSettings.path.revision : nil)
+                }
+            }
+            .frame(width: width, height: 80)
+            .overlay {
+                if remaining > 0 {
+                    Rectangle().fill(.black.opacity(0.62))
+                        .overlay { Text("+\(remaining)").font(.headline).foregroundStyle(.white) }
+                }
+            }
+            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(remaining > 0 ? "Show \(remaining) more photos" : "Open shared photo")
     }
 }

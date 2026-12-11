@@ -107,33 +107,7 @@ struct ChatRoomView: View {
         .background(PulseReadPresentationAnchor(session: session, owner: readVisitID))
         .navigationTitle(roomTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if !conversation.isGroup, conversation.isSelf != true,
-               let owner=session.viewer?.id,
-               let peer=conversation.members.first(where:{$0.id != owner}) {
-                ToolbarItem(placement:.principal) {
-                    HStack(spacing:6) {
-                        RowAvatar(name:peer.name,colorName:peer.color,photoPath:peer.avatar ?? conversation.photo,size:27,personID:peer.id)
-                            .accessibilityHidden(true)
-                        VStack(alignment:.leading,spacing:1){
-                            Text(PulseDMIdentity.firstName(peer.name,fallback:roomTitle)).font(.headline).lineLimit(1)
-                            RoomPeerPresenceLabel(session:session,room:conversation.id,peer:peer.id)
-                        }
-                    }.accessibilityElement(children:.combine)
-                }
-            } else if conversation.isGroup, conversation.id.hasPrefix("g_"), let photo = conversation.photo {
-                ToolbarItem(placement: .principal) {
-                    HStack(spacing: 6) {
-                        RowAvatar(name: roomTitle, photoPath: photo, size: 27, groupID: conversation.id)
-                            .accessibilityHidden(true)
-                        Text(roomTitle).font(.headline).lineLimit(1)
-                    }
-                }
-            }
-        }
-        // EMB-I - the header chrome melts into the ember ground (the same
-        // #1C1410 92% surface as the dock and composer), never a mint tint.
-        .toolbarBackground(PulseTheme.emberChrome.opacity(0.92), for: .navigationBar)
+        .toolbarBackground(PulseTheme.emberChrome.opacity(0.86), for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .onAppear {
             session.showRoomReadVisit(conversationId: conversation.id, entryID: readVisitID)
@@ -191,6 +165,144 @@ struct UnreadDividerRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Unread messages")
+    }
+}
+
+/// A presentation-only stack for consecutive ordinary photos from one sender.
+private func roomPhotoStacks(
+    _ messages: [WireChatMessage], excluded: Set<String>, unreadRow: Int?,
+    replyCount: (WireChatMessage) -> Int
+) -> [String: [WireChatMessage]] {
+    var stacks: [String: [WireChatMessage]] = [:]
+    var run: [WireChatMessage] = []
+    func flush() {
+        if run.count > 1 {
+            for photo in run { stacks[photo.id] = run }
+        }
+        run.removeAll(keepingCapacity: true)
+    }
+    for (index, message) in messages.enumerated() {
+        if index == unreadRow { flush() }
+        guard !excluded.contains(message.id), message.kind == "image",
+              let path = message.imagePath, !path.isEmpty, AnuxeveGIF.uploadPath(path) == nil,
+              !message.id.hasPrefix("local_"), message.viewOnce != true, message.deletedAt == nil,
+              message.anon != true, message.mask == nil, message.allowsDetachedInteractionBody,
+              message.expiresAt == nil, message.replyTo == nil, message.parentId == nil,
+              message.pinnedAt == nil, replyCount(message) == 0,
+              message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let date = PulseFormat.date(message.createdAt) else {
+            flush()
+            continue
+        }
+        if let previous = run.last, let previousDate = PulseFormat.date(previous.createdAt),
+           previous.senderId != message.senderId || previous.topicId != message.topicId ||
+           !Calendar.current.isDate(previousDate, inSameDayAs: date) ||
+           !(0.0...90.0).contains(date.timeIntervalSince(previousDate)) || run.count == 3 {
+            flush()
+        }
+        run.append(message)
+    }
+    flush()
+    return stacks
+}
+
+private struct RoomPhotoStack: View {
+    let photos: [WireChatMessage]
+    let mine: Bool
+    @ObservedObject var session: PulseSession
+    let onExpand: () -> Void
+    @Environment(\.chatPhotoEnvironment) private var settings
+
+    var body: some View {
+        let reactions = reactionCounts
+        Button(action: onExpand) {
+            VStack(alignment: .trailing, spacing: 2) {
+                ZStack {
+                    ForEach(Array(photos.enumerated().reversed()), id: \.element.id) { index, photo in
+                        card(photo, index: index)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment(index))
+                    }
+                }
+                .frame(width: 216, height: 146)
+                if !reactions.isEmpty {
+                    HStack(spacing: 3) {
+                        ForEach(Array(reactions.prefix(3)), id: \.reaction) { item in
+                            Label("\(item.count)", systemImage: item.reaction.symbolName)
+                                .foregroundStyle(PulseTheme.emberGlowTop)
+                                .padding(.horizontal, 6).padding(.vertical, 3)
+                                .background(PulseTheme.emberChrome, in: Capsule())
+                        }
+                        let remaining = reactions.dropFirst(3).reduce(0) { $0 + $1.count }
+                        if remaining > 0 { Text("+\(remaining)") }
+                    }
+                    .font(.caption2)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(reactions.isEmpty ? "\(photos.count) shared photos"
+            : "\(photos.count) shared photos, \(reactions.reduce(0) { $0 + $1.count }) reactions")
+        .accessibilityHint("Expands the photos in the conversation")
+        .frame(maxWidth: .infinity, alignment: mine ? .trailing : .leading)
+        .padding(.leading, mine ? 0 : 24)
+    }
+
+    private struct ReactionCount {
+        let reaction: PulseReactionId
+        let count: Int
+    }
+
+    private var reactionCounts: [ReactionCount] {
+        var counts: [PulseReactionId: Int] = [:]
+        for photo in photos {
+            for group in PulseReactionId.groups(photo.reactions) {
+                counts[PulseReactionId.normalize(group.emoji), default: 0] += group.count
+            }
+        }
+        return PulseReactionId.allCases.compactMap { id in
+            counts[id].map { ReactionCount(reaction: id, count: $0) }
+        }
+    }
+
+    private func alignment(_ index: Int) -> Alignment {
+        switch index {
+        case 0: .top
+        case 1: .leading
+        default: .trailing
+        }
+    }
+
+    private func card(_ photo: WireChatMessage, index: Int) -> some View {
+        let restricted = settings.policy == .unmetered
+        let height: CGFloat = index == 0 ? 132 : 112
+        let shape = RoundedRectangle(cornerRadius: 9)
+        return ZStack(alignment: .bottom) {
+            shape.fill(PulseTheme.emberChrome)
+                .overlay { Image(systemName: "photo").foregroundStyle(.secondary) }
+            if settings.session != nil && (settings.policy == .any || (restricted && settings.path.eligible)) {
+                ReviewedChatPhoto(session: session, message: photo,
+                    load: ChatPhotoLoad(requireUnmetered: restricted, onFailure: {})) { image in
+                    Image(uiImage: image).resizable().scaledToFill()
+                        .frame(width: 114, height: height).clipped()
+                } placeholder: {
+                    Color.clear
+                }
+                .id(restricted ? settings.path.revision : nil)
+            }
+            if index == 0 {
+                Text("+\(photos.count - 1) photos")
+                    .font(.caption2.weight(.semibold)).foregroundStyle(.white)
+                    .padding(.horizontal, 7).padding(.vertical, 4)
+                    .background(.black.opacity(0.62), in: Capsule())
+                    .padding(.bottom, 6)
+            }
+        }
+        .frame(width: 114, height: height)
+        .clipShape(shape)
+        .overlay { shape.strokeBorder(.white.opacity(0.16), lineWidth: 1) }
+        .rotationEffect(.degrees(index == 1 ? -8 : index == 2 ? 9 : 0))
+        .accessibilityHidden(true)
     }
 }
 
@@ -283,6 +395,7 @@ private struct RoomMessageRow: View {
         flashing: viewModel.flashMessageId == message.id,
         replyCount: message.deletedAt != nil ? (viewModel.signedReplyCounts[message.id] ?? 0) : viewModel.replyCount(for: message),
         bubbleRadius: bubbleRadius,
+        warmRoomChrome: true,
         onOpenImage: onOpenImage,
         onOpenThread: onOpenThread,
         viewerId: session.viewer?.id,
@@ -466,6 +579,7 @@ private struct RoomContent: View {
     // scrollTargetLayout give the LazyVStack stable-identity anchoring, and
     // the captured pre-load anchor is restored when a history page lands.
     @State private var riverScrollPosition: String? = nil
+    @State private var expandedPhotoIds: Set<String> = []
     @State private var riverPrependAnchor: String? = nil
     @State private var riverPrependRevision = 0
 
@@ -844,233 +958,120 @@ private struct RoomContent: View {
 
     private var chatBodyStyled0: some View {
         chatBodyStyled_view
-            // EMB-I - the ember ground under everything: sunset gradient
-            // plus the warm radial glow behind the header. A user-picked
-            // wallpaper still layers on top of it (Wave 8 behavior kept).
-            .background(alignment: .top) {
+            .background {
                 ZStack {
-                    PulseSeasonalBackdrop()
-                    EmberRadialGlow()
-                    PersonalRoomWallpaper(room:conversation.id,visit:readVisitID,
-                        session:session,prefs:prefs,dark:colorScheme == .dark,underChatChrome:false)
+                    PulseChatCanvas(room: true)
+                    PersonalRoomWallpaper(room: conversation.id, visit: readVisitID,
+                        session: session, prefs: prefs, dark: colorScheme == .dark, underChatChrome: false)
                 }
                 .ignoresSafeArea()
             }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                // W5-f - the voice room entry (VR-1): mic tints active while
-                // any room of THIS conversation is joined; the "Voice · N
-                // live" pill shows when joined + surface closed.
-                if let rooms = session.voiceRooms {
-                    VoiceRoomChatEntry(model: rooms, conversationId: conversation.id)
+            .toolbar {
+                ToolbarItem(placement: .principal) { roomIdentity }
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    roomCallButtons
+                    roomOptions
                 }
             }
-            // 3-d - GROUP call buttons (mesh, web chat-room.tsx :4026-4053
-            // parity: same shell-dial contract, one session). Groups only;
-            // the engine owns every gate (1:1-call exclusion, offline toast,
-            // mic/camera permission asks, camera→voice degrade).
-            if conversation.isGroup, let groupEngine = session.groupCallEngine {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        PulseHaptics.tap()
-                        groupEngine.startCall(kind: .voice, conversationId: conversation.id, title: groupCallTitle)
-                    } label: {
-                        Image(systemName: "phone")
+    }
+
+    private var roomIdentity: some View {
+        let peer = dmPartner
+        let title = conversation.isSelf == true ? "Saved messages" : conversation.isGroup
+            ? (conversation.name ?? "Group") : (peer?.name ?? "Chat")
+        return Button {
+            PulseHaptics.tap()
+            if conversation.isGroup { groupInfoOpen = true }
+            else if peer != nil { dmInfoOpen = true }
+        } label: {
+            HStack(spacing: 7) {
+                RowAvatar(name: title, colorName: peer?.color, photoPath: peer?.avatar ?? conversation.photo,
+                    size: 30, groupID: conversation.isGroup ? conversation.id : nil, personID: peer?.id)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                    if conversation.isGroup {
+                        Text("\(conversation.members.count) members").font(.caption2)
+                            .foregroundStyle(.secondary).lineLimit(1)
+                    } else if let peer, peer.id != session.viewer?.id {
+                        RoomPeerPresenceLabel(session: session, room: conversation.id, peer: peer.id)
                     }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Start group voice call in \(groupCallTitle)")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        PulseHaptics.tap()
-                        groupEngine.startCall(kind: .video, conversationId: conversation.id, title: groupCallTitle)
-                    } label: {
-                        Image(systemName: "video")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Start group video call in \(groupCallTitle)")
-                }
-            }
-            // R9 - 1:1 dial entry (web chat-room.tsx :3988-4012 parity: the DM
-            // room header carries voice + video dials). The engine owns every
-            // gate (idle check, group-call exclusion, offline toast, mic/
-            // camera permission asks) - the room only hands it the peer, the
-            // same contract the group buttons above use for the mesh engine.
-            if !conversation.isGroup, let engine = session.callEngine, let partner = dmPartner {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        PulseHaptics.tap()
-                        engine.startOutgoing(
-                            to: CallPeer(id: partner.id, name: partner.name, color: partner.color, avatar: partner.avatar),
-                            conversationId: conversation.id
-                        )
-                    } label: {
-                        Image(systemName: "phone")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Start voice call with \(partner.name)")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        PulseHaptics.tap()
-                        engine.startOutgoing(
-                            to: CallPeer(id: partner.id, name: partner.name, color: partner.color, avatar: partner.avatar),
-                            conversationId: conversation.id,
-                            kind: .video
-                        )
-                    } label: {
-                        Image(systemName: "video")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Start video call with \(partner.name)")
                 }
             }
-            // Wave 7 F-RO-09 - room leaderboard (web group-info-sheet parity).
+            .foregroundStyle(PulseTheme.emberText)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!conversation.isGroup && peer == nil)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint(conversation.isGroup ? "Opens group info" : "Opens chat info")
+    }
+
+    @ViewBuilder
+    private var roomCallButtons: some View {
+        if conversation.isGroup, let engine = session.groupCallEngine {
+            Button("Start group video call", systemImage: "video") {
+                PulseHaptics.tap()
+                engine.startCall(kind: .video, conversationId: conversation.id, title: groupCallTitle)
+            }
+            Button("Start group voice call", systemImage: "phone") {
+                PulseHaptics.tap()
+                engine.startCall(kind: .voice, conversationId: conversation.id, title: groupCallTitle)
+            }
+        } else if !conversation.isGroup, let engine = session.callEngine, let partner = dmPartner {
+            let peer = CallPeer(id: partner.id, name: partner.name, color: partner.color, avatar: partner.avatar)
+            Button("Start video call", systemImage: "video") {
+                PulseHaptics.tap()
+                engine.startOutgoing(to: peer, conversationId: conversation.id, kind: .video)
+            }
+            Button("Start voice call", systemImage: "phone") {
+                PulseHaptics.tap()
+                engine.startOutgoing(to: peer, conversationId: conversation.id)
+            }
+        }
+    }
+
+    private var roomOptions: some View {
+        Menu {
+            if conversation.isGroup || dmPartner != nil {
+                Button(conversation.isGroup ? "Group info" : "Chat info", systemImage: "info.circle") {
+                    if conversation.isGroup { groupInfoOpen = true }
+                    else { dmInfoOpen = true }
+                }
+            }
+            Button(searchOpen ? "Close search" : "Search messages", systemImage: "magnifyingglass") {
+                searchOpen.toggle()
+                if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
+            }
+            Button("Chat theme", systemImage: "paintpalette") { themeOpen = true }
+            Button("Recap with AI", systemImage: "sparkles") { viewModel.requestRecap(session: session) }
+            let upcoming = viewModel.upcomingReminderCount
+            Button(upcoming > 0 ? "Reminders (\(upcoming))" : "Reminders", systemImage: "bell") {
+                wave7.reminderAnchor = nil
+                wave7.remindersOpen = true
+            }
+            Button(session.pip.conversationId == conversation.id ? "Close mini chat" : "Pop out mini chat", systemImage: "pip") {
+                if session.pip.conversationId == conversation.id { session.pip.close() }
+                else { session.pip.open(conversation.id) }
+            }
             if conversation.isGroup {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        leaderboardOpen = true
-                    } label: {
-                        Image(systemName: "trophy")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Leaderboard")
-                }
+                Button("Leaderboard", systemImage: "trophy") { leaderboardOpen = true }
             }
-            // REM-B P1 - group info entry (member list, roles, invite,
-            // rename, leave, TTL, slow mode) - groups only, web parity.
-            if conversation.isGroup {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        PulseHaptics.tap()
-                        groupInfoOpen = true
-                    } label: {
-                        Image(systemName: "info.circle")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Group info")
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    searchOpen.toggle()
-                    if !searchOpen { searchQuery = ""; viewModel.cancelRoomSearch() }
-                } label: {
-                    Image(systemName: searchOpen ? "xmark.circle.fill" : "magnifyingglass")
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Search messages")
-            }
-            // Wave 6 - DM-only safety entry (F-CP-07): ShieldCheck opens the
-            // 60-digit sheet; the emerald badge shows while verified (F-CP-08).
-            // R1-W2B D34 - the UNVERIFIED state also carries the tiny amber
-            // dot (web R37 header parity, chat-room.tsx:3887-3892).
             if let partner = dmPartner {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        PulseHaptics.tap()
-                        safetyOpen = true
-                    } label: {
-                        Image(systemName: safetyBadges.isVerified(partner.id, epoch: session.sessionGeneration) ? "checkmark.shield.fill" : "shield.lefthalf.filled")
-                            .foregroundStyle(safetyBadges.isVerified(partner.id, epoch: session.sessionGeneration) ? PulseTheme.emberGlowTop : PulseTheme.textSecondary)
-                            .overlay(alignment: .topTrailing) {
-                                if !safetyBadges.isVerified(partner.id, epoch: session.sessionGeneration) {
-                                    Circle()
-                                        .fill(PulseTheme.amber)
-                                        .frame(width: 6, height: 6)
-                                        .offset(x: 3, y: -3)
-                                }
-                            }
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel(safetyBadges.isVerified(partner.id, epoch: session.sessionGeneration) ? "Verified - open safety number" : "Not verified - open safety number")
-                }
-                // R2-D ITEM 1 - DM info entry (web header-menu parity: the
-                // menu covers DMs with TTL + screen security + mute; iOS had
-                // NO privacy surface for DMs before this). Opens the compact
-                // RoomInfoSheet; groups keep their GroupInfoView branch.
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        PulseHaptics.tap()
-                        dmInfoOpen = true
-                    } label: {
-                        Image(systemName: "info.circle")
-                    }
-                    .buttonStyle(PulseButtonStyle())
-                    .accessibilityLabel("Chat info")
+                let verified = safetyBadges.isVerified(partner.id, epoch: session.sessionGeneration)
+                Button(verified ? "Safety number verified" : "Safety number", systemImage: verified ? "checkmark.shield" : "shield.lefthalf.filled") {
+                    safetyOpen = true
                 }
             }
+            if let rooms = session.voiceRooms {
+                VoiceRoomChatEntry(model: rooms, conversationId: conversation.id, optionsOnly: true)
+            }
+        } label: {
+            Image(systemName: "ellipsis")
+                .font(.system(size: 16, weight: .medium))
         }
-        // R1-W2B F-FX-05 - per-conversation theme picker entry (web lives in
-        // the room info page; native mirrors the chat toolbar for reach).
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    PulseHaptics.tap()
-                    themeOpen = true
-                } label: {
-                    Image(systemName: "paintpalette")
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Chat theme")
-            }
-            // R34-b - AI recap entry (web header-menu "Recap with AI" parity;
-            // the requestRecap ≥5 gate + 15 s auto-dismiss card handle the rest).
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    PulseHaptics.tap()
-                    viewModel.requestRecap(session: session)
-                } label: {
-                    Image(systemName: "sparkles")
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Recap with AI")
-            }
-            // R30-b - room-header reminders entry (web chat-room.tsx:4054-4075
-            // parity): opens the existing Wave7 sheet (room-level - no message
-            // anchor); the emerald badge counts the viewer's unfired reminders.
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    PulseHaptics.tap()
-                    wave7.reminderAnchor = nil
-                    wave7.remindersOpen = true
-                } label: {
-                    Image(systemName: "bell")
-                        .overlay(alignment: .topTrailing) {
-                            if viewModel.upcomingReminderCount > 0 {
-                                Text(PulseRoomParityLogic.reminderBadgeText(viewModel.upcomingReminderCount))
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 4)
-                                    .frame(minWidth: 16, minHeight: 16)
-                                    .background(Capsule().fill(PulseTheme.emberGlowBottom))
-                                    .offset(x: 8, y: -4)
-                            }
-                        }
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel(viewModel.upcomingReminderCount > 0
-                    ? "Reminders - \(viewModel.upcomingReminderCount) upcoming"
-                    : "Reminders")
-            }
-            // R1-W2I F-PI-03 - the pop-out mini-chat toggle (web chat-room
-            // header PictureInPicture2 button): opens/closes this room's pane.
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    PulseHaptics.tap()
-                    if session.pip.conversationId == conversation.id {
-                        session.pip.close()
-                    } else {
-                        session.pip.open(conversation.id)
-                    }
-                } label: {
-                    Image(systemName: session.pip.conversationId == conversation.id
-                        ? "pip.fill" : "pip")
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Pop out mini chat")
-            }
-        }
+        .accessibilityLabel("Chat options")
     }
 
     private var chatBodyStyled1: some View {
@@ -1090,7 +1091,7 @@ private struct RoomContent: View {
         }
         // R2-D ITEM 1 - the DM info sheet (groups keep GroupInfoView below;
         // the onDetailUpdated handoff matches that sheet's veil plumbing).
-        .sheet(isPresented: $dmInfoOpen,onDismiss:{
+        .fullScreenCover(isPresented: $dmInfoOpen, onDismiss: {
             if departureEpoch==session.sessionGeneration{onLeft()}
         }) {
             if let partner = dmPartner {
@@ -1099,6 +1100,7 @@ private struct RoomContent: View {
                     partner: partner,
                     session: session,
                     prefs: prefs,
+                    roomModel: viewModel,
                     onDetailUpdated: { detail in
                         // R38/R47 - one mutator adopts both flags from the
                         // sheet's fresh detail (dmBlocked is private(set)).
@@ -1230,7 +1232,7 @@ private struct RoomContent: View {
             }
         }
         // ── REM-B sheet hosts ──
-        .sheet(isPresented: $groupInfoOpen, onDismiss: {
+        .fullScreenCover(isPresented: $groupInfoOpen, onDismiss: {
             guard let epoch = departureEpoch else { return }
             guard session.sessionGeneration == epoch else {
                 departureEpoch = nil
@@ -1244,6 +1246,7 @@ private struct RoomContent: View {
                 conversation: conversation,
                 session: session,
                 prefs: prefs,
+                roomModel: viewModel,
                 onDetailUpdated: { detail in
                     // R38/R47 - one mutator adopts both flags from the
                     // info-sheet's fresh detail (dmBlocked is private(set)).
@@ -1964,6 +1967,16 @@ private struct RoomContent: View {
             anon: viewModel.messages.map { $0.anon ?? false },
             anonAliases: viewModel.messages.map(\.anonAlias),
         )
+        let unreadRow = unreadDividerIndex
+        let excluded = expandedPhotoIds.union([viewModel.jumpTargetId, viewModel.flashMessageId].compactMap { $0 })
+        let photoStacks: [String: [WireChatMessage]]
+        if conversation.isGroup {
+            photoStacks = roomPhotoStacks(viewModel.messages, excluded: excluded, unreadRow: unreadRow) {
+                viewModel.signedReplyCounts[$0.id] ?? viewModel.replyCount(for: $0)
+            }
+        } else {
+            photoStacks = [:]
+        }
         return ScrollViewReader { proxy in
             GeometryReader { viewport in
                 ScrollView {
@@ -1979,74 +1992,80 @@ private struct RoomContent: View {
                                 .padding(.top, 40)
                         }
                         ForEach(Array(viewModel.messages.enumerated()), id: \.element.id) { index, message in
-                            // Type-check split: each row is its own view (Wave 1
-                            // row carries media/thread/flash wiring).
-                            RoomMessageRow(
-                                index: index,
-                                previous: index == 0 ? nil : viewModel.messages[index - 1],
-                                message: message,
-                                session: session,
-                                conversation: conversation,
-                                viewModel: viewModel,
-                                colorOf: colorOf,
-                                bubbleRadius: prefs.bubbleRadius,
-                                showUnreadDivider: (unreadDividerIndex ?? -1) == index,
-                                // R7 - this row's web buildItems cluster verdict
-                                // + the density-scaled gap tighten for non-head
-                                // rows (web mt-0.5/mt-px parity).
-                                cluster: clusterFlags[index],
-                                clusterTighten: prefs.density == .cozy ? 4 : 1,
-                                deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
-                                onDelete: { target in
-                                    let present = ownDeletion.begin(id:target.id,foreground:scenePhase == .active && session.isForeground)
-                                    viewModel.delete(target,session:session,onFreshDeletion:present)
-                                },
-                                onOpenImage: { openLightbox($0) },
-                                onOpenThread: { target in
-                                    if target.deletedAt != nil {
-                                        guard (viewModel.signedReplyCounts[target.id] ?? 0) > 0 else { return }
-                                        retainedThreadRoot = target
-                                    } else {
-                                        threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = target
-                                    }
-                                },
-                                onForward: { forwardSource = $0 },
-                                onInfo: { infoTarget = $0 },
-                                onViewOnce: { message in
-                                    guard viewOnceTask == nil, lightbox == nil else { return }
-                                    viewOnceTask = Task {
-                                        defer { viewOnceTask = nil }
-                                        let visit = readVisitID
-                                        let granted = await session.consumeViewOnce(message) {
-                                            session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) &&
-                                                threadRoot == nil && lightbox == nil
+                            if let stack = photoStacks[message.id] {
+                                if stack.first?.id == message.id {
+                                    photoStackRow(stack, at: index, unreadRow: unreadRow, clusterHead: clusterFlags[index].head)
+                                }
+                            } else {
+                                // Type-check split: each row is its own view (Wave 1
+                                // row carries media/thread/flash wiring).
+                                RoomMessageRow(
+                                    index: index,
+                                    previous: index == 0 ? nil : viewModel.messages[index - 1],
+                                    message: message,
+                                    session: session,
+                                    conversation: conversation,
+                                    viewModel: viewModel,
+                                    colorOf: colorOf,
+                                    bubbleRadius: prefs.bubbleRadius,
+                                    showUnreadDivider: (unreadDividerIndex ?? -1) == index,
+                                    // R7 - this row's web buildItems cluster verdict
+                                    // + the density-scaled gap tighten for non-head
+                                    // rows (web mt-0.5/mt-px parity).
+                                    cluster: clusterFlags[index],
+                                    clusterTighten: prefs.density == .cozy ? 4 : 1,
+                                    deliveryCue:message.allowsOrdinaryRoomMotion ? deliveryMotion.cue(for:message.id,scope:motionScope) : nil,
+                                    onDelete: { target in
+                                        let present = ownDeletion.begin(id:target.id,foreground:scenePhase == .active && session.isForeground)
+                                        viewModel.delete(target,session:session,onFreshDeletion:present)
+                                    },
+                                    onOpenImage: { openLightbox($0) },
+                                    onOpenThread: { target in
+                                        if target.deletedAt != nil {
+                                            guard (viewModel.signedReplyCounts[target.id] ?? 0) > 0 else { return }
+                                            retainedThreadRoot = target
+                                        } else {
+                                            threadJumpMessageId = nil; threadReadAuthority = PulseReadAuthority(); threadRoot = target
                                         }
-                                        guard !Task.isCancelled,
-                                              session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) else { return }
-                                        if let retained = try? session.store?.message(id: message.id), retained.viewedAt != nil,
-                                           retained.imagePath == message.imagePath { viewModel.upsert(retained) }
-                                        if let granted, granted.owns(session) {
-                                            lightboxMessageId = granted.message.id
-                                            lightbox = MediaLightboxTarget(url: nil, caption: "One-time photo",
-                                                expiresAt: granted.message.expiresAt, singleUse: true, oncePhoto: granted)
+                                    },
+                                    onForward: { forwardSource = $0 },
+                                    onInfo: { infoTarget = $0 },
+                                    onViewOnce: { message in
+                                        guard viewOnceTask == nil, lightbox == nil else { return }
+                                        viewOnceTask = Task {
+                                            defer { viewOnceTask = nil }
+                                            let visit = readVisitID
+                                            let granted = await session.consumeViewOnce(message) {
+                                                session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) &&
+                                                    threadRoot == nil && lightbox == nil
+                                            }
+                                            guard !Task.isCancelled,
+                                                  session.ownsRoomReadVisit(conversationId: conversation.id, entryID: visit) else { return }
+                                            if let retained = try? session.store?.message(id: message.id), retained.viewedAt != nil,
+                                               retained.imagePath == message.imagePath { viewModel.upsert(retained) }
+                                            if let granted, granted.owns(session) {
+                                                lightboxMessageId = granted.message.id
+                                                lightbox = MediaLightboxTarget(url: nil, caption: "One-time photo",
+                                                    expiresAt: granted.message.expiresAt, singleUse: true, oncePhoto: granted)
+                                            }
                                         }
-                                    }
-                                },
-                                wave7: wave7,
-                                memberNames: memberNames,
-                                onWhoReacted: { message, emoji in
-                                    // R3-A item 4 - chip tap → the who-reacted roster.
-                                    whoReactedMessage = message
-                                    whoReactedEmoji = emoji
-                                    whoReactedOpen = true
-                                },
-                            )
-                            .environment(\.roomConfirmationScope,motionScope)
-                            .environment(\.roomOwnDeleteCue,ownDeletion.cue)
-                            .background(GeometryReader { geometry in
-                                Color.clear.preference(key: PulseRoomViewportKey.self,
-                                    value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("room-viewport"))]))
-                            })
+                                    },
+                                    wave7: wave7,
+                                    memberNames: memberNames,
+                                    onWhoReacted: { message, emoji in
+                                        // R3-A item 4 - chip tap → the who-reacted roster.
+                                        whoReactedMessage = message
+                                        whoReactedEmoji = emoji
+                                        whoReactedOpen = true
+                                    },
+                                )
+                                .environment(\.roomConfirmationScope,motionScope)
+                                .environment(\.roomOwnDeleteCue,ownDeletion.cue)
+                                .background(GeometryReader { geometry in
+                                    Color.clear.preference(key: PulseRoomViewportKey.self,
+                                        value: PulseRoomViewport(messages: [message.id: geometry.frame(in: .named("room-viewport"))]))
+                                })
+                            }
                         }
                         if viewModel.loadingOlder && !viewModel.messages.isEmpty {
                             ProgressView()
@@ -2101,6 +2120,7 @@ private struct RoomContent: View {
                 }
                 .onChange(of: viewModel.jumpRequestRevision) { _, _ in
                     guard let target = viewModel.jumpTargetId else { return }
+                    expandedPhotoIds.insert(target)
                     proxy.scrollTo(target, anchor: .center)
                 }
                 .onAppear {
@@ -2120,7 +2140,7 @@ private struct RoomContent: View {
                     guard let id = riverPrependAnchor, riverPrependRevision > 0 else { return }
                     await Task.yield() // let the merged rows enter the layout
                     guard !Task.isCancelled else { return }
-                    proxy.scrollTo(id, anchor: .top)
+                    proxy.scrollTo(photoStacks[id]?.first?.id ?? id, anchor: .top)
                 }
                 // R26 - Telegram-style jump-to-latest pill (web chat-room
                 // :4527-4568 parity): armed on off-screen arrivals, badge shows
@@ -2129,6 +2149,44 @@ private struct RoomContent: View {
                     jumpPill(proxy: proxy)
                 }
             }
+        }
+    }
+
+    private func photoStackRow(_ photos: [WireChatMessage], at index: Int, unreadRow: Int?, clusterHead: Bool) -> some View {
+        let first = photos[0]
+        let mine = first.senderId == session.viewer?.id
+        let previous = index == 0 ? nil : viewModel.messages[index - 1]
+        return VStack(alignment: mine ? .trailing : .leading, spacing: 4) {
+            if unreadRow == index {
+                UnreadDividerRow().padding(.vertical, 4)
+            }
+            if index == 0 || PulseFormat.dayLabel(previous?.createdAt) != PulseFormat.dayLabel(first.createdAt) {
+                CapsuleLabel(PulseFormat.dayLabel(first.createdAt))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+            }
+            if clusterHead {
+                Text(PulseFormat.clockTime(first.createdAt))
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+            if !mine, let sender = first.sender {
+                HStack(spacing: 5) {
+                    RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar, size: 20, personID: sender.id)
+                        .accessibilityHidden(true)
+                    Text(sender.name).font(.caption.weight(.medium)).foregroundStyle(PulseTheme.emberGlowTop)
+                }
+            }
+            RoomPhotoStack(photos: photos, mine: mine, session: session) {
+                expandedPhotoIds.formUnion(photos.map(\.id))
+            }
+            .background(GeometryReader { geometry in
+                let frame = geometry.frame(in: .named("room-viewport"))
+                Color.clear.preference(key: PulseRoomViewportKey.self,
+                    value: PulseRoomViewport(messages: Dictionary(uniqueKeysWithValues: photos.map { ($0.id, frame) })))
+            })
+        }
+        .onAppear {
+            if index == 0 { viewModel.loadOlder(session: session) }
         }
     }
 
@@ -2646,7 +2704,7 @@ private struct RoomContent: View {
     @ViewBuilder
     private var composerRows: some View {
             composerTopBars
-            HStack(alignment: .bottom, spacing: 10) {
+            HStack(alignment: .bottom, spacing: 5) {
                 if viewModel.isRecording {
                     // Recording bar replaces the composer TEXT (spec §1 row 11)
                     // - the trailing slot stays mounted for release-to-send.
@@ -2661,11 +2719,6 @@ private struct RoomContent: View {
                         },
                     )
                 } else {
-                    // EMB-I composer row: dark plus-circle (attach), the
-                    // 52pt ember capsule (smile, text field, camera) and the
-                    // always-mounted voice/send slot on the right.
-                    attachMenu
-
                     emberComposerCapsule
                 }
 
@@ -2675,8 +2728,8 @@ private struct RoomContent: View {
                     .opacity(viewModel.isSlowModeLocked ? 0.45 : 1)
                     .allowsHitTesting(!viewModel.isSlowModeLocked)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
             .background(PulseTheme.seasonalSurfaceMaterial(.ultraThinMaterial))
     }
 
@@ -2685,11 +2738,14 @@ private struct RoomContent: View {
     private var emberComposerCapsule: some View {
         let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         return PulseAdaptiveComposerRow {
-            PulseAttentionMenu(symbol: "face.smiling", title: "Message expressions",
-                enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
-                makeMenu: { expressionActions },
-                visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
-                .frame(width: 44, height: 44)
+            HStack(spacing: 0) {
+                attachMenu
+                PulseAttentionMenu(symbol: "face.smiling", title: "Message expressions",
+                    enabled: viewModel.editingTarget == nil && viewModel.staged == nil && !viewModel.maskTransmissionHeld,
+                    makeMenu: { expressionActions },
+                    visibilityChanged: { session.setTransientReadObscured(expressionMenuReadID, $0) })
+                    .frame(width: 44, height: 44)
+            }
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
@@ -2717,7 +2773,7 @@ private struct RoomContent: View {
                 requestCamera()
             } label: {
                 Image(systemName: "camera")
-                    .font(.system(size: 20, weight: .medium))
+                    .font(.system(size: 17, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.80))
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
@@ -2725,10 +2781,9 @@ private struct RoomContent: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Camera")
         }
-        .padding(.horizontal, 6)
-        .padding(.vertical, 2)
-        .frame(minHeight: 52)
-        .background(shape.fill(PulseTheme.emberChrome.opacity(0.92)))
+        .padding(.horizontal, 3)
+        .frame(minHeight: 44)
+        .background(shape.fill(botanicalTheme.seasonalAppearance == nil ? Color(red: 0.28, green: 0.23, blue: 0.21).opacity(0.86) : PulseTheme.emberChrome.opacity(0.92)))
         .overlay(shape.strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.08)), lineWidth: 1)
             .allowsHitTesting(false))
     }
@@ -2745,9 +2800,9 @@ private struct RoomContent: View {
             Image(systemName: viewModel.isRecording
                 ? "arrow.up"
                 : (viewModel.canStartVoiceRecording ? "mic.fill" : "paperplane.fill"))
-                .font(.system(size: 20, weight: .semibold))
+                .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(ink)
-                .frame(width: 48, height: 48)
+                .frame(width: 44, height: 44)
                 .background(
                     Circle().fill(
                         idleMic
@@ -2935,10 +2990,10 @@ private struct RoomContent: View {
     }
 
     private var attachMenu: some View {
-        PulseAttentionMenu(symbol: viewModel.staged == nil ? "plus" : "minus", title: "Attachment actions",
+        PulseAttentionMenu(symbol: viewModel.staged == nil ? "paperclip" : "minus", title: "Attachment actions",
             enabled: viewModel.editingTarget == nil, makeMenu: { attachmentActions },
             visibilityChanged: { session.setTransientReadObscured(attachmentMenuReadID, $0) })
-            .frame(width: 48, height: 48)
+            .frame(width: 44, height: 44)
     }
 
     private struct MaskChoice: Identifiable {
@@ -3595,6 +3650,7 @@ private extension View {
 struct BubbleView: View {
     @Environment(\.pulseRaisedContrast) private var raisedContrast
     @Environment(\.paidChatLook) private var paidChatLook
+    @Environment(\.pulseBotanicalTheme) private var botanicalTheme
     private var outgoingLook: PaidChatLook? {
         guard mine, !raisedContrast, message.kind == "text", message.deletedAt == nil,
               message.mask == nil, message.anon != true, message.poll == nil, message.viewOnce != true,
@@ -3619,6 +3675,7 @@ struct BubbleView: View {
     /// Wave 8 - prefs bubble corner token (md=10, lg=16, pill=26 native
     /// radii; the tail corner stays 6). Defaults to the web's 'lg'.
     var bubbleRadius: PulseBubbleRadius = .lg
+    var warmRoomChrome = false
     var onOpenImage: ((WireChatMessage) -> Void)? = nil
     var onOpenThread: ((WireChatMessage) -> Void)? = nil
     // Wave 2 - voice playback/transcribe, poll voting/close, view-once reveal.
@@ -3747,13 +3804,26 @@ struct BubbleView: View {
                 CapsuleLabel(message.content)
                     .padding(.vertical, 4)
             } else {
+                if warmRoomChrome && isClusterHead && !isDeleted {
+                    Text(PulseFormat.clockTime(message.createdAt))
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(bubbleSecondaryInk(0.82))
+                        .padding(.horizontal, 3)
+                }
                 // R7 - sender name renders on HEAD rows of incoming group
                 // messages only (web chat-room.tsx:7289 head gate; the little
                 // color dot is the row's avatar stand-in - gated with it).
                 // EMB-I - sender name 12pt ember glow (#FFB86B).
                 if message.integrationLabel == nil && groupChat && !mine, isClusterHead, let sender = message.sender {
                     HStack(spacing: 5) {
-                        Circle().fill(PulseTheme.color(named: !message.hasUnrevealedMask ? sender.color : nil)).frame(width: 6, height: 6)
+                        if warmRoomChrome && !message.hasUnrevealedMask && message.anon != true && !isDeleted {
+                            RowAvatar(name: sender.name, colorName: sender.color, photoPath: sender.avatar,
+                                size: 20, personID: sender.id)
+                                .accessibilityHidden(true)
+                        } else {
+                            Circle().fill(PulseTheme.color(named: !message.hasUnrevealedMask ? sender.color : nil))
+                                .frame(width: 6, height: 6)
+                        }
                         // Section-5 anonymity audit: an anon row whose alias
                         // failed to arrive still renders the masked fallback,
                         // never the raw account name.
@@ -3855,11 +3925,12 @@ struct BubbleView: View {
             }
 
             HStack(spacing: 5) {
-                // EMB-I - 10pt white 40% timestamp inside the bubble tail.
-                Text(PulseFormat.clockTime(message.createdAt))
-                    .font(.system(size: 10))
-                    .monospacedDigit()
-                    .foregroundStyle(bubbleSecondaryInk(0.40))
+                if !warmRoomChrome {
+                    Text(PulseFormat.clockTime(message.createdAt))
+                        .font(.system(size: 10))
+                        .monospacedDigit()
+                        .foregroundStyle(bubbleSecondaryInk(0.40))
+                }
                 if isPending {
                     // Queued offline - still in the outbox, clock = not sent yet.
                     Image(systemName: "clock")
@@ -4073,9 +4144,15 @@ struct BubbleView: View {
             } else if message.viewOnce != true, message.imagePath != nil, let gifSession {
                 ChatPhotoDownload(key: message.conversationId+"|"+message.id+"|"+(message.imagePath ?? "")) { load in
                 ReviewedChatPhoto(session: gifSession, message: message, load: load) { image in
-                    Image(uiImage: image).resizable().scaledToFill()
+                    if warmRoomChrome {
+                        Image(uiImage: image).resizable().scaledToFill()
+                            .frame(width: 200, height: 140)
+                            .clipShape(RoundedRectangle(cornerRadius: 11))
+                    } else {
+                        Image(uiImage: image).resizable().scaledToFill()
+                    }
                 } placeholder: {
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    RoundedRectangle(cornerRadius: warmRoomChrome ? 11 : 20, style: .continuous)
                         .fill(Color.white.opacity(0.08))
                         .frame(width: 200, height: 140)
                         .overlay(ProgressView())
@@ -4274,7 +4351,10 @@ struct BubbleView: View {
 
     private var bubbleFill: some ShapeStyle {
         if let look = outgoingLook { return AnyShapeStyle(look.gradient) }
-        // EMB-I bubbles: outgoing #17110D, incoming #2E2824 (flat, no mint).
+        if warmRoomChrome && botanicalTheme.seasonalAppearance == nil && !raisedContrast {
+            return AnyShapeStyle(mine ? Color(red: 0.075, green: 0.06, blue: 0.055)
+                : Color(red: 0.21, green: 0.155, blue: 0.14))
+        }
         if mine {
             return AnyShapeStyle(PulseTheme.emberBubbleOutgoing)
         }
@@ -4982,6 +5062,7 @@ final class RoomViewModel: ObservableObject {
     private let conversationId: String
     fileprivate let readSessionGeneration: UUID
     private let readVisitID: UUID
+    var mediaVisitID: UUID { readVisitID }
     private let isGroupRoom: Bool
     private weak var session: PulseSession?
     private var cancellables: Set<AnyCancellable> = []

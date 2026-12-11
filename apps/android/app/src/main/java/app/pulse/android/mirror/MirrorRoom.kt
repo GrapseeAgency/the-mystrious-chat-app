@@ -94,6 +94,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -243,6 +244,46 @@ private sealed interface RoomEntry {
     data class Msg(val message: Message, val head: Boolean) : RoomEntry
     /** R77 - web chat-room.tsx:1426 'unread' row: the frozen pre-open watermark. */
     data class UnreadDivider(val key: String) : RoomEntry
+}
+
+/** Stack only neighboring ordinary photos. Keep the original entries as
+ * jump targets, and reveal the underlying rows when the stack is opened. */
+private fun roomPhotoStacks(
+    entries: List<RoomEntry>,
+    excluded: Set<String>,
+    replyCounts: Map<String, Int>,
+): Map<String, List<Message>> {
+    val stacks = mutableMapOf<String, List<Message>>()
+    val run = mutableListOf<Message>()
+    fun flush() {
+        if (run.size > 1) {
+            val photos = run.toList()
+            for (photo in photos) stacks[photo.id] = photos
+        }
+        run.clear()
+    }
+    for (entry in entries) {
+        val message = (entry as? RoomEntry.Msg)?.message
+        if (message == null || message.id in excluded || message.kind != Message.Kind.IMAGE ||
+            message.imagePath.isNullOrBlank() || app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath) != null ||
+            message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) ||
+            message.viewOnce || message.isDeleted || message.anon || message.mask != null ||
+            !message.allowsDetachedInteractionBody || message.expiresAtEpochMs != null ||
+            message.replyToId != null || message.threadRootId != null || message.pinnedAt != null ||
+            message.body.isNotBlank() || MirrorRoomEpoch(message.createdAt) <= 0L ||
+            (replyCounts[message.id] ?: 0) != 0) {
+            flush()
+            continue
+        }
+        val previous = run.lastOrNull()
+        if (previous != null && (previous.authorId != message.authorId || previous.topicId != message.topicId ||
+                MirrorRoomEpoch(message.createdAt) - MirrorRoomEpoch(previous.createdAt) !in 0L..90_000L || run.size == 3)) {
+            flush()
+        }
+        run.add(message)
+    }
+    flush()
+    return stacks
 }
 
 private fun buildRoomEntries(messages: List<Message>, unreadAnchorId: String?, viewerId: String): List<RoomEntry> {
@@ -765,6 +806,15 @@ internal fun MirrorRoom(
     // divider stays put for the whole visit (web unreadAnchorMs freeze).
     val entries = remember(visibleMessages, unreadAnchorId, viewerId) { buildRoomEntries(visibleMessages, unreadAnchorId, viewerId) }
     val latestEntries = androidx.compose.runtime.rememberUpdatedState(entries)
+    var expandedPhotoIds by remember(groupId, viewerId, mediaSession, activeTopicId) { mutableStateOf(emptySet<String>()) }
+    val splitPhotoIds = remember(expandedPhotoIds, jumpMessageId, quoteFlashId) {
+        expandedPhotoIds + listOfNotNull(jumpMessageId, quoteFlashId)
+    }
+    val photoStacks = remember(isGroup, entries, splitPhotoIds, cachedThreadCounts, signedThreadCounts) {
+        if (isGroup) roomPhotoStacks(entries, splitPhotoIds, cachedThreadCounts + signedThreadCounts) else emptyMap()
+    }
+    val latestPhotoStacks = androidx.compose.runtime.rememberUpdatedState(photoStacks)
+
     val nativeReadMenus = app.pulse.ui.rememberNativeReadMenus()
     val nativeMenuRevision = nativeReadMenus.value.revision
     val roomCovered = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
@@ -817,7 +867,9 @@ internal fun MirrorRoom(
                         app.pulse.domain.sync.hasReadViewportOverlap(it.offset, it.size, layout.viewportStartOffset, layout.viewportEndOffset, minimumReadPixels)
                     }.map { it.key }.toSet()
                     val now = System.currentTimeMillis()
-                    return readRows.value.filter { it.id in visible && !it.isDeleted &&
+                    return readRows.value.filter {
+                        val displayedKey = latestPhotoStacks.value[it.id]?.firstOrNull()?.id ?: it.id
+                        displayedKey in visible && !it.isDeleted &&
                         !it.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) &&
                         (it.expiresAtEpochMs?.let { expiry -> expiry > now } != false) }.map { it.id }
                 }
@@ -871,6 +923,10 @@ internal fun MirrorRoom(
                         it is RoomEntry.Msg && review.acceptsTarget(it.message, parent = null)
                     }
                     if (latestIndex >= 0) {
+                        latestPhotoStacks.value[targetId]?.let { stack ->
+                            expandedPhotoIds = expandedPhotoIds + stack.map { it.id }
+                            androidx.compose.runtime.withFrameNanos { }
+                        }
                         listState.scrollToItem(latestIndex + 1)
                         if (!current()) return@launch
                         quoteFlashId = targetId
@@ -1071,6 +1127,7 @@ internal fun MirrorRoom(
     val jumpActive = jumpMessageId != null || quoteFocus != null || quoteLoadRequest != null || quoteThreadScope != null
     LaunchedEffect(jumpMessageId, jumpRequestId, groupId) {
         val target = jumpMessageId ?: return@LaunchedEffect
+        expandedPhotoIds = expandedPhotoIds + target
         quoteOpenJob?.cancel()
         quoteOpenJob = null
         quoteLoadRequest = null
@@ -2399,6 +2456,16 @@ internal fun MirrorRoom(
     val roomTint = roomTheme?.tint
     val paidLook = currentPaidChatLook(repository, viewerId, readingEnabled && !isNotebook)
     val wallpaperPaint = mirrorRoomWash(roomWallpaper, roomTint, BotanicalChrome.accent)
+    val appearance = app.pulse.ui.LocalPulseUiTheme.current
+    val warmCanvas = botanicalAppearance(appearance) == null && !app.pulse.ui.LocalPulseHighContrast.current
+    val backdrop = if (warmCanvas) Modifier.drawBehind {
+        drawRect(Brush.verticalGradient(0f to Color(0xFF443634), .33f to Color(0xFF60504B),
+            .63f to Color(0xFF493332), 1f to MirrorArt.Bg))
+        sceneGlow(Color(0x986F4D38), size.width * .77f, size.height * .37f,
+            size.width * 1.02f, size.height * .46f, .85f)
+        sceneGlow(Color(0xAFBC754D), size.width * .30f, size.height * .57f,
+            size.width * .95f, size.height * .40f, .90f)
+    } else Modifier.background(MirrorArt.Bg)
 
     MirrorRoomContentBoundary {
         Column(
@@ -2407,7 +2474,7 @@ internal fun MirrorRoom(
                 // R87 - the room canvas is OPAQUE (web art-scene absolute inset-0):
                 // without this base the shell tab content and the dock bleed
                 // through every surface of the room.
-                .then(botanicalSurface(app.pulse.ui.LocalPulseUiTheme.current, Modifier.background(MirrorArt.Bg)))
+                .then(botanicalSurface(appearance, backdrop))
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .imePadding()
@@ -2415,22 +2482,22 @@ internal fun MirrorRoom(
         ) {
             // Header: min-h-14, bg #0d0906/70, hairline bottom, px-1.5, gap-0.5
             val strongHeader = app.pulse.ui.LocalPulseHighContrast.current
-            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else BotanicalChrome.roomHeader)) {
+            Column(Modifier.background(if (strongHeader) BotanicalChrome.panel else if (warmCanvas) Color(0xA8251C19) else BotanicalChrome.roomHeader)) {
                 MirrorChatHeaderLayout(
                     Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 56.dp)
+                        .heightIn(min = 50.dp)
                         .padding(horizontal = 6.dp),
                 ) {
                     // Back: size-11 ghost, ChevronLeft size-6, text-soft
                     Box(
                         Modifier
-                            .size(48.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack),
                         contentAlignment = Alignment.Center,
                     ) {
-                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(24.dp), description = "Back to chats")
+                        MirrorLucideIcon("LChevronLeft", tint = BotanicalChrome.text, modifier = Modifier.size(19.dp), description = "Back to chats")
                     }
                     // ONE tap target: 40dp avatar + title + subtitle - room info
                     Row(
@@ -2442,7 +2509,7 @@ internal fun MirrorRoom(
                                 onClickLabel = "Open chat info", onClick = onRoomInfo)
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
                     ) {
                         MirrorAvatar(
                             name = title,
@@ -2451,8 +2518,8 @@ internal fun MirrorRoom(
                             groupId = groupId,
                             online = subtitle == "Online",
                             showPresence = !isGroup && subtitle == "Online",
-                            sizeDp = 40,
-                            cornerDp = 20,
+                            sizeDp = 32,
+                            cornerDp = 16,
                             // R72 - the stored group/channel photo (DMs carry the
                             // peer's avatar in Conversation.avatar)
                             photo = avatarPath,
@@ -2463,11 +2530,11 @@ internal fun MirrorRoom(
                                 Text(
                                     headerName,
                                     color = BotanicalChrome.text,
-                                    fontSize = 16.sp,
+                                    fontSize = 14.sp,
                                     fontWeight = FontWeight.SemiBold,
                                     letterSpacing = (-0.2).sp,
-                                    lineHeight = 19.sp,
-                                    maxLines = 2,
+                                    lineHeight = 17.sp,
+                                    maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 if (isGroup && isBroadcast) {
@@ -2544,7 +2611,7 @@ internal fun MirrorRoom(
                     state = listState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .drawBehind { drawMirrorRoomWash(wallpaperPaint) },
+                        .drawBehind { drawMirrorRoomWash(wallpaperPaint, showGrid = !warmCanvas || roomWallpaper != "none") },
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(
                         start = 12.dp,
                         top = 12.dp,
@@ -2640,6 +2707,20 @@ internal fun MirrorRoom(
                                 }
                             }
                             is RoomEntry.Msg -> {
+                                val stack = photoStacks[entry.message.id]
+                                if (stack != null) {
+                                    if (stack.first().id == entry.message.id) {
+                                        MirrorRoomPhotoStack(
+                                            photos = stack,
+                                            mine = entry.message.authorId == viewerId,
+                                            senderAvatar = members.firstOrNull { it.id == entry.message.authorId }?.avatar,
+                                            showSender = entry.head,
+                                        ) {
+                                            expandedPhotoIds = expandedPhotoIds + stack.map { it.id }
+                                        }
+                                    }
+                                    return@itemsIndexed
+                                }
                                 val mine = entry.message.authorId == viewerId
                                 val lastOwnId = visibleMessages.lastOrNull { it.authorId == viewerId && it.deletedAt == null }?.id
                                 val showReadBy = globalPrefs.readReceipts == true && mine && isGroup && !entry.message.hasUnrevealedMask &&
@@ -2679,6 +2760,7 @@ internal fun MirrorRoom(
                                     ownDeleteCue = ownDeletion.cue?.takeIf { it.id==entry.message.id },
                                     deliveryCue = deliveryMotion.forMessage(entry.message.id).takeIf{entry.message.allowsOrdinaryRoomMotion()},
                                     verificationBadge = members.firstOrNull { it.id == entry.message.authorId }?.verificationBadge,
+                                    senderAvatar = members.firstOrNull { it.id == entry.message.authorId }?.avatar,
                                     maskAuthorName = maskAttribution.author(entry.message),
                                     maskQuoteAuthorName = maskAttribution.quoteAuthor(entry.message),
                                     onOpenMenu = { actionFor = entry.message },
@@ -3339,17 +3421,17 @@ internal fun MirrorRoom(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                        .padding(horizontal = 10.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
                     val inputShape = RoundedCornerShape(23.dp)
                     MirrorComposerLayout(
                         Modifier
                             .weight(1f)
-                            .heightIn(min = 48.dp)
+                            .heightIn(min = 44.dp)
                             .clip(inputShape)
-                            .background(BotanicalChrome.composerField)
+                            .background(if (warmCanvas) Color(0xB0473936) else BotanicalChrome.composerField)
                             .border(1.dp, BotanicalChrome.composerRim, inputShape)
                             // web focus hairline: ring-2 ring-inset ring-accent/45 over
                             // the WHOLE pill (R64 fix - the old drawCircle painted a
@@ -3363,29 +3445,29 @@ internal fun MirrorRoom(
                                     )
                                 }
                             }
-                            .padding(horizontal = 6.dp, vertical = 4.dp),
+                            .padding(horizontal = 2.dp),
                     ) {
                         // paperclip: size-9 circle, size-5 dim glyph - toggles the tray
                         Box(
                             Modifier
-                                .size(48.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
                                 .background(if (trayOpen) BotanicalChrome.selectionLow else Color.Transparent)
                                 .clickable(enabled = !maskHoldsComposer(), role = androidx.compose.ui.semantics.Role.Button) { trayOpen = !trayOpen },
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LPaperclip", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(20.dp), description = if (trayOpen) "Close attachments" else "Open attachments")
+                            MirrorLucideIcon("LPaperclip", tint = if (trayOpen) MirrorArt.Text else MirrorArt.Dim, modifier = Modifier.size(17.dp), description = if (trayOpen) "Close attachments" else "Open attachments")
                         }
                         Box {
                             Box(
-                                Modifier.size(48.dp).clip(CircleShape).clickable(
+                                Modifier.size(44.dp).clip(CircleShape).clickable(
                                     enabled = !maskHoldsComposer() && editing == null && !sending,
                                     role = androidx.compose.ui.semantics.Role.Button,
                                 ) { expressionMenuOpen = true },
                                 contentAlignment = Alignment.Center,
                             ) {
                                 MirrorLucideIcon("LSmile", tint = if (pendingEffect == MirrorMessageEffect.MAGIC)
-                                    MirrorArt.Accent2 else MirrorArt.Dim, modifier = Modifier.size(20.dp),
+                                    MirrorArt.Accent2 else MirrorArt.Dim, modifier = Modifier.size(17.dp),
                                     description = "Message expressions")
                             }
                             androidx.compose.material3.DropdownMenu(
@@ -3451,12 +3533,12 @@ internal fun MirrorRoom(
                         // camera: size-9 circle, size-5 dim glyph - the artboard photo button
                         Box(
                             Modifier
-                                .size(48.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
                                 .clickable(role = androidx.compose.ui.semantics.Role.Button, onClickLabel = "Take photo", onClick = { startCamera() }),
                             contentAlignment = Alignment.Center,
                         ) {
-                            MirrorLucideIcon("LCamera", tint = MirrorArt.Dim, modifier = Modifier.size(20.dp), description = "Camera")
+                            MirrorLucideIcon("LCamera", tint = MirrorArt.Dim, modifier = Modifier.size(17.dp), description = "Camera")
                         }
                     }
                     // art-fab: 44dp DARK GLASS always - plus (opens the tray) becomes
@@ -3471,10 +3553,10 @@ internal fun MirrorRoom(
                     )
                     Box(
                         Modifier
-                            .size(48.dp)
+                            .size(44.dp)
                             .graphicsLayer { rotationZ = fabRotation }
                             .clip(CircleShape)
-                            .background(BotanicalChrome.composerField)
+                            .background(if (warmCanvas) Color(0xB0473936) else BotanicalChrome.composerField)
                             .border(1.dp, BotanicalChrome.composerRim, CircleShape)
                             .mirrorPressClick(onClick = {
                                 if (hasText) {
@@ -3487,11 +3569,11 @@ internal fun MirrorRoom(
                         contentAlignment = Alignment.Center,
                     ) {
                         if (sending || voiceBusy || uploadingImage || preparingAttachment) {
-                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Sending")
+                            MirrorLucideIcon("LLoaderCircle", tint = MirrorArt.Text, modifier = Modifier.size(17.dp), description = "Sending")
                         } else if (hasText) {
-                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(20.dp), description = "Send message")
+                            MirrorLucideIcon("LSendHorizontal", tint = MirrorArt.Text, modifier = Modifier.size(17.dp), description = "Send message")
                         } else {
-                            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(22.dp), description = if (trayOpen) "Close more actions" else "More message actions")
+                            MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(19.dp), description = if (trayOpen) "Close more actions" else "More message actions")
                         }
                     }
                 }
@@ -4586,15 +4668,100 @@ private fun MirrorChatHeaderLayout(modifier: Modifier, content: @Composable () -
 }
 
 @Composable
+private fun MirrorRoomPhotoStack(
+    photos: List<Message>, mine: Boolean, senderAvatar: String?, showSender: Boolean, onExpand: () -> Unit,
+) {
+    val first = photos.first()
+    val reactions = photos.flatMap { photo -> groupReactions(photo, "") }
+        .groupingBy { it.emoji }.fold(0) { count, chip -> count + chip.count }
+    val policy = app.pulse.ui.media.LocalChatPhotoDownload.current
+    val network = app.pulse.ui.media.LocalChatUnmetered.current
+    Column(
+        Modifier.fillMaxWidth().padding(start = if (mine) 0.dp else 25.dp, top = 7.dp, bottom = 5.dp),
+        horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        if (!mine && showSender) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                MirrorAvatar(first.authorName, first.senderColor, false, "", false, false, 20, 10,
+                    photo = senderAvatar, avatarSubject = first.authorId)
+                Text(first.authorName, color = BotanicalChrome.accent, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+        BoxWithConstraints(
+            Modifier.widthIn(max = 216.dp).fillMaxWidth().height(146.dp)
+                .clickable(role = Role.Button, onClickLabel = "Expand ${photos.size} photos", onClick = onExpand),
+        ) {
+            val photoWidth = maxWidth * .53f
+            val corner = RoundedCornerShape(9.dp)
+            for (index in photos.indices.reversed()) {
+                val message = photos[index]
+                val alignment = when (index) {
+                    0 -> Alignment.TopCenter
+                    1 -> Alignment.CenterStart
+                    else -> Alignment.CenterEnd
+                }
+                Box(
+                    Modifier.align(alignment).width(photoWidth).height(if (index == 0) 132.dp else 112.dp)
+                        .graphicsLayer { rotationZ = if (index == 1) -8f else if (index == 2) 9f else 0f }
+                        .clip(corner).background(BotanicalChrome.panel).border(1.dp, BotanicalChrome.border, corner),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    MirrorLucideIcon("LImage", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
+                    if (policy == "any" || (policy == "unmetered" && network.eligible)) {
+                        key(message.id, network.revision.takeIf { policy == "unmetered" }) {
+                            app.pulse.feature.chat.ReviewedChatPhoto(
+                                message, policy == "unmetered", {}, "Shared photo",
+                                ContentScale.Crop, Modifier.fillMaxSize(),
+                            )
+                        }
+                    }
+                    if (index == 0) {
+                        Text("+${photos.size - 1} photos", color = Color.White, fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp)
+                                .background(Color(0xB0191513), CircleShape).padding(horizontal = 7.dp, vertical = 4.dp))
+                    }
+                }
+            }
+        }
+        if (reactions.isNotEmpty()) {
+            Row(
+                Modifier.widthIn(max = 216.dp).fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
+            ) {
+                reactions.entries.take(3).forEach { (reaction, count) ->
+                    Row(
+                        Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        val glyph = MirrorReactions.glyphOf(reaction)
+                        if (glyph.startsWith("P")) MirrorPhosphorIcon(glyph, BotanicalChrome.accent, Modifier.size(12.dp))
+                        else MirrorLucideIcon(glyph, BotanicalChrome.accent, Modifier.size(12.dp))
+                        Text(count.toString(), color = BotanicalChrome.text, fontSize = 10.sp)
+                    }
+                }
+                val remaining = reactions.entries.drop(3).sumOf { it.value }
+                if (remaining > 0) {
+                    Text("+$remaining", color = BotanicalChrome.text, fontSize = 10.sp,
+                        modifier = Modifier.background(BotanicalChrome.panel, CircleShape).padding(horizontal = 6.dp, vertical = 3.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun MirrorRoomHeaderIcon(glyph: String, description: String, onClick: () -> Unit = {}) {
     Box(
         Modifier
-            .size(48.dp)
+            .size(44.dp)
             .clip(CircleShape)
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(20.dp), description = description)
+        MirrorLucideIcon(glyph, tint = BotanicalChrome.text, modifier = Modifier.size(17.dp), description = description)
     }
 }
 
@@ -4787,6 +4954,7 @@ private fun MirrorBubbleRow(
     verificationBadge: app.pulse.domain.model.VerificationBadge? = null,
     maskAuthorName: String? = null,
     maskQuoteAuthorName: String? = null,
+    senderAvatar: String? = null,
 ) {
     val inlineAccent = BotanicalChrome.accent
     val incomingInk = BotanicalChrome.text
@@ -4795,8 +4963,12 @@ private fun MirrorBubbleRow(
         mine && !raisedContrast && message.kind == Message.Kind.TEXT && message.deletedAt == null &&
             message.mask == null && !message.anon && !message.viewOnce && interactiveMessageEffect(message) == null
     }
-    val outgoingInk = colorLook?.ink ?: app.pulse.ui.pulseInkOnAccent(BotanicalChrome.outgoing)
-    val outgoingStatusInk = if (raisedContrast) outgoingInk else MirrorArt.InkFaint
+    val darkTextBubble = !raisedContrast && botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
+        message.poll == null && message.replyToId == null &&
+        (message.kind == Message.Kind.TEXT || message.kind == Message.Kind.IMAGE)
+    val outgoingFill = if (darkTextBubble) Color(0xFF100D0C) else BotanicalChrome.outgoing
+    val outgoingInk = colorLook?.ink ?: app.pulse.ui.pulseInkOnAccent(outgoingFill)
+    val outgoingStatusInk = if (raisedContrast) outgoingInk else outgoingInk.copy(alpha = 0.66f)
     val incomingStatusInk = if (raisedContrast) incomingInk else MirrorArt.Faint
     val unavailableArt = message.unavailableInteraction()
     val interactiveEffect = if (unavailableArt == null) interactiveMessageEffect(message) else null
@@ -4840,6 +5012,8 @@ private fun MirrorBubbleRow(
                         showPresence = false,
                         sizeDp = 24,
                         cornerDp = 12,
+                        photo = senderAvatar.takeUnless { message.hasUnrevealedMask || message.anon || message.isDeleted },
+                        avatarSubject = message.authorId,
                     )
                 }
             } else {
@@ -4914,7 +5088,7 @@ private fun MirrorBubbleRow(
                                 Modifier
                                     .mirrorBubbleShape(mine, message.deletedAt != null)
                                     .then(if (colorLook != null) Modifier.background(colorLook.brush())
-                                          else Modifier.mirrorBubbleBackground(mine, message.deletedAt != null))
+                                          else Modifier.mirrorBubbleBackground(mine, message.deletedAt != null, outgoingFill))
                             },
                         )
                         .then(if (mentionsMe) Modifier.border(2.dp, inlineAccent.copy(alpha = 0.68f), mirrorBubbleShapeOf(mine, deleted = false)) else Modifier)
@@ -5284,7 +5458,7 @@ private fun MirrorBubbleRow(
                                 if (message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX)) {
                                     MirrorLucideIcon("LClock", tint = outgoingStatusInk, modifier = Modifier.size(12.dp), description="Queued")
                                 } else if (read) {
-                                    MirrorLucideIcon("LCheckCheck", tint = if (raisedContrast) outgoingInk else MirrorArt.Ink, modifier = Modifier.size(14.dp).roomConfirmationInk(seenInk), description="Seen")
+                                    MirrorLucideIcon("LCheckCheck", tint = outgoingInk, modifier = Modifier.size(14.dp).roomConfirmationInk(seenInk), description="Seen")
                                 } else {
                                     MirrorLucideIcon("LCheck", tint = outgoingStatusInk, modifier = Modifier.size(12.dp))
                                 }
@@ -5521,7 +5695,7 @@ internal fun Modifier.mirrorBubbleShape(mine: Boolean, deleted: Boolean): Modifi
     this.clip(mirrorBubbleShapeOf(mine, deleted))
 
 @Composable
-internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean): Modifier =
+internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean, outgoingFill: Color? = null): Modifier =
     when {
         deleted -> this.drawBehind {
             drawRoundRect(
@@ -5533,7 +5707,8 @@ internal fun Modifier.mirrorBubbleBackground(mine: Boolean, deleted: Boolean): M
                 cornerRadius = CornerRadius(16.dp.toPx()),
             )
         }
-        mine -> this.background(BotanicalChrome.outgoing)
+        mine -> this.background(outgoingFill ?: BotanicalChrome.outgoing)
+        outgoingFill != null -> this.background(BotanicalChrome.control(Color(0xFF362824), 0xFF322438, 0xFF243535))
         else -> this.background(BotanicalChrome.incoming)
     }
 

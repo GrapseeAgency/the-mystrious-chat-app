@@ -739,7 +739,7 @@ fun requiresStoryPhoto(story:app.pulse.domain.model.StoryItem):Boolean=
 @Composable
 fun StoryPhotoStage(storyId: String, imagePath: String?, caption: String, owns: () -> Boolean,
     load: suspend (String) -> ByteArray, onDisplayed: () -> Unit, onRetry: () -> Unit, onSkip: () -> Unit,
-    showCaption: Boolean = true) {
+    showCaption: Boolean = true, thumbnail: Boolean = false) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val ownsCurrent by androidx.compose.runtime.rememberUpdatedState(owns)
     val display by androidx.compose.runtime.rememberUpdatedState(onDisplayed)
@@ -785,21 +785,22 @@ fun StoryPhotoStage(storyId: String, imagePath: String?, caption: String, owns: 
             if (ownsCurrent() && loaded && !failed) display()
         }
     }
-    Box(Modifier.fillMaxSize().background(StageBlack)) {
+    Box(Modifier.fillMaxSize().background(if (thumbnail) Color.Transparent else StageBlack)) {
         if(request!=null&&!failed){
             coil.compose.AsyncImage(
-                model=request,contentDescription=caption.ifBlank{"Story photo"},contentScale=ContentScale.Fit,
+                model = request, contentDescription = if (thumbnail) null else caption.ifBlank { "Story photo" },
+                contentScale = if (thumbnail) ContentScale.Crop else ContentScale.Fit,
                 modifier=Modifier.fillMaxSize(),onSuccess={if (ownsCurrent()) loaded=true},onError={failed=true},
             )
         }
-        if(failed){
+        if (!thumbnail && failed) {
             Column(Modifier.align(Alignment.Center).padding(24.dp),
                 horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
                 Text("Photo unavailable",color=Color.White)
                 if(imagePath!=null && ownsCurrent())TextButton(onClick=onRetry){Text("Try again")}
                 TextButton(onClick=onSkip){Text("Next story")}
             }
-        }else if(!loaded){
+        } else if (!thumbnail && !loaded) {
             CircularProgressIndicator(Modifier.align(Alignment.Center),color=Color.White.copy(alpha=0.7f))
         }
         if (showCaption && caption.isNotBlank()) {

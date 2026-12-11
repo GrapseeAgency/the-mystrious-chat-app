@@ -593,10 +593,14 @@ struct StoryRingCell: View {
     /// Latest story image path - wins over the avatar when present.
     var thumbnailPath: String? = nil
 
+    var compact = false
+
     enum Ring { case unseen, seen, none }
 
-    private let cardSize = CGSize(width: 64, height: 88)
-    private let youTileSize: CGFloat = 56
+    private var cardSize: CGSize {
+        compact ? CGSize(width: 45, height: 58) : CGSize(width: 64, height: 88)
+    }
+    private var corner: CGFloat { compact ? 9 : 14 }
 
     var body: some View {
         Button(action: onPress) {
@@ -610,7 +614,7 @@ struct StoryRingCell: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(Color.white.opacity(0.90))
                     .lineLimit(1)
-                    .frame(width: 68)
+                    .frame(width: compact ? 47 : 68)
             }
         }
         .buttonStyle(PulseButtonStyle())
@@ -620,24 +624,24 @@ struct StoryRingCell: View {
     /// The "You" cell - white 8% circle with a centered plus glyph.
     private var youTile: some View {
         ZStack {
-            Circle()
+            RoundedRectangle(cornerRadius: compact ? corner : 28)
                 .fill(PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)))
-            Circle()
+            RoundedRectangle(cornerRadius: compact ? corner : 28)
                 .strokeBorder(PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.12)), lineWidth: 1)
             Image(systemName: "plus")
                 .font(.system(size: 20, weight: .medium))
                 .foregroundStyle(PulseTheme.emberGlassIcon)
         }
-        .frame(width: youTileSize, height: youTileSize)
+        .frame(width: compact ? cardSize.width : 56, height: compact ? cardSize.height : 56)
     }
 
     /// The story card - 64x88 rounded 14, ring sweep when unseen.
     private var storyCard: some View {
         thumbnail
             .frame(width: cardSize.width, height: cardSize.height)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                RoundedRectangle(cornerRadius: corner, style: .continuous)
                     .strokeBorder(ring == .unseen ? AnyShapeStyle(PulseTheme.emberSignalGradient) : AnyShapeStyle(Color.white.opacity(0.22)), lineWidth: 2),
             )
             .overlay(alignment: .bottomTrailing) {

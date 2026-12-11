@@ -51,6 +51,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -110,6 +112,8 @@ internal data class MirrorStoryCard(
     val hasPhoto: Boolean,
     val background: String,
     val authorId: String? = null,
+    val authorPhoto: String? = null,
+    val photoStory: app.pulse.domain.model.StoryItem? = null,
 )
 
 /** One folder chip view model - shaped from the domain FolderSummary. */
@@ -296,15 +300,19 @@ internal fun MirrorHome(
     // BEHIND the floating glass dock and stay visible through its translucent
     // panel, exactly like the web's absolute-positioned dock. A layout padding
     // here was a hard clip line that amputated rows mid-glyph above the dock.
-    // Only the LAST item must clear the dock, so the 108dp dock clearance plus
-    // the system nav inset live in contentPadding, which scrolls with content.
+    // The final row clears the floating dock and the system navigation inset.
+    val homeSurface = if (botanicalAppearance(app.pulse.ui.LocalPulseUiTheme.current) == null &&
+        !app.pulse.ui.LocalPulseHighContrast.current) {
+        Modifier.background(Brush.verticalGradient(0f to Color(0xFF6C5044), .33f to Color(0xFF261A16), .68f to MirrorArt.Bg))
+    } else Modifier
     LazyColumn(
         state = rememberLazyListState(),
         modifier = Modifier
             .fillMaxSize()
+            .then(homeSurface)
             .statusBarsPadding(),
         contentPadding = PaddingValues(
-            bottom = 108.dp +
+            bottom = 76.dp +
                 WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
         ),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -373,15 +381,15 @@ internal fun MirrorHome(
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 18.dp, bottom = 8.dp),
+                            .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         Text(
                             "Chats",
                             color = MirrorArt.Text,
-                            fontSize = 26.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.SemiBold,
                             modifier = Modifier
                                 .weight(1f)
                                 .padding(start = 4.dp),
@@ -398,15 +406,14 @@ internal fun MirrorHome(
                         MirrorHeaderIconButton("LKebab", "More options", onKebab)
                     }
 
-                    // Story row - web: px-3 pt-1.5 pb-1, gap-3, 46x60 cards
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    androidx.compose.foundation.lazy.LazyRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        for (story in stories.take(8)) {
-                            MirrorStoryCardCell(story, onClick = { onStory(story) })
+                        items(stories.size, key = { index -> stories[index].authorId ?: "story-slot-$index" }) { index ->
+                            val story = stories[index]
+                            MirrorStoryCardCell(story, repository, onClick = { onStory(story) })
                         }
                     }
 
@@ -641,7 +648,7 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
         Modifier
             .size(44.dp)
             .clip(CircleShape)
-            .background(if (pressed || focused) BotanicalChrome.selectionLow else Color.Transparent)
+            .background(if (pressed || focused) BotanicalChrome.selectionLow else BotanicalChrome.field)
             .border(1.dp, if (focused) BotanicalChrome.accent else if (pressed) BotanicalChrome.selectionRing else Color.Transparent, CircleShape)
             .clickable(
                 interactionSource = interaction,
@@ -654,7 +661,7 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
         MirrorLucideIcon(
             glyph,
             tint = if (pressed || focused) BotanicalChrome.accent else BotanicalChrome.text,
-            modifier = Modifier.size(22.dp),
+            modifier = Modifier.size(17.dp),
             description = label,
         )
     }
@@ -667,18 +674,18 @@ private fun MirrorHeaderIconButton(glyph: String, label: String, onClick: () -> 
  * web renders when a story has no photo; red count badge top-right.
  */
 @Composable
-internal fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
+internal fun MirrorStoryCardCell(story: MirrorStoryCard, repository: PulseRepository? = null, onClick: () -> Unit) {
     Column(
         Modifier
-            .width(56.dp)
+            .width(47.dp)
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
-                .size(width = 46.dp, height = 60.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .size(width = 44.dp, height = 57.dp)
+                .clip(RoundedCornerShape(9.dp))
                 .border(
                     width = if (story.isYou) 0.dp else if (story.unseen) 2.dp else 1.dp,
                     brush = SolidColor(
@@ -688,7 +695,7 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
                             else -> MirrorArt.Hairline
                         },
                     ),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(9.dp),
                 )
                 .background(
                     if (story.isYou) SolidColor(MirrorArt.Chip)
@@ -703,8 +710,6 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
                     modifier = Modifier.size(20.dp),
                     strokeWidth = 2.2f,
                 )
-                // No native image pipeline yet - the card interior falls back to
-                // the web's own no-photo rendering: dark tile + initials avatar.
                 else -> MirrorAvatar(
                     name = story.name,
                     color = story.color,
@@ -712,9 +717,39 @@ internal fun MirrorStoryCardCell(story: MirrorStoryCard, onClick: () -> Unit) {
                     groupId = "",
                     online = false,
                     showPresence = false,
-                    sizeDp = 30,
-                    cornerDp = 15,
+                    sizeDp = if (story.authorPhoto == null) 30 else 44,
+                    cornerDp = if (story.authorPhoto == null) 15 else 9,
+                    photo = story.authorPhoto,
+                    avatarSubject = story.authorId,
                 )
+            }
+            val photo = story.photoStory
+            val path = photo?.imagePath
+            val epoch = repository?.attachmentSessionKey()
+            if (photo != null && path != null && epoch != null && repository != null) {
+                val signed = remember(repository, epoch) { repository.boundStoryComposer() }
+                val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+                val lifecycleState by lifecycle.currentStateFlow.collectAsState()
+                if (signed != null && lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                    key(epoch, photo.id, path) {
+                        app.pulse.feature.stories.StoryPhotoStage(
+                            storyId = photo.id, imagePath = path, caption = photo.caption,
+                            owns = {
+                                repository.attachmentSessionKey() == epoch && signed.attachmentSessionKey() == epoch &&
+                                    lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) &&
+                                    photo.expiresAtEpochMs > System.currentTimeMillis()
+                            },
+                            load = { signed.downloadStoryPhoto(photo.id, it).getOrThrow() },
+                            onDisplayed = {}, onRetry = {}, onSkip = {}, showCaption = false, thumbnail = true,
+                        )
+                    }
+                }
+            }
+            if (story.isYou && path != null) {
+                Box(Modifier.align(Alignment.BottomEnd).padding(3.dp).size(16.dp).clip(CircleShape)
+                    .background(MirrorArt.Panel), contentAlignment = Alignment.Center) {
+                    MirrorLucideIcon("LPlus", tint = MirrorArt.Text, modifier = Modifier.size(12.dp))
+                }
             }
             if (!story.isYou && story.badge > 0) {
                 // web: absolute right-1 top-1 h-[15px] min-w-[15px] px-1 text-[9px] bold art-badge
@@ -766,12 +801,12 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
 
     Row(
         Modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = 32.dp)
             .clip(CircleShape)
             .background(fill)
             .semantics { selected = active }
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = 11.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -798,7 +833,7 @@ private fun MirrorChip(label: String, active: Boolean, onClick: () -> Unit, coun
         Text(
             label,
             color = ink,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
         )
     }
@@ -817,12 +852,12 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
 
     Row(
         Modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = 32.dp)
             .clip(CircleShape)
             .background(fill)
             .semantics { selected = active }
             .clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
+            .padding(horizontal = 11.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
@@ -830,7 +865,7 @@ private fun MirrorFolderChipCell(folder: MirrorFolderChip, active: Boolean, onCl
         Text(
             folder.name,
             color = ink,
-            fontSize = 13.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -1006,9 +1041,9 @@ private fun MirrorConversationRow(
                     },
                     onLongClick = onOptions,
                 )
-                .padding(horizontal = 8.dp, vertical = 10.dp),
+                .padding(horizontal = 2.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             MirrorAvatar(
                 name = row.title,
@@ -1017,9 +1052,9 @@ private fun MirrorConversationRow(
                 groupId = row.id,
                 online = row.online,
                 showPresence = !row.isGroup,
-                sizeDp = 50,
+                sizeDp = 44,
                 // web: DMs are full circles, groups corner = max(10, size*0.28) = 14
-                cornerDp = if (row.isGroup) 14 else 25,
+                cornerDp = 22,
                 photo = if (row.isGroup) row.groupPhoto else row.avatarPath,
                 avatarSubject = row.avatarSubject,
             )

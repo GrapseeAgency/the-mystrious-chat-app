@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -27,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -42,19 +40,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.pulse.ui.DockIconStyle
 
-/**
- * R66/R73 - the artboard dock exactly as nav-router.tsx CapsuleNav renders
- * it, now with the web's REAL motion: the active pill slides between slots
- * with spring.snappy (web layoutId pill), the active icon pops 1.08 with a
- * -1dp lift (bouncy), the unread badge scales in (bouncy 0.4->1), and every
- * slot carries the whileTap press physics.
- * R88 - web truth (nav-router.tsx:444 CapsuleNav + globals.css art-panel):
- * the capsule is the art-panel glass (rgba(24,18,13,0.66) + hairline ring),
- * the active tab renders the warm ember cream (web var(--art-text)) and the
- * FAB is the art-fab ember gradient.
- * R94 - active tint corrected to the byte-matched web value (art-text,
- * nav-router.tsx:426) - R88's accent reading misquoted the DockTab source.
- */
 @Composable
 internal fun MirrorDock(
     activeTab: MirrorTab,
@@ -68,14 +53,14 @@ internal fun MirrorDock(
 ) {
     val inCapsule = !callsSelected && !updatesSelected
     Row(
-        modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)
-            .widthIn(max = 400.dp).fillMaxWidth(),
+        modifier.navigationBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp)
+            .widthIn(max = 272.dp).fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(
             Modifier.weight(1f).clip(CircleShape).background(BotanicalChrome.panel)
-                .border(1.dp, BotanicalChrome.border, CircleShape).padding(horizontal = 5.dp, vertical = 3.dp),
+                .border(1.dp, BotanicalChrome.border, CircleShape).padding(horizontal = 3.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MirrorDockItem(MirrorTab.Chats, "Chats", inCapsule && activeTab == MirrorTab.Chats, unread,
@@ -88,13 +73,13 @@ internal fun MirrorDock(
                 onTab, Modifier.weight(1f), DockIconStyle.CLASSIC)
         }
         Box(
-            Modifier.size(50.dp).clip(CircleShape)
+            Modifier.size(46.dp).clip(CircleShape)
                 .background(Brush.linearGradient(listOf(Color(0xFFFA9D5A), Color(0xFFF36429))))
                 .semantics { role = Role.Tab; contentDescription = "Profile"; selected = inCapsule && activeTab == MirrorTab.Profile }
                 .mirrorPressClick(onClick = { onTab(MirrorTab.Profile) }),
             contentAlignment = Alignment.Center,
         ) {
-            MirrorPhosphorIcon("PProfile", tint = Color.White, modifier = Modifier.size(24.dp))
+            MirrorPhosphorIcon("PProfile", tint = Color.White, modifier = Modifier.size(21.dp))
         }
     }
 }
@@ -114,7 +99,6 @@ internal fun MirrorCapsuleNavigationGlyph(tab: MirrorTab, style: DockIconStyle, 
     }
 }
 
-/** Dock tab - web DockTab: w-[64px] min-h-[54px], 22dp icon, 10sp label. */
 @Composable
 private fun MirrorDockItem(
     tab: MirrorTab,
@@ -152,8 +136,9 @@ private fun MirrorDockItem(
     )
     Box(
         modifier
-            .heightIn(min = 54.dp)
+            .heightIn(min = 46.dp)
             .clip(CircleShape)
+            .background(if (active) BotanicalChrome.selectionLow else Color.Transparent)
             .semantics {
                 selected = active
                 role = Role.Tab
@@ -164,7 +149,7 @@ private fun MirrorDockItem(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
-                val art = Modifier.offset(y = iconLift).size(22.dp)
+                val art = Modifier.offset(y = iconLift).size(20.dp)
                     .graphicsLayer { scaleX = iconScale; scaleY = iconScale }
                 when (glyph) {
                     "PPhone" -> MirrorPhosphorIcon(glyph, tint = tint, modifier = art)
@@ -204,7 +189,7 @@ private fun MirrorDockItem(
                 }
             }
             Spacer(Modifier.height(2.dp))
-            Text(label, color = tint, fontSize = 10.sp, fontWeight = FontWeight.Medium,maxLines=1)
+            Text(label, color = tint, fontSize = 9.sp, fontWeight = FontWeight.Medium,maxLines=1)
         }
     }
 }

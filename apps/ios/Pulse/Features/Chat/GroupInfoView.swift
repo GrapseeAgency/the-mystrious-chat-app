@@ -18,6 +18,7 @@ struct GroupInfoView: View {
     /// R2-B - the room reads prefs (my veil flag) live; also lets the info
     /// sheet push fresh detail (veil flag, photo) back into the room.
     @ObservedObject var prefs: PulsePrefs
+    var roomModel: RoomViewModel? = nil
     var onDetailUpdated: ((WireConversationSummary) -> Void)? = nil
     var onLeft: () -> Void
 
@@ -118,19 +119,22 @@ struct GroupInfoView: View {
                     }
                 }
             }
-            .seasonalSubpage()
+            .background { PulseChatCanvas(room: false).ignoresSafeArea() }
+            .environment(\.colorScheme, .dark)
+            .toolbarBackground(PulseTheme.emberChrome.opacity(0.84), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .tint(controlAccent)
             .navigationTitle("Group info")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
+                    Button("Back", systemImage: "chevron.left") { dismiss() }
+                        .labelStyle(.iconOnly)
                 }
             }
         }
         .photosPicker(isPresented: $showGroupPhotoPicker, selection: $photoItem, matching: .images)
-        .presentationDetents([.large])
-        .presentationDragIndicator(.visible)
         .onAppear {
             surfaceEpoch = session.sessionGeneration
             reloadDetail()
@@ -182,6 +186,9 @@ struct GroupInfoView: View {
     private func groupContentStyled_view(_ detail: WireConversationSummary) -> some View {
         List {
             groupContentPart0(detail)
+            if let roomModel {
+                RoomSharedPhotoSection(model: roomModel, session: session, prefs: prefs, conversationId: detail.id)
+            }
             groupContentPart1(detail)
             groupContentPart2(detail)
             groupContentPart3(detail)
@@ -211,12 +218,12 @@ struct GroupInfoView: View {
     @ViewBuilder
     private func groupContentPart0(_ detail: WireConversationSummary) -> some View {
             Section {
-                HStack(spacing: 12) {
+                VStack(spacing: 7) {
                     RowAvatar(
                         name: detail.name ?? "Group",
                         colorName: "violet",
                         photoPath: detail.photo,
-                        size: 56,
+                        size: 64,
                         groupID: detail.id,
                     )
                     .overlay(alignment: .bottomTrailing) {
@@ -239,7 +246,7 @@ struct GroupInfoView: View {
                             .accessibilityLabel(detail.photo == nil ? "Add group photo" : "Edit group photo")
                         }
                     }
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(spacing: 3) {
                         Text(detail.name ?? "Group")
                             .font(.headline)
                             .lineLimit(1)
@@ -253,7 +260,9 @@ struct GroupInfoView: View {
                         }
                     }
                 }
-                .padding(.vertical, 2)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 7)
+                .listRowBackground(Color.clear)
             }
 
     }
@@ -591,6 +600,7 @@ struct GroupInfoView: View {
     private func groupContentStyled0(_ detail: WireConversationSummary) -> some View {
         groupContentStyled_view(detail)
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
         .scrollDismissesKeyboard(.immediately)
         .onChange(of: photoItem) { _, item in
             // R33-b - the picked photo flows through the avatar square

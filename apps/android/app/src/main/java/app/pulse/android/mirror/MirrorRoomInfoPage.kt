@@ -141,6 +141,11 @@ private object InfoInk {
     val FieldBorder = Color(0x17FFFFFF) // input border white/9
 }
 
+private data class InfoSharedHistory(
+    val photos: List<Message>,
+    val linkedMessages: Int,
+)
+
 private val INFO_LINK_REGEX = Regex("https?://", RegexOption.IGNORE_CASE)
 
 // en-US list stamp truth (web formatListStamp): today "HH:mm", "Yesterday", "Sep 7".
@@ -587,22 +592,33 @@ internal fun MirrorRoomInfoPage(
 
     // live flows
     val conversations by repository.observeConversations("").collectAsState(initial = emptyList<Conversation>())
-    val stats by key(repository, conversationId, viewerId, statsEpoch) {
+    val sharedHistory by key(repository, conversationId, viewerId, statsEpoch) {
         remember(repository, conversationId, viewerId, statsEpoch) {
-            if (statsEpoch == null || repository.viewerId != viewerId) flowOf<Pair<Int, Int>?>(null)
-            else repository.observeMessages(conversationId).map<List<Message>, Pair<Int, Int>?> { rows ->
+            if (statsEpoch == null || repository.viewerId != viewerId) flowOf<InfoSharedHistory?>(null)
+            else repository.observeMessages(conversationId).map<List<Message>, InfoSharedHistory?> { rows ->
                 if (repository.viewerId != viewerId || repository.attachmentSessionKey() != statsEpoch) return@map null
-                var photos = 0
-                var messagesWithLinks = 0
-                for (m in rows) {
-                    if (m.conversationId != conversationId || m.isDeleted || m.viewOnce || m.hasUnrevealedMask ||
-                        !m.allowsDetachedInteractionBody) continue
-                    if (!m.imagePath.isNullOrBlank()) photos++
-                    if (INFO_LINK_REGEX.containsMatchIn(m.body)) messagesWithLinks++
+                val readable = rows.filter { message ->
+                    message.conversationId == conversationId && !message.isDeleted && !message.viewOnce &&
+                        !message.hasUnrevealedMask && message.allowsDetachedInteractionBody &&
+                        !message.id.startsWith(app.pulse.domain.model.TEMP_MESSAGE_PREFIX) &&
+                        (message.expiresAtEpochMs?.let { it > System.currentTimeMillis() } ?: true)
                 }
-                photos to messagesWithLinks
+                InfoSharedHistory(
+                    photos = readable.filter { message ->
+                        message.kind == Message.Kind.IMAGE && !message.imagePath.isNullOrBlank() &&
+                            app.pulse.core.media.AnuxeveGif.remotePath(message.imagePath) == null
+                    }.sortedByDescending { it.createdAt },
+                    linkedMessages = readable.count { INFO_LINK_REGEX.containsMatchIn(it.body) },
+                )
             }.catch { error -> if (error is CancellationException) throw error else emit(null) }
         }.collectAsStateWithLifecycle(initialValue = null)
+    }
+    var selectedPhotoId by remember(conversationId, viewerId, statsEpoch) { mutableStateOf<String?>(null) }
+    val selectedPhoto = sharedHistory?.photos?.firstOrNull {
+        it.id == selectedPhotoId && (it.expiresAtEpochMs?.let { deadline -> deadline > System.currentTimeMillis() } != false)
+    }
+    LaunchedEffect(selectedPhotoId, selectedPhoto) {
+        if (selectedPhoto == null) selectedPhotoId = null
     }
     val convThemes by repository.convThemes.collectAsState(initial = emptyMap<String, ConvTheme>())
     val prefs by repository.pulsePrefs.collectAsState(initial = WirePulsePrefs())
@@ -1177,12 +1193,6 @@ internal fun MirrorRoomInfoPage(
         }
     }
     val leaveArmed = armedId == viewerId && armedKind == "leave"
-    val heroGlow = if (isGroup) {
-        MirrorArt.groupGradient(conversationId).first()
-    } else {
-        MirrorArt.avatarGradient(other?.color).first()
-    }
-
     // DM safety row rides the peer identity (refresh on open + peer change)
     LaunchedEffect(repository, conversationId, viewerId, repository.attachmentSessionKey(), peerId) {
         safetyRow = null
@@ -1191,11 +1201,20 @@ internal fun MirrorRoomInfoPage(
 
     // ---- render ----
 
+    val appearance = app.pulse.ui.LocalPulseUiTheme.current
+    val detailsGround = if (app.pulse.ui.LocalPulseHighContrast.current) Modifier.background(MirrorArt.Bg)
+        else Modifier.background(Brush.verticalGradient(0f to Color(0xFF654E45), .26f to Color(0xFF211917), .48f to MirrorArt.Bg))
+    val galleryProtected = (everyonePrivacyLocal ?: meta?.screenPrivacy) != false ||
+        (myPrivacyLocal ?: personalPrivacy.on ?: meta?.myScreenPrivacy) != false
+    app.pulse.ui.security.SecureWindowProtection(galleryProtected && sharedHistory?.photos?.isNotEmpty() == true)
+    selectedPhoto?.let { photo ->
+        app.pulse.feature.chat.ImageLightbox(message = photo, secure = galleryProtected, onDismiss = { selectedPhotoId = null })
+    }
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier
                 .fillMaxSize()
-                .background(MirrorArt.Bg)
+                .then(botanicalSurface(appearance, detailsGround))
                 .statusBarsPadding()
                 .navigationBarsPadding(),
         ) {
@@ -1203,7 +1222,7 @@ internal fun MirrorRoomInfoPage(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 56.dp)
+                    .heightIn(min = 48.dp)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1212,14 +1231,14 @@ internal fun MirrorRoomInfoPage(
                 val backPressed by backInteraction.collectIsPressedAsState()
                 Box(
                     Modifier
-                        .size(40.dp)
+                        .size(44.dp)
                         .clip(CircleShape)
                         .background(if (backPressed) MirrorArt.White7 else MirrorArt.Chip)
                         .border(1.dp, MirrorArt.Hairline, CircleShape)
                         .clickable(interactionSource = backInteraction, indication = null, onClick = onDismiss),
                     contentAlignment = Alignment.Center,
                 ) {
-                    MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(20.dp))
+                    MirrorLucideIcon("LChevronLeft", tint = MirrorArt.TextSoft, modifier = Modifier.size(19.dp), description = "Back to conversation")
                 }
                 Text(
                     if (isGroup) "Group info" else "Chat info",
@@ -1250,182 +1269,161 @@ internal fun MirrorRoomInfoPage(
                     .verticalScroll(rememberScrollState())
                     .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 32.dp),
             ) {
-                // hero glass card
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(InfoInk.Glass)
-                        .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(24.dp)),
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(7.dp),
                 ) {
-                    // top-end gradient glow (web opacity-25 blur-2xl blob)
-                    Box(
-                        Modifier
-                            .align(Alignment.TopEnd)
-                            .offset(x = 40.dp, y = (-52).dp)
-                            .size(176.dp)
-                            .clip(CircleShape)
-                            .background(
-                                Brush.radialGradient(
-                                    listOf(heroGlow.copy(alpha = 0.25f), Color.Transparent),
-                                ),
-                            ),
-                    )
-                    Row(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        if (isGroup) {
-                            Box {
-                                MirrorAvatar(title, null, true, conversationId, false, false, 68, 20, photo = meta?.photo)
-                                if (meta?.isAdmin == true) {
-                                    val camInteraction = remember { MutableInteractionSource() }
-                                    val camPressed by camInteraction.collectIsPressedAsState()
-                                    Box(
-                                        Modifier
-                                            .align(Alignment.BottomEnd)
-                                            .offset(x = 4.dp, y = 4.dp)
-                                            .size(32.dp)
-                                            .clip(CircleShape)
-                                            .background(if (camPressed) MirrorArt.ChipActive else Color(0xF21C1610))
-                                            .border(1.dp, MirrorArt.Hairline, CircleShape)
-                                            .clickable(
-                                                interactionSource = camInteraction,
-                                                indication = null,
-                                                enabled = !photoBusy,
-                                            ) {
-                                                photoGate.beginWrite()?.let { ticket ->
-                                                    val signed = repository.boundGroupPhoto()
-                                                    if (conversationId.startsWith("g_") && signed == null) {
-                                                        photoGate.finishWrite(ticket)
-                                                        showNote("Reopen group info to review the current photo.", true)
-                                                        return@let
-                                                    }
-                                                    photoScope = signed; photoExpected = meta?.photo
-                                                    photoTicket = ticket; photoBusy = true; metaTicket++
-                                                    try {
-                                                        pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                                                    } catch (_: Exception) {
-                                                        photoTicket = null; photoScope = null; photoExpected = null
-                                                        photoBusy = false; photoGate.finishWrite(ticket)
-                                                        showNote("Photo picker is unavailable", true)
-                                                    }
+                    if (isGroup) {
+                        Box {
+                            MirrorAvatar(title, null, true, conversationId, false, false, 64, 32, photo = meta?.photo)
+                            if (meta?.isAdmin == true) {
+                                val camInteraction = remember { MutableInteractionSource() }
+                                val camPressed by camInteraction.collectIsPressedAsState()
+                                Box(
+                                    Modifier
+                                        .align(Alignment.BottomEnd)
+                                        .offset(x = 4.dp, y = 4.dp)
+                                        .size(32.dp)
+                                        .clip(CircleShape)
+                                        .background(if (camPressed) MirrorArt.ChipActive else Color(0xF21C1610))
+                                        .border(1.dp, MirrorArt.Hairline, CircleShape)
+                                        .clickable(
+                                            interactionSource = camInteraction,
+                                            indication = null,
+                                            enabled = !photoBusy,
+                                        ) {
+                                            photoGate.beginWrite()?.let { ticket ->
+                                                val signed = repository.boundGroupPhoto()
+                                                if (conversationId.startsWith("g_") && signed == null) {
+                                                    photoGate.finishWrite(ticket)
+                                                    showNote("Reopen group info to review the current photo.", true)
+                                                    return@let
                                                 }
-                                            },
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        if (photoBusy) {
-                                            InfoSpinner(MirrorArt.Accent2, Modifier.size(14.dp))
-                                        } else {
-                                            MirrorLucideIcon("LCamera", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
-                                        }
+                                                photoScope = signed; photoExpected = meta?.photo
+                                                photoTicket = ticket; photoBusy = true; metaTicket++
+                                                try {
+                                                    pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                                                } catch (_: Exception) {
+                                                    photoTicket = null; photoScope = null; photoExpected = null
+                                                    photoBusy = false; photoGate.finishWrite(ticket)
+                                                    showNote("Photo picker is unavailable", true)
+                                                }
+                                            }
+                                        },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (photoBusy) {
+                                        InfoSpinner(MirrorArt.Accent2, Modifier.size(14.dp))
+                                    } else {
+                                        MirrorLucideIcon("LCamera", tint = MirrorArt.Accent2, modifier = Modifier.size(14.dp))
                                     }
                                 }
                             }
-                        } else {
-                            MirrorAvatar(
-                                name = other?.name ?: title,
-                                color = other?.color,
-                                isGroup = false,
-                                groupId = "",
-                                online = other != null && presence.contains(other.id),
-                                showPresence = true,
-                                sizeDp = 68,
-                                cornerDp = 34,
-                            )
                         }
-                        Column(Modifier.weight(1f)) {
-                            if (meta == null && conversation == null) {
-                                InfoPendingNotice(if (metaFailed || statsEpoch == null) "Conversation details unavailable" else "Loading conversation details…")
+                    } else {
+                        MirrorAvatar(
+                            name = other?.name ?: title,
+                            color = other?.color,
+                            isGroup = false,
+                            groupId = "",
+                            online = other != null && presence.contains(other.id),
+                            showPresence = true,
+                            sizeDp = 64,
+                            cornerDp = 32,
+                            photo = other?.avatar ?: conversation?.avatar,
+                            avatarSubject = peerId,
+                        )
+                    }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (meta == null && conversation == null) {
+                            InfoPendingNotice(if (metaFailed || statsEpoch == null) "Conversation details unavailable" else "Loading conversation details…")
+                        } else {
+                            Text(
+                                title,
+                                color = MirrorArt.Text,
+                                fontSize = 17.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (isGroup) {
+                                val memberWord = when {
+                                    members.size == 1 && isChannel -> "subscriber"
+                                    members.size == 1 -> "member"
+                                    isChannel -> "subscribers"
+                                    else -> "members"
+                                }
+                                Text(
+                                    "${members.size} $memberWord · $onlineCount online",
+                                    color = MirrorArt.Faint,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                )
                             } else {
                                 Text(
-                                    title,
-                                    color = MirrorArt.Text,
-                                    fontSize = 18.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    when {
+                                        other == null -> "Direct chat"
+                                        presence.contains(other.id) -> "Online now"
+                                        else -> "Offline"
+                                    },
+                                    color = MirrorArt.Faint,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
                                 )
-                                if (isGroup) {
-                                    val memberWord = when {
-                                        members.size == 1 && isChannel -> "subscriber"
-                                        members.size == 1 -> "member"
-                                        isChannel -> "subscribers"
-                                        else -> "members"
+                            }
+                            val description = meta?.description
+                            if (!description.isNullOrBlank()) {
+                                Text(
+                                    description,
+                                    color = MirrorArt.Faint,
+                                    fontSize = 12.sp,
+                                    lineHeight = 17.sp,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(top = 4.dp),
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                            Row(
+                                Modifier.padding(top = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            ) {
+                                if (isChannel) {
+                                    Row(
+                                        Modifier
+                                            .clip(CircleShape)
+                                            .background(InfoInk.AmberSoft)
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        MirrorLucideIcon("LMegaphone", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
+                                        Text(
+                                            "Announcements only",
+                                            color = MirrorArt.Accent2,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                        )
                                     }
-                                    Text(
-                                        "${members.size} $memberWord · $onlineCount online",
-                                        color = MirrorArt.Faint,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                    )
-                                } else {
-                                    Text(
-                                        when {
-                                            other == null -> "Direct chat"
-                                            presence.contains(other.id) -> "Online now"
-                                            else -> "Offline"
-                                        },
-                                        color = MirrorArt.Faint,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Medium,
-                                    )
                                 }
-                                val description = meta?.description
-                                if (!description.isNullOrBlank()) {
-                                    Text(
-                                        description,
-                                        color = MirrorArt.Faint,
-                                        fontSize = 12.sp,
-                                        lineHeight = 17.sp,
-                                        maxLines = 2,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.padding(top = 4.dp),
-                                    )
-                                }
-                                Row(
-                                    Modifier.padding(top = 8.dp),
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                ) {
-                                    if (isChannel) {
-                                        Row(
-                                            Modifier
-                                                .clip(CircleShape)
-                                                .background(InfoInk.AmberSoft)
-                                                .padding(horizontal = 8.dp, vertical = 3.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            MirrorLucideIcon("LMegaphone", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
-                                            Text(
-                                                "Announcements only",
-                                                color = MirrorArt.Accent2,
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.Bold,
-                                            )
-                                        }
-                                    }
-                                    val ttlBadge = meta?.ttlSeconds ?: 0
-                                    if (ttlBadge > 0) {
-                                        Row(
-                                            Modifier
-                                                .clip(CircleShape)
-                                                .background(InfoInk.AmberSoft)
-                                                .padding(horizontal = 8.dp, vertical = 3.dp),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            MirrorLucideIcon("LTimer", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
-                                            Text(
-                                                "Disappearing · ${infoTtlLabel(ttlBadge)}",
-                                                color = MirrorArt.Accent2,
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.Bold,
-                                            )
-                                        }
+                                val ttlBadge = meta?.ttlSeconds ?: 0
+                                if (ttlBadge > 0) {
+                                    Row(
+                                        Modifier
+                                            .clip(CircleShape)
+                                            .background(InfoInk.AmberSoft)
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                    ) {
+                                        MirrorLucideIcon("LTimer", tint = MirrorArt.Accent2, modifier = Modifier.size(12.dp))
+                                        Text(
+                                            "Disappearing · ${infoTtlLabel(ttlBadge)}",
+                                            color = MirrorArt.Accent2,
+                                            fontSize = 10.sp,
+                                            fontWeight = FontWeight.Bold,
+                                        )
                                     }
                                 }
                             }
@@ -1433,23 +1431,22 @@ internal fun MirrorRoomInfoPage(
                     }
                 }
 
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(10.dp))
 
                 // These are counts from locally readable history, not a fetch of the full conversation.
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    InfoStatTile("LImage", "PHOTOS", stats?.first, Modifier.weight(1f))
-                    InfoStatTile("LLink2", "WITH LINKS", stats?.second, Modifier.weight(1f))
-                    InfoStatTile("LPin", "PINNED", pinnedCount, Modifier.weight(1f))
+                    InfoStatTile("Loaded photos", sharedHistory?.photos?.size, Modifier.weight(1f))
+                    InfoStatTile("Loaded links", sharedHistory?.linkedMessages, Modifier.weight(1f))
+                    InfoStatTile("Pinned", pinnedCount, Modifier.weight(1f))
                 }
-                Text("Photos and messages with links are counted from the readable history loaded here.",
-                    color = BotanicalChrome.muted, fontSize = 12.sp, textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp))
                 if (pinReadFailed) {
                     app.pulse.ui.PulseRecoveryNotice(message = "The pinned count is unavailable.",
                         actionLabel = "Retry pinned count", onAction = { scope.launch { refreshPinned() } }, pinnedDark = true)
                 }
 
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(10.dp))
+                InfoSharedPhotos(sharedHistory?.photos, onOpen = { selectedPhotoId = it.id })
+                Spacer(Modifier.height(10.dp))
 
                 // actions card
                 when {
@@ -2152,27 +2149,96 @@ internal fun MirrorRoomInfoPage(
     }
 }
 
-/** One quick-stats tile (icon + big count + uppercase label). */
 @Composable
-private fun InfoStatTile(icon: String, label: String, value: Int?, modifier: Modifier = Modifier) {
+private fun InfoSharedPhotos(photos: List<Message>?, onOpen: (Message) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val canExpand = (photos?.size ?: 0) > 4
+    InfoGlassCard(Modifier.fillMaxWidth(), cornerRadius = 14.dp) {
+        Row(
+            Modifier.fillMaxWidth().then(
+                if (canExpand) Modifier.clickable(role = Role.Button, onClickLabel = if (expanded) "Collapse photos" else "Show all photos") {
+                    expanded = !expanded
+                } else Modifier,
+            ).padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Shared photos", color = BotanicalChrome.text, fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (canExpand) {
+                MirrorLucideIcon(if (expanded) "LChevronDown" else "LChevronRight",
+                    tint = BotanicalChrome.muted, modifier = Modifier.size(15.dp))
+            }
+        }
+        if (photos.isNullOrEmpty()) {
+            Text(if (photos == null) "Shared photos unavailable" else "No photos in loaded history",
+                color = BotanicalChrome.muted, fontSize = 12.sp,
+                modifier = Modifier.padding(start = 10.dp, end = 10.dp, bottom = 12.dp))
+        } else if (!expanded || !canExpand) {
+            Row(Modifier.fillMaxWidth().padding(start = 7.dp, end = 7.dp, bottom = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                photos.take(4).forEachIndexed { index, photo ->
+                    val remaining = if (index == 3 && canExpand) photos.size - index else 0
+                    InfoPhotoTile(photo, Modifier.weight(1f).height(80.dp), remaining) {
+                        if (remaining > 0) expanded = true else onOpen(photo)
+                    }
+                }
+                repeat((4 - photos.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
+            }
+        } else {
+            androidx.compose.foundation.lazy.LazyRow(
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 7.dp, end = 7.dp, bottom = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                items(photos.size, key = { photos[it].id }) { index ->
+                    val photo = photos[index]
+                    InfoPhotoTile(photo, Modifier.size(80.dp)) { onOpen(photo) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoPhotoTile(message: Message, modifier: Modifier, remaining: Int = 0, onClick: () -> Unit) {
+    val photoPolicy = app.pulse.ui.media.LocalChatPhotoDownload.current
+    val network = app.pulse.ui.media.LocalChatUnmetered.current
+    val label = if (remaining > 0) "Show $remaining more photos" else "Open shared photo"
+    Box(
+        modifier.clip(RoundedCornerShape(7.dp)).background(BotanicalChrome.field)
+            .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        MirrorLucideIcon("LImage", tint = BotanicalChrome.muted, modifier = Modifier.size(17.dp))
+        if (photoPolicy == "any" || (photoPolicy == "unmetered" && network.eligible)) {
+            key(message.id, network.revision.takeIf { photoPolicy == "unmetered" }) {
+                app.pulse.feature.chat.ReviewedChatPhoto(
+                    message, photoPolicy == "unmetered", {}, "Shared photo",
+                    androidx.compose.ui.layout.ContentScale.Crop, Modifier.fillMaxSize(),
+                )
+            }
+        }
+        if (remaining > 0) {
+            Box(Modifier.fillMaxSize().background(Color(0x9E15100E)), contentAlignment = Alignment.Center) {
+                Text("+$remaining", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun InfoStatTile(label: String, value: Int?, modifier: Modifier = Modifier) {
     Column(
         modifier.clearAndSetSemantics { contentDescription = "$label: ${value?.toString() ?: "not available"}" }
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(11.dp))
             .background(InfoInk.Glass)
-            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(16.dp))
-            .padding(horizontal = 8.dp, vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .border(1.dp, MirrorArt.Hairline, RoundedCornerShape(11.dp))
+            .padding(horizontal = 9.dp, vertical = 7.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        MirrorLucideIcon(icon, tint = MirrorArt.Accent2, modifier = Modifier.size(16.dp))
-        Text(value?.toString() ?: "—", color = MirrorArt.Text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-        Text(
-            label,
-            color = MirrorArt.Faint,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.6.sp,
-        )
+        Text(label, color = BotanicalChrome.muted, fontSize = 11.sp)
+        Text(value?.toString() ?: "—", color = BotanicalChrome.text, fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold)
     }
 }
 

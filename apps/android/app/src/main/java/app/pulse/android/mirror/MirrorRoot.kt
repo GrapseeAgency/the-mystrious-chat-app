@@ -682,8 +682,12 @@ internal fun MirrorRoot(
                             badge = 0,
                             hasPhoto = myGroup != null,
                             background = myGroup?.stories?.firstOrNull()?.background ?: "emerald",
+                            photoStory = myGroup?.stories?.lastOrNull { it.isImage },
                         ),
                     )
+                    val storyAuthorPhotos = activeConversations.asSequence().filterNot { it.isGroupish }
+                        .mapNotNull { room -> room.otherUserId?.let { subject -> room.avatar?.let { subject to it } } }
+                        .toMap()
                     for (g in otherGroups) {
                         add(
                             MirrorStoryCard(
@@ -696,6 +700,8 @@ internal fun MirrorRoot(
                                 hasPhoto = g.stories.any { it.imagePath != null },
                                 background = g.stories.firstOrNull()?.background ?: g.user?.color ?: "emerald",
                                 authorId = g.user?.id,
+                                authorPhoto = g.user?.id?.let(storyAuthorPhotos::get),
+                                photoStory = g.stories.lastOrNull { it.isImage },
                             ),
                         )
                     }

@@ -132,8 +132,7 @@ struct ChatsView: View {
                 // whole tab. The scheme pins dark on the CONTENT subtree
                 // only, so the sheets mounted on the stack keep their own
                 // environment while every list row resolves onto ember.
-                PulseSeasonalBackdrop()
-                    .ignoresSafeArea()
+                PulseChatCanvas(room: false).ignoresSafeArea()
 
                 content
                     .environment(\.colorScheme, .dark)
@@ -415,14 +414,6 @@ struct ChatsView: View {
             }
 
             if !viewModel.searching {
-                FilterChipsRow(
-                    filter: prefs.chatsFilter,
-                    unreadTotal: viewModel.unreadTotal,
-                    onSelect: { filter in
-                        PulseHaptics.tap()
-                        prefs.setChatsFilter(filter)
-                    },
-                )
                 StoriesRowView(
                     viewer: session.viewer,
                     groups: viewModel.storyGroups,
@@ -442,17 +433,23 @@ struct ChatsView: View {
                         }
                     },
                 )
-                FolderRailView(
+                InboxFilterRail(
+                    filter: prefs.chatsFilter,
+                    unreadTotal: viewModel.unreadTotal,
                     folders: viewModel.folders,
                     activeFolderId: viewModel.activeFolderId,
                     counts: viewModel.folderCounts,
+                    onSelect: { filter in
+                        PulseHaptics.tap()
+                        prefs.setChatsFilter(filter)
+                        if filter == .all { viewModel.selectFolder(nil) }
+                    },
                     onSelectFolder: { id in
                         PulseHaptics.tap()
                         viewModel.selectFolder(id)
                     },
                     onManage: {
                         PulseHaptics.tap()
-                        // Wave 6 - the real folder manager (F-FD-01…03).
                         viewModel.foldersManageOpen = true
                     },
                 )
@@ -516,6 +513,9 @@ struct ChatsView: View {
     private var mainList: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
+                rowsBlock
+                    .id(viewModel.entranceGeneration)
+
                 NoteToSelfCard(
                     exists: viewModel.selfConv != nil,
                     creating: viewModel.selfCreating,
@@ -557,9 +557,6 @@ struct ChatsView: View {
                         viewModel.archivedOpen = true
                     },
                 )
-
-                rowsBlock
-                    .id(viewModel.entranceGeneration)
 
                 if viewModel.visibleRows.isEmpty && !viewModel.activeRows.isEmpty {
                     inboxEmptyNotice(filterEmptyCopy)
@@ -947,19 +944,19 @@ private struct ChatsHeaderBar: View {
         VStack(spacing: 0) {
             // PULSE EMBER header (EMB-I): large white title left, glass
             // Circle cluster right: search, notifications and more actions.
-            HStack(spacing: 10) {
+            HStack(spacing: 4) {
                 Text("Chats")
-                    .font(.system(size: 30, weight: .bold))
+                    .font(.system(size: 24, weight: .semibold))
                     .tracking(-0.6)
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                EmberGlassCircleButton(systemImage: "magnifyingglass") {
+                EmberGlassCircleButton(systemImage: "magnifyingglass", iconSize: 15) {
                     onStartSearch()
                 }
                 .accessibilityLabel("Start searching")
 
-                EmberGlassCircleButton(systemImage: "bell") {
+                EmberGlassCircleButton(systemImage: "bell", iconSize: 15) {
                     PulseHaptics.tap()
                     onNotifications()
                 }
@@ -1027,34 +1024,14 @@ private struct ChatsHeaderBar: View {
                         Label("Appearance: \(appearanceName)", systemImage: appearanceIcon)
                     }
                 } label: {
-                    EmberGlassCircleIcon(systemImage: "ellipsis")
+                    EmberGlassCircleIcon(systemImage: "ellipsis", iconSize: 15)
                 }
                 .accessibilityLabel("More options")
             }
             .padding(.horizontal, 14)
             .padding(.top, 10)
-            .padding(.bottom, 10)
+            .padding(.bottom, 4)
 
-            // Search field - glass pill on the ember ground.
-            Button(action: onStartSearch) {
-                HStack(spacing: 10) {
-                    Image(systemName: "magnifyingglass")
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundStyle(Color.white.opacity(0.40))
-                    Text("Search chats and messages")
-                        .font(.system(size: 14))
-                        .foregroundStyle(Color.white.opacity(0.40))
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 16)
-                .frame(height: 40)
-                .background(Capsule().fill(Color.white.opacity(0.08)))
-                .overlay(Capsule().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
-            }
-            .buttonStyle(PulseButtonStyle())
-            .padding(.horizontal, 14)
-            .padding(.bottom, 10)
-            .accessibilityLabel("Start searching")
         }
     }
 
@@ -1172,16 +1149,21 @@ private struct SearchHeaderBar: View {
 
 private enum ChatRailInk {
     static var seasonal: Bool { PulseTheme.activeUiTheme.seasonalAppearance != nil }
-    static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : .black }
-    static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : .white }
+    static var selectedInk: Color { seasonal ? PulseTheme.emberChrome : .white }
+    static var selectionFill: Color { seasonal ? PulseTheme.emberGlowTop : Color.white.opacity(0.23) }
     static var quietInk: Color { seasonal ? PulseTheme.emberText.opacity(0.82) : Color.white.opacity(0.65) }
     static var quietFill: Color { PulseTheme.emberQuietFill(fallback: Color.white.opacity(0.08)) }
 }
 
-private struct FilterChipsRow: View {
+private struct InboxFilterRail: View {
     let filter: PulsePrefs.ChatsFilter
     let unreadTotal: Int
+    let folders: [WireFolder]?
+    let activeFolderId: String?
+    let counts: [String: Int]
     let onSelect: (PulsePrefs.ChatsFilter) -> Void
+    let onSelectFolder: (String?) -> Void
+    let onManage: () -> Void
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -1189,6 +1171,24 @@ private struct FilterChipsRow: View {
                 chip(.all, "All")
                 chip(.unread, "Unread")
                 chip(.groups, "Groups")
+                ForEach(folders ?? [], id: \.id) { folder in
+                    railPill(
+                        id: folder.id,
+                        icon: PulseFolderIconId.normalize(folder.emoji).symbolName,
+                        label: folder.name,
+                        count: counts[folder.id] ?? 0,
+                    )
+                }
+                Button(action: onManage) {
+                    Image(systemName: "folder.badge.plus")
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(.white)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Color.white.opacity(0.08)))
+                        .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
+                }
+                .buttonStyle(PulseButtonStyle())
+                .accessibilityLabel("Manage chat folders")
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -1196,7 +1196,7 @@ private struct FilterChipsRow: View {
     }
 
     private func chip(_ key: PulsePrefs.ChatsFilter, _ label: String) -> some View {
-        let active = filter == key
+        let active = filter == key && (key != .all || activeFolderId == nil)
         return Button {
             onSelect(key)
         } label: {
@@ -1215,8 +1215,8 @@ private struct FilterChipsRow: View {
             .font(.footnote.weight(.semibold))
             .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
             .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .frame(minHeight: 44)
+            .padding(.vertical, 5)
+            .frame(minHeight: 34)
             .contentShape(Capsule())
             .background(
                 Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
@@ -1230,6 +1230,44 @@ private struct FilterChipsRow: View {
         .accessibilityValue(key == .unread && unreadTotal > 0 ? "\(unreadTotal) unread chats" : "")
         .accessibilityAddTraits(active ? .isSelected : [])
     }
+
+    // R18 icon-id contract - the folder glyph is the registry SF Symbol for
+    // the stored icon id (stale values normalize to the default).
+    private func railPill(id: String, icon: String, label: String, count: Int) -> some View {
+        let active = activeFolderId == id
+        return Button {
+            onSelectFolder(active ? nil : id)
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 12, weight: .medium))
+                Text(label)
+                    .lineLimit(1)
+                    .frame(maxWidth: 96, alignment: .leading)
+                if count > 0 {
+                    Text(count > 99 ? "99+" : "\(count)")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(active ? ChatRailInk.selectedInk : .white)
+                        .padding(.horizontal, 4)
+                        .frame(minWidth: 15, minHeight: 15)
+                        .background(
+                            Capsule().fill(active ? Color.black.opacity(0.18) : PulseTheme.emberRed),
+                        )
+                }
+            }
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
+            .padding(.horizontal, 11)
+            .frame(minHeight: 34)
+            .background(
+                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
+            )
+            .overlay(Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1))
+        }
+        .buttonStyle(PulseButtonStyle())
+        .accessibilityLabel("Folder \(label)")
+        .accessibilityAddTraits(active ? .isSelected : [])
+    }
 }
 
 private struct StoriesRowView: View {
@@ -1241,18 +1279,19 @@ private struct StoriesRowView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     StoryRingCell(
                         name: viewer?.name ?? "You",
                         color: viewer?.color,
                         ring: myStoryGroup != nil ? .unseen : .none,
                         plus: true, // D1: "+" stays reachable even while a story is live
-                        label: "My status",
+                        label: "You",
                         onPress: {
                             onPress(myStoryGroup?.user?.id) // live → viewer; none → composer
                         },
                         photoPath: viewer?.avatar,
                         thumbnailPath: myStoryGroup.flatMap(latestImageStory),
+                        compact: true,
                     )
                     ForEach(otherGroups, id: \.user?.id) { group in
                         if let user = group.user {
@@ -1265,13 +1304,14 @@ private struct StoriesRowView: View {
                                 onPress: { onPress(user.id) },
                                 photoPath: user.avatar,
                                 thumbnailPath: latestImageStory(group),
+                                compact: true,
                             )
                         }
                     }
                 }
                 .padding(.horizontal, 12)
                 .padding(.top, 6)
-                .padding(.bottom, 10)
+                .padding(.bottom, 5)
             }
         }
     }
@@ -1290,83 +1330,6 @@ private struct StoriesRowView: View {
 
     private var otherGroups: [WireStoryGroup] {
         PulseStoryRing.others(groups)
-    }
-}
-
-private struct FolderRailView: View {
-    let folders: [WireFolder]?
-    let activeFolderId: String?
-    let counts: [String: Int]
-    let onSelectFolder: (String?) -> Void
-    let onManage: () -> Void
-
-    var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                railPill(id: nil, icon: nil, label: "All", count: 0)
-                ForEach(folders ?? [], id: \.id) { folder in
-                    railPill(
-                        id: folder.id,
-                        icon: PulseFolderIconId.normalize(folder.emoji).symbolName,
-                        label: folder.name,
-                        count: counts[folder.id] ?? 0,
-                    )
-                }
-                Button(action: onManage) {
-                    Image(systemName: "folder.badge.plus")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(.white)
-                        .frame(width: 44, height: 44)
-                        .background(Circle().fill(Color.white.opacity(0.08)))
-                        .overlay(Circle().strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
-                }
-                .buttonStyle(PulseButtonStyle())
-                .accessibilityLabel("Manage chat folders")
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 4)
-        }
-    }
-
-    // R18 icon-id contract - the folder glyph is the registry SF Symbol for
-    // the stored icon id (stale values normalize to the default).
-    private func railPill(id: String?, icon: String?, label: String, count: Int) -> some View {
-        let active = activeFolderId == id
-        return Button {
-            onSelectFolder(id)
-        } label: {
-            HStack(spacing: 6) {
-                if let icon {
-                    Image(systemName: icon)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
-                }
-                Text(label)
-                    .lineLimit(1)
-                    .frame(maxWidth: id == nil ? nil : 96, alignment: .leading)
-                if count > 0 {
-                    Text(count > 99 ? "99+" : "\(count)")
-                        .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(active ? ChatRailInk.selectedInk : .white)
-                        .padding(.horizontal, 4)
-                        .frame(minWidth: 15, minHeight: 15)
-                        .background(
-                            Capsule().fill(active ? Color.black.opacity(0.18) : PulseTheme.emberRed),
-                        )
-                }
-            }
-            .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(active ? ChatRailInk.selectedInk : ChatRailInk.quietInk)
-            .padding(.horizontal, 16)
-            .frame(height: 40)
-            .background(
-                Capsule().fill(active ? ChatRailInk.selectionFill : ChatRailInk.quietFill),
-            )
-            .overlay(Capsule().strokeBorder(active ? Color.clear : PulseTheme.emberQuietRim(fallback: Color.white.opacity(0.10)), lineWidth: 1))
-        }
-        .buttonStyle(PulseButtonStyle())
-        .accessibilityLabel(id == nil ? "All chats" : "Folder \(label)")
-        .accessibilityAddTraits(active ? .isSelected : [])
     }
 }
 
@@ -1622,7 +1585,7 @@ private struct ConversationRow: View {
 
     private var rowBody: some View {
         Button(action: onPress) {
-            HStack(alignment: .center, spacing: 12) {
+            HStack(alignment: .center, spacing: 9) {
                 avatarBlock
                 VStack(alignment: .leading, spacing: 2) {
                     titleLine
@@ -1630,8 +1593,8 @@ private struct ConversationRow: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 3)
+            .padding(.vertical, 7)
             // EMB-I - rows sit straight on the ember ground: no card fill,
             // no rim. The press overlay stays for tactile feedback.
             .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -1657,18 +1620,18 @@ private struct ConversationRow: View {
     private var avatarBlock: some View {
         ZStack {
             if !row.isGroup && row.online {
-                PresenceHalo()
+                PresenceHalo().scaleEffect(0.79)
             }
             if let level = heatLevel {
-                StreakHeatRing(level: level)
+                StreakHeatRing(level: level).scaleEffect(0.79)
             }
             RowAvatar(
                 name: row.isGroup ? row.groupTitle : (row.dmName ?? row.name),
                 colorName: row.isGroup ? nil : (row.dmColor ?? "emerald"),
                 photoPath: row.photo,
-                size: 56,
+                size: 44,
                 groupID: row.isGroup ? row.id : nil,
-                avatarShape: row.isGroup ? .squircle : .circle,
+                avatarShape: .circle,
                 showPresence: !row.isGroup,
                 online: row.online,
                 personID: row.isGroup ? nil : row.conv.members.first(where: { $0.id != viewerId })?.id,
@@ -1678,7 +1641,7 @@ private struct ConversationRow: View {
                     .transition(.scale(scale: 0.4).combined(with: .opacity))
             }
         }
-        .frame(width: 56, height: 56)
+        .frame(width: 44, height: 44)
         .animation(.pulse(.pulseBouncy, reduceMotion: reduceMotion), value: selectMode)
     }
 
