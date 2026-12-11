@@ -7,7 +7,8 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { History } from 'lucide-react'
+import { History, SmilePlus } from 'lucide-react'
+import { EmojiPicker, SmartEmoji, type EmojiManifestEntry } from '@/components/emoji'
 import {
   PulseBolt,
   PulseHeart,
@@ -17,6 +18,7 @@ import {
   STAMP_ICON_GLYPHS,
   type PulseGlyph,
 } from '@/components/ui/icons'
+import { animatedStampMotion, MOTION_STAMP_PACK, motionStampIds } from '@/components/emoji/pack'
 import { STAMP_LABELS, type StampId } from '@/lib/icon-ids'
 import { haptic } from '@/lib/pulse-settings'
 import { cn } from '@/lib/utils'
@@ -141,10 +143,13 @@ export function StickerPicker({
   open,
   onOpenChange,
   onPick,
+  onPickUnicode,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   onPick: (pick: StampPick) => void
+  /** Unicode emoji tap → insert the glyph into the composer (chat-room wires this). */
+  onPickUnicode?: (entry: EmojiManifestEntry) => void
 }) {
   const [recents, setRecents] = useState<StampPick[]>([])
   const [pack, setPack] = useState<string>(STAMP_PACKS[0].name)
@@ -174,7 +179,7 @@ export function StickerPicker({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="mx-auto max-w-[420px] rounded-t-3xl bg-white px-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-2 dark:bg-zinc-900">
         <DrawerTitle className="sr-only">Stamps</DrawerTitle>
-        <DrawerDescription className="sr-only">Pick a stamp to send it instantly</DrawerDescription>
+        <DrawerDescription className="sr-only">Pick a stamp to send it instantly, or a Unicode emoji to insert into your message</DrawerDescription>
 
         <div className="pb-2">
           {recents.length > 0 ? (
@@ -203,7 +208,43 @@ export function StickerPicker({
                   <p.badge className="size-4" aria-hidden />
                 </TabsTrigger>
               ))}
+              <TabsTrigger value="motion" aria-label="Animated stickers"
+                className="h-7 flex-1 rounded-xl px-1 data-[state=active]:bg-white dark:data-[state=active]:bg-zinc-700">
+                <PulseBolt className="size-4" aria-hidden />
+              </TabsTrigger>
+              <TabsTrigger
+                value="unicode"
+                aria-label="Unicode emoji"
+                className="h-7 flex-1 rounded-xl px-1 text-base data-[state=active]:bg-white data-[state=active]:shadow-sm dark:data-[state=active]:bg-zinc-700"
+              >
+                <SmilePlus className="size-4" aria-hidden />
+              </TabsTrigger>
             </TabsList>
+
+            <TabsContent value="motion" className="mt-0">
+              <div className="grid grid-cols-3 gap-2">
+                {Object.entries(motionStampIds).map(([stamp, id]) => (
+                  <button type="button" key={id} aria-label={`Send animated ${STAMP_LABELS[stamp as StampId]}`}
+                    className="flex min-h-20 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-800"
+                    onClick={() => onPick({ stamp: stamp as StampId, pack: MOTION_STAMP_PACK })}>
+                    <SmartEmoji id={id} alt={STAMP_LABELS[stamp as StampId]} size={57} motion={animatedStampMotion(id)} />
+                  </button>
+                ))}
+              </div>
+            </TabsContent>
+            <TabsContent value="unicode" className="mt-0">
+              <EmojiPicker
+                onSelect={(entry) => {
+                  haptic(12)
+                  if (!onPickUnicode) return
+                  onOpenChange(false)
+                  onPickUnicode(entry)
+                }}
+              />
+              <p className="mt-1.5 text-center text-[10.5px] font-medium text-zinc-400 dark:text-zinc-500">
+                Unicode emoji · tap to insert into your message
+              </p>
+            </TabsContent>
 
             <TabsContent value={activePack.name} className="mt-0">
               <div className="pulse-scroll grid max-h-[38dvh] grid-cols-3 gap-2 overflow-y-auto p-0.5 pb-1">

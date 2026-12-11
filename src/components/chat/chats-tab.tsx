@@ -13,6 +13,7 @@
 // bar) + #/calls sub-page entry preserved.
 'use client'
 
+import { AnuxeveEmojiText } from '@/components/emoji/AnuxeveEmojiText'
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -575,7 +576,7 @@ const ArtConversationRow = memo(function ArtConversationRow({
             ) : (
               <p className={cn('truncate text-[13px] text-[var(--art-dim)]', previewDeleted && 'italic')}>
                 {previewPrefix ? <span className="text-[var(--art-faint)]">{previewPrefix}</span> : null}
-                <span>{preview}</span>
+                <span><AnuxeveEmojiText text={preview} /></span>
               </p>
             )}
             {pinned ? (

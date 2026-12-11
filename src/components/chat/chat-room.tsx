@@ -177,7 +177,10 @@ import {
   type EffectOrigin,
   type MessageEffectName,
 } from '@/components/chat/message-effects'
+import { AnuxeveEmojiText, containsPackEmoji } from '@/components/emoji/AnuxeveEmojiText'
+import { animatedStampMotion, motionStampEmoji } from '@/components/emoji/pack'
 import { StickerPicker, stickerGradient, type StampPick } from '@/components/chat/sticker-picker'
+import { SmartEmoji, emojiIdForReaction, fireReactionBurstAtElement, type EmojiManifestEntry } from '@/components/emoji'
 import {
   LocationBubble,
   LocationShareSheet,
@@ -826,6 +829,8 @@ export function ChatRoom({
   const prevTopicRef = useRef<string | null>(null)
 
   const viewportRef = useRef<HTMLDivElement>(null)
+  const composerMirrorRef = useRef<HTMLDivElement>(null)
+  const showComposerArtwork = containsPackEmoji(input)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const nearBottomRef = useRef(true)
 
@@ -2585,6 +2590,37 @@ export function ChatRoom({
     onError: (err) =>
       toast.error(err instanceof Error ? err.message : 'Could not delete the phrase'),
   })
+
+  /** Unicode emoji tap (sticker drawer) → insert the glyph at the caret
+   *  when the composer is focused, else append with the quick-phrase space
+   *  rules; then autosize + refocus with the caret after the glyph. */
+  const insertEmoji = useCallback(
+    (entry: EmojiManifestEntry) => {
+      haptic(8)
+      const el = textareaRef.current
+      if (el && document.activeElement === el && el.selectionStart !== null) {
+        const start = el.selectionStart
+        const end = el.selectionEnd ?? start
+        const caret = start + entry.char.length
+        setInput((prev) => prev.slice(0, start) + entry.char + prev.slice(end))
+        requestAnimationFrame(() => {
+          autosize()
+          textareaRef.current?.focus()
+          try { textareaRef.current?.setSelectionRange(caret, caret) } catch { /* range unsupported */ }
+        })
+        return
+      }
+      setInput((prev) => {
+        if (prev.length === 0) return entry.char
+        return /\s$/.test(prev) ? prev + entry.char : `${prev}${prev.endsWith(entry.char) ? '' : ' '}${entry.char}`
+      })
+      requestAnimationFrame(() => {
+        autosize()
+        textareaRef.current?.focus()
+      })
+    },
+    [autosize],
+  )
 
   /** chip tap → drop the phrase into the composer (same rules as the emoji
    *  picker: append with a space separator, then autosize + refocus). */
@@ -5574,9 +5610,17 @@ export function ChatRoom({
               >
                 <Paperclip className="size-5" aria-hidden />
               </motion.button>
+              <div className="relative min-w-0 flex-1">
+                {showComposerArtwork && <div ref={composerMirrorRef} aria-hidden="true"
+                  className="pulse-scroll pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words px-1 py-1.5 text-[15px] leading-snug text-[color:var(--art-text)]">
+                  <AnuxeveEmojiText text={input} composer />
+                </div>}
               <textarea
                 ref={textareaRef}
                 value={input}
+                onScroll={event => {
+                  if (composerMirrorRef.current) composerMirrorRef.current.scrollTop = event.currentTarget.scrollTop
+                }}
                 rows={1}
                 aria-label="Message input"
                 placeholder="Type here"
@@ -5585,8 +5629,10 @@ export function ChatRoom({
                 onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleKeyDown}
                 onBlur={stopTyping}
-                className="pulse-scroll max-h-[120px] min-h-9 w-full flex-1 resize-none bg-transparent px-1 py-1.5 text-[15px] leading-snug text-[color:var(--art-text)] outline-none transition-[height] duration-200 ease-out placeholder:text-[color:var(--art-faint)]"
+                style={showComposerArtwork ? {color:"transparent", caretColor:"var(--art-text)"} : undefined}
+                className="pulse-scroll block max-h-[120px] min-h-9 w-full flex-1 resize-none bg-transparent px-1 py-1.5 text-[15px] leading-snug text-[color:var(--art-text)] outline-none transition-[height] duration-200 ease-out placeholder:text-[color:var(--art-faint)]"
               />
+              </div>
               {/* camera - the artboard photo button (same handler as before) */}
               <motion.button
                 type="button"
@@ -5720,7 +5766,10 @@ export function ChatRoom({
               const adding = !selected.reactions.some(
                 (g) => g.emoji === emoji && g.userIds.includes(me.id),
               )
-              if (adding) fireParticlesAt(el, 'hearts', 24)
+              if (adding) {
+                fireParticlesAt(el, 'hearts', 24)
+                fireReactionBurstAtElement(el)
+              }
               handleToggleReaction(selected.id, emoji)
               setSelected(null)
             }}
@@ -6022,7 +6071,15 @@ export function ChatRoom({
               <p className="flex items-center justify-center gap-1.5 pb-1 pt-1 text-sm font-bold text-zinc-800 dark:text-zinc-100">
                 {(() => {
                   const InfoGlyph = reactionGlyphFor(reactionInfo.emoji)
-                  return <InfoGlyph className="size-5 text-amber-700 dark:text-amber-400" aria-hidden />
+                  return (
+                    <SmartEmoji
+                      id={emojiIdForReaction(reactionInfo.emoji)}
+                      alt={REACTION_LABELS[reactionId(reactionInfo.emoji)]}
+                      size={22}
+                      motion="static"
+                      fallback={<InfoGlyph className="size-5 text-amber-700 dark:text-amber-400" aria-hidden />}
+                    />
+                  )
                 })()}
                 {(() => {
                   const group = reactionInfo.message.reactions.find((g) => g.emoji === reactionInfo.emoji)
@@ -6073,7 +6130,15 @@ export function ChatRoom({
               >
                 {(() => {
                   const ToggleGlyph = reactionGlyphFor(reactionInfo.emoji)
-                  return <ToggleGlyph className="size-4" aria-hidden />
+                  return (
+                    <SmartEmoji
+                      id={emojiIdForReaction(reactionInfo.emoji)}
+                      alt={REACTION_LABELS[reactionId(reactionInfo.emoji)]}
+                      size={18}
+                      motion="static"
+                      fallback={<ToggleGlyph className="size-4" aria-hidden />}
+                    />
+                  )
                 })()}
                 {reactionInfo.message.reactions
                   .find((g) => g.emoji === reactionInfo.emoji)
@@ -6280,7 +6345,7 @@ export function ChatRoom({
       />
 
       {/*  R19 toolkit overlays  */}
-      <StickerPicker open={stickerOpen} onOpenChange={setStickerOpen} onPick={sendSticker} />
+      <StickerPicker open={stickerOpen} onOpenChange={setStickerOpen} onPick={sendSticker} onPickUnicode={insertEmoji} />
       <LocationShareSheet
         open={locationOpen}
         onClose={() => setLocationOpen(false)}
@@ -6529,7 +6594,13 @@ function MessageActionMenu({
                       : 'hover:bg-zinc-900/[0.06] dark:hover:bg-white/[0.08]',
                   )}
                 >
-                  <ReactionGlyph className="size-5 text-amber-700 dark:text-amber-400" aria-hidden />
+                  <SmartEmoji
+                    id={emojiIdForReaction(rid)}
+                    alt={REACTION_LABELS[rid]}
+                    size={22}
+                    motion="webp"
+                    fallback={<ReactionGlyph className="size-5 text-amber-700 dark:text-amber-400" aria-hidden />}
+                  />
                 </motion.button>
               )
             })}
@@ -7088,7 +7159,7 @@ function BubbleText({
           {seg.value}
         </a>
       ) : (
-        <span key={`txt-${linkKey++}`}>{seg.value}</span>
+        <span key={`txt-${linkKey++}`}><AnuxeveEmojiText text={seg.value} /></span>
       ),
     )
   }
@@ -7142,29 +7213,29 @@ function BubbleText({
       } else if (boldDouble !== undefined || boldSingle !== undefined) {
         nodes.push(
           <strong key={`b-${key++}`} className="font-bold">
-            {boldDouble ?? boldSingle}
+            <AnuxeveEmojiText text={boldDouble ?? boldSingle ?? ''} />
           </strong>,
         )
       } else if (underline !== undefined) {
         nodes.push(
           <span key={`u-${key++}`} className="underline underline-offset-2">
-            {underline}
+            <AnuxeveEmojiText text={underline} />
           </span>,
         )
       } else if (strikeDouble !== undefined || strikeSingle !== undefined) {
         nodes.push(
           <s key={`s-${key++}`} className="opacity-80">
-            {strikeDouble ?? strikeSingle}
+            <AnuxeveEmojiText text={strikeDouble ?? strikeSingle ?? ''} />
           </s>,
         )
       } else if (spoiler !== undefined) {
         nodes.push(
           <SpoilerSpan key={`sp-${key++}`} mine={mine}>
-            {spoiler}
+            <AnuxeveEmojiText text={spoiler} />
           </SpoilerSpan>,
         )
       } else if (italic !== undefined) {
-        nodes.push(<em key={`i-${key++}`}>{italic}</em>)
+        nodes.push(<em key={`i-${key++}`}><AnuxeveEmojiText text={italic} /></em>)
       }
       last = idx + full.length
     }
@@ -7420,6 +7491,7 @@ const MessageRow = memo(function MessageRow({
   const isPoll = !deleted && message.poll !== null
   const isSticker = !deleted && !isImage && !isVoice && message.kind === 'sticker'
   const sticker = isSticker ? parseSticker(message.payload) : null
+  const animatedStamp = sticker ? motionStampEmoji(sticker.stamp, sticker.pack) : undefined
   const isLocation = !deleted && !isImage && !isVoice && message.kind === 'location'
   const loc = isLocation ? parseLocationPayload(message.payload) : null
   /** R23: red-packet + game cards render as self-contained chat cards */
@@ -7591,7 +7663,10 @@ const MessageRow = memo(function MessageRow({
           onPointerLeave={onEndLongPress}
           onDoubleClick={(e) => {
             if (interactive) {
-              if (doubleTapAddsHeart && !reducedMotion) fireParticlesAt(e.currentTarget, 'hearts', 28)
+              if (doubleTapAddsHeart && !reducedMotion) {
+                fireParticlesAt(e.currentTarget, 'hearts', 28)
+                fireReactionBurstAtElement(e.currentTarget)
+              }
               onToggleReaction(message.id, 'heart')
             }
           }}
@@ -7780,6 +7855,8 @@ const MessageRow = memo(function MessageRow({
                   />
                   <VoiceTranscriptStrip message={message} mine={mine} myId={myId} pending={pending} />
                 </>
+              ) : animatedStamp && sticker ? (
+                <SmartEmoji id={animatedStamp} alt={`Animated sticker ${sticker.stamp}`} size={96} motion={animatedStampMotion(animatedStamp)} standalone />
               ) : isSticker && sticker ? (
                 <div
                   role="img"
@@ -7816,7 +7893,7 @@ const MessageRow = memo(function MessageRow({
               ) : message.kind === 'text' && (parseMessagePayload(message.payload).effect === 'magic' || parseMessagePayload(message.payload).effect === 'explosive') ? (
                 <AnuxeveInteractiveText key={message.id + ':' + (message.editedAt ?? '')} content={message.content} mode={parseMessagePayload(message.payload).effect as 'magic'|'explosive'} mine={mine} memberNames={memberNames} />
               ) : jumbo ? (
-                <p className="text-[34px] leading-[1.2] break-words">{message.content}</p>
+                <p className="text-[34px] leading-[1.2] break-words"><AnuxeveEmojiText text={message.content} jumbo /></p>
               ) : (
                 <BubbleText content={message.content} mine={mine} memberNames={memberNames} />
               )}
@@ -7895,7 +7972,10 @@ const MessageRow = memo(function MessageRow({
                   onClick={(e) => {
                     if (!chipFiredRef.current) {
                       // R22: hearts burst from the chip when a reaction is added
-                      if (!iReacted && !reducedMotion) fireParticlesAt(e.currentTarget, 'hearts', 24)
+                      if (!iReacted && !reducedMotion) {
+                        fireParticlesAt(e.currentTarget, 'hearts', 24)
+                        fireReactionBurstAtElement(e.currentTarget)
+                      }
                       onToggleReaction(message.id, group.emoji)
                     }
                     chipFiredRef.current = false
@@ -7930,7 +8010,15 @@ const MessageRow = memo(function MessageRow({
                 >
                   {(() => {
                     const ChipGlyph = reactionGlyphFor(group.emoji)
-                    return <ChipGlyph className="size-3.5 text-[color:var(--art-accent-2)]" aria-hidden />
+                    return (
+                      <SmartEmoji
+                        id={emojiIdForReaction(group.emoji)}
+                        alt={REACTION_LABELS[reactionId(group.emoji)]}
+                        size={16}
+                        motion="static"
+                        fallback={<ChipGlyph className="size-3.5 text-[color:var(--art-accent-2)]" aria-hidden />}
+                      />
+                    )
                   })()}
                   {group.count > 1 ? (
                     <motion.span

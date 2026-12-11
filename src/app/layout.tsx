@@ -3,6 +3,7 @@ import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as SonnerToaster } from '@/components/ui/sonner'
+import { ReactionBurstOverlay } from '@/components/emoji'
 
 // R35 "Neo" identity - Space Grotesk carries the whole UI (techy,
 // geometric, unmistakably not-a-default), JetBrains Mono speaks
@@ -64,6 +65,7 @@ export default function RootLayout({
         className={`${pulseSans.variable} ${pulseMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
+        <ReactionBurstOverlay />
         <Toaster />
         <SonnerToaster position="top-center" richColors />
       </body>

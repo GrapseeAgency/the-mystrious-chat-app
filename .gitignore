@@ -83,3 +83,18 @@ xcuserdata/
 
 # Keep generated Xcode project out of diffs; project.yml is the source.
 apps/android/.kotlin/
+
+# Anuxeve Unicode emoji artwork — all of it is generated locally, never committed.
+# This repository is public. assets/raw-png/ holds Apple's copyrighted emoji artwork and
+# assets/raw-svg/ is 140 MB that `bun run emoji:restyle` rebuilds from open-source packs.
+# Committed sources: assets/emoji-manifest.json, assets/unicode-18-emoji.txt,
+# assets/apple-emoji.json, assets/renders/, assets/lottie-src/, assets/rive-src/, scripts/.
+# Regenerate locally; see docs/emoji-pipeline.md.
+/assets/raw-png/
+/assets/raw-svg/
+/public/assets/webp-128/
+/public/assets/atlases/
+/public/assets/motion/
+/public/assets/lottie/
+/public/assets/rive/
+/public/assets/emoji-manifest.json
