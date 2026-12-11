@@ -1,0 +1,226 @@
+[
+  {
+    "age": 10.5,
+    "day": 132,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      3669,
+      3669
+    ],
+    "mixed": [
+      40,
+      39
+    ],
+    "leaf": [
+      4,
+      3
+    ],
+    "unrelatedLeafWood": [
+      39,
+      36
+    ],
+    "flowers": [
+      93,
+      93
+    ]
+  },
+  {
+    "age": 12.4,
+    "day": 132,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      3742,
+      3742
+    ],
+    "mixed": [
+      40,
+      35
+    ],
+    "leaf": [
+      5,
+      4
+    ],
+    "unrelatedLeafWood": [
+      38,
+      35
+    ],
+    "flowers": [
+      65,
+      65
+    ]
+  },
+  {
+    "age": 10.5,
+    "day": 145,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      3669,
+      3669
+    ],
+    "mixed": [
+      107,
+      98
+    ],
+    "leaf": [
+      68,
+      62
+    ],
+    "unrelatedLeafWood": [
+      43,
+      39
+    ],
+    "flowers": [
+      116,
+      116
+    ]
+  },
+  {
+    "age": 12.4,
+    "day": 145,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      3742,
+      3742
+    ],
+    "mixed": [
+      127,
+      108
+    ],
+    "leaf": [
+      64,
+      60
+    ],
+    "unrelatedLeafWood": [
+      44,
+      39
+    ],
+    "flowers": [
+      72,
+      72
+    ]
+  },
+  {
+    "age": 10.5,
+    "day": 159,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      2875,
+      2875
+    ],
+    "mixed": [
+      132,
+      114
+    ],
+    "leaf": [
+      93,
+      96
+    ],
+    "unrelatedLeafWood": [
+      42,
+      39
+    ],
+    "flowers": [
+      77,
+      77
+    ]
+  },
+  {
+    "age": 12.4,
+    "day": 159,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      2948,
+      2948
+    ],
+    "mixed": [
+      141,
+      121
+    ],
+    "leaf": [
+      88,
+      83
+    ],
+    "unrelatedLeafWood": [
+      42,
+      43
+    ],
+    "flowers": [
+      48,
+      48
+    ]
+  },
+  {
+    "age": 10.5,
+    "day": 165,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      856,
+      856
+    ],
+    "mixed": [
+      22,
+      20
+    ],
+    "leaf": [
+      99,
+      95
+    ],
+    "unrelatedLeafWood": [
+      41,
+      41
+    ],
+    "flowers": [
+      10,
+      10
+    ]
+  },
+  {
+    "age": 12.4,
+    "day": 165,
+    "leafCount": [
+      446,
+      446
+    ],
+    "flowerCount": [
+      891,
+      891
+    ],
+    "mixed": [
+      30,
+      27
+    ],
+    "leaf": [
+      83,
+      80
+    ],
+    "unrelatedLeafWood": [
+      45,
+      42
+    ],
+    "flowers": [
+      7,
+      7
+    ]
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "sample_phase": "leaf-out",
+  "wood": 398,
+  "flowers": 0,
+  "leaves": 1660,
+  "woody_parent_links": 397,
+  "parent_child_branch_surfaces_without_detected_intersection": [],
+  "basal_graft_vertex_group_counts": {
+    "Rootstock bark surface": 33,
+    "Scion bark surface": 99,
+    "Established graft union": 11
+  },
+  "flower_lamina_bvh": {
+    "evaluated_meshes": 0,
+    "aabb_candidate_pairs": 0,
+    "detected_pair_crossings": 0,
+    "distinct_objects_involved": 0,
+    "some_crossings": []
+  },
+  "leaf_lamina_bvh": {
+    "evaluated_meshes": 1660,
+    "aabb_candidate_pairs": 448,
+    "detected_pair_crossings": 124,
+    "distinct_objects_involved": 206,
+    "some_crossings": [
+      [
+        "B01.4.3.S1:L06:Y12",
+        "B01.4.3.S1:L04:Y12",
+        20
+      ],
+      [
+        "B01.4.3:L02:Y12",
+        "B01.4.3.S2:L03:Y12",
+        17
+      ],
+      [
+        "B01.4.1.S2:L06:Y12",
+        "B01.4.1.S2:L04:Y12",
+        21
+      ],
+      [
+        "B01.4:L01:Y12",
+        "B01.A2.L3:L04:Y12",
+        1
+      ],
+      [
+        "B01.3.1.S1:L05:Y12",
+        "B01.3.1:L01:Y12",
+        18
+      ],
+      [
+        "B01.3.1:L01:Y12",
+        "B01.3.1.S1:L01:Y12",
+        13
+      ],
+      [
+        "B01.A2:L03:Y12",
+        "B01.2.3.S1:L03:Y12",
+        10
+      ],
+      [
+        "B01.A2.L4:L03:Y12",
+        "B01.A2.L2:L03:Y12",
+        15
+      ],
+      [
+        "B05.4.1.S1:L02:Y12",
+        "B05.4.1.S1:L04:Y12",
+        32
+      ],
+      [
+        "B05.4.1.S1:L04:Y12",
+        "B05.4.1:L01:Y12",
+        4
+      ],
+      [
+        "B05.4:L02:Y12",
+        "B05.4.1.S1:L01:Y12",
+        17
+      ],
+      [
+        "B01.1.2.S1:L03:Y12",
+        "B01.1.2.S1:L01:Y12",
+        23
+      ]
+    ]
+  },
+  "scope": "Evaluated static pose; Blender BVH may miss coplanar cases. Tube cross at parent-child fork is expected (does not alone prove visually smooth fused junctions). No continuous seasonal or wind clearance claim."
+}
