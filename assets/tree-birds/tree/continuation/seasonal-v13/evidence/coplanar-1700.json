@@ -1,0 +1,24 @@
+{
+  "day": 1700,
+  "leafCount": 2620,
+  "leafBoundsCandidates": 1744,
+  "triangleCandidates": 0,
+  "detectedCoplanarOrNearContactPairs": [],
+  "toleranceM": 1e-06,
+  "parallelNormalTolerance": 1e-06,
+  "degenerateTriangleCount": 0,
+  "primitiveRegression": {
+    "coincident": true,
+    "shifted-disjoint": false,
+    "separate-planes": false,
+    "partial": true,
+    "shared-edge": true,
+    "tunneling": {
+      "0": false,
+      "0.25": true,
+      "0.5": false,
+      "1": false
+    }
+  },
+  "scope": "static coplanar/near-coplanar lamina supplement only; excludes continuous motion, clearance margins, petiole/bark/bird contacts"
+}

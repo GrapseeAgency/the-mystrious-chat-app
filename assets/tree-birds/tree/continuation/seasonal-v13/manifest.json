@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "checkpoint": "v13 dated editable seasonal research, not production acceptance",
+  "dates": {
+    "1700": {
+      "rawSHA256": "8316b0f4fd1fd2e4e3aeeb3b84a75551243831949ae692b8e69cecc5bd302bbf",
+      "gzipSHA256": "0bd07a2f503644c4a8cabc7f225c4a70e83d805a0592d20442c55a5f71197f06",
+      "parts": [
+        {
+          "file": "pose-1700.json.gz.part000",
+          "bytes": 700000,
+          "sha256": "4fa3a911c1d47f2e2144362d64faebe8e6ccecdda45f3a6c771701c5b1ec23da"
+        },
+        {
+          "file": "pose-1700.json.gz.part001",
+          "bytes": 700000,
+          "sha256": "33e5c9789b02d951807350f34dfb35f96665d97e4a594be22db29296ae2f8820"
+        },
+        {
+          "file": "pose-1700.json.gz.part002",
+          "bytes": 700000,
+          "sha256": "6ed2b29f99b8a43cb867db8a5d7472ef59a0d091af220a506c149878e3ae31bb"
+        },
+        {
+          "file": "pose-1700.json.gz.part003",
+          "bytes": 700000,
+          "sha256": "7c443730b9f5988c07e3bf23d93a247e28beea0ae973bde25b1c854bf0ea9d7b"
+        },
+        {
+          "file": "pose-1700.json.gz.part004",
+          "bytes": 700000,
+          "sha256": "3f7d11795a8dc066c8cfb2cc94b1aa4d8b388c865b19b9ac315715a95e42a77e"
+        },
+        {
+          "file": "pose-1700.json.gz.part005",
+          "bytes": 700000,
+          "sha256": "166fae29a289f2753c3aaec6a4e51e710bb1f0382a36a86b94f816f2ec1fd627"
+        },
+        {
+          "file": "pose-1700.json.gz.part006",
+          "bytes": 700000,
+          "sha256": "8c6f17d6d8876eb288a1fbcab7220e0f458f7494ba3c2b7b611542f2d85f2b3b"
+        },
+        {
+          "file": "pose-1700.json.gz.part007",
+          "bytes": 700000,
+          "sha256": "50d437ecf445469aed2fb93e43ddd46689b5285745b09005c690ddb122409479"
+        },
+        {
+          "file": "pose-1700.json.gz.part008",
+          "bytes": 257200,
+          "sha256": "6a082d8c65c7f282ab8a9a1e8485e38c3c0aaf77a9813569c60d6f963a05fa85"
+        }
+      ]
+    },
+    "1777": {
+      "rawSHA256": "5852df19e86164a5154a8258b5019e33842c7e5980ba8f28159673649efb54ba",
+      "gzipSHA256": "97001bf29465c0bd4d2a672081d3a849f8fa2ec85c6638ec2e25e20a1f3f5a33",
+      "parts": [
+        {
+          "file": "pose-1777.json.gz.part000",
+          "bytes": 700000,
+          "sha256": "8dbdf40940a6c54830543ab836d35836886b859a36d4c4be0b136b63399009ad"
+        },
+        {
+          "file": "pose-1777.json.gz.part001",
+          "bytes": 700000,
+          "sha256": "ee22ba278b9ac1150978e33615c3eaca83d5b061909d082e20254cb4cecb1e09"
+        },
+        {
+          "file": "pose-1777.json.gz.part002",
+          "bytes": 700000,
+          "sha256": "98fcfc719c2923cea677aff12235bd060386550266153f514e3a38208dbfa018"
+        },
+        {
+          "file": "pose-1777.json.gz.part003",
+          "bytes": 700000,
+          "sha256": "fc99f729b7cb80744957e8dae709b46d7d321552e883019fa7011134255c757d"
+        },
+        {
+          "file": "pose-1777.json.gz.part004",
+          "bytes": 700000,
+          "sha256": "874bf5d16bee91e09cd26e021a8217fb46b8553f89c9980efab9355fc8baae76"
+        },
+        {
+          "file": "pose-1777.json.gz.part005",
+          "bytes": 700000,
+          "sha256": "511375d0f6ba2bd62f22bf5c3d3415043a5841c0adaade67b3a290759ed44de6"
+        },
+        {
+          "file": "pose-1777.json.gz.part006",
+          "bytes": 700000,
+          "sha256": "7e54749d174542ef015bb3d6aed3c11fb0e7d4a7bb149fe45cef56bbf49cbe55"
+        },
+        {
+          "file": "pose-1777.json.gz.part007",
+          "bytes": 700000,
+          "sha256": "d67f1bb0b6c5ce3713ef5551cc7c7d3123c66b71d6eced03c9e322f46a495f26"
+        },
+        {
+          "file": "pose-1777.json.gz.part008",
+          "bytes": 700000,
+          "sha256": "635506d5a4bcd29ebe5c5a8aa689a2618c0b3d5b4802b8fd039d4448521cd8e4"
+        },
+        {
+          "file": "pose-1777.json.gz.part009",
+          "bytes": 75407,
+          "sha256": "9c818a6f5ee644c57c9dd095e141ebd6d264934d6a9b428597ada6e5768e81d0"
+        }
+      ]
+    },
+    "1793": {
+      "rawSHA256": "c5a0423099302709b017695a19b80ef31eee866aacc22d46c854640de68d369f",
+      "gzipSHA256": "7dc096c4e75735fe2d38c4fb92b1892338575a5e677e39db46dd8215b6709eb7",
+      "parts": [
+        {
+          "file": "pose-1793.json.gz.part000",
+          "bytes": 700000,
+          "sha256": "a4ac1f790dfb1fdb9b5d8401b8acafdde81d3d4947ac6e657ee6f155e4341086"
+        },
+        {
+          "file": "pose-1793.json.gz.part001",
+          "bytes": 700000,
+          "sha256": "32988faaeb70dfd5aa52dc1c63d348703a92441917dce1396d30bbfd194f54ab"
+        },
+        {
+          "file": "pose-1793.json.gz.part002",
+          "bytes": 700000,
+          "sha256": "d9a5943d549bcf9404c44f4b94d798b08be415890ed3d739b56c530c0cb3716a"
+        },
+        {
+          "file": "pose-1793.json.gz.part003",
+          "bytes": 700000,
+          "sha256": "506652ad072402fcf61ef5e4e0c7f9a363aa18c1b1340f0a4ca69555ffb5a9ac"
+        },
+        {
+          "file": "pose-1793.json.gz.part004",
+          "bytes": 700000,
+          "sha256": "b3418776f0babf33a4435636a51876b82bb7b4cd739bb9728a23fd313ace2e17"
+        },
+        {
+          "file": "pose-1793.json.gz.part005",
+          "bytes": 700000,
+          "sha256": "0c9961cd5f737d69f31a0fd202f985aee1b46abe10eae551bf057c56e9a3fbe2"
+        },
+        {
+          "file": "pose-1793.json.gz.part006",
+          "bytes": 700000,
+          "sha256": "edfc7260688af1c859b461698bab5dff401b0ae76ccdf5613edd7be4f9cd9390"
+        },
+        {
+          "file": "pose-1793.json.gz.part007",
+          "bytes": 700000,
+          "sha256": "aed02b02f33657f9ad787c667f69dc3e7aa9dc2fe7e473a7792d84f555f7fd82"
+        },
+        {
+          "file": "pose-1793.json.gz.part008",
+          "bytes": 700000,
+          "sha256": "2d122d84d81621a44746c820a1a7bb264a1b15c14d9e2f1521a293f73da64bc5"
+        },
+        {
+          "file": "pose-1793.json.gz.part009",
+          "bytes": 349321,
+          "sha256": "535db98ad897700f33c0726b08df34b51f1cde6ec2cf6ebd60903c4fbb1ae279"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "../../Original-Garden-Stage.blend": "e5124654a65d34f98d7a03f1c5fc3b215a0f9cb9c52773903d5a2ebe87a7c0d2",
+    "../../source/geometry_tools.py": "581cf1d83ddb645024862baf521a44a762f2a102558863fe5b97377f2ae9cb17"
+  },
+  "sourceFiles": {
+    "apply_stations.py": "839f34620b4ec74f46ad189f1f88f90f5ce1d158712cd0bb9e33635145a98a34",
+    "seasonal_cohorts.py": "ee11899b58b59b48a7554cf7d9e3233ef60190513c889df91f722d7ce15b4617",
+    "author_snapshot.py": "7de66bbe24f7ac0a24b63306b801baa5d0eddbc94e3d902baa9cc33712a76a37",
+    "extended-station-policy.json": "c6a1900cc7e3725a611ba745028deae7591f99e99f4f6bf0035009d4599a3ea0",
+    "audit_cohorts.py": "3468a425417dc5aa4c261ee20a9d2328244e5b251adb1b0abb48b528784f87ad",
+    "shared-policy.json": "23a66c7137a4891e9f4d04229ec6e7aa6484bb2e0fa3e6972b1ab25b2dd52ab1",
+    "station_policy.py": "18981d17328e08200df8443939c39a56ff82a0c818182d602f4955561fa91926",
+    "check_snapshot_lamina.py": "3d6d3406f254a27e695d3a314a5c516c2a2e7a7db6cad4b2b61c5cde27f7ad3e",
+    "check_coplanar_lamina.py": "72e03a9f481a39ed537fbe2353cc73d590e38eb653c268d146f2287983fb1acf"
+  }
+}

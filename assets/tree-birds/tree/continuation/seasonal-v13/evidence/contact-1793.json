@@ -1,0 +1,8 @@
+{
+  "day": 1793,
+  "positive_leaf_blades": 3400,
+  "all_blade_pairs": 5778300,
+  "overlapping_bounds": 3353,
+  "detected_lamina_crossings": [],
+  "scope": "static evaluated membrane triangles only; no continuous animation or bark/bird/stem contact proof"
+}
