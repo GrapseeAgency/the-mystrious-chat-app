@@ -1,0 +1,12 @@
+{
+  "status": "identical geometry, attachment transforms, shape weights and camera at five fixed dates",
+  "object_count": 1648,
+  "base_shapes_sha256": "4e9255e3d7f70cc68bc4f8f9ed2923fe6b5a7fdd378d49d0b760a0c65db30fda",
+  "day_rest_sha256": {
+    "0": "7aafc3d7fb7327d0fb4db2917003e8d2a45a43c281e19142144e146ae8f6b408",
+    "156": "bb99c411c0444a3261c77f049864ee7698215b06f7a568c4d2c231f968aa8602",
+    "335": "94fe9bab9fcc39d7dc0c2ef9fbdd5c247890aea2d98e3448718ee3adf54832f1",
+    "515": "81cff2e9fd6d74e56ee07f2bdbbd46c1d8a8417fcfa3c168c79af5713650031e",
+    "720": "3d54130b5ad2ebb60f2eb7e85036138f8de85cd4a57d4b51816c679260234627"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "method": "Native primary-sample tissue AOV. Same fixed camera, optics, lighting, time, physical units and facial material recipe for both. Green channel >127/255 and greater than red/blue; current living lamina/petioles/veins only, no dead litter. A 2-D view, not 3-D foliage density or naturalness. Measured from both final independently fitted native scenes.",
+  "studies": {
+    "previous": {
+      "nativePixelSize": [
+        606,
+        505
+      ],
+      "rootPixelXY": [
+        357.5883804034244,
+        403.74148612911904
+      ],
+      "thresholdOnRawPNG": 127,
+      "highConfidenceVisibleLeafPixels": 7684,
+      "greenLeafBearing15cmCellsAtLeast8Px": 34,
+      "projectedLeafPixelsGreater30cmLeftOfCollar": 1606,
+      "projectedLeafPixelsGreater30cmRightOfCollar": 0,
+      "horizontalMedianDistanceM": 0.09972703074934558,
+      "horizInner90percentSpanM": [
+        -0.9637548174354729,
+        0.1569547535216228
+      ]
+    },
+    "ramified": {
+      "nativePixelSize": [
+        606,
+        505
+      ],
+      "rootPixelXY": [
+        357.5883804034244,
+        403.74148612911904
+      ],
+      "thresholdOnRawPNG": 127,
+      "highConfidenceVisibleLeafPixels": 8302,
+      "greenLeafBearing15cmCellsAtLeast8Px": 39,
+      "projectedLeafPixelsGreater30cmLeftOfCollar": 888,
+      "projectedLeafPixelsGreater30cmRightOfCollar": 1768,
+      "horizontalMedianDistanceM": 0.21025646760048944,
+      "horizInner90percentSpanM": [
+        -0.5393158735410835,
+        0.45263132117838856
+      ]
+    }
+  }
+}

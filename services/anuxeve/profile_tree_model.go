@@ -104,6 +104,13 @@ func (t profileTreeState) validate() error {
 // Frame rates do not advance simulation. One day closes once on the server; only bounded,
 // first-commit activity categories, the previous organism and explicit scene season enter it.
 func (t *profileTreeState) advance(key []byte, season string, in profileTreeInput) error {
+	return t.advanceWithEligibleBudPreference(key, season, in, -1, -1)
+}
+
+// A deterministic preferred site can change only the ordering of otherwise eligible buds.
+// All ordinary serving, snapshots and historical replays pass no preference. No new budget,
+// clock, input, feature flag, persistence format, or running model is introduced here.
+func (t *profileTreeState) advanceWithEligibleBudPreference(key []byte, season string, in profileTreeInput, preferredParent, preferredSite int) error {
 	if !profileTreeSeason(season) || len(key) < 16 || in.Stories < 0 || in.Stories > 8 || in.Friends < 0 || in.Friends > 8 || in.Messages < 0 || in.Messages > 8 || in.Posts < 0 || in.Posts > 8 {
 		return errors.New("invalid growth input")
 	}
@@ -149,6 +156,9 @@ func (t *profileTreeState) advance(key []byte, season string, in profileTreeInpu
 				score := int64(age)*32 + int64(profileTreeU(key, "bud-opportunity", i, k)%17)
 				if k == 0 {
 					score += 80
+				}
+				if i == preferredParent && k == preferredSite {
+					score += 1 << 58
 				}
 				if score > best {
 					best, winner, site = score, i, k

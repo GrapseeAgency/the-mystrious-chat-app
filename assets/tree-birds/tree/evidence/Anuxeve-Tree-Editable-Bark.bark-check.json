@@ -1,0 +1,33 @@
+{
+  "scope": "synthetic ramified lineage; visual cortex response only",
+  "editable_woody_supports": 164,
+  "editable_leaf_objects": 1064,
+  "fixed_geometry": true,
+  "checkpoints": [
+    {
+      "day": 0,
+      "collar_radius_m": 0.000315435987431556,
+      "relief_strength": 0.0
+    },
+    {
+      "day": 156,
+      "collar_radius_m": 0.0035180801060050726,
+      "relief_strength": 0.1334582418203354
+    },
+    {
+      "day": 335,
+      "collar_radius_m": 0.005186248105019331,
+      "relief_strength": 0.22187115252017975
+    },
+    {
+      "day": 515,
+      "collar_radius_m": 0.006605175789445639,
+      "relief_strength": 0.2970743179321289
+    },
+    {
+      "day": 720,
+      "collar_radius_m": 0.009052755311131477,
+      "relief_strength": 0.426796019077301
+    }
+  ]
+}

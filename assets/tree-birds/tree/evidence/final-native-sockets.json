@@ -1,0 +1,55 @@
+{
+  "source": "6e044b41a9483319b2dc3e45644405c0bc73a65882ad8f621fa797c90fc5f844",
+  "localBudCue": "e2f670b92b2a2b06331591e4d0ba0cca611153a4500c6f5648cb0cf0d5755c41",
+  "timeSamples": 125,
+  "positiveWoodPoseChecks": 10680,
+  "sourceBaseMaxErrorM": 5.3841043633968654e-08,
+  "sourceEndMaxErrorM": 5.426491379560036e-08,
+  "exactThroughJointRingPairs": 4616,
+  "maxDistanceBetweenMatchingNativeJunctionVerticesM": 9.560859655615769e-08,
+  "positiveBladeSockets": 15384,
+  "bladeBaseToNativeMatrixOriginMaxM": 0.0,
+  "maxFoundPetioleOutsideBarkM": 0.0,
+  "minInsetBehindActualBarkM": 8.93563515290535e-09,
+  "maxInsetBehindActualBarkM": 7.042473834876183e-05,
+  "positiveBudWoodSameIDChecks": 10555,
+  "cameraDelta": 0.0,
+  "landmarkCounts": {
+    "0": {
+      "positiveWood": 1,
+      "registeredBuds": 1,
+      "positiveLeafArea": 0
+    },
+    "14": {
+      "positiveWood": 5,
+      "registeredBuds": 13,
+      "positiveLeafArea": 8
+    },
+    "156": {
+      "positiveWood": 38,
+      "registeredBuds": 115,
+      "positiveLeafArea": 74
+    },
+    "335": {
+      "positiveWood": 77,
+      "registeredBuds": 229,
+      "positiveLeafArea": 152
+    },
+    "515": {
+      "positiveWood": 116,
+      "registeredBuds": 328,
+      "positiveLeafArea": 230
+    },
+    "719": {
+      "positiveWood": 163,
+      "registeredBuds": 417,
+      "positiveLeafArea": 324
+    },
+    "720": {
+      "positiveWood": 163,
+      "registeredBuds": 420,
+      "positiveLeafArea": 324
+    }
+  },
+  "limits": "Source lengths and endpoints, optical-skin C0 ring coincidence and physical base insertion only. This is not C1 welding, observed botanical calibre, load, collision acceptance, ownership, or device performance."
+}
