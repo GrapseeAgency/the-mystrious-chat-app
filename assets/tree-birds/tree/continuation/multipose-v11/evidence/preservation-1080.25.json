@@ -1,0 +1,25 @@
+{
+  "organCount": 2168,
+  "changedLeafIDs": [
+    "3a100200d7cc10d75875f6e8",
+    "1c244eae06806526f2bb0d77",
+    "8fa39af5fc7d36c620f53766",
+    "6b3e05d2a9fc8b76b81cdd2b",
+    "81abeea3ac743752a728e35a",
+    "e0b207bbe73508e9667f5f63",
+    "62f4410bc92582814f00dd56",
+    "4d87dc032471971c08043637",
+    "4dcec0f6c8e7e2cba7049d2c",
+    "77f1290dcb52cbdc79df5bfd",
+    "6edc109945eedf18812ef5ce",
+    "f412edd8405983dbdedb60f9",
+    "5b6aa489f1ae278795168301",
+    "9e56d5d0302fdeff5b41718a",
+    "25a012c25c69943f0d217fcf",
+    "4ac776c8237dd00c69ae0688"
+  ],
+  "allWoodGeometryIdentical": true,
+  "allAttachmentsScalesIDsIdentical": true,
+  "allOtherEvaluatedLeafGeometryIdentical": true,
+  "maxStalkBaseCenterDeltaM": 2.2247786310271853e-16
+}

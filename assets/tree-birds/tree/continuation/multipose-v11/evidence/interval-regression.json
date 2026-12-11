@@ -1,0 +1,76 @@
+{
+  "status": "REGRESSION_ONLY_NOT_CONTINUOUS_CLEARANCE",
+  "synthetic": {
+    "interval": [
+      0,
+      1
+    ],
+    "motion": "moving triangle z=-1+4t; linear vertex motion, identical XY footprints",
+    "fixed": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "observations": [
+      {
+        "t": 0.0,
+        "z": -1.0,
+        "analyticContact": false,
+        "bvhContact": false
+      },
+      {
+        "t": 0.25,
+        "z": 0.0,
+        "analyticContact": true,
+        "bvhContact": false
+      },
+      {
+        "t": 0.5,
+        "z": 1.0,
+        "analyticContact": false,
+        "bvhContact": false
+      },
+      {
+        "t": 1.0,
+        "z": 3.0,
+        "analyticContact": false,
+        "bvhContact": false
+      }
+    ],
+    "exactContactTime": 0.25,
+    "endpointsAndMidpointMiss": true
+  },
+  "actualPair": {
+    "day": 1079,
+    "ids": [
+      "e252af572df833dfc49e4b1e",
+      "6b3e05d2a9fc8b76b81cdd2b"
+    ],
+    "beforeTriangleContacts": 5,
+    "afterTriangleContacts": 0
+  },
+  "hashes": {
+    "shared-policy.json": "87cfbad1a86a963d7b3f5b1ecda9d43692d5724c3480ed1031d33d9b1690602a",
+    "baseline-v10-policy.json": "93b2a60eb90fec68226c29031bff0d590f58448eec59799027c8b0b1b537984d",
+    "day-1079/state.npz": "8e2448b146d9b5a282323a47f6c5d6a5d0423c3de1bdb13b3818d9310e404531",
+    "day-1079/contact-baseline.json": "c126774f8aa8ed45c1f5f35a65cabcd6ac64742240ca09358d31ae06dab5333d"
+  },
+  "limits": [
+    "No swept verification of all actual leaves",
+    "Actual tree poses are date-regenerated; linear vertex interpolation is not certified runtime quaternion, growth, flex or gust motion",
+    "Seasonal cohort clearance remains separate and failing",
+    "No native Profile acceptance"
+  ]
+}
