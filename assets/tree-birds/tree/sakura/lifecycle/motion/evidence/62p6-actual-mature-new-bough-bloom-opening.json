@@ -1,0 +1,287 @@
+{
+  "accepted": true,
+  "target": "B03.YC1.YG1:F03:Y62.1",
+  "stage_sample_angles": [
+    28,
+    0.23
+  ],
+  "holdout_actual_blender_deviation_m": [
+    2.4755668231600746e-07,
+    2.4755668231600746e-07,
+    2.4755668231600746e-07,
+    2.4755668231600746e-07,
+    2.4755668231600746e-07
+  ],
+  "holdouts_normalized": [
+    0.079,
+    0.318,
+    0.509,
+    0.762,
+    0.937
+  ],
+  "intervals": [
+    {
+      "time": [
+        0.0,
+        0.2
+      ],
+      "checked": 51,
+      "cert_disjoint_broad": 67840,
+      "explicit_hits": [],
+      "unresolved": []
+    },
+    {
+      "time": [
+        0.2,
+        0.4
+      ],
+      "checked": 37,
+      "cert_disjoint_broad": 67840,
+      "explicit_hits": [],
+      "unresolved": []
+    },
+    {
+      "time": [
+        0.4,
+        0.6
+      ],
+      "checked": 39,
+      "cert_disjoint_broad": 67840,
+      "explicit_hits": [],
+      "unresolved": []
+    },
+    {
+      "time": [
+        0.6,
+        0.8
+      ],
+      "checked": 38,
+      "cert_disjoint_broad": 95359,
+      "explicit_hits": [],
+      "unresolved": []
+    },
+    {
+      "time": [
+        0.8,
+        1.0
+      ],
+      "checked": 43,
+      "cert_disjoint_broad": 96157,
+      "explicit_hits": [],
+      "unresolved": []
+    }
+  ],
+  "neighbor_meshes": 27,
+  "excluded_intentional_attached": [
+    "B03.YC1.YG1:F03:Y62.1",
+    "B03.YC1.YG1:F03:Y62.1.calyx",
+    "B03.YC1.YG1:F03:Y62.1.pedicel",
+    "B03.YC1.YG1:F03:Y62.1.stamens"
+  ],
+  "rejected": [
+    [
+      56,
+      0.0,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1",
+          "self-petal-0-4"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [
+          "self-petal-0-1"
+        ],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      56,
+      -0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1",
+          "self-petal-0-4",
+          "self-petal-1-2"
+        ],
+        "0.318": [
+          "self-petal-0-1",
+          "self-petal-1-2"
+        ],
+        "0.509": [
+          "self-petal-0-1"
+        ],
+        "0.762": [
+          "self-petal-0-1"
+        ],
+        "0.937": [
+          "self-petal-0-1"
+        ]
+      }
+    ],
+    [
+      56,
+      0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      44,
+      0.0,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      44,
+      -0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1",
+          "self-petal-1-2"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [
+          "self-petal-0-1"
+        ],
+        "0.762": [
+          "self-petal-0-1"
+        ],
+        "0.937": [
+          "self-petal-0-1"
+        ]
+      }
+    ],
+    [
+      44,
+      0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [],
+        "0.509": [],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      36,
+      0.0,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      36,
+      -0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1",
+          "self-petal-1-2"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [
+          "self-petal-0-1"
+        ],
+        "0.762": [
+          "self-petal-0-1"
+        ],
+        "0.937": [
+          "self-petal-0-1"
+        ]
+      }
+    ],
+    [
+      36,
+      0.23,
+      "interval collisions or unresolved",
+      [
+        [
+          [
+            0.0,
+            0.2
+          ],
+          1,
+          0
+        ]
+      ]
+    ],
+    [
+      28,
+      0.0,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [],
+        "0.509": [],
+        "0.762": [],
+        "0.937": []
+      }
+    ],
+    [
+      28,
+      -0.23,
+      "holdout collision",
+      {
+        "0.079": [
+          "self-petal-0-1"
+        ],
+        "0.318": [
+          "self-petal-0-1"
+        ],
+        "0.509": [
+          "self-petal-0-1"
+        ],
+        "0.762": [
+          "self-petal-0-1"
+        ],
+        "0.937": [
+          "self-petal-0-1"
+        ]
+      }
+    ]
+  ],
+  "scope": "Exact local representative organ motion with independently bounded stationary neighboring evaluated surfaces and stationary parent; not moving-neighbor, whole-tree wind, or deployed app."
+}

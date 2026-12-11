@@ -1,0 +1,8 @@
+{
+  "checked_candidate_pairs": 4127,
+  "new_objects": 1291,
+  "intended_joins": 1149,
+  "roots_with_no_detected_owner_contact": [],
+  "unresolved_foreign_or_distal_pairs": [],
+  "scope": "Exact static evaluated surfaces; scoped to new objects. Coplanar misses possible. No between-age or wind claim."
+}

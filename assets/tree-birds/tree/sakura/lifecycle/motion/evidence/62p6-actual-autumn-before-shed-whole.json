@@ -1,0 +1,23 @@
+{
+  "scope": "whole",
+  "pixel_border_xyxy": null,
+  "actual_camera_m": [
+    6.800000190734863,
+    -12.199999809265137,
+    5.0
+  ],
+  "exact_camera_rotation": [
+    1.3469345569610596,
+    -3.2752414114156636e-08,
+    0.5084894299507141
+  ],
+  "orthographic_scale_m": 5.550000190734863,
+  "full_raster_resolution": 620,
+  "samples": 24,
+  "geometry": {
+    "01 Woody organs": 1503,
+    "03 Single flowers": 0,
+    "04 Alternate blades": 7328
+  },
+  "source_scene": "62p6-actual-autumn-pigment-then-release.blend"
+}

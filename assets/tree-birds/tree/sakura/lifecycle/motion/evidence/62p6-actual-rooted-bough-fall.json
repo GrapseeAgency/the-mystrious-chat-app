@@ -1,0 +1,24 @@
+{
+  "accepted": true,
+  "leaf": "B02.YC1.YG7.YQ2:L03:Y62",
+  "original_owner": "B02.YC1.YG7.YQ2",
+  "narrow_tests": 4339,
+  "broadphase_separations": 185669,
+  "actual_blender_subframe_errors_m": [
+    2.384185791015625e-07,
+    2.9200193199910854e-07,
+    2.9200193199910854e-07,
+    2.384185791015625e-07,
+    2.9200193199910854e-07
+  ],
+  "checked_holdouts": [
+    0.057,
+    0.194,
+    0.381,
+    0.578,
+    0.861
+  ],
+  "owner_join_exception": "proximal sleeve geometry only on initial release interval",
+  "source_body_passive_model": "Own real petiole root initially anchored, damped fall with separate flicker/flutter, stage duration 1.04 synthetic seconds, key mesh positions and piecewise linear trajectory explicitly defined",
+  "scope": "One leaf and petiole at release among fixed actual neighbors; no whole-tree wind, ground landing, or locale calibration."
+}

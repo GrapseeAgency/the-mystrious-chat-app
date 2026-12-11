@@ -1,0 +1,51 @@
+{
+  "phase": "autumn pigment transition",
+  "material_ids": [
+    "Young Yoshino foliage"
+  ],
+  "blade_geometry_sha256": "13018bdbcd7d8b8b2a16ce5149ab7e5e6a84e19bb28ede25890a9ffdaaa371b9",
+  "keyframes": [
+    [
+      1,
+      0.0
+    ],
+    [
+      24,
+      0.18
+    ],
+    [
+      55,
+      0.52
+    ],
+    [
+      83,
+      0.76
+    ],
+    [
+      100,
+      0.94
+    ],
+    [
+      205,
+      1.0
+    ]
+  ],
+  "holdout_frames": [
+    12,
+    39,
+    69,
+    98
+  ],
+  "actual_shedding_leaf": "B02.YC1.YG7.YQ2:L03:Y62",
+  "fall_pose_calendar_frame_shift": 100,
+  "matched_phase_holdout_position_errors_m": [
+    0.0,
+    1.1920928955078125e-07,
+    2.9200193199910854e-07,
+    3.95372484964776e-07,
+    0.0,
+    0.0
+  ],
+  "fall_clearance_supplied_by": "62p6-actual-rooted-bough-fall.json",
+  "scope": "Exact unchanged rest geometry, local normalized senescence plus one actual certified release after gold/bronze changes. Leaf motion is the exact original time-shifted track; surrounding geometry remains fixed. No climate dates or all foliage mechanics inferred."
+}

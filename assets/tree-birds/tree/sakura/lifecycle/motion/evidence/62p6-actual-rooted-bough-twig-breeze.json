@@ -1,0 +1,27 @@
+{
+  "accepted": true,
+  "twig": "B05.YC1.YG4.YQ4",
+  "leaf_ids": [
+    "B05.YC1.YG4.YQ4:L01:Y62",
+    "B05.YC1.YG4.YQ4:L02:Y62",
+    "B05.YC1.YG4.YQ4:L03:Y62",
+    "B05.YC1.YG4.YQ4:L04:Y62"
+  ],
+  "old_attached_organ_owners_preserved": true,
+  "gust_parameters_degrees": [
+    5.6,
+    7.4
+  ],
+  "scope": "Actual moving paired/quad leaves, support twig, and petioles. Fixed older outside canopy; explicit first-ring tissue exceptions only. Defined piecewise-linear continuous motion and five independently evaluated Blender subframes; no global wind guarantee.",
+  "narrow_checks": 3069,
+  "broadphase_triangle_separations": 2875445,
+  "stationary_neighbor_count": 49,
+  "subframe_holdout_errors_m": [
+    2.682209014892578e-07,
+    2.682209014892578e-07,
+    2.682209014892578e-07,
+    2.682209014892578e-07,
+    2.6656007498500226e-07
+  ],
+  "rejected_prior": 0
+}
