@@ -1,0 +1,30 @@
+[
+  {
+    "day": 720,
+    "maxJointErrorM": 0,
+    "maxMaterialStationErrorM": 0,
+    "prefixExact": true,
+    "poseSHA256": "25d8b1bb02390c38538dfc6384742793b9a1444080e28811f8992e1015ba6480"
+  },
+  {
+    "day": 1080,
+    "maxJointErrorM": 0,
+    "maxMaterialStationErrorM": 0,
+    "prefixExact": false,
+    "poseSHA256": "2ae0ebcca0991b8a6af2b67bb3c89f600111f36bbf4c2817a8ef6ec5ca806300"
+  },
+  {
+    "day": 1440,
+    "maxJointErrorM": 0,
+    "maxMaterialStationErrorM": 1.2412670766236366e-16,
+    "prefixExact": false,
+    "poseSHA256": "80e05e8aaec025d25f79f6a050c4e49705b6d7ba4d5b267a7e6077a12c03ca4a"
+  },
+  {
+    "day": 1800,
+    "maxJointErrorM": 0,
+    "maxMaterialStationErrorM": 2.2887833992611187e-16,
+    "prefixExact": false,
+    "poseSHA256": "a9f05a7bcb24dff799af4225261fa998e4dcca70600d99048189483dc8d3d2e7"
+  }
+]

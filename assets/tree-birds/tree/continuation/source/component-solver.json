@@ -1,0 +1,142 @@
+{
+  "solved": true,
+  "attempts": [
+    {
+      "component": [
+        "bf0c78f57627febbfb57ad7d",
+        "c6e1a1c845c1653d2a5278a8",
+        "388902806e51d33e2ea05f4d",
+        "426507f8a2b433552ee45e0c",
+        "4b565af73e52181c74c79748",
+        "8dbecfdbbcc16a812a5081a7"
+      ],
+      "domains": {
+        "bf0c78f57627febbfb57ad7d": 127,
+        "c6e1a1c845c1653d2a5278a8": 5,
+        "388902806e51d33e2ea05f4d": 39,
+        "426507f8a2b433552ee45e0c": 152,
+        "4b565af73e52181c74c79748": 52,
+        "8dbecfdbbcc16a812a5081a7": 74
+      },
+      "states": 8,
+      "solved": true
+    }
+  ],
+  "changes": [
+    {
+      "id": "388902806e51d33e2ea05f4d",
+      "parameters": [
+        0,
+        0,
+        0,
+        1.0,
+        1.0
+      ],
+      "maxFlexDisplacementM": 0.009366761893033981
+    },
+    {
+      "id": "bf0c78f57627febbfb57ad7d",
+      "parameters": [
+        12,
+        0,
+        -24,
+        1.0,
+        0.0
+      ],
+      "maxFlexDisplacementM": 0.005069124512374401
+    },
+    {
+      "id": "426507f8a2b433552ee45e0c",
+      "parameters": [
+        -24,
+        -12,
+        0,
+        -1.0,
+        0.0
+      ],
+      "maxFlexDisplacementM": 0.00617573969066143
+    },
+    {
+      "id": "8dbecfdbbcc16a812a5081a7",
+      "parameters": [
+        0,
+        0,
+        -12,
+        0.0,
+        0.0
+      ],
+      "maxFlexDisplacementM": 0.0
+    },
+    {
+      "id": "4b565af73e52181c74c79748",
+      "parameters": [
+        0,
+        0,
+        24,
+        0.0,
+        0.0
+      ],
+      "maxFlexDisplacementM": 0.0
+    }
+  ],
+  "corrections": {
+    "c6e1a1c845c1653d2a5278a8": {
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "midribWeight": 0.0,
+      "edgeWeight": 0.0
+    },
+    "388902806e51d33e2ea05f4d": {
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "midribWeight": 1.0,
+      "edgeWeight": 1.0
+    },
+    "bf0c78f57627febbfb57ad7d": {
+      "rotationDegrees": [
+        12,
+        0,
+        -24
+      ],
+      "midribWeight": 1.0,
+      "edgeWeight": 0.0
+    },
+    "426507f8a2b433552ee45e0c": {
+      "rotationDegrees": [
+        -24,
+        -12,
+        0
+      ],
+      "midribWeight": -1.0,
+      "edgeWeight": 0.0
+    },
+    "8dbecfdbbcc16a812a5081a7": {
+      "rotationDegrees": [
+        0,
+        0,
+        -12
+      ],
+      "midribWeight": 0.0,
+      "edgeWeight": 0.0
+    },
+    "4b565af73e52181c74c79748": {
+      "rotationDegrees": [
+        0,
+        0,
+        24
+      ],
+      "midribWeight": 0.0,
+      "edgeWeight": 0.0
+    }
+  },
+  "rotationBudgetAdditionalDegrees": 24,
+  "shapeWeightBudget": 1,
+  "stalkBasePreserved": true,
+  "scope": "small component bounded coordinated poses; independent evaluated all-leaf recheck required"
+}

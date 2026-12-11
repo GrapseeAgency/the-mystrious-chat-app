@@ -1,0 +1,14 @@
+{
+  "organCount": 2166,
+  "changedLeafIDs": [
+    "8dbecfdbbcc16a812a5081a7",
+    "388902806e51d33e2ea05f4d",
+    "bf0c78f57627febbfb57ad7d",
+    "4b565af73e52181c74c79748",
+    "426507f8a2b433552ee45e0c"
+  ],
+  "allWoodGeometryIdentical": true,
+  "allAttachmentsScalesIDsIdentical": true,
+  "allOtherEvaluatedLeafGeometryIdentical": true,
+  "maxStalkBaseCenterDeltaM": 5.551115123125783e-17
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "source": "/workspace/scratch/8e706f631442/anuxeve-tree-publication/crown-ramified-v6b/candidate-fitted.blend",
+    "blades": 1632,
+    "width": 900,
+    "height": 760,
+    "cameraMatrix": [
+      [
+        0.30063045024871826,
+        0.08530878275632858,
+        9.313225746154785e-09,
+        -0.05411333590745926
+      ],
+      [
+        -0.028347942978143692,
+        0.09989888221025467,
+        0.3551975190639496,
+        -0.6413581371307373
+      ],
+      [
+        -0.010485001839697361,
+        0.03694942593574524,
+        -0.011228778399527073,
+        -0.31108540296554565
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "leafSilhouettePixelEquivalent": 19122.5,
+    "supersampling": 2,
+    "scope": "leaf-only projected integer triangle raster union; no shading, transparency or wood occlusion"
+  },
+  {
+    "source": "/workspace/scratch/8e706f631442/anuxeve-tree-publication/crown-authored-v9b/candidate-fitted.blend",
+    "blades": 3678,
+    "width": 900,
+    "height": 760,
+    "cameraMatrix": [
+      [
+        0.30063045024871826,
+        0.08530878275632858,
+        9.313225746154785e-09,
+        -0.05411333590745926
+      ],
+      [
+        -0.028347942978143692,
+        0.09989888221025467,
+        0.3551975190639496,
+        -0.6413581371307373
+      ],
+      [
+        -0.010485001839697361,
+        0.03694942593574524,
+        -0.011228778399527073,
+        -0.31108540296554565
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "leafSilhouettePixelEquivalent": 46710.5,
+    "supersampling": 2,
+    "scope": "leaf-only projected integer triangle raster union; no shading, transparency or wood occlusion"
+  }
+]

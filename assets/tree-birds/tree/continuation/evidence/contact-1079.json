@@ -1,0 +1,29 @@
+{
+  "day": 1079,
+  "positive_leaf_blades": 1128,
+  "all_blade_pairs": 635628,
+  "overlapping_bounds": 3204,
+  "detected_lamina_crossings": [
+    [
+      "e252af572df833dfc49e4b1e",
+      "6b3e05d2a9fc8b76b81cdd2b",
+      5
+    ],
+    [
+      "34a3392e7dc44eb08169f18d",
+      "81abeea3ac743752a728e35a",
+      11
+    ],
+    [
+      "3a100200d7cc10d75875f6e8",
+      "a28a5c7a2cf89912fb96640f",
+      3
+    ],
+    [
+      "a59e82f3e3b6c7a6f4e2444d",
+      "6edc109945eedf18812ef5ce",
+      24
+    ]
+  ],
+  "scope": "static evaluated membrane triangles only; no continuous animation or bark/bird/stem contact proof"
+}
