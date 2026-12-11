@@ -1,0 +1,1447 @@
+{
+  "schema": "anuxeve.saucer-magnolia.editable-lifecycle/v1",
+  "specimen": "Magnolia × soulangeana (authored canonical visual specimen)",
+  "seed": 92381,
+  "authoringStatus": "Editable original canonical saucer magnolia lifecycle asset, verified for the listed geometry and authored motion. App/Profile deployment, real-device rendering, and full natural biomechanics not verified.",
+  "generatorSHA256": "fe8c56f91c9b8d485e6091913585c02fc61f14ef2aeef559c7fa7c17f6c964fc",
+  "nodeRuntime": "24.24.0",
+  "geometryInspector": "Blender 4.3.2",
+  "camera": "245° fixed mature orthographic 8.8 m. Sapling close 0.75 m. Separate macro framing. No motion of the fixed mature camera.",
+  "fixtureVerification": {
+    "static": [
+      {
+        "fixture": "juvenile",
+        "age": 2,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "5beb73e31d5f2b26e7b05d05e419a53502aa6d90351f1cce5a35723fc7d3d771",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1,
+          "petiole": 6,
+          "leaf": 6
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 13,
+        "extentXYZm": [
+          0.2208070084452629,
+          0.17517000436782837,
+          0.5437689860118553
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "year5",
+        "age": 5,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "a866ed37db54bba0941fe174c213cd3c15869e801b41445bee31f0b3fc9a0d64",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 8,
+          "petiole": 9,
+          "leaf": 9
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 26,
+        "extentXYZm": [
+          1.945510983467102,
+          1.058782920241356,
+          2.665426096878946
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 14,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "spring-leaves",
+        "age": 25,
+        "day": 123,
+        "shapeSha256": {
+          "OBJ": "b3de138d0cf87b9d7ec3339cbebaf24b5fb3f615c5aa886dffa5f32a66313aa3",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 1641,
+          "leaf": 1641
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 4298,
+        "extentXYZm": [
+          6.924377202987671,
+          6.905332803726196,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 3862,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "leafout",
+        "age": 25,
+        "day": 140,
+        "shapeSha256": {
+          "OBJ": "1f2e1c6c2d3c4d16be23c68a11ba0cc0235209fe16e74dd96ccab3621a64dcf3",
+          "MTL": "d3402d91fc44d077e78aa898332ac04c41107e3c7259af7436c8fa71d9f8f665"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.057595252990723,
+          6.9683990478515625,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 7014,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "summer",
+        "age": 25,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "39e9f65fce9c94398e19c67cb0d7f83a6e54a13ee2e68c83ec73370123198c79",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.1012282371521,
+          7.019475936889648,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 7024,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "autumn",
+        "age": 25,
+        "day": 290,
+        "shapeSha256": {
+          "OBJ": "6e3d7f6e10412862d740e1cb5eb88f416603076c5328578983112e7c695c9266",
+          "MTL": "317573930f86e9d32d982e4b44e4f32718ba62bb17d715897e6e40c498c5f1b7"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 2866,
+          "leaf": 2866
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 6748,
+        "extentXYZm": [
+          6.977874279022217,
+          7.019475936889648,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 5944,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "late-autumn",
+        "age": 25,
+        "day": 310,
+        "shapeSha256": {
+          "OBJ": "66c26e60f04bfc629f94974eebfd9a96704d3169545156157851db4479381e12",
+          "MTL": "4d13bf06d31b92aced9d8669013a4b8e2c3e67e39287fef73faae93f620848b6"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 1171,
+          "leaf": 1171,
+          "flowerStalk": 687,
+          "flowerBud": 687
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 4732,
+        "extentXYZm": [
+          6.977874279022217,
+          6.9556920528411865,
+          5.513554163277149
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 4408,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "winter",
+        "age": 25,
+        "day": 350,
+        "shapeSha256": {
+          "OBJ": "86c6b7ad3068dcdde423dd5b50b50b090d51bf1e0f2951a35aadf29c79335a2c",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 687,
+          "flowerBud": 687
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2390,
+        "extentXYZm": [
+          6.926190137863159,
+          6.91265606880188,
+          5.528051920235157
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2383,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "age21-summer",
+        "age": 21,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "84e402213d8ecdd4280c9da518286ac0c4ba29f6d135a77510c3d0d90bd76470",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 821,
+          "petiole": 2677,
+          "leaf": 2677
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 6175,
+        "extentXYZm": [
+          6.389485120773315,
+          6.486347913742065,
+          5.331220157444477
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 5405,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "age23-summer",
+        "age": 23,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "a404c97e0a34d4f2b9ee2bd5f6bc8cde549ef8792226a8e416d6f3ca4e4d9cb5",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 937,
+          "petiole": 3128,
+          "leaf": 3128
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 7193,
+        "extentXYZm": [
+          6.476161241531372,
+          6.674762964248657,
+          5.331545200198889
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 6340,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "cal58",
+        "age": 25,
+        "day": 58,
+        "shapeSha256": {
+          "OBJ": "2592a207606c72c736310dae1ecdd947ac034473e7b21525e455fc5b44787917",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 687,
+          "flowerBud": 458,
+          "flower": 229,
+          "receptacle": 229
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2619,
+        "extentXYZm": [
+          6.928941249847412,
+          6.91265606880188,
+          5.528051920235157
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2403,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 229,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal66",
+        "age": 25,
+        "day": 66,
+        "shapeSha256": {
+          "OBJ": "e7e6efd5839667a1f3e0743b3cc5fb3864a168bb95b03abaf00deb0d883e27ea",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 687,
+          "flowerBud": 236,
+          "flower": 451,
+          "receptacle": 451
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2841,
+        "extentXYZm": [
+          6.9847092628479,
+          6.996669054031372,
+          5.603200979530811
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2402,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 451,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "flush",
+        "age": 25,
+        "day": 73,
+        "shapeSha256": {
+          "OBJ": "b6e5d0515b169e1b70534ff1f49834139368eaea35606bde014f2c860401c6a0",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 682,
+          "flower": 627,
+          "receptacle": 627,
+          "flowerBud": 55
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 3007,
+        "extentXYZm": [
+          6.986032247543335,
+          7.028394937515259,
+          5.59679801017046
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2399,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 627,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "spring",
+        "age": 25,
+        "day": 78,
+        "shapeSha256": {
+          "OBJ": "d28a21f97732044a36274515f55946dd609f6c97d38d66cb55b3bc671634a55c",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 650,
+          "flower": 650,
+          "receptacle": 650
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2966,
+        "extentXYZm": [
+          6.986032247543335,
+          7.067568063735962,
+          5.59679801017046
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2310,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 650,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal82",
+        "age": 25,
+        "day": 82,
+        "shapeSha256": {
+          "OBJ": "45c85a6899671f8fe1b5525f56ef80736b31c1e050b01b0fcb8bf00009cecfb2",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 585,
+          "flower": 585,
+          "receptacle": 585
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2771,
+        "extentXYZm": [
+          6.960017204284668,
+          7.072540044784546,
+          5.59679801017046
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2180,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 585,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal89",
+        "age": 25,
+        "day": 89,
+        "shapeSha256": {
+          "OBJ": "70835047ab39743dfe565916f9b1f4cb98f97fde60486ddc95cadff3a941bf96",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 405,
+          "flower": 405,
+          "receptacle": 405
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2231,
+        "extentXYZm": [
+          6.9335150718688965,
+          7.067250967025757,
+          5.612838812172413
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1821,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 405,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal96",
+        "age": 25,
+        "day": 96,
+        "shapeSha256": {
+          "OBJ": "0d9c8dfef18fad48082f45c3c12a54f25db1d773672a3368f0dfd88eddda8eb0",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 237,
+          "flower": 237,
+          "receptacle": 237
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 1727,
+        "extentXYZm": [
+          6.924377202987671,
+          6.947515964508057,
+          5.556538172066212
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1487,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 237,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal106",
+        "age": 25,
+        "day": 106,
+        "shapeSha256": {
+          "OBJ": "154317e0042af6d559bd0e14986f505e6e5c548650827df6a5c5333a433cbc8a",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "flowerStalk": 29,
+          "flower": 29,
+          "receptacle": 29
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 1103,
+        "extentXYZm": [
+          6.924377202987671,
+          6.905332803726196,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1073,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 29,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal21peak",
+        "age": 21,
+        "day": 78,
+        "shapeSha256": {
+          "OBJ": "27f8288bc93f06aa53965b6da49d305325ad583ece401021b2b87efce77c7fc8",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 821,
+          "flowerStalk": 463,
+          "flower": 463,
+          "receptacle": 463
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2210,
+        "extentXYZm": [
+          6.310639142990112,
+          6.306503057479858,
+          5.415979869663715
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1737,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 463,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      },
+      {
+        "fixture": "cal23peak",
+        "age": 23,
+        "day": 78,
+        "shapeSha256": {
+          "OBJ": "fe1de918f66ae592df65c09e7bc4b23d8605e90677d4d453af3f19e63bb6c08f",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 937,
+          "flowerStalk": 555,
+          "flower": 555,
+          "receptacle": 555
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2602,
+        "extentXYZm": [
+          6.424955129623413,
+          6.614140033721924,
+          5.41628297790885
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 2036,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 555,
+        "independentGeometryVerification": "Actual V67 OBJ reopened and evaluated in Blender"
+      }
+    ],
+    "breeze": [
+      {
+        "fixture": "breeze040",
+        "age": 25,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "bfa34b1e4788a19dab902a992ba18e198bc972635410c3dd7071b7c7db751343",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.0932581424713135,
+          7.018731117248535,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 6993,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "motion": {
+          "seconds": 0.4,
+          "stationaryReference": false,
+          "shear": [
+            0.006241589243189396,
+            -3.3487844760485535e-05
+          ],
+          "localHinges": 227,
+          "terminalSways": 5,
+          "terminalTwigs": 701,
+          "totalEditableLeaves": 3498,
+          "caveat": "Conservative bounded AABB separation for eligible independent hinges with intended petiole/its own branch exception. Unsampled static collisions and unsupported strong wind claims are not excluded. Global affine shear preserves the pre-existing intersection relations."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "breeze136",
+        "age": 25,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "18b13a3f035826bad3e231ee5525414c59bba05143a63469cc8394b0fd36ec60",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.091405153274536,
+          7.018254041671753,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 7050,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "motion": {
+          "seconds": 1.36,
+          "stationaryReference": false,
+          "shear": [
+            0.008807386940676244,
+            0.002476646735706259
+          ],
+          "localHinges": 227,
+          "terminalSways": 5,
+          "terminalTwigs": 701,
+          "totalEditableLeaves": 3498,
+          "caveat": "Conservative bounded AABB separation for eligible independent hinges with intended petiole/its own branch exception. Unsampled static collisions and unsupported strong wind claims are not excluded. Global affine shear preserves the pre-existing intersection relations."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "breeze245",
+        "age": 25,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "6eb1c45a41b35770a80a538e742be8e55ca77e2e1b93b87adb5e0cbb12057796",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.096884250640869,
+          7.0181920528411865,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 7027,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "motion": {
+          "seconds": 2.45,
+          "stationaryReference": false,
+          "shear": [
+            0.0036818537668157378,
+            0.002995135174725495
+          ],
+          "localHinges": 227,
+          "terminalSways": 5,
+          "terminalTwigs": 701,
+          "totalEditableLeaves": 3498,
+          "caveat": "Conservative bounded AABB separation for eligible independent hinges with intended petiole/its own branch exception. Unsampled static collisions and unsupported strong wind claims are not excluded. Global affine shear preserves the pre-existing intersection relations."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "breeze412",
+        "age": 25,
+        "day": 182,
+        "shapeSha256": {
+          "OBJ": "7bc8d9a9fbfe53f9e6a369f20f5a3183d30f01c095944a49e0963b22e0afeac3",
+          "MTL": "40d9870251748e327447e7fbc67804e0643907d727356b2c0175498a8a90d360"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3498,
+          "leaf": 3498
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 8012,
+        "extentXYZm": [
+          7.108964443206787,
+          7.020886182785034,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 7030,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": 0,
+        "motion": {
+          "seconds": 4.12,
+          "stationaryReference": false,
+          "shear": [
+            -0.005514333873023822,
+            -0.005186306043228673
+          ],
+          "localHinges": 227,
+          "terminalSways": 5,
+          "terminalTwigs": 701,
+          "totalEditableLeaves": 3498,
+          "caveat": "Conservative bounded AABB separation for eligible independent hinges with intended petiole/its own branch exception. Unsampled static collisions and unsupported strong wind claims are not excluded. Global affine shear preserves the pre-existing intersection relations."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      }
+    ],
+    "fall": [
+      {
+        "fixture": "shed287",
+        "age": 25,
+        "day": 287,
+        "shapeSha256": {
+          "OBJ": "0dd0325a2a910e152c02d024c23671f5ae3b17f1032bb87dae85baf72461c6c1",
+          "MTL": "069abcc0d12552329ff68795854f3b7500cafe970b6900acef8f9a3384ce006e"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 3086,
+          "leaf": 3086,
+          "fallingLeaf": 5
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 4107,
+        "extentXYZm": [
+          7.0093793869018555,
+          7.019475936889648,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1015,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": null,
+        "motion": {
+          "age": 25,
+          "day": 287,
+          "seconds": 1.05,
+          "newlyShedExactIds": 66,
+          "screenSafeTrajectories": 5,
+          "retainedDetachedIds": [
+            "trunk-0-late0-2-2:n2-leaf",
+            "trunk-0-5-0-2:n2-leaf",
+            "trunk-3-late0-0-2:n2-leaf",
+            "trunk-1-1-3-1:n0-leaf",
+            "trunk-2-0:n2-leaf"
+          ],
+          "allOtherStandingPartsUntouched": true,
+          "analytic": "Exact stand-surface face AABB and derivative-expanded blade sweep slabs disjoint for the accepted paths. Leaves not certified are not animated in this standalone preview. No combined breeze/leaf-fall claim."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "shed297",
+        "age": 25,
+        "day": 297,
+        "shapeSha256": {
+          "OBJ": "c475c8ff7bbd19fbe94b8de2d866af756fadc4b404dad5cda9ffe95c95d05000",
+          "MTL": "5ed77ff6aaa481c09da54b83b24b00d84b773f1179b5a41b53ee58683ec0b11d"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 2292,
+          "leaf": 2292,
+          "fallingLeaf": 7
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 3315,
+        "extentXYZm": [
+          6.977874279022217,
+          7.019475936889648,
+          5.506590910255909
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1015,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": null,
+        "motion": {
+          "age": 25,
+          "day": 297,
+          "seconds": 1.05,
+          "newlyShedExactIds": 79,
+          "screenSafeTrajectories": 7,
+          "retainedDetachedIds": [
+            "trunk-lateBasal-4-0-2:n0-leaf",
+            "trunk-0-late0-1-0:n1-leaf",
+            "trunk-1-late1-0-2:n0-leaf",
+            "trunk-lateBasal-1-3-2:n2-leaf",
+            "trunk-0-late1-0-2:n1-leaf",
+            "trunk-1-3-1-1:n2-leaf",
+            "trunk-lateSkirtLeft-2-0-1:n1-leaf"
+          ],
+          "allOtherStandingPartsUntouched": true,
+          "analytic": "Exact stand-surface face AABB and derivative-expanded blade sweep slabs disjoint for the accepted paths. Leaves not certified are not animated in this standalone preview. No combined breeze/leaf-fall claim."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      },
+      {
+        "fixture": "shed310",
+        "age": 25,
+        "day": 310,
+        "shapeSha256": {
+          "OBJ": "8ace0224666616ab0afe4a88f0d8e864eb3f37dd0c2f0a0f4c4db93ec4f86f9b",
+          "MTL": "4d13bf06d31b92aced9d8669013a4b8e2c3e67e39287fef73faae93f620848b6"
+        },
+        "organCounts": {
+          "wood": 1016,
+          "petiole": 1171,
+          "leaf": 1171,
+          "flowerStalk": 687,
+          "flowerBud": 687,
+          "fallingLeaf": 5
+        },
+        "observedExternalPairs": 0,
+        "scannedSurfaces": 2879,
+        "extentXYZm": [
+          6.977874279022217,
+          6.954242944717407,
+          5.513554163277149
+        ],
+        "intendedParentIntersectionsSeparatelyCounted": 1015,
+        "namedPedicelReceptacleJoinsSeparatelyCounted": null,
+        "motion": {
+          "age": 25,
+          "day": 310,
+          "seconds": 1.05,
+          "newlyShedExactIds": 71,
+          "screenSafeTrajectories": 5,
+          "retainedDetachedIds": [
+            "trunk-0-late1-1-0:n1-leaf",
+            "trunk-lateSkirtLeft-5-2:n0-leaf",
+            "trunk-1-1-1-2:n2-leaf",
+            "trunk-0-1-1-0:n1-leaf",
+            "trunk-lateSkirtLeft-2-0-2:n1-leaf"
+          ],
+          "allOtherStandingPartsUntouched": true,
+          "analytic": "Exact stand-surface face AABB and derivative-expanded blade sweep slabs disjoint for the accepted paths. Leaves not certified are not animated in this standalone preview. No combined breeze/leaf-fall claim."
+        },
+        "independentGeometryVerification": "Bit-exact unchanged from actual Blender reopened V66 fixture"
+      }
+    ]
+  },
+  "calendarMetadata": [
+    {
+      "age": 2,
+      "mode": "exact assembly metadata mode (full output equivalence separate); not collision inference for unrendered days",
+      "sameWoodAll365": true,
+      "woodDigest": "4a2e58d88f8770e2f7e7546f73ef211a19b868906f1a2419cc6e4e9811913560",
+      "stableLeafCohorts": 6,
+      "firstLeaf": 115,
+      "lastLeaf": 296,
+      "firstBloom": null,
+      "lastBloom": null
+    },
+    {
+      "age": 25,
+      "mode": "exact assembly metadata mode (full output equivalence separate); not collision inference for unrendered days",
+      "sameWoodAll365": true,
+      "woodDigest": "6c598eacffd4b9e317224b4d1d81796630c26ffc499e3f2a4c810ffad1d7494a",
+      "stableLeafCohorts": 3498,
+      "firstLeaf": 117,
+      "lastLeaf": 330,
+      "firstBloom": 50,
+      "lastBloom": 110
+    }
+  ],
+  "metadataExportEqualityCount": 20,
+  "growthLineage": {
+    "scope": "canonical specimen, authored structural history; spans are woody endpoints, not material crown",
+    "stages": [
+      {
+        "age": 1,
+        "wood": 1,
+        "rootBaseDiameterM": 0.005585844836787104,
+        "woodySpanXYZm": [
+          0.012429532188076202,
+          0.010719308196639908,
+          0.09333810447301247
+        ],
+        "digest": "3711bdbf758d399002e0d7fedb30ea727952b84bb7c8e94c9d8b38b3dc212a4b"
+      },
+      {
+        "age": 2,
+        "wood": 1,
+        "rootBaseDiameterM": 0.01804152669519964,
+        "woodySpanXYZm": [
+          0.058261680689961313,
+          0.05920758256159606,
+          0.5427318891339237
+        ],
+        "digest": "4a2e58d88f8770e2f7e7546f73ef211a19b868906f1a2419cc6e4e9811913560"
+      },
+      {
+        "age": 3,
+        "wood": 3,
+        "rootBaseDiameterM": 0.04219460772392601,
+        "woodySpanXYZm": [
+          0.10410342965208462,
+          0.1332290819723037,
+          1.2246713271182672
+        ],
+        "digest": "a4473afc003cc49b0e27486c320a742ec5f10ad0b378ed64707b05a2747814c3"
+      },
+      {
+        "age": 3.9999,
+        "wood": 4,
+        "rootBaseDiameterM": 0.07040853242790135,
+        "woodySpanXYZm": [
+          0.9059788312777219,
+          0.4258326433336302,
+          1.9825786426460585
+        ],
+        "digest": "b69325999fed9d09989ed1164ca80af9ce2dc83f3d340d6353d9cf48c8e19fbb"
+      },
+      {
+        "age": 4,
+        "wood": 4,
+        "rootBaseDiameterM": 0.07041077986197442,
+        "woodySpanXYZm": [
+          0.9060845981028421,
+          0.4258715238227111,
+          1.9826530232047743
+        ],
+        "digest": "30bd5c93a0910e2f33e0d07014552268e6d7bd848030045ce8abc80c09f38968"
+      },
+      {
+        "age": 4.0001,
+        "wood": 4,
+        "rootBaseDiameterM": 0.07041302718665322,
+        "woodySpanXYZm": [
+          0.9061903685347457,
+          0.42591040554373516,
+          1.9827274029570865
+        ],
+        "digest": "38c067fdfd2896d071da476cac4e2ac872f739bb7ef0b7871fd6b40ccdf0d681"
+      },
+      {
+        "age": 5,
+        "wood": 8,
+        "rootBaseDiameterM": 0.09325897829555553,
+        "woodySpanXYZm": [
+          1.942125956381565,
+          1.0561563123502236,
+          2.6600979679934205
+        ],
+        "digest": "66d2632fc801351f290408e0030afe2902fd44082e76a9d5a6080034793ddcb9"
+      },
+      {
+        "age": 7,
+        "wood": 20,
+        "rootBaseDiameterM": 0.13109278737791133,
+        "woodySpanXYZm": [
+          2.991622518357712,
+          2.4492782475724773,
+          3.1854890644397225
+        ],
+        "digest": "532e8c5de6ec575d43bad1f2af3a36b3797f575e1f59791d61a364ae465652c4"
+      },
+      {
+        "age": 9,
+        "wood": 57,
+        "rootBaseDiameterM": 0.1581766040570999,
+        "woodySpanXYZm": [
+          4.1260809036036825,
+          3.43068492681757,
+          3.850463259492188
+        ],
+        "digest": "fb93dccfcf35e561c074e1803a1f5780563c2c1f700576fb3c8d6fa27bf4ef4d"
+      },
+      {
+        "age": 11,
+        "wood": 155,
+        "rootBaseDiameterM": 0.1754710894064613,
+        "woodySpanXYZm": [
+          4.632511347429672,
+          4.298624990333797,
+          4.252814462167902
+        ],
+        "digest": "b9e81af1f5a1b4e8a59c11c022e1ce83d0c2b6225b7ec35ff4b9a4db3e2bb067"
+      },
+      {
+        "age": 13,
+        "wood": 319,
+        "rootBaseDiameterM": 0.178,
+        "woodySpanXYZm": [
+          4.983866341920296,
+          4.6003768230504605,
+          4.611252704544562
+        ],
+        "digest": "1b0e14153b108993a95d1fc6b062336f185070915fcb984d76d7058fc4f42d3f"
+      },
+      {
+        "age": 15,
+        "wood": 500,
+        "rootBaseDiameterM": 0.18314222222222223,
+        "woodySpanXYZm": [
+          5.084887897570553,
+          4.805429495717398,
+          4.935618094788865
+        ],
+        "digest": "5e6d94fe10c89cb1be56c7d91f215c15fa1a6f9aea09cc2aab1bc79496d370aa"
+      },
+      {
+        "age": 17,
+        "wood": 632,
+        "rootBaseDiameterM": 0.19599777777777777,
+        "woodySpanXYZm": [
+          5.347027138076099,
+          5.377793052293033,
+          5.047820549266179
+        ],
+        "digest": "9fc76b6fb6bf79d423eaf1e2d3b99559a049d1e5f8680a7b70a8d0b67094e05e"
+      },
+      {
+        "age": 18,
+        "wood": 669,
+        "rootBaseDiameterM": 0.2041128472222222,
+        "woodySpanXYZm": [
+          5.786048196290991,
+          5.677582404512037,
+          5.126132994212044
+        ],
+        "digest": "e32883ed05b86b702d60d605ddbc1d3c76799a1d4fdd2431ed89783e1ac6d8c4"
+      },
+      {
+        "age": 19,
+        "wood": 707,
+        "rootBaseDiameterM": 0.21271,
+        "woodySpanXYZm": [
+          5.810310553544621,
+          5.744107661751768,
+          5.306272218745868
+        ],
+        "digest": "4c6be6a62c9c1f94746d105a1fab6f32123cb983d8c26e6491d62fb42520cdb6"
+      },
+      {
+        "age": 20,
+        "wood": 755,
+        "rootBaseDiameterM": 0.22130715277777777,
+        "woodySpanXYZm": [
+          5.932924334830465,
+          6.07924722798403,
+          5.295279855817497
+        ],
+        "digest": "6b95c4495f2f5c48cd5fb224c8f9652fc0f59685484506f690b01f0a01a08652"
+      },
+      {
+        "age": 21,
+        "wood": 821,
+        "rootBaseDiameterM": 0.2294222222222222,
+        "woodySpanXYZm": [
+          6.236940713802785,
+          6.227088028484813,
+          5.290989577868636
+        ],
+        "digest": "2f6d16d90ad809c6a1e44c1f5dd05a290d8d7f10acbfeb078272b6e8e220f8fd"
+      },
+      {
+        "age": 22,
+        "wood": 877,
+        "rootBaseDiameterM": 0.236573125,
+        "woodySpanXYZm": [
+          6.39432050000279,
+          6.246617448709979,
+          5.290989577868636
+        ],
+        "digest": "7b47ad389dcb048f69d66072d70957a9b6fa05ccda00594fb4d28c928db8d1d9"
+      },
+      {
+        "age": 23,
+        "wood": 937,
+        "rootBaseDiameterM": 0.2422777777777778,
+        "woodySpanXYZm": [
+          6.39432050000279,
+          6.535135469576581,
+          5.290989577868636
+        ],
+        "digest": "14aabdba255e955fe1182234b0741617d7b6bd24d40a5c981db735c385c9332c"
+      },
+      {
+        "age": 24,
+        "wood": 986,
+        "rootBaseDiameterM": 0.24605409722222224,
+        "woodySpanXYZm": [
+          6.6399790363713365,
+          6.828733207682131,
+          5.419195613794786
+        ],
+        "digest": "29c3c61f987857da8be27f3cb9b3ccaa1406a9c8b71ea6e8abd58de8c428645c"
+      },
+      {
+        "age": 25,
+        "wood": 1016,
+        "rootBaseDiameterM": 0.24742,
+        "woodySpanXYZm": [
+          6.923931971646487,
+          6.904966882575637,
+          5.466021180720129
+        ],
+        "digest": "6c598eacffd4b9e317224b4d1d81796630c26ffc499e3f2a4c810ffad1d7494a"
+      }
+    ]
+  },
+  "fixedLeafRootMeasurement": {
+    "age": 25,
+    "maxDriftM": 1.8444410139024814e-15,
+    "measures": [
+      {
+        "day": 123,
+        "sharedAttachedPartIds": 1641
+      },
+      {
+        "day": 140,
+        "sharedAttachedPartIds": 3498
+      },
+      {
+        "day": 154,
+        "sharedAttachedPartIds": 3498
+      },
+      {
+        "day": 182,
+        "sharedAttachedPartIds": 3498
+      },
+      {
+        "day": 245,
+        "sharedAttachedPartIds": 3498
+      },
+      {
+        "day": 278,
+        "sharedAttachedPartIds": 3483
+      },
+      {
+        "day": 297,
+        "sharedAttachedPartIds": 2292
+      },
+      {
+        "day": 305,
+        "sharedAttachedPartIds": 1600
+      }
+    ]
+  },
+  "editing": {
+    "spring": {
+      "authoredMeshParts": 2966,
+      "validParentLinks": 2965,
+      "maxWorldVertexDisplacementM": 3.371747880871523e-07,
+      "roles": {
+        "wood": 1016,
+        "flowerStalk": 650,
+        "flower": 650,
+        "receptacle": 650
+      },
+      "userAction": "Each individual mesh remains selectable; moving an original wooden parent carries its attached living tissues, rotating a petiole carries the existing editable blade."
+    },
+    "summer": {
+      "authoredMeshParts": 8012,
+      "validParentLinks": 8011,
+      "maxWorldVertexDisplacementM": 3.371747880871523e-07,
+      "roles": {
+        "wood": 1016,
+        "petiole": 3498,
+        "leaf": 3498
+      },
+      "userAction": "Each individual mesh remains selectable; moving an original wooden parent carries its attached living tissues, rotating a petiole carries the existing editable blade."
+    },
+    "summerVenation": {
+      "codedBlades": 3498,
+      "actualSourceVertexMappingMaxErrorM": 1.4105033869782346e-06,
+      "editableMaterialCount": 1,
+      "doesNotAlterGeometry": true
+    }
+  },
+  "renderEvidence": [
+    {
+      "caption": "Summer fixed tree, intrinsic leaf venation",
+      "fixture": "summer",
+      "sha256png": "65455d7faef585c16422833fd0b1e8137194fa379b80460c19fa9aa5699a9b80"
+    },
+    {
+      "caption": "Autumn fixed tree",
+      "fixture": "autumn",
+      "sha256png": "d7077d763d93b201d74617875aac272e4ba14cf933d770848af92bf45c0ac346"
+    },
+    {
+      "caption": "Winter fixed tree",
+      "fixture": "winter",
+      "sha256png": "15ec5db66c6a7a7bd8db248ce1a4fdfc7823aa5b2cf534cf2e1cee698e36e812"
+    },
+    {
+      "caption": "Sapling close-framed at 0.75 m scale",
+      "fixture": "juvenile",
+      "sha256png": "64c575de93d7fdc421f27b0635e87719d1eaab8c2421166a180f74dd72720a3c"
+    },
+    {
+      "caption": "Age-five tree on mature scale",
+      "fixture": "year5",
+      "sha256png": "8255bb45021d028a1f7cff2c549e6eaca8cc32ee1ab646c7932de96f8c20d955"
+    },
+    {
+      "caption": "Close summer blade, intrinsic leaf venation",
+      "fixture": "summer",
+      "sha256png": "6daf0bf3cc1370269852b214f001e0c54129eab9ee613df6d6c173dfd290d925"
+    },
+    {
+      "caption": "Close winter root collar",
+      "fixture": "winter",
+      "sha256png": "81502ea3823ced7eca58beff94b7c339dd2e1926006769c5be19cf82ff409922"
+    },
+    {
+      "caption": "Calibrated spring at fixed full-tree framing, alpha",
+      "fixture": "spring",
+      "sha256png": "15a06cfe297a2be479068c1d7c76a772f379d4d959a6e222c27ab6b47095515f"
+    },
+    {
+      "caption": "Calibrated cup, actual matched macro",
+      "fixture": "spring",
+      "sha256png": "8ef2d1d3385d22747408ff540c03adc510716ae6b4b19088f23a38bbbb6989c4"
+    }
+  ],
+  "visualSheets": [
+    {
+      "filename": "magnolia-v67-lifecycle.jpg",
+      "sha256jpg": "f503c1bf5dd3602ffe587f0272e215dee4e97be3f896776852abda78cc0f1555"
+    },
+    {
+      "filename": "magnolia-v67-spring-whole-matched.jpg",
+      "sha256jpg": "ab0ab986ec5c0617db43665b8fcad187fde0d0a22ce4dbf3749500d36c3a0381"
+    },
+    {
+      "filename": "magnolia-v67-cup-macro-matched.jpg",
+      "sha256jpg": "df9d86fa3c0806f30e4bf7ada4b722c1828223bd73c4bfac7faea5aeaf9d335e"
+    }
+  ],
+  "verificationLimits": [
+    "Observed exterior BVH pairs cover only listed samples of one original seed; direct biological assembly joins are not exterior contacts.",
+    "Daily calendar metadata verifies organ identity and phase continuity for the named ages; it is not a whole-calendar geometric contact audit.",
+    "Breeze has bounded independently admitted joints plus a shared shear. Fallen leaves animate a conservative subset of exact shed IDs; no mixed breeze or strong-wind claim.",
+    "The age and day model is authored, not a measured growth or climate model. No exact cultivar, physical wind/loading, bird mount, or device runtime performance claim.",
+    "Profile attachment, entitlements, native playback, CI/build/deployment and production were not changed."
+  ],
+  "petalWidthPolicySHA256": "c6b0329187e51137018acab54bd354bcf11ab403085e1785b2ee380e623f2865",
+  "floralDesign": {
+    "metric": "Actual maximum horizontal diameter measured across 36 caliper directions; photo itself has no absolute scale or certified cultivar.",
+    "extMeasuredReference": "NC State Extension 119–254 mm mature cultivar-level span; Virginia Tech range varies by cultivar, ~203 mm typical.",
+    "assetsPurpose": "An original open-crowned cultivar-inspired specimen, not the reference photo duplicated.",
+    "phaseQuality": {
+      "species": "Magnolia × soulangeana",
+      "metric": "maximum horizontal mesh diameter across 36 caliper directions; not actual crown photo calibration",
+      "referenceBandMm": [
+        119.38,
+        254
+      ],
+      "source": "https://plants.ces.ncsu.edu/plants/magnolia-x-soulangeana/",
+      "results": [
+        {
+          "age": 25,
+          "day": 66,
+          "fullyDeveloped": {
+            "count": 201,
+            "minMm": 67.93191442200697,
+            "medianMm": 140.76969161374075,
+            "p90Mm": 174.4934272457901,
+            "maxMm": 204.30269450838924,
+            "withinReferenceBand": 138
+          },
+          "openingAndMature": {
+            "count": 451,
+            "minMm": 13.861151771625835,
+            "medianMm": 104.35917324170774,
+            "p90Mm": 166.02809251515038,
+            "maxMm": 204.30269450838924,
+            "withinReferenceBand": 196
+          }
+        },
+        {
+          "age": 25,
+          "day": 73,
+          "fullyDeveloped": {
+            "count": 379,
+            "minMm": 72.16901657761876,
+            "medianMm": 145.39242372328465,
+            "p90Mm": 175.85876754748654,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 302
+          },
+          "openingAndMature": {
+            "count": 627,
+            "minMm": 13.506482073446069,
+            "medianMm": 128.43143771281328,
+            "p90Mm": 170.05250917023494,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 349
+          }
+        },
+        {
+          "age": 25,
+          "day": 78,
+          "fullyDeveloped": {
+            "count": 410,
+            "minMm": 75.22548093251746,
+            "medianMm": 146.14986451484134,
+            "p90Mm": 175.63137122526084,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 343
+          },
+          "openingAndMature": {
+            "count": 650,
+            "minMm": 46.85071388205486,
+            "medianMm": 134.56667007638012,
+            "p90Mm": 171.23305006193456,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 423
+          }
+        },
+        {
+          "age": 25,
+          "day": 82,
+          "fullyDeveloped": {
+            "count": 439,
+            "minMm": 75.22548093251746,
+            "medianMm": 147.69899910122726,
+            "p90Mm": 179.15613558492737,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 372
+          },
+          "openingAndMature": {
+            "count": 585,
+            "minMm": 47.69043071322399,
+            "medianMm": 142.69366023524177,
+            "p90Mm": 175.11676718649838,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 443
+          }
+        },
+        {
+          "age": 25,
+          "day": 88,
+          "fullyDeveloped": {
+            "count": 337,
+            "minMm": 69.16572752950412,
+            "medianMm": 147.65604876474248,
+            "p90Mm": 178.67818610806896,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 294
+          },
+          "openingAndMature": {
+            "count": 438,
+            "minMm": 46.82965330341504,
+            "medianMm": 139.35497799017494,
+            "p90Mm": 173.8929919943639,
+            "maxMm": 210.7709715345796,
+            "withinReferenceBand": 315
+          }
+        },
+        {
+          "age": 25,
+          "day": 92,
+          "fullyDeveloped": {
+            "count": 237,
+            "minMm": 69.16572752950412,
+            "medianMm": 147.69899910122726,
+            "p90Mm": 177.62230930767964,
+            "maxMm": 205.38887594771626,
+            "withinReferenceBand": 209
+          },
+          "openingAndMature": {
+            "count": 337,
+            "minMm": 46.47987300091438,
+            "medianMm": 137.60438390025698,
+            "p90Mm": 173.8929919943639,
+            "maxMm": 205.38887594771626,
+            "withinReferenceBand": 233
+          }
+        }
+      ]
+    },
+    "readabilityAtSameProjection": {
+      "proxy": "Count of pink-leaning RGB pixels after rendering both whole views at the same 512px and neutral matte; not a physical petal-area measurement. Render source sample counts differ, poses/framing unchanged.",
+      "v66PinkPixels": 3239,
+      "v67PinkPixels": 3812,
+      "relativePinkPixelCoverage": 1.17690645260883
+    },
+    "floralInsertionAndNonflowerGeometry": [
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 21,
+        "day": 78,
+        "expandedFlowerCount": 440,
+        "fixedInsertionVertices": 34093,
+        "lateralOnlyHeightDriftM": 4.849491924879934e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 23,
+        "day": 78,
+        "expandedFlowerCount": 529,
+        "fixedInsertionVertices": 40870,
+        "lateralOnlyHeightDriftM": 4.81385764583564e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 58,
+        "expandedFlowerCount": 122,
+        "fixedInsertionVertices": 20011,
+        "lateralOnlyHeightDriftM": 4.521699041668686e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 66,
+        "expandedFlowerCount": 348,
+        "fixedInsertionVertices": 35679,
+        "lateralOnlyHeightDriftM": 4.553649124439119e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 73,
+        "expandedFlowerCount": 501,
+        "fixedInsertionVertices": 50005,
+        "lateralOnlyHeightDriftM": 4.556580663625156e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 78,
+        "expandedFlowerCount": 622,
+        "fixedInsertionVertices": 47803,
+        "lateralOnlyHeightDriftM": 4.889751797909625e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 82,
+        "expandedFlowerCount": 563,
+        "fixedInsertionVertices": 43053,
+        "lateralOnlyHeightDriftM": 4.831204880595408e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 89,
+        "expandedFlowerCount": 391,
+        "fixedInsertionVertices": 29906,
+        "lateralOnlyHeightDriftM": 4.926614671774132e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 96,
+        "expandedFlowerCount": 228,
+        "fixedInsertionVertices": 17446,
+        "lateralOnlyHeightDriftM": 4.926614671774132e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      },
+      {
+        "kind": "maxFloralHeightChange",
+        "age": 25,
+        "day": 106,
+        "expandedFlowerCount": 28,
+        "fixedInsertionVertices": 2121,
+        "lateralOnlyHeightDriftM": 4.448007175257562e-16,
+        "nonflowerGeometryUnchanged": true,
+        "exactAnnualAndWoodReceipts": true
+      }
+    ]
+  },
+  "macroRegisteredCamera": {
+    "name": "trunk-1-late1-3-0:n2-flower",
+    "focus": [
+      1.99161,
+      -2.95405,
+      3.62208
+    ],
+    "projectedWidthM": 0.13918280601501465,
+    "visibilityFraction": 1,
+    "bearing": 245,
+    "macroScaleM": 0.5,
+    "sourceProjectionKnownMm": {
+      "baseline": 70.25862145591466,
+      "calibrated": 139.1823291041665
+    }
+  }
+}
