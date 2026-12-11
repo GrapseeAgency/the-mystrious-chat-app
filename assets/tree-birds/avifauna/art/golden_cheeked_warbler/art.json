@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.golden_cheeked_warbler.v1",
+  "slug": "golden_cheeked_warbler",
+  "name": "Golden-cheeked warbler",
+  "scientificName": "Setophaga chrysoparia",
+  "plumageStudy": "adult male",
+  "artBodyLengthM": 0.12,
+  "study": "Lemon cheek separated by black line through eye, black throat, white belly with flank streaks, two narrow wing bars.",
+  "ornithology": "https://www.allaboutbirds.org/guide/Golden-cheeked_Warbler/id",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.01372313665288891,
+  "gripRadiusM": {
+    "min": 0.0021553119097695575,
+    "nominal": 0.002952482068177476,
+    "max": 0.0037496522265853946
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/golden_cheeked_warbler/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/golden_cheeked_warbler/detail.glb",
+      "bytes": 1140196,
+      "vertices": 8220,
+      "triangles": 13632,
+      "sha256": "9a067a81e0f1e25e6e714f49c92332e146af6c181390e181e05b66c0dbd87512"
+    },
+    "canopy": {
+      "path": "art/golden_cheeked_warbler/canopy.glb",
+      "bytes": 451792,
+      "vertices": 3365,
+      "triangles": 5160,
+      "sha256": "f61ba1e5f0e274a4e9fdae31e3823481321600e3371fc94d01e47467f262137e"
+    }
+  }
+}

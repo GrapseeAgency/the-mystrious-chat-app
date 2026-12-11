@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.marvelous_spatuletail.v1",
+  "slug": "marvelous_spatuletail",
+  "name": "Marvelous spatuletail",
+  "scientificName": "Loddigesia mirabilis",
+  "plumageStudy": "adult male",
+  "artBodyLengthM": 0.167,
+  "study": "Four tail feathers only: two short central vanes and two long crossing wires with violet paddle tips, blue crown and teal gorget.",
+  "ornithology": "https://abcbirds.org/birds/marvelous-spatuletail/",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.008653759694220674,
+  "gripRadiusM": {
+    "min": 0.0015807748245884104,
+    "nominal": 0.0021654449651896035,
+    "max": 0.0027501151057907963
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/marvelous_spatuletail/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/marvelous_spatuletail/detail.glb",
+      "bytes": 1218264,
+      "vertices": 7859,
+      "triangles": 13140,
+      "sha256": "cad31ddcc607c2fd7ee35a3a1b33243f74605b767361fdefa8d6a3f2cf450511"
+    },
+    "canopy": {
+      "path": "art/marvelous_spatuletail/canopy.glb",
+      "bytes": 512240,
+      "vertices": 3365,
+      "triangles": 5252,
+      "sha256": "f3ffbfcbe8bf2dfa47ad9fdbde66c84c76827e5e2752904610e0976178b9a363"
+    }
+  }
+}

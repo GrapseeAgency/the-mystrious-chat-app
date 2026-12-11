@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.hihi.v1",
+  "slug": "hihi",
+  "name": "Hihi · Stitchbird",
+  "scientificName": "Notiomystis cincta",
+  "plumageStudy": "adult male",
+  "artBodyLengthM": 0.178,
+  "study": "Black cowl; white ear tufts, gold side/shoulder band, white wing-bar, grey-brown body and cocked tail.",
+  "ornithology": "https://www.nzbirdsonline.org.nz/species/stitchbird",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.02201699090525884,
+  "gripRadiusM": {
+    "min": 0.003572062976440988,
+    "nominal": 0.0048932369540287506,
+    "max": 0.006214410931616513
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/hihi/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/hihi/detail.glb",
+      "bytes": 1153764,
+      "vertices": 8340,
+      "triangles": 13760,
+      "sha256": "43890a92fe286a407561487e9735984510d0e739a6da23c68cef153821862997"
+    },
+    "canopy": {
+      "path": "art/hihi/canopy.glb",
+      "bytes": 454228,
+      "vertices": 3437,
+      "triangles": 5224,
+      "sha256": "9121e01b70d469405b3679987ab6274ce55cdd3921f901a5228998feba225307"
+    }
+  }
+}

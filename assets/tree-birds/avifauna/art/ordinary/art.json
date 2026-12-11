@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.ordinary.v1",
+  "slug": "ordinary",
+  "name": "Common chaffinch",
+  "scientificName": "Fringilla coelebs",
+  "plumageStudy": "adult female · ordinary fallback",
+  "artBodyLengthM": 0.145,
+  "study": "Restrained warm olive-brown female, ivory shoulder and wing bar, conical short bill and warm brown flank.",
+  "ornithology": "https://www.rspb.org.uk/birds-and-wildlife/identifying-birds/small-brown-birds-you-might-see-in-your-garden",
+  "group": "ordinary",
+  "footSpacingM": 0.019239317175275897,
+  "gripRadiusM": {
+    "min": 0.002876625616206914,
+    "nominal": 0.003940583035899882,
+    "max": 0.005004540455592851
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/ordinary/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/ordinary/detail.glb",
+      "bytes": 1201192,
+      "vertices": 8220,
+      "triangles": 13632,
+      "sha256": "ce47da044b38c0be04e8f080ee72c717b2f1ac4a75425ec8ff5f4f11d1c9a710"
+    },
+    "canopy": {
+      "path": "art/ordinary/canopy.glb",
+      "bytes": 456152,
+      "vertices": 3365,
+      "triangles": 5160,
+      "sha256": "6aba61dcc949d69292a158f27115ebc6fdc722fbcdf4357d583e85cab6ee5adc"
+    }
+  }
+}

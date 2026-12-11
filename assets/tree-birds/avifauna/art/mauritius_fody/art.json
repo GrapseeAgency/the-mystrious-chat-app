@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.mauritius_fody.v1",
+  "slug": "mauritius_fody",
+  "name": "Mauritius fody",
+  "scientificName": "Foudia rubra",
+  "plumageStudy": "breeding adult male",
+  "artBodyLengthM": 0.14,
+  "study": "Red head and chest end before belly; orange rump, dark lores, olive mantle and a fine insect-probing bill.",
+  "ornithology": "https://www.mauritian-wildlife.org/modules/adoption/view.php?langId=1&module=adoptananimal&record=D024D4DE-C483-1C95-2587-5BFFD8A8D130&tcid=45&tpid=5",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.018426857938995823,
+  "gripRadiusM": {
+    "min": 0.0026732791048002884,
+    "nominal": 0.0036620261709592993,
+    "max": 0.00465077323711831
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/mauritius_fody/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/mauritius_fody/detail.glb",
+      "bytes": 1216020,
+      "vertices": 8220,
+      "triangles": 13632,
+      "sha256": "8563af43c461ade89e987c87017d12e0d0894ad51e0595d138c9e13aa539c68d"
+    },
+    "canopy": {
+      "path": "art/mauritius_fody/canopy.glb",
+      "bytes": 458272,
+      "vertices": 3365,
+      "triangles": 5160,
+      "sha256": "5e42540a254cea0f443dcee62b924adcfbc46497b29390a0d1546fa10827359c"
+    }
+  }
+}

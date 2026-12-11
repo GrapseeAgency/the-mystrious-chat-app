@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.akiapolaau.v1",
+  "slug": "akiapolaau",
+  "name": "ʻAkiapōlāʻau",
+  "scientificName": "Hemignathus wilsoni",
+  "plumageStudy": "adult male",
+  "artBodyLengthM": 0.145,
+  "study": "Stocky, yellow-green; hooked slender longer maxilla extends far past a short, stout nearly straight lower chisel.",
+  "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/akiapolaau/",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.0212176496551049,
+  "gripRadiusM": {
+    "min": 0.0027567838886493083,
+    "nominal": 0.00377641628582097,
+    "max": 0.004796048682992632
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/akiapolaau/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/akiapolaau/detail.glb",
+      "bytes": 1236252,
+      "vertices": 8220,
+      "triangles": 13632,
+      "sha256": "67d9be1d893dd4790cb14a1502ef103e301ca9c6a2f403c9a8dd991a6c054e8a"
+    },
+    "canopy": {
+      "path": "art/akiapolaau/canopy.glb",
+      "bytes": 461772,
+      "vertices": 3365,
+      "triangles": 5160,
+      "sha256": "08367e7a545595a119e62b54bbbe2cb7fa2dd91ac326b5fa1456d2eac7899e53"
+    }
+  }
+}

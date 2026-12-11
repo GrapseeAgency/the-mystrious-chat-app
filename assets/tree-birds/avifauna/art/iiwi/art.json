@@ -1,0 +1,50 @@
+{
+  "assetId": "anuxeve.avifauna.iiwi.v1",
+  "slug": "iiwi",
+  "name": "ʻIʻiwi",
+  "scientificName": "Drepanis coccinea",
+  "plumageStudy": "adult",
+  "artBodyLengthM": 0.154,
+  "study": "Vermilion adult; black wing and tail, a restrained white patch on inner secondaries, long downcurved salmon bill.",
+  "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/iiwi/",
+  "group": "unassigned_artwork",
+  "footSpacingM": 0.017181658926126213,
+  "gripRadiusM": {
+    "min": 0.002698496345970769,
+    "nominal": 0.003696570336946259,
+    "max": 0.004694644327921748
+  },
+  "artEnvelope": {
+    "maxAbsBranchInclinationDeg": 25,
+    "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+    "note": "Conservative pose envelope; not a statement of branch strength."
+  },
+  "contactMap": "art/iiwi/contacts.json",
+  "morphTargets": [
+    "wing_spread.L",
+    "wing_spread.R",
+    "toes_open.L",
+    "toes_open.R",
+    "blink.L",
+    "blink.R",
+    "tail_spread",
+    "grip_narrow",
+    "grip_wide"
+  ],
+  "lods": {
+    "detail": {
+      "path": "art/iiwi/detail.glb",
+      "bytes": 1175752,
+      "vertices": 8220,
+      "triangles": 13632,
+      "sha256": "5adac23a1842c2255f0a4e9cef25777951b4154d214c8e87301413482ce6786f"
+    },
+    "canopy": {
+      "path": "art/iiwi/canopy.glb",
+      "bytes": 451536,
+      "vertices": 3365,
+      "triangles": 5160,
+      "sha256": "2ff2096da545bd50e92fc12dd98bd91f25cd4a09859c1fc7e9fdff38b6180d67"
+    }
+  }
+}

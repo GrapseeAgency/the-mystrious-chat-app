@@ -1,0 +1,572 @@
+{
+  "format": "anuxeve.avifauna.art/1",
+  "authoring": "Original synthetic studies",
+  "scope": "independent review assets, no automatic activation or eligibility source",
+  "world": "glTF right handed, metre, up +Y / face -Z / branch tangent +X, root top of bark",
+  "still": {
+    "clip": "perch_idle",
+    "tSeconds": 0
+  },
+  "clips": {
+    "arrive": 1.55,
+    "perch_idle": 5.6,
+    "depart": 1.15
+  },
+  "permittedSeedUse": "scope-owned opaque rendering seed for idle phase only; never account/friend status",
+  "ordinaryId": "anuxeve.avifauna.ordinary.v1",
+  "varieties": [
+    {
+      "assetId": "anuxeve.avifauna.palila.v1",
+      "slug": "palila",
+      "name": "Palila",
+      "scientificName": "Loxioides bailleui",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.185,
+      "study": "Heavy, deep dark seed bill; gold crown and forebreast, grey mantle, black lores, olive remex margins.",
+      "ornithology": "https://www.fws.gov/species/honeycreeper-loxioides-bailleui",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.027611009061997805,
+      "gripRadiusM": {
+        "min": 0.0041159968583333465,
+        "nominal": 0.0056383518607306116,
+        "max": 0.007160706863127877
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/palila/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/palila/detail.glb",
+          "bytes": 1242852,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "008f80a3732b7f106c8f0a1eb8546a33337540b57e3393bb818ee76215730172"
+        },
+        "canopy": {
+          "path": "art/palila/canopy.glb",
+          "bytes": 462148,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "ec0b03476ac3a602ef121be584fd6c2f714ef86d0a30aec502b602d731fa82c7"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.iiwi.v1",
+      "slug": "iiwi",
+      "name": "ʻIʻiwi",
+      "scientificName": "Drepanis coccinea",
+      "plumageStudy": "adult",
+      "artBodyLengthM": 0.154,
+      "study": "Vermilion adult; black wing and tail, a restrained white patch on inner secondaries, long downcurved salmon bill.",
+      "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/iiwi/",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.017181658926126213,
+      "gripRadiusM": {
+        "min": 0.002698496345970769,
+        "nominal": 0.003696570336946259,
+        "max": 0.004694644327921748
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/iiwi/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/iiwi/detail.glb",
+          "bytes": 1175752,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "5adac23a1842c2255f0a4e9cef25777951b4154d214c8e87301413482ce6786f"
+        },
+        "canopy": {
+          "path": "art/iiwi/canopy.glb",
+          "bytes": 451536,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "2ff2096da545bd50e92fc12dd98bd91f25cd4a09859c1fc7e9fdff38b6180d67"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.akiapolaau.v1",
+      "slug": "akiapolaau",
+      "name": "ʻAkiapōlāʻau",
+      "scientificName": "Hemignathus wilsoni",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.145,
+      "study": "Stocky, yellow-green; hooked slender longer maxilla extends far past a short, stout nearly straight lower chisel.",
+      "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/akiapolaau/",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.0212176496551049,
+      "gripRadiusM": {
+        "min": 0.0027567838886493083,
+        "nominal": 0.00377641628582097,
+        "max": 0.004796048682992632
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/akiapolaau/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/akiapolaau/detail.glb",
+          "bytes": 1236252,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "67d9be1d893dd4790cb14a1502ef103e301ca9c6a2f403c9a8dd991a6c054e8a"
+        },
+        "canopy": {
+          "path": "art/akiapolaau/canopy.glb",
+          "bytes": 461772,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "08367e7a545595a119e62b54bbbe2cb7fa2dd91ac326b5fa1456d2eac7899e53"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.black_robin.v1",
+      "slug": "black_robin",
+      "name": "Chatham black robin",
+      "scientificName": "Petroica traversi",
+      "plumageStudy": "adult",
+      "artBodyLengthM": 0.145,
+      "study": "Compact, rotund and dark throughout; fine bill, longer visible tarsi and gentle warm-vs-cool value differences rather than invented white marks.",
+      "ornithology": "https://www.nzbirdsonline.org.nz/species/black-robin",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.023170337373894304,
+      "gripRadiusM": {
+        "min": 0.0031134171538214728,
+        "nominal": 0.004264955005234894,
+        "max": 0.005416492856648316
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/black_robin/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/black_robin/detail.glb",
+          "bytes": 1042084,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "7efa3c80d2a29e2eafa6c5ddc5fe474bd384932e3cd73675d62f7808326b9372"
+        },
+        "canopy": {
+          "path": "art/black_robin/canopy.glb",
+          "bytes": 436148,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "e6643f4a896def94fb0aaffcab5c8b98c60ca22a625a56ffd23c6e683035e0f7"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.hihi.v1",
+      "slug": "hihi",
+      "name": "Hihi · Stitchbird",
+      "scientificName": "Notiomystis cincta",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.178,
+      "study": "Black cowl; white ear tufts, gold side/shoulder band, white wing-bar, grey-brown body and cocked tail.",
+      "ornithology": "https://www.nzbirdsonline.org.nz/species/stitchbird",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.02201699090525884,
+      "gripRadiusM": {
+        "min": 0.003572062976440988,
+        "nominal": 0.0048932369540287506,
+        "max": 0.006214410931616513
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/hihi/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/hihi/detail.glb",
+          "bytes": 1153764,
+          "vertices": 8340,
+          "triangles": 13760,
+          "sha256": "43890a92fe286a407561487e9735984510d0e739a6da23c68cef153821862997"
+        },
+        "canopy": {
+          "path": "art/hihi/canopy.glb",
+          "bytes": 454228,
+          "vertices": 3437,
+          "triangles": 5224,
+          "sha256": "9121e01b70d469405b3679987ab6274ce55cdd3921f901a5228998feba225307"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.mauritius_fody.v1",
+      "slug": "mauritius_fody",
+      "name": "Mauritius fody",
+      "scientificName": "Foudia rubra",
+      "plumageStudy": "breeding adult male",
+      "artBodyLengthM": 0.14,
+      "study": "Red head and chest end before belly; orange rump, dark lores, olive mantle and a fine insect-probing bill.",
+      "ornithology": "https://www.mauritian-wildlife.org/modules/adoption/view.php?langId=1&module=adoptananimal&record=D024D4DE-C483-1C95-2587-5BFFD8A8D130&tcid=45&tpid=5",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.018426857938995823,
+      "gripRadiusM": {
+        "min": 0.0026732791048002884,
+        "nominal": 0.0036620261709592993,
+        "max": 0.00465077323711831
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/mauritius_fody/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/mauritius_fody/detail.glb",
+          "bytes": 1216020,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "8563af43c461ade89e987c87017d12e0d0894ad51e0595d138c9e13aa539c68d"
+        },
+        "canopy": {
+          "path": "art/mauritius_fody/canopy.glb",
+          "bytes": 458272,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "5e42540a254cea0f443dcee62b924adcfbc46497b29390a0d1546fa10827359c"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.araripe_manakin.v1",
+      "slug": "araripe_manakin",
+      "name": "Araripe manakin",
+      "scientificName": "Antilophia bokermanni",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.146,
+      "study": "Forward-swept crimson crest continues down mantle; ivory body set against almost black wings and tail.",
+      "ornithology": "https://abcbirds.org/birds/araripe-manakin/",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.021595426319285054,
+      "gripRadiusM": {
+        "min": 0.0030134025720086706,
+        "nominal": 0.004127948728779001,
+        "max": 0.005242494885549331
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/araripe_manakin/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/araripe_manakin/detail.glb",
+          "bytes": 1274212,
+          "vertices": 8430,
+          "triangles": 13912,
+          "sha256": "868130abc78e4d9400796db4d19e99e66848e43cc3b57413c91c192f41ab770d"
+        },
+        "canopy": {
+          "path": "art/araripe_manakin/canopy.glb",
+          "bytes": 472768,
+          "vertices": 3491,
+          "triangles": 5300,
+          "sha256": "85bedf3357c49468a4af97492c8e19960162f978edefa2cf73d8f330c1a6fe96"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.gouldian_finch.v1",
+      "slug": "gouldian_finch",
+      "name": "Gouldian finch",
+      "scientificName": "Chloebia gouldiae",
+      "plumageStudy": "red-headed adult male",
+      "artBodyLengthM": 0.145,
+      "study": "Cone bill, red facial mask bordered dark then blue; purple breast, yellow belly, green mantle; elongated central rectrices.",
+      "ornithology": "https://australian.museum/learn/animals/birds/gouldian-finch/",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.020834095259937867,
+      "gripRadiusM": {
+        "min": 0.0029112838889294996,
+        "nominal": 0.003988060121821233,
+        "max": 0.005064836354712965
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/gouldian_finch/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/gouldian_finch/detail.glb",
+          "bytes": 1214180,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "98208f0f366e661bed62b1b616d4bbedafd261135350ab30cece285efa8c31c2"
+        },
+        "canopy": {
+          "path": "art/gouldian_finch/canopy.glb",
+          "bytes": 458608,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "e599fc0b96ff3acb5fe568ebb284a9025b4230fc7b3ca23d27b0f8d7c470cd06"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.golden_cheeked_warbler.v1",
+      "slug": "golden_cheeked_warbler",
+      "name": "Golden-cheeked warbler",
+      "scientificName": "Setophaga chrysoparia",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.12,
+      "study": "Lemon cheek separated by black line through eye, black throat, white belly with flank streaks, two narrow wing bars.",
+      "ornithology": "https://www.allaboutbirds.org/guide/Golden-cheeked_Warbler/id",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.01372313665288891,
+      "gripRadiusM": {
+        "min": 0.0021553119097695575,
+        "nominal": 0.002952482068177476,
+        "max": 0.0037496522265853946
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/golden_cheeked_warbler/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/golden_cheeked_warbler/detail.glb",
+          "bytes": 1140196,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "9a067a81e0f1e25e6e714f49c92332e146af6c181390e181e05b66c0dbd87512"
+        },
+        "canopy": {
+          "path": "art/golden_cheeked_warbler/canopy.glb",
+          "bytes": 451792,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "f61ba1e5f0e274a4e9fdae31e3823481321600e3371fc94d01e47467f262137e"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.marvelous_spatuletail.v1",
+      "slug": "marvelous_spatuletail",
+      "name": "Marvelous spatuletail",
+      "scientificName": "Loddigesia mirabilis",
+      "plumageStudy": "adult male",
+      "artBodyLengthM": 0.167,
+      "study": "Four tail feathers only: two short central vanes and two long crossing wires with violet paddle tips, blue crown and teal gorget.",
+      "ornithology": "https://abcbirds.org/birds/marvelous-spatuletail/",
+      "group": "unassigned_artwork",
+      "footSpacingM": 0.008653759694220674,
+      "gripRadiusM": {
+        "min": 0.0015807748245884104,
+        "nominal": 0.0021654449651896035,
+        "max": 0.0027501151057907963
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/marvelous_spatuletail/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/marvelous_spatuletail/detail.glb",
+          "bytes": 1218264,
+          "vertices": 7859,
+          "triangles": 13140,
+          "sha256": "cad31ddcc607c2fd7ee35a3a1b33243f74605b767361fdefa8d6a3f2cf450511"
+        },
+        "canopy": {
+          "path": "art/marvelous_spatuletail/canopy.glb",
+          "bytes": 512240,
+          "vertices": 3365,
+          "triangles": 5252,
+          "sha256": "f3ffbfcbe8bf2dfa47ad9fdbde66c84c76827e5e2752904610e0976178b9a363"
+        }
+      }
+    },
+    {
+      "assetId": "anuxeve.avifauna.ordinary.v1",
+      "slug": "ordinary",
+      "name": "Common chaffinch",
+      "scientificName": "Fringilla coelebs",
+      "plumageStudy": "adult female · ordinary fallback",
+      "artBodyLengthM": 0.145,
+      "study": "Restrained warm olive-brown female, ivory shoulder and wing bar, conical short bill and warm brown flank.",
+      "ornithology": "https://www.rspb.org.uk/birds-and-wildlife/identifying-birds/small-brown-birds-you-might-see-in-your-garden",
+      "group": "ordinary",
+      "footSpacingM": 0.019239317175275897,
+      "gripRadiusM": {
+        "min": 0.002876625616206914,
+        "nominal": 0.003940583035899882,
+        "max": 0.005004540455592851
+      },
+      "artEnvelope": {
+        "maxAbsBranchInclinationDeg": 25,
+        "maxAbsRadialDepartureFromProjectedUpDeg": 20,
+        "note": "Conservative pose envelope; not a statement of branch strength."
+      },
+      "contactMap": "art/ordinary/contacts.json",
+      "morphTargets": [
+        "wing_spread.L",
+        "wing_spread.R",
+        "toes_open.L",
+        "toes_open.R",
+        "blink.L",
+        "blink.R",
+        "tail_spread",
+        "grip_narrow",
+        "grip_wide"
+      ],
+      "lods": {
+        "detail": {
+          "path": "art/ordinary/detail.glb",
+          "bytes": 1201192,
+          "vertices": 8220,
+          "triangles": 13632,
+          "sha256": "ce47da044b38c0be04e8f080ee72c717b2f1ac4a75425ec8ff5f4f11d1c9a710"
+        },
+        "canopy": {
+          "path": "art/ordinary/canopy.glb",
+          "bytes": 456152,
+          "vertices": 3365,
+          "triangles": 5160,
+          "sha256": "6aba61dcc949d69292a158f27115ebc6fdc722fbcdf4357d583e85cab6ee5adc"
+        }
+      }
+    }
+  ],
+  "fieldNotes": "docs/FIELD-NOTES.md",
+  "contract": "docs/MOUNT-AND-MOTION.md",
+  "validated": "docs/geometry-motion-checks.json"
+}
