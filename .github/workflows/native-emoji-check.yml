@@ -1,0 +1,42 @@
+name: Native emoji check
+
+# Compiles the Android app and runs the emoji engine's unit tests with the demo
+# flag (-PpulseOfflineDemo=true, minSdk 23), which is what this module needs.
+# Pulse Android CI still runs without that flag and fails earlier, at lint.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['*emoji*']
+    paths: ['apps/android/**', 'scripts/build-emoji-pack.mjs', '.github/workflows/native-emoji-check.yml']
+  pull_request:
+    paths: ['apps/android/**', 'scripts/build-emoji-pack.mjs', '.github/workflows/native-emoji-check.yml']
+
+jobs:
+  compile-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      # Same headroom the release step in android-ci.yml gives R8: the default
+      # heap cannot get the Kotlin compile through :feature-stories.
+      - name: Compile the app and run the emoji tests
+        run: |
+          ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests "app.pulse.android.mirror.MirrorEmojiTest" -PpulseOfflineDemo=true --console=plain \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvmargs=-Xmx3g
+      - name: Test results
+        if: always()
+        run: |
+          report=app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.MirrorEmojiTest.xml
+          if [ -f "$report" ]; then
+            grep -o '<testsuite [^>]*>' "$report"
+            grep -A8 '<failure' "$report" | head -80
+          else
+            echo "No test report: the app did not compile, or the test did not run."
+          fi

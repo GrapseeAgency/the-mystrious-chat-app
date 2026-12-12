@@ -1,5 +1,6 @@
 package app.pulse.android.mirror
 
+import app.pulse.domain.model.allowsDetachedInteractionBody
 import app.pulse.domain.model.hasWhisperlineMarker
 import app.pulse.domain.model.unavailableInteraction
 import app.pulse.domain.model.mayPresentWhisperline
@@ -146,6 +147,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -568,6 +571,7 @@ internal fun MirrorRoom(
     var infoFor by remember { mutableStateOf<Message?>(null) }
     var pollOpen by remember { mutableStateOf(false) }
     var stickerOpen by remember { mutableStateOf(false) }
+    var emojiPickerOpen by remember { mutableStateOf(false) }
     var smallRichBusy by remember(groupId, viewerId) { mutableStateOf(false) }
     var locationOpen by remember { mutableStateOf(false) }
     var locationReview by remember(repository, groupId) { mutableStateOf<app.pulse.feature.chat.RoomPinReview?>(null) }
@@ -707,7 +711,7 @@ internal fun MirrorRoom(
     // and back falls through to the root handler, which closes the room -
     // WhatsApp's exact layering.
     val roomPanelOpen = menuOpen || trayOpen || roomSearchOpen || pinnedOpen ||
-            muteStripOpen || ttlStripOpen || pollOpen || stickerOpen ||
+            muteStripOpen || ttlStripOpen || pollOpen || stickerOpen || emojiPickerOpen ||
             locationOpen || remindersOpen || scheduledOpen || recapOpen ||
             eventsOpen || kanbanOpen || whiteboardOpen ||
             tournamentOpen || redPacketOpen ||
@@ -729,6 +733,7 @@ internal fun MirrorRoom(
             pollOpen -> pollOpen = false
             locationOpen -> locationOpen = false
             stickerOpen -> stickerOpen = false
+            emojiPickerOpen -> emojiPickerOpen = false
             trayEffectsOpen -> trayEffectsOpen = false
             slashHelpOpen -> slashHelpOpen = false
             muteStripOpen -> muteStripOpen = false
@@ -818,7 +823,7 @@ internal fun MirrorRoom(
     val nativeReadMenus = app.pulse.ui.rememberNativeReadMenus()
     val nativeMenuRevision = nativeReadMenus.value.revision
     val roomCovered = nativeReadMenus.value.obscured || roomPanelOpen || actionFor != null || forwardFor != null || threadFor != null || retainedThreadFor != null || infoFor != null ||
-        menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen ||
+        menuOpen || trayOpen || roomSearchOpen || pinnedOpen || phraseManagerOpen || pollOpen || stickerOpen || emojiPickerOpen ||
         locationOpen || captionFor != null || remindersOpen || scheduledOpen || recapOpen || eventsOpen ||
         kanbanOpen || whiteboardOpen || tournamentOpen || redPacketOpen || trayEffectsOpen || slashHelpOpen ||
         safetyOpen || scheduleOpen || viewOnceGrant != null || ordinaryPhoto != null || muteStripOpen || ttlStripOpen ||
@@ -3493,6 +3498,10 @@ internal fun MirrorRoom(
                                     },
                                 )
                                 androidx.compose.material3.DropdownMenuItem(
+                                    text = { Text("Emoji") },
+                                    onClick = { expressionMenuOpen = false; trayOpen = false; emojiPickerOpen = true },
+                                )
+                                androidx.compose.material3.DropdownMenuItem(
                                     text = { Text("Stickers") },
                                     onClick = { expressionMenuOpen = false; stickerOpen = true },
                                 )
@@ -3983,6 +3992,18 @@ internal fun MirrorRoom(
             onPosted = { note ->
                 pollOpen = false
                 sendError = note
+            },
+        )
+    }
+    if (emojiPickerOpen) {
+        MirrorEmojiSheet(
+            onDismiss = { emojiPickerOpen = false },
+            onPick = { char ->
+                // Into the draft at the caret; what it sends is plain Unicode.
+                val (text, caret) = mirrorInsertEmoji(draftValue.text, draftValue.selection.min, char)
+                draftValue = TextFieldValue(text, TextRange(caret))
+                pumpTyping(text)
+                emojiPickerOpen = false
             },
         )
     }
@@ -5385,8 +5406,10 @@ private fun MirrorBubbleRow(
                                     enabled = documentJob?.isActive != true,
                                 ) { Text("Share document") }
                                 if (message.body.isNotBlank()) {
+                                    val emojiInline = rememberMirrorEmojiInline(13.sp)
                                     Text(
                                         mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                        inlineContent = emojiInline,
                                         color = if (mine) outgoingInk else incomingInk,
                                         fontSize = 13.sp,
                                         lineHeight = 17.sp,
@@ -5407,8 +5430,10 @@ private fun MirrorBubbleRow(
                                             .clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpenPhoto))
                                 }
                                 if (message.body.isNotBlank()) {
+                                    val emojiInline = rememberMirrorEmojiInline(15.sp)
                                     Text(
                                         mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                        inlineContent = emojiInline,
                                         color = if (mine) outgoingInk else incomingInk,
                                         fontSize = 15.sp,
                                         lineHeight = 20.sp,
@@ -5437,8 +5462,13 @@ private fun MirrorBubbleRow(
                                 }
                             }
                             else -> {
-                                Text(
+                                val emojiInline = rememberMirrorEmojiInline(15.sp)
+                                // An emoji-only message goes large, as it does everywhere.
+                                if (message.body.isNotBlank() && MirrorEmojiCatalog.isOnlyEmoji(message.body)) {
+                                    MirrorJumboEmoji(message.body)
+                                } else Text(
                                     mirrorAnnotated(message.body, mine, memberNames, inlineAccent, incomingInk, outgoingInk),
+                                    inlineContent = emojiInline,
                                     color = if (mine) outgoingInk else incomingInk,
                                     fontSize = 15.sp,
                                     lineHeight = 20.sp,
@@ -5769,8 +5799,10 @@ internal fun mirrorAnnotated(
     accent: Color,
     incomingInk: Color,
     outgoingInk: Color,
-): AnnotatedString =
-    buildAnnotatedString {
+): AnnotatedString {
+    // Emoji come from the bundled pack; a message drawn before it is read rebuilds once it lands.
+    MirrorEmojiCatalog.readyState.value
+    return buildAnnotatedString {
         val mentionBg = if (mine) outgoingInk.copy(alpha = 0.10f) else accent.copy(alpha = 0.16f)
         val mentionFg = if (mine) outgoingInk else accent
         val linkFg = mentionFg
@@ -5859,13 +5891,13 @@ internal fun mirrorAnnotated(
             }
         }
     }
-
+    }
 private fun AnnotatedString.Builder.appendPlainWithLinks(text: String, mine: Boolean, bodyColor: Color, linkFg: Color) {
     var last = 0
     for (m in MIRROR_LINK.findAll(text)) {
         if (m.range.first > last) {
             pushStyle(SpanStyle(color = bodyColor))
-            append(text.substring(last, m.range.first))
+            appendMirrorEmoji(text.substring(last, m.range.first))
             pop()
         }
         pushStyle(SpanStyle(textDecoration = TextDecoration.Underline, color = linkFg))
@@ -5875,7 +5907,7 @@ private fun AnnotatedString.Builder.appendPlainWithLinks(text: String, mine: Boo
     }
     if (last < text.length) {
         pushStyle(SpanStyle(color = bodyColor))
-        append(text.substring(last))
+        appendMirrorEmoji(text.substring(last))
         pop()
     }
 }

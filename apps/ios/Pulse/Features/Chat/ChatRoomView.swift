@@ -629,6 +629,7 @@ private struct RoomContent: View {
     @State private var scheduledManagerOpen = false
     @State private var reactionTarget: WireChatMessage?
     @State private var stickerOpen = false
+    @State private var emojiPickerOpen = false
     @State private var whoReactedOpen = false
     @State private var whoReactedMessage: WireChatMessage?
     @State private var whoReactedEmoji = ""
@@ -692,7 +693,7 @@ private struct RoomContent: View {
             lightbox != nil || reactionTarget != nil || whoReactedOpen
         let roomSurface = pinsOpen || searchOpen || showFileImporter || showPhotoPicker || showCamera || pollBuilderOpen ||
             safetyOpen || dmInfoOpen || groupInfoOpen || departureEpoch != nil || scheduleOpen || scheduledManagerOpen ||
-            stickerOpen || locationOpen || themeOpen || phrasesOpen || leaderboardOpen
+            stickerOpen || emojiPickerOpen || locationOpen || themeOpen || phrasesOpen || leaderboardOpen
         let collaboration = wave7.redPacketCreateOpen || wave7.redPacketDetailId != nil || wave7.gameCreateOpen || wave7.tournamentCreateOpen ||
             wave7.kanbanOpen || wave7.whiteboardOpen || wave7.eventsOpen || wave7.remindersOpen
         return messageSurface || roomSurface || collaboration || viewModel.staged != nil ||
@@ -1284,6 +1285,14 @@ private struct RoomContent: View {
         .sheet(isPresented: $stickerOpen) {
             StickerPickerSheet { emoji, pack in
                 viewModel.sendSticker(emoji: emoji, pack: pack, session: session)
+            }
+        }
+        // The app's own emoji artwork: categories in WhatsApp's order, CLDR search, recents.
+        // A tap appends to the draft, like the sticker row's emoji tab on web.
+        .sheet(isPresented: $emojiPickerOpen) {
+            PulseEmojiPickerSheet { char in
+                guard session.activeRoomId == conversation.id, viewModel.editingTarget == nil else { return }
+                viewModel.draft += char
             }
         }
         // R5-A Item 1 - emoji picker (web chat-room.tsx:5385-5412 parity):
@@ -2985,6 +2994,7 @@ private struct RoomContent: View {
                 openRoomFile(.gif)
             },
             item("Magic Gesture", "wand.and.stars") { viewModel.armMagicGesture() },
+            item("Emoji", "smiley") { emojiPickerOpen = true },
             item("Stickers", "face.smiling") { stickerOpen = true },
         ])
     }
@@ -3096,6 +3106,7 @@ private struct RoomContent: View {
             }
         }
         var express: [UIMenuElement] = [
+            item("Emoji", "smiley") { emojiPickerOpen = true },
             item("Stickers", "face.smiling") { stickerOpen = true },
             UIMenu(title: "Reaction objects", image: nil, children: PulseReactionObject.allCases.map { reaction in
                 UIAction(title: reaction.rawValue, image: reaction.poster?.withRenderingMode(.alwaysOriginal)) { _ in
