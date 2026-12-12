@@ -12,7 +12,7 @@ class MirrorEmojiTest {
         MirrorEmojiCatalog.install(
             listOf(
                 row("1f600", "😀"), row("2764", "❤️"), row("1f44d", "👍"), row("1f44d-1f3fb", "👍🏻"),
-                row("1f469-200d-1f4bb", "👩🏻‍💻"), row("1f469", "👩🏻"), row("1f4bb", "💻"),
+                row("1f469-1f3fb-200d-1f4bb", "👩🏻‍💻"), row("1f469", "👩🏻"), row("1f4bb", "💻"),
                 row("1f1e7-1f1e9", "🇧🇩"), row("31-20e3", "1️⃣"), row("a9-fe0f", "©️"), row("a9", "©"),
             ),
             listOf("Smileys"),
@@ -68,7 +68,8 @@ class MirrorEmojiTest {
     @Test fun adjacentEmojiSplitSeparately() {
         val parts = MirrorEmojiCatalog.split("😀❤️😀")
         assertEquals(3, parts.size)
-        assertEquals(3, (parts[2] as MirrorEmojiCatalog.Run).start)
+        // "❤️" is the heart plus its variation mark, so the next emoji starts at 4.
+        assertEquals(4, (parts[2] as MirrorEmojiCatalog.Run).start)
     }
 
     @Test fun onlyEmojiMessagesAreDetected() {
@@ -81,7 +82,7 @@ class MirrorEmojiTest {
 
     @Test fun searchRanksTheNameOverKeywords() {
         assertEquals("1f600", MirrorEmojiCatalog.entryAt(MirrorEmojiCatalog.search("fire").first())!!.id)
-        assertEquals("1f600", MirrorEmojiCatalog.entryAt(MirrorEmojiCatalog.search("thumbsup").first())!!.id)
+        assertEquals("1f44d", MirrorEmojiCatalog.entryAt(MirrorEmojiCatalog.search("thumbsup").first())!!.id)
         assertEquals("1f44d", MirrorEmojiCatalog.entryAt(MirrorEmojiCatalog.search("thumbs up").first())!!.id)
         assertEquals("1f600", MirrorEmojiCatalog.entryAt(MirrorEmojiCatalog.search("FACE").first())!!.id)
         assertTrue(MirrorEmojiCatalog.search("zzzz").isEmpty())
