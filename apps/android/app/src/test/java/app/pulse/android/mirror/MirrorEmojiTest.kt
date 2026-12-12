@@ -17,7 +17,7 @@ class MirrorEmojiTest {
             ),
             listOf("Smileys"),
             mapOf(
-                "1f600" to arrayOf("grinning face", "grinningface", "grinning_face", "face", "mouth", "open", "smile"),
+                "1f600" to arrayOf("grinning face", "grinningface", "grinning_face", "face", "mouth", "open", "smile", "fire"),
                 "2764" to arrayOf("red heart", "redheart", "red_heart", "love"),
                 "1f44d" to arrayOf("thumbs up", "thumbsup", "thumbs_up", "+1", "yes"),
             ),
@@ -38,7 +38,7 @@ class MirrorEmojiTest {
     @Test fun longestSequenceWinsSoAWomanTechnologistIsNotThreeEmoji() {
         val parts = MirrorEmojiCatalog.split("👩🏻‍💻!")
         assertEquals(2, parts.size)
-        assertEquals("1f469-200d-1f4bb", MirrorEmojiCatalog.entryAt((parts[0] as MirrorEmojiCatalog.Run).index)!!.id)
+        assertEquals("1f469-1f3fb-200d-1f4bb", MirrorEmojiCatalog.entryAt((parts[0] as MirrorEmojiCatalog.Run).index)!!.id)
     }
 
     @Test fun aSkinToneAloneStillMatches() {
@@ -102,6 +102,6 @@ class MirrorEmojiTest {
         assertEquals("😀abc" to 2, mirrorInsertEmoji("abc", 0, "😀"))
         assertEquals("abc😀" to 5, mirrorInsertEmoji("abc", 99, "😀"))
         // Inside 😀 (between its two halves): back up to the start of the pair.
-        assertEquals("x😀y" to 3, mirrorInsertEmoji("x😀y", 2, "😀"))
+        assertEquals("x😀😀y" to 3, mirrorInsertEmoji("x😀y", 2, "😀"))
     }
 }

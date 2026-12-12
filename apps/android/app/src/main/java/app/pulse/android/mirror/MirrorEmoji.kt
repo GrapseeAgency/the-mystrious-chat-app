@@ -88,7 +88,8 @@ internal object MirrorEmojiCatalog {
             while (at < text.length && depth < 10) {
                 val cp = text.codePointAt(at)
                 at += Character.charCount(cp)
-                if (cp == 0xFE0F) continue
+                // A trailing variation mark ("❤️") belongs to the emoji before it.
+                if (cp == 0xFE0F) { if (hit?.end == at - 1) hit = Run(from, at, hit.index); continue }
                 if (depth == 0 && cp !in starts) return null
                 if (depth > 0) key.append('-')
                 key.append(Integer.toHexString(cp))
@@ -109,7 +110,7 @@ internal object MirrorEmojiCatalog {
         val byKey = HashMap<String, Int>(entries.size * 2)
         val starts = HashSet<Int>()
         entries.forEachIndexed { i, entry ->
-            byKey[entry.id] = i
+            byKey[entry.char.codePoints().toArray().filter { it != 0xFE0F }.joinToString("-") { Integer.toHexString(it) }] = i
             starts.add(entry.char.codePointAt(0))
         }
         loaded = Loaded(entries, tabs, byKey, starts, entries.map { names[it.id] ?: emptyArray() })
