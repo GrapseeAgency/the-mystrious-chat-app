@@ -8,7 +8,7 @@ import ImageIO
 /// Message text on iPhone is drawn by the system font, which is already Apple's artwork - the same
 /// drawings this pack is cut from - so only the picker needs the sheets. They give the grid, the
 /// category tabs and the search the same emoji the messages show.
-enum PulseEmojiPack {
+final class PulseEmojiPack {
     struct Entry: Identifiable {
         let id: String
         let char: String
