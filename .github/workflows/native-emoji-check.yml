@@ -24,9 +24,12 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+      # Same headroom the release step in android-ci.yml gives R8: the default
+      # heap cannot get the Kotlin compile through :feature-stories.
       - name: Compile the app and run the emoji tests
-        run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests "app.pulse.android.mirror.MirrorEmojiTest" -PpulseOfflineDemo=true --console=plain \
-          -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvmargs=-Xmx3g
+        run: |
+          ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests "app.pulse.android.mirror.MirrorEmojiTest" -PpulseOfflineDemo=true --console=plain \
+            -Dorg.gradle.jvmargs="-Xmx5g -XX:+UseParallelGC" -Dorg.gradle.workers.max=2 -Pkotlin.daemon.jvmargs=-Xmx3g
       - name: Test results
         if: always()
         run: |
