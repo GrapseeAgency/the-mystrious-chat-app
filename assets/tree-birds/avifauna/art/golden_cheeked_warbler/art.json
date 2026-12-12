@@ -8,11 +8,11 @@
   "study": "Lemon cheek separated by black line through eye, black throat, white belly with flank streaks, two narrow wing bars.",
   "ornithology": "https://www.allaboutbirds.org/guide/Golden-cheeked_Warbler/id",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.01336685780160388,
+  "footSpacingM": 0.013274996699062886,
   "gripRadiusM": {
-    "min": 0.002099355893969628,
-    "nominal": 0.0028758299917392167,
-    "max": 0.003652304089508805
+    "min": 0.0020849284832865547,
+    "nominal": 0.002856066415461034,
+    "max": 0.0036272043476355134
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -29,22 +29,23 @@
     "blink.R",
     "tail_spread",
     "grip_narrow",
-    "grip_wide"
+    "grip_wide",
+    "call"
   ],
   "lods": {
     "detail": {
       "path": "art/golden_cheeked_warbler/detail.glb",
-      "bytes": 1482112,
-      "vertices": 12468,
-      "triangles": 19184,
-      "sha256": "04046e5526159be7cc6af0f00c302bbfb35303c3b194014891c8f0fdfb951f41"
+      "bytes": 2305556,
+      "vertices": 19909,
+      "triangles": 25361,
+      "sha256": "dff285e48f3df9c7c83f88193803989ed47d53f0f385dfcfcd6d2107fbadcf0c"
     },
     "canopy": {
       "path": "art/golden_cheeked_warbler/canopy.glb",
-      "bytes": 491752,
-      "vertices": 3713,
-      "triangles": 5744,
-      "sha256": "449193cd02538806d112e098b5ebc1c20ffcca457391be5cd74ad0471d7a8fdc"
+      "bytes": 639244,
+      "vertices": 3893,
+      "triangles": 5944,
+      "sha256": "779d8374e0e481d809ae9e520dff0a9fe99d7ad9c5af5acaaedbf5e68b2a3348"
     }
   }
 }

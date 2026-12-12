@@ -33,7 +33,7 @@ class File:
    mat=np.eye(4);mat[:3,3]=n.get('translation',[0,0,0]);world[i]=world.get(pa.get(i),np.eye(4))@mat
   for k,ind in enumerate(skin['joints']):assert np.max(np.abs(world[ind]@ib[k]-np.eye(4)))<2e-7
   tex=Image.open(io.BytesIO(self.view(j['images'][0]['bufferView'])));tex.load();texStd=float(np.asarray(tex).std());assert texStd>4.
-  mesh=j['meshes'][0];morph=mesh['extras']['targetNames'];assert len(morph)==9;vc=tri=0;armmotion=0;pract=[];irise=0; toe=0
+  mesh=j['meshes'][0];morph=mesh['extras']['targetNames'];assert len(morph)==10 and morph[-1]=="call";vc=tri=0;armmotion=0;pract=[];irise=0; toe=0
   for p in mesh['primitives']:
    at=p['attributes'];pos=self.ac(at['POSITION']);n=len(pos);norm=self.ac(at['NORMAL']);idx=self.ac(p['indices'])[:,0];assert len(idx)%3==0 and min(idx)>=0 and max(idx)<n
    jn=self.ac(at['JOINTS_0']);wg=self.ac(at['WEIGHTS_0']);assert np.min(wg)>=0 and np.max(jn)<len(skin['joints']) and np.max(np.abs(np.sum(wg,axis=1)-1.))<2e-6
@@ -42,6 +42,7 @@ class File:
    deltas=[self.ac(t['POSITION']) for t in p['targets']]
    for t in p['targets']:self.ac(t['NORMAL'])
    armmotion=max(armmotion,float(np.max(np.linalg.norm(deltas[0],axis=1))));irise=max(irise,float(np.max(np.linalg.norm(deltas[4],axis=1))));toe=max(toe,float(np.max(np.linalg.norm(deltas[2],axis=1))))
+   if p['material'] in (0,2):assert np.max(np.linalg.norm(deltas[-1],axis=1))>.00045
    if p['material']==2:pract.append((pos,jn,wg,deltas))
   assert armmotion>.012 and irise>.00025 and toe>.0017
   # Independent centerline check against actual exported tube rings, including both grip morph endpoints.

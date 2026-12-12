@@ -1,6 +1,6 @@
 # Anuxeve Tree and Birds: editable offline assets
 
-The repository tracks original source assets. It does not enable the feature in Profile, deploy a server, or include a user's sketch, account data or private plans.
+The repository tracks original source assets. Profile uses the bird models in a standalone Birdwatching viewer. The tree studies remain independent.
 
 ## Tree
 
@@ -10,6 +10,6 @@ The same synthetic trunk collar increases from approximately 0.63 mm to 18.11 mm
 
 ## Birds
 
-Ten individually authored designs: ʻakiapōlāʻau, Araripe manakin, black robin, golden-cheeked warbler, Gouldian finch, hihi, ʻiʻiwi, marvelous spatuletail, Mauritius fody and palila. The neutral chaffinch is an extra fallback, not counted among the ten. Open `avifauna/art/<slug>/editable.blend` to edit the rig, shape keys and motion, or use the included self-contained detail and canopy GLBs. Each form has arrival, settling and departure animation. See the [fieldplate](avifauna/review/Anuxeve-Birds-Fieldplate.jpg) and [art documentation](avifauna/docs/OPEN-FIRST.md). The repository retains the fieldplate, editable assets, embedded GLBs, original source and check receipts; other rendered previews listed in the original pack are not required to regenerate or edit. No third-party photographs, sounds, purchased models or external asset downloads are required.
+Ten individually authored designs: ʻakiapōlāʻau, Araripe manakin, black robin, golden-cheeked warbler, Gouldian finch, hihi, ʻiʻiwi, marvelous spatuletail, Mauritius fody and palila. The viewer presents nine of these with a common chaffinch and offers palila as an extra study. Open `avifauna/art/<slug>/editable.blend` to edit the rig, shape keys and motion, or use the included self-contained detail and canopy GLBs. Each form has arrival, settling and departure animation. See the [motion reel with simulated calls](avifauna/review/Anuxeve-Birds-Motion.mp4), [fieldplate](avifauna/review/Anuxeve-Birds-Fieldplate.jpg) and [art documentation](avifauna/docs/OPEN-FIRST.md). The repository retains the fieldplate, editable assets, embedded GLBs, original source and check receipts; other rendered previews listed in the original pack are not required to regenerate or edit. No third-party photographs, sounds, purchased models or external asset downloads are required.
 
 The landing evidence is from isolated gauges. No bird is attached to the Tree in these assets. Actual contact, branch clearance and the native renderer are separate work.

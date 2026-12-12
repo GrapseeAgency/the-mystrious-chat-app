@@ -8,11 +8,11 @@
   "study": "Red head and chest end before belly; orange rump, dark lores, olive mantle and a fine insect-probing bill.",
   "ornithology": "https://www.mauritian-wildlife.org/modules/adoption/view.php?langId=1&module=adoptananimal&record=D024D4DE-C483-1C95-2587-5BFFD8A8D130&tcid=45&tpid=5",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.01794335092150431,
+  "footSpacingM": 0.017929591668844242,
   "gripRadiusM": {
-    "min": 0.0026031342536724676,
-    "nominal": 0.0035659373337979007,
-    "max": 0.004528740413923334
+    "min": 0.0026011381280847193,
+    "nominal": 0.003563202915184547,
+    "max": 0.004525267702284375
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -29,22 +29,23 @@
     "blink.R",
     "tail_spread",
     "grip_narrow",
-    "grip_wide"
+    "grip_wide",
+    "call"
   ],
   "lods": {
     "detail": {
       "path": "art/mauritius_fody/detail.glb",
-      "bytes": 1543156,
-      "vertices": 12468,
-      "triangles": 19184,
-      "sha256": "ff061442b067e620ce8e1f2db8be641b296cca64157b23c67db6e23e31d16658"
+      "bytes": 2386724,
+      "vertices": 19909,
+      "triangles": 25361,
+      "sha256": "467d9685321cf8f43458ba16833cda80c76a3ebe67923264288d5651f97105e7"
     },
     "canopy": {
       "path": "art/mauritius_fody/canopy.glb",
-      "bytes": 499184,
-      "vertices": 3713,
-      "triangles": 5744,
-      "sha256": "3eede1494c9824e55e2153803ac54827f12b825ad7db9f06624a4ec60e89f01c"
+      "bytes": 648440,
+      "vertices": 3893,
+      "triangles": 5944,
+      "sha256": "5ed32bd343446463a6f45e9027d2bbcf4d8f75fcbdf8e8df6c7efa824f2e079f"
     }
   }
 }

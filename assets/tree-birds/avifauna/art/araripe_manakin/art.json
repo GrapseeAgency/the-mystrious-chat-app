@@ -8,11 +8,11 @@
   "study": "Forward-swept crimson crest continues down mantle; ivory body set against almost black wings and tail.",
   "ornithology": "https://abcbirds.org/birds/araripe-manakin/",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.020756618901852573,
+  "footSpacingM": 0.02092510533877493,
   "gripRadiusM": {
-    "min": 0.0028963562867564204,
-    "nominal": 0.003967611351721124,
-    "max": 0.005038866416685828
+    "min": 0.002919866703029935,
+    "nominal": 0.00399981740141087,
+    "max": 0.005079768099791805
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -29,22 +29,23 @@
     "blink.R",
     "tail_spread",
     "grip_narrow",
-    "grip_wide"
+    "grip_wide",
+    "call"
   ],
   "lods": {
     "detail": {
       "path": "art/araripe_manakin/detail.glb",
-      "bytes": 1625696,
-      "vertices": 12762,
-      "triangles": 19604,
-      "sha256": "227a5128af0eb8fd62709316d4e2643f9060b81d715438a39eecdd0bcef12f4d"
+      "bytes": 2491684,
+      "vertices": 20203,
+      "triangles": 25781,
+      "sha256": "2fd4bff4f9242b8b08c7c8de4087aa7aff64782daa451b241cb22066e91c230f"
     },
     "canopy": {
       "path": "art/araripe_manakin/canopy.glb",
-      "bytes": 515212,
-      "vertices": 3839,
-      "triangles": 5884,
-      "sha256": "a817dc0c0b64f14e8f057c130d7b3ee0377db2407e58ed406b7029b76d23b8d8"
+      "bytes": 671448,
+      "vertices": 4019,
+      "triangles": 6084,
+      "sha256": "f0596fb1b67171516f2222743f43e3ab8f66643753c4532740d66756abb145b4"
     }
   }
 }

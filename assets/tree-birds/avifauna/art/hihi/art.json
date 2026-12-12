@@ -8,11 +8,11 @@
   "study": "Black cowl; white ear tufts, gold side/shoulder band, white wing-bar, grey-brown body and cocked tail.",
   "ornithology": "https://www.nzbirdsonline.org.nz/species/stitchbird",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.02156183834048869,
+  "footSpacingM": 0.021529584669598163,
   "gripRadiusM": {
-    "min": 0.0034982184791505213,
-    "nominal": 0.004792080108425372,
-    "max": 0.006085941737700222
+    "min": 0.0034929856049517654,
+    "nominal": 0.004784911787605158,
+    "max": 0.006076837970258551
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -29,22 +29,23 @@
     "blink.R",
     "tail_spread",
     "grip_narrow",
-    "grip_wide"
+    "grip_wide",
+    "call"
   ],
   "lods": {
     "detail": {
       "path": "art/hihi/detail.glb",
-      "bytes": 1491596,
-      "vertices": 12636,
-      "triangles": 19376,
-      "sha256": "1113b6ba42d7cfd071b58ecf41bc1872a97229dc9003eab226980b4556a6f0cd"
+      "bytes": 2311124,
+      "vertices": 20077,
+      "triangles": 25553,
+      "sha256": "e2abfb0dcf146bb71916bafb33025f66446f382fa153e3bc9492dec7e0775c91"
     },
     "canopy": {
       "path": "art/hihi/canopy.glb",
-      "bytes": 494604,
-      "vertices": 3785,
-      "triangles": 5808,
-      "sha256": "467e499bdceeb923f7fd6156d2bce986e9ca5ede6c33360ffda11d063f18e92f"
+      "bytes": 639692,
+      "vertices": 3965,
+      "triangles": 6008,
+      "sha256": "5367b3f7edca508499b1629d6855dcd840a342a0a16a447baad699d9bde23093"
     }
   }
 }

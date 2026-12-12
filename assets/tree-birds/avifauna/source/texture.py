@@ -1,5 +1,6 @@
 import numpy as np, io, math, hashlib
 from PIL import Image
+from scipy.ndimage import gaussian_filter, map_coordinates
 def rgb(s): return np.array([int(s[i:i+2],16) for i in (0,2,4)],dtype=float)/255
 def smooth(x):
  x=np.clip(x,0,1);return x*x*(3-2*x)
@@ -56,6 +57,9 @@ def pigment(s,k,n=768):
   paint('503e32',line*.78)
   paint('d7b996',box(.66,.93,.09,a)*box(-.59,-.16,.22,d)*.51)
   paint('ba8063',chest*.36)
+  paint('685945',box(.58,.83,.06,a)*box(-.14,.24,.1,d)*.42)
+  paint('ede0bd',box(.60,.85,.12,a)*box(.31,.46,.09,d)*.61)
+  paint('919050',box(.08,.24,.09,a)*step(.15,.3,d)*.68)
  # Original rowed feather tract: narrow darker rims, diffuse axial shafts,
  # fascia broken by uneven lengths; second high-frequency band for barb texture.
  seed=int.from_bytes(hashlib.sha256(k.encode()).digest()[:4],'big')
@@ -71,6 +75,35 @@ def pigment(s,k,n=768):
  # next row. Longer streaks follow the breast and shorter ones the crown.
  grain=np.sin(185*th+9*np.sin(a*18+th*13)+np.sin(a*71+th*20))
  value=1-.24*contour+.077*shaft+.047*grain+.048*np.cos(across*6.28)+.016*np.sin(a*511+th*53)+vnoise+rng.uniform(-.019,.019,u.shape)
+ # Soft plumes follow the local flow of the rachis. Warp several
+ # scales of coloured noise instead of repeating a uniform tile.
+ grain_field=np.zeros_like(u)
+ for sy,sx,amp in [(.5,4,.07),(1.1,11,.064),(3,18,.052)]:
+  noise=gaussian_filter(rng.standard_normal(u.shape),(sy*n/768,sx*n/768),mode='wrap')
+  grain_field+=amp*noise/(np.std(noise)+1e-9)
+ drift=.010*np.sin(th*2)*np.sin(u*12)+.003*np.sin(th*33+u*16)
+ wisps=map_coordinates(grain_field,[(v+drift)*H,u*(W-1)],order=1,mode='wrap')
+ shadow=1-.26*box(.21,.52,.16,a)*box(-.55,.25,.34,d1)*sides
+ orbit=np.exp(-((a-.744)/.052)**2-((d-.23)/.21)**2)
+ value=(.4+.6*value+.77*wisps)*shadow*(1-.34*orbit)
  c=np.clip(c*value[...,None],0,1)
  out=io.BytesIO();Image.fromarray(np.uint8(c*255+.5)).save(out,'PNG',optimize=True);return out.getvalue()
 
+
+def vane_pigment():
+ # Local coordinates across a feather and from calamus to tip. Kept
+ # neutral so the anatomical wing bars remain driven by vertex colour.
+ v,u=np.mgrid[0:512,0:128]
+ t=v/511
+ q=2*u/127-1
+ x=np.abs(q)
+ shaft=np.exp(-(q/(.012+.027*(1-t)))**2)
+ row=t-.103*x**1.5+.003*np.sin(t*28+x*3)
+ groove=np.sin(row*math.tau*91+.52*np.sin(103*row))
+ fringe=np.clip((x-.61)*2.56,0,1)
+ rng=np.random.default_rng(438)
+ grain=gaussian_filter(rng.normal(size=x.shape),(.72,1.7))
+ shade=.91+.087*shaft+.055*groove+.17*grain-.13*fringe
+ out=io.BytesIO()
+ Image.fromarray(np.uint8(np.clip(shade,0,1)*255)).convert('RGB').save(out,'PNG')
+ return out.getvalue()

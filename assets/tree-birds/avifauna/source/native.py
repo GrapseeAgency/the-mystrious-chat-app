@@ -54,7 +54,7 @@ def studio(k):
   return o
  rings=[]
  for i in range(81):
-  u=-2.8+i*5.6/80;xx=L*u;outside=min(1,max(0,(abs(u)-.11)/.45));rr=r*(1+outside*(.12*math.sin(u*2)-.08*u));yy=outside*L*(.14*u+.07*math.sin(u*4));zz=-r+outside*L*(-.10*u*u+.043*u)
+  u=-2.8+i*5.6/80;xx=L*u;outside=min(1,max(0,(abs(u)-.11)/.45));rr=r*(1+outside*(.12*math.sin(u*2)-.08*u));yy=outside*L*(.06*u+.032*math.sin(u*4));zz=-r+outside*L*(-.065*u*u+.016*u)
   rings.append((xx,yy,zz,rr))
  branch('Specimen rail • nominal foot patch',rings,1)
  # Camera crop calculated from the actual still mesh, never from a drawing or contact shape.
@@ -63,7 +63,7 @@ def studio(k):
  deps=bpy.context.evaluated_depsgraph_get();points=[]
  for obj in meshes:
   ev=obj.evaluated_get(deps);me=ev.to_mesh();points.extend([ev.matrix_world@v.co for v in me.vertices]);ev.to_mesh_clear()
- direction=Vector((.91,.37,.445)).normalized()
+ direction=Vector((.92,.46,.125)).normalized()
  camdata=bpy.data.cameras.new('Portrait');cam=bpy.data.objects.new('Portrait',camdata);studio.objects.link(cam);camdata.type='ORTHO';camdata.clip_start=.001;camdata.clip_end=3
  q=(-direction).to_track_quat('-Z','Y');right=q@Vector((1,0,0));up=q@Vector((0,1,0));x=[p.dot(right) for p in points];y=[p.dot(up) for p in points]
  mid=right*((min(x)+max(x))*.5)+up*((min(y)+max(y))*.5);med=sum(p.dot(direction) for p in points)/len(points);mid+=direction*med

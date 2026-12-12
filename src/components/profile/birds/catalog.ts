@@ -1,3 +1,4 @@
+import { accounts } from './field-guide'
 import ordinary from '../../../../assets/tree-birds/avifauna/art/ordinary/art.json'
 import palila from '../../../../assets/tree-birds/avifauna/art/palila/art.json'
 import iiwi from '../../../../assets/tree-birds/avifauna/art/iiwi/art.json'
@@ -19,12 +20,15 @@ function study({
   artBodyLengthM: length,
   gripRadiusM,
   lods,
+  ornithology,
 }: typeof ordinary) {
   return {
     slug,
     name,
     scientificName,
     length,
+    guide: accounts[slug],
+    ornithology,
     radius: gripRadiusM.nominal,
     revision: lods.detail.sha256.slice(0, 12),
   }

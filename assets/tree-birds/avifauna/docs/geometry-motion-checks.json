@@ -3,16 +3,16 @@
   "assets": {
     "akiapolaau": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.215718466126788e-19,
+        "gripContactMaxEquationErrorM": 1.0299920638612292e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026675817284022587,
-        "maxVerifiedGripM": 0.004640861363110779,
-        "wingSpreadMaxDisplacementM": 0.11747420579195023,
+        "minVerifiedGripM": 0.002663341905518768,
+        "maxVerifiedGripM": 0.0046334852328888156,
+        "wingSpreadMaxDisplacementM": 0.11757151037454605,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -23,21 +23,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.215718466126788e-19,
+        "gripContactMaxEquationErrorM": 1.0299920638612292e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026675817284022587,
-        "maxVerifiedGripM": 0.004640861363110779,
-        "wingSpreadMaxDisplacementM": 0.11764676868915558,
+        "minVerifiedGripM": 0.002663341905518768,
+        "maxVerifiedGripM": 0.0046334852328888156,
+        "wingSpreadMaxDisplacementM": 0.11848781257867813,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -48,23 +48,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "araripe_manakin": {
       "detail": {
-        "vertices": 12762,
-        "triangles": 19604,
+        "vertices": 20203,
+        "triangles": 25781,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.463672932855431e-18,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0028963562867564204,
-        "maxVerifiedGripM": 0.005038866416685828,
-        "wingSpreadMaxDisplacementM": 0.12971782684326172,
+        "minVerifiedGripM": 0.002919866703029935,
+        "maxVerifiedGripM": 0.005079768099791805,
+        "wingSpreadMaxDisplacementM": 0.13099049031734467,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -75,21 +75,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3839,
-        "triangles": 5884,
+        "vertices": 4019,
+        "triangles": 6084,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.463672932855431e-18,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0028963562867564204,
-        "maxVerifiedGripM": 0.005038866416685828,
-        "wingSpreadMaxDisplacementM": 0.12992684543132782,
+        "minVerifiedGripM": 0.002919866703029935,
+        "maxVerifiedGripM": 0.005079768099791805,
+        "wingSpreadMaxDisplacementM": 0.1319717913866043,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -100,23 +100,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "black_robin": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.1926223897340549e-18,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002953889442546813,
-        "maxVerifiedGripM": 0.0051389583452526744,
-        "wingSpreadMaxDisplacementM": 0.13034731149673462,
+        "minVerifiedGripM": 0.002993438406175623,
+        "maxVerifiedGripM": 0.0052077627066343035,
+        "wingSpreadMaxDisplacementM": 0.13236649334430695,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -127,21 +127,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.1926223897340549e-18,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002953889442546813,
-        "maxVerifiedGripM": 0.0051389583452526744,
-        "wingSpreadMaxDisplacementM": 0.130577951669693,
+        "minVerifiedGripM": 0.002993438406175623,
+        "maxVerifiedGripM": 0.0052077627066343035,
+        "wingSpreadMaxDisplacementM": 0.13336670398712158,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -152,23 +152,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "golden_cheeked_warbler": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 8.131516293641283e-19,
+        "gripContactMaxEquationErrorM": 7.047314121155779e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002099355893969628,
-        "maxVerifiedGripM": 0.003652304089508805,
-        "wingSpreadMaxDisplacementM": 0.10225503146648407,
+        "minVerifiedGripM": 0.0020849284832865547,
+        "maxVerifiedGripM": 0.0036272043476355134,
+        "wingSpreadMaxDisplacementM": 0.10169397294521332,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -179,21 +179,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 8.131516293641283e-19,
+        "gripContactMaxEquationErrorM": 7.047314121155779e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002099355893969628,
-        "maxVerifiedGripM": 0.003652304089508805,
-        "wingSpreadMaxDisplacementM": 0.10241381078958511,
+        "minVerifiedGripM": 0.0020849284832865547,
+        "maxVerifiedGripM": 0.0036272043476355134,
+        "wingSpreadMaxDisplacementM": 0.1023939996957779,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -204,23 +204,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "gouldian_finch": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 8.673617379884035e-19,
+        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0027867662983856608,
-        "maxVerifiedGripM": 0.0048482098615750535,
-        "wingSpreadMaxDisplacementM": 0.11501635611057281,
+        "minVerifiedGripM": 0.0028178844000249985,
+        "maxVerifiedGripM": 0.004902346832920203,
+        "wingSpreadMaxDisplacementM": 0.11653236299753189,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -231,21 +231,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 8.673617379884035e-19,
+        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0027867662983856608,
-        "maxVerifiedGripM": 0.0048482098615750535,
-        "wingSpreadMaxDisplacementM": 0.11615724861621857,
+        "minVerifiedGripM": 0.0028178844000249985,
+        "maxVerifiedGripM": 0.004902346832920203,
+        "wingSpreadMaxDisplacementM": 0.11841969937086105,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -256,23 +256,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "hihi": {
       "detail": {
-        "vertices": 12636,
-        "triangles": 19376,
+        "vertices": 20077,
+        "triangles": 25553,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.5178830414797062e-18,
+        "gripContactMaxEquationErrorM": 1.734723475976807e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0034982184791505213,
-        "maxVerifiedGripM": 0.006085941737700222,
-        "wingSpreadMaxDisplacementM": 0.14175088703632355,
+        "minVerifiedGripM": 0.0034929856049517654,
+        "maxVerifiedGripM": 0.006076837970258551,
+        "wingSpreadMaxDisplacementM": 0.14173032343387604,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -283,21 +283,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3785,
-        "triangles": 5808,
+        "vertices": 3965,
+        "triangles": 6008,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.5178830414797062e-18,
+        "gripContactMaxEquationErrorM": 1.734723475976807e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0034982184791505213,
-        "maxVerifiedGripM": 0.006085941737700222,
-        "wingSpreadMaxDisplacementM": 0.1420198678970337,
+        "minVerifiedGripM": 0.0034929856049517654,
+        "maxVerifiedGripM": 0.006076837970258551,
+        "wingSpreadMaxDisplacementM": 0.1428130716085434,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -308,23 +308,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "iiwi": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
+        "gripContactMaxEquationErrorM": 9.215718466126788e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026385947436968872,
-        "maxVerifiedGripM": 0.0045904319513630784,
-        "wingSpreadMaxDisplacementM": 0.12193075567483902,
+        "minVerifiedGripM": 0.0026126164481596404,
+        "maxVerifiedGripM": 0.004545236834469512,
+        "wingSpreadMaxDisplacementM": 0.12088128924369812,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -335,21 +335,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
+        "gripContactMaxEquationErrorM": 9.215718466126788e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026385947436968872,
-        "maxVerifiedGripM": 0.0045904319513630784,
-        "wingSpreadMaxDisplacementM": 0.12211322039365768,
+        "minVerifiedGripM": 0.0026126164481596404,
+        "maxVerifiedGripM": 0.004545236834469512,
+        "wingSpreadMaxDisplacementM": 0.1217217668890953,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -360,23 +360,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "marvelous_spatuletail": {
       "detail": {
-        "vertices": 11991,
-        "triangles": 18492,
+        "vertices": 19432,
+        "triangles": 24669,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 6.505213034913027e-19,
+        "gripContactMaxEquationErrorM": 5.421010862427522e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.001568622700702024,
-        "maxVerifiedGripM": 0.002728973739577494,
-        "wingSpreadMaxDisplacementM": 0.06360917538404465,
+        "minVerifiedGripM": 0.0015566835974057521,
+        "maxVerifiedGripM": 0.002708202970829185,
+        "wingSpreadMaxDisplacementM": 0.06322911381721497,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -387,21 +387,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5836,
+        "vertices": 3893,
+        "triangles": 6036,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 6.505213034913027e-19,
+        "gripContactMaxEquationErrorM": 5.421010862427522e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.001568622700702024,
-        "maxVerifiedGripM": 0.002728973739577494,
-        "wingSpreadMaxDisplacementM": 0.06361421942710876,
+        "minVerifiedGripM": 0.0015566835974057521,
+        "maxVerifiedGripM": 0.002708202970829185,
+        "wingSpreadMaxDisplacementM": 0.0636075809597969,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -412,23 +412,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "mauritius_fody": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026031342536724676,
-        "maxVerifiedGripM": 0.004528740413923334,
-        "wingSpreadMaxDisplacementM": 0.11855064332485199,
+        "minVerifiedGripM": 0.0026011381280847193,
+        "maxVerifiedGripM": 0.004525267702284375,
+        "wingSpreadMaxDisplacementM": 0.11865752935409546,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -439,21 +439,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 9.75781955236954e-19,
+        "gripContactMaxEquationErrorM": 1.0842021724855044e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.0026031342536724676,
-        "maxVerifiedGripM": 0.004528740413923334,
-        "wingSpreadMaxDisplacementM": 0.11875338852405548,
+        "minVerifiedGripM": 0.0026011381280847193,
+        "maxVerifiedGripM": 0.004525267702284375,
+        "wingSpreadMaxDisplacementM": 0.1195497214794159,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -464,23 +464,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "ordinary": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
         "gripContactMaxEquationErrorM": 9.75781955236954e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002804057807361723,
-        "maxVerifiedGripM": 0.004878292349793683,
-        "wingSpreadMaxDisplacementM": 0.12109367549419403,
+        "minVerifiedGripM": 0.0028070470564730307,
+        "maxVerifiedGripM": 0.004883492824274999,
+        "wingSpreadMaxDisplacementM": 0.12142732739448547,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -491,21 +491,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
         "gripContactMaxEquationErrorM": 9.75781955236954e-19,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.002804057807361723,
-        "maxVerifiedGripM": 0.004878292349793683,
-        "wingSpreadMaxDisplacementM": 0.12129957228899002,
+        "minVerifiedGripM": 0.0028070470564730307,
+        "maxVerifiedGripM": 0.004883492824274999,
+        "wingSpreadMaxDisplacementM": 0.1223544329404831,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -516,23 +516,23 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     },
     "palila": {
       "detail": {
-        "vertices": 12468,
-        "triangles": 19184,
+        "vertices": 19909,
+        "triangles": 25361,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.951563910473908e-18,
+        "gripContactMaxEquationErrorM": 1.4094628242311558e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.004008144742606845,
-        "maxVerifiedGripM": 0.00697307373028862,
-        "wingSpreadMaxDisplacementM": 0.15057535469532013,
+        "minVerifiedGripM": 0.004045961945971384,
+        "maxVerifiedGripM": 0.007038865303265285,
+        "wingSpreadMaxDisplacementM": 0.1522568166255951,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -543,21 +543,21 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          768,
-          384
+          1024,
+          512
         ]
       },
       "canopy": {
-        "vertices": 3713,
-        "triangles": 5744,
+        "vertices": 3893,
+        "triangles": 5944,
         "joints": 11,
         "skinWeightsNormalized": true,
-        "gripContactMaxEquationErrorM": 1.951563910473908e-18,
+        "gripContactMaxEquationErrorM": 1.4094628242311558e-18,
         "toeRingsMatchedToExport": true,
         "digitCount": 8,
-        "minVerifiedGripM": 0.004008144742606845,
-        "maxVerifiedGripM": 0.00697307373028862,
-        "wingSpreadMaxDisplacementM": 0.15083244442939758,
+        "minVerifiedGripM": 0.004045961945971384,
+        "maxVerifiedGripM": 0.007038865303265285,
+        "wingSpreadMaxDisplacementM": 0.15352864563465118,
         "idleLoopsWithFixedFeet": true,
         "landingFeetOpenBeforeContact": true,
         "landingRootStableAfterTouch": true,
@@ -568,8 +568,8 @@
           "depart": 1.149999976158142
         },
         "texturePixels": [
-          256,
-          128
+          384,
+          192
         ]
       }
     }

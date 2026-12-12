@@ -8,11 +8,11 @@
   "study": "Vermilion adult; black wing and tail, a restrained white patch on inner secondaries, long downcurved salmon bill.",
   "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/iiwi/",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.016800258039319362,
+  "footSpacingM": 0.016634851028830153,
   "gripRadiusM": {
-    "min": 0.0026385947436968872,
-    "nominal": 0.003614513347529983,
-    "max": 0.0045904319513630784
+    "min": 0.0026126164481596404,
+    "nominal": 0.003578926641314576,
+    "max": 0.004545236834469512
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -29,22 +29,23 @@
     "blink.R",
     "tail_spread",
     "grip_narrow",
-    "grip_wide"
+    "grip_wide",
+    "call"
   ],
   "lods": {
     "detail": {
       "path": "art/iiwi/detail.glb",
-      "bytes": 1491788,
-      "vertices": 12468,
-      "triangles": 19184,
-      "sha256": "fe91f466ac0c62e30bde88cfbf431d175afa78a3864f08ac7a25914c90946447"
+      "bytes": 2321824,
+      "vertices": 19909,
+      "triangles": 25361,
+      "sha256": "3bdc09ed7585dc61bf0883efd47d00216edc03f0e564b9ed1449da5a443ba6ae"
     },
     "canopy": {
       "path": "art/iiwi/canopy.glb",
-      "bytes": 491348,
-      "vertices": 3713,
-      "triangles": 5744,
-      "sha256": "a018a8fd83f5a9b3d26b8bf71e3f6e4e6e4bb8d30e1a7d74c544ec6c1a4d3e88"
+      "bytes": 634912,
+      "vertices": 3893,
+      "triangles": 5944,
+      "sha256": "471624170acbe9dc3e5d691a203ee56d8ba3c6de3899b5f37060e013ecb4fd51"
     }
   }
 }

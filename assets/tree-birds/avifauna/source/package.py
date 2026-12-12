@@ -4,7 +4,7 @@ import numpy as np
 from field import FORMS,MOTION_REFS
 from sculpt import Bird,MORPHS,linear_color
 from movement import M,xyz,frames,CLIPS
-from texture import pigment
+from texture import pigment,vane_pigment
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 def normals(pos,idx):
@@ -41,12 +41,14 @@ class GL:
 def export(k,lod):
  bird=Bird(k,lod);s=bird.s;d=ROOT/'art'/k;d.mkdir(parents=True,exist_ok=True)
  gl=GL();j=gl.j;asset='anuxeve.avifauna.'+k+'.v1';j['scene']=0;j['scenes']=[{'name':s['name'],'nodes':[0]}]
- image=pigment(s,k,256 if lod else 768);j['images']=[dict(bufferView=gl.view(image),mimeType='image/png',name='Original_feather_tracts')]
+ image=pigment(s,k,384 if lod else 1024);j['images']=[dict(bufferView=gl.view(image),mimeType='image/png',name='Original_feather_tracts')]
  j['samplers']=[dict(magFilter=9729,minFilter=9987,wrapS=33071,wrapT=10497)];j['textures']=[dict(sampler=0,source=0)]
+ j['images'].append(dict(bufferView=gl.view(vane_pigment()),mimeType='image/png',name='Barbs and rachis'))
+ j['textures'].append(dict(sampler=0,source=1))
  j['materials']=[]
  for i,(name,rough) in enumerate([('Pencilled plumage',.83),('Overlapping vanes',.74),('Keratin and feet',.55),('Convex eyes',.20)]):
   m={'name':name,'doubleSided':True,'pbrMetallicRoughness':dict(baseColorFactor=[1,1,1,1],metallicFactor=0,roughnessFactor=rough)}
-  if i==0:m['pbrMetallicRoughness']['baseColorTexture']={'index':0}
+  if i in (0,1):m['pbrMetallicRoughness']['baseColorTexture']={'index':i}
   j['materials'].append(m)
  f=bird.factor
  # Single explicit identity parent contains the armature and skinned mesh; inverse binds use model-space rest.
@@ -73,8 +75,8 @@ def export(k,lod):
   # Keep nonzero-area triangles only, with consistent winding; close eyelid poles do not need degenerate faces.
   idx=idx[valid];n=normals(p,idx)
   att=dict(POSITION=gl.ac(p,minmax=True,target=34962),NORMAL=gl.ac(n,target=34962),JOINTS_0=gl.ac(np.asarray(bird.j)[used],'VEC4',5121,target=34962),WEIGHTS_0=gl.ac(np.asarray(bird.w)[used],'VEC4',target=34962))
-  if mat==0:att['TEXCOORD_0']=gl.ac(np.asarray(bird.uv)[used],'VEC2',target=34962)
-  else:att['COLOR_0']=gl.ac(col[used],'VEC3',target=34962)
+  if mat in (0,1):att['TEXCOORD_0']=gl.ac(np.asarray(bird.uv)[used],'VEC2',target=34962)
+  if mat!=0:att['COLOR_0']=gl.ac(col[used],'VEC3',target=34962)
   pt=[]
   for dz in morph[:,used]:
    nr=normals(p+dz,idx) if np.any(dz) else n
