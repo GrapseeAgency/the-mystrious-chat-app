@@ -25,11 +25,11 @@
       "study": "Heavy, deep dark seed bill; gold crown and forebreast, grey mantle, black lores, olive remex margins.",
       "ornithology": "https://www.fws.gov/species/honeycreeper-loxioides-bailleui",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.027611009061997805,
+      "footSpacingM": 0.02688751343088455,
       "gripRadiusM": {
-        "min": 0.0041159968583333465,
-        "nominal": 0.0056383518607306116,
-        "max": 0.007160706863127877
+        "min": 0.004008144742606845,
+        "nominal": 0.0054906092364477325,
+        "max": 0.00697307373028862
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -51,17 +51,17 @@
       "lods": {
         "detail": {
           "path": "art/palila/detail.glb",
-          "bytes": 1242852,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "008f80a3732b7f106c8f0a1eb8546a33337540b57e3393bb818ee76215730172"
+          "bytes": 1589192,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "3fabc6f159524af7a84ddca72b8f778afbdf5d1a7bf26a5368295cf9154f8b2f"
         },
         "canopy": {
           "path": "art/palila/canopy.glb",
-          "bytes": 462148,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "ec0b03476ac3a602ef121be584fd6c2f714ef86d0a30aec502b602d731fa82c7"
+          "bytes": 504564,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "b206852c4fcc0740d06040a46f3e1e58443f11ce55ea1e1a5d9a93695e01c127"
         }
       }
     },
@@ -75,11 +75,11 @@
       "study": "Vermilion adult; black wing and tail, a restrained white patch on inner secondaries, long downcurved salmon bill.",
       "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/iiwi/",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.017181658926126213,
+      "footSpacingM": 0.016800258039319362,
       "gripRadiusM": {
-        "min": 0.002698496345970769,
-        "nominal": 0.003696570336946259,
-        "max": 0.004694644327921748
+        "min": 0.0026385947436968872,
+        "nominal": 0.003614513347529983,
+        "max": 0.0045904319513630784
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -101,17 +101,17 @@
       "lods": {
         "detail": {
           "path": "art/iiwi/detail.glb",
-          "bytes": 1175752,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "5adac23a1842c2255f0a4e9cef25777951b4154d214c8e87301413482ce6786f"
+          "bytes": 1491788,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "fe91f466ac0c62e30bde88cfbf431d175afa78a3864f08ac7a25914c90946447"
         },
         "canopy": {
           "path": "art/iiwi/canopy.glb",
-          "bytes": 451536,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "2ff2096da545bd50e92fc12dd98bd91f25cd4a09859c1fc7e9fdff38b6180d67"
+          "bytes": 491348,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "a018a8fd83f5a9b3d26b8bf71e3f6e4e6e4bb8d30e1a7d74c544ec6c1a4d3e88"
         }
       }
     },
@@ -125,11 +125,11 @@
       "study": "Stocky, yellow-green; hooked slender longer maxilla extends far past a short, stout nearly straight lower chisel.",
       "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/akiapolaau/",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.0212176496551049,
+      "footSpacingM": 0.02053110320785047,
       "gripRadiusM": {
-        "min": 0.0027567838886493083,
-        "nominal": 0.00377641628582097,
-        "max": 0.004796048682992632
+        "min": 0.0026675817284022587,
+        "nominal": 0.0036542215457565186,
+        "max": 0.004640861363110779
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -151,17 +151,17 @@
       "lods": {
         "detail": {
           "path": "art/akiapolaau/detail.glb",
-          "bytes": 1236252,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "67d9be1d893dd4790cb14a1502ef103e301ca9c6a2f403c9a8dd991a6c054e8a"
+          "bytes": 1563392,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "89a3e45cdbfac20058daf9b9596a6a1b43c0e09505d16541dadcb55bbbaca356"
         },
         "canopy": {
           "path": "art/akiapolaau/canopy.glb",
-          "bytes": 461772,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "08367e7a545595a119e62b54bbbe2cb7fa2dd91ac326b5fa1456d2eac7899e53"
+          "bytes": 503092,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "cd15202def389970f5d6a277c5e333476b81bcbabead4ee959c9d1e81968a717"
         }
       }
     },
@@ -175,11 +175,11 @@
       "study": "Compact, rotund and dark throughout; fine bill, longer visible tarsi and gentle warm-vs-cool value differences rather than invented white marks.",
       "ornithology": "https://www.nzbirdsonline.org.nz/species/black-robin",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.023170337373894304,
+      "footSpacingM": 0.021983117445404432,
       "gripRadiusM": {
-        "min": 0.0031134171538214728,
-        "nominal": 0.004264955005234894,
-        "max": 0.005416492856648316
+        "min": 0.002953889442546813,
+        "nominal": 0.004046423893899744,
+        "max": 0.0051389583452526744
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -201,17 +201,17 @@
       "lods": {
         "detail": {
           "path": "art/black_robin/detail.glb",
-          "bytes": 1042084,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "7efa3c80d2a29e2eafa6c5ddc5fe474bd384932e3cd73675d62f7808326b9372"
+          "bytes": 1363848,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "a563448db74b5643f8a67c0dc0185719aa475e5dd20e4ffd98a16aeb030b2546"
         },
         "canopy": {
           "path": "art/black_robin/canopy.glb",
-          "bytes": 436148,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "e6643f4a896def94fb0aaffcab5c8b98c60ca22a625a56ffd23c6e683035e0f7"
+          "bytes": 474424,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "60c352a2b56745ab7abacb53a77108f0b74289539ec1b9580d087f66ecf4d486"
         }
       }
     },
@@ -225,11 +225,11 @@
       "study": "Black cowl; white ear tufts, gold side/shoulder band, white wing-bar, grey-brown body and cocked tail.",
       "ornithology": "https://www.nzbirdsonline.org.nz/species/stitchbird",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.02201699090525884,
+      "footSpacingM": 0.02156183834048869,
       "gripRadiusM": {
-        "min": 0.003572062976440988,
-        "nominal": 0.0048932369540287506,
-        "max": 0.006214410931616513
+        "min": 0.0034982184791505213,
+        "nominal": 0.004792080108425372,
+        "max": 0.006085941737700222
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -251,17 +251,17 @@
       "lods": {
         "detail": {
           "path": "art/hihi/detail.glb",
-          "bytes": 1153764,
-          "vertices": 8340,
-          "triangles": 13760,
-          "sha256": "43890a92fe286a407561487e9735984510d0e739a6da23c68cef153821862997"
+          "bytes": 1491596,
+          "vertices": 12636,
+          "triangles": 19376,
+          "sha256": "1113b6ba42d7cfd071b58ecf41bc1872a97229dc9003eab226980b4556a6f0cd"
         },
         "canopy": {
           "path": "art/hihi/canopy.glb",
-          "bytes": 454228,
-          "vertices": 3437,
-          "triangles": 5224,
-          "sha256": "9121e01b70d469405b3679987ab6274ce55cdd3921f901a5228998feba225307"
+          "bytes": 494604,
+          "vertices": 3785,
+          "triangles": 5808,
+          "sha256": "467e499bdceeb923f7fd6156d2bce986e9ca5ede6c33360ffda11d063f18e92f"
         }
       }
     },
@@ -275,11 +275,11 @@
       "study": "Red head and chest end before belly; orange rump, dark lores, olive mantle and a fine insect-probing bill.",
       "ornithology": "https://www.mauritian-wildlife.org/modules/adoption/view.php?langId=1&module=adoptananimal&record=D024D4DE-C483-1C95-2587-5BFFD8A8D130&tcid=45&tpid=5",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.018426857938995823,
+      "footSpacingM": 0.01794335092150431,
       "gripRadiusM": {
-        "min": 0.0026732791048002884,
-        "nominal": 0.0036620261709592993,
-        "max": 0.00465077323711831
+        "min": 0.0026031342536724676,
+        "nominal": 0.0035659373337979007,
+        "max": 0.004528740413923334
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -301,17 +301,17 @@
       "lods": {
         "detail": {
           "path": "art/mauritius_fody/detail.glb",
-          "bytes": 1216020,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "8563af43c461ade89e987c87017d12e0d0894ad51e0595d138c9e13aa539c68d"
+          "bytes": 1543156,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "ff061442b067e620ce8e1f2db8be641b296cca64157b23c67db6e23e31d16658"
         },
         "canopy": {
           "path": "art/mauritius_fody/canopy.glb",
-          "bytes": 458272,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "5e42540a254cea0f443dcee62b924adcfbc46497b29390a0d1546fa10827359c"
+          "bytes": 499184,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "3eede1494c9824e55e2153803ac54827f12b825ad7db9f06624a4ec60e89f01c"
         }
       }
     },
@@ -325,11 +325,11 @@
       "study": "Forward-swept crimson crest continues down mantle; ivory body set against almost black wings and tail.",
       "ornithology": "https://abcbirds.org/birds/araripe-manakin/",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.021595426319285054,
+      "footSpacingM": 0.020756618901852573,
       "gripRadiusM": {
-        "min": 0.0030134025720086706,
-        "nominal": 0.004127948728779001,
-        "max": 0.005242494885549331
+        "min": 0.0028963562867564204,
+        "nominal": 0.003967611351721124,
+        "max": 0.005038866416685828
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -351,17 +351,17 @@
       "lods": {
         "detail": {
           "path": "art/araripe_manakin/detail.glb",
-          "bytes": 1274212,
-          "vertices": 8430,
-          "triangles": 13912,
-          "sha256": "868130abc78e4d9400796db4d19e99e66848e43cc3b57413c91c192f41ab770d"
+          "bytes": 1625696,
+          "vertices": 12762,
+          "triangles": 19604,
+          "sha256": "227a5128af0eb8fd62709316d4e2643f9060b81d715438a39eecdd0bcef12f4d"
         },
         "canopy": {
           "path": "art/araripe_manakin/canopy.glb",
-          "bytes": 472768,
-          "vertices": 3491,
-          "triangles": 5300,
-          "sha256": "85bedf3357c49468a4af97492c8e19960162f978edefa2cf73d8f330c1a6fe96"
+          "bytes": 515212,
+          "vertices": 3839,
+          "triangles": 5884,
+          "sha256": "a817dc0c0b64f14e8f057c130d7b3ee0377db2407e58ed406b7029b76d23b8d8"
         }
       }
     },
@@ -375,11 +375,11 @@
       "study": "Cone bill, red facial mask bordered dark then blue; purple breast, yellow belly, green mantle; elongated central rectrices.",
       "ornithology": "https://australian.museum/learn/animals/birds/gouldian-finch/",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.020834095259937867,
+      "footSpacingM": 0.019943006846062095,
       "gripRadiusM": {
-        "min": 0.0029112838889294996,
-        "nominal": 0.003988060121821233,
-        "max": 0.005064836354712965
+        "min": 0.0027867662983856608,
+        "nominal": 0.0038174880799803574,
+        "max": 0.0048482098615750535
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -401,17 +401,17 @@
       "lods": {
         "detail": {
           "path": "art/gouldian_finch/detail.glb",
-          "bytes": 1214180,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "98208f0f366e661bed62b1b616d4bbedafd261135350ab30cece285efa8c31c2"
+          "bytes": 1548408,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "92928dcd4fa50aa2afb78fb4ef3b6d4013e98219a7c1d20144ce618d8fc6dded"
         },
         "canopy": {
           "path": "art/gouldian_finch/canopy.glb",
-          "bytes": 458608,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "e599fc0b96ff3acb5fe568ebb284a9025b4230fc7b3ca23d27b0f8d7c470cd06"
+          "bytes": 499184,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "caf85f57ad815bd770716a5329c684151dd3517367a06bbac5bbe61665894aca"
         }
       }
     },
@@ -425,11 +425,11 @@
       "study": "Lemon cheek separated by black line through eye, black throat, white belly with flank streaks, two narrow wing bars.",
       "ornithology": "https://www.allaboutbirds.org/guide/Golden-cheeked_Warbler/id",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.01372313665288891,
+      "footSpacingM": 0.01336685780160388,
       "gripRadiusM": {
-        "min": 0.0021553119097695575,
-        "nominal": 0.002952482068177476,
-        "max": 0.0037496522265853946
+        "min": 0.002099355893969628,
+        "nominal": 0.0028758299917392167,
+        "max": 0.003652304089508805
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -451,17 +451,17 @@
       "lods": {
         "detail": {
           "path": "art/golden_cheeked_warbler/detail.glb",
-          "bytes": 1140196,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "9a067a81e0f1e25e6e714f49c92332e146af6c181390e181e05b66c0dbd87512"
+          "bytes": 1482112,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "04046e5526159be7cc6af0f00c302bbfb35303c3b194014891c8f0fdfb951f41"
         },
         "canopy": {
           "path": "art/golden_cheeked_warbler/canopy.glb",
-          "bytes": 451792,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "f61ba1e5f0e274a4e9fdae31e3823481321600e3371fc94d01e47467f262137e"
+          "bytes": 491752,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "449193cd02538806d112e098b5ebc1c20ffcca457391be5cd74ad0471d7a8fdc"
         }
       }
     },
@@ -475,11 +475,11 @@
       "study": "Four tail feathers only: two short central vanes and two long crossing wires with violet paddle tips, blue crown and teal gorget.",
       "ornithology": "https://abcbirds.org/birds/marvelous-spatuletail/",
       "group": "unassigned_artwork",
-      "footSpacingM": 0.008653759694220674,
+      "footSpacingM": 0.00858723436863259,
       "gripRadiusM": {
-        "min": 0.0015807748245884104,
-        "nominal": 0.0021654449651896035,
-        "max": 0.0027501151057907963
+        "min": 0.001568622700702024,
+        "nominal": 0.002148798220139759,
+        "max": 0.002728973739577494
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -501,17 +501,17 @@
       "lods": {
         "detail": {
           "path": "art/marvelous_spatuletail/detail.glb",
-          "bytes": 1218264,
-          "vertices": 7859,
-          "triangles": 13140,
-          "sha256": "cad31ddcc607c2fd7ee35a3a1b33243f74605b767361fdefa8d6a3f2cf450511"
+          "bytes": 1541036,
+          "vertices": 11991,
+          "triangles": 18492,
+          "sha256": "f082f8477a857722dc1723cce46d23cbb6f0334a8a4d07736d3e544751dba4e5"
         },
         "canopy": {
           "path": "art/marvelous_spatuletail/canopy.glb",
-          "bytes": 512240,
-          "vertices": 3365,
-          "triangles": 5252,
-          "sha256": "f3ffbfcbe8bf2dfa47ad9fdbde66c84c76827e5e2752904610e0976178b9a363"
+          "bytes": 553296,
+          "vertices": 3713,
+          "triangles": 5836,
+          "sha256": "95f84df5329273e608611527fc1dff335f533eed2048ddcc863652fa5ee6fc14"
         }
       }
     },
@@ -525,11 +525,11 @@
       "study": "Restrained warm olive-brown female, ivory shoulder and wing bar, conical short bill and warm brown flank.",
       "ornithology": "https://www.rspb.org.uk/birds-and-wildlife/identifying-birds/small-brown-birds-you-might-see-in-your-garden",
       "group": "ordinary",
-      "footSpacingM": 0.019239317175275897,
+      "footSpacingM": 0.018753972442467612,
       "gripRadiusM": {
-        "min": 0.002876625616206914,
-        "nominal": 0.003940583035899882,
-        "max": 0.005004540455592851
+        "min": 0.002804057807361723,
+        "nominal": 0.003841175078577703,
+        "max": 0.004878292349793683
       },
       "artEnvelope": {
         "maxAbsBranchInclinationDeg": 25,
@@ -551,17 +551,17 @@
       "lods": {
         "detail": {
           "path": "art/ordinary/detail.glb",
-          "bytes": 1201192,
-          "vertices": 8220,
-          "triangles": 13632,
-          "sha256": "ce47da044b38c0be04e8f080ee72c717b2f1ac4a75425ec8ff5f4f11d1c9a710"
+          "bytes": 1533368,
+          "vertices": 12468,
+          "triangles": 19184,
+          "sha256": "6b7de421af2b280310523ee084892e45554137482f4c83a6cc9f68650efeaf1a"
         },
         "canopy": {
           "path": "art/ordinary/canopy.glb",
-          "bytes": 456152,
-          "vertices": 3365,
-          "triangles": 5160,
-          "sha256": "6aba61dcc949d69292a158f27115ebc6fdc722fbcdf4357d583e85cab6ee5adc"
+          "bytes": 499764,
+          "vertices": 3713,
+          "triangles": 5744,
+          "sha256": "d247e259ec857ba623a31d16bfd0afab91b56d9b7156b8bb439904dff8cc589f"
         }
       }
     }

@@ -8,11 +8,11 @@
   "study": "Restrained warm olive-brown female, ivory shoulder and wing bar, conical short bill and warm brown flank.",
   "ornithology": "https://www.rspb.org.uk/birds-and-wildlife/identifying-birds/small-brown-birds-you-might-see-in-your-garden",
   "group": "ordinary",
-  "footSpacingM": 0.019239317175275897,
+  "footSpacingM": 0.018753972442467612,
   "gripRadiusM": {
-    "min": 0.002876625616206914,
-    "nominal": 0.003940583035899882,
-    "max": 0.005004540455592851
+    "min": 0.002804057807361723,
+    "nominal": 0.003841175078577703,
+    "max": 0.004878292349793683
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/ordinary/detail.glb",
-      "bytes": 1201192,
-      "vertices": 8220,
-      "triangles": 13632,
-      "sha256": "ce47da044b38c0be04e8f080ee72c717b2f1ac4a75425ec8ff5f4f11d1c9a710"
+      "bytes": 1533368,
+      "vertices": 12468,
+      "triangles": 19184,
+      "sha256": "6b7de421af2b280310523ee084892e45554137482f4c83a6cc9f68650efeaf1a"
     },
     "canopy": {
       "path": "art/ordinary/canopy.glb",
-      "bytes": 456152,
-      "vertices": 3365,
-      "triangles": 5160,
-      "sha256": "6aba61dcc949d69292a158f27115ebc6fdc722fbcdf4357d583e85cab6ee5adc"
+      "bytes": 499764,
+      "vertices": 3713,
+      "triangles": 5744,
+      "sha256": "d247e259ec857ba623a31d16bfd0afab91b56d9b7156b8bb439904dff8cc589f"
     }
   }
 }

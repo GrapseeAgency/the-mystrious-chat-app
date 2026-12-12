@@ -8,11 +8,11 @@
   "study": "Cone bill, red facial mask bordered dark then blue; purple breast, yellow belly, green mantle; elongated central rectrices.",
   "ornithology": "https://australian.museum/learn/animals/birds/gouldian-finch/",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.020834095259937867,
+  "footSpacingM": 0.019943006846062095,
   "gripRadiusM": {
-    "min": 0.0029112838889294996,
-    "nominal": 0.003988060121821233,
-    "max": 0.005064836354712965
+    "min": 0.0027867662983856608,
+    "nominal": 0.0038174880799803574,
+    "max": 0.0048482098615750535
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/gouldian_finch/detail.glb",
-      "bytes": 1214180,
-      "vertices": 8220,
-      "triangles": 13632,
-      "sha256": "98208f0f366e661bed62b1b616d4bbedafd261135350ab30cece285efa8c31c2"
+      "bytes": 1548408,
+      "vertices": 12468,
+      "triangles": 19184,
+      "sha256": "92928dcd4fa50aa2afb78fb4ef3b6d4013e98219a7c1d20144ce618d8fc6dded"
     },
     "canopy": {
       "path": "art/gouldian_finch/canopy.glb",
-      "bytes": 458608,
-      "vertices": 3365,
-      "triangles": 5160,
-      "sha256": "e599fc0b96ff3acb5fe568ebb284a9025b4230fc7b3ca23d27b0f8d7c470cd06"
+      "bytes": 499184,
+      "vertices": 3713,
+      "triangles": 5744,
+      "sha256": "caf85f57ad815bd770716a5329c684151dd3517367a06bbac5bbe61665894aca"
     }
   }
 }

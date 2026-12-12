@@ -8,11 +8,11 @@
   "study": "Compact, rotund and dark throughout; fine bill, longer visible tarsi and gentle warm-vs-cool value differences rather than invented white marks.",
   "ornithology": "https://www.nzbirdsonline.org.nz/species/black-robin",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.023170337373894304,
+  "footSpacingM": 0.021983117445404432,
   "gripRadiusM": {
-    "min": 0.0031134171538214728,
-    "nominal": 0.004264955005234894,
-    "max": 0.005416492856648316
+    "min": 0.002953889442546813,
+    "nominal": 0.004046423893899744,
+    "max": 0.0051389583452526744
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/black_robin/detail.glb",
-      "bytes": 1042084,
-      "vertices": 8220,
-      "triangles": 13632,
-      "sha256": "7efa3c80d2a29e2eafa6c5ddc5fe474bd384932e3cd73675d62f7808326b9372"
+      "bytes": 1363848,
+      "vertices": 12468,
+      "triangles": 19184,
+      "sha256": "a563448db74b5643f8a67c0dc0185719aa475e5dd20e4ffd98a16aeb030b2546"
     },
     "canopy": {
       "path": "art/black_robin/canopy.glb",
-      "bytes": 436148,
-      "vertices": 3365,
-      "triangles": 5160,
-      "sha256": "e6643f4a896def94fb0aaffcab5c8b98c60ca22a625a56ffd23c6e683035e0f7"
+      "bytes": 474424,
+      "vertices": 3713,
+      "triangles": 5744,
+      "sha256": "60c352a2b56745ab7abacb53a77108f0b74289539ec1b9580d087f66ecf4d486"
     }
   }
 }

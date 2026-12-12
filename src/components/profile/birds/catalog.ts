@@ -10,46 +10,37 @@ import fody from '../../../../assets/tree-birds/avifauna/art/mauritius_fody/art.
 import hummingbird from '../../../../assets/tree-birds/avifauna/art/marvelous_spatuletail/art.json'
 import akia from '../../../../assets/tree-birds/avifauna/art/akiapolaau/art.json'
 
-// Seconds between glances, head dip, sideways glance and tail lift in degrees.
-// Artistic accents layered over the authored breathing and asymmetric blinks.
-function study(
-  art: typeof ordinary,
-  interval: number,
-  dip: number,
-  turn: number,
-  lift: number,
-) {
-  const {
-    slug,
-    name,
-    scientificName,
-    artBodyLengthM: length,
-    gripRadiusM,
-  } = art
+// The motion is baked into each rig. Do not stack procedural joint
+// rotations over the authored head, eye and tail tracks.
+function study({
+  slug,
+  name,
+  scientificName,
+  artBodyLengthM: length,
+  gripRadiusM,
+  lods,
+}: typeof ordinary) {
   return {
     slug,
     name,
     scientificName,
     length,
     radius: gripRadiusM.nominal,
-    interval,
-    dip,
-    turn,
-    lift,
+    revision: lods.detail.sha256.slice(0, 12),
   }
 }
 export const flock = [
-  study(ordinary, 2.4, 14, 22, 5),
-  study(finch, 1.9, 9, 25, 4),
-  study(iiwi, 1.7, 21, 16, 6),
-  study(robin, 2.8, 23, 26, 6),
-  study(hihi, 1.8, 8, 24, 17),
-  study(manakin, 3.1, 5, 29, 3),
-  study(warbler, 1.3, -13, 31, 8),
-  study(fody, 1.6, 18, 19, 9),
-  study(akia, 2.1, 26, 12, 4),
-  study(hummingbird, 1.2, 4, 32, 2),
-]
-export const bonus = study(palila, 3.3, 13, 15, 3)
+  ordinary,
+  finch,
+  iiwi,
+  robin,
+  hihi,
+  manakin,
+  warbler,
+  fody,
+  akia,
+  hummingbird,
+].map(study)
+export const bonus = study(palila)
 export const birds = [...flock, bonus]
 export type Bird = typeof bonus

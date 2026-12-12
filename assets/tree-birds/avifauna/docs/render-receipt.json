@@ -1,1083 +1,1019 @@
 {
- "renderEngine": "Blender 4.3.2 Cycles CPU",
- "camera": "Independent studio rail only; no private tree or production UI",
- "sampleSpace": "Blender Z-up, +Y forward; vectors below are Blender-space metres",
- "clipOrder": [
-  "arrive",
-  "perch_idle (first 2.5 s)",
-  "depart"
- ],
- "rendererFramesPerSpecies": 125,
- "decode": {
-  "codec": "H.264",
-  "width": 1080,
-  "height": 684,
-  "frameRate": 24,
-  "frames": 500,
-  "durationS": 20.833333333333332,
-  "audio": false
- },
- "subjects": {
-  "akiapolaau": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 16.584558823529413,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.010155,
-      -0.41325,
-      0.114552
-     ],
-     "open": 0.8464
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      -0.000299,
-      -0.062595,
-      0.017098
-     ],
-     "open": 0.7349
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009793,
-      0.131878,
-      0.054749
-     ],
-     "open": 0.9542
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0493,
-      0.41325,
-      0.116
-     ],
-     "open": 0.8506
-    }
-   ]
-  },
-  "araripe_manakin": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 20.56231722092246,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.010583,
-      -0.4161,
-      0.115342
-     ],
-     "open": 0.8513
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      -0.000239,
-      -0.063026,
-      0.017216
-     ],
-     "open": 0.6931
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009861,
-      0.132787,
-      0.055127
-     ],
-     "open": 0.9431
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.04964,
-      0.4161,
-      0.1168
-     ],
-     "open": 0.9107
-    }
-   ]
-  },
-  "black_robin": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 19.231361756350267,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.012637,
-      -0.41325,
-      0.114552
-     ],
-     "open": 0.8797
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.000131,
-      -0.062595,
-      0.017098
-     ],
-     "open": 0.9349
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009793,
-      0.131878,
-      0.054749
-     ],
-     "open": 0.8318
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0493,
-      0.41325,
-      0.116
-     ],
-     "open": 0.7945
-    }
-   ]
-  },
-  "golden_cheeked_warbler": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 15.938946565842246,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.015183,
-      -0.342,
-      0.094802
-     ],
-     "open": 0.944
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.000926,
-      -0.051802,
-      0.01415
-     ],
-     "open": 0.971
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      0.008105,
-      0.10914,
-      0.04531
-     ],
-     "open": 0.7512
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      0.0408,
-      0.342,
-      0.096
-     ],
-     "open": 0.691
-    }
-   ]
-  },
-  "gouldian_finch": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 17.2619067513369,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.013889,
-      -0.41325,
-      0.114552
-     ],
-     "open": 0.8957
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.000348,
-      -0.062595,
-      0.017098
-     ],
-     "open": 0.9309
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009793,
-      0.131878,
-      0.054749
-     ],
-     "open": 0.7586
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0493,
-      0.41325,
-      0.116
-     ],
-     "open": 0.6974
-    }
-   ]
-  },
-  "hihi": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 17.614550259024064,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.013083,
-      -0.5073,
-      0.140622
-     ],
-     "open": 0.8533
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      -0.00026,
-      -0.07684,
-      0.020989
-     ],
-     "open": 0.6839
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.012022,
-      0.161892,
-      0.067209
-     ],
-     "open": 0.9377
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.06052,
-      0.5073,
-      0.1424
-     ],
-     "open": 0.931
-    }
-   ]
-  },
-  "iiwi": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 16.6055314171123,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.01137,
-      -0.4389,
-      0.121662
-     ],
-     "open": 0.8539
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      -0.000216,
-      -0.06648,
-      0.018159
-     ],
-     "open": 0.6821
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.010401,
-      0.140063,
-      0.058147
-     ],
-     "open": 0.9358
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.05236,
-      0.4389,
-      0.1232
-     ],
-     "open": 0.9369
-    }
-   ]
-  },
-  "marvelous_spatuletail": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 10.46453563669786,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0215,
-      -0.47595,
-      0.07682
-     ],
-     "open": 0.9312
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.001839,
-      -0.09232,
-      0.016377
-     ],
-     "open": 0.9312
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      0.011945,
-      0.158175,
-      0.065216
-     ],
-     "open": 0.9808
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      0.05678,
-      0.47595,
-      0.1336
-     ],
-     "open": 0.963
-    }
-   ]
-  },
-  "mauritius_fody": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 20.120185076871657,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.012481,
-      -0.399,
-      0.110602
-     ],
-     "open": 0.8835
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.000175,
-      -0.060436,
-      0.016508
-     ],
-     "open": 0.967
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009455,
-      0.12733,
-      0.052861
-     ],
-     "open": 0.814
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0476,
-      0.399,
-      0.112
-     ],
-     "open": 0.7469
-    }
-   ]
-  },
-  "ordinary": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 18.58127402239305,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.009112,
-      -0.41325,
-      0.114552
-     ],
-     "open": 0.8321
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      -0.000479,
-      -0.062595,
-      0.017098
-     ],
-     "open": 0.9232
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.009793,
-      0.131878,
-      0.054749
-     ],
-     "open": 0.9682
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0493,
-      0.41325,
-      0.116
-     ],
-     "open": 0.6986
-    }
-   ]
-  },
-  "palila": {
-   "uniqueBlenderFrameSHA256s": 125,
-   "decodedMotionDiffMean": 25.59994359959893,
-   "sampledPose": [
-    {
-     "clip": "arrive",
-     "s": 0.0,
-     "rootXYZ": [
-      0.015838,
-      -0.52725,
-      0.146153
-     ],
-     "open": 0.8768
-    },
-    {
-     "clip": "arrive",
-     "s": 0.775,
-     "rootXYZ": [
-      0.000118,
-      -0.079862,
-      0.021814
-     ],
-     "open": 0.8998
-    },
-    {
-     "clip": "arrive",
-     "s": 1.55,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 1.27119,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "perch_idle",
-     "s": 2.5,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.0,
-     "rootXYZ": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "open": 0.0
-    },
-    {
-     "clip": "depart",
-     "s": 0.5963,
-     "rootXYZ": [
-      -0.012494,
-      0.168258,
-      0.069852
-     ],
-     "open": 0.8455
-    },
-    {
-     "clip": "depart",
-     "s": 1.15,
-     "rootXYZ": [
-      -0.0629,
-      0.52725,
-      0.148
-     ],
-     "open": 0.835
-    }
-   ]
+  "engine": "Blender 4.3.2 Cycles",
+  "sampleSpace": "Z up, +Y forward, metres. First, middle and last rendered frame of each cut.",
+  "frames": 99,
+  "subjects": {
+    "akiapolaau": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.010155,
+          -0.41325,
+          0.115707
+        ],
+        "open": 0.7343
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          -0.000299,
+          -0.062595,
+          0.016607
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009793,
+          0.131878,
+          0.054866
+        ],
+        "open": 0.9782
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0493,
+          0.41325,
+          0.116099
+        ],
+        "open": 0.976
+      }
+    ],
+    "araripe_manakin": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.010583,
+          -0.4161,
+          0.1165
+        ],
+        "open": 0.7382
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          -0.000239,
+          -0.063026,
+          0.016728
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009861,
+          0.132787,
+          0.055232
+        ],
+        "open": 0.9785
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.04964,
+          0.4161,
+          0.11689
+        ],
+        "open": 0.9768
+      }
+    ],
+    "black_robin": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.012637,
+          -0.41325,
+          0.115636
+        ],
+        "open": 0.7714
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.000131,
+          -0.062595,
+          0.017567
+        ],
+        "open": 0.9306
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009793,
+          0.131878,
+          0.055029
+        ],
+        "open": 0.956
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0493,
+          0.41325,
+          0.114943
+        ],
+        "open": 0.98
+      }
+    ],
+    "golden_cheeked_warbler": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.015183,
+          -0.342,
+          0.095403
+        ],
+        "open": 0.8935
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.000926,
+          -0.051802,
+          0.013494
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          0.008105,
+          0.10914,
+          0.044719
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          0.0408,
+          0.342,
+          0.096622
+        ],
+        "open": 0.8871
+      }
+    ],
+    "gouldian_finch": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.013889,
+          -0.41325,
+          0.115586
+        ],
+        "open": 0.7926
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.000348,
+          -0.062595,
+          0.017712
+        ],
+        "open": 0.8988
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009793,
+          0.131878,
+          0.055052
+        ],
+        "open": 0.9529
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0493,
+          0.41325,
+          0.114931
+        ],
+        "open": 0.98
+      }
+    ],
+    "hihi": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.013083,
+          -0.5073,
+          0.142032
+        ],
+        "open": 0.7392
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          -0.00026,
+          -0.07684,
+          0.022199
+        ],
+        "open": 0.8122
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.012022,
+          0.161892,
+          0.065822
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.06052,
+          0.5073,
+          0.141395
+        ],
+        "open": 0.98
+      }
+    ],
+    "iiwi": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.01137,
+          -0.4389,
+          0.122882
+        ],
+        "open": 0.7385
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          -0.000216,
+          -0.06648,
+          0.016976
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.010401,
+          0.140063,
+          0.059139
+        ],
+        "open": 0.8226
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.05236,
+          0.4389,
+          0.122969
+        ],
+        "open": 0.98
+      }
+    ],
+    "marvelous_spatuletail": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0215,
+          -0.47595,
+          0.07682
+        ],
+        "open": 0.9312
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.001839,
+          -0.09232,
+          0.016377
+        ],
+        "open": 0.9312
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          0.011945,
+          0.158175,
+          0.065216
+        ],
+        "open": 0.9935
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          0.05678,
+          0.47595,
+          0.1336
+        ],
+        "open": 0.9977
+      }
+    ],
+    "mauritius_fody": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.012481,
+          -0.399,
+          0.111643
+        ],
+        "open": 0.7737
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.000175,
+          -0.060436,
+          0.015539
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009455,
+          0.12733,
+          0.053753
+        ],
+        "open": 0.8267
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0476,
+          0.399,
+          0.111799
+        ],
+        "open": 0.98
+      }
+    ],
+    "ordinary": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.009112,
+          -0.41325,
+          0.115709
+        ],
+        "open": 0.7301
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          -0.000479,
+          -0.062595,
+          0.01817
+        ],
+        "open": 0.7766
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.009793,
+          0.131878,
+          0.053619
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0493,
+          0.41325,
+          0.115181
+        ],
+        "open": 0.98
+      }
+    ],
+    "palila": [
+      {
+        "clip": "arrive",
+        "s": 0.0,
+        "rootXYZ": [
+          0.015838,
+          -0.52725,
+          0.147546
+        ],
+        "open": 0.768
+      },
+      {
+        "clip": "arrive",
+        "s": 0.775,
+        "rootXYZ": [
+          0.000118,
+          -0.079862,
+          0.020991
+        ],
+        "open": 0.98
+      },
+      {
+        "clip": "arrive",
+        "s": 1.55,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 1.27119,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "perch_idle",
+        "s": 2.5,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.0,
+        "rootXYZ": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "open": 0.0
+      },
+      {
+        "clip": "depart",
+        "s": 0.5963,
+        "rootXYZ": [
+          -0.012494,
+          0.168258,
+          0.071165
+        ],
+        "open": 0.7718
+      },
+      {
+        "clip": "depart",
+        "s": 1.15,
+        "rootXYZ": [
+          -0.0629,
+          0.52725,
+          0.149248
+        ],
+        "open": 0.7889
+      }
+    ]
   }
- },
- "heroCloseups": [
-  "iiwi",
-  "marvelous_spatuletail"
- ],
- "movieSha256": "50e0998faca1b6a15a98f03467a669575f7bed225386aa2dedf956080a99bfda"
 }

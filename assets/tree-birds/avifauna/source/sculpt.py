@@ -1,5 +1,5 @@
 import numpy as np,math,collections
-from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import CubicSpline
 from field import FORMS
 from texture import rgb
 V=np.array
@@ -37,19 +37,39 @@ class Bird:
   self.profile[:,2]*=1+(ah-1)*hmask;self.profile[:,3]*=(1+(az-1)*hmask)*(1+(be-1)*bel)
   self.profile[:,0]*=kl;self.profile[:,0]+=fw*hmask;self.profile[:,1]+=rd*(1-hmask)*(1-mask)**1.2
   self.profile[:,1]+=(1.7*bel-3.7)*(0.85 if key=='black_robin' else 1)
-  # Rounded poll and short nape transition, cheek separate from the breast silhouette.
-  self.profile[:,1]+=-1.5*np.exp(-((mask-.568)/.075)**2)+1.3*np.exp(-((mask-.735)/.11)**2)
-
+  # Shape dorsal and ventral contours separately. A vertical loft pinches
+  # the throat into a steep cone. Carry the breast forward below the cheek
+  # and extend the occiput back into the mantle above the shoulder.
+  face=np.array([sw(.39,.72,u) for u in mask])
+  self.profile[:,0]+=face*(2.6 if not self.hum else 1.6)
+  self.profile[:,1]+=face*(-2.6 if not self.hum else -1.)
+  self.profile[:,1]+=np.array([0,0,0,0,.3,.6,1.6,1.8,.3,-.5,.1,1.,1.3])*self.hp
+  self.profile[:,3]*=[1,1,1,1,1,1,1.02,1.15,1.04,1.03,1.09,1.16,1.]
+  self.profile[:,2]*=[1,1,1,1,1,1,1.03,1.01,1.03,1.08,1.13,1.12,1]
+  # Round the skull above the orbit without pushing the throat down.
+  dorsal=np.array([0,0,0,0,-1,-2.7,-4.4,-4.5,.3,2.3,1.6,.4,0])*self.hd
+  # Short-faced finches and robins need a broader poll relative to the
+  # bill. Preserve a smooth back-to-crown line even at maximum breadth.
+  compact=sw(.99,.89,kl)
+  dorsal+=compact*np.array([0,0,0,0,0,0,.6,.7,-1.5,-2.2,-1.4,-.4,0])
+  self.profile[:,0]+=compact*np.array([0,0,0,0,0,0,0,.4,1.1,2,2.7,3,3.2])
+  self.profile[:,1]+=dorsal*.5
+  self.profile[:,3]+=dorsal*.5
   if self.hum:self.profile[:,1]-=5
-  self.spline=PchipInterpolator(np.linspace(0,1,len(self.profile)),self.profile,axis=0)
+  self.spline=CubicSpline(mask,self.profile,axis=0)
+  self.shear=CubicSpline(mask,np.array([0,0,0,0,1,3,5,5.1,2.9,.5,-.4,-.3,0])*self.sx)
   self.posj={'Mount':np.zeros(3),'Torso':V([0,-3,27*self.hp+self.leg]),'Head':V([0,16*self.sx,46*self.hp+self.leg]),'Tail':V([0,-26*self.sx,30*self.hp+self.leg]),'TailTip':V([0,-37*self.sx,27*self.hp+self.leg])}
+  neck=self.spline(.67)
+  self.posj['Head']=V([0,neck[0]-2,neck[1]-4])
   self.parents={'Mount':None,'Torso':'Mount','Head':'Torso','Tail':'Torso','TailTip':'Tail'}
   self.skinNames=['Mount','Torso','Head','Tail','TailTip']
   for sign,side in [(1,'L'),(-1,'R')]:
    shoulder=V([sign*12.0*self.wd,5*self.sx,46.5*self.hp+self.leg]); self.posj['Wing.'+side]=shoulder;self.posj['Wrist.'+side]=shoulder+V([sign*1,-7,-2]);self.posj['Foot.'+side]=V([sign*self.footsep,-.45*sign,0.0])
    for n,pa in [('Wing.'+side,'Torso'),('Wrist.'+side,'Wing.'+side),('Foot.'+side,'Mount')]:
     self.parents[n]=pa;self.skinNames.append(n)
-  self.body();self.beak();self.details();self.wings();self.tail();self.feet()
+  self.body()
+  if not self.lo:self.contour_feathers()
+  self.beak();self.details();self.wings();self.tail();self.feet()
   # Calibrate actual bill-tip / tail-tip distance, not a scale inferred from a file name.
   self.factor=s['length']/np.linalg.norm(np.asarray(self.billtip)-self.tailtip)
  def vertex(self,pos,col,w,uv=(.5,.5),m=None):
@@ -63,20 +83,42 @@ class Bird:
   else:self.tri(mat,a,b,c);self.tri(mat,a,c,d)
  def point(self,u,theta):
   y,z,rx,rz=self.spline(u)
-  return V([rx*math.sin(theta),y,z+rz*math.cos(theta)])
+  return V([rx*math.sin(theta),y-self.shear(u)*math.cos(theta),z+rz*math.cos(theta)])
  def body(self):
   nr,ns=(25,24) if self.lo else (49,48);ids=[]
   for i in range(nr):
    u=i/(nr-1);cur=[]
    for j in range(ns+1):
     th=2*pi*j/ns;p=self.point(u,th)
-    h=sw(.46,.80,u);col=np.ones(3);cur.append(self.vertex(p,col,{'Torso':1-h,'Head':h},(u,j/ns)))
+    h=sw(.44,.70,u);col=np.ones(3);cur.append(self.vertex(p,col,{'Torso':1-h,'Head':h},(u,j/ns)))
    ids.append(cur)
   for i in range(nr-1):
    for j in range(ns):self.quad(0,ids[i][j],ids[i][j+1],ids[i+1][j+1],ids[i+1][j])
   for row,inv in [(0,False),(-1,True)]:
    p=np.mean([self.pos[n] for n in ids[row][:-1]],axis=0);z=self.vertex(p,np.ones(3),'Torso' if row==0 else 'Head',(float(row==-1),.5))
    for j in range(ns):self.tri(0,z,ids[row][j+int(inv)],ids[row][j+int(not inv)])
+ def contour_feathers(self):
+  # Fine overlapping pennaceous tips. Sample the parent tract for colour
+  # and skin weights, keeping the bases tucked beneath the body surface.
+  rng=np.random.default_rng(364)
+  for i in range(10):
+   for j in range(21):
+    u0=.30+.038*i+rng.uniform(-.006,.006)
+    v0=.5+(j-10+.5*(i%2))*.023+rng.uniform(-.003,.003)
+    rows=[]
+    for t,width,rise in [(0,.007,-.23),(.52,.015,.13),(.84,.011,.27),(1,.002,.32)]:
+     row=[]
+     for q in (-1,0,1):
+      u=u0-.061*t
+      v=v0+width*q+(v0-.5)*t*.023
+      theta=2*pi*v
+      normal=V([math.sin(theta),0,math.cos(theta)])
+      pt=self.point(u,theta)+normal*(rise-.14*abs(q))*self.wd
+      h=sw(.44,.70,u)
+      row.append(self.vertex(pt,np.ones(3),{'Torso':1-h,'Head':h},(u,v)))
+     rows.append(row)
+    for a,b in zip(rows,rows[1:]):
+     for j0 in range(2):self.quad(0,a[j0],b[j0],b[j0+1],a[j0+1])
  def tube(self,pts,rads,cols,w,mat=2,n=8,morphpaths=None,oval=1):
   ps=np.asarray(pts,dtype=float);n=max(4,n); rings=[];N=len(ps);morphpaths=morphpaths or {}
   for i,p in enumerate(ps):
@@ -132,19 +174,21 @@ class Bird:
    t=.16;ww=width*(1-t)**.7;p=(sign*ww*.91,y0+length*t,z0-drop*t**1.72+height*(1-t)*.26)
    self.ell(p,(.14,1.05,.35),rgb('34312c'),'Head',2,no=8,lat=4)
  def details(self):
-  eu=.740;ey,ez,rx,rz=self.spline(eu);zr=.245
+  eu=.747;ey,ez,rx,rz=self.spline(eu);zr=.205;ey-=self.shear(eu)*zr
   for side in (-1,1):
-   ox=side*(rx*math.sqrt(1-zr*zr)-.25);ce=V([ox,ey,ez+zr*rz]); rr=(1.91 if not self.hum else 1.52)*self.wd**.22
+   ox=side*(rx*math.sqrt(1-zr*zr)-.25);ce=V([ox,ey,ez+zr*rz]); rr=(2.13 if not self.hum else 1.66)*self.wd**.22
    # Thin orbital rim, near-black warm iris ring, convex pupil. No painted white dot.
    self.ell(ce+V([side*.02,0,0]),(rr*.33,rr*1.27,rr*1.22),rgb('514a3d') if self.k not in ('araripe_manakin','black_robin') else rgb('45413f'),'Head',1,no=12,lat=8)
    self.ell(ce+V([side*.15,0,0]),(rr*.38,rr,rr*.93),rgb('3b302b'),'Head',3,side,True,no=14,lat=8)
-   self.ell(ce+V([side*.46,rr*.08,0]),(rr*.26,rr*.71,rr*.73),rgb('191a19'),'Head',3,side,True,no=12,lat=8)
+   self.ell(ce+V([side*.46,rr*.08,0]),(rr*.26,rr*.79,rr*.80),rgb('111416'),'Head',3,side,True,no=18,lat=12)
+   # Corneal sky reflection follows eyelid closure in the mobile shader.
+   self.ell(ce+V([side*(.46+rr*.245),rr*.24,rr*.29]),(rr*.04,rr*.115,rr*.106),rgb('e6f2fd'),'Head',3,side,True,no=8,lat=5)
   if self.k in ('araripe_manakin','hihi'):
    if self.k=='araripe_manakin':
     for j in range(-3,4):
      x=j*.95;crest=[]
      for u,lift in [(.64,-.6),(.705,.9),(.77,2.95),(.826,4.50),(.89,5.9),(.925,6.4)]:
-      yy,zz,rx,rz=self.spline(u);crest.append([x*(1-(u-.64)*.3),yy+(u-.64)*4.,zz+rz*math.sqrt(max(.1,1-(x/rx)**2))+lift-.24*abs(j)])
+      yy,zz,rx,rz=self.spline(u);crest.append([x*(1-(u-.64)*.3),yy-self.shear(u)+(u-.64)*4.,zz+rz*math.sqrt(max(.1,1-(x/rx)**2))+lift-.24*abs(j)])
      self.blade(crest,None,lambda t:V([1.,0,0]),None,[.70,1.26,1.32,1.06,.76,.09],rgb('b82f20')*(1+.019*j),'Head',1)
    else:
     for side in (-1,1):
@@ -154,7 +198,7 @@ class Bird:
  def blade(self,points,dest,dirs,dirs2,widths,col,weights,side=1,mat=1,tag=None,extra=None,feather_class='',wingbar=False):
   # Each vane has an offset rachis, convex camber, a thin asymmetric distal profile and graded pigmentation.
   ps=np.asarray(points);ds=np.asarray(dest) if dest is not None else None;N=len(ps); rows=[]
-  sam=[-1.,-.18,.04,.24,1.] if not self.lo else [-1.,.02,1.]
+  sam=[-1.,-.78,-.18,.04,.13,.72,1.] if not self.lo else [-1.,.02,1.]
   for i,p in enumerate(ps):
    t=i/(N-1);b=unit(dirs(t));bn=unit(dirs2(t)) if ds is not None else None
    tangent=unit(ps[min(i+1,N-1)]-ps[max(0,i-1)]);nn=unit(np.cross(b,tangent))
@@ -170,7 +214,7 @@ class Bird:
     if tag and ds is not None:mo[tag]=ds[i]+bn*off+nn2*((1-q*q)*widths[i]*.095)-pt
     if extra:mo.update(extra(t,pt))
     cc=col(t,q) if callable(col) else np.array(col)
-    cc=cc*(.945+.079*(1-abs(q))+.020*math.cos(17*t+q*5))
+    cc=cc*(.83+.17*(1-abs(q))+.032*math.cos(17*t+q*5))
     if abs(q)<.1:cc=mix(cc,np.clip(cc*1.16+.022,0,1),.75)
     if wingbar:cc=mix(cc,rgb('dfd9c7'),sw(.65,.91,t)*.96)
     we=weights(t) if callable(weights) else weights
@@ -187,8 +231,8 @@ class Bird:
   pgrid=self.spline(np.linspace(0,1,201))
   def closepos(side,y,z,lift=0):
    yy=y*self.sx;zc,rx,rz=[np.interp(yy,pgrid[:,0],pgrid[:,i]) for i in (1,2,3)]
-   if yy<pgrid[1,0]:x=max(2.,7+(yy-pgrid[1,0])*.18)
-   else:x=rx*math.sqrt(max(.17,1-((z-zc)/max(rz,1))**2))
+   x=rx*math.sqrt(max(.17,1-((z-zc)/max(rz,1))**2))
+   x=mix(x,(11+.25*(y+25))*self.wd,sw(19,34,-y))
    return V([side*(x+1.15*self.wd+lift),yy,z])
   for side,sd in [(1,'L'),(-1,'R')]:
    shoulder=self.posj['Wing.'+sd];scow=self.ws*(.80 if self.hum else 1.); lift=self.leg
@@ -201,7 +245,7 @@ class Bird:
     for j in range(count):
      f=j/(count-1);offset=(.085 if sd=='L' else -.09)*math.sin(j*.91)
      if fam=='p': # outer primaries longest and narrowest
-      y0=-7-8*f;y1=-38-16*f+(3 if self.hum else 0);z0=44+5*f;z1=21+4*f
+      y0=-7-8*f;y1=-38-16*f+(3 if self.hum else 0);z0=44+5*f;z1=18+3*f
       oc=(28+16*f,4-f*3,2);ot=(48+37*f,-32+25*f,-1+3*f)
       width=3.5+1.05*(1-f);layer=0; tint=.91+.12*f
      elif fam=='s':
@@ -220,7 +264,7 @@ class Bird:
      if self.hum:z0-=5;z1-=5
      P=[];D=[];widths=[];N=6 if self.lo else 9
      for i in range(N):
-      t=i/(N-1);b=math.sin(t*pi);P.append(closepos(side,(1-t)*y0+t*y1,(1-t)*z0+t*z1+1.2*b,layer+.23*b))
+      t=i/(N-1);b=math.sin(t*pi);P.append(closepos(side,(1-t)*y0+t*y1,(1-t)*z0+t*z1+1.2*b,layer+.23*b+.24*j/count))
       xo,yo,zo=mix(oc,ot,t);D.append(worldopen(xo,yo,zo+b*1.4))
       widths.append((.14+width*max(0,math.sin(pi*t*.98))**(.55 if fam=='p' else .40))*(.4 if t==1 else 1)*self.wd)
      def co(t,q):
@@ -234,7 +278,7 @@ class Bird:
      def wg(t):
       p=np.clip((f*.60+.12+t*.40) if fam=='p' else ((f*.46+t*.12) if fam=='s' else f*.47),0,.91)
       return {'Wing.'+sd:1-p,'Wrist.'+sd:p}
-     sd1=lambda t: V([side*(-.10+.05*t),-.21,1.0]); od=unit(V([side*(-(ot[1]-oc[1])),ot[0]-oc[0],.09]))
+     sd1=lambda t: V([side*(-.10+.05*t),-.38,1.0]); od=unit(V([side*(-(ot[1]-oc[1])),ot[0]-oc[0],.09]))
      bar=(self.k=='golden_cheeked_warbler' and fam in ('g','m') or self.k=='ordinary' and (fam=='g' or fam=='m' and j<=int(.56*(count-1))) or self.k=='hihi' and fam=='g')
      self.blade(P,D,sd1,lambda t:od,widths,co,wg,side,tag=tag,wingbar=bar)
    # Smooth propatagium and proximal coverts close the shoulder and continuous leading edge.
@@ -258,7 +302,7 @@ class Bird:
    f=(j-0.5)*.75 if self.hum else -1+2*j/((8 if self.lo else 12)-1)
    ln=(T*(1-.10*abs(f)) if not self.hum else T*.32)
    if self.k=='gouldian_finch':ln+=6.2*(1-abs(f))**7
-   zz=cock-15.5 if not self.hum else -4;pts=[];w=[]
+   zz=cock-19.5 if not self.hum else -4;pts=[];w=[]
    for i in range(8):
     t=i/7;off=f*(3.8+W*.92*t);p=base+V([off,-t*ln,zz*t+(1-f*f)*(1.2+1.1*t)+1.8*math.sin(t*pi)])
     pts.append(p);w.append(.07+(2.6 if self.hum else 3.05)*max(0,math.sin(pi*t*.99))**.48)
@@ -276,7 +320,7 @@ class Bird:
      a=-1.+2*j/(cols-1); terminal=T*(.984-.095*abs(a)**1.6)
      if self.k=='gouldian_finch':terminal+=5.8*(1-abs(a))**6
      width=3.5+W*.93*t**.78; off=a*width
-     z=(cock-15.5)*t+(.58+.33*t)*(1-a*a)+1.7*math.sin(t*pi)-.40
+     z=(cock-19.5)*t+(.58+.33*t)*(1-a*a)+1.7*math.sin(t*pi)-.40
      p0=base+V([off,-t*terminal,z]);w0={'Tail':1-.8*t,'TailTip':.8*t}
      # Dark body of each inner vane with a very fine lengthwise division.
      cc=mix(col,edge,.04+.13*(abs(a)**5))*(.93+.06*math.cos(j*1.1))

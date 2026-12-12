@@ -8,11 +8,11 @@
   "study": "Heavy, deep dark seed bill; gold crown and forebreast, grey mantle, black lores, olive remex margins.",
   "ornithology": "https://www.fws.gov/species/honeycreeper-loxioides-bailleui",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.027611009061997805,
+  "footSpacingM": 0.02688751343088455,
   "gripRadiusM": {
-    "min": 0.0041159968583333465,
-    "nominal": 0.0056383518607306116,
-    "max": 0.007160706863127877
+    "min": 0.004008144742606845,
+    "nominal": 0.0054906092364477325,
+    "max": 0.00697307373028862
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/palila/detail.glb",
-      "bytes": 1242852,
-      "vertices": 8220,
-      "triangles": 13632,
-      "sha256": "008f80a3732b7f106c8f0a1eb8546a33337540b57e3393bb818ee76215730172"
+      "bytes": 1589192,
+      "vertices": 12468,
+      "triangles": 19184,
+      "sha256": "3fabc6f159524af7a84ddca72b8f778afbdf5d1a7bf26a5368295cf9154f8b2f"
     },
     "canopy": {
       "path": "art/palila/canopy.glb",
-      "bytes": 462148,
-      "vertices": 3365,
-      "triangles": 5160,
-      "sha256": "ec0b03476ac3a602ef121be584fd6c2f714ef86d0a30aec502b602d731fa82c7"
+      "bytes": 504564,
+      "vertices": 3713,
+      "triangles": 5744,
+      "sha256": "b206852c4fcc0740d06040a46f3e1e58443f11ce55ea1e1a5d9a93695e01c127"
     }
   }
 }

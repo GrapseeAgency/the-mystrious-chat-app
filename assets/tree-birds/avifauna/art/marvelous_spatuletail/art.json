@@ -8,11 +8,11 @@
   "study": "Four tail feathers only: two short central vanes and two long crossing wires with violet paddle tips, blue crown and teal gorget.",
   "ornithology": "https://abcbirds.org/birds/marvelous-spatuletail/",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.008653759694220674,
+  "footSpacingM": 0.00858723436863259,
   "gripRadiusM": {
-    "min": 0.0015807748245884104,
-    "nominal": 0.0021654449651896035,
-    "max": 0.0027501151057907963
+    "min": 0.001568622700702024,
+    "nominal": 0.002148798220139759,
+    "max": 0.002728973739577494
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/marvelous_spatuletail/detail.glb",
-      "bytes": 1218264,
-      "vertices": 7859,
-      "triangles": 13140,
-      "sha256": "cad31ddcc607c2fd7ee35a3a1b33243f74605b767361fdefa8d6a3f2cf450511"
+      "bytes": 1541036,
+      "vertices": 11991,
+      "triangles": 18492,
+      "sha256": "f082f8477a857722dc1723cce46d23cbb6f0334a8a4d07736d3e544751dba4e5"
     },
     "canopy": {
       "path": "art/marvelous_spatuletail/canopy.glb",
-      "bytes": 512240,
-      "vertices": 3365,
-      "triangles": 5252,
-      "sha256": "f3ffbfcbe8bf2dfa47ad9fdbde66c84c76827e5e2752904610e0976178b9a363"
+      "bytes": 553296,
+      "vertices": 3713,
+      "triangles": 5836,
+      "sha256": "95f84df5329273e608611527fc1dff335f533eed2048ddcc863652fa5ee6fc14"
     }
   }
 }

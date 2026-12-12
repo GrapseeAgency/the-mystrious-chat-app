@@ -8,11 +8,11 @@
   "study": "Stocky, yellow-green; hooked slender longer maxilla extends far past a short, stout nearly straight lower chisel.",
   "ornithology": "https://dlnr.hawaii.gov/wildlife/birds/akiapolaau/",
   "group": "unassigned_artwork",
-  "footSpacingM": 0.0212176496551049,
+  "footSpacingM": 0.02053110320785047,
   "gripRadiusM": {
-    "min": 0.0027567838886493083,
-    "nominal": 0.00377641628582097,
-    "max": 0.004796048682992632
+    "min": 0.0026675817284022587,
+    "nominal": 0.0036542215457565186,
+    "max": 0.004640861363110779
   },
   "artEnvelope": {
     "maxAbsBranchInclinationDeg": 25,
@@ -34,17 +34,17 @@
   "lods": {
     "detail": {
       "path": "art/akiapolaau/detail.glb",
-      "bytes": 1236252,
-      "vertices": 8220,
-      "triangles": 13632,
-      "sha256": "67d9be1d893dd4790cb14a1502ef103e301ca9c6a2f403c9a8dd991a6c054e8a"
+      "bytes": 1563392,
+      "vertices": 12468,
+      "triangles": 19184,
+      "sha256": "89a3e45cdbfac20058daf9b9596a6a1b43c0e09505d16541dadcb55bbbaca356"
     },
     "canopy": {
       "path": "art/akiapolaau/canopy.glb",
-      "bytes": 461772,
-      "vertices": 3365,
-      "triangles": 5160,
-      "sha256": "08367e7a545595a119e62b54bbbe2cb7fa2dd91ac326b5fa1456d2eac7899e53"
+      "bytes": 503092,
+      "vertices": 3713,
+      "triangles": 5744,
+      "sha256": "cd15202def389970f5d6a277c5e333476b81bcbabead4ee959c9d1e81968a717"
     }
   }
 }

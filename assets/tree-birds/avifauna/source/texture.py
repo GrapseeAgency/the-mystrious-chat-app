@@ -51,7 +51,11 @@ def pigment(s,k,n=768):
   paint('574b8f',step(.70,.06,a)*step(.40,.15,d))
   paint('52656a',face*box(-.12,.35,.16,d1))
  elif k=='ordinary':
-  paint('9f9983',face*.35);paint('a69b88',box(.68,.79,.05,a)*box(-.38,.35,.15,d)*.5)
+  paint('927556',face*.48)
+  paint('d2bb97',box(.635,.94,.065,a)*np.exp(-((d1-.41)/.12)**2)*.72)
+  paint('503e32',line*.78)
+  paint('d7b996',box(.66,.93,.09,a)*box(-.59,-.16,.22,d)*.51)
+  paint('ba8063',chest*.36)
  # Original rowed feather tract: narrow darker rims, diffuse axial shafts,
  # fascia broken by uneven lengths; second high-frequency band for barb texture.
  seed=int.from_bytes(hashlib.sha256(k.encode()).digest()[:4],'big')
@@ -63,7 +67,10 @@ def pigment(s,k,n=768):
  shaft=np.exp(-(across/.055)**2)*np.sin(fv*math.pi)**2
  vnoise=np.sin(a*2430+16*np.abs(across)+np.sin(th*282))*.021
  rng=np.random.default_rng(seed)
- value=1-.16*contour+.042*shaft+.016*np.sin(a*511+th*53)+vnoise+rng.uniform(-.019,.019,u.shape)
+ # Feather centres catch light while the overlapping edge occludes the
+ # next row. Longer streaks follow the breast and shorter ones the crown.
+ grain=np.sin(185*th+9*np.sin(a*18+th*13)+np.sin(a*71+th*20))
+ value=1-.24*contour+.077*shaft+.047*grain+.048*np.cos(across*6.28)+.016*np.sin(a*511+th*53)+vnoise+rng.uniform(-.019,.019,u.shape)
  c=np.clip(c*value[...,None],0,1)
  out=io.BytesIO();Image.fromarray(np.uint8(c*255+.5)).save(out,'PNG',optimize=True);return out.getvalue()
 

@@ -18,8 +18,25 @@ function perch({ radius, length }: Bird) {
   }
   const map = new T.CanvasTexture(surface)
   map.colorSpace = T.SRGBColorSpace
-  const geo = new T.CylinderGeometry(radius, radius, length * 6, 40)
+  const geo = new T.CylinderGeometry(radius, radius, length * 6, 40, 144)
   geo.rotateZ(-Math.PI / 2)
+  const positions = geo.getAttribute('position')
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i) / length
+    // Keep the straight grip area while tapering the outer wood.
+    const bend = T.MathUtils.smoothstep(Math.abs(x), 0.16, 1.6)
+    const r = 1 + bend * (0.22 * Math.sign(x) + 0.08 * Math.sin(13 * x))
+    positions.setY(
+      i,
+      positions.getY(i) * r +
+        length * bend * (0.028 * Math.sin(4 * x) + 0.042 * x),
+    )
+    positions.setZ(
+      i,
+      positions.getZ(i) * r + length * bend * 0.06 * Math.sin(6 * x),
+    )
+  }
+  geo.computeVertexNormals()
   const uv = geo.getAttribute('uv')
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i), uv.getX(i))
   const twig = new T.Mesh(
@@ -52,7 +69,10 @@ export async function mount(
   status: (s: string) => void,
 ) {
   if (signal.aborted) return null
-  const response = await fetch('/bird-models/' + bird.slug, { signal })
+  const response = await fetch(
+    '/bird-models/' + bird.slug + '?v=' + bird.revision,
+    { signal },
+  )
   if (!response.ok) throw Error('Missing model')
   const model = await new GLTFLoader().parseAsync(
     await response.arrayBuffer(),
@@ -85,15 +105,15 @@ export async function mount(
   view.shadowMap.type = T.PCFSoftShadowMap
   const L = bird.length
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.001, L * 14)
-  camera.position.set(-5, 1.1, -2.8).multiplyScalar(L)
+  camera.position.set(-5, 0.68, -2.15).multiplyScalar(L)
   const focus = new T.Vector3(
     0,
-    L * 0.2,
-    bird.slug === 'marvelous_spatuletail' ? L * 0.22 : L * 0.04,
+    L * (bird.slug === 'marvelous_spatuletail' ? 0.105 : 0.22),
+    bird.slug === 'marvelous_spatuletail' ? L * 0.24 : L * 0.06,
   )
   camera.position.add(focus)
   camera.lookAt(focus)
-  const sun = new T.DirectionalLight(0xffedcd, 2.35)
+  const sun = new T.DirectionalLight(0xffedcd, 2.65)
   sun.position.set(-2, 4, -1).multiplyScalar(L)
   sun.castShadow = true
   Object.assign(sun.shadow.camera, {
@@ -114,7 +134,7 @@ export async function mount(
     perch(bird),
     sun,
     rim,
-    new T.HemisphereLight(0xf3faff, 0xffddbc, 1.6),
+    new T.HemisphereLight(0xf3faff, 0xffddbc, 1.25),
   )
   model.scene.traverse((obj) => {
     if (obj instanceof T.Mesh) {
@@ -122,8 +142,6 @@ export async function mount(
       obj.frustumCulled = false
     }
   })
-  const head = model.scene.getObjectByName('Head')!
-  const tail = model.scene.getObjectByName('Tail')!
   const clips = ['arrive', 'perch_idle', 'depart'].map((name) =>
     mixer.clipAction(T.AnimationClip.findByName(model.animations, name)),
   )
@@ -131,8 +149,6 @@ export async function mount(
   const landing = enter.getClip().duration
   const cycle = idle.getClip().duration
   const flight = leave.getClip().duration
-  const baseHead = head.quaternion.clone(),
-    baseTail = tail.quaternion.clone()
   let current: T.AnimationAction | undefined
   let elapsed = motion.matches ? landing : 0
   let paused = motion.matches
@@ -141,8 +157,6 @@ export async function mount(
   function pose() {
     // A replay launches first, then approaches from the far side.
     const action = elapsed < 0 ? leave : elapsed < landing ? enter : idle
-    head.quaternion.copy(baseHead)
-    tail.quaternion.copy(baseTail)
     if (current !== action) {
       current?.stop()
       current = action.reset().setLoop(T.LoopOnce, 1).play()
@@ -154,28 +168,24 @@ export async function mount(
           ? elapsed
           : (elapsed - landing) % cycle
     mixer.update(0)
-    baseHead.copy(head.quaternion)
-    baseTail.copy(tail.quaternion)
-    if (action === idle) {
-      const t = current.time
-      const phase =
-        t / bird.interval + Math.floor((elapsed - landing) / cycle) * 0.37
-      const pulse =
-        Math.sin(Math.PI * (phase % 1)) ** 6 *
-        T.MathUtils.smoothstep(t, 0, 0.35) *
-        (1 -
-          T.MathUtils.smoothstep(
-            t,
-            idle.getClip().duration - 0.45,
-            idle.getClip().duration,
-          ))
-      const side = Math.floor(phase) % 2 ? 1 : -1
-      head.rotateY(T.MathUtils.degToRad(side * pulse * bird.turn))
-      head.rotateX(
-        T.MathUtils.degToRad(-pulse * bird.dip * (side === 1 ? 1 : 0.35)),
-      )
-      tail.rotateX(T.MathUtils.degToRad(-pulse * bird.lift))
-    }
+    // Pull back during flared wings and follow the approach slightly.
+    // The root and toe contact remain entirely in GLB space.
+    const air =
+      action === enter
+        ? 1 - T.MathUtils.smoothstep(current.time, 0.64, landing)
+        : action === leave
+          ? T.MathUtils.smoothstep(current.time, 0.06, 0.68)
+          : 0
+    const scale = bird.slug === 'marvelous_spatuletail' ? 0.426 : 0.505
+    camera.zoom = 0.56 / (scale + air * 0.32)
+    camera.updateProjectionMatrix()
+    camera.position
+      .set(-5 + air * 1.35, 0.68 + air * 0.5, -2.15 - air * 1.85)
+      .multiplyScalar(L)
+      .add(focus)
+    camera.lookAt(focus)
+    camera.position.y += air * 0.17 * L
+    camera.position.z += air * L * (action === enter ? 0.19 : -0.19)
     view.render(scene, camera)
   }
   function tick(now: number) {
