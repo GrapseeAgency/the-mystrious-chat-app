@@ -81,6 +81,7 @@ import { STATUS_GLYPH_CHOICES, StatusGlyph } from '@/components/profile/status-g
 import { HandleEditorDialog } from '@/components/profile/handle-editor'
 import { AnuxeveProfileScene } from '@/components/profile/anuxeve-profile-scene'
 import { AnuxeveProfileStyle } from '@/components/profile/anuxeve-profile-style'
+import { ProfileBirds } from '@/components/profile/birds/profile-birds'
 import { AnuxeveSocialProfile } from '@/components/profile/anuxeve-connections'
 
 const NAME_MAX = 32
@@ -822,6 +823,7 @@ function ProfileEditor({
         <div className="px-5"><AnuxeveMembershipPanel key={me.id} viewer={me.id} subject={me.id}/></div>
         <div className="px-5"><AnuxeveWorldPanel key={me.id} viewer={me.id} subject={me.id} onScene={setWorldScene}/></div>
         <div className="px-5"><AnuxeveProfileStyle key={me.id} viewer={me.id} subject={me.id}/></div>
+        <ProfileBirds />
         <AnuxeveSocialProfile key={me.id} owner={me.id} />
 
         {/*  SAVED - real starred-message library  */}
