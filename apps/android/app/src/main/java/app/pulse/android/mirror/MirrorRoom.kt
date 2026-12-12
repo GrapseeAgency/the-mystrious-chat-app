@@ -3521,7 +3521,7 @@ internal fun MirrorRoom(
                             val draftTextStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 20.sp)
                             val draftMeasurer = rememberTextMeasurer()
                             val density = androidx.compose.ui.platform.LocalDensity.current
-                            val draftWidthPx = maxWidth.roundToPx()
+                            val draftWidthPx = with(density) { maxWidth.roundToPx() }
                             val draftLimitPx = with(density) { 5 * 20.sp.toPx() }
                             val draftFits = remember(draftValue.text, draftWidthPx, draftLimitPx) {
                                 draftWidthPx > 0 && runCatching {
