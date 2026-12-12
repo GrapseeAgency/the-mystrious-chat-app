@@ -1,0 +1,208 @@
+[
+  {
+    "path": "editable/blossom-yoshino/motion/62p6-actual-autumn-pigment-then-release.blend",
+    "size": 6707126,
+    "sha256": "392c6a1c0d963df5a9033f6aa995c82c702e1a54fa78227970852835ba5e89c8",
+    "git_sha": "17184d981fb978ad596b30fe054ce149bc9556a1"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/10p9-dormant.blend",
+    "size": 350873,
+    "sha256": "2d34fa040bff0dd84d50c454af0769abcf6ea2490a121ed5bf599a9d4ca21174",
+    "git_sha": "813835773abf0be73c6f6c7b86edbdc5b80dce28"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/12p1-dormant.blend",
+    "size": 415281,
+    "sha256": "9b8e4434ce2eb027c49bd3609a6977e002234906cb6df5e407a92756c4927bc7",
+    "git_sha": "47a3288449232ab65f4a890e145abecdb1a56899"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/15p8-dormant.blend",
+    "size": 623382,
+    "sha256": "1235aa2ed7e1f65d26b49fb82e82dadadb1deadc52f885496ca36e62fde9fdbd",
+    "git_sha": "32bad64d5061a9bd77d68657fa27b1a130af24fb"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/18p3-dormant.blend",
+    "size": 746158,
+    "sha256": "b800b135c5a2e5c6c0839721b3cfcaa6b2665fb9394c66f0b7b03c7441178b24",
+    "git_sha": "e166ac2e8a76d8ef438ddbf5e87c28e4061803b1"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/24p1-dormant.blend",
+    "size": 931684,
+    "sha256": "dc92619b4ab1ce2770da755c21eed1ae20babc169fdd0ffb6d5f4553497b0bc8",
+    "git_sha": "166a25451c26665b88f8055b59a1055614d4f7e0"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/35p3-dormant.blend",
+    "size": 1444272,
+    "sha256": "0e0fa377379a30db6042140ec0c945280f8ebccb19d873fc89f1f1ec8ab97f2d",
+    "git_sha": "0ee9f1f933a5551a899f48e963bee51090b9401e"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/49p1-dormant.blend",
+    "size": 1548937,
+    "sha256": "41d96e253e4b2413b425cbc857fd0cf92863313bdd869143ea26f690549d9635",
+    "git_sha": "dc88875a3f5eb1b4acddd3a86232c5742ef0d8f9"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/49p1-growth-master.blend",
+    "size": 1551090,
+    "sha256": "c78fdaf4fc548935febaab2849b2a842cc16ae99da3de5fe9edad1f6e00ef0f1",
+    "git_sha": "627c1cdc2794cbb90162377a2101225200c458c0"
+  },
+  {
+    "path": "editable/blossom-yoshino/older-structural/assets/62p6-dormant.blend",
+    "size": 1803122,
+    "sha256": "7e3e25b639313e625af979b97d179f250d5d7b09e6c0d63a61ce4f57999c6635",
+    "git_sha": "e4c1420a397286af772ff4fc5cdf86643f09e2fd"
+  },
+  {
+    "path": "editable/maple-editable-v38/1688/actual-1688/candidate.blend",
+    "size": 33120055,
+    "sha256": "190651fbf75cae3133f940635b7106f259e6db506013342fd2c6a673eb59e0a8",
+    "git_sha": "94b9a0cfe132552d502e47d3a26860c2eee0bcad",
+    "parts": [
+      {
+        "path": "payload/maple-v38-1688.blend.part01",
+        "size": 8000000,
+        "sha256": "cad17168f6eb30d77a823eb6f104955a4a7a0cb62303bff35042f33b8672f1ae",
+        "git_sha": "de588698c5f835e43da00ec4c3d1a1f7d799756f"
+      },
+      {
+        "path": "payload/maple-v38-1688.blend.part02",
+        "size": 8000000,
+        "sha256": "6a7edce5ef22d45f531518e32a06b6179fe274e3bd47482b8c44b8f757143fae",
+        "git_sha": "9d2ec0eb204f7dbfbedb69387ab4645976f579d3"
+      },
+      {
+        "path": "payload/maple-v38-1688.blend.part03",
+        "size": 8000000,
+        "sha256": "cf393cbb7c54b3f940592fe41b250b3d51c5b0c2ed03c609cf014fe0906dbc81",
+        "git_sha": "fa34286eb79c2f7d2e9c0ac949fa5ecc742689af"
+      },
+      {
+        "path": "payload/maple-v38-1688.blend.part04",
+        "size": 8000000,
+        "sha256": "9d7138363a09e09790d8e02e8cec7add82e8090d4424420ecc636d4015932329",
+        "git_sha": "dc0e897a98ac7fb4d40de85ca9632ec8f49395ed"
+      },
+      {
+        "path": "payload/maple-v38-1688.blend.part05",
+        "size": 1120055,
+        "sha256": "55cfd27080d443def1f5b82a939bd5ecab8abf70e16133ef1be9f6a039f8ce2e",
+        "git_sha": "6fa8114a506454fbea52ec5f2256f552764f4540"
+      }
+    ]
+  },
+  {
+    "path": "editable/maple-editable-v38/1700/actual-1700/candidate.blend",
+    "size": 25128911,
+    "sha256": "ee2e00ecca004ba223a514386054e55b4ff72530a3db72ca545c1f2a17f26c20",
+    "git_sha": "f82c906c4db75358fa9032ecabaa848ad2c2d759",
+    "parts": [
+      {
+        "path": "payload/maple-v38-1700.blend.part01",
+        "size": 8000000,
+        "sha256": "0599fe486fd34260c4ec193a8ddeaedca6acac4a5ec8f3bf603434388149080c",
+        "git_sha": "7a14cb6dcda18737daeb3c267d6032eda5f5b030"
+      },
+      {
+        "path": "payload/maple-v38-1700.blend.part02",
+        "size": 8000000,
+        "sha256": "0d728f419be9b9f03f330571dcae1ba07529ef4033faafe78cde106c88d4fc83",
+        "git_sha": "a2dcd3ab53679ca95e6dd403bb9099eb5eebea2a"
+      },
+      {
+        "path": "payload/maple-v38-1700.blend.part03",
+        "size": 8000000,
+        "sha256": "a1cf93e33a20204060784a61d59109fd8266788c185fe1ccb77c3fc048abc599",
+        "git_sha": "340db26dc5bcf5bf3ae448afa351b6b591a973b8"
+      },
+      {
+        "path": "payload/maple-v38-1700.blend.part04",
+        "size": 1128911,
+        "sha256": "6a86f1f25060322125ff07f28eeaf7a353784c6b38047b9cdb763edc45e928e7",
+        "git_sha": "bdcfded345e2540a7c80f91180a84341c1a439bd"
+      }
+    ]
+  },
+  {
+    "path": "editable/maple-editable-v38/1777/actual-1777/candidate.blend",
+    "size": 22081276,
+    "sha256": "c0a74df78599a4cfef6a6dc51c47931b76f50c6d9028af8a7a8632f0aab22c2b",
+    "git_sha": "717abc6272517df8ab8d9633667d2108fe26a176",
+    "parts": [
+      {
+        "path": "payload/maple-v38-1777.blend.part01",
+        "size": 8000000,
+        "sha256": "a811185645649911a9de760b6cd3c9911f78b0293a74c534c68e68654490a3f0",
+        "git_sha": "bb1c55d9c319e0402526a4d3d2000f0fae3c78e3"
+      },
+      {
+        "path": "payload/maple-v38-1777.blend.part02",
+        "size": 8000000,
+        "sha256": "1ccdb6d5d02b3f3722bf0fab3431f1efd5128f3e04953be859184d1fa24aa604",
+        "git_sha": "48102bb99d20511c5e5a0b57803668d694714085"
+      },
+      {
+        "path": "payload/maple-v38-1777.blend.part03",
+        "size": 6081276,
+        "sha256": "d3e85ab620435e4c7284d7b8888f9db06b953f1e4dd91cd0822662fe719735fa",
+        "git_sha": "28a0da4b6ec37e23dbdba3387d0996d01c0e779e"
+      }
+    ]
+  },
+  {
+    "path": "editable/maple-editable-v38/1793/actual-1793/candidate.blend",
+    "size": 22590846,
+    "sha256": "36d962b5b6c2d28ec8057b1697ca3dcac967a658ae6f7fcc2b98f61cd91821ff",
+    "git_sha": "a87a9b11c2ccd77f4ec7ff41ff03b675d6291a51",
+    "parts": [
+      {
+        "path": "payload/maple-v38-1793.blend.part01",
+        "size": 8000000,
+        "sha256": "38b5a2374809dd86ae0f2a906fff3e8b78283b8c566324a73d14b9520bd9c31f",
+        "git_sha": "f0bc88ccf213aad70551e0566c6734ccec2e3f5d"
+      },
+      {
+        "path": "payload/maple-v38-1793.blend.part02",
+        "size": 8000000,
+        "sha256": "b398b6ed1f2e7a39aed43ac7bcbe3a21268e7cb5610136b52d2a7f50ad451ed9",
+        "git_sha": "861914490a7031089ed082e8b1caea145343a431"
+      },
+      {
+        "path": "payload/maple-v38-1793.blend.part03",
+        "size": 6590846,
+        "sha256": "8a934ea105b56cb256b0d5d93f1df1e865c041a02b80740bfa99b71b62de039c",
+        "git_sha": "4f6e8b021eda347e714ac6a9257c4f26e7f93321"
+      }
+    ]
+  },
+  {
+    "path": "source/blossom-yoshino-source.tar.gz",
+    "size": 116152,
+    "sha256": "56b9db39fb5f76dfd57dfcd688d4b8cb44a7b8ee48b73d6ef20d47f0a7cae19c",
+    "git_sha": "5275341369dee18b02a8c783b947eb8a40ad3624"
+  },
+  {
+    "path": "source/magnolia-v46-source.tar.gz",
+    "size": 40702,
+    "sha256": "e099c7f355bd0653d22449f51cc5b489fb54e447d5964501bc0c48a44218e0b2",
+    "git_sha": "5b2135dfff3cb8893a0ac4eda79adfaf0550c57b"
+  },
+  {
+    "path": "source/maple-editable-v38-source.tar.gz",
+    "size": 70944,
+    "sha256": "cfd9fefe471a442fe7c8e3830453068bd85edeb9c2cbde7e7b3105af61adf2d9",
+    "git_sha": "7f3fa692591126764adadfc665a07d98a0ffbd3e"
+  },
+  {
+    "path": "source/maple-v40-source.tar.gz",
+    "size": 2036374,
+    "sha256": "b9e89c153e151eda3c644c6a891c8597d8cfc9cbf24ecd133d1d769831a1faf1",
+    "git_sha": "c771555454799aab8f1110e6737868af00b3e882"
+  }
+]
