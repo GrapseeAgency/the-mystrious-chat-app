@@ -3516,21 +3516,29 @@ internal fun MirrorRoom(
                             // the artwork sits under the field, whose own text is made invisible.
                             // Only while the draft fits in its lines - a scrolling draft must not
                             // drift out of step with the copy, so it shows the field's own text.
-                            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            androidx.compose.foundation.layout.BoxWithConstraints(androidx.compose.ui.Modifier.fillMaxWidth()) {
                             val draftEmojiInline = rememberMirrorEmojiInline(15.sp)
                             val draftTextStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 20.sp)
                             val draftMeasurer = rememberTextMeasurer()
-                            val draftWidth = maxWidth
-                            val draftLimitPx = with(LocalDensity.current) { 5 * 20.sp.toPx() }
-                            val draftFits = remember(draftValue.text, draftWidth) {
-                                // A pixel over one line less than the limit still fits.
-                                draftWidth.toPx() > 0f && runCatching {
+                            val density = androidx.compose.ui.platform.LocalDensity.current
+                            val draftWidthPx = maxWidth.roundToPx()
+                            val draftLimitPx = with(density) { 5 * 20.sp.toPx() }
+                            val draftFits = remember(draftValue.text, draftWidthPx, draftLimitPx) {
+                                draftWidthPx > 0 && runCatching {
                                     draftMeasurer.measure(AnnotatedString(draftValue.text), draftTextStyle,
-                                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = kotlin.math.ceil(draftWidth.toPx()).toInt()))
+                                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = draftWidthPx))
                                         .size.height <= draftLimitPx + 1
                                 }.getOrDefault(false)
                             }
                             val draftEmojiText = remember(draftValue.text, draftFits) { if (draftFits) mirrorEmojiAnnotated(draftValue.text) else AnnotatedString("") }
+                            if (draftFits && draftValue.text.isNotEmpty()) {
+                                androidx.compose.foundation.text.BasicText(
+                                    draftEmojiText,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    style = draftTextStyle,
+                                    inlineContent = draftEmojiInline,
+                                )
+                            }
                             BasicTextField(
                                 value = draftValue,
                                 onValueChange = {
@@ -3545,17 +3553,6 @@ internal fun MirrorRoom(
                                 cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                                 keyboardActions = KeyboardActions(onSend = { sendNow() }),
-                                decorator = { innerField ->
-                                    if (draftFits && draftValue.text.isNotEmpty()) {
-                                        androidx.compose.foundation.text.BasicText(
-                                            draftEmojiText,
-                                            modifier = Modifier.fillMaxWidth(),
-                                            style = draftTextStyle,
-                                            inlineContent = draftEmojiInline,
-                                        )
-                                    }
-                                    innerField()
-                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .semantics { contentDescription = "Message" }

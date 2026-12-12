@@ -58,7 +58,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.unit.isSp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -360,7 +359,7 @@ internal fun MirrorEmojiText(
 ) {
     val annotated = remember(text) { buildAnnotatedString { appendMirrorEmoji(text) } }
     Text(annotated, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight,
-        fontStyle = fontStyle, maxLines = maxLines, overflow = overflow, inlineContent = rememberMirrorEmojiInline(if (fontSize.isSp) fontSize else 14.sp))
+        fontStyle = fontStyle, maxLines = maxLines, overflow = overflow, inlineContent = rememberMirrorEmojiInline(if (fontSize.isUnspecified) 14.sp else fontSize))
 }
 
 /** A message that is only emoji, sent large like every chat app does. */
