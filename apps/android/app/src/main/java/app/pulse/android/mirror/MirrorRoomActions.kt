@@ -1051,15 +1051,15 @@ private fun MirrorThreadTextBubble(message: Message, mine: Boolean, viewerId: St
                         label = "Shared photo", contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                         modifier = Modifier.padding(top = 5.dp).size(172.dp, 122.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onPhoto))
                 }
-                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
+                if (message.body.isNotBlank()) MirrorEmojiText(message.body, color = ink, fontSize = 13.sp)
             } else if (mayOpen && message.kind == Message.Kind.VOICE && message.audioPath != null &&
                 !message.id.startsWith("local_")) {
                 MirrorVoiceNoteBubble(message, mine)
-                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
+                if (message.body.isNotBlank()) MirrorEmojiText(message.body, color = ink, fontSize = 13.sp)
             } else if (mayOpen && message.kind == Message.Kind.FILE && message.filePath != null &&
                 !message.id.startsWith("local_")) {
                 TextButton(onClick = onDocument) { Text(message.fileName ?: "Open document", color = ink) }
-                if (message.body.isNotBlank()) Text(message.body, color = ink, fontSize = 13.sp)
+                if (message.body.isNotBlank()) MirrorEmojiText(message.body, color = ink, fontSize = 13.sp)
             } else if (effect == EmojiBurstStyle.Wire) {
                 androidx.compose.runtime.key(viewerId, message.conversationId, message.id, message.editedAt) {
                     AnuxeveEmojiBurst(message.id, message.body, ink)

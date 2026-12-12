@@ -146,7 +146,7 @@ private struct PulseEmojiTile: View {
 }
 
 /// The emoji picker: recents and one tab per category in WhatsApp's order, plus search over the
-/// CLDR names. Tapping adds the character to the draft - ordinary Unicode, which the room then
+/// CLDR names. Tapping inserts the character into the draft - ordinary Unicode, which the room then
 /// sends like any typed text.
 struct PulseEmojiPickerSheet: View {
     let onPick: (String) -> Void
@@ -156,6 +156,7 @@ struct PulseEmojiPickerSheet: View {
     @AppStorage("pulse.emoji-recents.v1") private var recentsRaw = ""
     @State private var tab = 0
     @State private var query = ""
+    @State private var detent: PresentationDetent = .medium
 
     private var seasonal: Bool { botanicalTheme.seasonalAppearance != nil }
     private var accent: Color { seasonal ? PulseTheme.emberGlowTop : PulseTheme.accent }
@@ -242,7 +243,7 @@ struct PulseEmojiPickerSheet: View {
                 }
             }
         }
-        .presentationDetents([.medium, .large])
+        .presentationDetents([.medium, .large], selection: $detent)
     }
 
     private func tabChip(_ title: String, icon: String?, tab chipTab: Int, entry: PulseEmojiPack.Entry? = nil) -> some View {

@@ -148,6 +148,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -3511,6 +3512,25 @@ internal fun MirrorRoom(
                             if (draftValue.text.isBlank()) {
                                 Text("Type here", color = BotanicalChrome.muted, fontSize = 15.sp, lineHeight = 20.sp)
                             }
+                            // The draft draws its emoji from the pack as well: a copy of the text with
+                            // the artwork sits under the field, whose own text is made invisible.
+                            // Only while the draft fits in its lines - a scrolling draft must not
+                            // drift out of step with the copy, so it shows the field's own text.
+                            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+                            val draftEmojiInline = rememberMirrorEmojiInline(15.sp)
+                            val draftTextStyle = TextStyle(color = BotanicalChrome.text, fontSize = 15.sp, lineHeight = 20.sp)
+                            val draftMeasurer = rememberTextMeasurer()
+                            val draftWidth = maxWidth
+                            val draftLimitPx = with(LocalDensity.current) { 5 * 20.sp.toPx() }
+                            val draftFits = remember(draftValue.text, draftWidth) {
+                                // A pixel over one line less than the limit still fits.
+                                draftWidth.toPx() > 0f && runCatching {
+                                    draftMeasurer.measure(AnnotatedString(draftValue.text), draftTextStyle,
+                                        constraints = androidx.compose.ui.unit.Constraints(maxWidth = kotlin.math.ceil(draftWidth.toPx()).toInt()))
+                                        .size.height <= draftLimitPx + 1
+                                }.getOrDefault(false)
+                            }
+                            val draftEmojiText = remember(draftValue.text, draftFits) { if (draftFits) mirrorEmojiAnnotated(draftValue.text) else AnnotatedString("") }
                             BasicTextField(
                                 value = draftValue,
                                 onValueChange = {
@@ -3521,14 +3541,21 @@ internal fun MirrorRoom(
                                         sendError = "This change wasn't inserted: the message limit is 2000 characters."
                                     }
                                 },
-                                textStyle = TextStyle(
-                                    color = BotanicalChrome.text,
-                                    fontSize = 15.sp,
-                                    lineHeight = 20.sp,
-                                ),
+                                textStyle = if (draftFits) draftTextStyle.copy(color = Color.Transparent) else draftTextStyle,
                                 cursorBrush = androidx.compose.ui.graphics.SolidColor(BotanicalChrome.accent),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                                 keyboardActions = KeyboardActions(onSend = { sendNow() }),
+                                decorator = { innerField ->
+                                    if (draftFits && draftValue.text.isNotEmpty()) {
+                                        androidx.compose.foundation.text.BasicText(
+                                            draftEmojiText,
+                                            modifier = Modifier.fillMaxWidth(),
+                                            style = draftTextStyle,
+                                            inlineContent = draftEmojiInline,
+                                        )
+                                    }
+                                    innerField()
+                                },
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .semantics { contentDescription = "Message" }
@@ -3538,6 +3565,7 @@ internal fun MirrorRoom(
                                     },
                                 maxLines = 5,
                             )
+                            }
                         }
                         // camera: size-9 circle, size-5 dim glyph - the artboard photo button
                         Box(
@@ -5699,7 +5727,7 @@ private fun MirrorReplyQuote(author: String, body: String, mine: Boolean, strong
                 fontWeight = FontWeight.Bold,
                 lineHeight = 14.sp,
             )
-            Text(
+            MirrorEmojiText(
                 body,
                 color = strongerInk ?: (if (mine) MirrorArt.InkSoft else MirrorArt.Dim),
                 fontSize = 12.sp,

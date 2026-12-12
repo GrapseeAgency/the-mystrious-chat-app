@@ -630,6 +630,7 @@ private struct RoomContent: View {
     @State private var reactionTarget: WireChatMessage?
     @State private var stickerOpen = false
     @State private var emojiPickerOpen = false
+    @State private var composerCaret = PulseComposerCaret()
     @State private var whoReactedOpen = false
     @State private var whoReactedMessage: WireChatMessage?
     @State private var whoReactedEmoji = ""
@@ -1288,11 +1289,21 @@ private struct RoomContent: View {
             }
         }
         // The app's own emoji artwork: categories in WhatsApp's order, CLDR search, recents.
-        // A tap appends to the draft, like the sticker row's emoji tab on web.
+        // A tap inserts the character at the caret.
         .sheet(isPresented: $emojiPickerOpen) {
             PulseEmojiPickerSheet { char in
                 guard session.activeRoomId == conversation.id, viewModel.editingTarget == nil else { return }
-                viewModel.draft += char
+                // At the caret, where the field last reported it.
+                let end = viewModel.draft.utf16.count
+                var utf16 = end
+                if composerCaret.offset != NSNotFound { utf16 = min(max(composerCaret.offset, 0), end) }
+                if let at = viewModel.draft.utf16.index(viewModel.draft.utf16.startIndex, offsetBy: utf16) {
+                    viewModel.draft.insert(contentsOf: char, at: at)
+                    composerCaret.offset = utf16 + char.utf16.count
+                } else {
+                    viewModel.draft += char
+                    composerCaret.offset = end + char.utf16.count
+                }
             }
         }
         // R5-A Item 1 - emoji picker (web chat-room.tsx:5385-5412 parity):
@@ -2757,6 +2768,7 @@ private struct RoomContent: View {
             }
         } editor: {
             PulseComposerInput(text: $viewModel.draft,
+                caret: composerCaret,
                 focused: Binding(get: { composerFocused }, set: { composerFocused = $0 }),
                 placeholder: viewModel.editingTarget != nil ? "Edit message" : "Type here", session: session,
                 textColor: UIColor(PulseTheme.emberText),
