@@ -98,3 +98,6 @@ apps/android/.kotlin/
 /public/assets/lottie/
 /public/assets/rive/
 /public/assets/emoji-manifest.json
+# Same artwork cut into sheets for the Android and iOS apps (scripts/build-emoji-pack.mjs).
+/apps/shared/emoji-pack/*
+!/apps/shared/emoji-pack/PACK-NOT-COMMITTED.txt

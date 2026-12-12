@@ -1,0 +1,3 @@
+The emoji sheets are generated locally with `bun run emoji:pack` and are never committed
+(this repository is public; the artwork is Apple\x27s). This file only keeps the folder present
+so the iOS project references a path that exists. See docs/emoji-pipeline.md.

@@ -38,6 +38,8 @@ targets:
         buildPhase: resources
       - path: ../shared/message-effects
         buildPhase: resources
+      - path: ../shared/emoji-pack
+        buildPhase: resources
       - path: ../shared/profile-fonts/res/font
         buildPhase: resources
       - path: ../shared/profile-fonts/licenses

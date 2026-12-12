@@ -13,6 +13,7 @@
     "emoji:manifest": "bun run scripts/build-manifest.ts",
     "emoji:restyle": "bun run scripts/restyle-svg-pack.ts",
     "emoji:assemble": "bun run scripts/assemble-skia-sharp.ts",
+    "emoji:pack": "bun run scripts/build-emoji-pack.mjs",
     "emoji:encode": "bash scripts/encode-motion.sh",
     "emoji:reaction-motion": "node scripts/generate-reaction-motion.mjs",
     "emoji:names": "node scripts/build-emoji-names.mjs",

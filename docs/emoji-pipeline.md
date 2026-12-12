@@ -54,3 +54,26 @@ The chat drawer inserts approved emoji or sends an animated stamp using the exis
 
 Search runs on the CLDR display name, the short code, the name typed without spaces and the keywords. Ranking favours the emoji whose name ends with the query ("red heart" for "heart"), then names starting with it, then names containing it, then keyword matches. Names load only when the emoji tab is opened. Enter picks the first result and Escape clears the search.
 
+
+## Native apps (Android, iOS)
+
+Phones cannot sprite CSS, so the same artwork is cut into sheets the apps bundle:
+
+```
+bun run emoji:assemble && bun run emoji:names <CLDR dir>   # once
+bun run emoji:pack            # -> apps/shared/emoji-pack/  (16 sheets of 16×16 cells, 96 px, ~10.5 MB)
+```
+
+`emoji-pack.json` is the catalog (every emoji with sheet, cell and WhatsApp tab), `emoji-pack-a<n>.webp`
+the sheets, `emoji-names.json` the CLDR names and keywords. The folder is gitignored, like all the
+artwork: a clone has to run `emoji:pack` before building, and both apps still build without it
+(Android falls back to the system glyphs, iOS says the artwork is not bundled).
+
+- **Android** (`mirror/MirrorEmoji.kt`): message bubbles and captions split text into emoji runs
+  (longest match, so skin tones, flags, ZWJ sequences and keycaps stay whole) and draw each from the
+  sheets as inline content; an emoji-only message goes large. "Emoji" in the composer's expression
+  menu opens the picker: recents, category tabs, CLDR search; a tap inserts the character at the caret.
+  The draft box itself still shows the phone's own glyphs until the message is sent.
+- **iOS** (`Pulse/Features/Chat/PulseEmojiPickerSheet.swift`): iPhone draws emoji with Apple's own
+  font, which is the same artwork this pack comes from, so messages are left alone. The picker uses
+  the sheets for its grid, tabs and search, and appends the character to the draft.
