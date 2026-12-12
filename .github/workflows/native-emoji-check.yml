@@ -28,10 +28,11 @@ jobs:
         run: ./gradlew :app:compileDebugKotlin :app:testDebugUnitTest --tests "app.pulse.android.mirror.MirrorEmojiTest" -PpulseOfflineDemo=true --console=plain
       - name: Test results
         if: always()
-        run: python3 -c "
-import glob, re
-for f in glob.glob('app/build/test-results/testDebugUnitTest/*.xml'):
-    s = open(f).read(); print(re.search(r'<testsuite[^>]*>', s).group(0))
-    for m in re.finditer(r'<testcase name=\"([^\"]+)\"[^>]*>(.*?)</testcase>', s, re.S):
-        if m.group(2).strip(): print('FAILED', m.group(1), m.group(2)[:500])
-"
+        run: |
+          report=app/build/test-results/testDebugUnitTest/TEST-app.pulse.android.mirror.MirrorEmojiTest.xml
+          if [ -f "$report" ]; then
+            grep -o '<testsuite [^>]*>' "$report"
+            grep -A8 '<failure' "$report" | head -80
+          else
+            echo "No test report: the app did not compile, or the test did not run."
+          fi
