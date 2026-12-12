@@ -1154,7 +1154,7 @@ private fun MirrorConversationRow(
                                     maxLines = 1,
                                 )
                             }
-                            Text(
+                            MirrorEmojiText(
                                 row.preview,
                                 color = MirrorArt.Dim,
                                 fontSize = 13.sp,

@@ -73,7 +73,8 @@ artwork: a clone has to run `emoji:pack` before building, and both apps still bu
   (longest match, so skin tones, flags, ZWJ sequences and keycaps stay whole) and draw each from the
   sheets as inline content; an emoji-only message goes large. "Emoji" in the composer's expression
   menu opens the picker: recents, category tabs, CLDR search; a tap inserts the character at the caret.
-  The draft box itself still shows the phone's own glyphs until the message is sent.
+  Quoted replies, inbox previews and captions use the same artwork, and so does the draft box while
+  the draft fits in its lines (a longer, scrolling draft shows the phone's own glyphs).
 - **iOS** (`Pulse/Features/Chat/PulseEmojiPickerSheet.swift`): iPhone draws emoji with Apple's own
   font, which is the same artwork this pack comes from, so messages are left alone. The picker uses
-  the sheets for its grid, tabs and search, and appends the character to the draft.
+  the sheets for its grid, tabs and search, and inserts the character at the caret.

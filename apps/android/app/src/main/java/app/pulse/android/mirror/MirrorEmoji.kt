@@ -43,13 +43,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.isUnspecified
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.text.appendInlineContent
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -228,6 +230,9 @@ internal fun AnnotatedString.Builder.appendMirrorEmoji(text: String) {
     }
 }
 
+/** [text] with every emoji as inline content for [MIRROR_EMOJI_INLINE]; every character is kept. */
+internal fun mirrorEmojiAnnotated(text: String): AnnotatedString = buildAnnotatedString { appendMirrorEmoji(text) }
+
 /** Puts [char] into [draft] at caret [at]; returns the new text and the caret after the emoji. */
 internal fun mirrorInsertEmoji(draft: String, at: Int, char: String): Pair<String, Int> {
     var cut = at.coerceIn(0, draft.length)
@@ -333,6 +338,27 @@ internal fun rememberMirrorEmojiInline(fontSize: TextUnit): Map<String, InlineTe
             },
         )
     }
+}
+
+/**
+ * Plain message text - previews, quoted replies, captions - with the app's own emoji in place of
+ * the phone's. The same arguments as the Text call it replaces.
+ */
+@Composable
+internal fun MirrorEmojiText(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+    fontSize: TextUnit = TextUnit.Unspecified,
+    lineHeight: TextUnit = TextUnit.Unspecified,
+    fontWeight: FontWeight? = null,
+    fontStyle: androidx.compose.ui.text.font.FontStyle? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+) {
+    val annotated = remember(text) { buildAnnotatedString { appendMirrorEmoji(text) } }
+    Text(annotated, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontWeight = fontWeight,
+        fontStyle = fontStyle, maxLines = maxLines, overflow = overflow, inlineContent = rememberMirrorEmojiInline(if (fontSize.isUnspecified) 14.sp else fontSize))
 }
 
 /** A message that is only emoji, sent large like every chat app does. */

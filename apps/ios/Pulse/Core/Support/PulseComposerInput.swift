@@ -4,8 +4,16 @@ import UIKit
 /// The multiline native composer, with public UITextView edit-menu lifecycle
 /// callbacks. SwiftUI's TextField does not expose these callbacks; scene/focus
 /// changes alone cannot detect a floating Copy/Paste menu.
+/// Where the composer's caret last was, as a UTF-16 offset into its text. The emoji picker
+/// inserts there; NSNotFound means the field has not reported a caret, so the end is used.
+final class PulseComposerCaret {
+    var offset: Int = NSNotFound
+}
+
 struct PulseComposerInput: UIViewRepresentable {
     @Binding var text: String
+    /// Optional: kept up to date with the caret while the field is edited.
+    var caret: PulseComposerCaret? = nil
     @Binding var focused: Bool
     let placeholder: String
     let accessibilityInputName: String
@@ -24,8 +32,9 @@ struct PulseComposerInput: UIViewRepresentable {
     init(text: Binding<String>, focused: Binding<Bool>, placeholder: String, session: PulseSession,
          textColor: UIColor = .label, placeholderColor: UIColor = .placeholderText,
          font: UIFont? = nil,
-         accessibilityInputName: String = "Message", darkSurface: Bool = false) {
+         accessibilityInputName: String = "Message", darkSurface: Bool = false, caret: PulseComposerCaret? = nil) {
         self.darkSurface = darkSurface
+        self.caret = caret
         self._text = text; self._focused = focused
         self.placeholder = placeholder; self.session = session
         self.accessibilityInputName = accessibilityInputName
@@ -62,6 +71,7 @@ struct PulseComposerInput: UIViewRepresentable {
         coordinator.updatingView = true
         defer { coordinator.updatingView = false }
         if view.text != text { view.text = text }
+        if let caret { caret.offset = view.selectedRange.location }
         let font = resolvedFont
         if view.font != font {
             view.font = font
@@ -120,6 +130,7 @@ struct PulseComposerInput: UIViewRepresentable {
 
         func textViewDidChange(_ textView: UITextView) {
             parent.text = textView.text
+            if let caret = parent.caret { caret.offset = textView.selectedRange.location }
             (textView as? PulseComposerTextView)?.placeholder.isHidden = !textView.text.isEmpty
             textView.invalidateIntrinsicContentSize()
         }

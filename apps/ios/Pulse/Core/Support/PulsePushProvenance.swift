@@ -95,11 +95,14 @@ struct PulseNativeCallAlert: Equatable, Sendable {
               let call=data["callId"] as? String,call.range(of:"^[a-zA-Z0-9_-]{16,128}$",options:.regularExpression) != nil,
               kind!="call" || call.utf8.count<=64,
               let room=data["conversationId"] as? String,room.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
-              isGroup == room.hasPrefix("g_"),
               let owner=data["recipientUserId"] as? String,owner.range(of:"^[a-zA-Z0-9_-]{1,128}$",options:.regularExpression) != nil,
               let origin=gatewayOrigin(data["origin"] as? String),
               let stamp=data["expiresAt"] as? String,stamp.utf8.count<=64,
               let expiry=PulseFormat.date(stamp),allowExpired || expiry>now,expiry.timeIntervalSince(now)<=120 else{return nil}
+
+        // A group call must name a group room, and only a group call may.
+        let namesGroupRoom = room.hasPrefix("g_")
+        if namesGroupRoom != isGroup { return nil }
         return PulseNativeCallAlert(kind:kind,callId:call,roomId:room,recipient:owner,origin:origin,expires:expiry)
     }
 
