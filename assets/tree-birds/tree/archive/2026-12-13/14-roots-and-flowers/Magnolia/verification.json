@@ -1,0 +1,5024 @@
+{
+  "Blender": "4.3.2",
+  "fileSHA256": "ea1d767cc315953d346a68600853d1778547c4e9d37617abfa7d16da0398327b",
+  "packed": {
+    "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+    "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+    "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+    "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+    "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+    "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+    "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+  },
+  "scenes": [
+    "01 • Magnolia | Orchard",
+    "02 • Earlier spring | Original",
+    "03 • Editable organ library",
+    "04 • Anuxeve | Light-trained form"
+  ],
+  "method": "Summer measurements at 24 annual frames. Height: evaluated woody mesh, not foliage. Diameter: average X/Y span of the evaluated trunk mesh at z = 0.12 m, excludes root flares. Fork: mean of its first annual control ring. Cup counts are living receptacles, not a proxy for open petals. Tepal counts include attached, airborne and fallen tissue. Stamen counts refer to rings. Counts at sampled frames only. No collision or botanical calibration claim.",
+  "01": {
+    "original_axes": 1016,
+    "spurs": 8389,
+    "temporary_shoots_over_lifetime": 1445,
+    "soft_leaf_count": 22865,
+    "max_soft_leaf_attachment_error_on_annual_cages_mm": 0.00117,
+    "main_forks": {
+      "trunk-0": {
+        "age": 7,
+        "at_birth_m": 2.7102,
+        "at_25_m": 2.7102,
+        "vertical_range_mm": 7e-05
+      },
+      "trunk-1": {
+        "age": 9,
+        "at_birth_m": 2.9749,
+        "at_25_m": 2.9749,
+        "vertical_range_mm": 0.00013
+      },
+      "trunk-2": {
+        "age": 9,
+        "at_birth_m": 3.4768,
+        "at_25_m": 3.4768,
+        "vertical_range_mm": 6e-05
+      },
+      "trunk-3": {
+        "age": 10,
+        "at_birth_m": 3.9453,
+        "at_25_m": 3.9453,
+        "vertical_range_mm": 6e-05
+      },
+      "trunk-4": {
+        "age": 11,
+        "at_birth_m": 4.6827,
+        "at_25_m": 4.6827,
+        "vertical_range_mm": 0.00018
+      },
+      "trunk-5": {
+        "age": 12,
+        "at_birth_m": 5.5223,
+        "at_25_m": 5.5223,
+        "vertical_range_mm": 0.00012
+      },
+      "trunk-lateBasal": {
+        "age": 8,
+        "at_birth_m": 2.2616,
+        "at_25_m": 2.2616,
+        "vertical_range_mm": 0.00012
+      },
+      "trunk-lateCrownA": {
+        "age": 13,
+        "at_birth_m": 5.6868,
+        "at_25_m": 5.6868,
+        "vertical_range_mm": 0.00013
+      },
+      "trunk-lateCrownB": {
+        "age": 14,
+        "at_birth_m": 5.8705,
+        "at_25_m": 5.8705,
+        "vertical_range_mm": 0.00013
+      },
+      "trunk-lateSkirtLeft": {
+        "age": 6,
+        "at_birth_m": 1.8908,
+        "at_25_m": 1.8908,
+        "vertical_range_mm": 3e-05
+      }
+    },
+    "summer": [
+      {
+        "year": 2,
+        "frame": 1,
+        "wood_height_m": 0.471,
+        "stem_diameter_mm_at_12cm": 13.25,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 2,
+        "leaves": 18,
+        "buds": 3
+      },
+      {
+        "year": 3,
+        "frame": 11,
+        "wood_height_m": 0.991,
+        "stem_diameter_mm_at_12cm": 22.11,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 4,
+        "leaves": 59,
+        "buds": 5
+      },
+      {
+        "year": 4,
+        "frame": 21,
+        "wood_height_m": 1.604,
+        "stem_diameter_mm_at_12cm": 33.21,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 11,
+        "leaves": 130,
+        "buds": 12
+      },
+      {
+        "year": 5,
+        "frame": 31,
+        "wood_height_m": 2.225,
+        "stem_diameter_mm_at_12cm": 49.65,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 22,
+        "leaves": 259,
+        "buds": 22
+      },
+      {
+        "year": 6,
+        "frame": 41,
+        "wood_height_m": 2.849,
+        "stem_diameter_mm_at_12cm": 68.28,
+        "permanent_main_arms": 1,
+        "permanent_axes_incl_spurs": 2,
+        "temporary_shoots": 39,
+        "leaves": 471,
+        "buds": 41
+      },
+      {
+        "year": 7,
+        "frame": 51,
+        "wood_height_m": 3.457,
+        "stem_diameter_mm_at_12cm": 90.74,
+        "permanent_main_arms": 2,
+        "permanent_axes_incl_spurs": 3,
+        "temporary_shoots": 63,
+        "leaves": 729,
+        "buds": 62
+      },
+      {
+        "year": 8,
+        "frame": 61,
+        "wood_height_m": 4.074,
+        "stem_diameter_mm_at_12cm": 115.94,
+        "permanent_main_arms": 3,
+        "permanent_axes_incl_spurs": 5,
+        "temporary_shoots": 92,
+        "leaves": 1081,
+        "buds": 93
+      },
+      {
+        "year": 9,
+        "frame": 71,
+        "wood_height_m": 4.666,
+        "stem_diameter_mm_at_12cm": 145.58,
+        "permanent_main_arms": 5,
+        "permanent_axes_incl_spurs": 14,
+        "temporary_shoots": 117,
+        "leaves": 1601,
+        "buds": 112
+      },
+      {
+        "year": 10,
+        "frame": 81,
+        "wood_height_m": 5.187,
+        "stem_diameter_mm_at_12cm": 180.12,
+        "permanent_main_arms": 6,
+        "permanent_axes_incl_spurs": 30,
+        "temporary_shoots": 147,
+        "leaves": 2400,
+        "buds": 133
+      },
+      {
+        "year": 11,
+        "frame": 91,
+        "wood_height_m": 5.689,
+        "stem_diameter_mm_at_12cm": 221.41,
+        "permanent_main_arms": 7,
+        "permanent_axes_incl_spurs": 58,
+        "temporary_shoots": 200,
+        "leaves": 3609,
+        "buds": 203
+      },
+      {
+        "year": 12,
+        "frame": 101,
+        "wood_height_m": 6.114,
+        "stem_diameter_mm_at_12cm": 263.77,
+        "permanent_main_arms": 8,
+        "permanent_axes_incl_spurs": 114,
+        "temporary_shoots": 268,
+        "leaves": 5492,
+        "buds": 399
+      },
+      {
+        "year": 13,
+        "frame": 111,
+        "wood_height_m": 6.547,
+        "stem_diameter_mm_at_12cm": 307.55,
+        "permanent_main_arms": 9,
+        "permanent_axes_incl_spurs": 210,
+        "temporary_shoots": 310,
+        "leaves": 7528,
+        "buds": 538
+      },
+      {
+        "year": 14,
+        "frame": 121,
+        "wood_height_m": 7.104,
+        "stem_diameter_mm_at_12cm": 348.55,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 372,
+        "temporary_shoots": 381,
+        "leaves": 10472,
+        "buds": 806
+      },
+      {
+        "year": 15,
+        "frame": 131,
+        "wood_height_m": 7.342,
+        "stem_diameter_mm_at_12cm": 391.45,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 650,
+        "temporary_shoots": 480,
+        "leaves": 14755,
+        "buds": 1200
+      },
+      {
+        "year": 16,
+        "frame": 141,
+        "wood_height_m": 7.952,
+        "stem_diameter_mm_at_12cm": 433.85,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 1140,
+        "temporary_shoots": 544,
+        "leaves": 19570,
+        "buds": 1708
+      },
+      {
+        "year": 17,
+        "frame": 151,
+        "wood_height_m": 8.068,
+        "stem_diameter_mm_at_12cm": 474.11,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 1837,
+        "temporary_shoots": 561,
+        "leaves": 23791,
+        "buds": 2298
+      },
+      {
+        "year": 18,
+        "frame": 161,
+        "wood_height_m": 8.311,
+        "stem_diameter_mm_at_12cm": 508.37,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 2738,
+        "temporary_shoots": 580,
+        "leaves": 28524,
+        "buds": 3025
+      },
+      {
+        "year": 19,
+        "frame": 171,
+        "wood_height_m": 8.762,
+        "stem_diameter_mm_at_12cm": 543.48,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 3777,
+        "temporary_shoots": 569,
+        "leaves": 32124,
+        "buds": 3705
+      },
+      {
+        "year": 20,
+        "frame": 181,
+        "wood_height_m": 9.082,
+        "stem_diameter_mm_at_12cm": 573.77,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 4894,
+        "temporary_shoots": 477,
+        "leaves": 34740,
+        "buds": 4421
+      },
+      {
+        "year": 21,
+        "frame": 191,
+        "wood_height_m": 9.145,
+        "stem_diameter_mm_at_12cm": 603.67,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 5978,
+        "temporary_shoots": 353,
+        "leaves": 37371,
+        "buds": 5045
+      },
+      {
+        "year": 22,
+        "frame": 201,
+        "wood_height_m": 9.145,
+        "stem_diameter_mm_at_12cm": 627.97,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 6969,
+        "temporary_shoots": 211,
+        "leaves": 39308,
+        "buds": 5607
+      },
+      {
+        "year": 23,
+        "frame": 211,
+        "wood_height_m": 9.145,
+        "stem_diameter_mm_at_12cm": 656.24,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 7776,
+        "temporary_shoots": 96,
+        "leaves": 40792,
+        "buds": 6063
+      },
+      {
+        "year": 24,
+        "frame": 221,
+        "wood_height_m": 9.329,
+        "stem_diameter_mm_at_12cm": 677.91,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 8476,
+        "temporary_shoots": 11,
+        "leaves": 42338,
+        "buds": 6523
+      },
+      {
+        "year": 25,
+        "frame": 231,
+        "wood_height_m": 9.485,
+        "stem_diameter_mm_at_12cm": 692.68,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 9405,
+        "temporary_shoots": 0,
+        "leaves": 45624,
+        "buds": 7313
+      }
+    ],
+    "seasonal_instances": {
+      "338": {
+        "Blade": 45051,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "399": {
+        "Bud": 7313
+      },
+      "414": {
+        "Bud": 7313
+      },
+      "471": {
+        "Tepal": 28494,
+        "Stamen": 3166,
+        "Cup": 3166,
+        "Bud": 6487
+      },
+      "485": {
+        "Tepal": 65547,
+        "Stamen": 7283,
+        "Cup": 7283,
+        "Bud": 2038
+      },
+      "492": {
+        "Tepal": 65817,
+        "Stamen": 7305,
+        "Cup": 7313,
+        "Bud": 30
+      },
+      "512": {
+        "Tepal": 49866,
+        "Stamen": 3378,
+        "Cup": 4972
+      },
+      "530": {
+        "Tepal": 4884,
+        "Cup": 180,
+        "Bud": 7313,
+        "Blade": 5455,
+        "Fruit": 28
+      },
+      "551": {
+        "Blade": 45624,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "596": {
+        "Blade": 45624,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "704": {
+        "Blade": 44852,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "714": {
+        "Blade": 38332,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "764": {
+        "Bud": 7313
+      },
+      "779": {
+        "Bud": 7313
+      },
+      "857": {
+        "Tepal": 65817,
+        "Stamen": 7305,
+        "Cup": 7313,
+        "Bud": 30
+      },
+      "915": {
+        "Blade": 45624,
+        "Cup": 28,
+        "Bud": 7313,
+        "Fruit": 28
+      },
+      "961": {
+        "Blade": 45624,
+        "Bud": 7313,
+        "Fruit": 28
+      }
+    },
+    "first_year": {
+      "days": {
+        "1": {
+          "frame": 1145,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 265.031,
+          "diameter_mm": 9.78,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.019
+          ],
+          "lateral_arc_lengths_mm": [
+            63.719
+          ]
+        },
+        "78": {
+          "frame": 1222,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 265.194,
+          "diameter_mm": 9.78,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.086
+          ],
+          "lateral_arc_lengths_mm": [
+            64.422
+          ]
+        },
+        "92": {
+          "frame": 1236,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 264.907,
+          "diameter_mm": 9.78,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.968
+          ],
+          "lateral_arc_lengths_mm": [
+            63.573
+          ]
+        },
+        "99": {
+          "frame": 1243,
+          "blades": 0,
+          "paired_sheaths": 4,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 267.837,
+          "diameter_mm": 9.78,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.956
+          ],
+          "lateral_arc_lengths_mm": [
+            64.373
+          ]
+        },
+        "103": {
+          "frame": 1247,
+          "blades": 1,
+          "paired_sheaths": 5,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 143.0,
+          "leader_tip_mm": 274.756,
+          "diameter_mm": 9.79,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.082
+          ],
+          "lateral_arc_lengths_mm": [
+            67.622
+          ],
+          "mean_leaf_elevation_sine": 0.8342,
+          "mean_leaf_scale": 0.011
+        },
+        "106": {
+          "frame": 1250,
+          "blades": 1,
+          "paired_sheaths": 5,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 143.0,
+          "leader_tip_mm": 281.569,
+          "diameter_mm": 9.8,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.129
+          ],
+          "lateral_arc_lengths_mm": [
+            71.487
+          ],
+          "mean_leaf_elevation_sine": 0.8501,
+          "mean_leaf_scale": 0.0633
+        },
+        "111": {
+          "frame": 1255,
+          "blades": 3,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 246.95,
+          "leader_tip_mm": 294.954,
+          "diameter_mm": 9.83,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.974
+          ],
+          "lateral_arc_lengths_mm": [
+            79.458
+          ],
+          "mean_leaf_elevation_sine": 0.8954,
+          "mean_leaf_scale": 0.0857
+        },
+        "115": {
+          "frame": 1259,
+          "blades": 4,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 253.52,
+          "leader_tip_mm": 307.727,
+          "diameter_mm": 9.88,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.877
+          ],
+          "lateral_arc_lengths_mm": [
+            87.577
+          ],
+          "mean_leaf_elevation_sine": 0.8933,
+          "mean_leaf_scale": 0.1526
+        },
+        "119": {
+          "frame": 1263,
+          "blades": 5,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 278.95,
+          "leader_tip_mm": 322.881,
+          "diameter_mm": 9.99,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.976
+          ],
+          "lateral_arc_lengths_mm": [
+            97.4
+          ],
+          "mean_leaf_elevation_sine": 0.8217,
+          "mean_leaf_scale": 0.2235
+        },
+        "124": {
+          "frame": 1268,
+          "blades": 6,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 299.24,
+          "leader_tip_mm": 343.008,
+          "diameter_mm": 10.18,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.067
+          ],
+          "lateral_arc_lengths_mm": [
+            110.065
+          ],
+          "mean_leaf_elevation_sine": 0.8085,
+          "mean_leaf_scale": 0.3227
+        },
+        "126": {
+          "frame": 1270,
+          "blades": 8,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 300.98,
+          "leader_tip_mm": 350.863,
+          "diameter_mm": 10.27,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.033
+          ],
+          "lateral_arc_lengths_mm": [
+            114.915
+          ],
+          "mean_leaf_elevation_sine": 0.7594,
+          "mean_leaf_scale": 0.3267
+        },
+        "128": {
+          "frame": 1272,
+          "blades": 9,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 348.9,
+          "leader_tip_mm": 358.667,
+          "diameter_mm": 10.37,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.986,
+            342.906
+          ],
+          "lateral_arc_lengths_mm": [
+            119.377,
+            3.966
+          ],
+          "mean_leaf_elevation_sine": 0.7529,
+          "mean_leaf_scale": 0.3299
+        },
+        "130": {
+          "frame": 1274,
+          "blades": 10,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 348.76,
+          "leader_tip_mm": 366.577,
+          "diameter_mm": 10.48,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.958,
+            342.769
+          ],
+          "lateral_arc_lengths_mm": [
+            123.831,
+            7.607
+          ],
+          "mean_leaf_elevation_sine": 0.7281,
+          "mean_leaf_scale": 0.3756
+        },
+        "134": {
+          "frame": 1278,
+          "blades": 11,
+          "paired_sheaths": 8,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 365.82,
+          "leader_tip_mm": 382.596,
+          "diameter_mm": 10.72,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.999,
+            343.015
+          ],
+          "lateral_arc_lengths_mm": [
+            131.148,
+            23.029
+          ],
+          "mean_leaf_elevation_sine": 0.7052,
+          "mean_leaf_scale": 0.412
+        },
+        "137": {
+          "frame": 1281,
+          "blades": 13,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 382.74,
+          "leader_tip_mm": 394.001,
+          "diameter_mm": 10.91,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.044,
+            343.241
+          ],
+          "lateral_arc_lengths_mm": [
+            135.432,
+            36.822
+          ],
+          "mean_leaf_elevation_sine": 0.7132,
+          "mean_leaf_scale": 0.3815
+        },
+        "144": {
+          "frame": 1288,
+          "blades": 16,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 414.03,
+          "leader_tip_mm": 416.024,
+          "diameter_mm": 11.39,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.952,
+            342.733
+          ],
+          "lateral_arc_lengths_mm": [
+            141.63,
+            74.37
+          ],
+          "mean_leaf_elevation_sine": 0.6482,
+          "mean_leaf_scale": 0.3924
+        },
+        "150": {
+          "frame": 1294,
+          "blades": 16,
+          "paired_sheaths": 2,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 417.75,
+          "leader_tip_mm": 430.672,
+          "diameter_mm": 11.81,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.025,
+            343.159
+          ],
+          "lateral_arc_lengths_mm": [
+            142.047,
+            107.572
+          ],
+          "mean_leaf_elevation_sine": 0.5509,
+          "mean_leaf_scale": 0.4725
+        },
+        "155": {
+          "frame": 1299,
+          "blades": 18,
+          "paired_sheaths": 1,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 435.49,
+          "leader_tip_mm": 437.899,
+          "diameter_mm": 12.15,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.045,
+            343.225
+          ],
+          "lateral_arc_lengths_mm": [
+            141.608,
+            133.572
+          ],
+          "mean_leaf_elevation_sine": 0.5261,
+          "mean_leaf_scale": 0.4657
+        },
+        "160": {
+          "frame": 1304,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.44,
+          "leader_tip_mm": 438.795,
+          "diameter_mm": 12.47,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.939,
+            342.658
+          ],
+          "lateral_arc_lengths_mm": [
+            141.224,
+            155.714
+          ],
+          "mean_leaf_elevation_sine": 0.4377,
+          "mean_leaf_scale": 0.5073
+        },
+        "166": {
+          "frame": 1310,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 445.51,
+          "leader_tip_mm": 440.336,
+          "diameter_mm": 12.8,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.021,
+            343.14
+          ],
+          "lateral_arc_lengths_mm": [
+            141.102,
+            174.089
+          ],
+          "mean_leaf_elevation_sine": 0.3411,
+          "mean_leaf_scale": 0.5357
+        },
+        "177": {
+          "frame": 1321,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.84,
+          "leader_tip_mm": 439.667,
+          "diameter_mm": 13.2,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.951,
+            342.742
+          ],
+          "lateral_arc_lengths_mm": [
+            141.607,
+            181.03
+          ],
+          "mean_leaf_elevation_sine": 0.2708,
+          "mean_leaf_scale": 0.5523
+        },
+        "182": {
+          "frame": 1326,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.56,
+          "leader_tip_mm": 440.378,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.029,
+            343.171
+          ],
+          "lateral_arc_lengths_mm": [
+            141.302,
+            182.173
+          ],
+          "mean_leaf_elevation_sine": 0.2697,
+          "mean_leaf_scale": 0.5523
+        },
+        "187": {
+          "frame": 1331,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.3,
+          "leader_tip_mm": 440.114,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.01,
+            343.031
+          ],
+          "lateral_arc_lengths_mm": [
+            141.527,
+            181.536
+          ],
+          "mean_leaf_elevation_sine": 0.3032,
+          "mean_leaf_scale": 0.5523
+        },
+        "192": {
+          "frame": 1336,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.89,
+          "leader_tip_mm": 439.715,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.955,
+            342.768
+          ],
+          "lateral_arc_lengths_mm": [
+            142.608,
+            179.801
+          ],
+          "mean_leaf_elevation_sine": 0.3282,
+          "mean_leaf_scale": 0.5523
+        },
+        "197": {
+          "frame": 1341,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.93,
+          "leader_tip_mm": 440.747,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.07,
+            343.396
+          ],
+          "lateral_arc_lengths_mm": [
+            143.579,
+            179.685
+          ],
+          "mean_leaf_elevation_sine": 0.3304,
+          "mean_leaf_scale": 0.5523
+        },
+        "202": {
+          "frame": 1346,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.44,
+          "leader_tip_mm": 440.254,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.03,
+            343.127
+          ],
+          "lateral_arc_lengths_mm": [
+            142.446,
+            180.548
+          ],
+          "mean_leaf_elevation_sine": 0.3403,
+          "mean_leaf_scale": 0.5523
+        },
+        "207": {
+          "frame": 1351,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.2,
+          "leader_tip_mm": 439.026,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.882,
+            342.355
+          ],
+          "lateral_arc_lengths_mm": [
+            140.707,
+            181.416
+          ],
+          "mean_leaf_elevation_sine": 0.3449,
+          "mean_leaf_scale": 0.5523
+        },
+        "215": {
+          "frame": 1359,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.97,
+          "leader_tip_mm": 440.793,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.075,
+            343.423
+          ],
+          "lateral_arc_lengths_mm": [
+            143.347,
+            179.805
+          ],
+          "mean_leaf_elevation_sine": 0.2994,
+          "mean_leaf_scale": 0.5523
+        },
+        "252": {
+          "frame": 1396,
+          "blades": 18,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.54,
+          "leader_tip_mm": 439.359,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.923,
+            342.567
+          ],
+          "lateral_arc_lengths_mm": [
+            141.571,
+            180.715
+          ],
+          "mean_leaf_elevation_sine": 0.2796,
+          "mean_leaf_scale": 0.5523
+        },
+        "270": {
+          "frame": 1414,
+          "blades": 18,
+          "paired_sheaths": 13,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.87,
+          "leader_tip_mm": 439.692,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.954,
+            342.756
+          ],
+          "lateral_arc_lengths_mm": [
+            142.452,
+            179.851
+          ],
+          "mean_leaf_elevation_sine": 0.3422,
+          "mean_leaf_scale": 0.5523
+        },
+        "277": {
+          "frame": 1421,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.66,
+          "leader_tip_mm": 440.48,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.046,
+            343.245
+          ],
+          "lateral_arc_lengths_mm": [
+            141.672,
+            181.592
+          ],
+          "mean_leaf_elevation_sine": 0.3369,
+          "mean_leaf_scale": 0.5523
+        },
+        "281": {
+          "frame": 1425,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.09,
+          "leader_tip_mm": 439.908,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.987,
+            342.906
+          ],
+          "lateral_arc_lengths_mm": [
+            141.885,
+            180.732
+          ],
+          "mean_leaf_elevation_sine": 0.3104,
+          "mean_leaf_scale": 0.5523
+        },
+        "285": {
+          "frame": 1429,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 441.81,
+          "leader_tip_mm": 439.638,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.947,
+            342.721
+          ],
+          "lateral_arc_lengths_mm": [
+            142.263,
+            180.085
+          ],
+          "mean_leaf_elevation_sine": 0.3043,
+          "mean_leaf_scale": 0.5523
+        },
+        "289": {
+          "frame": 1433,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.57,
+          "leader_tip_mm": 440.397,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.028,
+            343.176
+          ],
+          "lateral_arc_lengths_mm": [
+            142.232,
+            180.948
+          ],
+          "mean_leaf_elevation_sine": 0.2869,
+          "mean_leaf_scale": 0.5523
+        },
+        "293": {
+          "frame": 1437,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 1,
+          "highest_petiole_mm": 442.82,
+          "leader_tip_mm": 440.633,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.066,
+            343.345
+          ],
+          "lateral_arc_lengths_mm": [
+            141.926,
+            181.542
+          ],
+          "mean_leaf_elevation_sine": 0.2565,
+          "mean_leaf_scale": 0.5523
+        },
+        "297": {
+          "frame": 1441,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 3,
+          "highest_petiole_mm": 441.9,
+          "leader_tip_mm": 439.717,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.967,
+            342.793
+          ],
+          "lateral_arc_lengths_mm": [
+            141.729,
+            180.838
+          ],
+          "mean_leaf_elevation_sine": 0.2343,
+          "mean_leaf_scale": 0.5523
+        },
+        "301": {
+          "frame": 1445,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 3,
+          "highest_petiole_mm": 410.28,
+          "leader_tip_mm": 439.459,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.925,
+            342.608
+          ],
+          "lateral_arc_lengths_mm": [
+            141.714,
+            180.625
+          ],
+          "mean_leaf_elevation_sine": 0.1406,
+          "mean_leaf_scale": 0.5523
+        },
+        "305": {
+          "frame": 1449,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 4,
+          "highest_petiole_mm": 382.85,
+          "leader_tip_mm": 440.422,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.029,
+            343.189
+          ],
+          "lateral_arc_lengths_mm": [
+            141.836,
+            181.408
+          ],
+          "mean_leaf_elevation_sine": 0.0561,
+          "mean_leaf_scale": 0.5508
+        },
+        "309": {
+          "frame": 1453,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 5,
+          "highest_petiole_mm": 366.23,
+          "leader_tip_mm": 440.676,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.071,
+            343.372
+          ],
+          "lateral_arc_lengths_mm": [
+            142.128,
+            181.237
+          ],
+          "mean_leaf_elevation_sine": 0.0912,
+          "mean_leaf_scale": 0.5428
+        },
+        "313": {
+          "frame": 1457,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 11,
+          "highest_petiole_mm": 365.59,
+          "leader_tip_mm": 439.777,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.973,
+            342.828
+          ],
+          "lateral_arc_lengths_mm": [
+            142.264,
+            180.177
+          ],
+          "mean_leaf_elevation_sine": 0.0672,
+          "mean_leaf_scale": 0.5315
+        },
+        "317": {
+          "frame": 1461,
+          "blades": 17,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 12,
+          "highest_petiole_mm": 365.47,
+          "leader_tip_mm": 439.631,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.944,
+            342.713
+          ],
+          "lateral_arc_lengths_mm": [
+            141.854,
+            180.613
+          ],
+          "mean_leaf_elevation_sine": 0.0421,
+          "mean_leaf_scale": 0.5199
+        },
+        "321": {
+          "frame": 1465,
+          "blades": 16,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 13,
+          "highest_petiole_mm": 352.59,
+          "leader_tip_mm": 440.387,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.029,
+            343.174
+          ],
+          "lateral_arc_lengths_mm": [
+            141.149,
+            182.272
+          ],
+          "mean_leaf_elevation_sine": 0.0795,
+          "mean_leaf_scale": 0.5402
+        },
+        "325": {
+          "frame": 1469,
+          "blades": 15,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 13,
+          "highest_petiole_mm": 228.32,
+          "leader_tip_mm": 440.244,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.023,
+            343.109
+          ],
+          "lateral_arc_lengths_mm": [
+            140.903,
+            182.361
+          ],
+          "mean_leaf_elevation_sine": 0.08,
+          "mean_leaf_scale": 0.5513
+        },
+        "329": {
+          "frame": 1473,
+          "blades": 14,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 12,
+          "highest_petiole_mm": 119.62,
+          "leader_tip_mm": 439.695,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.957,
+            342.764
+          ],
+          "lateral_arc_lengths_mm": [
+            141.946,
+            180.49
+          ],
+          "mean_leaf_elevation_sine": 0.016,
+          "mean_leaf_scale": 0.488
+        },
+        "333": {
+          "frame": 1477,
+          "blades": 14,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 14,
+          "highest_petiole_mm": 44.46,
+          "leader_tip_mm": 440.289,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.015,
+            343.109
+          ],
+          "lateral_arc_lengths_mm": [
+            143.388,
+            179.483
+          ],
+          "mean_leaf_elevation_sine": -0.0068,
+          "mean_leaf_scale": 0.4
+        },
+        "337": {
+          "frame": 1481,
+          "blades": 13,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 13,
+          "highest_petiole_mm": 44.46,
+          "leader_tip_mm": 440.941,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.097,
+            343.525
+          ],
+          "lateral_arc_lengths_mm": [
+            143.201,
+            180.502
+          ],
+          "mean_leaf_elevation_sine": 0.0012,
+          "mean_leaf_scale": 0.3255
+        },
+        "341": {
+          "frame": 1485,
+          "blades": 8,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 8,
+          "highest_petiole_mm": 44.46,
+          "leader_tip_mm": 440.093,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.013,
+            343.03
+          ],
+          "lateral_arc_lengths_mm": [
+            141.364,
+            181.893
+          ],
+          "mean_leaf_elevation_sine": -0.0053,
+          "mean_leaf_scale": 0.3852
+        },
+        "345": {
+          "frame": 1489,
+          "blades": 6,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 6,
+          "highest_petiole_mm": 44.46,
+          "leader_tip_mm": 439.023,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.884,
+            342.359
+          ],
+          "lateral_arc_lengths_mm": [
+            140.089,
+            182.337
+          ],
+          "mean_leaf_elevation_sine": 0.0037,
+          "mean_leaf_scale": 0.3712
+        },
+        "349": {
+          "frame": 1493,
+          "blades": 4,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 4,
+          "highest_petiole_mm": 34.73,
+          "leader_tip_mm": 439.531,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.927,
+            342.639
+          ],
+          "lateral_arc_lengths_mm": [
+            140.906,
+            181.69
+          ],
+          "mean_leaf_elevation_sine": 0.0043,
+          "mean_leaf_scale": 0.3597
+        },
+        "353": {
+          "frame": 1497,
+          "blades": 3,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 3,
+          "highest_petiole_mm": 34.73,
+          "leader_tip_mm": 440.77,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.069,
+            343.404
+          ],
+          "lateral_arc_lengths_mm": [
+            143.153,
+            180.116
+          ],
+          "mean_leaf_elevation_sine": -0.0296,
+          "mean_leaf_scale": 0.259
+        },
+        "360": {
+          "frame": 1504,
+          "blades": 2,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 2,
+          "highest_petiole_mm": 34.73,
+          "leader_tip_mm": 440.215,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.023,
+            343.097
+          ],
+          "lateral_arc_lengths_mm": [
+            144.207,
+            178.455
+          ],
+          "mean_leaf_elevation_sine": -0.0722,
+          "mean_leaf_scale": 0.0337
+        },
+        "365": {
+          "frame": 1509,
+          "blades": 0,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 439.67,
+          "diameter_mm": 13.25,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.953,
+            342.746
+          ],
+          "lateral_arc_lengths_mm": [
+            141.477,
+            181.224
+          ]
+        }
+      },
+      "motion_frames": [
+        1326,
+        1331,
+        1336,
+        1341,
+        1346,
+        1351,
+        1359
+      ],
+      "tip_span_mm": [
+        9.7101,
+        8.3691,
+        1.7667
+      ],
+      "collar_span_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_nursery_stations_enabled_for_flight": true
+    },
+    "almanac": {
+      "spring_attachment_cages": {
+        "primary": {
+          "stations": 1796,
+          "max_mm": 0.0
+        },
+        "spur": {
+          "stations": 5517,
+          "max_mm": 0.0
+        },
+        "juvenile": {
+          "stations": 1130,
+          "max_mm": 0.0
+        },
+        "fruit": {
+          "stations": 28,
+          "max_mm": 0.0
+        }
+      },
+      "bud_links": {
+        "Flower • before leaves": {
+          "encoded_springs": 24,
+          "terminals": 1796,
+          "archived_tepal_stations": 587,
+          "matched": true
+        },
+        "Field / Side flowers": {
+          "encoded_springs": 24,
+          "terminals": 5517,
+          "archived_tepal_stations": 931,
+          "matched": true
+        },
+        "Field / Early cups": {
+          "encoded_springs": 24,
+          "terminals": 1130,
+          "archived_tepal_stations": 565,
+          "matched": true
+        }
+      },
+      "calendar": [
+        {
+          "year": 2,
+          "days": {
+            "1": {
+              "frame": 1145,
+              "plant_day": 1.0,
+              "leaf sheath": 6,
+              "Bud": 2
+            },
+            "78": {
+              "frame": 1222,
+              "plant_day": 78.0,
+              "leaf sheath": 6,
+              "Bud": 2
+            },
+            "182": {
+              "frame": 1326,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 13.25,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 18,
+              "Bud": 3
+            },
+            "287": {
+              "frame": 1431,
+              "plant_day": 287.0,
+              "Blade": 18,
+              "leaf sheath": 28,
+              "Bud": 3
+            },
+            "365": {
+              "frame": 1509,
+              "plant_day": 365.0,
+              "leaf sheath": 28,
+              "Bud": 3
+            }
+          }
+        },
+        {
+          "year": 3,
+          "days": {
+            "1": {
+              "frame": 1510,
+              "plant_day": 1.0,
+              "leaf sheath": 28,
+              "Bud": 3
+            },
+            "78": {
+              "frame": 1587,
+              "plant_day": 73.0,
+              "leaf sheath": 28,
+              "Bud": 3
+            },
+            "182": {
+              "frame": 1691,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 22.11,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 59,
+              "Bud": 5
+            },
+            "287": {
+              "frame": 1796,
+              "plant_day": 284.0,
+              "Blade": 59,
+              "leaf sheath": 98,
+              "Bud": 5
+            },
+            "365": {
+              "frame": 1874,
+              "plant_day": 365.0,
+              "leaf sheath": 98,
+              "Bud": 5
+            }
+          }
+        },
+        {
+          "year": 4,
+          "days": {
+            "1": {
+              "frame": 1875,
+              "plant_day": 1.0,
+              "leaf sheath": 98,
+              "Bud": 5
+            },
+            "78": {
+              "frame": 1952,
+              "plant_day": 77.0,
+              "leaf sheath": 98,
+              "Bud": 5
+            },
+            "182": {
+              "frame": 2056,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 33.21,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 130,
+              "Bud": 12
+            },
+            "287": {
+              "frame": 2161,
+              "plant_day": 295.0,
+              "Blade": 130,
+              "leaf sheath": 232,
+              "Bud": 12
+            },
+            "365": {
+              "frame": 2239,
+              "plant_day": 365.0,
+              "leaf sheath": 232,
+              "Bud": 12
+            }
+          }
+        },
+        {
+          "year": 5,
+          "days": {
+            "1": {
+              "frame": 2240,
+              "plant_day": 1.0,
+              "leaf sheath": 232,
+              "Bud": 12
+            },
+            "78": {
+              "frame": 2317,
+              "plant_day": 80.0,
+              "leaf sheath": 234,
+              "Bud": 12
+            },
+            "182": {
+              "frame": 2421,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 49.66,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 259,
+              "Bud": 22
+            },
+            "287": {
+              "frame": 2526,
+              "plant_day": 282.0,
+              "Blade": 259,
+              "leaf sheath": 464,
+              "Bud": 22
+            },
+            "365": {
+              "frame": 2604,
+              "plant_day": 365.0,
+              "leaf sheath": 468,
+              "Bud": 22
+            }
+          }
+        },
+        {
+          "year": 6,
+          "days": {
+            "1": {
+              "frame": 2605,
+              "plant_day": 1.0,
+              "leaf sheath": 468,
+              "Bud": 22
+            },
+            "78": {
+              "frame": 2682,
+              "plant_day": 78.0,
+              "leaf sheath": 468,
+              "Bud": 7,
+              "Tepal": 171,
+              "Stamen": 19,
+              "Cup": 19
+            },
+            "182": {
+              "frame": 2786,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 68.28,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 471,
+              "Bud": 41
+            },
+            "287": {
+              "frame": 2891,
+              "plant_day": 291.0,
+              "Blade": 471,
+              "leaf sheath": 878,
+              "Bud": 41
+            },
+            "365": {
+              "frame": 2969,
+              "plant_day": 365.0,
+              "leaf sheath": 882,
+              "Bud": 41
+            }
+          }
+        },
+        {
+          "year": 7,
+          "days": {
+            "1": {
+              "frame": 2970,
+              "plant_day": 1.0,
+              "leaf sheath": 882,
+              "Bud": 41
+            },
+            "78": {
+              "frame": 3047,
+              "plant_day": 71.0,
+              "leaf sheath": 882,
+              "Bud": 26,
+              "Tepal": 261,
+              "Stamen": 29,
+              "Cup": 29
+            },
+            "182": {
+              "frame": 3151,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 90.74,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 729,
+              "Bud": 62
+            },
+            "287": {
+              "frame": 3256,
+              "plant_day": 288.0,
+              "Blade": 729,
+              "leaf sheath": 1370,
+              "Bud": 62
+            },
+            "365": {
+              "frame": 3334,
+              "plant_day": 365.0,
+              "leaf sheath": 1372,
+              "Bud": 62
+            }
+          }
+        },
+        {
+          "year": 8,
+          "days": {
+            "1": {
+              "frame": 3335,
+              "plant_day": 1.0,
+              "leaf sheath": 1372,
+              "Bud": 62
+            },
+            "78": {
+              "frame": 3412,
+              "plant_day": 78.0,
+              "leaf sheath": 1372,
+              "Bud": 29,
+              "Tepal": 450,
+              "Stamen": 50,
+              "Cup": 50
+            },
+            "182": {
+              "frame": 3516,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 115.94,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1081,
+              "Bud": 93
+            },
+            "287": {
+              "frame": 3621,
+              "plant_day": 280.0,
+              "Blade": 1081,
+              "leaf sheath": 1916,
+              "Bud": 93
+            },
+            "365": {
+              "frame": 3699,
+              "plant_day": 365.0,
+              "leaf sheath": 1934,
+              "Bud": 93
+            }
+          }
+        },
+        {
+          "year": 9,
+          "days": {
+            "1": {
+              "frame": 3700,
+              "plant_day": 1.0,
+              "leaf sheath": 1934,
+              "Bud": 93
+            },
+            "78": {
+              "frame": 3777,
+              "plant_day": 85.0,
+              "leaf sheath": 1934,
+              "Bud": 38,
+              "Tepal": 558,
+              "Stamen": 62,
+              "Cup": 62
+            },
+            "182": {
+              "frame": 3881,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 145.58,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1601,
+              "Bud": 112
+            },
+            "287": {
+              "frame": 3986,
+              "plant_day": 292.0,
+              "Blade": 1596,
+              "leaf sheath": 2574,
+              "Bud": 113
+            },
+            "365": {
+              "frame": 4064,
+              "plant_day": 365.0,
+              "leaf sheath": 2580,
+              "Bud": 113
+            }
+          }
+        },
+        {
+          "year": 10,
+          "days": {
+            "1": {
+              "frame": 4065,
+              "plant_day": 1.0,
+              "leaf sheath": 2580,
+              "Bud": 113
+            },
+            "78": {
+              "frame": 4142,
+              "plant_day": 73.0,
+              "leaf sheath": 2580,
+              "Bud": 83,
+              "Tepal": 495,
+              "Stamen": 55,
+              "Cup": 55
+            },
+            "182": {
+              "frame": 4246,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 180.12,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 2400,
+              "Bud": 133
+            },
+            "287": {
+              "frame": 4351,
+              "plant_day": 281.0,
+              "Blade": 2400,
+              "leaf sheath": 3206,
+              "Bud": 133
+            },
+            "365": {
+              "frame": 4429,
+              "plant_day": 365.0,
+              "leaf sheath": 3256,
+              "Bud": 133
+            }
+          }
+        },
+        {
+          "year": 11,
+          "days": {
+            "1": {
+              "frame": 4430,
+              "plant_day": 1.0,
+              "leaf sheath": 3256,
+              "Bud": 133
+            },
+            "78": {
+              "frame": 4507,
+              "plant_day": 76.0,
+              "leaf sheath": 3256,
+              "Bud": 84,
+              "Tepal": 837,
+              "Stamen": 93,
+              "Cup": 93
+            },
+            "182": {
+              "frame": 4611,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 221.4,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 3609,
+              "Bud": 203
+            },
+            "287": {
+              "frame": 4716,
+              "plant_day": 287.0,
+              "Blade": 3606,
+              "Bud": 203,
+              "leaf sheath": 4502
+            },
+            "365": {
+              "frame": 4794,
+              "plant_day": 365.0,
+              "Bud": 203,
+              "leaf sheath": 4522
+            }
+          }
+        },
+        {
+          "year": 12,
+          "days": {
+            "1": {
+              "frame": 4795,
+              "plant_day": 1.0,
+              "Bud": 203,
+              "leaf sheath": 4522
+            },
+            "78": {
+              "frame": 4872,
+              "plant_day": 81.0,
+              "leaf sheath": 4522,
+              "Bud": 99,
+              "Tepal": 1341,
+              "Stamen": 149,
+              "Cup": 149
+            },
+            "182": {
+              "frame": 4976,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 263.77,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 5492,
+              "Bud": 399
+            },
+            "287": {
+              "frame": 5081,
+              "plant_day": 292.0,
+              "Blade": 5435,
+              "Bud": 399,
+              "leaf sheath": 6220
+            },
+            "365": {
+              "frame": 5159,
+              "plant_day": 365.0,
+              "Bud": 399,
+              "leaf sheath": 6242
+            }
+          }
+        },
+        {
+          "year": 13,
+          "days": {
+            "1": {
+              "frame": 5160,
+              "plant_day": 1.0,
+              "Bud": 399,
+              "leaf sheath": 6242
+            },
+            "78": {
+              "frame": 5237,
+              "plant_day": 80.0,
+              "Tepal": 2565,
+              "Stamen": 285,
+              "Cup": 285,
+              "leaf sheath": 6242,
+              "Bud": 148
+            },
+            "182": {
+              "frame": 5341,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 307.54,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 7528,
+              "Bud": 538
+            },
+            "287": {
+              "frame": 5446,
+              "plant_day": 282.0,
+              "Blade": 7528,
+              "Bud": 538,
+              "leaf sheath": 7128
+            },
+            "365": {
+              "frame": 5524,
+              "plant_day": 365.0,
+              "Bud": 538,
+              "leaf sheath": 7198
+            }
+          }
+        },
+        {
+          "year": 14,
+          "days": {
+            "1": {
+              "frame": 5525,
+              "plant_day": 1.0,
+              "Bud": 538,
+              "leaf sheath": 7198
+            },
+            "78": {
+              "frame": 5602,
+              "plant_day": 78.0,
+              "Tepal": 3564,
+              "Stamen": 396,
+              "Cup": 396,
+              "leaf sheath": 7198,
+              "Bud": 170
+            },
+            "182": {
+              "frame": 5706,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 348.55,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 10472,
+              "Bud": 806
+            },
+            "287": {
+              "frame": 5811,
+              "plant_day": 295.0,
+              "Blade": 10080,
+              "Bud": 806,
+              "leaf sheath": 9262
+            },
+            "365": {
+              "frame": 5889,
+              "plant_day": 365.0,
+              "Bud": 806,
+              "leaf sheath": 9284
+            }
+          }
+        },
+        {
+          "year": 15,
+          "days": {
+            "1": {
+              "frame": 5890,
+              "plant_day": 1.0,
+              "Bud": 806,
+              "leaf sheath": 9284
+            },
+            "78": {
+              "frame": 5967,
+              "plant_day": 74.0,
+              "Tepal": 5193,
+              "Stamen": 577,
+              "Cup": 577,
+              "Bud": 340,
+              "leaf sheath": 9284
+            },
+            "182": {
+              "frame": 6071,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 391.45,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 14755,
+              "Bud": 1200
+            },
+            "287": {
+              "frame": 6176,
+              "plant_day": 286.0,
+              "Blade": 14726,
+              "Bud": 1200,
+              "leaf sheath": 11024
+            },
+            "365": {
+              "frame": 6254,
+              "plant_day": 365.0,
+              "Bud": 1200,
+              "leaf sheath": 11068
+            }
+          }
+        },
+        {
+          "year": 16,
+          "days": {
+            "1": {
+              "frame": 6255,
+              "plant_day": 1.0,
+              "Bud": 1200,
+              "leaf sheath": 11068
+            },
+            "78": {
+              "frame": 6332,
+              "plant_day": 86.0,
+              "Tepal": 8611,
+              "Stamen": 913,
+              "Cup": 958,
+              "Bud": 181,
+              "leaf sheath": 11076
+            },
+            "182": {
+              "frame": 6436,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 433.85,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 19570,
+              "Bud": 1708
+            },
+            "287": {
+              "frame": 6541,
+              "plant_day": 285.0,
+              "Blade": 19548,
+              "Bud": 1708,
+              "leaf sheath": 11264
+            },
+            "365": {
+              "frame": 6619,
+              "plant_day": 365.0,
+              "Bud": 1708,
+              "leaf sheath": 11364
+            }
+          }
+        },
+        {
+          "year": 17,
+          "days": {
+            "1": {
+              "frame": 6620,
+              "plant_day": 1.0,
+              "Bud": 1708,
+              "leaf sheath": 11364
+            },
+            "78": {
+              "frame": 6697,
+              "plant_day": 76.0,
+              "Tepal": 12132,
+              "Stamen": 1348,
+              "Cup": 1348,
+              "Bud": 405,
+              "leaf sheath": 11364
+            },
+            "182": {
+              "frame": 6801,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 474.11,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 23791,
+              "Bud": 2298,
+              "Fruit": 2
+            },
+            "287": {
+              "frame": 6906,
+              "plant_day": 292.0,
+              "Blade": 23241,
+              "Bud": 2298,
+              "leaf sheath": 10908,
+              "Fruit": 2
+            },
+            "365": {
+              "frame": 6984,
+              "plant_day": 365.0,
+              "Bud": 2298,
+              "leaf sheath": 10966
+            }
+          }
+        },
+        {
+          "year": 18,
+          "days": {
+            "1": {
+              "frame": 6985,
+              "plant_day": 1.0,
+              "Bud": 2298,
+              "leaf sheath": 10966
+            },
+            "78": {
+              "frame": 7062,
+              "plant_day": 72.0,
+              "Tepal": 16578,
+              "Stamen": 1842,
+              "Cup": 1842,
+              "Bud": 829,
+              "leaf sheath": 10966
+            },
+            "182": {
+              "frame": 7166,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 508.37,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 28524,
+              "Bud": 3025,
+              "Fruit": 3
+            },
+            "287": {
+              "frame": 7271,
+              "plant_day": 279.0,
+              "Blade": 28524,
+              "Bud": 3025,
+              "leaf sheath": 10658,
+              "Fruit": 3
+            },
+            "365": {
+              "frame": 7349,
+              "plant_day": 365.0,
+              "Bud": 3025,
+              "leaf sheath": 10778
+            }
+          }
+        },
+        {
+          "year": 19,
+          "days": {
+            "1": {
+              "frame": 7350,
+              "plant_day": 1.0,
+              "Bud": 3025,
+              "leaf sheath": 10778
+            },
+            "78": {
+              "frame": 7427,
+              "plant_day": 82.0,
+              "Tepal": 23102,
+              "Stamen": 2538,
+              "Cup": 2567,
+              "Bud": 220,
+              "leaf sheath": 10778
+            },
+            "182": {
+              "frame": 7531,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 543.48,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 32124,
+              "Bud": 3705,
+              "Fruit": 9
+            },
+            "287": {
+              "frame": 7636,
+              "plant_day": 290.0,
+              "Blade": 31700,
+              "Bud": 3706,
+              "leaf sheath": 9554,
+              "Fruit": 9
+            },
+            "365": {
+              "frame": 7714,
+              "plant_day": 365.0,
+              "Bud": 3706,
+              "leaf sheath": 9580
+            }
+          }
+        },
+        {
+          "year": 20,
+          "days": {
+            "1": {
+              "frame": 7715,
+              "plant_day": 1.0,
+              "Bud": 3706,
+              "leaf sheath": 9580
+            },
+            "78": {
+              "frame": 7792,
+              "plant_day": 79.0,
+              "Tepal": 28329,
+              "Stamen": 3139,
+              "Cup": 3148,
+              "Bud": 338,
+              "leaf sheath": 9584
+            },
+            "182": {
+              "frame": 7896,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 573.77,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 34740,
+              "Bud": 4421,
+              "Fruit": 5
+            },
+            "287": {
+              "frame": 8001,
+              "plant_day": 287.0,
+              "Blade": 34590,
+              "Bud": 4422,
+              "leaf sheath": 6890,
+              "Fruit": 5
+            },
+            "365": {
+              "frame": 8079,
+              "plant_day": 365.0,
+              "Bud": 4422,
+              "leaf sheath": 6962
+            }
+          }
+        },
+        {
+          "year": 21,
+          "days": {
+            "1": {
+              "frame": 8080,
+              "plant_day": 1.0,
+              "Bud": 4422,
+              "leaf sheath": 6962
+            },
+            "78": {
+              "frame": 8157,
+              "plant_day": 77.0,
+              "Tepal": 34173,
+              "Stamen": 3792,
+              "Cup": 3797,
+              "Bud": 430,
+              "leaf sheath": 6962
+            },
+            "182": {
+              "frame": 8261,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 603.66,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 37371,
+              "Bud": 5045,
+              "Fruit": 3
+            },
+            "287": {
+              "frame": 8366,
+              "plant_day": 283.0,
+              "Blade": 37342,
+              "Bud": 5045,
+              "leaf sheath": 4582,
+              "Fruit": 3
+            },
+            "365": {
+              "frame": 8444,
+              "plant_day": 365.0,
+              "Bud": 5045,
+              "leaf sheath": 4626
+            }
+          }
+        },
+        {
+          "year": 22,
+          "days": {
+            "1": {
+              "frame": 8445,
+              "plant_day": 1.0,
+              "Bud": 5045,
+              "leaf sheath": 4626
+            },
+            "78": {
+              "frame": 8522,
+              "plant_day": 74.0,
+              "Tepal": 41427,
+              "Stamen": 4603,
+              "Cup": 4603,
+              "Bud": 914,
+              "leaf sheath": 4626
+            },
+            "182": {
+              "frame": 8626,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 627.93,
+              "summer_reprise_abs_difference_mm": 0.04,
+              "Blade": 39308,
+              "Bud": 5607,
+              "Fruit": 15
+            },
+            "287": {
+              "frame": 8731,
+              "plant_day": 295.0,
+              "Blade": 36856,
+              "Bud": 5607,
+              "leaf sheath": 2260,
+              "Fruit": 15
+            },
+            "365": {
+              "frame": 8809,
+              "plant_day": 365.0,
+              "Bud": 5607,
+              "leaf sheath": 2268
+            }
+          }
+        },
+        {
+          "year": 23,
+          "days": {
+            "1": {
+              "frame": 8810,
+              "plant_day": 1.0,
+              "Bud": 5607,
+              "leaf sheath": 2268
+            },
+            "78": {
+              "frame": 8887,
+              "plant_day": 82.0,
+              "Tepal": 47119,
+              "Stamen": 5175,
+              "Cup": 5237,
+              "Bud": 60,
+              "leaf sheath": 2268
+            },
+            "182": {
+              "frame": 8991,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 656.22,
+              "summer_reprise_abs_difference_mm": 0.02,
+              "Blade": 40792,
+              "Bud": 6063,
+              "Fruit": 12
+            },
+            "287": {
+              "frame": 9096,
+              "plant_day": 283.0,
+              "Blade": 40754,
+              "Bud": 6064,
+              "leaf sheath": 706,
+              "Fruit": 12
+            },
+            "365": {
+              "frame": 9174,
+              "plant_day": 365.0,
+              "Bud": 6064,
+              "leaf sheath": 722
+            }
+          }
+        },
+        {
+          "year": 24,
+          "days": {
+            "1": {
+              "frame": 9175,
+              "plant_day": 1.0,
+              "Bud": 6064,
+              "leaf sheath": 722
+            },
+            "78": {
+              "frame": 9252,
+              "plant_day": 82.0,
+              "Tepal": 52157,
+              "Stamen": 5725,
+              "Cup": 5797,
+              "Bud": 27,
+              "leaf sheath": 722
+            },
+            "182": {
+              "frame": 9356,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 677.9,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 42338,
+              "Bud": 6523,
+              "Fruit": 13
+            },
+            "287": {
+              "frame": 9461,
+              "plant_day": 290.0,
+              "Blade": 41644,
+              "Bud": 6523,
+              "Fruit": 13
+            },
+            "365": {
+              "frame": 9539,
+              "plant_day": 365.0,
+              "Bud": 6523
+            }
+          }
+        },
+        {
+          "year": 25,
+          "days": {
+            "1": {
+              "frame": 9540,
+              "plant_day": 1.0,
+              "Bud": 6523
+            },
+            "78": {
+              "frame": 9617,
+              "plant_day": 78.0,
+              "Tepal": 56025,
+              "Stamen": 6217,
+              "Cup": 6225,
+              "Bud": 108
+            },
+            "182": {
+              "frame": 9721,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 692.67,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 45624,
+              "Bud": 7313,
+              "Fruit": 10
+            },
+            "287": {
+              "frame": 9826,
+              "plant_day": 287.0,
+              "Blade": 45365,
+              "Bud": 7313,
+              "Fruit": 10
+            },
+            "365": {
+              "frame": 9904,
+              "plant_day": 365.0,
+              "Bud": 7313
+            }
+          }
+        }
+      ],
+      "motion": {
+        "frames": [
+          571,
+          577,
+          583,
+          589,
+          595,
+          601,
+          607,
+          613,
+          619
+        ],
+        "axis": "trunk-4-late1-3-2",
+        "tip_span_mm": [
+          91.5432,
+          27.2547,
+          5.4016
+        ],
+        "base_span_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "04": {
+    "original_axes": 1016,
+    "spurs": 2410,
+    "temporary_shoots_over_lifetime": 1297,
+    "soft_leaf_count": 6811,
+    "max_soft_leaf_attachment_error_on_annual_cages_mm": 0.00123,
+    "main_forks": {
+      "trunk-0": {
+        "age": 11,
+        "at_birth_m": 7.4739,
+        "at_25_m": 7.4739,
+        "vertical_range_mm": 0.00021
+      },
+      "trunk-1": {
+        "age": 13,
+        "at_birth_m": 7.7802,
+        "at_25_m": 7.7802,
+        "vertical_range_mm": 9e-05
+      },
+      "trunk-2": {
+        "age": 12,
+        "at_birth_m": 8.2475,
+        "at_25_m": 8.2475,
+        "vertical_range_mm": 0.00036
+      },
+      "trunk-3": {
+        "age": 14,
+        "at_birth_m": 8.6091,
+        "at_25_m": 8.6091,
+        "vertical_range_mm": 0.00012
+      },
+      "trunk-4": {
+        "age": 14,
+        "at_birth_m": 9.1407,
+        "at_25_m": 9.1407,
+        "vertical_range_mm": 0.00018
+      },
+      "trunk-5": {
+        "age": 15,
+        "at_birth_m": 9.6516,
+        "at_25_m": 9.6516,
+        "vertical_range_mm": 0.00024
+      },
+      "trunk-lateBasal": {
+        "age": 12,
+        "at_birth_m": 6.8402,
+        "at_25_m": 6.8402,
+        "vertical_range_mm": 0.00012
+      },
+      "trunk-lateCrownA": {
+        "age": 15,
+        "at_birth_m": 9.738,
+        "at_25_m": 9.738,
+        "vertical_range_mm": 0.00026
+      },
+      "trunk-lateCrownB": {
+        "age": 16,
+        "at_birth_m": 9.8308,
+        "at_25_m": 9.8308,
+        "vertical_range_mm": 0.00035
+      },
+      "trunk-lateSkirtLeft": {
+        "age": 10,
+        "at_birth_m": 6.159,
+        "at_25_m": 6.159,
+        "vertical_range_mm": 0.00033
+      }
+    },
+    "summer": [
+      {
+        "year": 2,
+        "frame": 1,
+        "wood_height_m": 0.5,
+        "stem_diameter_mm_at_12cm": 13.14,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 2,
+        "leaves": 18,
+        "buds": 3
+      },
+      {
+        "year": 3,
+        "frame": 11,
+        "wood_height_m": 1.132,
+        "stem_diameter_mm_at_12cm": 22.76,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 4,
+        "leaves": 55,
+        "buds": 5
+      },
+      {
+        "year": 4,
+        "frame": 21,
+        "wood_height_m": 1.897,
+        "stem_diameter_mm_at_12cm": 34.89,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 11,
+        "leaves": 138,
+        "buds": 12
+      },
+      {
+        "year": 5,
+        "frame": 31,
+        "wood_height_m": 2.784,
+        "stem_diameter_mm_at_12cm": 52.69,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 25,
+        "leaves": 285,
+        "buds": 25
+      },
+      {
+        "year": 6,
+        "frame": 41,
+        "wood_height_m": 3.751,
+        "stem_diameter_mm_at_12cm": 73.13,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 53,
+        "leaves": 576,
+        "buds": 54
+      },
+      {
+        "year": 7,
+        "frame": 51,
+        "wood_height_m": 4.768,
+        "stem_diameter_mm_at_12cm": 98.94,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 91,
+        "leaves": 945,
+        "buds": 84
+      },
+      {
+        "year": 8,
+        "frame": 61,
+        "wood_height_m": 5.731,
+        "stem_diameter_mm_at_12cm": 128.61,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 136,
+        "leaves": 1393,
+        "buds": 128
+      },
+      {
+        "year": 9,
+        "frame": 71,
+        "wood_height_m": 6.662,
+        "stem_diameter_mm_at_12cm": 163.49,
+        "permanent_main_arms": 0,
+        "permanent_axes_incl_spurs": 1,
+        "temporary_shoots": 182,
+        "leaves": 1791,
+        "buds": 163
+      },
+      {
+        "year": 10,
+        "frame": 81,
+        "wood_height_m": 7.545,
+        "stem_diameter_mm_at_12cm": 204.4,
+        "permanent_main_arms": 1,
+        "permanent_axes_incl_spurs": 2,
+        "temporary_shoots": 207,
+        "leaves": 1822,
+        "buds": 192
+      },
+      {
+        "year": 11,
+        "frame": 91,
+        "wood_height_m": 8.27,
+        "stem_diameter_mm_at_12cm": 252.02,
+        "permanent_main_arms": 2,
+        "permanent_axes_incl_spurs": 3,
+        "temporary_shoots": 219,
+        "leaves": 1861,
+        "buds": 191
+      },
+      {
+        "year": 12,
+        "frame": 101,
+        "wood_height_m": 8.936,
+        "stem_diameter_mm_at_12cm": 305.07,
+        "permanent_main_arms": 4,
+        "permanent_axes_incl_spurs": 7,
+        "temporary_shoots": 196,
+        "leaves": 1712,
+        "buds": 164
+      },
+      {
+        "year": 13,
+        "frame": 111,
+        "wood_height_m": 9.524,
+        "stem_diameter_mm_at_12cm": 357.23,
+        "permanent_main_arms": 5,
+        "permanent_axes_incl_spurs": 17,
+        "temporary_shoots": 173,
+        "leaves": 2110,
+        "buds": 159
+      },
+      {
+        "year": 14,
+        "frame": 121,
+        "wood_height_m": 9.948,
+        "stem_diameter_mm_at_12cm": 410.14,
+        "permanent_main_arms": 7,
+        "permanent_axes_incl_spurs": 54,
+        "temporary_shoots": 158,
+        "leaves": 3418,
+        "buds": 215
+      },
+      {
+        "year": 15,
+        "frame": 131,
+        "wood_height_m": 10.096,
+        "stem_diameter_mm_at_12cm": 464.81,
+        "permanent_main_arms": 9,
+        "permanent_axes_incl_spurs": 123,
+        "temporary_shoots": 171,
+        "leaves": 5795,
+        "buds": 347
+      },
+      {
+        "year": 16,
+        "frame": 141,
+        "wood_height_m": 10.524,
+        "stem_diameter_mm_at_12cm": 516.97,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 276,
+        "temporary_shoots": 248,
+        "leaves": 10085,
+        "buds": 659
+      },
+      {
+        "year": 17,
+        "frame": 151,
+        "wood_height_m": 10.7,
+        "stem_diameter_mm_at_12cm": 565.58,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 550,
+        "temporary_shoots": 361,
+        "leaves": 14924,
+        "buds": 1103
+      },
+      {
+        "year": 18,
+        "frame": 161,
+        "wood_height_m": 10.893,
+        "stem_diameter_mm_at_12cm": 611.05,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 948,
+        "temporary_shoots": 506,
+        "leaves": 20687,
+        "buds": 1666
+      },
+      {
+        "year": 19,
+        "frame": 171,
+        "wood_height_m": 11.022,
+        "stem_diameter_mm_at_12cm": 660.94,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 1474,
+        "temporary_shoots": 612,
+        "leaves": 25617,
+        "buds": 2247
+      },
+      {
+        "year": 20,
+        "frame": 181,
+        "wood_height_m": 11.055,
+        "stem_diameter_mm_at_12cm": 699.08,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 2039,
+        "temporary_shoots": 617,
+        "leaves": 29106,
+        "buds": 2774
+      },
+      {
+        "year": 21,
+        "frame": 191,
+        "wood_height_m": 11.246,
+        "stem_diameter_mm_at_12cm": 734.44,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 2510,
+        "temporary_shoots": 520,
+        "leaves": 30492,
+        "buds": 3099
+      },
+      {
+        "year": 22,
+        "frame": 201,
+        "wood_height_m": 11.439,
+        "stem_diameter_mm_at_12cm": 766.67,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 2866,
+        "temporary_shoots": 363,
+        "leaves": 30453,
+        "buds": 3252
+      },
+      {
+        "year": 23,
+        "frame": 211,
+        "wood_height_m": 11.489,
+        "stem_diameter_mm_at_12cm": 791.16,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 3106,
+        "temporary_shoots": 215,
+        "leaves": 29749,
+        "buds": 3263
+      },
+      {
+        "year": 24,
+        "frame": 221,
+        "wood_height_m": 11.489,
+        "stem_diameter_mm_at_12cm": 815.05,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 3280,
+        "temporary_shoots": 35,
+        "leaves": 29216,
+        "buds": 3299
+      },
+      {
+        "year": 25,
+        "frame": 231,
+        "wood_height_m": 11.534,
+        "stem_diameter_mm_at_12cm": 837.59,
+        "permanent_main_arms": 10,
+        "permanent_axes_incl_spurs": 3426,
+        "temporary_shoots": 0,
+        "leaves": 29570,
+        "buds": 3425
+      }
+    ],
+    "seasonal_instances": {
+      "338": {
+        "Blade": 22371,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "399": {
+        "Bud": 3425
+      },
+      "414": {
+        "Bud": 3425
+      },
+      "471": {
+        "Tepal": 12393,
+        "Stamen": 1377,
+        "Cup": 1377,
+        "Bud": 3129
+      },
+      "485": {
+        "Tepal": 30531,
+        "Stamen": 3395,
+        "Cup": 3395,
+        "Bud": 1013
+      },
+      "492": {
+        "Tepal": 30157,
+        "Stamen": 3417,
+        "Cup": 3425,
+        "Bud": 30
+      },
+      "512": {
+        "Tepal": 8889,
+        "Stamen": 1614,
+        "Cup": 2383
+      },
+      "530": {
+        "Cup": 90,
+        "Bud": 3425,
+        "Blade": 1609,
+        "Fruit": 12
+      },
+      "551": {
+        "Blade": 29570,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "596": {
+        "Blade": 29570,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "704": {
+        "Blade": 21733,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "714": {
+        "Blade": 13253,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "764": {
+        "Bud": 3425
+      },
+      "779": {
+        "Bud": 3425
+      },
+      "857": {
+        "Tepal": 30157,
+        "Stamen": 3417,
+        "Cup": 3425,
+        "Bud": 30
+      },
+      "915": {
+        "Blade": 29570,
+        "Cup": 12,
+        "Bud": 3425,
+        "Fruit": 12
+      },
+      "961": {
+        "Blade": 29570,
+        "Bud": 3425,
+        "Fruit": 12
+      }
+    },
+    "first_year": {
+      "days": {
+        "1": {
+          "frame": 1145,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 274.052,
+          "diameter_mm": 8.74,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.019
+          ],
+          "lateral_arc_lengths_mm": [
+            66.266
+          ]
+        },
+        "78": {
+          "frame": 1222,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 274.237,
+          "diameter_mm": 8.74,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.086
+          ],
+          "lateral_arc_lengths_mm": [
+            66.8
+          ]
+        },
+        "92": {
+          "frame": 1236,
+          "blades": 0,
+          "paired_sheaths": 3,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 273.911,
+          "diameter_mm": 8.74,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.968
+          ],
+          "lateral_arc_lengths_mm": [
+            66.191
+          ]
+        },
+        "99": {
+          "frame": 1243,
+          "blades": 0,
+          "paired_sheaths": 4,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 277.684,
+          "diameter_mm": 8.78,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.957
+          ],
+          "lateral_arc_lengths_mm": [
+            66.898
+          ]
+        },
+        "103": {
+          "frame": 1247,
+          "blades": 1,
+          "paired_sheaths": 5,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 99.0,
+          "leader_tip_mm": 286.537,
+          "diameter_mm": 8.85,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.082
+          ],
+          "lateral_arc_lengths_mm": [
+            69.564
+          ],
+          "mean_leaf_elevation_sine": 0.9084,
+          "mean_leaf_scale": 0.0125
+        },
+        "106": {
+          "frame": 1250,
+          "blades": 1,
+          "paired_sheaths": 5,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 99.0,
+          "leader_tip_mm": 295.284,
+          "diameter_mm": 8.91,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.129
+          ],
+          "lateral_arc_lengths_mm": [
+            73.3
+          ],
+          "mean_leaf_elevation_sine": 0.9144,
+          "mean_leaf_scale": 0.0716
+        },
+        "111": {
+          "frame": 1255,
+          "blades": 3,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 202.95,
+          "leader_tip_mm": 312.55,
+          "diameter_mm": 9.05,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.974
+          ],
+          "lateral_arc_lengths_mm": [
+            81.203
+          ],
+          "mean_leaf_elevation_sine": 0.9005,
+          "mean_leaf_scale": 0.1009
+        },
+        "115": {
+          "frame": 1259,
+          "blades": 4,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 202.78,
+          "leader_tip_mm": 329.01,
+          "diameter_mm": 9.2,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.877
+          ],
+          "lateral_arc_lengths_mm": [
+            89.297
+          ],
+          "mean_leaf_elevation_sine": 0.8553,
+          "mean_leaf_scale": 0.182
+        },
+        "119": {
+          "frame": 1263,
+          "blades": 5,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 218.43,
+          "leader_tip_mm": 348.475,
+          "diameter_mm": 9.4,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            217.976
+          ],
+          "lateral_arc_lengths_mm": [
+            99.33
+          ],
+          "mean_leaf_elevation_sine": 0.8492,
+          "mean_leaf_scale": 0.2667
+        },
+        "124": {
+          "frame": 1268,
+          "blades": 6,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 255.24,
+          "leader_tip_mm": 374.328,
+          "diameter_mm": 9.64,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.067
+          ],
+          "lateral_arc_lengths_mm": [
+            112.377
+          ],
+          "mean_leaf_elevation_sine": 0.8255,
+          "mean_leaf_scale": 0.3868
+        },
+        "126": {
+          "frame": 1270,
+          "blades": 7,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 255.11,
+          "leader_tip_mm": 384.438,
+          "diameter_mm": 9.74,
+          "shoot_count": 1,
+          "shoot_heels_mm": [
+            218.033
+          ],
+          "lateral_arc_lengths_mm": [
+            117.563
+          ],
+          "mean_leaf_elevation_sine": 0.7702,
+          "mean_leaf_scale": 0.3923
+        },
+        "128": {
+          "frame": 1272,
+          "blades": 8,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 304.9,
+          "leader_tip_mm": 394.489,
+          "diameter_mm": 9.85,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.986,
+            342.907
+          ],
+          "lateral_arc_lengths_mm": [
+            122.348,
+            4.132
+          ],
+          "mean_leaf_elevation_sine": 0.7721,
+          "mean_leaf_scale": 0.3969
+        },
+        "130": {
+          "frame": 1274,
+          "blades": 9,
+          "paired_sheaths": 6,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 304.76,
+          "leader_tip_mm": 404.677,
+          "diameter_mm": 9.97,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.958,
+            342.769
+          ],
+          "lateral_arc_lengths_mm": [
+            127.261,
+            7.918
+          ],
+          "mean_leaf_elevation_sine": 0.7439,
+          "mean_leaf_scale": 0.4527
+        },
+        "134": {
+          "frame": 1278,
+          "blades": 10,
+          "paired_sheaths": 9,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 331.69,
+          "leader_tip_mm": 425.264,
+          "diameter_mm": 10.23,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.999,
+            343.014
+          ],
+          "lateral_arc_lengths_mm": [
+            135.732,
+            23.857
+          ],
+          "mean_leaf_elevation_sine": 0.7064,
+          "mean_leaf_scale": 0.4974
+        },
+        "137": {
+          "frame": 1281,
+          "blades": 12,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 358.68,
+          "leader_tip_mm": 439.896,
+          "diameter_mm": 10.45,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.044,
+            343.241
+          ],
+          "lateral_arc_lengths_mm": [
+            140.957,
+            37.178
+          ],
+          "mean_leaf_elevation_sine": 0.674,
+          "mean_leaf_scale": 0.4614
+        },
+        "144": {
+          "frame": 1288,
+          "blades": 15,
+          "paired_sheaths": 7,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 406.32,
+          "leader_tip_mm": 468.365,
+          "diameter_mm": 10.99,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.952,
+            342.733
+          ],
+          "lateral_arc_lengths_mm": [
+            148.264,
+            73.232
+          ],
+          "mean_leaf_elevation_sine": 0.605,
+          "mean_leaf_scale": 0.4705
+        },
+        "150": {
+          "frame": 1294,
+          "blades": 17,
+          "paired_sheaths": 2,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 442.73,
+          "leader_tip_mm": 487.213,
+          "diameter_mm": 11.47,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.025,
+            343.158
+          ],
+          "lateral_arc_lengths_mm": [
+            148.841,
+            103.916
+          ],
+          "mean_leaf_elevation_sine": 0.5536,
+          "mean_leaf_scale": 0.4895
+        },
+        "155": {
+          "frame": 1299,
+          "blades": 18,
+          "paired_sheaths": 1,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.72,
+          "leader_tip_mm": 496.609,
+          "diameter_mm": 11.86,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.045,
+            343.226
+          ],
+          "lateral_arc_lengths_mm": [
+            148.476,
+            129.731
+          ],
+          "mean_leaf_elevation_sine": 0.4807,
+          "mean_leaf_scale": 0.5132
+        },
+        "160": {
+          "frame": 1304,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.71,
+          "leader_tip_mm": 497.911,
+          "diameter_mm": 12.23,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.938,
+            342.659
+          ],
+          "lateral_arc_lengths_mm": [
+            148.036,
+            152.426
+          ],
+          "mean_leaf_elevation_sine": 0.3894,
+          "mean_leaf_scale": 0.5532
+        },
+        "166": {
+          "frame": 1310,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.64,
+          "leader_tip_mm": 499.784,
+          "diameter_mm": 12.61,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.022,
+            343.139
+          ],
+          "lateral_arc_lengths_mm": [
+            148.055,
+            171.062
+          ],
+          "mean_leaf_elevation_sine": 0.2985,
+          "mean_leaf_scale": 0.579
+        },
+        "177": {
+          "frame": 1321,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.88,
+          "leader_tip_mm": 499.019,
+          "diameter_mm": 13.08,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.951,
+            342.741
+          ],
+          "lateral_arc_lengths_mm": [
+            148.36,
+            178.634
+          ],
+          "mean_leaf_elevation_sine": 0.209,
+          "mean_leaf_scale": 0.5923
+        },
+        "182": {
+          "frame": 1326,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.69,
+          "leader_tip_mm": 499.826,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.029,
+            343.17
+          ],
+          "lateral_arc_lengths_mm": [
+            148.186,
+            179.546
+          ],
+          "mean_leaf_elevation_sine": 0.2177,
+          "mean_leaf_scale": 0.5923
+        },
+        "187": {
+          "frame": 1331,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.37,
+          "leader_tip_mm": 499.506,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.009,
+            343.032
+          ],
+          "lateral_arc_lengths_mm": [
+            148.308,
+            179.15
+          ],
+          "mean_leaf_elevation_sine": 0.2442,
+          "mean_leaf_scale": 0.5923
+        },
+        "192": {
+          "frame": 1336,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.94,
+          "leader_tip_mm": 499.076,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.955,
+            342.767
+          ],
+          "lateral_arc_lengths_mm": [
+            149.136,
+            177.868
+          ],
+          "mean_leaf_elevation_sine": 0.2607,
+          "mean_leaf_scale": 0.5923
+        },
+        "197": {
+          "frame": 1341,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 451.1,
+          "leader_tip_mm": 500.243,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.07,
+            343.395
+          ],
+          "lateral_arc_lengths_mm": [
+            150.079,
+            177.842
+          ],
+          "mean_leaf_elevation_sine": 0.2711,
+          "mean_leaf_scale": 0.5923
+        },
+        "202": {
+          "frame": 1346,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.52,
+          "leader_tip_mm": 499.654,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.03,
+            343.13
+          ],
+          "lateral_arc_lengths_mm": [
+            149.073,
+            178.379
+          ],
+          "mean_leaf_elevation_sine": 0.2775,
+          "mean_leaf_scale": 0.5923
+        },
+        "207": {
+          "frame": 1351,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.16,
+          "leader_tip_mm": 498.289,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.882,
+            342.356
+          ],
+          "lateral_arc_lengths_mm": [
+            147.477,
+            178.89
+          ],
+          "mean_leaf_elevation_sine": 0.2643,
+          "mean_leaf_scale": 0.5923
+        },
+        "215": {
+          "frame": 1359,
+          "blades": 18,
+          "paired_sheaths": 0,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 451.15,
+          "leader_tip_mm": 500.296,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.075,
+            343.422
+          ],
+          "lateral_arc_lengths_mm": [
+            149.987,
+            178.073
+          ],
+          "mean_leaf_elevation_sine": 0.2227,
+          "mean_leaf_scale": 0.5923
+        },
+        "252": {
+          "frame": 1396,
+          "blades": 18,
+          "paired_sheaths": 11,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.52,
+          "leader_tip_mm": 498.657,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.923,
+            342.568
+          ],
+          "lateral_arc_lengths_mm": [
+            148.347,
+            178.493
+          ],
+          "mean_leaf_elevation_sine": 0.2248,
+          "mean_leaf_scale": 0.5923
+        },
+        "270": {
+          "frame": 1414,
+          "blades": 18,
+          "paired_sheaths": 14,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.91,
+          "leader_tip_mm": 499.048,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.954,
+            342.755
+          ],
+          "lateral_arc_lengths_mm": [
+            149.076,
+            177.786
+          ],
+          "mean_leaf_elevation_sine": 0.2783,
+          "mean_leaf_scale": 0.5923
+        },
+        "277": {
+          "frame": 1421,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.79,
+          "leader_tip_mm": 499.929,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.046,
+            343.246
+          ],
+          "lateral_arc_lengths_mm": [
+            148.522,
+            179.134
+          ],
+          "mean_leaf_elevation_sine": 0.2534,
+          "mean_leaf_scale": 0.5923
+        },
+        "281": {
+          "frame": 1425,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 450.14,
+          "leader_tip_mm": 499.273,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.987,
+            342.908
+          ],
+          "lateral_arc_lengths_mm": [
+            148.609,
+            178.501
+          ],
+          "mean_leaf_elevation_sine": 0.217,
+          "mean_leaf_scale": 0.5923
+        },
+        "285": {
+          "frame": 1429,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": 449.85,
+          "leader_tip_mm": 498.989,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.947,
+            342.72
+          ],
+          "lateral_arc_lengths_mm": [
+            148.878,
+            177.982
+          ],
+          "mean_leaf_elevation_sine": 0.1903,
+          "mean_leaf_scale": 0.5923
+        },
+        "289": {
+          "frame": 1433,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 2,
+          "highest_petiole_mm": 450.71,
+          "leader_tip_mm": 499.854,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.028,
+            343.175
+          ],
+          "lateral_arc_lengths_mm": [
+            148.95,
+            178.655
+          ],
+          "mean_leaf_elevation_sine": 0.2182,
+          "mean_leaf_scale": 0.5923
+        },
+        "293": {
+          "frame": 1437,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 3,
+          "highest_petiole_mm": 450.95,
+          "leader_tip_mm": 500.095,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.066,
+            343.346
+          ],
+          "lateral_arc_lengths_mm": [
+            148.711,
+            179.139
+          ],
+          "mean_leaf_elevation_sine": 0.1993,
+          "mean_leaf_scale": 0.5923
+        },
+        "297": {
+          "frame": 1441,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 3,
+          "highest_petiole_mm": 449.92,
+          "leader_tip_mm": 499.053,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.967,
+            342.795
+          ],
+          "lateral_arc_lengths_mm": [
+            148.407,
+            178.558
+          ],
+          "mean_leaf_elevation_sine": 0.1452,
+          "mean_leaf_scale": 0.5923
+        },
+        "301": {
+          "frame": 1445,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 4,
+          "highest_petiole_mm": 449.66,
+          "leader_tip_mm": 498.791,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.925,
+            342.607
+          ],
+          "lateral_arc_lengths_mm": [
+            148.361,
+            178.342
+          ],
+          "mean_leaf_elevation_sine": 0.1117,
+          "mean_leaf_scale": 0.5922
+        },
+        "305": {
+          "frame": 1449,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 7,
+          "highest_petiole_mm": 450.74,
+          "leader_tip_mm": 499.885,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.03,
+            343.187
+          ],
+          "lateral_arc_lengths_mm": [
+            148.604,
+            178.998
+          ],
+          "mean_leaf_elevation_sine": 0.1431,
+          "mean_leaf_scale": 0.5842
+        },
+        "309": {
+          "frame": 1453,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 7,
+          "highest_petiole_mm": 451.0,
+          "leader_tip_mm": 500.143,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.071,
+            343.373
+          ],
+          "lateral_arc_lengths_mm": [
+            148.884,
+            178.941
+          ],
+          "mean_leaf_elevation_sine": 0.103,
+          "mean_leaf_scale": 0.5631
+        },
+        "313": {
+          "frame": 1457,
+          "blades": 18,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 8,
+          "highest_petiole_mm": 449.99,
+          "leader_tip_mm": 499.123,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.973,
+            342.83
+          ],
+          "lateral_arc_lengths_mm": [
+            148.884,
+            178.075
+          ],
+          "mean_leaf_elevation_sine": 0.108,
+          "mean_leaf_scale": 0.5371
+        },
+        "317": {
+          "frame": 1461,
+          "blades": 17,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 7,
+          "highest_petiole_mm": 435.66,
+          "leader_tip_mm": 498.985,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.944,
+            342.712
+          ],
+          "lateral_arc_lengths_mm": [
+            148.551,
+            178.31
+          ],
+          "mean_leaf_elevation_sine": 0.1572,
+          "mean_leaf_scale": 0.5463
+        },
+        "321": {
+          "frame": 1465,
+          "blades": 15,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 7,
+          "highest_petiole_mm": 263.6,
+          "leader_tip_mm": 499.839,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.029,
+            343.173
+          ],
+          "lateral_arc_lengths_mm": [
+            148.093,
+            179.587
+          ],
+          "mean_leaf_elevation_sine": 0.2279,
+          "mean_leaf_scale": 0.6089
+        },
+        "325": {
+          "frame": 1469,
+          "blades": 15,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 14,
+          "highest_petiole_mm": 75.82,
+          "leader_tip_mm": 499.655,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.023,
+            343.11
+          ],
+          "lateral_arc_lengths_mm": [
+            147.885,
+            179.733
+          ],
+          "mean_leaf_elevation_sine": 0.0729,
+          "mean_leaf_scale": 0.5876
+        },
+        "329": {
+          "frame": 1473,
+          "blades": 13,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 13,
+          "highest_petiole_mm": -12.69,
+          "leader_tip_mm": 499.044,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.957,
+            342.765
+          ],
+          "lateral_arc_lengths_mm": [
+            148.701,
+            178.396
+          ],
+          "mean_leaf_elevation_sine": 0.0508,
+          "mean_leaf_scale": 0.5959
+        },
+        "333": {
+          "frame": 1477,
+          "blades": 13,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 13,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 499.734,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.015,
+            343.108
+          ],
+          "lateral_arc_lengths_mm": [
+            149.989,
+            177.7
+          ],
+          "mean_leaf_elevation_sine": 0.05,
+          "mean_leaf_scale": 0.558
+        },
+        "337": {
+          "frame": 1481,
+          "blades": 12,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 12,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 500.451,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.097,
+            343.525
+          ],
+          "lateral_arc_lengths_mm": [
+            149.919,
+            178.447
+          ],
+          "mean_leaf_elevation_sine": 0.0457,
+          "mean_leaf_scale": 0.5586
+        },
+        "341": {
+          "frame": 1485,
+          "blades": 10,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 10,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 499.469,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.013,
+            343.033
+          ],
+          "lateral_arc_lengths_mm": [
+            148.269,
+            179.355
+          ],
+          "mean_leaf_elevation_sine": 0.0442,
+          "mean_leaf_scale": 0.553
+        },
+        "345": {
+          "frame": 1489,
+          "blades": 10,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 10,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 498.28,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.884,
+            342.36
+          ],
+          "lateral_arc_lengths_mm": [
+            147.049,
+            179.606
+          ],
+          "mean_leaf_elevation_sine": 0.0442,
+          "mean_leaf_scale": 0.3647
+        },
+        "349": {
+          "frame": 1493,
+          "blades": 10,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 10,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 498.885,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.927,
+            342.637
+          ],
+          "lateral_arc_lengths_mm": [
+            147.808,
+            179.261
+          ],
+          "mean_leaf_elevation_sine": 0.0442,
+          "mean_leaf_scale": 0.1675
+        },
+        "353": {
+          "frame": 1497,
+          "blades": 8,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 8,
+          "highest_petiole_mm": -17.96,
+          "leader_tip_mm": 500.277,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.07,
+            343.402
+          ],
+          "lateral_arc_lengths_mm": [
+            149.834,
+            178.307
+          ],
+          "mean_leaf_elevation_sine": 0.0571,
+          "mean_leaf_scale": 0.0461
+        },
+        "360": {
+          "frame": 1504,
+          "blades": 0,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 499.617,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            218.023,
+            343.099
+          ],
+          "lateral_arc_lengths_mm": [
+            150.59,
+            176.92
+          ]
+        },
+        "365": {
+          "frame": 1509,
+          "blades": 0,
+          "paired_sheaths": 15,
+          "at_rest_under_5cm": 0,
+          "highest_petiole_mm": null,
+          "leader_tip_mm": 499.02,
+          "diameter_mm": 13.14,
+          "shoot_count": 2,
+          "shoot_heels_mm": [
+            217.953,
+            342.746
+          ],
+          "lateral_arc_lengths_mm": [
+            148.253,
+            178.756
+          ]
+        }
+      },
+      "motion_frames": [
+        1326,
+        1331,
+        1336,
+        1341,
+        1346,
+        1351,
+        1359
+      ],
+      "tip_span_mm": [
+        11.245,
+        9.5987,
+        2.0064
+      ],
+      "collar_span_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_nursery_stations_enabled_for_flight": true
+    },
+    "almanac": {
+      "spring_attachment_cages": {
+        "primary": {
+          "stations": 1796,
+          "max_mm": 0.0
+        },
+        "spur": {
+          "stations": 1629,
+          "max_mm": 0.0
+        },
+        "juvenile": {
+          "stations": 1038,
+          "max_mm": 0.0
+        },
+        "fruit": {
+          "stations": 12,
+          "max_mm": 0.0
+        }
+      },
+      "bud_links": {
+        "P / Flower • before leaves": {
+          "encoded_springs": 24,
+          "terminals": 1796,
+          "archived_tepal_stations": 587,
+          "matched": true
+        },
+        "Profile / Side flowers": {
+          "encoded_springs": 24,
+          "terminals": 1629,
+          "archived_tepal_stations": 0,
+          "matched": true
+        },
+        "Profile / Early cups": {
+          "encoded_springs": 24,
+          "terminals": 1038,
+          "archived_tepal_stations": 519,
+          "matched": true
+        }
+      },
+      "calendar": [
+        {
+          "year": 2,
+          "days": {
+            "1": {
+              "frame": 1145,
+              "plant_day": 1.0,
+              "leaf sheath": 6,
+              "Bud": 2
+            },
+            "78": {
+              "frame": 1222,
+              "plant_day": 78.0,
+              "leaf sheath": 6,
+              "Bud": 2
+            },
+            "182": {
+              "frame": 1326,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 13.14,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 18,
+              "Bud": 3
+            },
+            "287": {
+              "frame": 1431,
+              "plant_day": 287.0,
+              "Blade": 18,
+              "leaf sheath": 30,
+              "Bud": 3
+            },
+            "365": {
+              "frame": 1509,
+              "plant_day": 365.0,
+              "leaf sheath": 30,
+              "Bud": 3
+            }
+          }
+        },
+        {
+          "year": 3,
+          "days": {
+            "1": {
+              "frame": 1510,
+              "plant_day": 1.0,
+              "leaf sheath": 30,
+              "Bud": 3
+            },
+            "78": {
+              "frame": 1587,
+              "plant_day": 73.0,
+              "leaf sheath": 30,
+              "Bud": 3
+            },
+            "182": {
+              "frame": 1691,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 22.76,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 55,
+              "Bud": 5
+            },
+            "287": {
+              "frame": 1796,
+              "plant_day": 284.0,
+              "Blade": 55,
+              "leaf sheath": 98,
+              "Bud": 5
+            },
+            "365": {
+              "frame": 1874,
+              "plant_day": 365.0,
+              "leaf sheath": 100,
+              "Bud": 5
+            }
+          }
+        },
+        {
+          "year": 4,
+          "days": {
+            "1": {
+              "frame": 1875,
+              "plant_day": 1.0,
+              "leaf sheath": 100,
+              "Bud": 5
+            },
+            "78": {
+              "frame": 1952,
+              "plant_day": 77.0,
+              "leaf sheath": 100,
+              "Bud": 5
+            },
+            "182": {
+              "frame": 2056,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 34.89,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 138,
+              "Bud": 12
+            },
+            "287": {
+              "frame": 2161,
+              "plant_day": 295.0,
+              "Blade": 136,
+              "leaf sheath": 248,
+              "Bud": 12
+            },
+            "365": {
+              "frame": 2239,
+              "plant_day": 365.0,
+              "leaf sheath": 250,
+              "Bud": 12
+            }
+          }
+        },
+        {
+          "year": 5,
+          "days": {
+            "1": {
+              "frame": 2240,
+              "plant_day": 1.0,
+              "leaf sheath": 250,
+              "Bud": 12
+            },
+            "78": {
+              "frame": 2317,
+              "plant_day": 80.0,
+              "leaf sheath": 250,
+              "Bud": 12
+            },
+            "182": {
+              "frame": 2421,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 52.69,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 285,
+              "Bud": 25
+            },
+            "287": {
+              "frame": 2526,
+              "plant_day": 282.0,
+              "Blade": 285,
+              "leaf sheath": 524,
+              "Bud": 25
+            },
+            "365": {
+              "frame": 2604,
+              "plant_day": 365.0,
+              "leaf sheath": 534,
+              "Bud": 25
+            }
+          }
+        },
+        {
+          "year": 6,
+          "days": {
+            "1": {
+              "frame": 2605,
+              "plant_day": 1.0,
+              "leaf sheath": 534,
+              "Bud": 25
+            },
+            "78": {
+              "frame": 2682,
+              "plant_day": 78.0,
+              "leaf sheath": 534,
+              "Bud": 12,
+              "Tepal": 162,
+              "Stamen": 18,
+              "Cup": 18
+            },
+            "182": {
+              "frame": 2786,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 73.13,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 576,
+              "Bud": 54
+            },
+            "287": {
+              "frame": 2891,
+              "plant_day": 291.0,
+              "Blade": 576,
+              "leaf sheath": 1094,
+              "Bud": 54
+            },
+            "365": {
+              "frame": 2969,
+              "plant_day": 365.0,
+              "leaf sheath": 1096,
+              "Bud": 54
+            }
+          }
+        },
+        {
+          "year": 7,
+          "days": {
+            "1": {
+              "frame": 2970,
+              "plant_day": 1.0,
+              "leaf sheath": 1096,
+              "Bud": 54
+            },
+            "78": {
+              "frame": 3047,
+              "plant_day": 71.0,
+              "leaf sheath": 1096,
+              "Bud": 36,
+              "Tepal": 288,
+              "Stamen": 32,
+              "Cup": 32
+            },
+            "182": {
+              "frame": 3151,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 98.95,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 945,
+              "Bud": 84
+            },
+            "287": {
+              "frame": 3256,
+              "plant_day": 288.0,
+              "Blade": 945,
+              "leaf sheath": 1790,
+              "Bud": 84
+            },
+            "365": {
+              "frame": 3334,
+              "plant_day": 365.0,
+              "leaf sheath": 1798,
+              "Bud": 84
+            }
+          }
+        },
+        {
+          "year": 8,
+          "days": {
+            "1": {
+              "frame": 3335,
+              "plant_day": 1.0,
+              "leaf sheath": 1798,
+              "Bud": 84
+            },
+            "78": {
+              "frame": 3412,
+              "plant_day": 78.0,
+              "leaf sheath": 1798,
+              "Bud": 44,
+              "Tepal": 495,
+              "Stamen": 55,
+              "Cup": 55
+            },
+            "182": {
+              "frame": 3516,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 128.61,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1393,
+              "Bud": 128
+            },
+            "287": {
+              "frame": 3621,
+              "plant_day": 280.0,
+              "Blade": 1393,
+              "leaf sheath": 2644,
+              "Bud": 128
+            },
+            "365": {
+              "frame": 3699,
+              "plant_day": 365.0,
+              "leaf sheath": 2684,
+              "Bud": 128
+            }
+          }
+        },
+        {
+          "year": 9,
+          "days": {
+            "1": {
+              "frame": 3700,
+              "plant_day": 1.0,
+              "leaf sheath": 2684,
+              "Bud": 128
+            },
+            "78": {
+              "frame": 3777,
+              "plant_day": 85.0,
+              "leaf sheath": 2688,
+              "Bud": 47,
+              "Tepal": 835,
+              "Stamen": 94,
+              "Cup": 94
+            },
+            "182": {
+              "frame": 3881,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 163.49,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1791,
+              "Bud": 163
+            },
+            "287": {
+              "frame": 3986,
+              "plant_day": 292.0,
+              "Blade": 1786,
+              "leaf sheath": 3398,
+              "Bud": 163
+            },
+            "365": {
+              "frame": 4064,
+              "plant_day": 365.0,
+              "leaf sheath": 3408,
+              "Bud": 163
+            }
+          }
+        },
+        {
+          "year": 10,
+          "days": {
+            "1": {
+              "frame": 4065,
+              "plant_day": 1.0,
+              "leaf sheath": 3408,
+              "Bud": 163
+            },
+            "78": {
+              "frame": 4142,
+              "plant_day": 73.0,
+              "leaf sheath": 3408,
+              "Bud": 110,
+              "Tepal": 819,
+              "Stamen": 91,
+              "Cup": 91
+            },
+            "182": {
+              "frame": 4246,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 204.4,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1822,
+              "Bud": 192
+            },
+            "287": {
+              "frame": 4351,
+              "plant_day": 281.0,
+              "Blade": 1820,
+              "leaf sheath": 3464,
+              "Bud": 192
+            },
+            "365": {
+              "frame": 4429,
+              "plant_day": 365.0,
+              "leaf sheath": 3482,
+              "Bud": 192
+            }
+          }
+        },
+        {
+          "year": 11,
+          "days": {
+            "1": {
+              "frame": 4430,
+              "plant_day": 1.0,
+              "leaf sheath": 3482,
+              "Bud": 192
+            },
+            "78": {
+              "frame": 4507,
+              "plant_day": 76.0,
+              "leaf sheath": 3482,
+              "Bud": 109,
+              "Tepal": 1323,
+              "Stamen": 147,
+              "Cup": 147
+            },
+            "182": {
+              "frame": 4611,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 252.02,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 1861,
+              "Bud": 191
+            },
+            "287": {
+              "frame": 4716,
+              "plant_day": 287.0,
+              "Blade": 1857,
+              "leaf sheath": 3420,
+              "Bud": 194
+            },
+            "365": {
+              "frame": 4794,
+              "plant_day": 365.0,
+              "leaf sheath": 3448,
+              "Bud": 194
+            }
+          }
+        },
+        {
+          "year": 12,
+          "days": {
+            "1": {
+              "frame": 4795,
+              "plant_day": 1.0,
+              "leaf sheath": 3448,
+              "Bud": 194
+            },
+            "78": {
+              "frame": 4872,
+              "plant_day": 81.0,
+              "leaf sheath": 3448,
+              "Bud": 93,
+              "Tepal": 1206,
+              "Stamen": 134,
+              "Cup": 134
+            },
+            "182": {
+              "frame": 4976,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 305.06,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 1712,
+              "Bud": 164
+            },
+            "287": {
+              "frame": 5081,
+              "plant_day": 292.0,
+              "Blade": 1689,
+              "leaf sheath": 3038,
+              "Bud": 165
+            },
+            "365": {
+              "frame": 5159,
+              "plant_day": 365.0,
+              "leaf sheath": 3076,
+              "Bud": 165
+            }
+          }
+        },
+        {
+          "year": 13,
+          "days": {
+            "1": {
+              "frame": 5160,
+              "plant_day": 1.0,
+              "leaf sheath": 3076,
+              "Bud": 165
+            },
+            "78": {
+              "frame": 5237,
+              "plant_day": 80.0,
+              "leaf sheath": 3076,
+              "Bud": 82,
+              "Tepal": 1134,
+              "Stamen": 126,
+              "Cup": 126
+            },
+            "182": {
+              "frame": 5341,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 357.22,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 2110,
+              "Bud": 159
+            },
+            "287": {
+              "frame": 5446,
+              "plant_day": 282.0,
+              "Blade": 2082,
+              "Bud": 159,
+              "leaf sheath": 2848
+            },
+            "365": {
+              "frame": 5524,
+              "plant_day": 365.0,
+              "Bud": 159,
+              "leaf sheath": 2892
+            }
+          }
+        },
+        {
+          "year": 14,
+          "days": {
+            "1": {
+              "frame": 5525,
+              "plant_day": 1.0,
+              "Bud": 159,
+              "leaf sheath": 2892
+            },
+            "78": {
+              "frame": 5602,
+              "plant_day": 78.0,
+              "Tepal": 1071,
+              "Stamen": 119,
+              "Cup": 119,
+              "leaf sheath": 2892,
+              "Bud": 66
+            },
+            "182": {
+              "frame": 5706,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 410.13,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 3418,
+              "Bud": 215
+            },
+            "287": {
+              "frame": 5811,
+              "plant_day": 295.0,
+              "Blade": 2884,
+              "Bud": 215,
+              "leaf sheath": 3668
+            },
+            "365": {
+              "frame": 5889,
+              "plant_day": 365.0,
+              "Bud": 215,
+              "leaf sheath": 3672
+            }
+          }
+        },
+        {
+          "year": 15,
+          "days": {
+            "1": {
+              "frame": 5890,
+              "plant_day": 1.0,
+              "Bud": 215,
+              "leaf sheath": 3672
+            },
+            "78": {
+              "frame": 5967,
+              "plant_day": 74.0,
+              "Tepal": 1305,
+              "Stamen": 145,
+              "Cup": 145,
+              "Bud": 102,
+              "leaf sheath": 3672
+            },
+            "182": {
+              "frame": 6071,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 464.82,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 5795,
+              "Bud": 347
+            },
+            "287": {
+              "frame": 6176,
+              "plant_day": 286.0,
+              "Blade": 5326,
+              "Bud": 347,
+              "leaf sheath": 4732
+            },
+            "365": {
+              "frame": 6254,
+              "plant_day": 365.0,
+              "Bud": 347,
+              "leaf sheath": 4766
+            }
+          }
+        },
+        {
+          "year": 16,
+          "days": {
+            "1": {
+              "frame": 6255,
+              "plant_day": 1.0,
+              "Bud": 347,
+              "leaf sheath": 4766
+            },
+            "78": {
+              "frame": 6332,
+              "plant_day": 86.0,
+              "Tepal": 2100,
+              "Stamen": 251,
+              "Cup": 262,
+              "leaf sheath": 4772,
+              "Bud": 74
+            },
+            "182": {
+              "frame": 6436,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 516.97,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 10085,
+              "Bud": 659
+            },
+            "287": {
+              "frame": 6541,
+              "plant_day": 285.0,
+              "Blade": 9268,
+              "Bud": 659,
+              "leaf sheath": 6448
+            },
+            "365": {
+              "frame": 6619,
+              "plant_day": 365.0,
+              "Bud": 659,
+              "leaf sheath": 6504
+            }
+          }
+        },
+        {
+          "year": 17,
+          "days": {
+            "1": {
+              "frame": 6620,
+              "plant_day": 1.0,
+              "Bud": 659,
+              "leaf sheath": 6504
+            },
+            "78": {
+              "frame": 6697,
+              "plant_day": 76.0,
+              "Tepal": 4380,
+              "Stamen": 489,
+              "Cup": 489,
+              "Bud": 177,
+              "leaf sheath": 6504
+            },
+            "182": {
+              "frame": 6801,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 565.57,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 14924,
+              "Bud": 1103,
+              "Fruit": 1
+            },
+            "287": {
+              "frame": 6906,
+              "plant_day": 292.0,
+              "Blade": 11665,
+              "Bud": 1103,
+              "leaf sheath": 8750,
+              "Fruit": 1
+            },
+            "365": {
+              "frame": 6984,
+              "plant_day": 365.0,
+              "Bud": 1103,
+              "leaf sheath": 8772
+            }
+          }
+        },
+        {
+          "year": 18,
+          "days": {
+            "1": {
+              "frame": 6985,
+              "plant_day": 1.0,
+              "Bud": 1103,
+              "leaf sheath": 8772
+            },
+            "78": {
+              "frame": 7062,
+              "plant_day": 72.0,
+              "Tepal": 7275,
+              "Stamen": 809,
+              "Cup": 809,
+              "Bud": 449,
+              "leaf sheath": 8772
+            },
+            "182": {
+              "frame": 7166,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 611.06,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 20687,
+              "Bud": 1666,
+              "Fruit": 1
+            },
+            "287": {
+              "frame": 7271,
+              "plant_day": 279.0,
+              "Blade": 20228,
+              "Bud": 1667,
+              "leaf sheath": 10972,
+              "Fruit": 1
+            },
+            "365": {
+              "frame": 7349,
+              "plant_day": 365.0,
+              "Bud": 1667,
+              "leaf sheath": 11118
+            }
+          }
+        },
+        {
+          "year": 19,
+          "days": {
+            "1": {
+              "frame": 7350,
+              "plant_day": 1.0,
+              "Bud": 1667,
+              "leaf sheath": 11118
+            },
+            "78": {
+              "frame": 7427,
+              "plant_day": 82.0,
+              "Tepal": 11410,
+              "Stamen": 1340,
+              "Cup": 1357,
+              "Bud": 205,
+              "leaf sheath": 11120
+            },
+            "182": {
+              "frame": 7531,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 660.93,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 25617,
+              "Bud": 2247,
+              "Fruit": 2
+            },
+            "287": {
+              "frame": 7636,
+              "plant_day": 290.0,
+              "Blade": 20581,
+              "Bud": 2247,
+              "leaf sheath": 11902,
+              "Fruit": 2
+            },
+            "365": {
+              "frame": 7714,
+              "plant_day": 365.0,
+              "Bud": 2247,
+              "leaf sheath": 11938
+            }
+          }
+        },
+        {
+          "year": 20,
+          "days": {
+            "1": {
+              "frame": 7715,
+              "plant_day": 1.0,
+              "Bud": 2247,
+              "leaf sheath": 11938
+            },
+            "78": {
+              "frame": 7792,
+              "plant_day": 79.0,
+              "Tepal": 16257,
+              "Stamen": 1851,
+              "Cup": 1858,
+              "Bud": 283,
+              "leaf sheath": 11938
+            },
+            "182": {
+              "frame": 7896,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 699.08,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 29106,
+              "Bud": 2774,
+              "Fruit": 1
+            },
+            "287": {
+              "frame": 8001,
+              "plant_day": 287.0,
+              "Blade": 24751,
+              "Bud": 2774,
+              "leaf sheath": 10440,
+              "Fruit": 1
+            },
+            "365": {
+              "frame": 8079,
+              "plant_day": 365.0,
+              "Bud": 2774,
+              "leaf sheath": 10516
+            }
+          }
+        },
+        {
+          "year": 21,
+          "days": {
+            "1": {
+              "frame": 8080,
+              "plant_day": 1.0,
+              "Bud": 2774,
+              "leaf sheath": 10516
+            },
+            "78": {
+              "frame": 8157,
+              "plant_day": 77.0,
+              "Tepal": 21049,
+              "Stamen": 2367,
+              "Cup": 2370,
+              "Bud": 413,
+              "leaf sheath": 10516
+            },
+            "182": {
+              "frame": 8261,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 734.41,
+              "summer_reprise_abs_difference_mm": 0.03,
+              "Blade": 30492,
+              "Bud": 3099,
+              "Fruit": 2
+            },
+            "287": {
+              "frame": 8366,
+              "plant_day": 283.0,
+              "Blade": 27996,
+              "Bud": 3099,
+              "leaf sheath": 7832,
+              "Fruit": 2
+            },
+            "365": {
+              "frame": 8444,
+              "plant_day": 365.0,
+              "Bud": 3099,
+              "leaf sheath": 7880
+            }
+          }
+        },
+        {
+          "year": 22,
+          "days": {
+            "1": {
+              "frame": 8445,
+              "plant_day": 1.0,
+              "Bud": 3099,
+              "leaf sheath": 7880
+            },
+            "78": {
+              "frame": 8522,
+              "plant_day": 74.0,
+              "Tepal": 24821,
+              "Stamen": 2768,
+              "Cup": 2768,
+              "Bud": 732,
+              "leaf sheath": 7880
+            },
+            "182": {
+              "frame": 8626,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 766.63,
+              "summer_reprise_abs_difference_mm": 0.04,
+              "Blade": 30453,
+              "Bud": 3252,
+              "Fruit": 7
+            },
+            "287": {
+              "frame": 8731,
+              "plant_day": 295.0,
+              "Blade": 19068,
+              "Bud": 3253,
+              "leaf sheath": 4714,
+              "Fruit": 7
+            },
+            "365": {
+              "frame": 8809,
+              "plant_day": 365.0,
+              "Bud": 3253,
+              "leaf sheath": 4730
+            }
+          }
+        },
+        {
+          "year": 23,
+          "days": {
+            "1": {
+              "frame": 8810,
+              "plant_day": 1.0,
+              "Bud": 3253,
+              "leaf sheath": 4730
+            },
+            "78": {
+              "frame": 8887,
+              "plant_day": 82.0,
+              "Tepal": 25223,
+              "Stamen": 2985,
+              "Cup": 3032,
+              "leaf sheath": 4734,
+              "Bud": 128
+            },
+            "182": {
+              "frame": 8991,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 791.14,
+              "summer_reprise_abs_difference_mm": 0.02,
+              "Blade": 29749,
+              "Bud": 3263,
+              "Fruit": 4
+            },
+            "287": {
+              "frame": 9096,
+              "plant_day": 283.0,
+              "Blade": 27024,
+              "Bud": 3263,
+              "leaf sheath": 1780,
+              "Fruit": 4
+            },
+            "365": {
+              "frame": 9174,
+              "plant_day": 365.0,
+              "Bud": 3263,
+              "leaf sheath": 1820
+            }
+          }
+        },
+        {
+          "year": 24,
+          "days": {
+            "1": {
+              "frame": 9175,
+              "plant_day": 1.0,
+              "Bud": 3263,
+              "leaf sheath": 1820
+            },
+            "78": {
+              "frame": 9252,
+              "plant_day": 82.0,
+              "Tepal": 25624,
+              "Stamen": 3048,
+              "Cup": 3098,
+              "Bud": 97,
+              "leaf sheath": 1822
+            },
+            "182": {
+              "frame": 9356,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 815.05,
+              "summer_reprise_abs_difference_mm": 0.0,
+              "Blade": 29216,
+              "Bud": 3299,
+              "Fruit": 4
+            },
+            "287": {
+              "frame": 9461,
+              "plant_day": 290.0,
+              "Blade": 21450,
+              "Bud": 3299,
+              "Fruit": 4
+            },
+            "365": {
+              "frame": 9539,
+              "plant_day": 365.0,
+              "Bud": 3299
+            }
+          }
+        },
+        {
+          "year": 25,
+          "days": {
+            "1": {
+              "frame": 9540,
+              "plant_day": 1.0,
+              "Bud": 3299
+            },
+            "78": {
+              "frame": 9617,
+              "plant_day": 78.0,
+              "Tepal": 28249,
+              "Stamen": 3201,
+              "Cup": 3209,
+              "Bud": 36
+            },
+            "182": {
+              "frame": 9721,
+              "plant_day": 182.0,
+              "stem_diameter_mm_at_12cm": 837.58,
+              "summer_reprise_abs_difference_mm": 0.01,
+              "Blade": 29570,
+              "Bud": 3425,
+              "Fruit": 5
+            },
+            "287": {
+              "frame": 9826,
+              "plant_day": 287.0,
+              "Blade": 24032,
+              "Bud": 3425,
+              "Fruit": 5
+            },
+            "365": {
+              "frame": 9904,
+              "plant_day": 365.0,
+              "Bud": 3425
+            }
+          }
+        }
+      ],
+      "motion": {
+        "frames": [
+          571,
+          577,
+          583,
+          589,
+          595,
+          601,
+          607,
+          613,
+          619
+        ],
+        "axis": "P / trunk-3-late0-3-2",
+        "tip_span_mm": [
+          73.0748,
+          57.864,
+          4.4775
+        ],
+        "base_span_mm": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "calendar_note": "Sampled 5 days of every year, in two poses. Motion is the measured XYZ span of a tip and an average collar position at nine summer frames. Source stations tested on stored control cages; not a per-pixel collision, collision-clearance or performance audit."
+}

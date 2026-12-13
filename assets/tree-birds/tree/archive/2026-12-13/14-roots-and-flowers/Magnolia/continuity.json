@@ -1,0 +1,145 @@
+{
+  "input_SHA256": "72f2610fcd22ac4b02f0369742e9d9a357e56aff7ba8809e74693c8ff2c5e36c",
+  "output_SHA256": "ea1d767cc315953d346a68600853d1778547c4e9d37617abfa7d16da0398327b",
+  "matched": true,
+  "scope": "Per-pose ordered axis ID, support, activation year and order, keyed names plus raw little-endian float32 XYZ for every tagged wood cage. Secondary hash covers the listed annual point carriers. Also verifies the 16 source flower sculpts, packed source images and rest-season bitfields of reproductive terminals. Not a comparison of surface shading, downstream modifiers or animation curves, which intentionally change.",
+  "unchanged": {
+    "cup_shape_keys": {
+      "Cup 00 • nine tepals": [
+        5,
+        1620,
+        "d5f6356adf7a023b16060b579dbd44a5647849393be234ff22145b9f97b36e9f"
+      ],
+      "Cup 01 • nine tepals": [
+        5,
+        1620,
+        "0a7e92fc3d8a552928022f7abf4b09efc5d871d95d8886c090c803b2b95ee33a"
+      ],
+      "Cup 02 • nine tepals": [
+        5,
+        1620,
+        "b294799822c951d1be285ef65d9b36c1f3aed026d29ebc9e9446c159a0bb9ff6"
+      ],
+      "Cup 03 • nine tepals": [
+        5,
+        1620,
+        "42fce12d95b5192ce4b14e7c868bef91a258529bb985782e32ac0c49560dc38f"
+      ],
+      "Cup 04 • nine tepals": [
+        5,
+        1620,
+        "46cb110f54568f2344e506d4086685407986e45818d043faf9f436ac4e8a81df"
+      ],
+      "Cup 05 • nine tepals": [
+        5,
+        1620,
+        "761bf0467ced381ba887df5cda1701c26ca4bf9e2870e5024ff1abf0fe66fc04"
+      ],
+      "Cup 06 • nine tepals": [
+        5,
+        1620,
+        "2079d49e80a35ae41f70afbb3f9a836349120a9582b5977f97b222b29e4c2e1c"
+      ],
+      "Cup 07 • nine tepals": [
+        5,
+        1620,
+        "f572145a516fea5896a67023fa781d5514f5f2ba1735a63593b78bc74c6b2c51"
+      ],
+      "Cup 08 • nine tepals": [
+        5,
+        1620,
+        "4da3639b2eeab15cca51878dcaf48079cc7620f70d777af97503746b7d2cf0e9"
+      ],
+      "Cup 09 • nine tepals": [
+        5,
+        1620,
+        "fb188617556d29a387221a8caa02c7f667ef040b96a22496fd67820cbdc58388"
+      ],
+      "Cup 10 • nine tepals": [
+        5,
+        1620,
+        "5f9b228f57e2805c28219a2e52b72deec6554d586a3d4eabb43862059e96a395"
+      ],
+      "Cup 11 • nine tepals": [
+        5,
+        1620,
+        "36c3e872b13ad922ea27ec24d28344840156a20b6776ffd7811cda6e002606dc"
+      ],
+      "Cup 12 • nine tepals": [
+        5,
+        1620,
+        "a25444fab80ff5bafc3c48f884d312133bf0eb8e9baa00bd83234014a17996e9"
+      ],
+      "Cup 13 • nine tepals": [
+        5,
+        1620,
+        "fed1b1bdd461a139ecf968f3893f8aba014df174c690d8d76e1107a37fcc98f5"
+      ],
+      "Cup 14 • nine tepals": [
+        5,
+        1620,
+        "ebfefaebb7b25c25d23d06dc137b2f12dc9651bbc27c019e144f32629a113e9e"
+      ],
+      "Cup 15 • nine tepals": [
+        5,
+        1620,
+        "dcf35593dc1a14898b6964523a6d7e592b7b236054ca932e5cacbd9f6757f316"
+      ]
+    },
+    "poses": {
+      "01 • Magnolia | Orchard": {
+        "named_axes": 1016,
+        "annual_controls": 12824,
+        "vertex_positions": 823275,
+        "tagged_wood_SHA256": "c5b8298ef606e801a287c53005c145b895dadd69bb8c35d1e6db5821e40b73ce",
+        "carrier_names": [
+          "Bud • winter casing",
+          "Field / Early cups",
+          "Field / Feather shoots",
+          "Field / Fruit set",
+          "Field / Nursery flush",
+          "Field / Side flowers",
+          "Field / Soft terminal leaves",
+          "Field / Spur casings",
+          "Field / Spur wood",
+          "Field / Young tips",
+          "Flower • before leaves",
+          "Leaf • living calendar"
+        ],
+        "carrier_positions_SHA256": "e6c3316a92112d462df38f952dddab35b631827a800ec4e9952d6c126b7f924e",
+        "bud_history_SHA256": "cac6ef0fe982b5afd35c5890649db516cc4277f26a1ca3a277161c37a9b81a57"
+      },
+      "04 • Anuxeve | Light-trained form": {
+        "named_axes": 1016,
+        "annual_controls": 12409,
+        "vertex_positions": 796401,
+        "tagged_wood_SHA256": "4758b2d8988cb636ea960547530be90a95e35e123388496dbf095f6cd1a36194",
+        "carrier_names": [
+          "P / Bud • winter casing",
+          "P / Flower • before leaves",
+          "P / Leaf • living calendar",
+          "Profile / Early cups",
+          "Profile / Feather shoots",
+          "Profile / Fruit set",
+          "Profile / Nursery flush",
+          "Profile / Side flowers",
+          "Profile / Soft terminal leaves",
+          "Profile / Spur casings",
+          "Profile / Spur wood",
+          "Profile / Young tips"
+        ],
+        "carrier_positions_SHA256": "0e2cd2b035de6b9c63249fdef14528922db04083e17b028a600d91dce80dcf96",
+        "bud_history_SHA256": "451206a4b4425478f89df9606613f853fc617d3e8395754668e44cf9cda91f67"
+      }
+    },
+    "packed": {
+      "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+      "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+      "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+      "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+      "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+      "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+      "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+    }
+  }
+}
