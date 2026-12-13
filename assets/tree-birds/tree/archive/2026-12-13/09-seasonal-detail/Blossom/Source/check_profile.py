@@ -1,0 +1,79 @@
+"""Check the independent portrait project against its First Branches parent and the new studio save.
+-- Yoshino-First-Branches-Profile.blend current-studio.blend proof.json
+"""
+import bpy,json,hashlib,sys
+import numpy as np
+from pathlib import Path
+old,studio,out=map(lambda p:Path(p).resolve(),sys.argv[sys.argv.index('--')+1:])
+new=Path(bpy.data.filepath).resolve()
+assert out.suffix=='.json'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+hashes={p.name:sha(p)for p in [new,old,studio]}
+def garden():
+ S=bpy.context.scene;D=bpy.data
+ bpy.context.view_layer.update()
+ root=D.objects['Verge | placement only']
+ result=hashlib.sha256()
+ def tap(x):result.update(json.dumps(x,separators=(',',':')).encode())
+ for o in sorted(root.children_recursive,key=lambda item:item.name):
+  m=o.data
+  tap([o.name,o.parent.name,sorted(c.name for c in o.users_collection),o.hide_render,[list(r)for r in o.matrix_world]])
+  if o.type!='MESH':continue
+  tap([m.name,len(m.vertices),len(m.loops),len(m.polygons),[k.name if k else '' for k in m.materials]])
+  for seq,key,n,t in [(m.vertices,'co',3,'f'),(m.loops,'vertex_index',1,'i'),(m.polygons,'material_index',1,'i')]:
+   a=np.empty(n*len(seq),t);seq.foreach_get(key,a);result.update(a.tobytes())
+ return result.hexdigest()
+def layout():
+ S=bpy.context.scene;D=bpy.data
+ assert S.camera.name=='Profile | 390 × 844' and not D.libraries
+ assert S['grass_source_sha256']=='741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476'
+ assert not [f for f in D.fonts if f.filepath and f.filepath!='<builtin>' and not f.packed_file]
+ assert not [f for f in D.images if f.filepath and not f.packed_file]
+ labels=[o for o in D.objects if o.name.startswith('Label |')]
+ assert len(labels)>=15 and all(o.type=='MESH' for o in labels)
+ p=D.objects['Verge | placement only'];camera=S.camera
+ return dict(ground_mesh_and_placement_sha256=garden(),size=[S.render.resolution_x,S.render.resolution_y,S.render.resolution_percentage],verge_source=S['grass_source_sha256'],ground_position=list(p.location),ground_scale=list(p.scale),labels=len(labels),native_camera=camera.name,camera_position=list(camera.location),camera_angle=list(camera.rotation_euler),ortho_scale=camera.data.ortho_scale,external_libraries=len(D.libraries))
+def tree():
+ S=bpy.context.scene;D=bpy.data
+ sig=hashlib.sha256();count=0;n=0;pts=0
+ for ob in sorted(S.objects,key=lambda o:o.name):
+  if not any(m.type=='LATTICE'and m.object.name=='Wind | prevailing breeze and crown habit' for m in ob.modifiers):continue
+  count+=1;sig.update(ob.name.encode()+b'\0')
+  if ob.data.shape_keys:
+   ks=ob.data.shape_keys
+   for k in ks.key_blocks:
+    n+=1;pts+=len(k.data)
+    a=np.empty(len(k.data)*3,'f');k.data.foreach_get('co',a)
+    assert np.isfinite(a).all();sig.update(a.tobytes())
+   if ks.animation_data and ks.animation_data.action:
+    for fc in ks.animation_data.action.fcurves:
+     a=np.empty(len(fc.keyframe_points)*2,'f');fc.keyframe_points.foreach_get('co',a);sig.update(a.tobytes())
+  if 'first_frame' in ob.data.attributes:
+   for attr in ['first_frame','last_frame','size_m','microclimate','salt','organ_index','parent_index','natural_roll']:
+    typ=ob.data.attributes[attr];vec=typ.data_type=='FLOAT_VECTOR'
+    a=np.empty(len(typ.data)*(3 if vec else 1),'i'if typ.data_type=='INT'else 'f')
+    typ.data.foreach_get('vector' if vec else 'value',a);sig.update(a.tobytes())
+ assert count==S['field_members']==1533
+ axis=sig.hexdigest()
+ local=hashlib.sha256()
+ for col in ('C | Pedicel and flower templates','D | Serrate blades with petiole','09 | Shared crown and wind controls'):
+  for o in sorted(D.collections[col].objects,key=lambda w:w.name):
+   ks=o.data.shape_keys
+   for key in ks.key_blocks:
+    local.update(key.name.encode()+b'\0')
+    v=np.empty(len(key.data)*3,'f');key.data.foreach_get('co',v);local.update(v.tobytes())
+   for fc in ks.animation_data.action.fcurves:
+    v=np.empty(len(fc.keyframe_points)*2,'f');fc.keyframe_points.foreach_get('co',v);local.update(v.tobytes())
+ return dict(objects=count,keys=n,positions=pts,shape_action_station_sha256=axis,petal_leaf_and_lattice=local.hexdigest())
+assert bpy.context.scene['previous_hash']==hashes[old.name]
+m=layout();current=tree()
+assert bpy.context.scene['verge_geometry_binding']==m['ground_mesh_and_placement_sha256']
+assert not any(item.library_weak_reference for group in [bpy.data.collections,bpy.data.materials,bpy.data.meshes]for item in group)
+bpy.ops.wm.open_mainfile(filepath=str(old),load_ui=False,use_scripts=False)
+assert layout()==m
+assert tree()["shape_action_station_sha256"]==current["shape_action_station_sha256"]
+bpy.ops.wm.open_mainfile(filepath=str(studio),load_ui=False,use_scripts=False)
+assert current==tree()
+assert hashes=={p.name:sha(p)for p in [new,old,studio]}
+out.write_text(json.dumps(dict(sha256=hashes,unchanged_layout=m,shared_geometry=current,scope='Studio and portrait share petal, leaf, lattice, wood and organ shape-key positions, key-time tracks and principal organ attributes. Wood and station hash also matches the original First Branches profile. Ground topology, material assignments, placement, camera and label count match the former portrait. This is static portrait composition, not a mobile runtime.'),indent=2))
+print('PASS portrait',m,current)
