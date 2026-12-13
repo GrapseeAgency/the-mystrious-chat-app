@@ -1,0 +1,166 @@
+{
+  "version": "4.3.2",
+  "model": "Anuxeve-Fieldwork.blend",
+  "SHA256": "a53ca99ba7df8badcb4b1e66920437711ed5244464e8741e936d738740334916",
+  "previous": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+  "study collar": "a87d4b40029e16cf8758a074eaefb24462b07e7f14953a714757f190fd15cdb5",
+  "rooted grass blades": 89993,
+  "responsive layers": 15,
+  "frame count": 428,
+  "fps": 24,
+  "linked libraries": 0,
+  "frames": {
+    "1": {
+      "frame": 1,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 89.9,
+      "left mm": 88.5,
+      "right mm": 90.0,
+      "mat mm": 91.1,
+      "far mm": 89.5,
+      "green minus red": 0.2235
+    },
+    "85": {
+      "frame": 85,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 50.9,
+      "left mm": 56.4,
+      "right mm": 57.1,
+      "mat mm": 27.6,
+      "far mm": 57.4,
+      "green minus red": -0.121
+    },
+    "104": {
+      "frame": 104,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 50.7,
+      "left mm": 56.3,
+      "right mm": 57.1,
+      "mat mm": 27.6,
+      "far mm": 57.4,
+      "green minus red": -0.1211
+    },
+    "154": {
+      "frame": 154,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 51.1,
+      "left mm": 56.5,
+      "right mm": 57.2,
+      "mat mm": 27.6,
+      "far mm": 57.5,
+      "green minus red": -0.1208
+    },
+    "192": {
+      "frame": 192,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 56.7,
+      "left mm": 61.5,
+      "right mm": 62.6,
+      "mat mm": 27.6,
+      "far mm": 62.6,
+      "green minus red": -0.1083
+    },
+    "211": {
+      "frame": 211,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 67.8,
+      "left mm": 71.8,
+      "right mm": 73.2,
+      "mat mm": 27.6,
+      "far mm": 72.9,
+      "green minus red": -0.0782
+    },
+    "261": {
+      "frame": 261,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 137.9,
+      "left mm": 140.6,
+      "right mm": 142.8,
+      "mat mm": 102.3,
+      "far mm": 142.8,
+      "green minus red": 0.1729
+    },
+    "304": {
+      "frame": 304,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 251.0,
+      "left mm": 248.4,
+      "right mm": 251.6,
+      "mat mm": 251.5,
+      "far mm": 251.5,
+      "green minus red": 0.2166
+    },
+    "355": {
+      "frame": 355,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 86.9,
+      "left mm": 74.8,
+      "right mm": 219.4,
+      "mat mm": 75.7,
+      "far mm": 74.9,
+      "green minus red": 0.1868
+    },
+    "403": {
+      "frame": 403,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 76.4,
+      "left mm": 76.0,
+      "right mm": 76.4,
+      "mat mm": 77.1,
+      "far mm": 76.3,
+      "green minus red": 0.1719
+    },
+    "428": {
+      "frame": 428,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 91.1,
+      "left mm": 89.6,
+      "right mm": 91.1,
+      "mat mm": 92.4,
+      "far mm": 90.6,
+      "green minus red": 0.2043
+    }
+  },
+  "manual": {
+    "water + food": {
+      "frame": 1,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 312.6,
+      "left mm": 308.7,
+      "right mm": 312.5,
+      "mat mm": 320.4,
+      "far mm": 312.5,
+      "green minus red": 0.2432
+    },
+    "low food": {
+      "frame": 1,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 130.9,
+      "left mm": 129.0,
+      "right mm": 130.9,
+      "mat mm": 133.6,
+      "far mm": 130.6,
+      "green minus red": 0.2432
+    },
+    "dry": {
+      "frame": 1,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 60.5,
+      "left mm": 60.0,
+      "right mm": 60.6,
+      "mat mm": 60.5,
+      "far mm": 60.7,
+      "green minus red": -0.1131
+    },
+    "cover only": {
+      "frame": 1,
+      "maximum attachment motion m": 0.0,
+      "tip sample median height mm": 279.5,
+      "left mm": 297.6,
+      "right mm": 302.7,
+      "mat mm": 33.4,
+      "far mm": 304.1,
+      "green minus red": 0.1683
+    }
+  }
+}
