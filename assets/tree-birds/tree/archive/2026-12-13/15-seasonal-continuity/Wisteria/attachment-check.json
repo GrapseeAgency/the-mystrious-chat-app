@@ -1,0 +1,242 @@
+{
+  "master_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5",
+  "source": "14-roots-and-flowers/Wisteria/Wisteria-Nebari.blend / 15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5",
+  "source_commit": "58fbd51bb2f007d809ec47a752c727cdb176626c",
+  "source_git_blob": "1ada4808d67175c07761f17327b282261fb4e2ef",
+  "scope": "Visible control-mesh sockets against the evaluated raceme centreline, across sampled poses. Recovered endpoints of each selected released banner are measured in world space via explicit native animation curves on the last attached and final landing frames, cross-checked on the first visible pose, before render smoothing. Not a collision or continuous-time test.",
+  "poses": {
+    "668": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0020199276824155025,
+      "average_abs_bend_weight": 0.09536087448974062,
+      "buds": 5992,
+      "opening": 314,
+      "open_weight": 0
+    },
+    "677": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001619286538501085,
+      "average_abs_bend_weight": 0.19906442930503077,
+      "buds": 5123,
+      "opening": 1061,
+      "open_weight": 122
+    },
+    "687": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0016053414967985883,
+      "average_abs_bend_weight": 0.4386139668565889,
+      "buds": 3864,
+      "opening": 1539,
+      "open_weight": 903
+    },
+    "694": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001327937603855625,
+      "average_abs_bend_weight": 0.3268710328075793,
+      "buds": 3005,
+      "opening": 1556,
+      "open_weight": 1745
+    },
+    "702": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0016110231971512706,
+      "average_abs_bend_weight": 0.3516482909589839,
+      "buds": 2036,
+      "opening": 1516,
+      "open_weight": 2754
+    },
+    "707": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0016087060999709938,
+      "average_abs_bend_weight": 0.515727248230127,
+      "buds": 1419,
+      "opening": 1521,
+      "open_weight": 3366
+    },
+    "712": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0011993904057608575,
+      "average_abs_bend_weight": 0.526408726609619,
+      "buds": 871,
+      "opening": 1456,
+      "open_weight": 3979
+    },
+    "719": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001149244243581322,
+      "average_abs_bend_weight": 0.36924772384165466,
+      "buds": 261,
+      "opening": 1222,
+      "open_weight": 4823
+    },
+    "726": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0015970428615924622,
+      "average_abs_bend_weight": 0.2424831837493739,
+      "buds": 34,
+      "opening": 673,
+      "open_weight": 5599
+    },
+    "731": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0014540686927281186,
+      "average_abs_bend_weight": 0.2921126233309757,
+      "buds": 2,
+      "opening": 290,
+      "open_weight": 6014
+    },
+    "735": {
+      "evaluated_sockets": 6300,
+      "maximum_mm": 0.001761378957051331,
+      "average_abs_bend_weight": 0.3598093873646901,
+      "buds": 0,
+      "opening": 121,
+      "open_weight": 6179
+    },
+    "740": {
+      "evaluated_sockets": 6236,
+      "maximum_mm": 0.0012540141340113128,
+      "average_abs_bend_weight": 0.34311761983862804,
+      "buds": 0,
+      "opening": 20,
+      "open_weight": 6216
+    },
+    "745": {
+      "evaluated_sockets": 5764,
+      "maximum_mm": 0.0012974633106515572,
+      "average_abs_bend_weight": 0.26803276686299615,
+      "buds": 0,
+      "opening": 2,
+      "open_weight": 5762
+    },
+    "751": {
+      "evaluated_sockets": 4652,
+      "maximum_mm": 0.0018663241048020053,
+      "average_abs_bend_weight": 0.2743067609812211,
+      "buds": 0,
+      "opening": 0,
+      "open_weight": 4652
+    },
+    "757": {
+      "evaluated_sockets": 3534,
+      "maximum_mm": 0.0012100592247682018,
+      "average_abs_bend_weight": 0.3960002671573415,
+      "buds": 0,
+      "opening": 0,
+      "open_weight": 3534
+    },
+    "762": {
+      "evaluated_sockets": 1850,
+      "maximum_mm": 0.0008858092874542896,
+      "average_abs_bend_weight": 0.345239875224216,
+      "buds": 0,
+      "opening": 0,
+      "open_weight": 1850
+    },
+    "767": {
+      "evaluated_sockets": 944,
+      "maximum_mm": 0.0006045860860444147,
+      "average_abs_bend_weight": 0.1956212548252882,
+      "buds": 0,
+      "opening": 0,
+      "open_weight": 944
+    },
+    "1034": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0017593601991880662,
+      "average_abs_bend_weight": 0.32064204942435026,
+      "buds": 4970,
+      "opening": 1221,
+      "open_weight": 115
+    },
+    "1063": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0014646616032548136,
+      "average_abs_bend_weight": 0.4024405456122073,
+      "buds": 1614,
+      "opening": 1509,
+      "open_weight": 3183
+    },
+    "1084": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0015699310043551492,
+      "average_abs_bend_weight": 0.48334017312726496,
+      "buds": 34,
+      "opening": 630,
+      "open_weight": 5642
+    }
+  },
+  "pedicels": 6306,
+  "inherited_pairs": 3153,
+  "opening_travel_frames_both_springs": {
+    "n": 358,
+    "minimum": 40.59832763671875,
+    "median": 49.89399719238281,
+    "maximum": 58.085296630859375
+  },
+  "adjacent_advances_frames_both_springs": {
+    "n": 12254,
+    "minimum": 0.3812255859375,
+    "median": 1.4055328369140625,
+    "maximum": 3.4168701171875
+  },
+  "opening_duration_frames_both_springs": {
+    "n": 12612,
+    "minimum": 14.4195556640625,
+    "median": 17.10064697265625,
+    "maximum": 20.7894287109375
+  },
+  "midpoint_weight_deviation": {
+    "n": 12612,
+    "minimum": 0.0,
+    "median": 1.817941665649414e-06,
+    "maximum": 1.0073184967041016e-05
+  },
+  "f726_separation_on_local_z_world_mm": {
+    "n": 6127,
+    "minimum": 1.1462850678203296,
+    "median": 9.423861986483928,
+    "maximum": 34.161278776911885
+  },
+  "f726_open_banner_width_control_row_3_world_mm": {
+    "n": 5599,
+    "minimum": 11.221264035646875,
+    "median": 24.52323499672493,
+    "maximum": 32.30632742703413
+  },
+  "petals": 156,
+  "release_range": [
+    731,
+    770
+  ],
+  "cast_handoff_surface_error_mm": {
+    "n": 156,
+    "minimum": 1.7745678638874324e-05,
+    "median": 0.00013024315993548005,
+    "maximum": 0.00024397530054488226
+  },
+  "live_position_check_mm": {
+    "n": 156,
+    "minimum": 0.0,
+    "median": 0.0,
+    "maximum": 0.0
+  },
+  "lost_banner_spread_one_frame_after_cast_mm": {
+    "n": 156,
+    "minimum": 0.0,
+    "median": 0.0,
+    "maximum": 0.0
+  },
+  "second_spring_banner_spread_mm": {
+    "n": 156,
+    "minimum": 7.944724112093989,
+    "median": 17.769652936377717,
+    "maximum": 22.878537052856583
+  },
+  "ground_clearance_at_landing_mm": {
+    "n": 156,
+    "minimum": 0.7599881608908766,
+    "median": 0.7599993460471657,
+    "maximum": 0.7600009502996725
+  }
+}

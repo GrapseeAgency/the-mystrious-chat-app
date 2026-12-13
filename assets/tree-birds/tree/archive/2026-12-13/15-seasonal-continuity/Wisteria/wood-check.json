@@ -1,0 +1,327 @@
+{
+  "master_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5",
+  "source_commit": "58fbd51bb2f007d809ec47a752c727cdb176626c",
+  "scope": "Control-mesh ring witnesses at stored poses. Synchronization checks cover every keyed weight and date on the eleven long ridges. Cores intentionally have open gaps between separate canes. This does not certify mesh intersection, bark continuity everywhere, or subframe contact on differently keyed objects.",
+  "ridges": [
+    {
+      "ridge": "Crevice \u00b7 0",
+      "parent": "Mature twin \u00b7 0",
+      "poses": 30,
+      "rings_per_pose": 258,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 7740,
+        "max_mm": 0.00023911336261740325,
+        "median_mm": 2.0827527029754964e-05
+      },
+      "prior_0_5mm_section_gaps": 3251
+    },
+    {
+      "ridge": "Crevice \u00b7 1",
+      "parent": "Mature twin \u00b7 1",
+      "poses": 30,
+      "rings_per_pose": 236,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 7080,
+        "max_mm": 0.00023776662118671834,
+        "median_mm": 1.7870469454699002e-05
+      },
+      "prior_0_5mm_section_gaps": 2962
+    },
+    {
+      "ridge": "Crevice \u00b7 2",
+      "parent": "Mature twin \u00b7 2",
+      "poses": 30,
+      "rings_per_pose": 183,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 5490,
+        "max_mm": 0.00023674193175419857,
+        "median_mm": 2.460547777310713e-05
+      },
+      "prior_0_5mm_section_gaps": 2255
+    },
+    {
+      "ridge": "Crevice \u00b7 3",
+      "parent": "Mature twin \u00b7 3",
+      "poses": 30,
+      "rings_per_pose": 155,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 4650,
+        "max_mm": 0.00011904631823847778,
+        "median_mm": 1.227403736707302e-05
+      },
+      "prior_0_5mm_section_gaps": 1835
+    },
+    {
+      "ridge": "Leader \u00b7 extension 1",
+      "parent": "Leader \u00b7 extension 0",
+      "poses": 49,
+      "rings_per_pose": 165,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 8085,
+        "max_mm": 0.0002533031615772568,
+        "median_mm": 5.532721369902785e-05
+      },
+      "prior_0_5mm_section_gaps": 2679
+    },
+    {
+      "ridge": "Leader \u00b7 extension 2",
+      "parent": "Leader \u00b7 extension 0",
+      "poses": 49,
+      "rings_per_pose": 165,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 8085,
+        "max_mm": 0.0002565525091775921,
+        "median_mm": 5.5285968118562554e-05
+      },
+      "prior_0_5mm_section_gaps": 2642
+    },
+    {
+      "ridge": "New leader \u00b7 golden ridge",
+      "parent": "New leader \u00b7 return to post",
+      "poses": 39,
+      "rings_per_pose": 301,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 11739,
+        "max_mm": 0.00024022069930047663,
+        "median_mm": 2.3371712294003877e-05
+      },
+      "prior_0_5mm_section_gaps": 4835
+    },
+    {
+      "ridge": "Raised seam \u00b7 0",
+      "parent": "Mature twin \u00b7 0",
+      "poses": 30,
+      "rings_per_pose": 258,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 7740,
+        "max_mm": 0.0002437317884665175,
+        "median_mm": 2.139070277035318e-05
+      },
+      "prior_0_5mm_section_gaps": 3084
+    },
+    {
+      "ridge": "Raised seam \u00b7 1",
+      "parent": "Mature twin \u00b7 1",
+      "poses": 30,
+      "rings_per_pose": 236,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 7080,
+        "max_mm": 0.0002386125349816833,
+        "median_mm": 1.7725500649578042e-05
+      },
+      "prior_0_5mm_section_gaps": 2871
+    },
+    {
+      "ridge": "Raised seam \u00b7 2",
+      "parent": "Mature twin \u00b7 2",
+      "poses": 30,
+      "rings_per_pose": 183,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 5490,
+        "max_mm": 0.00023754529449348242,
+        "median_mm": 2.5858221710822223e-05
+      },
+      "prior_0_5mm_section_gaps": 2141
+    },
+    {
+      "ridge": "Raised seam \u00b7 3",
+      "parent": "Mature twin \u00b7 3",
+      "poses": 30,
+      "rings_per_pose": 155,
+      "max_buried_radius_fraction": 0.791,
+      "seated_edge_error": {
+        "count": 4650,
+        "max_mm": 0.0001189113501997484,
+        "median_mm": 1.2889100912680914e-05
+      },
+      "prior_0_5mm_section_gaps": 1758
+    }
+  ],
+  "total_seating_checks": 77829,
+  "max_seating_error_mm": 0.0002565525091775921,
+  "prior_0_5mm_section_gaps": 30313,
+  "prior_max_section_gap_mm": 24.84073463847901,
+  "prior_method": "Historical Kioku versus Kasumi metadata only: number of pre-Kioku per-key ring pairs whose projections along the old separation direction were disjoint by over 0.5 mm with parent reach over 0.4 mm. Not a count of distinct visible defects or frames.",
+  "primary ribs": [
+    {
+      "name": "Cambium \u00b7 00",
+      "checks": {
+        "count": 1870,
+        "max_mm": 5.9831993456954834e-05,
+        "median_mm": 2.2038304527595376e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 01",
+      "checks": {
+        "count": 1870,
+        "max_mm": 5.961990524082522e-05,
+        "median_mm": 1.1316577076452045e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 02",
+      "checks": {
+        "count": 1760,
+        "max_mm": 5.985166250125343e-05,
+        "median_mm": 1.4894653053803538e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 03",
+      "checks": {
+        "count": 1870,
+        "max_mm": 5.9837561240097355e-05,
+        "median_mm": 2.0740654366759598e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 04",
+      "checks": {
+        "count": 1870,
+        "max_mm": 5.9659345939693056e-05,
+        "median_mm": 1.20323568158864e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 05",
+      "checks": {
+        "count": 1650,
+        "max_mm": 5.9886551889992645e-05,
+        "median_mm": 1.5728056075392582e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 06",
+      "checks": {
+        "count": 1760,
+        "max_mm": 5.979370291350858e-05,
+        "median_mm": 2.308184142876127e-05
+      }
+    },
+    {
+      "name": "Cambium \u00b7 07",
+      "checks": {
+        "count": 1760,
+        "max_mm": 5.968392883142746e-05,
+        "median_mm": 1.3628287310758734e-05
+      }
+    }
+  ],
+  "training_cuts": [
+    {
+      "wound": "Branch mark \u2022 00",
+      "source": "Training lateral \u2022 00",
+      "cut": 150,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 54,
+        "max_mm": 3.784045059496693e-06,
+        "median_mm": 1.266269288544871e-06
+      },
+      "cut_radius_mm": 3.7494340924304304,
+      "trace_radius_mm": 0.34739852022709705
+    },
+    {
+      "wound": "Branch mark \u2022 01",
+      "source": "Training lateral \u2022 01",
+      "cut": 233,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 47,
+        "max_mm": 9.29516681506846e-06,
+        "median_mm": 4.257826563920614e-06
+      },
+      "cut_radius_mm": 3.7061295629885156,
+      "trace_radius_mm": 0.34334144274001277
+    },
+    {
+      "wound": "Branch mark \u2022 02",
+      "source": "Training lateral \u2022 02",
+      "cut": 249,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 45,
+        "max_mm": 1.0720542349190855e-05,
+        "median_mm": 3.578473005445228e-06
+      },
+      "cut_radius_mm": 4.30784813167558,
+      "trace_radius_mm": 0.3991664112174035
+    },
+    {
+      "wound": "Branch mark \u2022 03",
+      "source": "Training lateral \u2022 03",
+      "cut": 148,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 54,
+        "max_mm": 1.3530467052316719e-05,
+        "median_mm": 4.0094495116067075e-06
+      },
+      "cut_radius_mm": 2.809279844580588,
+      "trace_radius_mm": 0.2602492342436688
+    },
+    {
+      "wound": "Branch mark \u2022 04",
+      "source": "Training lateral \u2022 04",
+      "cut": 307,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 38,
+        "max_mm": 1.8685243152732027e-05,
+        "median_mm": 4.844084639465084e-06
+      },
+      "cut_radius_mm": 3.909101293288807,
+      "trace_radius_mm": 0.3621997120771127
+    },
+    {
+      "wound": "Branch mark \u2022 05",
+      "source": "Training lateral \u2022 05",
+      "cut": 342,
+      "parent": "A \u00b7 stem",
+      "socket": {
+        "count": 34,
+        "max_mm": 1.9936637789100565e-05,
+        "median_mm": 8.588943143549555e-06
+      },
+      "cut_radius_mm": 4.561304135757209,
+      "trace_radius_mm": 0.42257462554195235
+    },
+    {
+      "wound": "Branch mark \u2022 06",
+      "source": "Training lateral \u2022 06",
+      "cut": 367,
+      "parent": "Leader \u00b7 extension 0",
+      "socket": {
+        "count": 18,
+        "max_mm": 2.142957941209326e-05,
+        "median_mm": 5.192353372480112e-06
+      },
+      "cut_radius_mm": 5.7853033362589255,
+      "trace_radius_mm": 0.5360600375457587
+    },
+    {
+      "wound": "Branch mark \u2022 07",
+      "source": "Training lateral \u2022 07",
+      "cut": 398,
+      "parent": "Leader \u00b7 extension 0",
+      "socket": {
+        "count": 16,
+        "max_mm": 1.1171509139694658e-05,
+        "median_mm": 6.2406678801448805e-06
+      },
+      "cut_radius_mm": 5.432562315360609,
+      "trace_radius_mm": 0.5032702896266632
+    }
+  ]
+}

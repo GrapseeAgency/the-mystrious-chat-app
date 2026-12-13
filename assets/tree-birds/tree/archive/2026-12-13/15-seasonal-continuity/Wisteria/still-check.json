@@ -1,0 +1,160 @@
+{
+  "master_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5",
+  "baseline_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5",
+  "images": {
+    "Nebari-Same-Camera": {
+      "size": [
+        1120,
+        820
+      ],
+      "camera": 55,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "39b5453054fce9b36d0ef87b379888d39f3eb70cffc35599314e5de6b84420d3",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Hikari-First": {
+      "size": [
+        996,
+        729
+      ],
+      "camera": 55,
+      "frame": 425,
+      "samples": 8,
+      "png_sha256": "06394c281bb1421e0f8d3b6b2da998efa1326bf0c2574f1178bd36b6fec0ab37",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Unfurling": {
+      "size": [
+        996,
+        729
+      ],
+      "camera": 55,
+      "frame": 459,
+      "samples": 8,
+      "png_sha256": "ac80a22db30e06eff63b208b6135b49111bce7974d5ff93d90fb19f4d54684dc",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Same-Camera": {
+      "size": [
+        1120,
+        820
+      ],
+      "camera": 55,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "0ecc794e0248660ba6c3a844abae6746ddcb1f9693d7774aacfd20c363b72ec6",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Axil": {
+      "size": [
+        1024,
+        760
+      ],
+      "camera": 56,
+      "frame": 527,
+      "samples": 10,
+      "png_sha256": "684a0a0f541f06ddf6cfbf6332dcc434d226a884492b3b52afacc0abcf0689bf",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Lower-Runner": {
+      "size": [
+        964,
+        713
+      ],
+      "camera": 57,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "6f4a8a5894d853ff950c9b75a96d264ff27a6baabd0226d41681dd18b51c73de",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Reverse": {
+      "size": [
+        964,
+        713
+      ],
+      "camera": 58,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "25c883fd9e19ca6b01625d6e05b9302ff311c0cc5c105ec46b240bc9409611bc",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Upper-Runner": {
+      "size": [
+        964,
+        713
+      ],
+      "camera": 59,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "3d47a64cb74c4916009db89de6404a97c34a5995cbc5a5688d61eebea1ff18ba",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Ochre": {
+      "size": [
+        1008,
+        738
+      ],
+      "camera": 55,
+      "frame": 570,
+      "samples": 8,
+      "png_sha256": "68315bb2c1bf6d4c44da92051bf5c0c6c2514886b9ffb9a1f5ee82f00c6ce97a",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Landing": {
+      "size": [
+        1008,
+        738
+      ],
+      "camera": 55,
+      "frame": 594,
+      "samples": 8,
+      "png_sha256": "31ebcf6e2e7dc911ceeb4094017167d3a48242bdc486bbe8981ac46a2b30a120",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Winter": {
+      "size": [
+        1008,
+        738
+      ],
+      "camera": 55,
+      "frame": 624,
+      "samples": 8,
+      "png_sha256": "e3aa7fcc082873196ea6191adebcf6663890746bb5dbbfbb4185ae5949268145",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Return": {
+      "size": [
+        1008,
+        738
+      ],
+      "camera": 55,
+      "frame": 686,
+      "samples": 8,
+      "png_sha256": "5189830c55d20c54cc13948bd8345a5f5284eee8d893b1753d66dcff6fe20337",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Adult": {
+      "size": [
+        721,
+        1284
+      ],
+      "camera": 20,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "b359abe6f2c0944ef028f3bab14ca030fbdf0faec9802ad8f99b435a30f9f2b4",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Profile": {
+      "size": [
+        752,
+        1483
+      ],
+      "camera": 21,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "c6cace694c81eb7a4c7ddb5db9da06a822e6503120a12b8500f27784c175d4fa",
+      "scene_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    }
+  }
+}
