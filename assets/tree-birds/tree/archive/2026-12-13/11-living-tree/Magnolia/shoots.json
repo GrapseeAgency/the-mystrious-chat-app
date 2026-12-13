@@ -1,0 +1,465 @@
+{
+  "base": "e65d3828a2ef5c0cac7d3132c1ae973ba7b3055c",
+  "raw_source_sha256": "33ffb7a068b2e87e2e118b1b5de50eebf267c31e2e0787f3e3150630d3ca8673",
+  "scope": "First flush in both poses. Tip is the centre of the top authoring ring before wind, not the leaf silhouette. Bloom allotment is a designed seasonal model, not observed weather or a calibrated biological forecast.",
+  "sampled_growth": {
+    "01 • Magnolia | Orchard": [
+      {
+        "day": 92,
+        "tip_mm": 265.0,
+        "lower_axis_mm": 63.64,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 99,
+        "tip_mm": 267.95,
+        "lower_axis_mm": 63.77,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 104,
+        "tip_mm": 276.18,
+        "lower_axis_mm": 67.3,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 109,
+        "tip_mm": 288.72,
+        "lower_axis_mm": 75.32,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 114,
+        "tip_mm": 304.61,
+        "lower_axis_mm": 85.9,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 118,
+        "tip_mm": 319.09,
+        "lower_axis_mm": 95.52,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 122,
+        "tip_mm": 334.62,
+        "lower_axis_mm": 105.09,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 126,
+        "tip_mm": 350.7,
+        "lower_axis_mm": 114.39,
+        "upper_axis_mm": 0.31
+      },
+      {
+        "day": 130,
+        "tip_mm": 366.84,
+        "lower_axis_mm": 123.61,
+        "upper_axis_mm": 7.25
+      },
+      {
+        "day": 134,
+        "tip_mm": 382.55,
+        "lower_axis_mm": 131.43,
+        "upper_axis_mm": 21.86
+      },
+      {
+        "day": 138,
+        "tip_mm": 397.34,
+        "lower_axis_mm": 137.51,
+        "upper_axis_mm": 41.34
+      },
+      {
+        "day": 143,
+        "tip_mm": 413.79,
+        "lower_axis_mm": 141.78,
+        "upper_axis_mm": 69.2
+      },
+      {
+        "day": 148,
+        "tip_mm": 427.08,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 96.98
+      },
+      {
+        "day": 154,
+        "tip_mm": 437.5,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 128.46
+      },
+      {
+        "day": 162,
+        "tip_mm": 440.45,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 164.48
+      },
+      {
+        "day": 170,
+        "tip_mm": 440.45,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 180.49
+      },
+      {
+        "day": 177,
+        "tip_mm": 440.45,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 180.49
+      },
+      {
+        "day": 182,
+        "tip_mm": 440.45,
+        "lower_axis_mm": 142.2,
+        "upper_axis_mm": 180.49
+      }
+    ],
+    "04 • Anuxeve | Light-trained form": [
+      {
+        "day": 92,
+        "tip_mm": 274.0,
+        "lower_axis_mm": 65.97,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 99,
+        "tip_mm": 277.8,
+        "lower_axis_mm": 66.1,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 104,
+        "tip_mm": 288.38,
+        "lower_axis_mm": 69.29,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 109,
+        "tip_mm": 304.5,
+        "lower_axis_mm": 77.29,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 114,
+        "tip_mm": 324.94,
+        "lower_axis_mm": 87.32,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 118,
+        "tip_mm": 343.57,
+        "lower_axis_mm": 97.31,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 122,
+        "tip_mm": 363.54,
+        "lower_axis_mm": 107.28,
+        "upper_axis_mm": 0.0
+      },
+      {
+        "day": 126,
+        "tip_mm": 384.22,
+        "lower_axis_mm": 117.02,
+        "upper_axis_mm": 0.31
+      },
+      {
+        "day": 130,
+        "tip_mm": 404.98,
+        "lower_axis_mm": 126.99,
+        "upper_axis_mm": 7.38
+      },
+      {
+        "day": 134,
+        "tip_mm": 425.18,
+        "lower_axis_mm": 135.88,
+        "upper_axis_mm": 22.24
+      },
+      {
+        "day": 138,
+        "tip_mm": 444.21,
+        "lower_axis_mm": 143.16,
+        "upper_axis_mm": 41.71
+      },
+      {
+        "day": 143,
+        "tip_mm": 465.36,
+        "lower_axis_mm": 148.35,
+        "upper_axis_mm": 68.74
+      },
+      {
+        "day": 148,
+        "tip_mm": 482.45,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 94.05
+      },
+      {
+        "day": 154,
+        "tip_mm": 495.85,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 124.98
+      },
+      {
+        "day": 162,
+        "tip_mm": 499.65,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 161.7
+      },
+      {
+        "day": 170,
+        "tip_mm": 499.65,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 178.3
+      },
+      {
+        "day": 177,
+        "tip_mm": 499.65,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 178.3
+      },
+      {
+        "day": 182,
+        "tip_mm": 499.65,
+        "lower_axis_mm": 148.85,
+        "upper_axis_mm": 178.3
+      }
+    ]
+  },
+  "terminal_history": {
+    "01 • Magnolia | Orchard": [
+      {
+        "carrier": "Flower • before leaves",
+        "stations": 1796,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          4,
+          0,
+          0,
+          3,
+          67,
+          75,
+          2,
+          1,
+          3,
+          45
+        ],
+        "selected_fruit_count": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          3,
+          9,
+          5,
+          3,
+          15,
+          12,
+          13,
+          10
+        ]
+      },
+      {
+        "carrier": "Field / Side flowers",
+        "stations": 5517,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          1,
+          22,
+          42,
+          0,
+          0,
+          0,
+          34
+        ]
+      },
+      {
+        "carrier": "Field / Early cups",
+        "stations": 1130,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          12,
+          0,
+          0,
+          0,
+          1,
+          11,
+          2,
+          0,
+          0,
+          0,
+          2,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "04 • Anuxeve | Light-trained form": [
+      {
+        "carrier": "P / Flower • before leaves",
+        "stations": 1796,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          7,
+          21,
+          0,
+          0,
+          1,
+          6
+        ],
+        "selected_fruit_count": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          1,
+          2,
+          7,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "carrier": "Profile / Side flowers",
+        "stations": 1629,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "carrier": "Profile / Early cups",
+        "stations": 1038,
+        "resting_by_year": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          18,
+          1,
+          0,
+          0,
+          1,
+          6,
+          1,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "SHA256": "352f7e81bc35d7689c1d5460b817837c6c3273484c84ceb4e684a15f3c50ce2e",
+  "scope": "Sampled world-coordinate insertion of young shoot heels and nursery petiole pivots on the first orchard stem and its two laterals, using evaluated viewport surfaces. Odd ray parity within wood counts as zero. No claims about surface intersections farther along the leaf or other years.",
+  "samples": [
+    {
+      "day": 78,
+      "blades": 0,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 103,
+      "blades": 1,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 111,
+      "blades": 3,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 116,
+      "blades": 4,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 119,
+      "blades": 5,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 121,
+      "blades": 6,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 123,
+      "blades": 6,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 124,
+      "blades": 6,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 0
+    },
+    {
+      "day": 125,
+      "blades": 6,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 1
+    },
+    {
+      "day": 126,
+      "blades": 7,
+      "heel_to_stem_mm": [
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 1
+    },
+    {
+      "day": 127,
+      "blades": 7,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 1
+    },
+    {
+      "day": 128,
+      "blades": 8,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 1
+    },
+    {
+      "day": 129,
+      "blades": 8,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 130,
+      "blades": 8,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 131,
+      "blades": 8,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 132,
+      "blades": 8,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 133,
+      "blades": 9,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 134,
+      "blades": 9,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 135,
+      "blades": 9,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 136,
+      "blades": 9,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 137,
+      "blades": 11,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 138,
+      "blades": 11,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 140,
+      "blades": 11,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 142,
+      "blades": 12,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 144,
+      "blades": 14,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 146,
+      "blades": 14,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 148,
+      "blades": 14,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 150,
+      "blades": 14,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 154,
+      "blades": 15,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 157,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.091,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 162,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 166,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 171,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 176,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 182,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 186,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 191,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 197,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 207,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    },
+    {
+      "day": 246,
+      "blades": 16,
+      "heel_to_stem_mm": [
+        0.0,
+        0.0
+      ],
+      "max_nursery_outside_mm": 0.0,
+      "max_other_mm": 0.0,
+      "above_threshold": [],
+      "extra_leaf_carriers": 2
+    }
+  ]
+}
