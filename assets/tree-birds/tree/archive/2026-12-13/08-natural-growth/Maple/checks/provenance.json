@@ -1,0 +1,16 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "revision": "3fa80e41baf05438e63d9dae99458c1aba51af5e",
+  "prior_blend": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Maple-Clearing.blend",
+  "prior_git_blob": "2fc4656b992e7a6d6c15c2e4269575e3f477875e",
+  "prior_sha256": "ecc587a34808363a5edddd6c2dca7ae6c0d3604e5dda5f9570a520effa9ca363",
+  "prior_profile": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Profiles/Maple-390x844.svg",
+  "profile_git_blob": "7e85b71a18ba135cfc3d48701ca12c997157e6d1",
+  "pose_registry": "assets/tree-birds/tree/continuation/evidence/dated-pose-checksums.json",
+  "pose_1800_sha256": "a9f05a7bcb24dff799af4225261fa998e4dcca70600d99048189483dc8d3d2e7",
+  "framework": "assets/tree-birds/tree/continuation/inputs/framework-birth-days.json",
+  "framework_sha256": "9947640369818c80f163db574fab27804f248ff011324a94f95e2f69a66c2795",
+  "ledger_sha256": "51342bf0bef6241d997183712cceba4a3c1e3ddfbf7c60c3f8adbcd3143b1537",
+  "output_git_blob": "f416d636d5a82a3913830deef6669c0046d013e9",
+  "output_sha256": "251daf4580c5845b6142d767ecc6d473746087dee2885c7737af03fd4acadc08"
+}

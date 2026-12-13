@@ -1,0 +1,704 @@
+{
+  "sha256": "251daf4580c5845b6142d767ecc6d473746087dee2885c7737af03fd4acadc08",
+  "frame_range": [
+    1,
+    2772
+  ],
+  "fps": 18,
+  "external_assets_needed": 0,
+  "verified_parent_schedules": 2889,
+  "source_segment_types": {
+    "framework": 384,
+    "proximal-axillary": 496,
+    "compact-terminal": 1702,
+    "secondary-axillary": 115,
+    "authored-scaffold": 192
+  },
+  "young_sites": 2754,
+  "leaf_stations": 5508,
+  "frames": {
+    "1": {
+      "visible_source_segments": 7,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.0457,
+      "first_low_side_branch_mm": 2.942,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 10,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.41365,
+      "join_offset_median_mm": 1e-05,
+      "join_offset_max_mm": 0.00307
+    },
+    "4": {
+      "visible_source_segments": 7,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.1148,
+      "first_low_side_branch_mm": 2.9879,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 12,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "8": {
+      "visible_source_segments": 8,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.2068,
+      "first_low_side_branch_mm": 3.0492,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 12,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.47103,
+      "join_offset_median_mm": 1e-05,
+      "join_offset_max_mm": 0.00256
+    },
+    "14": {
+      "visible_source_segments": 13,
+      "terminal_source_segments": 6,
+      "visible_framework_side_starts": 5,
+      "root_wood_mm": 5.345,
+      "first_low_side_branch_mm": 3.1412,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 16,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "21": {
+      "visible_source_segments": 17,
+      "terminal_source_segments": 8,
+      "visible_framework_side_starts": 7,
+      "root_wood_mm": 5.5061,
+      "first_low_side_branch_mm": 3.2486,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 22,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "31": {
+      "visible_source_segments": 39,
+      "terminal_source_segments": 21,
+      "visible_framework_side_starts": 11,
+      "root_wood_mm": 5.7364,
+      "first_low_side_branch_mm": 3.4009,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 34,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.56062,
+      "join_offset_median_mm": 0.00123,
+      "join_offset_max_mm": 0.0503
+    },
+    "45": {
+      "visible_source_segments": 49,
+      "terminal_source_segments": 27,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.0587,
+      "first_low_side_branch_mm": 3.6158,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 44,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "51": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6775,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "82": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.678,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.59491,
+      "join_offset_median_mm": 0.0025,
+      "join_offset_max_mm": 0.23478
+    },
+    "110": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6768,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 34,
+      "original_visible_leaf_objects": 0
+    },
+    "118": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6775,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 16,
+      "original_visible_leaf_objects": 0
+    },
+    "122": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6777,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 14,
+      "original_visible_leaf_objects": 0
+    },
+    "128": {
+      "visible_source_segments": 55,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6782,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "130": {
+      "visible_source_segments": 56,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1779,
+      "first_low_side_branch_mm": 3.6967,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "145": {
+      "visible_source_segments": 56,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.5848,
+      "first_low_side_branch_mm": 3.9718,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "172": {
+      "visible_source_segments": 109,
+      "terminal_source_segments": 42,
+      "visible_framework_side_starts": 23,
+      "root_wood_mm": 7.3172,
+      "first_low_side_branch_mm": 4.4669,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 82,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.78484,
+      "join_offset_median_mm": 0.00037,
+      "join_offset_max_mm": 0.88678
+    },
+    "197": {
+      "visible_source_segments": 142,
+      "terminal_source_segments": 59,
+      "visible_framework_side_starts": 34,
+      "root_wood_mm": 7.9954,
+      "first_low_side_branch_mm": 4.929,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 108,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "270": {
+      "visible_source_segments": 163,
+      "terminal_source_segments": 68,
+      "visible_framework_side_starts": 41,
+      "root_wood_mm": 8.8634,
+      "first_low_side_branch_mm": 5.5173,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 106,
+      "generated_leaves_at_or_below_10cm": 20,
+      "original_visible_leaf_objects": 0
+    },
+    "365": {
+      "visible_source_segments": 281,
+      "terminal_source_segments": 94,
+      "visible_framework_side_starts": 56,
+      "root_wood_mm": 10.4865,
+      "first_low_side_branch_mm": 6.63,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 170,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.05761,
+      "join_offset_median_mm": 0.00017,
+      "join_offset_max_mm": 2.7126
+    },
+    "545": {
+      "visible_source_segments": 469,
+      "terminal_source_segments": 136,
+      "visible_framework_side_starts": 74,
+      "root_wood_mm": 13.4548,
+      "first_low_side_branch_mm": 8.6769,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 256,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.18981,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 4.47876
+    },
+    "688": {
+      "visible_source_segments": 654,
+      "terminal_source_segments": 155,
+      "visible_framework_side_starts": 80,
+      "root_wood_mm": 15.3776,
+      "first_low_side_branch_mm": 10.0037,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 258,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.47427,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 5.6312
+    },
+    "707": {
+      "visible_source_segments": 677,
+      "terminal_source_segments": 168,
+      "visible_framework_side_starts": 84,
+      "root_wood_mm": 15.9701,
+      "first_low_side_branch_mm": 10.415,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 298,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.49179,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 5.98853
+    },
+    "725": {
+      "visible_source_segments": 705,
+      "terminal_source_segments": 184,
+      "visible_framework_side_starts": 89,
+      "root_wood_mm": 16.5315,
+      "first_low_side_branch_mm": 10.8056,
+      "basal_mantle_mm": 0.0814,
+      "generated_blades_above_10cm": 324,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.73873,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 6.3268
+    },
+    "760": {
+      "visible_source_segments": 724,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 17.6231,
+      "first_low_side_branch_mm": 11.5568,
+      "basal_mantle_mm": 1.8843,
+      "generated_blades_above_10cm": 420,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.15702,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 6.98381,
+      "long_shoot_diameters": {
+        "basal_mm": 5.68237,
+        "tip_mm": 1.51835,
+        "smallest_mm": 1.51835
+      }
+    },
+    "905": {
+      "visible_source_segments": 997,
+      "terminal_source_segments": 248,
+      "visible_framework_side_starts": 107,
+      "root_wood_mm": 19.6938,
+      "first_low_side_branch_mm": 12.9937,
+      "basal_mantle_mm": 21.5114,
+      "generated_blades_above_10cm": 680,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.39705,
+      "join_offset_median_mm": 2e-05,
+      "join_offset_max_mm": 8.23641
+    },
+    "1081": {
+      "visible_source_segments": 1349,
+      "terminal_source_segments": 321,
+      "visible_framework_side_starts": 116,
+      "root_wood_mm": 24.3982,
+      "first_low_side_branch_mm": 15.5094,
+      "basal_mantle_mm": 26.8693,
+      "generated_blades_above_10cm": 1172,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.6345,
+      "join_offset_median_mm": 2e-05,
+      "join_offset_max_mm": 10.11793
+    },
+    "1260": {
+      "visible_source_segments": 1847,
+      "terminal_source_segments": 451,
+      "visible_framework_side_starts": 125,
+      "root_wood_mm": 31.4116,
+      "first_low_side_branch_mm": 18.6329,
+      "basal_mantle_mm": 31.6799,
+      "generated_blades_above_10cm": 1984,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.42489,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 12.09828,
+      "long_shoot_diameters": {
+        "basal_mm": 5.67452,
+        "tip_mm": 1.52012,
+        "smallest_mm": 1.52012
+      }
+    },
+    "1440": {
+      "visible_source_segments": 2404,
+      "terminal_source_segments": 592,
+      "visible_framework_side_starts": 139,
+      "root_wood_mm": 41.6238,
+      "first_low_side_branch_mm": 22.5264,
+      "basal_mantle_mm": 40.4783,
+      "generated_blades_above_10cm": 2920,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.55241,
+      "join_offset_median_mm": 2e-05,
+      "join_offset_max_mm": 14.13338
+    },
+    "1620": {
+      "visible_source_segments": 2886,
+      "terminal_source_segments": 670,
+      "visible_framework_side_starts": 144,
+      "root_wood_mm": 54.6011,
+      "first_low_side_branch_mm": 27.0603,
+      "basal_mantle_mm": 52.758,
+      "generated_blades_above_10cm": 2980,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.68223,
+      "join_offset_median_mm": 1e-05,
+      "join_offset_max_mm": 16.20143
+    },
+    "1669": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 61.16,
+      "first_low_side_branch_mm": 29.3302,
+      "basal_mantle_mm": 59.0172,
+      "generated_blades_above_10cm": 2984,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "1735": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 61.16,
+      "first_low_side_branch_mm": 29.3286,
+      "basal_mantle_mm": 59.0172,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 1324,
+      "original_visible_leaf_objects": 0
+    },
+    "1748": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 61.16,
+      "first_low_side_branch_mm": 29.3339,
+      "basal_mantle_mm": 59.0172,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.81532,
+      "join_offset_median_mm": 0.0,
+      "join_offset_max_mm": 17.2229
+    },
+    "1749": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 61.16,
+      "first_low_side_branch_mm": 29.3349,
+      "basal_mantle_mm": 59.0172,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "1788": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 63.9705,
+      "first_low_side_branch_mm": 29.9777,
+      "basal_mantle_mm": 62.6186,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 3678
+    },
+    "1801": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 65.1885,
+      "first_low_side_branch_mm": 30.2547,
+      "basal_mantle_mm": 64.1794,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 3678,
+      "tallest_early_wood_tip_m": 3.79866,
+      "join_offset_median_mm": 0.0,
+      "join_offset_max_mm": 17.22269,
+      "long_shoot_diameters": {
+        "basal_mm": 5.67694,
+        "tip_mm": 1.51915,
+        "smallest_mm": 1.51915
+      }
+    },
+    "2003": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 88.732,
+      "first_low_side_branch_mm": 35.6326,
+      "basal_mantle_mm": 95.4814,
+      "generated_blades_above_10cm": 4207,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2190": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 141.4798,
+      "first_low_side_branch_mm": 47.6696,
+      "basal_mantle_mm": 166.7807,
+      "generated_blades_above_10cm": 9076,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2377": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 214.128,
+      "first_low_side_branch_mm": 64.2799,
+      "basal_mantle_mm": 268.66,
+      "generated_blades_above_10cm": 17874,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2552": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 278.6242,
+      "first_low_side_branch_mm": 79.0897,
+      "basal_mantle_mm": 360.389,
+      "generated_blades_above_10cm": 31113,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2596": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.2568,
+      "first_low_side_branch_mm": 80.8553,
+      "basal_mantle_mm": 370.6517,
+      "generated_blades_above_10cm": 31113,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "long_shoot_diameters": {
+        "basal_mm": 5.78551,
+        "tip_mm": 1.52006,
+        "smallest_mm": 1.52006
+      }
+    },
+    "2615": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.2568,
+      "first_low_side_branch_mm": 80.8428,
+      "basal_mantle_mm": 370.6517,
+      "generated_blades_above_10cm": 28576,
+      "generated_leaves_at_or_below_10cm": 2451,
+      "original_visible_leaf_objects": 0
+    },
+    "2645": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.2568,
+      "first_low_side_branch_mm": 80.8254,
+      "basal_mantle_mm": 370.6517,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 2808,
+      "original_visible_leaf_objects": 0
+    },
+    "2669": {
+      "visible_source_segments": 2889,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.2568,
+      "first_low_side_branch_mm": 80.8362,
+      "basal_mantle_mm": 370.6517,
+      "generated_blades_above_10cm": 29305,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    }
+  },
+  "young_attachment": {
+    "1": {
+      "count": 10,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "14": {
+      "count": 16,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "31": {
+      "count": 34,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "172": {
+      "count": 82,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "365": {
+      "count": 170,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "545": {
+      "count": 256,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "725": {
+      "count": 324,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "760": {
+      "count": 420,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "905": {
+      "count": 680,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1081": {
+      "count": 1172,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1260": {
+      "count": 1984,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1440": {
+      "count": 2920,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1620": {
+      "count": 2980,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    }
+  },
+  "contact_with_parent": {
+    "1": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 10
+    },
+    "14": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 16
+    },
+    "31": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 34
+    },
+    "172": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 82
+    },
+    "365": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 170
+    },
+    "545": {
+      "max_beyond_mean_radius_mm": 0.02794,
+      "over_025mm": 0,
+      "n": 256
+    },
+    "725": {
+      "max_beyond_mean_radius_mm": 0.02787,
+      "over_025mm": 0,
+      "n": 324
+    },
+    "760": {
+      "max_beyond_mean_radius_mm": 0.02797,
+      "over_025mm": 0,
+      "n": 420
+    },
+    "905": {
+      "max_beyond_mean_radius_mm": 0.02474,
+      "over_025mm": 0,
+      "n": 680
+    },
+    "1081": {
+      "max_beyond_mean_radius_mm": 0.02382,
+      "over_025mm": 0,
+      "n": 1172
+    },
+    "1260": {
+      "max_beyond_mean_radius_mm": 0.0001,
+      "over_025mm": 0,
+      "n": 1984
+    },
+    "1440": {
+      "max_beyond_mean_radius_mm": 0.00818,
+      "over_025mm": 0,
+      "n": 2920
+    },
+    "1620": {
+      "max_beyond_mean_radius_mm": 0.03907,
+      "over_025mm": 0,
+      "n": 2980
+    }
+  },
+  "supported_shoots": 728,
+  "method": "Visible source segments count the original 2,889 woody meshes only, not later annual extensions. A side start is one framework attachment <0.999 of its parent. Diameters from opposing vertices of the first 16-sided ring; mantle is twice the mean radius at the collar. Generated counts separate from the original individual leaf objects. Attachments compare generated blade origins above 10 cm to wind-evaluated station vertices. Join offsets are centre distances, not surface gaps."
+}
