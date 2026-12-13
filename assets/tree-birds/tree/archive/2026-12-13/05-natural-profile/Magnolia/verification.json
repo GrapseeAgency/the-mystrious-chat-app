@@ -1,0 +1,1919 @@
+{
+  "blender": "4.3.2",
+  "opened": "Magnolia-Saucer.blend",
+  "SHA256": "a40471a6f9c77060ebdbb309f8ce0b28981d81c4f4ee2162ce9adfa77e67cffc",
+  "originalSceneObjects": 611,
+  "templateMeshes": 39,
+  "persistentWoodObjects": 1016,
+  "namedParents": 1015,
+  "linkedLibraries": 0,
+  "evaluatedInstances": {
+    "1": {
+      "Blade": 8
+    },
+    "31": {
+      "Blade": 121
+    },
+    "71": {
+      "Blade": 1317
+    },
+    "111": {
+      "Blade": 6558
+    },
+    "151": {
+      "Blade": 13438
+    },
+    "191": {
+      "Blade": 18082
+    },
+    "231": {
+      "Blade": 22759
+    },
+    "338": {
+      "Blade": 18435
+    },
+    "399": {
+      "Blade": 52,
+      "Bud": 1796
+    },
+    "414": {
+      "Bud": 1796
+    },
+    "471": {
+      "Cup": 524,
+      "Bud": 1698
+    },
+    "485": {
+      "Cup": 1649,
+      "Bud": 614,
+      "Falling": 9
+    },
+    "492": {
+      "Cup": 1776,
+      "Bud": 30,
+      "Falling": 85
+    },
+    "512": {
+      "Cup": 710,
+      "Falling": 497
+    },
+    "530": {
+      "Falling": 183
+    },
+    "551": {
+      "Blade": 22759
+    },
+    "596": {
+      "Blade": 22759
+    },
+    "704": {
+      "Blade": 17888
+    },
+    "714": {
+      "Blade": 11807
+    },
+    "764": {
+      "Blade": 52,
+      "Bud": 1796
+    },
+    "779": {
+      "Bud": 1796
+    },
+    "857": {
+      "Cup": 1776,
+      "Bud": 30,
+      "Falling": 85
+    },
+    "915": {
+      "Blade": 22759
+    },
+    "961": {
+      "Blade": 22759
+    }
+  },
+  "pixelBounds": {
+    "1": {
+      "390": {
+        "leftTopRightBottom": [
+          163.13,
+          668.63,
+          175.84,
+          707.97
+        ],
+        "controlClearancePx": [
+          587.63,
+          28.03
+        ],
+        "occupiedHeightPct": 4.66
+      },
+      "360": {
+        "leftTopRightBottom": [
+          155.06,
+          510.06,
+          165.01,
+          540.85
+        ],
+        "controlClearancePx": [
+          448.06,
+          15.15
+        ],
+        "occupiedHeightPct": 4.81
+      },
+      "430": {
+        "leftTopRightBottom": [
+          179.9,
+          738.52,
+          193.9,
+          781.84
+        ],
+        "controlClearancePx": [
+          649.52,
+          32.16
+        ],
+        "occupiedHeightPct": 4.65
+      }
+    },
+    "31": {
+      "390": {
+        "leftTopRightBottom": [
+          117.86,
+          449.5,
+          226.17,
+          707.6
+        ],
+        "controlClearancePx": [
+          368.5,
+          28.4
+        ],
+        "occupiedHeightPct": 30.58
+      },
+      "360": {
+        "leftTopRightBottom": [
+          119.63,
+          338.57,
+          204.4,
+          540.55
+        ],
+        "controlClearancePx": [
+          276.57,
+          15.45
+        ],
+        "occupiedHeightPct": 31.56
+      },
+      "430": {
+        "leftTopRightBottom": [
+          130.06,
+          497.23,
+          249.33,
+          781.43
+        ],
+        "controlClearancePx": [
+          408.23,
+          32.57
+        ],
+        "occupiedHeightPct": 30.49
+      }
+    },
+    "71": {
+      "390": {
+        "leftTopRightBottom": [
+          87.99,
+          278.82,
+          259.49,
+          708.64
+        ],
+        "controlClearancePx": [
+          197.82,
+          27.36
+        ],
+        "occupiedHeightPct": 50.93
+      },
+      "360": {
+        "leftTopRightBottom": [
+          96.26,
+          205.0,
+          230.46,
+          541.37
+        ],
+        "controlClearancePx": [
+          143.0,
+          14.63
+        ],
+        "occupiedHeightPct": 52.56
+      },
+      "430": {
+        "leftTopRightBottom": [
+          97.17,
+          309.29,
+          286.01,
+          782.57
+        ],
+        "controlClearancePx": [
+          220.29,
+          31.43
+        ],
+        "occupiedHeightPct": 50.78
+      }
+    },
+    "111": {
+      "390": {
+        "leftTopRightBottom": [
+          58.93,
+          206.29,
+          283.12,
+          708.95
+        ],
+        "controlClearancePx": [
+          125.29,
+          27.05
+        ],
+        "occupiedHeightPct": 59.56
+      },
+      "360": {
+        "leftTopRightBottom": [
+          73.52,
+          148.24,
+          248.96,
+          541.61
+        ],
+        "controlClearancePx": [
+          86.24,
+          14.39
+        ],
+        "occupiedHeightPct": 61.46
+      },
+      "430": {
+        "leftTopRightBottom": [
+          65.17,
+          229.42,
+          312.03,
+          782.92
+        ],
+        "controlClearancePx": [
+          140.42,
+          31.08
+        ],
+        "occupiedHeightPct": 59.39
+      }
+    },
+    "151": {
+      "390": {
+        "leftTopRightBottom": [
+          42.71,
+          163.82,
+          310.98,
+          709.91
+        ],
+        "controlClearancePx": [
+          82.82,
+          26.09
+        ],
+        "occupiedHeightPct": 64.7
+      },
+      "360": {
+        "leftTopRightBottom": [
+          60.82,
+          115.0,
+          270.76,
+          542.37
+        ],
+        "controlClearancePx": [
+          53.0,
+          13.63
+        ],
+        "occupiedHeightPct": 66.78
+      },
+      "430": {
+        "leftTopRightBottom": [
+          47.3,
+          182.65,
+          342.7,
+          783.98
+        ],
+        "controlClearancePx": [
+          93.65,
+          30.02
+        ],
+        "occupiedHeightPct": 64.52
+      }
+    },
+    "191": {
+      "390": {
+        "leftTopRightBottom": [
+          30.69,
+          155.83,
+          352.46,
+          710.84
+        ],
+        "controlClearancePx": [
+          74.83,
+          25.16
+        ],
+        "occupiedHeightPct": 65.76
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.41,
+          108.75,
+          303.23,
+          543.09
+        ],
+        "controlClearancePx": [
+          46.75,
+          12.91
+        ],
+        "occupiedHeightPct": 67.86
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.07,
+          173.86,
+          388.38,
+          785.0
+        ],
+        "controlClearancePx": [
+          84.86,
+          29.0
+        ],
+        "occupiedHeightPct": 65.57
+      }
+    },
+    "231": {
+      "390": {
+        "leftTopRightBottom": [
+          17.47,
+          125.82,
+          368.95,
+          711.21
+        ],
+        "controlClearancePx": [
+          44.82,
+          24.79
+        ],
+        "occupiedHeightPct": 69.36
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.07,
+          85.27,
+          316.13,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.27,
+          12.62
+        ],
+        "occupiedHeightPct": 71.58
+      },
+      "430": {
+        "leftTopRightBottom": [
+          19.52,
+          140.82,
+          406.54,
+          785.4
+        ],
+        "controlClearancePx": [
+          51.82,
+          28.6
+        ],
+        "occupiedHeightPct": 69.16
+      }
+    },
+    "338": {
+      "390": {
+        "leftTopRightBottom": [
+          17.85,
+          124.26,
+          368.25,
+          711.21
+        ],
+        "controlClearancePx": [
+          43.26,
+          24.79
+        ],
+        "occupiedHeightPct": 69.54
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.37,
+          84.05,
+          315.58,
+          543.38
+        ],
+        "controlClearancePx": [
+          22.05,
+          12.62
+        ],
+        "occupiedHeightPct": 71.77
+      },
+      "430": {
+        "leftTopRightBottom": [
+          19.94,
+          139.1,
+          405.77,
+          785.4
+        ],
+        "controlClearancePx": [
+          50.1,
+          28.6
+        ],
+        "occupiedHeightPct": 69.35
+      }
+    },
+    "399": {
+      "390": {
+        "leftTopRightBottom": [
+          24.86,
+          126.36,
+          361.98,
+          715.81
+        ],
+        "controlClearancePx": [
+          45.36,
+          20.19
+        ],
+        "occupiedHeightPct": 69.84
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.85,
+          85.69,
+          310.68,
+          546.98
+        ],
+        "controlClearancePx": [
+          23.69,
+          9.02
+        ],
+        "occupiedHeightPct": 72.08
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.66,
+          141.41,
+          398.87,
+          790.47
+        ],
+        "controlClearancePx": [
+          52.41,
+          23.53
+        ],
+        "occupiedHeightPct": 69.64
+      }
+    },
+    "414": {
+      "390": {
+        "leftTopRightBottom": [
+          24.86,
+          126.36,
+          361.98,
+          711.21
+        ],
+        "controlClearancePx": [
+          45.36,
+          24.79
+        ],
+        "occupiedHeightPct": 69.29
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.85,
+          85.69,
+          310.68,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.69,
+          12.62
+        ],
+        "occupiedHeightPct": 71.51
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.66,
+          141.41,
+          398.87,
+          785.4
+        ],
+        "controlClearancePx": [
+          52.41,
+          28.6
+        ],
+        "occupiedHeightPct": 69.1
+      }
+    },
+    "471": {
+      "390": {
+        "leftTopRightBottom": [
+          24.86,
+          126.36,
+          361.98,
+          711.21
+        ],
+        "controlClearancePx": [
+          45.36,
+          24.79
+        ],
+        "occupiedHeightPct": 69.29
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.85,
+          85.69,
+          310.68,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.69,
+          12.62
+        ],
+        "occupiedHeightPct": 71.51
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.66,
+          141.41,
+          398.87,
+          785.4
+        ],
+        "controlClearancePx": [
+          52.41,
+          28.6
+        ],
+        "occupiedHeightPct": 69.1
+      }
+    },
+    "485": {
+      "390": {
+        "leftTopRightBottom": [
+          20.71,
+          120.09,
+          361.98,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.09,
+          24.79
+        ],
+        "occupiedHeightPct": 70.04
+      },
+      "360": {
+        "leftTopRightBottom": [
+          43.61,
+          80.78,
+          310.68,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.78,
+          12.62
+        ],
+        "occupiedHeightPct": 72.28
+      },
+      "430": {
+        "leftTopRightBottom": [
+          23.09,
+          134.51,
+          398.87,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.51,
+          28.6
+        ],
+        "occupiedHeightPct": 69.84
+      }
+    },
+    "492": {
+      "390": {
+        "leftTopRightBottom": [
+          20.75,
+          118.98,
+          363.78,
+          711.21
+        ],
+        "controlClearancePx": [
+          37.98,
+          24.79
+        ],
+        "occupiedHeightPct": 70.17
+      },
+      "360": {
+        "leftTopRightBottom": [
+          43.64,
+          79.91,
+          312.08,
+          543.38
+        ],
+        "controlClearancePx": [
+          17.91,
+          12.62
+        ],
+        "occupiedHeightPct": 72.42
+      },
+      "430": {
+        "leftTopRightBottom": [
+          23.13,
+          133.28,
+          400.84,
+          785.4
+        ],
+        "controlClearancePx": [
+          44.28,
+          28.6
+        ],
+        "occupiedHeightPct": 69.97
+      }
+    },
+    "512": {
+      "390": {
+        "leftTopRightBottom": [
+          25.11,
+          128.27,
+          368.68,
+          721.08
+        ],
+        "controlClearancePx": [
+          47.27,
+          14.92
+        ],
+        "occupiedHeightPct": 70.24
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.05,
+          87.18,
+          315.92,
+          551.11
+        ],
+        "controlClearancePx": [
+          25.18,
+          4.89
+        ],
+        "occupiedHeightPct": 72.49
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.93,
+          143.51,
+          406.24,
+          796.28
+        ],
+        "controlClearancePx": [
+          54.51,
+          17.72
+        ],
+        "occupiedHeightPct": 70.04
+      }
+    },
+    "530": {
+      "390": {
+        "leftTopRightBottom": [
+          25.11,
+          128.27,
+          361.68,
+          716.89
+        ],
+        "controlClearancePx": [
+          47.27,
+          19.11
+        ],
+        "occupiedHeightPct": 69.74
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.05,
+          87.18,
+          310.44,
+          547.82
+        ],
+        "controlClearancePx": [
+          25.18,
+          8.18
+        ],
+        "occupiedHeightPct": 71.98
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.93,
+          143.51,
+          398.54,
+          791.66
+        ],
+        "controlClearancePx": [
+          54.51,
+          22.34
+        ],
+        "occupiedHeightPct": 69.54
+      }
+    },
+    "551": {
+      "390": {
+        "leftTopRightBottom": [
+          23.22,
+          126.15,
+          364.86,
+          711.21
+        ],
+        "controlClearancePx": [
+          45.15,
+          24.79
+        ],
+        "occupiedHeightPct": 69.32
+      },
+      "360": {
+        "leftTopRightBottom": [
+          45.57,
+          85.52,
+          312.92,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.52,
+          12.62
+        ],
+        "occupiedHeightPct": 71.54
+      },
+      "430": {
+        "leftTopRightBottom": [
+          25.85,
+          141.18,
+          402.03,
+          785.4
+        ],
+        "controlClearancePx": [
+          52.18,
+          28.6
+        ],
+        "occupiedHeightPct": 69.12
+      }
+    },
+    "596": {
+      "390": {
+        "leftTopRightBottom": [
+          18.01,
+          124.18,
+          368.87,
+          711.21
+        ],
+        "controlClearancePx": [
+          43.18,
+          24.79
+        ],
+        "occupiedHeightPct": 69.55
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.5,
+          83.99,
+          316.07,
+          543.38
+        ],
+        "controlClearancePx": [
+          21.99,
+          12.62
+        ],
+        "occupiedHeightPct": 71.78
+      },
+      "430": {
+        "leftTopRightBottom": [
+          20.12,
+          139.01,
+          406.46,
+          785.4
+        ],
+        "controlClearancePx": [
+          50.01,
+          28.6
+        ],
+        "occupiedHeightPct": 69.36
+      }
+    },
+    "704": {
+      "390": {
+        "leftTopRightBottom": [
+          17.44,
+          126.11,
+          367.93,
+          711.21
+        ],
+        "controlClearancePx": [
+          45.11,
+          24.79
+        ],
+        "occupiedHeightPct": 69.33
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.05,
+          85.49,
+          315.33,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.49,
+          12.62
+        ],
+        "occupiedHeightPct": 71.54
+      },
+      "430": {
+        "leftTopRightBottom": [
+          19.49,
+          141.13,
+          405.41,
+          785.4
+        ],
+        "controlClearancePx": [
+          52.13,
+          28.6
+        ],
+        "occupiedHeightPct": 69.13
+      }
+    },
+    "714": {
+      "390": {
+        "leftTopRightBottom": [
+          17.58,
+          128.27,
+          367.94,
+          715.81
+        ],
+        "controlClearancePx": [
+          47.27,
+          20.19
+        ],
+        "occupiedHeightPct": 69.61
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.15,
+          87.18,
+          315.34,
+          546.98
+        ],
+        "controlClearancePx": [
+          25.18,
+          9.02
+        ],
+        "occupiedHeightPct": 71.84
+      },
+      "430": {
+        "leftTopRightBottom": [
+          19.63,
+          143.51,
+          405.43,
+          790.47
+        ],
+        "controlClearancePx": [
+          54.51,
+          23.53
+        ],
+        "occupiedHeightPct": 69.42
+      }
+    },
+    "764": {
+      "390": {
+        "leftTopRightBottom": [
+          24.86,
+          126.36,
+          361.98,
+          715.81
+        ],
+        "controlClearancePx": [
+          45.36,
+          20.19
+        ],
+        "occupiedHeightPct": 69.84
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.85,
+          85.69,
+          310.68,
+          546.98
+        ],
+        "controlClearancePx": [
+          23.69,
+          9.02
+        ],
+        "occupiedHeightPct": 72.08
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.66,
+          141.41,
+          398.87,
+          790.46
+        ],
+        "controlClearancePx": [
+          52.41,
+          23.54
+        ],
+        "occupiedHeightPct": 69.64
+      }
+    },
+    "779": {
+      "390": {
+        "leftTopRightBottom": [
+          24.86,
+          126.36,
+          361.98,
+          711.21
+        ],
+        "controlClearancePx": [
+          45.36,
+          24.79
+        ],
+        "occupiedHeightPct": 69.29
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.85,
+          85.69,
+          310.68,
+          543.38
+        ],
+        "controlClearancePx": [
+          23.69,
+          12.62
+        ],
+        "occupiedHeightPct": 71.51
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.66,
+          141.41,
+          398.87,
+          785.4
+        ],
+        "controlClearancePx": [
+          52.41,
+          28.6
+        ],
+        "occupiedHeightPct": 69.1
+      }
+    },
+    "857": {
+      "390": {
+        "leftTopRightBottom": [
+          20.94,
+          118.82,
+          364.17,
+          711.21
+        ],
+        "controlClearancePx": [
+          37.82,
+          24.79
+        ],
+        "occupiedHeightPct": 70.19
+      },
+      "360": {
+        "leftTopRightBottom": [
+          43.78,
+          79.79,
+          312.39,
+          543.38
+        ],
+        "controlClearancePx": [
+          17.79,
+          12.62
+        ],
+        "occupiedHeightPct": 72.44
+      },
+      "430": {
+        "leftTopRightBottom": [
+          23.33,
+          133.11,
+          401.28,
+          785.4
+        ],
+        "controlClearancePx": [
+          44.11,
+          28.6
+        ],
+        "occupiedHeightPct": 69.99
+      }
+    },
+    "915": {
+      "390": {
+        "leftTopRightBottom": [
+          23.61,
+          127.36,
+          364.75,
+          711.21
+        ],
+        "controlClearancePx": [
+          46.36,
+          24.79
+        ],
+        "occupiedHeightPct": 69.18
+      },
+      "360": {
+        "leftTopRightBottom": [
+          45.88,
+          86.48,
+          312.85,
+          543.38
+        ],
+        "controlClearancePx": [
+          24.48,
+          12.62
+        ],
+        "occupiedHeightPct": 71.39
+      },
+      "430": {
+        "leftTopRightBottom": [
+          26.28,
+          142.52,
+          401.92,
+          785.4
+        ],
+        "controlClearancePx": [
+          53.52,
+          28.6
+        ],
+        "occupiedHeightPct": 68.98
+      }
+    },
+    "961": {
+      "390": {
+        "leftTopRightBottom": [
+          17.62,
+          124.35,
+          368.36,
+          711.21
+        ],
+        "controlClearancePx": [
+          43.35,
+          24.79
+        ],
+        "occupiedHeightPct": 69.53
+      },
+      "360": {
+        "leftTopRightBottom": [
+          41.18,
+          84.12,
+          315.67,
+          543.38
+        ],
+        "controlClearancePx": [
+          22.12,
+          12.62
+        ],
+        "occupiedHeightPct": 71.76
+      },
+      "430": {
+        "leftTopRightBottom": [
+          19.68,
+          139.2,
+          405.89,
+          785.4
+        ],
+        "controlClearancePx": [
+          50.2,
+          28.6
+        ],
+        "occupiedHeightPct": 69.34
+      }
+    }
+  },
+  "previousNativeSHA256": "a87d4b40029e16cf8758a074eaefb24462b07e7f14953a714757f190fd15cdb5",
+  "pixelScope": "Viewport-evaluated mesh and instance vertices at the stated frames, including root flares below the floor and falling tissue. No shadows or backgrounds. Reserves are illustrative, not app measurements.",
+  "detachableLeafSites": 1244,
+  "tepalSites": 587,
+  "winterResidue": {
+    "399": {
+      "count": 52,
+      "highestLeafOriginM": 0.016
+    },
+    "764": {
+      "count": 52,
+      "highestLeafOriginM": 0.016
+    }
+  },
+  "controlGeometry": {
+    "01 \u2022 Magnolia | Saucer": {
+      "1": {
+        "axes": 1,
+        "tipHeightM": 0.54273,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 8,
+        "maxLeafOffsetMm": 3e-06
+      },
+      "6": {
+        "axes": 3,
+        "tipHeightM": 0.90914,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2e-05
+      },
+      "11": {
+        "axes": 3,
+        "tipHeightM": 1.46162,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.7e-05
+      },
+      "16": {
+        "axes": 4,
+        "tipHeightM": 2.11459,
+        "maxWoodOffsetMm": 6e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 4.6e-05
+      },
+      "21": {
+        "axes": 4,
+        "tipHeightM": 2.76757,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 4.3e-05
+      },
+      "26": {
+        "axes": 8,
+        "tipHeightM": 3.4727,
+        "maxWoodOffsetMm": 4.8e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000185
+      },
+      "31": {
+        "axes": 8,
+        "tipHeightM": 4.17783,
+        "maxWoodOffsetMm": 2.4e-05,
+        "eligibleLeaves": 121,
+        "maxLeafOffsetMm": 0.000111
+      },
+      "36": {
+        "axes": 12,
+        "tipHeightM": 4.71103,
+        "maxWoodOffsetMm": 0.000107,
+        "eligibleLeaves": 177,
+        "maxLeafOffsetMm": 0.000356
+      },
+      "41": {
+        "axes": 12,
+        "tipHeightM": 5.24423,
+        "maxWoodOffsetMm": 2.8e-05,
+        "eligibleLeaves": 173,
+        "maxLeafOffsetMm": 0.000151
+      },
+      "46": {
+        "axes": 20,
+        "tipHeightM": 5.43295,
+        "maxWoodOffsetMm": 0.000143,
+        "eligibleLeaves": 345,
+        "maxLeafOffsetMm": 0.000342
+      },
+      "51": {
+        "axes": 20,
+        "tipHeightM": 5.62167,
+        "maxWoodOffsetMm": 4.7e-05,
+        "eligibleLeaves": 343,
+        "maxLeafOffsetMm": 0.000232
+      },
+      "56": {
+        "axes": 38,
+        "tipHeightM": 5.75555,
+        "maxWoodOffsetMm": 0.000168,
+        "eligibleLeaves": 705,
+        "maxLeafOffsetMm": 0.000623
+      },
+      "61": {
+        "axes": 38,
+        "tipHeightM": 5.96564,
+        "maxWoodOffsetMm": 5.6e-05,
+        "eligibleLeaves": 702,
+        "maxLeafOffsetMm": 0.000261
+      },
+      "66": {
+        "axes": 57,
+        "tipHeightM": 6.41836,
+        "maxWoodOffsetMm": 0.000172,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.000502
+      },
+      "71": {
+        "axes": 57,
+        "tipHeightM": 6.89314,
+        "maxWoodOffsetMm": 4.8e-05,
+        "eligibleLeaves": 1317,
+        "maxLeafOffsetMm": 0.000298
+      },
+      "76": {
+        "axes": 96,
+        "tipHeightM": 7.10572,
+        "maxWoodOffsetMm": 0.000288,
+        "eligibleLeaves": 2239,
+        "maxLeafOffsetMm": 0.000486
+      },
+      "81": {
+        "axes": 96,
+        "tipHeightM": 7.39775,
+        "maxWoodOffsetMm": 0.0001,
+        "eligibleLeaves": 2228,
+        "maxLeafOffsetMm": 0.000284
+      },
+      "86": {
+        "axes": 155,
+        "tipHeightM": 7.52308,
+        "maxWoodOffsetMm": 0.00024,
+        "eligibleLeaves": 3408,
+        "maxLeafOffsetMm": 0.000565
+      },
+      "91": {
+        "axes": 155,
+        "tipHeightM": 7.64841,
+        "maxWoodOffsetMm": 0.000105,
+        "eligibleLeaves": 3384,
+        "maxLeafOffsetMm": 0.000285
+      },
+      "96": {
+        "axes": 229,
+        "tipHeightM": 7.64841,
+        "maxWoodOffsetMm": 0.000226,
+        "eligibleLeaves": 5021,
+        "maxLeafOffsetMm": 0.000543
+      },
+      "101": {
+        "axes": 229,
+        "tipHeightM": 7.64841,
+        "maxWoodOffsetMm": 9.2e-05,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000269
+      },
+      "106": {
+        "axes": 319,
+        "tipHeightM": 7.78144,
+        "maxWoodOffsetMm": 0.000301,
+        "eligibleLeaves": 6621,
+        "maxLeafOffsetMm": 0.000559
+      },
+      "111": {
+        "axes": 319,
+        "tipHeightM": 7.98926,
+        "maxWoodOffsetMm": 9.6e-05,
+        "eligibleLeaves": 6558,
+        "maxLeafOffsetMm": 0.000319
+      },
+      "116": {
+        "axes": 423,
+        "tipHeightM": 8.1928,
+        "maxWoodOffsetMm": 0.000363,
+        "eligibleLeaves": 8579,
+        "maxLeafOffsetMm": 0.000644
+      },
+      "121": {
+        "axes": 423,
+        "tipHeightM": 8.39633,
+        "maxWoodOffsetMm": 0.000138,
+        "eligibleLeaves": 8522,
+        "maxLeafOffsetMm": 0.000321
+      },
+      "126": {
+        "axes": 500,
+        "tipHeightM": 8.4351,
+        "maxWoodOffsetMm": 0.000339,
+        "eligibleLeaves": 10485,
+        "maxLeafOffsetMm": 0.001074
+      },
+      "131": {
+        "axes": 500,
+        "tipHeightM": 8.47388,
+        "maxWoodOffsetMm": 0.000139,
+        "eligibleLeaves": 10399,
+        "maxLeafOffsetMm": 0.000319
+      },
+      "136": {
+        "axes": 579,
+        "tipHeightM": 8.46881,
+        "maxWoodOffsetMm": 0.000279,
+        "eligibleLeaves": 12031,
+        "maxLeafOffsetMm": 0.00064
+      },
+      "141": {
+        "axes": 579,
+        "tipHeightM": 8.46375,
+        "maxWoodOffsetMm": 0.000154,
+        "eligibleLeaves": 11948,
+        "maxLeafOffsetMm": 0.000759
+      },
+      "146": {
+        "axes": 632,
+        "tipHeightM": 8.53615,
+        "maxWoodOffsetMm": 0.000385,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.000927
+      },
+      "151": {
+        "axes": 632,
+        "tipHeightM": 8.64753,
+        "maxWoodOffsetMm": 0.00015,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001029
+      },
+      "156": {
+        "axes": 669,
+        "tipHeightM": 8.62666,
+        "maxWoodOffsetMm": 0.000504,
+        "eligibleLeaves": 14770,
+        "maxLeafOffsetMm": 0.000756
+      },
+      "161": {
+        "axes": 669,
+        "tipHeightM": 8.6058,
+        "maxWoodOffsetMm": 0.000147,
+        "eligibleLeaves": 14706,
+        "maxLeafOffsetMm": 0.000299
+      },
+      "166": {
+        "axes": 707,
+        "tipHeightM": 8.56976,
+        "maxWoodOffsetMm": 0.000436,
+        "eligibleLeaves": 15946,
+        "maxLeafOffsetMm": 0.000959
+      },
+      "171": {
+        "axes": 707,
+        "tipHeightM": 8.53371,
+        "maxWoodOffsetMm": 0.000134,
+        "eligibleLeaves": 15911,
+        "maxLeafOffsetMm": 0.000345
+      },
+      "176": {
+        "axes": 755,
+        "tipHeightM": 8.57576,
+        "maxWoodOffsetMm": 0.000397,
+        "eligibleLeaves": 17124,
+        "maxLeafOffsetMm": 0.000807
+      },
+      "181": {
+        "axes": 755,
+        "tipHeightM": 8.6561,
+        "maxWoodOffsetMm": 0.000284,
+        "eligibleLeaves": 17078,
+        "maxLeafOffsetMm": 0.000328
+      },
+      "186": {
+        "axes": 821,
+        "tipHeightM": 8.65501,
+        "maxWoodOffsetMm": 0.00032,
+        "eligibleLeaves": 18131,
+        "maxLeafOffsetMm": 0.001198
+      },
+      "191": {
+        "axes": 821,
+        "tipHeightM": 8.73762,
+        "maxWoodOffsetMm": 0.00026,
+        "eligibleLeaves": 18082,
+        "maxLeafOffsetMm": 0.000325
+      },
+      "196": {
+        "axes": 877,
+        "tipHeightM": 8.75405,
+        "maxWoodOffsetMm": 0.000256,
+        "eligibleLeaves": 19499,
+        "maxLeafOffsetMm": 0.000673
+      },
+      "201": {
+        "axes": 877,
+        "tipHeightM": 8.77048,
+        "maxWoodOffsetMm": 0.00017,
+        "eligibleLeaves": 19450,
+        "maxLeafOffsetMm": 0.000363
+      },
+      "206": {
+        "axes": 937,
+        "tipHeightM": 8.79603,
+        "maxWoodOffsetMm": 0.000315,
+        "eligibleLeaves": 20817,
+        "maxLeafOffsetMm": 0.000721
+      },
+      "211": {
+        "axes": 937,
+        "tipHeightM": 8.91131,
+        "maxWoodOffsetMm": 0.000161,
+        "eligibleLeaves": 20761,
+        "maxLeafOffsetMm": 0.000481
+      },
+      "216": {
+        "axes": 986,
+        "tipHeightM": 8.91213,
+        "maxWoodOffsetMm": 0.000285,
+        "eligibleLeaves": 21885,
+        "maxLeafOffsetMm": 0.000671
+      },
+      "221": {
+        "axes": 986,
+        "tipHeightM": 8.95135,
+        "maxWoodOffsetMm": 0.000166,
+        "eligibleLeaves": 21824,
+        "maxLeafOffsetMm": 0.000477
+      },
+      "226": {
+        "axes": 1016,
+        "tipHeightM": 9.14828,
+        "maxWoodOffsetMm": 0.000266,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.000775
+      },
+      "231": {
+        "axes": 1016,
+        "tipHeightM": 9.27889,
+        "maxWoodOffsetMm": 0.000166,
+        "eligibleLeaves": 22759,
+        "maxLeafOffsetMm": 0.000477,
+        "maxFlowerOffsetMm": 0.000332,
+        "maxBudOffsetMm": 0.000332,
+        "firstBranchM": 1.8971
+      },
+      "4": {
+        "axes": 3,
+        "tipHeightM": 0.69432,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 48,
+        "maxLeafOffsetMm": 1.3e-05
+      },
+      "8": {
+        "axes": 3,
+        "tipHeightM": 1.15373,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 3.1e-05
+      },
+      "28": {
+        "axes": 8,
+        "tipHeightM": 3.77726,
+        "maxWoodOffsetMm": 4.8e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000212
+      },
+      "43": {
+        "axes": 20,
+        "tipHeightM": 5.31283,
+        "maxWoodOffsetMm": 0.000127,
+        "eligibleLeaves": 274,
+        "maxLeafOffsetMm": 0.000271
+      },
+      "67": {
+        "axes": 57,
+        "tipHeightM": 6.52198,
+        "maxWoodOffsetMm": 0.000123,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.000681
+      },
+      "99": {
+        "axes": 229,
+        "tipHeightM": 7.64841,
+        "maxWoodOffsetMm": 0.00028,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000743
+      },
+      "132": {
+        "axes": 579,
+        "tipHeightM": 8.473,
+        "maxWoodOffsetMm": 0.000369,
+        "eligibleLeaves": 10755,
+        "maxLeafOffsetMm": 0.000636
+      },
+      "145": {
+        "axes": 632,
+        "tipHeightM": 8.51184,
+        "maxWoodOffsetMm": 0.000611,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.000915
+      },
+      "149": {
+        "axes": 632,
+        "tipHeightM": 8.60704,
+        "maxWoodOffsetMm": 0.000331,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001605
+      },
+      "194": {
+        "axes": 877,
+        "tipHeightM": 8.74696,
+        "maxWoodOffsetMm": 0.000306,
+        "eligibleLeaves": 19266,
+        "maxLeafOffsetMm": 0.000961
+      },
+      "228": {
+        "axes": 1016,
+        "tipHeightM": 9.22486,
+        "maxWoodOffsetMm": 0.000209,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.000837
+      }
+    },
+    "04 \u2022 Anuxeve | Light-trained form": {
+      "1": {
+        "axes": 1,
+        "tipHeightM": 0.54273,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 8,
+        "maxLeafOffsetMm": 3e-06
+      },
+      "6": {
+        "axes": 3,
+        "tipHeightM": 0.96792,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.4e-05
+      },
+      "11": {
+        "axes": 3,
+        "tipHeightM": 1.60903,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.6e-05
+      },
+      "16": {
+        "axes": 4,
+        "tipHeightM": 2.52507,
+        "maxWoodOffsetMm": 4e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 7.3e-05
+      },
+      "21": {
+        "axes": 4,
+        "tipHeightM": 3.44111,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 7.4e-05
+      },
+      "26": {
+        "axes": 8,
+        "tipHeightM": 4.47196,
+        "maxWoodOffsetMm": 7.6e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000277
+      },
+      "31": {
+        "axes": 8,
+        "tipHeightM": 5.63141,
+        "maxWoodOffsetMm": 2e-05,
+        "eligibleLeaves": 121,
+        "maxLeafOffsetMm": 0.000269
+      },
+      "36": {
+        "axes": 12,
+        "tipHeightM": 6.86579,
+        "maxWoodOffsetMm": 0.000295,
+        "eligibleLeaves": 177,
+        "maxLeafOffsetMm": 0.000825
+      },
+      "41": {
+        "axes": 12,
+        "tipHeightM": 8.10017,
+        "maxWoodOffsetMm": 3.9e-05,
+        "eligibleLeaves": 173,
+        "maxLeafOffsetMm": 0.00029
+      },
+      "46": {
+        "axes": 20,
+        "tipHeightM": 8.56471,
+        "maxWoodOffsetMm": 0.000327,
+        "eligibleLeaves": 345,
+        "maxLeafOffsetMm": 0.000984
+      },
+      "51": {
+        "axes": 20,
+        "tipHeightM": 9.06275,
+        "maxWoodOffsetMm": 4.7e-05,
+        "eligibleLeaves": 343,
+        "maxLeafOffsetMm": 0.000517
+      },
+      "56": {
+        "axes": 38,
+        "tipHeightM": 9.45626,
+        "maxWoodOffsetMm": 0.000556,
+        "eligibleLeaves": 705,
+        "maxLeafOffsetMm": 0.00129
+      },
+      "61": {
+        "axes": 38,
+        "tipHeightM": 10.05998,
+        "maxWoodOffsetMm": 0.000164,
+        "eligibleLeaves": 702,
+        "maxLeafOffsetMm": 0.000579
+      },
+      "66": {
+        "axes": 57,
+        "tipHeightM": 10.17362,
+        "maxWoodOffsetMm": 0.00067,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.001223
+      },
+      "71": {
+        "axes": 57,
+        "tipHeightM": 10.28725,
+        "maxWoodOffsetMm": 0.000149,
+        "eligibleLeaves": 1317,
+        "maxLeafOffsetMm": 0.000588
+      },
+      "76": {
+        "axes": 96,
+        "tipHeightM": 10.28807,
+        "maxWoodOffsetMm": 0.000756,
+        "eligibleLeaves": 2239,
+        "maxLeafOffsetMm": 0.001277
+      },
+      "81": {
+        "axes": 96,
+        "tipHeightM": 10.45666,
+        "maxWoodOffsetMm": 0.000295,
+        "eligibleLeaves": 2228,
+        "maxLeafOffsetMm": 0.000586
+      },
+      "86": {
+        "axes": 155,
+        "tipHeightM": 10.51852,
+        "maxWoodOffsetMm": 0.00091,
+        "eligibleLeaves": 3408,
+        "maxLeafOffsetMm": 0.001298
+      },
+      "91": {
+        "axes": 155,
+        "tipHeightM": 10.84292,
+        "maxWoodOffsetMm": 0.000303,
+        "eligibleLeaves": 3384,
+        "maxLeafOffsetMm": 0.000603
+      },
+      "96": {
+        "axes": 229,
+        "tipHeightM": 10.93471,
+        "maxWoodOffsetMm": 0.00088,
+        "eligibleLeaves": 5021,
+        "maxLeafOffsetMm": 0.001234
+      },
+      "101": {
+        "axes": 229,
+        "tipHeightM": 11.0265,
+        "maxWoodOffsetMm": 0.000355,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000585
+      },
+      "106": {
+        "axes": 319,
+        "tipHeightM": 11.02848,
+        "maxWoodOffsetMm": 0.000803,
+        "eligibleLeaves": 6621,
+        "maxLeafOffsetMm": 0.001424
+      },
+      "111": {
+        "axes": 319,
+        "tipHeightM": 11.03047,
+        "maxWoodOffsetMm": 0.000266,
+        "eligibleLeaves": 6558,
+        "maxLeafOffsetMm": 0.000741
+      },
+      "116": {
+        "axes": 423,
+        "tipHeightM": 11.03043,
+        "maxWoodOffsetMm": 0.000866,
+        "eligibleLeaves": 8579,
+        "maxLeafOffsetMm": 0.001235
+      },
+      "121": {
+        "axes": 423,
+        "tipHeightM": 11.03039,
+        "maxWoodOffsetMm": 0.000405,
+        "eligibleLeaves": 8522,
+        "maxLeafOffsetMm": 0.000636
+      },
+      "126": {
+        "axes": 500,
+        "tipHeightM": 11.0642,
+        "maxWoodOffsetMm": 0.000753,
+        "eligibleLeaves": 10485,
+        "maxLeafOffsetMm": 0.001431
+      },
+      "131": {
+        "axes": 500,
+        "tipHeightM": 11.15887,
+        "maxWoodOffsetMm": 0.000333,
+        "eligibleLeaves": 10399,
+        "maxLeafOffsetMm": 0.000681
+      },
+      "136": {
+        "axes": 579,
+        "tipHeightM": 11.1603,
+        "maxWoodOffsetMm": 0.000742,
+        "eligibleLeaves": 12031,
+        "maxLeafOffsetMm": 0.001332
+      },
+      "141": {
+        "axes": 579,
+        "tipHeightM": 11.16172,
+        "maxWoodOffsetMm": 0.000449,
+        "eligibleLeaves": 11948,
+        "maxLeafOffsetMm": 0.001303
+      },
+      "146": {
+        "axes": 632,
+        "tipHeightM": 11.16209,
+        "maxWoodOffsetMm": 0.000891,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.00173
+      },
+      "151": {
+        "axes": 632,
+        "tipHeightM": 11.16246,
+        "maxWoodOffsetMm": 0.000356,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001191
+      },
+      "156": {
+        "axes": 669,
+        "tipHeightM": 11.16277,
+        "maxWoodOffsetMm": 0.001023,
+        "eligibleLeaves": 14770,
+        "maxLeafOffsetMm": 0.001316
+      },
+      "161": {
+        "axes": 669,
+        "tipHeightM": 11.18508,
+        "maxWoodOffsetMm": 0.000404,
+        "eligibleLeaves": 14706,
+        "maxLeafOffsetMm": 0.000674
+      },
+      "166": {
+        "axes": 707,
+        "tipHeightM": 11.18545,
+        "maxWoodOffsetMm": 0.000759,
+        "eligibleLeaves": 15946,
+        "maxLeafOffsetMm": 0.001277
+      },
+      "171": {
+        "axes": 707,
+        "tipHeightM": 11.19285,
+        "maxWoodOffsetMm": 0.000458,
+        "eligibleLeaves": 15911,
+        "maxLeafOffsetMm": 0.000647
+      },
+      "176": {
+        "axes": 755,
+        "tipHeightM": 11.19149,
+        "maxWoodOffsetMm": 0.000765,
+        "eligibleLeaves": 17124,
+        "maxLeafOffsetMm": 0.001195
+      },
+      "181": {
+        "axes": 755,
+        "tipHeightM": 11.19014,
+        "maxWoodOffsetMm": 0.000443,
+        "eligibleLeaves": 17078,
+        "maxLeafOffsetMm": 0.000727
+      },
+      "186": {
+        "axes": 821,
+        "tipHeightM": 11.1896,
+        "maxWoodOffsetMm": 0.000713,
+        "eligibleLeaves": 18131,
+        "maxLeafOffsetMm": 0.001545
+      },
+      "191": {
+        "axes": 821,
+        "tipHeightM": 11.18907,
+        "maxWoodOffsetMm": 0.000356,
+        "eligibleLeaves": 18082,
+        "maxLeafOffsetMm": 0.00066
+      },
+      "196": {
+        "axes": 877,
+        "tipHeightM": 11.23388,
+        "maxWoodOffsetMm": 0.000688,
+        "eligibleLeaves": 19499,
+        "maxLeafOffsetMm": 0.001122
+      },
+      "201": {
+        "axes": 877,
+        "tipHeightM": 11.38062,
+        "maxWoodOffsetMm": 0.000352,
+        "eligibleLeaves": 19450,
+        "maxLeafOffsetMm": 0.000699
+      },
+      "206": {
+        "axes": 937,
+        "tipHeightM": 11.38061,
+        "maxWoodOffsetMm": 0.001069,
+        "eligibleLeaves": 20817,
+        "maxLeafOffsetMm": 0.001417
+      },
+      "211": {
+        "axes": 937,
+        "tipHeightM": 11.38061,
+        "maxWoodOffsetMm": 0.000406,
+        "eligibleLeaves": 20761,
+        "maxLeafOffsetMm": 0.000665
+      },
+      "216": {
+        "axes": 986,
+        "tipHeightM": 11.38061,
+        "maxWoodOffsetMm": 0.000735,
+        "eligibleLeaves": 21885,
+        "maxLeafOffsetMm": 0.001272
+      },
+      "221": {
+        "axes": 986,
+        "tipHeightM": 11.40368,
+        "maxWoodOffsetMm": 0.00036,
+        "eligibleLeaves": 21824,
+        "maxLeafOffsetMm": 0.000636
+      },
+      "226": {
+        "axes": 1016,
+        "tipHeightM": 11.46813,
+        "maxWoodOffsetMm": 0.000499,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.001241
+      },
+      "231": {
+        "axes": 1016,
+        "tipHeightM": 11.5463,
+        "maxWoodOffsetMm": 0.000354,
+        "eligibleLeaves": 22759,
+        "maxLeafOffsetMm": 0.000796,
+        "maxFlowerOffsetMm": 0.000667,
+        "maxBudOffsetMm": 0.000667,
+        "firstBranchM": 6.2398
+      },
+      "4": {
+        "axes": 3,
+        "tipHeightM": 0.71864,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 48,
+        "maxLeafOffsetMm": 8e-06
+      },
+      "8": {
+        "axes": 3,
+        "tipHeightM": 1.25174,
+        "maxWoodOffsetMm": 3e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.4e-05
+      },
+      "28": {
+        "axes": 8,
+        "tipHeightM": 4.9172,
+        "maxWoodOffsetMm": 8.7e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000419
+      },
+      "43": {
+        "axes": 20,
+        "tipHeightM": 8.26904,
+        "maxWoodOffsetMm": 0.000209,
+        "eligibleLeaves": 274,
+        "maxLeafOffsetMm": 0.000663
+      },
+      "67": {
+        "axes": 57,
+        "tipHeightM": 10.19841,
+        "maxWoodOffsetMm": 0.000294,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.001091
+      },
+      "99": {
+        "axes": 229,
+        "tipHeightM": 10.99313,
+        "maxWoodOffsetMm": 0.000504,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.001192
+      },
+      "132": {
+        "axes": 579,
+        "tipHeightM": 11.15912,
+        "maxWoodOffsetMm": 0.000772,
+        "eligibleLeaves": 10755,
+        "maxLeafOffsetMm": 0.001355
+      },
+      "145": {
+        "axes": 632,
+        "tipHeightM": 11.16201,
+        "maxWoodOffsetMm": 0.001037,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.00181
+      },
+      "149": {
+        "axes": 632,
+        "tipHeightM": 11.16233,
+        "maxWoodOffsetMm": 0.000665,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001433
+      },
+      "194": {
+        "axes": 877,
+        "tipHeightM": 11.19987,
+        "maxWoodOffsetMm": 0.000691,
+        "eligibleLeaves": 19266,
+        "maxLeafOffsetMm": 0.001463
+      },
+      "228": {
+        "axes": 1016,
+        "tipHeightM": 11.51396,
+        "maxWoodOffsetMm": 0.00051,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.001749
+      }
+    }
+  },
+  "scope": "Native evaluated instance counts. Pre-subdivision woody centerlines, leaves eligible by emergence/retirement, mature cup and bud stations. Excludes contact between smoothed surfaces and falling objects."
+}

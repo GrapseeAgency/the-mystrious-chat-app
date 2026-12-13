@@ -1,0 +1,14 @@
+{
+  "codec_name": "h264",
+  "width": 326,
+  "height": 706,
+  "r_frame_rate": "20/1",
+  "duration": "10.750000",
+  "nb_read_frames": "215",
+  "numberOfUniqueSourcePngHashes": 215,
+  "sourceFrames": [
+    1.0,
+    600.0
+  ],
+  "sha256": "4a94ae1b9c12befca4c5351e3b4d085232421e890f25158468a0b5033ef7893f"
+}
