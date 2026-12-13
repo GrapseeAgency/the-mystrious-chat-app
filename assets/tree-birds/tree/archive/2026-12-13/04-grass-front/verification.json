@@ -1,0 +1,178 @@
+{
+  "model": "Anuxeve-Verge-Front.blend",
+  "blender": "4.3.2",
+  "SHA256": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+  "source commit": "48bee8e8b6a6a9c1e9108cb5971489ad2f66e3ad",
+  "incoming SHA256": "ededbd5e6c6d54fc571df6bd43fa22d7f1107226abf74d86e77d729fef536960",
+  "original meshes with identical geometry, transform and pigmentation": 14,
+  "mesh layers": 22,
+  "grass blades": 89993,
+  "new blades": 49315,
+  "native camera count": 8,
+  "linked libraries": 0,
+  "profiles": {
+    "390x844": {
+      "dimensions": [
+        780,
+        1688
+      ],
+      "collar x from left": 337.74,
+      "collar y from top": 780.06,
+      "grass height from bottom at alpha over 50%": 89.0,
+      "minimum bottom alpha": 1.0
+    },
+    "360x640": {
+      "dimensions": [
+        720,
+        1280
+      ],
+      "collar x from left": 311.76,
+      "collar y from top": 580.98,
+      "grass height from bottom at alpha over 50%": 82.0,
+      "minimum bottom alpha": 1.0
+    },
+    "430x932": {
+      "dimensions": [
+        860,
+        1864
+      ],
+      "collar x from left": 372.38,
+      "collar y from top": 861.5,
+      "grass height from bottom at alpha over 50%": 98.0,
+      "minimum bottom alpha": 1.0
+    },
+    "752x1482": {
+      "dimensions": [
+        752,
+        1482
+      ],
+      "collar x from left": 651.23,
+      "collar y from top": 1358.72,
+      "grass height from bottom at alpha over 50%": 171.0,
+      "minimum bottom alpha": 1.0
+    }
+  },
+  "01   /   Loam \u00b7 closed bank (m3)": 12.95003,
+  "15   /   Forward sod \u00b7 closed ground (m3)": 11.51448,
+  "face check": {
+    "native camera": "01   /   Edge \u00b7 2340 \u00d7 660",
+    "pixel centres": 1544400,
+    "rays hitting old face without grass": 489604,
+    "occluded by new topsoil volume": 489604,
+    "visible old face": 0,
+    "new face instead of top": 0,
+    "minimum depth separation metres": 0.00688
+  },
+  "geometry": {
+    "01   /   Loam \u00b7 closed bank": {
+      "points": 90815,
+      "faces": 91716,
+      "geometry+pigment hash": "f331f66d1cf6b51382adc2d77adaa3eef97133d32f0b083e2d90b003185b7935"
+    },
+    "02   /   Crumbled humus": {
+      "points": 52800,
+      "faces": 88000,
+      "geometry+pigment hash": "2ff0378d811c165e1c324a141c4a032f6070f5c9f1abcce2a24ecb5b89071378"
+    },
+    "03   /   Rounded shale and grit": {
+      "points": 3120,
+      "faces": 5500,
+      "geometry+pigment hash": "43ea3c2e34875b9ae55cfc4507a237c27b463f82c5fcd9f2a8039940f14a949d"
+    },
+    "04   /   Loose mulch \u00b7 root shoulder": {
+      "points": 14160,
+      "faces": 23600,
+      "geometry+pigment hash": "a1a44c005c37aed2837ebbf4f083609cce6c68454b8fd703ed228a7ceaa358ce"
+    },
+    "05   /   Fine roots \u00b7 receding into loam": {
+      "points": 12261,
+      "faces": 11629,
+      "geometry+pigment hash": "efc651f5436c9f32b558a47e16ee59171d257c848cb08a0b0f67ddee5996aff3"
+    },
+    "14   /   Weathered leaf litter": {
+      "points": 10500,
+      "faces": 7200,
+      "geometry+pigment hash": "11ec10b3cc01f98845c86595eb1757bfd50afbc8f08185a8f69cedcce4372247"
+    },
+    "06   /   Fescue \u00b7 near edge": {
+      "points": 145073,
+      "faces": 75328,
+      "geometry+pigment hash": "bae3e3694c101adbd77623027335832dd41d450ea2792d59de921caad2cd67b9"
+    },
+    "07   /   Fescue \u00b7 middle": {
+      "points": 108747,
+      "faces": 48332,
+      "geometry+pigment hash": "7eee8d318d0a22ec36ed169999a0da2b3c4243cba61efed7cdb42b9d3f6b43bc"
+    },
+    "08   /   Fescue \u00b7 skyline": {
+      "points": 116676,
+      "faces": 51856,
+      "geometry+pigment hash": "bd0af00b76ab9447068222459e088990da2a80b4cc35fcf409a164e12798417e"
+    },
+    "09   /   Tall bankside grass": {
+      "points": 21866,
+      "faces": 13456,
+      "geometry+pigment hash": "7666901ad1b161cbecc7fdf4b7b86cc37b411fcce94a2075738e21c5c841e318"
+    },
+    "13   /   Seed heads": {
+      "points": 9024,
+      "faces": 15040,
+      "geometry+pigment hash": "c0e1e5bfd94838b2642901759755aa539fb17098fec2c7a10e0d3d7d3ce4d8d1"
+    },
+    "10   /   Clover \u00b7 trefoils": {
+      "points": 19005,
+      "faces": 13032,
+      "geometry+pigment hash": "a5663983ca396f3ca59a60fa867a62415fc86fd8453a3bdc5e32f4596cc6f1ae"
+    },
+    "11   /   Ribwort \u00b7 rolled margins": {
+      "points": 11445,
+      "faces": 7848,
+      "geometry+pigment hash": "4d2d9ea86c419a28e726a0bd4fac1867f0274cd36923a667f30578cab51dffd1"
+    },
+    "12   /   Petioles and flowering stems": {
+      "points": 3676,
+      "faces": 3220,
+      "geometry+pigment hash": "1ebbd705076fd6cca3c6ea694ba5ef4c7ff647fe31956f339016548f70c54701"
+    },
+    "15   /   Forward sod \u00b7 closed ground": {
+      "points": 48189,
+      "faces": 48686,
+      "geometry+pigment hash": "a19aa252a4f5f5571b6b4d5a13d4b4177230eb423af4be2c901f687e5d513d22"
+    },
+    "16   /   Meadow \u00b7 join": {
+      "points": 118793,
+      "faces": 57448,
+      "geometry+pigment hash": "1c954c7878ae7e367e287429eaa4515788b2aee926354354f294b4384b50db6c"
+    },
+    "17   /   Meadow \u00b7 blades": {
+      "points": 132608,
+      "faces": 64048,
+      "geometry+pigment hash": "9ffc2362cae6b52680c2cbd35442d1ae8860b9251f24a4c8695936cc723945a2"
+    },
+    "18   /   Meadow \u00b7 near": {
+      "points": 134443,
+      "faces": 64868,
+      "geometry+pigment hash": "75de13194a7d7ca1b36a23636e6c3dc6d03efca41d7bbec01f2ce00f090c80ac"
+    },
+    "19   /   Meadow \u00b7 overscan": {
+      "points": 85436,
+      "faces": 41196,
+      "geometry+pigment hash": "abe78e2ca90c5ab7e460dd1e8c6329f7add9ddd2f02a6a3beab2b55396da294a"
+    },
+    "20   /   Tussocks \u00b7 field grass": {
+      "points": 7423,
+      "faces": 4568,
+      "geometry+pigment hash": "8a5aafc53f3ebdadf9ccb2702fa5a666ae58acf5608e2e7613ffc213f461cced"
+    },
+    "21   /   Clover \u00b7 near leaflets": {
+      "points": 18900,
+      "faces": 12960,
+      "geometry+pigment hash": "b05f58a8309ed795990ca5d030811ced8e90979d25ffaabc7d32881564e983af"
+    },
+    "22   /   Clover \u00b7 near petioles": {
+      "points": 2160,
+      "faces": 1800,
+      "geometry+pigment hash": "2a42d99bdce436f20dc314de12bfeeac9f46d54f17e8be67b3c3bcfe42625870"
+    }
+  }
+}
