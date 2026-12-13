@@ -1,0 +1,80 @@
+{
+  "master_sha256": "d3daec4dd0e9b6c253bb3201715b20c369b9f60bce3a3f38d179a48755cb8f84",
+  "source": "08-natural-growth/Wisteria/Wisteria-Kasane.blend / a9818c0cebea8fd7f994504c4145c284c2314d78d8496475a72cf6f0a04f8def",
+  "source_commit": "13fe43e468a02f878b3b6c1e486ab0d1660fdeb8",
+  "source_git_blob": "684011084ce8b4088e542e954fb7720825b27f15",
+  "scope": "Local control-cage sockets in evaluated Blender poses. Distance is measured to the polyline through the eleven raceme ring centres at the attachment height and converted to world millimetres using the axis scale. No inference of collision-free wind motion or screen visibility.",
+  "poses": {
+    "669": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0012987622520219911,
+      "average_abs_bend_weight": 0.09417717221294472
+    },
+    "687": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001147514141524724,
+      "average_abs_bend_weight": 0.4386139668565889
+    },
+    "707": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0011242641319818005,
+      "average_abs_bend_weight": 0.515727248230127
+    },
+    "719": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001099761297369516,
+      "average_abs_bend_weight": 0.36924772384165466
+    },
+    "726": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0014648092225513145,
+      "average_abs_bend_weight": 0.2424831837493739
+    },
+    "735": {
+      "evaluated_sockets": 6300,
+      "maximum_mm": 0.0013202099973414997,
+      "average_abs_bend_weight": 0.3598093873646901
+    },
+    "745": {
+      "evaluated_sockets": 5764,
+      "maximum_mm": 0.0013193316213112912,
+      "average_abs_bend_weight": 0.26803276686299615
+    },
+    "757": {
+      "evaluated_sockets": 3534,
+      "maximum_mm": 0.0011985308728993179,
+      "average_abs_bend_weight": 0.3960002671573415
+    },
+    "767": {
+      "evaluated_sockets": 944,
+      "maximum_mm": 0.0005526492337262095,
+      "average_abs_bend_weight": 0.1956212548252882
+    },
+    "1034": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0016410003319618097,
+      "average_abs_bend_weight": 0.32064204942435026
+    },
+    "1063": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.0012570701123649746,
+      "average_abs_bend_weight": 0.4024405456122073
+    },
+    "1084": {
+      "evaluated_sockets": 6306,
+      "maximum_mm": 0.001461478336433064,
+      "average_abs_bend_weight": 0.48334017312726496
+    }
+  },
+  "time_from_first_to_last_opening_midpoints_frames": {
+    "min": 40.59832763671875,
+    "max": 58.08526611328125,
+    "median": 49.89398193359375
+  },
+  "petals": 156,
+  "release_range": [
+    731,
+    770
+  ],
+  "renewal_pinnae": 14
+}
