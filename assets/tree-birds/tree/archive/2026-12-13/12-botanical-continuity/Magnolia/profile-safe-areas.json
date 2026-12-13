@@ -1,0 +1,481 @@
+{
+  "dimensions": [
+    752,
+    1482
+  ],
+  "scope": "Raw tree alpha against illustrative rectangles taken from the supplied phone layout. Visible counts also account for the opaque illustrated control backing. No app or hardware was exercised. The right and top canopy may extend to the profile edge. Grass is a separate foreground plate.",
+  "Seedling": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Youth": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Adolescent": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Bloom": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 18,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 212,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 182,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Summer": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 1,
+      "maxAlpha": 64,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  },
+  "Autumn": {
+    "time": {
+      "rect": [
+        26,
+        9,
+        78,
+        44
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "connectivity": {
+      "rect": [
+        619,
+        12,
+        109,
+        32
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "avatar": {
+      "rect": [
+        21,
+        359,
+        184,
+        183
+      ],
+      "treePixelsOver8of255": 207,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "name": {
+      "rect": [
+        206,
+        466,
+        206,
+        72
+      ],
+      "treePixelsOver8of255": 0,
+      "maxAlpha": 0,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "tabs": {
+      "rect": [
+        32,
+        561,
+        543,
+        49
+      ],
+      "treePixelsOver8of255": 294,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "heading": {
+      "rect": [
+        48,
+        630,
+        240,
+        82
+      ],
+      "treePixelsOver8of255": 70,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    },
+    "details": {
+      "rect": [
+        50,
+        727,
+        241,
+        571
+      ],
+      "treePixelsOver8of255": 2104,
+      "maxAlpha": 255,
+      "visibleTreePixelsAfterBacking": 0
+    }
+  }
+}
