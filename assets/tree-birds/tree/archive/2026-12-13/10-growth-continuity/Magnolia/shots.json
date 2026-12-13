@@ -1,0 +1,908 @@
+[
+  {
+    "cam": "First summer",
+    "f": 1222,
+    "label": "Year 2  /  bud break",
+    "hold": 6
+  },
+  {
+    "cam": "First summer",
+    "f": 1240,
+    "label": "Year 2  /  bud break",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1250,
+    "label": "Year 2  /  bud break",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1256,
+    "label": "Year 2  /  bud break",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1259,
+    "label": "Year 2  /  bud break",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1263,
+    "label": "Year 2  /  bud break",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1267,
+    "label": "Year 2  /  bud break",
+    "hold": 6
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1255,
+    "label": "A leaf opens",
+    "hold": 5
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1259,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1263,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1266,
+    "label": "A leaf opens",
+    "hold": 5
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1269,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1272,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1275,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1278,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1281,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1285,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1291,
+    "label": "A leaf opens",
+    "hold": 2
+  },
+  {
+    "cam": "A leaf 04",
+    "f": 1297,
+    "label": "A leaf opens",
+    "hold": 5
+  },
+  {
+    "cam": "First summer",
+    "f": 1268,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1271,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1274,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1277,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1280,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1283,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1286,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1289,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1293,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1298,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1303,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1309,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1315,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1320,
+    "label": "Year 2  /  first flush",
+    "hold": 2
+  },
+  {
+    "cam": "First summer",
+    "f": 1323,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1324,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1325,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1326,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1327,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1328,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1329,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1330,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1331,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1332,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1333,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1334,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1335,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1336,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1337,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1338,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1339,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1340,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1341,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1342,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1343,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1344,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1345,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1346,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1347,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First summer",
+    "f": 1348,
+    "label": "Wind in the leader",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1374,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1396,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1410,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1418,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1421,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1424,
+    "label": "Leaves settle",
+    "hold": 6
+  },
+  {
+    "cam": "First frost",
+    "f": 1427,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1430,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1432,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1434,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1436,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1438,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1440,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1442,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1444,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1446,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1448,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1450,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1452,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1454,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1456,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1458,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1460,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1462,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1464,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1466,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1468,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1470,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1472,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1474,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1477,
+    "label": "Leaves settle",
+    "hold": 1
+  },
+  {
+    "cam": "Above the meadow",
+    "f": 1481,
+    "label": "Leaves settle",
+    "hold": 6
+  },
+  {
+    "cam": "First frost",
+    "f": 1488,
+    "label": "Winter returns",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1497,
+    "label": "Winter returns",
+    "hold": 1
+  },
+  {
+    "cam": "First frost",
+    "f": 1509,
+    "label": "Winter returns",
+    "hold": 6
+  },
+  {
+    "cam": "Whip",
+    "f": 1585,
+    "label": "Year 3  /  shoot growth",
+    "hold": 5
+  },
+  {
+    "cam": "Whip",
+    "f": 1611,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1625,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1630,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1635,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1640,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1645,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1650,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1655,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1660,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1665,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1670,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1676,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1683,
+    "label": "Year 3  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1691,
+    "label": "Year 3  /  shoot growth",
+    "hold": 5
+  },
+  {
+    "cam": "Whip",
+    "f": 1950,
+    "label": "Year 4  /  shoot growth",
+    "hold": 5
+  },
+  {
+    "cam": "Whip",
+    "f": 1976,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1990,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 1995,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2000,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2005,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2010,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2015,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2020,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2025,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2030,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2035,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2041,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2048,
+    "label": "Year 4  /  shoot growth",
+    "hold": 1
+  },
+  {
+    "cam": "Whip",
+    "f": 2056,
+    "label": "Year 4  /  shoot growth",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 2421,
+    "label": "Year 5  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 2786,
+    "label": "Year 6  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 3151,
+    "label": "Year 7  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 3516,
+    "label": "Year 8  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 3881,
+    "label": "Year 9  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Grove",
+    "f": 4246,
+    "label": "Year 10  /  fixed lens",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 2682,
+    "label": "Spring  /  year 6",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 3412,
+    "label": "Spring  /  year 8",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 4142,
+    "label": "Spring  /  year 10",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 4872,
+    "label": "Spring  /  year 12",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 5602,
+    "label": "Spring  /  year 14",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 6332,
+    "label": "Spring  /  year 16",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 7062,
+    "label": "Spring  /  year 18",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 7792,
+    "label": "Spring  /  year 20",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 8522,
+    "label": "Spring  /  year 22",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 9252,
+    "label": "Spring  /  year 24",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 9617,
+    "label": "Spring  /  year 25",
+    "hold": 12
+  },
+  {
+    "cam": "Years",
+    "f": 9655,
+    "label": "Year 25  /  in leaf",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9693,
+    "label": "Year 25  /  in leaf",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9721,
+    "label": "Year 25  /  in leaf",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 9785,
+    "label": "Year 25  /  in leaf",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9810,
+    "label": "Year 25  /  autumn",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9826,
+    "label": "Year 25  /  autumn",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 9846,
+    "label": "Year 25  /  autumn",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9863,
+    "label": "Year 25  /  autumn",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9887,
+    "label": "Year 25  /  winter",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9904,
+    "label": "Year 25  /  winter",
+    "hold": 5
+  }
+]

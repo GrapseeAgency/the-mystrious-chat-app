@@ -1,0 +1,53 @@
+{
+  "input_SHA256": "72bb79a50d89495d85cb1542dee765bfec24fc4e1e9380d09d36c02dcd2e691c",
+  "output_SHA256": "33ffb7a068b2e87e2e118b1b5de50eebf267c31e2e0787f3e3150630d3ca8673",
+  "matched": true,
+  "scope": "Per-pose ordered axis ID, support, activation year and order, keyed names plus raw little-endian float32 XYZ for every tagged wood cage. Secondary hash covers the listed annual point carriers. Also verifies the packed source images. Not a comparison of surface shading, downstream modifiers or animation curves, which intentionally change.",
+  "unchanged": {
+    "poses": {
+      "01 • Magnolia | Orchard": {
+        "named_axes": 1016,
+        "annual_controls": 12824,
+        "vertex_positions": 823275,
+        "tagged_wood_SHA256": "c5b8298ef606e801a287c53005c145b895dadd69bb8c35d1e6db5821e40b73ce",
+        "carrier_names": [
+          "Bud • winter casing",
+          "Field / Feather shoots",
+          "Field / Nursery flush",
+          "Field / Soft terminal leaves",
+          "Field / Spur casings",
+          "Field / Spur wood",
+          "Field / Young tips",
+          "Leaf • living calendar"
+        ],
+        "carrier_positions_SHA256": "a190b49eb6c05ed7a1cd505ae1d978b520773e7ebe51a820919da2ad65b3a592"
+      },
+      "04 • Anuxeve | Light-trained form": {
+        "named_axes": 1016,
+        "annual_controls": 12409,
+        "vertex_positions": 796401,
+        "tagged_wood_SHA256": "4758b2d8988cb636ea960547530be90a95e35e123388496dbf095f6cd1a36194",
+        "carrier_names": [
+          "P / Bud • winter casing",
+          "P / Leaf • living calendar",
+          "Profile / Feather shoots",
+          "Profile / Nursery flush",
+          "Profile / Soft terminal leaves",
+          "Profile / Spur casings",
+          "Profile / Spur wood",
+          "Profile / Young tips"
+        ],
+        "carrier_positions_SHA256": "36ae7dc580489cf809003cee2837640b3c72d26a902488c0da396969883750be"
+      }
+    },
+    "packed": {
+      "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+      "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+      "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+      "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+      "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+      "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+      "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+    }
+  }
+}
