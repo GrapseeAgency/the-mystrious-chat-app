@@ -1,0 +1,27 @@
+{
+  "layout": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "unchanged_template": "549a2f204250bd6f574023da372e18d60bdd4dbb84a781adf49d14ea0d9cf112",
+  "grass": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2",
+  "shots": [
+    {
+      "frame": 760,
+      "alpha": "aa16276d5aec3c8b35c6603e2abb49967ae5988dc0559b6473baf45feda35226",
+      "proof": "577700166f8db3aa72c3dcb9e6b794e4a9c9b1c6454fb428f482e2fc01a1a051"
+    },
+    {
+      "frame": 1260,
+      "alpha": "8ecdc1e645dcca3bb8bdd1d0d89e411116f49828801e619448ad2d51edb9aae0",
+      "proof": "535239c0b2af0547fddacda1d99dbf82542471ed617e9efd7478762803bd7d63"
+    },
+    {
+      "frame": 2596,
+      "alpha": "72994e4ecbca1e08ba4d37054ad40f67c51a23ee60f5599ec20198a094c8b474",
+      "proof": "15b0ec54dec167f7c2092730480d00a0702637791fc7d561ec1f4d10b8006d51"
+    },
+    {
+      "frame": 2670,
+      "alpha": "89458ab2a45a0b0dc5263bc49e489b6f0f7c71c85970e6740aceebca8a6e8ff6",
+      "proof": "139223ba10f813ceae9b8f93c3a911affd9fb8aef5309f059dde4b12eadd2255"
+    }
+  ]
+}
