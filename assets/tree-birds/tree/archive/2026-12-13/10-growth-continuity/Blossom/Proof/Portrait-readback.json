@@ -1,0 +1,54 @@
+{
+  "sha256": {
+    "Yoshino-Orchard-Years-Profile.blend": "a6c4c950b04b8b6884c43952fd280177c8055df98e059e6fc8f47a8518fb4059",
+    "Yoshino-Late-Light-Profile.blend": "0096be5c01ba6f4c4a0e185092d4bd120b5bed6b4b3dc7a2f2ae43c48540bec0",
+    "Yoshino-Orchard-Years.blend": "71af2a4e01f629b84bb21af652ed8929c3a4ada924ad6caeb5ac00f91b63c99c"
+  },
+  "unchanged_layout": {
+    "ground_mesh_and_placement_sha256": "a76e64d595391a8cc048c07df43528f201058e6ba335ba00c6eff11b6a7e823e",
+    "size": [
+      780,
+      1688,
+      50
+    ],
+    "verge_source": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+    "ground_position": [
+      0.0,
+      0.0,
+      0.02288658730685711
+    ],
+    "ground_scale": [
+      0.49170616269111633,
+      0.49170616269111633,
+      0.49170616269111633
+    ],
+    "labels": 20,
+    "native_camera": "Profile | 390 \u00d7 844",
+    "camera_position": [
+      14.635178565979004,
+      -7.745254039764404,
+      7.690479278564453
+    ],
+    "camera_angle": [
+      1.2915436029434204,
+      4.923992946714861e-08,
+      1.1519170999526978
+    ],
+    "ortho_scale": 6.639999866485596,
+    "external_libraries": 0
+  },
+  "shared_geometry": {
+    "objects": 1550,
+    "keys": 9788,
+    "positions": 5788518,
+    "shape_action_station_sha256": "80837456d8dd30b402cc905f2a11caa923065ca685aeb9a21aee45e1ecfd6837",
+    "petal_leaf_and_lattice": "c4fa4c40bd30aed73c2805514ba49a70264765a321bf4b5e59f5165fc58c01cb"
+  },
+  "retained_geometry": {
+    "objects": 1533,
+    "keys": 8214,
+    "positions": 4587580,
+    "inherited_key_positions_and_attributes": "af4e999c60890da557b8215a3467017fe88ac3f110adcd3607af684beab2fd77"
+  },
+  "scope": "Studio and portrait share petal, leaf, lattice, wood and organ shape-key positions, key-time tracks and principal organ attributes. Before retiming, inherited wood and station positions and attributes also match the original Late Light profile. Ground topology, material assignments, placement, camera and label count match the former portrait. This is static portrait composition, not a mobile runtime."
+}

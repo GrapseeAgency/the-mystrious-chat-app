@@ -1,0 +1,148 @@
+{
+  "sampled_native_rgb_controls": {
+    "1": {
+      "prior_Rgb_sha256": "3c9dc00ad5b4787711083a5fe9a29bdfffe3c85fad78c6e50f9602f7f2122704",
+      "final_Rgb_sha256": "3c9dc00ad5b4787711083a5fe9a29bdfffe3c85fad78c6e50f9602f7f2122704",
+      "unchanged": true
+    },
+    "181": {
+      "prior_Rgb_sha256": "595a35f9b305f0087256f56a04a7fca1f0d058a63256c17061546c48dfda6995",
+      "final_Rgb_sha256": "595a35f9b305f0087256f56a04a7fca1f0d058a63256c17061546c48dfda6995",
+      "unchanged": true
+    },
+    "370": {
+      "prior_Rgb_sha256": "b3e5e09ff4bd565870ae887cb4271a31c8c1e61f094edc4304bc633f0abafa9f",
+      "final_Rgb_sha256": "b3e5e09ff4bd565870ae887cb4271a31c8c1e61f094edc4304bc633f0abafa9f",
+      "unchanged": true
+    },
+    "757": {
+      "prior_Rgb_sha256": "a93398cb6a217db51344f00a018b132fb0c57e20ec10ff45ecf9e2a40897e673",
+      "final_Rgb_sha256": "a93398cb6a217db51344f00a018b132fb0c57e20ec10ff45ecf9e2a40897e673",
+      "unchanged": true
+    },
+    "1324": {
+      "prior_Rgb_sha256": "9bf68fee352636e5fc287931fb9368d8011cd5d62c1c2ea14c8256d4721c5e14",
+      "final_Rgb_sha256": "9bf68fee352636e5fc287931fb9368d8011cd5d62c1c2ea14c8256d4721c5e14",
+      "unchanged": true
+    },
+    "1381": {
+      "prior_Rgb_sha256": "7f51dcebb6899a479efe26a281a4e71be692ede851541f88c274d7953a8b4095",
+      "final_Rgb_sha256": "7f51dcebb6899a479efe26a281a4e71be692ede851541f88c274d7953a8b4095",
+      "unchanged": true
+    },
+    "1525": {
+      "prior_Rgb_sha256": "fe8a574999c09bc4c6c48e656c6d7b9902219c8562a4df5353df380432a022d0",
+      "final_Rgb_sha256": "fe8a574999c09bc4c6c48e656c6d7b9902219c8562a4df5353df380432a022d0",
+      "unchanged": true
+    },
+    "1702": {
+      "prior_Rgb_sha256": "cd53d7d8d5246af57c1668e016bc63ee0e935fb9e2e279eeb4a9c7d5ac0d7d53",
+      "final_Rgb_sha256": "cd53d7d8d5246af57c1668e016bc63ee0e935fb9e2e279eeb4a9c7d5ac0d7d53",
+      "unchanged": true
+    }
+  },
+  "studio_rgb": {
+    "22": {
+      "prior_Rgb_sha256": "f6b29b456aed0bda5912afbfac9ba7045800180b803f3c03c8218184e27e5c17",
+      "final_Rgb_sha256": "f6b29b456aed0bda5912afbfac9ba7045800180b803f3c03c8218184e27e5c17",
+      "unchanged": true
+    },
+    "862": {
+      "prior_Rgb_sha256": "fb267d5d50a8fc69e957883f8d6601ccbb07c23d19b64e192f89cf1a31821eeb",
+      "final_Rgb_sha256": "f21eaebea9fb03291ecdea8bc7c9eb19c529d2acf6d6b95dd3fba533454e3607",
+      "unchanged": false
+    },
+    "1072": {
+      "prior_Rgb_sha256": "998a8f1234173ee6f6a5626ad31c1ea936c08658b9907be6fa4f49ed00ba912a",
+      "final_Rgb_sha256": "32b74471654f03179e47c24c0101513a977a90d84f56797f0178a978ce5861cf",
+      "unchanged": false
+    },
+    "1282": {
+      "prior_Rgb_sha256": "f01c9cd529ed5c9d6a1c72d4aef90f107e7d33a020db0203b5f5ac9c0869ae71",
+      "final_Rgb_sha256": "f01c9cd529ed5c9d6a1c72d4aef90f107e7d33a020db0203b5f5ac9c0869ae71",
+      "unchanged": true
+    },
+    "1382": {
+      "prior_Rgb_sha256": "dfeef10a4463a648efbe5ed2add4828ea5963c255a570fb550c4ce8b57c83756",
+      "final_Rgb_sha256": "dfeef10a4463a648efbe5ed2add4828ea5963c255a570fb550c4ce8b57c83756",
+      "unchanged": true
+    }
+  },
+  "additional_foliage_visible_only_during": [
+    767,
+    1317
+  ],
+  "rerendered_movie_frames": [
+    1,
+    181,
+    370,
+    757,
+    766,
+    775,
+    784,
+    793,
+    802,
+    811,
+    820,
+    829,
+    838,
+    847,
+    856,
+    865,
+    874,
+    883,
+    892,
+    901,
+    910,
+    919,
+    928,
+    937,
+    946,
+    955,
+    964,
+    973,
+    982,
+    991,
+    1000,
+    1009,
+    1018,
+    1027,
+    1036,
+    1045,
+    1054,
+    1063,
+    1072,
+    1081,
+    1090,
+    1099,
+    1108,
+    1117,
+    1126,
+    1135,
+    1144,
+    1153,
+    1162,
+    1171,
+    1180,
+    1189,
+    1198,
+    1207,
+    1216,
+    1225,
+    1234,
+    1243,
+    1252,
+    1261,
+    1270,
+    1279,
+    1288,
+    1297,
+    1306,
+    1315,
+    1324,
+    1381,
+    1525,
+    1702
+  ],
+  "comment": "Actual Cycles renders. Only the temporary lateral foliage bank was added to the draft. Disabled for renders outside frames 767 to 1317. Equal checks compare the uncompressed RGB samples after decoding the PNGs. Unmodified renders outside that window are retained, except for these controls."
+}
