@@ -1,0 +1,2632 @@
+{
+  "native": "Yoshino-First-Branches.blend",
+  "sha256": "70028959501e7109cd0474b94b11759da742dc2a41786fe055ca366b582455ef",
+  "prior": "Yoshino-Wind-in-the-Branches.blend",
+  "prior_sha256": "5ae4963e6f46ef467539f3aeb3b7a5aa4db553a92f7b76ad656fdc1da305456d",
+  "main": "3fa80e41baf05438e63d9dae99458c1aba51af5e",
+  "blender": "4.3.2",
+  "linked_projects": 0,
+  "timeline": [
+    1,
+    760,
+    24
+  ],
+  "deformation_field": {
+    "member_objects": 1533,
+    "control_points": 3380,
+    "poses": [
+      "Unbent | source space",
+      "01 | Open-grown habit",
+      "02 | Prevailing wind",
+      "03 | Delayed shoulders",
+      "04 | Outer sprays",
+      "05 | Counter-current",
+      "06 | Seasonal weight"
+    ]
+  },
+  "source_structure": {
+    "native_source_members": 1503,
+    "keys": 6286,
+    "keyed_positions": 455898,
+    "source_layout_sha256": "1f77bd7a2623f99fe10074a84b2388cd0e44c323472ed34fdd786ad5efe528fd",
+    "unchanged_1494_members_sha256": "60a96b665edcb8f6aa6f180b07e25d54dbefad3c3705a33243543ec092c569d7",
+    "profile_cameras": {
+      "360": [
+        640,
+        [
+          14.563446998596191,
+          -7.980443477630615,
+          7.585405349731445
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.5985576923076923,
+        66
+      ],
+      "390": [
+        844,
+        [
+          14.635178565979004,
+          -7.745254039764404,
+          7.690479278564453
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.4917061611374407,
+        66
+      ],
+      "430": [
+        932,
+        [
+          14.635687828063965,
+          -7.743586540222168,
+          7.691224575042725
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.49094860790139755,
+        66
+      ]
+    },
+    "dormant_pairs": 194,
+    "diverging_duplicate_rings": []
+  },
+  "nursery": [
+    {
+      "frame": 1,
+      "leader_height_m": 0.548,
+      "diameter_near_collar_mm": 10.006,
+      "active_nurse_laterals": 2,
+      "touching_trunk": 2,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 6,
+      "leader_height_m": 0.6606,
+      "diameter_near_collar_mm": 11.097,
+      "active_nurse_laterals": 2,
+      "touching_trunk": 2,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 11,
+      "leader_height_m": 0.7729,
+      "diameter_near_collar_mm": 12.187,
+      "active_nurse_laterals": 3,
+      "touching_trunk": 3,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 16,
+      "leader_height_m": 0.885,
+      "diameter_near_collar_mm": 13.278,
+      "active_nurse_laterals": 3,
+      "touching_trunk": 3,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 21,
+      "leader_height_m": 0.997,
+      "diameter_near_collar_mm": 14.369,
+      "active_nurse_laterals": 4,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 26,
+      "leader_height_m": 1.1089,
+      "diameter_near_collar_mm": 15.459,
+      "active_nurse_laterals": 4,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 31,
+      "leader_height_m": 1.2208,
+      "diameter_near_collar_mm": 16.55,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 36,
+      "leader_height_m": 1.333,
+      "diameter_near_collar_mm": 17.64,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 41,
+      "leader_height_m": 1.4456,
+      "diameter_near_collar_mm": 18.731,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 46,
+      "leader_height_m": 1.5588,
+      "diameter_near_collar_mm": 19.822,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 51,
+      "leader_height_m": 1.6272,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 56,
+      "leader_height_m": 1.6275,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 61,
+      "leader_height_m": 1.6279,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 66,
+      "leader_height_m": 1.6283,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 71,
+      "leader_height_m": 1.6287,
+      "diameter_near_collar_mm": 20.477,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 76,
+      "leader_height_m": 1.6288,
+      "diameter_near_collar_mm": 20.477,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 81,
+      "leader_height_m": 1.6287,
+      "diameter_near_collar_mm": 20.477,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 86,
+      "leader_height_m": 1.6284,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 4,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 91,
+      "leader_height_m": 1.6278,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 4,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 96,
+      "leader_height_m": 1.75,
+      "diameter_near_collar_mm": 21.744,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 101,
+      "leader_height_m": 2.0603,
+      "diameter_near_collar_mm": 24.912,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 5,
+      "nurse_subaxes": 3,
+      "max_nurse_axis_error_mm": 0.000222,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 106,
+      "leader_height_m": 2.3767,
+      "diameter_near_collar_mm": 28.081,
+      "active_nurse_laterals": 8,
+      "touching_trunk": 8,
+      "nurse_subaxes": 5,
+      "max_nurse_axis_error_mm": 0.000408,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 111,
+      "leader_height_m": 2.6971,
+      "diameter_near_collar_mm": 31.249,
+      "active_nurse_laterals": 9,
+      "touching_trunk": 8,
+      "nurse_subaxes": 9,
+      "max_nurse_axis_error_mm": 0.000819,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 116,
+      "leader_height_m": 3.0186,
+      "diameter_near_collar_mm": 34.504,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 10,
+      "max_nurse_axis_error_mm": 0.001017,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 121,
+      "leader_height_m": 3.3277,
+      "diameter_near_collar_mm": 37.888,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 14,
+      "max_nurse_axis_error_mm": 0.001361,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 126,
+      "leader_height_m": 3.6083,
+      "diameter_near_collar_mm": 41.272,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 20,
+      "max_nurse_axis_error_mm": 0.001917,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 131,
+      "leader_height_m": 3.8687,
+      "diameter_near_collar_mm": 44.656,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 22,
+      "max_nurse_axis_error_mm": 0.002429,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 136,
+      "leader_height_m": 4.1473,
+      "diameter_near_collar_mm": 48.79,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 24,
+      "max_nurse_axis_error_mm": 0.002567,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 141,
+      "leader_height_m": 4.5221,
+      "diameter_near_collar_mm": 55.925,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 27,
+      "max_nurse_axis_error_mm": 0.002601,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 146,
+      "leader_height_m": 4.9501,
+      "diameter_near_collar_mm": 63.068,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002654,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 151,
+      "leader_height_m": 5.2315,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002668,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 156,
+      "leader_height_m": 5.2394,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002703,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 161,
+      "leader_height_m": 5.2468,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002701,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 166,
+      "leader_height_m": 5.2507,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002742,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 171,
+      "leader_height_m": 5.2498,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002741,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 176,
+      "leader_height_m": 5.2449,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002712,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 181,
+      "leader_height_m": 5.2377,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 8,
+      "touching_trunk": 8,
+      "nurse_subaxes": 22,
+      "max_nurse_axis_error_mm": 0.002829,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 186,
+      "leader_height_m": 5.2307,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 7,
+      "touching_trunk": 7,
+      "nurse_subaxes": 18,
+      "max_nurse_axis_error_mm": 0.002968,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 191,
+      "leader_height_m": 5.2255,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 14,
+      "max_nurse_axis_error_mm": 0.003076,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 196,
+      "leader_height_m": 5.2263,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 10,
+      "max_nurse_axis_error_mm": 0.003271,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 201,
+      "leader_height_m": 5.5425,
+      "diameter_near_collar_mm": 72.63,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 14,
+      "max_nurse_axis_error_mm": 0.003259,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 206,
+      "leader_height_m": 6.2385,
+      "diameter_near_collar_mm": 85.826,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 24,
+      "max_nurse_axis_error_mm": 0.003302,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 211,
+      "leader_height_m": 6.5264,
+      "diameter_near_collar_mm": 98.974,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 31,
+      "max_nurse_axis_error_mm": 0.003252,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 216,
+      "leader_height_m": 6.647,
+      "diameter_near_collar_mm": 112.59,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 35,
+      "max_nurse_axis_error_mm": 0.005695,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 221,
+      "leader_height_m": 6.6433,
+      "diameter_near_collar_mm": 126.919,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 35,
+      "max_nurse_axis_error_mm": 0.007609,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 226,
+      "leader_height_m": 6.6413,
+      "diameter_near_collar_mm": 140.237,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 39,
+      "max_nurse_axis_error_mm": 0.008053,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 231,
+      "leader_height_m": 6.6408,
+      "diameter_near_collar_mm": 156.027,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008257,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 236,
+      "leader_height_m": 6.6416,
+      "diameter_near_collar_mm": 172.762,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008486,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 241,
+      "leader_height_m": 6.6433,
+      "diameter_near_collar_mm": 187.747,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008595,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 246,
+      "leader_height_m": 6.646,
+      "diameter_near_collar_mm": 200.957,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008754,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 251,
+      "leader_height_m": 6.6521,
+      "diameter_near_collar_mm": 213.903,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008976,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 256,
+      "leader_height_m": 6.659,
+      "diameter_near_collar_mm": 225.149,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009126,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 261,
+      "leader_height_m": 6.6636,
+      "diameter_near_collar_mm": 227.163,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.00933,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 266,
+      "leader_height_m": 6.6638,
+      "diameter_near_collar_mm": 227.163,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009414,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 271,
+      "leader_height_m": 6.6612,
+      "diameter_near_collar_mm": 227.163,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009559,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 276,
+      "leader_height_m": 6.6599,
+      "diameter_near_collar_mm": 227.162,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009538,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 281,
+      "leader_height_m": 6.6608,
+      "diameter_near_collar_mm": 227.162,
+      "active_nurse_laterals": 3,
+      "touching_trunk": 3,
+      "nurse_subaxes": 24,
+      "max_nurse_axis_error_mm": 0.008595,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 286,
+      "leader_height_m": 6.6625,
+      "diameter_near_collar_mm": 227.161,
+      "active_nurse_laterals": 2,
+      "touching_trunk": 2,
+      "nurse_subaxes": 16,
+      "max_nurse_axis_error_mm": 0.008966,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 291,
+      "leader_height_m": 6.6623,
+      "diameter_near_collar_mm": 227.16,
+      "active_nurse_laterals": 1,
+      "touching_trunk": 1,
+      "nurse_subaxes": 8,
+      "max_nurse_axis_error_mm": 0.003832,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 296,
+      "leader_height_m": 6.6585,
+      "diameter_near_collar_mm": 227.16,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 301,
+      "leader_height_m": 6.6572,
+      "diameter_near_collar_mm": 227.16,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 15,
+      "leader_height_m": 0.8626,
+      "diameter_near_collar_mm": 13.06,
+      "active_nurse_laterals": 3,
+      "touching_trunk": 3,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 32,
+      "leader_height_m": 1.2433,
+      "diameter_near_collar_mm": 16.768,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 49,
+      "leader_height_m": 1.6271,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 53,
+      "leader_height_m": 1.6273,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 6,
+      "touching_trunk": 6,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 77,
+      "leader_height_m": 1.6288,
+      "diameter_near_collar_mm": 20.477,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 94,
+      "leader_height_m": 1.6274,
+      "diameter_near_collar_mm": 20.476,
+      "active_nurse_laterals": 4,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 96,
+      "leader_height_m": 1.75,
+      "diameter_near_collar_mm": 21.744,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 4,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 114,
+      "leader_height_m": 2.8881,
+      "diameter_near_collar_mm": 33.151,
+      "active_nurse_laterals": 9,
+      "touching_trunk": 9,
+      "nurse_subaxes": 9,
+      "max_nurse_axis_error_mm": 0.000913,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 128,
+      "leader_height_m": 3.7137,
+      "diameter_near_collar_mm": 42.626,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 20,
+      "max_nurse_axis_error_mm": 0.002249,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 135,
+      "leader_height_m": 4.0775,
+      "diameter_near_collar_mm": 47.363,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 24,
+      "max_nurse_axis_error_mm": 0.002543,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 149,
+      "leader_height_m": 5.2289,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002666,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 154,
+      "leader_height_m": 5.2361,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002671,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 174,
+      "leader_height_m": 5.2474,
+      "diameter_near_collar_mm": 67.359,
+      "active_nurse_laterals": 10,
+      "touching_trunk": 10,
+      "nurse_subaxes": 28,
+      "max_nurse_axis_error_mm": 0.002746,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 199,
+      "leader_height_m": 5.2289,
+      "diameter_near_collar_mm": 67.36,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 10,
+      "max_nurse_axis_error_mm": 0.00319,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 214,
+      "leader_height_m": 6.6497,
+      "diameter_near_collar_mm": 106.858,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 34,
+      "max_nurse_axis_error_mm": 0.004711,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 220,
+      "leader_height_m": 6.6438,
+      "diameter_near_collar_mm": 124.054,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 35,
+      "max_nurse_axis_error_mm": 0.007328,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 228,
+      "leader_height_m": 6.641,
+      "diameter_near_collar_mm": 145.56,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008153,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 249,
+      "leader_height_m": 6.6494,
+      "diameter_near_collar_mm": 208.697,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.008881,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 257,
+      "leader_height_m": 6.6602,
+      "diameter_near_collar_mm": 227.163,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009094,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 275,
+      "leader_height_m": 6.66,
+      "diameter_near_collar_mm": 227.163,
+      "active_nurse_laterals": 5,
+      "touching_trunk": 5,
+      "nurse_subaxes": 40,
+      "max_nurse_axis_error_mm": 0.009584,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 301,
+      "leader_height_m": 6.6572,
+      "diameter_near_collar_mm": 227.16,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 325,
+      "leader_height_m": 6.6469,
+      "diameter_near_collar_mm": 271.628,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 344,
+      "leader_height_m": 6.6493,
+      "diameter_near_collar_mm": 309.855,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 359,
+      "leader_height_m": 6.64,
+      "diameter_near_collar_mm": 370.487,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 376,
+      "leader_height_m": 6.67,
+      "diameter_near_collar_mm": 370.494,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 440,
+      "leader_height_m": 6.6546,
+      "diameter_near_collar_mm": 370.492,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    },
+    {
+      "frame": 625,
+      "leader_height_m": 6.6596,
+      "diameter_near_collar_mm": 370.491,
+      "active_nurse_laterals": 0,
+      "touching_trunk": 0,
+      "nurse_subaxes": 0,
+      "max_nurse_axis_error_mm": 0.0,
+      "nurse_gaps_mm": []
+    }
+  ],
+  "contact": [
+    {
+      "frame": 1,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 32,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 49,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 79,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 94,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 109,
+      "active": 1,
+      "triangle_intersections": 0,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 0,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 115,
+      "active": 3,
+      "triangle_intersections": 1,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 1,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 122,
+      "active": 3,
+      "triangle_intersections": 2,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 2,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 128,
+      "active": 3,
+      "triangle_intersections": 2,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 2,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 132,
+      "active": 3,
+      "triangle_intersections": 2,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 2,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 135,
+      "active": 3,
+      "triangle_intersections": 2,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 2,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 138,
+      "active": 5,
+      "triangle_intersections": 4,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 141,
+      "active": 5,
+      "triangle_intersections": 4,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 146,
+      "active": 5,
+      "triangle_intersections": 4,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 149,
+      "active": 6,
+      "triangle_intersections": 4,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 175,
+      "active": 6,
+      "triangle_intersections": 4,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 195,
+      "active": 6,
+      "triangle_intersections": 4,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 199,
+      "active": 6,
+      "triangle_intersections": 4,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 4,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 202,
+      "active": 10,
+      "triangle_intersections": 9,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 6,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 204,
+      "active": 10,
+      "triangle_intersections": 9,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 6,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 207,
+      "active": 10,
+      "triangle_intersections": 9,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 6,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 210,
+      "active": 23,
+      "triangle_intersections": 22,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 214,
+      "active": 23,
+      "triangle_intersections": 22,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 217,
+      "active": 49,
+      "triangle_intersections": 47,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 221,
+      "active": 49,
+      "triangle_intersections": 47,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 225,
+      "active": 84,
+      "triangle_intersections": 83,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 228,
+      "active": 84,
+      "triangle_intersections": 83,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 237,
+      "active": 132,
+      "triangle_intersections": 131,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 239,
+      "active": 132,
+      "triangle_intersections": 131,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 245,
+      "active": 266,
+      "triangle_intersections": 261,
+      "buried_or_shared": 4,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 0,
+      "laterals_checked": 0,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": []
+    },
+    {
+      "frame": 249,
+      "active": 266,
+      "triangle_intersections": 263,
+      "buried_or_shared": 2,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 1,
+      "laterals_checked": 1,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": [
+        0.920765,
+        0.567754,
+        4.434537
+      ]
+    },
+    {
+      "frame": 257,
+      "active": 389,
+      "triangle_intersections": 388,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 4,
+      "laterals_checked": 4,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": [
+        -0.729172,
+        -0.96091,
+        5.419931
+      ]
+    },
+    {
+      "frame": 280,
+      "active": 389,
+      "triangle_intersections": 388,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 4,
+      "laterals_checked": 4,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": [
+        -0.703196,
+        -0.951614,
+        5.442387
+      ]
+    },
+    {
+      "frame": 301,
+      "active": 389,
+      "triangle_intersections": 388,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 4,
+      "laterals_checked": 4,
+      "side_axes_checked": 0,
+      "maximum_lateral_centroid_error_mm": 0,
+      "west_projected_tip_m": [
+        -0.76551,
+        -0.965441,
+        5.435121
+      ]
+    },
+    {
+      "frame": 310,
+      "active": 439,
+      "triangle_intersections": 437,
+      "buried_or_shared": 1,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 8,
+      "laterals_checked": 8,
+      "side_axes_checked": 11,
+      "maximum_lateral_centroid_error_mm": 0.076625,
+      "west_projected_tip_m": [
+        -1.35703,
+        -1.827271,
+        5.597511
+      ]
+    },
+    {
+      "frame": 315,
+      "active": 639,
+      "triangle_intersections": 638,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 11,
+      "laterals_checked": 11,
+      "side_axes_checked": 43,
+      "maximum_lateral_centroid_error_mm": 0.096597,
+      "west_projected_tip_m": [
+        -1.62255,
+        -2.257552,
+        5.281522
+      ]
+    },
+    {
+      "frame": 324,
+      "active": 639,
+      "triangle_intersections": 638,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 207,
+      "maximum_lateral_centroid_error_mm": 0.0956,
+      "west_projected_tip_m": [
+        -2.033601,
+        -2.735248,
+        4.950214
+      ]
+    },
+    {
+      "frame": 341,
+      "active": 1063,
+      "triangle_intersections": 1050,
+      "buried_or_shared": 12,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 817,
+      "maximum_lateral_centroid_error_mm": 0.099368,
+      "west_projected_tip_m": [
+        -1.997697,
+        -2.691676,
+        4.972321
+      ]
+    },
+    {
+      "frame": 359,
+      "active": 1297,
+      "triangle_intersections": 1296,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.100657,
+      "west_projected_tip_m": [
+        -1.978077,
+        -2.652326,
+        5.001759
+      ]
+    },
+    {
+      "frame": 367,
+      "active": 1359,
+      "triangle_intersections": 1356,
+      "buried_or_shared": 2,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.102409,
+      "west_projected_tip_m": [
+        -1.93843,
+        -2.612355,
+        5.014629
+      ]
+    },
+    {
+      "frame": 376,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.100914,
+      "west_projected_tip_m": [
+        -1.948028,
+        -2.620834,
+        5.016227
+      ]
+    },
+    {
+      "frame": 385,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.097332,
+      "west_projected_tip_m": [
+        -1.969189,
+        -2.661456,
+        5.001688
+      ]
+    },
+    {
+      "frame": 440,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.099915,
+      "west_projected_tip_m": [
+        -1.890253,
+        -2.621665,
+        5.014788
+      ]
+    },
+    {
+      "frame": 461,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.098439,
+      "west_projected_tip_m": [
+        -1.922072,
+        -2.645965,
+        5.005128
+      ]
+    },
+    {
+      "frame": 514,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.097678,
+      "west_projected_tip_m": [
+        -2.025786,
+        -2.715642,
+        4.960837
+      ]
+    },
+    {
+      "frame": 580,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.097354,
+      "west_projected_tip_m": [
+        -1.949708,
+        -2.673115,
+        4.987253
+      ]
+    },
+    {
+      "frame": 625,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.101185,
+      "west_projected_tip_m": [
+        -1.90344,
+        -2.599764,
+        5.041494
+      ]
+    },
+    {
+      "frame": 681,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.10309,
+      "west_projected_tip_m": [
+        -1.947272,
+        -2.609237,
+        5.023466
+      ]
+    },
+    {
+      "frame": 760,
+      "active": 1503,
+      "triangle_intersections": 1502,
+      "buried_or_shared": 0,
+      "gaps_mm": [],
+      "primary_intersections": 8,
+      "laterals_contact": 12,
+      "laterals_checked": 12,
+      "side_axes_checked": 954,
+      "maximum_lateral_centroid_error_mm": 0.09862,
+      "west_projected_tip_m": [
+        -2.003587,
+        -2.696417,
+        4.977591
+      ]
+    }
+  ],
+  "season": [
+    {
+      "frame": 1,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 25,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.51409,
+        0.83658,
+        0.46424,
+        0.09684
+      ],
+      "tracked_ltrb": [
+        0.41202,
+        0.22911,
+        0.40582,
+        0.20308
+      ]
+    },
+    {
+      "frame": 7,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 33,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.50925,
+        0.82201,
+        0.45581,
+        0.09684
+      ],
+      "tracked_ltrb": [
+        0.37532,
+        0.13071,
+        0.34002,
+        0.20077
+      ]
+    },
+    {
+      "frame": 15,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 45,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.50069,
+        0.80361,
+        0.43914,
+        0.09683
+      ],
+      "tracked_ltrb": [
+        0.32709,
+        0.07975,
+        0.23699,
+        0.19289
+      ]
+    },
+    {
+      "frame": 25,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 64,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.49993,
+        0.78065,
+        0.43613,
+        0.09682
+      ],
+      "tracked_ltrb": [
+        0.35433,
+        0.08964,
+        0.26745,
+        0.18154
+      ]
+    },
+    {
+      "frame": 32,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 79,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.49987,
+        0.76463,
+        0.43439,
+        0.09682
+      ],
+      "tracked_ltrb": [
+        0.37377,
+        0.1139,
+        0.29006,
+        0.17496
+      ]
+    },
+    {
+      "frame": 42,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 102,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.49057,
+        0.74165,
+        0.4161,
+        0.09413
+      ],
+      "tracked_ltrb": [
+        0.35572,
+        0.14463,
+        0.2481,
+        0.16712
+      ]
+    },
+    {
+      "frame": 49,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 104,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.48625,
+        0.7254,
+        0.42443,
+        0.09215
+      ],
+      "tracked_ltrb": [
+        0.35386,
+        0.15526,
+        0.30536,
+        0.15644
+      ]
+    },
+    {
+      "frame": 57,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 66,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.48066,
+        0.72856,
+        0.42582,
+        0.09291
+      ],
+      "tracked_ltrb": [
+        0.33252,
+        0.16787,
+        0.31066,
+        0.15731
+      ]
+    },
+    {
+      "frame": 77,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 0,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.49484,
+        0.72842,
+        0.43584,
+        0.09681
+      ],
+      "tracked_ltrb": [
+        0.38662,
+        0.16733,
+        0.34892,
+        0.16546
+      ]
+    },
+    {
+      "frame": 94,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 17,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.49766,
+        0.72858,
+        0.43584,
+        0.09681
+      ],
+      "tracked_ltrb": [
+        0.39739,
+        0.16793,
+        0.34889,
+        0.16545
+      ]
+    },
+    {
+      "frame": 109,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 172,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.48349,
+        0.6314,
+        0.41615,
+        0.09676
+      ],
+      "tracked_ltrb": [
+        0.383,
+        0.08882,
+        0.33987,
+        0.15803
+      ]
+    },
+    {
+      "frame": 114,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 233,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.473,
+        0.59962,
+        0.40537,
+        0.09675
+      ],
+      "tracked_ltrb": [
+        0.36305,
+        0.07471,
+        0.32835,
+        0.15238
+      ]
+    },
+    {
+      "frame": 128,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 426,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.42843,
+        0.51877,
+        0.3962,
+        0.0967
+      ],
+      "tracked_ltrb": [
+        0.29554,
+        0.1022,
+        0.35557,
+        0.13097
+      ]
+    },
+    {
+      "frame": 143,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 712,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.41541,
+        0.41848,
+        0.37767,
+        0.09226
+      ],
+      "tracked_ltrb": [
+        0.31825,
+        0.13153,
+        0.36613,
+        0.12286
+      ]
+    },
+    {
+      "frame": 149,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 782,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.41251,
+        0.36304,
+        0.34672,
+        0.09058
+      ],
+      "tracked_ltrb": [
+        0.32944,
+        0.12023,
+        0.33652,
+        0.1224
+      ]
+    },
+    {
+      "frame": 157,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 662,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.40547,
+        0.36501,
+        0.37032,
+        0.08972
+      ],
+      "tracked_ltrb": [
+        0.31967,
+        0.12312,
+        0.36925,
+        0.12105
+      ]
+    },
+    {
+      "frame": 171,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 0,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.4162,
+        0.3642,
+        0.37348,
+        0.09657
+      ],
+      "tracked_ltrb": [
+        0.33456,
+        0.12198,
+        0.37363,
+        0.12821
+      ]
+    },
+    {
+      "frame": 182,
+      "clusters": 38,
+      "flowers": 143,
+      "leaf_instances": 0,
+      "buds": 49,
+      "petals": 0,
+      "whole_ltrb": [
+        0.4165,
+        0.36558,
+        0.37216,
+        0.09657
+      ],
+      "tracked_ltrb": [
+        0.33498,
+        0.12389,
+        0.37181,
+        0.12821
+      ]
+    },
+    {
+      "frame": 195,
+      "clusters": 49,
+      "flowers": 186,
+      "leaf_instances": 0,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.41498,
+        0.36652,
+        0.37222,
+        0.09657
+      ],
+      "tracked_ltrb": [
+        0.33287,
+        0.1252,
+        0.37189,
+        0.12821
+      ]
+    },
+    {
+      "frame": 209,
+      "clusters": 15,
+      "flowers": 58,
+      "leaf_instances": 1131,
+      "buds": 0,
+      "petals": 27,
+      "whole_ltrb": [
+        0.39347,
+        0.24594,
+        0.35859,
+        0.09643
+      ],
+      "tracked_ltrb": [
+        0.33243,
+        0.13499,
+        0.38341,
+        0.11046
+      ]
+    },
+    {
+      "frame": 225,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 1973,
+      "buds": 0,
+      "petals": 30,
+      "whole_ltrb": [
+        0.3575,
+        0.18977,
+        0.32947,
+        0.09499
+      ],
+      "tracked_ltrb": [
+        0.30221,
+        0.12784,
+        0.36169,
+        0.10432
+      ]
+    },
+    {
+      "frame": 233,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 3405,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.35379,
+        0.17061,
+        0.29943,
+        0.09404
+      ],
+      "tracked_ltrb": [
+        0.29852,
+        0.1112,
+        0.33156,
+        0.10444
+      ]
+    },
+    {
+      "frame": 242,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 5301,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.33634,
+        0.16125,
+        0.29067,
+        0.0931
+      ],
+      "tracked_ltrb": [
+        0.28647,
+        0.12763,
+        0.32729,
+        0.10021
+      ]
+    },
+    {
+      "frame": 257,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 7126,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.30116,
+        0.13586,
+        0.21078,
+        0.0831
+      ],
+      "tracked_ltrb": [
+        0.26636,
+        0.12927,
+        0.24281,
+        0.08528
+      ]
+    },
+    {
+      "frame": 281,
+      "clusters": 92,
+      "flowers": 275,
+      "leaf_instances": 0,
+      "buds": 3049,
+      "petals": 0,
+      "whole_ltrb": [
+        0.30568,
+        0.13623,
+        0.21181,
+        0.09125
+      ],
+      "tracked_ltrb": [
+        0.27091,
+        0.12964,
+        0.24384,
+        0.09348
+      ]
+    },
+    {
+      "frame": 301,
+      "clusters": 3049,
+      "flowers": 9301,
+      "leaf_instances": 10,
+      "buds": 0,
+      "petals": 14,
+      "whole_ltrb": [
+        0.28868,
+        0.13531,
+        0.21286,
+        0.09125
+      ],
+      "tracked_ltrb": [
+        0.25382,
+        0.12871,
+        0.24491,
+        0.09348
+      ]
+    },
+    {
+      "frame": 315,
+      "clusters": 1492,
+      "flowers": 4520,
+      "leaf_instances": 8604,
+      "buds": 0,
+      "petals": 2613,
+      "whole_ltrb": [
+        0.19726,
+        0.11972,
+        0.18252,
+        0.08429
+      ],
+      "tracked_ltrb": [
+        0.18541,
+        0.11905,
+        0.194,
+        0.08451
+      ]
+    },
+    {
+      "frame": 329,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 16723,
+      "buds": 0,
+      "petals": 4555,
+      "whole_ltrb": [
+        0.09773,
+        0.11343,
+        0.11151,
+        0.08217
+      ],
+      "tracked_ltrb": [
+        0.09686,
+        0.11342,
+        0.11236,
+        0.08216
+      ]
+    },
+    {
+      "frame": 341,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 25981,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.07122,
+        0.11505,
+        0.07587,
+        0.08763
+      ],
+      "tracked_ltrb": [
+        0.07087,
+        0.11504,
+        0.07621,
+        0.08762
+      ]
+    },
+    {
+      "frame": 354,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 38711,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.05833,
+        0.11389,
+        0.06786,
+        0.07403
+      ],
+      "tracked_ltrb": [
+        0.05823,
+        0.11389,
+        0.06795,
+        0.07403
+      ]
+    },
+    {
+      "frame": 372,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 30696,
+      "buds": 4215,
+      "petals": 0,
+      "whole_ltrb": [
+        0.08889,
+        0.11683,
+        0.10101,
+        0.07163
+      ],
+      "tracked_ltrb": [
+        0.08888,
+        0.11682,
+        0.10101,
+        0.07162
+      ]
+    },
+    {
+      "frame": 385,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 0,
+      "buds": 24295,
+      "petals": 0,
+      "whole_ltrb": [
+        0.07773,
+        0.11489,
+        0.11238,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.07773,
+        0.11489,
+        0.11238,
+        0.08697
+      ]
+    },
+    {
+      "frame": 421,
+      "clusters": 24359,
+      "flowers": 72053,
+      "leaf_instances": 0,
+      "buds": 10668,
+      "petals": 0,
+      "whole_ltrb": [
+        0.07899,
+        0.11657,
+        0.09376,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.07898,
+        0.11656,
+        0.09375,
+        0.08697
+      ]
+    },
+    {
+      "frame": 440,
+      "clusters": 24359,
+      "flowers": 72053,
+      "leaf_instances": 599,
+      "buds": 0,
+      "petals": 464,
+      "whole_ltrb": [
+        0.08662,
+        0.11465,
+        0.07953,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.08662,
+        0.11464,
+        0.07952,
+        0.08697
+      ]
+    },
+    {
+      "frame": 461,
+      "clusters": 20735,
+      "flowers": 61377,
+      "leaf_instances": 44048,
+      "buds": 0,
+      "petals": 13614,
+      "whole_ltrb": [
+        0.08263,
+        0.11617,
+        0.09543,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.08262,
+        0.11616,
+        0.09543,
+        0.08697
+      ]
+    },
+    {
+      "frame": 481,
+      "clusters": 44,
+      "flowers": 128,
+      "leaf_instances": 44493,
+      "buds": 0,
+      "petals": 13887,
+      "whole_ltrb": [
+        0.05531,
+        0.11404,
+        0.08013,
+        0.07299
+      ],
+      "tracked_ltrb": [
+        0.05531,
+        0.11403,
+        0.08012,
+        0.07298
+      ]
+    },
+    {
+      "frame": 514,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 44493,
+      "buds": 0,
+      "petals": 2358,
+      "whole_ltrb": [
+        0.05188,
+        0.1137,
+        0.07231,
+        0.07938
+      ],
+      "tracked_ltrb": [
+        0.05187,
+        0.11369,
+        0.0723,
+        0.07937
+      ]
+    },
+    {
+      "frame": 557,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 44493,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.04083,
+        0.1143,
+        0.08587,
+        0.07355
+      ],
+      "tracked_ltrb": [
+        0.04082,
+        0.1143,
+        0.08587,
+        0.07355
+      ]
+    },
+    {
+      "frame": 580,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 44230,
+      "buds": 0,
+      "petals": 0,
+      "whole_ltrb": [
+        0.07599,
+        0.11091,
+        0.08783,
+        0.07189
+      ],
+      "tracked_ltrb": [
+        0.07598,
+        0.1109,
+        0.08782,
+        0.07188
+      ]
+    },
+    {
+      "frame": 598,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 32216,
+      "buds": 4442,
+      "petals": 0,
+      "whole_ltrb": [
+        0.09525,
+        0.11668,
+        0.09373,
+        0.07135
+      ],
+      "tracked_ltrb": [
+        0.09524,
+        0.11667,
+        0.09372,
+        0.07135
+      ]
+    },
+    {
+      "frame": 625,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 0,
+      "buds": 24359,
+      "petals": 0,
+      "whole_ltrb": [
+        0.09119,
+        0.11558,
+        0.09962,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.09119,
+        0.11557,
+        0.09961,
+        0.08697
+      ]
+    },
+    {
+      "frame": 681,
+      "clusters": 24359,
+      "flowers": 72053,
+      "leaf_instances": 599,
+      "buds": 0,
+      "petals": 464,
+      "whole_ltrb": [
+        0.07937,
+        0.11678,
+        0.08863,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.07936,
+        0.11677,
+        0.08863,
+        0.08697
+      ]
+    },
+    {
+      "frame": 703,
+      "clusters": 19534,
+      "flowers": 57851,
+      "leaf_instances": 44276,
+      "buds": 0,
+      "petals": 13736,
+      "whole_ltrb": [
+        0.08052,
+        0.11476,
+        0.09311,
+        0.08698
+      ],
+      "tracked_ltrb": [
+        0.08052,
+        0.11476,
+        0.0931,
+        0.08697
+      ]
+    },
+    {
+      "frame": 760,
+      "clusters": 0,
+      "flowers": 0,
+      "leaf_instances": 44493,
+      "buds": 0,
+      "petals": 315,
+      "whole_ltrb": [
+        0.0553,
+        0.11378,
+        0.06982,
+        0.0839
+      ],
+      "tracked_ltrb": [
+        0.05529,
+        0.11377,
+        0.06982,
+        0.0839
+      ]
+    }
+  ],
+  "whole_min_margin": 0.04083,
+  "tracking_min_margin": 0.04082,
+  "prior_structure": {
+    "native_source_members": 1503,
+    "keys": 6286,
+    "keyed_positions": 455898,
+    "source_layout_sha256": "1f77bd7a2623f99fe10074a84b2388cd0e44c323472ed34fdd786ad5efe528fd",
+    "unchanged_1494_members_sha256": "60a96b665edcb8f6aa6f180b07e25d54dbefad3c3705a33243543ec092c569d7",
+    "profile_cameras": {
+      "360": [
+        640,
+        [
+          14.563446998596191,
+          -7.980443477630615,
+          7.585405349731445
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.5985576923076923,
+        66
+      ],
+      "390": [
+        844,
+        [
+          14.635178565979004,
+          -7.745254039764404,
+          7.690479278564453
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.4917061611374407,
+        66
+      ],
+      "430": [
+        932,
+        [
+          14.635687828063965,
+          -7.743586540222168,
+          7.691224575042725
+        ],
+        [
+          1.2915436029434204,
+          4.923992946714861e-08,
+          1.1519170999526978
+        ],
+        6.639999866485596,
+        0.49094860790139755,
+        66
+      ]
+    },
+    "dormant_pairs": 194,
+    "diverging_duplicate_rings": []
+  },
+  "pith_radius_comparison": {
+    "rings_compared": 896,
+    "max_pith_delta_mm": 12.971121683381496
+  },
+  "mature_pith_max_delta_mm": 0.00015925585709867458,
+  "limits": "Counts are scene instances, not visible pixels. Comparison of original pith coordinates is before wind, smoothing and bark modifiers. Two juvenile B01 shoulder seats move axially into the trunk. Contacts are sampled, not an all-subframe or watertight guarantee. Parent-surface intersections, embedded tissue and ring offsets are distinct tests. Boxes include drifting material. They exclude point-collapsed axes below 10 micrometres, studio floor and grasses. The close profile view is deliberately cropped; no live-device or app test."
+}

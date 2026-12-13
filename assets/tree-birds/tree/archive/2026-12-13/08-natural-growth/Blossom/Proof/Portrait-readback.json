@@ -1,0 +1,47 @@
+{
+  "sha256": {
+    "Yoshino-First-Branches-Profile.blend": "06aefcaa22fa25a6d933b529acb07b85d8cb51c6468599f0c42a0483afd45793",
+    "Yoshino-Wind-Profile.blend": "e6f9c998fe5c83b4982f7cb1e275a549159e732e1c7eb480f71f34fb36255e6d",
+    "Yoshino-First-Branches.blend": "70028959501e7109cd0474b94b11759da742dc2a41786fe055ca366b582455ef"
+  },
+  "unchanged_layout": {
+    "ground_mesh_and_placement_sha256": "a76e64d595391a8cc048c07df43528f201058e6ba335ba00c6eff11b6a7e823e",
+    "size": [
+      780,
+      1688,
+      50
+    ],
+    "verge_source": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+    "ground_position": [
+      0.0,
+      0.0,
+      0.02288658730685711
+    ],
+    "ground_scale": [
+      0.49170616269111633,
+      0.49170616269111633,
+      0.49170616269111633
+    ],
+    "labels": 20,
+    "native_camera": "Profile | 390 \u00d7 844",
+    "camera_position": [
+      14.635178565979004,
+      -7.745254039764404,
+      7.690479278564453
+    ],
+    "camera_angle": [
+      1.2915436029434204,
+      4.923992946714861e-08,
+      1.1519170999526978
+    ],
+    "ortho_scale": 6.639999866485596,
+    "external_libraries": 0
+  },
+  "shared_geometry": {
+    "objects": 1533,
+    "keys": 8214,
+    "positions": 4587580,
+    "shape_action_station_sha256": "770b7b0668f6bee4d476f3ac16c77d32b164b33053d75b3dd36820ef368c0f81"
+  },
+  "scope": "Studio and portrait share wood and organ shape-key positions, key-time tracks and principal organ attributes. Ground topology, material assignments, placement, camera and label count match the former portrait. This is static portrait composition, not a mobile runtime."
+}
