@@ -1,0 +1,1349 @@
+{
+  "blender": "4.3.2",
+  "opened": "Magnolia-Orchard.blend",
+  "sha256": "acbb7f048ce68231a1be3ca9f65e6431f0b59035aa6221495b109e8a9a2bc992",
+  "previousNativeSHA256": "a40471a6f9c77060ebdbb309f8ce0b28981d81c4f4ee2162ce9adfa77e67cffc",
+  "previousCommit": "0bdd2085697cd06e14362d120a20db9c0e9fc4ce",
+  "linkedLibraries": 0,
+  "packed": {
+    "grass_ground_diff_2k.jpg": "4272bddc71a7fa659d1deeb13a9df8c42e68a5ac8cde7523187e4a081e028258",
+    "grass_ground_disp_1k.jpg": "7363f35a24809de03f965ca6afaf1786722473c5155b16548cd3f04ea25b3a95",
+    "japanese_camphor_bark_diff_1k.jpg": "100c1c052c9b0305c4d95bcb845a2bdc44cd261946aac16146319e2f5fcb4fbc",
+    "japanese_camphor_bark_disp_1k.jpg": "3eb5173523127128178947e9b9d10e466f5d6d0fc8876aeb2ec4e7bdfc771a8e",
+    "japanese_hackberry_bark_diff_1k.jpg": "7fe83e97d403417c736af39f5b7713d0d887d2f985ec9078054579b402040540",
+    "japanese_hackberry_bark_disp_1k.jpg": "c604aad7eb167babb35eb06d62ff6e5f315717ea32ef4de5784645108b8f88a8",
+    "meadow_2_2k.hdr": "18155b1114a567d3abcae29a89a4e8c12cb56fcda1edbb107fa79137f9a673f2"
+  },
+  "profileCamera": {
+    "name": "Mirror \u2022 752 \u00d7 1482",
+    "location": [
+      -2.2838399410247803,
+      -22.61870002746582,
+      11.818096160888672
+    ],
+    "euler": [
+      1.2915436029434204,
+      -0.0,
+      0.0
+    ],
+    "ortho": 12.297447204589844
+  },
+  "scenes": {
+    "01 \u2022 Magnolia | Orchard": 1054,
+    "02 \u2022 Earlier spring | Original": 611,
+    "03 \u2022 Editable organ library": 39,
+    "04 \u2022 Anuxeve | Light-trained form": 1039
+  },
+  "evaluatedInstances": {
+    "01 \u2022 Magnolia | Orchard": {
+      "1": {
+        "Blade": 8
+      },
+      "31": {
+        "Blade": 123
+      },
+      "71": {
+        "Blade": 3501
+      },
+      "111": {
+        "Blade": 16407
+      },
+      "151": {
+        "Blade": 28066
+      },
+      "191": {
+        "Blade": 36717
+      },
+      "231": {
+        "Blade": 45624,
+        "Bud": 7313
+      },
+      "338": {
+        "Blade": 37026,
+        "Bud": 7313
+      },
+      "399": {
+        "Blade": 86,
+        "Bud": 7313
+      },
+      "414": {
+        "Bud": 7313
+      },
+      "471": {
+        "Cup": 2656,
+        "Bud": 6487
+      },
+      "485": {
+        "Cup": 7124,
+        "Bud": 2038,
+        "Falling": 9,
+        "Field": 69
+      },
+      "492": {
+        "Cup": 7288,
+        "Bud": 30,
+        "Falling": 85,
+        "Field": 253
+      },
+      "512": {
+        "Cup": 2597,
+        "Falling": 497,
+        "Field": 743
+      },
+      "530": {
+        "Bud": 7313,
+        "Falling": 183,
+        "Blade": 5454,
+        "Field": 161
+      },
+      "551": {
+        "Blade": 45624,
+        "Bud": 7313
+      },
+      "596": {
+        "Blade": 45624,
+        "Bud": 7313
+      },
+      "704": {
+        "Blade": 35848,
+        "Bud": 7313
+      },
+      "714": {
+        "Blade": 23712,
+        "Bud": 7313
+      },
+      "764": {
+        "Blade": 86,
+        "Bud": 7313
+      },
+      "779": {
+        "Bud": 7313
+      },
+      "857": {
+        "Cup": 7288,
+        "Bud": 30,
+        "Falling": 85,
+        "Field": 253
+      },
+      "915": {
+        "Blade": 45624,
+        "Bud": 7313
+      },
+      "961": {
+        "Blade": 45624,
+        "Bud": 7313
+      }
+    },
+    "04 \u2022 Anuxeve | Light-trained form": {
+      "1": {
+        "Blade": 8
+      },
+      "31": {
+        "Blade": 121
+      },
+      "71": {
+        "Blade": 1621
+      },
+      "111": {
+        "Blade": 9128
+      },
+      "151": {
+        "Blade": 18032
+      },
+      "191": {
+        "Blade": 23527
+      },
+      "231": {
+        "Blade": 29570,
+        "Bud": 3425
+      },
+      "338": {
+        "Blade": 23973,
+        "Bud": 3425
+      },
+      "399": {
+        "Blade": 60,
+        "Bud": 3425
+      },
+      "414": {
+        "Bud": 3425
+      },
+      "471": {
+        "Cup": 1127,
+        "Bud": 3129
+      },
+      "485": {
+        "Cup": 3266,
+        "Bud": 1013,
+        "P": 9
+      },
+      "492": {
+        "Cup": 3403,
+        "Bud": 30,
+        "P": 85
+      },
+      "512": {
+        "Cup": 1250,
+        "P": 497
+      },
+      "530": {
+        "Bud": 3425,
+        "P": 183,
+        "Blade": 1609
+      },
+      "551": {
+        "Blade": 29570,
+        "Bud": 3425
+      },
+      "596": {
+        "Blade": 29570,
+        "Bud": 3425
+      },
+      "704": {
+        "Blade": 23254,
+        "Bud": 3425
+      },
+      "714": {
+        "Blade": 15243,
+        "Bud": 3425
+      },
+      "764": {
+        "Blade": 60,
+        "Bud": 3425
+      },
+      "779": {
+        "Bud": 3425
+      },
+      "857": {
+        "Cup": 3403,
+        "Bud": 30,
+        "P": 85
+      },
+      "915": {
+        "Blade": 29570,
+        "Bud": 3425
+      },
+      "961": {
+        "Blade": 29570,
+        "Bud": 3425
+      }
+    }
+  },
+  "winterMaxLeafOriginM": {
+    "01 \u2022 Magnolia | Orchard": {
+      "399": 0.016,
+      "764": 0.016
+    },
+    "04 \u2022 Anuxeve | Light-trained form": {
+      "399": 0.0,
+      "764": 0.0
+    }
+  },
+  "controlGeometry": {
+    "01 \u2022 Magnolia | Orchard": {
+      "1": {
+        "axes": 1,
+        "tipHeightM": 0.54273,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 8,
+        "maxLeafOffsetMm": 3e-06
+      },
+      "6": {
+        "axes": 3,
+        "tipHeightM": 0.90914,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 1.7e-05
+      },
+      "11": {
+        "axes": 3,
+        "tipHeightM": 1.46162,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.3e-05
+      },
+      "16": {
+        "axes": 4,
+        "tipHeightM": 2.11459,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 6.3e-05
+      },
+      "21": {
+        "axes": 4,
+        "tipHeightM": 2.76757,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 4.9e-05
+      },
+      "26": {
+        "axes": 8,
+        "tipHeightM": 3.4727,
+        "maxWoodOffsetMm": 3.1e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000218
+      },
+      "31": {
+        "axes": 8,
+        "tipHeightM": 4.17783,
+        "maxWoodOffsetMm": 1.4e-05,
+        "eligibleLeaves": 121,
+        "maxLeafOffsetMm": 0.000123
+      },
+      "36": {
+        "axes": 12,
+        "tipHeightM": 4.71103,
+        "maxWoodOffsetMm": 9.1e-05,
+        "eligibleLeaves": 177,
+        "maxLeafOffsetMm": 0.000364
+      },
+      "41": {
+        "axes": 12,
+        "tipHeightM": 5.24423,
+        "maxWoodOffsetMm": 2.9e-05,
+        "eligibleLeaves": 173,
+        "maxLeafOffsetMm": 0.000155
+      },
+      "46": {
+        "axes": 20,
+        "tipHeightM": 5.43295,
+        "maxWoodOffsetMm": 0.000196,
+        "eligibleLeaves": 345,
+        "maxLeafOffsetMm": 0.000494
+      },
+      "51": {
+        "axes": 20,
+        "tipHeightM": 5.62167,
+        "maxWoodOffsetMm": 4.6e-05,
+        "eligibleLeaves": 343,
+        "maxLeafOffsetMm": 0.000241
+      },
+      "56": {
+        "axes": 38,
+        "tipHeightM": 5.73385,
+        "maxWoodOffsetMm": 0.000256,
+        "eligibleLeaves": 705,
+        "maxLeafOffsetMm": 0.000597
+      },
+      "61": {
+        "axes": 38,
+        "tipHeightM": 6.08723,
+        "maxWoodOffsetMm": 8.4e-05,
+        "eligibleLeaves": 702,
+        "maxLeafOffsetMm": 0.000283
+      },
+      "66": {
+        "axes": 57,
+        "tipHeightM": 6.41337,
+        "maxWoodOffsetMm": 0.000247,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.000612
+      },
+      "71": {
+        "axes": 57,
+        "tipHeightM": 6.87654,
+        "maxWoodOffsetMm": 7.8e-05,
+        "eligibleLeaves": 1317,
+        "maxLeafOffsetMm": 0.000275
+      },
+      "76": {
+        "axes": 96,
+        "tipHeightM": 7.04247,
+        "maxWoodOffsetMm": 0.00031,
+        "eligibleLeaves": 2239,
+        "maxLeafOffsetMm": 0.000622
+      },
+      "81": {
+        "axes": 96,
+        "tipHeightM": 7.20915,
+        "maxWoodOffsetMm": 9.2e-05,
+        "eligibleLeaves": 2228,
+        "maxLeafOffsetMm": 0.000302
+      },
+      "86": {
+        "axes": 155,
+        "tipHeightM": 7.29076,
+        "maxWoodOffsetMm": 0.000253,
+        "eligibleLeaves": 3408,
+        "maxLeafOffsetMm": 0.000676
+      },
+      "91": {
+        "axes": 155,
+        "tipHeightM": 7.37238,
+        "maxWoodOffsetMm": 0.000111,
+        "eligibleLeaves": 3384,
+        "maxLeafOffsetMm": 0.000298
+      },
+      "96": {
+        "axes": 229,
+        "tipHeightM": 7.37703,
+        "maxWoodOffsetMm": 0.000389,
+        "eligibleLeaves": 5021,
+        "maxLeafOffsetMm": 0.000651
+      },
+      "101": {
+        "axes": 229,
+        "tipHeightM": 7.62462,
+        "maxWoodOffsetMm": 0.00015,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000301
+      },
+      "106": {
+        "axes": 319,
+        "tipHeightM": 7.86014,
+        "maxWoodOffsetMm": 0.000419,
+        "eligibleLeaves": 6621,
+        "maxLeafOffsetMm": 0.0006
+      },
+      "111": {
+        "axes": 319,
+        "tipHeightM": 8.09567,
+        "maxWoodOffsetMm": 0.000173,
+        "eligibleLeaves": 6558,
+        "maxLeafOffsetMm": 0.000301
+      },
+      "116": {
+        "axes": 423,
+        "tipHeightM": 8.10913,
+        "maxWoodOffsetMm": 0.000502,
+        "eligibleLeaves": 8579,
+        "maxLeafOffsetMm": 0.000729
+      },
+      "121": {
+        "axes": 423,
+        "tipHeightM": 8.12259,
+        "maxWoodOffsetMm": 0.000152,
+        "eligibleLeaves": 8522,
+        "maxLeafOffsetMm": 0.000312
+      },
+      "126": {
+        "axes": 500,
+        "tipHeightM": 8.1265,
+        "maxWoodOffsetMm": 0.000498,
+        "eligibleLeaves": 10485,
+        "maxLeafOffsetMm": 0.000633
+      },
+      "131": {
+        "axes": 500,
+        "tipHeightM": 8.13041,
+        "maxWoodOffsetMm": 0.000188,
+        "eligibleLeaves": 10399,
+        "maxLeafOffsetMm": 0.000323
+      },
+      "136": {
+        "axes": 579,
+        "tipHeightM": 8.34468,
+        "maxWoodOffsetMm": 0.000392,
+        "eligibleLeaves": 12031,
+        "maxLeafOffsetMm": 0.000723
+      },
+      "141": {
+        "axes": 579,
+        "tipHeightM": 8.57842,
+        "maxWoodOffsetMm": 0.000179,
+        "eligibleLeaves": 11948,
+        "maxLeafOffsetMm": 0.001082
+      },
+      "146": {
+        "axes": 632,
+        "tipHeightM": 8.61523,
+        "maxWoodOffsetMm": 0.00038,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.0007
+      },
+      "151": {
+        "axes": 632,
+        "tipHeightM": 8.65204,
+        "maxWoodOffsetMm": 0.000191,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001148
+      },
+      "156": {
+        "axes": 669,
+        "tipHeightM": 8.66517,
+        "maxWoodOffsetMm": 0.00043,
+        "eligibleLeaves": 14770,
+        "maxLeafOffsetMm": 0.000885
+      },
+      "161": {
+        "axes": 669,
+        "tipHeightM": 8.6783,
+        "maxWoodOffsetMm": 0.000182,
+        "eligibleLeaves": 14706,
+        "maxLeafOffsetMm": 0.000404
+      },
+      "166": {
+        "axes": 707,
+        "tipHeightM": 8.73007,
+        "maxWoodOffsetMm": 0.000408,
+        "eligibleLeaves": 15946,
+        "maxLeafOffsetMm": 0.001264
+      },
+      "171": {
+        "axes": 707,
+        "tipHeightM": 8.85396,
+        "maxWoodOffsetMm": 0.000191,
+        "eligibleLeaves": 15911,
+        "maxLeafOffsetMm": 0.000511
+      },
+      "176": {
+        "axes": 755,
+        "tipHeightM": 8.94251,
+        "maxWoodOffsetMm": 0.000315,
+        "eligibleLeaves": 17124,
+        "maxLeafOffsetMm": 0.001148
+      },
+      "181": {
+        "axes": 755,
+        "tipHeightM": 9.03106,
+        "maxWoodOffsetMm": 0.000176,
+        "eligibleLeaves": 17078,
+        "maxLeafOffsetMm": 0.000389
+      },
+      "186": {
+        "axes": 821,
+        "tipHeightM": 9.03411,
+        "maxWoodOffsetMm": 0.000461,
+        "eligibleLeaves": 18131,
+        "maxLeafOffsetMm": 0.001295
+      },
+      "191": {
+        "axes": 821,
+        "tipHeightM": 9.03717,
+        "maxWoodOffsetMm": 0.000213,
+        "eligibleLeaves": 18082,
+        "maxLeafOffsetMm": 0.000638
+      },
+      "196": {
+        "axes": 877,
+        "tipHeightM": 9.03717,
+        "maxWoodOffsetMm": 0.000379,
+        "eligibleLeaves": 19499,
+        "maxLeafOffsetMm": 0.000902
+      },
+      "201": {
+        "axes": 877,
+        "tipHeightM": 9.03716,
+        "maxWoodOffsetMm": 0.000187,
+        "eligibleLeaves": 19450,
+        "maxLeafOffsetMm": 0.000504
+      },
+      "206": {
+        "axes": 937,
+        "tipHeightM": 9.03716,
+        "maxWoodOffsetMm": 0.000348,
+        "eligibleLeaves": 20817,
+        "maxLeafOffsetMm": 0.001051
+      },
+      "211": {
+        "axes": 937,
+        "tipHeightM": 9.12849,
+        "maxWoodOffsetMm": 0.000179,
+        "eligibleLeaves": 20761,
+        "maxLeafOffsetMm": 0.00043
+      },
+      "216": {
+        "axes": 986,
+        "tipHeightM": 9.12941,
+        "maxWoodOffsetMm": 0.000332,
+        "eligibleLeaves": 21885,
+        "maxLeafOffsetMm": 0.000915
+      },
+      "221": {
+        "axes": 986,
+        "tipHeightM": 9.22315,
+        "maxWoodOffsetMm": 0.000195,
+        "eligibleLeaves": 21824,
+        "maxLeafOffsetMm": 0.000519
+      },
+      "226": {
+        "axes": 1016,
+        "tipHeightM": 9.47604,
+        "maxWoodOffsetMm": 0.000217,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.000715
+      },
+      "231": {
+        "axes": 1016,
+        "tipHeightM": 9.64376,
+        "maxWoodOffsetMm": 0.000206,
+        "eligibleLeaves": 22759,
+        "maxLeafOffsetMm": 0.000478,
+        "maxFlowerOffsetMm": 0.000408,
+        "maxBudOffsetMm": 0.000408,
+        "firstBranchM": 1.8971
+      },
+      "4": {
+        "axes": 3,
+        "tipHeightM": 0.69432,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 48,
+        "maxLeafOffsetMm": 1.2e-05
+      },
+      "8": {
+        "axes": 3,
+        "tipHeightM": 1.15373,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.1e-05
+      },
+      "28": {
+        "axes": 8,
+        "tipHeightM": 3.77726,
+        "maxWoodOffsetMm": 4.4e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000203
+      },
+      "43": {
+        "axes": 20,
+        "tipHeightM": 5.31283,
+        "maxWoodOffsetMm": 0.000179,
+        "eligibleLeaves": 274,
+        "maxLeafOffsetMm": 0.000344
+      },
+      "67": {
+        "axes": 57,
+        "tipHeightM": 6.51445,
+        "maxWoodOffsetMm": 0.000237,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.000667
+      },
+      "99": {
+        "axes": 229,
+        "tipHeightM": 7.53462,
+        "maxWoodOffsetMm": 0.000208,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000669
+      },
+      "132": {
+        "axes": 579,
+        "tipHeightM": 8.15129,
+        "maxWoodOffsetMm": 0.000554,
+        "eligibleLeaves": 10755,
+        "maxLeafOffsetMm": 0.000868
+      },
+      "145": {
+        "axes": 632,
+        "tipHeightM": 8.6072,
+        "maxWoodOffsetMm": 0.000613,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.001242
+      },
+      "149": {
+        "axes": 632,
+        "tipHeightM": 8.63866,
+        "maxWoodOffsetMm": 0.000284,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001656
+      },
+      "194": {
+        "axes": 877,
+        "tipHeightM": 9.03717,
+        "maxWoodOffsetMm": 0.000444,
+        "eligibleLeaves": 19266,
+        "maxLeafOffsetMm": 0.00112
+      },
+      "228": {
+        "axes": 1016,
+        "tipHeightM": 9.57437,
+        "maxWoodOffsetMm": 0.000256,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.000749
+      }
+    },
+    "04 \u2022 Anuxeve | Light-trained form": {
+      "1": {
+        "axes": 1,
+        "tipHeightM": 0.54273,
+        "maxWoodOffsetMm": 0.0,
+        "eligibleLeaves": 8,
+        "maxLeafOffsetMm": 8e-06
+      },
+      "6": {
+        "axes": 3,
+        "tipHeightM": 0.96792,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.9e-05
+      },
+      "11": {
+        "axes": 3,
+        "tipHeightM": 1.60903,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 2.4e-05
+      },
+      "16": {
+        "axes": 4,
+        "tipHeightM": 2.52507,
+        "maxWoodOffsetMm": 3e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 5.2e-05
+      },
+      "21": {
+        "axes": 4,
+        "tipHeightM": 3.44111,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 68,
+        "maxLeafOffsetMm": 7.8e-05
+      },
+      "26": {
+        "axes": 8,
+        "tipHeightM": 4.47196,
+        "maxWoodOffsetMm": 6.3e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000291
+      },
+      "31": {
+        "axes": 8,
+        "tipHeightM": 5.64513,
+        "maxWoodOffsetMm": 4.4e-05,
+        "eligibleLeaves": 121,
+        "maxLeafOffsetMm": 0.00027
+      },
+      "36": {
+        "axes": 12,
+        "tipHeightM": 6.88898,
+        "maxWoodOffsetMm": 0.000191,
+        "eligibleLeaves": 177,
+        "maxLeafOffsetMm": 0.000791
+      },
+      "41": {
+        "axes": 12,
+        "tipHeightM": 8.13282,
+        "maxWoodOffsetMm": 3.7e-05,
+        "eligibleLeaves": 173,
+        "maxLeafOffsetMm": 0.000245
+      },
+      "46": {
+        "axes": 20,
+        "tipHeightM": 8.60436,
+        "maxWoodOffsetMm": 0.000316,
+        "eligibleLeaves": 345,
+        "maxLeafOffsetMm": 0.001051
+      },
+      "51": {
+        "axes": 20,
+        "tipHeightM": 9.0759,
+        "maxWoodOffsetMm": 6.9e-05,
+        "eligibleLeaves": 343,
+        "maxLeafOffsetMm": 0.000451
+      },
+      "56": {
+        "axes": 38,
+        "tipHeightM": 9.48619,
+        "maxWoodOffsetMm": 0.000518,
+        "eligibleLeaves": 705,
+        "maxLeafOffsetMm": 0.00113
+      },
+      "61": {
+        "axes": 38,
+        "tipHeightM": 10.0948,
+        "maxWoodOffsetMm": 0.00012,
+        "eligibleLeaves": 702,
+        "maxLeafOffsetMm": 0.000545
+      },
+      "66": {
+        "axes": 57,
+        "tipHeightM": 10.21156,
+        "maxWoodOffsetMm": 0.000704,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.001569
+      },
+      "71": {
+        "axes": 57,
+        "tipHeightM": 10.32832,
+        "maxWoodOffsetMm": 0.000371,
+        "eligibleLeaves": 1317,
+        "maxLeafOffsetMm": 0.000562
+      },
+      "76": {
+        "axes": 96,
+        "tipHeightM": 10.32645,
+        "maxWoodOffsetMm": 0.000693,
+        "eligibleLeaves": 2239,
+        "maxLeafOffsetMm": 0.001238
+      },
+      "81": {
+        "axes": 96,
+        "tipHeightM": 10.53921,
+        "maxWoodOffsetMm": 0.000343,
+        "eligibleLeaves": 2228,
+        "maxLeafOffsetMm": 0.000569
+      },
+      "86": {
+        "axes": 155,
+        "tipHeightM": 10.59768,
+        "maxWoodOffsetMm": 0.000893,
+        "eligibleLeaves": 3408,
+        "maxLeafOffsetMm": 0.001389
+      },
+      "91": {
+        "axes": 155,
+        "tipHeightM": 10.79533,
+        "maxWoodOffsetMm": 0.000314,
+        "eligibleLeaves": 3384,
+        "maxLeafOffsetMm": 0.000596
+      },
+      "96": {
+        "axes": 229,
+        "tipHeightM": 10.8864,
+        "maxWoodOffsetMm": 0.000799,
+        "eligibleLeaves": 5021,
+        "maxLeafOffsetMm": 0.001348
+      },
+      "101": {
+        "axes": 229,
+        "tipHeightM": 10.97747,
+        "maxWoodOffsetMm": 0.000305,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.000603
+      },
+      "106": {
+        "axes": 319,
+        "tipHeightM": 10.9794,
+        "maxWoodOffsetMm": 0.000843,
+        "eligibleLeaves": 6621,
+        "maxLeafOffsetMm": 0.001334
+      },
+      "111": {
+        "axes": 319,
+        "tipHeightM": 10.98133,
+        "maxWoodOffsetMm": 0.000365,
+        "eligibleLeaves": 6558,
+        "maxLeafOffsetMm": 0.000642
+      },
+      "116": {
+        "axes": 423,
+        "tipHeightM": 10.9813,
+        "maxWoodOffsetMm": 0.000824,
+        "eligibleLeaves": 8579,
+        "maxLeafOffsetMm": 0.001346
+      },
+      "121": {
+        "axes": 423,
+        "tipHeightM": 10.98126,
+        "maxWoodOffsetMm": 0.000327,
+        "eligibleLeaves": 8522,
+        "maxLeafOffsetMm": 0.000638
+      },
+      "126": {
+        "axes": 500,
+        "tipHeightM": 10.98089,
+        "maxWoodOffsetMm": 0.000821,
+        "eligibleLeaves": 10485,
+        "maxLeafOffsetMm": 0.001431
+      },
+      "131": {
+        "axes": 500,
+        "tipHeightM": 11.03337,
+        "maxWoodOffsetMm": 0.000447,
+        "eligibleLeaves": 10399,
+        "maxLeafOffsetMm": 0.000664
+      },
+      "136": {
+        "axes": 579,
+        "tipHeightM": 11.03526,
+        "maxWoodOffsetMm": 0.000882,
+        "eligibleLeaves": 12031,
+        "maxLeafOffsetMm": 0.001212
+      },
+      "141": {
+        "axes": 579,
+        "tipHeightM": 11.03715,
+        "maxWoodOffsetMm": 0.000378,
+        "eligibleLeaves": 11948,
+        "maxLeafOffsetMm": 0.001384
+      },
+      "146": {
+        "axes": 632,
+        "tipHeightM": 11.03806,
+        "maxWoodOffsetMm": 0.00081,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.001709
+      },
+      "151": {
+        "axes": 632,
+        "tipHeightM": 11.03896,
+        "maxWoodOffsetMm": 0.00042,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001491
+      },
+      "156": {
+        "axes": 669,
+        "tipHeightM": 11.04008,
+        "maxWoodOffsetMm": 0.000843,
+        "eligibleLeaves": 14770,
+        "maxLeafOffsetMm": 0.001406
+      },
+      "161": {
+        "axes": 669,
+        "tipHeightM": 11.06909,
+        "maxWoodOffsetMm": 0.000353,
+        "eligibleLeaves": 14706,
+        "maxLeafOffsetMm": 0.000689
+      },
+      "166": {
+        "axes": 707,
+        "tipHeightM": 11.07036,
+        "maxWoodOffsetMm": 0.000659,
+        "eligibleLeaves": 15946,
+        "maxLeafOffsetMm": 0.001285
+      },
+      "171": {
+        "axes": 707,
+        "tipHeightM": 11.07163,
+        "maxWoodOffsetMm": 0.000419,
+        "eligibleLeaves": 15911,
+        "maxLeafOffsetMm": 0.000693
+      },
+      "176": {
+        "axes": 755,
+        "tipHeightM": 11.16523,
+        "maxWoodOffsetMm": 0.001044,
+        "eligibleLeaves": 17124,
+        "maxLeafOffsetMm": 0.001251
+      },
+      "181": {
+        "axes": 755,
+        "tipHeightM": 11.40597,
+        "maxWoodOffsetMm": 0.000462,
+        "eligibleLeaves": 17078,
+        "maxLeafOffsetMm": 0.000699
+      },
+      "186": {
+        "axes": 821,
+        "tipHeightM": 11.41218,
+        "maxWoodOffsetMm": 0.000642,
+        "eligibleLeaves": 18131,
+        "maxLeafOffsetMm": 0.001454
+      },
+      "191": {
+        "axes": 821,
+        "tipHeightM": 11.41839,
+        "maxWoodOffsetMm": 0.000348,
+        "eligibleLeaves": 18082,
+        "maxLeafOffsetMm": 0.000654
+      },
+      "196": {
+        "axes": 877,
+        "tipHeightM": 11.41839,
+        "maxWoodOffsetMm": 0.000791,
+        "eligibleLeaves": 19499,
+        "maxLeafOffsetMm": 0.001373
+      },
+      "201": {
+        "axes": 877,
+        "tipHeightM": 11.47721,
+        "maxWoodOffsetMm": 0.000357,
+        "eligibleLeaves": 19450,
+        "maxLeafOffsetMm": 0.000694
+      },
+      "206": {
+        "axes": 937,
+        "tipHeightM": 11.47721,
+        "maxWoodOffsetMm": 0.000744,
+        "eligibleLeaves": 20817,
+        "maxLeafOffsetMm": 0.001318
+      },
+      "211": {
+        "axes": 937,
+        "tipHeightM": 11.54128,
+        "maxWoodOffsetMm": 0.000416,
+        "eligibleLeaves": 20761,
+        "maxLeafOffsetMm": 0.000703
+      },
+      "216": {
+        "axes": 986,
+        "tipHeightM": 11.60102,
+        "maxWoodOffsetMm": 0.000789,
+        "eligibleLeaves": 21885,
+        "maxLeafOffsetMm": 0.001388
+      },
+      "221": {
+        "axes": 986,
+        "tipHeightM": 11.66076,
+        "maxWoodOffsetMm": 0.000396,
+        "eligibleLeaves": 21824,
+        "maxLeafOffsetMm": 0.000701
+      },
+      "226": {
+        "axes": 1016,
+        "tipHeightM": 11.66076,
+        "maxWoodOffsetMm": 0.000447,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.001163
+      },
+      "231": {
+        "axes": 1016,
+        "tipHeightM": 11.66076,
+        "maxWoodOffsetMm": 0.000366,
+        "eligibleLeaves": 22759,
+        "maxLeafOffsetMm": 0.000784,
+        "maxFlowerOffsetMm": 0.000661,
+        "maxBudOffsetMm": 0.000661,
+        "firstBranchM": 6.2398
+      },
+      "4": {
+        "axes": 3,
+        "tipHeightM": 0.71864,
+        "maxWoodOffsetMm": 1e-06,
+        "eligibleLeaves": 48,
+        "maxLeafOffsetMm": 1.2e-05
+      },
+      "8": {
+        "axes": 3,
+        "tipHeightM": 1.25174,
+        "maxWoodOffsetMm": 2e-06,
+        "eligibleLeaves": 51,
+        "maxLeafOffsetMm": 3.1e-05
+      },
+      "28": {
+        "axes": 8,
+        "tipHeightM": 4.9172,
+        "maxWoodOffsetMm": 7.7e-05,
+        "eligibleLeaves": 124,
+        "maxLeafOffsetMm": 0.000388
+      },
+      "43": {
+        "axes": 20,
+        "tipHeightM": 8.30424,
+        "maxWoodOffsetMm": 0.000248,
+        "eligibleLeaves": 274,
+        "maxLeafOffsetMm": 0.000553
+      },
+      "67": {
+        "axes": 57,
+        "tipHeightM": 10.23704,
+        "maxWoodOffsetMm": 0.000464,
+        "eligibleLeaves": 1322,
+        "maxLeafOffsetMm": 0.001389
+      },
+      "99": {
+        "axes": 229,
+        "tipHeightM": 10.94436,
+        "maxWoodOffsetMm": 0.000524,
+        "eligibleLeaves": 4986,
+        "maxLeafOffsetMm": 0.001338
+      },
+      "132": {
+        "axes": 579,
+        "tipHeightM": 11.03369,
+        "maxWoodOffsetMm": 0.001195,
+        "eligibleLeaves": 10755,
+        "maxLeafOffsetMm": 0.001542
+      },
+      "145": {
+        "axes": 632,
+        "tipHeightM": 11.03786,
+        "maxWoodOffsetMm": 0.001113,
+        "eligibleLeaves": 13522,
+        "maxLeafOffsetMm": 0.001664
+      },
+      "149": {
+        "axes": 632,
+        "tipHeightM": 11.03863,
+        "maxWoodOffsetMm": 0.000653,
+        "eligibleLeaves": 13438,
+        "maxLeafOffsetMm": 0.001475
+      },
+      "194": {
+        "axes": 877,
+        "tipHeightM": 11.41839,
+        "maxWoodOffsetMm": 0.000658,
+        "eligibleLeaves": 19266,
+        "maxLeafOffsetMm": 0.001597
+      },
+      "228": {
+        "axes": 1016,
+        "tipHeightM": 11.66076,
+        "maxWoodOffsetMm": 0.000494,
+        "eligibleLeaves": 22815,
+        "maxLeafOffsetMm": 0.00146
+      }
+    }
+  },
+  "supplementaryGeometry": {
+    "01 \u2022 Magnolia | Orchard": {
+      "additionalAxes": 8389,
+      "addedLeafSites": 22865,
+      "addedFlowerSites": 5517,
+      "matureFlowerToTipMm": 0.0,
+      "boundsM": [
+        [
+          -5.361971378326416,
+          -4.5847063064575195,
+          1.8132935762405396
+        ],
+        [
+          5.2602410316467285,
+          5.277096271514893,
+          9.263032913208008
+        ]
+      ],
+      "annual": {
+        "2": {
+          "active": 0,
+          "branchOffsetMm": 0.0,
+          "leafOffsetMm": 0.0
+        },
+        "3": {
+          "active": 0,
+          "branchOffsetMm": 0.0,
+          "leafOffsetMm": 0.0
+        },
+        "4": {
+          "active": 3,
+          "branchOffsetMm": 5.3e-05,
+          "leafOffsetMm": 0.0
+        },
+        "5": {
+          "active": 22,
+          "branchOffsetMm": 0.000207,
+          "leafOffsetMm": 8.7e-05
+        },
+        "6": {
+          "active": 96,
+          "branchOffsetMm": 0.000367,
+          "leafOffsetMm": 0.000589
+        },
+        "7": {
+          "active": 294,
+          "branchOffsetMm": 0.000416,
+          "leafOffsetMm": 0.000606
+        },
+        "8": {
+          "active": 648,
+          "branchOffsetMm": 0.00046,
+          "leafOffsetMm": 0.000542
+        },
+        "9": {
+          "active": 1182,
+          "branchOffsetMm": 0.000479,
+          "leafOffsetMm": 0.000591
+        },
+        "10": {
+          "active": 1881,
+          "branchOffsetMm": 0.000473,
+          "leafOffsetMm": 0.000666
+        },
+        "11": {
+          "active": 2623,
+          "branchOffsetMm": 0.0005,
+          "leafOffsetMm": 0.000807
+        },
+        "12": {
+          "active": 3354,
+          "branchOffsetMm": 0.0008,
+          "leafOffsetMm": 0.000856
+        },
+        "13": {
+          "active": 4002,
+          "branchOffsetMm": 0.00076,
+          "leafOffsetMm": 0.000992
+        },
+        "14": {
+          "active": 4527,
+          "branchOffsetMm": 0.000807,
+          "leafOffsetMm": 0.001018
+        },
+        "15": {
+          "active": 4945,
+          "branchOffsetMm": 0.000815,
+          "leafOffsetMm": 0.000901
+        },
+        "16": {
+          "active": 5267,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.0009
+        },
+        "17": {
+          "active": 5522,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000948
+        },
+        "18": {
+          "active": 5793,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000958
+        },
+        "19": {
+          "active": 6160,
+          "branchOffsetMm": 0.000822,
+          "leafOffsetMm": 0.000938
+        },
+        "20": {
+          "active": 6612,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000998
+        },
+        "21": {
+          "active": 7105,
+          "branchOffsetMm": 0.000822,
+          "leafOffsetMm": 0.001019
+        },
+        "22": {
+          "active": 7565,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000956
+        },
+        "23": {
+          "active": 7897,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000956
+        },
+        "24": {
+          "active": 8134,
+          "branchOffsetMm": 0.000822,
+          "leafOffsetMm": 0.000992
+        },
+        "25": {
+          "active": 8389,
+          "branchOffsetMm": 0.000862,
+          "leafOffsetMm": 0.000793
+        }
+      }
+    },
+    "04 \u2022 Anuxeve | Light-trained form": {
+      "additionalAxes": 2410,
+      "addedLeafSites": 6811,
+      "addedFlowerSites": 1629,
+      "matureFlowerToTipMm": 0.0,
+      "boundsM": [
+        [
+          -1.9696695804595947,
+          -2.7355270385742188,
+          7.355271339416504
+        ],
+        [
+          5.163561820983887,
+          3.3801233768463135,
+          11.692153930664062
+        ]
+      ],
+      "annual": {
+        "2": {
+          "active": 0,
+          "branchOffsetMm": 0.0,
+          "leafOffsetMm": 0.0
+        },
+        "3": {
+          "active": 0,
+          "branchOffsetMm": 0.0,
+          "leafOffsetMm": 0.0
+        },
+        "4": {
+          "active": 1,
+          "branchOffsetMm": 6e-05,
+          "leafOffsetMm": 0.0
+        },
+        "5": {
+          "active": 2,
+          "branchOffsetMm": 0.000237,
+          "leafOffsetMm": 0.0
+        },
+        "6": {
+          "active": 13,
+          "branchOffsetMm": 0.00035,
+          "leafOffsetMm": 0.000297
+        },
+        "7": {
+          "active": 47,
+          "branchOffsetMm": 0.000479,
+          "leafOffsetMm": 0.000517
+        },
+        "8": {
+          "active": 119,
+          "branchOffsetMm": 0.000853,
+          "leafOffsetMm": 0.000859
+        },
+        "9": {
+          "active": 242,
+          "branchOffsetMm": 0.00085,
+          "leafOffsetMm": 0.001019
+        },
+        "10": {
+          "active": 428,
+          "branchOffsetMm": 0.000827,
+          "leafOffsetMm": 0.001067
+        },
+        "11": {
+          "active": 678,
+          "branchOffsetMm": 0.000865,
+          "leafOffsetMm": 0.001179
+        },
+        "12": {
+          "active": 939,
+          "branchOffsetMm": 0.000863,
+          "leafOffsetMm": 0.001113
+        },
+        "13": {
+          "active": 1168,
+          "branchOffsetMm": 0.000912,
+          "leafOffsetMm": 0.00111
+        },
+        "14": {
+          "active": 1365,
+          "branchOffsetMm": 0.000914,
+          "leafOffsetMm": 0.000992
+        },
+        "15": {
+          "active": 1533,
+          "branchOffsetMm": 0.000901,
+          "leafOffsetMm": 0.001175
+        },
+        "16": {
+          "active": 1659,
+          "branchOffsetMm": 0.000869,
+          "leafOffsetMm": 0.00111
+        },
+        "17": {
+          "active": 1781,
+          "branchOffsetMm": 0.000861,
+          "leafOffsetMm": 0.001031
+        },
+        "18": {
+          "active": 1868,
+          "branchOffsetMm": 0.000901,
+          "leafOffsetMm": 0.000986
+        },
+        "19": {
+          "active": 1926,
+          "branchOffsetMm": 0.000919,
+          "leafOffsetMm": 0.001067
+        },
+        "20": {
+          "active": 1979,
+          "branchOffsetMm": 0.000914,
+          "leafOffsetMm": 0.00105
+        },
+        "21": {
+          "active": 2025,
+          "branchOffsetMm": 0.00089,
+          "leafOffsetMm": 0.001061
+        },
+        "22": {
+          "active": 2100,
+          "branchOffsetMm": 0.000914,
+          "leafOffsetMm": 0.001006
+        },
+        "23": {
+          "active": 2178,
+          "branchOffsetMm": 0.000914,
+          "leafOffsetMm": 0.001048
+        },
+        "24": {
+          "active": 2256,
+          "branchOffsetMm": 0.00089,
+          "leafOffsetMm": 0.001053
+        },
+        "25": {
+          "active": 2410,
+          "branchOffsetMm": 0.000898,
+          "leafOffsetMm": 0.000921
+        }
+      }
+    }
+  },
+  "scope": "Instance counts from Blender. Anchor offsets in mm on pre-subdivision controls. Added axes and their leaves are checked at 24 annual poses; inherited axes and eligible leaves at 58 growth times. Excludes surface collisions, denoising and any app integration."
+}

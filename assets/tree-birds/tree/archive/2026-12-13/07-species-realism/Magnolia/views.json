@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "width": 390,
+      "height": 844,
+      "header": 81,
+      "footer": 108,
+      "minSidePad": 17,
+      "camera": "Anuxeve \u2022 390 \u00d7 844"
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "header": 62,
+      "footer": 84,
+      "minSidePad": 16,
+      "camera": "Anuxeve \u2022 360 \u00d7 640"
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "header": 89,
+      "footer": 118,
+      "minSidePad": 19,
+      "camera": "Anuxeve \u2022 430 \u00d7 932"
+    }
+  ],
+  "scope": "Whole-specimen cameras retain the previous full-tree study guides. Scene 04 is the separate contextual pose."
+}
