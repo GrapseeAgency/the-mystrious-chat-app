@@ -1,0 +1,61 @@
+{
+  "sha256": {
+    "Yoshino-Bark-and-Wood.blend": "43873398321b337c23b7f702cbb8ffdd5bc47a24926e7aad31bbfc5ba9d6f065",
+    "Yoshino-A-Single-Leaf.blend": "0a7f2bec523fbc8a8fa9988cfd06dd008528540171f84be78fb9672c527b9449"
+  },
+  "measurements": [
+    {
+      "frame": 970,
+      "matrix": [
+        [
+          0.9995847344398499,
+          0.002104154322296381,
+          0.028739305213093758,
+          -0.2046927958726883
+        ],
+        [
+          0.028816230595111847,
+          -0.07298950850963593,
+          -0.9969162940979004,
+          -0.5720475316047668
+        ],
+        [
+          1.9943999784999278e-09,
+          0.9973304867744446,
+          -0.0730198323726654,
+          1.9450551271438599
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "optics": {
+        "lens": 115.0,
+        "sensor_fit": "AUTO",
+        "sensor_width": 36.0,
+        "sensor_height": 24.0,
+        "clip_start": 0.00800000037997961,
+        "clip_end": 1000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0
+      },
+      "dof": {
+        "use_dof": true,
+        "focus_distance": 0.5074211359024048,
+        "aperture_fstop": 58.0,
+        "aperture_blades": 8,
+        "aperture_ratio": 1.0,
+        "aperture_rotation": 0.0
+      },
+      "matrix_max_abs_delta": 5.960464477539063e-08
+    }
+  ],
+  "size": [
+    600,
+    450
+  ],
+  "samples": 14
+}
