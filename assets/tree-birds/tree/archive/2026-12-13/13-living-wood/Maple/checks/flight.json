@@ -1,0 +1,326 @@
+{
+  "master_sha256": "f1e517fe58683d129e1d78621824d3f68c38080e7d0dcee735a7e04074e136e1",
+  "tracked_wing": "Windborne | 07 / 09 / -1",
+  "launch": 2602,
+  "landing": 2619,
+  "optical_checks": [
+    {
+      "frame": 2602,
+      "object_in_camera_space_m": [
+        -1.673538463364821e-07,
+        -3.725290298461914e-08,
+        -0.17799988389015198
+      ]
+    },
+    {
+      "frame": 2608,
+      "object_in_camera_space_m": [
+        -0.003935826942324638,
+        0.0017721634358167648,
+        -0.18027353286743164
+      ]
+    },
+    {
+      "frame": 2610,
+      "object_in_camera_space_m": [
+        -0.0025467826053500175,
+        0.0007739625871181488,
+        -0.1814664751291275
+      ]
+    },
+    {
+      "frame": 2619,
+      "object_in_camera_space_m": [
+        -6.00873946154934e-08,
+        -7.776543498039246e-08,
+        -0.17799992859363556
+      ]
+    }
+  ],
+  "scope": "Timings and attachment coordinates pulled from native geometry. This inherited audit checks origin heights only. See ground.json for surface checks against the actual moss bed.",
+  "original_pairs": 15,
+  "cohort_flowers": 177,
+  "loose_wings": 90,
+  "blade_coordinate_readbacks": 90,
+  "worst_micrometre_difference": 0.00046566128730773926,
+  "flower_stalk_seating_max_mm": 4.7683717224923465e-05,
+  "former_origins_max_mm": 0.0,
+  "attached_key_offset_max_mm": 0.0,
+  "release_offsets": 90,
+  "largest_departure_residual_mm": 0.0,
+  "landings": 90,
+  "lowest_origin_mm": 4.31955698877573,
+  "highest_origin_mm": 6.6177756525576115,
+  "samples": {
+    "2470": {
+      "anchored_stalks": 0,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 74.18330956183615
+    },
+    "2477": {
+      "anchored_stalks": 15,
+      "visible_florets": 177,
+      "attached_wings": 0,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 75.70205220072059
+    },
+    "2486": {
+      "anchored_stalks": 15,
+      "visible_florets": 177,
+      "attached_wings": 14,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 84.45083322421299
+    },
+    "2493": {
+      "anchored_stalks": 15,
+      "visible_florets": 177,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 92.65288640394688
+    },
+    "2499": {
+      "anchored_stalks": 15,
+      "visible_florets": 30,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 99.38269734025496
+    },
+    "2511": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 100.92619099823813
+    },
+    "2531": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 108.6341801048475
+    },
+    "2561": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 106.70608222257708
+    },
+    "2574": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 108.10864567901758
+    },
+    "2578": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 84,
+      "free_wings": 6,
+      "released": 6,
+      "landed": 0,
+      "source_shoot_bend_mm": 108.93135858819625
+    },
+    "2580": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 78,
+      "free_wings": 12,
+      "released": 6,
+      "landed": 0,
+      "source_shoot_bend_mm": 109.33753720242824
+    },
+    "2582": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 73,
+      "free_wings": 17,
+      "released": 5,
+      "landed": 0,
+      "source_shoot_bend_mm": 109.52697321559751
+    },
+    "2584": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 67,
+      "free_wings": 23,
+      "released": 6,
+      "landed": 0,
+      "source_shoot_bend_mm": 109.32879119535653
+    },
+    "2586": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 60,
+      "free_wings": 30,
+      "released": 7,
+      "landed": 0,
+      "source_shoot_bend_mm": 108.85977843174277
+    },
+    "2588": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 47,
+      "free_wings": 43,
+      "released": 13,
+      "landed": 0,
+      "source_shoot_bend_mm": 108.3475255491295
+    },
+    "2590": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 39,
+      "free_wings": 51,
+      "released": 8,
+      "landed": 3,
+      "source_shoot_bend_mm": 107.5927694369137
+    },
+    "2592": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 34,
+      "free_wings": 56,
+      "released": 5,
+      "landed": 6,
+      "source_shoot_bend_mm": 106.72906032444571
+    },
+    "2594": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 26,
+      "free_wings": 64,
+      "released": 8,
+      "landed": 12,
+      "source_shoot_bend_mm": 105.75066021789947
+    },
+    "2596": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 18,
+      "free_wings": 72,
+      "released": 8,
+      "landed": 15,
+      "source_shoot_bend_mm": 104.95792468367033
+    },
+    "2598": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 14,
+      "free_wings": 76,
+      "released": 4,
+      "landed": 22,
+      "source_shoot_bend_mm": 104.579624487729
+    },
+    "2600": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 10,
+      "free_wings": 80,
+      "released": 4,
+      "landed": 28,
+      "source_shoot_bend_mm": 104.56520416641231
+    },
+    "2602": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 10,
+      "landed": 35,
+      "source_shoot_bend_mm": 105.16591195183535
+    },
+    "2608": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 64,
+      "source_shoot_bend_mm": 109.2098139047403
+    },
+    "2610": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 68,
+      "source_shoot_bend_mm": 110.23007148358653
+    },
+    "2619": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 88,
+      "source_shoot_bend_mm": 112.16099700289622
+    },
+    "2624": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 90,
+      "source_shoot_bend_mm": 110.17402643903422
+    },
+    "2630": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 90,
+      "source_shoot_bend_mm": 108.9242845186518
+    },
+    "2645": {
+      "anchored_stalks": 0,
+      "visible_florets": 0,
+      "attached_wings": 0,
+      "free_wings": 90,
+      "released": 0,
+      "landed": 90,
+      "source_shoot_bend_mm": 109.55549797568816
+    },
+    "2666": {
+      "anchored_stalks": 15,
+      "visible_florets": 177,
+      "attached_wings": 14,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 110.21654869557933
+    },
+    "2693": {
+      "anchored_stalks": 15,
+      "visible_florets": 0,
+      "attached_wings": 90,
+      "free_wings": 0,
+      "released": 0,
+      "landed": 0,
+      "source_shoot_bend_mm": 109.50106848902936
+    }
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 1801,
+    "camera": "R",
+    "prior_source": "proof/Collar-1801.png",
+    "new_file": "proof/Collar-1801.png",
+    "old_sha256": "ad1f50a348c720685ab8e62cc0aade026e84be81d46b38f4503c62cdf48d1366",
+    "new_sha256": "96096d2d2e23170568b449b3251f8630c1f39278f12338c4e5c21429b8b69827"
+  },
+  {
+    "frame": 2605,
+    "camera": "D",
+    "prior_source": "proof/Study-D-2605.png",
+    "new_file": "proof/Study-D-2605.png",
+    "old_sha256": "25285cdcac77abc9a2cbc7e523842421a27f249e22c444faa6c2f94bf68903ad",
+    "new_sha256": "4f292a1fb81d0e6be9d1cc98eb95f5310e6f897f0a5261394847239963eaee14"
+  },
+  {
+    "frame": 2190,
+    "camera": "R",
+    "prior_source": "proof/Collar-2190.png",
+    "new_file": "proof/Collar-2190.png",
+    "old_sha256": "88b4137a455610210f5d908d837dc473b7a711646caf642918fa0591b8150f3a",
+    "new_sha256": "ce7eb6c96632c9c0fcdbcf22349c72630deb270e38bcc58a5df30140f032134b"
+  }
+]
