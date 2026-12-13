@@ -1,0 +1,229 @@
+{
+  "master_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33",
+  "plane_z_m": 0.017999999225139618,
+  "version": "4.3.2",
+  "surfaces": {
+    "A \u00b7 root0": {
+      "frame_span": [
+        55,
+        527
+      ],
+      "tip_top": {
+        "observations": 473,
+        "above_grade": 135,
+        "highest_signed_mm": 13.758147714275193
+      },
+      "tip_bottom": {
+        "observations": 473,
+        "above_grade": 135,
+        "highest_signed_mm": 13.757935386838893
+      },
+      "all_station_bottoms": {
+        "observations": 17028,
+        "above_grade": 8785,
+        "highest_signed_mm": 13.757935386838893
+      }
+    },
+    "A \u00b7 root1": {
+      "frame_span": [
+        81,
+        527
+      ],
+      "tip_top": {
+        "observations": 447,
+        "above_grade": 149,
+        "highest_signed_mm": 13.72916108094746
+      },
+      "tip_bottom": {
+        "observations": 447,
+        "above_grade": 149,
+        "highest_signed_mm": 13.728966793433786
+      },
+      "all_station_bottoms": {
+        "observations": 16092,
+        "above_grade": 9087,
+        "highest_signed_mm": 13.728966793433786
+      }
+    },
+    "A \u00b7 root2": {
+      "frame_span": [
+        132,
+        527
+      ],
+      "tip_top": {
+        "observations": 396,
+        "above_grade": 117,
+        "highest_signed_mm": 13.72612411058552
+      },
+      "tip_bottom": {
+        "observations": 396,
+        "above_grade": 117,
+        "highest_signed_mm": 13.725869598654365
+      },
+      "all_station_bottoms": {
+        "observations": 14256,
+        "above_grade": 7269,
+        "highest_signed_mm": 13.725869598654365
+      }
+    },
+    "A \u00b7 root3": {
+      "frame_span": [
+        254,
+        527
+      ],
+      "tip_top": {
+        "observations": 274,
+        "above_grade": 119,
+        "highest_signed_mm": 13.756689656885701
+      },
+      "tip_bottom": {
+        "observations": 274,
+        "above_grade": 119,
+        "highest_signed_mm": 13.75637630126464
+      },
+      "all_station_bottoms": {
+        "observations": 9864,
+        "above_grade": 6184,
+        "highest_signed_mm": 13.75637630126464
+      }
+    },
+    "Root toe \u2022 00": {
+      "frame_span": [
+        265,
+        527
+      ],
+      "tip_top": {
+        "observations": 263,
+        "above_grade": 163,
+        "highest_signed_mm": 112.9334133347798
+      },
+      "tip_bottom": {
+        "observations": 263,
+        "above_grade": 158,
+        "highest_signed_mm": 112.93040019538137
+      }
+    },
+    "Root toe \u2022 01": {
+      "frame_span": [
+        275,
+        527
+      ],
+      "tip_top": {
+        "observations": 253,
+        "above_grade": 146,
+        "highest_signed_mm": 84.94274634862063
+      },
+      "tip_bottom": {
+        "observations": 253,
+        "above_grade": 141,
+        "highest_signed_mm": 84.94015173721965
+      }
+    },
+    "Root toe \u2022 02": {
+      "frame_span": [
+        285,
+        527
+      ],
+      "tip_top": {
+        "observations": 243,
+        "above_grade": 156,
+        "highest_signed_mm": 128.9213137211968
+      },
+      "tip_bottom": {
+        "observations": 243,
+        "above_grade": 152,
+        "highest_signed_mm": 128.91835229930047
+      }
+    },
+    "Root toe \u2022 03": {
+      "frame_span": [
+        295,
+        527
+      ],
+      "tip_top": {
+        "observations": 233,
+        "above_grade": 160,
+        "highest_signed_mm": 174.89735502621866
+      },
+      "tip_bottom": {
+        "observations": 233,
+        "above_grade": 156,
+        "highest_signed_mm": 174.89448643140477
+      }
+    },
+    "Root toe \u2022 04": {
+      "frame_span": [
+        305,
+        527
+      ],
+      "tip_top": {
+        "observations": 223,
+        "above_grade": 136,
+        "highest_signed_mm": 97.93077593493422
+      },
+      "tip_bottom": {
+        "observations": 223,
+        "above_grade": 131,
+        "highest_signed_mm": 97.92743575733779
+      }
+    }
+  },
+  "scope": "Local studio soil level. Sampled all active whole-frame control poses to 527 for the old root meshes, including their retained basis at 527. A positive tip_bottom means a complete terminal ring was hanging above the floor. A negative tip_top means it was entirely below grade. Not a collision or subframe test.",
+  "whole_tips_above_grade": 1258,
+  "terminal_rings_checked": 2805,
+  "collar_probe": {
+    "scope": "The same welded vertices at 527 against: the separate growth surfaces at 526 (including a step of growth), and again at 527 using their hidden, retained mesh controls. The closest triangle supplies a location and an interpolated station date. Near a seam either adjoining piece can win. This is not rendered colour error or a full surface comparison.",
+    "526": {
+      "one_way_distance_mm": {
+        "count": 4270,
+        "median": 0.015261608496075496,
+        "P99": 0.10970817071211077,
+        "maximum": 0.1395641011185944
+      },
+      "nearest_station_date_difference_frames": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 248.3333282470703,
+        "maximum": 305.0
+      },
+      "nearest_tone_difference": {
+        "count": 4270,
+        "median": 0.021000027656555176,
+        "P99": 0.021000027656555287,
+        "maximum": 0.021000027656555287
+      },
+      "nearest_pith_xyz_distance_mm": {
+        "count": 4270,
+        "median": 0.0029722411113388665,
+        "P99": 245.87534123081153,
+        "maximum": 256.11702630852386
+      }
+    },
+    "527": {
+      "one_way_distance_mm": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 4.6566128730773926e-07,
+        "maximum": 0.009206922186422162
+      },
+      "nearest_station_date_difference_frames": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 248.3333282470703,
+        "maximum": 305.0
+      },
+      "nearest_tone_difference": {
+        "count": 4270,
+        "median": 0.021000027656555176,
+        "P99": 0.021000027656555287,
+        "maximum": 0.021000027656555287
+      },
+      "nearest_pith_xyz_distance_mm": {
+        "count": 4270,
+        "median": 0.0,
+        "P99": 245.87534123081153,
+        "maximum": 256.11702630852386
+      }
+    }
+  }
+}

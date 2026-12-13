@@ -1,0 +1,171 @@
+{
+  "master_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5",
+  "baseline_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33",
+  "images": {
+    "Kioku-Same-Camera": {
+      "size": [
+        629,
+        839
+      ],
+      "camera": 26,
+      "frame": 219,
+      "samples": 6,
+      "png_sha256": "5db89de93af4940c1621c7713af3ec7ae0fb3b08d0f7b32d6f7ae09917932ca1",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Shoulder": {
+      "size": [
+        707,
+        943
+      ],
+      "camera": 43,
+      "frame": 357,
+      "samples": 7,
+      "png_sha256": "6ce3ac9f5f556633f6b7c5d57a31dc1b28b72492f852c97d5bb588279935dcb3",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Nebari-Cutting": {
+      "size": [
+        583,
+        1038
+      ],
+      "camera": 25,
+      "frame": 1,
+      "samples": 6,
+      "png_sha256": "aacac091f8d5ac1d86fdc4e572721ecbb11bd6f4232b36f54c49918927538762",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-First-Roots": {
+      "size": [
+        939,
+        683
+      ],
+      "camera": 51,
+      "frame": 1,
+      "samples": 8,
+      "png_sha256": "bdce5dddbea9f41ff5a47936eed6cde2e8c8c975f7b4eb797e444328cc0f6e00",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Establishing": {
+      "size": [
+        939,
+        683
+      ],
+      "camera": 51,
+      "frame": 110,
+      "samples": 8,
+      "png_sha256": "3db25cc097f55a01fc5c767c5fa8300bd95fae488d85dbd4e77d3c4fba77e80c",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Same-Camera": {
+      "size": [
+        629,
+        839
+      ],
+      "camera": 26,
+      "frame": 219,
+      "samples": 6,
+      "png_sha256": "7e34bdc682a3147d3bb1412a64b3173a11b7ab74b073d187467ed7f6fbd5b606",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Fork": {
+      "size": [
+        932,
+        689
+      ],
+      "camera": 52,
+      "frame": 265,
+      "samples": 8,
+      "png_sha256": "4b65c4e6a77d44f9d2f8508d56602cd822a70fea46bf739a5ae8fbce52612161",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Shoulder": {
+      "size": [
+        707,
+        943
+      ],
+      "camera": 43,
+      "frame": 357,
+      "samples": 7,
+      "png_sha256": "85f7d1bb0d5ceb460650e5c9e7d6442fbd34a17787ca8c0a7b66b4cce4a9413b",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Broadening": {
+      "size": [
+        943,
+        697
+      ],
+      "camera": 49,
+      "frame": 401,
+      "samples": 8,
+      "png_sha256": "9c29c88c03d5c947b60c46163057fdf3eef8315d49106350f4c63172dfa949d7",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Underground": {
+      "size": [
+        1052,
+        736
+      ],
+      "camera": 50,
+      "frame": 519,
+      "samples": 10,
+      "png_sha256": "ef6c9481f7eb1c4f6dadb612670e60ce0a02dc1a6a0b03362504b7ae672813bd",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Flare": {
+      "size": [
+        975,
+        721
+      ],
+      "camera": 49,
+      "frame": 527,
+      "samples": 9,
+      "png_sha256": "b0623f0947ea4627cfc5a5e4b103f27a99335a420eb264faba6d733af267545c",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Before": {
+      "size": [
+        848,
+        627
+      ],
+      "camera": 53,
+      "frame": 526,
+      "samples": 8,
+      "png_sha256": "59466a874db1413da58e77c55f79bd5fe2a4e9e48dac27c62b048be09dd4cada",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-After": {
+      "size": [
+        848,
+        627
+      ],
+      "camera": 53,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "f55347b4044d49d29c9a51669b9afe489875de6745e0ed6123bd9c4dfa747ad4",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Adult": {
+      "size": [
+        721,
+        1284
+      ],
+      "camera": 20,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "f40ff015db1ec2673e0f1c88cf9768bdc38f46d2e54b35b2f2839650d9ef3574",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    },
+    "Nebari-Profile": {
+      "size": [
+        752,
+        1483
+      ],
+      "camera": 21,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "61d0eb0312e127e8ea5fab6bee2b8ee7c56429dac298bf5b83b172ff97bdb834",
+      "scene_sha256": "15356d3fce363fe67a26bd8025a59ca7dc1010a33867d8a58001e4ef7235ebb5"
+    }
+  }
+}
