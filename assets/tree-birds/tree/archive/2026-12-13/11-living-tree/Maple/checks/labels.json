@@ -1,0 +1,54 @@
+{
+  "scope": "Representative rectangles at the 390 by 844 layout only. Does not assess real-device touch or contrast.",
+  "frame_count": 4,
+  "areas": {
+    "system strip": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 32,
+      "unique_lossless_crops": 1,
+      "first_md5": "7818780a457456b8c52427b07d47b6c1"
+    },
+    "avatar centre": {
+      "x": 32,
+      "y": 230,
+      "width": 54,
+      "height": 54,
+      "unique_lossless_crops": 1,
+      "first_md5": "c3e204e01cda40423b6a446996494d1b"
+    },
+    "name": {
+      "x": 105,
+      "y": 270,
+      "width": 97,
+      "height": 38,
+      "unique_lossless_crops": 1,
+      "first_md5": "35e2879acc80e697f4ebadabba71d18c"
+    },
+    "profile text column": {
+      "x": 18,
+      "y": 362,
+      "width": 179,
+      "height": 375,
+      "unique_lossless_crops": 1,
+      "first_md5": "0fe49f44794658bbb15feaed008a0b80"
+    },
+    "tabs": {
+      "x": 12,
+      "y": 333,
+      "width": 264,
+      "height": 24,
+      "unique_lossless_crops": 1,
+      "first_md5": "f0b849f9d1b4530144a76a069731a39c"
+    },
+    "home indicator": {
+      "x": 137,
+      "y": 832,
+      "width": 116,
+      "height": 9,
+      "unique_lossless_crops": 1,
+      "first_md5": "93c03f18ea691d118bc71bc451bc4bfc"
+    }
+  }
+}

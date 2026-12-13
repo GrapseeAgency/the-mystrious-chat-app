@@ -1,0 +1,20 @@
+[
+  {
+    "frame": 760,
+    "prior_file": "proof/Maple-0760.png",
+    "old_sha256": "281e9a39dd26a273cbd362939f54ae8140f8f560a3783fd6d81d4ade44fcbdff",
+    "new_sha256": "240603cd34ba38fa4b7af5f969bd531910730affd4f793d198663b28b5d65af2"
+  },
+  {
+    "frame": 2592,
+    "prior_file": "proof/Study-C-2592.png",
+    "old_sha256": "4fd6a8a88c7cd0bcc4a6def494b3f69f308ed144b635b8898d09e9ff854e8c92",
+    "new_sha256": "6fd6acea75f08590f4263ba934394ca1812fec3cdd613ec444b41d811ef3c054"
+  },
+  {
+    "frame": 2596,
+    "prior_file": "proof/Maple-2596.png",
+    "old_sha256": "782354951ecf95b862b710083449f58299183222bb5bef4438879037a9c14f7d",
+    "new_sha256": "6e128e8ccbb7c6faff12695496b9c93f3448e07af7e547e207ff7cc18ef102d6"
+  }
+]

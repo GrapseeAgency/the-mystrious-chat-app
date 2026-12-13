@@ -1,0 +1,37 @@
+{
+  "object": "Windborne | 07 / 09 / -1",
+  "frames": [
+    {
+      "file": "proof/Turn-052.png",
+      "index": 52,
+      "blender_frame": 2602.0,
+      "camera": "Q",
+      "source_png_sha256": "c5148e8cc0b0395f92cd51748dc2be182555fd6893c4ad4a750cb133f0130113",
+      "encoded_frame_decoded_md5": "a0d4c5871d944174f849f2b4b771e635"
+    },
+    {
+      "file": "proof/Turn-062.png",
+      "index": 62,
+      "blender_frame": 2609.7391,
+      "camera": "Q",
+      "source_png_sha256": "e8189181d0630f3a1366cc5ffcd44061d1bf891901473d4acfbd6f6e3172c64f",
+      "encoded_frame_decoded_md5": "018767ed7406e6947cd22059f4167ed1"
+    },
+    {
+      "file": "proof/Turn-070.png",
+      "index": 70,
+      "blender_frame": 2615.9304,
+      "camera": "Q",
+      "source_png_sha256": "7912f8481663e5151b2589f3f656e973a6aa494789e622d1b3d89d163c206c2c",
+      "encoded_frame_decoded_md5": "f55f9dea96359da8f7d10195d35dbb26"
+    },
+    {
+      "file": "proof/Turn-074.png",
+      "index": 74,
+      "blender_frame": 2619.0261,
+      "camera": "Q",
+      "source_png_sha256": "c15be002a9458eb4d18930373967f4bc65cd3fbd6463c1ba984c82d84033d8e9",
+      "encoded_frame_decoded_md5": "751c0665a559a7a7c3d558f2e186c6b8"
+    }
+  ]
+}

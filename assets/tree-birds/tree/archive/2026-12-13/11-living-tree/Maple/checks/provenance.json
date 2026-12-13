@@ -1,0 +1,284 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "revision": "22c6ef53c25bd2e09839965d70ef2c9fefe1e512",
+  "prior_directory": "assets/tree-birds/tree/archive/2026-12-13/10-growth-continuity/Maple",
+  "prior_blend": "assets/tree-birds/tree/archive/2026-12-13/10-growth-continuity/Maple/Maple-Summer-Wood.blend",
+  "prior_git_blob": "6d667199c83cda0b85202f759649d8b9a19c14bd",
+  "prior_sha256": "6b3f80b7f1b06eca99bfccd29a533e25011de7c047e3894710fd74be42405eac",
+  "prior_files_checked": 65,
+  "prior_manifest": "928af662e0983b4b92875f4978fd4f0c3de1bca9efa9c86c077a94ee3fdeee4f",
+  "tree_listing": [
+    {
+      "path": "Maple-Comparison.png",
+      "blob": "4e83627bb36c1999875ceda08a8f098b00281b87"
+    },
+    {
+      "path": "Maple-Comparison.svg",
+      "blob": "2348012d9c7928bb2eadb33c226e0d26a3e45402"
+    },
+    {
+      "path": "Maple-Fixed-Scale.png",
+      "blob": "adca402834a3531d0b82d2205ef2839d79124bdd"
+    },
+    {
+      "path": "Maple-Fixed-Scale.svg",
+      "blob": "e1b7e3b9512babebee44071d583cd9d35ecae6bd"
+    },
+    {
+      "path": "Maple-Profile-Wood.png",
+      "blob": "d3c64b7b7c93bbd517df550c40f4d722e7e48baa"
+    },
+    {
+      "path": "Maple-Profile-Wood.svg",
+      "blob": "43efdbc0b4cebe99c0411c1111b7dd2a8c66f0fa"
+    },
+    {
+      "path": "Maple-Summer-Wood.blend",
+      "blob": "6d667199c83cda0b85202f759649d8b9a19c14bd"
+    },
+    {
+      "path": "Maple-Summer-Wood.mp4",
+      "blob": "f17cb8d2b4b4b6fd23feee35eacc0b695c8b2ffd"
+    },
+    {
+      "path": "Maple-Summer-Wood.png",
+      "blob": "6b387e5c789f61db4024a9282ba24ec1c3d468b1"
+    },
+    {
+      "path": "Maple-Summer-Wood.svg",
+      "blob": "f3f8d11c3163e6837a3dfcf0e73368a190bd28a2"
+    },
+    {
+      "path": "README.md",
+      "blob": "a768a4388b9a7968011b428510a4e586d07370fa"
+    },
+    {
+      "path": "SHA256SUMS",
+      "blob": "9df521ec94cb7e06257070b7e96fc748b21f1e46"
+    },
+    {
+      "path": "checks/comparison.json",
+      "blob": "5e7826d062c8878cf679704fa61dfe5b97f9ea78"
+    },
+    {
+      "path": "checks/fixed.json",
+      "blob": "f29e46622716688296cf0104a0dad30a598cae9e"
+    },
+    {
+      "path": "checks/forks.json",
+      "blob": "35dcbd95f6e619a66636c16ee8a293a8a451e0e9"
+    },
+    {
+      "path": "checks/growth.json",
+      "blob": "8e7837a857efb5d5395755535c2755ec6ab926f6"
+    },
+    {
+      "path": "checks/identity.json",
+      "blob": "d34bf9f3e52e2b78c35580ddbe6072e62ba86270"
+    },
+    {
+      "path": "checks/labels.json",
+      "blob": "f58bf17652a11938333e6c97c1f438a32767304d"
+    },
+    {
+      "path": "checks/movie.json",
+      "blob": "303da5712b04b7d2470f6e871d1d0e06ef04130c"
+    },
+    {
+      "path": "checks/profile.json",
+      "blob": "d744db727646b31bb00da35b05c509c3217d2fba"
+    },
+    {
+      "path": "checks/provenance.json",
+      "blob": "864fbcfb2ba4c665f98fa7cd73aff6a2d289cbaf"
+    },
+    {
+      "path": "checks/spent.json",
+      "blob": "ca3dd729b369e127945f709bc93ffa0b2ce1f7b8"
+    },
+    {
+      "path": "proof/Earlier-0760.png",
+      "blob": "6362c4da159909fe8a7d252b02782c126bc3f473"
+    },
+    {
+      "path": "proof/Earlier-1260.png",
+      "blob": "2685d297b7c7317dde06807990e45eddb5d2c406"
+    },
+    {
+      "path": "proof/Earlier-2596.png",
+      "blob": "0e6a6208c343a224a65339a0769c6337d6729b9f"
+    },
+    {
+      "path": "proof/Fixed-0001.png",
+      "blob": "c53dee360b8c15727009100b134dea34695c37a8"
+    },
+    {
+      "path": "proof/Fixed-0760.png",
+      "blob": "7cc40aa1c856e6192e6ec7e651604dea4b0ba49b"
+    },
+    {
+      "path": "proof/Fixed-1260.png",
+      "blob": "e421567d8a9b2b06d2b48a1ce6aa01ba8edc67da"
+    },
+    {
+      "path": "proof/Fixed-1801.png",
+      "blob": "6acff2b261ae221f09329d9b74c4e4963d8f8e6e"
+    },
+    {
+      "path": "proof/Fixed-2190.png",
+      "blob": "036cf76eaca6bb22a8944bc586a62c5f22c87bcf"
+    },
+    {
+      "path": "proof/Fixed-2596.png",
+      "blob": "49514b322e26b8c99f3b817422c0d854cc32408d"
+    },
+    {
+      "path": "proof/Maple-0001.png",
+      "blob": "fdb2bc0bf4c41e80a246eab3a0bffa87e369b6e1"
+    },
+    {
+      "path": "proof/Maple-0365.png",
+      "blob": "45eec1d431b1231bbb8dedb2922676ca1ae5950e"
+    },
+    {
+      "path": "proof/Maple-0760.png",
+      "blob": "f7a0e86b03e1876e35df2455b31fcb7aa12ad63f"
+    },
+    {
+      "path": "proof/Maple-1260.png",
+      "blob": "a66939fece14ac1134042f92035cccf96bf99b92"
+    },
+    {
+      "path": "proof/Maple-1620.png",
+      "blob": "6b5d6b3415f83d991ccb44951b05df0fb44e90eb"
+    },
+    {
+      "path": "proof/Maple-2552.png",
+      "blob": "8e64f30419ba4a753d9ca802bc2d9e1ca7b134ca"
+    },
+    {
+      "path": "proof/Maple-2596.png",
+      "blob": "911675b903ce2c2d3464dd4c859cccacf88e4af6"
+    },
+    {
+      "path": "proof/Maple-2612.png",
+      "blob": "898a8eab215db98cf96caa2efdd2e08eb7f95b8b"
+    },
+    {
+      "path": "proof/Maple-2645.png",
+      "blob": "51ca8968aa6e952fa5e1e2f289366481a95e0351"
+    },
+    {
+      "path": "proof/Maple-2670.png",
+      "blob": "cffaa411b874acc8b3a3d13cae17d52e4339a33b"
+    },
+    {
+      "path": "proof/Profile-0760.png",
+      "blob": "c80123e211444c1494dd2bcf7ccd2568337f19f7"
+    },
+    {
+      "path": "proof/Profile-1260.png",
+      "blob": "e324d0db79003597cfe4cb27227d164a7a1cca7b"
+    },
+    {
+      "path": "proof/Profile-2596.png",
+      "blob": "0a8ee1c8941511b18427434c6500fd5ac2796437"
+    },
+    {
+      "path": "proof/Profile-2670.png",
+      "blob": "338340708f85b75f37b76805054f70e6f1ad9fa5"
+    },
+    {
+      "path": "proof/Registered-0760.png",
+      "blob": "4393e104e7381ffd3b85a81f5531275975e8934d"
+    },
+    {
+      "path": "proof/Registered-1260.png",
+      "blob": "f259ea9259be134b4376e56e462a1ed5f4e013af"
+    },
+    {
+      "path": "proof/Registered-2596.png",
+      "blob": "fcc10b719007761a7d1962bf43b87a6382e663d4"
+    },
+    {
+      "path": "proof/Registered-2670.png",
+      "blob": "36c41bb645c1189af2869882d6dc0e4d6a0736bf"
+    },
+    {
+      "path": "proof/Study-C-2592.png",
+      "blob": "1b893dbd16d65e83ff755b703fe156fd176587c1"
+    },
+    {
+      "path": "proof/Study-D-2605.png",
+      "blob": "de0430c6b7a6b8ca210d097b4cd8fcc57c72cab0"
+    },
+    {
+      "path": "source/board.py",
+      "blob": "5fbca025b094bd92f1476e80dae6fcc58f611a2c"
+    },
+    {
+      "path": "source/compare.py",
+      "blob": "9c459b16ca7055fc385997bd95fe40247376555e"
+    },
+    {
+      "path": "source/encode.sh",
+      "blob": "406cd14687a13ce9ae7976abbbf3c4d0ec3e4806"
+    },
+    {
+      "path": "source/fixed.py",
+      "blob": "7865c5b0779eb37913824be8e0ce34614761197a"
+    },
+    {
+      "path": "source/forks.py",
+      "blob": "9a1e84b4df098638d25e52bffa3bf23c4f6f232d"
+    },
+    {
+      "path": "source/identity.py",
+      "blob": "e5b95d7122d12c1b82e1d72637dd0988a0db0a05"
+    },
+    {
+      "path": "source/labels.py",
+      "blob": "f95d9e415c5dd5293bf622a026e98129edc17b43"
+    },
+    {
+      "path": "source/portrait.py",
+      "blob": "48479b09b5e586d5a6f484e0570477be3be6630f"
+    },
+    {
+      "path": "source/profile_plate.py",
+      "blob": "76028c18e1c85fd593811d7640807058fbcf353f"
+    },
+    {
+      "path": "source/render.py",
+      "blob": "5bb2b52279e79f820c23ef424820f00733c90f9b"
+    },
+    {
+      "path": "source/spent.py",
+      "blob": "2e4382f661129c61a3202c69097b4f4ce7523536"
+    },
+    {
+      "path": "source/summer_wood.py",
+      "blob": "674caf535b1d763fe52a727963f4126436525cc6"
+    },
+    {
+      "path": "source/verify.py",
+      "blob": "17fa0fe93f435cf9fba93c485e01dc2d2c345a90"
+    },
+    {
+      "path": "source/verify_movie.py",
+      "blob": "d1ab8206171792a64b642a5d2fdb467ac161fc56"
+    }
+  ],
+  "prior_profile": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Profiles/Maple-390x844.svg",
+  "profile_sha256": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "output_blend": "Maple-Keys-in-the-Wind.blend",
+  "output_sha256": "881264a703114e998f9e5b8af5b460073ffb9ea35f0ba4cf7cd1655905b73700",
+  "output_git_blob": "18c0da78bb41ef7fe4edca5c22e6a64e1c48c578",
+  "authoring_build": "Blender 4.3.2 (32f5fdce0a0a)",
+  "authoring_source": "source/keys_in_the_wind.py",
+  "continuation_sources": [
+    "source/between_the_leaves.py",
+    "source/follow_the_key.py",
+    "source/ring_contacts.py"
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1144" height="1176" viewBox="0 0 1144 1176"><title>Japanese maple | One wing to the grass</title><rect width="1144" height="1176" fill="#faf8f2"/>
+<text x="48" y="44" font-size="15" font-family="DejaVu Sans" font-weight="bold" fill="#8c3924" text-anchor="start" letter-spacing="1.5">ANUXEVE    /    JAPANESE MAPLE</text>
+<text x="1096" y="44" font-size="17" font-family="DejaVu Sans" font-weight="normal" fill="#4b5c4d" text-anchor="end" letter-spacing="0.0">Acer palmatum   /   Camera Q</text>
+<text x="45" y="108" font-size="49" font-family="DejaVu Serif" font-weight="normal" fill="#212b23" text-anchor="start" letter-spacing="0.0">One wing to the grass</text>
+<text x="48" y="151" font-size="22" font-family="DejaVu Sans" font-weight="normal" fill="#4b5c4d" text-anchor="start" letter-spacing="0.0">The camera follows a single winged seed as it turns beneath its branch.</text>
+<path d="M48 176H1096" stroke="#c5c9bb" stroke-width="2"/>
+<image x="48" y="198" width="512" height="384" preserveAspectRatio="xMidYMid meet" xlink:href="proof/Turn-052.png"/>
+<text x="48" y="614" font-size="19" font-family="DejaVu Sans" font-weight="bold" fill="#212b23" text-anchor="start" letter-spacing="0.0">At release</text>
+<text x="560" y="614" font-size="15" font-family="DejaVu Sans" font-weight="bold" fill="#8c3924" text-anchor="end" letter-spacing="0.9">FRAME   2602.0</text>
+<image x="584" y="198" width="512" height="384" preserveAspectRatio="xMidYMid meet" xlink:href="proof/Turn-062.png"/>
+<text x="584" y="614" font-size="19" font-family="DejaVu Sans" font-weight="bold" fill="#212b23" text-anchor="start" letter-spacing="0.0">Turning</text>
+<text x="1096" y="614" font-size="15" font-family="DejaVu Sans" font-weight="bold" fill="#8c3924" text-anchor="end" letter-spacing="0.9">FRAME   2609.7</text>
+<image x="48" y="648" width="512" height="384" preserveAspectRatio="xMidYMid meet" xlink:href="proof/Turn-070.png"/>
+<text x="48" y="1064" font-size="19" font-family="DejaVu Sans" font-weight="bold" fill="#212b23" text-anchor="start" letter-spacing="0.0">Near the ground</text>
+<text x="560" y="1064" font-size="15" font-family="DejaVu Sans" font-weight="bold" fill="#8c3924" text-anchor="end" letter-spacing="0.9">FRAME   2615.9</text>
+<image x="584" y="648" width="512" height="384" preserveAspectRatio="xMidYMid meet" xlink:href="proof/Turn-074.png"/>
+<text x="584" y="1064" font-size="19" font-family="DejaVu Sans" font-weight="bold" fill="#212b23" text-anchor="start" letter-spacing="0.0">In the grass</text>
+<text x="1096" y="1064" font-size="15" font-family="DejaVu Sans" font-weight="bold" fill="#8c3924" text-anchor="end" letter-spacing="0.9">FRAME   2619.0</text>
+<path d="M48 1105H1096" stroke="#c5c9bb" stroke-width="2"/>
+<text x="48" y="1147" font-size="18" font-family="DejaVu Sans" font-weight="normal" fill="#4b5c4d" text-anchor="start" letter-spacing="0.0">Blender Cycles   /   Four direct frames from the film, shown at their original resolution.</text>
+</svg>
