@@ -1,0 +1,55 @@
+{
+  "preview": {
+    "codec_name": "h264",
+    "width": 360,
+    "height": 640,
+    "r_frame_rate": "18/1",
+    "duration": "14.888889",
+    "nb_frames": "268"
+  },
+  "sha256": "55b47058975e7980e6b3e2138a570ac0d266c951caf21de5f367a8ac06f02b7b",
+  "source_step": 3,
+  "source_start": 1,
+  "source_end": 802,
+  "background_check": "Estimated foreground from each PNG. Maximum RGB difference above 14/255 from the center of each background row at both edges. Not an alpha matte.",
+  "minimum_clearance_px_LTRB": [
+    22,
+    43,
+    22,
+    43
+  ],
+  "largest_mean_RGB_frame_changes": [
+    {
+      "frame": 274,
+      "delta_8bit": 4.0957
+    },
+    {
+      "frame": 271,
+      "delta_8bit": 4.0448
+    },
+    {
+      "frame": 313,
+      "delta_8bit": 4.0426
+    },
+    {
+      "frame": 277,
+      "delta_8bit": 4.0394
+    },
+    {
+      "frame": 283,
+      "delta_8bit": 3.9109
+    },
+    {
+      "frame": 268,
+      "delta_8bit": 3.8784
+    },
+    {
+      "frame": 280,
+      "delta_8bit": 3.8585
+    },
+    {
+      "frame": 295,
+      "delta_8bit": 3.8265
+    }
+  ]
+}
