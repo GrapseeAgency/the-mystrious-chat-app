@@ -1,0 +1,250 @@
+{
+  "source_sha256": "5f464d9a5c906390e4dba5df1f8ce589f4ff730d055c549b81fb2cfdaa293f5d",
+  "output_sha256": "6b3f80b7f1b06eca99bfccd29a533e25011de7c047e3894710fd74be42405eac",
+  "comparison": "Object names and source IDs, parent IDs, world matrices at source frame 1 vs new frame 1, base mesh positions and vertex loop indices. Also checks original B-profile camera location, rotation, optical span and anchor. Excludes animation curves, modifiers, point attributes, material nodes and cameras other than F and B.",
+  "identical": true,
+  "previous": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e9fc5b6ce82818a1b29bb774eba1c2016d0c75dc6359f899029264f409eb4b79"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "459cea72af8a7efed9c7fb94ad936fcba60304ebf709cea08c53fcf28155f47e"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "d883fa8c35e5da3e0fdb9d2e10aab9ab19becc0a5a3da5f78ef4eeca193eaa52"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "596e407e701f5ea1b21ccf34e1462edf5774d22ce815da6bfa1ea644e118f2d9"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "edd8a3b4a4af44feede879357b65765167227b00826d6bce51574d0f9f867b95"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "916646a0854413843f0f855a641d019024d9ba1003086859b3b67c431be28f02"
+      },
+      "12 | Garden · the moss under the collar": {
+        "count": 2,
+        "sha256": "8de5bff1bb6deeb7bb98ce17bbd27f7f0666f00806765cdc29703a62efcb0101"
+      },
+      "13 | Scaffold · silver bark and sheltered forks": {
+        "count": 6,
+        "sha256": "ac91e5eb39d3e35053813d97032365c19be851582fd8e84ae61c31f98b73a343"
+      },
+      "14 | Clearing · moss, sedge and distance": {
+        "count": 1,
+        "sha256": "b54ee502e073c3099099abdf5cc9ff0402d620a33fcccbf9c08ca1b0338bb7e3"
+      },
+      "15 | Nursery · ten springs before the clearing": {
+        "count": 1,
+        "sha256": "8c7e7aef96165a3635a3b389618db7551ef4168c9be041e7decafa496b355395"
+      },
+      "16 | Leaf load, buds and close study": {
+        "count": 866,
+        "sha256": "a91e2102309335a2896ac84189ef10407e9de786534ce9faef1e0aa638fb396f"
+      }
+    },
+    "original_calendar": [
+      "b1dea77bb2ef758caaa4c4a415f393420440bf0f10580b685c825baca788f66e",
+      "2579b0f1515e66d190ba3cb16b0a9019d87ebd4d38b2a3650a61b2ee9b0bfd46"
+    ],
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ],
+    "tracking_camera": "055e57ac4f4371e0f47d5ad921f5caf0d4aefa38019a1916f460ae2bcee78e1d"
+  },
+  "current": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e9fc5b6ce82818a1b29bb774eba1c2016d0c75dc6359f899029264f409eb4b79"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "459cea72af8a7efed9c7fb94ad936fcba60304ebf709cea08c53fcf28155f47e"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "d883fa8c35e5da3e0fdb9d2e10aab9ab19becc0a5a3da5f78ef4eeca193eaa52"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "596e407e701f5ea1b21ccf34e1462edf5774d22ce815da6bfa1ea644e118f2d9"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "edd8a3b4a4af44feede879357b65765167227b00826d6bce51574d0f9f867b95"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "916646a0854413843f0f855a641d019024d9ba1003086859b3b67c431be28f02"
+      },
+      "12 | Garden · the moss under the collar": {
+        "count": 2,
+        "sha256": "8de5bff1bb6deeb7bb98ce17bbd27f7f0666f00806765cdc29703a62efcb0101"
+      },
+      "13 | Scaffold · silver bark and sheltered forks": {
+        "count": 6,
+        "sha256": "ac91e5eb39d3e35053813d97032365c19be851582fd8e84ae61c31f98b73a343"
+      },
+      "14 | Clearing · moss, sedge and distance": {
+        "count": 1,
+        "sha256": "b54ee502e073c3099099abdf5cc9ff0402d620a33fcccbf9c08ca1b0338bb7e3"
+      },
+      "15 | Nursery · ten springs before the clearing": {
+        "count": 1,
+        "sha256": "8c7e7aef96165a3635a3b389618db7551ef4168c9be041e7decafa496b355395"
+      },
+      "16 | Leaf load, buds and close study": {
+        "count": 866,
+        "sha256": "a91e2102309335a2896ac84189ef10407e9de786534ce9faef1e0aa638fb396f"
+      }
+    },
+    "original_calendar": [
+      "b1dea77bb2ef758caaa4c4a415f393420440bf0f10580b685c825baca788f66e",
+      "2579b0f1515e66d190ba3cb16b0a9019d87ebd4d38b2a3650a61b2ee9b0bfd46"
+    ],
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ],
+    "tracking_camera": "055e57ac4f4371e0f47d5ad921f5caf0d4aefa38019a1916f460ae2bcee78e1d"
+  }
+}

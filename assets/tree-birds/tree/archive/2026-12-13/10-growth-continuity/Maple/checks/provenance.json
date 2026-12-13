@@ -1,0 +1,199 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "revision": "2e162a54bc3330a9ad9715634eeebb4b3f2eb4b8",
+  "prior_directory": "assets/tree-birds/tree/archive/2026-12-13/09-seasonal-detail/Maple",
+  "prior_blend": "assets/tree-birds/tree/archive/2026-12-13/09-seasonal-detail/Maple/Maple-Turning-Edge.blend",
+  "prior_git_blob": "ff4d056333fe1960a63cbb9686aef6d9b977bdc7",
+  "prior_sha256": "5f464d9a5c906390e4dba5df1f8ce589f4ff730d055c549b81fb2cfdaa293f5d",
+  "prior_files_checked": 45,
+  "prior_manifest": "049bd71c8dbc840d0793162d02a90dc168cd2d447c05e3eb83969765ad53e7de",
+  "tree_listing": [
+    {
+      "path": "Maple-Profile-Edge.png",
+      "blob": "8c8deaee6f5df43d68cfafd5f0c8e7363a47ee73"
+    },
+    {
+      "path": "Maple-Profile-Edge.svg",
+      "blob": "aa054ed0617d17f8d088ac394b7aaba72dc123a3"
+    },
+    {
+      "path": "Maple-Turning-Edge.blend",
+      "blob": "ff4d056333fe1960a63cbb9686aef6d9b977bdc7"
+    },
+    {
+      "path": "Maple-Turning-Edge.mp4",
+      "blob": "b5c3543da632126a8a7b9232e95605eb7da81379"
+    },
+    {
+      "path": "Maple-Turning-Edge.png",
+      "blob": "6915b2a956ff731351b0b8906d53bc74c5b2a927"
+    },
+    {
+      "path": "Maple-Turning-Edge.svg",
+      "blob": "855d39046155e46b26137fd6c564d28a5c1ec5ca"
+    },
+    {
+      "path": "README.md",
+      "blob": "e3d4db33a937400af9d4ac56910c52c1e620d69e"
+    },
+    {
+      "path": "SHA256SUMS",
+      "blob": "eeda9bf4377d868f500719610ccf59b2caaf9efc"
+    },
+    {
+      "path": "checks/forks.json",
+      "blob": "e0ede0bfbd8edaf72b51e1a66caf1b45c199b9b9"
+    },
+    {
+      "path": "checks/growth.json",
+      "blob": "5800a60a90737aed05f6ce51ac7e72b6a4431116"
+    },
+    {
+      "path": "checks/identity.json",
+      "blob": "5b78a68ebea13e587406d1a6555868459998a249"
+    },
+    {
+      "path": "checks/labels.json",
+      "blob": "f58bf17652a11938333e6c97c1f438a32767304d"
+    },
+    {
+      "path": "checks/movie.json",
+      "blob": "60bda5490aaaab6d7e391074e68917cc121732ea"
+    },
+    {
+      "path": "checks/profile.json",
+      "blob": "c0e0ccfeef92ac2b608061db7a392e4ce7919052"
+    },
+    {
+      "path": "checks/provenance.json",
+      "blob": "e7c3c91a7b01b668e41160989464bc7b600674e5"
+    },
+    {
+      "path": "proof/Maple-0001.png",
+      "blob": "2298d13950c3dd5be231eaa47c7a7de518a187df"
+    },
+    {
+      "path": "proof/Maple-0760.png",
+      "blob": "6362c4da159909fe8a7d252b02782c126bc3f473"
+    },
+    {
+      "path": "proof/Maple-1260.png",
+      "blob": "2685d297b7c7317dde06807990e45eddb5d2c406"
+    },
+    {
+      "path": "proof/Maple-2552.png",
+      "blob": "77e18e6af9c4e802eb54cfe7f83f48b116b539a1"
+    },
+    {
+      "path": "proof/Maple-2596.png",
+      "blob": "0e6a6208c343a224a65339a0769c6337d6729b9f"
+    },
+    {
+      "path": "proof/Maple-2612.png",
+      "blob": "397bddc6d74a4cfadf637d3cea629a324c7d06ca"
+    },
+    {
+      "path": "proof/Maple-2645.png",
+      "blob": "c253d9b5690f392e81c525882e089b816f92814a"
+    },
+    {
+      "path": "proof/Maple-2670.png",
+      "blob": "3dda03fdb9f11c266056422a88858da3dbca14a8"
+    },
+    {
+      "path": "proof/Profile-0760.png",
+      "blob": "6b5c32f0e55f07bc3d4391793a3edbe968b645a9"
+    },
+    {
+      "path": "proof/Profile-1260.png",
+      "blob": "7e865d388be6270e7c74801f12c80b4ba6bb3f91"
+    },
+    {
+      "path": "proof/Profile-2596.png",
+      "blob": "52fd06132015aee0242af7f631e01188172b2a1c"
+    },
+    {
+      "path": "proof/Profile-2670.png",
+      "blob": "b0db328f9f7758fb1dfe8d6de05996e510c596c4"
+    },
+    {
+      "path": "proof/Registered-0760.png",
+      "blob": "f620075da1f36e64289d2c23d5e9701e46277832"
+    },
+    {
+      "path": "proof/Registered-1260.png",
+      "blob": "b7a63a7184c6c7812dd079412ae333e05b65dc9a"
+    },
+    {
+      "path": "proof/Registered-2596.png",
+      "blob": "27a3f1a2d79704b79d916e96b8003ea19990af6a"
+    },
+    {
+      "path": "proof/Registered-2670.png",
+      "blob": "aa800681dbfa98e14b8d5951fab03639e9bb778c"
+    },
+    {
+      "path": "proof/Study-C-2592.png",
+      "blob": "cc0235738be75aa99ae2f4bd13a912ecbd269f13"
+    },
+    {
+      "path": "proof/Study-D-2605.png",
+      "blob": "7303626fdce5d088f67ea6248a70340f4112ebb3"
+    },
+    {
+      "path": "proof/Study-G-0001.png",
+      "blob": "1f019fb523e2e3c110c316fe68717793a56e7763"
+    },
+    {
+      "path": "source/board.py",
+      "blob": "978f12a8fc7c05da08a138bac6e10f0c55d19d5c"
+    },
+    {
+      "path": "source/encode.sh",
+      "blob": "0256185dceae06bae12f3150340a74fe009a1904"
+    },
+    {
+      "path": "source/forks.py",
+      "blob": "813df6585e7e4f98c86f7ac8bdc5336c32b6b20e"
+    },
+    {
+      "path": "source/identity.py",
+      "blob": "63ccee707e8fcbd498f26ed4b976960730fb55ee"
+    },
+    {
+      "path": "source/labels.py",
+      "blob": "6cafb0f6d8843a1015d4e43c3cee8c2dfc7fca08"
+    },
+    {
+      "path": "source/portrait.py",
+      "blob": "83a4e0999a651a38e8698130b8dc21f42405b15d"
+    },
+    {
+      "path": "source/profile_plate.py",
+      "blob": "bb5f2d635b45b6217700bfe809c463f9eef7b3f3"
+    },
+    {
+      "path": "source/render.py",
+      "blob": "f3494a77a1ff2eea1a1dbcc743cec48725c9d1f0"
+    },
+    {
+      "path": "source/turning_edge.py",
+      "blob": "4c40b35ac2d21f826c0403d905c2b3119b1a38c3"
+    },
+    {
+      "path": "source/verify.py",
+      "blob": "ffee7dad2b2eea3f8b66f071ea6b6b33d8d2cb6f"
+    },
+    {
+      "path": "source/verify_movie.py",
+      "blob": "a6ce855590dd8c5e8f36eb5764463437d3810892"
+    }
+  ],
+  "prior_profile": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Profiles/Maple-390x844.svg",
+  "profile_sha256": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "output_blend": "Maple-Summer-Wood.blend",
+  "output_sha256": "6b3f80b7f1b06eca99bfccd29a533e25011de7c047e3894710fd74be42405eac",
+  "output_git_blob": "6d667199c83cda0b85202f759649d8b9a19c14bd",
+  "authoring_build": "Blender 4.3.2 (32f5fdce0a0a)",
+  "authoring_source": "source/summer_wood.py"
+}

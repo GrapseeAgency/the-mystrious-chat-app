@@ -1,0 +1,20 @@
+[
+  {
+    "frame": 760,
+    "prior_file": "proof/Maple-0760.png",
+    "old_sha256": "cf0ce136cd2f97921de1f3b3c85121308fb840d773348a5eb7dfb97af4dde2a1",
+    "new_sha256": "281e9a39dd26a273cbd362939f54ae8140f8f560a3783fd6d81d4ade44fcbdff"
+  },
+  {
+    "frame": 1260,
+    "prior_file": "proof/Maple-1260.png",
+    "old_sha256": "b7321bed4947ce7b8e4452f34874fceeb357b2d9357788980cf73e6da8b19af2",
+    "new_sha256": "7e968b5f83f0583850d0fa56451ca62021dbdd9e274420956cfe8bdd7741e45c"
+  },
+  {
+    "frame": 2596,
+    "prior_file": "proof/Maple-2596.png",
+    "old_sha256": "7e286faa2b7f3c119024d4f0acd5b12a5e37af057da8bc77c7c3b48de0db59f2",
+    "new_sha256": "782354951ecf95b862b710083449f58299183222bb5bef4438879037a9c14f7d"
+  }
+]
