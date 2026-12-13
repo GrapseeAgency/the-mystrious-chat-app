@@ -1,0 +1,500 @@
+[
+  {
+    "cam": "Years",
+    "f": 1326,
+    "label": "Summer  /  year 2",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 1691,
+    "label": "Summer  /  year 3",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 2056,
+    "label": "Summer  /  year 4",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 2421,
+    "label": "Summer  /  year 5",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 2786,
+    "label": "Summer  /  year 6",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 3151,
+    "label": "Summer  /  year 7",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 3516,
+    "label": "Summer  /  year 8",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 3881,
+    "label": "Summer  /  year 9",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 4246,
+    "label": "Summer  /  year 10",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 4611,
+    "label": "Summer  /  year 11",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 4976,
+    "label": "Summer  /  year 12",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 5341,
+    "label": "Summer  /  year 13",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 5706,
+    "label": "Summer  /  year 14",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 6071,
+    "label": "Summer  /  year 15",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 6436,
+    "label": "Summer  /  year 16",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 6801,
+    "label": "Summer  /  year 17",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 7166,
+    "label": "Summer  /  year 18",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 7531,
+    "label": "Summer  /  year 19",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 7896,
+    "label": "Summer  /  year 20",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 8261,
+    "label": "Summer  /  year 21",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 8626,
+    "label": "Summer  /  year 22",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 8991,
+    "label": "Summer  /  year 23",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9356,
+    "label": "Summer  /  year 24",
+    "hold": 2
+  },
+  {
+    "cam": "Years",
+    "f": 9721,
+    "label": "Summer  /  year 25",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 2682,
+    "label": "Spring  /  year 6",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 3777,
+    "label": "Spring  /  year 9",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 4872,
+    "label": "Spring  /  year 12",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 5967,
+    "label": "Spring  /  year 15",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 7062,
+    "label": "Spring  /  year 18",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 8157,
+    "label": "Spring  /  year 21",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 8887,
+    "label": "Spring  /  year 23",
+    "hold": 6
+  },
+  {
+    "cam": "Years",
+    "f": 9617,
+    "label": "Spring  /  year 25",
+    "hold": 6
+  },
+  {
+    "cam": "First light",
+    "f": 453,
+    "label": "A single spring flower",
+    "hold": 5
+  },
+  {
+    "cam": "First light",
+    "f": 459,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 462,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 464,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 466,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 468,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 470,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 472,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 475,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 479,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 482,
+    "label": "A single spring flower",
+    "hold": 5
+  },
+  {
+    "cam": "First light",
+    "f": 485,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 488,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 491,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 494,
+    "label": "A single spring flower",
+    "hold": 2
+  },
+  {
+    "cam": "First light",
+    "f": 497,
+    "label": "A single spring flower",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 485,
+    "label": "Tepal fall",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 491,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 498,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 501,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 505,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 509,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 513,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 517,
+    "label": "Tepal fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 521,
+    "label": "Tepal fall",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 525,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 529,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 533,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 537,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 541,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 547,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 557,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 566,
+    "label": "New leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 579,
+    "label": "Summer",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 596,
+    "label": "Summer",
+    "hold": 5
+  },
+  {
+    "cam": "Years",
+    "f": 624,
+    "label": "Late summer",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 652,
+    "label": "Late summer",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 669,
+    "label": "Late summer",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 680,
+    "label": "Turning leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 689,
+    "label": "Turning leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 694,
+    "label": "Turning leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 700,
+    "label": "Turning leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 704,
+    "label": "Turning leaves",
+    "hold": 7
+  },
+  {
+    "cam": "Years",
+    "f": 708,
+    "label": "Turning leaves",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 713,
+    "label": "Leaf fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 719,
+    "label": "Leaf fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 725,
+    "label": "Leaf fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 732,
+    "label": "Leaf fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 744,
+    "label": "Leaf fall",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 759,
+    "label": "Winter buds",
+    "hold": 1
+  },
+  {
+    "cam": "Years",
+    "f": 779,
+    "label": "Winter buds",
+    "hold": 7
+  }
+]
