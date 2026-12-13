@@ -1,0 +1,59 @@
+{
+  "object": "Windborne | 07 / 09 / -1",
+  "frames": [
+    {
+      "file": "proof/Turn-050.png",
+      "edition": "Rootward",
+      "index": 50,
+      "blender_frame": 2602.0,
+      "camera": "Q",
+      "source_png_sha256": "d0ec5865fc7974f3cc3c3a74bbcecc2145f9511f944221310986c931aeda78de",
+      "encoded_frame_decoded_md5": "f9789d9254e452426c8e050ac00247d1"
+    },
+    {
+      "file": "proof/Turn-059.png",
+      "edition": "Rootward",
+      "index": 59,
+      "blender_frame": 2610.4706,
+      "camera": "Q",
+      "source_png_sha256": "ef5a3c87f38c86414c3945892db98c37b9fb1c321e54d3789b4f2ba7a3f8040b",
+      "encoded_frame_decoded_md5": "44d5104071b5919682279b6eaa889fe6"
+    },
+    {
+      "file": "proof/Turn-earlier.png",
+      "edition": "Keys in the wind",
+      "index": 74,
+      "blender_frame": 2619.0261,
+      "camera": "Q",
+      "source_png_sha256": "c15be002a9458eb4d18930373967f4bc65cd3fbd6463c1ba984c82d84033d8e9",
+      "encoded_frame_decoded_md5": "751c0665a559a7a7c3d558f2e186c6b8"
+    },
+    {
+      "file": "proof/Turn-069.png",
+      "edition": "Rootward",
+      "index": 69,
+      "blender_frame": 2619.0261,
+      "camera": "Q",
+      "source_png_sha256": "cc6fd8f670d5cef5e5643c1d7559af31520da5bf550b6ab42d4f9046b5321bde",
+      "encoded_frame_decoded_md5": "5888aa5c78adce9d376a90fdcc092c42"
+    },
+    {
+      "file": "proof/Turn-071.png",
+      "edition": "Rootward",
+      "index": 71,
+      "blender_frame": 2619.9231,
+      "camera": "Q",
+      "source_png_sha256": "23eee7cbeca82c1f42a439429079978141cb6f425b83089c2d49b1123f30fec3",
+      "encoded_frame_decoded_md5": "b2b6ecf754a37d4718608e81298d80ad"
+    },
+    {
+      "file": "proof/Turn-080.png",
+      "edition": "Rootward",
+      "index": 80,
+      "blender_frame": 2624.0423,
+      "camera": "Q",
+      "source_png_sha256": "0fdf8b4e00baed4db1cb069a8d9c4ee9c05a50173bb0a4c1047fc87400257b79",
+      "encoded_frame_decoded_md5": "90d87a3d1309ea83d3995a3539dcef49"
+    }
+  ]
+}

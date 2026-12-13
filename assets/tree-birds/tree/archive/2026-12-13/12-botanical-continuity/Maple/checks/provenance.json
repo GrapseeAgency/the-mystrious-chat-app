@@ -1,0 +1,348 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "revision": "aadab3d1b7ec2a958b0c8c0285389def3d85f08a",
+  "prior_directory": "assets/tree-birds/tree/archive/2026-12-13/11-living-tree/Maple",
+  "prior_blend": "assets/tree-birds/tree/archive/2026-12-13/11-living-tree/Maple/Maple-Keys-in-the-Wind.blend",
+  "prior_git_blob": "18c0da78bb41ef7fe4edca5c22e6a64e1c48c578",
+  "prior_sha256": "881264a703114e998f9e5b8af5b460073ffb9ea35f0ba4cf7cd1655905b73700",
+  "prior_files_checked": 81,
+  "prior_manifest": "3879a98064da15cce3476cb3e2149ff89f9641fe0631f06fe6f6d5cd1163251d",
+  "tree_listing": [
+    {
+      "path": "Maple-Comparison.png",
+      "blob": "9429ded8bb8d73c7c0bf62c6742c0e555ab97bfa"
+    },
+    {
+      "path": "Maple-Comparison.svg",
+      "blob": "828744164c75098ebef8d62c6375a49c4571ce93"
+    },
+    {
+      "path": "Maple-Fixed-Scale.png",
+      "blob": "b0da9c5efe25036b1c4fd8d8687c82e479e09d42"
+    },
+    {
+      "path": "Maple-Fixed-Scale.svg",
+      "blob": "c77ef42779218237d73ffb03b85c881378471e4e"
+    },
+    {
+      "path": "Maple-Flower-Study.png",
+      "blob": "749a91bb1bd3b2f731694ad7e68a379c9f456ef4"
+    },
+    {
+      "path": "Maple-Flower-Study.svg",
+      "blob": "22003846545fabb00ae0fd8db7c8066bc0312362"
+    },
+    {
+      "path": "Maple-Keys-in-the-Wind.blend",
+      "blob": "18c0da78bb41ef7fe4edca5c22e6a64e1c48c578"
+    },
+    {
+      "path": "Maple-Keys-in-the-Wind.mp4",
+      "blob": "052e62dcc85a6ed4db96b47e9e92f372915da814"
+    },
+    {
+      "path": "Maple-Keys-in-the-Wind.png",
+      "blob": "eb3060b435ce43fbe1513cd5cc18f9f39d895e1c"
+    },
+    {
+      "path": "Maple-Keys-in-the-Wind.svg",
+      "blob": "fbc5ff984013ba11cbcb0642b6721ec5a2f7df7b"
+    },
+    {
+      "path": "Maple-One-Wing.png",
+      "blob": "f8f05e12dda44779413107dbe2fef58cffe9beac"
+    },
+    {
+      "path": "Maple-One-Wing.svg",
+      "blob": "380b8e6b7a0b2eaf588940c3683329c88c0a2550"
+    },
+    {
+      "path": "Maple-Profile-Keys.png",
+      "blob": "3f0233f3112126e8cfb2abf76f357e482a496827"
+    },
+    {
+      "path": "Maple-Profile-Keys.svg",
+      "blob": "83609860472f1d5137753c75e9884a1b4046b79a"
+    },
+    {
+      "path": "README.md",
+      "blob": "9a894f1d31c3911d9eb7e6682ab0294c739f8db8"
+    },
+    {
+      "path": "SHA256SUMS",
+      "blob": "ac921de5087bf45ed548565e557a359cef4d09e9"
+    },
+    {
+      "path": "checks/comparison.json",
+      "blob": "af15d26b8728a912eabdd955a61fc2df91aeea6c"
+    },
+    {
+      "path": "checks/fixed.json",
+      "blob": "f29e46622716688296cf0104a0dad30a598cae9e"
+    },
+    {
+      "path": "checks/flight.json",
+      "blob": "67efaaa41de0f9b26b392c921d34d5287a5f3d9b"
+    },
+    {
+      "path": "checks/forks.json",
+      "blob": "2a314ebc5428c78d6ca2415b3c0e3f659864f67e"
+    },
+    {
+      "path": "checks/growth.json",
+      "blob": "3c0349e805ed5fd8bd58cea4d30c08309c5c1e16"
+    },
+    {
+      "path": "checks/identity.json",
+      "blob": "c66f1a21451c31f0a395cf52046b1388e6f828d4"
+    },
+    {
+      "path": "checks/labels.json",
+      "blob": "f58bf17652a11938333e6c97c1f438a32767304d"
+    },
+    {
+      "path": "checks/movie.json",
+      "blob": "07862d4f4a433bcc752403030f6f02fcfc0e5725"
+    },
+    {
+      "path": "checks/profile.json",
+      "blob": "a1fefde2d153c3e5470861f207b8bc96ebfd1f1c"
+    },
+    {
+      "path": "checks/provenance.json",
+      "blob": "e1bd8328a0a38ee3bf67ca36120b64e3556f81b1"
+    },
+    {
+      "path": "checks/spent.json",
+      "blob": "d53a7309b08a443a4e408429fee6447d436a0340"
+    },
+    {
+      "path": "checks/tracking.json",
+      "blob": "af228634a003b0a492d771bf8b80d34e00766b7a"
+    },
+    {
+      "path": "proof/Earlier-0760.png",
+      "blob": "f7a0e86b03e1876e35df2455b31fcb7aa12ad63f"
+    },
+    {
+      "path": "proof/Earlier-2592.png",
+      "blob": "1b893dbd16d65e83ff755b703fe156fd176587c1"
+    },
+    {
+      "path": "proof/Earlier-2596.png",
+      "blob": "911675b903ce2c2d3464dd4c859cccacf88e4af6"
+    },
+    {
+      "path": "proof/Fixed-0001.png",
+      "blob": "39effb5a29d0b8d5abba5fc71d7d1a98efe864ec"
+    },
+    {
+      "path": "proof/Fixed-0760.png",
+      "blob": "f8f1a14271892d904b784f99797e4be56362f5a3"
+    },
+    {
+      "path": "proof/Fixed-1260.png",
+      "blob": "be8d9187be058b0e71eaaf9796a023a299314ce5"
+    },
+    {
+      "path": "proof/Fixed-1801.png",
+      "blob": "e924a4873e6d750b69a532a521108cf01974fa38"
+    },
+    {
+      "path": "proof/Fixed-2190.png",
+      "blob": "a5d270c90c41c7ba1c32bf5ecd4afda4abcdb6f4"
+    },
+    {
+      "path": "proof/Fixed-2596.png",
+      "blob": "b40567c750ded31119f2d6f408ce41a8f3318444"
+    },
+    {
+      "path": "proof/Maple-0001.png",
+      "blob": "5e6a63d86e8b08dddec295ca0f9fdbb38c16ce63"
+    },
+    {
+      "path": "proof/Maple-0760.png",
+      "blob": "70ea82fe945df2af322184def6777b7b1449ab44"
+    },
+    {
+      "path": "proof/Maple-1260.png",
+      "blob": "8ca380f156f8368a02c3094da4c0c3962bc7c774"
+    },
+    {
+      "path": "proof/Maple-2596.png",
+      "blob": "8d5118f58770f9744ba3b7b04d04c32cd7275638"
+    },
+    {
+      "path": "proof/Maple-2645.png",
+      "blob": "f595d5238287405859e542df4d5981fc97b33129"
+    },
+    {
+      "path": "proof/Maple-2670.png",
+      "blob": "136fad1d0640003d21dd3b5acd7042cfc54e5fe3"
+    },
+    {
+      "path": "proof/Profile-0760.png",
+      "blob": "17b1b38fc5a8d3d2ac550bca733469b95d141eaa"
+    },
+    {
+      "path": "proof/Profile-1260.png",
+      "blob": "3e6ae18090cebd2220b94444da567d2190e2b4ba"
+    },
+    {
+      "path": "proof/Profile-2596.png",
+      "blob": "899e3c3d6d5200f9aebaf1eec2238ecf71c409ee"
+    },
+    {
+      "path": "proof/Profile-2670.png",
+      "blob": "15fd706d2674b5ac64e128e0ff6235d704b681b1"
+    },
+    {
+      "path": "proof/Registered-0760.png",
+      "blob": "5cd4e94ec79c01a384e410d75ba53d1e0d81f25d"
+    },
+    {
+      "path": "proof/Registered-1260.png",
+      "blob": "25f2d4e537e7056844ca4a29c0347f46a9d6c9bc"
+    },
+    {
+      "path": "proof/Registered-2596.png",
+      "blob": "5aac202205e5cb04cdc53d5cc16a2e4d314847ac"
+    },
+    {
+      "path": "proof/Registered-2670.png",
+      "blob": "b64dab16be82b65f783b90716586395f5557d046"
+    },
+    {
+      "path": "proof/Study-C-2592.png",
+      "blob": "447ed10a046962dada334ca3cfef7191cbadcc37"
+    },
+    {
+      "path": "proof/Study-D-2605.png",
+      "blob": "9a7be1446f8d8e3deb86480259fa792853948a9f"
+    },
+    {
+      "path": "proof/Study-M-2478.png",
+      "blob": "9ac28a208b0fc7fc80d8ef8d081cd0c71c722491"
+    },
+    {
+      "path": "proof/Study-M-2486.png",
+      "blob": "55796aad9a1a5d5dc3b6e274e8e1a67630c5bfa6"
+    },
+    {
+      "path": "proof/Study-M-2500.png",
+      "blob": "c874bfc47fee09a6b721b28ff43eb6d93f605e44"
+    },
+    {
+      "path": "proof/Study-M-2561.png",
+      "blob": "560ff1cb909ac03ceb28609d0c426f8802cd8579"
+    },
+    {
+      "path": "proof/Study-M-2615.png",
+      "blob": "2d6fa801dab40176cd672d70d9c096676ad0709d"
+    },
+    {
+      "path": "proof/Study-M-2666.png",
+      "blob": "950fa7dbbb3d5e683034dba35c419fe58fc63100"
+    },
+    {
+      "path": "proof/Turn-052.png",
+      "blob": "e9cc5a5a8f737f6488a51f0e8710e070ace6cea0"
+    },
+    {
+      "path": "proof/Turn-062.png",
+      "blob": "f256f0a21484527e853116c80c4d7cc5f577ded1"
+    },
+    {
+      "path": "proof/Turn-070.png",
+      "blob": "86e2ed3ebee29dae84ae9c11c9596210df17d714"
+    },
+    {
+      "path": "proof/Turn-074.png",
+      "blob": "9b653aa3826dba0b41f8d9708552b3af389e64df"
+    },
+    {
+      "path": "source/between_the_leaves.py",
+      "blob": "55853b1e19650925a51f1de7bc238fa3672c4511"
+    },
+    {
+      "path": "source/encode.sh",
+      "blob": "406cd14687a13ce9ae7976abbbf3c4d0ec3e4806"
+    },
+    {
+      "path": "source/fixed.py",
+      "blob": "c64697a29673bf4468c7772d60f9106add399e44"
+    },
+    {
+      "path": "source/flight.py",
+      "blob": "a25e45af7a72df8fea82da8afc4ad39c9963e705"
+    },
+    {
+      "path": "source/follow_the_key.py",
+      "blob": "ee80dae3d3e44305268afdf18d6a9db95200e53d"
+    },
+    {
+      "path": "source/forks.py",
+      "blob": "9a1e84b4df098638d25e52bffa3bf23c4f6f232d"
+    },
+    {
+      "path": "source/identity.py",
+      "blob": "d5a6018bab1bd33f7118af65ba990ec90352795a"
+    },
+    {
+      "path": "source/keys_in_the_wind.py",
+      "blob": "e2b20afcb34b1b76af8677dd2bb52d7794fd0eef"
+    },
+    {
+      "path": "source/labels.py",
+      "blob": "f95d9e415c5dd5293bf622a026e98129edc17b43"
+    },
+    {
+      "path": "source/portrait.py",
+      "blob": "e16c3c79307a956e2676ba3cd2601a84bb3f8dd1"
+    },
+    {
+      "path": "source/profile_plate.py",
+      "blob": "204680f564fb53cb8a6ad64d157d057f87342f1c"
+    },
+    {
+      "path": "source/render.py",
+      "blob": "9d4d24deb0aa39eb9a9b244f05b650d6f85efc16"
+    },
+    {
+      "path": "source/ring_contacts.py",
+      "blob": "8e6cd8c1e49982017825a0af3943d20688508d05"
+    },
+    {
+      "path": "source/spent.py",
+      "blob": "2e4382f661129c61a3202c69097b4f4ce7523536"
+    },
+    {
+      "path": "source/studies.py",
+      "blob": "744d589fe62c02cbdb91e318de522be006a356a8"
+    },
+    {
+      "path": "source/tracking.py",
+      "blob": "1d5f2c2ebd277d6a146aa250e8d749b8da31e688"
+    },
+    {
+      "path": "source/verify.py",
+      "blob": "5d2748b6f114f336fe8d73192bdb48d1225cc1b5"
+    },
+    {
+      "path": "source/verify_movie.py",
+      "blob": "56d20df3729999192f5226db74d279c58ed1eba4"
+    }
+  ],
+  "prior_profile": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Profiles/Maple-390x844.svg",
+  "profile_sha256": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "output_blend": "Maple-Rootward.blend",
+  "output_sha256": "086d05d30e5265a87e60c016e94bc8e3fcaad1c8cccd98c9d17b68285a0b92d3",
+  "output_git_blob": "f655d96d6431a6c3b7d7866d7bd89296fec8d897",
+  "authoring_build": "Blender 4.3.2 (32f5fdce0a0a)",
+  "authoring_source": "source/rootward.py",
+  "continuation_sources": [
+    "source/shade_bank.py"
+  ],
+  "first_stage_sha256": "6be208511a2bf9efb30b0c02b2faccabbd525827d8ef626a6295bb946660f048",
+  "previous_stage_plates": "Only the two meshes in collection 19 move from frame 1 to 1709, with the same placement from 1710 on. The production used stage one for stills from frame 1801 onwards and for the phone plate where 19 is disabled. The early views, the film and all the saved project readbacks use the final scene."
+}

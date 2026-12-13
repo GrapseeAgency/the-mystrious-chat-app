@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 2561,
+    "camera": "O",
+    "prior_source": "proof/Study-M-2561.png",
+    "prior_file": "proof/Study-O-2561.png",
+    "old_sha256": "03f0f4cb98a15f181920617a0fe3ea51294f5c642a5455e323f22522cece763f",
+    "new_sha256": "9e98abf52622b574070a4ddd7ccbdb1d8a29ee359c7fbf0c5c01f4f6c5db9895"
+  },
+  {
+    "frame": 2605,
+    "camera": "D",
+    "prior_source": "proof/Study-D-2605.png",
+    "prior_file": "proof/Study-D-2605.png",
+    "old_sha256": "f824b2200767e408c5b01c811e5b6af7ba8c2ce0cbf48cefe9574f018e978195",
+    "new_sha256": "25285cdcac77abc9a2cbc7e523842421a27f249e22c444faa6c2f94bf68903ad"
+  },
+  {
+    "frame": 2596,
+    "camera": "F",
+    "prior_source": "proof/Maple-2596.png",
+    "prior_file": "proof/Maple-2596.png",
+    "old_sha256": "6e128e8ccbb7c6faff12695496b9c93f3448e07af7e547e207ff7cc18ef102d6",
+    "new_sha256": "fafb9f8c29efac3c6c323781831ba07fcfe28a0e7dc434bc221a08803489c029"
+  }
+]
