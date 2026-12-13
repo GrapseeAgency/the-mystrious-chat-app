@@ -1,0 +1,160 @@
+{
+  "master_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33",
+  "baseline_sha256": "a4c726844cad2799d86adf5106a0fb04888a19303930ed31c4078420f2603e96",
+  "images": {
+    "Kasumi-Same-Camera": {
+      "size": [
+        706,
+        942
+      ],
+      "camera": 26,
+      "frame": 401,
+      "samples": 8,
+      "png_sha256": "d33437017228cb7951eeb5c04f6befed1b5420c39228b392c03f65b251cc7af3",
+      "scene_sha256": "a4c726844cad2799d86adf5106a0fb04888a19303930ed31c4078420f2603e96"
+    },
+    "Kioku-Cutting": {
+      "size": [
+        583,
+        1038
+      ],
+      "camera": 25,
+      "frame": 1,
+      "samples": 6,
+      "png_sha256": "a12a2c7ef4d96fbcc2cabd5beaba0163920ae66d8f44f884d864687dd0c510fc",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Green": {
+      "size": [
+        629,
+        839
+      ],
+      "camera": 26,
+      "frame": 93,
+      "samples": 6,
+      "png_sha256": "eca2424bd5a049108f905c2a7165ead3fa90b3419184e5d505c5701a027e6ee9",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Brown": {
+      "size": [
+        629,
+        839
+      ],
+      "camera": 26,
+      "frame": 219,
+      "samples": 6,
+      "png_sha256": "b805552a1dcba924ceacad828bdd9621b1cf917895296489ea3ac46616ec3165",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Lateral": {
+      "size": [
+        693,
+        924
+      ],
+      "camera": 47,
+      "frame": 228,
+      "samples": 7,
+      "png_sha256": "44cabc1dea0f7c27a3ba93262524b2e9517d3ce5ad6cd2a6ee475c21ff35ca37",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Uncut": {
+      "size": [
+        760,
+        943
+      ],
+      "camera": 42,
+      "frame": 232,
+      "samples": 8,
+      "png_sha256": "a5a6139d3e0bab8cfb7dc6b606414a810d057ed893b8db6a25f331464e0e0ef0",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Cut": {
+      "size": [
+        760,
+        943
+      ],
+      "camera": 42,
+      "frame": 233,
+      "samples": 12,
+      "png_sha256": "d5b7398814a9871321cec75154f3e5dda5b117a1dc28c32cbe6f47f09c876986",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Closing": {
+      "size": [
+        760,
+        943
+      ],
+      "camera": 42,
+      "frame": 269,
+      "samples": 12,
+      "png_sha256": "d98f399a307db1aff38d4e1a1262880ab370afb8a746a63b232ecf6b4a9b1ac6",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Trace": {
+      "size": [
+        760,
+        943
+      ],
+      "camera": 42,
+      "frame": 325,
+      "samples": 12,
+      "png_sha256": "d01a179dda13bc41e23d5d17424d0bd0891ace1478c12ed8a055e0fa8f26a258",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Same-Camera": {
+      "size": [
+        706,
+        942
+      ],
+      "camera": 26,
+      "frame": 401,
+      "samples": 8,
+      "png_sha256": "b7b4a05ad543872a4c01482f7bab33c585bbd527538cbdd359d7696597e34bf5",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Coils": {
+      "size": [
+        770,
+        957
+      ],
+      "camera": 44,
+      "frame": 519,
+      "samples": 9,
+      "png_sha256": "d3cfeca3de1fab4073c3b77495baef32607ac9e2dc35d921688da3e7f977a8fb",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Silver": {
+      "size": [
+        706,
+        942
+      ],
+      "camera": 26,
+      "frame": 527,
+      "samples": 8,
+      "png_sha256": "77313433b50f8b51cbb319c27414540b01d8ad613e36e24fe4b6c53175e53f87",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Adult": {
+      "size": [
+        721,
+        1284
+      ],
+      "camera": 20,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "e4e3e256e23ded6215a3df64f8f9ed23396aacf6948b9511655fdd77c6ecbf70",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    },
+    "Kioku-Profile": {
+      "size": [
+        752,
+        1483
+      ],
+      "camera": 21,
+      "frame": 726,
+      "samples": 8,
+      "png_sha256": "37acc9bb88010fc646af37fd9e32b32f782cf484d6d2f6ff247d89ce39f6dcdd",
+      "scene_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33"
+    }
+  }
+}

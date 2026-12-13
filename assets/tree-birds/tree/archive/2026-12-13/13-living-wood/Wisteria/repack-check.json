@@ -1,0 +1,9 @@
+{
+  "master_sha256": "83e4086cb42cfd8038d27b4c4b1cb348d35d32b5027ff04767057ae7e4a7dc33",
+  "natively_saved_sha256": "4b2a1412679f07f6115d9a3681a7c1e279244b0ef31437088b2108012b89c588",
+  "native_compressed_bytes": 111160139,
+  "repacked_compressed_bytes": 97817592,
+  "decoded_content_sha256": "b6b0ec5449863aaa5241b912a361d1fd4780cbea44580fb9c3d49126cae2abbd",
+  "decoded_bytes": 435758484,
+  "scope": "Streamed all data blocks from the original Kioku Blender 4.3.2 save and from the republished seekable Zstd file, verifying identical SHA-256 and byte counts. The unaltered earlier Kasumi source has a separate hash in lineage.json."
+}
