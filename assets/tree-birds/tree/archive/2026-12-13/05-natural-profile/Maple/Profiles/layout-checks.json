@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Maple-390x844",
+    "viewport": [
+      390,
+      844
+    ],
+    "tree_sha256": "1c6df9059da6207098edf6c0559510ec1bcf1b3de56890e3077601bbe02d3093",
+    "verge_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2",
+    "root_screen_xy": [
+      337.74,
+      782.69
+    ],
+    "source_layers": "Maple RGBA plus Verge-Front RGBA; the profile labels and paper backing are editable SVG objects, not a live app screen."
+  },
+  {
+    "name": "Maple-360x640",
+    "viewport": [
+      360,
+      640
+    ],
+    "tree_sha256": "1e8b55150295da76e2146662e6408357d950f1063857ab64c301941967d78f6a",
+    "verge_sha256": "32ebedd594cde2261d67d8608faf2b0a641d92103f9acaa951dd4d0e5d6a9cdb",
+    "root_screen_xy": [
+      311.76,
+      583.41
+    ],
+    "source_layers": "Maple RGBA plus Verge-Front RGBA; the profile labels and paper backing are editable SVG objects, not a live app screen."
+  },
+  {
+    "name": "Maple-430x932",
+    "viewport": [
+      430,
+      932
+    ],
+    "tree_sha256": "be60ef0785e3c053734e5eb5644c6439842445bf24c735f45395eff6eec553f1",
+    "verge_sha256": "783f457bdf3eeaee0b87506b33b50bd528fd8514093d9150568b42bdff35ee9a",
+    "root_screen_xy": [
+      372.38,
+      864.4
+    ],
+    "source_layers": "Maple RGBA plus Verge-Front RGBA; the profile labels and paper backing are editable SVG objects, not a live app screen."
+  },
+  {
+    "name": "Maple-Reference",
+    "viewport": [
+      376,
+      741
+    ],
+    "tree_sha256": "828b45cf8865cfdf3993569d8d3e767796803137a893a59d2a54a8607f5156c4",
+    "verge_sha256": "4b3272c2063c9157e641bf77a478bdb0f4e71db5a793cb49409ace002c210e88",
+    "root_screen_xy": [
+      325.62,
+      681.89
+    ],
+    "source_layers": "Maple RGBA plus Verge-Front RGBA; the profile labels and paper backing are editable SVG objects, not a live app screen."
+  },
+  {
+    "name": "Maple-Summer",
+    "viewport": [
+      390,
+      844
+    ],
+    "tree_sha256": "1adb1a6b98086786f1d2838d4700d5e49e8494c573ba5cc741c52d4d37e2527d",
+    "verge_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2",
+    "root_screen_xy": [
+      337.74,
+      782.69
+    ],
+    "source_layers": "Maple RGBA plus Verge-Front RGBA; the profile labels and paper backing are editable SVG objects, not a live app screen."
+  }
+]

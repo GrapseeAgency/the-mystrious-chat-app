@@ -1,0 +1,66 @@
+{
+  "source_sha256": "7e930da1807e0bd0638ded15bde2cdc49deb3c0c2d2f3820413ddfd5aba91aac",
+  "output_sha256": "1b3296960ad83029b29848a0c34b9d0f589f7d6b7403600371e425fccd11a0fa",
+  "comparison": "Object names and source IDs, parent IDs, day-one object matrices, base mesh positions and vertex loop indices. Excludes animation curves, modifiers, point attributes, material nodes and camera objects.",
+  "identical": true,
+  "previous": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e4db177ee67f40b683413f200ac94192d599de71c43da6630222322c1ebc77c4"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "304a9d9bbddaa48151e404e9affa2de70a47634520fbcea148bc6c99ea255775"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "fc0f12aae7a6dd950dad86e6cfee34d58b5d5dd289ddec02cea0f93b5c5eebd7"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "03e38e8a71828823eb926acd291a6aca524de391263922e227b4e8d2dff487ca"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      }
+    }
+  },
+  "current": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e4db177ee67f40b683413f200ac94192d599de71c43da6630222322c1ebc77c4"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "304a9d9bbddaa48151e404e9affa2de70a47634520fbcea148bc6c99ea255775"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "fc0f12aae7a6dd950dad86e6cfee34d58b5d5dd289ddec02cea0f93b5c5eebd7"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "03e38e8a71828823eb926acd291a6aca524de391263922e227b4e8d2dff487ca"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      }
+    }
+  }
+}

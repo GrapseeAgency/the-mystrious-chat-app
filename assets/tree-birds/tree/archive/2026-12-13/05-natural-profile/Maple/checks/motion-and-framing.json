@@ -1,0 +1,582 @@
+{
+  "blender_version": "4.3.2",
+  "previous_blend_sha256": "7e930da1807e0bd0638ded15bde2cdc49deb3c0c2d2f3820413ddfd5aba91aac",
+  "file_sha256": "1b3296960ad83029b29848a0c34b9d0f589f7d6b7403600371e425fccd11a0fa",
+  "tree_root_id": "1c73bbb2b483902c68e1709e",
+  "new_pendant_leaf_sites": 64,
+  "profile_cameras": [
+    {
+      "name": "B \u00b7 Profile 390 \u00d7 844",
+      "root_xy": [
+        337.74,
+        780.04
+      ]
+    },
+    {
+      "name": "B \u00b7 Profile 360 \u00d7 640",
+      "root_xy": [
+        311.76,
+        580.96
+      ]
+    },
+    {
+      "name": "B \u00b7 Profile 430 \u00d7 932",
+      "root_xy": [
+        372.38,
+        861.48
+      ]
+    }
+  ],
+  "inherited_wood_count": 2889,
+  "inherited_first_leaves": 3678,
+  "breeze_bound_objects": 18205,
+  "authored_extension_count": 8764,
+  "renewal_stations": 33933,
+  "external_paths": [],
+  "timeline": {
+    "1": {
+      "root_diameter_m": 0.0344706,
+      "root_center_error_m": 0.0,
+      "mantle_basal_mean_diameter_m": 0.024817,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.005202,
+          "mean_radius_high_m": 0.009691,
+          "largest_adjacent_ring_change_m": 0.001054
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.005029,
+          "mean_radius_high_m": 0.00874,
+          "largest_adjacent_ring_change_m": 0.000727
+        }
+      ]
+    },
+    "128": {
+      "root_diameter_m": 0.0344706,
+      "root_center_error_m": 4.7143e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "129": {
+      "root_diameter_m": 0.0344706,
+      "root_center_error_m": 3.7612e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "130": {
+      "root_diameter_m": 0.0344921,
+      "root_center_error_m": 2.6398e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "203": {
+      "root_diameter_m": 0.0835513,
+      "root_center_error_m": 6.6973e-05,
+      "mantle_basal_mean_diameter_m": 0.08771,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.029158,
+          "mean_radius_high_m": 0.034205,
+          "largest_adjacent_ring_change_m": 0.001023
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.025104,
+          "mean_radius_high_m": 0.030923,
+          "largest_adjacent_ring_change_m": 0.000732
+        }
+      ]
+    },
+    "308": {
+      "root_diameter_m": 0.0891082,
+      "root_center_error_m": 3.2912e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "309": {
+      "root_diameter_m": 0.0891082,
+      "root_center_error_m": 4.2688e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "310": {
+      "root_diameter_m": 0.0891334,
+      "root_center_error_m": 5.3054e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "390": {
+      "root_diameter_m": 0.1414798,
+      "root_center_error_m": 6.2528e-05,
+      "mantle_basal_mean_diameter_m": 0.161939,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.054047,
+          "mean_radius_high_m": 0.063137,
+          "largest_adjacent_ring_change_m": 0.000987
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.047671,
+          "mean_radius_high_m": 0.057102,
+          "largest_adjacent_ring_change_m": 0.000737
+        }
+      ]
+    },
+    "488": {
+      "root_diameter_m": 0.1497887,
+      "root_center_error_m": 4.0513e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "489": {
+      "root_diameter_m": 0.1497887,
+      "root_center_error_m": 4.016e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "490": {
+      "root_diameter_m": 0.1498091,
+      "root_center_error_m": 4.0791e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "577": {
+      "root_diameter_m": 0.2141281,
+      "root_center_error_m": 4.9905e-05,
+      "mantle_basal_mean_diameter_m": 0.255031,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.084908,
+          "mean_radius_high_m": 0.099424,
+          "largest_adjacent_ring_change_m": 0.000942
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.074828,
+          "mean_radius_high_m": 0.089945,
+          "largest_adjacent_ring_change_m": 0.000889
+        }
+      ]
+    },
+    "654": {
+      "root_diameter_m": 0.2195335,
+      "root_center_error_m": 0.000220524
+    },
+    "668": {
+      "root_diameter_m": 0.2195335,
+      "root_center_error_m": 4.5766e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "669": {
+      "root_diameter_m": 0.2195335,
+      "root_center_error_m": 4.7499e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "670": {
+      "root_diameter_m": 0.2195551,
+      "root_center_error_m": 4.7257e-05,
+      "blades_over_10cm_at_calendar_wrap": 0
+    },
+    "696": {
+      "root_diameter_m": 0.231894,
+      "root_center_error_m": 0.000108764
+    },
+    "723": {
+      "root_diameter_m": 0.2559187,
+      "root_center_error_m": 1.2641e-05
+    },
+    "752": {
+      "root_diameter_m": 0.2786243,
+      "root_center_error_m": 5.311e-05,
+      "mantle_basal_mean_diameter_m": 0.337677,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.112308,
+          "mean_radius_high_m": 0.131635,
+          "largest_adjacent_ring_change_m": 0.001123
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.099128,
+          "mean_radius_high_m": 0.119087,
+          "largest_adjacent_ring_change_m": 0.001206
+        }
+      ],
+      "upper_tip_m": [
+        -0.8804547190666199,
+        0.8656837940216064,
+        4.295407772064209
+      ],
+      "tip_motion_mm": 132.047,
+      "most_flexible_vertex_mm": 236.443,
+      "trunk_center_motion_mm": 4.2719,
+      "all_generated_blades": 30781,
+      "generated_over_10cm": 30781
+    },
+    "762": {
+      "root_diameter_m": 0.2831875,
+      "root_center_error_m": 9.1801e-05,
+      "upper_tip_m": [
+        -0.8958424925804138,
+        0.8817892074584961,
+        4.281323432922363
+      ],
+      "tip_motion_mm": 157.819,
+      "most_flexible_vertex_mm": 231.006,
+      "trunk_center_motion_mm": 5.4849
+    },
+    "772": {
+      "root_diameter_m": 0.2856675,
+      "root_center_error_m": 9.1254e-05,
+      "upper_tip_m": [
+        -0.8499402403831482,
+        0.9012805819511414,
+        4.281425476074219
+      ],
+      "tip_motion_mm": 141.473,
+      "most_flexible_vertex_mm": 234.326,
+      "trunk_center_motion_mm": 2.436
+    },
+    "782": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 2.1133e-05,
+      "upper_tip_m": [
+        -0.8190790414810181,
+        0.9058009386062622,
+        4.2872819900512695
+      ],
+      "tip_motion_mm": 129.746,
+      "most_flexible_vertex_mm": 241.602,
+      "trunk_center_motion_mm": 3.7802
+    },
+    "792": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 1.8619e-05,
+      "upper_tip_m": [
+        -0.7973120808601379,
+        0.8956464529037476,
+        4.29386568069458
+      ],
+      "tip_motion_mm": 113.898,
+      "most_flexible_vertex_mm": 251.812,
+      "trunk_center_motion_mm": 4.6069
+    },
+    "796": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 4.8242e-05,
+      "mantle_basal_mean_diameter_m": 0.347457,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.11555,
+          "mean_radius_high_m": 0.135448,
+          "largest_adjacent_ring_change_m": 0.001165
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.102007,
+          "mean_radius_high_m": 0.122539,
+          "largest_adjacent_ring_change_m": 0.001248
+        }
+      ],
+      "upper_tip_m": [
+        -0.7897917032241821,
+        0.8877644538879395,
+        4.294951438903809
+      ],
+      "tip_motion_mm": 106.779,
+      "most_flexible_vertex_mm": 254.191,
+      "trunk_center_motion_mm": 5.2696,
+      "all_generated_blades": 30781,
+      "generated_over_10cm": 30781
+    },
+    "803": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 8.3133e-05,
+      "upper_tip_m": [
+        -0.7878886461257935,
+        0.8687950968742371,
+        4.292708873748779
+      ],
+      "tip_motion_mm": 95.588,
+      "most_flexible_vertex_mm": 252.995,
+      "trunk_center_motion_mm": 5.9247,
+      "all_generated_blades": 30781,
+      "generated_over_10cm": 30781
+    },
+    "814": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 2.2513e-05,
+      "upper_tip_m": [
+        -0.8380058407783508,
+        0.8481916189193726,
+        4.286108016967773
+      ],
+      "tip_motion_mm": 104.718,
+      "most_flexible_vertex_mm": 242.442,
+      "trunk_center_motion_mm": 3.4173
+    },
+    "825": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 0.000105678,
+      "upper_tip_m": [
+        -0.9076634049415588,
+        0.8782534599304199,
+        4.287966251373291
+      ],
+      "tip_motion_mm": 161.437,
+      "most_flexible_vertex_mm": 236.06,
+      "trunk_center_motion_mm": 6.7259
+    },
+    "837": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 5.5405e-05,
+      "upper_tip_m": [
+        -0.883798360824585,
+        0.9320339560508728,
+        4.28587532043457
+      ],
+      "tip_motion_mm": 177.037,
+      "most_flexible_vertex_mm": 234.207,
+      "trunk_center_motion_mm": 4.6521,
+      "all_generated_blades": 14912,
+      "generated_over_10cm": 144
+    },
+    "845": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 0.000107905,
+      "mantle_basal_mean_diameter_m": 0.347457,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.115549,
+          "mean_radius_high_m": 0.13545,
+          "largest_adjacent_ring_change_m": 0.001165
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.102025,
+          "mean_radius_high_m": 0.122552,
+          "largest_adjacent_ring_change_m": 0.001248
+        }
+      ],
+      "upper_tip_m": [
+        -0.8559126257896423,
+        0.9471662640571594,
+        4.274089813232422
+      ],
+      "tip_motion_mm": 180.602,
+      "most_flexible_vertex_mm": 228.707,
+      "trunk_center_motion_mm": 6.8275,
+      "all_generated_blades": 3411,
+      "generated_over_10cm": 0
+    },
+    "848": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 0.0001073,
+      "blades_over_10cm_at_calendar_wrap": 0,
+      "upper_tip_m": [
+        -0.8433468341827393,
+        0.9503629207611084,
+        4.27388334274292
+      ],
+      "tip_motion_mm": 178.67,
+      "most_flexible_vertex_mm": 229.255,
+      "trunk_center_motion_mm": 6.9857
+    },
+    "849": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 0.000101799,
+      "blades_over_10cm_at_calendar_wrap": 0,
+      "upper_tip_m": [
+        -0.8389692902565002,
+        0.9512030482292175,
+        4.274415016174316
+      ],
+      "tip_motion_mm": 177.678,
+      "most_flexible_vertex_mm": 229.465,
+      "trunk_center_motion_mm": 6.991
+    },
+    "850": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 9.6257e-05,
+      "blades_over_10cm_at_calendar_wrap": 0,
+      "upper_tip_m": [
+        -0.8346637487411499,
+        0.952006995677948,
+        4.275124549865723
+      ],
+      "tip_motion_mm": 176.691,
+      "most_flexible_vertex_mm": 229.66,
+      "trunk_center_motion_mm": 7.0104
+    },
+    "869": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 4.7359e-05,
+      "upper_tip_m": [
+        -0.8637233376502991,
+        0.910168468952179,
+        4.299448490142822
+      ],
+      "tip_motion_mm": 144.52,
+      "most_flexible_vertex_mm": 246.819,
+      "trunk_center_motion_mm": 3.7747,
+      "all_generated_blades": 29001,
+      "generated_over_10cm": 29001
+    },
+    "895": {
+      "root_diameter_m": 0.286257,
+      "root_center_error_m": 7.5141e-05,
+      "upper_tip_m": [
+        -0.9073819518089294,
+        0.8348501920700073,
+        4.282517910003662
+      ],
+      "tip_motion_mm": 151.229,
+      "most_flexible_vertex_mm": 238.694,
+      "trunk_center_motion_mm": 5.0634
+    },
+    "941": {
+      "root_diameter_m": 0.2862569,
+      "root_center_error_m": 5.5575e-05,
+      "mantle_basal_mean_diameter_m": 0.347457,
+      "upper_and_lower_bends": [
+        {
+          "band_m": [
+            0.4,
+            0.59
+          ],
+          "mean_radius_low_m": 0.11555,
+          "mean_radius_high_m": 0.135448,
+          "largest_adjacent_ring_change_m": 0.001165
+        },
+        {
+          "band_m": [
+            0.91,
+            1.14
+          ],
+          "mean_radius_low_m": 0.102013,
+          "mean_radius_high_m": 0.122542,
+          "largest_adjacent_ring_change_m": 0.001248
+        }
+      ],
+      "upper_tip_m": [
+        -0.8376504182815552,
+        0.8800771832466125,
+        4.290940284729004
+      ],
+      "tip_motion_mm": 116.621,
+      "most_flexible_vertex_mm": 244.428,
+      "trunk_center_motion_mm": 2.9892,
+      "all_generated_blades": 29007,
+      "generated_over_10cm": 29007
+    }
+  },
+  "full_garden_clearances_1520x1152": {
+    "752": {
+      "left_px": 102.576,
+      "right_px": 72.067,
+      "top_px": 74.46,
+      "bottom_px": 105.322
+    },
+    "796": {
+      "left_px": 108.086,
+      "right_px": 66.665,
+      "top_px": 74.098,
+      "bottom_px": 105.323
+    },
+    "803": {
+      "left_px": 107.715,
+      "right_px": 68.118,
+      "top_px": 75.039,
+      "bottom_px": 105.321
+    },
+    "837": {
+      "left_px": 66.338,
+      "right_px": -42.241,
+      "top_px": 80.524,
+      "bottom_px": -13.584
+    },
+    "845": {
+      "left_px": 87.311,
+      "right_px": -38.842,
+      "top_px": 83.18,
+      "bottom_px": 0.768
+    },
+    "869": {
+      "left_px": 103.067,
+      "right_px": 84.224,
+      "top_px": 72.825,
+      "bottom_px": 105.324
+    },
+    "941": {
+      "left_px": 107.095,
+      "right_px": 67.623,
+      "top_px": 76.196,
+      "bottom_px": 105.328
+    }
+  },
+  "socket_to_instance_base": {
+    "752": {
+      "instances": 30781,
+      "unmatched_above_10um": 0,
+      "max_distance_m": 0.0
+    },
+    "796": {
+      "instances": 30781,
+      "unmatched_above_10um": 0,
+      "max_distance_m": 0.0
+    },
+    "869": {
+      "instances": 29001,
+      "unmatched_above_10um": 0,
+      "max_distance_m": 0.0
+    },
+    "941": {
+      "instances": 29007,
+      "unmatched_above_10um": 0,
+      "max_distance_m": 0.0
+    }
+  },
+  "limits": "Measured on the garden camera, not the intentionally close profile crops. Includes airborne and settled litter, excludes ground cover and tiny buds and scars. Clearance is required at 752, 796, 869, 941; a negative value during abscission can indicate litter moving off screen. Tip displacement includes the fixed mature habit key as well as the changing breeze. The mantle fits inside the original wood when young. Sampled origin and clearance readings are not swept collision checks or device tests."
+}
