@@ -1,0 +1,60 @@
+{
+  "preview": {
+    "codec_name": "h264",
+    "width": 360,
+    "height": 640,
+    "r_frame_rate": "18/1",
+    "duration": "14.888889",
+    "nb_frames": "268"
+  },
+  "sha256": "35f8dacd8825c4b82c7a406733df7df018242fddbe8352a73d037c16b6889157",
+  "source_step": 3,
+  "source_start": 1,
+  "source_end": 802,
+  "background_check": "Estimated foreground from each PNG. Maximum RGB channel difference over 20/255 from the row-wise median of the outer four pixels at each edge. The bottom-right studio pixel differs from the background by up to 18/255; record border maximum separately. Not an alpha matte.",
+  "minimum_clearance_px_LTRB": [
+    23,
+    43,
+    30,
+    39
+  ],
+  "outer_border_maximum_difference_8bit": {
+    "minimum": 17,
+    "maximum": 18
+  },
+  "identical_adjacent_PNG_pairs": 0,
+  "largest_mean_RGB_frame_changes": [
+    {
+      "frame": 622,
+      "delta_8bit": 5.3358
+    },
+    {
+      "frame": 283,
+      "delta_8bit": 5.2354
+    },
+    {
+      "frame": 613,
+      "delta_8bit": 5.2092
+    },
+    {
+      "frame": 616,
+      "delta_8bit": 5.1868
+    },
+    {
+      "frame": 619,
+      "delta_8bit": 5.1681
+    },
+    {
+      "frame": 625,
+      "delta_8bit": 5.1416
+    },
+    {
+      "frame": 280,
+      "delta_8bit": 5.1345
+    },
+    {
+      "frame": 274,
+      "delta_8bit": 5.1189
+    }
+  ]
+}
