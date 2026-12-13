@@ -1,0 +1,348 @@
+{
+  "base_master_sha256": "816aab33a3492c8ccf94e521b79cd7c1f8a8bef13d14ff59c0398e587c382892",
+  "kasane_master_sha256": "a9818c0cebea8fd7f994504c4145c284c2314d78d8496475a72cf6f0a04f8def",
+  "reference_audit_sha256": "a353cb941b1389aa7777f62df1ecdb53c11d818e07476dd96c0915051f308e99",
+  "scope": "Original programme shifted by 288 frames after training. Compare the common sampled poses, not every vertex or shaded pixel. Bounds are computed from rounded insets in both Blender audits.",
+  "compared_frames": 26,
+  "max_abs_profile_edge_delta_px": 1.11225,
+  "frames": [
+    {
+      "Noda": 239,
+      "Kasane": 527,
+      "same_visible_object_counts": true,
+      "height_change_mm": 4.9,
+      "width_change_mm": -0.5,
+      "profile_inset_delta_px_LTRB": [
+        0.02256,
+        -1.11225,
+        0.09024,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 240,
+      "Kasane": 528,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.2,
+      "width_change_mm": -0.4,
+      "profile_inset_delta_px_LTRB": [
+        0.01504,
+        -0.05932,
+        0.08272,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 251,
+      "Kasane": 539,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        -0.00752,
+        0.01483,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 336,
+      "Kasane": 624,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 373,
+      "Kasane": 661,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 397,
+      "Kasane": 685,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 438,
+      "Kasane": 726,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 456,
+      "Kasane": 744,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 486,
+      "Kasane": 774,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 498,
+      "Kasane": 786,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 544,
+      "Kasane": 832,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 598,
+      "Kasane": 886,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 616,
+      "Kasane": 904,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 623,
+      "Kasane": 911,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 632,
+      "Kasane": 920,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 639,
+      "Kasane": 927,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 646,
+      "Kasane": 934,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 654,
+      "Kasane": 942,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 662,
+      "Kasane": 950,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "Noda": 673,
+      "Kasane": 961,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 690,
+      "Kasane": 978,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 715,
+      "Kasane": 1003,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 730,
+      "Kasane": 1018,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 757,
+      "Kasane": 1045,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 796,
+      "Kasane": 1084,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    },
+    {
+      "Noda": 804,
+      "Kasane": 1092,
+      "same_visible_object_counts": true,
+      "height_change_mm": 0.0,
+      "width_change_mm": 0.0,
+      "profile_inset_delta_px_LTRB": [
+        0.0,
+        0.0,
+        0.0,
+        -0.10381
+      ]
+    }
+  ]
+}

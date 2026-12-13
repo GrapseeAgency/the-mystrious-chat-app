@@ -1,0 +1,71 @@
+{
+  "preview": {
+    "codec_name": "h264",
+    "width": 360,
+    "height": 640,
+    "r_frame_rate": "16/1",
+    "duration": "12.187500",
+    "nb_frames": "195"
+  },
+  "sha256": "e992d605395adba4d3f83e5b4763585c4c778253c6a8bc7bfe1ac6965ae8a5fe",
+  "source_windows": [
+    [
+      1,
+      525,
+      4
+    ],
+    [
+      531,
+      1089,
+      9
+    ]
+  ],
+  "camera": "25 \u00b7 Animated pullback, settles to fixed framing from 397",
+  "master_sha256": "a9818c0cebea8fd7f994504c4145c284c2314d78d8496475a72cf6f0a04f8def",
+  "background_check": "Estimated foreground from each PNG. Maximum RGB channel difference over 20/255 from the row-wise median of the outer four pixels at each edge. Record outer-border differences separately; studio highlights are not segmentation masks. Not an alpha matte.",
+  "minimum_clearance_px_LTRB": [
+    22,
+    43,
+    25,
+    40
+  ],
+  "outer_border_maximum_difference_8bit": {
+    "minimum": 14,
+    "maximum": 19
+  },
+  "identical_adjacent_PNG_pairs": 0,
+  "largest_mean_RGB_frame_changes": [
+    {
+      "frame": 13,
+      "delta_8bit": 6.6862
+    },
+    {
+      "frame": 17,
+      "delta_8bit": 6.5364
+    },
+    {
+      "frame": 21,
+      "delta_8bit": 6.0855
+    },
+    {
+      "frame": 9,
+      "delta_8bit": 5.9991
+    },
+    {
+      "frame": 909,
+      "delta_8bit": 5.9888
+    },
+    {
+      "frame": 567,
+      "delta_8bit": 5.7136
+    },
+    {
+      "frame": 918,
+      "delta_8bit": 5.555
+    },
+    {
+      "frame": 576,
+      "delta_8bit": 5.5352
+    }
+  ]
+}
