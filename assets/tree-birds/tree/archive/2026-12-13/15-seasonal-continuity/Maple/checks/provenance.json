@@ -1,0 +1,347 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "revision": "4c786797b60d79a737ec65b3dea40b87efcac4b3",
+  "prior_directory": "assets/tree-birds/tree/archive/2026-12-13/13-living-wood/Maple",
+  "prior_blend": "assets/tree-birds/tree/archive/2026-12-13/13-living-wood/Maple/Maple-One-Bark.blend",
+  "prior_git_blob": "aae58e3678ae177a4acc2f54b9f83c0003ad9aa9",
+  "prior_sha256": "f1e517fe58683d129e1d78621824d3f68c38080e7d0dcee735a7e04074e136e1",
+  "prior_files_checked": 81,
+  "prior_manifest": "e10b4c6d59e049158ca878cffbb44e7d541a0e582b1fff45ce56924b4c7f8c3c",
+  "tree_listing": [
+    {
+      "path": "Maple-At-the-Bend.png",
+      "blob": "64452d03376f160b77c714dc6d1c270cfbee7801"
+    },
+    {
+      "path": "Maple-At-the-Bend.svg",
+      "blob": "41b6a3980c521519fe4a4e13dda1f8f0fa5836c5"
+    },
+    {
+      "path": "Maple-Fixed-Scale.png",
+      "blob": "63f57726c47c1e599e741203db8b6c6fcfb99a35"
+    },
+    {
+      "path": "Maple-Fixed-Scale.svg",
+      "blob": "923b2e65d5bc71124763fcea4a394a3bd83b67f4"
+    },
+    {
+      "path": "Maple-Fork-Comparison.png",
+      "blob": "2323021d576295fc7ba767c868dcc405bfacd056"
+    },
+    {
+      "path": "Maple-Fork-Comparison.svg",
+      "blob": "9c8705748218232ef5217b25d60b933b67030cae"
+    },
+    {
+      "path": "Maple-Lower-Bough.png",
+      "blob": "902498b981f944335545eb69fdd7d401923dd41f"
+    },
+    {
+      "path": "Maple-Lower-Bough.svg",
+      "blob": "d0d27d6740ebaea74b1b59241155ac8b1be17b5a"
+    },
+    {
+      "path": "Maple-One-Bark.blend",
+      "blob": "aae58e3678ae177a4acc2f54b9f83c0003ad9aa9"
+    },
+    {
+      "path": "Maple-One-Bark.mp4",
+      "blob": "1aea76fcfeb4c82856e81b7a69afa111256778a8"
+    },
+    {
+      "path": "Maple-One-Bark.png",
+      "blob": "b1054e8b7ca79c0840b8aaec85905c06d3fd849b"
+    },
+    {
+      "path": "Maple-One-Bark.svg",
+      "blob": "f30d851cd30437189757a4b7df276014248ed1e9"
+    },
+    {
+      "path": "Maple-Profile-One-Bark.png",
+      "blob": "5b8f0ea567365a424c72f3c8457d959b2df7760f"
+    },
+    {
+      "path": "Maple-Profile-One-Bark.svg",
+      "blob": "03ecd95c3ce9206dc3c6b2c45ab7efd4e14d2ce8"
+    },
+    {
+      "path": "README.md",
+      "blob": "0006f0fa9441ea96451643f6c8e5c97680890304"
+    },
+    {
+      "path": "SHA256SUMS",
+      "blob": "426bdbd0a30e916f0459c324727a9eec3a4bab01"
+    },
+    {
+      "path": "checks/comparison.json",
+      "blob": "d45270ca509f1359e71f4c1aaa7a3adbbc0cc684"
+    },
+    {
+      "path": "checks/coverage.json",
+      "blob": "202e07e11f5eceeaf53396eb90d45488895a175f"
+    },
+    {
+      "path": "checks/fixed.json",
+      "blob": "f29e46622716688296cf0104a0dad30a598cae9e"
+    },
+    {
+      "path": "checks/flight.json",
+      "blob": "556b2e1b8a226bfc606f91e6850ab8e19024e97d"
+    },
+    {
+      "path": "checks/forks.json",
+      "blob": "d2131a3871da8aa850057e1cd7df957980187186"
+    },
+    {
+      "path": "checks/ground.json",
+      "blob": "0f9c644dcb1720cb985e54629cb823cfac4c72e4"
+    },
+    {
+      "path": "checks/growth.json",
+      "blob": "031ba723951103b443a92052e6cf36e647b0dab4"
+    },
+    {
+      "path": "checks/identity.json",
+      "blob": "30d960bfc09df7573f53fbb6a62a3fda1b979754"
+    },
+    {
+      "path": "checks/labels.json",
+      "blob": "f58bf17652a11938333e6c97c1f438a32767304d"
+    },
+    {
+      "path": "checks/movie.json",
+      "blob": "f49bd070a9ae8b1395052dc3db872a4db456a522"
+    },
+    {
+      "path": "checks/profile.json",
+      "blob": "6a6d3dd17869b781fd27aae5c524f9478bfe5a78"
+    },
+    {
+      "path": "checks/provenance.json",
+      "blob": "366f652eddc8166f9c0bb01a1b0d3a40429c26bd"
+    },
+    {
+      "path": "checks/spent.json",
+      "blob": "03f2f875640c99d35c25009e1a0d35570dfc244d"
+    },
+    {
+      "path": "checks/weights.json",
+      "blob": "495f2ef9f988ef2ee50d9937041c184276e8d5ae"
+    },
+    {
+      "path": "proof/Collar-1260.png",
+      "blob": "3ecbd7d37612a6d3b62acc8eebf38f35df3e3f91"
+    },
+    {
+      "path": "proof/Collar-1801.png",
+      "blob": "0c32e4d0ae67e2edefb0dd454b0c37fbdc38031b"
+    },
+    {
+      "path": "proof/Collar-2190.png",
+      "blob": "cc0e936d6ed777ba9f3fba6ed6ea25c39ca3de80"
+    },
+    {
+      "path": "proof/Collar-2546.png",
+      "blob": "afbeace9c921b3731f175f63d3cf0f387f81afa3"
+    },
+    {
+      "path": "proof/Fixed-0001.png",
+      "blob": "436f8c5e49d62f1a46a6a46c408f4eb5b302cb43"
+    },
+    {
+      "path": "proof/Fixed-0760.png",
+      "blob": "c44da0525c464ce4fdfb47066bddf0cc50456b20"
+    },
+    {
+      "path": "proof/Fixed-1260.png",
+      "blob": "d80bd44063e27a6809d172ca5786eab927b3f6ba"
+    },
+    {
+      "path": "proof/Fixed-1801.png",
+      "blob": "0df4345dfc6a567552e54bed25de2b7114fd51e4"
+    },
+    {
+      "path": "proof/Fixed-2190.png",
+      "blob": "bfebd7267ee92116ee9d608e07a2fc37b8264e4a"
+    },
+    {
+      "path": "proof/Fixed-2596.png",
+      "blob": "1142f652fe41203087701ceb9b0e279ab823f53d"
+    },
+    {
+      "path": "proof/Maple-0001.png",
+      "blob": "2f1258da1f0ba08f796d143e445b6cee83232a01"
+    },
+    {
+      "path": "proof/Maple-0760.png",
+      "blob": "05d374702f1dd14a38b60e81886211965ebb664b"
+    },
+    {
+      "path": "proof/Maple-1260.png",
+      "blob": "522cfc1d3a3dff1b0c4d0dd96fd9d99378737a1a"
+    },
+    {
+      "path": "proof/Maple-2596.png",
+      "blob": "0381bdc0c291f7201561c99e7ee4ad4d3b380a4a"
+    },
+    {
+      "path": "proof/Maple-2645.png",
+      "blob": "4d748a4cb1f11b1cb0258d928f008d844d7fd159"
+    },
+    {
+      "path": "proof/Maple-2670.png",
+      "blob": "227604614d915b8f3394decf9bfaee43bd34bd09"
+    },
+    {
+      "path": "proof/Profile-0760.png",
+      "blob": "d0fb2c1d88bb565960dbb7fd47dc4c2afdf60354"
+    },
+    {
+      "path": "proof/Profile-1260.png",
+      "blob": "c31e6502309ed1d45f45ee6a84a5c45392d738c4"
+    },
+    {
+      "path": "proof/Profile-2596.png",
+      "blob": "73025fd119f72c83d2f2686d3361fb478ba21e0f"
+    },
+    {
+      "path": "proof/Profile-2670.png",
+      "blob": "75b4d3f4e0098816aafe738c28ff37f2924d0f11"
+    },
+    {
+      "path": "proof/Registered-0760.png",
+      "blob": "90e3617bcb9161f57facaab95155634a8c65efd3"
+    },
+    {
+      "path": "proof/Registered-1260.png",
+      "blob": "0a2e3e20a9d78e56b0112a360f2800c8798ec4e5"
+    },
+    {
+      "path": "proof/Registered-2596.png",
+      "blob": "a19dc38326ed5047ba2ae2313f2f41547947f0b0"
+    },
+    {
+      "path": "proof/Registered-2670.png",
+      "blob": "b8b1d7454a7c2319e1bccd40eb3122f26075909f"
+    },
+    {
+      "path": "proof/Rootward-1801.png",
+      "blob": "22675307c647fb00659cf090aa34349053956565"
+    },
+    {
+      "path": "proof/Rootward-2190.png",
+      "blob": "031c85d019581ad71c1ad35a02d3de99b2c7734c"
+    },
+    {
+      "path": "proof/Rootward-2605.png",
+      "blob": "675129b65d4d3e2923a541f3b4f62818ee38a0d0"
+    },
+    {
+      "path": "proof/Study-D-2605.png",
+      "blob": "d0bc0ff4b8a5d416aedb83310afa9a3bb6fb20a3"
+    },
+    {
+      "path": "proof/Study-V-2546.png",
+      "blob": "a41c632f97113074eb592a5ba368fd98d1a24d65"
+    },
+    {
+      "path": "proof/Study-W-2190.png",
+      "blob": "702e93085023cd43c8697d035f267cd7af7654f4"
+    },
+    {
+      "path": "proof/Study-X-1801.png",
+      "blob": "684ab708b459388585d9546731be5deb50c5f145"
+    },
+    {
+      "path": "source/bark_fit.py",
+      "blob": "03ac83b5834ddf3c51b6331ecfb48fad96501e42"
+    },
+    {
+      "path": "source/coverage.py",
+      "blob": "a6f6916c421632f0d1654d48ada9a6ee1fb7e348"
+    },
+    {
+      "path": "source/encode.sh",
+      "blob": "688b8982c842ba13fae0a120caefee93dc3b7954"
+    },
+    {
+      "path": "source/fixed.py",
+      "blob": "76f203f721567d8cbb994f5a5ec14a589e4e75b8"
+    },
+    {
+      "path": "source/flight.py",
+      "blob": "a36a4e56aa7b5a32273160281ae1979bea5aa70a"
+    },
+    {
+      "path": "source/forks.py",
+      "blob": "3aa984aa74dfd64e06e499a48da535789de94414"
+    },
+    {
+      "path": "source/ground.py",
+      "blob": "d6db53f3672fc5c99e1d609cf953dbed30d7bd68"
+    },
+    {
+      "path": "source/identity.py",
+      "blob": "d3fbc8e3b97fbd5b60b4790d1acbfbb208c72105"
+    },
+    {
+      "path": "source/inherited.py",
+      "blob": "18153c2efcca0725be0bd83b9637b35513ed1842"
+    },
+    {
+      "path": "source/labels.py",
+      "blob": "a519c2e8035249447d57f9bdd44376c3b33a8f58"
+    },
+    {
+      "path": "source/one_bark.py",
+      "blob": "b8f0ca984543b7113a9cba13282b3029b2129fc5"
+    },
+    {
+      "path": "source/phone_pair.py",
+      "blob": "8cc8bcbd28acb3a45ab76371a2e031aaf0cc02b1"
+    },
+    {
+      "path": "source/portrait.py",
+      "blob": "d6836ed718e5e39bfead40e09287770dde1c8384"
+    },
+    {
+      "path": "source/profile_plate.py",
+      "blob": "ba614a4aeaf3368e1a8f4156e2fb9ff9ab038fd8"
+    },
+    {
+      "path": "source/render.py",
+      "blob": "c6489b6a22cd771237bb992107174553e8567911"
+    },
+    {
+      "path": "source/spent.py",
+      "blob": "2c75cc9217b44377b8ba644a243512b81169d05c"
+    },
+    {
+      "path": "source/studies.py",
+      "blob": "4371445170ec7738fd105c346c34c13346ee8837"
+    },
+    {
+      "path": "source/verify.py",
+      "blob": "a2db5fe9a1ecd90b77b515ece8df9a4195020726"
+    },
+    {
+      "path": "source/verify_movie.py",
+      "blob": "c7d3a2f23752be266b5c0c8dbeb56708f330a3d0"
+    },
+    {
+      "path": "source/weights.py",
+      "blob": "dfd0cf5e9e976f8ae6d0ea561a86a6d356b42395"
+    }
+  ],
+  "prior_profile": "assets/tree-birds/tree/archive/2026-12-13/07-species-realism/Maple/Profiles/Maple-390x844.svg",
+  "profile_sha256": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+  "output_blend": "Maple-Windrows.blend",
+  "output_sha256": "f91bc0f82314dfb162a12a42a41b8fe2d9b8661340ecfb768e922cdad5e1a994",
+  "output_git_blob": "bcd1e62a8a73b5938a0d6de00297691b4acdb1c9",
+  "authoring_build": "Blender 4.3.2 (32f5fdce0a0a)",
+  "authoring_source": "source/windrows.py",
+  "geometry_utilities": "source/shelter.py",
+  "native_render_source": "source/render.py",
+  "profile_source": "source/portrait.py",
+  "new_master_bytes": 101563899
+}

@@ -1,0 +1,2460 @@
+{
+  "shoot_checks": {
+    "1": {
+      "visible": 0,
+      "extending": 0,
+      "checked_nodes": 0,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0,
+      "blades_above_10cm": 0,
+      "unreleased_bases_checked": 0,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "31": {
+      "visible": 0,
+      "extending": 0,
+      "checked_nodes": 0,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0,
+      "blades_above_10cm": 0,
+      "unreleased_bases_checked": 0,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "365": {
+      "visible": 4,
+      "extending": 1,
+      "checked_nodes": 12,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0003480555691572315,
+      "blades_above_10cm": 12,
+      "unreleased_bases_checked": 12,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "545": {
+      "visible": 6,
+      "extending": 0,
+      "checked_nodes": 20,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0007909292262983157,
+      "blades_above_10cm": 20,
+      "unreleased_bases_checked": 20,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "725": {
+      "visible": 8,
+      "extending": 1,
+      "checked_nodes": 26,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.001779371174657395,
+      "blades_above_10cm": 26,
+      "unreleased_bases_checked": 26,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "744": {
+      "visible": 8,
+      "extending": 0,
+      "checked_nodes": 26,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.002022764025186855,
+      "blades_above_10cm": 26,
+      "unreleased_bases_checked": 26,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "748": {
+      "visible": 11,
+      "extending": 3,
+      "checked_nodes": 42,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.002103130116203522,
+      "blades_above_10cm": 26,
+      "unreleased_bases_checked": 26,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "752": {
+      "visible": 12,
+      "extending": 4,
+      "checked_nodes": 46,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0020723097160753687,
+      "blades_above_10cm": 28,
+      "unreleased_bases_checked": 28,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "756": {
+      "visible": 19,
+      "extending": 11,
+      "checked_nodes": 78,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.00208269050121401,
+      "blades_above_10cm": 37,
+      "unreleased_bases_checked": 37,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "760": {
+      "visible": 22,
+      "extending": 13,
+      "checked_nodes": 96,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0021356150627656134,
+      "blades_above_10cm": 48,
+      "unreleased_bases_checked": 48,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "764": {
+      "visible": 22,
+      "extending": 10,
+      "checked_nodes": 96,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0020791525655860306,
+      "blades_above_10cm": 81,
+      "unreleased_bases_checked": 81,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "768": {
+      "visible": 22,
+      "extending": 7,
+      "checked_nodes": 96,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.002068735579682271,
+      "blades_above_10cm": 96,
+      "unreleased_bases_checked": 96,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "905": {
+      "visible": 46,
+      "extending": 8,
+      "checked_nodes": 260,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0023342630068777406,
+      "blades_above_10cm": 222,
+      "unreleased_bases_checked": 222,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "915": {
+      "visible": 49,
+      "extending": 6,
+      "checked_nodes": 280,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.002549604029897694,
+      "blades_above_10cm": 254,
+      "unreleased_bases_checked": 254,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1081": {
+      "visible": 94,
+      "extending": 16,
+      "checked_nodes": 576,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.003797250092961092,
+      "blades_above_10cm": 514,
+      "unreleased_bases_checked": 514,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1240": {
+      "visible": 138,
+      "extending": 29,
+      "checked_nodes": 850,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.0056480180201105646,
+      "blades_above_10cm": 756,
+      "unreleased_bases_checked": 756,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1255": {
+      "visible": 169,
+      "extending": 36,
+      "checked_nodes": 1056,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.006401713838008112,
+      "blades_above_10cm": 909,
+      "unreleased_bases_checked": 909,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1260": {
+      "visible": 180,
+      "extending": 37,
+      "checked_nodes": 1126,
+      "max_gap_to_parent_mm": 0.0,
+      "max_socket_to_ring_mm": 0.006932423935587416,
+      "blades_above_10cm": 980,
+      "unreleased_bases_checked": 980,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1440": {
+      "visible": 344,
+      "extending": 65,
+      "checked_nodes": 2200,
+      "max_gap_to_parent_mm": 0.0032676464492764432,
+      "max_socket_to_ring_mm": 0.007378129058936829,
+      "blades_above_10cm": 1988,
+      "unreleased_bases_checked": 1988,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1610": {
+      "visible": 467,
+      "extending": 75,
+      "checked_nodes": 3050,
+      "max_gap_to_parent_mm": 0.005691403539662192,
+      "max_socket_to_ring_mm": 0.007543345432933035,
+      "blades_above_10cm": 2665,
+      "unreleased_bases_checked": 2665,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1620": {
+      "visible": 492,
+      "extending": 69,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.0060158441796651935,
+      "max_socket_to_ring_mm": 0.00781932665548954,
+      "blades_above_10cm": 3018,
+      "unreleased_bases_checked": 3018,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1748": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.006199503707557628,
+      "max_socket_to_ring_mm": 0.008660241576360493,
+      "blades_above_10cm": 0,
+      "unreleased_bases_checked": 0,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "1801": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.005983188582154712,
+      "max_socket_to_ring_mm": 0.010489329999164307,
+      "blades_above_10cm": 3214,
+      "unreleased_bases_checked": 3214,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2003": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.0090827249966277,
+      "max_socket_to_ring_mm": 0.009873143842812659,
+      "blades_above_10cm": 3214,
+      "unreleased_bases_checked": 3214,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2190": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.009835845003157609,
+      "max_socket_to_ring_mm": 0.009675634298455329,
+      "blades_above_10cm": 3214,
+      "unreleased_bases_checked": 3214,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2486": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.0099786648807112,
+      "max_socket_to_ring_mm": 0.011638746077798665,
+      "blades_above_10cm": 2608,
+      "unreleased_bases_checked": 2608,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2511": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.010172477741991969,
+      "max_socket_to_ring_mm": 0.012296276217940109,
+      "blades_above_10cm": 2608,
+      "unreleased_bases_checked": 2608,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2552": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.010393484254965649,
+      "max_socket_to_ring_mm": 0.013328264059281275,
+      "blades_above_10cm": 2608,
+      "unreleased_bases_checked": 2608,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2596": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.010072934752681414,
+      "max_socket_to_ring_mm": 0.01387858188118918,
+      "blades_above_10cm": 2608,
+      "unreleased_bases_checked": 2560,
+      "release_begun": 48,
+      "drifting_off_socket": 45,
+      "max_blade_base_mm": 0.0
+    },
+    "2645": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.010111508561440033,
+      "max_socket_to_ring_mm": 0.014257577113233241,
+      "blades_above_10cm": 0,
+      "unreleased_bases_checked": 0,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    },
+    "2669": {
+      "visible": 492,
+      "extending": 0,
+      "checked_nodes": 3214,
+      "max_gap_to_parent_mm": 0.010341703657856397,
+      "max_socket_to_ring_mm": 0.013912300987859897,
+      "blades_above_10cm": 2608,
+      "unreleased_bases_checked": 2608,
+      "release_begun": 0,
+      "drifting_off_socket": 0,
+      "max_blade_base_mm": 0.0
+    }
+  },
+  "shoot_count": 492,
+  "shoot_blades": 3214,
+  "conducting_channels": 932,
+  "eased_axes": 349,
+  "moving_bases": 3388,
+  "active_extensions": 349,
+  "folded_buds": 866,
+  "leaf_travel": [
+    {
+      "frame": 725,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 2
+    },
+    {
+      "frame": 735,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 26
+    },
+    {
+      "frame": 744,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 56
+    },
+    {
+      "frame": 748,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 72
+    },
+    {
+      "frame": 752,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 44
+    },
+    {
+      "frame": 756,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 48
+    },
+    {
+      "frame": 760,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 64
+    },
+    {
+      "frame": 764,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 48
+    },
+    {
+      "frame": 905,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 40
+    },
+    {
+      "frame": 915,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 67
+    },
+    {
+      "frame": 1081,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 30
+    },
+    {
+      "frame": 1240,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 186
+    },
+    {
+      "frame": 1255,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 146
+    },
+    {
+      "frame": 1260,
+      "max_beyond_mean_radius_mm": 0.00031,
+      "over_025mm": 0,
+      "n": 162
+    },
+    {
+      "frame": 1440,
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 130
+    }
+  ],
+  "branch_motion": [
+    {
+      "frame": 1,
+      "lift": 0.7996518611907959,
+      "wave": 0.5981187224388123,
+      "reply": 0.06785646826028824,
+      "root_mm": [
+        0.056742323522485094,
+        0.0666721462039277,
+        0.011572154392069933
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 4,
+      "lift": 0.8274566531181335,
+      "wave": 0.5581116080284119,
+      "reply": -0.3695782423019409,
+      "root_mm": [
+        0.05297901543599437,
+        0.0667526846882538,
+        0.007472540687558649
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 8,
+      "lift": 0.8617388606071472,
+      "wave": 0.08590686321258545,
+      "reply": -0.6974548697471619,
+      "root_mm": [
+        0.04261194294485904,
+        0.05046247747486632,
+        0.003077280595675802
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 14,
+      "lift": 0.9068142771720886,
+      "wave": -0.6078444123268127,
+      "reply": -0.3581852912902832,
+      "root_mm": [
+        0.04150225231569493,
+        0.025018461997206032,
+        0.0033012914713026476
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 21,
+      "lift": 0.9490455389022827,
+      "wave": -0.3506401479244232,
+      "reply": 0.40315261483192444,
+      "root_mm": [
+        0.03855752652270894,
+        0.017054731188181904,
+        0.004519697256455402
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 31,
+      "lift": 0.9881851077079773,
+      "wave": 0.08282532542943954,
+      "reply": 0.28972184658050537,
+      "root_mm": [
+        -0.06245662734727375,
+        -0.007674541819824299,
+        -0.022180242126523808
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 45,
+      "lift": 0.9998025894165039,
+      "wave": 0.4963003993034363,
+      "reply": -0.4696821868419647,
+      "root_mm": [
+        -0.04238794213051733,
+        -0.04211090436001541,
+        -0.010104227158080903
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 51,
+      "lift": 0.9978978633880615,
+      "wave": -0.1280680149793625,
+      "reply": -0.7344503402709961,
+      "root_mm": [
+        -0.018129039744962938,
+        -0.05754125186285819,
+        0.011289806252534618
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 82,
+      "lift": 0.8588078618049622,
+      "wave": 0.44718530774116516,
+      "reply": 0.009199234656989574,
+      "root_mm": [
+        0.05500728343577066,
+        0.02519966517411376,
+        -0.001115262072914902
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 110,
+      "lift": 0.02548687532544136,
+      "wave": 0.035866521298885345,
+      "reply": 0.24633587896823883,
+      "root_mm": [
+        -0.05234715376900567,
+        -0.021459174490701116,
+        -0.011413186769004824
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 118,
+      "lift": 0.009999999776482582,
+      "wave": 0.3694976568222046,
+      "reply": 0.02897898480296135,
+      "root_mm": [
+        0.0019605077028472806,
+        -0.03567035969354038,
+        0.01416723006286702
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 122,
+      "lift": 0.010104212909936905,
+      "wave": 0.3089926838874817,
+      "reply": -0.25610095262527466,
+      "root_mm": [
+        0.0270377933020427,
+        -0.027965241656602302,
+        0.024242887434411386
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 128,
+      "lift": 0.011628333479166031,
+      "wave": -0.04285001754760742,
+      "reply": -0.3897557556629181,
+      "root_mm": [
+        0.0751539264456369,
+        0.022403701905204798,
+        0.03270492311457929
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 130,
+      "lift": 0.01281376089900732,
+      "wave": -0.06477474421262741,
+      "reply": -0.30505192279815674,
+      "root_mm": [
+        0.08951441122917458,
+        0.0449370497790369,
+        0.03311529280836112
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 145,
+      "lift": 0.10476890951395035,
+      "wave": -0.4081168472766876,
+      "reply": 0.16038356721401215,
+      "root_mm": [
+        0.052937639793526614,
+        0.07187935943875345,
+        0.004407022089480961
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 172,
+      "lift": 0.697282075881958,
+      "wave": 0.19465497136116028,
+      "reply": -0.4801926910877228,
+      "root_mm": [
+        -0.030437983468800667,
+        -0.00018024385894932493,
+        -0.002511382021452846
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 197,
+      "lift": 0.926330029964447,
+      "wave": 0.5522865653038025,
+      "reply": 0.011634374037384987,
+      "root_mm": [
+        0.16516208597749937,
+        0.05831833959746291,
+        0.06606036004086491
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 270,
+      "lift": 0.6126748919487,
+      "wave": -0.13810782134532928,
+      "reply": 0.20094090700149536,
+      "root_mm": [
+        0.18775944135995815,
+        0.12153539410064695,
+        0.05286852683639154
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 365,
+      "lift": 0.836331844329834,
+      "wave": 0.46922066807746887,
+      "reply": -0.2724002003669739,
+      "root_mm": [
+        0.07038150806693011,
+        0.02752924508797605,
+        0.03988827211287571
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 545,
+      "lift": 0.8363319039344788,
+      "wave": -0.25360530614852905,
+      "reply": 0.023309234529733658,
+      "root_mm": [
+        0.2616795572976116,
+        0.15163290890995995,
+        0.08232685650000349
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 688,
+      "lift": 0.15613575279712677,
+      "wave": 0.25827568769454956,
+      "reply": -0.3821599781513214,
+      "root_mm": [
+        0.267029119640938,
+        0.14072388148633763,
+        0.08461824199912371
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 707,
+      "lift": 0.6099293231964111,
+      "wave": -0.4510917365550995,
+      "reply": -0.023230809718370438,
+      "root_mm": [
+        0.3160475826007314,
+        0.13587304647444398,
+        0.11863725103467004
+      ],
+      "tip_m": null
+    },
+    {
+      "frame": 725,
+      "lift": 0.8363319039344788,
+      "wave": 0.18449793756008148,
+      "reply": 0.019545022398233414,
+      "root_mm": [
+        0.4251288937666686,
+        0.24073722852335777,
+        0.12568336296681082
+      ],
+      "tip_m": [
+        0.1487120660021901,
+        -0.013332639820873737,
+        1.751605512574315
+      ]
+    },
+    {
+      "frame": 735,
+      "lift": 0.9135500192642212,
+      "wave": 0.07959295064210892,
+      "reply": -0.1661502718925476,
+      "root_mm": [
+        0.4463047116587404,
+        0.29835217355866916,
+        0.13749337176705012
+      ],
+      "tip_m": [
+        0.2016422338783741,
+        -0.09092154772952199,
+        2.073643025010824
+      ]
+    },
+    {
+      "frame": 744,
+      "lift": 0.9635040163993835,
+      "wave": -0.22230026125907898,
+      "reply": -0.020275937393307686,
+      "root_mm": [
+        0.4271888974471949,
+        0.22733272362529533,
+        0.12479837278078776
+      ],
+      "tip_m": [
+        0.21765172109007835,
+        -0.14227578230202198,
+        2.1741525679826736
+      ]
+    },
+    {
+      "frame": 748,
+      "lift": 0.9791995286941528,
+      "wave": -0.22835801541805267,
+      "reply": 0.16984422504901886,
+      "root_mm": [
+        0.3743000870599644,
+        0.1768401716617518,
+        0.10409509059172706
+      ],
+      "tip_m": [
+        0.2164808576926589,
+        -0.14528133580461144,
+        2.178763907402754
+      ]
+    },
+    {
+      "frame": 752,
+      "lift": 0.9906346797943115,
+      "wave": -0.03525174409151077,
+      "reply": 0.360935240983963,
+      "root_mm": [
+        0.33084039387176745,
+        0.15940715957185603,
+        0.09614942473490373
+      ],
+      "tip_m": [
+        0.21462346240878105,
+        -0.14464811142534018,
+        2.1774748861789703
+      ]
+    },
+    {
+      "frame": 756,
+      "lift": 0.9976284503936768,
+      "wave": 0.3111650347709656,
+      "reply": 0.362565815448761,
+      "root_mm": [
+        0.3181706360919634,
+        0.17795700659917202,
+        0.10514815176065895
+      ],
+      "tip_m": [
+        0.20885102730244398,
+        -0.13923051860183477,
+        2.1728519089519978
+      ]
+    },
+    {
+      "frame": 760,
+      "lift": 1.0,
+      "wave": 0.4050268828868866,
+      "reply": 0.04296797886490822,
+      "root_mm": [
+        0.33133994838863146,
+        0.2223021283498383,
+        0.12942871308041504
+      ],
+      "tip_m": [
+        0.19306301604956388,
+        -0.13704658392816782,
+        2.1697527170181274
+      ]
+    },
+    {
+      "frame": 764,
+      "lift": 0.9998989105224609,
+      "wave": 0.3529042899608612,
+      "reply": -0.19896161556243896,
+      "root_mm": [
+        0.3411576308280928,
+        0.23631799467693781,
+        0.13738431698584463
+      ],
+      "tip_m": [
+        0.18504376243799925,
+        -0.13518179580569267,
+        2.1711650863289833
+      ]
+    },
+    {
+      "frame": 768,
+      "lift": 0.9991913437843323,
+      "wave": 0.4060121476650238,
+      "reply": -0.24888958036899567,
+      "root_mm": [
+        0.345888211086276,
+        0.22704075672663748,
+        0.13818863499182044
+      ],
+      "tip_m": [
+        0.18530299328267574,
+        -0.13386099645867944,
+        2.1716641932725906
+      ]
+    },
+    {
+      "frame": 905,
+      "lift": 0.8363319039344788,
+      "wave": -0.2708688974380493,
+      "reply": -0.2508939504623413,
+      "root_mm": [
+        0.31143029264057986,
+        0.19625462391559267,
+        0.13572229636338307
+      ],
+      "tip_m": [
+        0.17947614006698132,
+        -0.16096719820052385,
+        2.2127321250736713
+      ]
+    },
+    {
+      "frame": 915,
+      "lift": 0.9135500192642212,
+      "wave": -0.22056423127651215,
+      "reply": 0.3251357972621918,
+      "root_mm": [
+        0.42383530671941116,
+        0.2333809170522727,
+        0.1804262183213723
+      ],
+      "tip_m": [
+        0.2128399945795536,
+        -0.17603856045752764,
+        2.198722369968891
+      ]
+    },
+    {
+      "frame": 1081,
+      "lift": 0.7996518611907959,
+      "wave": 0.03907833248376846,
+      "reply": 0.4615339934825897,
+      "root_mm": [
+        0.22328132581606042,
+        0.16560313542868244,
+        0.11473476388346171
+      ],
+      "tip_m": [
+        0.22060573706403375,
+        -0.1801711842417717,
+        2.237561631947756
+      ]
+    },
+    {
+      "frame": 1240,
+      "lift": 0.442222535610199,
+      "wave": 0.2979513704776764,
+      "reply": 0.5597596764564514,
+      "root_mm": [
+        0.2779676469799597,
+        0.17156280841845728,
+        0.16420589872723212
+      ],
+      "tip_m": [
+        0.2188104698434472,
+        -0.1980175944045186,
+        2.289847820997238
+      ]
+    },
+    {
+      "frame": 1255,
+      "lift": 0.7367923855781555,
+      "wave": 0.22278250753879547,
+      "reply": -0.29960283637046814,
+      "root_mm": [
+        0.28795006073778495,
+        0.2516532076697331,
+        0.1539624954602914
+      ],
+      "tip_m": [
+        0.2043733773753047,
+        -0.1747628627344966,
+        2.292425636202097
+      ]
+    },
+    {
+      "frame": 1260,
+      "lift": 0.7900000214576721,
+      "wave": 0.21215811371803284,
+      "reply": -0.37717705965042114,
+      "root_mm": [
+        0.2735904781729914,
+        0.2122846858583216,
+        0.14484434814221459
+      ],
+      "tip_m": [
+        0.20552385039627552,
+        -0.18081005290150642,
+        2.296037897467613
+      ]
+    },
+    {
+      "frame": 1440,
+      "lift": 0.7900000214576721,
+      "wave": -0.17305497825145721,
+      "reply": 0.4912669062614441,
+      "root_mm": [
+        0.2629572518344503,
+        0.15551773748256892,
+        0.19481647905195132
+      ],
+      "tip_m": [
+        0.23413846362382174,
+        -0.2376206750050187,
+        2.3392521254718304
+      ]
+    },
+    {
+      "frame": 1610,
+      "lift": 0.6660693287849426,
+      "wave": 0.4788881838321686,
+      "reply": 0.0725623071193695,
+      "root_mm": [
+        0.0627099125267705,
+        0.08778815708865295,
+        0.14912734241079306
+      ],
+      "tip_m": [
+        0.21657548286020756,
+        -0.23924517259001732,
+        2.3865001648664474
+      ]
+    },
+    {
+      "frame": 1620,
+      "lift": 0.7900000214576721,
+      "wave": 0.18346109986305237,
+      "reply": -0.3665493130683899,
+      "root_mm": [
+        0.12586955745064188,
+        0.12525879537861329,
+        0.19592302396631567
+      ],
+      "tip_m": [
+        0.18889077100902796,
+        -0.2501470549032092,
+        2.3923690915107727
+      ]
+    },
+    {
+      "frame": 1669,
+      "lift": 0.9988486170768738,
+      "wave": -0.3745008707046509,
+      "reply": 0.04467732086777687,
+      "root_mm": [
+        0.0637227640254423,
+        0.14854166784061817,
+        0.15012147014203947
+      ],
+      "tip_m": [
+        0.22224620403721929,
+        -0.25782122276723385,
+        2.3967567533254623
+      ]
+    },
+    {
+      "frame": 1735,
+      "lift": 0.010816693305969238,
+      "wave": 0.6091441512107849,
+      "reply": -0.2762241065502167,
+      "root_mm": [
+        0.04833735147258267,
+        0.15294917545816133,
+        0.1500282787674223
+      ],
+      "tip_m": [
+        0.20245784055441618,
+        -0.232941715978086,
+        2.4480821266770363
+      ]
+    },
+    {
+      "frame": 1748,
+      "lift": 0.011628329753875732,
+      "wave": -0.271757036447525,
+      "reply": -0.3588431775569916,
+      "root_mm": [
+        0.09190361015498638,
+        0.09940916879713768,
+        0.1705109498288948
+      ],
+      "tip_m": [
+        0.20293789077550173,
+        -0.25232061464339495,
+        2.4585551992058754
+      ]
+    },
+    {
+      "frame": 1749,
+      "lift": 0.012167306616902351,
+      "wave": -0.309169203042984,
+      "reply": -0.29888296127319336,
+      "root_mm": [
+        0.10105094224854838,
+        0.09492990966464276,
+        0.1717122604532051
+      ],
+      "tip_m": [
+        0.2057170458137989,
+        -0.2533100713044405,
+        2.4593154788017273
+      ]
+    },
+    {
+      "frame": 1788,
+      "lift": 0.6299999952316284,
+      "wave": -0.2513714134693146,
+      "reply": -0.1087876409292221,
+      "root_mm": [
+        0.1437769788026344,
+        0.1559965886599457,
+        0.18122024630429223
+      ],
+      "tip_m": [
+        0.22337275184690952,
+        -0.2549448497593403,
+        2.434441216289997
+      ]
+    },
+    {
+      "frame": 1801,
+      "lift": 0.7996518611907959,
+      "wave": -0.019964709877967834,
+      "reply": 0.38305550813674927,
+      "root_mm": [
+        0.14290259423432872,
+        0.16572885175492047,
+        0.18992902005265933
+      ],
+      "tip_m": [
+        0.2438779752701521,
+        -0.26071313489228487,
+        2.4208262860774994
+      ]
+    },
+    {
+      "frame": 2003,
+      "lift": 0.9589357376098633,
+      "wave": -0.3447694182395935,
+      "reply": 0.4089384377002716,
+      "root_mm": [
+        0.2081675484078005,
+        0.16527428090284957,
+        0.2018612103711348
+      ],
+      "tip_m": [
+        0.2844060845673084,
+        -0.2667609201744199,
+        2.463996335864067
+      ]
+    },
+    {
+      "frame": 2190,
+      "lift": 0.9854609370231628,
+      "wave": -0.35085242986679077,
+      "reply": -0.5807979106903076,
+      "root_mm": [
+        0.19467449783405755,
+        0.18182576854997023,
+        0.25123694649664685
+      ],
+      "tip_m": [
+        0.22897824365645647,
+        -0.22564672864973545,
+        2.5411405861377716
+      ]
+    },
+    {
+      "frame": 2377,
+      "lift": 0.9986619353294373,
+      "wave": 0.36940333247184753,
+      "reply": 0.15112446248531342,
+      "root_mm": [
+        0.1123007259593578,
+        0.2013555854318838,
+        0.23103722651285352
+      ],
+      "tip_m": [
+        0.2284187925979495,
+        -0.19670153874903917,
+        2.6091784313321114
+      ]
+    },
+    {
+      "frame": 2486,
+      "lift": 0.12072224169969559,
+      "wave": -0.19730615615844727,
+      "reply": 0.4132060408592224,
+      "root_mm": [
+        0.1873366090876516,
+        0.24046575254033087,
+        0.2692147018024116
+      ],
+      "tip_m": [
+        0.23478651884943247,
+        -0.18463899288326502,
+        2.6637097001075745
+      ]
+    },
+    {
+      "frame": 2511,
+      "lift": 0.6822314262390137,
+      "wave": -0.4556948244571686,
+      "reply": -0.17575593292713165,
+      "root_mm": [
+        0.1755573284754064,
+        0.20479781323956558,
+        0.27286174099572236
+      ],
+      "tip_m": [
+        0.2108129020780325,
+        -0.16491583036258817,
+        2.6662834510207176
+      ]
+    },
+    {
+      "frame": 2552,
+      "lift": 0.9906346797943115,
+      "wave": -0.11518634855747223,
+      "reply": -0.22902560234069824,
+      "root_mm": [
+        0.13159311083654757,
+        0.18252692825626582,
+        0.26600747605698416
+      ],
+      "tip_m": [
+        0.19782822206616402,
+        -0.1525016650557518,
+        2.6736753955483437
+      ]
+    },
+    {
+      "frame": 2570,
+      "lift": 0.9984205961227417,
+      "wave": 0.03431385010480881,
+      "reply": 0.4036416709423065,
+      "root_mm": [
+        0.20775563643837813,
+        0.22602623630518792,
+        0.2555705486884108
+      ],
+      "tip_m": [
+        0.23086444940418005,
+        -0.1370571255683899,
+        2.676418252289295
+      ]
+    },
+    {
+      "frame": 2596,
+      "lift": 0.9263128042221069,
+      "wave": -0.18140935897827148,
+      "reply": -0.03356291353702545,
+      "root_mm": [
+        0.19995357979496475,
+        0.18728645045484882,
+        0.24785377263469854
+      ],
+      "tip_m": [
+        0.2328023798763752,
+        -0.139487124979496,
+        2.6822212785482407
+      ]
+    },
+    {
+      "frame": 2601,
+      "lift": 0.876064658164978,
+      "wave": -0.2490161657333374,
+      "reply": 0.12026967108249664,
+      "root_mm": [
+        0.22593812354898546,
+        0.1797158338376903,
+        0.2529639932618011
+      ],
+      "tip_m": [
+        0.23764011124148965,
+        -0.14507762528955936,
+        2.6879069805145264
+      ]
+    },
+    {
+      "frame": 2609,
+      "lift": 0.6530467867851257,
+      "wave": 0.26702287793159485,
+      "reply": 0.3729174733161926,
+      "root_mm": [
+        0.23234563650476048,
+        0.18627650388225447,
+        0.25976438610086916
+      ],
+      "tip_m": [
+        0.2401491110213101,
+        -0.14814740978181362,
+        2.6877414509654045
+      ]
+    },
+    {
+      "frame": 2615,
+      "lift": 0.39636483788490295,
+      "wave": 0.4898378551006317,
+      "reply": -0.06181764602661133,
+      "root_mm": [
+        0.14871874918753747,
+        0.19658375913422788,
+        0.24031203429331072
+      ],
+      "tip_m": [
+        0.20833906717598438,
+        -0.14110304601490498,
+        2.7034640312194824
+      ]
+    },
+    {
+      "frame": 2645,
+      "lift": 0.010558515787124634,
+      "wave": -0.30831748247146606,
+      "reply": 0.46812087297439575,
+      "root_mm": [
+        0.11013568746420788,
+        0.3102532537013758,
+        0.2210240108979633
+      ],
+      "tip_m": [
+        0.2209192798472941,
+        -0.13796133594587445,
+        2.7184661105275154
+      ]
+    },
+    {
+      "frame": 2669,
+      "lift": 0.17552579939365387,
+      "wave": 0.20441119372844696,
+      "reply": -0.43206048011779785,
+      "root_mm": [
+        0.12737631141135353,
+        0.1714696245471714,
+        0.25623911733418936
+      ],
+      "tip_m": [
+        0.1953782057389617,
+        -0.12141469679772854,
+        2.7241602391004562
+      ]
+    }
+  ],
+  "bud_alignment": [
+    {
+      "frame": 1,
+      "buds": 2,
+      "max_first_bract_mm": 1.352103080627233
+    },
+    {
+      "frame": 725,
+      "buds": 77,
+      "max_first_bract_mm": 1.742784634440568
+    },
+    {
+      "frame": 744,
+      "buds": 87,
+      "max_first_bract_mm": 1.9192425418101846
+    },
+    {
+      "frame": 752,
+      "buds": 87,
+      "max_first_bract_mm": 1.922589850361544
+    },
+    {
+      "frame": 760,
+      "buds": 85,
+      "max_first_bract_mm": 1.962519936189315
+    },
+    {
+      "frame": 768,
+      "buds": 85,
+      "max_first_bract_mm": 1.9781585890096582
+    },
+    {
+      "frame": 905,
+      "buds": 93,
+      "max_first_bract_mm": 2.0734310954813715
+    },
+    {
+      "frame": 1260,
+      "buds": 200,
+      "max_first_bract_mm": 1.978799598337605
+    },
+    {
+      "frame": 1610,
+      "buds": 294,
+      "max_first_bract_mm": 1.8221078847562076
+    }
+  ],
+  "sha256": "f91bc0f82314dfb162a12a42a41b8fe2d9b8661340ecfb768e922cdad5e1a994",
+  "frame_range": [
+    1,
+    2772
+  ],
+  "fps": 18,
+  "external_assets_needed": 0,
+  "verified_parent_schedules": 2889,
+  "source_segment_types": {
+    "framework": 384,
+    "proximal-axillary": 496,
+    "compact-terminal": 1702,
+    "secondary-axillary": 115,
+    "authored-scaffold": 192
+  },
+  "young_sites": 2754,
+  "leaf_stations": 5508,
+  "frames": {
+    "1": {
+      "visible_source_segments": 7,
+      "segments_retired": 0,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.0457,
+      "first_low_side_branch_mm": 2.948,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 10,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.41109,
+      "join_offset_median_mm": 1e-05,
+      "join_offset_max_mm": 0.09846
+    },
+    "4": {
+      "visible_source_segments": 7,
+      "segments_retired": 0,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.1148,
+      "first_low_side_branch_mm": 2.9925,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 12,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "8": {
+      "visible_source_segments": 8,
+      "segments_retired": 0,
+      "terminal_source_segments": 3,
+      "visible_framework_side_starts": 2,
+      "root_wood_mm": 5.2068,
+      "first_low_side_branch_mm": 3.0518,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 12,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.46679,
+      "join_offset_median_mm": 1e-05,
+      "join_offset_max_mm": 0.06852
+    },
+    "14": {
+      "visible_source_segments": 13,
+      "segments_retired": 0,
+      "terminal_source_segments": 6,
+      "visible_framework_side_starts": 5,
+      "root_wood_mm": 5.345,
+      "first_low_side_branch_mm": 3.1437,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 16,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "21": {
+      "visible_source_segments": 17,
+      "segments_retired": 0,
+      "terminal_source_segments": 8,
+      "visible_framework_side_starts": 7,
+      "root_wood_mm": 5.5061,
+      "first_low_side_branch_mm": 3.2551,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 22,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "31": {
+      "visible_source_segments": 39,
+      "segments_retired": 0,
+      "terminal_source_segments": 21,
+      "visible_framework_side_starts": 11,
+      "root_wood_mm": 5.7364,
+      "first_low_side_branch_mm": 3.4099,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 34,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.5557,
+      "join_offset_median_mm": 0.03194,
+      "join_offset_max_mm": 0.12128
+    },
+    "45": {
+      "visible_source_segments": 49,
+      "segments_retired": 0,
+      "terminal_source_segments": 27,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.0587,
+      "first_low_side_branch_mm": 3.6269,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 44,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "51": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.6875,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "82": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.7009,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.58935,
+      "join_offset_median_mm": 0.08494,
+      "join_offset_max_mm": 0.38291
+    },
+    "110": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.7063,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 2,
+      "original_visible_leaf_objects": 0
+    },
+    "118": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1508,
+      "first_low_side_branch_mm": 3.7081,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "122": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1509,
+      "first_low_side_branch_mm": 3.7077,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "128": {
+      "visible_source_segments": 55,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1509,
+      "first_low_side_branch_mm": 3.7074,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "130": {
+      "visible_source_segments": 56,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.1798,
+      "first_low_side_branch_mm": 3.7274,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "145": {
+      "visible_source_segments": 56,
+      "segments_retired": 0,
+      "terminal_source_segments": 28,
+      "visible_framework_side_starts": 16,
+      "root_wood_mm": 6.9915,
+      "first_low_side_branch_mm": 4.2057,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 48,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "172": {
+      "visible_source_segments": 109,
+      "segments_retired": 0,
+      "terminal_source_segments": 42,
+      "visible_framework_side_starts": 23,
+      "root_wood_mm": 9.6622,
+      "first_low_side_branch_mm": 5.6577,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 82,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 0.77904,
+      "join_offset_median_mm": 0.0331,
+      "join_offset_max_mm": 1.06881
+    },
+    "197": {
+      "visible_source_segments": 142,
+      "segments_retired": 0,
+      "terminal_source_segments": 59,
+      "visible_framework_side_starts": 34,
+      "root_wood_mm": 12.4895,
+      "first_low_side_branch_mm": 7.1922,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 108,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "270": {
+      "visible_source_segments": 163,
+      "segments_retired": 0,
+      "terminal_source_segments": 68,
+      "visible_framework_side_starts": 41,
+      "root_wood_mm": 14.7898,
+      "first_low_side_branch_mm": 8.5,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 106,
+      "generated_leaves_at_or_below_10cm": 12,
+      "original_visible_leaf_objects": 0
+    },
+    "365": {
+      "visible_source_segments": 281,
+      "segments_retired": 0,
+      "terminal_source_segments": 94,
+      "visible_framework_side_starts": 56,
+      "root_wood_mm": 18.806,
+      "first_low_side_branch_mm": 11.021,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 182,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.03443,
+      "join_offset_median_mm": 0.01149,
+      "join_offset_max_mm": 2.95001
+    },
+    "545": {
+      "visible_source_segments": 469,
+      "segments_retired": 0,
+      "terminal_source_segments": 136,
+      "visible_framework_side_starts": 74,
+      "root_wood_mm": 25.1029,
+      "first_low_side_branch_mm": 15.5872,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 276,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.19302,
+      "join_offset_median_mm": 0.0001,
+      "join_offset_max_mm": 4.75244
+    },
+    "688": {
+      "visible_source_segments": 654,
+      "segments_retired": 0,
+      "terminal_source_segments": 155,
+      "visible_framework_side_starts": 80,
+      "root_wood_mm": 28.6903,
+      "first_low_side_branch_mm": 18.3958,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 278,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.50785,
+      "join_offset_median_mm": 6e-05,
+      "join_offset_max_mm": 5.94299
+    },
+    "707": {
+      "visible_source_segments": 677,
+      "segments_retired": 0,
+      "terminal_source_segments": 168,
+      "visible_framework_side_starts": 84,
+      "root_wood_mm": 30.5105,
+      "first_low_side_branch_mm": 19.7292,
+      "basal_mantle_mm": 0.0,
+      "generated_blades_above_10cm": 320,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.52355,
+      "join_offset_median_mm": 6e-05,
+      "join_offset_max_mm": 6.29862
+    },
+    "725": {
+      "visible_source_segments": 705,
+      "segments_retired": 0,
+      "terminal_source_segments": 184,
+      "visible_framework_side_starts": 89,
+      "root_wood_mm": 32.4978,
+      "first_low_side_branch_mm": 21.1945,
+      "basal_mantle_mm": 1.5824,
+      "generated_blades_above_10cm": 352,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 1.75161,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 6.65755
+    },
+    "735": {
+      "visible_source_segments": 720,
+      "segments_retired": 0,
+      "terminal_source_segments": 192,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 33.5743,
+      "first_low_side_branch_mm": 22.0096,
+      "basal_mantle_mm": 7.5468,
+      "generated_blades_above_10cm": 388,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.07364,
+      "join_offset_median_mm": 8e-05,
+      "join_offset_max_mm": 6.85744
+    },
+    "744": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 34.4543,
+      "first_low_side_branch_mm": 22.6421,
+      "basal_mantle_mm": 14.8151,
+      "generated_blades_above_10cm": 438,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17415,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 7.02008
+    },
+    "748": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 34.8057,
+      "first_low_side_branch_mm": 22.8852,
+      "basal_mantle_mm": 18.214,
+      "generated_blades_above_10cm": 454,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17876,
+      "join_offset_median_mm": 8e-05,
+      "join_offset_max_mm": 7.09177
+    },
+    "752": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 35.128,
+      "first_low_side_branch_mm": 23.1212,
+      "basal_mantle_mm": 21.6301,
+      "generated_blades_above_10cm": 476,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17747,
+      "join_offset_median_mm": 8e-05,
+      "join_offset_max_mm": 7.1715
+    },
+    "756": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 35.4172,
+      "first_low_side_branch_mm": 23.3457,
+      "basal_mantle_mm": 25.0597,
+      "generated_blades_above_10cm": 505,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17285,
+      "join_offset_median_mm": 8e-05,
+      "join_offset_max_mm": 7.25711
+    },
+    "760": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 35.6691,
+      "first_low_side_branch_mm": 23.5442,
+      "basal_mantle_mm": 28.1313,
+      "generated_blades_above_10cm": 532,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.16975,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 7.33758,
+      "long_shoot_diameters": {
+        "basal_mm": 5.68788,
+        "tip_mm": 1.73723,
+        "smallest_mm": 1.73723
+      }
+    },
+    "764": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 35.8779,
+      "first_low_side_branch_mm": 23.6953,
+      "basal_mantle_mm": 30.6763,
+      "generated_blades_above_10cm": 565,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17117,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 7.41054
+    },
+    "768": {
+      "visible_source_segments": 724,
+      "segments_retired": 0,
+      "terminal_source_segments": 194,
+      "visible_framework_side_starts": 92,
+      "root_wood_mm": 36.0398,
+      "first_low_side_branch_mm": 23.8098,
+      "basal_mantle_mm": 32.5969,
+      "generated_blades_above_10cm": 580,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.17166,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 7.48519
+    },
+    "905": {
+      "visible_source_segments": 997,
+      "segments_retired": 0,
+      "terminal_source_segments": 248,
+      "visible_framework_side_starts": 107,
+      "root_wood_mm": 42.9926,
+      "first_low_side_branch_mm": 27.9144,
+      "basal_mantle_mm": 56.479,
+      "generated_blades_above_10cm": 942,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.47097,
+      "join_offset_median_mm": 6e-05,
+      "join_offset_max_mm": 8.53538
+    },
+    "915": {
+      "visible_source_segments": 1015,
+      "segments_retired": 0,
+      "terminal_source_segments": 254,
+      "visible_framework_side_starts": 109,
+      "root_wood_mm": 44.5517,
+      "first_low_side_branch_mm": 28.8775,
+      "basal_mantle_mm": 59.6784,
+      "generated_blades_above_10cm": 1047,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.45284,
+      "join_offset_median_mm": 7e-05,
+      "join_offset_max_mm": 56.20462
+    },
+    "1081": {
+      "visible_source_segments": 1349,
+      "segments_retired": 0,
+      "terminal_source_segments": 321,
+      "visible_framework_side_starts": 116,
+      "root_wood_mm": 56.5662,
+      "first_low_side_branch_mm": 35.1726,
+      "basal_mantle_mm": 86.0405,
+      "generated_blades_above_10cm": 1716,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 2.65686,
+      "join_offset_median_mm": 5e-05,
+      "join_offset_max_mm": 50.32966
+    },
+    "1240": {
+      "visible_source_segments": 1779,
+      "segments_retired": 0,
+      "terminal_source_segments": 419,
+      "visible_framework_side_starts": 122,
+      "root_wood_mm": 69.5767,
+      "first_low_side_branch_mm": 41.0049,
+      "basal_mantle_mm": 113.9488,
+      "generated_blades_above_10cm": 2583,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.2464,
+      "join_offset_median_mm": 5e-05,
+      "join_offset_max_mm": 59.08348
+    },
+    "1255": {
+      "visible_source_segments": 1828,
+      "segments_retired": 0,
+      "terminal_source_segments": 442,
+      "visible_framework_side_starts": 125,
+      "root_wood_mm": 74.0486,
+      "first_low_side_branch_mm": 42.5019,
+      "basal_mantle_mm": 124.0931,
+      "generated_blades_above_10cm": 2967,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.38373,
+      "join_offset_median_mm": 5e-05,
+      "join_offset_max_mm": 57.3817
+    },
+    "1260": {
+      "visible_source_segments": 1847,
+      "segments_retired": 0,
+      "terminal_source_segments": 451,
+      "visible_framework_side_starts": 125,
+      "root_wood_mm": 75.6209,
+      "first_low_side_branch_mm": 43.022,
+      "basal_mantle_mm": 127.7849,
+      "generated_blades_above_10cm": 3140,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.3745,
+      "join_offset_median_mm": 6e-05,
+      "join_offset_max_mm": 57.02366,
+      "long_shoot_diameters": {
+        "basal_mm": 5.46751,
+        "tip_mm": 1.77036,
+        "smallest_mm": 1.77036
+      }
+    },
+    "1440": {
+      "visible_source_segments": 2404,
+      "segments_retired": 0,
+      "terminal_source_segments": 592,
+      "visible_framework_side_starts": 139,
+      "root_wood_mm": 99.4086,
+      "first_low_side_branch_mm": 50.2135,
+      "basal_mantle_mm": 183.1381,
+      "generated_blades_above_10cm": 5038,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.54903,
+      "join_offset_median_mm": 5e-05,
+      "join_offset_max_mm": 55.76345
+    },
+    "1610": {
+      "visible_source_segments": 2883,
+      "segments_retired": 0,
+      "terminal_source_segments": 669,
+      "visible_framework_side_starts": 144,
+      "root_wood_mm": 118.6213,
+      "first_low_side_branch_mm": 55.4653,
+      "basal_mantle_mm": 231.2144,
+      "generated_blades_above_10cm": 5641,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.72095,
+      "join_offset_median_mm": 4e-05,
+      "join_offset_max_mm": 54.0404
+    },
+    "1620": {
+      "visible_source_segments": 2886,
+      "segments_retired": 0,
+      "terminal_source_segments": 670,
+      "visible_framework_side_starts": 144,
+      "root_wood_mm": 121.1927,
+      "first_low_side_branch_mm": 56.1769,
+      "basal_mantle_mm": 237.788,
+      "generated_blades_above_10cm": 5998,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.69286,
+      "join_offset_median_mm": 4e-05,
+      "join_offset_max_mm": 55.30898
+    },
+    "1669": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 130.1341,
+      "first_low_side_branch_mm": 58.8256,
+      "basal_mantle_mm": 260.0852,
+      "generated_blades_above_10cm": 6198,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "1735": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 130.1342,
+      "first_low_side_branch_mm": 58.8725,
+      "basal_mantle_mm": 260.0852,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "1748": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 130.1322,
+      "first_low_side_branch_mm": 58.8127,
+      "basal_mantle_mm": 260.0813,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "tallest_early_wood_tip_m": 3.9671,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 57.00297
+    },
+    "1749": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 130.1314,
+      "first_low_side_branch_mm": 58.8083,
+      "basal_mantle_mm": 260.08,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "1788": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 132.083,
+      "first_low_side_branch_mm": 59.1154,
+      "basal_mantle_mm": 265.6578,
+      "generated_blades_above_10cm": 3214,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 3678
+    },
+    "1801": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 132.9297,
+      "first_low_side_branch_mm": 59.2955,
+      "basal_mantle_mm": 268.0844,
+      "generated_blades_above_10cm": 3214,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 3678,
+      "tallest_early_wood_tip_m": 3.83879,
+      "join_offset_median_mm": 3e-05,
+      "join_offset_max_mm": 59.04515,
+      "long_shoot_diameters": {
+        "basal_mm": 5.49157,
+        "tip_mm": 1.72647,
+        "smallest_mm": 1.72647
+      }
+    },
+    "2003": {
+      "visible_source_segments": 2889,
+      "segments_retired": 0,
+      "terminal_source_segments": 672,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 149.2651,
+      "first_low_side_branch_mm": 61.8294,
+      "basal_mantle_mm": 315.8242,
+      "generated_blades_above_10cm": 7421,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2190": {
+      "visible_source_segments": 2879,
+      "segments_retired": 10,
+      "terminal_source_segments": 668,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 185.8608,
+      "first_low_side_branch_mm": 67.5599,
+      "basal_mantle_mm": 423.6205,
+      "generated_blades_above_10cm": 12290,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2377": {
+      "visible_source_segments": 2879,
+      "segments_retired": 10,
+      "terminal_source_segments": 668,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 236.2687,
+      "first_low_side_branch_mm": 75.7511,
+      "basal_mantle_mm": 575.1883,
+      "generated_blades_above_10cm": 21088,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2486": {
+      "visible_source_segments": 2879,
+      "segments_retired": 10,
+      "terminal_source_segments": 668,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 243.7721,
+      "first_low_side_branch_mm": 76.9892,
+      "basal_mantle_mm": 596.9559,
+      "generated_blades_above_10cm": 31689,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2511": {
+      "visible_source_segments": 2879,
+      "segments_retired": 10,
+      "terminal_source_segments": 668,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 257.5724,
+      "first_low_side_branch_mm": 79.1083,
+      "basal_mantle_mm": 638.6596,
+      "generated_blades_above_10cm": 33721,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2552": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 281.0185,
+      "first_low_side_branch_mm": 82.9426,
+      "basal_mantle_mm": 700.5225,
+      "generated_blades_above_10cm": 33721,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2570": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 285.6597,
+      "first_low_side_branch_mm": 83.6902,
+      "basal_mantle_mm": 709.3009,
+      "generated_blades_above_10cm": 33721,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2596": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.307,
+      "first_low_side_branch_mm": 83.7785,
+      "basal_mantle_mm": 710.2289,
+      "generated_blades_above_10cm": 33721,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0,
+      "long_shoot_diameters": {
+        "basal_mm": 5.77478,
+        "tip_mm": 1.60047,
+        "smallest_mm": 1.60047
+      }
+    },
+    "2601": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.3053,
+      "first_low_side_branch_mm": 83.7877,
+      "basal_mantle_mm": 710.2263,
+      "generated_blades_above_10cm": 33720,
+      "generated_leaves_at_or_below_10cm": 1,
+      "original_visible_leaf_objects": 0
+    },
+    "2609": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.3074,
+      "first_low_side_branch_mm": 83.8726,
+      "basal_mantle_mm": 710.2297,
+      "generated_blades_above_10cm": 31875,
+      "generated_leaves_at_or_below_10cm": 509,
+      "original_visible_leaf_objects": 0
+    },
+    "2615": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.3105,
+      "first_low_side_branch_mm": 83.8665,
+      "basal_mantle_mm": 710.2345,
+      "generated_blades_above_10cm": 28644,
+      "generated_leaves_at_or_below_10cm": 1051,
+      "original_visible_leaf_objects": 0
+    },
+    "2645": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.3125,
+      "first_low_side_branch_mm": 83.8905,
+      "basal_mantle_mm": 710.238,
+      "generated_blades_above_10cm": 0,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    },
+    "2669": {
+      "visible_source_segments": 2861,
+      "segments_retired": 28,
+      "terminal_source_segments": 660,
+      "visible_framework_side_starts": 145,
+      "root_wood_mm": 286.3073,
+      "first_low_side_branch_mm": 83.805,
+      "basal_mantle_mm": 710.2294,
+      "generated_blades_above_10cm": 31874,
+      "generated_leaves_at_or_below_10cm": 0,
+      "original_visible_leaf_objects": 0
+    }
+  },
+  "young_attachment": {
+    "1": {
+      "count": 10,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "14": {
+      "count": 16,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "31": {
+      "count": 34,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "172": {
+      "count": 82,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "365": {
+      "count": 170,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "545": {
+      "count": 256,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "725": {
+      "count": 326,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "735": {
+      "count": 362,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "744": {
+      "count": 412,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "748": {
+      "count": 428,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "752": {
+      "count": 448,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "756": {
+      "count": 468,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "760": {
+      "count": 484,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "764": {
+      "count": 484,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "768": {
+      "count": 484,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "905": {
+      "count": 720,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "915": {
+      "count": 793,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1081": {
+      "count": 1202,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1240": {
+      "count": 1827,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1255": {
+      "count": 2058,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1260": {
+      "count": 2160,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1440": {
+      "count": 3050,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1610": {
+      "count": 2976,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    },
+    "1620": {
+      "count": 2980,
+      "unmatched_over_10um": 0,
+      "worst_um": 0.0
+    }
+  },
+  "contact_with_parent": {
+    "1": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 10
+    },
+    "14": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 16
+    },
+    "31": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 34
+    },
+    "172": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 82
+    },
+    "365": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 170
+    },
+    "545": {
+      "max_beyond_mean_radius_mm": 0.00963,
+      "over_025mm": 0,
+      "n": 256
+    },
+    "725": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 326
+    },
+    "735": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 362
+    },
+    "744": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 412
+    },
+    "748": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 428
+    },
+    "752": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 448
+    },
+    "756": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 468
+    },
+    "760": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 484
+    },
+    "764": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 484
+    },
+    "768": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 484
+    },
+    "905": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 720
+    },
+    "915": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 793
+    },
+    "1081": {
+      "max_beyond_mean_radius_mm": 0.0,
+      "over_025mm": 0,
+      "n": 1202
+    },
+    "1240": {
+      "max_beyond_mean_radius_mm": 0.00018,
+      "over_025mm": 0,
+      "n": 1827
+    },
+    "1255": {
+      "max_beyond_mean_radius_mm": 0.00042,
+      "over_025mm": 0,
+      "n": 2058
+    },
+    "1260": {
+      "max_beyond_mean_radius_mm": 0.00031,
+      "over_025mm": 0,
+      "n": 2160
+    },
+    "1440": {
+      "max_beyond_mean_radius_mm": 0.01356,
+      "over_025mm": 0,
+      "n": 3050
+    },
+    "1610": {
+      "max_beyond_mean_radius_mm": 0.03147,
+      "over_025mm": 0,
+      "n": 2976
+    },
+    "1620": {
+      "max_beyond_mean_radius_mm": 0.02099,
+      "over_025mm": 0,
+      "n": 2980
+    }
+  },
+  "supported_shoots": 728,
+  "method": "Visible source segments count the original 2,889 woody meshes only, not later annual extensions. A side start is one framework attachment <0.999 of its parent. Diameters from opposing vertices of the first 16-sided ring; mantle is twice the mean radius at the collar. Generated counts separate from the original individual leaf objects. Attachments compare generated blade origins above 10 cm to wind-evaluated station vertices. Join offsets are centre distances, not surface gaps."
+}

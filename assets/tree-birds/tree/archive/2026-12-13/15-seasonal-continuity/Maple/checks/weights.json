@@ -1,0 +1,37 @@
+{
+  "output_sha256": "f91bc0f82314dfb162a12a42a41b8fe2d9b8661340ecfb768e922cdad5e1a994",
+  "frames": 2772,
+  "sleeves": {
+    "Cambium | fluted collar · occluded scars": {
+      "start": 720,
+      "layers": 26,
+      "max_active": 2,
+      "first_full_weight": 752,
+      "worst_error_after_first_key": 5.960464477539063e-08
+    },
+    "Silver branch | far elbow": {
+      "start": 1579,
+      "layers": 19,
+      "max_active": 2,
+      "first_full_weight": 1617,
+      "worst_error_after_first_key": 5.960464477539063e-08
+    },
+    "Silver branch | inner leader": {
+      "start": 1610,
+      "layers": 19,
+      "max_active": 2,
+      "first_full_weight": 1635,
+      "worst_error_after_first_key": 5.960464477539063e-08
+    },
+    "Silver branch | lower left arm": {
+      "start": 1395,
+      "layers": 20,
+      "max_active": 2,
+      "first_full_weight": 1442,
+      "worst_error_after_first_key": 5.960464477539063e-08
+    }
+  },
+  "clock_error_frames": 0.0,
+  "organ_count": 2889,
+  "note": "No new script needed at playback. Readback of saved F-curves only. Growth, attachment and surface fit are checked on separate pose samples."
+}

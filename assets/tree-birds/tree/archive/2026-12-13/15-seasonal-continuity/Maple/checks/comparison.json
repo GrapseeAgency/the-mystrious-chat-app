@@ -1,0 +1,29 @@
+[
+  {
+    "frame": 2645,
+    "camera": "Y",
+    "prior_file": "proof/One-Bark-Y-2645.png",
+    "new_file": "proof/Windrow-2645.png",
+    "old_sha256": "22c525ec68ba8872ed12d42cacbb2ff02fc9a8c80176a1db75ebe6f2c88120e8",
+    "new_sha256": "b399ffdc9c3b1126f72d6038d23cfc567565cd5a50b10e51dc5f8c8214a58745",
+    "old_file_is_rendered_with_new_view": true
+  },
+  {
+    "frame": 2632,
+    "camera": "Z",
+    "prior_file": "proof/One-Bark-Z-2632.png",
+    "new_file": "proof/Study-Z-2632.png",
+    "old_sha256": "a942a401a4de5edfdb28a6a5885ccacc131f287a07b062cdb8cb934e933f6274",
+    "new_sha256": "1f3254bb7747731a10744eadd21a51bd686124c44978a1f99a28ab6ee9d9bf62",
+    "old_file_is_rendered_with_new_view": true
+  },
+  {
+    "frame": 2670,
+    "camera": "F",
+    "prior_file": "proof/One-Bark-F-2670.png",
+    "new_file": "proof/Maple-2670.png",
+    "old_sha256": "17e8cb9de088f5ee58d2ee0153c8916aafe2e414307a8aee9407497311062862",
+    "new_sha256": "e9c9c7cf0abc49c7f4b03b573c1b514ef5e7baa7bfc4f389872dfe725da1ba72",
+    "old_file_is_rendered_with_new_view": false
+  }
+]
