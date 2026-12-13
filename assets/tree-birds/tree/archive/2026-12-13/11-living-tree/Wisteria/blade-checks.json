@@ -1,0 +1,17 @@
+{
+  "master": "592094a5353d609582606c0509f04ac22f560a4047682a4a6e85327da6b86808",
+  "compound_leaf_objects": 815,
+  "unique_meshes": 717,
+  "unique_blades": 12333,
+  "total_leaflets_across_all_leaf_objects": 14027,
+  "petiolule_control_length_before_instance_scale_mm": [
+    3.1508238315582275,
+    4.5201849937438965,
+    5.8499369621276855
+  ],
+  "stalk_socket_checks_all_keys": 39114,
+  "largest_stalk_socket_gap_mm": 9.42432161536999e-05,
+  "largest_off_centre_gap_on_rachis_segment_basis_mm": 7.187493611127138e-05,
+  "largest_blade_vein_centre_gap_mm": 8.971687202574685e-05,
+  "scope": "Local millimetres at stored mesh scale, not final plant size. Every stored shape including air and landing, before render-only subdivision. The normal open basis is additionally checked for pinna length and whether the blade actually starts along the exposed petiolule."
+}
