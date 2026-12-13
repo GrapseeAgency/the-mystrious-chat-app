@@ -1,0 +1,773 @@
+{
+  "scene": "Yoshino | One life",
+  "commit": "cf183ac9dfa7dafa67983e1ce06a2c3799b121d6",
+  "file": "Yoshino-One-Life.blend",
+  "sha256": "b41a7dcc5c8b452e6f9823dd62f3b469d225fbc24fbf2ebe0cf35f897fcdbfb1",
+  "Blender": "4.3.2",
+  "wood_ids": 1503,
+  "members_with_timeline": 1503,
+  "external_libraries": [],
+  "animated_shape_keys": 1549,
+  "nodes": 7,
+  "sampled_wood": [
+    {
+      "frame": 1,
+      "synthetic_age": 0.5,
+      "active_source_members": 1,
+      "active_playback_members": 1,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -0.00944,
+        -0.01577,
+        0.0,
+        0.02661,
+        0.00962,
+        0.33649
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 13,
+      "synthetic_age": 1.2,
+      "active_source_members": 1,
+      "active_playback_members": 1,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -0.03203,
+        -0.02133,
+        0.0,
+        0.03677,
+        0.02383,
+        0.83516
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 25,
+      "synthetic_age": 1.9,
+      "active_source_members": 1,
+      "active_playback_members": 1,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -0.05677,
+        -0.0256,
+        0.0,
+        0.0412,
+        0.07868,
+        1.385
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 37,
+      "synthetic_age": 2.8,
+      "active_source_members": 3,
+      "active_playback_members": 3,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 3,
+      "bounds_of_active_wood": [
+        -0.39828,
+        -0.03229,
+        0.0,
+        0.22108,
+        0.24358,
+        2.08913
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 49,
+      "synthetic_age": 3.6,
+      "active_source_members": 5,
+      "active_playback_members": 5,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 5,
+      "bounds_of_active_wood": [
+        -1.00655,
+        -0.25762,
+        0.0,
+        0.68384,
+        0.48239,
+        2.71198
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 61,
+      "synthetic_age": 4.6,
+      "active_source_members": 10,
+      "active_playback_members": 10,
+      "comparable_meshes": 0,
+      "max_component_error_m": 0,
+      "remapped": 10,
+      "bounds_of_active_wood": [
+        -1.68345,
+        -0.86061,
+        0.0,
+        1.33739,
+        1.00998,
+        3.32988
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 73,
+      "synthetic_age": 5.4,
+      "active_source_members": 23,
+      "active_playback_members": 23,
+      "comparable_meshes": 4,
+      "max_component_error_m": 0.0,
+      "remapped": 19,
+      "bounds_of_active_wood": [
+        -1.68345,
+        -1.25696,
+        0.0,
+        1.59514,
+        1.59373,
+        3.54268
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 85,
+      "synthetic_age": 6.2,
+      "active_source_members": 49,
+      "active_playback_members": 49,
+      "comparable_meshes": 15,
+      "max_component_error_m": 0.0,
+      "remapped": 34,
+      "bounds_of_active_wood": [
+        -1.91635,
+        -1.26837,
+        0.0,
+        1.60367,
+        1.87293,
+        3.79367
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 97,
+      "synthetic_age": 7.1,
+      "active_source_members": 84,
+      "active_playback_members": 84,
+      "comparable_meshes": 40,
+      "max_component_error_m": 0.0,
+      "remapped": 44,
+      "bounds_of_active_wood": [
+        -2.112,
+        -1.56726,
+        0.0,
+        1.7232,
+        1.89922,
+        4.06724
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 109,
+      "synthetic_age": 7.9,
+      "active_source_members": 112,
+      "active_playback_members": 112,
+      "comparable_meshes": 74,
+      "max_component_error_m": 0.0,
+      "remapped": 38,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.73063,
+        0.0,
+        1.97109,
+        2.06834,
+        4.11774
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 121,
+      "synthetic_age": 8.68,
+      "active_source_members": 132,
+      "active_playback_members": 132,
+      "comparable_meshes": 103,
+      "max_component_error_m": 0.0,
+      "remapped": 29,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.27829,
+        4.2711
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 133,
+      "synthetic_age": 9.44,
+      "active_source_members": 167,
+      "active_playback_members": 167,
+      "comparable_meshes": 124,
+      "max_component_error_m": 0.0,
+      "remapped": 43,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.43447,
+        4.30676
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 145,
+      "synthetic_age": 10.22,
+      "active_source_members": 266,
+      "active_playback_members": 266,
+      "comparable_meshes": 171,
+      "max_component_error_m": 0.0,
+      "remapped": 95,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.43447,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 157,
+      "synthetic_age": 10.9,
+      "active_source_members": 331,
+      "active_playback_members": 331,
+      "comparable_meshes": 260,
+      "max_component_error_m": 0.0,
+      "remapped": 71,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.43447,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 169,
+      "synthetic_age": 11.55,
+      "active_source_members": 389,
+      "active_playback_members": 389,
+      "comparable_meshes": 315,
+      "max_component_error_m": 0.0,
+      "remapped": 74,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.43447,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 181,
+      "synthetic_age": 12.1,
+      "active_source_members": 398,
+      "active_playback_members": 398,
+      "comparable_meshes": 397,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.45129,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 193,
+      "synthetic_age": 13.85,
+      "active_source_members": 439,
+      "active_playback_members": 439,
+      "comparable_meshes": 438,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.45129,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 205,
+      "synthetic_age": 15.8,
+      "active_source_members": 553,
+      "active_playback_members": 553,
+      "comparable_meshes": 552,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 217,
+      "synthetic_age": 17.6,
+      "active_source_members": 639,
+      "active_playback_members": 639,
+      "comparable_meshes": 638,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 229,
+      "synthetic_age": 18.3,
+      "active_source_members": 639,
+      "active_playback_members": 639,
+      "comparable_meshes": 638,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.7931,
+        0.0,
+        2.19215,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 241,
+      "synthetic_age": 21.7,
+      "active_source_members": 681,
+      "active_playback_members": 681,
+      "comparable_meshes": 680,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.33907,
+        -1.85297,
+        0.0,
+        2.19215,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 253,
+      "synthetic_age": 24.1,
+      "active_source_members": 803,
+      "active_playback_members": 803,
+      "comparable_meshes": 802,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.0914,
+        0.0,
+        2.20146,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 265,
+      "synthetic_age": 28.0,
+      "active_source_members": 843,
+      "active_playback_members": 843,
+      "comparable_meshes": 842,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.0914,
+        0.0,
+        2.20146,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 277,
+      "synthetic_age": 32.0,
+      "active_source_members": 1063,
+      "active_playback_members": 1063,
+      "comparable_meshes": 1062,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.26213,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 289,
+      "synthetic_age": 35.3,
+      "active_source_members": 1207,
+      "active_playback_members": 1207,
+      "comparable_meshes": 1206,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 301,
+      "synthetic_age": 39.0,
+      "active_source_members": 1214,
+      "active_playback_members": 1214,
+      "comparable_meshes": 1213,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 313,
+      "synthetic_age": 44.0,
+      "active_source_members": 1266,
+      "active_playback_members": 1266,
+      "comparable_meshes": 1265,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 325,
+      "synthetic_age": 49.1,
+      "active_source_members": 1297,
+      "active_playback_members": 1297,
+      "comparable_meshes": 1296,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 337,
+      "synthetic_age": 53.0,
+      "active_source_members": 1301,
+      "active_playback_members": 1301,
+      "comparable_meshes": 1300,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 349,
+      "synthetic_age": 57.4,
+      "active_source_members": 1359,
+      "active_playback_members": 1359,
+      "comparable_meshes": 1358,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 361,
+      "synthetic_age": 60.0,
+      "active_source_members": 1503,
+      "active_playback_members": 1503,
+      "comparable_meshes": 1502,
+      "max_component_error_m": 0.0,
+      "remapped": 1,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    },
+    {
+      "frame": 373,
+      "synthetic_age": 62.6,
+      "active_source_members": 1503,
+      "active_playback_members": 1503,
+      "comparable_meshes": 1503,
+      "max_component_error_m": 0.0,
+      "remapped": 0,
+      "bounds_of_active_wood": [
+        -2.35149,
+        -2.17957,
+        0.0,
+        2.30478,
+        2.45184,
+        4.4269
+      ],
+      "id_mismatches": []
+    }
+  ],
+  "instances": [
+    {
+      "frame": 1,
+      "instances": {
+        "Blade": 14
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 13,
+      "instances": {
+        "Blade": 22
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 37,
+      "instances": {
+        "Blade": 45
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 85,
+      "instances": {
+        "Spur": 5,
+        "Cluster": 20
+      },
+      "flowers": 60
+    },
+    {
+      "frame": 111,
+      "instances": {
+        "Blade": 2288,
+        "Spur": 147,
+        "Loose": 651
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 157,
+      "instances": {
+        "Blade": 4517,
+        "Spur": 427
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 195,
+      "instances": {
+        "Spur": 846,
+        "Cluster": 4515
+      },
+      "flowers": 13615
+    },
+    {
+      "frame": 222,
+      "instances": {
+        "Spur": 1584,
+        "Blade": 12113,
+        "Loose": 6398
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 331,
+      "instances": {
+        "Spur": 4089,
+        "Blade": 31769,
+        "Loose": 11793
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 373,
+      "instances": {
+        "Spur": 4421,
+        "Closed": 5555,
+        "Blade": 35101
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 385,
+      "instances": {
+        "Spur": 4471,
+        "Closed": 19760
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 403,
+      "instances": {
+        "Spur": 4471,
+        "Closed": 19824,
+        "Cluster": 9648
+      },
+      "flowers": 28450
+    },
+    {
+      "frame": 421,
+      "instances": {
+        "Spur": 4471,
+        "Closed": 8250,
+        "Cluster": 19824
+      },
+      "flowers": 58537
+    },
+    {
+      "frame": 440,
+      "instances": {
+        "Spur": 4471,
+        "Cluster": 19824,
+        "Loose": 16
+      },
+      "flowers": 58537
+    },
+    {
+      "frame": 461,
+      "instances": {
+        "Spur": 4471,
+        "Cluster": 12969,
+        "Blade": 33580,
+        "Loose": 19824
+      },
+      "flowers": 38303
+    },
+    {
+      "frame": 481,
+      "instances": {
+        "Spur": 4471,
+        "Blade": 35521,
+        "Loose": 19824
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 514,
+      "instances": {
+        "Spur": 4471,
+        "Blade": 35521,
+        "Loose": 1674
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 557,
+      "instances": {
+        "Spur": 4471,
+        "Blade": 35521
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 580,
+      "instances": {
+        "Spur": 4471,
+        "Blade": 35521
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 598,
+      "instances": {
+        "Spur": 4471,
+        "Closed": 2435,
+        "Blade": 35521
+      },
+      "flowers": 0
+    },
+    {
+      "frame": 625,
+      "instances": {
+        "Spur": 4471,
+        "Closed": 19824
+      },
+      "flowers": 0
+    }
+  ],
+  "mature_source_positions_sha256": "aa592ffac615417b9314757ca76bec146e29358db6f879bb91ec5b8579d89e53",
+  "mature_saved_positions_sha256": "aa592ffac615417b9314757ca76bec146e29358db6f879bb91ec5b8579d89e53",
+  "bit_exact_mature_positions": true,
+  "scope": "Saved file reloaded with auto-execution disabled. Source wood ID membership, sampled vertex coordinates where topology agrees; counts from dependency graph, not visibility percentages. New crown contacts and unsampled poses are not mathematically certified."
+}

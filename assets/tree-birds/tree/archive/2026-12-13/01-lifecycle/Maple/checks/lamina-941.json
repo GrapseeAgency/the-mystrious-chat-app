@@ -1,0 +1,9 @@
+{
+  "frame": 941,
+  "blades": 28943,
+  "all_pairs": 418834153,
+  "overlapping_boxes": 7590,
+  "blade_pairs_intersecting": 0,
+  "example_pairs_local_indices_and_bases": [],
+  "scope": "Evaluated static lamina triangles, not beyond this frame, not petioles, wood or coplanar tolerance; 945 blade triangles per instance."
+}

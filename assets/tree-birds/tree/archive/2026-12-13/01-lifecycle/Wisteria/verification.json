@@ -1,0 +1,554 @@
+{
+  "v10_digest": "a9bc19f9f1d862a0dfa462a948fb0813fb34f78e3763bedca6fcf6efe6ee7651",
+  "source_objects": 3103,
+  "version": "4.3.2",
+  "active_components": 4634,
+  "source_objects_reused": 3103,
+  "standalone": true,
+  "active_vertices": 1747506,
+  "active_faces": 1290305,
+  "active_shapes": 8855,
+  "frames": {
+    "1": {
+      "visible_by_collection": [
+        1,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.2472,
+        0.0989,
+        0.7637,
+        0.9057
+      ]
+    },
+    "8": {
+      "visible_by_collection": [
+        1,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.2929,
+        0.0768,
+        0.724,
+        0.9081
+      ]
+    },
+    "16": {
+      "visible_by_collection": [
+        1,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.3703,
+        0.0801,
+        0.6584,
+        0.8997
+      ]
+    },
+    "24": {
+      "visible_by_collection": [
+        1,
+        0,
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.4103,
+        0.0819,
+        0.6556,
+        0.9061
+      ]
+    },
+    "31": {
+      "visible_by_collection": [
+        2,
+        0,
+        14,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.3985,
+        0.0794,
+        0.6378,
+        0.9145
+      ]
+    },
+    "43": {
+      "visible_by_collection": [
+        7,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0
+      ],
+      "camera_bounds": [
+        0.3675,
+        0.0757,
+        0.621,
+        0.9046
+      ]
+    },
+    "56": {
+      "visible_by_collection": [
+        13,
+        0,
+        22,
+        0,
+        0,
+        0,
+        1
+      ],
+      "camera_bounds": [
+        0.3935,
+        0.0688,
+        0.6074,
+        0.8904
+      ]
+    },
+    "68": {
+      "visible_by_collection": [
+        17,
+        3,
+        28,
+        0,
+        0,
+        0,
+        5
+      ],
+      "camera_bounds": [
+        0.3125,
+        0.0689,
+        0.5985,
+        0.8727
+      ]
+    },
+    "82": {
+      "visible_by_collection": [
+        21,
+        9,
+        34,
+        0,
+        0,
+        0,
+        16
+      ],
+      "camera_bounds": [
+        0.2012,
+        0.071,
+        0.6773,
+        0.8891
+      ]
+    },
+    "91": {
+      "visible_by_collection": [
+        25,
+        12,
+        41,
+        0,
+        0,
+        0,
+        24
+      ],
+      "camera_bounds": [
+        0.1664,
+        0.0713,
+        0.7355,
+        0.8722
+      ]
+    },
+    "115": {
+      "visible_by_collection": [
+        35,
+        34,
+        94,
+        0,
+        0,
+        0,
+        67
+      ],
+      "camera_bounds": [
+        0.1433,
+        0.0776,
+        0.8073,
+        0.9271
+      ]
+    },
+    "140": {
+      "visible_by_collection": [
+        50,
+        62,
+        172,
+        0,
+        0,
+        0,
+        144
+      ],
+      "camera_bounds": [
+        0.1419,
+        0.0939,
+        0.8069,
+        0.9008
+      ]
+    },
+    "172": {
+      "visible_by_collection": [
+        72,
+        124,
+        411,
+        0,
+        0,
+        0,
+        309
+      ],
+      "camera_bounds": [
+        0.145,
+        0.0991,
+        0.831,
+        0.8863
+      ]
+    },
+    "191": {
+      "visible_by_collection": [
+        78,
+        158,
+        556,
+        0,
+        0,
+        0,
+        382
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0986,
+        0.831,
+        0.9279
+      ]
+    },
+    "192": {
+      "visible_by_collection": [
+        73,
+        158,
+        561,
+        0,
+        0,
+        0,
+        382
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "209": {
+      "visible_by_collection": [
+        73,
+        159,
+        350,
+        0,
+        0,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8235,
+        0.9279
+      ]
+    },
+    "230": {
+      "visible_by_collection": [
+        73,
+        159,
+        0,
+        0,
+        0,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8841
+      ]
+    },
+    "249": {
+      "visible_by_collection": [
+        73,
+        159,
+        243,
+        179,
+        3153,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8841
+      ]
+    },
+    "258": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        179,
+        3153,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8853
+      ]
+    },
+    "266": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        179,
+        3153,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8986
+      ]
+    },
+    "277": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        179,
+        3153,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8118,
+        0.9114
+      ]
+    },
+    "286": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        179,
+        3153,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8277,
+        0.9227
+      ]
+    },
+    "297": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        179,
+        2536,
+        0,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "305": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        134,
+        472,
+        18,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "312": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        5,
+        0,
+        62,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "334": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        0,
+        0,
+        68,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "356": {
+      "visible_by_collection": [
+        73,
+        159,
+        584,
+        0,
+        0,
+        68,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "389": {
+      "visible_by_collection": [
+        73,
+        159,
+        537,
+        0,
+        0,
+        68,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.831,
+        0.9279
+      ]
+    },
+    "403": {
+      "visible_by_collection": [
+        73,
+        159,
+        252,
+        0,
+        0,
+        68,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8235,
+        0.9279
+      ]
+    },
+    "417": {
+      "visible_by_collection": [
+        73,
+        159,
+        9,
+        0,
+        0,
+        58,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8841
+      ]
+    },
+    "435": {
+      "visible_by_collection": [
+        73,
+        159,
+        0,
+        0,
+        0,
+        18,
+        386
+      ],
+      "camera_bounds": [
+        0.1442,
+        0.0922,
+        0.8069,
+        0.8841
+      ]
+    }
+  },
+  "animated_leaf_fall": 58,
+  "baseline_fit_sites": 5,
+  "linked_florets": 6306,
+  "buds_in_order": 179,
+  "collection_order": [
+    "01  /  Leader \u2022 arms \u2022 inherited shell pair",
+    "02  /  Spurs \u2022 renewal wood",
+    "03  /  Compound leaves",
+    "04  /  Racemes \u2022 axes",
+    "05  /  Flowers \u2022 standard, wings and keel",
+    "06  /  Pods",
+    "07  /  Growing tips \u2022 buds"
+  ],
+  "limits": "Frame samples, source coordinates/topology and material indices, visibility + finite geometry. No continuous collision, motion, horticultural or device guarantee."
+}

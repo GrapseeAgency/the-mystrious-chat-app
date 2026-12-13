@@ -1,0 +1,115 @@
+{
+  "version": "4.3.2",
+  "sha256": "b0bdcea359f32a1b29430375089de91786ad6d722ee87d7bc3b809ee9588bded",
+  "source_leaf_objects": 3678,
+  "source_wood_objects": 2889,
+  "new_shoots": 8764,
+  "new_point_stations": 33933,
+  "scene_scripts_autorun": false,
+  "external_dependencies": [],
+  "sampled_frames": [
+    {
+      "frame": 1,
+      "mean_root_diameter_m": 0.0344706,
+      "source_leaf_objects_visible": 3678
+    },
+    {
+      "frame": 80,
+      "mean_root_diameter_m": 0.0344706,
+      "source_leaf_objects_visible": 3678
+    },
+    {
+      "frame": 116,
+      "mean_root_diameter_m": 0.0344706,
+      "source_leaf_objects_visible": 215
+    },
+    {
+      "frame": 152,
+      "mean_root_diameter_m": 0.0437867,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 4207,
+      "generated_above_10cm": 4207,
+      "axillary_buds": 2306
+    },
+    {
+      "frame": 203,
+      "mean_root_diameter_m": 0.0821112,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 4207,
+      "generated_above_10cm": 4207,
+      "axillary_buds": 2306
+    },
+    {
+      "frame": 390,
+      "mean_root_diameter_m": 0.1414798,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 9076,
+      "generated_above_10cm": 9076,
+      "axillary_buds": 3299
+    },
+    {
+      "frame": 577,
+      "mean_root_diameter_m": 0.2123912,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 17478,
+      "generated_above_10cm": 17478,
+      "axillary_buds": 5316
+    },
+    {
+      "frame": 752,
+      "mean_root_diameter_m": 0.2780599,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 30717,
+      "generated_above_10cm": 30717,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 794,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 30717,
+      "generated_above_10cm": 30717,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 803,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 30717,
+      "generated_above_10cm": 30717,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 815,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 30717,
+      "generated_above_10cm": 27599,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 837,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 5016,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 869,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 28943,
+      "generated_above_10cm": 28943,
+      "axillary_buds": 9130
+    },
+    {
+      "frame": 941,
+      "mean_root_diameter_m": 0.2862569,
+      "source_leaf_objects_visible": 0,
+      "all_generated_blades": 28943,
+      "generated_above_10cm": 28943,
+      "axillary_buds": 9130
+    }
+  ],
+  "limitations": "Discrete dependency-graph samples. Blade counts include in-flight and settled litter unless a height condition is stated. This is not a swept-intersection or load audit."
+}

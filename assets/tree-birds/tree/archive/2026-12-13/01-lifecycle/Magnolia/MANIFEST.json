@@ -1,0 +1,147 @@
+{
+  "specimen": "Saucer magnolia",
+  "frameRate": 30,
+  "start": 1,
+  "end": 764,
+  "sourceRevision": "cf183ac9dfa7dafa67983e1ce06a2c3799b121d6",
+  "sourcePath": "assets/tree-birds/tree/magnolia/lifecycle",
+  "nativeCheckpoint": "assets/tree-birds/tree/recovered/2026-12-12/editable/magnolia-spring-checkpoint/Magnolia-Spring-Bloom.blend",
+  "visualVerification": "The camera is fixed for the full tree. Original Blender checkpoint and later V67 source are preserved in source/input. The new animation and surface edits have their own scope, not the source kit’s prior certificates.",
+  "files": [
+    {
+      "name": "Magnolia-plate.jpg",
+      "bytes": 794084,
+      "sha256": "84e77b241a1477d2cd7f102c94acf31f39cb0dc5d9e88a2a68e147340064f82d"
+    },
+    {
+      "name": "Magnolia.blend",
+      "bytes": 12340749,
+      "sha256": "26bf242552e8f153dc3dd2be57d1bf872351c1cf4e8871b26eda33d6d7fe90bd"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4482,
+      "sha256": "ebf188dec0cd30d5ac1340a14c4dfa1a6600d04d4739d060294efc0aad29bf52"
+    },
+    {
+      "name": "renders/001-Sapling.png",
+      "bytes": 877297,
+      "sha256": "a79db44e51d87e03d13a5e43fe0639760fa275f549bbde3da3ad79ebbfebd821"
+    },
+    {
+      "name": "renders/031-Portrait.png",
+      "bytes": 862949,
+      "sha256": "10d0e0e9c869c29360fb02644fc411fb3a2f789f786a236ebb5a011c94371a48"
+    },
+    {
+      "name": "renders/071-Portrait.png",
+      "bytes": 982539,
+      "sha256": "62fec883fa4e63c998563e82e3f8f41207a10a424627be045f54b673c01cc980"
+    },
+    {
+      "name": "renders/111-Portrait.png",
+      "bytes": 1157721,
+      "sha256": "f82f0837cf41c5ba43af82512f6828264a3b9294400803fd46cbad6a5bfc3087"
+    },
+    {
+      "name": "renders/151-Portrait.png",
+      "bytes": 1268709,
+      "sha256": "b2f2bb8634e14ac7f128852f83df2f4d1f68f44c2e691b2bc07b74cac2bec559"
+    },
+    {
+      "name": "renders/191-Portrait.png",
+      "bytes": 1380989,
+      "sha256": "4952ddb1426cd4d997563594973346ebda557649cf81f8bb79147a72f3b9d7cf"
+    },
+    {
+      "name": "renders/471-Portrait.png",
+      "bytes": 1240451,
+      "sha256": "c5be6065eb1c47064d4aa5c949664a7769d2b47b4b8a695ef68c441d2a7448dd"
+    },
+    {
+      "name": "renders/492-Cup.png",
+      "bytes": 722695,
+      "sha256": "1c1e4dfb3e291363d93f27004ff32518b917083dde8bf69278f1207f8b0433a7"
+    },
+    {
+      "name": "renders/492-Portrait.png",
+      "bytes": 1339328,
+      "sha256": "139769e82b948149b91e39e82f3f68146946498badfdcea516dba4d5e99bb68b"
+    },
+    {
+      "name": "renders/551-Portrait.png",
+      "bytes": 1418314,
+      "sha256": "3f3409a9b2ce7b8d760f35f5fa058726296e0b5c0f8911f3d161d22c9d3dcdb2"
+    },
+    {
+      "name": "renders/596-Portrait.png",
+      "bytes": 1410694,
+      "sha256": "085519633a86473361d3c561b3ec1381d1a62d8ca3b26d9ba885c265710439be"
+    },
+    {
+      "name": "renders/704-Portrait.png",
+      "bytes": 1502789,
+      "sha256": "257e5cdd2669c15a5d5925edc7b4499d83b764d2271644c8e3fac92c01c2ab48"
+    },
+    {
+      "name": "renders/764-Portrait.png",
+      "bytes": 1216418,
+      "sha256": "d6683c8dbcd5ef53ddc711daac098ecd50b957cb8664fe36a8f561d5aed4f9b4"
+    },
+    {
+      "name": "renders/764-Trunk.png",
+      "bytes": 782998,
+      "sha256": "89868172344af48c1e0867dc975fdb25d335dab9490cd35e74e610119143905f"
+    },
+    {
+      "name": "source-stats.json",
+      "bytes": 714,
+      "sha256": "7f9406b1122b80241fbafb58b36cc3fcd9681db3f03b898d3ca1db4d3f0628db"
+    },
+    {
+      "name": "source/SOURCE.md",
+      "bytes": 1174,
+      "sha256": "9f6566d754aa41d0c9be3b60c2bc196b9001ce39066064a0f929e6361ce76862"
+    },
+    {
+      "name": "source/grow.py",
+      "bytes": 35169,
+      "sha256": "70a710967dab44fdfd1d68ff93351f5d5c6d8b6ad92fcd89a557650178ac8ed5"
+    },
+    {
+      "name": "source/harvest.mjs",
+      "bytes": 2173,
+      "sha256": "e211a822cd22fb65f00923f45d62331490aeb6167346b5ee81d19793ca764d08"
+    },
+    {
+      "name": "source/input/Spring.blend",
+      "bytes": 1547082,
+      "sha256": "6ea058ea0b982541a241ef55d1b83b30ede13664c8db1581a3641fdd7f6c6451"
+    },
+    {
+      "name": "source/input/magnolia-floral-width.mjs",
+      "bytes": 24021,
+      "sha256": "c6b0329187e51137018acab54bd354bcf11ab403085e1785b2ee380e623f2865"
+    },
+    {
+      "name": "source/input/magnolia.mjs",
+      "bytes": 109506,
+      "sha256": "fe8c56f91c9b8d485e6091913585c02fc61f14ef2aeef559c7fa7c17f6c964fc"
+    },
+    {
+      "name": "source/render.py",
+      "bytes": 1125,
+      "sha256": "1432588f6b36f0ad09355153c263e17918b43756313ae31c9b399d5a318847d1"
+    },
+    {
+      "name": "source/verify.py",
+      "bytes": 4966,
+      "sha256": "2da81c4c86dee0959ea678d3a50b1055d35b51ae49f2aaae1bc69a632768be9c"
+    },
+    {
+      "name": "verification.json",
+      "bytes": 4210,
+      "sha256": "4c9df5f00e7a97f1015409ca1517f7aa944e14dabe40fa0c473c7bf2f2707a90"
+    }
+  ]
+}

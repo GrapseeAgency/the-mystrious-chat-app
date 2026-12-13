@@ -1,0 +1,101 @@
+{
+  "file": "Anuxeve-Verge.blend",
+  "SHA256": "ededbd5e6c6d54fc571df6bd43fa22d7f1107226abf74d86e77d729fef536960",
+  "version": "4.3.2",
+  "mesh layers": 14,
+  "material count": 7,
+  "grass blades": 40678,
+  "camera count": 7,
+  "linked libraries": 0,
+  "closed bank volume in cubic metres": 12.950026611732666,
+  "geometry": {
+    "01   /   Loam \u00b7 closed bank": {
+      "points": 90815,
+      "faces": 91716
+    },
+    "02   /   Crumbled humus": {
+      "points": 52800,
+      "faces": 88000
+    },
+    "03   /   Rounded shale and grit": {
+      "points": 3120,
+      "faces": 5500
+    },
+    "04   /   Loose mulch \u00b7 root shoulder": {
+      "points": 14160,
+      "faces": 23600
+    },
+    "05   /   Fine roots \u00b7 receding into loam": {
+      "points": 12261,
+      "faces": 11629
+    },
+    "14   /   Weathered leaf litter": {
+      "points": 10500,
+      "faces": 7200
+    },
+    "06   /   Fescue \u00b7 near edge": {
+      "points": 145073,
+      "faces": 75328
+    },
+    "07   /   Fescue \u00b7 middle": {
+      "points": 108747,
+      "faces": 48332
+    },
+    "08   /   Fescue \u00b7 skyline": {
+      "points": 116676,
+      "faces": 51856
+    },
+    "09   /   Tall bankside grass": {
+      "points": 21866,
+      "faces": 13456
+    },
+    "13   /   Seed heads": {
+      "points": 9024,
+      "faces": 15040
+    },
+    "10   /   Clover \u00b7 trefoils": {
+      "points": 19005,
+      "faces": 13032
+    },
+    "11   /   Ribwort \u00b7 rolled margins": {
+      "points": 11445,
+      "faces": 7848
+    },
+    "12   /   Petioles and flowering stems": {
+      "points": 3676,
+      "faces": 3220
+    }
+  },
+  "profiles": {
+    "390x844": {
+      "pixel dimensions": [
+        780,
+        1688
+      ],
+      "collar x from left": 337.74,
+      "collar y from top": 780.06,
+      "highest grass from bottom at alpha >50%": 89.0,
+      "minimum bottom alpha": 1.0
+    },
+    "360x640": {
+      "pixel dimensions": [
+        720,
+        1280
+      ],
+      "collar x from left": 311.76,
+      "collar y from top": 580.98,
+      "highest grass from bottom at alpha >50%": 82.0,
+      "minimum bottom alpha": 1.0
+    },
+    "430x932": {
+      "pixel dimensions": [
+        860,
+        1864
+      ],
+      "collar x from left": 372.38,
+      "collar y from top": 861.5,
+      "highest grass from bottom at alpha >50%": 98.5,
+      "minimum bottom alpha": 1.0
+    }
+  }
+}

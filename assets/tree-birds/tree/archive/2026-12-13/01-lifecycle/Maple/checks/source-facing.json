@@ -1,0 +1,12 @@
+{
+  "day": 1800,
+  "positive_blades": 3678,
+  "adjusted": 633,
+  "rotation_budget_deg": {
+    "pitch": 72,
+    "roll": 42,
+    "yaw": 72
+  },
+  "remaining_pairs": [],
+  "scope": "single static pose; angles constrained; no moving attachments, scale, or dropping blades"
+}

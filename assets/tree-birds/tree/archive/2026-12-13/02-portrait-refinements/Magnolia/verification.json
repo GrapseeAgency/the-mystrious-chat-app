@@ -1,0 +1,1442 @@
+{
+  "blender": "4.3.2",
+  "opened": "Magnolia-Portrait.blend",
+  "SHA256": "a87d4b40029e16cf8758a074eaefb24462b07e7f14953a714757f190fd15cdb5",
+  "originalSceneObjects": 611,
+  "templateMeshes": 39,
+  "persistentWoodObjects": 1016,
+  "namedParents": 1015,
+  "linkedLibraries": 0,
+  "evaluatedInstances": {
+    "1": {
+      "Blade": 8
+    },
+    "6": {
+      "Blade": 51
+    },
+    "11": {
+      "Blade": 51
+    },
+    "31": {
+      "Blade": 121
+    },
+    "71": {
+      "Blade": 1317
+    },
+    "111": {
+      "Blade": 6558
+    },
+    "151": {
+      "Blade": 13438
+    },
+    "191": {
+      "Blade": 18082
+    },
+    "231": {
+      "Blade": 22759
+    },
+    "338": {
+      "Blade": 18435
+    },
+    "399": {
+      "Bud": 1796
+    },
+    "415": {
+      "Bud": 1796
+    },
+    "471": {
+      "Cup": 525,
+      "Bud": 1698
+    },
+    "488": {
+      "Cup": 1796,
+      "Bud": 372,
+      "Falling": 23
+    },
+    "492": {
+      "Cup": 1776,
+      "Bud": 30,
+      "Falling": 85
+    },
+    "501": {
+      "Cup": 1518,
+      "Falling": 276
+    },
+    "512": {
+      "Cup": 709,
+      "Falling": 497
+    },
+    "519": {
+      "Cup": 219,
+      "Falling": 446
+    },
+    "530": {
+      "Falling": 183
+    },
+    "551": {
+      "Blade": 22759
+    },
+    "596": {
+      "Blade": 22759
+    },
+    "704": {
+      "Blade": 17888
+    },
+    "714": {
+      "Blade": 11807
+    },
+    "733": {
+      "Blade": 1480,
+      "Bud": 1796
+    },
+    "764": {
+      "Bud": 1796
+    },
+    "780": {
+      "Bud": 1796
+    },
+    "857": {
+      "Cup": 1776,
+      "Bud": 30,
+      "Falling": 85
+    },
+    "915": {
+      "Blade": 22759
+    },
+    "961": {
+      "Blade": 22759
+    }
+  },
+  "pixelBounds": {
+    "1": {
+      "390": {
+        "leftTopRightBottom": [
+          162.43,
+          669.15,
+          176.18,
+          706.4
+        ],
+        "controlClearancePx": [
+          588.15,
+          29.6
+        ],
+        "occupiedHeightPct": 4.41
+      },
+      "360": {
+        "leftTopRightBottom": [
+          154.51,
+          510.46,
+          165.28,
+          539.61
+        ],
+        "controlClearancePx": [
+          448.46,
+          16.39
+        ],
+        "occupiedHeightPct": 4.55
+      },
+      "430": {
+        "leftTopRightBottom": [
+          179.14,
+          739.09,
+          194.28,
+          780.1
+        ],
+        "controlClearancePx": [
+          650.09,
+          33.9
+        ],
+        "occupiedHeightPct": 4.4
+      }
+    },
+    "6": {
+      "390": {
+        "leftTopRightBottom": [
+          162.64,
+          655.64,
+          175.99,
+          706.59
+        ],
+        "controlClearancePx": [
+          574.64,
+          29.41
+        ],
+        "occupiedHeightPct": 6.04
+      },
+      "360": {
+        "leftTopRightBottom": [
+          154.68,
+          499.9,
+          165.12,
+          539.76
+        ],
+        "controlClearancePx": [
+          437.9,
+          16.24
+        ],
+        "occupiedHeightPct": 6.23
+      },
+      "430": {
+        "leftTopRightBottom": [
+          179.37,
+          724.22,
+          194.07,
+          780.32
+        ],
+        "controlClearancePx": [
+          635.22,
+          33.68
+        ],
+        "occupiedHeightPct": 6.02
+      }
+    },
+    "11": {
+      "390": {
+        "leftTopRightBottom": [
+          155.14,
+          614.61,
+          177.12,
+          706.78
+        ],
+        "controlClearancePx": [
+          533.61,
+          29.22
+        ],
+        "occupiedHeightPct": 10.92
+      },
+      "360": {
+        "leftTopRightBottom": [
+          148.81,
+          467.78,
+          166.01,
+          539.91
+        ],
+        "controlClearancePx": [
+          405.78,
+          16.09
+        ],
+        "occupiedHeightPct": 11.27
+      },
+      "430": {
+        "leftTopRightBottom": [
+          171.11,
+          679.03,
+          195.31,
+          780.53
+        ],
+        "controlClearancePx": [
+          590.03,
+          33.47
+        ],
+        "occupiedHeightPct": 10.89
+      }
+    },
+    "31": {
+      "390": {
+        "leftTopRightBottom": [
+          117.79,
+          449.45,
+          224.89,
+          707.6
+        ],
+        "controlClearancePx": [
+          368.45,
+          28.4
+        ],
+        "occupiedHeightPct": 30.59
+      },
+      "360": {
+        "leftTopRightBottom": [
+          119.58,
+          338.53,
+          203.39,
+          540.55
+        ],
+        "controlClearancePx": [
+          276.53,
+          15.45
+        ],
+        "occupiedHeightPct": 31.57
+      },
+      "430": {
+        "leftTopRightBottom": [
+          129.98,
+          497.18,
+          247.91,
+          781.43
+        ],
+        "controlClearancePx": [
+          408.18,
+          32.57
+        ],
+        "occupiedHeightPct": 30.5
+      }
+    },
+    "71": {
+      "390": {
+        "leftTopRightBottom": [
+          89.35,
+          277.16,
+          260.25,
+          708.64
+        ],
+        "controlClearancePx": [
+          196.16,
+          27.36
+        ],
+        "occupiedHeightPct": 51.12
+      },
+      "360": {
+        "leftTopRightBottom": [
+          97.32,
+          203.71,
+          231.06,
+          541.37
+        ],
+        "controlClearancePx": [
+          141.71,
+          14.63
+        ],
+        "occupiedHeightPct": 52.76
+      },
+      "430": {
+        "leftTopRightBottom": [
+          98.66,
+          307.47,
+          286.84,
+          782.57
+        ],
+        "controlClearancePx": [
+          218.47,
+          31.43
+        ],
+        "occupiedHeightPct": 50.98
+      }
+    },
+    "111": {
+      "390": {
+        "leftTopRightBottom": [
+          60.96,
+          199.97,
+          281.8,
+          708.95
+        ],
+        "controlClearancePx": [
+          118.97,
+          27.05
+        ],
+        "occupiedHeightPct": 60.31
+      },
+      "360": {
+        "leftTopRightBottom": [
+          75.1,
+          143.29,
+          247.93,
+          541.61
+        ],
+        "controlClearancePx": [
+          81.29,
+          14.39
+        ],
+        "occupiedHeightPct": 62.24
+      },
+      "430": {
+        "leftTopRightBottom": [
+          67.4,
+          222.46,
+          310.58,
+          782.92
+        ],
+        "controlClearancePx": [
+          133.46,
+          31.08
+        ],
+        "occupiedHeightPct": 60.13
+      }
+    },
+    "151": {
+      "390": {
+        "leftTopRightBottom": [
+          48.74,
+          162.7,
+          309.82,
+          709.91
+        ],
+        "controlClearancePx": [
+          81.7,
+          26.09
+        ],
+        "occupiedHeightPct": 64.84
+      },
+      "360": {
+        "leftTopRightBottom": [
+          65.54,
+          114.13,
+          269.85,
+          542.37
+        ],
+        "controlClearancePx": [
+          52.13,
+          13.63
+        ],
+        "occupiedHeightPct": 66.91
+      },
+      "430": {
+        "leftTopRightBottom": [
+          53.95,
+          181.42,
+          341.43,
+          783.98
+        ],
+        "controlClearancePx": [
+          92.42,
+          30.02
+        ],
+        "occupiedHeightPct": 64.65
+      }
+    },
+    "191": {
+      "390": {
+        "leftTopRightBottom": [
+          34.93,
+          152.73,
+          348.42,
+          710.84
+        ],
+        "controlClearancePx": [
+          71.73,
+          25.16
+        ],
+        "occupiedHeightPct": 66.13
+      },
+      "360": {
+        "leftTopRightBottom": [
+          54.74,
+          106.33,
+          300.06,
+          543.09
+        ],
+        "controlClearancePx": [
+          44.33,
+          12.91
+        ],
+        "occupiedHeightPct": 68.24
+      },
+      "430": {
+        "leftTopRightBottom": [
+          38.75,
+          170.45,
+          383.94,
+          785.0
+        ],
+        "controlClearancePx": [
+          81.45,
+          29.0
+        ],
+        "occupiedHeightPct": 65.94
+      }
+    },
+    "231": {
+      "390": {
+        "leftTopRightBottom": [
+          25.92,
+          120.22,
+          365.39,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.22,
+          24.79
+        ],
+        "occupiedHeightPct": 70.02
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.68,
+          80.89,
+          313.34,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.89,
+          12.62
+        ],
+        "occupiedHeightPct": 72.26
+      },
+      "430": {
+        "leftTopRightBottom": [
+          28.82,
+          134.65,
+          402.62,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.65,
+          28.6
+        ],
+        "occupiedHeightPct": 69.82
+      }
+    },
+    "338": {
+      "390": {
+        "leftTopRightBottom": [
+          26.31,
+          118.58,
+          364.65,
+          713.85
+        ],
+        "controlClearancePx": [
+          37.58,
+          22.15
+        ],
+        "occupiedHeightPct": 70.53
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.99,
+          79.61,
+          312.76,
+          545.44
+        ],
+        "controlClearancePx": [
+          17.61,
+          10.56
+        ],
+        "occupiedHeightPct": 72.79
+      },
+      "430": {
+        "leftTopRightBottom": [
+          29.25,
+          132.85,
+          401.81,
+          788.31
+        ],
+        "controlClearancePx": [
+          43.85,
+          25.69
+        ],
+        "occupiedHeightPct": 70.33
+      }
+    },
+    "399": {
+      "390": {
+        "leftTopRightBottom": [
+          31.31,
+          120.34,
+          358.5,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.34,
+          24.79
+        ],
+        "occupiedHeightPct": 70.01
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.9,
+          80.98,
+          307.95,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.98,
+          12.62
+        ],
+        "occupiedHeightPct": 72.25
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.76,
+          134.79,
+          395.04,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.79,
+          28.6
+        ],
+        "occupiedHeightPct": 69.81
+      }
+    },
+    "415": {
+      "390": {
+        "leftTopRightBottom": [
+          31.31,
+          120.34,
+          358.5,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.34,
+          24.79
+        ],
+        "occupiedHeightPct": 70.01
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.9,
+          80.98,
+          307.95,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.98,
+          12.62
+        ],
+        "occupiedHeightPct": 72.25
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.76,
+          134.79,
+          395.04,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.79,
+          28.6
+        ],
+        "occupiedHeightPct": 69.81
+      }
+    },
+    "471": {
+      "390": {
+        "leftTopRightBottom": [
+          31.31,
+          120.34,
+          358.5,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.34,
+          24.79
+        ],
+        "occupiedHeightPct": 70.01
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.9,
+          80.98,
+          307.95,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.98,
+          12.62
+        ],
+        "occupiedHeightPct": 72.25
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.76,
+          134.79,
+          395.04,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.79,
+          28.6
+        ],
+        "occupiedHeightPct": 69.81
+      }
+    },
+    "488": {
+      "390": {
+        "leftTopRightBottom": [
+          24.6,
+          113.51,
+          358.46,
+          711.21
+        ],
+        "controlClearancePx": [
+          32.51,
+          24.79
+        ],
+        "occupiedHeightPct": 70.82
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.65,
+          75.64,
+          307.92,
+          543.38
+        ],
+        "controlClearancePx": [
+          13.64,
+          12.62
+        ],
+        "occupiedHeightPct": 73.08
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.37,
+          127.26,
+          394.99,
+          785.4
+        ],
+        "controlClearancePx": [
+          38.26,
+          28.6
+        ],
+        "occupiedHeightPct": 70.62
+      }
+    },
+    "492": {
+      "390": {
+        "leftTopRightBottom": [
+          24.65,
+          113.52,
+          360.41,
+          711.21
+        ],
+        "controlClearancePx": [
+          32.52,
+          24.79
+        ],
+        "occupiedHeightPct": 70.82
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.69,
+          75.64,
+          309.44,
+          543.38
+        ],
+        "controlClearancePx": [
+          13.64,
+          12.62
+        ],
+        "occupiedHeightPct": 73.08
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.43,
+          127.27,
+          397.14,
+          785.4
+        ],
+        "controlClearancePx": [
+          38.27,
+          28.6
+        ],
+        "occupiedHeightPct": 70.62
+      }
+    },
+    "501": {
+      "390": {
+        "leftTopRightBottom": [
+          26.94,
+          115.27,
+          363.3,
+          715.26
+        ],
+        "controlClearancePx": [
+          34.27,
+          20.74
+        ],
+        "occupiedHeightPct": 71.09
+      },
+      "360": {
+        "leftTopRightBottom": [
+          48.48,
+          77.02,
+          311.71,
+          546.55
+        ],
+        "controlClearancePx": [
+          15.02,
+          9.45
+        ],
+        "occupiedHeightPct": 73.36
+      },
+      "430": {
+        "leftTopRightBottom": [
+          29.95,
+          129.2,
+          400.32,
+          789.86
+        ],
+        "controlClearancePx": [
+          40.2,
+          24.14
+        ],
+        "occupiedHeightPct": 70.89
+      }
+    },
+    "512": {
+      "390": {
+        "leftTopRightBottom": [
+          31.74,
+          121.64,
+          363.51,
+          718.64
+        ],
+        "controlClearancePx": [
+          40.64,
+          17.36
+        ],
+        "occupiedHeightPct": 70.73
+      },
+      "360": {
+        "leftTopRightBottom": [
+          52.24,
+          82.0,
+          311.87,
+          549.19
+        ],
+        "controlClearancePx": [
+          20.0,
+          6.81
+        ],
+        "occupiedHeightPct": 73.0
+      },
+      "430": {
+        "leftTopRightBottom": [
+          35.23,
+          136.22,
+          400.55,
+          793.58
+        ],
+        "controlClearancePx": [
+          47.22,
+          20.42
+        ],
+        "occupiedHeightPct": 70.53
+      }
+    },
+    "519": {
+      "390": {
+        "leftTopRightBottom": [
+          31.74,
+          121.64,
+          358.3,
+          719.32
+        ],
+        "controlClearancePx": [
+          40.64,
+          16.68
+        ],
+        "occupiedHeightPct": 70.81
+      },
+      "360": {
+        "leftTopRightBottom": [
+          52.24,
+          82.0,
+          307.8,
+          549.73
+        ],
+        "controlClearancePx": [
+          20.0,
+          6.27
+        ],
+        "occupiedHeightPct": 73.08
+      },
+      "430": {
+        "leftTopRightBottom": [
+          35.23,
+          136.22,
+          394.82,
+          794.34
+        ],
+        "controlClearancePx": [
+          47.22,
+          19.66
+        ],
+        "occupiedHeightPct": 70.61
+      }
+    },
+    "530": {
+      "390": {
+        "leftTopRightBottom": [
+          31.74,
+          121.64,
+          358.3,
+          716.25
+        ],
+        "controlClearancePx": [
+          40.64,
+          19.75
+        ],
+        "occupiedHeightPct": 70.45
+      },
+      "360": {
+        "leftTopRightBottom": [
+          52.24,
+          82.0,
+          307.8,
+          547.32
+        ],
+        "controlClearancePx": [
+          20.0,
+          8.68
+        ],
+        "occupiedHeightPct": 72.71
+      },
+      "430": {
+        "leftTopRightBottom": [
+          35.23,
+          136.22,
+          394.82,
+          790.95
+        ],
+        "controlClearancePx": [
+          47.22,
+          23.05
+        ],
+        "occupiedHeightPct": 70.25
+      }
+    },
+    "551": {
+      "390": {
+        "leftTopRightBottom": [
+          30.5,
+          119.47,
+          362.12,
+          711.21
+        ],
+        "controlClearancePx": [
+          38.47,
+          24.79
+        ],
+        "occupiedHeightPct": 70.11
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.26,
+          80.3,
+          310.79,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.3,
+          12.62
+        ],
+        "occupiedHeightPct": 72.36
+      },
+      "430": {
+        "leftTopRightBottom": [
+          33.86,
+          133.82,
+          399.02,
+          785.4
+        ],
+        "controlClearancePx": [
+          44.82,
+          28.6
+        ],
+        "occupiedHeightPct": 69.91
+      }
+    },
+    "596": {
+      "390": {
+        "leftTopRightBottom": [
+          26.18,
+          118.3,
+          365.3,
+          711.21
+        ],
+        "controlClearancePx": [
+          37.3,
+          24.79
+        ],
+        "occupiedHeightPct": 70.25
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.89,
+          79.38,
+          313.27,
+          543.38
+        ],
+        "controlClearancePx": [
+          17.38,
+          12.62
+        ],
+        "occupiedHeightPct": 72.5
+      },
+      "430": {
+        "leftTopRightBottom": [
+          29.11,
+          132.54,
+          402.52,
+          785.4
+        ],
+        "controlClearancePx": [
+          43.54,
+          28.6
+        ],
+        "occupiedHeightPct": 70.05
+      }
+    },
+    "704": {
+      "390": {
+        "leftTopRightBottom": [
+          25.88,
+          120.56,
+          363.38,
+          714.72
+        ],
+        "controlClearancePx": [
+          39.56,
+          21.28
+        ],
+        "occupiedHeightPct": 70.4
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.65,
+          81.16,
+          311.77,
+          546.13
+        ],
+        "controlClearancePx": [
+          19.16,
+          9.87
+        ],
+        "occupiedHeightPct": 72.65
+      },
+      "430": {
+        "leftTopRightBottom": [
+          28.78,
+          135.03,
+          400.4,
+          789.27
+        ],
+        "controlClearancePx": [
+          46.03,
+          24.73
+        ],
+        "occupiedHeightPct": 70.2
+      }
+    },
+    "714": {
+      "390": {
+        "leftTopRightBottom": [
+          26.06,
+          121.64,
+          362.98,
+          716.49
+        ],
+        "controlClearancePx": [
+          40.64,
+          19.51
+        ],
+        "occupiedHeightPct": 70.48
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.8,
+          82.0,
+          311.46,
+          547.51
+        ],
+        "controlClearancePx": [
+          20.0,
+          8.49
+        ],
+        "occupiedHeightPct": 72.74
+      },
+      "430": {
+        "leftTopRightBottom": [
+          28.98,
+          136.22,
+          399.97,
+          791.21
+        ],
+        "controlClearancePx": [
+          47.22,
+          22.79
+        ],
+        "occupiedHeightPct": 70.28
+      }
+    },
+    "733": {
+      "390": {
+        "leftTopRightBottom": [
+          30.2,
+          121.39,
+          358.3,
+          717.47
+        ],
+        "controlClearancePx": [
+          40.39,
+          18.53
+        ],
+        "occupiedHeightPct": 70.63
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.03,
+          81.8,
+          307.8,
+          548.28
+        ],
+        "controlClearancePx": [
+          19.8,
+          7.72
+        ],
+        "occupiedHeightPct": 72.89
+      },
+      "430": {
+        "leftTopRightBottom": [
+          33.53,
+          135.94,
+          394.82,
+          792.29
+        ],
+        "controlClearancePx": [
+          46.94,
+          21.71
+        ],
+        "occupiedHeightPct": 70.42
+      }
+    },
+    "764": {
+      "390": {
+        "leftTopRightBottom": [
+          31.31,
+          120.34,
+          358.5,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.34,
+          24.79
+        ],
+        "occupiedHeightPct": 70.01
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.9,
+          80.98,
+          307.95,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.98,
+          12.62
+        ],
+        "occupiedHeightPct": 72.25
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.76,
+          134.79,
+          395.04,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.79,
+          28.6
+        ],
+        "occupiedHeightPct": 69.81
+      }
+    },
+    "780": {
+      "390": {
+        "leftTopRightBottom": [
+          31.31,
+          120.34,
+          358.5,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.34,
+          24.79
+        ],
+        "occupiedHeightPct": 70.01
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.9,
+          80.98,
+          307.95,
+          543.38
+        ],
+        "controlClearancePx": [
+          18.98,
+          12.62
+        ],
+        "occupiedHeightPct": 72.25
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.76,
+          134.79,
+          395.04,
+          785.4
+        ],
+        "controlClearancePx": [
+          45.79,
+          28.6
+        ],
+        "occupiedHeightPct": 69.81
+      }
+    },
+    "857": {
+      "390": {
+        "leftTopRightBottom": [
+          24.96,
+          113.73,
+          360.8,
+          711.21
+        ],
+        "controlClearancePx": [
+          32.73,
+          24.79
+        ],
+        "occupiedHeightPct": 70.79
+      },
+      "360": {
+        "leftTopRightBottom": [
+          46.93,
+          75.81,
+          309.75,
+          543.38
+        ],
+        "controlClearancePx": [
+          13.81,
+          12.62
+        ],
+        "occupiedHeightPct": 73.06
+      },
+      "430": {
+        "leftTopRightBottom": [
+          27.77,
+          127.51,
+          397.57,
+          785.4
+        ],
+        "controlClearancePx": [
+          38.51,
+          28.6
+        ],
+        "occupiedHeightPct": 70.59
+      }
+    },
+    "915": {
+      "390": {
+        "leftTopRightBottom": [
+          30.84,
+          120.64,
+          361.93,
+          711.21
+        ],
+        "controlClearancePx": [
+          39.64,
+          24.79
+        ],
+        "occupiedHeightPct": 69.97
+      },
+      "360": {
+        "leftTopRightBottom": [
+          51.53,
+          81.22,
+          310.64,
+          543.38
+        ],
+        "controlClearancePx": [
+          19.22,
+          12.62
+        ],
+        "occupiedHeightPct": 72.21
+      },
+      "430": {
+        "leftTopRightBottom": [
+          34.24,
+          135.12,
+          398.81,
+          785.4
+        ],
+        "controlClearancePx": [
+          46.12,
+          28.6
+        ],
+        "occupiedHeightPct": 69.77
+      }
+    },
+    "961": {
+      "390": {
+        "leftTopRightBottom": [
+          26.06,
+          118.83,
+          364.96,
+          711.21
+        ],
+        "controlClearancePx": [
+          37.83,
+          24.79
+        ],
+        "occupiedHeightPct": 70.19
+      },
+      "360": {
+        "leftTopRightBottom": [
+          47.79,
+          79.8,
+          313.0,
+          543.38
+        ],
+        "controlClearancePx": [
+          17.8,
+          12.62
+        ],
+        "occupiedHeightPct": 72.43
+      },
+      "430": {
+        "leftTopRightBottom": [
+          28.97,
+          133.13,
+          402.14,
+          785.4
+        ],
+        "controlClearancePx": [
+          44.13,
+          28.6
+        ],
+        "occupiedHeightPct": 69.99
+      }
+    }
+  },
+  "previousNativeSHA256": "26bf242552e8f153dc3dd2be57d1bf872351c1cf4e8871b26eda33d6d7fe90bd",
+  "pixelScope": "Viewport-evaluated mesh and instance vertices at the stated frames, including root flares below the floor and falling tissue. No shadows or backgrounds. Reserves are illustrative, not app measurements.",
+  "detachableLeafSites": 1244,
+  "tepalSites": 587,
+  "ageCages": {
+    "2": {
+      "count": 1,
+      "tipHeightM": 0.5427,
+      "maxRootToParentAxisMm": 0.0
+    },
+    "3": {
+      "count": 3,
+      "tipHeightM": 1.4616,
+      "maxRootToParentAxisMm": 0.0
+    },
+    "4": {
+      "count": 4,
+      "tipHeightM": 2.7676,
+      "maxRootToParentAxisMm": 0.0
+    },
+    "5": {
+      "count": 8,
+      "tipHeightM": 4.1778,
+      "maxRootToParentAxisMm": 0.0001
+    },
+    "6": {
+      "count": 12,
+      "tipHeightM": 5.2442,
+      "maxRootToParentAxisMm": 0.0003
+    },
+    "7": {
+      "count": 20,
+      "tipHeightM": 5.6217,
+      "maxRootToParentAxisMm": 0.0004
+    },
+    "8": {
+      "count": 38,
+      "tipHeightM": 6.0028,
+      "maxRootToParentAxisMm": 0.0006
+    },
+    "9": {
+      "count": 57,
+      "tipHeightM": 6.9174,
+      "maxRootToParentAxisMm": 0.0003
+    },
+    "10": {
+      "count": 96,
+      "tipHeightM": 7.4402,
+      "maxRootToParentAxisMm": 0.0006
+    },
+    "11": {
+      "count": 155,
+      "tipHeightM": 7.6961,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "12": {
+      "count": 229,
+      "tipHeightM": 7.6961,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "13": {
+      "count": 319,
+      "tipHeightM": 8.0532,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "14": {
+      "count": 423,
+      "tipHeightM": 8.3926,
+      "maxRootToParentAxisMm": 0.0008
+    },
+    "15": {
+      "count": 500,
+      "tipHeightM": 8.4651,
+      "maxRootToParentAxisMm": 0.0008
+    },
+    "16": {
+      "count": 579,
+      "tipHeightM": 8.4534,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "17": {
+      "count": 632,
+      "tipHeightM": 8.6654,
+      "maxRootToParentAxisMm": 0.0006
+    },
+    "18": {
+      "count": 669,
+      "tipHeightM": 8.6227,
+      "maxRootToParentAxisMm": 0.0011
+    },
+    "19": {
+      "count": 707,
+      "tipHeightM": 8.5966,
+      "maxRootToParentAxisMm": 0.0011
+    },
+    "20": {
+      "count": 755,
+      "tipHeightM": 8.7226,
+      "maxRootToParentAxisMm": 0.001
+    },
+    "21": {
+      "count": 821,
+      "tipHeightM": 8.8311,
+      "maxRootToParentAxisMm": 0.0011
+    },
+    "22": {
+      "count": 877,
+      "tipHeightM": 8.8627,
+      "maxRootToParentAxisMm": 0.0011
+    },
+    "23": {
+      "count": 937,
+      "tipHeightM": 8.9998,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "24": {
+      "count": 986,
+      "tipHeightM": 9.0586,
+      "maxRootToParentAxisMm": 0.0007
+    },
+    "25": {
+      "count": 1016,
+      "tipHeightM": 9.3847,
+      "maxRootToParentAxisMm": 0.0008
+    }
+  },
+  "matureRootToNamedSupportCage": {
+    "summer": {
+      "number": 22759,
+      "medianDistanceMm": 0.00012,
+      "maxDistanceMm": 0.00122,
+      "countOver1Mm": 0
+    },
+    "winter": {
+      "number": 1796,
+      "medianDistanceMm": 0.00012,
+      "maxDistanceMm": 0.00112,
+      "countOver1Mm": 0
+    }
+  },
+  "scope": "World-space instance-root and pre-subdivision woody centerline checks at the specified poses. Not an all-frame intersection, mechanical, horticultural or app performance certificate."
+}
