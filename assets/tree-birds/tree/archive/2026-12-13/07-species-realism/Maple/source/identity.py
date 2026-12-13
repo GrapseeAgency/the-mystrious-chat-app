@@ -1,0 +1,35 @@
+"""Compare inherited identities, basis geometry, parent IDs and day-one placement.
+Example: blender -b -t 2 --disable-autoexec Maple-Clearing.blend --python-exit-code 2 -P source/identity.py -- ../previous/Maple-Heritage.blend checks"""
+import bpy,sys,hashlib,json
+import numpy as np
+from pathlib import Path
+prior,folder=map(lambda x:Path(x).resolve(),sys.argv[sys.argv.index('--')+1:])
+new_file=Path(bpy.data.filepath).resolve()
+assert hashlib.sha256(prior.read_bytes()).hexdigest()==bpy.context.scene['heritage_sha256']
+def read():
+    s=bpy.context.scene;s.frame_set(1)
+    header=dict(tree_root_id=s['tree_root_id'],source_day=s['source_day'])
+    summary={}
+    for label in ['Source woody axes','Editable leaf organs','Recorded compact buds','Permanent leaf scars','05 | Annual extensions · four flushes','06 | Leaf stations · select by point','07 | Inherited leaf palette · hidden in scene','10 | Bole and pendant bough']:
+        a=sorted(bpy.data.collections[label].objects,key=lambda o:o.name);h=hashlib.sha256()
+        for o in a:
+            h.update(json.dumps([o.name,o.get('source_organ_id'),o.get('source_parent_id')],ensure_ascii=False).encode())
+            h.update(np.array(o.matrix_world,dtype='<f4').tobytes())
+            v=np.empty(len(o.data.vertices)*3,'<f4');o.data.vertices.foreach_get('co',v);h.update(v.tobytes())
+            idx=np.empty(len(o.data.loops),'<i4')
+            if len(idx):o.data.loops.foreach_get('vertex_index',idx);h.update(idx.tobytes())
+        summary[label]=dict(count=len(a),sha256=h.hexdigest())
+    header['collections']=summary
+    header['profile_registration']=[dict(name=o.name,location=list(o.location),rotation=list(o.rotation_quaternion),optical_span=o.data.ortho_scale,root_xy=list(o['root_xy']))
+        for o in sorted(s.objects,key=lambda o:o.name) if o.name.startswith('B · Profile')]
+    return header
+new=read()
+bpy.ops.wm.open_mainfile(filepath=str(prior),load_ui=False,use_scripts=False)
+old=read()
+folder.mkdir(exist_ok=True,parents=True)
+check=dict(source_sha256=hashlib.sha256(prior.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(new_file.read_bytes()).hexdigest(),
+    comparison='Object names and source IDs, parent IDs, day-one object matrices, base mesh positions and vertex loop indices. Also checks original B-profile camera location, rotation, optical span and anchor. Excludes animation curves, modifiers, point attributes, material nodes and other camera objects.',
+    identical=old==new,previous=old,current=new)
+(folder/'identity.json').write_text(json.dumps(check,indent=2,ensure_ascii=False))
+assert old==new
+print('IDENTICAL',sum(v['count'] for v in new['collections'].values()),flush=True)

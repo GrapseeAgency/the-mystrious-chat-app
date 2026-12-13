@@ -1,0 +1,1802 @@
+{
+  "sha256": "bd80e0336b91660036cfe2f303e88d99cbe55c56f3c5892e2716b3070fe58cf5",
+  "frames": 254,
+  "max_transition": {
+    "frame": 4,
+    "mean_rgb": 101.644,
+    "std_rgb": 40.002,
+    "max_far_sky_fraction_per_bottom_row": 0.0,
+    "difference_from_previous_percent": 9.15103
+  },
+  "median_difference_percent": 0.99978,
+  "minimum_difference_percent": 0.37503,
+  "lowest_mean_rgb": 99.315,
+  "largest_bottom_sky_fraction": 0.0,
+  "transition_across_winter_reset": {
+    "frame": 628,
+    "mean_rgb": 125.642,
+    "std_rgb": 29.543,
+    "max_far_sky_fraction_per_bottom_row": 0.0,
+    "difference_from_previous_percent": 0.46867
+  },
+  "note": "These are descriptive measurements, not a proof of smoothness. Difference is the full-frame mean absolute RGB change as a percentage of 255. Edge check looks for the brighter blue sweep in bottom six rows.",
+  "measurements": [
+    {
+      "frame": 1,
+      "mean_rgb": 99.315,
+      "std_rgb": 41.191,
+      "max_far_sky_fraction_per_bottom_row": 0.0
+    },
+    {
+      "frame": 4,
+      "mean_rgb": 101.644,
+      "std_rgb": 40.002,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 9.15103
+    },
+    {
+      "frame": 7,
+      "mean_rgb": 105.648,
+      "std_rgb": 37.251,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 9.00845
+    },
+    {
+      "frame": 10,
+      "mean_rgb": 109.279,
+      "std_rgb": 34.164,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 7.25688
+    },
+    {
+      "frame": 13,
+      "mean_rgb": 111.491,
+      "std_rgb": 32.029,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 5.59887
+    },
+    {
+      "frame": 16,
+      "mean_rgb": 112.537,
+      "std_rgb": 30.911,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 4.465
+    },
+    {
+      "frame": 19,
+      "mean_rgb": 113.215,
+      "std_rgb": 30.211,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 3.79032
+    },
+    {
+      "frame": 22,
+      "mean_rgb": 113.763,
+      "std_rgb": 29.826,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 3.48496
+    },
+    {
+      "frame": 25,
+      "mean_rgb": 114.436,
+      "std_rgb": 29.204,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 3.33692
+    },
+    {
+      "frame": 28,
+      "mean_rgb": 115.282,
+      "std_rgb": 28.572,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 3.20958
+    },
+    {
+      "frame": 31,
+      "mean_rgb": 116.219,
+      "std_rgb": 27.736,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.94599
+    },
+    {
+      "frame": 34,
+      "mean_rgb": 117.132,
+      "std_rgb": 27.167,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.67543
+    },
+    {
+      "frame": 37,
+      "mean_rgb": 118.013,
+      "std_rgb": 26.749,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.38976
+    },
+    {
+      "frame": 40,
+      "mean_rgb": 118.716,
+      "std_rgb": 26.697,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.11371
+    },
+    {
+      "frame": 43,
+      "mean_rgb": 119.357,
+      "std_rgb": 26.609,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.92632
+    },
+    {
+      "frame": 46,
+      "mean_rgb": 119.9,
+      "std_rgb": 26.831,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.81651
+    },
+    {
+      "frame": 49,
+      "mean_rgb": 120.559,
+      "std_rgb": 27.045,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.77432
+    },
+    {
+      "frame": 52,
+      "mean_rgb": 121.35,
+      "std_rgb": 27.238,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.7892
+    },
+    {
+      "frame": 55,
+      "mean_rgb": 122.255,
+      "std_rgb": 27.366,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.79488
+    },
+    {
+      "frame": 58,
+      "mean_rgb": 123.201,
+      "std_rgb": 27.46,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.76047
+    },
+    {
+      "frame": 61,
+      "mean_rgb": 123.963,
+      "std_rgb": 27.614,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.62598
+    },
+    {
+      "frame": 64,
+      "mean_rgb": 124.706,
+      "std_rgb": 27.556,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.46463
+    },
+    {
+      "frame": 67,
+      "mean_rgb": 125.172,
+      "std_rgb": 27.664,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.27533
+    },
+    {
+      "frame": 70,
+      "mean_rgb": 125.545,
+      "std_rgb": 27.649,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.12179
+    },
+    {
+      "frame": 73,
+      "mean_rgb": 125.772,
+      "std_rgb": 27.657,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99978
+    },
+    {
+      "frame": 76,
+      "mean_rgb": 125.976,
+      "std_rgb": 27.834,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.89004
+    },
+    {
+      "frame": 79,
+      "mean_rgb": 126.094,
+      "std_rgb": 27.881,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.78696
+    },
+    {
+      "frame": 82,
+      "mean_rgb": 126.183,
+      "std_rgb": 27.885,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.68372
+    },
+    {
+      "frame": 85,
+      "mean_rgb": 126.062,
+      "std_rgb": 28.078,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.66217
+    },
+    {
+      "frame": 88,
+      "mean_rgb": 126.072,
+      "std_rgb": 28.142,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.69457
+    },
+    {
+      "frame": 91,
+      "mean_rgb": 125.968,
+      "std_rgb": 28.284,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.66718
+    },
+    {
+      "frame": 94,
+      "mean_rgb": 125.818,
+      "std_rgb": 28.505,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.6588
+    },
+    {
+      "frame": 97,
+      "mean_rgb": 125.661,
+      "std_rgb": 28.656,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.67934
+    },
+    {
+      "frame": 100,
+      "mean_rgb": 125.613,
+      "std_rgb": 28.726,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.64195
+    },
+    {
+      "frame": 103,
+      "mean_rgb": 125.51,
+      "std_rgb": 28.784,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.59152
+    },
+    {
+      "frame": 106,
+      "mean_rgb": 125.45,
+      "std_rgb": 28.945,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.67551
+    },
+    {
+      "frame": 109,
+      "mean_rgb": 125.364,
+      "std_rgb": 29.018,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.79662
+    },
+    {
+      "frame": 112,
+      "mean_rgb": 125.217,
+      "std_rgb": 29.158,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.93829
+    },
+    {
+      "frame": 115,
+      "mean_rgb": 124.887,
+      "std_rgb": 29.461,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99888
+    },
+    {
+      "frame": 118,
+      "mean_rgb": 124.792,
+      "std_rgb": 29.596,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.03588
+    },
+    {
+      "frame": 121,
+      "mean_rgb": 124.792,
+      "std_rgb": 29.628,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.074
+    },
+    {
+      "frame": 124,
+      "mean_rgb": 124.699,
+      "std_rgb": 29.774,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.10178
+    },
+    {
+      "frame": 127,
+      "mean_rgb": 124.499,
+      "std_rgb": 30.193,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13052
+    },
+    {
+      "frame": 130,
+      "mean_rgb": 124.719,
+      "std_rgb": 30.217,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.16134
+    },
+    {
+      "frame": 133,
+      "mean_rgb": 124.943,
+      "std_rgb": 30.111,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13447
+    },
+    {
+      "frame": 136,
+      "mean_rgb": 125.317,
+      "std_rgb": 29.961,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.09165
+    },
+    {
+      "frame": 139,
+      "mean_rgb": 125.595,
+      "std_rgb": 30.11,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.01304
+    },
+    {
+      "frame": 142,
+      "mean_rgb": 126.214,
+      "std_rgb": 30.182,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.06885
+    },
+    {
+      "frame": 145,
+      "mean_rgb": 126.768,
+      "std_rgb": 30.251,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.1322
+    },
+    {
+      "frame": 148,
+      "mean_rgb": 127.311,
+      "std_rgb": 30.396,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.18743
+    },
+    {
+      "frame": 151,
+      "mean_rgb": 127.398,
+      "std_rgb": 30.358,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.17821
+    },
+    {
+      "frame": 154,
+      "mean_rgb": 127.381,
+      "std_rgb": 29.996,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.18162
+    },
+    {
+      "frame": 157,
+      "mean_rgb": 127.247,
+      "std_rgb": 29.538,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13946
+    },
+    {
+      "frame": 160,
+      "mean_rgb": 127.147,
+      "std_rgb": 29.414,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13715
+    },
+    {
+      "frame": 163,
+      "mean_rgb": 126.969,
+      "std_rgb": 29.325,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04132
+    },
+    {
+      "frame": 166,
+      "mean_rgb": 126.995,
+      "std_rgb": 29.247,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.92287
+    },
+    {
+      "frame": 169,
+      "mean_rgb": 127.037,
+      "std_rgb": 29.137,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.88485
+    },
+    {
+      "frame": 172,
+      "mean_rgb": 127.14,
+      "std_rgb": 29.074,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.87128
+    },
+    {
+      "frame": 175,
+      "mean_rgb": 127.148,
+      "std_rgb": 29.211,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.82165
+    },
+    {
+      "frame": 178,
+      "mean_rgb": 127.326,
+      "std_rgb": 29.036,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.8719
+    },
+    {
+      "frame": 181,
+      "mean_rgb": 127.209,
+      "std_rgb": 29.328,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.86033
+    },
+    {
+      "frame": 184,
+      "mean_rgb": 127.453,
+      "std_rgb": 29.32,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.88084
+    },
+    {
+      "frame": 187,
+      "mean_rgb": 127.915,
+      "std_rgb": 29.462,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.96393
+    },
+    {
+      "frame": 190,
+      "mean_rgb": 128.61,
+      "std_rgb": 30.035,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04154
+    },
+    {
+      "frame": 193,
+      "mean_rgb": 129.067,
+      "std_rgb": 30.706,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04078
+    },
+    {
+      "frame": 196,
+      "mean_rgb": 129.676,
+      "std_rgb": 31.234,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.07251
+    },
+    {
+      "frame": 199,
+      "mean_rgb": 129.715,
+      "std_rgb": 31.244,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.00311
+    },
+    {
+      "frame": 202,
+      "mean_rgb": 129.317,
+      "std_rgb": 30.847,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.05798
+    },
+    {
+      "frame": 205,
+      "mean_rgb": 128.386,
+      "std_rgb": 29.928,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.21914
+    },
+    {
+      "frame": 208,
+      "mean_rgb": 127.518,
+      "std_rgb": 29.31,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.23129
+    },
+    {
+      "frame": 211,
+      "mean_rgb": 126.93,
+      "std_rgb": 29.394,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13583
+    },
+    {
+      "frame": 214,
+      "mean_rgb": 125.896,
+      "std_rgb": 29.863,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.19435
+    },
+    {
+      "frame": 217,
+      "mean_rgb": 124.601,
+      "std_rgb": 30.72,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.24054
+    },
+    {
+      "frame": 220,
+      "mean_rgb": 123.476,
+      "std_rgb": 31.593,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.28936
+    },
+    {
+      "frame": 223,
+      "mean_rgb": 122.433,
+      "std_rgb": 32.588,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.25572
+    },
+    {
+      "frame": 226,
+      "mean_rgb": 122.227,
+      "std_rgb": 32.812,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.10447
+    },
+    {
+      "frame": 229,
+      "mean_rgb": 121.925,
+      "std_rgb": 33.023,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04518
+    },
+    {
+      "frame": 232,
+      "mean_rgb": 121.692,
+      "std_rgb": 33.308,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.0339
+    },
+    {
+      "frame": 235,
+      "mean_rgb": 121.698,
+      "std_rgb": 33.233,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.9979
+    },
+    {
+      "frame": 238,
+      "mean_rgb": 122.014,
+      "std_rgb": 32.894,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.88727
+    },
+    {
+      "frame": 241,
+      "mean_rgb": 122.407,
+      "std_rgb": 32.687,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.81617
+    },
+    {
+      "frame": 244,
+      "mean_rgb": 122.798,
+      "std_rgb": 32.664,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.91803
+    },
+    {
+      "frame": 247,
+      "mean_rgb": 123.499,
+      "std_rgb": 32.845,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.21488
+    },
+    {
+      "frame": 250,
+      "mean_rgb": 124.828,
+      "std_rgb": 33.051,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.61463
+    },
+    {
+      "frame": 253,
+      "mean_rgb": 126.011,
+      "std_rgb": 33.048,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.80698
+    },
+    {
+      "frame": 256,
+      "mean_rgb": 126.668,
+      "std_rgb": 32.709,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.82493
+    },
+    {
+      "frame": 259,
+      "mean_rgb": 126.558,
+      "std_rgb": 32.169,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.7964
+    },
+    {
+      "frame": 262,
+      "mean_rgb": 126.599,
+      "std_rgb": 31.199,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.75614
+    },
+    {
+      "frame": 265,
+      "mean_rgb": 126.369,
+      "std_rgb": 30.357,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.65344
+    },
+    {
+      "frame": 268,
+      "mean_rgb": 126.08,
+      "std_rgb": 29.731,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.40424
+    },
+    {
+      "frame": 271,
+      "mean_rgb": 126.171,
+      "std_rgb": 29.314,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.91541
+    },
+    {
+      "frame": 274,
+      "mean_rgb": 126.175,
+      "std_rgb": 29.318,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.57754
+    },
+    {
+      "frame": 277,
+      "mean_rgb": 126.196,
+      "std_rgb": 29.33,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.47787
+    },
+    {
+      "frame": 280,
+      "mean_rgb": 126.336,
+      "std_rgb": 29.389,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.53023
+    },
+    {
+      "frame": 283,
+      "mean_rgb": 126.433,
+      "std_rgb": 29.557,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.55591
+    },
+    {
+      "frame": 286,
+      "mean_rgb": 126.476,
+      "std_rgb": 29.62,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.56468
+    },
+    {
+      "frame": 289,
+      "mean_rgb": 126.798,
+      "std_rgb": 29.543,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.61105
+    },
+    {
+      "frame": 292,
+      "mean_rgb": 127.903,
+      "std_rgb": 29.961,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.78977
+    },
+    {
+      "frame": 295,
+      "mean_rgb": 129.492,
+      "std_rgb": 31.138,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99567
+    },
+    {
+      "frame": 298,
+      "mean_rgb": 130.536,
+      "std_rgb": 32.37,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.90191
+    },
+    {
+      "frame": 301,
+      "mean_rgb": 130.875,
+      "std_rgb": 33.246,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.85462
+    },
+    {
+      "frame": 304,
+      "mean_rgb": 130.997,
+      "std_rgb": 33.134,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.92148
+    },
+    {
+      "frame": 307,
+      "mean_rgb": 130.774,
+      "std_rgb": 32.676,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.9501
+    },
+    {
+      "frame": 310,
+      "mean_rgb": 129.813,
+      "std_rgb": 31.32,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.2919
+    },
+    {
+      "frame": 313,
+      "mean_rgb": 127.252,
+      "std_rgb": 30.055,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.70346
+    },
+    {
+      "frame": 316,
+      "mean_rgb": 124.876,
+      "std_rgb": 30.665,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.78411
+    },
+    {
+      "frame": 319,
+      "mean_rgb": 122.152,
+      "std_rgb": 32.778,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.76947
+    },
+    {
+      "frame": 322,
+      "mean_rgb": 119.256,
+      "std_rgb": 34.971,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.67654
+    },
+    {
+      "frame": 325,
+      "mean_rgb": 116.976,
+      "std_rgb": 36.866,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.33121
+    },
+    {
+      "frame": 328,
+      "mean_rgb": 115.631,
+      "std_rgb": 37.847,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.16508
+    },
+    {
+      "frame": 331,
+      "mean_rgb": 114.667,
+      "std_rgb": 38.821,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.07636
+    },
+    {
+      "frame": 334,
+      "mean_rgb": 114.661,
+      "std_rgb": 38.877,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.95701
+    },
+    {
+      "frame": 337,
+      "mean_rgb": 114.555,
+      "std_rgb": 39.038,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.94807
+    },
+    {
+      "frame": 340,
+      "mean_rgb": 114.542,
+      "std_rgb": 38.971,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.93468
+    },
+    {
+      "frame": 343,
+      "mean_rgb": 115.107,
+      "std_rgb": 38.408,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99731
+    },
+    {
+      "frame": 346,
+      "mean_rgb": 115.978,
+      "std_rgb": 37.802,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04767
+    },
+    {
+      "frame": 349,
+      "mean_rgb": 116.891,
+      "std_rgb": 37.436,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.12789
+    },
+    {
+      "frame": 352,
+      "mean_rgb": 117.832,
+      "std_rgb": 37.193,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.38849
+    },
+    {
+      "frame": 355,
+      "mean_rgb": 119.46,
+      "std_rgb": 37.25,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.03599
+    },
+    {
+      "frame": 358,
+      "mean_rgb": 121.925,
+      "std_rgb": 37.156,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.54393
+    },
+    {
+      "frame": 361,
+      "mean_rgb": 123.74,
+      "std_rgb": 36.784,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.664
+    },
+    {
+      "frame": 364,
+      "mean_rgb": 124.557,
+      "std_rgb": 36.117,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.60262
+    },
+    {
+      "frame": 367,
+      "mean_rgb": 124.792,
+      "std_rgb": 34.815,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.54838
+    },
+    {
+      "frame": 370,
+      "mean_rgb": 124.998,
+      "std_rgb": 33.044,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.47461
+    },
+    {
+      "frame": 373,
+      "mean_rgb": 124.996,
+      "std_rgb": 31.625,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.29856
+    },
+    {
+      "frame": 376,
+      "mean_rgb": 125.127,
+      "std_rgb": 30.215,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.8628
+    },
+    {
+      "frame": 379,
+      "mean_rgb": 125.397,
+      "std_rgb": 29.624,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.14507
+    },
+    {
+      "frame": 382,
+      "mean_rgb": 125.506,
+      "std_rgb": 29.512,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.63643
+    },
+    {
+      "frame": 385,
+      "mean_rgb": 125.533,
+      "std_rgb": 29.564,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.38531
+    },
+    {
+      "frame": 388,
+      "mean_rgb": 125.693,
+      "std_rgb": 29.513,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.37503
+    },
+    {
+      "frame": 391,
+      "mean_rgb": 125.83,
+      "std_rgb": 29.61,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.37643
+    },
+    {
+      "frame": 394,
+      "mean_rgb": 125.86,
+      "std_rgb": 29.743,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.41299
+    },
+    {
+      "frame": 397,
+      "mean_rgb": 125.977,
+      "std_rgb": 29.886,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.4418
+    },
+    {
+      "frame": 400,
+      "mean_rgb": 126.077,
+      "std_rgb": 29.968,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.47732
+    },
+    {
+      "frame": 403,
+      "mean_rgb": 126.139,
+      "std_rgb": 30.003,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.4651
+    },
+    {
+      "frame": 406,
+      "mean_rgb": 126.141,
+      "std_rgb": 29.952,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.472
+    },
+    {
+      "frame": 409,
+      "mean_rgb": 126.279,
+      "std_rgb": 29.911,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.47603
+    },
+    {
+      "frame": 412,
+      "mean_rgb": 126.62,
+      "std_rgb": 29.875,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.50229
+    },
+    {
+      "frame": 415,
+      "mean_rgb": 127.046,
+      "std_rgb": 29.96,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.51722
+    },
+    {
+      "frame": 418,
+      "mean_rgb": 127.62,
+      "std_rgb": 30.145,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.55293
+    },
+    {
+      "frame": 421,
+      "mean_rgb": 128.449,
+      "std_rgb": 30.688,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.62678
+    },
+    {
+      "frame": 424,
+      "mean_rgb": 129.37,
+      "std_rgb": 31.386,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.68177
+    },
+    {
+      "frame": 427,
+      "mean_rgb": 130.004,
+      "std_rgb": 31.995,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.66186
+    },
+    {
+      "frame": 430,
+      "mean_rgb": 130.272,
+      "std_rgb": 32.424,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.65303
+    },
+    {
+      "frame": 433,
+      "mean_rgb": 130.606,
+      "std_rgb": 32.962,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.7055
+    },
+    {
+      "frame": 436,
+      "mean_rgb": 130.888,
+      "std_rgb": 33.395,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.75342
+    },
+    {
+      "frame": 439,
+      "mean_rgb": 130.99,
+      "std_rgb": 33.523,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.74371
+    },
+    {
+      "frame": 442,
+      "mean_rgb": 131.015,
+      "std_rgb": 33.608,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.74165
+    },
+    {
+      "frame": 445,
+      "mean_rgb": 131.01,
+      "std_rgb": 33.599,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.77354
+    },
+    {
+      "frame": 448,
+      "mean_rgb": 130.89,
+      "std_rgb": 33.286,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.8036
+    },
+    {
+      "frame": 451,
+      "mean_rgb": 130.915,
+      "std_rgb": 33.16,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.82474
+    },
+    {
+      "frame": 454,
+      "mean_rgb": 130.756,
+      "std_rgb": 32.62,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.89266
+    },
+    {
+      "frame": 457,
+      "mean_rgb": 130.272,
+      "std_rgb": 32.014,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.96301
+    },
+    {
+      "frame": 460,
+      "mean_rgb": 129.56,
+      "std_rgb": 31.415,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99677
+    },
+    {
+      "frame": 463,
+      "mean_rgb": 128.504,
+      "std_rgb": 30.638,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.04468
+    },
+    {
+      "frame": 466,
+      "mean_rgb": 127.229,
+      "std_rgb": 30.17,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.09607
+    },
+    {
+      "frame": 469,
+      "mean_rgb": 125.767,
+      "std_rgb": 30.399,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.15238
+    },
+    {
+      "frame": 472,
+      "mean_rgb": 124.724,
+      "std_rgb": 30.966,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.11749
+    },
+    {
+      "frame": 475,
+      "mean_rgb": 123.455,
+      "std_rgb": 31.939,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.19107
+    },
+    {
+      "frame": 478,
+      "mean_rgb": 122.107,
+      "std_rgb": 33.115,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.14349
+    },
+    {
+      "frame": 481,
+      "mean_rgb": 120.671,
+      "std_rgb": 34.194,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13762
+    },
+    {
+      "frame": 484,
+      "mean_rgb": 119.218,
+      "std_rgb": 35.376,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.10822
+    },
+    {
+      "frame": 487,
+      "mean_rgb": 117.984,
+      "std_rgb": 36.317,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.93854
+    },
+    {
+      "frame": 490,
+      "mean_rgb": 116.887,
+      "std_rgb": 37.19,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.85688
+    },
+    {
+      "frame": 493,
+      "mean_rgb": 116.062,
+      "std_rgb": 37.821,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.84467
+    },
+    {
+      "frame": 496,
+      "mean_rgb": 115.528,
+      "std_rgb": 38.134,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.87585
+    },
+    {
+      "frame": 499,
+      "mean_rgb": 114.887,
+      "std_rgb": 38.674,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.85135
+    },
+    {
+      "frame": 502,
+      "mean_rgb": 114.147,
+      "std_rgb": 39.376,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.8839
+    },
+    {
+      "frame": 505,
+      "mean_rgb": 113.764,
+      "std_rgb": 39.779,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.84024
+    },
+    {
+      "frame": 508,
+      "mean_rgb": 113.789,
+      "std_rgb": 39.742,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.81311
+    },
+    {
+      "frame": 511,
+      "mean_rgb": 113.699,
+      "std_rgb": 39.862,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.75971
+    },
+    {
+      "frame": 514,
+      "mean_rgb": 113.831,
+      "std_rgb": 39.684,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.71716
+    },
+    {
+      "frame": 517,
+      "mean_rgb": 113.892,
+      "std_rgb": 39.512,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.71013
+    },
+    {
+      "frame": 520,
+      "mean_rgb": 113.959,
+      "std_rgb": 39.499,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.72445
+    },
+    {
+      "frame": 523,
+      "mean_rgb": 113.825,
+      "std_rgb": 39.729,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.76863
+    },
+    {
+      "frame": 526,
+      "mean_rgb": 113.835,
+      "std_rgb": 39.735,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.83813
+    },
+    {
+      "frame": 529,
+      "mean_rgb": 114.129,
+      "std_rgb": 39.334,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.92249
+    },
+    {
+      "frame": 532,
+      "mean_rgb": 114.36,
+      "std_rgb": 39.175,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.92057
+    },
+    {
+      "frame": 535,
+      "mean_rgb": 114.704,
+      "std_rgb": 38.897,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.93792
+    },
+    {
+      "frame": 538,
+      "mean_rgb": 115.053,
+      "std_rgb": 38.641,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.95987
+    },
+    {
+      "frame": 541,
+      "mean_rgb": 115.523,
+      "std_rgb": 38.348,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.9725
+    },
+    {
+      "frame": 544,
+      "mean_rgb": 116.08,
+      "std_rgb": 38.069,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99634
+    },
+    {
+      "frame": 547,
+      "mean_rgb": 116.487,
+      "std_rgb": 37.898,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.97189
+    },
+    {
+      "frame": 550,
+      "mean_rgb": 116.93,
+      "std_rgb": 37.703,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99374
+    },
+    {
+      "frame": 553,
+      "mean_rgb": 117.279,
+      "std_rgb": 37.744,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.03242
+    },
+    {
+      "frame": 556,
+      "mean_rgb": 117.967,
+      "std_rgb": 37.682,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.36296
+    },
+    {
+      "frame": 559,
+      "mean_rgb": 118.77,
+      "std_rgb": 37.736,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.75282
+    },
+    {
+      "frame": 562,
+      "mean_rgb": 119.7,
+      "std_rgb": 37.651,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.06628
+    },
+    {
+      "frame": 565,
+      "mean_rgb": 120.654,
+      "std_rgb": 37.745,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.29008
+    },
+    {
+      "frame": 568,
+      "mean_rgb": 121.894,
+      "std_rgb": 37.745,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.49012
+    },
+    {
+      "frame": 571,
+      "mean_rgb": 122.901,
+      "std_rgb": 37.351,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.50215
+    },
+    {
+      "frame": 574,
+      "mean_rgb": 123.419,
+      "std_rgb": 37.08,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.4602
+    },
+    {
+      "frame": 577,
+      "mean_rgb": 123.742,
+      "std_rgb": 37.007,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.44481
+    },
+    {
+      "frame": 580,
+      "mean_rgb": 124.152,
+      "std_rgb": 36.525,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.40753
+    },
+    {
+      "frame": 583,
+      "mean_rgb": 124.473,
+      "std_rgb": 35.969,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.36528
+    },
+    {
+      "frame": 586,
+      "mean_rgb": 124.575,
+      "std_rgb": 35.317,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.33837
+    },
+    {
+      "frame": 589,
+      "mean_rgb": 124.67,
+      "std_rgb": 34.457,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.26729
+    },
+    {
+      "frame": 592,
+      "mean_rgb": 124.636,
+      "std_rgb": 33.891,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.19452
+    },
+    {
+      "frame": 595,
+      "mean_rgb": 124.834,
+      "std_rgb": 33.011,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.14993
+    },
+    {
+      "frame": 598,
+      "mean_rgb": 124.825,
+      "std_rgb": 32.262,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.06387
+    },
+    {
+      "frame": 601,
+      "mean_rgb": 124.97,
+      "std_rgb": 31.493,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 2.01269
+    },
+    {
+      "frame": 604,
+      "mean_rgb": 125.069,
+      "std_rgb": 30.796,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.70968
+    },
+    {
+      "frame": 607,
+      "mean_rgb": 125.119,
+      "std_rgb": 30.336,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.46698
+    },
+    {
+      "frame": 610,
+      "mean_rgb": 125.242,
+      "std_rgb": 29.936,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.12115
+    },
+    {
+      "frame": 613,
+      "mean_rgb": 125.285,
+      "std_rgb": 29.751,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.81765
+    },
+    {
+      "frame": 616,
+      "mean_rgb": 125.392,
+      "std_rgb": 29.578,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.60384
+    },
+    {
+      "frame": 619,
+      "mean_rgb": 125.436,
+      "std_rgb": 29.56,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.45857
+    },
+    {
+      "frame": 622,
+      "mean_rgb": 125.486,
+      "std_rgb": 29.525,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.43089
+    },
+    {
+      "frame": 625,
+      "mean_rgb": 125.415,
+      "std_rgb": 29.576,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.41959
+    },
+    {
+      "frame": 628,
+      "mean_rgb": 125.642,
+      "std_rgb": 29.543,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.46867
+    },
+    {
+      "frame": 631,
+      "mean_rgb": 125.73,
+      "std_rgb": 29.597,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.46211
+    },
+    {
+      "frame": 634,
+      "mean_rgb": 125.824,
+      "std_rgb": 29.722,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.48897
+    },
+    {
+      "frame": 637,
+      "mean_rgb": 125.887,
+      "std_rgb": 29.821,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.46738
+    },
+    {
+      "frame": 640,
+      "mean_rgb": 126.013,
+      "std_rgb": 29.933,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.44881
+    },
+    {
+      "frame": 643,
+      "mean_rgb": 126.096,
+      "std_rgb": 29.972,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.39664
+    },
+    {
+      "frame": 646,
+      "mean_rgb": 126.105,
+      "std_rgb": 29.952,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.44372
+    },
+    {
+      "frame": 649,
+      "mean_rgb": 126.281,
+      "std_rgb": 29.96,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.46836
+    },
+    {
+      "frame": 652,
+      "mean_rgb": 126.591,
+      "std_rgb": 29.871,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.49602
+    },
+    {
+      "frame": 655,
+      "mean_rgb": 126.771,
+      "std_rgb": 29.921,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.50598
+    },
+    {
+      "frame": 658,
+      "mean_rgb": 127.443,
+      "std_rgb": 30.057,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.55423
+    },
+    {
+      "frame": 661,
+      "mean_rgb": 128.358,
+      "std_rgb": 30.612,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.65198
+    },
+    {
+      "frame": 664,
+      "mean_rgb": 129.146,
+      "std_rgb": 31.136,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.64176
+    },
+    {
+      "frame": 667,
+      "mean_rgb": 129.777,
+      "std_rgb": 31.705,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.64523
+    },
+    {
+      "frame": 670,
+      "mean_rgb": 130.425,
+      "std_rgb": 32.464,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.67143
+    },
+    {
+      "frame": 673,
+      "mean_rgb": 130.61,
+      "std_rgb": 32.824,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.64211
+    },
+    {
+      "frame": 676,
+      "mean_rgb": 130.79,
+      "std_rgb": 33.085,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.66065
+    },
+    {
+      "frame": 679,
+      "mean_rgb": 130.887,
+      "std_rgb": 33.416,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.64614
+    },
+    {
+      "frame": 682,
+      "mean_rgb": 131.019,
+      "std_rgb": 33.61,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.6583
+    },
+    {
+      "frame": 685,
+      "mean_rgb": 130.852,
+      "std_rgb": 33.499,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.71745
+    },
+    {
+      "frame": 688,
+      "mean_rgb": 130.983,
+      "std_rgb": 33.396,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.74549
+    },
+    {
+      "frame": 691,
+      "mean_rgb": 130.949,
+      "std_rgb": 33.24,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.76413
+    },
+    {
+      "frame": 694,
+      "mean_rgb": 130.831,
+      "std_rgb": 32.896,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.83793
+    },
+    {
+      "frame": 697,
+      "mean_rgb": 130.35,
+      "std_rgb": 32.31,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.91926
+    },
+    {
+      "frame": 700,
+      "mean_rgb": 129.96,
+      "std_rgb": 31.601,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99124
+    },
+    {
+      "frame": 703,
+      "mean_rgb": 128.815,
+      "std_rgb": 30.877,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.07202
+    },
+    {
+      "frame": 706,
+      "mean_rgb": 127.638,
+      "std_rgb": 30.204,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.08155
+    },
+    {
+      "frame": 709,
+      "mean_rgb": 126.263,
+      "std_rgb": 30.2,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.12572
+    },
+    {
+      "frame": 712,
+      "mean_rgb": 125.022,
+      "std_rgb": 30.622,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.13662
+    },
+    {
+      "frame": 715,
+      "mean_rgb": 123.92,
+      "std_rgb": 31.579,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.16598
+    },
+    {
+      "frame": 718,
+      "mean_rgb": 122.72,
+      "std_rgb": 32.6,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.17951
+    },
+    {
+      "frame": 721,
+      "mean_rgb": 121.208,
+      "std_rgb": 33.822,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.18327
+    },
+    {
+      "frame": 724,
+      "mean_rgb": 119.728,
+      "std_rgb": 35.12,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.20484
+    },
+    {
+      "frame": 727,
+      "mean_rgb": 118.353,
+      "std_rgb": 36.136,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.17857
+    },
+    {
+      "frame": 730,
+      "mean_rgb": 117.333,
+      "std_rgb": 36.797,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.14487
+    },
+    {
+      "frame": 733,
+      "mean_rgb": 116.348,
+      "std_rgb": 37.64,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.17751
+    },
+    {
+      "frame": 736,
+      "mean_rgb": 115.673,
+      "std_rgb": 38.11,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.18137
+    },
+    {
+      "frame": 739,
+      "mean_rgb": 115.06,
+      "std_rgb": 38.556,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.15448
+    },
+    {
+      "frame": 742,
+      "mean_rgb": 114.364,
+      "std_rgb": 39.19,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.14611
+    },
+    {
+      "frame": 745,
+      "mean_rgb": 113.835,
+      "std_rgb": 39.703,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.06817
+    },
+    {
+      "frame": 748,
+      "mean_rgb": 113.764,
+      "std_rgb": 39.694,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 1.01698
+    },
+    {
+      "frame": 751,
+      "mean_rgb": 113.746,
+      "std_rgb": 39.732,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.99493
+    },
+    {
+      "frame": 754,
+      "mean_rgb": 113.761,
+      "std_rgb": 39.763,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.96547
+    },
+    {
+      "frame": 757,
+      "mean_rgb": 113.697,
+      "std_rgb": 39.851,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.95916
+    },
+    {
+      "frame": 760,
+      "mean_rgb": 113.747,
+      "std_rgb": 39.708,
+      "max_far_sky_fraction_per_bottom_row": 0.0,
+      "difference_from_previous_percent": 0.87717
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "repo": "GrapseeAgency/the-mystrious-chat-app",
+  "starting_commit": "a1aeabaf81e05645d8fa3157839e8dd11fdf00db",
+  "starting_path": "assets/tree-birds/tree/archive/2026-12-13/05-natural-profile/Maple/Maple-Heritage.blend",
+  "starting_git_blob": "049caa824933692ee0afbc2858727dadd8d62d27",
+  "starting_sha256": "1b3296960ad83029b29848a0c34b9d0f589f7d6b7403600371e425fccd11a0fa",
+  "output_sha256": "ecc587a34808363a5edddd6c2dca7ae6c0d3604e5dda5f9570a520effa9ca363",
+  "profile_frontage": "Anuxeve-Verge-Front.blend",
+  "frontage_sha256": "741ae7d4d8f336740bfbd1ce8442fc59bf507e190b59c1630452d63d73ac9476",
+  "scope": "Native Blender tree refinement. Profile layouts use only the matching Grass Front RGBA plates; proportions, user layout coordinates and camera registration retained."
+}

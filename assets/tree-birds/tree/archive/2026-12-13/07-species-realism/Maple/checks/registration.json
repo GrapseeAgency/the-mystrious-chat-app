@@ -1,0 +1,87 @@
+[
+  {
+    "prior": {
+      "name": "Maple-390x844",
+      "sha256": "c3e58b88b58c6ef40666d3e38439223eda428612003ecdc14ebd981773f2a273",
+      "layout_and_grass_without_tree_sha256": "c60f40827fc717c2bb2ef6ea995e364ab01e5b3b5d2311498b63887bd8245ada",
+      "tree_sha256": "1c6df9059da6207098edf6c0559510ec1bcf1b3de56890e3077601bbe02d3093",
+      "grass_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2"
+    },
+    "current": {
+      "name": "Maple-390x844",
+      "sha256": "38889d4a658498a5b3b641e8b82bf34180ca48e6bff817dc4cc267d46f0b9501",
+      "layout_and_grass_without_tree_sha256": "c60f40827fc717c2bb2ef6ea995e364ab01e5b3b5d2311498b63887bd8245ada",
+      "tree_sha256": "9c94b2b26e92ea954a2cb6565af42fe710dd5dbb372a6c60866b8b396f8c4db8",
+      "grass_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2"
+    },
+    "only_tree_bitmap_changed": true
+  },
+  {
+    "prior": {
+      "name": "Maple-360x640",
+      "sha256": "8737d2f4947e634827f37d35ae4d21348e42a784cad1628e709d1527b88e8602",
+      "layout_and_grass_without_tree_sha256": "2c37c90bb042b413eddae3fd332c4da808f7e277a7b7c95474aec4a2a749ff29",
+      "tree_sha256": "1e8b55150295da76e2146662e6408357d950f1063857ab64c301941967d78f6a",
+      "grass_sha256": "32ebedd594cde2261d67d8608faf2b0a641d92103f9acaa951dd4d0e5d6a9cdb"
+    },
+    "current": {
+      "name": "Maple-360x640",
+      "sha256": "a8b96877d75146436071b22d80def3cbc637e78fb72bd2148c346fe70c210c05",
+      "layout_and_grass_without_tree_sha256": "2c37c90bb042b413eddae3fd332c4da808f7e277a7b7c95474aec4a2a749ff29",
+      "tree_sha256": "27585a9dec472ee82c1553dae07a478ec8b26cbf41d9533a65a4ceaf2a5ed3c6",
+      "grass_sha256": "32ebedd594cde2261d67d8608faf2b0a641d92103f9acaa951dd4d0e5d6a9cdb"
+    },
+    "only_tree_bitmap_changed": true
+  },
+  {
+    "prior": {
+      "name": "Maple-430x932",
+      "sha256": "cba9a36c5da80b81cfcfc225002e44c0b13dccad7866ab30fa6f88a14f2af90b",
+      "layout_and_grass_without_tree_sha256": "9cf9a662986e47d871b19561e227370b44b4330b8a78fbe324c34a3547f4f4f3",
+      "tree_sha256": "be60ef0785e3c053734e5eb5644c6439842445bf24c735f45395eff6eec553f1",
+      "grass_sha256": "783f457bdf3eeaee0b87506b33b50bd528fd8514093d9150568b42bdff35ee9a"
+    },
+    "current": {
+      "name": "Maple-430x932",
+      "sha256": "6842a7b8587d359742b9ffae4965b22066325b303b2d9612c2d4a814a8e70ffb",
+      "layout_and_grass_without_tree_sha256": "9cf9a662986e47d871b19561e227370b44b4330b8a78fbe324c34a3547f4f4f3",
+      "tree_sha256": "45dc7d994f114fb748636a9831b7a0bf66b839654ddaafa69e1984d09acd848e",
+      "grass_sha256": "783f457bdf3eeaee0b87506b33b50bd528fd8514093d9150568b42bdff35ee9a"
+    },
+    "only_tree_bitmap_changed": true
+  },
+  {
+    "prior": {
+      "name": "Maple-Reference",
+      "sha256": "93bf3a4be8e898e452e184b52cc0c84f56ccdcfc5baa3a11d2fd718771a8876d",
+      "layout_and_grass_without_tree_sha256": "5cd0197eeff4ef01c1cb94d01441c50b97de8606bc40a4b0598017e341b0e9a6",
+      "tree_sha256": "828b45cf8865cfdf3993569d8d3e767796803137a893a59d2a54a8607f5156c4",
+      "grass_sha256": "4b3272c2063c9157e641bf77a478bdb0f4e71db5a793cb49409ace002c210e88"
+    },
+    "current": {
+      "name": "Maple-Reference",
+      "sha256": "e2f9e9ddbe29aeba6b3dd97fbc05a7f8684f54eaa3d8aa3e15a40f804f84ab3c",
+      "layout_and_grass_without_tree_sha256": "5cd0197eeff4ef01c1cb94d01441c50b97de8606bc40a4b0598017e341b0e9a6",
+      "tree_sha256": "f2fd2e4bc53d10995d684fcd7ebe380bb16d23ada5b9a9c3591993c8b6f8fc74",
+      "grass_sha256": "4b3272c2063c9157e641bf77a478bdb0f4e71db5a793cb49409ace002c210e88"
+    },
+    "only_tree_bitmap_changed": true
+  },
+  {
+    "prior": {
+      "name": "Maple-Summer",
+      "sha256": "863053737c2d3c5b276f93564b01bc82ad54eaefc422eb2df654403e988439e3",
+      "layout_and_grass_without_tree_sha256": "6d04d9acd6927c123e91d19ae8a9ccb4a5a031c49c7be06d361bc0c83c65b1d7",
+      "tree_sha256": "1adb1a6b98086786f1d2838d4700d5e49e8494c573ba5cc741c52d4d37e2527d",
+      "grass_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2"
+    },
+    "current": {
+      "name": "Maple-Summer",
+      "sha256": "1d4567630d8b9c4d0773b685ada822e9d3afde5820a6599a2e6132de7e6fc56f",
+      "layout_and_grass_without_tree_sha256": "6d04d9acd6927c123e91d19ae8a9ccb4a5a031c49c7be06d361bc0c83c65b1d7",
+      "tree_sha256": "4a6e52113d4cd8e50324056b89a27c3ed40e676acce21705759ad9fce3b563e9",
+      "grass_sha256": "4b77d5e7830d409f9a96e0c1fbcd719875c18200cbb3c41341c96f094f6832f2"
+    },
+    "only_tree_bitmap_changed": true
+  }
+]

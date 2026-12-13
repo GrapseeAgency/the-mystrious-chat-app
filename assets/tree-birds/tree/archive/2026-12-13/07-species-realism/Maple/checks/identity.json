@@ -1,0 +1,200 @@
+{
+  "source_sha256": "1b3296960ad83029b29848a0c34b9d0f589f7d6b7403600371e425fccd11a0fa",
+  "output_sha256": "ecc587a34808363a5edddd6c2dca7ae6c0d3604e5dda5f9570a520effa9ca363",
+  "comparison": "Object names and source IDs, parent IDs, day-one object matrices, base mesh positions and vertex loop indices. Also checks original B-profile camera location, rotation, optical span and anchor. Excludes animation curves, modifiers, point attributes, material nodes and other camera objects.",
+  "identical": true,
+  "previous": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e4db177ee67f40b683413f200ac94192d599de71c43da6630222322c1ebc77c4"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "304a9d9bbddaa48151e404e9affa2de70a47634520fbcea148bc6c99ea255775"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "fc0f12aae7a6dd950dad86e6cfee34d58b5d5dd289ddec02cea0f93b5c5eebd7"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "03e38e8a71828823eb926acd291a6aca524de391263922e227b4e8d2dff487ca"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "edd8a3b4a4af44feede879357b65765167227b00826d6bce51574d0f9f867b95"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "916646a0854413843f0f855a641d019024d9ba1003086859b3b67c431be28f02"
+      }
+    },
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ]
+  },
+  "current": {
+    "tree_root_id": "1c73bbb2b483902c68e1709e",
+    "source_day": 1800,
+    "collections": {
+      "Source woody axes": {
+        "count": 2889,
+        "sha256": "e4db177ee67f40b683413f200ac94192d599de71c43da6630222322c1ebc77c4"
+      },
+      "Editable leaf organs": {
+        "count": 3678,
+        "sha256": "304a9d9bbddaa48151e404e9affa2de70a47634520fbcea148bc6c99ea255775"
+      },
+      "Recorded compact buds": {
+        "count": 425,
+        "sha256": "fc0f12aae7a6dd950dad86e6cfee34d58b5d5dd289ddec02cea0f93b5c5eebd7"
+      },
+      "Permanent leaf scars": {
+        "count": 11200,
+        "sha256": "03e38e8a71828823eb926acd291a6aca524de391263922e227b4e8d2dff487ca"
+      },
+      "05 | Annual extensions · four flushes": {
+        "count": 5,
+        "sha256": "ca75fec7f0bc4e0203d3a8764741306d3c53c47b4f27ab0ce3d94a8f21b23779"
+      },
+      "06 | Leaf stations · select by point": {
+        "count": 5,
+        "sha256": "94e82ee45b60fa91c0119a778668027fff76b0216ad77ea00972701690a4bcc8"
+      },
+      "07 | Inherited leaf palette · hidden in scene": {
+        "count": 19,
+        "sha256": "edd8a3b4a4af44feede879357b65765167227b00826d6bce51574d0f9f867b95"
+      },
+      "10 | Bole and pendant bough": {
+        "count": 3,
+        "sha256": "916646a0854413843f0f855a641d019024d9ba1003086859b3b67c431be28f02"
+      }
+    },
+    "profile_registration": [
+      {
+        "name": "B · Profile 360 × 640",
+        "location": [
+          14.431285858154297,
+          -2.5500097274780273,
+          1.6247875690460205
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          311.76,
+          580.96
+        ]
+      },
+      {
+        "name": "B · Profile 390 × 844",
+        "location": [
+          14.442447662353516,
+          -2.4584248065948486,
+          1.6660873889923096
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          337.74,
+          780.04
+        ]
+      },
+      {
+        "name": "B · Profile 430 × 932",
+        "location": [
+          14.442526817321777,
+          -2.457775592803955,
+          1.6663804054260254
+        ],
+        "rotation": [
+          0.5444814562797546,
+          0.5226151943206787,
+          0.4543024003505707,
+          0.4733105003833771
+        ],
+        "optical_span": 2.509999990463257,
+        "root_xy": [
+          372.38,
+          861.48
+        ]
+      }
+    ]
+  }
+}
