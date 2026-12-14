@@ -1,0 +1,80 @@
+{
+  "fuji": {
+    "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225",
+    "opening_samples": 7904,
+    "additional_samples": 932,
+    "floret_poses": 8836,
+    "tested_centres": 44180,
+    "behind_radius": 4852,
+    "peak_normalized_heel_distance": 1.7772963877607784,
+    "heel_median_local_mm": 0.9464495479603288,
+    "heel_max_local_mm": 4.993473338660337,
+    "maximum_lower_seam_gap_local_mm": 1.097683230247857,
+    "sepals_vs_petals": {
+      "intersecting_triangle_pairs": 161919,
+      "affected_floret_poses": 8836,
+      "in_opening": 143867,
+      "in_ageing": 18052,
+      "principal_flower_pairs": 564
+    },
+    "petals_vs_petals": {
+      "intersecting_triangle_pairs": 305575,
+      "affected_floret_poses": 8836,
+      "in_opening": 274406,
+      "in_ageing": 31169,
+      "principal_flower_pairs": 953
+    },
+    "petal_pair_breakdown": {
+      "banner vs left wing": 25352,
+      "banner vs right wing": 34145,
+      "banner vs left keel": 11362,
+      "banner vs right keel": 11780,
+      "left wing vs right wing": 8800,
+      "left wing vs left keel": 54612,
+      "left wing vs right keel": 4448,
+      "right wing vs left keel": 5480,
+      "right wing vs right keel": 52829,
+      "left keel vs right keel": 96767
+    }
+  },
+  "kasaneiro": {
+    "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+    "opening_samples": 7904,
+    "additional_samples": 932,
+    "floret_poses": 8836,
+    "tested_centres": 44180,
+    "behind_radius": 0,
+    "peak_normalized_heel_distance": 0.637184781333598,
+    "heel_median_local_mm": 0.7164105046189843,
+    "heel_max_local_mm": 1.6186753607365483,
+    "maximum_lower_seam_gap_local_mm": 0.0,
+    "sepals_vs_petals": {
+      "intersecting_triangle_pairs": 0,
+      "affected_floret_poses": 0,
+      "in_opening": 0,
+      "in_ageing": 0,
+      "principal_flower_pairs": 0
+    },
+    "petals_vs_petals": {
+      "intersecting_triangle_pairs": 0,
+      "affected_floret_poses": 0,
+      "in_opening": 0,
+      "in_ageing": 0,
+      "principal_flower_pairs": 0
+    },
+    "petal_pair_breakdown": {
+      "banner vs left wing": 0,
+      "banner vs right wing": 0,
+      "banner vs left keel": 0,
+      "banner vs right keel": 0,
+      "left wing vs right wing": 0,
+      "left wing vs left keel": 0,
+      "left wing vs right keel": 0,
+      "right wing vs left keel": 0,
+      "right wing vs right keel": 0,
+      "left keel vs right keel": 0
+    }
+  },
+  "sample_hash": "f5f8572e615c69e2b51d1c265c736a8d0517a1480cacc348285ff1990f9855d2",
+  "scope": "The same eight sprays. Thirteen evaluations across each opening, plus the final two In bud key times and their midpoint up to the scene end when not hidden or released. The insertion metric divides the 3D distance to the mean calyx lip centre by the mean of its five radii. Lower seam: five corresponding edge points. Crossings count strictly interior pierced triangle pairs within each flower before render subdivision, using a fixed first diagonal in each petal grid cell. Tangent touches, coplanar overlap, other blooms and the cap itself are outside this test; this is not a physical solver or a proof of no collisions."
+}

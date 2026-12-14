@@ -1,0 +1,634 @@
+{
+  "master_sha256": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+  "scope": "The flower seen in 60, 61, 64 and 65, and the subjects of 63 and 41. The original Subdivision Surface modifiers temporarily evaluated in the dependency graph at their render levels, before any renderer-specific tessellation. Proper, strict triangle crossings within a flower. Contact with the lining or cup is expected; the five sepal teeth are additionally reported separately. Nearest sample is zero for a proper intersection, otherwise an upper bound on the minimum distance between the cup including its teeth and each petal, measured at evaluated petal vertices. No test of inter-flower, subframe or self-collisions.",
+  "summary": {
+    "native_subject_poses": 20,
+    "petal_triangle_pairs": 0,
+    "tooth_triangle_pairs": 0,
+    "tested_panels": 100,
+    "panels_piercing_cup": 100,
+    "greatest_nearest_sample_mm": 0.0
+  },
+  "poses": [
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 679,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 686,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 27,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 689,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 33,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 696,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 66,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 699,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 706,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "63",
+      "name": "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "frame": 708,
+      "subdivision_level": 2,
+      "triangles": 3400,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 28,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 30,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 29,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "63",
+      "name": "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "frame": 715,
+      "subdivision_level": 2,
+      "triangles": 3400,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 28,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 30,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 29,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 720,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "63",
+      "name": "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "frame": 720,
+      "subdivision_level": 2,
+      "triangles": 3400,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 28,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 30,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 29,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 724,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "63",
+      "name": "A · arm3.side2.shoot0__n6__raceme__9__fl7",
+      "frame": 726,
+      "subdivision_level": 2,
+      "triangles": 3400,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 28,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 32,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 30,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 29,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "41",
+      "name": "A · arm5.side2__n5__raceme__9__fl8",
+      "frame": 726,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 50,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 113,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 115,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 735,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 741,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 744,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 68,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "41",
+      "name": "A · arm5.side2__n5__raceme__9__fl8",
+      "frame": 745,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 50,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 115,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 115,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "41",
+      "name": "A · arm5.side2__n5__raceme__9__fl8",
+      "frame": 752,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 50,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 115,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 114,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 1047,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 33,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 61,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    },
+    {
+      "camera_subject": "60",
+      "name": "K • 000.06",
+      "frame": 1064,
+      "subdivision_level": 3,
+      "triangles": 13600,
+      "petal_piercings": {},
+      "teeth_piercings": {},
+      "contacts": {
+        "banner": {
+          "triangle_pairs_meeting_cup": 55,
+          "nearest_sample_mm": 0.0
+        },
+        "left wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "right wing": {
+          "triangle_pairs_meeting_cup": 62,
+          "nearest_sample_mm": 0.0
+        },
+        "left keel": {
+          "triangle_pairs_meeting_cup": 60,
+          "nearest_sample_mm": 0.0
+        },
+        "right keel": {
+          "triangle_pairs_meeting_cup": 59,
+          "nearest_sample_mm": 0.0
+        }
+      }
+    }
+  ]
+}

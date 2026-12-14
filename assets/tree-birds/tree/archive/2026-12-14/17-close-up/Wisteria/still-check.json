@@ -1,0 +1,215 @@
+{
+  "master_sha256": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8",
+  "baseline_sha256": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225",
+  "stills": {
+    "Fuji-Midpoint.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 689,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "53906fbcae3d756c21db1c4c016cb92a413f67b2ad5662b2d5a57d4c1c5fac57",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Lifting.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 696,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "9e1a462dbd552f33918227515f543d3e21b61517eb9838d430357f80d8fa6270",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Open.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "c7fa954f89f44424a16a2c5f402f896dfdfc63a665b40945ec925be251ccf0ca",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Tired.png": {
+      "camera": "61 · From the side",
+      "frame": 741,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "463329257ba68dd3f6899c86d86d2dc128c41d4963ecc3cae519bd5acf32e5a9",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Kasaneiro-Midpoint.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 689,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "87862280e451b4e1972081a759e4a8120b317ab9a9425bc6951aa4e09c9eeb5e",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Lifting.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 696,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "9c9da38abbd0e823cf9fc06ef7a3d84c24d5083760dbe4a19689264d314d1b8d",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Open.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "384942438e5a9641cdd452137241a872169152932f2518b3928574b182cec15f",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Tired.png": {
+      "camera": "61 · From the side",
+      "frame": 741,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "824f4f8ed1cc8676e101cfbc1130681ca15ddd74b14095522e1bf916106f5af2",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Rolled.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 679,
+      "samples": 8,
+      "size": [
+        957,
+        855
+      ],
+      "sha256": "1520a0e1545aa1324c75ad69726c1f4c2e8770125ec2a2bd9b49783c825bb9a4",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Opening.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 686,
+      "samples": 8,
+      "size": [
+        957,
+        855
+      ],
+      "sha256": "196a71e61243efa0ae25d985a8363a7b60d3074e4b7d31ac624773bf28fe4de2",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Claws.png": {
+      "camera": "65 · Two wings",
+      "frame": 699,
+      "samples": 8,
+      "size": [
+        928,
+        838
+      ],
+      "sha256": "3628c85842180dc946412a6479e899f3f6cc31edca09a479ac47bccb3d63d01d",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Spray.png": {
+      "camera": "63 · Front of the second spray",
+      "frame": 715,
+      "samples": 8,
+      "size": [
+        818,
+        999
+      ],
+      "sha256": "5ca4876556c231eda8d8114299a5445fea5e600650ede70c8dfc38c00083c374",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Curtain.png": {
+      "camera": "39 · Lilac rain | F712",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        788,
+        1126
+      ],
+      "sha256": "51b9476de37bcf95139f60df16a7690ec6db6825cf9eac46b173455df6b48ceb",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Release.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 752,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "257f0095a67d75aa1492971d4c3bba7b6b85f83a0f716da71c72a1b272c132f4",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Falling.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "a219e091e26d20094696be34f9aa7715a2fdbc8c8174d02201617a6f46cd7e0c",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Second-Turn.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 1047,
+      "samples": 8,
+      "size": [
+        957,
+        855
+      ],
+      "sha256": "d3c64a013e6f6afcd60d17b56e29b47e1246ea1ac0b1802245292f94a7027ade",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Second-Spring.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 1064,
+      "samples": 8,
+      "size": [
+        957,
+        855
+      ],
+      "sha256": "e7cb277f11f7ad8081c692aa2a4e118309fd7ab6769efe7532ef64f76ba68479",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Adult.png": {
+      "camera": "20 · Wisteria | full specimen",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        721,
+        1284
+      ],
+      "sha256": "97fca278105c48dfd4688959bfc05fd8569e71db75b1dc8bccea69cfdd2c4679",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    },
+    "Kasaneiro-Profile.png": {
+      "camera": "21 · Wisteria | Anuxeve profile",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        752,
+        1483
+      ],
+      "sha256": "6bf81b65ad45d8ac7bc5eadf6baef2b63aae00cb1fbb6177a7433ebd124cd9f8",
+      "master": "3c61d12b805d1f6c6096646a0cb4fa745332efeb2d51c8565eb1813a2e8388d8"
+    }
+  }
+}
