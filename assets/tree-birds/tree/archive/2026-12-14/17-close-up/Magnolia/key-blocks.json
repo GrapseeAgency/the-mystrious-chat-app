@@ -1,0 +1,10 @@
+{
+  "input_SHA256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734",
+  "output_SHA256": "1aac5d46ebd414b8762145b3e58e8f1998d450fa6f89b6e91810f4c481e6a5ae",
+  "matched": true,
+  "keyed_mesh_objects": 2126,
+  "key_blocks": 26625,
+  "keyed_elements": 7398995,
+  "pair_register_SHA256": "eefd60039854e38d912a0e9a98abdab0f4f0766df7e7f3417855e6a1aa39f548",
+  "scope": "Each mesh-object name in lexical order; for each, in native key order, the block name, SHA-256 over its raw control bytes and number of elements. Includes duplicate uses of shared mesh data. This measures stored control cages only, not material or modifier changes."
+}

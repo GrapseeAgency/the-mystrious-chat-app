@@ -1,0 +1,34 @@
+{
+  "WinterNode": {
+    "camera": "Amber",
+    "frame": 1509,
+    "width": 896,
+    "height": 896,
+    "samples": 6,
+    "raw_pixels_SHA256": "09d4c7d5b9065f8b087f456e05e5db1f202a72d638f2c8f401e7bc36fee9ca8f"
+  },
+  "Twig": {
+    "camera": "Spur",
+    "frame": 1276,
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "raw_pixels_SHA256": "4076be61277bca46569683ea27dce31b6d401556a61a7a3e85870dbdffb0e819"
+  },
+  "Blade": {
+    "camera": "A leaf 04",
+    "frame": 1319,
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "raw_pixels_SHA256": "6f80c224e7cc1f30ed9252cd19542c0d9c1d15984aa114b85652ae92c4d2b1df"
+  },
+  "Fork14": {
+    "camera": "Heel",
+    "frame": 5889,
+    "width": 896,
+    "height": 896,
+    "samples": 6,
+    "raw_pixels_SHA256": "bdc9b9677a5c1c70a8b170018658ee08e26a7e449322e1d3646066a7ea31f3a3"
+  }
+}

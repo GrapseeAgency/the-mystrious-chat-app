@@ -1,0 +1,347 @@
+{
+  "input_sha256": "e658cf400605f18546de90fc144ef4a512cf9b5317e5294588203b9b1eb7e734",
+  "input_commit": "c75744472b97fbc2785132b5da1ce300d39b78d3",
+  "form": "Velvet",
+  "organs": {
+    "Stipule A • paired protection": {
+      "grid": [
+        43,
+        31
+      ],
+      "skin_vertices": 2666,
+      "fibres": 2271,
+      "vertices": 14021,
+      "source": "Vegetative scale • longitudinal seam"
+    },
+    "Stipule B • paired protection": {
+      "grid": [
+        43,
+        31
+      ],
+      "skin_vertices": 2666,
+      "fibres": 2327,
+      "vertices": 14301,
+      "source": "Vegetative scale • longitudinal seam.001"
+    },
+    "Blade 00 • lamina and veins": {
+      "phase": 0.12,
+      "source": "Young lamina / trunk-0-0:n0-leaf"
+    },
+    "Blade 01 • lamina and veins": {
+      "phase": 1.8439999999999999,
+      "source": "Young lamina / trunk-0-0:n1-leaf"
+    },
+    "Blade 02 • lamina and veins": {
+      "phase": 3.568,
+      "source": "Young lamina / trunk-0-0:n2-leaf"
+    },
+    "Blade 03 • lamina and veins": {
+      "phase": 5.292,
+      "source": "Young lamina / trunk-0-0:n3-leaf"
+    },
+    "Blade 04 • lamina and veins": {
+      "phase": 7.016,
+      "source": "Young lamina / trunk-0-0:n4-leaf"
+    },
+    "Blade 05 • lamina and veins": {
+      "phase": 8.739999999999998,
+      "source": "Young lamina / trunk-0-0-0:n0-leaf"
+    },
+    "Blade 06 • lamina and veins": {
+      "phase": 10.463999999999999,
+      "source": "Young lamina / trunk-0-0-0:n1-leaf"
+    },
+    "Blade 07 • lamina and veins": {
+      "phase": 12.187999999999999,
+      "source": "Young lamina / trunk-0-0-0:n2-leaf"
+    },
+    "Blade 08 • lamina and veins": {
+      "phase": 13.911999999999999,
+      "source": "Young lamina / trunk-0-0-0:n3-leaf"
+    },
+    "Blade 09 • lamina and veins": {
+      "phase": 15.636,
+      "source": "Young lamina / trunk-0-0-0:n4-leaf"
+    },
+    "Blade 10 • lamina and veins": {
+      "phase": 17.36,
+      "source": "Young lamina / trunk-0-0-0-0:n0-leaf"
+    },
+    "Blade 11 • lamina and veins": {
+      "phase": 19.084,
+      "source": "Young lamina / trunk-0-0-0-0:n1-leaf"
+    },
+    "Blade 12 • lamina and veins": {
+      "phase": 20.808,
+      "source": "Young lamina / trunk-0-0-0-0:n2-leaf"
+    },
+    "Blade 13 • lamina and veins": {
+      "phase": 22.532,
+      "source": "Young lamina / trunk-0-0-0-1:n0-leaf"
+    },
+    "Blade 14 • lamina and veins": {
+      "phase": 24.256,
+      "source": "Young lamina / trunk-0-0-0-1:n1-leaf"
+    },
+    "Blade 15 • lamina and veins": {
+      "phase": 25.98,
+      "source": "Young lamina / trunk-0-0-0-1:n2-leaf"
+    },
+    "Flax • leaf base and bud": {
+      "base": "Amber",
+      "width_m": 0.0134,
+      "rise_m": 0.00233
+    },
+    "Fawn • leaf base and bud": {
+      "base": "Dawn",
+      "width_m": 0.017,
+      "rise_m": 0.00153
+    },
+    "Hem • shoulder of first main fork": {
+      "base": "Heel",
+      "lens_mm": 146.16000366210938
+    },
+    "trunk-0": {
+      "phase": 0.536,
+      "maximum_fraction": 0.268
+    },
+    "trunk-1": {
+      "phase": 2.93596,
+      "maximum_fraction": 0.268
+    },
+    "trunk-2": {
+      "phase": 5.33592,
+      "maximum_fraction": 0.268
+    },
+    "trunk-3": {
+      "phase": 7.73588,
+      "maximum_fraction": 0.268
+    },
+    "trunk-4": {
+      "phase": 10.13584,
+      "maximum_fraction": 0.268
+    },
+    "trunk-5": {
+      "phase": 12.5358,
+      "maximum_fraction": 0.268
+    },
+    "trunk-lateBasal": {
+      "phase": 14.93576,
+      "maximum_fraction": 0.268
+    },
+    "trunk-lateCrownA": {
+      "phase": 17.335720000000002,
+      "maximum_fraction": 0.268
+    },
+    "trunk-lateCrownB": {
+      "phase": 19.735680000000002,
+      "maximum_fraction": 0.268
+    },
+    "trunk-lateSkirtLeft": {
+      "phase": 22.135640000000002,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-0": {
+      "phase": 0.536,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-1": {
+      "phase": 2.93596,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-2": {
+      "phase": 5.33592,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-3": {
+      "phase": 7.73588,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-4": {
+      "phase": 10.13584,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-5": {
+      "phase": 12.5358,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-lateBasal": {
+      "phase": 14.93576,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-lateCrownA": {
+      "phase": 17.335720000000002,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-lateCrownB": {
+      "phase": 19.735680000000002,
+      "maximum_fraction": 0.268
+    },
+    "P / trunk-lateSkirtLeft": {
+      "phase": 22.135640000000002,
+      "maximum_fraction": 0.268
+    }
+  },
+  "stations": {
+    "01": [
+      {
+        "station": 0,
+        "vessels": 16,
+        "width_mm": 3.4177830370500466,
+        "height_mm": 1.7387314369926536
+      },
+      {
+        "station": 1,
+        "vessels": 14,
+        "width_mm": 3.4536672591730686,
+        "height_mm": 2.1892688739825563
+      },
+      {
+        "station": 2,
+        "vessels": 19,
+        "width_mm": 3.6563460949817386,
+        "height_mm": 2.12814689131746
+      },
+      {
+        "station": 3,
+        "vessels": 13,
+        "width_mm": 3.3663338813144743,
+        "height_mm": 1.4807641455098624
+      },
+      {
+        "station": 4,
+        "vessels": 12,
+        "width_mm": 3.265824103654405,
+        "height_mm": 1.2558509585039224
+      },
+      {
+        "station": 5,
+        "vessels": 15,
+        "width_mm": 3.332343687920584,
+        "height_mm": 1.5889118485198477
+      },
+      {
+        "station": 6,
+        "vessels": 14,
+        "width_mm": 3.5807445442479984,
+        "height_mm": 2.1803347382492135
+      },
+      {
+        "station": 7,
+        "vessels": 17,
+        "width_mm": 3.713437866192081,
+        "height_mm": 2.186615371924979
+      },
+      {
+        "station": 8,
+        "vessels": 13,
+        "width_mm": 4.017337483555722,
+        "height_mm": 1.924307455658204
+      }
+    ],
+    "04": [
+      {
+        "station": 0,
+        "vessels": 14,
+        "width_mm": 3.6274416245045673,
+        "height_mm": 1.8425859953427486
+      },
+      {
+        "station": 1,
+        "vessels": 14,
+        "width_mm": 4.043031601865708,
+        "height_mm": 2.553070990116431
+      },
+      {
+        "station": 2,
+        "vessels": 14,
+        "width_mm": 3.7697408130718912,
+        "height_mm": 2.1924236753844486
+      },
+      {
+        "station": 3,
+        "vessels": 16,
+        "width_mm": 3.705798919635772,
+        "height_mm": 1.6251762497050786
+      },
+      {
+        "station": 4,
+        "vessels": 13,
+        "width_mm": 3.5587792666345113,
+        "height_mm": 1.3640184414378491
+      },
+      {
+        "station": 5,
+        "vessels": 15,
+        "width_mm": 3.556042063165863,
+        "height_mm": 1.6925288005046626
+      },
+      {
+        "station": 6,
+        "vessels": 15,
+        "width_mm": 3.4813635349633634,
+        "height_mm": 2.1213409757726915
+      },
+      {
+        "station": 7,
+        "vessels": 14,
+        "width_mm": 3.2508954378429458,
+        "height_mm": 1.9217255045408415
+      },
+      {
+        "station": 8,
+        "vessels": 15,
+        "width_mm": 3.429060818074764,
+        "height_mm": 1.65042921522983
+      },
+      {
+        "station": 9,
+        "vessels": 15,
+        "width_mm": 3.3817230845830335,
+        "height_mm": 1.4872633535066806
+      }
+    ]
+  },
+  "total": {},
+  "angles_degrees": {
+    "01": {
+      "3": [
+        0,
+        8,
+        0
+      ],
+      "103": [
+        0,
+        0,
+        -21
+      ],
+      "105": [
+        0,
+        8,
+        0
+      ],
+      "106": [
+        0,
+        0,
+        -15
+      ]
+    },
+    "04": {
+      "3": [
+        0,
+        8,
+        0
+      ],
+      "149": [
+        0,
+        0,
+        -6
+      ],
+      "151": [
+        0,
+        8,
+        0
+      ]
+    }
+  }
+}
