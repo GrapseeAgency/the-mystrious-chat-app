@@ -1,0 +1,115 @@
+{
+  "matched_views": [
+    {
+      "earlier": "proof/Windrows-AD-2657.png",
+      "earlier_png_sha256": "6bc772fb7d8b0de02ca28aa1190f31d9a445a55fa2ba164761a3b3c141e3fd85",
+      "current": "proof/Study-AD-2657.png",
+      "current_png_sha256": "d6474386ea7bd30398a36a37e86a5f62d35379d11e5f732476478385730e6363",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2657,
+      "camera": "AD"
+    },
+    {
+      "earlier": "proof/Windrows-AD-2666.png",
+      "earlier_png_sha256": "fe66e8bd227d79bcad7fd477571832f518a04728abd8bc7c71d5c57aba1cf99f",
+      "current": "proof/Study-AD-2666.png",
+      "current_png_sha256": "886cc17397d6fbcafaf01db3b25e9bf3c22f8293f0e05dc24080c9743ff3f730",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2666,
+      "camera": "AD"
+    },
+    {
+      "earlier": "proof/Windrows-AG-2486.png",
+      "earlier_png_sha256": "871a82f317e34fc0298c0218b1efd84ea1ac0622149378eef7d55fe246bdfe62",
+      "current": "proof/Study-AG-2486.png",
+      "current_png_sha256": "d82b62373cc263804a37de0fdac18c681f262352a7319a24ccb6afe090036fef",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2486,
+      "camera": "AG"
+    },
+    {
+      "earlier": "proof/Windrows-AE-2720.png",
+      "earlier_png_sha256": "df27dd3ab522218ee1a44daabc946eef23cc96f28fa2f2d663e3d3f2de2eaf7a",
+      "current": "proof/Study-AE-2720.png",
+      "current_png_sha256": "d2f62b2fc0540856653be7397e81bf799bf7e0d5bbae8aa70d59f4009d676027",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2720,
+      "camera": "AE"
+    },
+    {
+      "earlier": "proof/Windrows-V-2546.png",
+      "earlier_png_sha256": "2550489cf96fda3a49e48691f694c8940fae722aa7b720725e623f21d8170b67",
+      "current": "proof/Study-V-2546.png",
+      "current_png_sha256": "95b28eceeeda1cb88c9b12e418b3f001c1cd24bf6132544f32ab130cd89dab01",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2546,
+      "camera": "V"
+    }
+  ],
+  "method": "Opened the earlier file separately, reconstructed observation lenses in the loaded copy only, and matched their evaluated transforms. Frame, lens, exposure and sample counts are in the sightlines reports."
+}

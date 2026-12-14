@@ -1,0 +1,118 @@
+{
+  "master": "6c2b50dff3ea0b6ea130e0942e434aa3840f21e2fc12de4acb335b43b7dfad0c",
+  "frames": {
+    "1": {
+      "measured": 6,
+      "max_to_straight_chord_mm": 0.09845464397073918,
+      "max_to_bent_axis_mm": 3.113678138707357e-05,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "31": {
+      "measured": 38,
+      "max_to_straight_chord_mm": 0.121279823424027,
+      "max_to_bent_axis_mm": 0.04916600646880759,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "365": {
+      "measured": 280,
+      "max_to_straight_chord_mm": 2.95000945923453,
+      "max_to_bent_axis_mm": 2.7037208050211214,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "725": {
+      "measured": 704,
+      "max_to_straight_chord_mm": 6.657548624784871,
+      "max_to_bent_axis_mm": 6.292463801605752,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "760": {
+      "measured": 723,
+      "max_to_straight_chord_mm": 7.337575843857331,
+      "max_to_bent_axis_mm": 6.948690733860047,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "915": {
+      "measured": 1014,
+      "max_to_straight_chord_mm": 56.204611311984955,
+      "max_to_bent_axis_mm": 8.395243570049345,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "1081": {
+      "measured": 1348,
+      "max_to_straight_chord_mm": 50.32965706202711,
+      "max_to_bent_axis_mm": 10.081803460667556,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "1260": {
+      "measured": 1846,
+      "max_to_straight_chord_mm": 57.02362891971623,
+      "max_to_bent_axis_mm": 12.065317803330036,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "1440": {
+      "measured": 2403,
+      "max_to_straight_chord_mm": 55.76343531101792,
+      "max_to_bent_axis_mm": 14.109213360720842,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "1620": {
+      "measured": 2885,
+      "max_to_straight_chord_mm": 55.3089837826647,
+      "max_to_bent_axis_mm": 16.188905366250864,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "1801": {
+      "measured": 2888,
+      "max_to_straight_chord_mm": 59.04515717479457,
+      "max_to_bent_axis_mm": 17.217754131085353,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "2190": {
+      "measured": 2878,
+      "max_to_straight_chord_mm": 62.34376307508583,
+      "max_to_bent_axis_mm": 17.240700936400422,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "2596": {
+      "measured": 2860,
+      "max_to_straight_chord_mm": 87.54940177081265,
+      "max_to_bent_axis_mm": 17.241522963425897,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    },
+    "2645": {
+      "measured": 2860,
+      "max_to_straight_chord_mm": 86.16359536713479,
+      "max_to_bent_axis_mm": 17.245011869554144,
+      "outside_combined_mean_radii_max_mm": 0.0,
+      "beyond_half_mm": 0,
+      "exceptions": []
+    }
+  },
+  "method": "Distance from each visible original axis first-ring centre to its parent chord and to its closest parent polyline section. The third distance is after subtracting both mean wood radii. Indicative only; not full mesh intersections. The original sleeves and buds are not included."
+}
