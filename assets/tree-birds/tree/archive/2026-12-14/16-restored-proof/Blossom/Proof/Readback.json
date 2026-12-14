@@ -1,0 +1,789 @@
+{
+  "main": "1478f3051fab09f2ac8391cddd7599f10ede77ed",
+  "native": "Yoshino-Winter-Wood.blend",
+  "sha256": "572c12b00d0a7be4b3b674aa2de702605cdf340ed20ce19ea16f342f6e535815",
+  "parent": "Yoshino-A-Flower-Opens.blend",
+  "parent_sha256": "27a61105d71e2bead3035d611fe31ab5720b758c534f477b4db22efd50048d2d",
+  "timeline": [
+    1,
+    1702,
+    24
+  ],
+  "continuity": {
+    "objects": 1558,
+    "points": 10237308,
+    "key_times": 174834,
+    "digest": "527acbd4ca0db6111839ed011ff999a9ad4f6f453f0d7162f08f0066cae1bed5"
+  },
+  "bud_forms": [
+    {
+      "name": "Scale 00 | spring shoot",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 0,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.67782,
+          "apex_mm": 6.2222,
+          "diameter_mm": 3.3488
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.67782,
+          "apex_mm": 6.7829,
+          "diameter_mm": 4.019
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.67782,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.5347
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.67782,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.4397
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.67782,
+          "apex_mm": 6.6059,
+          "diameter_mm": 6.1292
+        }
+      ]
+    },
+    {
+      "name": "Scale 01 | spring shoot",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": -6,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.67439,
+          "apex_mm": 6.1488,
+          "diameter_mm": 3.3813
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.67439,
+          "apex_mm": 6.7078,
+          "diameter_mm": 4.0585
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.67439,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.4596
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.67439,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.1192
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.67439,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.712
+        }
+      ]
+    },
+    {
+      "name": "Scale 02 | spring shoot",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 6,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.66828,
+          "apex_mm": 6.3384,
+          "diameter_mm": 3.4763
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.66828,
+          "apex_mm": 6.9041,
+          "diameter_mm": 4.1701
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.66828,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.6389
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.66828,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.427
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.66828,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.9964
+        }
+      ]
+    },
+    {
+      "name": "Scale 03 | spring shoot",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 12,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.66122,
+          "apex_mm": 6.3035,
+          "diameter_mm": 3.3586
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.66122,
+          "apex_mm": 6.8688,
+          "diameter_mm": 4.0087
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.66122,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.3739
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.66122,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.2262
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.66122,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.9694
+        }
+      ]
+    },
+    {
+      "name": "Scale 04 | second spring",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 0,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.67648,
+          "apex_mm": 6.2531,
+          "diameter_mm": 3.3761
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.67648,
+          "apex_mm": 6.8167,
+          "diameter_mm": 4.0294
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.67648,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.411
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.67648,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.2193
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.67648,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.9456
+        }
+      ]
+    },
+    {
+      "name": "Scale 05 | second spring",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": -6,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.67464,
+          "apex_mm": 6.2699,
+          "diameter_mm": 3.3041
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.67464,
+          "apex_mm": 6.8348,
+          "diameter_mm": 3.9513
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.67464,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.3538
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.67464,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.0718
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.67464,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.6543
+        }
+      ]
+    },
+    {
+      "name": "Scale 06 | second spring",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 6,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.66757,
+          "apex_mm": 6.2814,
+          "diameter_mm": 3.4449
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.66757,
+          "apex_mm": 6.8467,
+          "diameter_mm": 4.1239
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.66757,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.5401
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.66757,
+          "apex_mm": 8.45,
+          "diameter_mm": 5.2297
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.66757,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.7439
+        }
+      ]
+    },
+    {
+      "name": "Scale 07 | second spring",
+      "vertices": 6036,
+      "faces": 5994,
+      "embedded_checks": 60,
+      "phase": 12,
+      "controls": [
+        {
+          "state": "Closed",
+          "inner_ellipsoid_max": 0.66068,
+          "apex_mm": 6.1275,
+          "diameter_mm": 3.3997
+        },
+        {
+          "state": "Swelling",
+          "inner_ellipsoid_max": 0.66068,
+          "apex_mm": 6.6822,
+          "diameter_mm": 4.0602
+        },
+        {
+          "state": "Edges lift",
+          "inner_ellipsoid_max": 0.66068,
+          "apex_mm": 6.7535,
+          "diameter_mm": 4.4
+        },
+        {
+          "state": "First folds",
+          "inner_ellipsoid_max": 0.66068,
+          "apex_mm": 8.45,
+          "diameter_mm": 4.931
+        },
+        {
+          "state": "Spent scales",
+          "inner_ellipsoid_max": 0.66068,
+          "apex_mm": 6.6059,
+          "diameter_mm": 5.3969
+        }
+      ]
+    }
+  ],
+  "skin": {
+    "rings": 4727,
+    "leaf_positions": 3973,
+    "first_year_leaf_positions": 1957,
+    "two_year_seats": 564,
+    "shape_controls": 75
+  },
+  "checkpoint_sha256": "a86a9fc523b03fe61cd2faf2aee0083ae30c05ddf6885c48c4f03f37b28df2bb",
+  "mapping": [
+    {
+      "name": "Renewal | resting tips 1",
+      "sites": 282,
+      "families": [
+        86,
+        36,
+        100,
+        60
+      ],
+      "start_frame_range": [
+        1379.5400390625,
+        1402.2099609375
+      ]
+    },
+    {
+      "name": "Renewal | resting tips 2",
+      "sites": 754,
+      "families": [
+        0,
+        0,
+        0,
+        0,
+        237,
+        162,
+        216,
+        139
+      ],
+      "start_frame_range": [
+        1616.56005859375,
+        1644.8499755859375
+      ]
+    }
+  ],
+  "timeline_samples": [
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1,
+      "first_mm": 0.0,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        0,
+        0
+      ],
+      "leaves": 25,
+      "flowers": 0,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.0
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 489,
+      "first_mm": 0.0,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        0,
+        0
+      ],
+      "leaves": 0,
+      "flowers": 0,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.0
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1327,
+      "first_mm": 0.0,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        282,
+        0
+      ],
+      "leaves": 0,
+      "flowers": 0,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.0
+    },
+    {
+      "growing_tips": 3,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1382,
+      "first_mm": 0.0,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        282,
+        0
+      ],
+      "leaves": 599,
+      "flowers": 71867,
+      "petals": 464,
+      "nearest_bud_socket_mm": 0.001373
+    },
+    {
+      "growing_tips": 115,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1391,
+      "first_mm": 2.323,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        282,
+        0
+      ],
+      "leaves": 16945,
+      "flowers": 71867,
+      "petals": 5933,
+      "nearest_bud_socket_mm": 0.003132
+    },
+    {
+      "growing_tips": 281,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1403,
+      "first_mm": 40.425,
+      "next_mm": 0.0,
+      "neck_mm": 0.0,
+      "buds": [
+        239,
+        0
+      ],
+      "leaves": 44610,
+      "flowers": 61191,
+      "petals": 13587,
+      "nearest_bud_socket_mm": 0.005597
+    },
+    {
+      "growing_tips": 150,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1456,
+      "first_mm": 193.512,
+      "next_mm": 0.001,
+      "neck_mm": 1.187,
+      "buds": [
+        0,
+        0
+      ],
+      "leaves": 46450,
+      "flowers": 0,
+      "petals": 2356,
+      "nearest_bud_socket_mm": 0.0
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1522,
+      "first_mm": 190.46,
+      "next_mm": 0.001,
+      "neck_mm": 1.2145,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 46186,
+      "flowers": 0,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.004313
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1567,
+      "first_mm": 201.176,
+      "next_mm": 0.001,
+      "neck_mm": 1.2115,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 0,
+      "flowers": 0,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.003343
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1590,
+      "first_mm": 197.6,
+      "next_mm": 0.001,
+      "neck_mm": 1.1816,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 0,
+      "flowers": 52257,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.003299
+    },
+    {
+      "growing_tips": 0,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1607,
+      "first_mm": 198.741,
+      "next_mm": 0.0,
+      "neck_mm": 1.2058,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 0,
+      "flowers": 72404,
+      "petals": 0,
+      "nearest_bud_socket_mm": 0.003901
+    },
+    {
+      "growing_tips": 1,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1623,
+      "first_mm": 198.15,
+      "next_mm": 0.001,
+      "neck_mm": 1.2011,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 599,
+      "flowers": 72404,
+      "petals": 464,
+      "nearest_bud_socket_mm": 0.00323
+    },
+    {
+      "growing_tips": 55,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1627,
+      "first_mm": 198.839,
+      "next_mm": 0.001,
+      "neck_mm": 1.226,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 4001,
+      "flowers": 72404,
+      "petals": 2042,
+      "nearest_bud_socket_mm": 0.003837
+    },
+    {
+      "growing_tips": 84,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1629,
+      "first_mm": 199.174,
+      "next_mm": 0.135,
+      "neck_mm": 1.2392,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 8023,
+      "flowers": 72404,
+      "petals": 3458,
+      "nearest_bud_socket_mm": 0.003504
+    },
+    {
+      "growing_tips": 136,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1632,
+      "first_mm": 199.192,
+      "next_mm": 2.123,
+      "neck_mm": 1.2738,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 17154,
+      "flowers": 72404,
+      "petals": 5959,
+      "nearest_bud_socket_mm": 0.003242
+    },
+    {
+      "growing_tips": 161,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1634,
+      "first_mm": 199.101,
+      "next_mm": 5.041,
+      "neck_mm": 1.3119,
+      "buds": [
+        0,
+        754
+      ],
+      "leaves": 24252,
+      "flowers": 72404,
+      "petals": 7799,
+      "nearest_bud_socket_mm": 0.003943
+    },
+    {
+      "growing_tips": 189,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1636,
+      "first_mm": 198.999,
+      "next_mm": 8.97,
+      "neck_mm": 1.3579,
+      "buds": [
+        0,
+        753
+      ],
+      "leaves": 31068,
+      "flowers": 72237,
+      "petals": 9472,
+      "nearest_bud_socket_mm": 0.003441
+    },
+    {
+      "growing_tips": 235,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1640,
+      "first_mm": 197.756,
+      "next_mm": 21.494,
+      "neck_mm": 1.4889,
+      "buds": [
+        0,
+        729
+      ],
+      "leaves": 42376,
+      "flowers": 70002,
+      "petals": 12297,
+      "nearest_bud_socket_mm": 0.004121
+    },
+    {
+      "growing_tips": 281,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1645,
+      "first_mm": 195.082,
+      "next_mm": 47.011,
+      "neck_mm": 1.7162,
+      "buds": [
+        0,
+        570
+      ],
+      "leaves": 47079,
+      "flowers": 58202,
+      "petals": 13803,
+      "nearest_bud_socket_mm": 0.004231
+    },
+    {
+      "growing_tips": 282,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1654,
+      "first_mm": 191.596,
+      "next_mm": 102.559,
+      "neck_mm": 2.0052,
+      "buds": [
+        0,
+        213
+      ],
+      "leaves": 48188,
+      "flowers": 18880,
+      "petals": 13954,
+      "nearest_bud_socket_mm": 0.003698
+    },
+    {
+      "growing_tips": 282,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1660,
+      "first_mm": 196.824,
+      "next_mm": 144.323,
+      "neck_mm": 1.6153,
+      "buds": [
+        0,
+        45
+      ],
+      "leaves": 48446,
+      "flowers": 2638,
+      "petals": 13954,
+      "nearest_bud_socket_mm": 0.002522
+    },
+    {
+      "growing_tips": 282,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1683,
+      "first_mm": 192.253,
+      "next_mm": 172.127,
+      "neck_mm": 2.0538,
+      "buds": [
+        0,
+        0
+      ],
+      "leaves": 48861,
+      "flowers": 0,
+      "petals": 12960,
+      "nearest_bud_socket_mm": 0.0
+    },
+    {
+      "growing_tips": 67,
+      "tip_origin_error_mm": 0.0,
+      "frame": 1702,
+      "first_mm": 199.78,
+      "next_mm": 179.237,
+      "neck_mm": 2.0581,
+      "buds": [
+        0,
+        0
+      ],
+      "leaves": 48883,
+      "flowers": 0,
+      "petals": 315,
+      "nearest_bud_socket_mm": 0.0
+    }
+  ],
+  "sections": [
+    {
+      "frame": 1456,
+      "rings": 4727,
+      "old_neck_mm": 0.04652543531516592,
+      "new_neck_mm": 1.186967895170954,
+      "largest_pith_change_mm": 0.0023200767161846987
+    },
+    {
+      "frame": 1567,
+      "rings": 4727,
+      "old_neck_mm": 0.059508089319996495,
+      "new_neck_mm": 1.211467494876154,
+      "largest_pith_change_mm": 0.0021637719800154695
+    },
+    {
+      "frame": 1627,
+      "rings": 4727,
+      "old_neck_mm": 0.05939689901082334,
+      "new_neck_mm": 1.2260167438868173,
+      "largest_pith_change_mm": 0.002307815252211769
+    },
+    {
+      "frame": 1636,
+      "rings": 4727,
+      "old_neck_mm": 0.19015236914787975,
+      "new_neck_mm": 1.3578717099660116,
+      "largest_pith_change_mm": 0.0023173528216139236
+    },
+    {
+      "frame": 1645,
+      "rings": 4727,
+      "old_neck_mm": 0.6057252996072786,
+      "new_neck_mm": 1.7161541198054073,
+      "largest_pith_change_mm": 0.0027954938485276926
+    },
+    {
+      "frame": 1702,
+      "rings": 4727,
+      "old_neck_mm": 2.0581414298204748,
+      "new_neck_mm": 2.0581414298204748,
+      "largest_pith_change_mm": 0.0
+    }
+  ],
+  "scope": "Crown counts include all visible instanced forms in the dependency graph, not all pixels. The new cambial layer surrounds the original cage; pith and nearest carrier checks use actual deformed six-point sections. A nearest match tests contact, not collision-free growth."
+}
