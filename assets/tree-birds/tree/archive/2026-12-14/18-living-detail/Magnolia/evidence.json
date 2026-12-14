@@ -1,0 +1,495 @@
+{
+  "master_SHA256": "3b5242b57f40bccc33481a0ace0a8bf016d6ad92dc4c1cdfb28e8954bbfc2a7f",
+  "source_views": 114,
+  "native_views": 114,
+  "source_from_stills": 43,
+  "chapters": {
+    "young": 17,
+    "leaf": 18,
+    "top": 4,
+    "seat": 22,
+    "years": 4,
+    "fork": 12,
+    "crown": 19,
+    "flower": 7,
+    "fall": 10,
+    "litter": 1
+  },
+  "stream": {
+    "codec_name": "h264",
+    "width": 448,
+    "height": 498,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "12/1",
+    "duration": "45.666667",
+    "nb_read_frames": "548"
+  },
+  "observed_decoded_yuv_hashes_without_caption": 441,
+  "images": {
+    "NewLeaf": {
+      "camera": "Amber",
+      "frame": 1326,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "67d2a5f06af2c6cf38f5c3454d05242ff8added1cef457e91d78a93438b12b5c"
+    },
+    "Swelling": {
+      "camera": "Silvery",
+      "frame": 1424,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "6d14d3b3ab3d27b8c10b358f47fef6a70a2ab6aaae941f4f40adf53b8560f380"
+    },
+    "Aside": {
+      "camera": "Amber",
+      "frame": 1466.319702,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "babede71ec9a7ab06d18ac8b43b8f7f66ecab724f1d51185ee68a6c235492ba4"
+    },
+    "Bared": {
+      "camera": "Amber",
+      "frame": 1473,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "e97f57fc6c8ed02cf2558d82085755771a65bf35346594a6fc4df201bf90e802"
+    },
+    "WinterNode": {
+      "camera": "Amber",
+      "frame": 1509,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "eb14cf7fad65247dec51d2b2d26c5c17d6341562581d3ed0dcdbaae0bc418ddb"
+    },
+    "Flax": {
+      "camera": "Flax",
+      "frame": 1509,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "adf4cdbda6b56d6dcb4470fdf0915c83305c312d09620ea848f8199a24b2bfbb"
+    },
+    "NewBud": {
+      "camera": "Flax",
+      "frame": 1610,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "1673e8bec37360e45d939ee66896e0e3ba67522308f06de63aa58fd6e0a8e2c6"
+    },
+    "FixedSummer": {
+      "camera": "Amber",
+      "frame": 1326,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "af4570d98fe405d6049a711c69f7bf0e189a7164714bd0993384860eb1f57b6f"
+    },
+    "Folds": {
+      "camera": "Spur",
+      "frame": 1271,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "d9414d1e59258f2af683ea0daf0edb3885a84ea2451fbca8c22afb78f96bb250"
+    },
+    "Twig": {
+      "camera": "Spur",
+      "frame": 1276,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "2f1b439f1e9958b546cc712ecc21429655d6a4b0f7ab2ffc65f0c3e0370d507b"
+    },
+    "Growing": {
+      "camera": "Spur",
+      "frame": 1282,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "55b5684d1535cb9ffec300ad020176a6261e8700f5c39cdf23c233a45bba38f2"
+    },
+    "Blade": {
+      "camera": "A leaf 04",
+      "frame": 1319,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "225948396111422050ebcff5ca94ae7901627ff2d2a4a18b8a1d1efbb50aa53a"
+    },
+    "BladeSummer": {
+      "camera": "A leaf 04",
+      "frame": 1357,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "ff376425e2bef95f0416265be4e5cedc611994c1e3b8155fcb9b84bdd1db9e30"
+    },
+    "BladeAutumn": {
+      "camera": "A leaf 04",
+      "frame": 1434,
+      "width": 768,
+      "height": 768,
+      "samples": 6,
+      "raw_pixels_SHA256": "8f74e4fe4af92afa61068c688bdc55c58924d1801deea02a964bbff205a7415b"
+    },
+    "Rush": {
+      "camera": "Above",
+      "frame": 1298,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "11f9277cde434848b340c56c29c0e662102ce67676c5f74a8e183cadf74e9e4c"
+    },
+    "Upper": {
+      "camera": "Above",
+      "frame": 1319,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "278104b3be4e54f72cd11e33aa5c30c165c655c14ed7ea21383f61e0a86dac85"
+    },
+    "Pinnate": {
+      "camera": "Pinnate",
+      "frame": 1319,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "424e81c668aed2e74fa16c3c1fac71eafe55c5ba0c0b3a15d433e0fc1c299404"
+    },
+    "Network": {
+      "camera": "Network",
+      "frame": 1319,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "8ec897d098ba91a2398f24032a3d7d60b748391f639701b3e3b20a57a7d036e6"
+    },
+    "Green": {
+      "camera": "Pinnate",
+      "frame": 1390,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "9714e2929b58c0bd70c9ebcfe63f81402c4e56cae9fb03f11bf4911392cb57f6"
+    },
+    "Copper": {
+      "camera": "Pinnate",
+      "frame": 1434,
+      "width": 840,
+      "height": 840,
+      "samples": 6,
+      "raw_pixels_SHA256": "dc0e16c5d6b73f58e35e71ca44a5f481d5a96c6591a8b0d6a7189a10d84fd460"
+    },
+    "Fork7": {
+      "camera": "Heel",
+      "frame": 3334,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "b5b3f65c9e299033594eac7f0225e93a8822f46a8f2c9a0007e8aae07162019a"
+    },
+    "Hem10": {
+      "camera": "Hem",
+      "frame": 4429,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "7bb915e3fbed9c67ab9936d146a1762f85e72820fc27c116374e8fff5342e224"
+    },
+    "Fork14": {
+      "camera": "Heel",
+      "frame": 5889,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "296b23a617c83c44dbeda18848a09ecb5cea4ed3eaefc47a310a01137d6b96c7"
+    },
+    "Hem14": {
+      "camera": "Hem",
+      "frame": 5889,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "cf08ba03104595864a2d2961885be14a91ba92aa55c58ecb45dcb76ee1eb049e"
+    },
+    "Fork25": {
+      "camera": "Heel",
+      "frame": 9904,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "263352ae52271e319395e53983a843e1d638f51075dbfab7fbf720540db6dd6b"
+    },
+    "Hem25": {
+      "camera": "Hem",
+      "frame": 9904,
+      "width": 896,
+      "height": 896,
+      "samples": 6,
+      "raw_pixels_SHA256": "cd9d6eccc6f1d60dc383803c3f6d005abe28d06ba7c214603a3e0029b81eab13"
+    },
+    "Case": {
+      "camera": "Silk",
+      "frame": 458,
+      "width": 688,
+      "height": 688,
+      "samples": 5,
+      "raw_pixels_SHA256": "6e7be01e4d069e266e39cfd641c06d70325d0070397825694d55ce4da27525e8"
+    },
+    "Cup": {
+      "camera": "April",
+      "frame": 482,
+      "width": 688,
+      "height": 688,
+      "samples": 5,
+      "raw_pixels_SHA256": "d423a0bb2564718a51a0caa03fd9e56befdbbd70c6713cd62f637983f880c5be"
+    },
+    "Heart": {
+      "camera": "Honey",
+      "frame": 485,
+      "width": 688,
+      "height": 688,
+      "samples": 5,
+      "raw_pixels_SHA256": "fa765a36293e4d7f2b2140f0bea4a083a7b4824cf569cd7c517f89c9cabd1fb4"
+    },
+    "Few": {
+      "camera": "April",
+      "frame": 489,
+      "width": 688,
+      "height": 688,
+      "samples": 5,
+      "raw_pixels_SHA256": "9dd74b2ff71e47ae72dc306e9b33ecc2b04e39ca9e65307cab0180cd4f249cbf"
+    },
+    "Before": {
+      "camera": "First light • low",
+      "frame": 1222,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "e12a0b03bb568959cdf0af2d97af43ef544ac5af98e64bdc5e8e38239a1b5a15"
+    },
+    "Flush": {
+      "camera": "First light • low",
+      "frame": 1268,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "7850bf2fde979819cd7982571152583b96fe09fd2c0c12d11103e853e93b7925"
+    },
+    "YoungStem": {
+      "camera": "First light • low",
+      "frame": 1326,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "bef1f8ceb4dd662f5318a78850587e6f2bd9d41128283760dd520658d88b5959"
+    },
+    "YoungRest": {
+      "camera": "First light • low",
+      "frame": 1509,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "06b5ca61d0f86284f91a3805b29860f4cf8eabb4fd7b7183584682ead0d35d6e"
+    },
+    "Age2": {
+      "camera": "Ledger",
+      "frame": 1326,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "b654ae1fe62a09272607da4abbb0a8d577d3926337f43bfb9561f91fa04bf55a"
+    },
+    "Age3": {
+      "camera": "Ledger",
+      "frame": 1691,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "aaebae116125ff8f43cbb6ded5c7f6b75c4c38e74e67e9147c4b5ae245a4f842"
+    },
+    "Age4": {
+      "camera": "Ledger",
+      "frame": 2056,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "ed44aee2d20a025f3d4b62a99c0b4f7e23139d5a21eaad45f0c2c4d39df6b03a"
+    },
+    "FirstBloom": {
+      "camera": "Years",
+      "frame": 2682,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "d3e096b54f544253c88194208e5dec1fec2b48cae5015be52d8314fae9c1550b"
+    },
+    "Young": {
+      "camera": "Years",
+      "frame": 5602,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "795381bbf7578b6b21c93aa6a639d525cd16979bc1b86c944665074247f6042f"
+    },
+    "Bloom": {
+      "camera": "Years",
+      "frame": 9617,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "3a40edc270293d66eda1c78837d1eabbc85dcf229853f0497b38d5065aa95c91"
+    },
+    "Ground": {
+      "camera": "Hearth",
+      "frame": 9633,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "953a358d5d0c06b6035b76de372594dd9256a85f106e223b97c0ba5f9e9e17f0"
+    },
+    "Summer": {
+      "camera": "Years",
+      "frame": 9721,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "b1dda6661cfd253da8cd4b60c90299208cff021d3ea809d6e59833d798e5c668"
+    },
+    "Fall": {
+      "camera": "Years",
+      "frame": 9830,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "18b94597693f339f02efaa63af6cac07e7bebb376e1ef3e9caf9b091b7c7fd7f"
+    },
+    "Winter": {
+      "camera": "Years",
+      "frame": 9904,
+      "width": 536,
+      "height": 536,
+      "samples": 5,
+      "raw_pixels_SHA256": "74a05ed7857377f5b2cc50a6dad2cd65d6ec7d4f6eb40f3330c70f84ca8457ce"
+    },
+    "1326-Trained": {
+      "camera": "Nurse",
+      "frame": 1326,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "0789913f85c13a32ea03b6bdc1a4c901f5f3392819eb764e51979d5881d1f0e2",
+      "tree_bounds": [
+        567,
+        1161,
+        712,
+        1392
+      ]
+    },
+    "1691-Trained": {
+      "camera": "Nurse",
+      "frame": 1691,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "989d92cef76a709d4e6c5bfbedbf0473fc7972f75ee34aa259b146e02f00d66a",
+      "tree_bounds": [
+        586,
+        1002,
+        715,
+        1383
+      ]
+    },
+    "2056-Trained": {
+      "camera": "Nurse",
+      "frame": 2056,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "15b4676c755bfaaf7f5373cbd5e9861e38a30c965e7c13f11f3d35c04af55e4b",
+      "tree_bounds": [
+        583,
+        976,
+        742,
+        1375
+      ]
+    },
+    "2786-Trained": {
+      "camera": "Nurse",
+      "frame": 2786,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "d540da1cfa0e6dd18549d73988387a4a45e4bea198bbe54d5ba1c68d65035855",
+      "tree_bounds": [
+        524,
+        768,
+        724,
+        1372
+      ]
+    },
+    "5602-Trained": {
+      "camera": "Nurse",
+      "frame": 5602,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "18e428016446c527ddbe187cc9042bceaa9e409aae39ee81284e72b1b14d89c6",
+      "tree_bounds": [
+        416,
+        256,
+        752,
+        1374
+      ]
+    },
+    "9617-Trained": {
+      "camera": "Nurse",
+      "frame": 9617,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "2e67bbcc2137e7ab18777c36061c0ecdecf605bda2db9860f5464e6dcdd3d86e",
+      "tree_bounds": [
+        6,
+        61,
+        752,
+        1466
+      ]
+    },
+    "9721-Trained": {
+      "camera": "Nurse",
+      "frame": 9721,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "0c42a19c558d02bc3e3413d888e26f1a173aff23fd9522ad09c99574c2e4f90c",
+      "tree_bounds": [
+        12,
+        73,
+        752,
+        1391
+      ]
+    },
+    "9826-Trained": {
+      "camera": "Nurse",
+      "frame": 9826,
+      "width": 752,
+      "height": 1482,
+      "samples": 4,
+      "raw_pixels_SHA256": "71db9788f1d684a41a323ff7edbffbedff5ce584b84883d8d7f6c99dfcf22bf3",
+      "tree_bounds": [
+        24,
+        71,
+        752,
+        1472
+      ]
+    }
+  },
+  "note": "H.264 may give a different decoded hash on intentionally repeated frames. Count native camera/frame pairs rather than decoded hashes for source views."
+}

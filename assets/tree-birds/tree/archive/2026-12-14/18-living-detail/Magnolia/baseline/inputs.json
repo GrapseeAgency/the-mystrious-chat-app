@@ -1,0 +1,34 @@
+{
+  "NewLeaf": {
+    "camera": "Amber",
+    "frame": 1326,
+    "width": 896,
+    "height": 896,
+    "samples": 6,
+    "raw_pixels_SHA256": "c0b1449de19559b946d952a87ef454322946bfb6c1b064ab0142382efd39f261"
+  },
+  "Twig": {
+    "camera": "Spur",
+    "frame": 1276,
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "raw_pixels_SHA256": "3cfadac9eb5fe1fea86dad6c166dda564afad3e1f1054c9fed8177a0e1080c0f"
+  },
+  "Blade": {
+    "camera": "A leaf 04",
+    "frame": 1319,
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "raw_pixels_SHA256": "778fd521ccfe58716d9f17ffce495c9e0e66fa6b7a6a703cf1d04dfc975e9c15"
+  },
+  "Fork14": {
+    "camera": "Heel",
+    "frame": 5889,
+    "width": 896,
+    "height": 896,
+    "samples": 6,
+    "raw_pixels_SHA256": "aa2b72aa842dd8d83b42c50021366c6e85e724c13967fb7498204570ee10c208"
+  }
+}

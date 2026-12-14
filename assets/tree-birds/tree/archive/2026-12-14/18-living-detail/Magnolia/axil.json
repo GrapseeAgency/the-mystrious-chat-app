@@ -1,0 +1,384 @@
+{
+  "input_sha256": "1aac5d46ebd414b8762145b3e58e8f1998d450fa6f89b6e91810f4c481e6a5ae",
+  "input_commit": "8f9954071c6716d60038d6118181a935063e72f0",
+  "form": "Axil",
+  "organs": {
+    "Stipule A • paired protection": {
+      "vertices": 14021,
+      "inherited": true
+    },
+    "Stipule B • paired protection": {
+      "vertices": 14301,
+      "inherited": true
+    },
+    "Blade 00 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 01 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 02 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 03 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 04 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 05 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 06 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 07 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 08 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 09 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 10 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 11 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 12 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 13 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 14 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "Blade 15 • lamina and veins": {
+      "veins": 18,
+      "seam_width_offset_mm": 0.032,
+      "source_points": 343,
+      "source_midline_sections": 13,
+      "subdivision": 2,
+      "cap_support_local_x_mm": -1.87,
+      "heel_offset_mm": 1.922580648160074
+    },
+    "trunk": {
+      "pre_contact": "Axil / 01 / linked pre-contact stem",
+      "same_mesh": "trunk • cambium",
+      "arms": [
+        "trunk-0",
+        "trunk-1",
+        "trunk-2",
+        "trunk-3",
+        "trunk-4",
+        "trunk-5",
+        "trunk-lateBasal",
+        "trunk-lateCrownA",
+        "trunk-lateCrownB",
+        "trunk-lateSkirtLeft"
+      ],
+      "maximum_radius_fraction": 0.157
+    },
+    "P / trunk": {
+      "pre_contact": "Axil / 04 / linked pre-contact stem",
+      "same_mesh": "trunk • cambium.001",
+      "arms": [
+        "trunk-0",
+        "trunk-1",
+        "trunk-2",
+        "trunk-3",
+        "trunk-4",
+        "trunk-5",
+        "trunk-lateBasal",
+        "trunk-lateCrownA",
+        "trunk-lateCrownB",
+        "trunk-lateSkirtLeft"
+      ],
+      "maximum_radius_fraction": 0.157
+    },
+    "Pinnate • first summer / station 06": {
+      "aim": [
+        -0.0102,
+        -0.128,
+        0.427
+      ],
+      "lens": 89.0,
+      "width": 0.176,
+      "station": 6
+    },
+    "Network • station 06 / veins": {
+      "aim": [
+        -0.0052,
+        -0.134,
+        0.432
+      ],
+      "lens": 83.0,
+      "width": 0.082,
+      "station": 6
+    },
+    "Above • upper leaves": {
+      "aim": [
+        -0.051,
+        -0.06,
+        0.425
+      ],
+      "lens": 95.0,
+      "width": 0.136,
+      "station": null
+    },
+    "Leader • young branches": {
+      "aim": [
+        -0.029,
+        -0.046,
+        0.351
+      ],
+      "lens": 79.0,
+      "width": 0.355,
+      "station": null
+    },
+    "Silvery • leaf to winter bud": {
+      "base": "Amber • node 02",
+      "lens_mm": 68.5260009765625,
+      "width": 0.02812071205099679
+    }
+  },
+  "stations": {
+    "01": {
+      "bases": 9,
+      "active_max_m": 0.00036084110143942905,
+      "dry_lip_max_m": 8.325405548772051e-05,
+      "cohort": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "active_seats": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "second_flush_day": 192,
+      "spring_reserve": 0.357,
+      "emergence_weight": 0.266,
+      "early_bursts": [
+        5,
+        107
+      ]
+    },
+    "04": {
+      "bases": 10,
+      "active_max_m": 0.00036086529375260686,
+      "dry_lip_max_m": 8.325405548772051e-05,
+      "cohort": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "active_seats": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "second_flush_day": 192,
+      "spring_reserve": 0.357,
+      "emergence_weight": 0.266,
+      "early_bursts": [
+        5,
+        153
+      ]
+    }
+  },
+  "total": {},
+  "wind_m": {
+    "01": {
+      "106": [
+        -0.013,
+        -0.034
+      ]
+    },
+    "04": {
+      "149": [
+        0.029,
+        0.026
+      ],
+      "9": [
+        -0.009,
+        -0.014
+      ]
+    }
+  },
+  "angles_degrees": {
+    "01": {
+      "3": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "103": [
+        0.0,
+        0.0,
+        -21.0
+      ],
+      "105": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "106": [
+        0.0,
+        0.0,
+        -15.0
+      ]
+    },
+    "04": {
+      "3": [
+        0.0,
+        8.0,
+        0.0
+      ],
+      "149": [
+        0.0,
+        0.0,
+        -6.0
+      ],
+      "151": [
+        0.0,
+        8.0,
+        0.0
+      ]
+    }
+  }
+}

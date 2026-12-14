@@ -1,0 +1,1997 @@
+{
+  "SHA256": "3b5242b57f40bccc33481a0ace0a8bf016d6ad92dc4c1cdfb28e8954bbfc2a7f",
+  "scope": "Two native Blender poses in years 6 and 25. Counts include all attached and detached segments until they clear. The individual close-up observes one fertile tip in the separate mature survey. The landing check compares positions with assigned resting sites; no mesh collision solver.",
+  "01": {
+    "sites": [
+      1796,
+      5517,
+      1130
+    ],
+    "measured": 583685,
+    "max_origin_error_mm": 0.000265,
+    "max_heel_error_mm": 0.0,
+    "max_ground_error_mm": 9e-06,
+    "samples": [
+      {
+        "year": 6,
+        "day": 58,
+        "frame": 2662,
+        "centres": 6,
+        "rings": 6,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 54,
+        "on_flower": 54,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 6,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 6,
+        "day": 78,
+        "frame": 2682,
+        "centres": 19,
+        "rings": 19,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 171,
+        "on_flower": 171,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 19,
+        "partly_shed": 0,
+        "open_on_flower": 66,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 6,
+        "day": 99,
+        "frame": 2703,
+        "centres": 16,
+        "rings": 8,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 151,
+        "on_flower": 29,
+        "airborne": 1,
+        "at_rest": 121,
+        "all_nine": 1,
+        "partly_shed": 4,
+        "open_on_flower": 29,
+        "dark_at_rest": 94
+      },
+      {
+        "year": 6,
+        "day": 116,
+        "frame": 2720,
+        "centres": 0,
+        "rings": 0,
+        "blades": 137,
+        "fruit": 0,
+        "tepals": 5,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 5,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 5
+      },
+      {
+        "year": 25,
+        "day": 41,
+        "frame": 9580,
+        "centres": 0,
+        "rings": 0,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 54,
+        "frame": 9593,
+        "centres": 1785,
+        "rings": 1785,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 16065,
+        "on_flower": 16065,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 1785,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 61,
+        "frame": 9600,
+        "centres": 3754,
+        "rings": 3754,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 33786,
+        "on_flower": 33786,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 3754,
+        "partly_shed": 0,
+        "open_on_flower": 423,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 66,
+        "frame": 9605,
+        "centres": 5093,
+        "rings": 5093,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 45837,
+        "on_flower": 45837,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 5093,
+        "partly_shed": 0,
+        "open_on_flower": 7508,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 70,
+        "frame": 9609,
+        "centres": 6127,
+        "rings": 6127,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 55143,
+        "on_flower": 55127,
+        "airborne": 7,
+        "at_rest": 9,
+        "all_nine": 6123,
+        "partly_shed": 4,
+        "open_on_flower": 17235,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 74,
+        "frame": 9613,
+        "centres": 6224,
+        "rings": 6224,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 56016,
+        "on_flower": 55738,
+        "airborne": 106,
+        "at_rest": 172,
+        "all_nine": 6145,
+        "partly_shed": 74,
+        "open_on_flower": 27049,
+        "dark_at_rest": 22
+      },
+      {
+        "year": 25,
+        "day": 78,
+        "frame": 9617,
+        "centres": 6225,
+        "rings": 6217,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 56025,
+        "on_flower": 54029,
+        "airborne": 340,
+        "at_rest": 1656,
+        "all_nine": 5806,
+        "partly_shed": 345,
+        "open_on_flower": 35034,
+        "dark_at_rest": 341
+      },
+      {
+        "year": 25,
+        "day": 82,
+        "frame": 9621,
+        "centres": 6224,
+        "rings": 6151,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 56000,
+        "on_flower": 49162,
+        "airborne": 916,
+        "at_rest": 5922,
+        "all_nine": 5056,
+        "partly_shed": 776,
+        "open_on_flower": 39980,
+        "dark_at_rest": 2258
+      },
+      {
+        "year": 25,
+        "day": 86,
+        "frame": 9625,
+        "centres": 6196,
+        "rings": 5767,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 55710,
+        "on_flower": 40981,
+        "airborne": 1320,
+        "at_rest": 13409,
+        "all_nine": 3998,
+        "partly_shed": 1090,
+        "open_on_flower": 39491,
+        "dark_at_rest": 7159
+      },
+      {
+        "year": 25,
+        "day": 90,
+        "frame": 9629,
+        "centres": 5933,
+        "rings": 5006,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 54168,
+        "on_flower": 31597,
+        "airborne": 1317,
+        "at_rest": 21254,
+        "all_nine": 2959,
+        "partly_shed": 1104,
+        "open_on_flower": 31575,
+        "dark_at_rest": 14049
+      },
+      {
+        "year": 25,
+        "day": 94,
+        "frame": 9633,
+        "centres": 5271,
+        "rings": 3965,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 49948,
+        "on_flower": 21802,
+        "airborne": 1407,
+        "at_rest": 26739,
+        "all_nine": 1875,
+        "partly_shed": 1105,
+        "open_on_flower": 21802,
+        "dark_at_rest": 19223
+      },
+      {
+        "year": 25,
+        "day": 98,
+        "frame": 9637,
+        "centres": 4246,
+        "rings": 2893,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 42592,
+        "on_flower": 12520,
+        "airborne": 1276,
+        "at_rest": 28796,
+        "all_nine": 926,
+        "partly_shed": 964,
+        "open_on_flower": 12520,
+        "dark_at_rest": 21618
+      },
+      {
+        "year": 25,
+        "day": 102,
+        "frame": 9641,
+        "centres": 3211,
+        "rings": 1808,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 33547,
+        "on_flower": 5261,
+        "airborne": 852,
+        "at_rest": 27434,
+        "all_nine": 250,
+        "partly_shed": 697,
+        "open_on_flower": 5261,
+        "dark_at_rest": 21769
+      },
+      {
+        "year": 25,
+        "day": 107,
+        "frame": 9646,
+        "centres": 1857,
+        "rings": 674,
+        "blades": 0,
+        "fruit": 9,
+        "tepals": 21521,
+        "on_flower": 607,
+        "airborne": 246,
+        "at_rest": 20668,
+        "all_nine": 5,
+        "partly_shed": 172,
+        "open_on_flower": 607,
+        "dark_at_rest": 18080
+      },
+      {
+        "year": 25,
+        "day": 115,
+        "frame": 9654,
+        "centres": 237,
+        "rings": 0,
+        "blades": 3868,
+        "fruit": 10,
+        "tepals": 5468,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 5468,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 5455
+      },
+      {
+        "year": 25,
+        "day": 119,
+        "frame": 9658,
+        "centres": 16,
+        "rings": 0,
+        "blades": 12079,
+        "fruit": 10,
+        "tepals": 1446,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 1446,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 1446
+      },
+      {
+        "year": 25,
+        "day": 125,
+        "frame": 9664,
+        "centres": 10,
+        "rings": 0,
+        "blades": 27341,
+        "fruit": 10,
+        "tepals": 32,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 32,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 32
+      },
+      {
+        "year": 25,
+        "day": 133,
+        "frame": 9672,
+        "centres": 10,
+        "rings": 0,
+        "blades": 45215,
+        "fruit": 10,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 151,
+        "frame": 9690,
+        "centres": 0,
+        "rings": 0,
+        "blades": 45624,
+        "fruit": 10,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      }
+    ],
+    "insertion": {
+      "day": 74,
+      "year": 25,
+      "centres": 6224,
+      "compared": 55738,
+      "max_heel_to_receptacle_error_mm": 0.0009541
+    }
+  },
+  "04": {
+    "sites": [
+      1796,
+      1629,
+      1038
+    ],
+    "measured": 226212,
+    "max_origin_error_mm": 0.000404,
+    "max_heel_error_mm": 0.0,
+    "max_ground_error_mm": 9e-06,
+    "samples": [
+      {
+        "year": 6,
+        "day": 58,
+        "frame": 2662,
+        "centres": 7,
+        "rings": 7,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 63,
+        "on_flower": 63,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 7,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 6,
+        "day": 78,
+        "frame": 2682,
+        "centres": 18,
+        "rings": 18,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 162,
+        "on_flower": 162,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 18,
+        "partly_shed": 0,
+        "open_on_flower": 86,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 6,
+        "day": 99,
+        "frame": 2703,
+        "centres": 16,
+        "rings": 12,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 82,
+        "on_flower": 70,
+        "airborne": 0,
+        "at_rest": 12,
+        "all_nine": 6,
+        "partly_shed": 4,
+        "open_on_flower": 70,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 6,
+        "day": 116,
+        "frame": 2720,
+        "centres": 2,
+        "rings": 0,
+        "blades": 150,
+        "fruit": 0,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 41,
+        "frame": 9580,
+        "centres": 0,
+        "rings": 0,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 54,
+        "frame": 9593,
+        "centres": 822,
+        "rings": 822,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 7398,
+        "on_flower": 7398,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 822,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 61,
+        "frame": 9600,
+        "centres": 1855,
+        "rings": 1855,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 16695,
+        "on_flower": 16695,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 1855,
+        "partly_shed": 0,
+        "open_on_flower": 184,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 66,
+        "frame": 9605,
+        "centres": 2557,
+        "rings": 2557,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 23013,
+        "on_flower": 23013,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 2557,
+        "partly_shed": 0,
+        "open_on_flower": 3060,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 70,
+        "frame": 9609,
+        "centres": 3114,
+        "rings": 3114,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 28016,
+        "on_flower": 27996,
+        "airborne": 1,
+        "at_rest": 19,
+        "all_nine": 3106,
+        "partly_shed": 8,
+        "open_on_flower": 7927,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 74,
+        "frame": 9613,
+        "centres": 3209,
+        "rings": 3209,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 28771,
+        "on_flower": 28665,
+        "airborne": 19,
+        "at_rest": 87,
+        "all_nine": 3155,
+        "partly_shed": 50,
+        "open_on_flower": 13169,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 78,
+        "frame": 9617,
+        "centres": 3209,
+        "rings": 3201,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 28249,
+        "on_flower": 27788,
+        "airborne": 81,
+        "at_rest": 380,
+        "all_nine": 2981,
+        "partly_shed": 183,
+        "open_on_flower": 17401,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 82,
+        "frame": 9621,
+        "centres": 3208,
+        "rings": 3156,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 26528,
+        "on_flower": 25489,
+        "airborne": 160,
+        "at_rest": 879,
+        "all_nine": 2622,
+        "partly_shed": 395,
+        "open_on_flower": 20162,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 86,
+        "frame": 9625,
+        "centres": 3182,
+        "rings": 2987,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 22956,
+        "on_flower": 21392,
+        "airborne": 215,
+        "at_rest": 1349,
+        "all_nine": 2086,
+        "partly_shed": 564,
+        "open_on_flower": 20288,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 90,
+        "frame": 9629,
+        "centres": 3070,
+        "rings": 2611,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 18149,
+        "on_flower": 16368,
+        "airborne": 263,
+        "at_rest": 1518,
+        "all_nine": 1523,
+        "partly_shed": 593,
+        "open_on_flower": 16351,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 94,
+        "frame": 9633,
+        "centres": 2759,
+        "rings": 2065,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 13040,
+        "on_flower": 11317,
+        "airborne": 254,
+        "at_rest": 1469,
+        "all_nine": 947,
+        "partly_shed": 608,
+        "open_on_flower": 11317,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 98,
+        "frame": 9637,
+        "centres": 2236,
+        "rings": 1513,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 8307,
+        "on_flower": 6625,
+        "airborne": 235,
+        "at_rest": 1447,
+        "all_nine": 492,
+        "partly_shed": 517,
+        "open_on_flower": 6625,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 102,
+        "frame": 9641,
+        "centres": 1670,
+        "rings": 960,
+        "blades": 0,
+        "fruit": 0,
+        "tepals": 4012,
+        "on_flower": 2843,
+        "airborne": 149,
+        "at_rest": 1020,
+        "all_nine": 144,
+        "partly_shed": 370,
+        "open_on_flower": 2843,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 107,
+        "frame": 9646,
+        "centres": 994,
+        "rings": 370,
+        "blades": 0,
+        "fruit": 4,
+        "tepals": 771,
+        "on_flower": 341,
+        "airborne": 47,
+        "at_rest": 383,
+        "all_nine": 2,
+        "partly_shed": 95,
+        "open_on_flower": 341,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 115,
+        "frame": 9654,
+        "centres": 138,
+        "rings": 0,
+        "blades": 1196,
+        "fruit": 5,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 119,
+        "frame": 9658,
+        "centres": 11,
+        "rings": 0,
+        "blades": 6456,
+        "fruit": 5,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 125,
+        "frame": 9664,
+        "centres": 5,
+        "rings": 0,
+        "blades": 17287,
+        "fruit": 5,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 133,
+        "frame": 9672,
+        "centres": 5,
+        "rings": 0,
+        "blades": 29544,
+        "fruit": 5,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      },
+      {
+        "year": 25,
+        "day": 151,
+        "frame": 9690,
+        "centres": 0,
+        "rings": 0,
+        "blades": 29570,
+        "fruit": 5,
+        "tepals": 0,
+        "on_flower": 0,
+        "airborne": 0,
+        "at_rest": 0,
+        "all_nine": 0,
+        "partly_shed": 0,
+        "open_on_flower": 0,
+        "dark_at_rest": 0
+      }
+    ],
+    "insertion": {
+      "day": 74,
+      "year": 25,
+      "centres": 3209,
+      "compared": 28665,
+      "max_heel_to_receptacle_error_mm": 0.0009611
+    }
+  },
+  "tracked": {
+    "site": 558,
+    "carrier": "Flower • before leaves",
+    "form": 1,
+    "release_frames": [
+      486.0868067741394,
+      486.5673656463623,
+      486.92618465423584,
+      488.86120796203613,
+      488.8695635795593,
+      488.69027185440063,
+      490.08437728881836,
+      489.6123914718628,
+      489.06969451904297
+    ],
+    "air_times": [
+      0.8052186965942383,
+      0.4337167739868164,
+      0.6720471382141113,
+      0.9119167327880859,
+      0.5411076545715332,
+      0.5060372352600098,
+      0.8962173461914062,
+      0.7157869338989258,
+      0.4252586364746094
+    ],
+    "angle_order_earliest_to_latest": [
+      0,
+      1,
+      2,
+      5,
+      3,
+      4,
+      8,
+      7,
+      6
+    ],
+    "segment": 0,
+    "samples": [
+      {
+        "label": "465",
+        "frame": 465.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 0.0,
+          "detached": -21.086807250976562,
+          "elapsed": -21.892024993896484,
+          "loss": 0.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 0.10383344441652298,
+          "origin": [
+            2.5303177,
+            -3.9704819,
+            7.0479507
+          ],
+          "socket": [
+            2.5303177,
+            -3.9704819,
+            7.0479507
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0286188
+          ]
+        }
+      },
+      {
+        "label": "470",
+        "frame": 470.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 0.038737,
+          "detached": -16.086807250976562,
+          "elapsed": -16.892024993896484,
+          "loss": 0.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 0.6892695426940918,
+          "origin": [
+            2.5318283,
+            -3.9787851,
+            7.0753217
+          ],
+          "socket": [
+            2.5318283,
+            -3.9787851,
+            7.0753217
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0334468
+          ]
+        }
+      },
+      {
+        "label": "475",
+        "frame": 475.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 0.692314,
+          "detached": -11.086807250976562,
+          "elapsed": -11.8920259475708,
+          "loss": 0.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.168573260307312,
+          "origin": [
+            2.5363094,
+            -3.9873979,
+            7.0969219
+          ],
+          "socket": [
+            2.5363094,
+            -3.9873979,
+            7.0969219
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0373996
+          ]
+        }
+      },
+      {
+        "label": "476",
+        "frame": 476.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 0.825124,
+          "detached": -10.086807250976562,
+          "elapsed": -10.8920259475708,
+          "loss": 0.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5373729,
+            -3.988986,
+            7.0977373
+          ],
+          "socket": [
+            2.5373729,
+            -3.988986,
+            7.0977373
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "480",
+        "frame": 480.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -6.086806774139404,
+          "elapsed": -6.892025470733643,
+          "loss": 0.12768898904323578,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5413343,
+            -3.9955671,
+            7.0978475
+          ],
+          "socket": [
+            2.5413343,
+            -3.9955671,
+            7.0978475
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "481",
+        "frame": 481.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -5.086806774139404,
+          "elapsed": -5.892025470733643,
+          "loss": 0.28750255703926086,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5419964,
+            -3.997015,
+            7.0978637
+          ],
+          "socket": [
+            2.5419964,
+            -3.997015,
+            7.0978637
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "482",
+        "frame": 482.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -4.086806774139404,
+          "elapsed": -4.892025470733643,
+          "loss": 0.47713369131088257,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5423676,
+            -3.9982317,
+            7.0978403
+          ],
+          "socket": [
+            2.5423676,
+            -3.9982317,
+            7.0978403
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "484",
+        "frame": 484.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -2.0868067741394043,
+          "elapsed": -2.8920254707336426,
+          "loss": 0.8390529155731201,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5420512,
+            -3.9998484,
+            7.097651
+          ],
+          "socket": [
+            2.5420512,
+            -3.9998484,
+            7.097651
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "485",
+        "frame": 485.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -1.0868067741394043,
+          "elapsed": -1.8920254707336426,
+          "loss": 0.9579429626464844,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.541345,
+            -4.0002706,
+            7.0974956
+          ],
+          "socket": [
+            2.541345,
+            -4.0002706,
+            7.0974956
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "486",
+        "frame": 486.0,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -0.0868067741394043,
+          "elapsed": -0.8920254707336426,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5403098,
+            -4.0005009,
+            7.0973186
+          ],
+          "socket": [
+            2.5403098,
+            -4.0005009,
+            7.0973186
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "487",
+        "frame": 487.0,
+        "attached": 6,
+        "aloft": 2,
+        "landed": 1,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.9131932258605957,
+          "elapsed": 0.10797452926635742,
+          "loss": 1.0,
+          "post": 0.03280099853873253,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5390025,
+            -4.0006154,
+            7.0971432
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "488",
+        "frame": 488.0,
+        "attached": 6,
+        "aloft": 0,
+        "landed": 3,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 1.9131932258605957,
+          "elapsed": 1.1079745292663574,
+          "loss": 1.0,
+          "post": 0.19999702274799347,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5374924,
+            -4.0007003,
+            7.0969915
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "489",
+        "frame": 489.0,
+        "attached": 3,
+        "aloft": 3,
+        "landed": 3,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 2.9131932258605957,
+          "elapsed": 2.1079745292663574,
+          "loss": 1.0,
+          "post": 0.44864529371261597,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5358516,
+            -4.0008323,
+            7.0968857
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "490",
+        "frame": 490.0,
+        "attached": 1,
+        "aloft": 1,
+        "landed": 7,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 3.9131932258605957,
+          "elapsed": 3.1079745292663574,
+          "loss": 1.0,
+          "post": 0.710414707660675,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5341445,
+            -4.0010746,
+            7.0968413
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "491",
+        "frame": 491.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 9,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 4.913193225860596,
+          "elapsed": 4.107974529266357,
+          "loss": 1.0,
+          "post": 0.9169746041297913,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5324193,
+            -4.0014608,
+            7.0968661
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "492",
+        "frame": 492.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 9,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 5.913193225860596,
+          "elapsed": 5.107974529266357,
+          "loss": 1.0,
+          "post": 1.0,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5307056,
+            -4.0019934,
+            7.0969591
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "493",
+        "frame": 493.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 9,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 6.913193225860596,
+          "elapsed": 6.107974529266357,
+          "loss": 1.0,
+          "post": 1.0,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5290106,
+            -4.0026443,
+            7.0971093
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "494",
+        "frame": 494.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 9,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 7.913193225860596,
+          "elapsed": 7.107974529266357,
+          "loss": 1.0,
+          "post": 1.0,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5273269,
+            -4.0033596,
+            7.0972981
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "495",
+        "frame": 495.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 9,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 8.913192749023438,
+          "elapsed": 8.1079740524292,
+          "loss": 1.0,
+          "post": 1.0,
+          "progress": 1.0,
+          "scale": 1.1628304719924927,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5256354,
+            -4.0040686,
+            7.0975027
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "501",
+        "frame": 501.0,
+        "attached": 0,
+        "aloft": 0,
+        "landed": 3,
+        "tracked": null
+      },
+      {
+        "label": "drop00",
+        "frame": 486.0868068,
+        "attached": 9,
+        "aloft": 0,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": -1.4781951904296875e-05,
+          "elapsed": -0.8052334785461426,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5402063,
+            -4.0005138,
+            7.0973034
+          ],
+          "socket": [
+            2.5402063,
+            -4.0005138,
+            7.0973034
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop01",
+        "frame": 486.1539083,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.0670933723449707,
+          "elapsed": -0.7381253242492676,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.01967126689851284,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5341681,
+            -4.0107653,
+            6.9597754
+          ],
+          "socket": [
+            2.5401248,
+            -4.0005238,
+            7.097291
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop02",
+        "frame": 486.2210099,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.1342015266418457,
+          "elapsed": -0.6710171699523926,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.07407242804765701,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.5141247,
+            -4.0338214,
+            6.579422
+          ],
+          "socket": [
+            2.540042,
+            -4.0005329,
+            7.0972791
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop03",
+        "frame": 486.2881114,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.2013096809387207,
+          "elapsed": -0.6039090156555176,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.1562570035457611,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.4518591,
+            -4.0545686,
+            6.0045085
+          ],
+          "socket": [
+            2.5399581,
+            -4.0005419,
+            7.0972672
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop04",
+        "frame": 486.355213,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.2684178352355957,
+          "elapsed": -0.5368008613586426,
+          "loss": 1.0,
+          "post": 0.0,
+          "progress": 0.25927844643592834,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.3521341,
+            -4.0849603,
+            5.2828302
+          ],
+          "socket": [
+            2.5398732,
+            -4.0005505,
+            7.0972552
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop05",
+        "frame": 486.4223146,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.3354954719543457,
+          "elapsed": -0.4697232246398926,
+          "loss": 1.0,
+          "post": 8.737681491766125e-05,
+          "progress": 0.37613511085510254,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.3408064,
+            -4.1667045,
+            4.4622011
+          ],
+          "socket": [
+            2.5397872,
+            -4.0005586,
+            7.0972428
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop06",
+        "frame": 486.4894161,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.4026036262512207,
+          "elapsed": -0.4026150703430176,
+          "loss": 1.0,
+          "post": 0.0008967353496700525,
+          "progress": 0.49998939037323,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.3482164,
+            -4.260113,
+            3.5894678
+          ],
+          "socket": [
+            2.5396999,
+            -4.0005663,
+            7.0972314
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop07",
+        "frame": 486.5565177,
+        "attached": 8,
+        "aloft": 1,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.4697117805480957,
+          "elapsed": -0.3355069160461426,
+          "loss": 1.0,
+          "post": 0.002537765773013234,
+          "progress": 0.6238442063331604,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.2030617,
+            -4.2874101,
+            2.7134438
+          ],
+          "socket": [
+            2.5396117,
+            -4.0005734,
+            7.0972195
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop08",
+        "frame": 486.6236192,
+        "attached": 7,
+        "aloft": 2,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.5368199348449707,
+          "elapsed": -0.2683987617492676,
+          "loss": 1.0,
+          "post": 0.004989816807210445,
+          "progress": 0.7407530546188354,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0997576,
+            -4.3000434,
+            1.8837491
+          ],
+          "socket": [
+            2.5395223,
+            -4.0005806,
+            7.0972075
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop09",
+        "frame": 486.6907208,
+        "attached": 7,
+        "aloft": 2,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.6039280891418457,
+          "elapsed": -0.20129060745239258,
+          "loss": 1.0,
+          "post": 0.00823223777115345,
+          "progress": 0.8437696695327759,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0947536,
+            -4.3507798,
+            1.1508536
+          ],
+          "socket": [
+            2.5394319,
+            -4.0005872,
+            7.0971961
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop10",
+        "frame": 486.7578224,
+        "attached": 7,
+        "aloft": 2,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.6710057258605957,
+          "elapsed": -0.13421297073364258,
+          "loss": 1.0,
+          "post": 0.012242380529642105,
+          "progress": 0.9259157180786133,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0678724,
+            -4.4022744,
+            0.5656357
+          ],
+          "socket": [
+            2.5393404,
+            -4.0005939,
+            7.0971842
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop11",
+        "frame": 486.8249239,
+        "attached": 7,
+        "aloft": 2,
+        "landed": 0,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.7381138801574707,
+          "elapsed": -0.06710481643676758,
+          "loss": 1.0,
+          "post": 0.017003249377012253,
+          "progress": 0.9803222417831421,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0295915,
+            -4.429169,
+            0.1778305
+          ],
+          "socket": [
+            2.5392481,
+            -4.0006001,
+            7.0971727
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "drop12",
+        "frame": 486.8920255,
+        "attached": 7,
+        "aloft": 1,
+        "landed": 1,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.8052220344543457,
+          "elapsed": 3.337860107421875e-06,
+          "loss": 1.0,
+          "post": 0.0224925484508276,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5391546,
+            -4.0006063,
+            7.0971613
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "rest",
+        "frame": 487.0520255,
+        "attached": 6,
+        "aloft": 1,
+        "landed": 2,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 0.9652256965637207,
+          "elapsed": 0.16000699996948242,
+          "loss": 1.0,
+          "post": 0.03839755803346634,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5389284,
+            -4.0006201,
+            7.0971341
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      },
+      {
+        "label": "later",
+        "frame": 489.3220255,
+        "attached": 2,
+        "aloft": 3,
+        "landed": 4,
+        "tracked": {
+          "segment": 0,
+          "prototype": 9,
+          "pitch_phase": 1.0,
+          "detached": 3.2352147102355957,
+          "elapsed": 2.4299960136413574,
+          "loss": 1.0,
+          "post": 0.5347952842712402,
+          "progress": 1.0,
+          "scale": 1.1872867345809937,
+          "origin": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ],
+          "socket": [
+            2.5353066,
+            -4.0008962,
+            7.0968637
+          ],
+          "target": [
+            2.0149654,
+            -4.4368408,
+            0.0375539
+          ]
+        }
+      }
+    ]
+  }
+}
