@@ -1,0 +1,182 @@
+{
+  "master_sha256": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225",
+  "baseline_sha256": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5",
+  "stills": {
+    "Hikari-Midpoint.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 689,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "8a95472e339d77d2405c4aa90a8d859b95394fb1b0c5438fd9de0543c85c5075",
+      "master": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Hikari-Open.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "e7e21ec1433d0d75bcb4e097bbe21db5ed94fb3346b5469fa29ce606f7ba1cc0",
+      "master": "8894c3e2bee52ced989f1d35f4b135e53e8062f0b56ca966af08a5e54faa19a5"
+    },
+    "Fuji-Rolled.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 679,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "6075d7017cd903e8dfa68b6bcf02462fb7524ecfa7ecc68f90435b50e8950d0d",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Midpoint.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 689,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "53906fbcae3d756c21db1c4c016cb92a413f67b2ad5662b2d5a57d4c1c5fac57",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Fold.png": {
+      "camera": "61 · From the side",
+      "frame": 689,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "bbe829ef7104d2e7f5d5d467cd8159d7ee835e9fe7f073cbb93626dad25588e9",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Lifting.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 696,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "9e1a462dbd552f33918227515f543d3e21b61517eb9838d430357f80d8fa6270",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Open.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "c7fa954f89f44424a16a2c5f402f896dfdfc63a665b40945ec925be251ccf0ca",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Spray.png": {
+      "camera": "63 · Front of the second spray",
+      "frame": 715,
+      "samples": 8,
+      "size": [
+        818,
+        999
+      ],
+      "sha256": "fe03bc41a949392c5d96d800c9df314e5cefc8659f60ab1dd1ebfe0a89b3ffe3",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Curtain.png": {
+      "camera": "39 · Lilac rain | F712",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        788,
+        1126
+      ],
+      "sha256": "17305169986d1ad5a356d89bac5b63aae63eea2448dffbbb22895a9551f6b7d3",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Tired.png": {
+      "camera": "61 · From the side",
+      "frame": 741,
+      "samples": 8,
+      "size": [
+        949,
+        857
+      ],
+      "sha256": "463329257ba68dd3f6899c86d86d2dc128c41d4963ecc3cae519bd5acf32e5a9",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Release.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 752,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "bf57f13142f6e1fca1810479f03ccafcee6c32ff33b9ecbf0f0dad4c6092621c",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Falling.png": {
+      "camera": "41 · Casting a standard | F752",
+      "frame": 755,
+      "samples": 8,
+      "size": [
+        824,
+        1155
+      ],
+      "sha256": "a115d81432c00db6558a783c13def4be266bf75ed86d5dfb9b8d626307b353e8",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Second-Turn.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 1047,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "46483237c24575da03489404bb5f6661fcdc60f55417175faf9d1e7d7c86e836",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Second-Spring.png": {
+      "camera": "60 · One flower | high spring",
+      "frame": 1064,
+      "samples": 8,
+      "size": [
+        978,
+        874
+      ],
+      "sha256": "bcbbeb71447979640c64b3b43d4ab2d1e5920385334f9b6855ce244a4889881b",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Adult.png": {
+      "camera": "20 · Wisteria | full specimen",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        721,
+        1284
+      ],
+      "sha256": "3421fa1e1fdf5c414c777b9dbfbb53887afba1f60dbb45cd0a9e7673bb952283",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    },
+    "Fuji-Profile.png": {
+      "camera": "21 · Wisteria | Anuxeve profile",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        752,
+        1483
+      ],
+      "sha256": "b1b9fc24796d60390558bc5c5f2b08743cedbb27358731b88a99d74a0d41a4e6",
+      "master": "2d534348312d1efce375a54907426a453fbae97088604925e5ebb41cb0591225"
+    }
+  }
+}
