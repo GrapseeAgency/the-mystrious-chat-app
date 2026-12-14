@@ -1,0 +1,354 @@
+{
+  "master_sha256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "baseline_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "stills": {
+    "Aoba-First-Winter.png": {
+      "camera": "36 · Winter axil | F151",
+      "frame": 151,
+      "samples": 8,
+      "size": [
+        834,
+        783
+      ],
+      "sha256": "534ccfe000d27c93e3df658e59e78d0f85c28a4fb869da115992cde3328b8bbe",
+      "rgb_sha256": "ecd4e4ac660f1effcdf08b12f842ebdf7c447bcab25172f5b2eea46463f195e1",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-First-Return.png": {
+      "camera": "37 · Returning green | F186",
+      "frame": 186,
+      "samples": 8,
+      "size": [
+        948,
+        935
+      ],
+      "sha256": "7be3a39bca8fdb0a90af3aed49321b91fecb4a6517e65fb71e5886e0222ceb9a",
+      "rgb_sha256": "1eded90d985dbaf6cda4e62713e8b17cd36ecb37d38bb30e8122a72750a63e6b",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Gold.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 570,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "1aa410e6fe13c64856295468974712011ee8fd53afb89d025a94b6dac674c5e5",
+      "rgb_sha256": "27f1c8d116eea31fef24ce71aab15cc316aebd5c1726b2971d0838dea6400eca",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Aoba-Bare.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 624,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "37273a268922446a44810a2fbf9f4fde793128b72073e63f1cae5f9c5559798c",
+      "rgb_sha256": "5239d4990abcafe9fd39c9db7eeb57e6945a9d7f1bdcaee12c0ca637ecfdc7e4",
+      "master": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346"
+    },
+    "Fuyume-Cutting.png": {
+      "camera": "34 · Paired pinnae | F4",
+      "frame": 4,
+      "samples": 8,
+      "size": [
+        1061,
+        796
+      ],
+      "sha256": "1aada47db53847dd91c3e85996ae3bc90d070254ee58cf3ee187d301db756701",
+      "rgb_sha256": "501f68862526c820c46efb4708830f13ff0d441b24639119eb3feea2267dfbf8",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Slender.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 93,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "1adcfdd2c09f29eb62b66d6e00aace5001e06d8e65eea196b7b9984b1234678d",
+      "rgb_sha256": "4150ff2e0f8076226a9d694b28187915985ca182ee9728c8ca88bd5b2c911a3a",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Socket.png": {
+      "camera": "70 · The vacant place",
+      "frame": 119,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "9d27ffecdb9441a85ce6a9cdf59169ecd39953ed36e2519cb6b583b6b02f8e54",
+      "rgb_sha256": "b9927140df94cb264bef8e6cfc6c4903e88f8bfcf6effd0ad7fdab0002fcc4d3",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Trace.png": {
+      "camera": "70 · The vacant place",
+      "frame": 121,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "b0f38bd62fa19a6c7bb366a4b94022c1ff469a5b620b92ba8a25dd3b716a2e3d",
+      "rgb_sha256": "77cefb9cc66264eacaf989e962acf62a3b1ba02f986e3b1223433e49f8ec7d20",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-First-Winter.png": {
+      "camera": "36 · Winter axil | F151",
+      "frame": 151,
+      "samples": 8,
+      "size": [
+        834,
+        783
+      ],
+      "sha256": "72204d853e1746ecaf9034e20aeaff97b6412979705dc000e4360613826fe460",
+      "rgb_sha256": "008348288665d5c105e809cfe81562a18ca0559f3e67e28a10234e456dd49319",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Sleeping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 151,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "c8eceeec675e550550a62f555a4bfb6a8f728bbbd35636bd5b561b7a78bc599c",
+      "rgb_sha256": "7a49f375d497e7f5445e072ddc079837c5540e04a6bd40bca65b38e3bcf1a789",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Waking.png": {
+      "camera": "70 · The vacant place",
+      "frame": 173,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "c2326fcf80f8797598232d599e0254accda68db530c4ef905e284d207d166665",
+      "rgb_sha256": "dfe7c9abc0400675b1ef1d1e7b38587e72934f116f1731e6eb878559a286ab13",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Unwrapping.png": {
+      "camera": "70 · The vacant place",
+      "frame": 179,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "0b1476bf43c0be237108d533ad674b7b582fdaa34ca3846f10d6049fb3ca52a6",
+      "rgb_sha256": "c322249ceff9465ac4a481fe612a68218c4545e9d3d50bf9ee5a21966a75d634",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Folded.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 185,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "9bd2bf777d3c54910319ebdf11682a20ffe42118e3ec2a5f170d11f059a51680",
+      "rgb_sha256": "4502fdd95b4ee1286c8a112badb463c4c44f1f138dbe73c23bbca41509abef17",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-First-Return.png": {
+      "camera": "37 · Returning green | F186",
+      "frame": 186,
+      "samples": 8,
+      "size": [
+        948,
+        935
+      ],
+      "sha256": "1a5d6f74e7b44e08729fc1e88948ae5c3797fd4f37350e78db2756c4c872baec",
+      "rgb_sha256": "3a8a10d3120940cc02fd079b39278e8dcc095c357289bfae8000e862e4fad953",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Young-Leaf.png": {
+      "camera": "71 · Under the unfolding leaf",
+      "frame": 191,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "e7e4fe506bff2d5e9ff46504a9bf3057fc39e3730e2e4d8cccc2a55e41e16715",
+      "rgb_sha256": "21ee9799d5ac3474b2c73a01cd272aa9a0f0986d8596dafb64f4675658741ab6",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Older.png": {
+      "camera": "43 · The bole thickens",
+      "frame": 527,
+      "samples": 6,
+      "size": [
+        663,
+        883
+      ],
+      "sha256": "67d660aa73af837879c35135ada602c5f6e2203bcc927ceac03b58383362a2e9",
+      "rgb_sha256": "3184a9bd27cdda8c5e5ecbd7ddba8e54ac4430dfc94b8a12442c999f7f1541f5",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Gold.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 570,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "74c9cbcd24e720f0bdf177d974839cc92712f2b9a94ded0a581010a992bd373f",
+      "rgb_sha256": "940b3d3a3a32f9cdc5f69eb6e2d9e28e712eae718ad4b575313717854fd0180c",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Attached.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 579,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "9abe5f7c25708d22dcf2f154b5553c9d5a087aa1984bcbe609337a08599ef76d",
+      "rgb_sha256": "aa1e801a21adea9631c08db1b24ae30ba808cf747564aec8e26af2a6dbf4ca6c",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-New-Scar.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 582,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "ed36acda9ac4ad6ce43be73619b00936773b9c993e1f3c59509b701874425272",
+      "rgb_sha256": "c8d3748fdb955f3daffad3af3e6c06bb84eaea910fed47a177f32ea1cdb42b07",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Old-Cane.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 620,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "4b96cf4e02c366a110f68ecd45db05a778efbc7c8d8f2e8360e6be0c9bd7a604",
+      "rgb_sha256": "b8df7c79ef2fa50daa593f37e1e622abe6f777a77943e858b1bed097b98edca6",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Bare.png": {
+      "camera": "55 · One shoot in daylight",
+      "frame": 624,
+      "samples": 6,
+      "size": [
+        772,
+        565
+      ],
+      "sha256": "e315c861645c947d4e0b4391f84481522e79d13b1c418ce48cccc66dee197906",
+      "rgb_sha256": "0147bd4dc4e978ac5b8ceed6909b46c279997481de551d52a3ee3828d2969bed",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Scales.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 672,
+      "samples": 10,
+      "size": [
+        1052,
+        947
+      ],
+      "sha256": "9e51200f9eca9f660710889505b9f88dd8562b785b99251c7a0309476e6c4142",
+      "rgb_sha256": "70d5b91cc70b6d31fe74759fb02968359fa6b70ca2e1f1ef1a143645935fdcbd",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-New-Stalk.png": {
+      "camera": "73 · The new stalk",
+      "frame": 681,
+      "samples": 9,
+      "size": [
+        963,
+        866
+      ],
+      "sha256": "c5502ab4ccf8ad1f8e161d629cb05ead66a24509471a86885d02dae5670a4326",
+      "rgb_sha256": "05bd9beb3d0eab752e7902102f9de858c0a29f29c4751ad2b3bd3d1a4a11a8ca",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Flowers.png": {
+      "camera": "64 · From a closed bud",
+      "frame": 706,
+      "samples": 8,
+      "size": [
+        893,
+        798
+      ],
+      "sha256": "4a0f5f9d1b5614269ebb0e84c5d53311d57fda97f3da59aea3dbcbd149cf9582",
+      "rgb_sha256": "5c57c27446185126e6398c0b7eea1f094ef650c3caa979b00746ebf99a9fb484",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Next-Winter.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 978,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "9a05ef16f665d456ab56263834e4ecfb064c2a31d34d549ff84ed7d5a17a93c7",
+      "rgb_sha256": "13324cf933a98aec7a16e09d0edbc1d178f570ec69b382fab157da0617d170c3",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Second-Start.png": {
+      "camera": "72 · Winter on the lower cane",
+      "frame": 1030,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "8d12895f9dbd77bab61595023fd59056c11953e0c9120197f18a336500c6db57",
+      "rgb_sha256": "ab674f4490c390bd8907a7ff131cb9ff7712b5e2d8b353e0daf3db8743290fde",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Mature-Leaf.png": {
+      "camera": "73 · The new stalk",
+      "frame": 1044,
+      "samples": 8,
+      "size": [
+        907,
+        816
+      ],
+      "sha256": "d8d1a2293aea615b7c8caf8845d7c07187b677d6031930bf31174c69471c86a2",
+      "rgb_sha256": "58cb18ced6a33b92b71e863d05484440cd29dfd00b7c64c96eec2d564e5f7d2d",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Adult.png": {
+      "camera": "20 · Wisteria | full specimen",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        721,
+        1284
+      ],
+      "sha256": "0d6af92ff4f10cb0ec881b641f56b1057f2270ab05d6f4e493daba05e7b6aca8",
+      "rgb_sha256": "4916c60230c4d4141ab097a6c06063e7caba92631e1923f7925397aedec4cb1b",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    },
+    "Fuyume-Profile.png": {
+      "camera": "21 · Wisteria | Anuxeve profile",
+      "frame": 726,
+      "samples": 8,
+      "size": [
+        752,
+        1483
+      ],
+      "sha256": "d151f82a3b353378acb5c6667f83acb9699bb885df114f9379b29825aba2f26e",
+      "rgb_sha256": "25d5dbbba6bde161f7027075c169b14d55bb59f8fe2796e2db506d2ee6568063",
+      "master": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8"
+    }
+  }
+}

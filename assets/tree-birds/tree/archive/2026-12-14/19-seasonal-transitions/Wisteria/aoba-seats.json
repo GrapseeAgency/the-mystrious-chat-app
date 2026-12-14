@@ -1,0 +1,500 @@
+{
+  "master_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "scope": "Reopened mesh at render-level subdivision on 53 nursery branch nodes and 24 later runner nodes. The remaining 24 juvenile main-axis sites are covered separately by the pivot test, not this triangle test. A positive pair count means surfaces intersect, not that their union is watertight. No pairs can include an organ buried entirely in the parent, e.g. before the bud grows through its bark. The optical ray test uses each bud against its own surface only; foliage or another branch can still obscure it. No scene saved during this pass.",
+  "nursery": {
+    "nodes": 53,
+    "nodes_sampled": 53,
+    "visible_poses": 429,
+    "crossing": 404,
+    "unconfirmed": 25,
+    "not_crossing_nearest_vertex_mm": {
+      "75": {
+        "Bud retained • Leaf • young lateral 01.03": 0.5764014204032719,
+        "Bud retained • Leaf • young lateral 02.01": 0.1293023960897699
+      },
+      "90": {
+        "Bud retained • Leaf • young lateral 01.05": 0.13735855463892221,
+        "Bud retained • Leaf • young lateral 02.04": 0.5333872395567596,
+        "Bud retained • Leaf • young lateral 03.00": 0.6111162365414202
+      },
+      "103": {
+        "Bud retained • Leaf • young lateral 02.06": 0.3724000707734376,
+        "Bud retained • Leaf • young lateral 03.02": 0.34754109219647944
+      },
+      "183": {
+        "Bud retained • Leaf • young lateral 04.00": 0.31977242906577885
+      },
+      "211": {
+        "Bud retained • Leaf • young lateral 04.04": 0.02921917439380195
+      },
+      "232": {
+        "Bud retained • Leaf • young lateral 01.00": 3.6040747072547674,
+        "Bud retained • Leaf • young lateral 01.01": 3.1386762857437134,
+        "Bud retained • Leaf • young lateral 01.02": 2.648609224706888,
+        "Bud retained • Leaf • young lateral 01.03": 2.1238361950963736,
+        "Bud retained • Leaf • young lateral 01.04": 1.5759236412122846,
+        "Bud retained • Leaf • young lateral 01.05": 0.9235161705873907,
+        "Bud retained • Leaf • young lateral 05.04": 0.5679656751453876
+      },
+      "280": {
+        "Bud retained • Leaf • young lateral 06.05": 0.7538321078754961
+      },
+      "341": {
+        "Bud retained • Leaf • young lateral 05.00": 4.58777230232954,
+        "Bud retained • Leaf • young lateral 05.01": 4.06407006084919,
+        "Bud retained • Leaf • young lateral 05.02": 3.5321430768817663,
+        "Bud retained • Leaf • young lateral 05.03": 2.968516666442156,
+        "Bud retained • Leaf • young lateral 05.04": 2.3586240131407976,
+        "Bud retained • Leaf • young lateral 05.05": 1.7151862848550081,
+        "Bud retained • Leaf • young lateral 05.06": 0.9945736965164542
+      },
+      "390": {
+        "Bud retained • Leaf • young lateral 07.00": 0.01309578146901913
+      }
+    },
+    "macro": [
+      {
+        "frame": 75,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 0,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 14,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 90,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 80,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 255,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 103,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 278,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 117,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 82,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 260,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 119,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 253,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 120,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 20.794963984685893
+      },
+      {
+        "frame": 122,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 91.23393376062245
+      },
+      {
+        "frame": 131,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 613.3177904713407
+      },
+      {
+        "frame": 151,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 877.4868713733215
+      },
+      {
+        "frame": 166,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 81,
+        "leaf_visible": false
+      },
+      {
+        "frame": 173,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 80,
+        "leaf_visible": false
+      },
+      {
+        "frame": 178,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 82,
+        "leaf_visible": false
+      },
+      {
+        "frame": 179,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 84,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 181,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 82,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 158,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 183,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 82,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 99,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 186,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 80,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 168,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 194,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 78,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 236,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 211,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 81,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 247,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 232,
+        "node": "Bud retained • Leaf • young lateral 01.03",
+        "node_wood_pairs": 0,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 217,
+        "leaf_pivot_distance_mm": 0.0
+      }
+    ],
+    "optics": [],
+    "sampled_visible_by_frame": {
+      "75": 12,
+      "90": 18,
+      "103": 22,
+      "117": 23,
+      "119": 23,
+      "120": 23,
+      "122": 23,
+      "131": 23,
+      "151": 13,
+      "166": 13,
+      "173": 13,
+      "178": 13,
+      "179": 13,
+      "181": 13,
+      "183": 14,
+      "186": 14,
+      "194": 15,
+      "211": 19,
+      "232": 26,
+      "249": 16,
+      "280": 23,
+      "318": 21,
+      "341": 22,
+      "370": 7,
+      "390": 7
+    }
+  },
+  "runners": {
+    "nodes": 24,
+    "nodes_sampled": 24,
+    "visible_poses": 624,
+    "crossing": 598,
+    "unconfirmed": 26,
+    "not_crossing_nearest_vertex_mm": {
+      "470": {
+        "Axillary bud • 12.05": 0.09948622027877718,
+        "Axillary bud • 13.05": 0.3919877635780722
+      },
+      "1031": {
+        "Axillary bud • 11.01": 0.03734145866474137,
+        "Axillary bud • 12.00": 0.3552997368387878,
+        "Axillary bud • 12.01": 0.07794436533004045
+      },
+      "1043": {
+        "Axillary bud • 10.00": 0.22502151841763407,
+        "Axillary bud • 10.03": 0.023768903702148236,
+        "Axillary bud • 11.00": 0.4045115492772311,
+        "Axillary bud • 11.01": 0.11882875696755946,
+        "Axillary bud • 11.02": 0.07437016029143706,
+        "Axillary bud • 12.00": 0.4109346482437104,
+        "Axillary bud • 12.01": 0.09139282337855548,
+        "Axillary bud • 12.03": 0.08036349026951939,
+        "Axillary bud • 13.00": 0.15964711201377213,
+        "Axillary bud • 13.03": 0.04445110243977979
+      },
+      "1084": {
+        "Axillary bud • 10.00": 0.22529934358317405,
+        "Axillary bud • 10.01": 0.17761782510206103,
+        "Axillary bud • 10.03": 0.023823569790693,
+        "Axillary bud • 11.00": 0.43489327072165906,
+        "Axillary bud • 11.01": 0.11882924445671961,
+        "Axillary bud • 11.02": 0.07438713510055095,
+        "Axillary bud • 12.00": 0.4109357250854373,
+        "Axillary bud • 12.01": 0.0912696123123169,
+        "Axillary bud • 12.03": 0.08197699935408309,
+        "Axillary bud • 13.00": 0.15961220196913928,
+        "Axillary bud • 13.03": 0.0444452598458156
+      }
+    },
+    "macro": [
+      {
+        "frame": 470,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 50,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 33,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 527,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 28,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 570,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 28,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 579,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 27,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 580,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 8.461431829880487
+      },
+      {
+        "frame": 582,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 37.40972389896525
+      },
+      {
+        "frame": 590,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 48,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 170.51980055633803
+      },
+      {
+        "frame": 600,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": false
+      },
+      {
+        "frame": 624,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 56,
+        "leaf_visible": false
+      },
+      {
+        "frame": 650,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 45,
+        "leaf_visible": false
+      },
+      {
+        "frame": 666,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 56,
+        "leaf_visible": false
+      },
+      {
+        "frame": 672,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 677,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 46,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 682,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 41,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 6,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 700,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 41,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 30,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 728,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 44,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 41,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 801,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 53,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 31,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 911,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 25,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 918,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 26,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 930,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 203.90881863600637
+      },
+      {
+        "frame": 955,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 54,
+        "leaf_visible": false
+      },
+      {
+        "frame": 978,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 56,
+        "leaf_visible": false
+      },
+      {
+        "frame": 1022,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 45,
+        "leaf_visible": false
+      },
+      {
+        "frame": 1031,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 52,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 0,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 1043,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 37,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 7,
+        "leaf_pivot_distance_mm": 0.0
+      },
+      {
+        "frame": 1084,
+        "node": "Axillary bud • 13.02",
+        "node_wood_pairs": 13,
+        "leaf_visible": true,
+        "with_own_leaf_pairs": 44,
+        "leaf_pivot_distance_mm": 0.0
+      }
+    ],
+    "optics": [],
+    "sampled_visible_by_frame": {
+      "470": 24,
+      "527": 24,
+      "570": 24,
+      "579": 24,
+      "580": 24,
+      "582": 24,
+      "590": 24,
+      "600": 24,
+      "624": 24,
+      "650": 24,
+      "666": 24,
+      "672": 24,
+      "677": 24,
+      "682": 24,
+      "700": 24,
+      "728": 24,
+      "801": 24,
+      "911": 24,
+      "918": 24,
+      "930": 24,
+      "955": 24,
+      "978": 24,
+      "1022": 24,
+      "1031": 24,
+      "1043": 24,
+      "1084": 24
+    }
+  }
+}

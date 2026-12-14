@@ -1,0 +1,17 @@
+{
+  "master_sha256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "compressed_bytes": 104850884,
+  "decoded_sha256": "616d1a571881d6734f0c174ef3fe5d3b01ef40022bd6700444351c2863882137",
+  "before": "c5bb7925343dce50ad94c61d3ec1848139b1a4c3cbec43360bdc312caa4755c3",
+  "repack_level": 19,
+  "window_log": 25,
+  "blocks_per_group": 16,
+  "source_sha256": "8bf00ea1ffe5670188f96399fdd74b74bb59239ec400c44d176b834b82f5b346",
+  "first_pass": "048d62444e75fd122e135f3c66a75a93a83d745dcf98bfbc2030d460af76cb91",
+  "second_pass": [
+    "Blocks 1 2 saving 68595 estimated size 104907855 peak KiB 273500",
+    "Blocks 3 4 saving 27609 estimated size 104880246 peak KiB 277348",
+    "Blocks 5 6 saving 29362 estimated size 104850884 peak KiB 277348",
+    "Verified 616d1a571881d6734f0c174ef3fe5d3b01ef40022bd6700444351c2863882137 104850884 compressed bytes 12 blocks"
+  ]
+}

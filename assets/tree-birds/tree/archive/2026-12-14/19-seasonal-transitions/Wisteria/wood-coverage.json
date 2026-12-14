@@ -1,0 +1,617 @@
+{
+  "master_sha256": "7ce6864f5b43df63ab98b27af185ed943d72055659dfb7540cc933a0cf67aed8",
+  "poses": 32,
+  "minimum_hits_of_64": 64,
+  "probes": 288,
+  "rows": [
+    {
+      "frame": 75,
+      "bud": "Bud retained • Leaf • young lateral 01.03",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 0.42297004256397486,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 75,
+      "bud": "Bud retained • Leaf • young lateral 02.01",
+      "cane": "Training lateral • 02",
+      "nearest_vertex_mm": 0.0012084879017493222,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 90,
+      "bud": "Bud retained • Leaf • young lateral 01.05",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 0.11675363930407912,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 90,
+      "bud": "Bud retained • Leaf • young lateral 02.04",
+      "cane": "Training lateral • 02",
+      "nearest_vertex_mm": 0.5155342514626682,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 90,
+      "bud": "Bud retained • Leaf • young lateral 03.00",
+      "cane": "Training lateral • 03",
+      "nearest_vertex_mm": 0.37981680361554027,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 103,
+      "bud": "Bud retained • Leaf • young lateral 02.06",
+      "cane": "Training lateral • 02",
+      "nearest_vertex_mm": 0.25974868913181126,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 103,
+      "bud": "Bud retained • Leaf • young lateral 03.02",
+      "cane": "Training lateral • 03",
+      "nearest_vertex_mm": 0.2926134329754859,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 183,
+      "bud": "Bud retained • Leaf • young lateral 04.00",
+      "cane": "Training lateral • 04",
+      "nearest_vertex_mm": 0.34819479333236814,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 211,
+      "bud": "Bud retained • Leaf • young lateral 04.04",
+      "cane": "Training lateral • 04",
+      "nearest_vertex_mm": 0.13101627700962126,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.00",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 3.4753254149109125,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.01",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 3.0115710105746984,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.02",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 2.5653820484876633,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.03",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 2.0337384194135666,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.04",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 1.4687260845676064,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 01.05",
+      "cane": "Training lateral • 01",
+      "nearest_vertex_mm": 0.8595620165579021,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 02.00",
+      "cane": "Training lateral • 02",
+      "nearest_vertex_mm": 0.024455479433527216,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 232,
+      "bud": "Bud retained • Leaf • young lateral 05.04",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 0.43328601168468595,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 280,
+      "bud": "Bud retained • Leaf • young lateral 06.05",
+      "cane": "Training lateral • 06",
+      "nearest_vertex_mm": 0.5346829420886934,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 318,
+      "bud": "Bud retained • Leaf • young lateral 06.00",
+      "cane": "Training lateral • 06",
+      "nearest_vertex_mm": 0.07088898564688861,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.00",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 4.446650855243206,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.01",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 3.933800384402275,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.02",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 3.4195566549897194,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.03",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 2.860277658328414,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.04",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 2.246143063530326,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.05",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 1.554852700792253,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 05.06",
+      "cane": "Training lateral • 05",
+      "nearest_vertex_mm": 0.8758597541600466,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 06.00",
+      "cane": "Training lateral • 06",
+      "nearest_vertex_mm": 0.626037479378283,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 341,
+      "bud": "Bud retained • Leaf • young lateral 06.01",
+      "cane": "Training lateral • 06",
+      "nearest_vertex_mm": 0.33518869895488024,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 370,
+      "bud": "Bud retained • Leaf • young lateral 07.00",
+      "cane": "Training lateral • 07",
+      "nearest_vertex_mm": 0.5006942083127797,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 390,
+      "bud": "Bud retained • Leaf • young lateral 07.00",
+      "cane": "Training lateral • 07",
+      "nearest_vertex_mm": 0.9242480737157166,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 390,
+      "bud": "Bud retained • Leaf • young lateral 07.01",
+      "cane": "Training lateral • 07",
+      "nearest_vertex_mm": 0.20153702644165605,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    },
+    {
+      "frame": 390,
+      "bud": "Bud retained • Leaf • young lateral 07.02",
+      "cane": "Training lateral • 07",
+      "nearest_vertex_mm": 0.10155000200029463,
+      "probe_count": 9,
+      "hits_of_64_on_farthest_component_vertex": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "pivot_hits_of_64": 64
+    }
+  ],
+  "scope": "All juvenile node poses where no surface crossing was recorded. One probe at the vertex furthest from the bud origin in each connected render-level island, plus the pivot. Each probe fires 64 directions toward its own wood. Surrounding coverage supports burial, but does not prove a sealed solid, continuous clearance between frames, or a watertight attachment."
+}
