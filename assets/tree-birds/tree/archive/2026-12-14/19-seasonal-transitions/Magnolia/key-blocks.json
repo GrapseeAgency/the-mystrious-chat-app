@@ -1,0 +1,14 @@
+{
+  "input_SHA256": "3b5242b57f40bccc33481a0ace0a8bf016d6ad92dc4c1cdfb28e8954bbfc2a7f",
+  "output_SHA256": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "matched": true,
+  "linked_input_stems": {
+    "Axil / 01 / linked pre-contact stem": "trunk",
+    "Axil / 04 / linked pre-contact stem": "P / trunk"
+  },
+  "keyed_mesh_objects": 2126,
+  "key_blocks": 26625,
+  "keyed_elements": 7398995,
+  "pair_register_SHA256": "eefd60039854e38d912a0e9a98abdab0f4f0766df7e7f3417855e6a1aa39f548",
+  "scope": "Each mesh-object name in lexical order; for each, in native key order, the block name, SHA-256 over its raw control bytes and number of elements. Counts all preexisting uses of shared mesh data. The two shared linked trunk references are checked separately against the original blocks and not counted again. This measures stored control cages only, not material or modifier changes."
+}

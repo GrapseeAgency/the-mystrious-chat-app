@@ -1,0 +1,221 @@
+{
+  "master": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "donors": {
+    "Stipule A • paired protection": {
+      "source": "Vegetative scale • longitudinal seam",
+      "closed_shell_quads": 2664,
+      "shell_grid": [
+        43,
+        31
+      ],
+      "skin_thickness_mm": [
+        0.1099988592007757,
+        0.10999999791599697,
+        0.11000084547938549
+      ],
+      "hairs": 2271,
+      "observed_skin_crossings": 2271,
+      "fibres_without_observed_crossing": [],
+      "root_depth_mm": [
+        0.04099939750824742,
+        0.04099999850830943,
+        0.04100084546387251
+      ],
+      "first_row_drift_mm": 0.0,
+      "shaft_mm": [
+        0.40716579771061895,
+        0.8010332462833004,
+        1.368106849852979
+      ]
+    },
+    "Stipule B • paired protection": {
+      "source": "Vegetative scale • longitudinal seam.001",
+      "closed_shell_quads": 2664,
+      "shell_grid": [
+        43,
+        31
+      ],
+      "skin_thickness_mm": [
+        0.109999243801503,
+        0.10999999964643044,
+        0.11000070142572926
+      ],
+      "hairs": 2327,
+      "observed_skin_crossings": 2327,
+      "fibres_without_observed_crossing": [],
+      "root_depth_mm": [
+        0.04099923000600789,
+        0.04099999691254035,
+        0.04100066636564634
+      ],
+      "first_row_drift_mm": 0.0,
+      "shaft_mm": [
+        0.4012242756023362,
+        0.779073790808785,
+        1.3689012956757467
+      ]
+    }
+  },
+  "checks": {
+    "01": [
+      {
+        "frame": 1145,
+        "pairs": 3,
+        "mesh_instances_by_vertex_count": {
+          "14301": 3,
+          "14021": 3
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1250,
+        "pairs": 5,
+        "mesh_instances_by_vertex_count": {
+          "14301": 5,
+          "14021": 5
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1276,
+        "pairs": 8,
+        "mesh_instances_by_vertex_count": {
+          "14301": 8,
+          "14021": 8
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1326,
+        "pairs": 0,
+        "mesh_instances_by_vertex_count": {},
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1467,
+        "pairs": 16,
+        "mesh_instances_by_vertex_count": {
+          "14301": 16,
+          "14021": 16
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1509,
+        "pairs": 16,
+        "mesh_instances_by_vertex_count": {
+          "14301": 16,
+          "14021": 16
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1588,
+        "pairs": 14,
+        "mesh_instances_by_vertex_count": {
+          "14301": 14,
+          "14021": 14
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1610,
+        "pairs": 14,
+        "mesh_instances_by_vertex_count": {
+          "14301": 14,
+          "14021": 14
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1644,
+        "pairs": 10,
+        "mesh_instances_by_vertex_count": {
+          "14301": 10,
+          "14021": 10
+        },
+        "max_pair_base_distance_mm": 0.0
+      }
+    ],
+    "04": [
+      {
+        "frame": 1145,
+        "pairs": 3,
+        "mesh_instances_by_vertex_count": {
+          "14301": 3,
+          "14021": 3
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1250,
+        "pairs": 5,
+        "mesh_instances_by_vertex_count": {
+          "14301": 5,
+          "14021": 5
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1276,
+        "pairs": 8,
+        "mesh_instances_by_vertex_count": {
+          "14301": 8,
+          "14021": 8
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1326,
+        "pairs": 0,
+        "mesh_instances_by_vertex_count": {},
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1467,
+        "pairs": 17,
+        "mesh_instances_by_vertex_count": {
+          "14301": 17,
+          "14021": 17
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1509,
+        "pairs": 17,
+        "mesh_instances_by_vertex_count": {
+          "14301": 17,
+          "14021": 17
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1588,
+        "pairs": 15,
+        "mesh_instances_by_vertex_count": {
+          "14301": 15,
+          "14021": 15
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1610,
+        "pairs": 15,
+        "mesh_instances_by_vertex_count": {
+          "14301": 15,
+          "14021": 15
+        },
+        "max_pair_base_distance_mm": 0.0
+      },
+      {
+        "frame": 1644,
+        "pairs": 11,
+        "mesh_instances_by_vertex_count": {
+          "14301": 11,
+          "14021": 11
+        },
+        "max_pair_base_distance_mm": 0.0
+      }
+    ]
+  }
+}

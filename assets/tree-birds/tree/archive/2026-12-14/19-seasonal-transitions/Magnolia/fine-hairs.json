@@ -1,0 +1,1055 @@
+{
+  "master": "5a0fa9bf6ef389ee4bd4d2323db2114c53cbaf6e935ce3870b04fba9f6e8e312",
+  "scope": "Contact on the actual reverse of 16 deformed donor blades before placement. A hair is counted at most once per donor per date. Indexed support edges and native triangle intersections are measured separately. Counts are sampled observations, not distinct fibres in a crown. Local donor millimetres, not field dimensions or calibrated botanical data.",
+  "shape_samples": [
+    {
+      "donor": "Blade 00 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3669616194529205e-05,
+      "min_tip_projection_mm": 0.16019441741068635,
+      "median_tip_projection_mm": 0.5301194094048611,
+      "max_tip_projection_mm": 1.1510067223375016,
+      "upper_vein_p50_p100_mm": [
+        0.03199497051537037,
+        0.0320088230073452
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496438585221767,
+        0.02295646443963051
+      ],
+      "hash_of_deformed_blade": "32c7af687aa964fb13e10adbcb45b962dac37303ba4bcd0f8c0eccd8e381b976"
+    },
+    {
+      "donor": "Blade 01 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3317800474319148e-05,
+      "min_tip_projection_mm": 0.160197827609673,
+      "median_tip_projection_mm": 0.5301176792387927,
+      "max_tip_projection_mm": 1.1510065414319426,
+      "upper_vein_p50_p100_mm": [
+        0.031995316967368126,
+        0.0320136696100235
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022495849058032036,
+        0.022668879479169846
+      ],
+      "hash_of_deformed_blade": "f281249d81c57d5e75376dffdb1628139cde2475f6d24261f3e77f930d05ef79"
+    },
+    {
+      "donor": "Blade 02 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4154583702442741e-05,
+      "min_tip_projection_mm": 0.16019644922194407,
+      "median_tip_projection_mm": 0.530117277207707,
+      "max_tip_projection_mm": 1.151006435909901,
+      "upper_vein_p50_p100_mm": [
+        0.031997112557291985,
+        0.03201615437865257
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497378289699554,
+        0.02255779132246971
+      ],
+      "hash_of_deformed_blade": "76f9453a7d3e0ac15fb1c690ba0a46fa8a4c9114c32c97a3eef0889babb6d254"
+    },
+    {
+      "donor": "Blade 03 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4411423965948044e-05,
+      "min_tip_projection_mm": 0.1601985013012992,
+      "median_tip_projection_mm": 0.530116745117253,
+      "max_tip_projection_mm": 1.1510076334414976,
+      "upper_vein_p50_p100_mm": [
+        0.03199651278555393,
+        0.03201105073094368
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496987134218216,
+        0.022900177165865898
+      ],
+      "hash_of_deformed_blade": "129bd24f34c87b920f61f3b68568ba89f5c0c285676aece815838db1443e76eb"
+    },
+    {
+      "donor": "Blade 04 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3756613990889034e-05,
+      "min_tip_projection_mm": 0.16019806527577887,
+      "median_tip_projection_mm": 0.5301189575484851,
+      "max_tip_projection_mm": 1.1510063328147258,
+      "upper_vein_p50_p100_mm": [
+        0.0319974347949028,
+        0.03201118856668472
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497981786727905,
+        0.02343287318944931
+      ],
+      "hash_of_deformed_blade": "565586eb4976ce41fc407af7c2a103a2783a02ba417dc89d8b7de0a92d6fa312"
+    },
+    {
+      "donor": "Blade 05 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3665677203067153e-05,
+      "min_tip_projection_mm": 0.16019878523835776,
+      "median_tip_projection_mm": 0.5301204624776146,
+      "max_tip_projection_mm": 1.1510071511681597,
+      "upper_vein_p50_p100_mm": [
+        0.03199574910104275,
+        0.03201933950185776
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496863268315792,
+        0.02350372076034546
+      ],
+      "hash_of_deformed_blade": "d93dffdbdb057e532e58529009ab6391774efc72da33a89e97aa49ee1920488e"
+    },
+    {
+      "donor": "Blade 06 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4360151329986473e-05,
+      "min_tip_projection_mm": 0.16019554512869041,
+      "median_tip_projection_mm": 0.530115462231474,
+      "max_tip_projection_mm": 1.1510069965019813,
+      "upper_vein_p50_p100_mm": [
+        0.031995413824915886,
+        0.032015737146139145
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496968507766724,
+        0.02264731004834175
+      ],
+      "hash_of_deformed_blade": "e7bdeb2df188b2b92c796f3d75fef795fced5e4ba0e7ce0986686cca551c2cfd"
+    },
+    {
+      "donor": "Blade 07 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.369228620025617e-05,
+      "min_tip_projection_mm": 0.1601981694696727,
+      "median_tip_projection_mm": 0.5301145547217898,
+      "max_tip_projection_mm": 1.1510072951112862,
+      "upper_vein_p50_p100_mm": [
+        0.03199685737490654,
+        0.03201659768819809
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497553378343582,
+        0.02262760140001774
+      ],
+      "hash_of_deformed_blade": "256de27c3179393887e0fd73c7e47b3e81e96598288bc99ebb1266ff6de0a3f4"
+    },
+    {
+      "donor": "Blade 08 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.387580746421089e-05,
+      "min_tip_projection_mm": 0.1601975972297925,
+      "median_tip_projection_mm": 0.5301170296846991,
+      "max_tip_projection_mm": 1.1510069406031538,
+      "upper_vein_p50_p100_mm": [
+        0.03199589252471924,
+        0.03201094642281532
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497127763926983,
+        0.022664422169327736
+      ],
+      "hash_of_deformed_blade": "ce28e979390f24009779f3536305f83f29bf039cab3731e549c483bf24c96552"
+    },
+    {
+      "donor": "Blade 09 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3201618364748267e-05,
+      "min_tip_projection_mm": 0.16019879670492715,
+      "median_tip_projection_mm": 0.5301194351525698,
+      "max_tip_projection_mm": 1.1510067203504613,
+      "upper_vein_p50_p100_mm": [
+        0.03199335001409054,
+        0.03201454132795334
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022495382465422153,
+        0.023963844403624535
+      ],
+      "hash_of_deformed_blade": "f817947c243936ced5d5c3d99a58b9f790200ff580f6ce74b63b9513dfdd5702"
+    },
+    {
+      "donor": "Blade 10 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4327100173285855e-05,
+      "min_tip_projection_mm": 0.16019781079882064,
+      "median_tip_projection_mm": 0.5301159584971991,
+      "max_tip_projection_mm": 1.1510067762407308,
+      "upper_vein_p50_p100_mm": [
+        0.03199608623981476,
+        0.03201138600707054
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497212514281273,
+        0.023557385429739952
+      ],
+      "hash_of_deformed_blade": "b4a565057f027de423dc35d16b63ceb8ac3016d4d6954d73e8ced1d752e78df2"
+    },
+    {
+      "donor": "Blade 11 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3455683471164385e-05,
+      "min_tip_projection_mm": 0.16019908779340936,
+      "median_tip_projection_mm": 0.5301166616231306,
+      "max_tip_projection_mm": 1.1510064571689465,
+      "upper_vein_p50_p100_mm": [
+        0.031996242702007294,
+        0.03201362118124962
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497274912893772,
+        0.02333853393793106
+      ],
+      "hash_of_deformed_blade": "f7ba8dca45cdb7a261cb4f42a1e486e299270095b7346625e74df586f2a231e8"
+    },
+    {
+      "donor": "Blade 12 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2698035297535266e-05,
+      "min_tip_projection_mm": 0.16019623154972326,
+      "median_tip_projection_mm": 0.5301180400844119,
+      "max_tip_projection_mm": 1.1510067333586198,
+      "upper_vein_p50_p100_mm": [
+        0.03199703432619572,
+        0.0320114828646183
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249795850366354,
+        0.02251620404422283
+      ],
+      "hash_of_deformed_blade": "eec63cec705a8a202651eab5bdb4a343d7dd7b9a6feba3abe292ab5352caa25f"
+    },
+    {
+      "donor": "Blade 13 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.474993174303133e-05,
+      "min_tip_projection_mm": 0.160198836076098,
+      "median_tip_projection_mm": 0.5301188876658884,
+      "max_tip_projection_mm": 1.151006663910342,
+      "upper_vein_p50_p100_mm": [
+        0.031995972618460655,
+        0.0320097915828228
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249728236347437,
+        0.02348005212843418
+      ],
+      "hash_of_deformed_blade": "3cf2c01ba5f50cd7bd8450ade6b292c4f8275d54847f8415c69279083b3bbf67"
+    },
+    {
+      "donor": "Blade 14 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3955745357879413e-05,
+      "min_tip_projection_mm": 0.16019699142738394,
+      "median_tip_projection_mm": 0.5301179876537498,
+      "max_tip_projection_mm": 1.1510062141728619,
+      "upper_vein_p50_p100_mm": [
+        0.03199642337858677,
+        0.03201828524470329
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496959194540977,
+        0.022729577496647835
+      ],
+      "hash_of_deformed_blade": "72dc9e19fbe00c925474a5d3086a797c9f87cb5c77d55a1705e9566784489b66"
+    },
+    {
+      "donor": "Blade 15 • lamina and veins",
+      "frame": 1285,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.337614596993405e-05,
+      "min_tip_projection_mm": 0.16019666852966946,
+      "median_tip_projection_mm": 0.530119972829691,
+      "max_tip_projection_mm": 1.1510074093217018,
+      "upper_vein_p50_p100_mm": [
+        0.031995754688978195,
+        0.03200974687933922
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497105412185192,
+        0.022788703441619873
+      ],
+      "hash_of_deformed_blade": "48a17095236461bf9ec25cd290760ea863762f018de9d2e30af5cdce697e8d86"
+    },
+    {
+      "donor": "Blade 00 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4384111254580076e-05,
+      "min_tip_projection_mm": 0.16019475440320585,
+      "median_tip_projection_mm": 0.5301162248706252,
+      "max_tip_projection_mm": 1.1510067554087953,
+      "upper_vein_p50_p100_mm": [
+        0.03199518099427223,
+        0.03201187774538994
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249616477638483,
+        0.023017708212137222
+      ],
+      "hash_of_deformed_blade": "6e3b0a77ac5dee792232fbe52b6b11554db28c02213eb19f05d9c5f14abe9c39"
+    },
+    {
+      "donor": "Blade 01 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2872095565198441e-05,
+      "min_tip_projection_mm": 0.1602000725538944,
+      "median_tip_projection_mm": 0.5301159154818764,
+      "max_tip_projection_mm": 1.1510065950365858,
+      "upper_vein_p50_p100_mm": [
+        0.03199467062950134,
+        0.032012440264225006
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496003657579422,
+        0.022673116996884346
+      ],
+      "hash_of_deformed_blade": "d7bc45d3df6318e58de82b78dce833034848e875ff035d6eca2c8bc4ae90eec1"
+    },
+    {
+      "donor": "Blade 02 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3626637043015242e-05,
+      "min_tip_projection_mm": 0.16019741946835767,
+      "median_tip_projection_mm": 0.53011951026397,
+      "max_tip_projection_mm": 1.151007067510758,
+      "upper_vein_p50_p100_mm": [
+        0.03199681267142296,
+        0.03201109543442726
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249768376350403,
+        0.02393213100731373
+      ],
+      "hash_of_deformed_blade": "75fa58cc70de6d6b332d3df7675dcb4bf964caef1c3703b31538bb3e80508162"
+    },
+    {
+      "donor": "Blade 03 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.305461508622012e-05,
+      "min_tip_projection_mm": 0.16019870459929722,
+      "median_tip_projection_mm": 0.5301159702941795,
+      "max_tip_projection_mm": 1.1510063145639204,
+      "upper_vein_p50_p100_mm": [
+        0.031996291130781174,
+        0.032010599970817566
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497178055346012,
+        0.02353351190686226
+      ],
+      "hash_of_deformed_blade": "d38e837f0f1f26e173b2ccca34456a7028f781d519debaf74de6fad59b7fedf6"
+    },
+    {
+      "donor": "Blade 04 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2713140656702235e-05,
+      "min_tip_projection_mm": 0.16019954074553158,
+      "median_tip_projection_mm": 0.530118500228079,
+      "max_tip_projection_mm": 1.1510068260809947,
+      "upper_vein_p50_p100_mm": [
+        0.031996795907616615,
+        0.03201308846473694
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249744161963463,
+        0.022986359894275665
+      ],
+      "hash_of_deformed_blade": "abf900257eb2a84084422b306bd48ee60b2d0d6f41a8468af69b9f606e74e0aa"
+    },
+    {
+      "donor": "Blade 05 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3508338701607219e-05,
+      "min_tip_projection_mm": 0.1601969770434607,
+      "median_tip_projection_mm": 0.530114262943768,
+      "max_tip_projection_mm": 1.1510068282924086,
+      "upper_vein_p50_p100_mm": [
+        0.031995782628655434,
+        0.03201370686292648
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496537305414677,
+        0.022808954119682312
+      ],
+      "hash_of_deformed_blade": "b16ede282b86662393d2da0a32eadf7b186b7919b6616311dbf3468daf1bc1fa"
+    },
+    {
+      "donor": "Blade 06 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.390475059244864e-05,
+      "min_tip_projection_mm": 0.16019719617406628,
+      "median_tip_projection_mm": 0.530118106623215,
+      "max_tip_projection_mm": 1.1510067297595876,
+      "upper_vein_p50_p100_mm": [
+        0.031995322555303574,
+        0.03201514855027199
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496127523481846,
+        0.02369850128889084
+      ],
+      "hash_of_deformed_blade": "0593993cc61c8e512eb544517454cedb0a2764f800484e2ad00c05247da60502"
+    },
+    {
+      "donor": "Blade 07 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.368546818013571e-05,
+      "min_tip_projection_mm": 0.1601986605018637,
+      "median_tip_projection_mm": 0.5301169266248682,
+      "max_tip_projection_mm": 1.1510061936293754,
+      "upper_vein_p50_p100_mm": [
+        0.03199690394103527,
+        0.03201727569103241
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249767817556858,
+        0.023002877831459045
+      ],
+      "hash_of_deformed_blade": "d93c7b5557378751c2a3a7f63c99f5c62625299da6c95bc5e11e442f313744be"
+    },
+    {
+      "donor": "Blade 08 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4434242440274117e-05,
+      "min_tip_projection_mm": 0.1601958803735193,
+      "median_tip_projection_mm": 0.5301177454843807,
+      "max_tip_projection_mm": 1.1510064195417737,
+      "upper_vein_p50_p100_mm": [
+        0.031993379816412926,
+        0.03201606869697571
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249519620090723,
+        0.022893905639648438
+      ],
+      "hash_of_deformed_blade": "51c302865c5b463e16660dd20ec8190fbcbe3dc72999111c91ae61a61b45b9f0"
+    },
+    {
+      "donor": "Blade 09 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4373742573275081e-05,
+      "min_tip_projection_mm": 0.1601959433602104,
+      "median_tip_projection_mm": 0.5301220201473535,
+      "max_tip_projection_mm": 1.151006232787919,
+      "upper_vein_p50_p100_mm": [
+        0.03199118189513683,
+        0.032017454504966736
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249371726065874,
+        0.02428334578871727
+      ],
+      "hash_of_deformed_blade": "f8b10d06ae1ef76c747d7abb29979c8334b83504fb0924d672d1eb96102c0b91"
+    },
+    {
+      "donor": "Blade 10 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4085542797290774e-05,
+      "min_tip_projection_mm": 0.16019731793620573,
+      "median_tip_projection_mm": 0.5301177550865086,
+      "max_tip_projection_mm": 1.1510062561921548,
+      "upper_vein_p50_p100_mm": [
+        0.0319961104542017,
+        0.03201412037014961
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496335208415985,
+        0.025533510372042656
+      ],
+      "hash_of_deformed_blade": "de31681ade0975519a123615440168c3d0d70bfc60a52e0c5ef467f1ce05a1b1"
+    },
+    {
+      "donor": "Blade 11 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2777436626605603e-05,
+      "min_tip_projection_mm": 0.1601971677145549,
+      "median_tip_projection_mm": 0.5301189547454304,
+      "max_tip_projection_mm": 1.1510067960977102,
+      "upper_vein_p50_p100_mm": [
+        0.031996048986911774,
+        0.032014399766922
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022496885620057583,
+        0.022514324635267258
+      ],
+      "hash_of_deformed_blade": "7a4c38f001c2e9c9f3d5cd87fc1fe44983e3bb5378e1d5c7eabebd4e3c6a99d9"
+    },
+    {
+      "donor": "Blade 12 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.370236211321783e-05,
+      "min_tip_projection_mm": 0.1601970976928057,
+      "median_tip_projection_mm": 0.5301161802561422,
+      "max_tip_projection_mm": 1.1510063743895866,
+      "upper_vein_p50_p100_mm": [
+        0.03199577145278454,
+        0.03201575204730034
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249673195183277,
+        0.022518213838338852
+      ],
+      "hash_of_deformed_blade": "4cb5d3c77360242d39b262309e8eb613831c879f531492ddea1fec5024788f9e"
+    },
+    {
+      "donor": "Blade 13 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3241773533803755e-05,
+      "min_tip_projection_mm": 0.16019528679703937,
+      "median_tip_projection_mm": 0.5301191588237614,
+      "max_tip_projection_mm": 1.1510072437535264,
+      "upper_vein_p50_p100_mm": [
+        0.03199324011802673,
+        0.032016731798648834
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249505463987589,
+        0.02345675230026245
+      ],
+      "hash_of_deformed_blade": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44"
+    },
+    {
+      "donor": "Blade 14 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3798517627120838e-05,
+      "min_tip_projection_mm": 0.16019846619780134,
+      "median_tip_projection_mm": 0.5301158137300469,
+      "max_tip_projection_mm": 1.151006214627996,
+      "upper_vein_p50_p100_mm": [
+        0.031995225697755814,
+        0.03202134370803833
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249660436064005,
+        0.023137256503105164
+      ],
+      "hash_of_deformed_blade": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc"
+    },
+    {
+      "donor": "Blade 15 • lamina and veins",
+      "frame": 1319,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4055670368836424e-05,
+      "min_tip_projection_mm": 0.160197828581564,
+      "median_tip_projection_mm": 0.5301152946082671,
+      "max_tip_projection_mm": 1.1510068838840062,
+      "upper_vein_p50_p100_mm": [
+        0.03199719078838825,
+        0.032013967633247375
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249786537140608,
+        0.022795885801315308
+      ],
+      "hash_of_deformed_blade": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4"
+    },
+    {
+      "donor": "Blade 00 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.377051302580397e-05,
+      "min_tip_projection_mm": 0.16019788581148162,
+      "median_tip_projection_mm": 0.5301203710935207,
+      "max_tip_projection_mm": 1.1510065502873894,
+      "upper_vein_p50_p100_mm": [
+        0.03199269250035286,
+        0.03201841935515404
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022494692355394363,
+        0.022959226742386818
+      ],
+      "hash_of_deformed_blade": "ff67ad6f763887bb004519a1d7d91c9d8888a4e89698dbed8f799e5561a6f527"
+    },
+    {
+      "donor": "Blade 01 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.28292498497824e-05,
+      "min_tip_projection_mm": 0.1602002334699033,
+      "median_tip_projection_mm": 0.5301206967802501,
+      "max_tip_projection_mm": 1.15100626756466,
+      "upper_vein_p50_p100_mm": [
+        0.031993722543120384,
+        0.03201916813850403
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022495731711387634,
+        0.022672004997730255
+      ],
+      "hash_of_deformed_blade": "cd64de69c5748a70ffd330f41787a95546a75ad16a2d91a7236ebc2ac740ffad"
+    },
+    {
+      "donor": "Blade 02 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3869785106387261e-05,
+      "min_tip_projection_mm": 0.16019673290600728,
+      "median_tip_projection_mm": 0.5301146442904199,
+      "max_tip_projection_mm": 1.1510067053730149,
+      "upper_vein_p50_p100_mm": [
+        0.03199557401239872,
+        0.0320163294672966
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497114725410938,
+        0.022520437836647034
+      ],
+      "hash_of_deformed_blade": "de651701d9b8d905dc20ec85522f5ee29a749e5031648bad5c08b7139d501476"
+    },
+    {
+      "donor": "Blade 03 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3640151978113945e-05,
+      "min_tip_projection_mm": 0.16019904894407205,
+      "median_tip_projection_mm": 0.5301159895632654,
+      "max_tip_projection_mm": 1.1510069734918997,
+      "upper_vein_p50_p100_mm": [
+        0.03199527971446514,
+        0.03201617673039436
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249679435044527,
+        0.022696999832987785
+      ],
+      "hash_of_deformed_blade": "cbc9d209c4b62ea037e2e7bc227f92b9d862dcaf67a3eb209387961a4dcf8a40"
+    },
+    {
+      "donor": "Blade 04 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3369098148672881e-05,
+      "min_tip_projection_mm": 0.1601958434507411,
+      "median_tip_projection_mm": 0.530120003392947,
+      "max_tip_projection_mm": 1.1510070552677183,
+      "upper_vein_p50_p100_mm": [
+        0.0319974310696125,
+        0.03202386200428009
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249788772314787,
+        0.023592965677380562
+      ],
+      "hash_of_deformed_blade": "b76162d7faba3650f9e04c0ebca6f460a4759eaff54d53241400c07168b7dd49"
+    },
+    {
+      "donor": "Blade 05 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3654390564403723e-05,
+      "min_tip_projection_mm": 0.1601987403357276,
+      "median_tip_projection_mm": 0.530117793795023,
+      "max_tip_projection_mm": 1.1510069377477121,
+      "upper_vein_p50_p100_mm": [
+        0.031996481120586395,
+        0.032025329768657684
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249748818576336,
+        0.022681355476379395
+      ],
+      "hash_of_deformed_blade": "de26a141b9ceaf3c608f4ddfd193d3a9a999523131b2cffcf3cbe8e1327f2f03"
+    },
+    {
+      "donor": "Blade 06 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4556336788554294e-05,
+      "min_tip_projection_mm": 0.16019750254676962,
+      "median_tip_projection_mm": 0.530118968426645,
+      "max_tip_projection_mm": 1.1510065829375298,
+      "upper_vein_p50_p100_mm": [
+        0.03199356235563755,
+        0.032017938792705536
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.0224953331053257,
+        0.02350553125143051
+      ],
+      "hash_of_deformed_blade": "3b5d64251caca69c05bb3f5e3ff3dd109ade067ba75e8afe1c97d1c9efebc194"
+    },
+    {
+      "donor": "Blade 07 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3915797316670304e-05,
+      "min_tip_projection_mm": 0.16019919249198905,
+      "median_tip_projection_mm": 0.5301170811119189,
+      "max_tip_projection_mm": 1.1510066797643779,
+      "upper_vein_p50_p100_mm": [
+        0.031997377052903175,
+        0.032020606100559235
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497854195535183,
+        0.022798024117946625
+      ],
+      "hash_of_deformed_blade": "ef56d031c63378ebf943596131fe04a311e3b71b2c8c7cda450936a02a92d700"
+    },
+    {
+      "donor": "Blade 08 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2907791599489966e-05,
+      "min_tip_projection_mm": 0.16019740025593493,
+      "median_tip_projection_mm": 0.5301183380485552,
+      "max_tip_projection_mm": 1.1510066152909642,
+      "upper_vein_p50_p100_mm": [
+        0.03199443034827709,
+        0.03201866149902344
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022495558485388756,
+        0.022868316620588303
+      ],
+      "hash_of_deformed_blade": "1272294544ad4e2ceed77da527ac8bcf64a22c8fe7d73be6d69c8ea9bfdd7f56"
+    },
+    {
+      "donor": "Blade 09 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3260419534603313e-05,
+      "min_tip_projection_mm": 0.16019556969200954,
+      "median_tip_projection_mm": 0.5301147911767685,
+      "max_tip_projection_mm": 1.1510067370952173,
+      "upper_vein_p50_p100_mm": [
+        0.03199307434260845,
+        0.03201775252819061
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022494297474622726,
+        0.02380330301821232
+      ],
+      "hash_of_deformed_blade": "20319b63f49889ec2386ead68047d510dd227d43c28d1db7e597f4498708df14"
+    },
+    {
+      "donor": "Blade 10 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4040722828203132e-05,
+      "min_tip_projection_mm": 0.1601979039045674,
+      "median_tip_projection_mm": 0.5301204719480224,
+      "max_tip_projection_mm": 1.1510072283963906,
+      "upper_vein_p50_p100_mm": [
+        0.03199589438736439,
+        0.032020583748817444
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497267462313175,
+        0.025202440097928047
+      ],
+      "hash_of_deformed_blade": "02fb9b3cbd247682bc15230445bae92213e2618041eaf137b098197e203da448"
+    },
+    {
+      "donor": "Blade 11 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.2032685094166123e-05,
+      "min_tip_projection_mm": 0.16019851032629506,
+      "median_tip_projection_mm": 0.5301162534277675,
+      "max_tip_projection_mm": 1.1510072069747372,
+      "upper_vein_p50_p100_mm": [
+        0.0319958571344614,
+        0.03201540559530258
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.022497297264635563,
+        0.022524619475007057
+      ],
+      "hash_of_deformed_blade": "54c3840994194871ed3facc2ea0fdbed3eed3eb6c2645684e0fc4efe1dbd804a"
+    },
+    {
+      "donor": "Blade 12 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3676647997353026e-05,
+      "min_tip_projection_mm": 0.16019843306029236,
+      "median_tip_projection_mm": 0.5301131571481783,
+      "max_tip_projection_mm": 1.1510060381052991,
+      "upper_vein_p50_p100_mm": [
+        0.03199578635394573,
+        0.03201731666922569
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249702624976635,
+        0.022516457363963127
+      ],
+      "hash_of_deformed_blade": "023a43d11334927af6583424234424732d7087e724ea146813015d0fdcbca08a"
+    },
+    {
+      "donor": "Blade 13 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3241773533803755e-05,
+      "min_tip_projection_mm": 0.16019528679703937,
+      "median_tip_projection_mm": 0.5301191588237614,
+      "max_tip_projection_mm": 1.1510072437535264,
+      "upper_vein_p50_p100_mm": [
+        0.03199324011802673,
+        0.032016731798648834
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249505463987589,
+        0.02345675230026245
+      ],
+      "hash_of_deformed_blade": "2c8fb0682b7edf15de72d5e6097c870fa9dee3053b2b861930b76c3ace2c7f44"
+    },
+    {
+      "donor": "Blade 14 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.3798517627120838e-05,
+      "min_tip_projection_mm": 0.16019846619780134,
+      "median_tip_projection_mm": 0.5301158137300469,
+      "max_tip_projection_mm": 1.151006214627996,
+      "upper_vein_p50_p100_mm": [
+        0.031995225697755814,
+        0.03202134370803833
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249660436064005,
+        0.023137256503105164
+      ],
+      "hash_of_deformed_blade": "690327d8fbe2f28be4b5c6dad0df679b41e41c870197936ee2dda7d70fc4c5cc"
+    },
+    {
+      "donor": "Blade 15 • lamina and veins",
+      "frame": 1434,
+      "fibres": 1954,
+      "missing": [],
+      "contact_at_surface": 1954,
+      "verified_edges": 1954,
+      "root_error_max_mm": 1.4055670368836424e-05,
+      "min_tip_projection_mm": 0.160197828581564,
+      "median_tip_projection_mm": 0.5301152946082671,
+      "max_tip_projection_mm": 1.1510068838840062,
+      "upper_vein_p50_p100_mm": [
+        0.03199719078838825,
+        0.032013967633247375
+      ],
+      "lower_vein_p50_p100_mm": [
+        0.02249786537140608,
+        0.022795885801315308
+      ],
+      "hash_of_deformed_blade": "77f3c9fc03d12750255a49de18e6679c9914f962763e23b8f6d50ccceb7951a4"
+    }
+  ],
+  "camera_calibration": [
+    {
+      "camera": "Sprig • through the scales",
+      "frame": 1285,
+      "centre_error_mm": 7.450580596923828e-06,
+      "width_mm": 40.79999892335189
+    },
+    {
+      "camera": "Reach • ahead of the opening margin",
+      "frame": 1294,
+      "centre_error_mm": 4.029517556127894e-05,
+      "width_mm": 124.00000259794038
+    },
+    {
+      "camera": "Underside • lower surface of 06",
+      "frame": 1319,
+      "centre_error_mm": 3.161013638317052e-05,
+      "width_mm": 144.0000029710623
+    },
+    {
+      "camera": "Nap • light along the margin",
+      "frame": 1319,
+      "centre_error_mm": 1.1926748300777466e-05,
+      "width_mm": 24.60000052880705
+    },
+    {
+      "camera": "Lightwell • below the rib",
+      "frame": 1319,
+      "centre_error_mm": 7.679882693323606e-06,
+      "width_mm": 56.99999870792512
+    },
+    {
+      "camera": "Passage • narrow path to earth",
+      "frame": 1447,
+      "centre_error_mm": 3.725290298461914e-05,
+      "width_mm": 303.99999437452874
+    }
+  ],
+  "contacts": 93792,
+  "observations": 93792,
+  "maximum_root_error_mm": 1.474993174303133e-05
+}

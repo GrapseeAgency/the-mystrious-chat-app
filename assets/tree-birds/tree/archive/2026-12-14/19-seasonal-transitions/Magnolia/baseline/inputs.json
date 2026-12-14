@@ -1,0 +1,35 @@
+{
+  "Network": {
+    "camera": "Network",
+    "frame": 1319,
+    "width": 840,
+    "height": 840,
+    "samples": 6,
+    "raw_pixels_SHA256": "8ec897d098ba91a2398f24032a3d7d60b748391f639701b3e3b20a57a7d036e6"
+  },
+  "Twig": {
+    "camera": "Spur",
+    "frame": 1276,
+    "width": 768,
+    "height": 768,
+    "samples": 6,
+    "raw_pixels_SHA256": "2f1b439f1e9958b546cc712ecc21429655d6a4b0f7ab2ffc65f0c3e0370d507b"
+  },
+  "Hem14": {
+    "camera": "Hem",
+    "frame": 5889,
+    "width": 896,
+    "height": 896,
+    "samples": 6,
+    "raw_pixels_SHA256": "cf08ba03104595864a2d2961885be14a91ba92aa55c58ecb45dcb76ee1eb049e"
+  },
+  "Nap": {
+    "camera": "Nap",
+    "frame": 1319,
+    "width": 920,
+    "height": 920,
+    "samples": 8,
+    "note": "New native photograph of the unedited Axil file using only the new camera in memory. No previous .blend saved or replaced.",
+    "raw_pixels_SHA256": "52dc5e8bb912c86123b815c0dac34a6421e68024338200c15d3320836bdfbfc2"
+  }
+}

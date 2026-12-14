@@ -1,0 +1,1178 @@
+[
+  {
+    "cam": "First light \u2022 low",
+    "f": 1222,
+    "label": "Year 2   /   day 78",
+    "hold": 8,
+    "chapter": "young",
+    "original": "Before"
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1249,
+    "label": "Year 2   /   day 105",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1260,
+    "label": "Year 2   /   day 116",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1268,
+    "label": "Year 2   /   day 124",
+    "hold": 2,
+    "chapter": "young",
+    "original": "Flush"
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1276,
+    "label": "Year 2   /   day 132",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1285,
+    "label": "Year 2   /   day 141",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1298,
+    "label": "Year 2   /   day 154",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1314,
+    "label": "Year 2   /   day 170",
+    "hold": 2,
+    "chapter": "young",
+    "original": null
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1326,
+    "label": "Year 2   /   day 182",
+    "hold": 8,
+    "chapter": "young",
+    "original": "YoungStem"
+  },
+  {
+    "cam": "Spur",
+    "f": 1271,
+    "label": "First flush   /   day 127",
+    "hold": 8,
+    "chapter": "flush",
+    "original": "Folds"
+  },
+  {
+    "cam": "Spur",
+    "f": 1273,
+    "label": "First flush   /   day 129",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Spur",
+    "f": 1275,
+    "label": "First flush   /   day 131",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Spur",
+    "f": 1276,
+    "label": "First flush   /   day 132",
+    "hold": 8,
+    "chapter": "flush",
+    "original": "Twig"
+  },
+  {
+    "cam": "Spur",
+    "f": 1279,
+    "label": "First flush   /   day 135",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Spur",
+    "f": 1281,
+    "label": "First flush   /   day 137",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Spur",
+    "f": 1283,
+    "label": "First flush   /   day 139",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Sprig",
+    "f": 1284,
+    "label": "New growth   /   day 140",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Sprig",
+    "f": 1285,
+    "label": "New growth   /   day 141",
+    "hold": 8,
+    "chapter": "flush",
+    "original": "Sprig"
+  },
+  {
+    "cam": "Sprig",
+    "f": 1286,
+    "label": "New growth   /   day 142",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Sprig",
+    "f": 1287,
+    "label": "New growth   /   day 143",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Sprig",
+    "f": 1288,
+    "label": "New growth   /   day 144",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Reach",
+    "f": 1289,
+    "label": "The blade lengthens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Reach",
+    "f": 1290,
+    "label": "The blade lengthens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Reach",
+    "f": 1292,
+    "label": "The blade lengthens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Reach",
+    "f": 1294,
+    "label": "The blade lengthens",
+    "hold": 8,
+    "chapter": "flush",
+    "original": "Reach"
+  },
+  {
+    "cam": "Reach",
+    "f": 1296,
+    "label": "The blade lengthens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Above",
+    "f": 1298,
+    "label": "The shoot opens",
+    "hold": 7,
+    "chapter": "flush",
+    "original": "Rush"
+  },
+  {
+    "cam": "Above",
+    "f": 1303,
+    "label": "The shoot opens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Above",
+    "f": 1310,
+    "label": "The shoot opens",
+    "hold": 3,
+    "chapter": "flush",
+    "original": null
+  },
+  {
+    "cam": "Above",
+    "f": 1319,
+    "label": "The shoot opens",
+    "hold": 7,
+    "chapter": "flush",
+    "original": "Upper"
+  },
+  {
+    "cam": "Pinnate",
+    "f": 1319,
+    "label": "A single leaf    /   day 175",
+    "hold": 10,
+    "chapter": "leaf",
+    "original": "Pinnate"
+  },
+  {
+    "cam": "Network",
+    "f": 1319,
+    "label": "Along the upper face",
+    "hold": 12,
+    "chapter": "leaf",
+    "original": "Network"
+  },
+  {
+    "cam": "Underside",
+    "f": 1319,
+    "label": "The same leaf from below",
+    "hold": 11,
+    "chapter": "leaf",
+    "original": "Under"
+  },
+  {
+    "cam": "Lightwell",
+    "f": 1319,
+    "label": "The underside in light",
+    "hold": 12,
+    "chapter": "leaf",
+    "original": "Back"
+  },
+  {
+    "cam": "Nap",
+    "f": 1319,
+    "label": "Down on the margin",
+    "hold": 16,
+    "chapter": "leaf",
+    "original": "Nap"
+  },
+  {
+    "cam": "Underside",
+    "f": 1334,
+    "label": "One leaf    /   day 190",
+    "hold": 4,
+    "chapter": "leaf",
+    "original": null
+  },
+  {
+    "cam": "Underside",
+    "f": 1351,
+    "label": "One leaf    /   day 207",
+    "hold": 4,
+    "chapter": "leaf",
+    "original": null
+  },
+  {
+    "cam": "Underside",
+    "f": 1374,
+    "label": "One leaf    /   day 230",
+    "hold": 4,
+    "chapter": "leaf",
+    "original": null
+  },
+  {
+    "cam": "Underside",
+    "f": 1390,
+    "label": "One leaf    /   day 246",
+    "hold": 8,
+    "chapter": "leaf",
+    "original": "LateUnder"
+  },
+  {
+    "cam": "Underside",
+    "f": 1406,
+    "label": "One leaf    /   day 262",
+    "hold": 4,
+    "chapter": "leaf",
+    "original": null
+  },
+  {
+    "cam": "Underside",
+    "f": 1425,
+    "label": "One leaf    /   day 281",
+    "hold": 4,
+    "chapter": "leaf",
+    "original": null
+  },
+  {
+    "cam": "Underside",
+    "f": 1434,
+    "label": "One leaf    /   day 290",
+    "hold": 8,
+    "chapter": "leaf",
+    "original": "AutumnUnder"
+  },
+  {
+    "cam": "Pinnate",
+    "f": 1434,
+    "label": "The upper face   /   day 290",
+    "hold": 9,
+    "chapter": "leaf",
+    "original": "Copper"
+  },
+  {
+    "cam": "Passage",
+    "f": 1442,
+    "label": "A neighbouring leaf falls",
+    "hold": 8,
+    "chapter": "air",
+    "original": "Flight1442"
+  },
+  {
+    "cam": "Passage",
+    "f": 1444,
+    "label": "A neighbouring leaf falls",
+    "hold": 3,
+    "chapter": "air",
+    "original": "Flight1444"
+  },
+  {
+    "cam": "Passage",
+    "f": 1446,
+    "label": "A neighbouring leaf falls",
+    "hold": 3,
+    "chapter": "air",
+    "original": "Flight1446"
+  },
+  {
+    "cam": "Passage",
+    "f": 1447,
+    "label": "A neighbouring leaf falls",
+    "hold": 8,
+    "chapter": "air",
+    "original": "Flight1447"
+  },
+  {
+    "cam": "Passage",
+    "f": 1449,
+    "label": "A neighbouring leaf falls",
+    "hold": 3,
+    "chapter": "air",
+    "original": "Flight1449"
+  },
+  {
+    "cam": "Passage",
+    "f": 1452,
+    "label": "A neighbouring leaf falls",
+    "hold": 8,
+    "chapter": "air",
+    "original": "Flight1452"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1450,
+    "label": "Back to our leaf",
+    "hold": 9,
+    "chapter": "drift",
+    "original": "Drift1450"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1450.75,
+    "label": "Back to our leaf",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1451,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1451.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1452,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1452.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1453,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": "Drift1453"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1453.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1454,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1454.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1455,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": "Drift1455"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1455.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1456,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1456.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1457,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": "Drift1457"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1457.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1458,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1458.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1459,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": "Drift1459"
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1459.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1460,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1460.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1461,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1461.5,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1462,
+    "label": "From branch to ground",
+    "hold": 2,
+    "chapter": "drift",
+    "original": null
+  },
+  {
+    "cam": "Drift \u2022 station 06",
+    "f": 1463,
+    "label": "From branch to ground",
+    "hold": 9,
+    "chapter": "drift",
+    "original": "Drift1463"
+  },
+  {
+    "cam": "Amber",
+    "f": 1326,
+    "label": "At another leaf base",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "NewLeaf"
+  },
+  {
+    "cam": "Amber",
+    "f": 1366,
+    "label": "At another leaf base",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1397,
+    "label": "At another leaf base",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1424,
+    "label": "At another leaf base",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "Swelling"
+  },
+  {
+    "cam": "Silvery",
+    "f": 1440,
+    "label": "At another leaf base",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1459,
+    "label": "At another leaf base",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1465.32,
+    "label": "The stalk parts",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1465.8,
+    "label": "The stalk parts",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1466.0,
+    "label": "The stalk parts",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1466.319702,
+    "label": "The stalk parts",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "Aside"
+  },
+  {
+    "cam": "Amber",
+    "f": 1466.5,
+    "label": "The stalk parts",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1468,
+    "label": "The closing scar",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1473,
+    "label": "The closing scar",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "Bared"
+  },
+  {
+    "cam": "Amber",
+    "f": 1481,
+    "label": "The closing scar",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Amber",
+    "f": 1509,
+    "label": "The closing scar",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "WinterNode"
+  },
+  {
+    "cam": "Silvery",
+    "f": 1544,
+    "label": "On the same twig",
+    "hold": 9,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1579,
+    "label": "On the same twig",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1593,
+    "label": "Next spring",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1602,
+    "label": "Next spring",
+    "hold": 3,
+    "chapter": "seat",
+    "original": null
+  },
+  {
+    "cam": "Silvery",
+    "f": 1610,
+    "label": "Next spring",
+    "hold": 9,
+    "chapter": "seat",
+    "original": "NewBud"
+  },
+  {
+    "cam": "First light \u2022 low",
+    "f": 1509,
+    "label": "Winter   /   year 2",
+    "hold": 7,
+    "chapter": "years",
+    "original": "YoungRest"
+  },
+  {
+    "cam": "Ledger",
+    "f": 1326,
+    "label": "Summer   /   year 2",
+    "hold": 9,
+    "chapter": "years",
+    "original": "Age2"
+  },
+  {
+    "cam": "Ledger",
+    "f": 1691,
+    "label": "Summer   /   year 3",
+    "hold": 9,
+    "chapter": "years",
+    "original": "Age3"
+  },
+  {
+    "cam": "Ledger",
+    "f": 2056,
+    "label": "Summer   /   year 4",
+    "hold": 9,
+    "chapter": "years",
+    "original": "Age4"
+  },
+  {
+    "cam": "Heel",
+    "f": 3334,
+    "label": "The low fork   /   year 7",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Fork7"
+  },
+  {
+    "cam": "Heel",
+    "f": 4064,
+    "label": "The low fork   /   year 9",
+    "hold": 3,
+    "chapter": "fork",
+    "original": null
+  },
+  {
+    "cam": "Heel",
+    "f": 4429,
+    "label": "The low fork   /   year 10",
+    "hold": 3,
+    "chapter": "fork",
+    "original": null
+  },
+  {
+    "cam": "Hem",
+    "f": 4429,
+    "label": "Closer   /   year 10",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Hem10"
+  },
+  {
+    "cam": "Heel",
+    "f": 5159,
+    "label": "The low fork   /   year 12",
+    "hold": 3,
+    "chapter": "fork",
+    "original": null
+  },
+  {
+    "cam": "Heel",
+    "f": 5889,
+    "label": "The low fork   /   year 14",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Fork14"
+  },
+  {
+    "cam": "Hem",
+    "f": 5889,
+    "label": "Closer   /   year 14",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Hem14"
+  },
+  {
+    "cam": "Heel",
+    "f": 7349,
+    "label": "The low fork   /   year 18",
+    "hold": 3,
+    "chapter": "fork",
+    "original": null
+  },
+  {
+    "cam": "Heel",
+    "f": 8809,
+    "label": "The low fork   /   year 22",
+    "hold": 3,
+    "chapter": "fork",
+    "original": null
+  },
+  {
+    "cam": "Heel",
+    "f": 9904,
+    "label": "The low fork   /   year 25",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Fork25"
+  },
+  {
+    "cam": "Hem",
+    "f": 9904,
+    "label": "Closer   /   year 25",
+    "hold": 7,
+    "chapter": "fork",
+    "original": "Hem25"
+  },
+  {
+    "cam": "Years",
+    "f": 2682,
+    "label": "Spring   /   year 6",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "FirstBloom"
+  },
+  {
+    "cam": "Years",
+    "f": 3412,
+    "label": "Spring   /   year 8",
+    "hold": 4,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 4507,
+    "label": "Spring   /   year 11",
+    "hold": 4,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 5602,
+    "label": "Spring   /   year 14",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "Young"
+  },
+  {
+    "cam": "Years",
+    "f": 6697,
+    "label": "Spring   /   year 17",
+    "hold": 4,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 8157,
+    "label": "Spring   /   year 21",
+    "hold": 4,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9617,
+    "label": "Spring   /   year 25",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "Bloom"
+  },
+  {
+    "cam": "Silk",
+    "f": 458,
+    "label": "Winter flower bud",
+    "hold": 9,
+    "chapter": "flower",
+    "original": "Case"
+  },
+  {
+    "cam": "April",
+    "f": 465,
+    "label": "One cup opens",
+    "hold": 8,
+    "chapter": "flower",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 470,
+    "label": "One cup opens",
+    "hold": 3,
+    "chapter": "flower",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 474,
+    "label": "One cup opens",
+    "hold": 3,
+    "chapter": "flower",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 478,
+    "label": "One cup opens",
+    "hold": 3,
+    "chapter": "flower",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 482,
+    "label": "One cup opens",
+    "hold": 8,
+    "chapter": "flower",
+    "original": "Cup"
+  },
+  {
+    "cam": "Honey",
+    "f": 485,
+    "label": "Inside the flower",
+    "hold": 8,
+    "chapter": "flower",
+    "original": "Heart"
+  },
+  {
+    "cam": "April",
+    "f": 485,
+    "label": "Tepals attached  /  9",
+    "hold": 6,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 486,
+    "label": "Tepals attached  /  9",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 486.5,
+    "label": "Tepals attached  /  8",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 487,
+    "label": "Tepals attached  /  6",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 488,
+    "label": "Tepals attached  /  6",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 489,
+    "label": "Tepals attached  /  3",
+    "hold": 6,
+    "chapter": "fall",
+    "original": "Few"
+  },
+  {
+    "cam": "April",
+    "f": 489.5,
+    "label": "Tepals attached  /  2",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 490,
+    "label": "Tepals attached  /  1",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 490.5,
+    "label": "Tepals attached  /  0",
+    "hold": 2,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "April",
+    "f": 491,
+    "label": "Tepals attached  /  0",
+    "hold": 6,
+    "chapter": "fall",
+    "original": null
+  },
+  {
+    "cam": "Hearth",
+    "f": 9633,
+    "label": "At the base",
+    "hold": 9,
+    "chapter": "litter",
+    "original": "Ground"
+  },
+  {
+    "cam": "Years",
+    "f": 9637,
+    "label": "Year 25   /   day 98",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9660,
+    "label": "Year 25   /   day 121",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9686,
+    "label": "Year 25   /   day 147",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9721,
+    "label": "Year 25   /   day 182",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "Summer"
+  },
+  {
+    "cam": "Years",
+    "f": 9764,
+    "label": "Year 25   /   day 225",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9805,
+    "label": "Year 25   /   day 266",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9823,
+    "label": "Year 25   /   day 284",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9830,
+    "label": "Year 25   /   day 291",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "Fall"
+  },
+  {
+    "cam": "Years",
+    "f": 9841,
+    "label": "Year 25   /   day 302",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9853,
+    "label": "Year 25   /   day 314",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9875,
+    "label": "Year 25   /   day 336",
+    "hold": 3,
+    "chapter": "crown",
+    "original": null
+  },
+  {
+    "cam": "Years",
+    "f": 9904,
+    "label": "Year 25   /   day 365",
+    "hold": 9,
+    "chapter": "crown",
+    "original": "Winter"
+  }
+]

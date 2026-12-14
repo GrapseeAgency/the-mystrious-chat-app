@@ -1,0 +1,110 @@
+{
+  "scope": "Three poses for 16 donors: tested every tapered strip at most once per donor-date using native triangles. Re-seat only the few attachments lacking a visible intersection on one or more of the 48 donor-frames. Lengths are donor millimetres before scaling.",
+  "dates": [
+    1285,
+    1319,
+    1434
+  ],
+  "observations": 93792,
+  "modified_fibres": 6,
+  "missing_before": 112,
+  "missing_after": 0,
+  "corrections": [
+    {
+      "fibre": 330,
+      "old": [
+        753.0,
+        77.0,
+        0.8723069429397583
+      ],
+      "new": [
+        754,
+        2478,
+        0.3507181461423322
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 12,
+      "movement_in_reference_mm": 1.0165170009013749
+    },
+    {
+      "fibre": 685,
+      "old": [
+        791.0,
+        792.0,
+        0.9255854487419128
+      ],
+      "new": [
+        2531,
+        2532,
+        0.705801563263503
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 27,
+      "movement_in_reference_mm": 0.3154614572678743
+    },
+    {
+      "fibre": 958,
+      "old": [
+        62.0,
+        709.0,
+        0.3841647505760193
+      ],
+      "new": [
+        669,
+        2367,
+        0.1962573612065168
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 1,
+      "movement_in_reference_mm": 4.737817087290729
+    },
+    {
+      "fibre": 1030,
+      "old": [
+        672.0,
+        62.0,
+        0.27201271057128906
+      ],
+      "new": [
+        2366,
+        2367,
+        0.666618005155842
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 33,
+      "movement_in_reference_mm": 5.058971524428104
+    },
+    {
+      "fibre": 1249,
+      "old": [
+        748.0,
+        749.0,
+        0.4534943997859955
+      ],
+      "new": [
+        708,
+        2473,
+        0.86
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 20,
+      "movement_in_reference_mm": 2.6941270771817085
+    },
+    {
+      "fibre": 1675,
+      "old": [
+        752.0,
+        753.0,
+        0.19875074923038483
+      ],
+      "new": [
+        2476,
+        2477,
+        0.86
+      ],
+      "old_adjoining_faces": 1,
+      "prior_misses": 19,
+      "movement_in_reference_mm": 1.4367789132782014
+    }
+  ]
+}
