@@ -1,0 +1,137 @@
+{
+  "matched_views": [
+    {
+      "earlier": "proof/Earlier-AH-2561.png",
+      "earlier_png_sha256": "e0d52931c1db33b3e894da2e9377d38279618f515aee904aaa3067ad69988f7e",
+      "current": "proof/Study-AH-2561.png",
+      "current_png_sha256": "7053e79e7843db498d582e14e77a1da8a447484a56344171a9f8a0a750f560cd",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2561,
+      "camera": "AH"
+    },
+    {
+      "earlier": "proof/Earlier-AH-2596.png",
+      "earlier_png_sha256": "044a6923593c0e6e42a42a1d683fa9ce2d8561e167f3b430d6ef11ad38adf4a9",
+      "current": "proof/Study-AH-2596.png",
+      "current_png_sha256": "8f84a888d823d32e184f32d9577400e10564dfd3ebdd6e6e4fff7c2865f3efa2",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2596,
+      "camera": "AH"
+    },
+    {
+      "earlier": "proof/Earlier-AD-2671.png",
+      "earlier_png_sha256": "bdb223dbfc2263c5e87d54d34ba728b4d08a2ef07a4d60cc1f8044f75bcedd35",
+      "current": "proof/Study-AD-2671.png",
+      "current_png_sha256": "0f52f6ca7e7e0238e0d11982b307746e96429b52daf174148f1e9c8ab07cabad",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2671,
+      "camera": "AD"
+    },
+    {
+      "earlier": "proof/Earlier-AE-2720.png",
+      "earlier_png_sha256": "d2f62b2fc0540856653be7397e81bf799bf7e0d5bbae8aa70d59f4009d676027",
+      "current": "proof/Study-AE-2720.png",
+      "current_png_sha256": "38517a768b9542d23261b70e971c5d6b0c3ef3fc6d3ee1e3d4a8fea3af8e1da2",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2720,
+      "camera": "AE"
+    },
+    {
+      "earlier": "proof/Earlier-AG-2486.png",
+      "earlier_png_sha256": "d82b62373cc263804a37de0fdac18c681f262352a7319a24ccb6afe090036fef",
+      "current": "proof/Study-AG-2486.png",
+      "current_png_sha256": "34578b33fe97d9e5770189d9966f65fce4f62d3682c37d3a2334711ed22619b5",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2486,
+      "camera": "AG"
+    },
+    {
+      "earlier": "proof/Earlier-AI-2546.png",
+      "earlier_png_sha256": "c9945bcb7a95d96863a07e66b4d124deba23b8f3e62a9ddabe2f4ecfb8188780",
+      "current": "proof/Study-AI-2546.png",
+      "current_png_sha256": "8c44af2980c1a0d5bc92b52fdf40215e3680e93ce2181279d2f1218f5a98c078",
+      "max_matrix_difference": 0.0,
+      "matched": {
+        "frame": true,
+        "camera": true,
+        "width": true,
+        "height": true,
+        "projection": true,
+        "focus": true,
+        "aperture": true,
+        "lens": true,
+        "sensor": true,
+        "samples": true,
+        "exposure": true
+      },
+      "frame": 2546,
+      "camera": "AI"
+    }
+  ],
+  "method": "Used byte-identical published First Green stills and original sightlines on the left. Re-opened the new master and rendered each pose with those retained cameras on the right. Frame, lens, exposure and sample counts are in the sightlines reports."
+}

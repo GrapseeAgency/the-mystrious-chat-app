@@ -1,0 +1,49 @@
+{
+  "repository": "GrapseeAgency/the-mystrious-chat-app",
+  "main_commit": "c4071cea0ba63260de63aff84a58130097e63391",
+  "source_directory": "assets/tree-birds/tree/archive/2026-12-14/16-restored-proof/Maple",
+  "manifest_sha256": "1b66906eb196d28c95f14f77d8d1869369fc6095a2739bf93368efea573c1cf6",
+  "checked_files": 136,
+  "file": "Maple-First-Green.blend",
+  "sha256": "6c2b50dff3ea0b6ea130e0942e434aa3840f21e2fc12de4acb335b43b7dfad0c",
+  "blob": "33bbb9e445e93cf28031abbe69748085687e9531",
+  "bytes": 103098738,
+  "controls": {
+    "Earlier-AG-2486.png": {
+      "original": "proof/Study-AG-2486.png",
+      "sha256": "d82b62373cc263804a37de0fdac18c681f262352a7319a24ccb6afe090036fef",
+      "frame": 2486,
+      "camera": "AG"
+    },
+    "Earlier-AI-2546.png": {
+      "original": "proof/Study-AI-2546.png",
+      "sha256": "c9945bcb7a95d96863a07e66b4d124deba23b8f3e62a9ddabe2f4ecfb8188780",
+      "frame": 2546,
+      "camera": "AI"
+    },
+    "Earlier-AH-2561.png": {
+      "original": "proof/Study-AH-2561.png",
+      "sha256": "e0d52931c1db33b3e894da2e9377d38279618f515aee904aaa3067ad69988f7e",
+      "frame": 2561,
+      "camera": "AH"
+    },
+    "Earlier-AH-2596.png": {
+      "original": "proof/Study-AH-2596.png",
+      "sha256": "044a6923593c0e6e42a42a1d683fa9ce2d8561e167f3b430d6ef11ad38adf4a9",
+      "frame": 2596,
+      "camera": "AH"
+    },
+    "Earlier-AD-2671.png": {
+      "original": "proof/Study-AD-2671.png",
+      "sha256": "bdb223dbfc2263c5e87d54d34ba728b4d08a2ef07a4d60cc1f8044f75bcedd35",
+      "frame": 2671,
+      "camera": "AD"
+    },
+    "Earlier-AE-2720.png": {
+      "original": "proof/Study-AE-2720.png",
+      "sha256": "d2f62b2fc0540856653be7397e81bf799bf7e0d5bbae8aa70d59f4009d676027",
+      "frame": 2720,
+      "camera": "AE"
+    }
+  }
+}

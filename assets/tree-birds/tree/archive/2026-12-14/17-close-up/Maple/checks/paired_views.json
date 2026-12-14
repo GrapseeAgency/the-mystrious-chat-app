@@ -1,0 +1,456 @@
+{
+  "metadata": {
+    "codec_name": "h264",
+    "width": 936,
+    "height": 1664,
+    "avg_frame_rate": "24/1",
+    "duration": "42.000000",
+    "nb_frames": "1008"
+  },
+  "movie_sha256": "6a23b7300ec9b66fbaad916aa8588d236815b84d5d8f9db3fc102c12b8ced61c",
+  "duration_per_pair_seconds": 2,
+  "pages": [
+    {
+      "time_seconds": 0,
+      "title": "A leader rises",
+      "caption": "Two side shoots flank a slender stem.",
+      "upper": {
+        "subject": "Seedling",
+        "camera": "F",
+        "frame": 1,
+        "path": "proof/Maple-0001.png",
+        "sha256": "82e982a5afcf6a8efac0064a4fe76efe91b9791668747f2832190d2d6ad7f158"
+      },
+      "lower": {
+        "subject": "Young tree",
+        "camera": "F",
+        "frame": 760,
+        "path": "proof/Maple-0760.png",
+        "sha256": "67b96a8f996c66feb9cd8781893880d67e68511aea6b7df005c1790e6ac177e1"
+      },
+      "plate_sha256": "032f6732ee9dbacda1a8d3e1260fcc276b3519635c252e4435aa7c6735084ab5",
+      "decoded_middle_frame_ssim": 0.996818
+    },
+    {
+      "time_seconds": 2,
+      "title": "The first fork",
+      "caption": "A thin branch meets the young trunk.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 1260,
+        "path": "proof/Maple-1260.png",
+        "sha256": "44ec0c08bce91f1d1531d9612a89d2162cc17aec63b3d49e0c53e1ee1232f7b2"
+      },
+      "lower": {
+        "subject": "Fork",
+        "camera": "V",
+        "frame": 1260,
+        "path": "proof/Study-V-1260.png",
+        "sha256": "331a0b9f31b591d2c8c97d01b0df70e8948fdb0f06fcd06081e3a37cd3d339c7"
+      },
+      "plate_sha256": "dcae9ec3b4d37b1144a0021db1050bc6132ec8619e0067b318980334f04ccbc2",
+      "decoded_middle_frame_ssim": 0.996848
+    },
+    {
+      "time_seconds": 4,
+      "title": "Wood fills the fork",
+      "caption": "Its base broadens with the trunk.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 1801,
+        "path": "proof/Maple-1801.png",
+        "sha256": "327bd86ca4030bfce5a16883fdc20559883a42975fccf52890fdb97f50b3b219"
+      },
+      "lower": {
+        "subject": "Fork",
+        "camera": "V",
+        "frame": 1801,
+        "path": "proof/Study-V-1801.png",
+        "sha256": "ae33024a6971cc6e217baa076293b3766a6f91f97eb62f9ae401fcae4eedfe96"
+      },
+      "plate_sha256": "7239ef8af80be283ac5ac75ea51433bf68d9cbdbb18f9f08fef99a08c3780dd9",
+      "decoded_middle_frame_ssim": 0.996624
+    },
+    {
+      "time_seconds": 6,
+      "title": "Before the canopy",
+      "caption": "Look below the twig for a tiny red flower.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2486,
+        "path": "proof/Maple-2486.png",
+        "sha256": "8f2f37caed0336936b0616f64b0407904fdc95401bde6cc00bae48a88b8566cb"
+      },
+      "lower": {
+        "subject": "Flower",
+        "camera": "AG",
+        "frame": 2479,
+        "path": "proof/Study-AG-2479.png",
+        "sha256": "2978762b7fa9dc70cb5417269265a9a2b18257614152facdfb0ec9ec8259f8e9"
+      },
+      "plate_sha256": "a947b020ce730ea67b9b5e17f50599e838222fb2e8cfda81c564b0275ef66752",
+      "decoded_middle_frame_ssim": 0.997749
+    },
+    {
+      "time_seconds": 8,
+      "title": "A flower opens",
+      "caption": "Pale petals sit between the red sepals.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2486,
+        "path": "proof/Maple-2486.png",
+        "sha256": "8f2f37caed0336936b0616f64b0407904fdc95401bde6cc00bae48a88b8566cb"
+      },
+      "lower": {
+        "subject": "Flower",
+        "camera": "AL",
+        "frame": 2486,
+        "path": "proof/Study-AL-2486.png",
+        "sha256": "452c7036ba0f5bec6903eb875cfc51398175389e04c19570536436de60ecf449"
+      },
+      "plate_sha256": "a91625a1a6c0212068a8f22513547a0abf55ab526b120463e7fc399abde21326",
+      "decoded_middle_frame_ssim": 0.997299
+    },
+    {
+      "time_seconds": 10,
+      "title": "The sepals turn back",
+      "caption": "The centre darkens as the flower ages.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2486,
+        "path": "proof/Maple-2486.png",
+        "sha256": "8f2f37caed0336936b0616f64b0407904fdc95401bde6cc00bae48a88b8566cb"
+      },
+      "lower": {
+        "subject": "Flower",
+        "camera": "AG",
+        "frame": 2495,
+        "path": "proof/Study-AG-2495.png",
+        "sha256": "642d4ca5d44eb8cc617614ff1e0ca32c057042747b9a7b27a3fe63914c6ec46c"
+      },
+      "plate_sha256": "7c9ed43c477d59204626fac63980d654639dc7380fd787939e8fd059d6e10ad8",
+      "decoded_middle_frame_ssim": 0.997298
+    },
+    {
+      "time_seconds": 12,
+      "title": "The first keys",
+      "caption": "Paired wings form under the leaves.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2546,
+        "path": "proof/Maple-2546.png",
+        "sha256": "e27598a735a035b5011bc4dbb80d69fcad9af29f1124d64b035e468c6e8e3a0c"
+      },
+      "lower": {
+        "subject": "Fruit",
+        "camera": "O",
+        "frame": 2522,
+        "path": "proof/Study-O-2522.png",
+        "sha256": "dd92cfdec4d7f2d7c50c91445c35b8e708fbb4bf6223b68a83475b8e05c70c7b"
+      },
+      "plate_sha256": "e7565012885e8f90255b49930487e8442a67eab2c4c0263e005255e3e40f4456",
+      "decoded_middle_frame_ssim": 0.996753
+    },
+    {
+      "time_seconds": 14,
+      "title": "The older wood",
+      "caption": "Fine pale rims catch light across the bark.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2546,
+        "path": "proof/Maple-2546.png",
+        "sha256": "e27598a735a035b5011bc4dbb80d69fcad9af29f1124d64b035e468c6e8e3a0c"
+      },
+      "lower": {
+        "subject": "Bark",
+        "camera": "AM",
+        "frame": 2546,
+        "path": "proof/Study-AM-2546.png",
+        "sha256": "9ab0f14ac0a847a6da183d2e1cae8affb7135f03d76876cbf31350c39fead5db"
+      },
+      "plate_sha256": "60d803ec1a7c2b44880c303ee5e49284936858f053f239de8a0c403d11dcb9db",
+      "decoded_middle_frame_ssim": 0.996788
+    },
+    {
+      "time_seconds": 16,
+      "title": "Wings in the shade",
+      "caption": "Each wing now extends past its seed.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2546,
+        "path": "proof/Maple-2546.png",
+        "sha256": "e27598a735a035b5011bc4dbb80d69fcad9af29f1124d64b035e468c6e8e3a0c"
+      },
+      "lower": {
+        "subject": "Fruit",
+        "camera": "O",
+        "frame": 2561,
+        "path": "proof/Study-O-2561.png",
+        "sha256": "5bfe617837cf416a354fecddf435edfc8f12fcde20b4d50ffb1692f609e8edc4"
+      },
+      "plate_sha256": "299b97e271385fc2b181d854d530949468446090e31519a0aa92928b944874c7",
+      "decoded_middle_frame_ssim": 0.996745
+    },
+    {
+      "time_seconds": 18,
+      "title": "A leaf in summer",
+      "caption": "Follow this point on the twig into spring.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2546,
+        "path": "proof/Maple-2546.png",
+        "sha256": "e27598a735a035b5011bc4dbb80d69fcad9af29f1124d64b035e468c6e8e3a0c"
+      },
+      "lower": {
+        "subject": "Leaf site",
+        "camera": "AH",
+        "frame": 2561,
+        "path": "proof/Study-AH-2561.png",
+        "sha256": "7053e79e7843db498d582e14e77a1da8a447484a56344171a9f8a0a750f560cd"
+      },
+      "plate_sha256": "0ef91783eaae152640f145503ba6ae6675ab3911129fe14908e924e816fab0a8",
+      "decoded_middle_frame_ssim": 0.996823
+    },
+    {
+      "time_seconds": 20,
+      "title": "Autumn colour",
+      "caption": "The same leaf turns amber.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2596,
+        "path": "proof/Maple-2596.png",
+        "sha256": "8ef679ffae5e8e0f145dae93578c83ba34ae45d6834aed7a1aa8269915a42e56"
+      },
+      "lower": {
+        "subject": "Leaf site",
+        "camera": "AH",
+        "frame": 2596,
+        "path": "proof/Study-AH-2596.png",
+        "sha256": "8f84a888d823d32e184f32d9577400e10564dfd3ebdd6e6e4fff7c2865f3efa2"
+      },
+      "plate_sha256": "5c19b0616950d4fd5479420d8ed9926e6e67d9958aba9e9c61ec67e3b20a0bf9",
+      "decoded_middle_frame_ssim": 0.996911
+    },
+    {
+      "time_seconds": 22,
+      "title": "A closer look",
+      "caption": "Fine teeth break up the edge of each lobe.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2596,
+        "path": "proof/Maple-2596.png",
+        "sha256": "8ef679ffae5e8e0f145dae93578c83ba34ae45d6834aed7a1aa8269915a42e56"
+      },
+      "lower": {
+        "subject": "Leaf edge",
+        "camera": "AJ",
+        "frame": 2596,
+        "path": "proof/Study-AJ-2596.png",
+        "sha256": "ce6ac3378f3d046b768bea194df977130122f299b3f9f36af8d2ac14dce1a461"
+      },
+      "plate_sha256": "fc304adb150f61b6b4bdc93fd8f92150263a36e0e52447f5a08f4910d0a12b4b",
+      "decoded_middle_frame_ssim": 0.996946
+    },
+    {
+      "time_seconds": 24,
+      "title": "The last fans",
+      "caption": "Gaps open in the crown as leaves fall.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2596,
+        "path": "proof/Maple-2596.png",
+        "sha256": "8ef679ffae5e8e0f145dae93578c83ba34ae45d6834aed7a1aa8269915a42e56"
+      },
+      "lower": {
+        "subject": "Leaf site",
+        "camera": "AH",
+        "frame": 2606,
+        "path": "proof/Study-AH-2606.png",
+        "sha256": "9a20725134cb87ab854f8bf21abdd7ac31a43c78c35fdb108d0c7070b4ff6915"
+      },
+      "plate_sha256": "be1decb4ae09ddc06830eec999f64a1d6b0d6bf42074dcd4074fc4d3d1efb454",
+      "decoded_middle_frame_ssim": 0.996912
+    },
+    {
+      "time_seconds": 26,
+      "title": "Bare wood",
+      "caption": "A small bud remains on the twig.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2645,
+        "path": "proof/Maple-2645.png",
+        "sha256": "9144e5c501f36b981cd859bfeff892a338b7dc6c12d2488fe7cf8b626c773bbc"
+      },
+      "lower": {
+        "subject": "Leaf site",
+        "camera": "AH",
+        "frame": 2645,
+        "path": "proof/Study-AH-2645.png",
+        "sha256": "a98de0f654c6f7d48a304fa0b7ab37498850bf52badaf49b22c3317204966ac1"
+      },
+      "plate_sha256": "3fa34062a477ebb0d966070486e59c0b98696e43a4fa4b66a50965596ba68a43",
+      "decoded_middle_frame_ssim": 0.996869
+    },
+    {
+      "time_seconds": 28,
+      "title": "Between two scales",
+      "caption": "A closer look at the bud on that twig.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2670,
+        "path": "proof/Maple-2670.png",
+        "sha256": "700aa430bf23fa55f09882e4f9fa18bfe3abd14a87755c268ef8f15679e17c5e"
+      },
+      "lower": {
+        "subject": "Bud",
+        "camera": "AD",
+        "frame": 2657,
+        "path": "proof/Study-AD-2657.png",
+        "sha256": "dc7ae732c315cda02df0fefef4425ea3204e2299b898baed0f4f153b065ec346"
+      },
+      "plate_sha256": "72b14c9d6f74ccfec51b25466ad2ca772de2270badf3dc1826ea6cad0b41d693",
+      "decoded_middle_frame_ssim": 0.996979
+    },
+    {
+      "time_seconds": 30,
+      "title": "A folded blade",
+      "caption": "The new leaf opens along the ribs.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2670,
+        "path": "proof/Maple-2670.png",
+        "sha256": "700aa430bf23fa55f09882e4f9fa18bfe3abd14a87755c268ef8f15679e17c5e"
+      },
+      "lower": {
+        "subject": "Leaf",
+        "camera": "AD",
+        "frame": 2666,
+        "path": "proof/Study-AD-2666.png",
+        "sha256": "d6cdbbc9710d471f8106dec237cd78563b64c76df7b61cd17b2a64ffd975a4c5"
+      },
+      "plate_sha256": "0ab84d4d287909a2c7933cb808b34211cf132d38606e6d339b9712b79ff58faf",
+      "decoded_middle_frame_ssim": 0.99697
+    },
+    {
+      "time_seconds": 32,
+      "title": "A new palm",
+      "caption": "The lobes of this spring’s leaf part.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2670,
+        "path": "proof/Maple-2670.png",
+        "sha256": "700aa430bf23fa55f09882e4f9fa18bfe3abd14a87755c268ef8f15679e17c5e"
+      },
+      "lower": {
+        "subject": "Leaf",
+        "camera": "AD",
+        "frame": 2671,
+        "path": "proof/Study-AD-2671.png",
+        "sha256": "0f52f6ca7e7e0238e0d11982b307746e96429b52daf174148f1e9c8ab07cabad"
+      },
+      "plate_sha256": "faa531ef4788b7c758706d4340e22a4c25d3965634a74def6c35c6dafe9c404f",
+      "decoded_middle_frame_ssim": 0.997
+    },
+    {
+      "time_seconds": 34,
+      "title": "A growing tip",
+      "caption": "Watch the twig on the right.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2727,
+        "path": "proof/Maple-2727.png",
+        "sha256": "d8b2f4acdb10917e038b02d4fa6396e6d7269daf995784b3a0948f9a2e79b9d1"
+      },
+      "lower": {
+        "subject": "Shoot",
+        "camera": "AE",
+        "frame": 2680,
+        "path": "proof/Study-AE-2680.png",
+        "sha256": "1ae746d728ef03e92868452bccd4fe5307bdf0989e8178f7f287d9e981c44e75"
+      },
+      "plate_sha256": "860c29d5a5bcdc3fb7483965105cfdc55e469b0affbf0bfe1c0be8fe8cafc598",
+      "decoded_middle_frame_ssim": 0.997852
+    },
+    {
+      "time_seconds": 36,
+      "title": "Opposite pairs",
+      "caption": "The same twig reaches further left.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2727,
+        "path": "proof/Maple-2727.png",
+        "sha256": "d8b2f4acdb10917e038b02d4fa6396e6d7269daf995784b3a0948f9a2e79b9d1"
+      },
+      "lower": {
+        "subject": "Shoot",
+        "camera": "AE",
+        "frame": 2698,
+        "path": "proof/Study-AE-2698.png",
+        "sha256": "03339f5215443c7bb8e8849294d45a6dfe1b3b3f56646cb656e71a94b9cc83ca"
+      },
+      "plate_sha256": "b0f61a62d104d886c944ad71cf78ea9d235679a8e77d290c4fe3d31b23aca435",
+      "decoded_middle_frame_ssim": 0.997648
+    },
+    {
+      "time_seconds": 38,
+      "title": "This year’s wood",
+      "caption": "The shoot now crosses the sky.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2727,
+        "path": "proof/Maple-2727.png",
+        "sha256": "d8b2f4acdb10917e038b02d4fa6396e6d7269daf995784b3a0948f9a2e79b9d1"
+      },
+      "lower": {
+        "subject": "Shoot",
+        "camera": "AE",
+        "frame": 2720,
+        "path": "proof/Study-AE-2720.png",
+        "sha256": "38517a768b9542d23261b70e971c5d6b0c3ef3fc6d3ee1e3d4a8fea3af8e1da2"
+      },
+      "plate_sha256": "0bb5fc5dda5be53bc785cc701afb5f8bee3294cea26734be20e22e03bc4c774d",
+      "decoded_middle_frame_ssim": 0.997522
+    },
+    {
+      "time_seconds": 40,
+      "title": "At the second pair",
+      "caption": "The wood thickens beneath young leaves.",
+      "upper": {
+        "subject": "Crown",
+        "camera": "F",
+        "frame": 2727,
+        "path": "proof/Maple-2727.png",
+        "sha256": "d8b2f4acdb10917e038b02d4fa6396e6d7269daf995784b3a0948f9a2e79b9d1"
+      },
+      "lower": {
+        "subject": "Leaf pair",
+        "camera": "AN",
+        "frame": 2772,
+        "path": "proof/Study-AN-2772.png",
+        "sha256": "65d9d7e8c07dff7daecf5067b1558651a626bf3ab30fc4beb5907b5b4a2ddf4a"
+      },
+      "plate_sha256": "d18294ef03f80a357446d0537b0c1676ebe8d13bd0c954c73a9e3d4024335cb0",
+      "decoded_middle_frame_ssim": 0.997253
+    }
+  ],
+  "scope": "A portrait succession of pairs of unretouched Cycles stills. Two seconds per page, full image area fitted proportionally. The two source dates are printed separately. No synthetic motion, no claim that each pair uses the same frame."
+}

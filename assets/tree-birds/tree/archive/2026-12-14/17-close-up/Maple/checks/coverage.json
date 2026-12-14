@@ -1,0 +1,1593 @@
+{
+  "sha256": "227c525ad42aa8ae96c049576b40e746db4fb2c3ff112e9fd09fccc46602bd23",
+  "source_sha256": "6c2b50dff3ea0b6ea130e0942e434aa3840f21e2fc12de4acb335b43b7dfad0c",
+  "closures": 84,
+  "stems": 2889,
+  "age_textured_axes": 372,
+  "stages": {
+    "905": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3536,
+          "rays_without_intersection": 10,
+          "breakthroughs": 253,
+          "within_tolerance": 3273,
+          "max_breakthrough_mm": 10.5234,
+          "median_clearance_mm": 2.9649,
+          "smallest_clearance_mm": -10.52339
+        },
+        "after": {
+          "samples": 3536,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3536,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 5.61028,
+          "smallest_clearance_mm": 2.93495
+        }
+      }
+    ],
+    "949": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3536,
+          "rays_without_intersection": 9,
+          "breakthroughs": 158,
+          "within_tolerance": 3369,
+          "max_breakthrough_mm": 11.1415,
+          "median_clearance_mm": 3.4341,
+          "smallest_clearance_mm": -11.14147
+        },
+        "after": {
+          "samples": 3536,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3536,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 5.76212,
+          "smallest_clearance_mm": 2.83627
+        }
+      }
+    ],
+    "1029": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3472,
+          "rays_without_intersection": 9,
+          "breakthroughs": 154,
+          "within_tolerance": 3309,
+          "max_breakthrough_mm": 11.2602,
+          "median_clearance_mm": 3.44407,
+          "smallest_clearance_mm": -11.26016
+        },
+        "after": {
+          "samples": 3472,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3472,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 5.78803,
+          "smallest_clearance_mm": 2.88322
+        }
+      }
+    ],
+    "1129": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3520,
+          "rays_without_intersection": 0,
+          "breakthroughs": 475,
+          "within_tolerance": 3045,
+          "max_breakthrough_mm": 13.819,
+          "median_clearance_mm": 2.02103,
+          "smallest_clearance_mm": -13.81898
+        },
+        "after": {
+          "samples": 3520,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3520,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.49459,
+          "smallest_clearance_mm": 3.05383
+        }
+      }
+    ],
+    "1260": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3424,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1218,
+          "within_tolerance": 2206,
+          "max_breakthrough_mm": 16.6198,
+          "median_clearance_mm": 0.62818,
+          "smallest_clearance_mm": -16.61978
+        },
+        "after": {
+          "samples": 3424,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3424,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.25987,
+          "smallest_clearance_mm": 3.23428
+        }
+      }
+    ],
+    "1389": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3264,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2013,
+          "within_tolerance": 1251,
+          "max_breakthrough_mm": 19.4365,
+          "median_clearance_mm": -0.70926,
+          "smallest_clearance_mm": -19.4365
+        },
+        "after": {
+          "samples": 3264,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3264,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.05563,
+          "smallest_clearance_mm": 3.4667
+        }
+      }
+    ],
+    "1450": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3376,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2611,
+          "within_tolerance": 765,
+          "max_breakthrough_mm": 23.9455,
+          "median_clearance_mm": -2.28801,
+          "smallest_clearance_mm": -23.94554
+        },
+        "after": {
+          "samples": 3376,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3376,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 9.05341,
+          "smallest_clearance_mm": 3.73822
+        }
+      }
+    ],
+    "1571": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3184,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2513,
+          "within_tolerance": 671,
+          "max_breakthrough_mm": 27.2106,
+          "median_clearance_mm": -3.28147,
+          "smallest_clearance_mm": -27.21063
+        },
+        "after": {
+          "samples": 3184,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3184,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 9.72223,
+          "smallest_clearance_mm": 3.67967
+        }
+      }
+    ],
+    "1669": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3168,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2560,
+          "within_tolerance": 608,
+          "max_breakthrough_mm": 32.6778,
+          "median_clearance_mm": -5.03295,
+          "smallest_clearance_mm": -32.67784
+        },
+        "after": {
+          "samples": 3168,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3168,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.01501,
+          "smallest_clearance_mm": 3.7197
+        }
+      }
+    ],
+    "1749": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3040,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2433,
+          "within_tolerance": 607,
+          "max_breakthrough_mm": 33.1222,
+          "median_clearance_mm": -5.01966,
+          "smallest_clearance_mm": -33.12216
+        },
+        "after": {
+          "samples": 3040,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3040,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.07439,
+          "smallest_clearance_mm": 3.69698
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1192,
+          "within_tolerance": 290,
+          "max_breakthrough_mm": 16.7855,
+          "median_clearance_mm": -3.86281,
+          "smallest_clearance_mm": -16.78549
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.2604,
+          "smallest_clearance_mm": 2.42088
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1203,
+          "within_tolerance": 285,
+          "max_breakthrough_mm": 19.9461,
+          "median_clearance_mm": -4.84012,
+          "smallest_clearance_mm": -19.94608
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.57729,
+          "smallest_clearance_mm": 1.42259
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1004,
+          "within_tolerance": 286,
+          "max_breakthrough_mm": 16.256,
+          "median_clearance_mm": -2.75253,
+          "smallest_clearance_mm": -16.25602
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 5.95441,
+          "smallest_clearance_mm": 1.85983
+        }
+      }
+    ],
+    "1789": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3120,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2469,
+          "within_tolerance": 651,
+          "max_breakthrough_mm": 32.8881,
+          "median_clearance_mm": -4.70397,
+          "smallest_clearance_mm": -32.88807
+        },
+        "after": {
+          "samples": 3120,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3120,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.10184,
+          "smallest_clearance_mm": 3.70112
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1135,
+          "within_tolerance": 347,
+          "max_breakthrough_mm": 16.1348,
+          "median_clearance_mm": -3.20162,
+          "smallest_clearance_mm": -16.13476
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.25818,
+          "smallest_clearance_mm": 2.40859
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1151,
+          "within_tolerance": 337,
+          "max_breakthrough_mm": 19.6806,
+          "median_clearance_mm": -4.18314,
+          "smallest_clearance_mm": -19.68061
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.75595,
+          "smallest_clearance_mm": 2.5402
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 21,
+          "breakthroughs": 953,
+          "within_tolerance": 338,
+          "max_breakthrough_mm": 15.6868,
+          "median_clearance_mm": -2.2848,
+          "smallest_clearance_mm": -15.68675
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.23645,
+          "smallest_clearance_mm": 2.09065
+        }
+      }
+    ],
+    "1801": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3136,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2468,
+          "within_tolerance": 668,
+          "max_breakthrough_mm": 32.738,
+          "median_clearance_mm": -4.58115,
+          "smallest_clearance_mm": -32.73804
+        },
+        "after": {
+          "samples": 3136,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3136,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.09527,
+          "smallest_clearance_mm": 3.69883
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1116,
+          "within_tolerance": 366,
+          "max_breakthrough_mm": 16.03,
+          "median_clearance_mm": -3.02539,
+          "smallest_clearance_mm": -16.03002
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.28751,
+          "smallest_clearance_mm": 2.40398
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1139,
+          "within_tolerance": 349,
+          "max_breakthrough_mm": 19.6358,
+          "median_clearance_mm": -3.99691,
+          "smallest_clearance_mm": -19.63576
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.83385,
+          "smallest_clearance_mm": 2.57644
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 21,
+          "breakthroughs": 931,
+          "within_tolerance": 360,
+          "max_breakthrough_mm": 15.4999,
+          "median_clearance_mm": -2.12456,
+          "smallest_clearance_mm": -15.49986
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.37799,
+          "smallest_clearance_mm": 2.186
+        }
+      }
+    ],
+    "1848": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3136,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2450,
+          "within_tolerance": 686,
+          "max_breakthrough_mm": 32.571,
+          "median_clearance_mm": -4.40132,
+          "smallest_clearance_mm": -32.57099
+        },
+        "after": {
+          "samples": 3136,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3136,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.13271,
+          "smallest_clearance_mm": 3.68049
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1096,
+          "within_tolerance": 386,
+          "max_breakthrough_mm": 15.8073,
+          "median_clearance_mm": -2.78178,
+          "smallest_clearance_mm": -15.80733
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.28165,
+          "smallest_clearance_mm": 2.37752
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1099,
+          "within_tolerance": 389,
+          "max_breakthrough_mm": 19.38,
+          "median_clearance_mm": -3.62494,
+          "smallest_clearance_mm": -19.38
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.95732,
+          "smallest_clearance_mm": 2.62782
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 21,
+          "breakthroughs": 902,
+          "within_tolerance": 389,
+          "max_breakthrough_mm": 15.155,
+          "median_clearance_mm": -1.8539,
+          "smallest_clearance_mm": -15.15502
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.35291,
+          "smallest_clearance_mm": 2.18724
+        }
+      }
+    ],
+    "1929": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3024,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2337,
+          "within_tolerance": 687,
+          "max_breakthrough_mm": 33.1692,
+          "median_clearance_mm": -4.35994,
+          "smallest_clearance_mm": -33.16916
+        },
+        "after": {
+          "samples": 3024,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3024,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.20071,
+          "smallest_clearance_mm": 3.65116
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 22,
+          "breakthroughs": 1096,
+          "within_tolerance": 386,
+          "max_breakthrough_mm": 16.1334,
+          "median_clearance_mm": -2.80429,
+          "smallest_clearance_mm": -16.13337
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.33419,
+          "smallest_clearance_mm": 2.37773
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1099,
+          "within_tolerance": 389,
+          "max_breakthrough_mm": 18.9983,
+          "median_clearance_mm": -3.59676,
+          "smallest_clearance_mm": -18.99833
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 7.88873,
+          "smallest_clearance_mm": 2.57626
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 21,
+          "breakthroughs": 901,
+          "within_tolerance": 390,
+          "max_breakthrough_mm": 15.2012,
+          "median_clearance_mm": -1.86502,
+          "smallest_clearance_mm": -15.20119
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.40294,
+          "smallest_clearance_mm": 2.18225
+        }
+      }
+    ],
+    "2015": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 3088,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1916,
+          "within_tolerance": 1172,
+          "max_breakthrough_mm": 31.3941,
+          "median_clearance_mm": -1.61852,
+          "smallest_clearance_mm": -31.39412
+        },
+        "after": {
+          "samples": 3088,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 3088,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.60882,
+          "smallest_clearance_mm": 3.59561
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 638,
+          "within_tolerance": 866,
+          "max_breakthrough_mm": 12.9598,
+          "median_clearance_mm": 0.72744,
+          "smallest_clearance_mm": -12.95985
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.47035,
+          "smallest_clearance_mm": 2.39887
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 838,
+          "within_tolerance": 650,
+          "max_breakthrough_mm": 17.9312,
+          "median_clearance_mm": -0.87734,
+          "smallest_clearance_mm": -17.9312
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.3387,
+          "smallest_clearance_mm": 2.62206
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 10,
+          "breakthroughs": 302,
+          "within_tolerance": 1000,
+          "max_breakthrough_mm": 10.3868,
+          "median_clearance_mm": 2.15752,
+          "smallest_clearance_mm": -10.38676
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.70833,
+          "smallest_clearance_mm": 2.22654
+        }
+      }
+    ],
+    "2080": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1761,
+          "within_tolerance": 1183,
+          "max_breakthrough_mm": 31.8398,
+          "median_clearance_mm": -1.3625,
+          "smallest_clearance_mm": -31.83976
+        },
+        "after": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2944,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.75893,
+          "smallest_clearance_mm": 3.55359
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 618,
+          "within_tolerance": 886,
+          "max_breakthrough_mm": 12.9669,
+          "median_clearance_mm": 0.87614,
+          "smallest_clearance_mm": -12.96694
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.51651,
+          "smallest_clearance_mm": 2.39893
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 829,
+          "within_tolerance": 659,
+          "max_breakthrough_mm": 17.7968,
+          "median_clearance_mm": -0.74253,
+          "smallest_clearance_mm": -17.79676
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.36646,
+          "smallest_clearance_mm": 2.60045
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 10,
+          "breakthroughs": 274,
+          "within_tolerance": 1028,
+          "max_breakthrough_mm": 10.1448,
+          "median_clearance_mm": 2.3548,
+          "smallest_clearance_mm": -10.14477
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 6.73319,
+          "smallest_clearance_mm": 2.22352
+        }
+      }
+    ],
+    "2150": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2976,
+          "rays_without_intersection": 0,
+          "breakthroughs": 1292,
+          "within_tolerance": 1684,
+          "max_breakthrough_mm": 28.9989,
+          "median_clearance_mm": 0.98353,
+          "smallest_clearance_mm": -28.9989
+        },
+        "after": {
+          "samples": 2976,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2976,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 12.27461,
+          "smallest_clearance_mm": 3.05294
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 315,
+          "within_tolerance": 1189,
+          "max_breakthrough_mm": 10.5265,
+          "median_clearance_mm": 3.544,
+          "smallest_clearance_mm": -10.52652
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.9614,
+          "smallest_clearance_mm": 2.50218
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 628,
+          "within_tolerance": 860,
+          "max_breakthrough_mm": 16.9729,
+          "median_clearance_mm": 1.41712,
+          "smallest_clearance_mm": -16.97295
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.98888,
+          "smallest_clearance_mm": 2.64156
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 58,
+          "within_tolerance": 1254,
+          "max_breakthrough_mm": 6.2328,
+          "median_clearance_mm": 5.65561,
+          "smallest_clearance_mm": -6.23285
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 8.19087,
+          "smallest_clearance_mm": 2.58121
+        }
+      }
+    ],
+    "2190": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 655,
+          "within_tolerance": 2289,
+          "max_breakthrough_mm": 24.3305,
+          "median_clearance_mm": 4.60834,
+          "smallest_clearance_mm": -24.33047
+        },
+        "after": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2944,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 13.28053,
+          "smallest_clearance_mm": 2.56749
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 81,
+          "within_tolerance": 1423,
+          "max_breakthrough_mm": 6.8955,
+          "median_clearance_mm": 7.85654,
+          "smallest_clearance_mm": -6.89552
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 10.0342,
+          "smallest_clearance_mm": 2.66662
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 398,
+          "within_tolerance": 1090,
+          "max_breakthrough_mm": 15.4566,
+          "median_clearance_mm": 4.68015,
+          "smallest_clearance_mm": -15.45655
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 9.86003,
+          "smallest_clearance_mm": 2.64928
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 2,
+          "within_tolerance": 1310,
+          "max_breakthrough_mm": 0.9079,
+          "median_clearance_mm": 10.78687,
+          "smallest_clearance_mm": -0.90793
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 11.23454,
+          "smallest_clearance_mm": 2.33429
+        }
+      }
+    ],
+    "2240": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 553,
+          "within_tolerance": 2391,
+          "max_breakthrough_mm": 22.5652,
+          "median_clearance_mm": 5.69505,
+          "smallest_clearance_mm": -22.56516
+        },
+        "after": {
+          "samples": 2944,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2944,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 13.49408,
+          "smallest_clearance_mm": 1.72628
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 56,
+          "within_tolerance": 1448,
+          "max_breakthrough_mm": 5.9516,
+          "median_clearance_mm": 9.07395,
+          "smallest_clearance_mm": -5.95165
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 10.64299,
+          "smallest_clearance_mm": 2.76312
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 324,
+          "within_tolerance": 1164,
+          "max_breakthrough_mm": 15.1463,
+          "median_clearance_mm": 5.65071,
+          "smallest_clearance_mm": -15.14625
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 10.35322,
+          "smallest_clearance_mm": 2.66536
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 12.22016,
+          "smallest_clearance_mm": 0.40775
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 12.4829,
+          "smallest_clearance_mm": 2.2821
+        }
+      }
+    ],
+    "2377": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2912,
+          "rays_without_intersection": 0,
+          "breakthroughs": 189,
+          "within_tolerance": 2723,
+          "max_breakthrough_mm": 14.9847,
+          "median_clearance_mm": 13.8725,
+          "smallest_clearance_mm": -14.98471
+        },
+        "after": {
+          "samples": 2912,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2912,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 18.11626,
+          "smallest_clearance_mm": 3.87516
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 18.548,
+          "smallest_clearance_mm": 1.67192
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 19.02031,
+          "smallest_clearance_mm": 2.81868
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 133,
+          "within_tolerance": 1355,
+          "max_breakthrough_mm": 11.682,
+          "median_clearance_mm": 12.73321,
+          "smallest_clearance_mm": -11.68201
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 15.48403,
+          "smallest_clearance_mm": 2.82462
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 23.66659,
+          "smallest_clearance_mm": 9.081
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 23.8917,
+          "smallest_clearance_mm": 9.081
+        }
+      }
+    ],
+    "2469": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2736,
+          "rays_without_intersection": 0,
+          "breakthroughs": 130,
+          "within_tolerance": 2606,
+          "max_breakthrough_mm": 14.629,
+          "median_clearance_mm": 15.20273,
+          "smallest_clearance_mm": -14.62898
+        },
+        "after": {
+          "samples": 2736,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2736,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 18.74864,
+          "smallest_clearance_mm": 4.27041
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 19.30463,
+          "smallest_clearance_mm": 2.34284
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 19.87934,
+          "smallest_clearance_mm": 2.83129
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 129,
+          "within_tolerance": 1359,
+          "max_breakthrough_mm": 11.1943,
+          "median_clearance_mm": 13.21642,
+          "smallest_clearance_mm": -11.1943
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 15.84478,
+          "smallest_clearance_mm": 3.13553
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 24.69946,
+          "smallest_clearance_mm": 9.62484
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 24.8792,
+          "smallest_clearance_mm": 9.62484
+        }
+      }
+    ],
+    "2546": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2816,
+          "rays_without_intersection": 0,
+          "breakthroughs": 74,
+          "within_tolerance": 2742,
+          "max_breakthrough_mm": 14.7299,
+          "median_clearance_mm": 22.48581,
+          "smallest_clearance_mm": -14.72993
+        },
+        "after": {
+          "samples": 2816,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2816,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 25.38606,
+          "smallest_clearance_mm": 3.03492
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 27.41612,
+          "smallest_clearance_mm": 8.91575
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 28.27609,
+          "smallest_clearance_mm": 8.97002
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 67,
+          "within_tolerance": 1421,
+          "max_breakthrough_mm": 9.0981,
+          "median_clearance_mm": 19.98501,
+          "smallest_clearance_mm": -9.09813
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 22.11275,
+          "smallest_clearance_mm": 3.7208
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 34.29802,
+          "smallest_clearance_mm": 16.02779
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 34.71369,
+          "smallest_clearance_mm": 16.02779
+        }
+      }
+    ],
+    "2596": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2768,
+          "rays_without_intersection": 0,
+          "breakthroughs": 57,
+          "within_tolerance": 2711,
+          "max_breakthrough_mm": 14.2908,
+          "median_clearance_mm": 24.02418,
+          "smallest_clearance_mm": -14.29076
+        },
+        "after": {
+          "samples": 2768,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2768,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 26.63828,
+          "smallest_clearance_mm": 3.06823
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 29.22332,
+          "smallest_clearance_mm": 10.28582
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 30.22195,
+          "smallest_clearance_mm": 10.28582
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 64,
+          "within_tolerance": 1424,
+          "max_breakthrough_mm": 8.5459,
+          "median_clearance_mm": 21.29434,
+          "smallest_clearance_mm": -8.54586
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 23.36969,
+          "smallest_clearance_mm": 3.71384
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 36.46446,
+          "smallest_clearance_mm": 17.3787
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 36.95636,
+          "smallest_clearance_mm": 17.3787
+        }
+      }
+    ],
+    "2645": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2672,
+          "rays_without_intersection": 0,
+          "breakthroughs": 55,
+          "within_tolerance": 2617,
+          "max_breakthrough_mm": 14.2229,
+          "median_clearance_mm": 24.15603,
+          "smallest_clearance_mm": -14.22287
+        },
+        "after": {
+          "samples": 2672,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2672,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 26.75184,
+          "smallest_clearance_mm": 3.07963
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 29.46166,
+          "smallest_clearance_mm": 10.42073
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 30.43639,
+          "smallest_clearance_mm": 10.42073
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 64,
+          "within_tolerance": 1424,
+          "max_breakthrough_mm": 8.4393,
+          "median_clearance_mm": 21.15952,
+          "smallest_clearance_mm": -8.43933
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 23.46797,
+          "smallest_clearance_mm": 3.63454
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 36.77053,
+          "smallest_clearance_mm": 17.41534
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 37.29625,
+          "smallest_clearance_mm": 17.41534
+        }
+      }
+    ],
+    "2690": [
+      {
+        "name": "Cambium | fluted collar \u00b7 occluded scars",
+        "before": {
+          "samples": 2768,
+          "rays_without_intersection": 0,
+          "breakthroughs": 57,
+          "within_tolerance": 2711,
+          "max_breakthrough_mm": 14.1567,
+          "median_clearance_mm": 23.90186,
+          "smallest_clearance_mm": -14.1567
+        },
+        "after": {
+          "samples": 2768,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 2768,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 26.48287,
+          "smallest_clearance_mm": 3.06543
+        }
+      },
+      {
+        "name": "Silver branch | far elbow",
+        "before": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 29.3044,
+          "smallest_clearance_mm": 10.36541
+        },
+        "after": {
+          "samples": 1504,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1504,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 30.3142,
+          "smallest_clearance_mm": 10.36541
+        }
+      },
+      {
+        "name": "Silver branch | inner leader",
+        "before": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 64,
+          "within_tolerance": 1424,
+          "max_breakthrough_mm": 8.5046,
+          "median_clearance_mm": 21.31093,
+          "smallest_clearance_mm": -8.50458
+        },
+        "after": {
+          "samples": 1488,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1488,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 23.47003,
+          "smallest_clearance_mm": 3.716
+        }
+      },
+      {
+        "name": "Silver branch | lower left arm",
+        "before": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 36.50136,
+          "smallest_clearance_mm": 17.39774
+        },
+        "after": {
+          "samples": 1312,
+          "rays_without_intersection": 0,
+          "breakthroughs": 0,
+          "within_tolerance": 1312,
+          "max_breakthrough_mm": 0.0,
+          "median_clearance_mm": 36.93243,
+          "smallest_clearance_mm": 17.39774
+        }
+      }
+    ]
+  },
+  "method": "Sixteen rays from each original woody ring centre through its own vertices toward its assigned outer sheath, via evaluated Blender BVHs. A breakthrough is an inner vertex over 0.05 mm farther from the centre than the first outer surface intersection. Ray misses are separate. Main: ring centres between 75 mm and 1325 mm world height. Arms: second to ninth source organs inclusive. Old is a temporary duplicate of the saved skin with its new offsets muted. The immediate fork, distal tips and unprobed wood have no guarantee. Not a watertightness test."
+}
